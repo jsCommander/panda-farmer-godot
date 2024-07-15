@@ -1,0 +1,51 @@
+extends Area2D
+
+@export var speed = 200
+@export var min_distance = 120
+
+@onready var anim_player := $AnimationPlayer 
+
+var follow_target: Node2D
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	anim_player.play("appear")
+	await anim_player.animation_finished
+	anim_player.play("idle")
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	if !follow_target:
+		return
+		
+	var direction = global_position.direction_to(follow_target.global_position)
+	var distance = global_position.distance_to(follow_target.global_position)
+		
+	if distance > min_distance:
+		var velocity = direction * speed * delta
+		global_position += velocity
+			
+		# Запускаем анимацию бега
+		if anim_player.get_current_animation() != 'run':
+			anim_player.play("run")
+			
+		# Поворачиваем спрайт в нужную сторону
+		if direction.x < 0:
+			$Rig.scale.x = -1
+		elif direction.x > 0:
+			$Rig.scale.x = 1
+
+func set_follow_target(target: Node2D):
+	follow_target = target
+
+func _on_panda_hit(body: Node2D):
+	if body.is_in_group("panda"):
+		if follow_target:
+			GameManager.handle_collision_with_tail(self)
+		else:
+			GameManager.append_sheep(self)
+
+func remove():
+	anim_player.play("death")
+	await anim_player.animation_finished
+	queue_free()
