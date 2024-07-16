@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://s4n0wrecbi34"]
 
-[ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://map.tscn" id="1_1pit0"]
+[ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://objects/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://objects/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://objects/sheep/sheep.tscn" id="3_wgq2n"]
@@ -8,9 +8,9 @@
 
 [sub_resource type="Curve2D" id="Curve2D_5a8ke"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 120, 120, 0, 0, 0, 0, 120, 840, 0, 0, 0, 0, 120, 1200, 0, 0, 0, 0, 480, 1440, 0, 0, 0, 0, 480, 360, 0, 0, 0, 0, 840, 240, 0, 0, 0, 0, 960, 720, 0, 0, 0, 0, 1080, 1320, 0, 0, 0, 0, 1440, 480, 0, 0, 0, 0, 1560, 240, 0, 0, 0, 0, 1560, 1200, 0, 0, 0, 0, 2040, 1320, 0, 0, 0, 0, 2040, 360)
+"points": PackedVector2Array(0, 0, 0, 0, 240, 240, 0, 0, 0, 0, 240, 1080, 0, 0, 0, 0, 480, 1080, 0, 0, 0, 0, 480, 240, 0, 0, 0, 0, 720, 240, 0, 0, 0, 0, 720, 1080, 0, 0, 0, 0, 960, 1080, 0, 0, 0, 0, 960, 240, 0, 0, 0, 0, 1200, 240, 0, 0, 0, 0, 1200, 1080, 0, 0, 0, 0, 1440, 1080, 0, 0, 0, 0, 1440, 240, 0, 0, 0, 0, 1680, 240, 0, 0, 0, 0, 1680, 1080)
 }
-point_count = 13
+point_count = 14
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
@@ -29,5 +29,5 @@ spawn_path = NodePath("../SpawnPoints/PathFollow2D")
 curve = SubResource("Curve2D_5a8ke")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="SpawnPoints"]
-position = Vector2(120, 120)
+position = Vector2(240, 240)
 rotation = 1.5708

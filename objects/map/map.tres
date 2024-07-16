@@ -1,0 +1,50 @@
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://4ko0vpshj041"]
+
+[ext_resource type="Texture2D" uid="uid://uoo27y23spqy" path="res://assets/tiles.png" id="1_f6gsi"]
+[ext_resource type="Texture2D" uid="uid://b8bc21886a885" path="res://assets/objects.png" id="2_5ddwd"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dtkf0"]
+texture = ExtResource("1_f6gsi")
+texture_region_size = Vector2i(128, 128)
+0:0/animation_columns = 3
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 0.1
+0:0/animation_frame_2/duration = 0.2
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oc4yq"]
+texture = ExtResource("2_5ddwd")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -42.8598, 64, -42.8598, 64, 44.0504, -64, 44.8441)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-21.9203, -64, -22.6274, 64, 23.3345, 64, 21.2132, -64)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(64, -44.9013, -21.9203, -44.9013, -22.2739, 64, 15.2028, 64, 14.8492, 38.5373, 64, 38.1838)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -47.7297, 16.617, -47.3762, 16.9706, 64, -21.5668, 64, -21.2132, 36.0624, -64, 36.0624)
+4:0/0 = 0
+4:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:0/0/physics_layer_0/angular_velocity = 0.0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-23.3085, -64, -23.3085, 48.507, 64, 48.507, 64, -33.0729, 11.6543, -33.3879, 11.9692, -64)
+5:0/0 = 0
+5:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:0/0/physics_layer_0/angular_velocity = 0.0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, 44.7272, 16.064, 44.4122, 16.064, -64, -22.3636, -64, -22.3636, -34.9628, -64, -34.9628)
+
+[resource]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_dtkf0")
+sources/3 = SubResource("TileSetAtlasSource_oc4yq")

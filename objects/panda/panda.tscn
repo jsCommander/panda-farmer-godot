@@ -454,6 +454,7 @@ _data = {
 }
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["panda"]]
+collision_layer = 3
 script = ExtResource("1_4j54w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
