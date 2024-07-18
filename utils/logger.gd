@@ -15,4 +15,5 @@ func error(message: String):
 	_log("[ERROR] " + message)
 
 func _log(message: String):
+	print(message)
 	log_updated.emit(message)
