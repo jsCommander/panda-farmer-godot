@@ -27,6 +27,7 @@ func is_position_valid(pos: Vector2) -> bool:
 	return true
 	
 func handle_collision_with_tail(collided_sheep: Node2D):
+	return
 	if collided_sheep in sheep_tail:
 		var collision_index = sheep_tail.find(collided_sheep)
 	

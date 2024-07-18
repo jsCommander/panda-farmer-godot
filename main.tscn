@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=8 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://objects/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://objects/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://objects/sheep/sheep.tscn" id="3_wgq2n"]
 [ext_resource type="PackedScene" uid="uid://df061qwegapbu" path="res://objects/spawner/spawner.tscn" id="4_omov5"]
+[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="6_o5i3s"]
 
 [sub_resource type="Curve2D" id="Curve2D_5a8ke"]
 _data = {
@@ -20,6 +21,8 @@ script = ExtResource("1_qsuq6")
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_0blv3")]
 z_index = 5
 position = Vector2(720, 480)
+speed = 250
+turn_speed = 3.0
 
 [node name="Spawner" parent="." node_paths=PackedStringArray("spawn_path") instance=ExtResource("4_omov5")]
 scene_to_spawn = ExtResource("3_wgq2n")
@@ -31,3 +34,6 @@ curve = SubResource("Curve2D_5a8ke")
 [node name="PathFollow2D" type="PathFollow2D" parent="SpawnPoints"]
 position = Vector2(240, 240)
 rotation = 1.5708
+
+[node name="InfoPanel" parent="." instance=ExtResource("6_o5i3s")]
+max_lines = 5

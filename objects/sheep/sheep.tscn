@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=11 format=3 uid="uid://biltolwaq5exj"]
 
 [ext_resource type="Texture2D" uid="uid://c37ubl0dihp7v" path="res://assets/sheep-parts.png" id="1_68srj"]
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
+[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="3_obl4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4c2b"]
 size = Vector2(120, 120)
@@ -690,6 +691,8 @@ y_sort_enabled = true
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_ja2x6")
+speed = 250
+min_distance = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_i4c2b")
@@ -764,5 +767,11 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_68srj")
 region_enabled = true
 region_rect = Rect2(326, 31, 43, 26)
+
+[node name="InfoPanel" parent="." instance=ExtResource("3_obl4k")]
+offset_left = -60.0
+offset_top = -136.0
+offset_right = 60.0
+offset_bottom = -63.0
 
 [connection signal="body_entered" from="." to="." method="_on_panda_hit"]

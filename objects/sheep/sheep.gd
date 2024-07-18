@@ -3,7 +3,7 @@ extends Area2D
 @export var speed = 200
 @export var min_distance = 120
 
-@onready var anim_player := $AnimationPlayer 
+@onready var anim_player := $AnimationPlayer
 
 var follow_target: Node2D
 
@@ -15,6 +15,12 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	var info_text = "Name: " + name + "\n"
+	var target_name = follow_target.name if follow_target else "none"
+	info_text += "Target: " + target_name
+	
+	$InfoPanel.set_text(info_text)
+	
 	if !follow_target:
 		return
 		
@@ -22,7 +28,7 @@ func _process(delta):
 	var distance = global_position.distance_to(follow_target.global_position)
 		
 	if distance > min_distance:
-		var velocity = direction * speed * delta
+		var velocity = direction * Globals.panda_speed * delta
 		global_position += velocity
 			
 		# Запускаем анимацию бега
@@ -37,6 +43,7 @@ func _process(delta):
 
 func set_follow_target(target: Node2D):
 	follow_target = target
+	Logger.debug("Sheep follow target set to " + target.name)
 
 func _on_panda_hit(body: Node2D):
 	if body.is_in_group("panda"):

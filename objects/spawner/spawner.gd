@@ -7,9 +7,10 @@ extends Node2D
 @export var max_attempts: int = 10
 @export var is_valid_position: Callable
 
-@onready var spawn_timer:= $Timer
+@onready var spawn_timer := $Timer
 
 var entities: Array = []
+var spawn_count = 0
 
 func _ready():
 	spawn_timer.wait_time = spawn_interval
@@ -29,13 +30,13 @@ func spawn():
 			spawn_scene.position = spawn_position
 			add_child(spawn_scene)
 			entities.append(spawn_scene)
-			print("spawned scene at", spawn_position)
+			spawn_scene.name = "sheep" + str(spawn_count)
+			Logger.info("spawned " + spawn_scene.name)
 			return
 
 		attempts += 1
 	
-	print("Failed to spawn scene after", max_attempts, "attempts") 
-
+	Logger.error("Failed to spawn scene after " + str(max_attempts) + "attempts")
 
 func _get_spawn_position():
 	spawn_path.progress_ratio = randf()
