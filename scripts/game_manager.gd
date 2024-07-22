@@ -7,10 +7,14 @@ func set_panda(new_panda: Node2D):
 	panda = new_panda
 
 func append_sheep(sheep: Node2D):
-	sheep_tail.append(sheep)
+	sheep.set_follow_target(panda)
+	sheep_tail.push_front(sheep)
+
 	if sheep_tail.size() > 1:
-		var last_sheep = sheep_tail[- 2]
-		sheep.set_follow_target(last_sheep)
+		for i in range(1, sheep_tail.size()):
+			var current_sheep = sheep_tail[i]
+			var previous_sheep = sheep_tail[i - 1]
+			current_sheep.set_follow_target(previous_sheep)
 	else:
 		sheep.set_follow_target(panda)
 
@@ -36,4 +40,3 @@ func handle_collision_with_tail(collided_sheep: Node2D):
 			sheep_to_remove.remove()
 			
 		sheep_tail = sheep_tail.slice(0, collision_index)
-
