@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr8nibxvenkyr"
-path="res://.godot/imported/panda-parts.png-108c21eec979b2ab2f9441b1795d9f8b.ctex"
+uid="uid://bd6wkeu8to5wc"
+path="res://.godot/imported/funnel.PNG-023e2a64de7147a7844dec6f78f1b17a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/panda-parts.png"
-dest_files=["res://.godot/imported/panda-parts.png-108c21eec979b2ab2f9441b1795d9f8b.ctex"]
+source_file="res://assets/images/barn/funnel.PNG"
+dest_files=["res://.godot/imported/funnel.PNG-023e2a64de7147a7844dec6f78f1b17a.ctex"]
 
 [params]
 

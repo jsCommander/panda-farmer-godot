@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c37ubl0dihp7v"
-path="res://.godot/imported/sheep-parts.png-a60c22fbd5da4a38b7deccdc6eb66837.ctex"
+path="res://.godot/imported/sheep-parts.png-5b5b32bfba6be6cdf29ff715ef74f344.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sheep-parts.png"
-dest_files=["res://.godot/imported/sheep-parts.png-a60c22fbd5da4a38b7deccdc6eb66837.ctex"]
+source_file="res://assets/images/sheep-parts.png"
+dest_files=["res://.godot/imported/sheep-parts.png-5b5b32bfba6be6cdf29ff715ef74f344.ctex"]
 
 [params]
 

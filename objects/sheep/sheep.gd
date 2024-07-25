@@ -1,11 +1,13 @@
 extends Area2D
 
+class_name Sheep
+
 @export var speed = 200
 @export var min_distance = 120
 
 @onready var anim_player := $AnimationPlayer
 
-var follow_target: Node2D
+var follow_target: Node2D = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -16,7 +18,12 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	var info_text = "Name: " + name + "\n"
-	var target_name = follow_target.name if follow_target else "none"
+
+	var target_name = "none"
+
+	if follow_target != null:
+		target_name = follow_target.name
+
 	info_text += "Target: " + target_name
 	
 	$InfoPanel.set_text(info_text)
@@ -53,6 +60,6 @@ func _on_panda_hit(body: Node2D):
 			GameManager.append_sheep(self)
 
 func remove():
-	anim_player.play("death")
-	await anim_player.animation_finished
+	#anim_player.play("death")
+	#await anim_player.animation_finished
 	queue_free()

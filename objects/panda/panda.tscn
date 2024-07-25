@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://787d3imsybek"]
 
 [ext_resource type="Script" path="res://objects/panda/panda.gd" id="1_4j54w"]
-[ext_resource type="Texture2D" uid="uid://7ppi6wsqnywc" path="res://assets/panda-parts-v2.png" id="3_7q3dh"]
+[ext_resource type="Texture2D" uid="uid://7ppi6wsqnywc" path="res://assets/images/panda-parts-v2.png" id="3_7q3dh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr6te"]
 size = Vector2(120, 120)
@@ -478,7 +478,7 @@ _data = {
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["panda"]]
 y_sort_enabled = true
-collision_layer = 3
+collision_mask = 15
 script = ExtResource("1_4j54w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -562,3 +562,5 @@ texture = ExtResource("3_7q3dh")
 offset = Vector2(-15.6038, 30.9531)
 region_enabled = true
 region_rect = Rect2(256, 111, 55, 69)
+
+[node name="Camera2D" type="Camera2D" parent="."]

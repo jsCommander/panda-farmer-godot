@@ -8,7 +8,7 @@ extends CharacterBody2D
 enum State {
 	IDLE,
 	RUN,
-	BOUNCE
+	BOUNCE,
 }
 
 var current_state = State.IDLE

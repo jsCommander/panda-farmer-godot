@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" load_steps=5 format=3 uid="uid://4ko0vpshj041"]
 
-[ext_resource type="Texture2D" uid="uid://uoo27y23spqy" path="res://assets/tiles.png" id="1_f6gsi"]
-[ext_resource type="Texture2D" uid="uid://b8bc21886a885" path="res://assets/objects.png" id="2_5ddwd"]
+[ext_resource type="Texture2D" uid="uid://uoo27y23spqy" path="res://assets/images/tiles.png" id="1_f6gsi"]
+[ext_resource type="Texture2D" uid="uid://b8bc21886a885" path="res://assets/images/objects.png" id="2_5ddwd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dtkf0"]
 texture = ExtResource("1_f6gsi")

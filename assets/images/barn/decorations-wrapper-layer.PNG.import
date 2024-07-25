@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uoo27y23spqy"
-path="res://.godot/imported/tiles.png-0d11a4bcdfb48056f67a66da241684a1.ctex"
+uid="uid://jfl8kfmq1la7"
+path="res://.godot/imported/decorations-wrapper-layer.PNG-cdc836fe34540d9afa9e27cdb1568a8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles.png"
-dest_files=["res://.godot/imported/tiles.png-0d11a4bcdfb48056f67a66da241684a1.ctex"]
+source_file="res://assets/images/barn/decorations-wrapper-layer.PNG"
+dest_files=["res://.godot/imported/decorations-wrapper-layer.PNG-cdc836fe34540d9afa9e27cdb1568a8d.ctex"]
 
 [params]
 

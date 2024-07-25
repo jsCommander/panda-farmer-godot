@@ -7,16 +7,9 @@ func set_panda(new_panda: Node2D):
 	panda = new_panda
 
 func append_sheep(sheep: Node2D):
-	sheep.set_follow_target(panda)
 	sheep_tail.push_front(sheep)
 
-	if sheep_tail.size() > 1:
-		for i in range(1, sheep_tail.size()):
-			var current_sheep = sheep_tail[i]
-			var previous_sheep = sheep_tail[i - 1]
-			current_sheep.set_follow_target(previous_sheep)
-	else:
-		sheep.set_follow_target(panda)
+	_rearange_sheeps()
 
 func is_position_valid(pos: Vector2) -> bool:
 	# Проверка расстояния до панды
@@ -29,7 +22,23 @@ func is_position_valid(pos: Vector2) -> bool:
 			return false
 	
 	return true
+
+# func handle_panda_inside_barn():
+# 	for sheep in sheep_tail:
+# 		sheep.remove()
 	
+# 	sheep_tail = []
+
+# func handle_panda_outside_barn():
+# 	for sheep in sheep_tail:
+# 		sheep.set_follow_target(panda)
+
+func handle_sheep_inside_barn(sheep: Sheep):
+	var sheep_index = sheep_tail.find(sheep)
+	sheep.remove()
+	sheep_tail = sheep_tail.slice(sheep_index + 1)
+	_rearange_sheeps()
+
 func handle_collision_with_tail(collided_sheep: Node2D):
 	return
 	if collided_sheep in sheep_tail:
@@ -40,3 +49,16 @@ func handle_collision_with_tail(collided_sheep: Node2D):
 			sheep_to_remove.remove()
 			
 		sheep_tail = sheep_tail.slice(0, collision_index)
+
+func _rearange_sheeps():
+	if sheep_tail.size() == 0:
+		return
+
+	var first_sheep = sheep_tail[0]
+
+	first_sheep.set_follow_target(panda)
+
+	for i in range(1, sheep_tail.size()):
+		var current_sheep = sheep_tail[i]
+		var previous_sheep = sheep_tail[i - 1]
+		current_sheep.set_follow_target(previous_sheep)

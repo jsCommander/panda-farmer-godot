@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://biltolwaq5exj"]
 
-[ext_resource type="Texture2D" uid="uid://c37ubl0dihp7v" path="res://assets/sheep-parts.png" id="1_68srj"]
+[ext_resource type="Texture2D" uid="uid://c37ubl0dihp7v" path="res://assets/images/sheep-parts.png" id="1_68srj"]
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="3_obl4k"]
 
@@ -689,7 +689,7 @@ _data = {
 [node name="Area2D" type="Area2D" groups=["sheep"]]
 y_sort_enabled = true
 collision_layer = 2
-collision_mask = 2
+collision_mask = 13
 script = ExtResource("1_ja2x6")
 speed = 250
 min_distance = 128
