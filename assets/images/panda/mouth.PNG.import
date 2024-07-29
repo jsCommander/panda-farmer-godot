@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr8nibxvenkyr"
-path="res://.godot/imported/panda-parts.png-8cded31ee0f2cbaac0b07bd4e12d679a.ctex"
+uid="uid://br6hnabeyxx1b"
+path="res://.godot/imported/mouth.PNG-11d7a66427530aedabbb01c80741d157.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/panda-parts.png"
-dest_files=["res://.godot/imported/panda-parts.png-8cded31ee0f2cbaac0b07bd4e12d679a.ctex"]
+source_file="res://assets/images/panda/mouth.PNG"
+dest_files=["res://.godot/imported/mouth.PNG-11d7a66427530aedabbb01c80741d157.ctex"]
 
 [params]
 

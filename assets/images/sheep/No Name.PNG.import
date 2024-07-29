@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7ppi6wsqnywc"
-path="res://.godot/imported/panda-parts-v2.png-728f88e1f76ee890a74e17648cd0734a.ctex"
+uid="uid://dta7xs4nrt4u6"
+path="res://.godot/imported/No Name.PNG-f76a545b54df87df3f6af9ef3c0ee2bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/panda-parts-v2.png"
-dest_files=["res://.godot/imported/panda-parts-v2.png-728f88e1f76ee890a74e17648cd0734a.ctex"]
+source_file="res://assets/images/sheep/No Name.PNG"
+dest_files=["res://.godot/imported/No Name.PNG-f76a545b54df87df3f6af9ef3c0ee2bc.ctex"]
 
 [params]
 

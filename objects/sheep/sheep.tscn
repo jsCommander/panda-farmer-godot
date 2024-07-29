@@ -1,30 +1,36 @@
-[gd_scene load_steps=11 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=15 format=3 uid="uid://biltolwaq5exj"]
 
-[ext_resource type="Texture2D" uid="uid://c37ubl0dihp7v" path="res://assets/images/sheep-parts.png" id="1_68srj"]
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
+[ext_resource type="Texture2D" uid="uid://de40lnupkgxcx" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
+[ext_resource type="Texture2D" uid="uid://s1xtw3leummf" path="res://assets/images/sheep/BL_leg.PNG" id="2_nhfvg"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="3_obl4k"]
+[ext_resource type="Texture2D" uid="uid://ch3b60l5r5efd" path="res://assets/images/sheep/FL_leg.PNG" id="4_0w4f0"]
+[ext_resource type="Texture2D" uid="uid://mk2k3dkvetxa" path="res://assets/images/sheep/body.PNG" id="4_c5uj8"]
+[ext_resource type="Texture2D" uid="uid://cawo1aiada4aa" path="res://assets/images/sheep/FR_leg.PNG" id="5_pa5n8"]
+[ext_resource type="Texture2D" uid="uid://dq6wix47jgvi8" path="res://assets/images/sheep/head.PNG" id="5_tum6u"]
+[ext_resource type="Texture2D" uid="uid://chw7x0rg38q72" path="res://assets/images/sheep/face.PNG" id="6_qpbs7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4c2b"]
 size = Vector2(120, 120)
 
-[sub_resource type="Animation" id="Animation_0vfdg"]
+[sub_resource type="Animation" id="Animation_364ky"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/Head:position")
+tracks/0/path = NodePath("Rig/Face:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(27, -3)]
+"values": [Vector2(-1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/Head:rotation")
+tracks/1/path = NodePath("Rig/Face:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -36,43 +42,43 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Eyes:position")
+tracks/2/path = NodePath("Rig/BL-leg:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(28, -6)]
+"values": [Vector2(-24.3663, 20.9731)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Rig/Eyes:rotation")
+tracks/3/path = NodePath("Rig/BL-leg:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [-0.0548992]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Rig/Mouth:position")
+tracks/4/path = NodePath("Rig/BR-leg:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(28, 19)]
+"values": [Vector2(-29, 26)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Rig/Mouth:rotation")
+tracks/5/path = NodePath("Rig/BR-leg:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -84,205 +90,113 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Rig/BR-leg:position")
+tracks/6/path = NodePath("Rig/FL-leg:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-28, 33)]
+"values": [Vector2(16, 25)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Rig/BR-leg:rotation")
+tracks/7/path = NodePath("Rig/FL-leg:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [-0.266037]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Rig/BL-leg:position")
+tracks/8/path = NodePath("Rig/FR-leg:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-21, 28)]
+"values": [Vector2(8, 26)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Rig/BL-leg:rotation")
+tracks/9/path = NodePath("Rig/FR-leg:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.0548992]
+"values": [-0.177654]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Rig/FR-leg:position")
+tracks/10/path = NodePath("Rig/Body:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(13, 32)]
+"values": [Vector2(0, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Rig/FR-leg:rotation")
+tracks/11/path = NodePath("Rig/Body:rotation")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.177654]
+"values": [0.0]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Rig/FL-leg:position")
+tracks/12/path = NodePath("Rig/Head:position")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(21, 29)]
+"values": [Vector2(-1, 1)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Rig/FL-leg:rotation")
+tracks/13/path = NodePath("Rig/Head:rotation")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.266037]
+"values": [0.0]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Rig/Body:position")
+tracks/14/path = NodePath("Rig/Body:scale")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/15/type = "value"
-tracks/15/imported = false
-tracks/15/enabled = true
-tracks/15/path = NodePath("Rig/Body:rotation")
-tracks/15/interp = 1
-tracks/15/loop_wrap = true
-tracks/15/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/16/type = "value"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("Rig:position")
-tracks/16/interp = 1
-tracks/16/loop_wrap = true
-tracks/16/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/17/type = "value"
-tracks/17/imported = false
-tracks/17/enabled = true
-tracks/17/path = NodePath("Rig:rotation")
-tracks/17/interp = 1
-tracks/17/loop_wrap = true
-tracks/17/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/18/type = "value"
-tracks/18/imported = false
-tracks/18/enabled = true
-tracks/18/path = NodePath("Rig:scale")
-tracks/18/interp = 1
-tracks/18/loop_wrap = true
-tracks/18/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0.5, 0.5)]
 }
 
-[sub_resource type="Animation" id="Animation_bhbak"]
-resource_name = "appear"
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rig:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0.0319823, 0.0351148), Vector2(1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_hk7uw"]
-resource_name = "death"
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rig:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Rig:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 2.99554]
-}
-
-[sub_resource type="Animation" id="Animation_8alxp"]
+[sub_resource type="Animation" id="Animation_hjv22"]
 resource_name = "idle"
 length = 0.8
 loop_mode = 1
@@ -290,400 +204,362 @@ step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/FL-leg:position")
+tracks/0/path = NodePath("Rig/Face:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(21, 29), Vector2(21, 29)]
+"values": [Vector2(-1, 1), Vector2(-1, 6), Vector2(-1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/FL-leg:rotation")
+tracks/1/path = NodePath("Rig/Face:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [-0.266037, -0.266037]
+"values": [0.0, 0.0, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Body:position")
+tracks/2/path = NodePath("Rig/BL-leg:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, 3), Vector2(0, 0)]
+"values": [Vector2(-24.3663, 20.9731), Vector2(-24.3663, 20.9731)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Rig/Body:rotation")
+tracks/3/path = NodePath("Rig/BL-leg:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Rig/Head:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(27, -3), Vector2(27, 0), Vector2(27, -3)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Rig/Head:rotation")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 0.0]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Rig/Eyes:position")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(28, -6), Vector2(28, -3), Vector2(28, -6)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Rig/Eyes:rotation")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 0.0]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Rig/Mouth:position")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(28, 19), Vector2(28, 22), Vector2(28, 19)]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("Rig/Mouth:rotation")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 0.0]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Rig/BR-leg:position")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-28, 33), Vector2(-28, 33)]
-}
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("Rig/BR-leg:rotation")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 0.0]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Rig/BL-leg:position")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-21, 28), Vector2(-21, 28)]
-}
-tracks/13/type = "value"
-tracks/13/imported = false
-tracks/13/enabled = true
-tracks/13/path = NodePath("Rig/BL-leg:rotation")
-tracks/13/interp = 1
-tracks/13/loop_wrap = true
-tracks/13/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-0.0548992, -0.0548992]
 }
-tracks/14/type = "value"
-tracks/14/imported = false
-tracks/14/enabled = true
-tracks/14/path = NodePath("Rig/FR-leg:position")
-tracks/14/interp = 1
-tracks/14/loop_wrap = true
-tracks/14/keys = {
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/BR-leg:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(13, 32), Vector2(13, 32)]
+"values": [Vector2(-29, 26), Vector2(-29, 26)]
 }
-tracks/15/type = "value"
-tracks/15/imported = false
-tracks/15/enabled = true
-tracks/15/path = NodePath("Rig/FR-leg:rotation")
-tracks/15/interp = 1
-tracks/15/loop_wrap = true
-tracks/15/keys = {
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/BR-leg:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rig/FL-leg:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(16, 25), Vector2(16, 25)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rig/FL-leg:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.266037, -0.266037]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rig/FR-leg:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, 26), Vector2(8, 26)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Rig/FR-leg:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-0.177654, -0.177654]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rig/Body:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 7), Vector2(0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Rig/Body:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Rig/Head:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-1, 1), Vector2(-1, 6), Vector2(-1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Rig/Head:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Rig/Body:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.5, 0.45)]
+}
 
-[sub_resource type="Animation" id="Animation_mu0wa"]
+[sub_resource type="Animation" id="Animation_j0f8j"]
 resource_name = "run"
 length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/Body:position")
+tracks/0/path = NodePath("Rig/BL-leg:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -4), Vector2(0, 0), Vector2(0, -4), Vector2(0, 0)]
+"values": [Vector2(-24.3663, 20.9731), Vector2(-24.3663, 9.97311), Vector2(-24.3663, 20.9731), Vector2(-24.3663, 9.97311), Vector2(-24.3663, 20.9731)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/Body:rotation")
+tracks/1/path = NodePath("Rig/BL-leg:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.0, 0.0, 0.0]
+"values": [-0.0548992, -0.614891, -0.0548992, 0.524234, -0.0548992]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Head:position")
+tracks/2/path = NodePath("Rig/BR-leg:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(27, -3), Vector2(27, -7), Vector2(27, -3), Vector2(27, -7), Vector2(27, -3)]
+"values": [Vector2(-29, 26), Vector2(-29, 15), Vector2(-29, 26), Vector2(-29, 15), Vector2(-29, 26)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Rig/Head:rotation")
+tracks/3/path = NodePath("Rig/BR-leg:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.0, 0.0, 0.0]
+"values": [0.0, 0.468675, 0.0, -0.806788, 0.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Rig/Eyes:position")
+tracks/4/path = NodePath("Rig/FL-leg:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(28, -6), Vector2(28, -10), Vector2(28, -6), Vector2(28, -10), Vector2(28, -6)]
+"values": [Vector2(16, 25), Vector2(16, 14), Vector2(16, 25), Vector2(16, 14), Vector2(16, 25)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Rig/Eyes:rotation")
+tracks/5/path = NodePath("Rig/FL-leg:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.0, 0.0, 0.0]
+"values": [-0.266037, -0.7955, -0.266037, 0.587661, -0.266037]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Rig/Mouth:position")
+tracks/6/path = NodePath("Rig/FR-leg:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(28, 19), Vector2(28, 15), Vector2(28, 19), Vector2(28, 15), Vector2(28, 19)]
+"values": [Vector2(8, 26), Vector2(8, 15), Vector2(8, 26), Vector2(8, 15), Vector2(8, 26)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Rig/Mouth:rotation")
+tracks/7/path = NodePath("Rig/FR-leg:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.0, 0.0, 0.0]
+"values": [-0.177654, 0.411148, -0.177654, -0.652357, -0.177654]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Rig/BR-leg:position")
+tracks/8/path = NodePath("Rig/Body:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-28, 33), Vector2(-28, 29), Vector2(-28, 33), Vector2(-23, 28), Vector2(-28, 33)]
+"values": [Vector2(0, 0.875), Vector2(0, -10.125), Vector2(0, 0.875), Vector2(0, -10.125), Vector2(0, 0.875)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Rig/BR-leg:rotation")
+tracks/9/path = NodePath("Rig/Body:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.659436, 0.0, -0.990001, 0.0]
+"values": [0.0, 0.0, 0.0, 0.0, 0.0]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Rig/BL-leg:position")
+tracks/10/path = NodePath("Rig/Head:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-21, 28), Vector2(-21, 24), Vector2(-21, 28), Vector2(-20, 27), Vector2(-21, 28)]
+"values": [Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Rig/BL-leg:rotation")
+tracks/11/path = NodePath("Rig/Head:rotation")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.0548992, -0.757249, -0.0548992, 0.701355, -0.0548992]
+"values": [0.0, 0.0, 0.0, 0.0, 0.0]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Rig/FR-leg:position")
+tracks/12/path = NodePath("Rig/Face:position")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(13, 32), Vector2(13, 28), Vector2(13, 32), Vector2(13, 28), Vector2(13, 32)]
+"values": [Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Rig/FR-leg:rotation")
+tracks/13/path = NodePath("Rig/Face:rotation")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.177654, 0.721786, -0.177654, -0.991438, -0.177654]
-}
-tracks/14/type = "value"
-tracks/14/imported = false
-tracks/14/enabled = true
-tracks/14/path = NodePath("Rig/FL-leg:position")
-tracks/14/interp = 1
-tracks/14/loop_wrap = true
-tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(21, 29), Vector2(17, 28), Vector2(21, 29), Vector2(21, 25), Vector2(21, 29)]
-}
-tracks/15/type = "value"
-tracks/15/imported = false
-tracks/15/enabled = true
-tracks/15/path = NodePath("Rig/FL-leg:rotation")
-tracks/15/interp = 1
-tracks/15/loop_wrap = true
-tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [-0.266037, -0.939432, -0.266037, 0.43224, -0.266037]
+"values": [0.0, 0.0, 0.0, 0.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stjdw"]
 _data = {
-"RESET": SubResource("Animation_0vfdg"),
-"appear": SubResource("Animation_bhbak"),
-"death": SubResource("Animation_hk7uw"),
-"idle": SubResource("Animation_8alxp"),
-"run": SubResource("Animation_mu0wa")
+"RESET": SubResource("Animation_364ky"),
+"idle": SubResource("Animation_hjv22"),
+"run": SubResource("Animation_j0f8j")
 }
 
 [node name="Area2D" type="Area2D" groups=["sheep"]]
@@ -702,71 +578,56 @@ metadata/_edit_lock_ = true
 libraries = {
 "": SubResource("AnimationLibrary_stjdw")
 }
-autoplay = "appear"
 
 [node name="Rig" type="Node2D" parent="."]
 
 [node name="BL-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(-21, 28)
+position = Vector2(-24.3663, 20.9731)
 rotation = -0.0548992
-scale = Vector2(0.495606, 0.494967)
-texture = ExtResource("1_68srj")
-offset = Vector2(-1.34313, 24.6681)
-region_enabled = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_nhfvg")
+offset = Vector2(51.7073, -39.8097)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="BR-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(-28, 33)
+position = Vector2(-29, 26)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-offset = Vector2(-5.1818, 19.657)
-region_enabled = true
+texture = ExtResource("2_awb24")
+offset = Vector2(66.6878, -49.863)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="FL-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(21, 29)
+position = Vector2(16, 25)
 rotation = -0.266037
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-offset = Vector2(-2.54871, 22.7015)
-region_enabled = true
+texture = ExtResource("4_0w4f0")
+offset = Vector2(-46.3991, -50.782)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="FR-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(13, 32)
+position = Vector2(8, 26)
 rotation = -0.177654
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-offset = Vector2(-2.13878, 22.8338)
-region_enabled = true
+texture = ExtResource("5_pa5n8")
+offset = Vector2(-25.4003, -51.8683)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="Body" type="Sprite2D" parent="Rig"]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-region_enabled = true
+texture = ExtResource("4_c5uj8")
 region_rect = Rect2(25, 34, 198, 184)
 
 [node name="Head" type="Sprite2D" parent="Rig"]
-position = Vector2(27, -3)
+position = Vector2(-1, 1)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-region_enabled = true
+texture = ExtResource("5_tum6u")
 region_rect = Rect2(244, 80, 118, 131)
 
-[node name="Eyes" type="Sprite2D" parent="Rig"]
-position = Vector2(28, -6)
+[node name="Face" type="Sprite2D" parent="Rig"]
+position = Vector2(-1, 1)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-region_enabled = true
+texture = ExtResource("6_qpbs7")
 region_rect = Rect2(257, 17, 50.3545, 44)
-
-[node name="Mouth" type="Sprite2D" parent="Rig"]
-position = Vector2(28, 19)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_68srj")
-region_enabled = true
-region_rect = Rect2(326, 31, 43, 26)
 
 [node name="InfoPanel" parent="." instance=ExtResource("3_obl4k")]
 offset_left = -60.0

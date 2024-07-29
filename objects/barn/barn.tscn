@@ -1,11 +1,9 @@
-[gd_scene load_steps=14 format=3 uid="uid://decw5k75pcnw4"]
+[gd_scene load_steps=11 format=3 uid="uid://decw5k75pcnw4"]
 
-[ext_resource type="Texture2D" uid="uid://bd6wkeu8to5wc" path="res://assets/images/barn/funnel.PNG" id="1_che08"]
 [ext_resource type="Script" path="res://objects/barn/barn.gd" id="1_dwqas"]
-[ext_resource type="Texture2D" uid="uid://dhyh5aph4r2vy" path="res://assets/images/barn/barn.PNG" id="2_0cq0g"]
-[ext_resource type="Texture2D" uid="uid://deloqvdp2iqxy" path="res://assets/images/barn/l_door.PNG" id="3_h4f1k"]
-[ext_resource type="Texture2D" uid="uid://bxvhywx31okyr" path="res://assets/images/barn/r_door.PNG" id="4_p1ede"]
-[ext_resource type="Texture2D" uid="uid://bwu0hrrs2rdpp" path="res://assets/images/barn/windows.PNG" id="5_1iici"]
+[ext_resource type="Texture2D" uid="uid://c1fjan7ngh8kp" path="res://assets/images/barn/barn.PNG" id="2_0cq0g"]
+[ext_resource type="Texture2D" uid="uid://blm078of7pbba" path="res://assets/images/barn/l_door.PNG" id="3_h4f1k"]
+[ext_resource type="Texture2D" uid="uid://dydrs0e5vwb6o" path="res://assets/images/barn/r_door.PNG" id="4_p1ede"]
 
 [sub_resource type="Animation" id="Animation_e5wqh"]
 length = 0.001
@@ -169,31 +167,20 @@ _data = {
 "open_doors": SubResource("Animation_v7tvv")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_w86ui"]
-size = Vector2(174, 193)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l34d5"]
-size = Vector2(185, 192.5)
+size = Vector2(359, 192.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cd0b0"]
-size = Vector2(188, 118.5)
+size = Vector2(361, 134)
 
 [node name="Node2D" type="StaticBody2D"]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_dwqas")
 
-[node name="Funnel" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_che08")
-
 [node name="Barn" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_0cq0g")
-
-[node name="Windows" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("5_1iici")
 
 [node name="L_door" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
@@ -208,12 +195,8 @@ libraries = {
 "": SubResource("AnimationLibrary_hs55p")
 }
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-91, 85.5)
-shape = SubResource("RectangleShape2D_w86ui")
-
 [node name="DoorCollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(88.5, 85.25)
+position = Vector2(1.5, 85.25)
 shape = SubResource("RectangleShape2D_l34d5")
 debug_color = Color(1.92523e-07, 0.648128, 0.190732, 0.42)
 
@@ -222,7 +205,7 @@ collision_layer = 8
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InsideArea2D"]
-position = Vector2(87, -4.25)
+position = Vector2(0.5, -51)
 shape = SubResource("RectangleShape2D_cd0b0")
 
 [connection signal="area_entered" from="InsideArea2D" to="." method="handle_entity_entered"]

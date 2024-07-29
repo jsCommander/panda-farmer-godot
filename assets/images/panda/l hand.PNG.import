@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c37ubl0dihp7v"
-path="res://.godot/imported/sheep-parts.png-5b5b32bfba6be6cdf29ff715ef74f344.ctex"
+uid="uid://ddo8tl2p6jfnu"
+path="res://.godot/imported/l hand.PNG-843b91f564ff35182a4fbeb499559a33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/sheep-parts.png"
-dest_files=["res://.godot/imported/sheep-parts.png-5b5b32bfba6be6cdf29ff715ef74f344.ctex"]
+source_file="res://assets/images/panda/l hand.PNG"
+dest_files=["res://.godot/imported/l hand.PNG-843b91f564ff35182a4fbeb499559a33.ctex"]
 
 [params]
 
