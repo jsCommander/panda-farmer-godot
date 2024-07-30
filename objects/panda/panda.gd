@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+class_name Panda
+
 @export var turn_speed := 2.0
 @export var control_lock_time := 0.5
 
@@ -9,6 +11,7 @@ enum State {
 	IDLE,
 	RUN,
 	BOUNCE,
+	WAIT
 }
 
 var current_state = State.IDLE
@@ -22,7 +25,7 @@ func _ready():
 	_set_state(State.RUN)
 
 func _physics_process(delta):
-	if current_state == State.IDLE:
+	if current_state == State.IDLE or current_state == State.WAIT:
 		return
 
 	if current_state == State.RUN:
@@ -63,6 +66,12 @@ func _physics_process(delta):
 	elif velocity.x > 0:
 		$Rig.scale.x = 1
 
+func hide_panda():
+	_set_state(State.WAIT)
+
+func show_panda():
+	_set_state(State.RUN)
+
 func _draw():
 	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
 	draw_line(Vector2.ZERO, target_direction * 100, Color.BLUE, 4)
@@ -74,5 +83,17 @@ func _set_state(new_state: State):
 
 	if new_state == State.BOUNCE:
 		control_lock_timer = control_lock_time
+
+	if new_state == State.RUN:
+		animation_player.play("run")
+
+	if new_state == State.WAIT:
+		visible = false
+		velocity = Vector2.ZERO
+		target_direction = Vector2.ZERO
+
+	if old_state == State.WAIT and new_state != State.WAIT:
+		visible = true
+		target_direction = Vector2.DOWN
 
 	current_state = new_state

@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var anim_player := $AnimationPlayer
 @onready var door_collision_shape := $DoorCollisionShape2D
+@onready var sheep_target := $SheepTarget
 
 var is_door_opened := false
 
@@ -27,7 +28,10 @@ func close_doors():
 	anim_player.play("close_doors")
 	is_door_opened = false
 	door_collision_shape.disabled = false
-	
+
 func handle_entity_entered(entity: Node2D):
 	if entity.is_in_group("sheep"):
 		GameManager.handle_sheep_inside_barn(entity as Sheep)
+
+	if entity.is_in_group("panda"):
+		GameManager.handle_panda_inside_barn(sheep_target)

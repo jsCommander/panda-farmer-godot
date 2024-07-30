@@ -1,28 +1,28 @@
 [gd_scene load_steps=11 format=3 uid="uid://decw5k75pcnw4"]
 
 [ext_resource type="Script" path="res://objects/barn/barn.gd" id="1_dwqas"]
-[ext_resource type="Texture2D" uid="uid://c1fjan7ngh8kp" path="res://assets/images/barn/barn.PNG" id="2_0cq0g"]
-[ext_resource type="Texture2D" uid="uid://blm078of7pbba" path="res://assets/images/barn/l_door.PNG" id="3_h4f1k"]
-[ext_resource type="Texture2D" uid="uid://dydrs0e5vwb6o" path="res://assets/images/barn/r_door.PNG" id="4_p1ede"]
+[ext_resource type="Texture2D" uid="uid://b86icriat7bp0" path="res://assets/images/barn/barn.PNG" id="2_0cq0g"]
+[ext_resource type="Texture2D" uid="uid://dy6bie4v6kihf" path="res://assets/images/barn/l_door.PNG" id="3_h4f1k"]
+[ext_resource type="Texture2D" uid="uid://e1qvhyuweikq" path="res://assets/images/barn/r_door.PNG" id="4_p1ede"]
 
-[sub_resource type="Animation" id="Animation_e5wqh"]
+[sub_resource type="Animation" id="Animation_x8rrr"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("L_door:position")
+tracks/0/path = NodePath("R_door:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(84, 87)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("L_door:rotation")
+tracks/1/path = NodePath("R_door:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -34,19 +34,19 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("R_door:position")
+tracks/2/path = NodePath("L_door:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-30, 89)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("R_door:rotation")
+tracks/3/path = NodePath("L_door:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -56,122 +56,120 @@ tracks/3/keys = {
 "values": [0.0]
 }
 
-[sub_resource type="Animation" id="Animation_tlpj3"]
+[sub_resource type="Animation" id="Animation_axxed"]
 resource_name = "close_doors"
-length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("L_door:position")
+tracks/0/path = NodePath("R_door:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-66, 0), Vector2(0, 0)]
+"values": [Vector2(191, 86), Vector2(84, 87)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("L_door:rotation")
+tracks/1/path = NodePath("R_door:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0, 0.0]
+"values": [0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("R_door:position")
+tracks/2/path = NodePath("L_door:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(55, 0), Vector2(0, 0)]
+"values": [Vector2(-137, 89), Vector2(-30, 89)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("R_door:rotation")
+tracks/3/path = NodePath("L_door:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0, 0.0]
+"values": [0.0]
 }
 
-[sub_resource type="Animation" id="Animation_v7tvv"]
+[sub_resource type="Animation" id="Animation_5uymc"]
 resource_name = "open_doors"
-length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("L_door:position")
+tracks/0/path = NodePath("R_door:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(-66, 0)]
+"values": [Vector2(84, 87), Vector2(191, 86)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("L_door:rotation")
+tracks/1/path = NodePath("R_door:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0, 0.0]
+"values": [0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("R_door:position")
+tracks/2/path = NodePath("L_door:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(55, 0)]
+"values": [Vector2(-30, 89), Vector2(-137, 89)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("R_door:rotation")
+tracks/3/path = NodePath("L_door:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0, 0.0]
+"values": [0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hs55p"]
 _data = {
-"RESET": SubResource("Animation_e5wqh"),
-"close_doors": SubResource("Animation_tlpj3"),
-"open_doors": SubResource("Animation_v7tvv")
+"RESET": SubResource("Animation_x8rrr"),
+"close_doors": SubResource("Animation_axxed"),
+"open_doors": SubResource("Animation_5uymc")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l34d5"]
-size = Vector2(359, 192.5)
+size = Vector2(334, 53.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cd0b0"]
-size = Vector2(361, 134)
+size = Vector2(338.25, 137.375)
 
 [node name="Node2D" type="StaticBody2D"]
 collision_layer = 4
@@ -183,10 +181,12 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_0cq0g")
 
 [node name="L_door" type="Sprite2D" parent="."]
+position = Vector2(-30, 89)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_h4f1k")
 
 [node name="R_door" type="Sprite2D" parent="."]
+position = Vector2(84, 87)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_p1ede")
 
@@ -196,16 +196,21 @@ libraries = {
 }
 
 [node name="DoorCollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(1.5, 85.25)
+position = Vector2(22, 154.75)
 shape = SubResource("RectangleShape2D_l34d5")
 debug_color = Color(1.92523e-07, 0.648128, 0.190732, 0.42)
 
 [node name="InsideArea2D" type="Area2D" parent="."]
+position = Vector2(1, -37)
 collision_layer = 8
 collision_mask = 3
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InsideArea2D"]
-position = Vector2(0.5, -51)
+position = Vector2(23.125, 82)
 shape = SubResource("RectangleShape2D_cd0b0")
 
-[connection signal="area_entered" from="InsideArea2D" to="." method="handle_entity_entered"]
+[node name="SheepTarget" type="Node2D" parent="."]
+position = Vector2(-1, -212)
+
+[connection signal="body_entered" from="InsideArea2D" to="." method="handle_entity_entered"]

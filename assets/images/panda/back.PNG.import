@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dta7xs4nrt4u6"
-path="res://.godot/imported/No Name.PNG-f76a545b54df87df3f6af9ef3c0ee2bc.ctex"
+uid="uid://5v3dl55ixqj"
+path="res://.godot/imported/back.PNG-8bed7870dfdbff81020be7acfc7a3497.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/sheep/No Name.PNG"
-dest_files=["res://.godot/imported/No Name.PNG-f76a545b54df87df3f6af9ef3c0ee2bc.ctex"]
+source_file="res://assets/images/panda/back.PNG"
+dest_files=["res://.godot/imported/back.PNG-8bed7870dfdbff81020be7acfc7a3497.ctex"]
 
 [params]
 

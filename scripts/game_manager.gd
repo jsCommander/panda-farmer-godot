@@ -23,21 +23,19 @@ func is_position_valid(pos: Vector2) -> bool:
 	
 	return true
 
-# func handle_panda_inside_barn():
-# 	for sheep in sheep_tail:
-# 		sheep.remove()
-	
-# 	sheep_tail = []
+func handle_panda_inside_barn(sheep_target: Node2D):
+	panda.hide_panda()
 
-# func handle_panda_outside_barn():
-# 	for sheep in sheep_tail:
-# 		sheep.set_follow_target(panda)
+	for sheep in sheep_tail:
+		sheep.set_follow_target(sheep_target)
 
 func handle_sheep_inside_barn(sheep: Sheep):
 	var sheep_index = sheep_tail.find(sheep)
 	sheep.remove()
 	sheep_tail = sheep_tail.slice(sheep_index + 1)
-	_rearange_sheeps()
+
+	if sheep_tail.size() == 0:
+		panda.show_panda()
 
 func handle_collision_with_tail(collided_sheep: Node2D):
 	return

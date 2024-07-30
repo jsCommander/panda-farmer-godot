@@ -1,14 +1,14 @@
-[gd_scene load_steps=15 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=16 format=3 uid="uid://biltolwaq5exj"]
 
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
-[ext_resource type="Texture2D" uid="uid://de40lnupkgxcx" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
-[ext_resource type="Texture2D" uid="uid://s1xtw3leummf" path="res://assets/images/sheep/BL_leg.PNG" id="2_nhfvg"]
+[ext_resource type="Texture2D" uid="uid://bm67vvom8wfda" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
+[ext_resource type="Texture2D" uid="uid://cx10804i0j2x2" path="res://assets/images/sheep/BL_leg.PNG" id="2_nhfvg"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="3_obl4k"]
-[ext_resource type="Texture2D" uid="uid://ch3b60l5r5efd" path="res://assets/images/sheep/FL_leg.PNG" id="4_0w4f0"]
-[ext_resource type="Texture2D" uid="uid://mk2k3dkvetxa" path="res://assets/images/sheep/body.PNG" id="4_c5uj8"]
-[ext_resource type="Texture2D" uid="uid://cawo1aiada4aa" path="res://assets/images/sheep/FR_leg.PNG" id="5_pa5n8"]
-[ext_resource type="Texture2D" uid="uid://dq6wix47jgvi8" path="res://assets/images/sheep/head.PNG" id="5_tum6u"]
-[ext_resource type="Texture2D" uid="uid://chw7x0rg38q72" path="res://assets/images/sheep/face.PNG" id="6_qpbs7"]
+[ext_resource type="Texture2D" uid="uid://c7fu6c8bgh1r4" path="res://assets/images/sheep/FL_leg.PNG" id="4_0w4f0"]
+[ext_resource type="Texture2D" uid="uid://d3rlpjspc6sqj" path="res://assets/images/sheep/body.PNG" id="4_c5uj8"]
+[ext_resource type="Texture2D" uid="uid://bih22knrgfad2" path="res://assets/images/sheep/FR_leg.PNG" id="5_pa5n8"]
+[ext_resource type="Texture2D" uid="uid://dnef7m01ystrx" path="res://assets/images/sheep/head.PNG" id="5_tum6u"]
+[ext_resource type="Texture2D" uid="uid://dyc0bb4pg6dxo" path="res://assets/images/sheep/face.PNG" id="6_qpbs7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4c2b"]
 size = Vector2(120, 120)
@@ -25,7 +25,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1, 1)]
+"values": [Vector2(24, 5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -49,7 +49,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-24.3663, 20.9731)]
+"values": [Vector2(-26, 22)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -61,7 +61,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.0548992]
+"values": [0.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -73,7 +73,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-29, 26)]
+"values": [Vector2(-35, 25)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -97,7 +97,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(16, 25)]
+"values": [Vector2(21.4071, 21.4706)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -109,7 +109,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.266037]
+"values": [0.0]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -121,7 +121,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(8, 26)]
+"values": [Vector2(11.4071, 22.4706)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -133,7 +133,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.177654]
+"values": [0.0]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -169,7 +169,7 @@ tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1, 1)]
+"values": [Vector2(24, 0)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -190,10 +190,10 @@ tracks/14/path = NodePath("Rig/Body:scale")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
 "update": 0,
-"values": [Vector2(0.5, 0.5)]
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_hjv22"]
@@ -211,7 +211,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-1, 1), Vector2(-1, 6), Vector2(-1, 1)]
+"values": [Vector2(24, 5), Vector2(24, 11), Vector2(24, 5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -235,7 +235,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-24.3663, 20.9731), Vector2(-24.3663, 20.9731)]
+"values": [Vector2(-26, 22), Vector2(-26, 22)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -247,7 +247,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-0.0548992, -0.0548992]
+"values": [0.0, 0.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -259,7 +259,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-29, 26), Vector2(-29, 26)]
+"values": [Vector2(-35, 25), Vector2(-35, 25)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -283,7 +283,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(16, 25), Vector2(16, 25)]
+"values": [Vector2(21.4071, 21.4706), Vector2(21.4071, 21.4706)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -295,7 +295,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-0.266037, -0.266037]
+"values": [0.0, 0.0]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -307,7 +307,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(8, 26), Vector2(8, 26)]
+"values": [Vector2(11.4071, 22.4706), Vector2(11.4071, 22.4706)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -319,7 +319,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-0.177654, -0.177654]
+"values": [0.0, 0.0]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -331,7 +331,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, 7), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(0, 6), Vector2(0, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -355,7 +355,7 @@ tracks/12/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-1, 1), Vector2(-1, 6), Vector2(-1, 1)]
+"values": [Vector2(24, 0), Vector2(24, 6), Vector2(24, 0)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -376,10 +376,10 @@ tracks/14/path = NodePath("Rig/Body:scale")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
 "update": 0,
-"values": [Vector2(0.5, 0.5), Vector2(0.5, 0.45)]
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_j0f8j"]
@@ -396,7 +396,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-24.3663, 20.9731), Vector2(-24.3663, 9.97311), Vector2(-24.3663, 20.9731), Vector2(-24.3663, 9.97311), Vector2(-24.3663, 20.9731)]
+"values": [Vector2(-26, 22), Vector2(-26, 2), Vector2(-26, 22), Vector2(-26, 2), Vector2(-26, 22)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -408,7 +408,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.0548992, -0.614891, -0.0548992, 0.524234, -0.0548992]
+"values": [0.0, -0.775078, 0.0, 0.677624, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -420,7 +420,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-29, 26), Vector2(-29, 15), Vector2(-29, 26), Vector2(-29, 15), Vector2(-29, 26)]
+"values": [Vector2(-35, 25), Vector2(-29, 3), Vector2(-35, 25), Vector2(-35, 5), Vector2(-35, 25)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -432,7 +432,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.468675, 0.0, -0.806788, 0.0]
+"values": [0.0, 0.545129, 0.0, -0.708618, 0.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -444,7 +444,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(16, 25), Vector2(16, 14), Vector2(16, 25), Vector2(16, 14), Vector2(16, 25)]
+"values": [Vector2(21.4071, 21.4706), Vector2(21.4071, 1.47057), Vector2(21.4071, 21.4706), Vector2(21.4071, 1.47057), Vector2(21.4071, 21.4706)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -456,7 +456,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.266037, -0.7955, -0.266037, 0.587661, -0.266037]
+"values": [0.0, -0.772962, 0.0, 0.44366, 0.0]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -468,7 +468,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(8, 26), Vector2(8, 15), Vector2(8, 26), Vector2(8, 15), Vector2(8, 26)]
+"values": [Vector2(11.4071, 22.4706), Vector2(11.4071, 2.47057), Vector2(11.4071, 22.4706), Vector2(11.4071, 2.47057), Vector2(11.4071, 22.4706)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -480,7 +480,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.177654, 0.411148, -0.177654, -0.652357, -0.177654]
+"values": [0.0, 0.573774, 0.0, -0.801384, 0.0]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -492,7 +492,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0.875), Vector2(0, -10.125), Vector2(0, 0.875), Vector2(0, -10.125), Vector2(0, 0.875)]
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, 0), Vector2(0, -20), Vector2(0, 0)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -516,7 +516,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625)]
+"values": [Vector2(24, 0), Vector2(24, -20), Vector2(24, 0), Vector2(24, -20), Vector2(24, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -540,7 +540,7 @@ tracks/12/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625), Vector2(-1, -9.375), Vector2(-1, 1.625)]
+"values": [Vector2(24, 5), Vector2(24, -15), Vector2(24, 5), Vector2(24, -15), Vector2(24, 5)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -562,10 +562,13 @@ _data = {
 "run": SubResource("Animation_j0f8j")
 }
 
-[node name="Area2D" type="Area2D" groups=["sheep"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g10cr"]
+size = Vector2(119, 120)
+
+[node name="StaticBody2D" type="CharacterBody2D" groups=["sheep"]]
 y_sort_enabled = true
 collision_layer = 2
-collision_mask = 13
+collision_mask = 4
 script = ExtResource("1_ja2x6")
 speed = 250
 min_distance = 128
@@ -582,34 +585,31 @@ libraries = {
 [node name="Rig" type="Node2D" parent="."]
 
 [node name="BL-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(-24.3663, 20.9731)
-rotation = -0.0548992
+position = Vector2(-26, 22)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_nhfvg")
-offset = Vector2(51.7073, -39.8097)
+offset = Vector2(0.111664, 30.454)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="BR-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(-29, 26)
+position = Vector2(-35, 25)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_awb24")
-offset = Vector2(66.6878, -49.863)
+offset = Vector2(0.687798, 26.137)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="FL-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(16, 25)
-rotation = -0.266037
+position = Vector2(21.4071, 21.4706)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_0w4f0")
-offset = Vector2(-46.3991, -50.782)
+offset = Vector2(-0.485165, 30.5589)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="FR-leg" type="Sprite2D" parent="Rig"]
-position = Vector2(8, 26)
-rotation = -0.177654
+position = Vector2(11.4071, 22.4706)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_pa5n8")
-offset = Vector2(-25.4003, -51.8683)
+offset = Vector2(1.18571, 30.39)
 region_rect = Rect2(378, 181, 35, 53)
 
 [node name="Body" type="Sprite2D" parent="Rig"]
@@ -618,13 +618,13 @@ texture = ExtResource("4_c5uj8")
 region_rect = Rect2(25, 34, 198, 184)
 
 [node name="Head" type="Sprite2D" parent="Rig"]
-position = Vector2(-1, 1)
+position = Vector2(24, 0)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_tum6u")
 region_rect = Rect2(244, 80, 118, 131)
 
 [node name="Face" type="Sprite2D" parent="Rig"]
-position = Vector2(-1, 1)
+position = Vector2(24, 5)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_qpbs7")
 region_rect = Rect2(257, 17, 50.3545, 44)
@@ -635,4 +635,12 @@ offset_top = -136.0
 offset_right = 60.0
 offset_bottom = -63.0
 
-[connection signal="body_entered" from="." to="." method="_on_panda_hit"]
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_g10cr")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_panda_hit"]

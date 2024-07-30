@@ -1,12 +1,12 @@
 [gd_scene load_steps=15 format=3 uid="uid://787d3imsybek"]
 
 [ext_resource type="Script" path="res://objects/panda/panda.gd" id="1_4j54w"]
-[ext_resource type="Texture2D" uid="uid://s7cyftqf22se" path="res://assets/images/panda/L_ear.PNG" id="2_rqqpk"]
-[ext_resource type="Texture2D" uid="uid://cwqouc1qvpq2u" path="res://assets/images/panda/R_ear.PNG" id="3_v7wkn"]
-[ext_resource type="Texture2D" uid="uid://bfg0rmbdsvk1d" path="res://assets/images/panda/body.PNG" id="4_11qyv"]
-[ext_resource type="Texture2D" uid="uid://cja1jbesdgeqh" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
-[ext_resource type="Texture2D" uid="uid://br6hnabeyxx1b" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
-[ext_resource type="Texture2D" uid="uid://ddo8tl2p6jfnu" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
+[ext_resource type="Texture2D" uid="uid://bfsef0pi0mhsr" path="res://assets/images/panda/L_ear.PNG" id="2_rqqpk"]
+[ext_resource type="Texture2D" uid="uid://bds2g7vuraj7t" path="res://assets/images/panda/R_ear.PNG" id="3_v7wkn"]
+[ext_resource type="Texture2D" uid="uid://d2gif0jpx0kxh" path="res://assets/images/panda/body.PNG" id="4_11qyv"]
+[ext_resource type="Texture2D" uid="uid://cbn87wjgqctxo" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
+[ext_resource type="Texture2D" uid="uid://ue7vdfxb1jwk" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
+[ext_resource type="Texture2D" uid="uid://42l3sa6frhya" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr6te"]
 size = Vector2(120, 120)
@@ -23,7 +23,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(25.5905, 9.6441)]
+"values": [Vector2(29, 14)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -35,7 +35,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-1.37461]
+"values": [-1.01841]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -47,7 +47,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(8.90498, 24.4942)]
+"values": [Vector2(13, 27)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -59,7 +59,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.145375]
+"values": [0.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -71,7 +71,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-16.6238, 25.3285)]
+"values": [Vector2(-16, 26)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -83,7 +83,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.00542475]
+"values": [0.0]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -95,7 +95,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(28, -43)]
+"values": [Vector2(28, -48)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -119,7 +119,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-33, -33)]
+"values": [Vector2(-33, -38)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -143,7 +143,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1, -4)]
+"values": [Vector2(0, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -167,7 +167,7 @@ tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 2)]
+"values": [Vector2(5, -10)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -176,10 +176,10 @@ tracks/13/path = NodePath("Rig/Eyes:rotation")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": []
+"values": [0.0]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
@@ -191,7 +191,7 @@ tracks/14/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(8, 8)]
+"values": [Vector2(9, 11)]
 }
 tracks/15/type = "value"
 tracks/15/imported = false
@@ -215,7 +215,7 @@ tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-31.6408, 7.30812)]
+"values": [Vector2(-30, 18)]
 }
 tracks/17/type = "value"
 tracks/17/imported = false
@@ -227,7 +227,7 @@ tracks/17/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.0284048]
+"values": [1.50359]
 }
 tracks/18/type = "value"
 tracks/18/imported = false
@@ -236,10 +236,10 @@ tracks/18/path = NodePath("Rig/Body:scale")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
 "update": 0,
-"values": [Vector2(0.5, 0.5)]
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_x17gb"]
@@ -328,7 +328,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(28, -48), Vector2(28, -78), Vector2(28, -47), Vector2(28, -77.5), Vector2(28, -48)]
+"values": [Vector2(28, -45), Vector2(28, -75), Vector2(28, -45), Vector2(28, -75), Vector2(28, -45)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -352,7 +352,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-33, -38), Vector2(-33, -68), Vector2(-33, -37), Vector2(-33, -67.5), Vector2(-33, -38)]
+"values": [Vector2(-33, -38), Vector2(-33, -69), Vector2(-33, -38), Vector2(-33, -69), Vector2(-33, -38)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -400,7 +400,7 @@ tracks/12/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 2), Vector2(0, -32), Vector2(0, 2), Vector2(0, -32), Vector2(0, 2)]
+"values": [Vector2(3, -13), Vector2(3, -50), Vector2(3, -13), Vector2(3, -50), Vector2(3, -13)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -424,7 +424,7 @@ tracks/14/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -1), Vector2(0, -37), Vector2(0, -1), Vector2(0, -37), Vector2(0, -1)]
+"values": [Vector2(6, 10), Vector2(6, -27), Vector2(6, 10), Vector2(6, -27), Vector2(6, 10)]
 }
 tracks/15/type = "value"
 tracks/15/imported = false
@@ -492,7 +492,7 @@ load_path = "res://.godot/imported/r leg.PNG-095a3fdec890e0d079a1fff785fe90a6.ct
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["panda"]]
 y_sort_enabled = true
-collision_mask = 15
+collision_mask = 13
 script = ExtResource("1_4j54w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -507,67 +507,64 @@ autoplay = "run"
 [node name="Rig" type="Node2D" parent="."]
 
 [node name="R_hand" type="Sprite2D" parent="Rig"]
-position = Vector2(25.5905, 9.6441)
-rotation = -1.37461
+position = Vector2(29, 14)
+rotation = -1.01841
 scale = Vector2(0.5, 0.5)
 texture = SubResource("CompressedTexture2D_m1eqq")
-offset = Vector2(77.7504, -30.9302)
+offset = Vector2(-2.13616, 26.2486)
 region_rect = Rect2(256, 111, 55, 69)
 
 [node name="L_leg" type="Sprite2D" parent="Rig"]
-position = Vector2(8.90498, 24.4942)
-rotation = -0.145375
+position = Vector2(13, 27)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("CompressedTexture2D_3h8f2")
-offset = Vector2(-9.17552, -59.4006)
+offset = Vector2(2.49156, 30.8511)
 region_rect = Rect2(320, 175, 51, 70)
 
 [node name="R_leg" type="Sprite2D" parent="Rig"]
-position = Vector2(-16.6238, 25.3285)
-rotation = -0.00542475
+position = Vector2(-16, 26)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("CompressedTexture2D_ywvfc")
-offset = Vector2(24.0167, -65.8072)
+offset = Vector2(0.674129, 32.3499)
 region_rect = Rect2(320, 175, 51, 70)
 
 [node name="L_ear" type="Sprite2D" parent="Rig"]
-position = Vector2(28, -43)
+position = Vector2(28, -48)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_rqqpk")
-offset = Vector2(-58, 86)
+offset = Vector2(8, 26)
 region_rect = Rect2(444, 102, 45, 41)
 
 [node name="R_ear" type="Sprite2D" parent="Rig"]
-position = Vector2(-33, -33)
+position = Vector2(-33, -38)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_v7wkn")
-offset = Vector2(66, 68)
+offset = Vector2(32, -4)
 region_rect = Rect2(370, 108, 46, 52)
 
 [node name="Body" type="Sprite2D" parent="Rig"]
-position = Vector2(-1, -4)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_11qyv")
 region_rect = Rect2(30, 29, 187, 183)
 
 [node name="Eyes" type="Sprite2D" parent="Rig"]
-position = Vector2(0, 2)
+position = Vector2(5, -10)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_06q1a")
 region_rect = Rect2(357.82, 10.3948, 144.864, 78.5427)
 
 [node name="Mouth" type="Sprite2D" parent="Rig"]
-position = Vector2(8, 8)
+position = Vector2(9, 11)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_y411g")
 region_rect = Rect2(239.046, 29.4023, 92.0843, 62.7703)
 
 [node name="L_hand" type="Sprite2D" parent="Rig"]
-position = Vector2(-31.6408, 7.30812)
-rotation = -0.0284048
+position = Vector2(-30, 18)
+rotation = 1.50359
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_ph41t")
-offset = Vector2(-39.8269, -16.5483)
+offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)
 
 [node name="Camera2D" type="Camera2D" parent="."]
