@@ -3,15 +3,17 @@ extends CharacterBody2D
 class_name Panda
 
 @export var turn_speed := 2.0
-@export var control_lock_time := 0.5
+@export var bounce_control_lock_time := 0.5
 
 @onready var animation_player := $AnimationPlayer
+@onready var rig := $Rig
+@onready var debug_panel := $InfoPanel
 
 enum State {
 	IDLE,
 	RUN,
 	BOUNCE,
-	WAIT
+	HIDDEN,
 }
 
 var current_state = State.IDLE
@@ -25,7 +27,9 @@ func _ready():
 	_set_state(State.RUN)
 
 func _physics_process(delta):
-	if current_state == State.IDLE or current_state == State.WAIT:
+	_update_debug_panel()
+
+	if current_state == State.IDLE or current_state == State.HIDDEN:
 		return
 
 	if current_state == State.RUN:
@@ -58,19 +62,23 @@ func _physics_process(delta):
 		else:
 			_set_state(State.RUN)
 			
+		velocity = current_direction * Globals.panda_speed
 		move_and_slide()
+
 	
-	# Обновляем направление спрайта
-	if velocity.x < 0:
-		$Rig.scale.x = -1
-	elif velocity.x > 0:
-		$Rig.scale.x = 1
+	_update_rig_direction()
 
 func hide_panda():
-	_set_state(State.WAIT)
+	_set_state(State.HIDDEN)
 
 func show_panda():
 	_set_state(State.RUN)
+
+func _update_rig_direction():
+	if velocity.x < 0:
+		rig.scale.x = -1
+	elif velocity.x > 0:
+		rig.scale.x = 1
 
 func _draw():
 	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
@@ -79,21 +87,31 @@ func _draw():
 func _set_state(new_state: State):
 	var old_state = current_state
 
-	Logger.debug("Panda state changed from " + str(old_state) + " to " + str(new_state))
+	Logger.debug("Panda state changed from " + _get_state_name(old_state) + " to " + _get_state_name(new_state))
 
 	if new_state == State.BOUNCE:
-		control_lock_timer = control_lock_time
+		_lock_control(bounce_control_lock_time)
 
 	if new_state == State.RUN:
 		animation_player.play("run")
 
-	if new_state == State.WAIT:
+	if new_state == State.HIDDEN:
 		visible = false
-		velocity = Vector2.ZERO
 		target_direction = Vector2.ZERO
+		current_direction = Vector2.ZERO
 
-	if old_state == State.WAIT and new_state != State.WAIT:
+	if old_state == State.HIDDEN and new_state != State.HIDDEN:
 		visible = true
 		target_direction = Vector2.DOWN
+		current_direction = Vector2.DOWN
 
 	current_state = new_state
+
+func _lock_control(time: float):
+	control_lock_timer = time
+
+func _update_debug_panel():
+	debug_panel.set_text("State: " + _get_state_name(current_state))
+
+func _get_state_name(state: State) -> String:
+	return State.find_key(state)

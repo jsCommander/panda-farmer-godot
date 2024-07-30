@@ -10,7 +10,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("R_door:position")
+tracks/0/path = NodePath("Rig/R_door:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -22,7 +22,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("R_door:rotation")
+tracks/1/path = NodePath("Rig/R_door:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -34,7 +34,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("L_door:position")
+tracks/2/path = NodePath("Rig/L_door:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -46,7 +46,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("L_door:rotation")
+tracks/3/path = NodePath("Rig/L_door:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -61,7 +61,7 @@ resource_name = "close_doors"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("R_door:position")
+tracks/0/path = NodePath("Rig/R_door:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -73,7 +73,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("R_door:rotation")
+tracks/1/path = NodePath("Rig/R_door:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -85,7 +85,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("L_door:position")
+tracks/2/path = NodePath("Rig/L_door:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -97,7 +97,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("L_door:rotation")
+tracks/3/path = NodePath("Rig/L_door:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -112,7 +112,7 @@ resource_name = "open_doors"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("R_door:position")
+tracks/0/path = NodePath("Rig/R_door:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -124,7 +124,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("R_door:rotation")
+tracks/1/path = NodePath("Rig/R_door:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -136,7 +136,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("L_door:position")
+tracks/2/path = NodePath("Rig/L_door:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -148,7 +148,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("L_door:rotation")
+tracks/3/path = NodePath("Rig/L_door:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -171,21 +171,24 @@ size = Vector2(334, 53.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cd0b0"]
 size = Vector2(338.25, 137.375)
 
-[node name="Node2D" type="StaticBody2D"]
+[node name="Barn" type="StaticBody2D"]
+position = Vector2(0, 1)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_dwqas")
 
-[node name="Barn" type="Sprite2D" parent="."]
+[node name="Rig" type="Node2D" parent="."]
+
+[node name="Barn" type="Sprite2D" parent="Rig"]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_0cq0g")
 
-[node name="L_door" type="Sprite2D" parent="."]
+[node name="L_door" type="Sprite2D" parent="Rig"]
 position = Vector2(-30, 89)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_h4f1k")
 
-[node name="R_door" type="Sprite2D" parent="."]
+[node name="R_door" type="Sprite2D" parent="Rig"]
 position = Vector2(84, 87)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_p1ede")
@@ -201,7 +204,7 @@ shape = SubResource("RectangleShape2D_l34d5")
 debug_color = Color(1.92523e-07, 0.648128, 0.190732, 0.42)
 
 [node name="InsideArea2D" type="Area2D" parent="."]
-position = Vector2(1, -37)
+position = Vector2(-1, -57)
 collision_layer = 8
 collision_mask = 3
 monitorable = false
@@ -210,7 +213,10 @@ monitorable = false
 position = Vector2(23.125, 82)
 shape = SubResource("RectangleShape2D_cd0b0")
 
-[node name="SheepTarget" type="Node2D" parent="."]
-position = Vector2(-1, -212)
+[node name="InsideBarnPoint" type="Node2D" parent="."]
+position = Vector2(14, -238)
+
+[node name="OutsideBarnPoint" type="Node2D" parent="."]
+position = Vector2(16, 284)
 
 [connection signal="body_entered" from="InsideArea2D" to="." method="handle_entity_entered"]

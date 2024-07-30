@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://787d3imsybek"]
+[gd_scene load_steps=16 format=3 uid="uid://787d3imsybek"]
 
 [ext_resource type="Script" path="res://objects/panda/panda.gd" id="1_4j54w"]
 [ext_resource type="Texture2D" uid="uid://bfsef0pi0mhsr" path="res://assets/images/panda/L_ear.PNG" id="2_rqqpk"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cbn87wjgqctxo" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
 [ext_resource type="Texture2D" uid="uid://ue7vdfxb1jwk" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
 [ext_resource type="Texture2D" uid="uid://42l3sa6frhya" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
+[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="8_y8wh8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr6te"]
 size = Vector2(120, 120)
@@ -568,3 +569,9 @@ offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="InfoPanel" parent="." instance=ExtResource("8_y8wh8")]
+offset_left = -60.0
+offset_top = -136.0
+offset_right = 60.0
+offset_bottom = -63.0

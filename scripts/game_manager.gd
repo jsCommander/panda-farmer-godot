@@ -1,15 +1,26 @@
 extends Node
 
-var sheep_tail := []
-var panda: Node2D
+var sheep_tail: Array[Sheep] = []
+var panda: Panda
+var inside_barn_point: Node2D
+var outside_barn_point: Node2D
 
 func set_panda(new_panda: Node2D):
 	panda = new_panda
 
-func append_sheep(sheep: Node2D):
+func set_inside_barn_point(point: Node2D):
+	inside_barn_point = point
+
+func set_outside_barn_point(point: Node2D):
+	outside_barn_point = point
+
+func append_sheep(sheep: Sheep):
 	sheep_tail.push_front(sheep)
 
 	_rearange_sheeps()
+
+func has_sheeps() -> bool:
+	return sheep_tail.size() > 0
 
 func is_position_valid(pos: Vector2) -> bool:
 	# Проверка расстояния до панды
@@ -23,18 +34,24 @@ func is_position_valid(pos: Vector2) -> bool:
 	
 	return true
 
-func handle_panda_inside_barn(sheep_target: Node2D):
+func handle_panda_inside_barn():
+	assert(has_sheeps(), "Panda is inside the barn, but there are no sheeps")
 	panda.hide_panda()
 
-	for sheep in sheep_tail:
-		sheep.set_follow_target(sheep_target)
+	var first_sheep = _get_first_sheep()
+	first_sheep.set_follow_target(inside_barn_point)
+
 
 func handle_sheep_inside_barn(sheep: Sheep):
 	var sheep_index = sheep_tail.find(sheep)
 	sheep.remove()
 	sheep_tail = sheep_tail.slice(sheep_index + 1)
-
-	if sheep_tail.size() == 0:
+	
+	if has_sheeps():
+		var first_sheep = _get_first_sheep()
+		first_sheep.set_follow_target(inside_barn_point)
+	else:
+		panda.position = outside_barn_point.global_position
 		panda.show_panda()
 
 func handle_collision_with_tail(collided_sheep: Node2D):
@@ -60,3 +77,9 @@ func _rearange_sheeps():
 		var current_sheep = sheep_tail[i]
 		var previous_sheep = sheep_tail[i - 1]
 		current_sheep.set_follow_target(previous_sheep)
+
+func _get_first_sheep() -> Sheep:
+	if sheep_tail.size() == 0:
+		return null
+
+	return sheep_tail[0]
