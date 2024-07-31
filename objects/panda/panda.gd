@@ -26,20 +26,34 @@ func _ready():
 	name = "panda"
 	_set_state(State.RUN)
 
+func _input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			var mouse_pos = get_global_mouse_position()
+			target_direction = (mouse_pos - global_position).normalized()
+			return
+
+	if event is InputEventScreenTouch:
+		var touch_pos = event.position
+		target_direction = (touch_pos - global_position).normalized()
+		return
+
+
+	var x = Input.get_axis("move_left", "move_right")
+	var y = Input.get_axis("move_up", "move_down")
+	var input_direction = Vector2(x, y).normalized()
+		
+	if !input_direction.is_zero_approx():
+		target_direction = input_direction
+
 func _physics_process(delta):
 	_update_debug_info()
+	queue_redraw()
 
 	if current_state == State.IDLE or current_state == State.HIDDEN:
 		return
 
 	if current_state == State.RUN:
-		var x = Input.get_axis("move_left", "move_right")
-		var y = Input.get_axis("move_up", "move_down")
-		var input_direction = Vector2(x, y).normalized()
-		
-		if !input_direction.is_zero_approx():
-			target_direction = input_direction
-
 		var angle_diff = current_direction.angle_to(target_direction)
 		var rotation_amount = min(abs(angle_diff), turn_speed * delta)
 		current_direction = current_direction.rotated(sign(angle_diff) * rotation_amount)
@@ -65,6 +79,10 @@ func _physics_process(delta):
 
 	
 	_update_rig_direction()
+
+func _draw():
+	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
+	draw_line(Vector2.ZERO, target_direction * 100, Color.BLUE, 4)
 
 func hide_panda():
 	_set_state(State.HIDDEN)
@@ -113,5 +131,3 @@ func _update_debug_info():
 		return
 
 	debug_panel.set_text("State: " + _get_state_name(current_state))
-	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
-	draw_line(Vector2.ZERO, target_direction * 100, Color.BLUE, 4)
