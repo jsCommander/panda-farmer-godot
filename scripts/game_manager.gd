@@ -1,9 +1,12 @@
 extends Node
 
-var sheep_tail: Array[Sheep] = []
 var panda: Panda
+var spawner: Spawner
+
 var inside_barn_point: Node2D
 var outside_barn_point: Node2D
+
+var sheep_tail: Array[Sheep] = []
 
 func set_panda(new_panda: Node2D):
 	panda = new_panda
@@ -14,10 +17,15 @@ func set_inside_barn_point(point: Node2D):
 func set_outside_barn_point(point: Node2D):
 	outside_barn_point = point
 
+func set_spawner(new_spawner: Spawner):
+	spawner = new_spawner
+	spawner.spawn()
+
 func append_sheep(sheep: Sheep):
 	sheep_tail.push_front(sheep)
 
 	_rearange_sheeps()
+	spawner.spawn()
 
 func has_sheeps() -> bool:
 	return sheep_tail.size() > 0

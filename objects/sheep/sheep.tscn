@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
 [ext_resource type="Texture2D" uid="uid://bm67vvom8wfda" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
 [ext_resource type="Texture2D" uid="uid://cx10804i0j2x2" path="res://assets/images/sheep/BL_leg.PNG" id="2_nhfvg"]
-[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="3_obl4k"]
+[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="3_obl4k"]
 [ext_resource type="Texture2D" uid="uid://c7fu6c8bgh1r4" path="res://assets/images/sheep/FL_leg.PNG" id="4_0w4f0"]
 [ext_resource type="Texture2D" uid="uid://d3rlpjspc6sqj" path="res://assets/images/sheep/body.PNG" id="4_c5uj8"]
 [ext_resource type="Texture2D" uid="uid://bih22knrgfad2" path="res://assets/images/sheep/FR_leg.PNG" id="5_pa5n8"]

@@ -27,7 +27,7 @@ func _ready():
 	_set_state(State.RUN)
 
 func _physics_process(delta):
-	_update_debug_panel()
+	_update_debug_info()
 
 	if current_state == State.IDLE or current_state == State.HIDDEN:
 		return
@@ -43,8 +43,6 @@ func _physics_process(delta):
 		var angle_diff = current_direction.angle_to(target_direction)
 		var rotation_amount = min(abs(angle_diff), turn_speed * delta)
 		current_direction = current_direction.rotated(sign(angle_diff) * rotation_amount)
-
-		queue_redraw()
 		
 		velocity = current_direction * Globals.panda_speed
 
@@ -80,10 +78,6 @@ func _update_rig_direction():
 	elif velocity.x > 0:
 		rig.scale.x = 1
 
-func _draw():
-	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
-	draw_line(Vector2.ZERO, target_direction * 100, Color.BLUE, 4)
-
 func _set_state(new_state: State):
 	var old_state = current_state
 
@@ -110,8 +104,14 @@ func _set_state(new_state: State):
 func _lock_control(time: float):
 	control_lock_timer = time
 
-func _update_debug_panel():
-	debug_panel.set_text("State: " + _get_state_name(current_state))
 
 func _get_state_name(state: State) -> String:
 	return State.find_key(state)
+
+func _update_debug_info():
+	if !Globals.debug_mode:
+		return
+
+	debug_panel.set_text("State: " + _get_state_name(current_state))
+	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
+	draw_line(Vector2.ZERO, target_direction * 100, Color.BLUE, 4)

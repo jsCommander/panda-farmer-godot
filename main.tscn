@@ -4,15 +4,10 @@
 [ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://objects/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://objects/sheep/sheep.tscn" id="3_wgq2n"]
-[ext_resource type="PackedScene" uid="uid://df061qwegapbu" path="res://objects/spawner/spawner.tscn" id="4_omov5"]
-[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="6_o5i3s"]
+[ext_resource type="Script" path="res://objects/spawner/spawner.gd" id="6_k6kyt"]
+[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="6_o5i3s"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
-
-[sub_resource type="Curve2D" id="Curve2D_5a8ke"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 240, 240, 0, 0, 0, 0, 240, 1080, 0, 0, 0, 0, 480, 1080, 0, 0, 0, 0, 480, 240, 0, 0, 0, 0, 720, 240, 0, 0, 0, 0, 720, 1080, 0, 0, 0, 0, 960, 1080, 0, 0, 0, 0, 960, 240, 0, 0, 0, 0, 1200, 240, 0, 0, 0, 0, 1200, 1080, 0, 0, 0, 0, 1440, 1080, 0, 0, 0, 0, 1440, 240, 0, 0, 0, 0, 1680, 240, 0, 0, 0, 0, 1680, 1080)
-}
-point_count = 14
+[ext_resource type="Script" path="res://objects/spawner/spawn_point.gd" id="8_w3lkd"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
@@ -23,17 +18,6 @@ script = ExtResource("1_qsuq6")
 z_index = 5
 position = Vector2(720, 480)
 
-[node name="Spawner" parent="." node_paths=PackedStringArray("spawn_path") instance=ExtResource("4_omov5")]
-scene_to_spawn = ExtResource("3_wgq2n")
-spawn_path = NodePath("../SpawnPoints/PathFollow2D")
-
-[node name="SpawnPoints" type="Path2D" parent="."]
-curve = SubResource("Curve2D_5a8ke")
-
-[node name="PathFollow2D" type="PathFollow2D" parent="SpawnPoints"]
-position = Vector2(240, 240)
-rotation = 1.5708
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_w7b0t")
 autoplay = true
@@ -42,3 +26,32 @@ autoplay = true
 
 [node name="InfoPanel" parent="CanvasLayer" instance=ExtResource("6_o5i3s")]
 max_lines = 5
+
+[node name="Spawner" type="Node2D" parent="."]
+script = ExtResource("6_k6kyt")
+scene_to_spawn = ExtResource("3_wgq2n")
+scene_name = "sheep"
+
+[node name="SpawnPoint" type="Node2D" parent="Spawner"]
+position = Vector2(368, 344)
+script = ExtResource("8_w3lkd")
+
+[node name="SpawnPoint2" type="Node2D" parent="Spawner"]
+position = Vector2(368, 896)
+script = ExtResource("8_w3lkd")
+
+[node name="SpawnPoint3" type="Node2D" parent="Spawner"]
+position = Vector2(896, 344)
+script = ExtResource("8_w3lkd")
+
+[node name="SpawnPoint4" type="Node2D" parent="Spawner"]
+position = Vector2(896, 896)
+script = ExtResource("8_w3lkd")
+
+[node name="SpawnPoint5" type="Node2D" parent="Spawner"]
+position = Vector2(1536, 384)
+script = ExtResource("8_w3lkd")
+
+[node name="SpawnPoint6" type="Node2D" parent="Spawner"]
+position = Vector2(1536, 896)
+script = ExtResource("8_w3lkd")

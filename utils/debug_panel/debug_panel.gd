@@ -1,8 +1,13 @@
 extends Control
 
 @export var max_lines := 10
-
 @onready var log_label := $Log
+
+func _ready():
+	if Globals.debug_mode:
+		visible = true
+	else:
+		visible = false
 
 func set_text(text: String):
 	log_label.text = text

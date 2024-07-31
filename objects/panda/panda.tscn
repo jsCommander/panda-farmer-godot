@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cbn87wjgqctxo" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
 [ext_resource type="Texture2D" uid="uid://ue7vdfxb1jwk" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
 [ext_resource type="Texture2D" uid="uid://42l3sa6frhya" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
-[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/info_panel/info_panel.tscn" id="8_y8wh8"]
+[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="8_y8wh8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr6te"]
 size = Vector2(120, 120)

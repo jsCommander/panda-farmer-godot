@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://df061qwegapbu"]
+[gd_scene load_steps=2 format=3 uid="uid://wpuqums3dvrm"]
 
 [ext_resource type="Script" path="res://objects/spawner/spawner.gd" id="1_rtejt"]
 
