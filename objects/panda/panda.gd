@@ -27,15 +27,11 @@ func _ready():
 	_set_state(State.RUN)
 
 func _input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			var mouse_pos = get_global_mouse_position()
-			target_direction = (mouse_pos - global_position).normalized()
-			return
-
-	if event is InputEventScreenTouch:
-		var touch_pos = event.position
-		target_direction = (touch_pos - global_position).normalized()
+	var has_follow_input = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
+	
+	if has_follow_input:
+		var mouse_pos = get_global_mouse_position()
+		target_direction = (mouse_pos - global_position).normalized()
 		return
 
 
