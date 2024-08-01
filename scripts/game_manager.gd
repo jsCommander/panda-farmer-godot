@@ -30,18 +30,6 @@ func append_sheep(sheep: Sheep):
 func has_sheeps() -> bool:
 	return sheep_tail.size() > 0
 
-func is_position_valid(pos: Vector2) -> bool:
-	# Проверка расстояния до панды
-	if pos.distance_to(panda.position) < 120:
-		return false
-	
-	# Проверка расстояния до других овец
-	for sheep in sheep_tail:
-		if pos.distance_to(sheep.position) < 120:
-			return false
-	
-	return true
-
 func handle_panda_inside_barn():
 	assert(has_sheeps(), "Panda is inside the barn, but there are no sheeps")
 	panda.hide_panda()

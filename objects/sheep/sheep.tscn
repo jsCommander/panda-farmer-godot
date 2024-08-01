@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=18 format=3 uid="uid://biltolwaq5exj"]
 
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
 [ext_resource type="Texture2D" uid="uid://bm67vvom8wfda" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bih22knrgfad2" path="res://assets/images/sheep/FR_leg.PNG" id="5_pa5n8"]
 [ext_resource type="Texture2D" uid="uid://dnef7m01ystrx" path="res://assets/images/sheep/head.PNG" id="5_tum6u"]
 [ext_resource type="Texture2D" uid="uid://dyc0bb4pg6dxo" path="res://assets/images/sheep/face.PNG" id="6_qpbs7"]
+[ext_resource type="AudioStream" uid="uid://s750fd85cul3" path="res://assets/music/pickupCoin.wav" id="10_g8p2i"]
+[ext_resource type="AudioStream" uid="uid://bdvcnxs5mmeln" path="res://assets/music/powerUp.wav" id="10_teo5f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4c2b"]
 size = Vector2(120, 120)
@@ -642,5 +644,13 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_g10cr")
+
+[node name="PickUpSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_teo5f")
+volume_db = 10.0
+
+[node name="InsideBarnSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_g8p2i")
+volume_db = 10.0
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_panda_hit"]
