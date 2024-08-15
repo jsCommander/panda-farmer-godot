@@ -13,16 +13,18 @@ func _ready():
 		if child is SpawnPoint:
 			spawn_points.append(child)
 
-func spawn():
-	var spawn_scene = scene_to_spawn.instantiate()
-	spawn_scene.position = _get_spawn_position()
+func spawn(text: String):
+	var sheep = scene_to_spawn.instantiate() as Sheep
+	sheep.position = _get_spawn_position()
 
-	add_child(spawn_scene)
+	add_child(sheep)
 	
-	spawn_scene.name = scene_name + str(spawn_count)
+	sheep.name = scene_name + str(spawn_count)
+	sheep.set_text(text)
 	spawn_count += 1
 
-	Logger.info("spawned " + spawn_scene.name)
+
+	Logger.info("spawned " + sheep.name)
 
 func _get_spawn_position():
 	var spawn_point = spawn_points[randi() % spawn_points.size()]

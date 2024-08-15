@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=19 format=3 uid="uid://biltolwaq5exj"]
 
 [ext_resource type="Script" path="res://objects/sheep/sheep.gd" id="1_ja2x6"]
 [ext_resource type="Texture2D" uid="uid://bm67vvom8wfda" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
@@ -567,6 +567,11 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g10cr"]
 size = Vector2(119, 120)
 
+[sub_resource type="LabelSettings" id="LabelSettings_rnr5a"]
+font_size = 30
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [node name="StaticBody2D" type="CharacterBody2D" groups=["sheep"]]
 y_sort_enabled = true
 collision_layer = 2
@@ -652,5 +657,14 @@ volume_db = 10.0
 [node name="InsideBarnSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_g8p2i")
 volume_db = 10.0
+
+[node name="Text" type="Label" parent="."]
+z_index = 1
+offset_left = -32.0
+offset_top = -118.0
+offset_right = 35.0
+offset_bottom = -76.0
+text = "TEST"
+label_settings = SubResource("LabelSettings_rnr5a")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_panda_hit"]

@@ -58,6 +58,9 @@ func remove():
 	await $InsideBarnSound.finished
 	queue_free()
 
+func set_text(text: String):
+	$Text.text = text
+
 func _update_debug_info():
 	if !Globals.debug_mode:
 		return
