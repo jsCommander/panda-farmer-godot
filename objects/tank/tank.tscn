@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://dh1dae3qyusqr"]
+
+[ext_resource type="Script" path="res://objects/tank/tank.gd" id="1_5vhxv"]
+[ext_resource type="Texture2D" uid="uid://cug7ainexspor" path="res://assets/images/enter/green arrow.PNG" id="1_ck14g"]
+[ext_resource type="Texture2D" uid="uid://db7vkpb1gqxdv" path="res://assets/images/korito/water.PNG" id="2_uvg2e"]
+[ext_resource type="Texture2D" uid="uid://b4214caercbwq" path="res://assets/images/enter/red arrow.PNG" id="3_hjvqo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7d7l"]
+size = Vector2(115, 96)
+
+[node name="Tank" type="Node2D"]
+script = ExtResource("1_5vhxv")
+
+[node name="Rig" type="Node2D" parent="."]
+
+[node name="enter" type="Sprite2D" parent="Rig"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ck14g")
+
+[node name="tank" type="Sprite2D" parent="Rig"]
+position = Vector2(128, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_uvg2e")
+
+[node name="exit" type="Sprite2D" parent="Rig"]
+position = Vector2(256, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_hjvqo")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_g7d7l")
+
+[connection signal="timeout" from="Timer" to="." method="on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="on_sheep_enter"]

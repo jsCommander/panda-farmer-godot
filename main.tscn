@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=10 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://objects/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
@@ -8,11 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="6_o5i3s"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
 [ext_resource type="Script" path="res://objects/spawner/spawn_point.gd" id="8_w3lkd"]
+[ext_resource type="PackedScene" uid="uid://dh1dae3qyusqr" path="res://objects/tank/tank.tscn" id="9_2nth5"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
+
+[node name="Tank" parent="." instance=ExtResource("9_2nth5")]
+position = Vector2(780, 768)
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_0blv3")]
 z_index = 5
@@ -20,7 +24,6 @@ position = Vector2(720, 480)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_w7b0t")
-autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
