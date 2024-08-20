@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=12 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://objects/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
@@ -6,8 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://objects/sheep/sheep.tscn" id="3_wgq2n"]
 [ext_resource type="Script" path="res://objects/spawner/spawner.gd" id="6_k6kyt"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="6_o5i3s"]
+[ext_resource type="Texture2D" uid="uid://dnef7m01ystrx" path="res://assets/images/sheep/head.PNG" id="6_reqiw"]
+[ext_resource type="Texture2D" uid="uid://dyc0bb4pg6dxo" path="res://assets/images/sheep/face.PNG" id="7_qr7ql"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
 [ext_resource type="Script" path="res://objects/spawner/spawn_point.gd" id="8_w3lkd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pcv4b"]
+font_size = 78
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
@@ -26,6 +33,24 @@ autoplay = true
 
 [node name="InfoPanel" parent="CanvasLayer" instance=ExtResource("6_o5i3s")]
 max_lines = 5
+
+[node name="Score" type="Node2D" parent="CanvasLayer"]
+position = Vector2(99, 91)
+
+[node name="Label" type="Label" parent="CanvasLayer/Score"]
+offset_left = 64.0
+offset_top = -47.0
+offset_right = 153.0
+offset_bottom = 60.0
+text = "30"
+label_settings = SubResource("LabelSettings_pcv4b")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Score"]
+texture = ExtResource("6_reqiw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Score"]
+position = Vector2(0, 6)
+texture = ExtResource("7_qr7ql")
 
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("6_k6kyt")

@@ -8,6 +8,10 @@ var outside_barn_point: Node2D
 
 var sheep_tail: Array[Sheep] = []
 
+var score := 0
+
+signal score_updated(score: int)
+
 func set_panda(new_panda: Node2D):
 	panda = new_panda
 
@@ -42,6 +46,7 @@ func handle_sheep_inside_barn(sheep: Sheep):
 	var sheep_index = sheep_tail.find(sheep)
 	sheep.remove()
 	sheep_tail = sheep_tail.slice(sheep_index + 1)
+	_increment_score()
 	
 	if has_sheeps():
 		var first_sheep = _get_first_sheep()
@@ -79,3 +84,7 @@ func _get_first_sheep() -> Sheep:
 		return null
 
 	return sheep_tail[0]
+
+func _increment_score():
+	score += 1
+	score_updated.emit(score)
