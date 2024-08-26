@@ -8,6 +8,14 @@ class_name Sheep
 @onready var anim_player := $AnimationPlayer
 
 var follow_target: Node2D = null
+var sheep_number = 0
+
+enum SheepColors {
+	Red,
+	Blue,
+	Green,
+}
+var sheep_color: SheepColors = SheepColors.Red
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -43,6 +51,30 @@ func set_follow_target(target: Node2D):
 	follow_target = target
 	Logger.debug("Sheep follow target set to " + target.name)
 
+func set_number(number: int):
+	sheep_number = number
+	$NumberLabel.text = str(number + 1)
+
+func set_color(color: SheepColors):
+	sheep_color = color
+
+	var setted_color = Color(1, 0, 0)
+
+	match color:
+		SheepColors.Red:
+			setted_color = Color(1, 0, 0)
+		SheepColors.Blue:
+			setted_color = Color(0, 0, 1)
+		SheepColors.Green:
+			setted_color = Color(0, 1, 0)
+
+	$Rig/Body.modulate = setted_color
+	$Rig/Head.modulate = setted_color
+
+func set_random_color():
+	var random_color = SheepColors.values()[randi() % SheepColors.size()]
+	set_color(random_color)
+
 func _on_panda_hit(body: Node2D):
 	if body.is_in_group("panda"):
 		if follow_target:
@@ -52,11 +84,7 @@ func _on_panda_hit(body: Node2D):
 			$PickUpSound.play()
 
 func remove():
-	#anim_player.play("death")
-	#await anim_player.animation_finished
-	$InsideBarnSound.play()
-	await $InsideBarnSound.finished
-	queue_free()
+	anim_player.play("remove")
 
 func _update_debug_info():
 	if !Globals.debug_mode:

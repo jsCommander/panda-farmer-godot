@@ -13,13 +13,15 @@ func _ready():
 		if child is SpawnPoint:
 			spawn_points.append(child)
 
-func spawn():
+func spawn(sheep_number: int):
 	var spawn_scene = scene_to_spawn.instantiate()
 	spawn_scene.position = _get_spawn_position()
 
 	add_child(spawn_scene)
 	
 	spawn_scene.name = scene_name + str(spawn_count)
+	spawn_scene.set_number(sheep_number)
+	spawn_scene.set_random_color()
 	spawn_count += 1
 
 	Logger.info("spawned " + spawn_scene.name)
