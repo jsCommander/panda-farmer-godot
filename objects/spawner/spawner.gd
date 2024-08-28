@@ -13,9 +13,9 @@ func _ready():
 		if child is SpawnPoint:
 			spawn_points.append(child)
 
-func spawn(text: String):
+func spawn(text: String, spawn_position: Vector2) -> Sheep:
 	var sheep = scene_to_spawn.instantiate() as Sheep
-	sheep.position = _get_spawn_position()
+	sheep.position = spawn_position
 
 	add_child(sheep)
 	
@@ -25,7 +25,23 @@ func spawn(text: String):
 
 
 	Logger.info("spawned " + sheep.name)
+	return sheep
+
+func spawn_array(texts: Array) -> Array[Sheep]:
+	var empty_spawn_points = spawn_points.filter(func(point): return point.is_empty())
+
+	var sheeps: Array[Sheep] = []
+
+	for text in texts:
+		var spawn_point = empty_spawn_points.pop_back()
+		var sheep = spawn(text, spawn_point.global_position)
+		sheeps.append(sheep)
+
+	return sheeps
 
 func _get_spawn_position():
-	var spawn_point = spawn_points[randi() % spawn_points.size()]
+	var empty_spawn_points = spawn_points.filter(func(point): return point.is_empty())
+	print(empty_spawn_points.size())
+
+	var spawn_point = empty_spawn_points[randi() % empty_spawn_points.size()]
 	return spawn_point.global_position

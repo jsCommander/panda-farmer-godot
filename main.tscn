@@ -1,15 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=11 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://objects/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://objects/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://objects/sheep/sheep.tscn" id="3_wgq2n"]
+[ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="6_ik1hj"]
 [ext_resource type="Script" path="res://objects/spawner/spawner.gd" id="6_k6kyt"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="6_o5i3s"]
-[ext_resource type="Texture2D" uid="uid://dnef7m01ystrx" path="res://assets/images/sheep/head.PNG" id="6_reqiw"]
-[ext_resource type="Texture2D" uid="uid://dyc0bb4pg6dxo" path="res://assets/images/sheep/face.PNG" id="7_qr7ql"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
-[ext_resource type="Script" path="res://objects/spawner/spawn_point.gd" id="8_w3lkd"]
+[ext_resource type="PackedScene" uid="uid://b2goripwue4ya" path="res://objects/spawner/spawn_point.tscn" id="10_oyklo"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pcv4b"]
 font_size = 78
@@ -45,37 +44,28 @@ text = "30"
 label_settings = SubResource("LabelSettings_pcv4b")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Score"]
-texture = ExtResource("6_reqiw")
-
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Score"]
-position = Vector2(0, 6)
-texture = ExtResource("7_qr7ql")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_ik1hj")
 
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("6_k6kyt")
 scene_to_spawn = ExtResource("3_wgq2n")
 scene_name = "sheep"
 
-[node name="SpawnPoint" type="Node2D" parent="Spawner"]
-position = Vector2(368, 344)
-script = ExtResource("8_w3lkd")
+[node name="SpawnPoint" parent="Spawner" instance=ExtResource("10_oyklo")]
+position = Vector2(384, 384)
 
-[node name="SpawnPoint2" type="Node2D" parent="Spawner"]
-position = Vector2(368, 896)
-script = ExtResource("8_w3lkd")
+[node name="SpawnPoint2" parent="Spawner" instance=ExtResource("10_oyklo")]
+position = Vector2(1024, 384)
 
-[node name="SpawnPoint3" type="Node2D" parent="Spawner"]
-position = Vector2(896, 344)
-script = ExtResource("8_w3lkd")
-
-[node name="SpawnPoint4" type="Node2D" parent="Spawner"]
-position = Vector2(896, 896)
-script = ExtResource("8_w3lkd")
-
-[node name="SpawnPoint5" type="Node2D" parent="Spawner"]
+[node name="SpawnPoint3" parent="Spawner" instance=ExtResource("10_oyklo")]
 position = Vector2(1536, 384)
-script = ExtResource("8_w3lkd")
 
-[node name="SpawnPoint6" type="Node2D" parent="Spawner"]
+[node name="SpawnPoint4" parent="Spawner" instance=ExtResource("10_oyklo")]
+position = Vector2(384, 896)
+
+[node name="SpawnPoint5" parent="Spawner" instance=ExtResource("10_oyklo")]
+position = Vector2(1024, 896)
+
+[node name="SpawnPoint6" parent="Spawner" instance=ExtResource("10_oyklo")]
 position = Vector2(1536, 896)
-script = ExtResource("8_w3lkd")

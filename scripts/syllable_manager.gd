@@ -1,18 +1,5 @@
 extends Node
 
-# Структура для хранения данных о слоге
-class Syllable:
-	var id: String
-	var name: String
-	var shows: int
-	var correct_guesses: int
-
-	func _init(p_id: String, p_name: String):
-		id = p_id
-		name = p_name
-		shows = 0
-		correct_guesses = 0
-
 # Словарь для хранения всех слогов
 var syllables: Dictionary = {}
 

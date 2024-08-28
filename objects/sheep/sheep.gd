@@ -6,20 +6,26 @@ class_name Sheep
 @export var min_distance = 120
 
 @onready var anim_player := $AnimationPlayer
+@onready var text_label := $Text
 
 var follow_target: Node2D = null
 
+enum SheepState {
+	IDLE,
+	RUN,
+}
+
+var current_state: SheepState
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	anim_player.play("appear")
-	await anim_player.animation_finished
-	anim_player.play("idle")
+	_set_state(SheepState.IDLE)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	_update_debug_info()
 
-	if !follow_target:
+	if current_state == SheepState.IDLE:
 		return
 		
 	var direction = global_position.direction_to(follow_target.global_position)
@@ -28,10 +34,6 @@ func _process(delta):
 	if distance > min_distance:
 		var velocity = direction * Globals.panda_speed * delta
 		global_position += velocity
-			
-		# Запускаем анимацию бега
-		if anim_player.get_current_animation() != 'run':
-			anim_player.play("run")
 			
 		# Поворачиваем спрайт в нужную сторону
 		if direction.x < 0:
@@ -42,24 +44,19 @@ func _process(delta):
 func set_follow_target(target: Node2D):
 	follow_target = target
 	Logger.debug("Sheep follow target set to " + target.name)
+	_set_state(SheepState.RUN)
 
 func _on_panda_hit(body: Node2D):
-	if body.is_in_group("panda"):
-		if follow_target:
-			GameManager.handle_collision_with_tail(self)
-		else:
-			GameManager.append_sheep(self)
-			#$PickUpSound.play()
+	if !follow_target and body.is_in_group("panda"):
+		GameManager.append_sheep(self)
+
+func set_text(new_text: String):
+	text_label.text = new_text
 
 func remove():
-	#anim_player.play("death")
-	#await anim_player.animation_finished
-	$InsideBarnSound.play()
-	await $InsideBarnSound.finished
+	# $InsideBarnSound.play()
+	# await $InsideBarnSound.finished
 	queue_free()
-
-func set_text(text: String):
-	$Text.text = text
 
 func _update_debug_info():
 	if !Globals.debug_mode:
@@ -74,3 +71,20 @@ func _update_debug_info():
 	info_text += "Target: " + target_name
 	
 	$InfoPanel.set_text(info_text)
+
+func _set_state(new_state: SheepState):
+	var old_state = current_state
+
+	if old_state == new_state:
+		return
+
+	if new_state == SheepState.IDLE:
+		anim_player.play("idle")
+		text_label.visible = true
+
+	if new_state == SheepState.RUN:
+		anim_player.play("run")
+		text_label.visible = false
+
+
+	current_state = new_state

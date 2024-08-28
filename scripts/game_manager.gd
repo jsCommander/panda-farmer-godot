@@ -3,72 +3,54 @@ extends Node
 var panda: Panda
 var spawner: Spawner
 
-var inside_barn_point: Node2D
-var outside_barn_point: Node2D
-
 var sheep_tail: Array[Sheep] = []
-
 var score := 0
 
+var correct_sheep: Sheep
+var other_sheeps: Array[Sheep] = []
+
+var incorect_audio := AudioStreamPlayer.new()
+var correct_audio := AudioStreamPlayer.new()
+var score_audio := AudioStreamPlayer.new()
+
 signal score_updated(score: int)
+
+
+func _ready():
+	incorect_audio.stream = load("res://assets/music/explosion.wav")
+	add_child(incorect_audio)
+	correct_audio.stream = load("res://assets/music/powerUp.wav")
+	add_child(correct_audio)
+	score_audio.stream = load("res://assets/music/pickupCoin.wav")
+	add_child(score_audio)
 
 func set_panda(new_panda: Node2D):
 	panda = new_panda
 
-func set_inside_barn_point(point: Node2D):
-	inside_barn_point = point
-
-func set_outside_barn_point(point: Node2D):
-	outside_barn_point = point
-
 func set_spawner(new_spawner: Spawner):
 	spawner = new_spawner
-	var syllable = SyllableManager.get_random_syllable()
-	spawner.spawn(syllable.name)
-	SyllableManager.play_syllable(syllable.id)
+	_setup_new_round()
 
 func append_sheep(sheep: Sheep):
+	if sheep != correct_sheep:
+		incorect_audio.play()
+		sheep.remove()
+		return
+
 	sheep_tail.push_back(sheep)
 
+	for i in other_sheeps:
+		if i != null:
+			i.remove()
+		
+	other_sheeps = []
 	_rearange_sheeps()
-	var syllable = SyllableManager.get_random_syllable()
-	spawner.spawn(syllable.name)
-	SyllableManager.play_syllable(syllable.id)
+	_update_score()
 
-func has_sheeps() -> bool:
-	return sheep_tail.size() > 0
+	correct_audio.play()
+	await correct_audio.finished
 
-func handle_panda_inside_barn():
-	assert(has_sheeps(), "Panda is inside the barn, but there are no sheeps")
-	panda.hide_panda()
-
-	var first_sheep = _get_first_sheep()
-	first_sheep.set_follow_target(inside_barn_point)
-
-
-func handle_sheep_inside_barn(sheep: Sheep):
-	var sheep_index = sheep_tail.find(sheep)
-	sheep.remove()
-	sheep_tail = sheep_tail.slice(sheep_index + 1)
-	_increment_score()
-	
-	if has_sheeps():
-		var first_sheep = _get_first_sheep()
-		first_sheep.set_follow_target(inside_barn_point)
-	else:
-		panda.position = outside_barn_point.global_position
-		panda.show_panda()
-
-func handle_collision_with_tail(collided_sheep: Node2D):
-	return
-	if collided_sheep in sheep_tail:
-		var collision_index = sheep_tail.find(collided_sheep)
-	
-		for i in range(collision_index, sheep_tail.size()):
-			var sheep_to_remove = sheep_tail[i]
-			sheep_to_remove.remove()
-			
-		sheep_tail = sheep_tail.slice(0, collision_index)
+	_setup_new_round()
 
 func _rearange_sheeps():
 	if sheep_tail.size() == 0:
@@ -83,12 +65,33 @@ func _rearange_sheeps():
 		var previous_sheep = sheep_tail[i - 1]
 		current_sheep.set_follow_target(previous_sheep)
 
-func _get_first_sheep() -> Sheep:
-	if sheep_tail.size() == 0:
-		return null
+func _update_score():
+	if sheep_tail.size() < 5:
+		return
 
-	return sheep_tail[0]
+	for i in sheep_tail:
+		i.remove()
 
-func _increment_score():
+	sheep_tail = []
+
 	score += 1
 	score_updated.emit(score)
+	score_audio.play()
+
+func _setup_new_round():
+	var syllable = SyllableManager.get_random_syllable()
+
+	var sheeps = spawner.spawn_array([syllable.name, _get_other_syllable(syllable).name, _get_other_syllable(syllable).name])
+
+	correct_sheep = sheeps.pop_front()
+	other_sheeps = sheeps
+
+	SyllableManager.play_syllable(syllable.id)
+
+func _get_other_syllable(correct_syllable: Syllable) -> Syllable:
+	var syllable := SyllableManager.get_random_syllable()
+
+	while syllable.id == correct_syllable.id:
+		syllable = SyllableManager.get_random_syllable()
+
+	return syllable
