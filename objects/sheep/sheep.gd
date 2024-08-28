@@ -49,7 +49,7 @@ func _on_panda_hit(body: Node2D):
 			GameManager.handle_collision_with_tail(self)
 		else:
 			GameManager.append_sheep(self)
-			$PickUpSound.play()
+			#$PickUpSound.play()
 
 func remove():
 	#anim_player.play("death")

@@ -12,8 +12,6 @@ var score := 0
 
 signal score_updated(score: int)
 
-var text = ["У", "па", "пы", "го", "рит", "пу", "кан"]
-
 func set_panda(new_panda: Node2D):
 	panda = new_panda
 
@@ -25,17 +23,17 @@ func set_outside_barn_point(point: Node2D):
 
 func set_spawner(new_spawner: Spawner):
 	spawner = new_spawner
-	var slog = text.pop_front()
-	spawner.spawn(slog)
+	var syllable = SyllableManager.get_random_syllable()
+	spawner.spawn(syllable.name)
+	SyllableManager.play_syllable(syllable.id)
 
 func append_sheep(sheep: Sheep):
 	sheep_tail.push_back(sheep)
 
 	_rearange_sheeps()
-	var slog = text.pop_front()
-	
-	if slog != null:
-		spawner.spawn(slog)
+	var syllable = SyllableManager.get_random_syllable()
+	spawner.spawn(syllable.name)
+	SyllableManager.play_syllable(syllable.id)
 
 func has_sheeps() -> bool:
 	return sheep_tail.size() > 0
