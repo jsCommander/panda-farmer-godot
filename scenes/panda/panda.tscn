@@ -1,11 +1,12 @@
-[gd_scene load_steps=16 format=3 uid="uid://787d3imsybek"]
+[gd_scene load_steps=17 format=3 uid="uid://787d3imsybek"]
 
-[ext_resource type="Script" path="res://objects/panda/panda.gd" id="1_4j54w"]
+[ext_resource type="Script" path="res://scenes/panda/panda.gd" id="1_4j54w"]
 [ext_resource type="Texture2D" uid="uid://bfsef0pi0mhsr" path="res://assets/images/panda/L_ear.PNG" id="2_rqqpk"]
 [ext_resource type="Texture2D" uid="uid://bds2g7vuraj7t" path="res://assets/images/panda/R_ear.PNG" id="3_v7wkn"]
 [ext_resource type="Texture2D" uid="uid://d2gif0jpx0kxh" path="res://assets/images/panda/body.PNG" id="4_11qyv"]
 [ext_resource type="Texture2D" uid="uid://cbn87wjgqctxo" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
 [ext_resource type="Texture2D" uid="uid://ue7vdfxb1jwk" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
+[ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="7_02g8d"]
 [ext_resource type="Texture2D" uid="uid://42l3sa6frhya" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="8_y8wh8"]
 
@@ -17,7 +18,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/R_hand:position")
+tracks/0/path = NodePath("Rig/L_hand:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -29,7 +30,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/R_hand:rotation")
+tracks/1/path = NodePath("Rig/L_hand:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -209,7 +210,7 @@ tracks/15/keys = {
 tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("Rig/L_hand:position")
+tracks/16/path = NodePath("Rig/R_hand:position")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
@@ -221,7 +222,7 @@ tracks/16/keys = {
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("Rig/L_hand:rotation")
+tracks/17/path = NodePath("Rig/R_hand:rotation")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
@@ -250,7 +251,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/R_hand:position")
+tracks/0/path = NodePath("Rig/L_hand:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -262,7 +263,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/R_hand:rotation")
+tracks/1/path = NodePath("Rig/L_hand:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -442,7 +443,7 @@ tracks/15/keys = {
 tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("Rig/L_hand:position")
+tracks/16/path = NodePath("Rig/R_hand:position")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
@@ -454,7 +455,7 @@ tracks/16/keys = {
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("Rig/L_hand:rotation")
+tracks/17/path = NodePath("Rig/R_hand:rotation")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
@@ -507,7 +508,7 @@ autoplay = "run"
 
 [node name="Rig" type="Node2D" parent="."]
 
-[node name="R_hand" type="Sprite2D" parent="Rig"]
+[node name="L_hand" type="Sprite2D" parent="Rig"]
 position = Vector2(25.5905, 9.6441)
 rotation = -1.37461
 scale = Vector2(0.5, 0.5)
@@ -523,14 +524,6 @@ texture = SubResource("CompressedTexture2D_3h8f2")
 offset = Vector2(2.49156, 30.8511)
 region_rect = Rect2(320, 175, 51, 70)
 
-[node name="R_leg" type="Sprite2D" parent="Rig"]
-position = Vector2(-16.6238, 25.3285)
-rotation = -0.00542475
-scale = Vector2(0.5, 0.5)
-texture = SubResource("CompressedTexture2D_ywvfc")
-offset = Vector2(0.674129, 32.3499)
-region_rect = Rect2(320, 175, 51, 70)
-
 [node name="L_ear" type="Sprite2D" parent="Rig"]
 position = Vector2(28, -45)
 scale = Vector2(0.5, 0.5)
@@ -544,6 +537,14 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_v7wkn")
 offset = Vector2(32, -4)
 region_rect = Rect2(370, 108, 46, 52)
+
+[node name="R_leg" type="Sprite2D" parent="Rig"]
+position = Vector2(-16.6238, 25.3285)
+rotation = -0.00542475
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CompressedTexture2D_ywvfc")
+offset = Vector2(0.674129, 32.3499)
+region_rect = Rect2(320, 175, 51, 70)
 
 [node name="Body" type="Sprite2D" parent="Rig"]
 position = Vector2(-1, -4)
@@ -563,10 +564,19 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_y411g")
 region_rect = Rect2(239.046, 29.4023, 92.0843, 62.7703)
 
-[node name="L_hand" type="Sprite2D" parent="Rig"]
+[node name="R_hand" type="Node2D" parent="Rig"]
 position = Vector2(-33, 6)
 rotation = 1.34457
 scale = Vector2(0.5, 0.5)
+
+[node name="Weapon" type="Sprite2D" parent="Rig/R_hand"]
+position = Vector2(41.6607, -51.7077)
+rotation = 0.292851
+texture = ExtResource("7_02g8d")
+offset = Vector2(24.5392, 17.2026)
+region_rect = Rect2(256, 111, 55, 69)
+
+[node name="R_hand" type="Sprite2D" parent="Rig/R_hand"]
 texture = ExtResource("7_ph41t")
 offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://wpuqums3dvrm"]
 
-[ext_resource type="Script" path="res://objects/spawner/spawner.gd" id="1_rtejt"]
+[ext_resource type="Script" path="res://scenes/spawner/spawner.gd" id="1_rtejt"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_rtejt")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=4 uid="uid://c22kedvppjxyd"]
 
-[ext_resource type="TileSet" uid="uid://4ko0vpshj041" path="res://objects/map/map.tres" id="1_cvh32"]
+[ext_resource type="TileSet" uid="uid://4ko0vpshj041" path="res://scenes/map/map.tres" id="1_cvh32"]
 
 [node name="Map" type="Node2D"]
 

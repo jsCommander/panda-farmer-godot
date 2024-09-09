@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b2goripwue4ya"]
 
-[ext_resource type="Script" path="res://objects/spawner/spawn_point.gd" id="1_m35aa"]
+[ext_resource type="Script" path="res://scenes/spawner/spawn_point.gd" id="1_m35aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ar2yq"]
 size = Vector2(128, 128)
