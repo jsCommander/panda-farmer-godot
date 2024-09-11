@@ -4,8 +4,6 @@ var panda: Panda
 var spawner: Spawner
 
 var sheep_tail: Array[Sheep] = []
-var score := 0
-
 var correct_sheep: Sheep
 var other_sheeps: Array[Sheep] = []
 
@@ -13,10 +11,14 @@ var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
 var score_audio := AudioStreamPlayer.new()
 
-signal score_updated(score: int)
-
+var game_data: GameDataResource
+var game_data_path := "user://game_data.tres"
 
 func _ready():
+	#_load_game()
+	
+	game_data = GameDataResource.new()
+
 	incorect_audio.stream = load("res://assets/music/explosion.wav")
 	add_child(incorect_audio)
 	correct_audio.stream = load("res://assets/music/powerUp.wav")
@@ -66,17 +68,19 @@ func _rearange_sheeps():
 		current_sheep.set_follow_target(previous_sheep)
 
 func _update_score():
-	if sheep_tail.size() < 5:
-		return
+	#if sheep_tail.size() < 5:
+		#return
+#
+	#for i in sheep_tail:
+		#i.remove()
+#
+	#sheep_tail = []
 
-	for i in sheep_tail:
-		i.remove()
-
-	sheep_tail = []
-
-	score += 1
-	score_updated.emit(score)
 	score_audio.play()
+	
+	game_data.increment_star_count(1)
+	_save_game()
+
 
 func _setup_new_round():
 	var syllable = SyllableManager.get_random_syllable()
@@ -95,3 +99,15 @@ func _get_other_syllable(correct_syllable: Syllable) -> Syllable:
 		syllable = SyllableManager.get_random_syllable()
 
 	return syllable
+
+func _save_game():
+	ResourceSaver.save(game_data, game_data_path)
+
+func _load_game():
+	var data = ResourceLoader.load(game_data_path)
+
+	if data != null:
+		game_data = data
+	else:
+		game_data = GameDataResource.new()
+		_save_game()

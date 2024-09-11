@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=12 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://scenes/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://scenes/main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://scenes/panda/panda.tscn" id="2_0blv3"]
+[ext_resource type="PackedScene" uid="uid://bro0a11qrgxqu" path="res://scenes/shop/shop.tscn" id="2_5rc7g"]
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://scenes/sheep/sheep.tscn" id="3_wgq2n"]
 [ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="6_ik1hj"]
 [ext_resource type="Script" path="res://scenes/spawner/spawner.gd" id="6_k6kyt"]
@@ -17,6 +18,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
+shop_scene = ExtResource("2_5rc7g")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
 

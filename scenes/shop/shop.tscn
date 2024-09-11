@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bro0a11qrgxqu"]
+
+[ext_resource type="Script" path="res://scenes/shop/shop.gd" id="1_j3q0n"]
+[ext_resource type="PackedScene" uid="uid://chby8s815pevj" path="res://scenes/shop/shop_item.tscn" id="1_y6uha"]
+[ext_resource type="Script" path="res://scripts/item.gd" id="2_e51to"]
+[ext_resource type="Resource" uid="uid://dd2u2fdvifrq6" path="res://resources/axe.tres" id="3_n5iwm"]
+[ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/sword.tres" id="4_6wtra"]
+
+[node name="Shop" type="CanvasLayer"]
+script = ExtResource("1_j3q0n")
+items = Array[ExtResource("2_e51to")]([ExtResource("3_n5iwm"), ExtResource("4_6wtra")])
+item_scene = ExtResource("1_y6uha")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+offset_left = 799.0
+offset_top = 468.0
+offset_right = 1087.0
+offset_bottom = 791.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+columns = 5
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Купить
+"
+
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_button_down"]

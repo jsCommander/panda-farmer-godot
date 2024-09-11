@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://kwkthksrbr1w"]
+
+[ext_resource type="Script" path="res://scripts/item.gd" id="1_wlwrp"]
+[ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="2_e6oyg"]
+
+[resource]
+script = ExtResource("1_wlwrp")
+id = "sword"
+name = "меч"
+price = 5
+texture = ExtResource("2_e6oyg")

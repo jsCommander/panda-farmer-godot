@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://chby8s815pevj"]
+
+[ext_resource type="Script" path="res://scenes/shop/shop_item.gd" id="1_43dsg"]
+[ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="1_u6kqt"]
+
+[node name="MarginContainer" type="MarginContainer"]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_43dsg")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("1_u6kqt")
+expand_mode = 1
+stretch_mode = 4
+
+[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]

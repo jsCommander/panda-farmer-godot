@@ -25,6 +25,8 @@ func _ready():
 	GameManager.set_panda(self)
 	name = "panda"
 	_set_state(State.RUN)
+	_update_hand_item(GameManager.game_data.hand_item)
+	GameManager.game_data.hand_item_changed.connect(_update_hand_item)
 
 func _input(event):
 	var has_follow_input = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
@@ -127,3 +129,10 @@ func _update_debug_info():
 		return
 
 	debug_panel.set_text("State: " + _get_state_name(current_state))
+
+func _update_hand_item(item: Item):
+	if !item:
+		$Rig/R_hand/Weapon.texture = null
+		return
+
+	$Rig/R_hand/Weapon.texture = item.texture

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://787d3imsybek"]
+[gd_scene load_steps=16 format=3 uid="uid://787d3imsybek"]
 
 [ext_resource type="Script" path="res://scenes/panda/panda.gd" id="1_4j54w"]
 [ext_resource type="Texture2D" uid="uid://bfsef0pi0mhsr" path="res://assets/images/panda/L_ear.PNG" id="2_rqqpk"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://d2gif0jpx0kxh" path="res://assets/images/panda/body.PNG" id="4_11qyv"]
 [ext_resource type="Texture2D" uid="uid://cbn87wjgqctxo" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
 [ext_resource type="Texture2D" uid="uid://ue7vdfxb1jwk" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
-[ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="7_02g8d"]
 [ext_resource type="Texture2D" uid="uid://42l3sa6frhya" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
 [ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="8_y8wh8"]
 
@@ -572,7 +571,6 @@ scale = Vector2(0.5, 0.5)
 [node name="Weapon" type="Sprite2D" parent="Rig/R_hand"]
 position = Vector2(41.6607, -51.7077)
 rotation = 0.292851
-texture = ExtResource("7_02g8d")
 offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)
 
