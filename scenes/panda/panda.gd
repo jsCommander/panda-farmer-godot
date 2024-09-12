@@ -13,12 +13,10 @@ enum State {
 	IDLE,
 	RUN,
 	BOUNCE,
-	HIDDEN,
 }
 
 var current_state = State.IDLE
-var current_direction := Vector2.RIGHT
-var target_direction := Vector2.ZERO
+var target_direction := Vector2.RIGHT
 var control_lock_timer = 0.0
 
 func _ready():
@@ -29,9 +27,9 @@ func _ready():
 	GameManager.game_data.hand_item_changed.connect(_update_hand_item)
 
 func _input(event):
-	var has_follow_input = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
+	var has_mouse_or_touch_input = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
 	
-	if has_follow_input:
+	if has_mouse_or_touch_input:
 		var mouse_pos = get_global_mouse_position()
 		target_direction = (mouse_pos - global_position).normalized()
 		return
@@ -46,24 +44,19 @@ func _input(event):
 
 func _physics_process(delta):
 	_update_debug_info()
-	queue_redraw()
 
-	if current_state == State.IDLE or current_state == State.HIDDEN:
+	if current_state == State.IDLE:
 		return
 
 	if current_state == State.RUN:
-		var angle_diff = current_direction.angle_to(target_direction)
-		var rotation_amount = min(abs(angle_diff), turn_speed * delta)
-		current_direction = current_direction.rotated(sign(angle_diff) * rotation_amount)
-		
-		velocity = current_direction * Globals.panda_speed
+		velocity = target_direction * Globals.panda_speed
 
 		var collision = move_and_collide(velocity * delta)
 
 		if collision:
 			var normal = collision.get_normal()
 			velocity = velocity.bounce(normal)
-			current_direction = velocity.normalized()
+			target_direction = velocity.normalized()
 			_set_state(State.BOUNCE)
 
 	if current_state == State.BOUNCE:
@@ -72,21 +65,11 @@ func _physics_process(delta):
 		else:
 			_set_state(State.RUN)
 			
-		velocity = current_direction * Globals.panda_speed
+		velocity = target_direction * Globals.panda_speed
 		move_and_slide()
 
 	
 	_update_rig_direction()
-
-func _draw():
-	draw_line(Vector2.ZERO, current_direction * 100, Color.RED, 4)
-	draw_line(Vector2.ZERO, target_direction * 100, Color.BLUE, 4)
-
-func hide_panda():
-	_set_state(State.HIDDEN)
-
-func show_panda():
-	_set_state(State.RUN)
 
 func _update_rig_direction():
 	if velocity.x < 0:
@@ -104,16 +87,6 @@ func _set_state(new_state: State):
 
 	if new_state == State.RUN:
 		animation_player.play("run")
-
-	if new_state == State.HIDDEN:
-		visible = false
-		target_direction = Vector2.ZERO
-		current_direction = Vector2.ZERO
-
-	if old_state == State.HIDDEN and new_state != State.HIDDEN:
-		visible = true
-		target_direction = Vector2.DOWN
-		current_direction = Vector2.DOWN
 
 	current_state = new_state
 
