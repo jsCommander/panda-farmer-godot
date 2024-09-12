@@ -15,9 +15,9 @@ var game_data: GameDataResource
 var game_data_path := "user://game_data.tres"
 
 func _ready():
-	#_load_game()
+	_load_game()
 	
-	game_data = GameDataResource.new()
+	# game_data = GameDataResource.new()
 
 	incorect_audio.stream = load("res://assets/music/explosion.wav")
 	add_child(incorect_audio)

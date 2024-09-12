@@ -1,21 +1,35 @@
-[gd_scene load_steps=6 format=3 uid="uid://bro0a11qrgxqu"]
+[gd_scene load_steps=8 format=3 uid="uid://bro0a11qrgxqu"]
 
 [ext_resource type="Script" path="res://scenes/shop/shop.gd" id="1_j3q0n"]
 [ext_resource type="PackedScene" uid="uid://chby8s815pevj" path="res://scenes/shop/shop_item.tscn" id="1_y6uha"]
 [ext_resource type="Script" path="res://scripts/item.gd" id="2_e51to"]
 [ext_resource type="Resource" uid="uid://dd2u2fdvifrq6" path="res://resources/axe.tres" id="3_n5iwm"]
 [ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/sword.tres" id="4_6wtra"]
+[ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/chicken_leg.tres" id="5_sodo6"]
+[ext_resource type="Resource" uid="uid://cw5cbllgkt5q0" path="res://resources/fries.tres" id="6_7utop"]
 
-[node name="Shop" type="CanvasLayer"]
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1280.0
 script = ExtResource("1_j3q0n")
-items = Array[ExtResource("2_e51to")]([ExtResource("3_n5iwm"), ExtResource("4_6wtra")])
+items = Array[ExtResource("2_e51to")]([ExtResource("3_n5iwm"), ExtResource("5_sodo6"), ExtResource("6_7utop"), ExtResource("4_6wtra")])
 item_scene = ExtResource("1_y6uha")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
-offset_left = 799.0
-offset_top = 468.0
-offset_right = 1087.0
-offset_bottom = 791.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -297.5
+offset_right = 320.0
+offset_bottom = 297.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
 layout_mode = 2
@@ -28,13 +42,23 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 
 [node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(256, 256)
+custom_minimum_size = Vector2(256, 480)
 layout_mode = 2
 columns = 5
 
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Купить
 "
 
-[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_button_down"]
+[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Закрыть"
+
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button2" to="." method="_on_close"]

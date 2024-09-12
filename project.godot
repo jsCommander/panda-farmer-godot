@@ -31,6 +31,10 @@ SyllableManager="*res://scripts/syllable_manager.gd"
 window/size/viewport_width=1920
 window/size/viewport_height=1280
 
+[gui]
+
+theme/custom="res://theme/main.tres"
+
 [input]
 
 move_right={

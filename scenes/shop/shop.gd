@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 class_name Shop
 
@@ -6,7 +6,7 @@ class_name Shop
 @export var item_scene: PackedScene
 
 @onready var grid := $PanelContainer/MarginContainer/VBoxContainer/GridContainer
-@onready var button := $PanelContainer/MarginContainer/VBoxContainer/Button
+@onready var button := $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button
 var selected_item: Item = null
 
 # Called when the node enters the scene tree for the first time.
@@ -44,3 +44,8 @@ func _on_button_button_down() -> void:
 		GameManager.game_data.set_hand_item(selected_item)
 	else:
 		GameManager.game_data.buy_item(selected_item)
+
+
+func _on_close() -> void:
+	Input.action_press("open_shop")
+	Input.action_release("open_shop")

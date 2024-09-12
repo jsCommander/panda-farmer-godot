@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c5b4jmprorqhh"]
+
+[ext_resource type="Script" path="res://scripts/item.gd" id="1_y1d82"]
+[ext_resource type="Texture2D" uid="uid://b1q8bk5i5dvr5" path="res://assets/images/weapon/chiken_leg.PNG" id="2_xlffk"]
+
+[resource]
+script = ExtResource("1_y1d82")
+id = "chicken_leg"
+name = "куриная ножка"
+price = 2
+texture = ExtResource("2_xlffk")

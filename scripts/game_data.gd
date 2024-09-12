@@ -14,7 +14,8 @@ func increment_star_count(count: int):
 	star_count_changed.emit(star_count)
 
 func buy_item(item: Item):
-	assert(star_count >= item.price, "Not enough stars to buy item")
+	if (star_count < item.price):
+		return
 	
 	increment_star_count(-item.price)
 	unblocked_items[item.id] = true
