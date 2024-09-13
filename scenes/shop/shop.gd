@@ -35,6 +35,11 @@ func set_selected_item(item: Item) -> void:
 	
 	var is_unblocked = GameManager.game_data.is_item_unblocked(item)
 	button.text = "Надеть" if is_unblocked else str(item.price) + " stars"
+	
+	var shop_items = grid.get_children() as Array[ShopItem]
+	
+	for shop_item in shop_items:
+		shop_item.selected = shop_item.item == item
 
 
 func _on_button_button_down() -> void:

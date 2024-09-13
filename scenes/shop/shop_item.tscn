@@ -3,9 +3,10 @@
 [ext_resource type="Script" path="res://scenes/shop/shop_item.gd" id="1_43dsg"]
 [ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="1_u6kqt"]
 
-[node name="MarginContainer" type="PanelContainer"]
+[node name="ShopItem" type="PanelContainer"]
 offset_right = 176.0
 offset_bottom = 176.0
+theme_type_variation = &"BorderlessPanel"
 script = ExtResource("1_43dsg")
 
 [node name="TextureRect" type="TextureRect" parent="."]

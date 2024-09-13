@@ -7,5 +7,5 @@
 script = ExtResource("1_ksvh3")
 id = "fries"
 name = "картошка фри"
-price = 2
+price = 15
 texture = ExtResource("2_rq0nj")

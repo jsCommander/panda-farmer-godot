@@ -1,6 +1,15 @@
-[gd_resource type="Theme" load_steps=3 format=3 uid="uid://cbei35oicc204"]
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://cbei35oicc204"]
 
 [ext_resource type="Texture2D" uid="uid://dv2so46efthcd" path="res://assets/images/UI/panel.PNG" id="1_le6rb"]
+[ext_resource type="Texture2D" uid="uid://c864f3r1yvd2g" path="res://assets/images/UI/borderless_panel.PNG" id="1_pqwhg"]
+[ext_resource type="Texture2D" uid="uid://c6axv5tr3ihuy" path="res://assets/images/UI/selected_panel.PNG" id="3_4wg3n"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3xs4"]
+texture = ExtResource("1_pqwhg")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pkav6"]
 texture = ExtResource("1_le6rb")
@@ -9,5 +18,16 @@ texture_margin_top = 24.0
 texture_margin_right = 24.0
 texture_margin_bottom = 24.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jr40o"]
+texture = ExtResource("3_4wg3n")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
 [resource]
+BorderlessPanel/base_type = &"PanelContainer"
+BorderlessPanel/styles/panel = SubResource("StyleBoxTexture_s3xs4")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_pkav6")
+SelectedPanel/base_type = &"PanelContainer"
+SelectedPanel/styles/panel = SubResource("StyleBoxTexture_jr40o")
