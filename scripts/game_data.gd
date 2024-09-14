@@ -21,6 +21,9 @@ func buy_item(item: Item):
 	unblocked_items[item.id] = true
 	set_hand_item(item)
 
+func can_buy_item(item: Item) -> bool:
+	return star_count >= item.price
+
 func set_hand_item(item: Item):
 	hand_item = item
 	hand_item_changed.emit(item)

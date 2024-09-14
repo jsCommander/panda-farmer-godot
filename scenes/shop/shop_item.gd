@@ -3,6 +3,7 @@ extends PanelContainer
 class_name ShopItem
 
 @export var selected := false
+@export var eqipped := false
 
 signal item_selected(item: Item)
 
@@ -15,11 +16,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var theme_variation = "BorderlessPanel" if !selected else "SelectedPanel"
 	self.set_theme_type_variation(theme_variation)
+	
+	$EqipSprite.visible = eqipped 
 
 
 func update_item(item: Item):
 	self.item = item
-	$TextureRect.texture = item.texture
+	$ItemTexture.texture = item.texture
 
 func _on_texture_rect_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

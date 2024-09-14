@@ -19,6 +19,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
+shop_scene = ExtResource("2_5rc7g")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
 
@@ -52,14 +53,6 @@ label_settings = SubResource("LabelSettings_pcv4b")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_ik1hj")
 
-[node name="Button" type="Button" parent="CanvasLayer"]
-offset_left = 57.0
-offset_top = 179.0
-offset_right = 193.0
-offset_bottom = 243.0
-text = "Магазин
-"
-
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("6_k6kyt")
 scene_to_spawn = ExtResource("3_wgq2n")
@@ -82,5 +75,3 @@ position = Vector2(1024, 896)
 
 [node name="SpawnPoint6" parent="Spawner" instance=ExtResource("10_oyklo")]
 position = Vector2(1536, 896)
-
-[connection signal="button_down" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_button_down"]

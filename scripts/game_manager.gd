@@ -14,6 +14,18 @@ var score_audio := AudioStreamPlayer.new()
 var game_data: GameDataResource
 var game_data_path := "user://game_data.tres"
 
+enum GameState {
+	LEVEL,
+	SHOP,
+}
+
+var current_state: GameState = GameState.LEVEL
+var current_round: int = 0
+
+const max_rounds := 15
+
+signal game_state_changed(new_state: GameState)
+
 func _ready():
 	_load_game()
 	
@@ -46,6 +58,7 @@ func append_sheep(sheep: Sheep):
 			i.remove()
 		
 	other_sheeps = []
+	evolve_sheeps()
 	_rearange_sheeps()
 	_update_score()
 
@@ -68,21 +81,51 @@ func _rearange_sheeps():
 		current_sheep.set_follow_target(previous_sheep)
 
 func _update_score():
-	#if sheep_tail.size() < 5:
-		#return
-#
-	#for i in sheep_tail:
-		#i.remove()
-#
-	#sheep_tail = []
-
 	score_audio.play()
-	
 	game_data.increment_star_count(1)
-	_save_game()
+	# _save_game()
+
+func evolve_sheeps():
+	var normal_sheep_indexes = []
+	var golden_sheep_indexes = []
+
+	for i in range(sheep_tail.size()):
+		var current_sheep = sheep_tail[i]
+
+		if current_sheep.sheep_type == Sheep.SheepType.NORMAL:
+			normal_sheep_indexes.push_back(i)
+		elif current_sheep.sheep_type == Sheep.SheepType.GOLDEN:
+			golden_sheep_indexes.push_back(i)
+
+
+	if normal_sheep_indexes.size() > 2:
+		var sheep_to_evolve = sheep_tail[normal_sheep_indexes[0]]
+		sheep_to_evolve.update_sheep_type(Sheep.SheepType.GOLDEN)
+
+		for i in range(1, normal_sheep_indexes.size()):
+			var current_sheep = sheep_tail[normal_sheep_indexes[i]]
+			current_sheep.remove()
+			sheep_tail[normal_sheep_indexes[i]] = null
+
+
+	if golden_sheep_indexes.size() > 2:
+		var sheep_to_evolve = sheep_tail[golden_sheep_indexes[0]]
+		sheep_to_evolve.update_sheep_type(Sheep.SheepType.DIAMOND)
+
+		for i in range(1, golden_sheep_indexes.size()):
+			var current_sheep = sheep_tail[golden_sheep_indexes[i]]
+			current_sheep.remove()
+			sheep_tail[golden_sheep_indexes[i]] = null
+
+	# Удаляем пустые элементы
+	sheep_tail = sheep_tail.filter(func(x): return x != null)
 
 
 func _setup_new_round():
+	if current_round >= max_rounds:
+		_set_game_state(GameState.SHOP)
+		return
+
 	var syllable = SyllableManager.get_random_syllable()
 
 	var sheeps = spawner.spawn_array([syllable.name, _get_other_syllable(syllable).name, _get_other_syllable(syllable).name])
@@ -91,6 +134,7 @@ func _setup_new_round():
 	other_sheeps = sheeps
 
 	SyllableManager.play_syllable(syllable.id)
+	current_round += 1
 
 func _get_other_syllable(correct_syllable: Syllable) -> Syllable:
 	var syllable := SyllableManager.get_random_syllable()
@@ -111,3 +155,20 @@ func _load_game():
 	else:
 		game_data = GameDataResource.new()
 		_save_game()
+
+func _set_game_state(new_state: GameState):
+	if new_state == GameState.LEVEL:
+		current_round = 0
+		_setup_new_round()
+		
+	if new_state == GameState.SHOP:
+		_clear_sheeps()
+
+	current_state = new_state
+	game_state_changed.emit(new_state)
+
+func _clear_sheeps():
+	for i in sheep_tail:
+		i.remove()
+
+	sheep_tail = []

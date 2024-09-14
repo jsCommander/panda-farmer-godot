@@ -4,6 +4,7 @@ class_name Sheep
 
 @export var speed = 200
 @export var min_distance = 120
+@export var sheep_type := SheepType.NORMAL
 
 @onready var anim_player := $AnimationPlayer
 @onready var text_label := $Text
@@ -13,6 +14,12 @@ var follow_target: Node2D = null
 enum SheepState {
 	IDLE,
 	RUN,
+}
+
+enum SheepType {
+	NORMAL,
+	GOLDEN,
+	DIAMOND
 }
 
 var current_state: SheepState
@@ -88,3 +95,23 @@ func _set_state(new_state: SheepState):
 
 
 	current_state = new_state
+
+func update_sheep_type(type: SheepType):
+	sheep_type = type
+	var body := $Rig/Body
+	
+	match sheep_type:
+		SheepType.NORMAL:
+			body.modulate = Color.WHITE
+		SheepType.GOLDEN:
+			body.modulate = Color.GOLD
+		SheepType.DIAMOND:
+			body.modulate = Color.AQUAMARINE
+		_:
+			pass
+
+func is_normal_sheep() -> bool:
+	return sheep_type == SheepType.NORMAL
+
+func is_golden_sheep() -> bool:
+	return sheep_type == SheepType.GOLDEN

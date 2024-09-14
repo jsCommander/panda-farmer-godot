@@ -1,19 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://chby8s815pevj"]
+[gd_scene load_steps=4 format=3 uid="uid://chby8s815pevj"]
 
 [ext_resource type="Script" path="res://scenes/shop/shop_item.gd" id="1_43dsg"]
 [ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="1_u6kqt"]
+[ext_resource type="Texture2D" uid="uid://dgyibelroy2dn" path="res://assets/images/UI/eqip_icon.PNG" id="3_m3gem"]
 
 [node name="ShopItem" type="PanelContainer"]
-offset_right = 176.0
-offset_bottom = 176.0
+offset_right = 160.0
+offset_bottom = 160.0
 theme_type_variation = &"BorderlessPanel"
 script = ExtResource("1_43dsg")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="ItemTexture" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture = ExtResource("1_u6kqt")
 expand_mode = 1
 stretch_mode = 4
 
-[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]
+[node name="EqipSprite" type="Sprite2D" parent="."]
+position = Vector2(124, 123)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_m3gem")
+
+[connection signal="gui_input" from="ItemTexture" to="." method="_on_texture_rect_gui_input"]
