@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://b8ybtg63y58b4"]
+
+[ext_resource type="Script" path="res://scripts/item.gd" id="1_03an6"]
+[ext_resource type="Texture2D" uid="uid://cf4pbk0r5dwp5" path="res://assets/images/weapon/hachapuri.PNG" id="2_5ctpo"]
+
+[resource]
+script = ExtResource("1_03an6")
+id = "hachapuri"
+name = ""
+price = 60
+texture = ExtResource("2_5ctpo")

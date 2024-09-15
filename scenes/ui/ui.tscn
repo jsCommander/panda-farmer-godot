@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3 uid="uid://vv3r7c25u32b"]
+
+[ext_resource type="Script" path="res://scenes/ui/ui.gd" id="1_tku1b"]
+[ext_resource type="Texture2D" uid="uid://dka26jnykkvvp" path="res://assets/images/auras/aura.PNG" id="3_tc5bc"]
+[ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="4_hhrwm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_75a7e"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_cijdy"]
+font_size = 64
+
+[node name="Control" type="Control"]
+custom_minimum_size = Vector2(1920, 256)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_tku1b")
+
+[node name="Score" type="MarginContainer" parent="."]
+layout_mode = 1
+offset_right = 229.0
+offset_bottom = 152.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Score"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Score/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_hhrwm")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Score/HBoxContainer"]
+layout_mode = 2
+text = "50"
+label_settings = SubResource("LabelSettings_75a7e")
+
+[node name="Combo" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.0
+offset_right = 135.0
+offset_bottom = 219.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="TextureRect" type="TextureRect" parent="Combo"]
+modulate = Color(0.921569, 1, 1, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_tc5bc")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Combo"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "x20"
+label_settings = SubResource("LabelSettings_cijdy")
+horizontal_alignment = 1

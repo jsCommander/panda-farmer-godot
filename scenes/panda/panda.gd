@@ -7,7 +7,7 @@ class_name Panda
 
 @onready var animation_player := $AnimationPlayer
 @onready var rig := $Rig
-@onready var debug_panel := $InfoPanel
+@onready var aura := $Rig/Aura
 
 enum State {
 	IDLE,
@@ -25,6 +25,8 @@ func _ready():
 	_set_state(State.RUN)
 	_update_hand_item(GameManager.game_data.hand_item)
 	GameManager.game_data.hand_item_changed.connect(_update_hand_item)
+	GameManager.combo_changed.connect(_update_aura)
+	_update_aura(0)
 
 func _input(event):
 	var has_mouse_or_touch_input = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
@@ -43,8 +45,6 @@ func _input(event):
 		target_direction = input_direction
 
 func _physics_process(delta):
-	_update_debug_info()
-
 	if current_state == State.IDLE:
 		return
 
@@ -97,15 +97,13 @@ func _lock_control(time: float):
 func _get_state_name(state: State) -> String:
 	return State.find_key(state)
 
-func _update_debug_info():
-	if !Globals.debug_mode:
-		return
-
-	debug_panel.set_text("State: " + _get_state_name(current_state))
-
 func _update_hand_item(item: Item):
 	if !item:
 		$Rig/R_hand/Weapon.texture = null
 		return
 
 	$Rig/R_hand/Weapon.texture = item.texture
+
+func _update_aura(_combo: int):
+	aura.visible = GameManager.has_aura()
+	aura.modulate = GameManager.get_combo_aura_color()

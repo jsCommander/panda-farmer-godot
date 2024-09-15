@@ -11,7 +11,6 @@ class_name Shop
 @onready var eqip_icon := $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button/EqipIcon
 
 var selected_item: Item = null
-var items_dict = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,7 +19,6 @@ func _ready() -> void:
 		shop_item.update_item(item)
 		grid.add_child(shop_item)
 		shop_item.item_selected.connect(set_selected_item)
-		items_dict[item.id] = shop_item
 		
 		if item == GameManager.game_data.hand_item:
 			shop_item.eqipped = true
@@ -69,10 +67,6 @@ func _on_button_button_down() -> void:
 		
 		for shop_item in shop_items:
 			shop_item.eqipped = shop_item.item == selected_item
-
-func _on_close() -> void:
-	Input.action_press("open_shop")
-	Input.action_release("open_shop")
 
 
 func _on_next_button_button_down() -> void:

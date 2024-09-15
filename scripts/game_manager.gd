@@ -1,5 +1,7 @@
 extends Node
 
+const max_rounds := 15
+
 var panda: Panda
 var spawner: Spawner
 
@@ -22,9 +24,10 @@ enum GameState {
 var current_state: GameState = GameState.LEVEL
 var current_round: int = 0
 
-const max_rounds := 15
+var current_combo: int = 0
 
 signal game_state_changed(new_state: GameState)
+signal combo_changed(combo: int)
 
 func _ready():
 	_load_game()
@@ -49,9 +52,11 @@ func append_sheep(sheep: Sheep):
 	if sheep != correct_sheep:
 		incorect_audio.play()
 		sheep.remove()
+		set_combo(0)
 		return
 
 	sheep_tail.push_back(sheep)
+	set_combo(current_combo + 1)
 
 	for i in other_sheeps:
 		if i != null:
@@ -172,3 +177,28 @@ func _clear_sheeps():
 		i.remove()
 
 	sheep_tail = []
+
+func set_combo(combo: int):
+	current_combo = combo
+	combo_changed.emit(current_combo)
+
+func get_combo_aura_color() -> Color:
+	if current_combo > 15:
+		return Color.DARK_GOLDENROD
+
+	if current_combo > 12:
+		return Color.PURPLE
+
+	if current_combo > 9:
+		return Color.AQUA
+
+	if current_combo > 6:
+		return Color.RED
+		
+	if current_combo > 3:
+		return Color.GOLD
+
+	return Color.WHITE
+
+func has_aura() -> bool:
+	return current_combo > 3

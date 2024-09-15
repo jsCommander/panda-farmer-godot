@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dke4s08oovvnc"]
+
+[ext_resource type="Script" path="res://scripts/item.gd" id="1_aya43"]
+[ext_resource type="Texture2D" uid="uid://b1yrnfrkftgn1" path="res://assets/images/weapon/ruby.PNG" id="2_2g32b"]
+
+[resource]
+script = ExtResource("1_aya43")
+id = "ruby"
+name = ""
+price = 60
+texture = ExtResource("2_2g32b")
