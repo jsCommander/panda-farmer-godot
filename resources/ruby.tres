@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://b8ybtg63y58b4"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dke4s08oovvnc"]
 
 [ext_resource type="Script" path="res://scripts/item.gd" id="1_03an6"]
-[ext_resource type="Texture2D" uid="uid://cf4pbk0r5dwp5" path="res://assets/images/weapon/hachapuri.PNG" id="2_5ctpo"]
+[ext_resource type="Texture2D" uid="uid://b1yrnfrkftgn1" path="res://assets/images/weapon/ruby.PNG" id="2_xseh4"]
 
 [resource]
 script = ExtResource("1_03an6")
-id = "hachapuri"
+id = "ruby"
 name = ""
 price = 100
-texture = ExtResource("2_5ctpo")
+texture = ExtResource("2_xseh4")

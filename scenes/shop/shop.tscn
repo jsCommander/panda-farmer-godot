@@ -7,9 +7,9 @@
 [ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/sword.tres" id="4_6wtra"]
 [ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/chicken_leg.tres" id="5_sodo6"]
 [ext_resource type="Resource" uid="uid://cw5cbllgkt5q0" path="res://resources/fries.tres" id="6_7utop"]
-[ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/hachapuri.tres" id="7_0742g"]
+[ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/ruby.tres" id="7_0742g"]
 [ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="8_cljqd"]
-[ext_resource type="Resource" uid="uid://b8ybtg63y58b4" path="res://resources/ruby.tres" id="8_q7q5n"]
+[ext_resource type="Resource" uid="uid://b8ybtg63y58b4" path="res://resources/hachapuri.tres" id="8_q7q5n"]
 [ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/staff.tres" id="9_klhrb"]
 [ext_resource type="Texture2D" uid="uid://dgyibelroy2dn" path="res://assets/images/UI/eqip_icon.PNG" id="9_v625g"]
 [ext_resource type="Texture2D" uid="uid://cevh6uxodn0l3" path="res://assets/images/UI/next_icon.PNG" id="10_dy1ra"]
@@ -25,7 +25,7 @@ anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1280.0
 script = ExtResource("1_j3q0n")
-items = Array[ExtResource("2_e51to")]([ExtResource("3_n5iwm"), ExtResource("5_sodo6"), ExtResource("6_7utop"), ExtResource("4_6wtra"), ExtResource("7_0742g"), ExtResource("8_q7q5n"), ExtResource("9_klhrb")])
+items = Array[ExtResource("2_e51to")]([ExtResource("5_sodo6"), ExtResource("8_q7q5n"), ExtResource("6_7utop"), ExtResource("7_0742g"), ExtResource("3_n5iwm"), ExtResource("4_6wtra"), ExtResource("9_klhrb")])
 item_scene = ExtResource("1_y6uha")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]

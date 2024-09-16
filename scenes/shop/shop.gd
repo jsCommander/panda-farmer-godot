@@ -11,6 +11,7 @@ class_name Shop
 @onready var eqip_icon := $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button/EqipIcon
 
 var selected_item: Item = null
+var shop_item_scenes: Array[ShopItem]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,18 +20,13 @@ func _ready() -> void:
 		shop_item.update_item(item)
 		grid.add_child(shop_item)
 		shop_item.item_selected.connect(set_selected_item)
+		shop_item_scenes.append(shop_item)
 		
-		if item == GameManager.game_data.hand_item:
-			shop_item.eqipped = true
-			set_selected_item(GameManager.game_data.hand_item)
-
 	if selected_item == null:
 		set_selected_item(items[0])
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
+	_update_selected_and_eqipped_items()
+
 func set_selected_item(item: Item) -> void:
 	selected_item = item
 	
@@ -65,9 +61,12 @@ func _on_button_button_down() -> void:
 
 		var shop_items = grid.get_children() as Array[ShopItem]
 		
-		for shop_item in shop_items:
-			shop_item.eqipped = shop_item.item == selected_item
+	_update_selected_and_eqipped_items()
 
+func _update_selected_and_eqipped_items() -> void:
+	for shop_item in shop_item_scenes:
+		shop_item.eqipped = shop_item.item == GameManager.game_data.hand_item
+		shop_item.selected = shop_item.item == selected_item
 
 func _on_next_button_button_down() -> void:
 	GameManager._set_game_state(GameManager.GameState.LEVEL)

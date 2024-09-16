@@ -1,6 +1,6 @@
 extends Node
 
-const max_rounds := 15
+const max_rounds := 20
 
 var panda: Panda
 var spawner: Spawner
