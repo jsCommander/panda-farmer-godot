@@ -24,6 +24,7 @@ var current_state: GameState = GameState.LEVEL
 var current_round: int = 0
 
 var current_combo: int = 0
+var current_syllable: Syllable
 
 signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
@@ -35,6 +36,9 @@ func _ready():
 
 	incorect_audio.stream = load("res://assets/music/explosion.wav")
 	add_child(incorect_audio)
+
+	incorect_audio.volume_db = -20
+
 	correct_audio.stream = load("res://assets/music/powerUp.wav")
 	add_child(correct_audio)
 
@@ -50,6 +54,11 @@ func append_sheep(sheep: Sheep):
 		incorect_audio.play()
 		sheep.remove()
 		set_combo(0)
+
+		await incorect_audio.finished
+
+		SyllableManager.play_syllable(current_syllable.id)
+
 		return
 
 	sheep_tail.push_back(sheep)
@@ -124,14 +133,14 @@ func _setup_new_round():
 		_set_game_state(GameState.SHOP)
 		return
 
-	var syllable = SyllableManager.get_random_syllable()
+	current_syllable = SyllableManager.get_random_syllable()
 
-	var sheeps = spawner.spawn_array([syllable.name, _get_other_syllable(syllable).name, _get_other_syllable(syllable).name])
+	var sheeps = spawner.spawn_array([current_syllable.name, _get_other_syllable(current_syllable).name, _get_other_syllable(current_syllable).name])
 
 	correct_sheep = sheeps.pop_front()
 	other_sheeps = sheeps
 
-	SyllableManager.play_syllable(syllable.id)
+	SyllableManager.play_syllable(current_syllable.id)
 	current_round += 1
 
 func _get_other_syllable(correct_syllable: Syllable) -> Syllable:
