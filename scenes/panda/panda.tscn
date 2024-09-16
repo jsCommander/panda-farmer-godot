@@ -557,7 +557,6 @@ autoplay = "run"
 
 [node name="Aura" type="Sprite2D" parent="Rig"]
 position = Vector2(3, -20)
-scale = Vector2(0.9, 0.9)
 texture = ExtResource("2_8hyo7")
 
 [node name="L_hand" type="Sprite2D" parent="Rig"]

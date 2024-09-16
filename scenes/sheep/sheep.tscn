@@ -1,9 +1,8 @@
-[gd_scene load_steps=19 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=18 format=3 uid="uid://biltolwaq5exj"]
 
 [ext_resource type="Script" path="res://scenes/sheep/sheep.gd" id="1_ja2x6"]
 [ext_resource type="Texture2D" uid="uid://bm67vvom8wfda" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
 [ext_resource type="Texture2D" uid="uid://cx10804i0j2x2" path="res://assets/images/sheep/BL_leg.PNG" id="2_nhfvg"]
-[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="3_obl4k"]
 [ext_resource type="Texture2D" uid="uid://c7fu6c8bgh1r4" path="res://assets/images/sheep/FL_leg.PNG" id="4_0w4f0"]
 [ext_resource type="Texture2D" uid="uid://d3rlpjspc6sqj" path="res://assets/images/sheep/body.PNG" id="4_c5uj8"]
 [ext_resource type="Texture2D" uid="uid://bih22knrgfad2" path="res://assets/images/sheep/FR_leg.PNG" id="5_pa5n8"]
@@ -568,7 +567,7 @@ _data = {
 size = Vector2(119, 120)
 
 [sub_resource type="LabelSettings" id="LabelSettings_rnr5a"]
-font_size = 42
+font_size = 64
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
@@ -577,8 +576,6 @@ y_sort_enabled = true
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_ja2x6")
-speed = 250
-min_distance = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_i4c2b")
@@ -590,6 +587,7 @@ libraries = {
 }
 
 [node name="Rig" type="Node2D" parent="."]
+scale = Vector2(1.2, 1.2)
 
 [node name="BL-leg" type="Sprite2D" parent="Rig"]
 position = Vector2(-26, 22)
@@ -636,12 +634,6 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_qpbs7")
 region_rect = Rect2(257, 17, 50.3545, 44)
 
-[node name="InfoPanel" parent="." instance=ExtResource("3_obl4k")]
-offset_left = -60.0
-offset_top = -136.0
-offset_right = 60.0
-offset_bottom = -63.0
-
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 2
 monitorable = false
@@ -658,12 +650,16 @@ volume_db = 10.0
 stream = ExtResource("10_g8p2i")
 volume_db = 10.0
 
-[node name="Text" type="Label" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="."]
+offset_left = -96.0
+offset_top = -213.0
+offset_right = 95.0
+offset_bottom = -77.0
+
+[node name="Text" type="Label" parent="PanelContainer"]
 z_index = 1
-offset_left = -44.0
-offset_top = -128.0
-offset_right = 50.0
-offset_bottom = -70.0
+layout_mode = 2
+size_flags_horizontal = 4
 text = "TEST"
 label_settings = SubResource("LabelSettings_rnr5a")
 

@@ -5,7 +5,6 @@ const max_rounds := 15
 var panda: Panda
 var spawner: Spawner
 
-var sheep_tail: Array[Sheep] = []
 var correct_sheep: Sheep
 var other_sheeps: Array[Sheep] = []
 
@@ -49,7 +48,7 @@ func set_spawner(new_spawner: Spawner):
 	spawner = new_spawner
 	_setup_new_round()
 
-func append_sheep(sheep: Sheep):
+func handle_sheep_hit(sheep: Sheep):
 	if sheep != correct_sheep:
 		incorect_audio.play()
 		sheep.remove()
@@ -61,7 +60,8 @@ func append_sheep(sheep: Sheep):
 
 		return
 
-	sheep_tail.push_back(sheep)
+	sheep.remove()
+
 	set_combo(current_combo + 1)
 
 	for i in other_sheeps:
@@ -69,8 +69,6 @@ func append_sheep(sheep: Sheep):
 			i.remove()
 		
 	other_sheeps = []
-	evolve_sheeps()
-	_rearange_sheeps()
 	
 	game_data.increment_star_count(get_combo_modifier())
 
@@ -78,55 +76,6 @@ func append_sheep(sheep: Sheep):
 	await correct_audio.finished
 
 	_setup_new_round()
-
-func _rearange_sheeps():
-	if sheep_tail.size() == 0:
-		return
-
-	var first_sheep = sheep_tail[0]
-
-	first_sheep.set_follow_target(panda)
-
-	for i in range(1, sheep_tail.size()):
-		var current_sheep = sheep_tail[i]
-		var previous_sheep = sheep_tail[i - 1]
-		current_sheep.set_follow_target(previous_sheep)
-
-func evolve_sheeps():
-	var normal_sheep_indexes = []
-	var golden_sheep_indexes = []
-
-	for i in range(sheep_tail.size()):
-		var current_sheep = sheep_tail[i]
-
-		if current_sheep.sheep_type == Sheep.SheepType.NORMAL:
-			normal_sheep_indexes.push_back(i)
-		elif current_sheep.sheep_type == Sheep.SheepType.GOLDEN:
-			golden_sheep_indexes.push_back(i)
-
-
-	if normal_sheep_indexes.size() > 2:
-		var sheep_to_evolve = sheep_tail[normal_sheep_indexes[0]]
-		sheep_to_evolve.update_sheep_type(Sheep.SheepType.GOLDEN)
-
-		for i in range(1, normal_sheep_indexes.size()):
-			var current_sheep = sheep_tail[normal_sheep_indexes[i]]
-			current_sheep.remove()
-			sheep_tail[normal_sheep_indexes[i]] = null
-
-
-	if golden_sheep_indexes.size() > 2:
-		var sheep_to_evolve = sheep_tail[golden_sheep_indexes[0]]
-		sheep_to_evolve.update_sheep_type(Sheep.SheepType.DIAMOND)
-
-		for i in range(1, golden_sheep_indexes.size()):
-			var current_sheep = sheep_tail[golden_sheep_indexes[i]]
-			current_sheep.remove()
-			sheep_tail[golden_sheep_indexes[i]] = null
-
-	# Удаляем пустые элементы
-	sheep_tail = sheep_tail.filter(func(x): return x != null)
-
 
 func _setup_new_round():
 	if current_round >= max_rounds:
@@ -167,18 +116,9 @@ func _set_game_state(new_state: GameState):
 	if new_state == GameState.LEVEL:
 		current_round = 0
 		_setup_new_round()
-		
-	if new_state == GameState.SHOP:
-		_clear_sheeps()
 
 	current_state = new_state
 	game_state_changed.emit(new_state)
-
-func _clear_sheeps():
-	for i in sheep_tail:
-		i.remove()
-
-	sheep_tail = []
 
 func set_combo(combo: int):
 	current_combo = combo
