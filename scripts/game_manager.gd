@@ -32,10 +32,8 @@ signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
 
 func _ready():
-	# _load_game()
+	_load_game()
 	
-	_reset_game_data()
-
 	incorect_audio.stream = load("res://assets/music/explosion.wav")
 	add_child(incorect_audio)
 
@@ -92,21 +90,19 @@ func _setup_new_round():
 
 	current_syllable = syllablies_data.get_next_syllable()
 
-	var sheeps = spawner.spawn_array([current_syllable.name, _get_other_syllable(current_syllable).name, _get_other_syllable(current_syllable).name])
+	var syllablies_to_spawn := [
+		current_syllable.name,
+		syllablies_data.get_other_syllable(current_syllable).name,
+		syllablies_data.get_other_syllable(current_syllable).name
+	]
+
+	var sheeps = spawner.spawn_array(syllablies_to_spawn)
 
 	correct_sheep = sheeps.pop_front()
 	other_sheeps = sheeps
 
 	syllablies_data.play_syllable(current_syllable.id)
 	current_round += 1
-
-func _get_other_syllable(correct_syllable: Syllable) -> Syllable:
-	var syllable := syllablies_data.get_random_syllable()
-
-	while syllable.id == correct_syllable.id:
-		syllable = syllablies_data.get_random_syllable()
-
-	return syllable
 
 func _save_game():
 	ResourceSaver.save(game_data, game_data_path)
@@ -123,6 +119,7 @@ func _load_game():
 		game_data = data
 	else:
 		game_data = GameData.new()
+		ResourceSaver.save(game_data, game_data_path)
 
 	var syllable_data: SyllabliesData = ResourceLoader.load(syllablies_data_path)
 
@@ -130,8 +127,7 @@ func _load_game():
 		syllablies_data = syllable_data
 	else:
 		syllablies_data = SyllabliesData.new()
-
-	_save_game()
+		ResourceSaver.save(syllablies_data, syllablies_data_path)
 
 
 func _set_game_state(new_state: GameState):

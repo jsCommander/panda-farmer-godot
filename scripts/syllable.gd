@@ -1,14 +1,14 @@
-extends Resource
+extends RefCounted
 
 class_name Syllable
 
-@export var id: String
-@export var name: String
-@export var correct_count: int
-@export var total_count: int
-@export var percent: int
+var id: String
+var name: String
+var correct_count: int
+var total_count: int
+var percent: int
 
-func _init(_id: String, _name: String):
+func init(_id: String, _name: String):
 	id = _id
 	name = _name
 	correct_count = 0
@@ -21,7 +21,7 @@ func update_stats(correct: bool):
 	if correct:
 		correct_count += 1
 
-	if total_count < 2:
+	if total_count < 4:
 		percent = 0
 	else:
 		percent = round(correct_count * 100 / total_count)

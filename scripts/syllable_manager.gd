@@ -19,7 +19,10 @@ func add_syllable(id: String, name: String):
 	if syllables.has(id):
 		return
 
-	syllables[id] = Syllable.new(id, name)
+	var syllable = Syllable.new()
+	syllable.init(id, name)
+
+	syllables[id] = syllable
 
 func get_syllable(id: String) -> Syllable:
 	return syllables.get(id)
@@ -28,6 +31,14 @@ func get_random_syllable() -> Syllable:
 	var keys = syllables.keys()
 	var random_key = keys[randi() % keys.size()]
 	return syllables.get(random_key)
+
+func get_other_syllable(banned_syllable: Syllable) -> Syllable:
+	var syllable := get_random_syllable()
+
+	while syllable.id == banned_syllable.id:
+		syllable = get_random_syllable()
+
+	return syllable
 
 func play_syllable(id: String):
 	var syllable = syllables.get(id)
@@ -44,8 +55,10 @@ func update_syllable_stats(id: String, correct: bool):
 func get_next_syllable() -> Syllable:
 	var min_percent = 100
 	var min_key: String
+
+	var syllables_array = syllables.values() as Array[Syllable]
 	
-	for syl in syllables.values():
+	for syl in syllables_array:
 		if syl.percent < min_percent:
 			min_percent = syl.percent
 			min_key = syl.id
