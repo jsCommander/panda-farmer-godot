@@ -144,19 +144,19 @@ func set_combo(combo: int):
 
 func get_combo_aura_color() -> Color:
 	if current_combo > 15:
-		return Color.CRIMSON
-
-	if current_combo > 12:
 		return Color.PURPLE
 
+	if current_combo > 12:
+		return Color.RED
+
 	if current_combo > 9:
-		return Color.AQUA
+		return Color.GOLD
 
 	if current_combo > 6:
-		return Color.RED
+		return Color.AQUA
 		
 	if current_combo > 3:
-		return Color.GOLD
+		return Color.GREEN
 
 	return Color.WHITE
 
