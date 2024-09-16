@@ -11,8 +11,11 @@ var other_sheeps: Array[Sheep] = []
 var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
 
-var game_data: GameDataResource
+var game_data: GameData
 var game_data_path := "user://game_data.tres"
+
+var syllablies_data: SyllabliesData
+var syllablies_data_path := "user://syllable_data.tres"
 
 enum GameState {
 	LEVEL,
@@ -29,9 +32,9 @@ signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
 
 func _ready():
-	_load_game()
+	# _load_game()
 	
-	game_data = GameDataResource.new()
+	_reset_game_data()
 
 	incorect_audio.stream = load("res://assets/music/explosion.wav")
 	add_child(incorect_audio)
@@ -56,10 +59,14 @@ func handle_sheep_hit(sheep: Sheep):
 
 		await incorect_audio.finished
 
-		SyllableManager.play_syllable(current_syllable.id)
+		syllablies_data.play_syllable(current_syllable.id)
+		syllablies_data.update_syllable_stats(current_syllable.id, false)
+
+		_save_game()
 
 		return
 
+	syllablies_data.update_syllable_stats(current_syllable.id, true)
 	sheep.remove()
 
 	set_combo(current_combo + 1)
@@ -75,6 +82,7 @@ func handle_sheep_hit(sheep: Sheep):
 	correct_audio.play()
 	await correct_audio.finished
 
+	_save_game()
 	_setup_new_round()
 
 func _setup_new_round():
@@ -82,35 +90,49 @@ func _setup_new_round():
 		_set_game_state(GameState.SHOP)
 		return
 
-	current_syllable = SyllableManager.get_random_syllable()
+	current_syllable = syllablies_data.get_next_syllable()
 
 	var sheeps = spawner.spawn_array([current_syllable.name, _get_other_syllable(current_syllable).name, _get_other_syllable(current_syllable).name])
 
 	correct_sheep = sheeps.pop_front()
 	other_sheeps = sheeps
 
-	SyllableManager.play_syllable(current_syllable.id)
+	syllablies_data.play_syllable(current_syllable.id)
 	current_round += 1
 
 func _get_other_syllable(correct_syllable: Syllable) -> Syllable:
-	var syllable := SyllableManager.get_random_syllable()
+	var syllable := syllablies_data.get_random_syllable()
 
 	while syllable.id == correct_syllable.id:
-		syllable = SyllableManager.get_random_syllable()
+		syllable = syllablies_data.get_random_syllable()
 
 	return syllable
 
 func _save_game():
 	ResourceSaver.save(game_data, game_data_path)
+	ResourceSaver.save(syllablies_data, syllablies_data_path)
+
+func _reset_game_data():
+	game_data = GameData.new()
+	syllablies_data = SyllabliesData.new()
 
 func _load_game():
-	var data = ResourceLoader.load(game_data_path)
+	var data: GameData = ResourceLoader.load(game_data_path)
 
 	if data != null:
 		game_data = data
 	else:
-		game_data = GameDataResource.new()
-		_save_game()
+		game_data = GameData.new()
+
+	var syllable_data: SyllabliesData = ResourceLoader.load(syllablies_data_path)
+
+	if syllable_data != null:
+		syllablies_data = syllable_data
+	else:
+		syllablies_data = SyllabliesData.new()
+
+	_save_game()
+
 
 func _set_game_state(new_state: GameState):
 	if new_state == GameState.LEVEL:

@@ -71,3 +71,21 @@ size_flags_horizontal = 3
 text = "x20"
 label_settings = SubResource("LabelSettings_cijdy")
 horizontal_alignment = 1
+
+[node name="Progress" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_bottom = 128.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ProgressBar" type="ProgressBar" parent="Progress"]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+step = 1.0

@@ -24,7 +24,6 @@ general/text_to_speech=true
 GameManager="*res://scripts/game_manager.gd"
 Logger="*res://utils/logger.gd"
 Globals="*res://scripts/globals.gd"
-SyllableManager="*res://scripts/syllable_manager.gd"
 
 [display]
 

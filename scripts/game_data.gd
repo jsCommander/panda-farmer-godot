@@ -1,6 +1,6 @@
 extends Resource
 
-class_name GameDataResource
+class_name GameData
 
 @export var star_count: int = 0
 @export var unblocked_items: Dictionary = {}

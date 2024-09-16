@@ -1,16 +1,24 @@
-extends Node
+extends Resource
+
+class_name SyllabliesData
 
 # Словарь для хранения всех слогов
-var syllables: Dictionary = {}
+@export var syllables: Dictionary = {}
+@export var current_progress: int = 0
 
 var voice_id: String
 
-func _ready():
+signal progress_changed(percent: int)
+
+func _init():
 	var voices := DisplayServer.tts_get_voices_for_language("ru")
 	self.voice_id = voices[0]
 	_init_syllablies()
 
 func add_syllable(id: String, name: String):
+	if syllables.has(id):
+		return
+
 	syllables[id] = Syllable.new(id, name)
 
 func get_syllable(id: String) -> Syllable:
@@ -24,6 +32,33 @@ func get_random_syllable() -> Syllable:
 func play_syllable(id: String):
 	var syllable = syllables.get(id)
 	DisplayServer.tts_speak(syllable.name, voice_id)
+
+func update_syllable_stats(id: String, correct: bool):
+	var syllable = syllables.get(id)
+	syllable.update_stats(correct)
+
+	current_progress = get_avg_progress()
+
+	progress_changed.emit(current_progress)
+
+func get_next_syllable() -> Syllable:
+	var min_percent = 100
+	var min_key: String
+	
+	for syl in syllables.values():
+		if syl.percent < min_percent:
+			min_percent = syl.percent
+			min_key = syl.id
+	
+	return syllables.get(min_key)
+
+func get_avg_progress() -> int:
+	var total_percent = 0
+	
+	for syl in syllables.values():
+		total_percent += syl.percent
+	
+	return round(total_percent / syllables.size())
 
 func _init_syllablies():
 	add_syllable("dom", "Дом")
