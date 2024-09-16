@@ -7,5 +7,5 @@
 script = ExtResource("1_y1d82")
 id = "chicken_leg"
 name = "куриная ножка"
-price = 15
+price = 40
 texture = ExtResource("2_xlffk")

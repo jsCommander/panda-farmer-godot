@@ -11,7 +11,6 @@ var other_sheeps: Array[Sheep] = []
 
 var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
-var score_audio := AudioStreamPlayer.new()
 
 var game_data: GameDataResource
 var game_data_path := "user://game_data.tres"
@@ -38,8 +37,6 @@ func _ready():
 	add_child(incorect_audio)
 	correct_audio.stream = load("res://assets/music/powerUp.wav")
 	add_child(correct_audio)
-	score_audio.stream = load("res://assets/music/pickupCoin.wav")
-	add_child(score_audio)
 
 func set_panda(new_panda: Node2D):
 	panda = new_panda
@@ -65,7 +62,8 @@ func append_sheep(sheep: Sheep):
 	other_sheeps = []
 	evolve_sheeps()
 	_rearange_sheeps()
-	_update_score()
+	
+	game_data.increment_star_count(get_combo_modifier())
 
 	correct_audio.play()
 	await correct_audio.finished
@@ -84,11 +82,6 @@ func _rearange_sheeps():
 		var current_sheep = sheep_tail[i]
 		var previous_sheep = sheep_tail[i - 1]
 		current_sheep.set_follow_target(previous_sheep)
-
-func _update_score():
-	score_audio.play()
-	game_data.increment_star_count(1)
-	# _save_game()
 
 func evolve_sheeps():
 	var normal_sheep_indexes = []
@@ -184,7 +177,7 @@ func set_combo(combo: int):
 
 func get_combo_aura_color() -> Color:
 	if current_combo > 15:
-		return Color.DARK_GOLDENROD
+		return Color.CRIMSON
 
 	if current_combo > 12:
 		return Color.PURPLE
@@ -202,3 +195,21 @@ func get_combo_aura_color() -> Color:
 
 func has_aura() -> bool:
 	return current_combo > 3
+
+func get_combo_modifier() -> int:
+	if current_combo > 15:
+		return 6
+
+	if current_combo > 12:
+		return 5
+
+	if current_combo > 9:
+		return 4
+
+	if current_combo > 6:
+		return 3
+
+	if current_combo > 3:
+		return 2
+
+	return 1

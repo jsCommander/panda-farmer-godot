@@ -7,5 +7,5 @@
 script = ExtResource("1_wlwrp")
 id = "sword"
 name = "меч"
-price = 30
+price = 60
 texture = ExtResource("2_e6oyg")

@@ -7,5 +7,5 @@
 script = ExtResource("1_03an6")
 id = "hachapuri"
 name = ""
-price = 60
+price = 100
 texture = ExtResource("2_5ctpo")
