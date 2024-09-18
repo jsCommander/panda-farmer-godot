@@ -5,7 +5,7 @@ class_name Shop
 @export var items: Array[Item]
 @export var item_scene: PackedScene
 
-@onready var grid := $PanelContainer/MarginContainer/VBoxContainer/GridContainer
+@onready var grid := $PanelContainer/MarginContainer/VBoxContainer/VScrollBar/GridContainer
 @onready var price_label := $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button/PriceBlock/PriceLabel
 @onready var price_block := $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button/PriceBlock
 @onready var eqip_icon := $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button/EqipIcon
