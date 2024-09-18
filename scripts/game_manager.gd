@@ -113,21 +113,24 @@ func _reset_game_data():
 	syllablies_data = SyllabliesData.new()
 
 func _load_game():
-	var data: GameData = ResourceLoader.load(game_data_path)
+	var new_game_data: GameData = GameData.new()
+	var new_syllablies_data: SyllabliesData = SyllabliesData.new()
 
-	if data != null:
-		game_data = data
-	else:
-		game_data = GameData.new()
+	var old_game_data: GameData = ResourceLoader.load(game_data_path)
+
+	if old_game_data == null or old_game_data.save_version != new_game_data.save_version:
+		game_data = new_game_data
 		ResourceSaver.save(game_data, game_data_path)
-
-	var syllable_data: SyllabliesData = ResourceLoader.load(syllablies_data_path)
-
-	if syllable_data != null:
-		syllablies_data = syllable_data
 	else:
-		syllablies_data = SyllabliesData.new()
+		game_data = old_game_data
+
+	var old_syllablies_data: SyllabliesData = ResourceLoader.load(syllablies_data_path)
+
+	if old_syllablies_data == null or old_syllablies_data.save_version != new_syllablies_data.save_version:
+		syllablies_data = new_syllablies_data
 		ResourceSaver.save(syllablies_data, syllablies_data_path)
+	else:
+		syllablies_data = old_syllablies_data
 
 
 func _set_game_state(new_state: GameState):
