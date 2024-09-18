@@ -1,8 +1,8 @@
-extends Control
+extends HBoxContainer
 
 @onready var star_count := $Score/HBoxContainer/Label
 @onready var combo_count := $Combo/Count
-@onready var aura := $Combo/TextureRect
+@onready var aura := $Combo/Sprite2D
 @onready var progress := $Progress/ProgressBar
 
 func _ready() -> void:

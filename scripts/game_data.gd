@@ -2,7 +2,7 @@ extends Resource
 
 class_name GameData
 
-@export var save_version = 2
+@export var save_version = 1
 
 @export var star_count: int = 0
 @export var unblocked_items: Dictionary = {}

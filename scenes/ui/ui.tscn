@@ -10,18 +10,16 @@ font_size = 64
 [sub_resource type="LabelSettings" id="LabelSettings_cijdy"]
 font_size = 64
 
-[node name="Control" type="Control"]
-custom_minimum_size = Vector2(1920, 256)
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Control" type="HBoxContainer"]
+custom_minimum_size = Vector2(1920, 0)
+offset_right = 1919.0
+offset_bottom = 152.0
 script = ExtResource("1_tku1b")
 
 [node name="Score" type="MarginContainer" parent="."]
-layout_mode = 1
-offset_right = 229.0
-offset_bottom = 152.0
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
@@ -43,27 +41,19 @@ text = "50"
 label_settings = SubResource("LabelSettings_75a7e")
 
 [node name="Combo" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -135.0
-offset_right = 135.0
-offset_bottom = 219.0
-grow_horizontal = 2
-size_flags_horizontal = 4
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 6
 size_flags_vertical = 0
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="TextureRect" type="TextureRect" parent="Combo"]
-modulate = Color(0.921569, 1, 1, 1)
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+[node name="Sprite2D" type="Sprite2D" parent="Combo"]
+position = Vector2(87.4999, 76)
+scale = Vector2(0.936893, 0.689535)
 texture = ExtResource("3_tc5bc")
-expand_mode = 1
 
 [node name="Count" type="Label" parent="Combo"]
 layout_mode = 2
@@ -73,13 +63,9 @@ label_settings = SubResource("LabelSettings_cijdy")
 horizontal_alignment = 1
 
 [node name="Progress" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -320.0
-offset_bottom = 128.0
-grow_horizontal = 0
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32

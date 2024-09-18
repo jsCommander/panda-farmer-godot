@@ -8,7 +8,7 @@ enum Level {
 	ADVANCED
 }
 
-@export var save_version = 3
+@export var save_version = 1
 
 @export var begginer_syllables: Dictionary = {}
 @export var intermediate_syllables: Dictionary = {}
