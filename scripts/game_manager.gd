@@ -1,6 +1,6 @@
 extends Node
 
-const max_rounds := 1
+const max_rounds := 20
 
 var panda: Panda
 var spawner: Spawner
@@ -12,10 +12,7 @@ var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
 
 var game_data: GameData
-var game_data_path := "user://game_data.tres"
-
 var syllablies_data: SyllabliesData
-var syllablies_data_path := "user://syllable_data.tres"
 
 enum GameState {
 	LEVEL,
@@ -105,33 +102,16 @@ func _setup_new_round():
 	current_round += 1
 
 func _save_game():
-	ResourceSaver.save(game_data, game_data_path)
-	ResourceSaver.save(syllablies_data, syllablies_data_path)
+	GameData.save(game_data)
+	SyllabliesData.save(syllablies_data)
 
 func _reset_game_data():
 	game_data = GameData.new()
 	syllablies_data = SyllabliesData.new()
 
 func _load_game():
-	var new_game_data: GameData = GameData.new()
-	var new_syllablies_data: SyllabliesData = SyllabliesData.new()
-
-	var old_game_data: GameData = ResourceLoader.load(game_data_path)
-
-	if old_game_data == null or old_game_data.save_version != new_game_data.save_version:
-		game_data = new_game_data
-		ResourceSaver.save(game_data, game_data_path)
-	else:
-		game_data = old_game_data
-
-	var old_syllablies_data: SyllabliesData = ResourceLoader.load(syllablies_data_path)
-
-	if old_syllablies_data == null or old_syllablies_data.save_version != new_syllablies_data.save_version:
-		syllablies_data = new_syllablies_data
-		ResourceSaver.save(syllablies_data, syllablies_data_path)
-	else:
-		syllablies_data = old_syllablies_data
-
+	game_data = GameData.load()
+	syllablies_data = SyllabliesData.load()
 
 func _set_game_state(new_state: GameState):
 	if new_state == GameState.LEVEL:

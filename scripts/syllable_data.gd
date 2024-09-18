@@ -8,8 +8,10 @@ enum Level {
 	ADVANCED
 }
 
-@export var save_version = 1
+static var save_version = 1
+static var data_path := "user://syllable_data.tres"
 
+@export var current_save_version = 1
 @export var begginer_syllables: Dictionary = {}
 @export var intermediate_syllables: Dictionary = {}
 @export var advanced_syllables: Dictionary = {}
@@ -20,6 +22,18 @@ var voice_id: String
 
 signal progress_changed(percent: int)
 signal level_changed(level: Level)
+
+static func save(data: SyllabliesData):
+	data.current_save_version = save_version
+	ResourceSaver.save(data, data_path)
+
+static func load() -> SyllabliesData:
+	var old_syllablies_data: SyllabliesData = ResourceLoader.load(data_path)
+
+	if old_syllablies_data == null or old_syllablies_data.current_save_version != save_version:
+		return SyllabliesData.new()
+	else:
+		return old_syllablies_data
 
 func _init():
 	var voices := DisplayServer.tts_get_voices_for_language("ru")
