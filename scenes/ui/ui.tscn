@@ -11,9 +11,10 @@ font_size = 64
 font_size = 64
 
 [node name="Control" type="HBoxContainer"]
-custom_minimum_size = Vector2(1920, 0)
-offset_right = 1919.0
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 152.0
+grow_horizontal = 2
 script = ExtResource("1_tku1b")
 
 [node name="Score" type="MarginContainer" parent="."]

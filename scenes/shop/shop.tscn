@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bro0a11qrgxqu"]
+[gd_scene load_steps=17 format=3 uid="uid://bro0a11qrgxqu"]
 
 [ext_resource type="Script" path="res://scenes/shop/shop.gd" id="1_j3q0n"]
 [ext_resource type="PackedScene" uid="uid://chby8s815pevj" path="res://scenes/shop/shop_item.tscn" id="1_y6uha"]
@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/staff.tres" id="9_klhrb"]
 [ext_resource type="Texture2D" uid="uid://dgyibelroy2dn" path="res://assets/images/UI/eqip_icon.PNG" id="9_v625g"]
 [ext_resource type="Texture2D" uid="uid://cevh6uxodn0l3" path="res://assets/images/UI/next_icon.PNG" id="10_dy1ra"]
+[ext_resource type="Resource" uid="uid://c65t0bk1nao5w" path="res://resources/demon_sword.tres" id="10_xx16j"]
+[ext_resource type="Resource" uid="uid://brh05jv6ldao7" path="res://resources/carrot.tres" id="11_q4adc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wt1h7"]
 font_size = 68
@@ -20,11 +22,11 @@ outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Shop" type="CenterContainer"]
-custom_minimum_size = Vector2(1920, 1280)
+custom_minimum_size = Vector2(1920, 1080)
 offset_right = 1920.0
-offset_bottom = 1280.0
+offset_bottom = 1080.0
 script = ExtResource("1_j3q0n")
-items = Array[ExtResource("2_e51to")]([ExtResource("5_sodo6"), ExtResource("8_q7q5n"), ExtResource("6_7utop"), ExtResource("7_0742g"), ExtResource("3_n5iwm"), ExtResource("4_6wtra"), ExtResource("9_klhrb")])
+items = Array[ExtResource("2_e51to")]([ExtResource("5_sodo6"), ExtResource("8_q7q5n"), ExtResource("6_7utop"), ExtResource("7_0742g"), ExtResource("3_n5iwm"), ExtResource("4_6wtra"), ExtResource("9_klhrb"), ExtResource("10_xx16j"), ExtResource("11_q4adc")])
 item_scene = ExtResource("1_y6uha")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]

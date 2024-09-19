@@ -621,7 +621,7 @@ rotation = 1.34457
 scale = Vector2(0.5, 0.5)
 
 [node name="Weapon" type="Sprite2D" parent="Rig/R_hand"]
-position = Vector2(41.6607, -51.7077)
+position = Vector2(44.3524, -63.402)
 rotation = 0.292851
 offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)

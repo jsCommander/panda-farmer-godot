@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7lqy7ae1a6mi"
-path="res://.godot/imported/Selection Mask.PNG-8ac6105be462670ceb4003803d781228.ctex"
+uid="uid://owbq444267wy"
+path="res://.godot/imported/carrot.PNG-6d301d295fb9fb71f4ddf06bf7c60e00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/Selection Mask.PNG"
-dest_files=["res://.godot/imported/Selection Mask.PNG-8ac6105be462670ceb4003803d781228.ctex"]
+source_file="res://assets/images/weapon/carrot.PNG"
+dest_files=["res://.godot/imported/carrot.PNG-6d301d295fb9fb71f4ddf06bf7c60e00.ctex"]
 
 [params]
 
