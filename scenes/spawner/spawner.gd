@@ -23,8 +23,6 @@ func spawn(text: String, spawn_position: Vector2) -> Sheep:
 	sheep.set_text(text)
 	spawn_count += 1
 
-
-	Logger.info("spawned " + sheep.name)
 	return sheep
 
 func spawn_array(texts: Array) -> Array[Sheep]:

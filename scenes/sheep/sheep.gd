@@ -25,11 +25,6 @@ var current_state: SheepState
 func _ready():
 	_set_state(SheepState.IDLE)
 
-func set_follow_target(target: Node2D):
-	follow_target = target
-	Logger.debug("Sheep follow target set to " + target.name)
-	_set_state(SheepState.RUN)
-
 func _on_panda_hit(body: Node2D):
 	if !follow_target and body.is_in_group("panda"):
 		GameManager.handle_sheep_hit(self)

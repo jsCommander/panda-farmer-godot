@@ -2,26 +2,20 @@ extends Resource
 
 class_name SyllabliesData
 
-enum Level {
-	BEGINER,
-	INTERMEDIATE,
-	ADVANCED
-}
-
 static var save_version = 1
 static var data_path := "user://syllable_data.tres"
 
 @export var current_save_version = 1
-@export var begginer_syllables: Dictionary = {}
-@export var intermediate_syllables: Dictionary = {}
-@export var advanced_syllables: Dictionary = {}
+@export var syllables: Dictionary = {}
 @export var current_progress: int = 0
-@export var current_level: Level = Level.BEGINER
+@export var current_level: Syllable.DIFFICULTY = Syllable.DIFFICULTY.BEGINNER
 
 var voice_id: String
 
+var learning_syllables: Array[Syllable] = []
+var current_learning_batch: Array[Syllable] = []
+
 signal progress_changed(percent: int)
-signal level_changed(level: Level)
 
 static func save(data: SyllabliesData):
 	data.current_save_version = save_version
@@ -38,15 +32,14 @@ static func load() -> SyllabliesData:
 func _init():
 	var voices := DisplayServer.tts_get_voices_for_language("ru")
 	self.voice_id = voices[0]
-	_init_beginner_syllablies()
-	_init_intermediate_syllablies()
-	_init_advanced_syllablies()
 
-func add_syllable(id: String, name: String, level: Level):
+	_init_syllablies()
+	_init_learning_syllables()
+	_init_current_learn_batch()
+
+func _add_syllable(id: String, name: String, difficulty: Syllable.DIFFICULTY):
 	var syllable = Syllable.new()
-	syllable.init(id, name)
-
-	var syllables = get_syllable_dictionary(level)
+	syllable.init(id, name, difficulty)
 
 	if syllables.has(id):
 		return
@@ -55,12 +48,9 @@ func add_syllable(id: String, name: String, level: Level):
 
 
 func get_random_syllable() -> Syllable:
-	var syllables = get_syllable_dictionary(current_level)
+	var random_index = randi() % learning_syllables.size()
 
-	var keys = syllables.keys()
-	var random_key = keys[randi() % keys.size()]
-
-	return syllables.get(random_key)
+	return learning_syllables[random_index]
 
 func get_other_syllable(banned_syllable: Syllable) -> Syllable:
 	var syllable := get_random_syllable()
@@ -71,216 +61,224 @@ func get_other_syllable(banned_syllable: Syllable) -> Syllable:
 	return syllable
 
 func play_syllable(id: String):
-	var syllable = get_syllable_dictionary(current_level).get(id)
+	var syllable = syllables.get(id)
 	DisplayServer.tts_speak(syllable.name, voice_id)
 
 func update_syllable_stats(id: String, correct: bool):
-	var syllable = get_syllable_dictionary(current_level).get(id)
+	var syllable = syllables.get(id)
 	syllable.update_stats(correct)
 
 	current_progress = get_avg_progress()
 
-	if current_progress >= 80:
-		match current_level:
-			Level.BEGINER:
-				current_level = Level.INTERMEDIATE
-			Level.INTERMEDIATE:
-				current_level = Level.ADVANCED
-
-		current_progress = get_avg_progress()
-
 	progress_changed.emit(current_progress)
 
 func get_next_syllable() -> Syllable:
-	var min_percent = 100
-	var min_key: String
+	if current_learning_batch.size() == 0:
+		_init_current_learn_batch()
 
-	var syllables = get_syllable_dictionary(current_level)
+	var syllable = current_learning_batch.pop_front()
 
-	var syllables_array = syllables.values() as Array[Syllable]
-	
-	for syl in syllables_array:
-		if syl.percent < min_percent:
-			min_percent = syl.percent
-			min_key = syl.id
-	
-	return syllables.get(min_key)
+	return syllable
 
 func get_avg_progress() -> int:
-	var total_percent = 0
-
-	var syllables = get_syllable_dictionary(current_level)
+	var total = 0
 	
 	for syl in syllables.values():
-		total_percent += syl.percent
+		total += syl.moving_learn_rating
 	
-	return round(total_percent / syllables.size())
+	return round(total * 100 / syllables.size())
 
-func get_syllable_dictionary(level: Level) -> Dictionary:
-	match level:
-		Level.BEGINER:
-			return begginer_syllables
-		Level.INTERMEDIATE:
-			return intermediate_syllables
-		Level.ADVANCED:
-			return advanced_syllables
-			
-	assert(true, "can't get dict")
+func _init_current_learn_batch():
+	const BATCH_SIZE = 50
+	const NEW_SYLLABLES_COUNT = 3
+	const NEW_SYLLABLES_REPEAT_COUNT = 5
+	
+	var batch: Array[Syllable] = []
 
-	return {}
-
-func _init_beginner_syllablies():
-	add_syllable("ba", "Ба", Level.BEGINER)
-	add_syllable("va", "Ва", Level.BEGINER)
-	add_syllable("ga", "Га", Level.BEGINER)
-	add_syllable("da", "Да", Level.BEGINER)
-	add_syllable("za", "За", Level.BEGINER)
-	add_syllable("ka", "Ка", Level.BEGINER)
-	add_syllable("la", "Ла", Level.BEGINER)
-	add_syllable("ma", "Ма", Level.BEGINER)
-	add_syllable("na", "На", Level.BEGINER)
-	add_syllable("pa", "Па", Level.BEGINER)
-	add_syllable("ra", "Ра", Level.BEGINER)
-	add_syllable("sa", "Са", Level.BEGINER)
-	add_syllable("ta", "Та", Level.BEGINER)
-	add_syllable("fa", "Фа", Level.BEGINER)
-	add_syllable("ha", "Ха", Level.BEGINER)
-	add_syllable("bo", "Бо", Level.BEGINER)
-	add_syllable("vo", "Во", Level.BEGINER)
-	add_syllable("go", "Го", Level.BEGINER)
-	add_syllable("do", "До", Level.BEGINER)
-	add_syllable("zo", "Зо", Level.BEGINER)
-	add_syllable("ko", "Ко", Level.BEGINER)
-	add_syllable("lo", "Ло", Level.BEGINER)
-	add_syllable("mo", "Мо", Level.BEGINER)
-	add_syllable("no", "Но", Level.BEGINER)
-	add_syllable("po", "По", Level.BEGINER)
-	add_syllable("ro", "Ро", Level.BEGINER)
-	add_syllable("so", "Со", Level.BEGINER)
-	add_syllable("to", "То", Level.BEGINER)
-	add_syllable("fo", "Фо", Level.BEGINER)
-	add_syllable("ho", "Хо", Level.BEGINER)
-	add_syllable("bu", "Бу", Level.BEGINER)
-	add_syllable("vu", "Ву", Level.BEGINER)
-	add_syllable("gu", "Гу", Level.BEGINER)
-	add_syllable("du", "Ду", Level.BEGINER)
-	add_syllable("zu", "Зу", Level.BEGINER)
-	add_syllable("ku", "Ку", Level.BEGINER)
-	add_syllable("lu", "Лу", Level.BEGINER)
-	add_syllable("mu", "Му", Level.BEGINER)
-	add_syllable("nu", "Ну", Level.BEGINER)
-	add_syllable("pu", "Пу", Level.BEGINER)
-	add_syllable("ru", "Ру", Level.BEGINER)
-	add_syllable("su", "Су", Level.BEGINER)
-	add_syllable("tu", "Ту", Level.BEGINER)
-	add_syllable("fu", "Фу", Level.BEGINER)
-	add_syllable("hu", "Ху", Level.BEGINER)
-	add_syllable("bi", "Би", Level.BEGINER)
-	add_syllable("vi", "Ви", Level.BEGINER)
-	add_syllable("gi", "Ги", Level.BEGINER)
-	add_syllable("di", "Ди", Level.BEGINER)
-	add_syllable("zi", "Зи", Level.BEGINER)
+	var new_syllables = learning_syllables.filter(func(s): return s.current_state == Syllable.STATE.NEW)
+	new_syllables.shuffle()
 
 
-func _init_intermediate_syllablies():
-	add_syllable("dom", "Дом", Level.INTERMEDIATE)
-	add_syllable("kot", "Кот", Level.INTERMEDIATE)
-	add_syllable("pes", "Пес", Level.INTERMEDIATE)
-	add_syllable("sun", "Сын", Level.INTERMEDIATE)
-	add_syllable("mir", "Мир", Level.INTERMEDIATE)
-	add_syllable("nos", "Нос", Level.INTERMEDIATE)
-	add_syllable("rot", "Рот", Level.INTERMEDIATE)
-	add_syllable("luk", "Лук", Level.INTERMEDIATE)
-	add_syllable("sad", "Сад", Level.INTERMEDIATE)
-	add_syllable("les", "Лес", Level.INTERMEDIATE)
-	add_syllable("gus", "Гусь", Level.INTERMEDIATE)
-	add_syllable("lis", "Лис", Level.INTERMEDIATE)
-	add_syllable("volk", "Волк", Level.INTERMEDIATE)
-	add_syllable("med", "Мёд", Level.INTERMEDIATE)
-	add_syllable("zub", "Зуб", Level.INTERMEDIATE)
-	add_syllable("sok", "Сок", Level.INTERMEDIATE)
-	add_syllable("rak", "Рак", Level.INTERMEDIATE)
-	add_syllable("kub", "Куб", Level.INTERMEDIATE)
-	add_syllable("bak", "Бак", Level.INTERMEDIATE)
-	add_syllable("lom", "Лом", Level.INTERMEDIATE)
-	add_syllable("sir", "Сыр", Level.INTERMEDIATE)
-	add_syllable("rul", "Руль", Level.INTERMEDIATE)
-	add_syllable("fen", "Фен", Level.INTERMEDIATE)
-	add_syllable("pil", "Пил", Level.INTERMEDIATE)
-	add_syllable("dok", "Док", Level.INTERMEDIATE)
-	add_syllable("lev", "Лев", Level.INTERMEDIATE)
-	add_syllable("bus", "Бус", Level.INTERMEDIATE)
-	add_syllable("fon", "Фон", Level.INTERMEDIATE)
-	add_syllable("dur", "Дур", Level.INTERMEDIATE)
-	add_syllable("beg", "Бег", Level.INTERMEDIATE)
-	add_syllable("put", "Пут", Level.INTERMEDIATE)
-	add_syllable("gol", "Гол", Level.INTERMEDIATE)
-	add_syllable("mak", "Мак", Level.INTERMEDIATE)
-	add_syllable("mel", "Мел", Level.INTERMEDIATE)
-	add_syllable("pal", "Пал", Level.INTERMEDIATE)
-	add_syllable("kin", "Кин", Level.INTERMEDIATE)
-	add_syllable("pol", "Пол", Level.INTERMEDIATE)
-	add_syllable("van", "Ван", Level.INTERMEDIATE)
-	add_syllable("tik", "Тик", Level.INTERMEDIATE)
-	add_syllable("fak", "Фак", Level.INTERMEDIATE)
-	add_syllable("bil", "Бил", Level.INTERMEDIATE)
-	add_syllable("gas", "Газ", Level.INTERMEDIATE)
-	add_syllable("hod", "Ход", Level.INTERMEDIATE)
-	add_syllable("ton", "Тон", Level.INTERMEDIATE)
-	add_syllable("gor", "Гор", Level.INTERMEDIATE)
-	add_syllable("kat", "Кат", Level.INTERMEDIATE)
-	add_syllable("puh", "Пух", Level.INTERMEDIATE)
-	add_syllable("rim", "Рим", Level.INTERMEDIATE)
-	add_syllable("hop", "Хоп", Level.INTERMEDIATE)
-	add_syllable("vid", "Вид", Level.INTERMEDIATE)
+	for i in range(min(NEW_SYLLABLES_COUNT, new_syllables.size())):
+		var syllable = new_syllables[i]
 
-func _init_advanced_syllablies():
-	add_syllable("mama", "Мама", Level.ADVANCED)
-	add_syllable("papa", "Папа", Level.ADVANCED)
-	add_syllable("voda", "Вода", Level.ADVANCED)
-	add_syllable("ruka", "Рука", Level.ADVANCED)
-	add_syllable("noga", "Нога", Level.ADVANCED)
-	add_syllable("goра", "Гора", Level.ADVANCED)
-	add_syllable("luna", "Луна", Level.ADVANCED)
-	add_syllable("sova", "Сова", Level.ADVANCED)
-	add_syllable("rosa", "Роса", Level.ADVANCED)
-	add_syllable("koza", "Коза", Level.ADVANCED)
-	add_syllable("lisa", "Лиса", Level.ADVANCED)
-	add_syllable("muha", "Муха", Level.ADVANCED)
-	add_syllable("pila", "Пила", Level.ADVANCED)
-	add_syllable("riba", "Рыба", Level.ADVANCED)
-	add_syllable("vaza", "Ваза", Level.ADVANCED)
-	add_syllable("sani", "Сани", Level.ADVANCED)
-	add_syllable("zubi", "Зубы", Level.ADVANCED)
-	add_syllable("kivi", "Киви", Level.ADVANCED)
-	add_syllable("sova", "Сова", Level.ADVANCED)
-	add_syllable("kora", "Кора", Level.ADVANCED)
-	add_syllable("dira", "Дыра", Level.ADVANCED)
-	add_syllable("muha", "Муха", Level.ADVANCED)
-	add_syllable("kasa", "Каса", Level.ADVANCED)
-	add_syllable("gusi", "Гуси", Level.ADVANCED)
-	add_syllable("lapa", "Лапа", Level.ADVANCED)
-	add_syllable("salo", "Сало", Level.ADVANCED)
-	add_syllable("nota", "Нота", Level.ADVANCED)
-	add_syllable("ruka", "Рука", Level.ADVANCED)
-	add_syllable("sani", "Сани", Level.ADVANCED)
-	add_syllable("fara", "Фара", Level.ADVANCED)
-	add_syllable("roza", "Роза", Level.ADVANCED)
-	add_syllable("telo", "Тело", Level.ADVANCED)
-	add_syllable("pole", "Поле", Level.ADVANCED)
-	add_syllable("supa", "Супа", Level.ADVANCED)
-	add_syllable("kino", "Кино", Level.ADVANCED)
-	add_syllable("duha", "Духа", Level.ADVANCED)
-	add_syllable("vata", "Вата", Level.ADVANCED)
-	add_syllable("lava", "Лава", Level.ADVANCED)
-	add_syllable("baza", "База", Level.ADVANCED)
-	add_syllable("kupa", "Купа", Level.ADVANCED)
-	add_syllable("nora", "Нора", Level.ADVANCED)
-	add_syllable("moda", "Мода", Level.ADVANCED)
-	add_syllable("hata", "Хата", Level.ADVANCED)
-	add_syllable("viza", "Виза", Level.ADVANCED)
-	add_syllable("sito", "Сито", Level.ADVANCED)
-	add_syllable("kosa", "Коса", Level.ADVANCED)
-	add_syllable("lada", "Лада", Level.ADVANCED)
-	add_syllable("pena", "Пена", Level.ADVANCED)
-	add_syllable("sova", "Сова", Level.ADVANCED)
+		for j in range(NEW_SYLLABLES_REPEAT_COUNT):
+			batch.append(syllable)
+
+	var learning_syllables_count = learning_syllables.size() - new_syllables.size()
+	var remaining_slots = min(learning_syllables_count, BATCH_SIZE - batch.size())
+	var repeated_syllables: Array[Syllable] = []
+
+	for i in range(remaining_slots):
+		var syllable = learning_syllables[i]
+		repeated_syllables.append(syllable)
+
+	repeated_syllables.shuffle()
+
+	batch.append_array(repeated_syllables)
+
+	current_learning_batch = batch
+
+func _init_learning_syllables():
+	var filtered_values: Array[Syllable] = []
+
+	for syllable in syllables.values():
+		if syllable.difficulty <= current_level:
+			filtered_values.append(syllable)
+
+	filtered_values.sort_custom(func(a, b): return a.urgency > b.urgency)
+
+	learning_syllables = filtered_values
+
+func _init_syllablies():
+	_add_syllable("ba", "Ба", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("va", "Ва", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ga", "Га", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("da", "Да", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("za", "За", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ka", "Ка", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("la", "Ла", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ma", "Ма", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("na", "На", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("pa", "Па", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ra", "Ра", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("sa", "Са", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ta", "Та", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("fa", "Фа", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ha", "Ха", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("bo", "Бо", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("vo", "Во", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("go", "Го", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("do", "До", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("zo", "Зо", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ko", "Ко", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("lo", "Ло", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("mo", "Мо", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("no", "Но", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("po", "По", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ro", "Ро", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("so", "Со", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("to", "То", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("fo", "Фо", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ho", "Хо", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("bu", "Бу", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("vu", "Ву", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("gu", "Гу", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("du", "Ду", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("zu", "Зу", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ku", "Ку", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("lu", "Лу", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("mu", "Му", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("nu", "Ну", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("pu", "Пу", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("ru", "Ру", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("su", "Су", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("tu", "Ту", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("fu", "Фу", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("hu", "Ху", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("bi", "Би", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("vi", "Ви", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("gi", "Ги", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("di", "Ди", Syllable.DIFFICULTY.BEGINNER)
+	_add_syllable("zi", "Зи", Syllable.DIFFICULTY.BEGINNER)
+
+	_add_syllable("dom", "Дом", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("kot", "Кот", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("pes", "Пес", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("sun", "Сын", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("mir", "Мир", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("nos", "Нос", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("rot", "Рот", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("luk", "Лук", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("sad", "Сад", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("les", "Лес", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("gus", "Гусь", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("lis", "Лис", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("volk", "Волк", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("med", "Мёд", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("zub", "Зуб", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("sok", "Сок", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("rak", "Рак", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("kub", "Куб", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("bak", "Бак", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("lom", "Лом", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("sir", "Сыр", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("rul", "Руль", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("fen", "Фен", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("pil", "Пил", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("dok", "Док", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("lev", "Лев", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("bus", "Бус", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("fon", "Фон", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("dur", "Дур", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("beg", "Бег", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("put", "Пут", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("gol", "Гол", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("mak", "Мак", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("mel", "Мел", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("pal", "Пал", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("kin", "Кин", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("pol", "Пол", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("van", "Ван", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("tik", "Тик", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("fak", "Фак", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("bil", "Бил", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("gas", "Газ", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("hod", "Ход", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("ton", "Тон", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("gor", "Гор", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("kat", "Кат", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("puh", "Пух", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("rim", "Рим", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("hop", "Хоп", Syllable.DIFFICULTY.INTERMEDIATE)
+	_add_syllable("vid", "Вид", Syllable.DIFFICULTY.INTERMEDIATE)
+
+	_add_syllable("mama", "Мама", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("papa", "Папа", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("voda", "Вода", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("ruka", "Рука", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("noga", "Нога", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("goра", "Гора", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("luna", "Луна", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("sova", "Сова", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("rosa", "Роса", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("koza", "Коза", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("lisa", "Лиса", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("muha", "Муха", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("pila", "Пила", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("riba", "Рыба", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("vaza", "Ваза", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("sani", "Сани", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("zubi", "Зубы", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("kivi", "Киви", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("sova", "Сова", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("kora", "Кора", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("dira", "Дыра", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("muha", "Муха", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("kasa", "Каса", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("gusi", "Гуси", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("lapa", "Лапа", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("salo", "Сало", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("nota", "Нота", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("ruka", "Рука", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("sani", "Сани", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("fara", "Фара", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("roza", "Роза", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("telo", "Тело", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("pole", "Поле", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("supa", "Супа", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("kino", "Кино", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("duha", "Духа", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("vata", "Вата", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("lava", "Лава", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("baza", "База", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("kupa", "Купа", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("nora", "Нора", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("moda", "Мода", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("hata", "Хата", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("viza", "Виза", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("sito", "Сито", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("kosa", "Коса", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("lada", "Лада", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("pena", "Пена", Syllable.DIFFICULTY.ADVANCED)
+	_add_syllable("sova", "Сова", Syllable.DIFFICULTY.ADVANCED)
