@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://biltolwaq5exj"]
+[gd_scene load_steps=17 format=3 uid="uid://biltolwaq5exj"]
 
 [ext_resource type="Script" path="res://scenes/sheep/sheep.gd" id="1_ja2x6"]
 [ext_resource type="Texture2D" uid="uid://bm67vvom8wfda" path="res://assets/images/sheep/BR_leg.PNG" id="2_awb24"]
@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://bdvcnxs5mmeln" path="res://assets/music/powerUp.wav" id="10_teo5f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4c2b"]
-size = Vector2(120, 120)
+size = Vector2(223, 316)
 
 [sub_resource type="Animation" id="Animation_364ky"]
 length = 0.001
@@ -563,9 +563,6 @@ _data = {
 "run": SubResource("Animation_j0f8j")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g10cr"]
-size = Vector2(119, 120)
-
 [sub_resource type="LabelSettings" id="LabelSettings_rnr5a"]
 font_size = 64
 outline_size = 5
@@ -573,11 +570,14 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="StaticBody2D" type="CharacterBody2D" groups=["sheep"]]
 y_sort_enabled = true
+scale = Vector2(2, 2)
 collision_layer = 2
 collision_mask = 4
+input_pickable = true
 script = ExtResource("1_ja2x6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, -76)
 shape = SubResource("RectangleShape2D_i4c2b")
 metadata/_edit_lock_ = true
 
@@ -585,6 +585,7 @@ metadata/_edit_lock_ = true
 libraries = {
 "": SubResource("AnimationLibrary_stjdw")
 }
+autoplay = "idle"
 
 [node name="Rig" type="Node2D" parent="."]
 scale = Vector2(1.2, 1.2)
@@ -634,14 +635,6 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_qpbs7")
 region_rect = Rect2(257, 17, 50.3545, 44)
 
-[node name="Area2D" type="Area2D" parent="."]
-collision_layer = 2
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_g10cr")
-
 [node name="PickUpSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_teo5f")
 volume_db = 10.0
@@ -655,6 +648,7 @@ offset_left = -96.0
 offset_top = -213.0
 offset_right = 95.0
 offset_bottom = -77.0
+mouse_filter = 1
 
 [node name="Text" type="Label" parent="PanelContainer"]
 z_index = 1
@@ -663,4 +657,4 @@ size_flags_horizontal = 4
 text = "TEST"
 label_settings = SubResource("LabelSettings_rnr5a")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_panda_hit"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]

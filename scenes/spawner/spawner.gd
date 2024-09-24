@@ -6,7 +6,6 @@ class_name Spawner
 @export var scene_name: String
 
 var spawn_points: Array[SpawnPoint] = []
-var spawn_count = 0
 
 func _ready():
 	for child in get_children():
@@ -19,14 +18,12 @@ func spawn(text: String, spawn_position: Vector2) -> Sheep:
 
 	add_child(sheep)
 	
-	sheep.name = scene_name + str(spawn_count)
 	sheep.set_text(text)
-	spawn_count += 1
 
 	return sheep
 
 func spawn_array(texts: Array) -> Array[Sheep]:
-	var empty_spawn_points = spawn_points.filter(func(point): return point.is_empty())
+	var empty_spawn_points = spawn_points.duplicate()
 
 	var sheeps: Array[Sheep] = []
 

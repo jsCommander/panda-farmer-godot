@@ -2,7 +2,6 @@ extends Node
 
 const max_rounds := 20
 
-var panda: Panda
 var spawner: Spawner
 
 var correct_sheep: Sheep
@@ -38,9 +37,6 @@ func _ready():
 
 	correct_audio.stream = load("res://assets/music/powerUp.wav")
 	add_child(correct_audio)
-
-func set_panda(new_panda: Node2D):
-	panda = new_panda
 
 func set_spawner(new_spawner: Spawner):
 	spawner = new_spawner

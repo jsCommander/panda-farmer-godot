@@ -25,10 +25,6 @@ var current_state: SheepState
 func _ready():
 	_set_state(SheepState.IDLE)
 
-func _on_panda_hit(body: Node2D):
-	if !follow_target and body.is_in_group("panda"):
-		GameManager.handle_sheep_hit(self)
-
 func set_text(new_text: String):
 	text_label.text = new_text
 
@@ -71,3 +67,8 @@ func is_normal_sheep() -> bool:
 
 func is_golden_sheep() -> bool:
 	return sheep_type == SheepType.GOLDEN
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		GameManager.handle_sheep_hit(self)

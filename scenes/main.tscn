@@ -15,10 +15,11 @@ script = ExtResource("1_qsuq6")
 shop_scene = ExtResource("2_5rc7g")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
+position = Vector2(335, 241)
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("2_0blv3")]
+[node name="Panda" parent="." instance=ExtResource("2_0blv3")]
 z_index = 5
-position = Vector2(720, 480)
+position = Vector2(452, 710)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_w7b0t")
@@ -26,27 +27,19 @@ volume_db = -20.0
 autoplay = true
 
 [node name="Spawner" type="Node2D" parent="."]
+position = Vector2(2, 69)
 script = ExtResource("6_k6kyt")
 scene_to_spawn = ExtResource("3_wgq2n")
 scene_name = "sheep"
 
 [node name="SpawnPoint" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(384, 384)
+position = Vector2(832, 576)
 
 [node name="SpawnPoint2" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(1024, 384)
+position = Vector2(1216, 576)
 
 [node name="SpawnPoint3" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(1536, 384)
-
-[node name="SpawnPoint4" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(384, 896)
-
-[node name="SpawnPoint5" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(1024, 896)
-
-[node name="SpawnPoint6" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(1536, 896)
+position = Vector2(1600, 576)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 process_mode = 3
