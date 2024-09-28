@@ -19,9 +19,9 @@ shape = SubResource("RectangleShape2D_20b0k")
 position = Vector2(320, 0)
 
 [node name="SpawnPoint2" type="Node2D" parent="."]
-position = Vector2(768, 0)
+position = Vector2(640, 0)
 
 [node name="SpawnPoint3" type="Node2D" parent="."]
-position = Vector2(1216, 0)
+position = Vector2(960, 0)
 
 [connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_entered"]

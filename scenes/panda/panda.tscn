@@ -633,4 +633,4 @@ offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(293, -72.5)
+position = Vector2(174.5, -72.5)

@@ -1,17 +1,11 @@
 extends Node
 
 var spawner_scene: PackedScene = preload("res://scenes/spawner/spawner.tscn")
-const spawner_offset := Vector2(1920, 0)
+const spawner_offset := Vector2(2500, 0)
 
 var panda: Panda
-# old stuff
-
-const max_rounds := 20
-
-var spawner: Spawner
-
-var correct_sheep: Sheep
-var other_sheeps: Array[Sheep] = []
+var sheeps: Array[Sheep] = []
+var current_syllable: Syllable
 
 var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
@@ -22,17 +16,12 @@ var syllablies_data: SyllabliesData
 enum GameState {
 	GO_TO_NEXT_SHEEP_PACK,
 	WAITING_SHEEP_CHOICE,
-
-
-	LEVEL,
-	SHOP,
+	SHOP
 }
 
-var current_state: GameState = GameState.LEVEL
-var current_round: int = 0
+var current_state: GameState = GameState.GO_TO_NEXT_SHEEP_PACK
 
 var current_combo: int = 0
-var current_syllable: Syllable
 
 signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
@@ -51,8 +40,8 @@ func _ready():
 func set_panda(_panda: Panda):
 	panda = _panda
 
-func handle_sheep_selected(sheep: Sheep):
-	var is_correct: bool = sheep == correct_sheep
+func handle_sheep_selected(_sheep: Sheep):
+	var is_correct: bool = _sheep.syllable.id == current_syllable.id
 	var audio_to_play := correct_audio if is_correct else incorect_audio
 
 	if !is_correct:
@@ -65,12 +54,19 @@ func handle_sheep_selected(sheep: Sheep):
 	audio_to_play.play()
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
 
+	for sheep in sheeps:
+		sheep.set_not_ready_to_be_selected()
+
 	_save_game()
 	setup_new_round()
 
 func handle_panda_arrived_to_sheep_pack():
+	panda.wait()
+
 	syllablies_data.play_syllable(current_syllable.id)
-	panda.wait_for_sheep_choice()
+
+	for sheep in sheeps:
+		sheep.set_ready_to_be_selected()
 
 func setup_new_round():
 	var new_spawner: Spawner = spawner_scene.instantiate()
@@ -84,12 +80,9 @@ func setup_new_round():
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 
-	var sheeps := new_spawner.spawn_sheeps(syllablies)
-
-	correct_sheep = sheeps.pop_front()
-	other_sheeps = sheeps
+	sheeps = new_spawner.spawn_sheeps(syllablies)
 	
-	panda.run_to_next_sheep_pack()
+	panda.run()
 
 func _save_game():
 	GameData.save(game_data)
@@ -104,10 +97,6 @@ func _load_game():
 	syllablies_data = SyllabliesData.load()
 
 func _set_game_state(new_state: GameState):
-	if new_state == GameState.LEVEL:
-		current_round = 0
-		setup_new_round()
-
 	current_state = new_state
 	game_state_changed.emit(new_state)
 

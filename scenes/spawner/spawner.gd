@@ -29,11 +29,10 @@ func spawn_sheeps(syllables: Array[Syllable]) -> Array[Sheep]:
 		
 		sheep.position = spawn_point.position
 		
-		sheep.set_text(syllable.name)
+		sheep.set_syllable(syllable)
 		sheeps.append(sheep)
 
 	return sheeps
-
 
 func _on_panda_stop_point_entered(_body: Node2D) -> void:
 	GameManager.handle_panda_arrived_to_sheep_pack()

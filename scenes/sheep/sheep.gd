@@ -7,11 +7,11 @@ class_name Sheep
 @onready var anim_player := $AnimationPlayer
 @onready var text_label := $PanelContainer/Text
 
-var follow_target: Node2D = null
+var syllable: Syllable
 
 enum SheepState {
 	IDLE,
-	RUN,
+	WAIT_FOR_SELECTION,
 }
 
 enum SheepType {
@@ -20,13 +20,20 @@ enum SheepType {
 	DIAMOND
 }
 
-var current_state: SheepState
+var current_state: SheepState = SheepState.IDLE
 
 func _ready():
 	_set_state(SheepState.IDLE)
 
-func set_text(new_text: String):
-	text_label.text = new_text
+func set_syllable(_syllable: Syllable):
+	syllable = _syllable
+	_update_label()
+
+func set_ready_to_be_selected():
+	_set_state(SheepState.WAIT_FOR_SELECTION)
+
+func set_not_ready_to_be_selected():
+	_set_state(SheepState.IDLE)
 
 func remove():
 	queue_free()
@@ -41,10 +48,9 @@ func _set_state(new_state: SheepState):
 		anim_player.play("idle")
 		text_label.visible = true
 
-	if new_state == SheepState.RUN:
-		anim_player.play("run")
-		text_label.visible = false
-
+	if new_state == SheepState.WAIT_FOR_SELECTION:
+		anim_player.play("idle")
+		text_label.visible = true
 
 	current_state = new_state
 
@@ -68,7 +74,17 @@ func is_normal_sheep() -> bool:
 func is_golden_sheep() -> bool:
 	return sheep_type == SheepType.GOLDEN
 
-
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+	if !_can_be_selected():
+		return
+
+	var is_select_event = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
+
+	if is_select_event:
 		GameManager.handle_sheep_selected(self)
+
+func _update_label():
+	text_label.text = syllable.name
+
+func _can_be_selected() -> bool:
+	return current_state == SheepState.WAIT_FOR_SELECTION

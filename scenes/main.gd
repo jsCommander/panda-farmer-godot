@@ -20,7 +20,7 @@ func _handle_game_state_changed(new_state: GameManager.GameState):
 		$CanvasLayer.add_child(shop)
 		get_tree().paused = true
 
-	if new_state == GameManager.GameState.LEVEL:
+	if new_state == GameManager.GameState.GO_TO_NEXT_SHEEP_PACK:
 		shop.queue_free()
 		shop = null
 		get_tree().paused = false

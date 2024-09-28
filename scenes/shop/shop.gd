@@ -58,8 +58,6 @@ func _on_button_button_down() -> void:
 		GameManager.game_data.buy_item(selected_item)
 		price_block.visible = false
 		eqip_icon.visible = true
-
-		var shop_items = grid.get_children() as Array[ShopItem]
 		
 	_update_selected_and_eqipped_items()
 
@@ -69,4 +67,4 @@ func _update_selected_and_eqipped_items() -> void:
 		shop_item.selected = shop_item.item == selected_item
 
 func _on_next_button_button_down() -> void:
-	GameManager._set_game_state(GameManager.GameState.LEVEL)
+	GameManager._set_game_state(GameManager.GameState.GO_TO_NEXT_SHEEP_PACK)

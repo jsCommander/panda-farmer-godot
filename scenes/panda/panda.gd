@@ -2,18 +2,18 @@ extends CharacterBody2D
 
 class_name Panda
 
-@export var speed: float = 300
+@export var speed: float = 400
 
 @onready var animation_player := $AnimationPlayer
 @onready var rig := $Rig
 @onready var aura := $Rig/Aura
 
 enum State {
-	IDLE,
-	RUN,
+	WAITING,
+	RUNNING,
 }
 
-var current_state = State.IDLE
+var current_state = State.WAITING
 
 func _ready():
 	_update_hand_item(GameManager.game_data.hand_item)
@@ -22,27 +22,27 @@ func _ready():
 	_update_aura(0)
 
 func _physics_process(_delta):
-	if current_state == State.IDLE:
+	if current_state == State.WAITING:
 		return
 	
 	move_and_slide()
 
-func run_to_next_sheep_pack():
-	_set_state(State.RUN)
+func run():
+	_set_state(State.RUNNING)
 
-func wait_for_sheep_choice():
-	_set_state(State.IDLE)
+func wait():
+	_set_state(State.WAITING)
 
 func _set_state(new_state: State):
 	var old_state = current_state
 
 	Logger.debug("Panda state changed from " + _get_state_name(old_state) + " to " + _get_state_name(new_state))
 
-	if new_state == State.IDLE:
+	if new_state == State.WAITING:
 		animation_player.play("idle")
 		velocity = Vector2.ZERO
 
-	if new_state == State.RUN:
+	if new_state == State.RUNNING:
 		animation_player.play("run")
 		velocity = Vector2.RIGHT * speed
 
