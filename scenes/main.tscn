@@ -1,45 +1,26 @@
-[gd_scene load_steps=10 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=7 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://scenes/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://scenes/main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://scenes/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://bro0a11qrgxqu" path="res://scenes/shop/shop.tscn" id="2_5rc7g"]
-[ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://scenes/sheep/sheep.tscn" id="3_wgq2n"]
 [ext_resource type="PackedScene" uid="uid://vv3r7c25u32b" path="res://scenes/ui/ui.tscn" id="6_01eo0"]
-[ext_resource type="Script" path="res://scenes/spawner/spawner.gd" id="6_k6kyt"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
-[ext_resource type="PackedScene" uid="uid://b2goripwue4ya" path="res://scenes/spawner/spawn_point.tscn" id="10_oyklo"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_qsuq6")
 shop_scene = ExtResource("2_5rc7g")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
-position = Vector2(335, 241)
 
 [node name="Panda" parent="." instance=ExtResource("2_0blv3")]
 z_index = 5
-position = Vector2(452, 710)
+position = Vector2(384, 704)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_w7b0t")
 volume_db = -20.0
 autoplay = true
-
-[node name="Spawner" type="Node2D" parent="."]
-position = Vector2(2, 69)
-script = ExtResource("6_k6kyt")
-scene_to_spawn = ExtResource("3_wgq2n")
-scene_name = "sheep"
-
-[node name="SpawnPoint" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(832, 576)
-
-[node name="SpawnPoint2" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(1216, 576)
-
-[node name="SpawnPoint3" parent="Spawner" instance=ExtResource("10_oyklo")]
-position = Vector2(1600, 576)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 process_mode = 3

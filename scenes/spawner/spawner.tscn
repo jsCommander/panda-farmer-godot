@@ -1,10 +1,27 @@
-[gd_scene load_steps=2 format=3 uid="uid://wpuqums3dvrm"]
+[gd_scene load_steps=4 format=3 uid="uid://wpuqums3dvrm"]
 
 [ext_resource type="Script" path="res://scenes/spawner/spawner.gd" id="1_rtejt"]
+[ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://scenes/sheep/sheep.tscn" id="2_rr8rx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20b0k"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_rtejt")
+sheep_scene = ExtResource("2_rr8rx")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="PandaStopPoint" type="Area2D" parent="."]
+collision_layer = 4
 
-[connection signal="timeout" from="Timer" to="." method="spawn"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PandaStopPoint"]
+shape = SubResource("RectangleShape2D_20b0k")
+
+[node name="SpawnPoint1" type="Node2D" parent="."]
+position = Vector2(320, 0)
+
+[node name="SpawnPoint2" type="Node2D" parent="."]
+position = Vector2(768, 0)
+
+[node name="SpawnPoint3" type="Node2D" parent="."]
+position = Vector2(1216, 0)
+
+[connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_entered"]

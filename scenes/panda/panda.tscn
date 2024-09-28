@@ -542,7 +542,7 @@ load_path = "res://.godot/imported/r leg.PNG-095a3fdec890e0d079a1fff785fe90a6.ct
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["panda"]]
 y_sort_enabled = true
 scale = Vector2(2, 2)
-collision_mask = 13
+collision_mask = 4
 script = ExtResource("1_4j54w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -631,3 +631,6 @@ region_rect = Rect2(256, 111, 55, 69)
 texture = ExtResource("7_ph41t")
 offset = Vector2(24.5392, 17.2026)
 region_rect = Rect2(256, 111, 55, 69)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(293, -72.5)

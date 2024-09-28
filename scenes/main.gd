@@ -5,12 +5,14 @@ var shop: Shop
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	GameManager.set_spawner($Spawner)
-	
+	GameManager.set_panda($Panda)
+
 	if Globals.debug_mode:
 		Logger.log_updated.connect($CanvasLayer/InfoPanel.add_line)
 	
 	GameManager.game_state_changed.connect(_handle_game_state_changed)
+
+	GameManager.setup_new_round()
 	
 func _handle_game_state_changed(new_state: GameManager.GameState):
 	if new_state == GameManager.GameState.SHOP:

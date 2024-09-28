@@ -71,4 +71,4 @@ func is_golden_sheep() -> bool:
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-		GameManager.handle_sheep_hit(self)
+		GameManager.handle_sheep_selected(self)
