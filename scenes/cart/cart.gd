@@ -59,3 +59,7 @@ func _update_animals(animals_type: Array[CartAnimal.AnimalType]):
 			slot.set_type(animal_type)
 		else:
 			slot.hide()
+
+
+func _on_animal_hit_cart(body: Node2D) -> void:
+	GameManager.handle_animal_hit_cart(body)

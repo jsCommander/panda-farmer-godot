@@ -12,7 +12,7 @@ func _ready():
 	
 	GameManager.game_state_changed.connect(_handle_game_state_changed)
 
-	GameManager.setup_new_round()
+	GameManager._setup_new_round()
 	
 func _handle_game_state_changed(new_state: GameManager.GameState):
 	if new_state == GameManager.GameState.SHOP:

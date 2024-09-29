@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://2yhen1735l1g"]
+[gd_scene load_steps=10 format=3 uid="uid://2yhen1735l1g"]
 
 [ext_resource type="Texture2D" uid="uid://cebo8c05fo76l" path="res://assets/images/cart/cart_body.png" id="1_c2d4d"]
 [ext_resource type="Script" path="res://scenes/cart/cart.gd" id="1_fcgro"]
@@ -168,7 +168,12 @@ _data = {
 "run": SubResource("Animation_rief1")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3qfqd"]
+size = Vector2(398, 141)
+
 [node name="Cart" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_fcgro")
 
 [node name="Animals" type="Node2D" parent="."]
@@ -208,3 +213,13 @@ texture = ExtResource("2_fydu2")
 libraries = {
 "": SubResource("AnimationLibrary_72sb2")
 }
+
+[node name="CartBodyArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CartBodyArea"]
+position = Vector2(1, 2.5)
+shape = SubResource("RectangleShape2D_3qfqd")
+
+[connection signal="body_entered" from="CartBodyArea" to="." method="_on_animal_hit_cart"]

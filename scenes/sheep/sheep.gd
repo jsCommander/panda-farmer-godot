@@ -12,6 +12,7 @@ var syllable: Syllable
 enum SheepState {
 	IDLE,
 	WAIT_FOR_SELECTION,
+	WAIT_FOR_CART
 }
 
 enum SheepType {
@@ -35,7 +36,11 @@ func set_ready_to_be_selected():
 func set_not_ready_to_be_selected():
 	_set_state(SheepState.IDLE)
 
-func remove():
+func set_wait_for_cart():
+	_set_state(SheepState.WAIT_FOR_CART)
+
+func jump_to_cart():
+	anim_player.play("jump_to_cart")
 	queue_free()
 
 func _set_state(new_state: SheepState):
@@ -88,3 +93,6 @@ func _update_label():
 
 func _can_be_selected() -> bool:
 	return current_state == SheepState.WAIT_FOR_SELECTION
+
+func is_waiting_for_cart() -> bool:
+	return current_state == SheepState.WAIT_FOR_CART

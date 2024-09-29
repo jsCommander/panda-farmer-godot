@@ -51,32 +51,35 @@ func handle_sheep_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
 	var audio_to_play := correct_audio if is_correct else incorect_audio
 
+	_disable_sheep_selection()
+
 	if !is_correct:
 		set_combo(0)
 	else:
 		set_combo(current_combo + 1)
 		game_data.increment_star_count(get_combo_modifier())
-		_add_animal_to_cart(CartAnimal.AnimalType.SHEEP)
-
+		_sheep.set_wait_for_cart()
 
 	audio_to_play.play()
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
 
-	for sheep in sheeps:
-		sheep.set_not_ready_to_be_selected()
-
 	_save_game()
-	setup_new_round()
+	_setup_new_round()
 
 func handle_panda_arrived_to_sheep_pack():
 	panda.wait()
 	cart.wait()
 	syllablies_data.play_syllable(current_syllable.id)
+	_enable_sheep_selection()
 
-	for sheep in sheeps:
-		sheep.set_ready_to_be_selected()
+func handle_animal_hit_cart(animal: Sheep):
+	if !animal.is_waiting_for_cart():
+		return
 
-func setup_new_round():
+	animal.jump_to_cart()
+	_add_animal_to_cart(CartAnimal.AnimalType.SHEEP)
+
+func _setup_new_round():
 	var new_spawner: Spawner = spawner_scene.instantiate()
 	new_spawner.position = panda.position + spawner_offset
 	add_child(new_spawner)
@@ -154,3 +157,11 @@ func get_combo_modifier() -> int:
 func _add_animal_to_cart(animal_type: CartAnimal.AnimalType):
 	cart_animals.append(animal_type)
 	cart_animals_changed.emit(cart_animals)
+
+func _enable_sheep_selection():
+	for sheep in sheeps:
+		sheep.set_ready_to_be_selected()
+
+func _disable_sheep_selection():
+	for sheep in sheeps:
+		sheep.set_not_ready_to_be_selected()
