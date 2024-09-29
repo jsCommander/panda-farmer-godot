@@ -10,6 +10,17 @@ enum State {
 }
 
 var current_state = State.WAITING
+var animals: Array[CartAnimal] = []
+
+func _ready() -> void:
+	for animal in $Animals.get_children():
+		animals.append(animal)
+
+	animals.reverse()
+
+	_update_animals(GameManager.cart_animals)
+
+	GameManager.cart_animals_changed.connect(_update_animals)
 
 func _physics_process(_delta: float) -> void:
 	if current_state == State.WAITING:
@@ -35,3 +46,16 @@ func _set_state(new_state: State):
 		velocity = Vector2.RIGHT * Globals.move_speed
 
 	current_state = new_state
+
+func _update_animals(animals_type: Array[CartAnimal.AnimalType]):
+	for i in range(animals.size()):
+		var slot = animals[i]
+
+		var has_animal := animals_type.size() > i
+
+		if has_animal:
+			slot.show()
+			var animal_type = animals_type[i]
+			slot.set_type(animal_type)
+		else:
+			slot.hide()

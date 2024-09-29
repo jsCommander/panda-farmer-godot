@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://ly80vmbflcp1"]
+
+[ext_resource type="Texture2D" uid="uid://st7ltfl0he5v" path="res://assets/images/cart_animals/cart_sheep_body.png" id="1_16ko8"]
+[ext_resource type="Script" path="res://scenes/cart_animal/cart_animal.gd" id="1_hlevn"]
+[ext_resource type="Texture2D" uid="uid://dulry6epwtqai" path="res://assets/images/cart_animals/cart_sheep_face.png" id="2_dycsr"]
+[ext_resource type="Texture2D" uid="uid://bammlbl3ygnpm" path="res://assets/images/cart_animals/cart_sheep_eyes.png" id="3_nho0r"]
+[ext_resource type="Texture2D" uid="uid://snustg28atii" path="res://assets/images/cart_animals/cart_sheep_hair.png" id="4_2qbf2"]
+
+[node name="CartAnimal" type="Node2D"]
+script = ExtResource("1_hlevn")
+
+[node name="Rig" type="Node2D" parent="."]
+
+[node name="Body" type="Sprite2D" parent="Rig"]
+texture = ExtResource("1_16ko8")
+
+[node name="Face" type="Sprite2D" parent="Rig"]
+position = Vector2(0, -57)
+texture = ExtResource("2_dycsr")
+
+[node name="Eyes" type="Sprite2D" parent="Rig"]
+position = Vector2(0, -74)
+texture = ExtResource("3_nho0r")
+
+[node name="Hair" type="Sprite2D" parent="Rig"]
+position = Vector2(0, -118)
+texture = ExtResource("4_2qbf2")

@@ -8,6 +8,8 @@ var cart: Cart
 var sheeps: Array[Sheep] = []
 var current_syllable: Syllable
 
+var cart_animals: Array[CartAnimal.AnimalType] = []
+
 var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
 
@@ -26,6 +28,7 @@ var current_combo: int = 0
 
 signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
+signal cart_animals_changed(animals: Array[CartAnimal.AnimalType])
 
 func _ready():
 	_load_game()
@@ -53,6 +56,7 @@ func handle_sheep_selected(_sheep: Sheep):
 	else:
 		set_combo(current_combo + 1)
 		game_data.increment_star_count(get_combo_modifier())
+		_add_animal_to_cart(CartAnimal.AnimalType.SHEEP)
 
 
 	audio_to_play.play()
@@ -146,3 +150,7 @@ func get_combo_modifier() -> int:
 		return 2
 
 	return 1
+
+func _add_animal_to_cart(animal_type: CartAnimal.AnimalType):
+	cart_animals.append(animal_type)
+	cart_animals_changed.emit(cart_animals)

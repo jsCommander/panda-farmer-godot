@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://2yhen1735l1g"]
+[gd_scene load_steps=9 format=3 uid="uid://2yhen1735l1g"]
 
 [ext_resource type="Texture2D" uid="uid://cebo8c05fo76l" path="res://assets/images/cart/cart_body.png" id="1_c2d4d"]
 [ext_resource type="Script" path="res://scenes/cart/cart.gd" id="1_fcgro"]
+[ext_resource type="PackedScene" uid="uid://ly80vmbflcp1" path="res://scenes/cart_animal/cart_animal.tscn" id="2_77o42"]
 [ext_resource type="Texture2D" uid="uid://20scyybnbybr" path="res://assets/images/cart/cart_wheel.png" id="2_fydu2"]
 
 [sub_resource type="Animation" id="Animation_rief1"]
@@ -169,6 +170,26 @@ _data = {
 
 [node name="Cart" type="CharacterBody2D"]
 script = ExtResource("1_fcgro")
+
+[node name="Animals" type="Node2D" parent="."]
+
+[node name="CartAnimal" parent="Animals" instance=ExtResource("2_77o42")]
+position = Vector2(12, -262)
+
+[node name="CartAnimal2" parent="Animals" instance=ExtResource("2_77o42")]
+position = Vector2(-49, -174)
+
+[node name="CartAnimal3" parent="Animals" instance=ExtResource("2_77o42")]
+position = Vector2(71, -178)
+
+[node name="CartAnimal4" parent="Animals" instance=ExtResource("2_77o42")]
+position = Vector2(1, -86)
+
+[node name="CartAnimal5" parent="Animals" instance=ExtResource("2_77o42")]
+position = Vector2(-114, -78)
+
+[node name="CartAnimal6" parent="Animals" instance=ExtResource("2_77o42")]
+position = Vector2(121, -81)
 
 [node name="Rig" type="Node2D" parent="."]
 
