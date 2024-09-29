@@ -6,7 +6,7 @@ var shop: Shop
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	GameManager.set_panda($Panda)
-
+	GameManager.set_cart($Cart)
 	if Globals.debug_mode:
 		Logger.log_updated.connect($CanvasLayer/InfoPanel.add_line)
 	

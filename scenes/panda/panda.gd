@@ -2,8 +2,6 @@ extends CharacterBody2D
 
 class_name Panda
 
-@export var speed: float = 400
-
 @onready var animation_player := $AnimationPlayer
 @onready var rig := $Rig
 @onready var aura := $Rig/Aura
@@ -34,9 +32,7 @@ func wait():
 	_set_state(State.WAITING)
 
 func _set_state(new_state: State):
-	var old_state = current_state
-
-	Logger.debug("Panda state changed from " + _get_state_name(old_state) + " to " + _get_state_name(new_state))
+	var _old_state = current_state
 
 	if new_state == State.WAITING:
 		animation_player.play("idle")
@@ -44,7 +40,7 @@ func _set_state(new_state: State):
 
 	if new_state == State.RUNNING:
 		animation_player.play("run")
-		velocity = Vector2.RIGHT * speed
+		velocity = Vector2.RIGHT * Globals.move_speed
 
 	current_state = new_state
 

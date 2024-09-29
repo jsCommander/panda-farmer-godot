@@ -4,6 +4,7 @@ var spawner_scene: PackedScene = preload("res://scenes/spawner/spawner.tscn")
 const spawner_offset := Vector2(2500, 0)
 
 var panda: Panda
+var cart: Cart
 var sheeps: Array[Sheep] = []
 var current_syllable: Syllable
 
@@ -40,6 +41,9 @@ func _ready():
 func set_panda(_panda: Panda):
 	panda = _panda
 
+func set_cart(_cart: Cart):
+	cart = _cart
+
 func handle_sheep_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
 	var audio_to_play := correct_audio if is_correct else incorect_audio
@@ -62,7 +66,7 @@ func handle_sheep_selected(_sheep: Sheep):
 
 func handle_panda_arrived_to_sheep_pack():
 	panda.wait()
-
+	cart.wait()
 	syllablies_data.play_syllable(current_syllable.id)
 
 	for sheep in sheeps:
@@ -83,7 +87,7 @@ func setup_new_round():
 	sheeps = new_spawner.spawn_sheeps(syllablies)
 	
 	panda.run()
-
+	cart.run()
 func _save_game():
 	GameData.save(game_data)
 	SyllabliesData.save(syllablies_data)
