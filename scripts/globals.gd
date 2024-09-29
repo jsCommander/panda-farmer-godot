@@ -1,6 +1,6 @@
 extends Node
 
-var move_speed := 400
+var move_speed := 600
 var debug_mode := false
 
 func get_enum_key_name(_enum, key):

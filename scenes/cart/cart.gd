@@ -3,6 +3,7 @@ extends CharacterBody2D
 class_name Cart
 
 @onready var animation_player := $AnimationPlayer
+@onready var cart_land_area := $CartLandArea
 
 enum State {
 	WAITING,
@@ -34,6 +35,9 @@ func run():
 func wait():
 	_set_state(State.WAITING)
 
+func get_land_area() -> Area2D:
+	return cart_land_area
+
 func _set_state(new_state: State):
 	var _old_state = current_state
 
@@ -60,6 +64,7 @@ func _update_animals(animals_type: Array[CartAnimal.AnimalType]):
 		else:
 			slot.hide()
 
-
-func _on_animal_hit_cart(body: Node2D) -> void:
-	GameManager.handle_animal_hit_cart(body)
+func _on_animal_hit_land_area(body: Node2D) -> void:
+	var animal: Sheep = body as Sheep
+	
+	GameManager.handle_animal_hit_cart(animal)

@@ -58,7 +58,7 @@ func handle_sheep_selected(_sheep: Sheep):
 	else:
 		set_combo(current_combo + 1)
 		game_data.increment_star_count(get_combo_modifier())
-		_sheep.set_wait_for_cart()
+		_sheep.land_to_cart(cart.get_land_area())
 
 	audio_to_play.play()
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
@@ -73,11 +73,11 @@ func handle_panda_arrived_to_sheep_pack():
 	_enable_sheep_selection()
 
 func handle_animal_hit_cart(animal: Sheep):
-	if !animal.is_waiting_for_cart():
+	if !animal.is_landing_to_cart():
 		return
 
-	animal.jump_to_cart()
 	_add_animal_to_cart(CartAnimal.AnimalType.SHEEP)
+	animal.queue_free()
 
 func _setup_new_round():
 	var new_spawner: Spawner = spawner_scene.instantiate()
@@ -160,8 +160,8 @@ func _add_animal_to_cart(animal_type: CartAnimal.AnimalType):
 
 func _enable_sheep_selection():
 	for sheep in sheeps:
-		sheep.set_ready_to_be_selected()
+		sheep.set_ready_to_be_selected(true)
 
 func _disable_sheep_selection():
 	for sheep in sheeps:
-		sheep.set_not_ready_to_be_selected()
+		sheep.set_ready_to_be_selected(false)

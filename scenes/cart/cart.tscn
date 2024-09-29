@@ -214,12 +214,13 @@ libraries = {
 "": SubResource("AnimationLibrary_72sb2")
 }
 
-[node name="CartBodyArea" type="Area2D" parent="."]
+[node name="CartLandArea" type="Area2D" parent="."]
+position = Vector2(0, 2)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CartBodyArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CartLandArea"]
 position = Vector2(1, 2.5)
 shape = SubResource("RectangleShape2D_3qfqd")
 
-[connection signal="body_entered" from="CartBodyArea" to="." method="_on_animal_hit_cart"]
+[connection signal="body_entered" from="CartLandArea" to="." method="_on_animal_hit_land_area"]
