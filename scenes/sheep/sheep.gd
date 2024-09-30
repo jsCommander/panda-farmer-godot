@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 class_name Sheep
 
-@export var sheep_type := SheepType.NORMAL
 @export var jump_height: float = 800.0
 
 @onready var anim_player := $AnimationPlayer
@@ -15,12 +14,6 @@ enum SheepState {
 	IDLE,
 	WAITING_FOR_SELECTION,
 	LANDING_TO_CART
-}
-
-enum SheepType {
-	NORMAL,
-	GOLDEN,
-	DIAMOND
 }
 
 var current_state: SheepState = SheepState.IDLE
@@ -82,26 +75,6 @@ func _set_state(new_state: SheepState):
 		velocity = Vector2(0, -initial_velocity_y)
 
 	current_state = new_state
-
-func update_sheep_type(type: SheepType):
-	sheep_type = type
-	var body := $Rig/Body
-	
-	match sheep_type:
-		SheepType.NORMAL:
-			body.modulate = Color.WHITE
-		SheepType.GOLDEN:
-			body.modulate = Color.GOLD
-		SheepType.DIAMOND:
-			body.modulate = Color.AQUAMARINE
-		_:
-			pass
-
-func is_normal_sheep() -> bool:
-	return sheep_type == SheepType.NORMAL
-
-func is_golden_sheep() -> bool:
-	return sheep_type == SheepType.GOLDEN
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !_can_be_selected():
