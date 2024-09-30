@@ -51,7 +51,7 @@ func _set_state(new_state: State):
 
 	current_state = new_state
 
-func _update_animals(animals_type: Array[CartAnimal.AnimalType]):
+func _update_animals(animals_type: Array[Globals.AnimalType]):
 	for i in range(animals.size()):
 		var slot = animals[i]
 

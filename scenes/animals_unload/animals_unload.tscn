@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjbp3ks2ra82"]
+
+[ext_resource type="Script" path="res://scenes/animals_unload/animals_unload.gd" id="1_herc5"]
+[ext_resource type="Texture2D" uid="uid://b86icriat7bp0" path="res://assets/images/barn/barn.PNG" id="2_wgunv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ps2l3"]
+size = Vector2(48.0597, 256)
+
+[node name="AnimalsUnload" type="Node2D"]
+script = ExtResource("1_herc5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(708.156, -357.216)
+texture = ExtResource("2_wgunv")
+
+[node name="PandaStopPoint" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PandaStopPoint"]
+position = Vector2(23.2397, -129.014)
+shape = SubResource("RectangleShape2D_ps2l3")
+
+[connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_entered"]

@@ -1,8 +1,8 @@
 extends Node2D
 
-class_name Spawner
+class_name AnimalsSelectionScene
 
-@export var sheep_scene: PackedScene
+@export var animal_scene: PackedScene
 
 @onready var spawn_point_1: Node2D = $SpawnPoint1
 @onready var spawn_point_2: Node2D = $SpawnPoint2
@@ -13,26 +13,26 @@ var spawn_points: Array[Node2D] = []
 func _ready():
 	spawn_points = [spawn_point_1, spawn_point_2, spawn_point_3]
 
-func spawn_sheeps(syllables: Array[Syllable]) -> Array[Sheep]:
+func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 	var shuffled_spawn_points: Array[Node2D] = spawn_points.duplicate()
 	shuffled_spawn_points.shuffle()
 
-	var sheeps: Array[Sheep] = []
+	var animals: Array[Sheep] = []
 
 	for spawn_point_index in range(shuffled_spawn_points.size()):
 		var spawn_point := shuffled_spawn_points[spawn_point_index]
 		var syllable := syllables[spawn_point_index]
 
-		var sheep: Sheep = sheep_scene.instantiate()
+		var animal: Sheep = animal_scene.instantiate()
 		
-		add_child(sheep)
+		add_child(animal)
 		
-		sheep.position = spawn_point.position
+		animal.position = spawn_point.position
 		
-		sheep.set_syllable(syllable)
-		sheeps.append(sheep)
+		animal.set_syllable(syllable)
+		animals.append(animal)
 
-	return sheeps
+	return animals
 
 func _on_panda_stop_point_entered(_body: Node2D) -> void:
-	GameManager.handle_panda_arrived_to_sheep_pack()
+	GameManager.handle_panda_arrived_to_current_scene()

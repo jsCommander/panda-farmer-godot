@@ -67,4 +67,5 @@ func _update_selected_and_eqipped_items() -> void:
 		shop_item.selected = shop_item.item == selected_item
 
 func _on_next_button_button_down() -> void:
-	GameManager._set_game_state(GameManager.GameState.GO_TO_NEXT_SHEEP_PACK)
+	pass
+	#GameManager._set_game_state(GameManager.GameState.GO_TO_NEXT_SHEEP_PACK)

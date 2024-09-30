@@ -9,12 +9,12 @@
 motion_scale = Vector2(0, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer"]
-position = Vector2(964, 540)
+position = Vector2(960, 526)
 texture = ExtResource("1_4wvgb")
 
 [node name="ParallaxLayer2" type="ParallaxLayer" parent="."]
 motion_mirroring = Vector2(1920, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer2"]
-position = Vector2(950, 942)
+position = Vector2(960, 960)
 texture = ExtResource("2_2o4xf")

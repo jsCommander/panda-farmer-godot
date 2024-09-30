@@ -1,14 +1,29 @@
 extends Node
 
-var spawner_scene: PackedScene = preload("res://scenes/spawner/spawner.tscn")
-const spawner_offset := Vector2(2500, 0)
+const animals_selection_packed_scene: PackedScene = preload("res://scenes/animals_selection/animals_selection.tscn")
+const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_unload/animals_unload.tscn")
+const scene_offset := Vector2(2500, 130)
+
+enum GameState {
+	RUNNING_TO_NEXT_SCENE,
+	WAITING_ANIMALS_SELECTION
+}
+
+enum GameScene {
+	ANIMALS_SELECTION,
+	ANIMALS_UNLOAD,
+	SHOP
+}
+
+var current_state: GameState = GameState.RUNNING_TO_NEXT_SCENE
+var current_scene: GameScene = GameScene.ANIMALS_SELECTION
+var animals_selection_round_count: int = 0
 
 var panda: Panda
 var cart: Cart
-var sheeps: Array[Sheep] = []
 var current_syllable: Syllable
 
-var cart_animals: Array[CartAnimal.AnimalType] = []
+var cart_animals: Array[Globals.AnimalType] = []
 
 var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
@@ -16,19 +31,12 @@ var correct_audio := AudioStreamPlayer.new()
 var game_data: GameData
 var syllablies_data: SyllabliesData
 
-enum GameState {
-	GO_TO_NEXT_SHEEP_PACK,
-	WAITING_SHEEP_CHOICE,
-	SHOP
-}
-
-var current_state: GameState = GameState.GO_TO_NEXT_SHEEP_PACK
-
 var current_combo: int = 0
 
 signal game_state_changed(new_state: GameState)
+signal game_scene_changed(new_scene: GameScene)
 signal combo_changed(combo: int)
-signal cart_animals_changed(animals: Array[CartAnimal.AnimalType])
+signal cart_animals_changed(animals: Array[Globals.AnimalType])
 
 func _ready():
 	_load_game()
@@ -47,16 +55,17 @@ func set_panda(_panda: Panda):
 func set_cart(_cart: Cart):
 	cart = _cart
 
-func handle_sheep_selected(_sheep: Sheep):
+func can_select_animals() -> bool:
+	return current_state == GameState.WAITING_ANIMALS_SELECTION
+
+func handle_animal_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
 	var audio_to_play := correct_audio if is_correct else incorect_audio
 
-	_disable_sheep_selection()
-
 	if !is_correct:
-		set_combo(0)
+		_set_combo(0)
 	else:
-		set_combo(current_combo + 1)
+		_set_combo(current_combo + 1)
 		game_data.increment_star_count(get_combo_modifier())
 		_sheep.land_to_cart(cart.get_land_area())
 
@@ -64,26 +73,41 @@ func handle_sheep_selected(_sheep: Sheep):
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
 
 	_save_game()
-	_setup_new_round()
+	_setup_next_scene()
 
-func handle_panda_arrived_to_sheep_pack():
+func handle_panda_arrived_to_current_scene():
 	panda.wait()
 	cart.wait()
-	syllablies_data.play_syllable(current_syllable.id)
-	_enable_sheep_selection()
+
+	if current_scene == GameScene.ANIMALS_SELECTION:
+		syllablies_data.play_syllable(current_syllable.id)
+		current_state = GameState.WAITING_ANIMALS_SELECTION
 
 func handle_animal_hit_cart(animal: Sheep):
 	if !animal.is_landing_to_cart():
 		return
 
-	_add_animal_to_cart(CartAnimal.AnimalType.SHEEP)
+	_add_animal_to_cart(Globals.AnimalType.SHEEP)
 	animal.queue_free()
 
-func _setup_new_round():
-	var new_spawner: Spawner = spawner_scene.instantiate()
-	new_spawner.position = panda.position + spawner_offset
-	add_child(new_spawner)
+func _setup_next_scene():
+	_set_game_state(GameState.RUNNING_TO_NEXT_SCENE)
 
+	if animals_selection_round_count > Globals.cart_capacity:
+		_setup_animals_unload_scene()
+		return
+
+	if current_scene == GameScene.ANIMALS_UNLOAD:
+		_setup_shop_scene()
+		return
+
+	_setup_animals_selection_scene()
+
+func _setup_animals_selection_scene():
+	var animals_selection_scene: AnimalsSelectionScene = animals_selection_packed_scene.instantiate() as AnimalsSelectionScene
+
+	_set_scene_offset(animals_selection_scene)
+	add_child(animals_selection_scene)
 	var syllablies: Array[Syllable] = []
 
 	current_syllable = syllablies_data.get_next_syllable()
@@ -91,10 +115,43 @@ func _setup_new_round():
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 
-	sheeps = new_spawner.spawn_sheeps(syllablies)
+	animals_selection_scene.spawn_animals(syllablies)
 	
 	panda.run()
 	cart.run()
+
+	_set_current_scene(GameScene.ANIMALS_SELECTION)
+	animals_selection_round_count += 1
+
+func _setup_animals_unload_scene():
+	var animals_unload_scene: AnimalsUnloadScene = animals_unload_packed_scene.instantiate() as AnimalsUnloadScene
+
+	_set_scene_offset(animals_unload_scene)
+	add_child(animals_unload_scene)
+	
+	panda.run()
+	cart.run()
+
+	_set_current_scene(GameScene.ANIMALS_UNLOAD)
+
+func _setup_shop_scene():
+	pass
+
+func _set_current_scene(new_scene: GameScene):
+	current_scene = new_scene
+	game_scene_changed.emit(new_scene)
+
+func _set_game_state(new_state: GameState):
+	current_state = new_state
+	game_state_changed.emit(new_state)
+
+func _set_combo(combo: int):
+	current_combo = combo
+	combo_changed.emit(current_combo)
+
+func _set_scene_offset(scene: Node2D):
+	scene.position = panda.position + scene_offset
+
 func _save_game():
 	GameData.save(game_data)
 	SyllabliesData.save(syllablies_data)
@@ -106,14 +163,6 @@ func _reset_game_data():
 func _load_game():
 	game_data = GameData.load()
 	syllablies_data = SyllabliesData.load()
-
-func _set_game_state(new_state: GameState):
-	current_state = new_state
-	game_state_changed.emit(new_state)
-
-func set_combo(combo: int):
-	current_combo = combo
-	combo_changed.emit(current_combo)
 
 func get_combo_aura_color() -> Color:
 	if current_combo > 15:
@@ -154,14 +203,6 @@ func get_combo_modifier() -> int:
 
 	return 1
 
-func _add_animal_to_cart(animal_type: CartAnimal.AnimalType):
+func _add_animal_to_cart(animal_type: Globals.AnimalType):
 	cart_animals.append(animal_type)
 	cart_animals_changed.emit(cart_animals)
-
-func _enable_sheep_selection():
-	for sheep in sheeps:
-		sheep.set_ready_to_be_selected(true)
-
-func _disable_sheep_selection():
-	for sheep in sheeps:
-		sheep.set_ready_to_be_selected(false)

@@ -12,7 +12,6 @@ var syllable: Syllable
 
 enum SheepState {
 	IDLE,
-	WAITING_FOR_SELECTION,
 	LANDING_TO_CART
 }
 
@@ -34,12 +33,6 @@ func set_syllable(_syllable: Syllable):
 	syllable = _syllable
 	_update_label()
 
-func set_ready_to_be_selected(ready_to_be_selected: bool):
-	if ready_to_be_selected:
-		_set_state(SheepState.WAITING_FOR_SELECTION)
-	else:
-		_set_state(SheepState.IDLE)
-
 func is_landing_to_cart() -> bool:
 	return current_state == SheepState.LANDING_TO_CART
 
@@ -54,10 +47,6 @@ func _set_state(new_state: SheepState):
 		return
 
 	if new_state == SheepState.IDLE:
-		anim_player.play("idle")
-		text_container.visible = true
-
-	if new_state == SheepState.WAITING_FOR_SELECTION:
 		anim_player.play("idle")
 		text_container.visible = true
 
@@ -77,16 +66,13 @@ func _set_state(new_state: SheepState):
 	current_state = new_state
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if !_can_be_selected():
+	if !GameManager.can_select_animals():
 		return
 
 	var is_select_event = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
 
 	if is_select_event:
-		GameManager.handle_sheep_selected(self)
+		GameManager.handle_animal_selected(self)
 
 func _update_label():
 	text_label.text = syllable.name
-
-func _can_be_selected() -> bool:
-	return current_state == SheepState.WAITING_FOR_SELECTION
