@@ -5,18 +5,15 @@ const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_u
 const scene_offset := Vector2(2500, 130)
 
 enum GameState {
-	RUNNING_TO_NEXT_SCENE,
-	WAITING_ANIMALS_SELECTION
-}
-
-enum GameScene {
+	GO_TO_ANIMALS_SELECTION,
 	ANIMALS_SELECTION,
+	GO_TO_ANIMALS_UNLOAD,
 	ANIMALS_UNLOAD,
+	GO_TO_SHOP,
 	SHOP
 }
 
-var current_state: GameState = GameState.RUNNING_TO_NEXT_SCENE
-var current_scene: GameScene = GameScene.ANIMALS_SELECTION
+var current_state: GameState = GameState.GO_TO_ANIMALS_SELECTION
 var animals_selection_round_count: int = 0
 
 var panda: Panda
@@ -34,7 +31,6 @@ var syllablies_data: SyllabliesData
 var current_combo: int = 0
 
 signal game_state_changed(new_state: GameState)
-signal game_scene_changed(new_scene: GameScene)
 signal combo_changed(combo: int)
 signal cart_animals_changed(animals: Array[Globals.AnimalType])
 
@@ -56,7 +52,7 @@ func set_cart(_cart: Cart):
 	cart = _cart
 
 func can_select_animals() -> bool:
-	return current_state == GameState.WAITING_ANIMALS_SELECTION
+	return current_state == GameState.ANIMALS_SELECTION
 
 func handle_animal_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
@@ -83,9 +79,9 @@ func handle_panda_arrived_to_current_scene():
 	panda.wait()
 	cart.wait()
 
-	if current_scene == GameScene.ANIMALS_SELECTION:
+	if current_state == GameState.GO_TO_ANIMALS_SELECTION:
 		syllablies_data.play_syllable(current_syllable.id)
-		current_state = GameState.WAITING_ANIMALS_SELECTION
+		current_state = GameState.ANIMALS_SELECTION
 
 func handle_animal_hit_cart(animal: Sheep):
 	if !animal.is_landing_to_cart():
@@ -95,14 +91,15 @@ func handle_animal_hit_cart(animal: Sheep):
 	animal.queue_free()
 
 func _setup_next_scene():
-	_set_game_state(GameState.RUNNING_TO_NEXT_SCENE)
 
 	if animals_selection_round_count > Globals.cart_capacity:
 		_setup_animals_unload_scene()
+		_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
 		return
 
-	if current_scene == GameScene.ANIMALS_UNLOAD:
+	if current_state == GameState.GO_TO_ANIMALS_UNLOAD:
 		_setup_shop_scene()
+		_set_game_state(GameState.GO_TO_SHOP)
 		return
 
 	_setup_animals_selection_scene()
@@ -124,7 +121,7 @@ func _setup_animals_selection_scene():
 	panda.run()
 	cart.run()
 
-	_set_current_scene(GameScene.ANIMALS_SELECTION)
+	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 	animals_selection_round_count += 1
 
 func _setup_animals_unload_scene():
@@ -136,14 +133,10 @@ func _setup_animals_unload_scene():
 	panda.run()
 	cart.run()
 
-	_set_current_scene(GameScene.ANIMALS_UNLOAD)
+	_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
 
 func _setup_shop_scene():
 	pass
-
-func _set_current_scene(new_scene: GameScene):
-	current_scene = new_scene
-	game_scene_changed.emit(new_scene)
 
 func _set_game_state(new_state: GameState):
 	current_state = new_state

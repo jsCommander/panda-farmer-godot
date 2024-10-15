@@ -57,8 +57,6 @@ func _set_state(new_state: SheepState):
 	if new_state == SheepState.LANDING_TO_CART:
 		anim_player.play("jump")
 		text_container.visible = false
-
-
 		velocity = Vector2(0, -jump_height)
 
 	current_state = new_state
