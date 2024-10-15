@@ -68,3 +68,8 @@ func _on_animal_hit_land_area(body: Node2D) -> void:
 	var animal: Sheep = body as Sheep
 	
 	GameManager.handle_animal_hit_cart(animal)
+
+func _on_animal_hit_cart_jump_area(body: Node2D) -> void:
+	var animal: Sheep = body as Sheep
+	
+	GameManager.handle_animal_hit_cart_jump_area(animal)

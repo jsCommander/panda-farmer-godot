@@ -2,7 +2,8 @@ extends CharacterBody2D
 
 class_name Sheep
 
-@export var jump_height: float = 800.0
+@export var jump_height: float = 1000.0
+@export var jump_gravity: float = 1200.0
 
 @onready var anim_player := $AnimationPlayer
 @onready var text_label := $PanelContainer/Text
@@ -12,13 +13,11 @@ var syllable: Syllable
 
 enum SheepState {
 	IDLE,
+	WAITING_TO_PICKUP,
 	LANDING_TO_CART
 }
 
 var current_state: SheepState = SheepState.IDLE
-
-var land_target: Node2D
-var jump_gravity: float
 
 func _ready():
 	_set_state(SheepState.IDLE)
@@ -36,9 +35,14 @@ func set_syllable(_syllable: Syllable):
 func is_landing_to_cart() -> bool:
 	return current_state == SheepState.LANDING_TO_CART
 
-func land_to_cart(target: Node2D):
-	land_target = target
+func land_to_cart():
 	_set_state(SheepState.LANDING_TO_CART)
+
+func is_waiting_to_pickup() -> bool:
+	return current_state == SheepState.WAITING_TO_PICKUP
+
+func wait_for_pickup():
+	_set_state(SheepState.WAITING_TO_PICKUP)
 
 func _set_state(new_state: SheepState):
 	var old_state = current_state
@@ -54,14 +58,8 @@ func _set_state(new_state: SheepState):
 		anim_player.play("jump")
 		text_container.visible = false
 
-		var distance = abs(land_target.global_position.x - global_position.x)
-		var time = distance / Globals.move_speed
 
-		jump_gravity = 4 * jump_height / (time * time)
-
-		var initial_velocity_y = 0.5 * jump_gravity * time
-
-		velocity = Vector2(0, -initial_velocity_y)
+		velocity = Vector2(0, -jump_height)
 
 	current_state = new_state
 

@@ -67,13 +67,17 @@ func handle_animal_selected(_sheep: Sheep):
 	else:
 		_set_combo(current_combo + 1)
 		game_data.increment_star_count(get_combo_modifier())
-		_sheep.land_to_cart(cart.get_land_area())
+		_sheep.wait_for_pickup()
 
 	audio_to_play.play()
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
 
 	_save_game()
 	_setup_next_scene()
+
+func handle_animal_hit_cart_jump_area(animal: Sheep):
+	if animal.is_waiting_to_pickup():
+		animal.land_to_cart()
 
 func handle_panda_arrived_to_current_scene():
 	panda.wait()

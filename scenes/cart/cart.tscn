@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://2yhen1735l1g"]
+[gd_scene load_steps=11 format=3 uid="uid://2yhen1735l1g"]
 
 [ext_resource type="Texture2D" uid="uid://cebo8c05fo76l" path="res://assets/images/cart/cart_body.png" id="1_c2d4d"]
 [ext_resource type="Script" path="res://scenes/cart/cart.gd" id="1_fcgro"]
@@ -169,7 +169,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3qfqd"]
-size = Vector2(398, 141)
+size = Vector2(353, 141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1aoph"]
+size = Vector2(20, 138)
 
 [node name="Cart" type="CharacterBody2D"]
 collision_layer = 4
@@ -220,7 +223,17 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CartLandArea"]
-position = Vector2(1, 2.5)
+position = Vector2(12.5, 2.5)
 shape = SubResource("RectangleShape2D_3qfqd")
 
+[node name="CartJumpArea" type="Area2D" parent="."]
+position = Vector2(0, 2)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CartJumpArea"]
+position = Vector2(690, -5)
+shape = SubResource("RectangleShape2D_1aoph")
+
 [connection signal="body_entered" from="CartLandArea" to="." method="_on_animal_hit_land_area"]
+[connection signal="body_entered" from="CartJumpArea" to="." method="_on_animal_hit_cart_jump_area"]
