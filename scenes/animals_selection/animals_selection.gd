@@ -35,4 +35,4 @@ func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 	return animals
 
 func _on_panda_stop_point_entered(_body: Node2D) -> void:
-	GameManager.handle_panda_arrived_to_current_scene()
+	GameManager.handle_panda_arrived_to_scene()

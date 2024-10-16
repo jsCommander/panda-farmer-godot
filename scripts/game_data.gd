@@ -25,7 +25,7 @@ static func load() -> GameData:
 	else:
 		return old_game_data
 
-func increment_star_count(count: int):
+func add_to_star_count(count: int):
 	star_count += count
 	star_count_changed.emit(star_count)
 
@@ -33,7 +33,7 @@ func buy_item(item: Item):
 	if (star_count < item.price):
 		return
 	
-	increment_star_count(-item.price)
+	add_to_star_count(-item.price)
 	unblocked_items[item.id] = true
 	set_hand_item(item)
 

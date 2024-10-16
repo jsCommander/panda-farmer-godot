@@ -25,8 +25,6 @@ autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 process_mode = 3
-offset = Vector2(0, -1080)
-transform = Transform2D(1, 0, 0, 1, 0, -1080)
 
 [node name="Control" parent="CanvasLayer" instance=ExtResource("6_01eo0")]
 

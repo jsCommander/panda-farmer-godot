@@ -20,8 +20,6 @@ var panda: Panda
 var cart: Cart
 var current_syllable: Syllable
 
-var cart_animals: Array[Globals.AnimalType] = []
-
 var incorect_audio := AudioStreamPlayer.new()
 var correct_audio := AudioStreamPlayer.new()
 
@@ -32,7 +30,6 @@ var current_combo: int = 0
 
 signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
-signal cart_animals_changed(animals: Array[Globals.AnimalType])
 
 func _ready():
 	_load_game()
@@ -62,7 +59,7 @@ func handle_animal_selected(_sheep: Sheep):
 		_set_combo(0)
 	else:
 		_set_combo(current_combo + 1)
-		game_data.increment_star_count(get_combo_modifier())
+		game_data.add_to_star_count(get_combo_modifier())
 		_sheep.wait_for_pickup()
 
 	audio_to_play.play()
@@ -75,7 +72,7 @@ func handle_animal_hit_cart_jump_area(animal: Sheep):
 	if animal.is_waiting_to_pickup():
 		animal.land_to_cart()
 
-func handle_panda_arrived_to_current_scene():
+func handle_panda_arrived_to_scene():
 	panda.wait()
 	cart.wait()
 
@@ -83,23 +80,21 @@ func handle_panda_arrived_to_current_scene():
 		syllablies_data.play_syllable(current_syllable.id)
 		current_state = GameState.ANIMALS_SELECTION
 
-func handle_animal_hit_cart(animal: Sheep):
-	if !animal.is_landing_to_cart():
-		return
+	if current_state == GameState.GO_TO_ANIMALS_UNLOAD:
+		current_state = GameState.ANIMALS_UNLOAD
+		cart.unload()
 
-	_add_animal_to_cart(Globals.AnimalType.SHEEP)
+func handle_animal_entered_barn(animal: Sheep):
 	animal.queue_free()
+
+func handle_cart_finished_unloading():
+	_setup_next_scene()
 
 func _setup_next_scene():
 
 	if animals_selection_round_count > Globals.cart_capacity:
 		_setup_animals_unload_scene()
-		_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
-		return
-
-	if current_state == GameState.GO_TO_ANIMALS_UNLOAD:
-		_setup_shop_scene()
-		_set_game_state(GameState.GO_TO_SHOP)
+		animals_selection_round_count = 0
 		return
 
 	_setup_animals_selection_scene()
@@ -199,7 +194,3 @@ func get_combo_modifier() -> int:
 		return 2
 
 	return 1
-
-func _add_animal_to_cart(animal_type: Globals.AnimalType):
-	cart_animals.append(animal_type)
-	cart_animals_changed.emit(cart_animals)

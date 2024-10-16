@@ -14,10 +14,14 @@ var syllable: Syllable
 enum SheepState {
 	IDLE,
 	WAITING_TO_PICKUP,
-	LANDING_TO_CART
+	LANDING_TO_CART,
+	GO_TO_BARN
 }
 
+var animal_type: Globals.AnimalType = Globals.AnimalType.SHEEP
 var current_state: SheepState = SheepState.IDLE
+
+var target: Node2D
 
 func _ready():
 	_set_state(SheepState.IDLE)
@@ -27,6 +31,14 @@ func _physics_process(_delta: float):
 		velocity.y += jump_gravity * _delta
 
 		move_and_slide()
+
+	if current_state == SheepState.GO_TO_BARN:
+		move_and_slide()
+
+	if velocity.x > 0:
+		$Rig.scale.x = 1
+	else:
+		$Rig.scale.x = -1
 
 func set_syllable(_syllable: Syllable):
 	syllable = _syllable
@@ -44,6 +56,9 @@ func is_waiting_to_pickup() -> bool:
 func wait_for_pickup():
 	_set_state(SheepState.WAITING_TO_PICKUP)
 
+func go_to_barn():
+	_set_state(SheepState.GO_TO_BARN)
+
 func _set_state(new_state: SheepState):
 	var old_state = current_state
 
@@ -58,6 +73,11 @@ func _set_state(new_state: SheepState):
 		anim_player.play("jump")
 		text_container.visible = false
 		velocity = Vector2(0, -jump_height)
+
+	if new_state == SheepState.GO_TO_BARN:
+		anim_player.play("idle")
+		text_container.visible = false
+		velocity = Vector2.RIGHT * Globals.move_speed
 
 	current_state = new_state
 
