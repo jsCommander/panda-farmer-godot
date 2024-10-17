@@ -13,16 +13,18 @@ size = Vector2(211.433, 167.939)
 script = ExtResource("1_herc5")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(708.156, -357.216)
+position = Vector2(710.573, 465.64)
 texture = ExtResource("2_wgunv")
 
 [node name="PandaStopPoint" type="Area2D" parent="."]
+position = Vector2(2.4165, 822.856)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PandaStopPoint"]
 position = Vector2(23.2397, -129.014)
 shape = SubResource("RectangleShape2D_ps2l3")
 
 [node name="BarnEnter" type="Area2D" parent="."]
+position = Vector2(2.4165, 822.856)
 collision_layer = 4
 collision_mask = 2
 

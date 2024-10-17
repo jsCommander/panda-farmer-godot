@@ -2,7 +2,8 @@ extends Node
 
 const animals_selection_packed_scene: PackedScene = preload("res://scenes/animals_selection/animals_selection.tscn")
 const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_unload/animals_unload.tscn")
-const scene_offset := Vector2(2500, 130)
+const shop_packed_scene: PackedScene = preload("res://scenes/shop/shop.tscn")
+const scene_offset := Vector2(2500, 0)
 
 enum GameState {
 	GO_TO_ANIMALS_SELECTION,
@@ -87,14 +88,22 @@ func handle_panda_arrived_to_scene():
 func handle_animal_entered_barn(animal: Sheep):
 	animal.queue_free()
 
+func handle_panda_arrived_to_shop():
+	_set_game_state(GameState.SHOP)
+	panda.wait()
+	cart.wait()
+
 func handle_cart_finished_unloading():
 	_setup_next_scene()
 
 func _setup_next_scene():
-
 	if animals_selection_round_count > Globals.cart_capacity:
 		_setup_animals_unload_scene()
 		animals_selection_round_count = 0
+		return
+
+	if current_state == GameState.ANIMALS_UNLOAD:
+		_setup_shop_scene()
 		return
 
 	_setup_animals_selection_scene()
@@ -103,7 +112,7 @@ func _setup_animals_selection_scene():
 	var animals_selection_scene: AnimalsSelectionScene = animals_selection_packed_scene.instantiate() as AnimalsSelectionScene
 
 	_set_scene_offset(animals_selection_scene)
-	add_child(animals_selection_scene)
+	add_scene_to_scene_tree(animals_selection_scene)
 	var syllablies: Array[Syllable] = []
 
 	current_syllable = syllablies_data.get_next_syllable()
@@ -123,7 +132,7 @@ func _setup_animals_unload_scene():
 	var animals_unload_scene: AnimalsUnloadScene = animals_unload_packed_scene.instantiate() as AnimalsUnloadScene
 
 	_set_scene_offset(animals_unload_scene)
-	add_child(animals_unload_scene)
+	add_scene_to_scene_tree(animals_unload_scene)
 	
 	panda.run()
 	cart.run()
@@ -131,7 +140,15 @@ func _setup_animals_unload_scene():
 	_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
 
 func _setup_shop_scene():
-	pass
+	var shop_scene: ShopScene = shop_packed_scene.instantiate() as ShopScene
+
+	_set_scene_offset(shop_scene)
+	add_scene_to_scene_tree(shop_scene)
+	
+	panda.run()
+	cart.run()
+
+	_set_game_state(GameState.GO_TO_SHOP)
 
 func _set_game_state(new_state: GameState):
 	current_state = new_state
@@ -142,7 +159,7 @@ func _set_combo(combo: int):
 	combo_changed.emit(current_combo)
 
 func _set_scene_offset(scene: Node2D):
-	scene.position = panda.position + scene_offset
+	scene.position.x = panda.position.x + scene_offset.x
 
 func _save_game():
 	GameData.save(game_data)
@@ -194,3 +211,6 @@ func get_combo_modifier() -> int:
 		return 2
 
 	return 1
+
+func add_scene_to_scene_tree(scene: Node2D):
+	get_tree().get_root().get_node("Main").add_child(scene)

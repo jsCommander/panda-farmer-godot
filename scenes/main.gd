@@ -1,6 +1,5 @@
 extends Node2D
 
-var shop: Shop
 @export var shop_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.

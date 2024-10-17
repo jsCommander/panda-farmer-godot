@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://scenes/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://scenes/main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://scenes/panda/panda.tscn" id="2_0blv3"]
-[ext_resource type="PackedScene" uid="uid://bro0a11qrgxqu" path="res://scenes/shop/shop.tscn" id="2_5rc7g"]
+[ext_resource type="PackedScene" uid="uid://bro0a11qrgxqu" path="res://scenes/shop/shop_ui.tscn" id="2_5rc7g"]
 [ext_resource type="PackedScene" uid="uid://vv3r7c25u32b" path="res://scenes/ui/ui.tscn" id="6_01eo0"]
 [ext_resource type="PackedScene" uid="uid://2yhen1735l1g" path="res://scenes/cart/cart.tscn" id="7_defsk"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Main" type="Node2D"]
 script = ExtResource("1_qsuq6")
 shop_scene = ExtResource("2_5rc7g")
 
