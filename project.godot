@@ -21,7 +21,6 @@ general/text_to_speech=true
 
 [autoload]
 
-GameManager="*res://scripts/game_manager.gd"
 Logger="*res://utils/logger.gd"
 Globals="*res://scripts/globals.gd"
 

@@ -23,6 +23,7 @@ shape = SubResource("RectangleShape2D_hfn5u")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="ShopUI" parent="CanvasLayer" instance=ExtResource("3_0j3sf")]
+unique_name_in_owner = true
 visible = false
 
 [connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_body_entered"]

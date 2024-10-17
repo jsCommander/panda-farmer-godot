@@ -91,7 +91,7 @@ func _on_animal_hit_land_area(body: Node2D) -> void:
 func _on_animal_hit_cart_jump_area(body: Node2D) -> void:
 	var animal: Sheep = body as Sheep
 	
-	GameManager.handle_animal_hit_cart_jump_area(animal)
+	Globals.gm.handle_animal_hit_cart_jump_area(animal)
 
 
 func _on_cart_unload_timer_timeout() -> void:
@@ -114,4 +114,4 @@ func _on_cart_unload_timer_timeout() -> void:
 func _on_wait_after_unload_timer_timeout() -> void:
 	wait_after_unload_timer.stop()
 
-	GameManager.handle_cart_finished_unloading()
+	Globals.gm.handle_cart_finished_unloading()

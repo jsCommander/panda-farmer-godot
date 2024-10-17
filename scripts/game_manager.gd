@@ -1,4 +1,6 @@
-extends Node
+extends Node2D
+
+class_name GameManager
 
 const animals_selection_packed_scene: PackedScene = preload("res://scenes/animals_selection/animals_selection.tscn")
 const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_unload/animals_unload.tscn")
@@ -42,6 +44,8 @@ func _ready():
 
 	correct_audio.stream = load("res://assets/music/powerUp.wav")
 	add_child(correct_audio)
+	
+	Globals.gm = self
 
 func set_panda(_panda: Panda):
 	panda = _panda

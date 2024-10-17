@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=9 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://scenes/map/map.tscn" id="1_1pit0"]
 [ext_resource type="Script" path="res://scenes/main.gd" id="1_qsuq6"]
@@ -7,10 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://vv3r7c25u32b" path="res://scenes/ui/ui.tscn" id="6_01eo0"]
 [ext_resource type="PackedScene" uid="uid://2yhen1735l1g" path="res://scenes/cart/cart.tscn" id="7_defsk"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="7_w7b0t"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="8_hubqa"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_qsuq6")
 shop_scene = ExtResource("2_5rc7g")
+
+[node name="GameManager" type="Node2D" parent="."]
+script = ExtResource("8_hubqa")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
 

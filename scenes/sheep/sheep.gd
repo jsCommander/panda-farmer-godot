@@ -82,13 +82,13 @@ func _set_state(new_state: SheepState):
 	current_state = new_state
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if !GameManager.can_select_animals():
+	if !Globals.gm.can_select_animals():
 		return
 
 	var is_select_event = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
 
 	if is_select_event:
-		GameManager.handle_animal_selected(self)
+		Globals.gm.handle_animal_selected(self)
 
 func _update_label():
 	text_label.text = syllable.name

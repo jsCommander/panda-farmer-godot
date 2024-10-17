@@ -13,5 +13,5 @@ func _process(delta: float) -> void:
 
 
 func _on_panda_stop_point_body_entered(body: Node2D) -> void:
-	GameManager.handle_panda_arrived_to_shop()
-	$ShopUI.show()
+	Globals.gm.handle_panda_arrived_to_shop()
+	%ShopUI.show()

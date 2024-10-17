@@ -33,7 +33,7 @@ func set_selected_item(item: Item) -> void:
 	if !selected_item:
 		return
 	
-	var is_unblocked = GameManager.game_data.is_item_unblocked(item)
+	var is_unblocked = Globals.gm.game_data.is_item_unblocked(item)
 	
 	if !is_unblocked:
 		price_label.text = str(item.price)
@@ -50,12 +50,12 @@ func set_selected_item(item: Item) -> void:
 		shop_item.selected = shop_item.item == item
 
 func _on_button_button_down() -> void:
-	var is_unblocked = GameManager.game_data.is_item_unblocked(selected_item)
+	var is_unblocked = Globals.gm.game_data.is_item_unblocked(selected_item)
 
 	if is_unblocked:
-		GameManager.game_data.set_hand_item(selected_item)
-	elif GameManager.game_data.can_buy_item(selected_item):
-		GameManager.game_data.buy_item(selected_item)
+		Globals.gm.game_data.set_hand_item(selected_item)
+	elif Globals.gm.game_data.can_buy_item(selected_item):
+		Globals.gm.game_data.buy_item(selected_item)
 		price_block.visible = false
 		eqip_icon.visible = true
 		
@@ -63,9 +63,9 @@ func _on_button_button_down() -> void:
 
 func _update_selected_and_eqipped_items() -> void:
 	for shop_item in shop_item_scenes:
-		shop_item.eqipped = shop_item.item == GameManager.game_data.hand_item
+		shop_item.eqipped = shop_item.item == Globals.gm.game_data.hand_item
 		shop_item.selected = shop_item.item == selected_item
 
 func _on_next_button_button_down() -> void:
-	GameManager._setup_next_scene()
+	Globals.gm._setup_next_scene()
 	hide()

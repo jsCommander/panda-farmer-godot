@@ -14,9 +14,9 @@ enum State {
 var current_state = State.WAITING
 
 func _ready():
-	_update_hand_item(GameManager.game_data.hand_item)
-	GameManager.game_data.hand_item_changed.connect(_update_hand_item)
-	GameManager.combo_changed.connect(_update_aura)
+	_update_hand_item(Globals.gm.game_data.hand_item)
+	Globals.gm.game_data.hand_item_changed.connect(_update_hand_item)
+	Globals.gm.combo_changed.connect(_update_aura)
 	_update_aura(0)
 
 func _physics_process(_delta):
@@ -55,5 +55,5 @@ func _update_hand_item(item: Item):
 	$Rig/R_hand/Weapon.texture = item.texture
 
 func _update_aura(_combo: int):
-	aura.visible = GameManager.has_aura()
-	aura.modulate = GameManager.get_combo_aura_color()
+	aura.visible = Globals.gm.has_aura()
+	aura.modulate = Globals.gm.get_combo_aura_color()
