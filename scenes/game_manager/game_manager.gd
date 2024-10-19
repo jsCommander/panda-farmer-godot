@@ -1,11 +1,19 @@
-extends Node2D
+extends Node
 
 class_name GameManager
+
+@export var current_state: GameState = GameState.GO_TO_ANIMALS_SELECTION
+@export var scene_spawn_node: Node2D
+@export var scene_offset_x: float = 2500.0
+@export var move_speed: float = 600
+@export var cart_capacity: int = 4
+
+@onready var incorect_audio: AudioStreamPlayer = $IncorrectSound
+@onready var correct_audio: AudioStreamPlayer = $CorrectSound
 
 const animals_selection_packed_scene: PackedScene = preload("res://scenes/animals_selection/animals_selection.tscn")
 const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_unload/animals_unload.tscn")
 const shop_packed_scene: PackedScene = preload("res://scenes/shop/shop.tscn")
-const scene_offset := Vector2(2500, 0)
 
 enum GameState {
 	GO_TO_ANIMALS_SELECTION,
@@ -16,15 +24,10 @@ enum GameState {
 	SHOP
 }
 
-var current_state: GameState = GameState.GO_TO_ANIMALS_SELECTION
-var animals_selection_round_count: int = 0
-
 var panda: Panda
 var cart: Cart
+var animals_selection_round_count: int = 0
 var current_syllable: Syllable
-
-var incorect_audio := AudioStreamPlayer.new()
-var correct_audio := AudioStreamPlayer.new()
 
 var game_data: GameData
 var syllablies_data: SyllabliesData
@@ -36,22 +39,13 @@ signal combo_changed(combo: int)
 
 func _ready():
 	_load_game()
-	
-	incorect_audio.stream = load("res://assets/music/explosion.wav")
-	add_child(incorect_audio)
+	ServiceLocator.set_service(ServiceLocator.Type.GAME_MANAGER, self)
 
-	incorect_audio.volume_db = -20
+func initialize():
+	panda = ServiceLocator.get_service(ServiceLocator.Type.PANDA)
+	cart = ServiceLocator.get_service(ServiceLocator.Type.CART)
 
-	correct_audio.stream = load("res://assets/music/powerUp.wav")
-	add_child(correct_audio)
-	
-	Globals.gm = self
-
-func set_panda(_panda: Panda):
-	panda = _panda
-
-func set_cart(_cart: Cart):
-	cart = _cart
+	_setup_next_scene()
 
 func can_select_animals() -> bool:
 	return current_state == GameState.ANIMALS_SELECTION
@@ -101,7 +95,7 @@ func handle_cart_finished_unloading():
 	_setup_next_scene()
 
 func _setup_next_scene():
-	if animals_selection_round_count > Globals.cart_capacity:
+	if animals_selection_round_count > cart_capacity:
 		_setup_animals_unload_scene()
 		animals_selection_round_count = 0
 		return
@@ -116,7 +110,7 @@ func _setup_animals_selection_scene():
 	var animals_selection_scene: AnimalsSelectionScene = animals_selection_packed_scene.instantiate() as AnimalsSelectionScene
 
 	_set_scene_offset(animals_selection_scene)
-	add_scene_to_scene_tree(animals_selection_scene)
+	_spawn_scene(animals_selection_scene)
 	var syllablies: Array[Syllable] = []
 
 	current_syllable = syllablies_data.get_next_syllable()
@@ -136,7 +130,7 @@ func _setup_animals_unload_scene():
 	var animals_unload_scene: AnimalsUnloadScene = animals_unload_packed_scene.instantiate() as AnimalsUnloadScene
 
 	_set_scene_offset(animals_unload_scene)
-	add_scene_to_scene_tree(animals_unload_scene)
+	_spawn_scene(animals_unload_scene)
 	
 	panda.run()
 	cart.run()
@@ -147,7 +141,7 @@ func _setup_shop_scene():
 	var shop_scene: ShopScene = shop_packed_scene.instantiate() as ShopScene
 
 	_set_scene_offset(shop_scene)
-	add_scene_to_scene_tree(shop_scene)
+	_spawn_scene(shop_scene)
 	
 	panda.run()
 	cart.run()
@@ -163,7 +157,7 @@ func _set_combo(combo: int):
 	combo_changed.emit(current_combo)
 
 func _set_scene_offset(scene: Node2D):
-	scene.position.x = panda.position.x + scene_offset.x
+	scene.position.x = panda.position.x + scene_offset_x
 
 func _save_game():
 	GameData.save(game_data)
@@ -216,5 +210,5 @@ func get_combo_modifier() -> int:
 
 	return 1
 
-func add_scene_to_scene_tree(scene: Node2D):
-	get_tree().get_root().get_node("Main").add_child(scene)
+func _spawn_scene(scene: Node2D):
+	scene_spawn_node.add_child(scene)

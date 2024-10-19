@@ -13,8 +13,11 @@ class_name ShopUI
 var selected_item: Item = null
 var shop_item_scenes: Array[ShopItem]
 
+var game_manager: GameManager
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
+
 	for item in items:
 		var shop_item: ShopItem = item_scene.instantiate()
 		shop_item.update_item(item)
@@ -33,7 +36,7 @@ func set_selected_item(item: Item) -> void:
 	if !selected_item:
 		return
 	
-	var is_unblocked = Globals.gm.game_data.is_item_unblocked(item)
+	var is_unblocked = game_manager.game_data.is_item_unblocked(item)
 	
 	if !is_unblocked:
 		price_label.text = str(item.price)
@@ -50,12 +53,12 @@ func set_selected_item(item: Item) -> void:
 		shop_item.selected = shop_item.item == item
 
 func _on_button_button_down() -> void:
-	var is_unblocked = Globals.gm.game_data.is_item_unblocked(selected_item)
+	var is_unblocked = game_manager.game_data.is_item_unblocked(selected_item)
 
 	if is_unblocked:
-		Globals.gm.game_data.set_hand_item(selected_item)
-	elif Globals.gm.game_data.can_buy_item(selected_item):
-		Globals.gm.game_data.buy_item(selected_item)
+		game_manager.game_data.set_hand_item(selected_item)
+	elif game_manager.game_data.can_buy_item(selected_item):
+		game_manager.game_data.buy_item(selected_item)
 		price_block.visible = false
 		eqip_icon.visible = true
 		
@@ -63,9 +66,9 @@ func _on_button_button_down() -> void:
 
 func _update_selected_and_eqipped_items() -> void:
 	for shop_item in shop_item_scenes:
-		shop_item.eqipped = shop_item.item == Globals.gm.game_data.hand_item
+		shop_item.eqipped = shop_item.item == game_manager.game_data.hand_item
 		shop_item.selected = shop_item.item == selected_item
 
 func _on_next_button_button_down() -> void:
-	Globals.gm._setup_next_scene()
+	game_manager._setup_next_scene()
 	hide()

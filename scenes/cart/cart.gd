@@ -15,11 +15,14 @@ enum State {
 	UNLOADING
 }
 
+var game_manager: GameManager
 var current_state = State.WAITING
 var animals: Array[Globals.AnimalType] = []
 var animal_slots: Array[CartAnimal] = []
 
-func _ready() -> void:
+func _ready():
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
+
 	for animal in $Animals.get_children():
 		animal_slots.append(animal)
 
@@ -53,7 +56,7 @@ func _set_state(new_state: State):
 
 	if new_state == State.RUNNING:
 		animation_player.play("run")
-		velocity = Vector2.RIGHT * Globals.move_speed
+		velocity = Vector2.RIGHT * game_manager.move_speed
 
 	if new_state == State.UNLOADING:
 		animation_player.play("idle")
@@ -91,7 +94,7 @@ func _on_animal_hit_land_area(body: Node2D) -> void:
 func _on_animal_hit_cart_jump_area(body: Node2D) -> void:
 	var animal: Sheep = body as Sheep
 	
-	Globals.gm.handle_animal_hit_cart_jump_area(animal)
+	game_manager.handle_animal_hit_cart_jump_area(animal)
 
 
 func _on_cart_unload_timer_timeout() -> void:
@@ -114,4 +117,4 @@ func _on_cart_unload_timer_timeout() -> void:
 func _on_wait_after_unload_timer_timeout() -> void:
 	wait_after_unload_timer.stop()
 
-	Globals.gm.handle_cart_finished_unloading()
+	game_manager.handle_cart_finished_unloading()

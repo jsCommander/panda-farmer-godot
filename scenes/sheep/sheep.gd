@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 class_name Sheep
 
+
 @export var jump_height: float = 1000.0
 @export var jump_gravity: float = 1200.0
 
@@ -18,12 +19,16 @@ enum SheepState {
 	GO_TO_BARN
 }
 
+var game_manager: GameManager
+
 var animal_type: Globals.AnimalType = Globals.AnimalType.SHEEP
 var current_state: SheepState = SheepState.IDLE
 
 var target: Node2D
 
 func _ready():
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
+
 	_set_state(SheepState.IDLE)
 
 func _physics_process(_delta: float):
@@ -77,18 +82,18 @@ func _set_state(new_state: SheepState):
 	if new_state == SheepState.GO_TO_BARN:
 		anim_player.play("idle")
 		text_container.visible = false
-		velocity = Vector2.RIGHT * Globals.move_speed
+		velocity = Vector2.RIGHT * game_manager.move_speed
 
 	current_state = new_state
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if !Globals.gm.can_select_animals():
+	if !game_manager.can_select_animals():
 		return
 
 	var is_select_event = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
 
 	if is_select_event:
-		Globals.gm.handle_animal_selected(self)
+		game_manager.handle_animal_selected(self)
 
 func _update_label():
 	text_label.text = syllable.name

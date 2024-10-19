@@ -11,12 +11,15 @@ enum State {
 	RUNNING,
 }
 
+var game_manager: GameManager
 var current_state = State.WAITING
 
 func _ready():
-	_update_hand_item(Globals.gm.game_data.hand_item)
-	Globals.gm.game_data.hand_item_changed.connect(_update_hand_item)
-	Globals.gm.combo_changed.connect(_update_aura)
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
+
+	_update_hand_item(game_manager.game_data.hand_item)
+	game_manager.game_data.hand_item_changed.connect(_update_hand_item)
+	game_manager.combo_changed.connect(_update_aura)
 	_update_aura(0)
 
 func _physics_process(_delta):
@@ -40,7 +43,7 @@ func _set_state(new_state: State):
 
 	if new_state == State.RUNNING:
 		animation_player.play("run")
-		velocity = Vector2.RIGHT * Globals.move_speed
+		velocity = Vector2.RIGHT * game_manager.move_speed
 
 	current_state = new_state
 
@@ -55,5 +58,5 @@ func _update_hand_item(item: Item):
 	$Rig/R_hand/Weapon.texture = item.texture
 
 func _update_aura(_combo: int):
-	aura.visible = Globals.gm.has_aura()
-	aura.modulate = Globals.gm.get_combo_aura_color()
+	aura.visible = game_manager.has_aura()
+	aura.modulate = game_manager.get_combo_aura_color()

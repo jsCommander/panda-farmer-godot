@@ -2,9 +2,11 @@ extends Node2D
 
 class_name ShopScene
 
+var game_manager: GameManager
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -13,5 +15,5 @@ func _process(delta: float) -> void:
 
 
 func _on_panda_stop_point_body_entered(body: Node2D) -> void:
-	Globals.gm.handle_panda_arrived_to_shop()
+	game_manager.handle_panda_arrived_to_shop()
 	%ShopUI.show()

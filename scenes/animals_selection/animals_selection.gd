@@ -9,10 +9,11 @@ class_name AnimalsSelectionScene
 @onready var spawn_point_3: Node2D = $SpawnPoint3
 
 var spawn_points: Array[Node2D] = []
+var game_manager: GameManager
 
 func _ready():
 	spawn_points = [spawn_point_1, spawn_point_2, spawn_point_3]
-
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
 func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 	var shuffled_spawn_points: Array[Node2D] = spawn_points.duplicate()
 	shuffled_spawn_points.shuffle()
@@ -35,4 +36,4 @@ func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 	return animals
 
 func _on_panda_stop_point_entered(_body: Node2D) -> void:
-	Globals.gm.handle_panda_arrived_to_scene()
+	game_manager.handle_panda_arrived_to_scene()

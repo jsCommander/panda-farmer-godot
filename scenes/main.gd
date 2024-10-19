@@ -4,6 +4,6 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	Globals.gm.set_panda($Panda)
-	Globals.gm.set_cart($Cart)
-	Globals.gm._setup_next_scene()
+	ServiceLocator.set_service(ServiceLocator.Type.PANDA, $Panda)
+	ServiceLocator.set_service(ServiceLocator.Type.CART, $Cart)
+	$GameManager.initialize()
