@@ -2,7 +2,7 @@ extends Resource
 
 class_name GameData
 
-static var save_version = 1
+static var save_version = 2
 static var data_path := "user://game_data.tres"
 
 @export var current_save_version = 1

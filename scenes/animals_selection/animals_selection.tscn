@@ -1,16 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://wpuqums3dvrm"]
+[gd_scene load_steps=4 format=3 uid="uid://wpuqums3dvrm"]
 
 [ext_resource type="Script" path="res://scenes/animals_selection/animals_selection.gd" id="1_o1c3h"]
 [ext_resource type="PackedScene" uid="uid://biltolwaq5exj" path="res://scenes/sheep/sheep.tscn" id="2_rw3n8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_20b0k"]
 size = Vector2(32, 256)
-
-[sub_resource type="Curve2D" id="Curve2D_xjj0g"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1940, 14)
-}
-point_count = 2
 
 [node name="AnimalSelectionScene" type="Node2D"]
 script = ExtResource("1_o1c3h")
@@ -32,9 +26,5 @@ position = Vector2(702, 687)
 
 [node name="SpawnPoint3" type="Node2D" parent="."]
 position = Vector2(995, 683)
-
-[node name="Path2D" type="Path2D" parent="."]
-position = Vector2(-24, 816)
-curve = SubResource("Curve2D_xjj0g")
 
 [connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_entered"]

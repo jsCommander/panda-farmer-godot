@@ -10,7 +10,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/Wheel_right:position")
+tracks/0/path = NodePath("Rig/Body/Wheel_right:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -22,7 +22,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/Wheel_right:rotation")
+tracks/1/path = NodePath("Rig/Body/Wheel_right:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -34,19 +34,19 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Body:position")
+tracks/2/path = NodePath("Rig/Body/Wheel_left:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-104, 73)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Rig/Body:rotation")
+tracks/3/path = NodePath("Rig/Body/Wheel_left:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -58,19 +58,19 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Rig/Wheel_left:position")
+tracks/4/path = NodePath("Rig/Body:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-104, 73)]
+"values": [Vector2(0, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Rig/Wheel_left:rotation")
+tracks/5/path = NodePath("Rig/Body:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -78,6 +78,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rig/Body:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_j05hx"]
@@ -91,7 +103,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Rig/Wheel_right:position")
+tracks/0/path = NodePath("Rig/Body/Wheel_right:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -103,7 +115,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Rig/Wheel_right:rotation")
+tracks/1/path = NodePath("Rig/Body/Wheel_right:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -115,50 +127,50 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Rig/Body:position")
+tracks/2/path = NodePath("Rig/Body/Wheel_left:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -13), Vector2(0, 0)]
+"values": [Vector2(-104, 73), Vector2(-104, 73), Vector2(-104, 63), Vector2(-104, 63), Vector2(-104, 73)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Rig/Body:rotation")
+tracks/3/path = NodePath("Rig/Body/Wheel_left:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.0]
+"values": [0.0, 3.14159, 6.26573]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Rig/Wheel_left:position")
+tracks/4/path = NodePath("Rig/Body:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.4, 0.5, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-104, 73), Vector2(-104, 73), Vector2(-104, 63), Vector2(-104, 63), Vector2(-104, 73)]
+"values": [Vector2(0, 0), Vector2(0, -23), Vector2(0, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Rig/Wheel_left:rotation")
+tracks/5/path = NodePath("Rig/Body:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 3.14159, 6.26573]
+"values": [0.0, 0.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_72sb2"]
@@ -179,36 +191,40 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_fcgro")
 
-[node name="Animals" type="Node2D" parent="."]
-
-[node name="CartAnimal" parent="Animals" instance=ExtResource("2_77o42")]
-position = Vector2(12, -262)
-
-[node name="CartAnimal2" parent="Animals" instance=ExtResource("2_77o42")]
-position = Vector2(-49, -174)
-
-[node name="CartAnimal3" parent="Animals" instance=ExtResource("2_77o42")]
-position = Vector2(71, -178)
-
-[node name="CartAnimal4" parent="Animals" instance=ExtResource("2_77o42")]
-position = Vector2(1, -86)
-
-[node name="CartAnimal5" parent="Animals" instance=ExtResource("2_77o42")]
-position = Vector2(-114, -78)
-
-[node name="CartAnimal6" parent="Animals" instance=ExtResource("2_77o42")]
-position = Vector2(121, -81)
-
 [node name="Rig" type="Node2D" parent="."]
 
-[node name="Body" type="Sprite2D" parent="Rig"]
+[node name="Body" type="Node2D" parent="Rig"]
+
+[node name="Animals" type="Node2D" parent="Rig/Body"]
+unique_name_in_owner = true
+
+[node name="CartAnimal" parent="Rig/Body/Animals" instance=ExtResource("2_77o42")]
+position = Vector2(12, -262)
+
+[node name="CartAnimal2" parent="Rig/Body/Animals" instance=ExtResource("2_77o42")]
+position = Vector2(-49, -174)
+
+[node name="CartAnimal3" parent="Rig/Body/Animals" instance=ExtResource("2_77o42")]
+position = Vector2(71, -178)
+
+[node name="CartAnimal4" parent="Rig/Body/Animals" instance=ExtResource("2_77o42")]
+position = Vector2(1, -86)
+
+[node name="CartAnimal5" parent="Rig/Body/Animals" instance=ExtResource("2_77o42")]
+position = Vector2(-114, -78)
+
+[node name="CartAnimal6" parent="Rig/Body/Animals" instance=ExtResource("2_77o42")]
+position = Vector2(121, -81)
+
+[node name="BodySprite" type="Sprite2D" parent="Rig/Body"]
+position = Vector2(0, -1.08333)
 texture = ExtResource("1_c2d4d")
 
-[node name="Wheel_left" type="Sprite2D" parent="Rig"]
+[node name="Wheel_left" type="Sprite2D" parent="Rig/Body"]
 position = Vector2(-104, 73)
 texture = ExtResource("2_fydu2")
 
-[node name="Wheel_right" type="Sprite2D" parent="Rig"]
+[node name="Wheel_right" type="Sprite2D" parent="Rig/Body"]
 position = Vector2(114, 73)
 texture = ExtResource("2_fydu2")
 

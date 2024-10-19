@@ -13,7 +13,6 @@ script = ExtResource("1_qsuq6")
 shop_scene = ExtResource("2_5rc7g")
 
 [node name="GameManager" parent="." node_paths=PackedStringArray("scene_spawn_node") instance=ExtResource("3_xhscn")]
-state = 0
 scene_spawn_node = NodePath("../SceneSpawnNode")
 
 [node name="SceneSpawnNode" type="Node2D" parent="."]

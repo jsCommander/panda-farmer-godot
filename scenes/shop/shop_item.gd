@@ -13,16 +13,16 @@ var item: Item
 func _ready() -> void:
 	pass # Replace with function body.
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var theme_variation = "BorderlessPanel" if !selected else "SelectedPanel"
 	self.set_theme_type_variation(theme_variation)
 	
 	$EqipSprite.visible = eqipped 
 
 
-func update_item(item: Item):
-	self.item = item
-	$ItemTexture.texture = item.texture
+func update_item(_item: Item):
+	self.item = _item
+	$ItemTexture.texture = _item.texture
 
 func _on_texture_rect_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

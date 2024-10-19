@@ -23,7 +23,7 @@ var animal_slots: Array[CartAnimal] = []
 func _ready():
 	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
 
-	for animal in $Animals.get_children():
+	for animal in %Animals.get_children():
 		animal_slots.append(animal)
 
 	animal_slots.reverse()
@@ -96,7 +96,6 @@ func _on_animal_hit_cart_jump_area(body: Node2D) -> void:
 	var animal: Sheep = body as Sheep
 	
 	game_manager.handle_animal_hit_cart_jump_area(animal)
-
 
 func _on_cart_unload_timer_timeout() -> void:
 	if current_state != State.UNLOADING:
