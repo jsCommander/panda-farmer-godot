@@ -80,7 +80,7 @@ func _set_state(new_state: SheepState):
 		velocity = Vector2(0, -jump_height)
 
 	if new_state == SheepState.GO_TO_BARN:
-		anim_player.play("idle")
+		anim_player.play("run")
 		text_container.visible = false
 		velocity = Vector2.RIGHT * game_manager.move_speed
 
