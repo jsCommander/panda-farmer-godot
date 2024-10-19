@@ -30,7 +30,7 @@ func _ready():
 	_update_animals(animals)
 
 func _physics_process(_delta: float) -> void:
-	if current_state == State.WAITING:
+	if current_state == State.WAITING or current_state == State.UNLOADING:
 		return
 	
 	move_and_slide()
@@ -61,6 +61,7 @@ func _set_state(new_state: State):
 	if new_state == State.UNLOADING:
 		animation_player.play("idle")
 		unload_timer.start()
+		_on_cart_unload_timer_timeout()
 
 	current_state = new_state
 
@@ -101,6 +102,12 @@ func _on_cart_unload_timer_timeout() -> void:
 	if current_state != State.UNLOADING:
 		return
 
+	if animals.size() == 0:
+		_set_state(State.WAITING)
+		unload_timer.stop()
+		wait_after_unload_timer.start()
+		return
+
 	animals.pop_back()
 	var sheep: Sheep = sheep_packed_scene.instantiate() as Sheep
 	sheep.position = global_position
@@ -109,10 +116,6 @@ func _on_cart_unload_timer_timeout() -> void:
 
 	_update_animals(animals)
 
-	if animals.size() == 0:
-		_set_state(State.WAITING)
-		unload_timer.stop()
-		wait_after_unload_timer.start()
 
 func _on_wait_after_unload_timer_timeout() -> void:
 	wait_after_unload_timer.stop()

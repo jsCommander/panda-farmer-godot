@@ -70,5 +70,5 @@ func _update_selected_and_eqipped_items() -> void:
 		shop_item.selected = shop_item.item == selected_item
 
 func _on_next_button_button_down() -> void:
-	game_manager._setup_next_scene()
+	game_manager._next_state()
 	hide()

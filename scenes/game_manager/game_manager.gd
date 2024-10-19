@@ -2,11 +2,11 @@ extends Node
 
 class_name GameManager
 
-@export var current_state: GameState = GameState.GO_TO_ANIMALS_SELECTION
+@export var state: GameState: get = _get_game_state, set = _set_game_state
 @export var scene_spawn_node: Node2D
 @export var scene_offset_x: float = 2500.0
 @export var move_speed: float = 600
-@export var cart_capacity: int = 4
+@export var cart_capacity: int = 5
 
 @onready var incorect_audio: AudioStreamPlayer = $IncorrectSound
 @onready var correct_audio: AudioStreamPlayer = $CorrectSound
@@ -16,6 +16,7 @@ const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_u
 const shop_packed_scene: PackedScene = preload("res://scenes/shop/shop.tscn")
 
 enum GameState {
+	UNINITIALIZED,
 	GO_TO_ANIMALS_SELECTION,
 	ANIMALS_SELECTION,
 	GO_TO_ANIMALS_UNLOAD,
@@ -28,6 +29,7 @@ var panda: Panda
 var cart: Cart
 var animals_selection_round_count: int = 0
 var current_syllable: Syllable
+var current_state: GameState = GameState.UNINITIALIZED
 
 var game_data: GameData
 var syllablies_data: SyllabliesData
@@ -45,10 +47,12 @@ func initialize():
 	panda = ServiceLocator.get_service(ServiceLocator.Type.PANDA)
 	cart = ServiceLocator.get_service(ServiceLocator.Type.CART)
 
-	_setup_next_scene()
+	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 
 func can_select_animals() -> bool:
 	return current_state == GameState.ANIMALS_SELECTION
+
+# Handlers
 
 func handle_animal_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
@@ -65,46 +69,38 @@ func handle_animal_selected(_sheep: Sheep):
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
 
 	_save_game()
-	_setup_next_scene()
+	_next_state()
 
 func handle_animal_hit_cart_jump_area(animal: Sheep):
 	if animal.is_waiting_to_pickup():
 		animal.land_to_cart()
 
 func handle_panda_arrived_to_scene():
-	panda.wait()
-	cart.wait()
-
 	if current_state == GameState.GO_TO_ANIMALS_SELECTION:
-		syllablies_data.play_syllable(current_syllable.id)
-		current_state = GameState.ANIMALS_SELECTION
+		_set_game_state(GameState.ANIMALS_SELECTION)
 
 	if current_state == GameState.GO_TO_ANIMALS_UNLOAD:
-		current_state = GameState.ANIMALS_UNLOAD
-		cart.unload()
+		_set_game_state(GameState.ANIMALS_UNLOAD)
 
 func handle_animal_entered_barn(animal: Sheep):
 	animal.queue_free()
 
 func handle_panda_arrived_to_shop():
 	_set_game_state(GameState.SHOP)
-	panda.wait()
-	cart.wait()
 
 func handle_cart_finished_unloading():
-	_setup_next_scene()
+	_next_state()
 
-func _setup_next_scene():
+func _next_state():
 	if animals_selection_round_count > cart_capacity:
-		_setup_animals_unload_scene()
-		animals_selection_round_count = 0
+		_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
 		return
 
 	if current_state == GameState.ANIMALS_UNLOAD:
-		_setup_shop_scene()
+		_set_game_state(GameState.GO_TO_SHOP)
 		return
 
-	_setup_animals_selection_scene()
+	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 
 func _setup_animals_selection_scene():
 	var animals_selection_scene: AnimalsSelectionScene = animals_selection_packed_scene.instantiate() as AnimalsSelectionScene
@@ -119,11 +115,7 @@ func _setup_animals_selection_scene():
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 
 	animals_selection_scene.spawn_animals(syllablies)
-	
-	panda.run()
-	cart.run()
 
-	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 	animals_selection_round_count += 1
 
 func _setup_animals_unload_scene():
@@ -131,26 +123,49 @@ func _setup_animals_unload_scene():
 
 	_set_scene_offset(animals_unload_scene)
 	_spawn_scene(animals_unload_scene)
-	
-	panda.run()
-	cart.run()
-
-	_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
 
 func _setup_shop_scene():
 	var shop_scene: ShopScene = shop_packed_scene.instantiate() as ShopScene
 
 	_set_scene_offset(shop_scene)
 	_spawn_scene(shop_scene)
-	
-	panda.run()
-	cart.run()
-
-	_set_game_state(GameState.GO_TO_SHOP)
 
 func _set_game_state(new_state: GameState):
+	# set new state
+	if new_state == GameState.GO_TO_ANIMALS_SELECTION:
+		_setup_animals_selection_scene()
+		panda.run()
+		cart.run()
+
+	if new_state == GameState.ANIMALS_SELECTION:
+		syllablies_data.play_syllable(current_syllable.id)
+		panda.wait()
+		cart.wait()
+
+	if new_state == GameState.GO_TO_ANIMALS_UNLOAD:
+		animals_selection_round_count = 0
+		_setup_animals_unload_scene()
+		panda.run()
+		cart.run()
+
+	if new_state == GameState.ANIMALS_UNLOAD:
+		panda.wait()
+		cart.unload()
+
+	if new_state == GameState.GO_TO_SHOP:
+		_setup_shop_scene()
+		panda.run()
+		cart.run()
+
+	if new_state == GameState.SHOP:
+		panda.wait()
+		cart.wait()
+
 	current_state = new_state
 	game_state_changed.emit(new_state)
+
+func _get_game_state() -> GameState:
+	return current_state
 
 func _set_combo(combo: int):
 	current_combo = combo

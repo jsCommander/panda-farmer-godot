@@ -238,7 +238,7 @@ shape = SubResource("RectangleShape2D_1aoph")
 [node name="UnloadTimer" type="Timer" parent="."]
 
 [node name="WaitAfterUnloadTimer" type="Timer" parent="."]
-wait_time = 3.0
+wait_time = 2.0
 
 [connection signal="body_entered" from="CartLandArea" to="." method="_on_animal_hit_land_area"]
 [connection signal="body_entered" from="CartJumpArea" to="." method="_on_animal_hit_cart_jump_area"]
