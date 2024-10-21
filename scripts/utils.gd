@@ -11,6 +11,9 @@ static func random_point_in_rect(rect: Rect2) -> Vector2:
 static func get_direction_to_target(current_pos: Vector2, target_pos: Vector2) -> Vector2:
 	return (target_pos - current_pos).normalized()
 
+static func get_distance_to_target(current_pos: Vector2, target_pos: Vector2) -> float:
+	return current_pos.distance_to(target_pos)
+
 static func get_direction_away_from_target(current_pos: Vector2, target_pos: Vector2) -> Vector2:
 	return (current_pos - target_pos).normalized()
 

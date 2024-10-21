@@ -26,7 +26,6 @@ enum GameState {
 }
 
 var panda: Panda
-var cart: Cart
 var animals_selection_round_count: int = 0
 var current_syllable: Syllable
 var current_state: GameState = GameState.UNINITIALIZED
@@ -45,7 +44,6 @@ func _ready():
 
 func initialize():
 	panda = ServiceLocator.get_service(ServiceLocator.Type.PANDA)
-	cart = ServiceLocator.get_service(ServiceLocator.Type.CART)
 
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 
@@ -135,31 +133,31 @@ func _set_game_state(new_state: GameState):
 	if new_state == GameState.GO_TO_ANIMALS_SELECTION:
 		_setup_animals_selection_scene()
 		panda.run()
-		cart.run()
+
 
 	if new_state == GameState.ANIMALS_SELECTION:
 		syllablies_data.play_syllable(current_syllable.id)
 		panda.wait()
-		cart.wait()
+
 
 	if new_state == GameState.GO_TO_ANIMALS_UNLOAD:
 		animals_selection_round_count = 0
 		_setup_animals_unload_scene()
 		panda.run()
-		cart.run()
+
 
 	if new_state == GameState.ANIMALS_UNLOAD:
 		panda.wait()
-		cart.unload()
+
 
 	if new_state == GameState.GO_TO_SHOP:
 		_setup_shop_scene()
 		panda.run()
-		cart.run()
+
 
 	if new_state == GameState.SHOP:
 		panda.wait()
-		cart.wait()
+
 
 	current_state = new_state
 	game_state_changed.emit(new_state)

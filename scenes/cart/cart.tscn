@@ -190,6 +190,7 @@ size = Vector2(20, 138)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_fcgro")
+follow_distance = 300.0
 
 [node name="Rig" type="Node2D" parent="."]
 
