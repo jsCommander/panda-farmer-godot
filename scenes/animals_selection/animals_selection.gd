@@ -2,7 +2,7 @@ extends Node2D
 
 class_name AnimalsSelectionScene
 
-@export var animal_scene: PackedScene
+const SHEEP_PACKED_SCENE: PackedScene = preload("res://scenes/sheep/sheep.tscn")
 
 @onready var spawn_point_1: Node2D = $SpawnPoint1
 @onready var spawn_point_2: Node2D = $SpawnPoint2
@@ -25,7 +25,7 @@ func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 		var spawn_point := shuffled_spawn_points[spawn_point_index]
 		var syllable := syllables[spawn_point_index]
 
-		var animal: Sheep = animal_scene.instantiate()
+		var animal: Sheep = SHEEP_PACKED_SCENE.instantiate()
 		
 		add_child(animal)
 		
