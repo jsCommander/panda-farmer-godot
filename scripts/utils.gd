@@ -20,3 +20,6 @@ static func get_direction_away_from_target(current_pos: Vector2, target_pos: Vec
 static func get_random_direction() -> Vector2:
 	var direction := Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
 	return direction
+
+static func get_enum_key_name(_enum, key) -> String:
+	return _enum.find_key(key)

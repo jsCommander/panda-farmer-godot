@@ -47,8 +47,6 @@ func _set_state(new_state: State):
 
 	current_state = new_state
 
-func _get_state_name(state: State) -> String:
-	return State.find_key(state)
 
 func _update_hand_item(item: Item):
 	if !item:
