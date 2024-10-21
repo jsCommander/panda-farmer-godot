@@ -23,3 +23,6 @@ static func get_random_direction() -> Vector2:
 
 static func get_enum_key_name(_enum, key) -> String:
 	return _enum.find_key(key)
+
+static func get_timestamp() -> String:
+	return Time.get_datetime_string_from_system(true)

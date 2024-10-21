@@ -3,7 +3,7 @@ extends Node
 enum Type {
 	GAME_MANAGER,
 	PANDA,
-	CART,
+	LOGGER,
 }
 
 var registry = {}

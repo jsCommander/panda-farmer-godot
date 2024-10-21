@@ -21,6 +21,7 @@ corner_radius_bottom_left = 8
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_8wsat")
 
 [node name="InfoPanel" type="PanelContainer"]
+modulate = Color(1, 1, 1, 0.690196)
 offset_right = 376.0
 offset_bottom = 75.0
 theme = SubResource("Theme_vqvxv")

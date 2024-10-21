@@ -46,6 +46,7 @@ func initialize():
 	panda = ServiceLocator.get_service(ServiceLocator.Type.PANDA)
 
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
+	Logger.log("GameManager", "initialized")
 
 func can_select_animals() -> bool:
 	return current_state == GameState.ANIMALS_SELECTION
@@ -161,6 +162,7 @@ func _set_game_state(new_state: GameState):
 
 	current_state = new_state
 	game_state_changed.emit(new_state)
+	Logger.log("GameManager", "game state changed to %s" % Utils.get_enum_key_name(GameState, new_state))
 
 func _get_game_state() -> GameState:
 	return current_state

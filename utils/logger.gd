@@ -2,18 +2,8 @@ extends Node
 
 signal log_updated(log: String)
 
-func _ready():
-	name = "Logger"
-
-func debug(message: String):
-	_log("[DEBUG] " + message)
-
-func info(message: String):
-	_log("[INFO] " + message)
-
-func error(message: String):
-	_log("[ERROR] " + message)
-
-func _log(message: String):
-	print(message)
-	log_updated.emit(message)
+func log(component_name: String, message: String):
+	var timestamp = Utils.get_timestamp()
+	var log_message = "[%s] (%s) %s" % [timestamp, component_name, message]
+	print(log_message)
+	log_updated.emit(log_message)

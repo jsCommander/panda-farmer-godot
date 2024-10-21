@@ -1,6 +1,7 @@
 extends Control
 
-@export var max_lines := 10
+@export var max_lines := 4
+
 @onready var log_label := $Log
 
 func _ready():
@@ -8,6 +9,8 @@ func _ready():
 		visible = true
 	else:
 		visible = false
+
+	Logger.log_updated.connect(add_line)
 
 func set_text(text: String):
 	log_label.text = text
