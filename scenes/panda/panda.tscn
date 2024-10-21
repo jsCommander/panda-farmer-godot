@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bfsef0pi0mhsr" path="res://assets/images/panda/L_ear.PNG" id="2_rqqpk"]
 [ext_resource type="Texture2D" uid="uid://bds2g7vuraj7t" path="res://assets/images/panda/R_ear.PNG" id="3_v7wkn"]
 [ext_resource type="Texture2D" uid="uid://d2gif0jpx0kxh" path="res://assets/images/panda/body.PNG" id="4_11qyv"]
-[ext_resource type="Texture2D" uid="uid://cbn87wjgqctxo" path="res://assets/images/panda/eyes.PNG" id="5_06q1a"]
+[ext_resource type="Texture2D" uid="uid://bupnx5junqy4u" path="res://assets/images/panda_eyes.png" id="6_wacuy"]
 [ext_resource type="Texture2D" uid="uid://ue7vdfxb1jwk" path="res://assets/images/panda/mouth.PNG" id="6_y411g"]
 [ext_resource type="Texture2D" uid="uid://42l3sa6frhya" path="res://assets/images/panda/l hand.PNG" id="7_ph41t"]
 
@@ -853,7 +853,7 @@ region_rect = Rect2(30, 29, 187, 183)
 [node name="Eyes" type="Sprite2D" parent="Rig"]
 position = Vector2(3, -13)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("5_06q1a")
+texture = ExtResource("6_wacuy")
 region_rect = Rect2(357.82, 10.3948, 144.864, 78.5427)
 
 [node name="Mouth" type="Sprite2D" parent="Rig"]
