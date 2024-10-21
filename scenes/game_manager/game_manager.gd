@@ -43,10 +43,12 @@ func _ready():
 	ServiceLocator.set_service(ServiceLocator.Type.GAME_MANAGER, self)
 
 func initialize():
+	Logger.log("GameManager", "starting initialization...")
 	panda = ServiceLocator.get_service(ServiceLocator.Type.PANDA)
+	$MainSoundtrack.play()
 
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
-	Logger.log("GameManager", "initialized")
+	Logger.log("GameManager", "initialization completed")
 
 func can_select_animals() -> bool:
 	return current_state == GameState.ANIMALS_SELECTION
@@ -183,6 +185,7 @@ func _reset_game_data():
 	syllablies_data = SyllabliesData.new()
 
 func _load_game():
+	Logger.log("GameManager", "loading game data")
 	game_data = GameData.load()
 	syllablies_data = SyllabliesData.load()
 

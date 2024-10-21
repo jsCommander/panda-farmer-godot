@@ -23,14 +23,13 @@ general/text_to_speech=true
 
 Logger="*res://utils/logger.gd"
 Globals="*res://scripts/globals.gd"
-ServiceLocator="*res://scripts/service_locator.gd"
+ServiceLocator="*res://utils/service_locator.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [gui]
 
@@ -83,4 +82,5 @@ open_shop={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_s3tc_bptc=true
 textures/vram_compression/import_etc2_astc=true

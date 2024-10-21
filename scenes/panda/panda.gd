@@ -46,6 +46,7 @@ func _set_state(new_state: State):
 		velocity = Vector2.RIGHT * game_manager.move_speed
 
 	current_state = new_state
+	Logger.log(self.name, "set state: %s" % Utils.get_enum_key_name(State, new_state))
 
 
 func _update_hand_item(item: Item):
