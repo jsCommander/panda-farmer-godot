@@ -154,4 +154,5 @@ expand_mode = 1
 stretch_mode = 3
 
 [connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_body_entered"]
-[connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_eqip_button_down"]
+[connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_down"]

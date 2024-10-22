@@ -3,8 +3,9 @@ extends CharacterBody2D
 class_name Panda
 
 @onready var animation_player := $AnimationPlayer
-@onready var rig := $Rig
-@onready var aura := $Rig/Aura
+@onready var rig := %Rig
+@onready var aura := %Aura
+@onready var weapon := %WeaponSprite
 
 enum State {
 	WAITING,
@@ -51,10 +52,10 @@ func _set_state(new_state: State):
 
 func _update_hand_item(item: Item):
 	if !item:
-		$Rig/R_hand/Weapon.texture = null
+		weapon.texture = null
 		return
 
-	$Rig/R_hand/Weapon.texture = item.texture
+	weapon.texture = item.texture
 
 func _update_aura(_combo: int):
 	aura.visible = game_manager.has_aura()

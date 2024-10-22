@@ -54,7 +54,7 @@ func set_selected_item(item: Item) -> void:
 	for shop_item in shop_items:
 		shop_item.selected = shop_item.item == item
 
-func _on_button_button_down() -> void:
+func _on_eqip_button_down() -> void:
 	var is_unblocked = game_manager.game_data.is_item_unblocked(selected_item)
 
 	if is_unblocked:
@@ -71,7 +71,7 @@ func _update_selected_and_eqipped_items() -> void:
 		shop_item.eqipped = shop_item.item == game_manager.game_data.hand_item
 		shop_item.selected = shop_item.item == selected_item
 
-func _on_next_button_button_down() -> void:
+func _on_next_button_down() -> void:
 	game_manager._next_state()
 	shop_ui.hide()
 
