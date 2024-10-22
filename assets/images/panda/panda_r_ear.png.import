@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpxtgnjpr57kj"
-path="res://.godot/imported/panda_r_hand.png-a7e4cb3c6f4f14827492ab421fd1c6df.ctex"
+uid="uid://d3g33kpsox5th"
+path="res://.godot/imported/panda_r_ear.png-3cf2370f2deea707b6476b5f3ed4cbf2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/panda_r_hand.png"
-dest_files=["res://.godot/imported/panda_r_hand.png-a7e4cb3c6f4f14827492ab421fd1c6df.ctex"]
+source_file="res://assets/images/panda/panda_r_ear.png"
+dest_files=["res://.godot/imported/panda_r_ear.png-3cf2370f2deea707b6476b5f3ed4cbf2.ctex"]
 
 [params]
 

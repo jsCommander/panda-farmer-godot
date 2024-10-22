@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crdh75l2shh0y"
-path="res://.godot/imported/panda_l_leg.png-7f268dae5b205e12fbdc7df05ea6f915.ctex"
+uid="uid://btnmr0pw55onb"
+path="res://.godot/imported/background.png-10887b02caa8e7d8417cae6c74c777e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/panda_l_leg.png"
-dest_files=["res://.godot/imported/panda_l_leg.png-7f268dae5b205e12fbdc7df05ea6f915.ctex"]
+source_file="res://assets/images/background/background.png"
+dest_files=["res://.godot/imported/background.png-10887b02caa8e7d8417cae6c74c777e9.ctex"]
 
 [params]
 

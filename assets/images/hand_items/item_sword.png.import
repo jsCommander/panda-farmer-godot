@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crqlptrnts7oq"
-path="res://.godot/imported/panda_mouth.png-9d65a7a8e686dba558344cd61581b8ee.ctex"
+uid="uid://deiloajl8405p"
+path="res://.godot/imported/item_sword.png-ea993cb52211fa505ba6a837d01f1ea0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/panda_mouth.png"
-dest_files=["res://.godot/imported/panda_mouth.png-9d65a7a8e686dba558344cd61581b8ee.ctex"]
+source_file="res://assets/images/hand_items/item_sword.png"
+dest_files=["res://.godot/imported/item_sword.png-ea993cb52211fa505ba6a837d01f1ea0.ctex"]
 
 [params]
 

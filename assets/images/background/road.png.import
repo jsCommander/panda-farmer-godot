@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxufxi5v5d1t"
-path="res://.godot/imported/fience.png-a7b19aa5b46c2320c949983300f48c4c.ctex"
+uid="uid://cwjwwctop58ox"
+path="res://.godot/imported/road.png-db7d9a00477e240bda949734b5408415.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/fience.png"
-dest_files=["res://.godot/imported/fience.png-a7b19aa5b46c2320c949983300f48c4c.ctex"]
+source_file="res://assets/images/background/road.png"
+dest_files=["res://.godot/imported/road.png-db7d9a00477e240bda949734b5408415.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uoo27y23spqy"
-path="res://.godot/imported/tiles.png-c3fe1d4721f734f636a251f0f2c55fe6.ctex"
+uid="uid://c2slaymw3bjj"
+path="res://.godot/imported/panda_r_hand.png-8e703fea4710388a4f0c3899d6c3ff0f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/tiles.png"
-dest_files=["res://.godot/imported/tiles.png-c3fe1d4721f734f636a251f0f2c55fe6.ctex"]
+source_file="res://assets/images/panda/panda_r_hand.png"
+dest_files=["res://.godot/imported/panda_r_hand.png-8e703fea4710388a4f0c3899d6c3ff0f.ctex"]
 
 [params]
 

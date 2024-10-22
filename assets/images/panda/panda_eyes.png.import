@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0v45obdt0eta"
-path="res://.godot/imported/cloud_calm_face.png-19b5a99327f0b1f288e7831bca99635b.ctex"
+uid="uid://c3cc1sppquy4q"
+path="res://.godot/imported/panda_eyes.png-ea11c268e9c7a3bb946c9e38a3d7ccdf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/cloud_calm_face.png"
-dest_files=["res://.godot/imported/cloud_calm_face.png-19b5a99327f0b1f288e7831bca99635b.ctex"]
+source_file="res://assets/images/panda/panda_eyes.png"
+dest_files=["res://.godot/imported/panda_eyes.png-ea11c268e9c7a3bb946c9e38a3d7ccdf.ctex"]
 
 [params]
 

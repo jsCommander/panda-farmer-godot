@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8lcqrnc5xm7u"
-path="res://.godot/imported/cloud_body.png-a1e0523b346ee5320f39141b91ff12cb.ctex"
+uid="uid://urgmm1o2bpcc"
+path="res://.godot/imported/panda_l_ear.png-4b979e87fe992df627a4d1aefdbe14b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/cloud_body.png"
-dest_files=["res://.godot/imported/cloud_body.png-a1e0523b346ee5320f39141b91ff12cb.ctex"]
+source_file="res://assets/images/panda/panda_l_ear.png"
+dest_files=["res://.godot/imported/panda_l_ear.png-4b979e87fe992df627a4d1aefdbe14b3.ctex"]
 
 [params]
 

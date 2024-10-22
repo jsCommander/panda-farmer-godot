@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://c22kedvppjxyd"]
 
-[ext_resource type="Texture2D" uid="uid://bexpqv41mqy3r" path="res://assets/images/Background.png" id="1_4wvgb"]
+[ext_resource type="Texture2D" uid="uid://btnmr0pw55onb" path="res://assets/images/background/background.png" id="1_7f0yo"]
 [ext_resource type="Texture2D" uid="uid://5qe1f2phocyc" path="res://assets/images/front.png" id="2_2o4xf"]
-[ext_resource type="Texture2D" uid="uid://c8lcqrnc5xm7u" path="res://assets/images/cloud_body.png" id="2_bok5g"]
-[ext_resource type="Texture2D" uid="uid://bt58vgxqncbwu" path="res://assets/images/road.png" id="4_1k7jh"]
+[ext_resource type="Texture2D" uid="uid://bi0lfwsovq0i4" path="res://assets/images/background/cloud.png" id="2_ewwcd"]
+[ext_resource type="Texture2D" uid="uid://cwjwwctop58ox" path="res://assets/images/background/road.png" id="3_s5cnr"]
 
 [node name="ParallaxBackground" type="ParallaxBackground"]
 
@@ -12,7 +12,7 @@ motion_scale = Vector2(0, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundParallaxLayer"]
 position = Vector2(960, 543)
-texture = ExtResource("1_4wvgb")
+texture = ExtResource("1_7f0yo")
 
 [node name="SkyParallaxLayer" type="ParallaxLayer" parent="."]
 motion_scale = Vector2(0.1, 0.1)
@@ -22,21 +22,14 @@ motion_mirroring = Vector2(1920, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="SkyParallaxLayer/Cloud"]
 position = Vector2(424, 128)
-texture = ExtResource("2_bok5g")
-
-[node name="Cloud2" type="Node2D" parent="SkyParallaxLayer"]
-position = Vector2(864, 80)
-
-[node name="Sprite2D" type="Sprite2D" parent="SkyParallaxLayer/Cloud2"]
-position = Vector2(424, 128)
-texture = ExtResource("2_bok5g")
+texture = ExtResource("2_ewwcd")
 
 [node name="RoadParallaxLayer" type="ParallaxLayer" parent="."]
 motion_mirroring = Vector2(1920, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="RoadParallaxLayer"]
 position = Vector2(0, 739)
-texture = ExtResource("4_1k7jh")
+texture = ExtResource("3_s5cnr")
 centered = false
 
 [node name="ForegroundParallaxLayer" type="ParallaxLayer" parent="."]
