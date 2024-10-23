@@ -36,4 +36,5 @@ process_mode = 3
 anchor_mode = 0
 script = ExtResource("7_qujlw")
 target = NodePath("../Panda")
-target_offset_x = -600.0
+target_offset_x = -620.0
+smoothing = 10.0

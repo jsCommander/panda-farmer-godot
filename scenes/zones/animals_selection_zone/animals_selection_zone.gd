@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name AnimalsSelectionScene
+class_name AnimalsSelectionZone
 
 const SHEEP_PACKED_SCENE: PackedScene = preload("res://scenes/sheep/sheep.tscn")
 
@@ -36,5 +36,8 @@ func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 
 	return animals
 
-func _on_panda_stop_point_entered(_body: Node2D) -> void:
+func _on_player_entered() -> void:
 	game_manager.handle_panda_arrived_to_scene()
+
+func _on_player_exited() -> void:
+	queue_free()

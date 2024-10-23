@@ -11,9 +11,9 @@ class_name GameManager
 @onready var incorect_audio: AudioStreamPlayer = $IncorrectSound
 @onready var correct_audio: AudioStreamPlayer = $CorrectSound
 
-const animals_selection_packed_scene: PackedScene = preload("res://scenes/animals_selection/animals_selection.tscn")
-const animals_unload_packed_scene: PackedScene = preload("res://scenes/animals_unload/animals_unload.tscn")
-const shop_packed_scene: PackedScene = preload("res://scenes/shop/shop.tscn")
+const animals_selection_packed_scene: PackedScene = preload("res://scenes/zones/animals_selection_zone/animals_selection_zone.tscn")
+const animals_unload_packed_scene: PackedScene = preload("res://scenes/zones/animals_unload_zone/animals_unload_zone.tscn")
+const shop_packed_scene: PackedScene = preload("res://scenes/zones/shop_zone/shop_zone.tscn")
 
 enum GameState {
 	UNINITIALIZED,
@@ -104,10 +104,10 @@ func _next_state():
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 
 func _setup_animals_selection_scene():
-	var animals_selection_scene: AnimalsSelectionScene = animals_selection_packed_scene.instantiate() as AnimalsSelectionScene
+	var animals_selection_zone: AnimalsSelectionZone = animals_selection_packed_scene.instantiate() as AnimalsSelectionZone
 
-	_set_scene_offset(animals_selection_scene)
-	_spawn_scene(animals_selection_scene)
+	_set_scene_offset(animals_selection_zone)
+	_spawn_scene(animals_selection_zone)
 	var syllablies: Array[Syllable] = []
 
 	current_syllable = syllablies_data.get_next_syllable()
@@ -115,21 +115,21 @@ func _setup_animals_selection_scene():
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 	syllablies.append(syllablies_data.get_other_syllable(current_syllable))
 
-	animals_selection_scene.spawn_animals(syllablies)
+	animals_selection_zone.spawn_animals(syllablies)
 
 	animals_selection_round_count += 1
 
 func _setup_animals_unload_scene():
-	var animals_unload_scene: AnimalsUnloadScene = animals_unload_packed_scene.instantiate() as AnimalsUnloadScene
+	var animals_unload_zone: AnimalsUnloadZone = animals_unload_packed_scene.instantiate() as AnimalsUnloadZone
 
-	_set_scene_offset(animals_unload_scene)
-	_spawn_scene(animals_unload_scene)
+	_set_scene_offset(animals_unload_zone)
+	_spawn_scene(animals_unload_zone)
 
 func _setup_shop_scene():
-	var shop_scene: ShopScene = shop_packed_scene.instantiate() as ShopScene
+	var shop_zone: ShopZone = shop_packed_scene.instantiate() as ShopZone
 
-	_set_scene_offset(shop_scene)
-	_spawn_scene(shop_scene)
+	_set_scene_offset(shop_zone)
+	_spawn_scene(shop_zone)
 
 func _set_game_state(new_state: GameState):
 	# set new state

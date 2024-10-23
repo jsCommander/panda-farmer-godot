@@ -1,7 +1,7 @@
-[gd_scene load_steps=18 format=3 uid="uid://bn6bwbbx5jwtj"]
+[gd_scene load_steps=13 format=3 uid="uid://bn6bwbbx5jwtj"]
 
 [ext_resource type="Texture2D" uid="uid://dtd5lh453a5yl" path="res://assets/images/shop.png" id="1_hxk6t"]
-[ext_resource type="Script" path="res://scenes/shop/shop.gd" id="1_j3q0n"]
+[ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_zone.gd" id="1_w45ya"]
 [ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="3_054yu"]
 [ext_resource type="Resource" uid="uid://dd2u2fdvifrq6" path="res://resources/axe.tres" id="3_nw4xm"]
 [ext_resource type="Resource" uid="uid://brh05jv6ldao7" path="res://resources/carrot.tres" id="4_0uhi6"]
@@ -9,34 +9,23 @@
 [ext_resource type="Script" path="res://scripts/item.gd" id="4_t0gtw"]
 [ext_resource type="Texture2D" uid="uid://cevh6uxodn0l3" path="res://assets/images/UI/next_icon.PNG" id="5_ael6e"]
 [ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/chicken_leg.tres" id="5_duvsu"]
+[ext_resource type="PackedScene" uid="uid://bshs37fccs8rd" path="res://scenes/player_detector/player_detector.tscn" id="5_mdwu3"]
 [ext_resource type="Resource" uid="uid://c65t0bk1nao5w" path="res://resources/demon_sword.tres" id="6_716mi"]
-[ext_resource type="Resource" uid="uid://cw5cbllgkt5q0" path="res://resources/fries.tres" id="7_wtgad"]
-[ext_resource type="Resource" uid="uid://b8ybtg63y58b4" path="res://resources/hachapuri.tres" id="8_c6gkl"]
-[ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/ruby.tres" id="9_1bbhk"]
-[ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/staff.tres" id="10_c1ge1"]
-[ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/sword.tres" id="11_20m7c"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfn5u"]
-size = Vector2(48.0597, 256)
 
 [sub_resource type="LabelSettings" id="LabelSettings_tmc0y"]
 font_size = 68
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[node name="ShopScene" type="Node2D"]
-script = ExtResource("1_j3q0n")
-items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi"), ExtResource("7_wtgad"), ExtResource("8_c6gkl"), ExtResource("9_1bbhk"), ExtResource("10_c1ge1"), ExtResource("11_20m7c")])
+[node name="ShopZone" type="Node2D"]
+script = ExtResource("1_w45ya")
+items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(872, 470)
 texture = ExtResource("1_hxk6t")
 
-[node name="PandaStopPoint" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PandaStopPoint"]
-position = Vector2(128, 704)
-shape = SubResource("RectangleShape2D_hfn5u")
+[node name="PlayerDetector" parent="." instance=ExtResource("5_mdwu3")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -153,6 +142,7 @@ texture = ExtResource("5_ael6e")
 expand_mode = 1
 stretch_mode = 3
 
-[connection signal="body_entered" from="PandaStopPoint" to="." method="_on_panda_stop_point_body_entered"]
+[connection signal="player_entered" from="PlayerDetector" to="." method="_on_player_entered"]
+[connection signal="player_exited" from="PlayerDetector" to="." method="_on_player_exited"]
 [connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_eqip_button_down"]
 [connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_down"]

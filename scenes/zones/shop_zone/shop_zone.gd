@@ -1,8 +1,8 @@
 extends Node2D
 
-class_name ShopScene
+class_name ShopZone
 
-const item_scene = preload("res://scenes/shop/shop_item.tscn")
+const item_scene = preload("res://scenes/zones/shop_zone/shop_item.tscn")
 
 @export var items: Array[Item]
 
@@ -75,6 +75,9 @@ func _on_next_button_down() -> void:
 	game_manager._next_state()
 	shop_ui.hide()
 
-func _on_panda_stop_point_body_entered(_body: Node2D) -> void:
+func _on_player_entered() -> void:
 	game_manager.handle_panda_arrived_to_shop()
 	shop_ui.show()
+
+func _on_player_exited() -> void:
+	queue_free()
