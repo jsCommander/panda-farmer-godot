@@ -1,9 +1,10 @@
-[gd_resource type="Theme" load_steps=11 format=3 uid="uid://cbei35oicc204"]
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://cbei35oicc204"]
 
 [ext_resource type="Texture2D" uid="uid://dv2so46efthcd" path="res://assets/images/UI/panel.PNG" id="1_le6rb"]
 [ext_resource type="Texture2D" uid="uid://c864f3r1yvd2g" path="res://assets/images/UI/borderless_panel.PNG" id="1_pqwhg"]
 [ext_resource type="Texture2D" uid="uid://4fws5dtl6k2w" path="res://assets/images/UI/button.PNG" id="2_e7o47"]
 [ext_resource type="Texture2D" uid="uid://c6axv5tr3ihuy" path="res://assets/images/UI/selected_panel.PNG" id="3_4wg3n"]
+[ext_resource type="FontFile" uid="uid://m1xw153hd64v" path="res://assets/fonts/BadComic-Regular.woff2" id="5_5s5dl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3xs4"]
 texture = ExtResource("1_pqwhg")
@@ -48,6 +49,7 @@ texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 
 [resource]
+default_font = ExtResource("5_5s5dl")
 BorderlessPanel/base_type = &"PanelContainer"
 BorderlessPanel/styles/panel = SubResource("StyleBoxTexture_s3xs4")
 Button/styles/hover = SubResource("StyleBoxTexture_obnaw")
