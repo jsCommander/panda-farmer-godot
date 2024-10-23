@@ -623,6 +623,3 @@ rotation = -1.33638
 texture = ExtResource("11_cvlb7")
 offset = Vector2(-12.2754, 28.138)
 region_rect = Rect2(256, 111, 55, 69)
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(174.5, -72.5)
