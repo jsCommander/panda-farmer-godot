@@ -18,8 +18,7 @@ volume_db = -10.0
 
 [node name="MainSoundtrack" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_yko17")
-volume_db = -10.0
+volume_db = -15.0
 
 [node name="SyllableSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_yko17")
-volume_db = -10.0
