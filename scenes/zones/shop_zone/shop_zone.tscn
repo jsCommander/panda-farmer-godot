@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bn6bwbbx5jwtj"]
+[gd_scene load_steps=18 format=3 uid="uid://bn6bwbbx5jwtj"]
 
 [ext_resource type="Texture2D" uid="uid://dtd5lh453a5yl" path="res://assets/images/shop.png" id="1_hxk6t"]
 [ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_zone.gd" id="1_w45ya"]
@@ -11,6 +11,11 @@
 [ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/chicken_leg.tres" id="5_duvsu"]
 [ext_resource type="PackedScene" uid="uid://bshs37fccs8rd" path="res://scenes/player_detector/player_detector.tscn" id="5_mdwu3"]
 [ext_resource type="Resource" uid="uid://c65t0bk1nao5w" path="res://resources/demon_sword.tres" id="6_716mi"]
+[ext_resource type="Resource" uid="uid://cw5cbllgkt5q0" path="res://resources/fries.tres" id="7_k0uig"]
+[ext_resource type="Resource" uid="uid://b8ybtg63y58b4" path="res://resources/hachapuri.tres" id="8_u4b0w"]
+[ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/ruby.tres" id="9_tt62v"]
+[ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/staff.tres" id="10_n00wi"]
+[ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/sword.tres" id="11_d7424"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tmc0y"]
 font_size = 68
@@ -19,7 +24,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="ShopZone" type="Node2D"]
 script = ExtResource("1_w45ya")
-items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi")])
+items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi"), ExtResource("7_k0uig"), ExtResource("8_u4b0w"), ExtResource("9_tt62v"), ExtResource("10_n00wi"), ExtResource("11_d7424")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(872, 470)

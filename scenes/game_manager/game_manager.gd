@@ -8,8 +8,9 @@ class_name GameManager
 @export var move_speed: float = 600
 @export var cart_capacity: int = 5
 
-@onready var incorect_audio: AudioStreamPlayer = $IncorrectSound
-@onready var correct_audio: AudioStreamPlayer = $CorrectSound
+@onready var incorect_sound: AudioStreamPlayer = $IncorrectSound
+@onready var correct_sound: AudioStreamPlayer = $CorrectSound
+@onready var syllable_sound: AudioStreamPlayer = $SyllableSound
 
 const animals_selection_packed_scene: PackedScene = preload("res://scenes/zones/animals_selection_zone/animals_selection_zone.tscn")
 const animals_unload_packed_scene: PackedScene = preload("res://scenes/zones/animals_unload_zone/animals_unload_zone.tscn")
@@ -57,7 +58,7 @@ func can_select_animals() -> bool:
 
 func handle_animal_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
-	var audio_to_play := correct_audio if is_correct else incorect_audio
+	var audio_to_play := correct_sound if is_correct else incorect_sound
 
 	if !is_correct:
 		_set_combo(0)
@@ -118,6 +119,7 @@ func _setup_animals_selection_scene():
 	animals_selection_zone.spawn_animals(syllablies)
 
 	animals_selection_round_count += 1
+	syllable_sound.stream = current_syllable.audio
 
 func _setup_animals_unload_scene():
 	var animals_unload_zone: AnimalsUnloadZone = animals_unload_packed_scene.instantiate() as AnimalsUnloadZone
@@ -139,7 +141,7 @@ func _set_game_state(new_state: GameState):
 
 
 	if new_state == GameState.ANIMALS_SELECTION:
-		syllablies_data.play_syllable(current_syllable.id)
+		syllable_sound.play()
 		panda.wait()
 
 

@@ -15,6 +15,7 @@ enum DIFFICULTY {
 
 var id: String
 var name: String
+var audio: AudioStream
 
 var success_count: float = 0
 var total_count: float = 0
@@ -35,11 +36,11 @@ var fail_count: float:
 		return total_count - success_count
 
 
-func init(_id: String, _name: String, _difficulty: DIFFICULTY):
+func init(_id: String, _name: String, _difficulty: DIFFICULTY, audio_path: String):
 	id = _id
 	name = _name
 	difficulty = _difficulty
-
+	audio = load(audio_path)
 
 func update_stats(success: bool):
 	total_count += 1
