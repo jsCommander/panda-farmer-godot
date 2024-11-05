@@ -2,16 +2,17 @@ extends Resource
 
 class_name GameData
 
-static var save_version = 3
+static var save_version = 5
 static var data_path := "user://game_data.tres"
 
 @export var current_save_version = 1
 @export var star_count: int = 0
-@export var unblocked_items: Dictionary = {}
+@export var bought_items: Dictionary = {}
 @export var hand_item: Item = null
 
 signal star_count_changed(star_count: int)
-signal hand_item_changed(item: Item)
+signal item_equiped(item: Item)
+signal item_bought(item: Item)
 
 static func save(data: GameData):
 	data.current_save_version = save_version
@@ -30,19 +31,33 @@ func add_to_star_count(count: int):
 	star_count_changed.emit(star_count)
 
 func buy_item(item: Item):
+	Logger.log("GameData", "Buying item: %s" % item.id)
 	if (star_count < item.price):
+		Logger.log("GameData", "Not enough stars to buy item: %s" % item.id)
 		return
 	
 	add_to_star_count(-item.price)
-	unblocked_items[item.id] = true
-	set_hand_item(item)
+	bought_items[item.id] = true
+	equip_item(item)
+	item_bought.emit(item)
+	Logger.log("GameData", "Item bought: %s" % item.id)
 
 func can_buy_item(item: Item) -> bool:
+	if is_item_bought(item):
+		return false
+
 	return star_count >= item.price
 
-func set_hand_item(item: Item):
+func equip_item(item: Item):
 	hand_item = item
-	hand_item_changed.emit(item)
+	item_equiped.emit(item)
+	Logger.log("GameData", "Hand item changed: %s" % item.name)
 
-func is_item_unblocked(item: Item) -> bool:
-	return unblocked_items.has(item.id)
+func is_item_bought(item: Item) -> bool:
+	return bought_items.has(item.id)
+
+func is_equiped_item(item: Item) -> bool:
+	if hand_item and hand_item.id == item.id:
+		return true
+
+	return false

@@ -7,10 +7,10 @@ const item_scene = preload("res://scenes/zones/shop_zone/shop_item.tscn")
 @export var items: Array[Item]
 
 @onready var _grid = %GridContainer
-@onready var price_label = %PriceLabel
-@onready var price_block = %PriceBlock
-@onready var eqip_icon = %EqipIcon
 @onready var shop_ui = %ShopUI
+@onready var panda_sprite: PandaSprite = %PandaSprite
+@onready var buy_button: Button = %BuyButton
+@onready var star_count: Label = %StarCount
 
 var selected_item: Item = null
 var shop_item_scenes: Array[ShopItem]
@@ -20,58 +20,51 @@ var game_manager: GameManager
 func _ready() -> void:
 	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
 
+	game_manager.game_data.star_count_changed.connect(_update_star_count)
+	_update_star_count(game_manager.game_data.star_count)
+
 	for item in items:
 		var shop_item: ShopItem = item_scene.instantiate()
-		shop_item.update_item(item)
 		_grid.add_child(shop_item)
-		shop_item.item_selected.connect(set_selected_item)
+		shop_item.set_item(item)
+
+		shop_item.item_clicked.connect(handle_item_selected)
 		shop_item_scenes.append(shop_item)
 		
 	if selected_item == null:
-		set_selected_item(items[0])
+		handle_item_selected(items[0])
 
-	_update_selected_and_eqipped_items()
+	_update_selected_items()
+	panda_sprite.set_animation(PandaSprite.PandaAnimation.IDLE)
+	shop_ui.visible = false
 
-func set_selected_item(item: Item) -> void:
+func handle_item_selected(item: Item) -> void:
+	var is_bought = game_manager.is_item_bought(item)
 	selected_item = item
-	
-	if !selected_item:
-		return
-	
-	var is_unblocked = game_manager.game_data.is_item_unblocked(item)
-	
-	if !is_unblocked:
-		price_label.text = str(item.price)
-		
-		price_block.visible = true
-		eqip_icon.visible = false
+
+	if is_bought:
+		game_manager.equip_item(item)
 	else:
-		price_block.visible = false
-		eqip_icon.visible = true
+		Logger.log("ShopZone", "Selected item: %s" % selected_item.id)
 		
-	var shop_items = _grid.get_children() as Array[ShopItem]
-	
-	for shop_item in shop_items:
-		shop_item.selected = shop_item.item == item
+	_update_selected_items()
+	panda_sprite.set_item(selected_item)
+	_update_buy_button(selected_item)
 
-func _on_eqip_button_down() -> void:
-	var is_unblocked = game_manager.game_data.is_item_unblocked(selected_item)
-
-	if is_unblocked:
-		game_manager.game_data.set_hand_item(selected_item)
-	elif game_manager.game_data.can_buy_item(selected_item):
-		game_manager.game_data.buy_item(selected_item)
-		price_block.visible = false
-		eqip_icon.visible = true
+func handle_buy_button_pressed() -> void:
+	if game_manager.can_buy_item(selected_item):
+		game_manager.buy_item(selected_item)
 		
-	_update_selected_and_eqipped_items()
+	_update_selected_items()
 
-func _update_selected_and_eqipped_items() -> void:
+func _update_selected_items() -> void:
 	for shop_item in shop_item_scenes:
-		shop_item.eqipped = shop_item.item == game_manager.game_data.hand_item
-		shop_item.selected = shop_item.item == selected_item
+		if selected_item:
+			shop_item.set_selected(shop_item.item.id == selected_item.id)
+		else:
+			shop_item.set_selected(false)
 
-func _on_next_button_down() -> void:
+func _on_exit_button_down() -> void:
 	game_manager._next_state()
 	shop_ui.hide()
 
@@ -81,3 +74,12 @@ func _on_player_entered() -> void:
 
 func _on_player_exited() -> void:
 	queue_free()
+
+func _update_star_count(count: int) -> void:
+	star_count.text = str(count)
+
+func _update_buy_button(item: Item) -> void:
+	var is_bought = game_manager.is_item_bought(item)
+
+	buy_button.disabled = !game_manager.can_buy_item(item)
+	buy_button.text = str(item.price) if !is_bought else "Куплено"

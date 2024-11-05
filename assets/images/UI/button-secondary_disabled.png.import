@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cevh6uxodn0l3"
-path="res://.godot/imported/next_icon.PNG-097be37c89b8676bd6ed9924f3d78d3f.ctex"
+uid="uid://1832cker3yon"
+path="res://.godot/imported/button-secondary_disabled.png-5fed7006b4df27a0f166dec92c6e0ceb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/UI/next_icon.PNG"
-dest_files=["res://.godot/imported/next_icon.PNG-097be37c89b8676bd6ed9924f3d78d3f.ctex"]
+source_file="res://assets/images/UI/button-secondary_disabled.png"
+dest_files=["res://.godot/imported/button-secondary_disabled.png-5fed7006b4df27a0f166dec92c6e0ceb.ctex"]
 
 [params]
 

@@ -2,7 +2,7 @@ extends Resource
 
 class_name SyllabliesData
 
-static var save_version = 2
+static var save_version = 5
 static var data_path := "user://syllable_data.tres"
 
 const syllables_path := "res://assets/syllables"
@@ -84,7 +84,7 @@ func get_avg_progress() -> int:
 func _init_current_learn_batch():
 	const BATCH_SIZE = 50
 	const NEW_SYLLABLES_COUNT = 3
-	const NEW_SYLLABLES_REPEAT_COUNT = 5
+	const NEW_SYLLABLES_REPEAT_COUNT = 3
 	
 	var batch: Array[Syllable] = []
 
@@ -129,7 +129,7 @@ func _init_syllablies():
 		"на", "но", "ну", "ны",
 		"ла", "ло", "лу", "лы",
 		"ра", "ро", "ру", "ры",
-		"мэ", "нэ", "лэ", "рэ"
+		"мэ", "нэ", "лэ",
 	]
 
 	for syllable in beginner_syllables_list:

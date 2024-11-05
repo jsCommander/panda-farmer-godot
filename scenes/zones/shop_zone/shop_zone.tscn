@@ -1,13 +1,10 @@
-[gd_scene load_steps=18 format=3 uid="uid://bn6bwbbx5jwtj"]
+[gd_scene load_steps=17 format=3 uid="uid://bn6bwbbx5jwtj"]
 
 [ext_resource type="Texture2D" uid="uid://dtd5lh453a5yl" path="res://assets/images/shop.png" id="1_hxk6t"]
 [ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_zone.gd" id="1_w45ya"]
-[ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="3_054yu"]
 [ext_resource type="Resource" uid="uid://dd2u2fdvifrq6" path="res://resources/axe.tres" id="3_nw4xm"]
 [ext_resource type="Resource" uid="uid://brh05jv6ldao7" path="res://resources/carrot.tres" id="4_0uhi6"]
-[ext_resource type="Texture2D" uid="uid://dgyibelroy2dn" path="res://assets/images/UI/eqip_icon.PNG" id="4_bnyfs"]
 [ext_resource type="Script" path="res://scripts/item.gd" id="4_t0gtw"]
-[ext_resource type="Texture2D" uid="uid://cevh6uxodn0l3" path="res://assets/images/UI/next_icon.PNG" id="5_ael6e"]
 [ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/chicken_leg.tres" id="5_duvsu"]
 [ext_resource type="PackedScene" uid="uid://bshs37fccs8rd" path="res://scenes/player_detector/player_detector.tscn" id="5_mdwu3"]
 [ext_resource type="Resource" uid="uid://c65t0bk1nao5w" path="res://resources/demon_sword.tres" id="6_716mi"]
@@ -16,138 +13,136 @@
 [ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/ruby.tres" id="9_tt62v"]
 [ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/staff.tres" id="10_n00wi"]
 [ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/sword.tres" id="11_d7424"]
+[ext_resource type="PackedScene" uid="uid://brq3y05c1o80c" path="res://scenes/panda_sprite/panda_sprite.tscn" id="14_3bh0o"]
+[ext_resource type="Texture2D" uid="uid://3aa2vh5snfea" path="res://assets/images/UI/star.png" id="14_bm0x0"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_tmc0y"]
-font_size = 68
-outline_size = 6
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_0r0a2"]
+font_size = 64
 
 [node name="ShopZone" type="Node2D"]
 script = ExtResource("1_w45ya")
 items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi"), ExtResource("7_k0uig"), ExtResource("8_u4b0w"), ExtResource("9_tt62v"), ExtResource("10_n00wi"), ExtResource("11_d7424")])
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="PlayerDetector" parent="." instance=ExtResource("5_mdwu3")]
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerDetector"]
 position = Vector2(872, 470)
 texture = ExtResource("1_hxk6t")
-
-[node name="PlayerDetector" parent="." instance=ExtResource("5_mdwu3")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="ShopUI" type="PanelContainer" parent="CanvasLayer"]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -520.0
-offset_top = -426.0
-offset_right = 520.0
-offset_bottom = 426.0
+offset_left = -900.0
+offset_top = -500.0
+offset_right = 900.0
+offset_bottom = 500.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"PanelBackground"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/ShopUI"]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI"]
 layout_mode = 2
 
-[node name="VScrollBar" type="ScrollContainer" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(960, 640)
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 700)
 layout_mode = 2
-horizontal_scroll_mode = 0
+size_flags_vertical = 3
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/VScrollBar"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(256, 480)
-layout_mode = 2
-columns = 6
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="Button" type="Button" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(0, 128)
+[node name="LeftContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer/PanelContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="StarCount" type="Label" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer/PanelContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "228
+"
+label_settings = SubResource("LabelSettings_0r0a2")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("14_bm0x0")
+expand_mode = 2
+
+[node name="Panda" type="PanelContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer/Panda"]
+clip_contents = true
+layout_mode = 2
+
+[node name="PandaSprite" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer/Panda/MarginContainer" instance=ExtResource("14_3bh0o")]
+unique_name_in_owner = true
+position = Vector2(393, 336)
+scale = Vector2(5, 5)
+
+[node name="RightContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/RightContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/RightContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/RightContainer/PanelContainer/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 32
+columns = 5
+
+[node name="Actions" type="HBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="CanvasLayer/ShopUI/VBoxContainer/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ButtonSecondary"
+theme_override_font_sizes/font_size = 64
+text = "Выход
 "
 
-[node name="PriceBlock" type="HBoxContainer" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button"]
+[node name="BuyButton" type="Button" parent="CanvasLayer/ShopUI/VBoxContainer/Actions"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -29.5
-offset_top = -20.0
-offset_right = 29.5
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PriceLabel" type="Label" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button/PriceBlock"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "10"
-label_settings = SubResource("LabelSettings_tmc0y")
-
-[node name="StarTexture" type="TextureRect" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button/PriceBlock"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_054yu")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="EqipIcon" type="TextureRect" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -52.5
-offset_top = -52.0
-offset_right = 52.5
-offset_bottom = 52.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("4_bnyfs")
-
-[node name="NextButton" type="Button" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
 theme_override_font_sizes/font_size = 64
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/NextButton"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -52.0
-offset_top = -51.5
-offset_right = 52.0
-offset_bottom = 51.5
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("5_ael6e")
-expand_mode = 1
-stretch_mode = 3
+text = "Купить"
 
 [connection signal="player_entered" from="PlayerDetector" to="." method="_on_player_entered"]
 [connection signal="player_exited" from="PlayerDetector" to="." method="_on_player_exited"]
-[connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_eqip_button_down"]
-[connection signal="button_down" from="CanvasLayer/ShopUI/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_down"]
+[connection signal="button_down" from="CanvasLayer/ShopUI/VBoxContainer/Actions/ExitButton" to="." method="_on_exit_button_down"]
+[connection signal="button_down" from="CanvasLayer/ShopUI/VBoxContainer/Actions/BuyButton" to="." method="handle_buy_button_pressed"]

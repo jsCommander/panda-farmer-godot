@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6axv5tr3ihuy"
-path="res://.godot/imported/selected_panel.PNG-99da740549e3c554d22c7b3deb4b3fb7.ctex"
+uid="uid://d37nci8rhnxk7"
+path="res://.godot/imported/badge_eqqiped.png-43d17978530d58084c851fa17876336c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/UI/selected_panel.PNG"
-dest_files=["res://.godot/imported/selected_panel.PNG-99da740549e3c554d22c7b3deb4b3fb7.ctex"]
+source_file="res://assets/images/UI/badge_eqqiped.png"
+dest_files=["res://.godot/imported/badge_eqqiped.png-43d17978530d58084c851fa17876336c.ctex"]
 
 [params]
 

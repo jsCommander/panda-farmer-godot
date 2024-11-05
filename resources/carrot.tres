@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_sfxju")
-id = "demon_sword"
-name = "топор"
+id = "carrot"
+name = "Морковь"
 price = 300
 texture = ExtResource("2_vt0d3")

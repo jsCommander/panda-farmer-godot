@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cillmonpdqcqc"
-path="res://.godot/imported/Selection Mask.PNG-aa2df1b495889fa2ecc661aaa1a11843.ctex"
+uid="uid://dl5meq5l240al"
+path="res://.godot/imported/panel_primary.png-7b89c43f5ea452a3e183d0d828378771.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/UI/Selection Mask.PNG"
-dest_files=["res://.godot/imported/Selection Mask.PNG-aa2df1b495889fa2ecc661aaa1a11843.ctex"]
+source_file="res://assets/images/UI/panel_primary.png"
+dest_files=["res://.godot/imported/panel_primary.png-7b89c43f5ea452a3e183d0d828378771.ctex"]
 
 [params]
 

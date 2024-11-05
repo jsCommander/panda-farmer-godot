@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4ndy65yssfgt"
-path="res://.godot/imported/star.PNG-df98df9066873e8a656487bd72950937.ctex"
+uid="uid://cjrjn5ja5kqk6"
+path="res://.godot/imported/panel_primary_selected.png-ff85a00b73089638983d1f17b818383e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/star/star.PNG"
-dest_files=["res://.godot/imported/star.PNG-df98df9066873e8a656487bd72950937.ctex"]
+source_file="res://assets/images/UI/panel_primary_selected.png"
+dest_files=["res://.godot/imported/panel_primary_selected.png-ff85a00b73089638983d1f17b818383e.ctex"]
 
 [params]
 

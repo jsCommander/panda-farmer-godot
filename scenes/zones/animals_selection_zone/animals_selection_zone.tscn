@@ -7,13 +7,13 @@
 script = ExtResource("1_x7yjj")
 
 [node name="SpawnPoint1" type="Node2D" parent="."]
-position = Vector2(416, 686)
+position = Vector2(384, 704)
 
 [node name="SpawnPoint2" type="Node2D" parent="."]
-position = Vector2(702, 687)
+position = Vector2(704, 704)
 
 [node name="SpawnPoint3" type="Node2D" parent="."]
-position = Vector2(995, 683)
+position = Vector2(1024, 704)
 
 [node name="PlayerDetector" parent="." instance=ExtResource("2_gsors")]
 

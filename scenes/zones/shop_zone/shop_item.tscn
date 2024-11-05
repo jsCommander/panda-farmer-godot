@@ -2,24 +2,26 @@
 
 [ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_item.gd" id="1_13s3i"]
 [ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="1_u6kqt"]
-[ext_resource type="Texture2D" uid="uid://dgyibelroy2dn" path="res://assets/images/UI/eqip_icon.PNG" id="3_m3gem"]
+[ext_resource type="Texture2D" uid="uid://d37nci8rhnxk7" path="res://assets/images/UI/badge_eqqiped.png" id="2_44tru"]
 
 [node name="ShopItem" type="PanelContainer"]
+custom_minimum_size = Vector2(160, 160)
 offset_right = 160.0
 offset_bottom = 160.0
-theme_type_variation = &"BorderlessPanel"
 script = ExtResource("1_13s3i")
 
 [node name="ItemTexture" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(128, 128)
+unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
 texture = ExtResource("1_u6kqt")
 expand_mode = 1
-stretch_mode = 4
 
-[node name="EqipSprite" type="Sprite2D" parent="."]
-position = Vector2(124, 123)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_m3gem")
-
-[connection signal="gui_input" from="ItemTexture" to="." method="_on_texture_rect_gui_input"]
+[node name="EqipIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("2_44tru")
+expand_mode = 1

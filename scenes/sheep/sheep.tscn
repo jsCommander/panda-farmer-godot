@@ -738,8 +738,7 @@ _data = {
 
 [sub_resource type="LabelSettings" id="LabelSettings_rnr5a"]
 font_size = 64
-outline_size = 5
-outline_color = Color(0, 0, 0, 1)
+font_color = Color(0, 0, 0, 1)
 
 [node name="Sheep" type="CharacterBody2D" groups=["sheep"]]
 y_sort_enabled = true
@@ -822,6 +821,7 @@ offset_top = -213.0
 offset_right = 95.0
 offset_bottom = -77.0
 mouse_filter = 1
+theme_type_variation = &"PanelWhite"
 
 [node name="Text" type="Label" parent="PanelContainer"]
 layout_mode = 2

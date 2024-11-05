@@ -1,9 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://vv3r7c25u32b"]
+[gd_scene load_steps=6 format=3 uid="uid://vv3r7c25u32b"]
 
 [ext_resource type="Script" path="res://scenes/ui/ui.gd" id="1_tku1b"]
+[ext_resource type="Texture2D" uid="uid://3aa2vh5snfea" path="res://assets/images/UI/star.png" id="2_el7wd"]
 [ext_resource type="Texture2D" uid="uid://dka26jnykkvvp" path="res://assets/images/auras/aura.PNG" id="3_tc5bc"]
-[ext_resource type="Texture2D" uid="uid://4ndy65yssfgt" path="res://assets/images/star/star.PNG" id="4_hhrwm"]
-[ext_resource type="PackedScene" uid="uid://rdoajy2pmayh" path="res://utils/debug_panel/debug_panel.tscn" id="4_j57yy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_75a7e"]
 font_size = 64
@@ -11,16 +10,18 @@ font_size = 64
 [sub_resource type="LabelSettings" id="LabelSettings_cijdy"]
 font_size = 64
 
-[node name="UI" type="VBoxContainer"]
-offset_right = 1920.0
-offset_bottom = 195.0
-size_flags_horizontal = 4
-
-[node name="Control" type="HBoxContainer" parent="."]
-layout_mode = 2
+[node name="UI" type="HBoxContainer"]
+custom_minimum_size = Vector2(1920, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -362.5
+offset_right = 362.5
+offset_bottom = 142.0
+grow_horizontal = 2
 script = ExtResource("1_tku1b")
 
-[node name="Score" type="MarginContainer" parent="Control"]
+[node name="Score" type="MarginContainer" parent="."]
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
@@ -29,22 +30,22 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/Score"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Score"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="Control/Score/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="Score/HBoxContainer"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-texture = ExtResource("4_hhrwm")
+texture = ExtResource("2_el7wd")
 expand_mode = 2
 
-[node name="Label" type="Label" parent="Control/Score/HBoxContainer"]
+[node name="Label" type="Label" parent="Score/HBoxContainer"]
 layout_mode = 2
 text = "50"
 label_settings = SubResource("LabelSettings_75a7e")
 
-[node name="Combo" type="MarginContainer" parent="Control"]
+[node name="Combo" type="MarginContainer" parent="."]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -54,19 +55,19 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="Sprite2D" type="Sprite2D" parent="Control/Combo"]
+[node name="Sprite2D" type="Sprite2D" parent="Combo"]
 position = Vector2(87.4999, 76)
 scale = Vector2(0.936893, 0.689535)
 texture = ExtResource("3_tc5bc")
 
-[node name="Count" type="Label" parent="Control/Combo"]
+[node name="Count" type="Label" parent="Combo"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "x20"
 label_settings = SubResource("LabelSettings_cijdy")
 horizontal_alignment = 1
 
-[node name="Progress" type="MarginContainer" parent="Control"]
+[node name="Progress" type="MarginContainer" parent="."]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 0
@@ -75,10 +76,7 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="ProgressBar" type="ProgressBar" parent="Control/Progress"]
+[node name="ProgressBar" type="ProgressBar" parent="Progress"]
 custom_minimum_size = Vector2(256, 64)
 layout_mode = 2
 step = 1.0
-
-[node name="InfoPanel" parent="." instance=ExtResource("4_j57yy")]
-layout_mode = 2

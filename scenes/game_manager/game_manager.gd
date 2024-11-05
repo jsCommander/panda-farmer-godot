@@ -93,6 +93,23 @@ func handle_panda_arrived_to_shop():
 func handle_cart_finished_unloading():
 	_next_state()
 
+func buy_item(item: Item):
+	if can_buy_item(item):
+		game_data.buy_item(item)
+		_save_game()
+
+func equip_item(item: Item):
+	game_data.equip_item(item)
+
+func is_item_bought(item: Item) -> bool:
+	return game_data.is_item_bought(item)
+
+func is_equiped_item(item: Item) -> bool:
+	return game_data.is_equiped_item(item)
+
+func can_buy_item(item: Item) -> bool:
+	return game_data.can_buy_item(item)
+
 func _next_state():
 	if animals_selection_round_count > cart_capacity:
 		_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)

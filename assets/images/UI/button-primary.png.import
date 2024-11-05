@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c864f3r1yvd2g"
-path="res://.godot/imported/borderless_panel.PNG-d3a58d97483ead678adfdf1a45d0d783.ctex"
+uid="uid://c5bcevdrj1lek"
+path="res://.godot/imported/button-primary.png-97d0a0b4d580dccba4cb073383f0095a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/UI/borderless_panel.PNG"
-dest_files=["res://.godot/imported/borderless_panel.PNG-d3a58d97483ead678adfdf1a45d0d783.ctex"]
+source_file="res://assets/images/UI/button-primary.png"
+dest_files=["res://.godot/imported/button-primary.png-97d0a0b4d580dccba4cb073383f0095a.ctex"]
 
 [params]
 

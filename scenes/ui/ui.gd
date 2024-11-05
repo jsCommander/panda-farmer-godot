@@ -13,6 +13,8 @@ func _ready() -> void:
 	game_manager.game_data.star_count_changed.connect(_update_star_count)
 	game_manager.combo_changed.connect(_update_combo_count)
 	game_manager.syllablies_data.progress_changed.connect(_update_progress)
+	game_manager.game_state_changed.connect(_update_visibility)
+	_update_visibility(game_manager.current_state)
 	_update_star_count(game_manager.game_data.star_count)
 	_update_combo_count(game_manager.current_combo)
 	_update_progress(game_manager.syllablies_data.current_progress)
@@ -27,3 +29,10 @@ func _update_combo_count(_combo_count: int):
 	
 func _update_progress(percent: int):
 	progress.value = percent
+
+func _update_visibility(game_state: GameManager.GameState):
+	match game_state:
+		GameManager.GameState.SHOP:
+			self.visible = false
+		_:
+			self.visible = true

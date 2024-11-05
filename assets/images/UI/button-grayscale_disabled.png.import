@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4fws5dtl6k2w"
-path="res://.godot/imported/button.PNG-07b660928827bb675c4f9d7008d58a4f.ctex"
+uid="uid://b71a8w62ix0sd"
+path="res://.godot/imported/button-grayscale_disabled.png-29799eeee6fa83887cf1a0b4ea7edf93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/UI/button.PNG"
-dest_files=["res://.godot/imported/button.PNG-07b660928827bb675c4f9d7008d58a4f.ctex"]
+source_file="res://assets/images/UI/button-grayscale_disabled.png"
+dest_files=["res://.godot/imported/button-grayscale_disabled.png-29799eeee6fa83887cf1a0b4ea7edf93.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgyibelroy2dn"
-path="res://.godot/imported/eqip_icon.PNG-d31e04e43648c934a6f385e5733bd8ba.ctex"
+uid="uid://b3h64p88lkeav"
+path="res://.godot/imported/button-grayscale_hover.png-0ad856db04c05297292b13c40bee1d33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/UI/eqip_icon.PNG"
-dest_files=["res://.godot/imported/eqip_icon.PNG-d31e04e43648c934a6f385e5733bd8ba.ctex"]
+source_file="res://assets/images/UI/button-grayscale_hover.png"
+dest_files=["res://.godot/imported/button-grayscale_hover.png-0ad856db04c05297292b13c40bee1d33.ctex"]
 
 [params]
 

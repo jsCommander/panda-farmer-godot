@@ -2,29 +2,40 @@ extends PanelContainer
 
 class_name ShopItem
 
-@export var selected := false
-@export var eqipped := false
+@onready var item_texture: TextureRect = %ItemTexture
+@onready var eqip_icon: TextureRect = %EqipIcon
 
-signal item_selected(item: Item)
+signal item_clicked(item: Item)
 
+var game_manager: GameManager
 var item: Item
+var selected = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-	
-func _process(_delta: float) -> void:
-	var theme_variation = "BorderlessPanel" if !selected else "SelectedPanel"
-	self.set_theme_type_variation(theme_variation)
-	
-	$EqipSprite.visible = eqipped 
+func _ready():
+	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
+	game_manager.game_data.item_bought.connect(_update_item_modulate)
+	game_manager.game_data.item_equiped.connect(_update_equiped_icon)
 
-
-func update_item(_item: Item):
-	self.item = _item
-	$ItemTexture.texture = _item.texture
-
-func _on_texture_rect_gui_input(event: InputEvent) -> void:
+func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == 1:
-			item_selected.emit(item)
+			Logger.log("ShopItem", "item clicked: %s" % item.id)
+			item_clicked.emit(item)
+
+func set_item(_item: Item):
+	self.item = _item
+	item_texture.texture = _item.texture
+	_update_item_modulate(_item)
+	_update_equiped_icon(_item)
+	Logger.log("ShopItem", "set item: %s" % _item.id)
+
+func set_selected(value: bool):
+	selected = value
+	var theme_variation = "" if !selected else "PanelSelected"
+	self.set_theme_type_variation(theme_variation)
+
+func _update_item_modulate(_item: Item) -> void:
+	item_texture.modulate = Color(1, 1, 1, 1) if game_manager.is_item_bought(item) else Color.BLACK
+
+func _update_equiped_icon(_item: Item) -> void:
+	eqip_icon.visible = game_manager.is_equiped_item(item)
