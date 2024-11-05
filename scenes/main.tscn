@@ -21,8 +21,8 @@ scene_spawn_node = NodePath("../SceneSpawnNode")
 
 [node name="Cart" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("7_defsk")]
 position = Vector2(254, 688)
-follow_target = NodePath("../Panda")
 follow_distance = 400.0
+follow_target = NodePath("../Panda")
 
 [node name="Panda" parent="." instance=ExtResource("2_0blv3")]
 position = Vector2(635, 693)

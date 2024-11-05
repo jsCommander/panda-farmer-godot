@@ -15,13 +15,9 @@ const item_scene = preload("res://scenes/zones/shop_zone/shop_item.tscn")
 var selected_item: Item = null
 var shop_item_scenes: Array[ShopItem]
 
-var game_manager: GameManager
-
 func _ready() -> void:
-	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
-
-	game_manager.game_data.star_count_changed.connect(_update_star_count)
-	_update_star_count(game_manager.game_data.star_count)
+	GM.game_data.star_count_changed.connect(_update_star_count)
+	_update_star_count(GM.game_data.star_count)
 
 	for item in items:
 		var shop_item: ShopItem = item_scene.instantiate()
@@ -39,11 +35,11 @@ func _ready() -> void:
 	shop_ui.visible = false
 
 func handle_item_selected(item: Item) -> void:
-	var is_bought = game_manager.is_item_bought(item)
+	var is_bought = GM.is_item_bought(item)
 	selected_item = item
 
 	if is_bought:
-		game_manager.equip_item(item)
+		GM.equip_item(item)
 	else:
 		Logger.log("ShopZone", "Selected item: %s" % selected_item.id)
 		
@@ -52,8 +48,8 @@ func handle_item_selected(item: Item) -> void:
 	_update_buy_button(selected_item)
 
 func handle_buy_button_pressed() -> void:
-	if game_manager.can_buy_item(selected_item):
-		game_manager.buy_item(selected_item)
+	if GM.can_buy_item(selected_item):
+		GM.buy_item(selected_item)
 		
 	_update_selected_items()
 
@@ -65,11 +61,11 @@ func _update_selected_items() -> void:
 			shop_item.set_selected(false)
 
 func _on_exit_button_down() -> void:
-	game_manager._next_state()
+	GM._next_state()
 	shop_ui.hide()
 
 func _on_player_entered() -> void:
-	game_manager.handle_panda_arrived_to_shop()
+	GM.handle_panda_arrived_to_shop()
 	shop_ui.show()
 
 func _on_player_exited() -> void:
@@ -79,7 +75,7 @@ func _update_star_count(count: int) -> void:
 	star_count.text = str(count)
 
 func _update_buy_button(item: Item) -> void:
-	var is_bought = game_manager.is_item_bought(item)
+	var is_bought = GM.is_item_bought(item)
 
-	buy_button.disabled = !game_manager.can_buy_item(item)
+	buy_button.disabled = !GM.can_buy_item(item)
 	buy_button.text = str(item.price) if !is_bought else "Куплено"

@@ -7,14 +7,12 @@ class_name ShopItem
 
 signal item_clicked(item: Item)
 
-var game_manager: GameManager
 var item: Item
 var selected = false
 
 func _ready():
-	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
-	game_manager.game_data.item_bought.connect(_update_item_modulate)
-	game_manager.game_data.item_equiped.connect(_update_equiped_icon)
+	GM.game_data.item_bought.connect(_update_item_modulate)
+	GM.game_data.item_equiped.connect(_update_equiped_icon)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -35,7 +33,7 @@ func set_selected(value: bool):
 	self.set_theme_type_variation(theme_variation)
 
 func _update_item_modulate(_item: Item) -> void:
-	item_texture.modulate = Color(1, 1, 1, 1) if game_manager.is_item_bought(item) else Color.BLACK
+	item_texture.modulate = Color(1, 1, 1, 1) if GM.is_item_bought(item) else Color.BLACK
 
 func _update_equiped_icon(_item: Item) -> void:
-	eqip_icon.visible = game_manager.is_equiped_item(item)
+	eqip_icon.visible = GM.is_equiped_item(item)

@@ -12,14 +12,12 @@ class_name Cart
 
 const sheep_packed_scene: PackedScene = preload("res://scenes/sheep/sheep.tscn")
 
-var game_manager: GameManager
 var animals: Array[Globals.AnimalType] = []
 var animal_slots: Array[CartAnimal] = []
 var is_unloading: bool = false
 
 func _ready():
-	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
-	game_manager.game_state_changed.connect(_handle_game_state_changed)
+	GM.game_state_changed.connect(_handle_game_state_changed)
 
 	for animal in %Animals.get_children():
 		animal_slots.append(animal)
@@ -32,7 +30,7 @@ func _physics_process(_delta: float) -> void:
 	var distance = Utils.get_distance_to_target(global_position, target_position)
 
 	if distance > follow_distance:
-		velocity = Utils.get_direction_to_target(global_position, target_position) * game_manager.move_speed
+		velocity = Utils.get_direction_to_target(global_position, target_position) * GM.move_speed
 		animation_player.play("run")
 	else:
 		velocity = Vector2.ZERO
@@ -75,7 +73,7 @@ func _on_animal_hit_land_area(body: Node2D) -> void:
 func _on_animal_hit_cart_jump_area(body: Node2D) -> void:
 	var animal: Sheep = body as Sheep
 	
-	game_manager.handle_animal_hit_cart_jump_area(animal)
+	GM.handle_animal_hit_cart_jump_area(animal)
 
 func _on_cart_unload_timer_timeout() -> void:
 	if !is_unloading:
@@ -99,4 +97,4 @@ func _on_cart_unload_timer_timeout() -> void:
 func _on_wait_after_unload_timer_timeout() -> void:
 	wait_after_unload_timer.stop()
 
-	game_manager.handle_cart_finished_unloading()
+	GM.handle_cart_finished_unloading()

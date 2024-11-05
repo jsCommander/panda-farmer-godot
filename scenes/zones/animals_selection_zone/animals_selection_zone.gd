@@ -9,11 +9,9 @@ const SHEEP_PACKED_SCENE: PackedScene = preload("res://scenes/sheep/sheep.tscn")
 @onready var spawn_point_3: Node2D = $SpawnPoint3
 
 var spawn_points: Array[Node2D] = []
-var game_manager: GameManager
 
 func _ready():
 	spawn_points = [spawn_point_1, spawn_point_2, spawn_point_3]
-	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
 
 func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 	var shuffled_spawn_points: Array[Node2D] = spawn_points.duplicate()
@@ -37,7 +35,7 @@ func spawn_animals(syllables: Array[Syllable]) -> Array[Sheep]:
 	return animals
 
 func _on_player_entered() -> void:
-	game_manager.handle_panda_arrived_to_scene()
+	GM.handle_panda_arrived_to_scene()
 
 func _on_player_exited() -> void:
 	queue_free()

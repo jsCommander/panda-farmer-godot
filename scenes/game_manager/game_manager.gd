@@ -3,7 +3,6 @@ extends Node
 class_name GameManager
 
 @export var state: GameState: get = _get_game_state, set = _set_game_state
-@export var scene_spawn_node: Node2D
 @export var scene_offset_x: float = 2500.0
 @export var move_speed: float = 600
 @export var cart_capacity: int = 5
@@ -27,6 +26,7 @@ enum GameState {
 }
 
 var panda: Panda
+var scene_spawn_node: Node2D
 var animals_selection_round_count: int = 0
 var current_syllable: Syllable
 var current_state: GameState = GameState.UNINITIALIZED
@@ -41,11 +41,11 @@ signal combo_changed(combo: int)
 
 func _ready():
 	_load_game()
-	ServiceLocator.set_service(ServiceLocator.Type.GAME_MANAGER, self)
 
-func initialize():
+func initialize(_panda: Panda, _scene_spawn_node: Node2D):
 	Logger.log("GameManager", "starting initialization...")
-	panda = ServiceLocator.get_service(ServiceLocator.Type.PANDA)
+	self.panda = _panda
+	self.scene_spawn_node = _scene_spawn_node
 	$MainSoundtrack.play()
 
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)

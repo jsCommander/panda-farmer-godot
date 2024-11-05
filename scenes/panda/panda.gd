@@ -8,15 +8,14 @@ enum State {
 }
 @onready var panda_sprite: Node2D = %PandaSprite
 
-var game_manager: GameManager
 var current_state = State.WAITING
 
 func _ready():
-	game_manager = ServiceLocator.get_service(ServiceLocator.Type.GAME_MANAGER)
-	game_manager.game_data.item_equiped.connect(_update_item)
+	
+	GM.game_data.item_equiped.connect(_update_item)
 
-	if game_manager.game_data.hand_item:
-		_update_item(game_manager.game_data.hand_item)
+	if GM.game_data.hand_item:
+		_update_item(GM.game_data.hand_item)
 
 func _physics_process(_delta):
 	if current_state == State.WAITING:
@@ -39,7 +38,7 @@ func _set_state(new_state: State):
 
 	if new_state == State.RUNNING:
 		panda_sprite.set_animation(PandaSprite.PandaAnimation.RUN)
-		velocity = Vector2.RIGHT * game_manager.move_speed
+		velocity = Vector2.RIGHT * GM.move_speed
 
 	current_state = new_state
 	Logger.log("Panda", "set state: %s" % Utils.get_enum_key_name(State, new_state))
