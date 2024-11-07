@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_m404r")
 id = "axe"
-name = "топор"
+type = 0
 price = 150
 texture = ExtResource("2_ns7da")

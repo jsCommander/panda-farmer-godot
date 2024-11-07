@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bn6bwbbx5jwtj"]
+[gd_scene load_steps=19 format=3 uid="uid://bn6bwbbx5jwtj"]
 
 [ext_resource type="Texture2D" uid="uid://dtd5lh453a5yl" path="res://assets/images/shop.png" id="1_hxk6t"]
 [ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_zone.gd" id="1_w45ya"]
@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/items/ruby.tres" id="9_tt62v"]
 [ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/items/staff.tres" id="10_n00wi"]
 [ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/items/sword.tres" id="11_d7424"]
+[ext_resource type="Resource" uid="uid://ch8rqwp4adqe0" path="res://resources/items/hat_test.tres" id="12_oxhgk"]
+[ext_resource type="Resource" uid="uid://dfc48at2mwp1r" path="res://resources/items/hat_test2.tres" id="13_febt1"]
 [ext_resource type="PackedScene" uid="uid://brq3y05c1o80c" path="res://scenes/panda_sprite/panda_sprite.tscn" id="14_3bh0o"]
 [ext_resource type="Texture2D" uid="uid://3aa2vh5snfea" path="res://assets/images/UI/star.png" id="14_bm0x0"]
 
@@ -21,7 +23,7 @@ font_size = 64
 
 [node name="ShopZone" type="Node2D"]
 script = ExtResource("1_w45ya")
-items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi"), ExtResource("7_k0uig"), ExtResource("8_u4b0w"), ExtResource("9_tt62v"), ExtResource("10_n00wi"), ExtResource("11_d7424")])
+items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("4_0uhi6"), ExtResource("5_duvsu"), ExtResource("6_716mi"), ExtResource("7_k0uig"), ExtResource("8_u4b0w"), ExtResource("9_tt62v"), ExtResource("10_n00wi"), ExtResource("11_d7424"), ExtResource("12_oxhgk"), ExtResource("13_febt1")])
 
 [node name="PlayerDetector" parent="." instance=ExtResource("5_mdwu3")]
 
@@ -94,8 +96,8 @@ layout_mode = 2
 
 [node name="PandaSprite" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer/LeftContainer/Panda/MarginContainer" instance=ExtResource("14_3bh0o")]
 unique_name_in_owner = true
-position = Vector2(393, 336)
-scale = Vector2(5, 5)
+position = Vector2(389, 365)
+scale = Vector2(4.5, 4.5)
 
 [node name="RightContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer"]
 layout_mode = 2

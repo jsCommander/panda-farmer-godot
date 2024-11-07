@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_03an6")
 id = "ruby"
-name = ""
+type = 0
 price = 100
 texture = ExtResource("2_xseh4")

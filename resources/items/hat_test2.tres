@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dfc48at2mwp1r"]
+
+[ext_resource type="Script" path="res://resources/item.gd" id="1_5xbmm"]
+[ext_resource type="Texture2D" uid="uid://ixw2k5eb8rxd" path="res://assets/images/weapon/axe.PNG" id="2_mcwja"]
+
+[resource]
+script = ExtResource("1_5xbmm")
+id = "hat_test2"
+type = 1
+price = 15
+texture = ExtResource("2_mcwja")
+offset = Vector2(0, 0)

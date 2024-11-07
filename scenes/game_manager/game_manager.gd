@@ -41,7 +41,6 @@ var current_combo: int = 0
 #region Signals
 
 signal game_state_changed(new_state: GameState)
-signal combo_changed(combo: int)
 signal star_count_changed(star_count: int)
 signal item_equiped(item: Item)
 signal item_bought(item: Item)
@@ -74,16 +73,16 @@ func add_to_star_count(count: int):
 
 #region Shop
 
-func buy_item(item: Item):
+func buy_item(item: Item) -> bool:
 	Logger.debug(logger_name, "Buying item: %s" % item.id)
 
 	if is_item_bought(item):
 		Logger.warn(logger_name, "Item already bought: %s" % item.id)
-		return
+		return false
 
 	if !is_enough_stars_to_buy_item(item):
 		Logger.warn(logger_name, "Not enough stars to buy item: %s" % item.id)
-		return
+		return false
 	
 	game_data.bought_items[item.id] = true
 	item_bought.emit(item)
@@ -91,6 +90,8 @@ func buy_item(item: Item):
 	Logger.info(logger_name, "Item bought: %s" % item.id)
 
 	equip_item(item)
+
+	return true
 
 func is_enough_stars_to_buy_item(item: Item) -> bool:
 	return game_data.star_count >= item.price
@@ -108,14 +109,27 @@ func is_item_bought(item: Item) -> bool:
 
 #region Items
 
-func equip_item(item: Item):
-	game_data.hand_item = item
-	item_equiped.emit(item)
-	Logger.info(logger_name, "Equipped item: %s" % item.name)
+func get_equipped_items() -> Array[Item]:
+	var equipped_items: Array[Item] = []
 
+	for item in game_data.equipped_items.values():
+		equipped_items.append(item)
+
+	return equipped_items
+
+func equip_item(item: Item):
+	game_data.equipped_items[item.type] = item
+	item_equiped.emit(item)
+	Logger.info(logger_name, "Equipped item: %s" % item.id)
+	_save_game()
 
 func is_equiped_item(item: Item) -> bool:
-	if game_data.hand_item and game_data.hand_item.id == item.id:
+	if !game_data.equipped_items.has(item.type):
+		return false
+
+	var equiped_item: Item = game_data.equipped_items[item.type]
+
+	if equiped_item and equiped_item.id == item.id:
 		return true
 
 	return false
@@ -128,11 +142,8 @@ func handle_animal_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
 	var audio_to_play := correct_sound if is_correct else incorect_sound
 
-	if !is_correct:
-		_set_combo(0)
-	else:
-		_set_combo(current_combo + 1)
-		GM.add_to_star_count(get_combo_modifier())
+	if is_correct:
+		GM.add_to_star_count(1)
 		_sheep.wait_for_pickup()
 
 	audio_to_play.play()
@@ -239,10 +250,6 @@ func _set_game_state(new_state: GameState):
 func _get_game_state() -> GameState:
 	return current_state
 
-func _set_combo(combo: int):
-	current_combo = combo
-	combo_changed.emit(current_combo)
-
 func _set_scene_offset(scene: Node2D):
 	scene.position.x = panda.position.x + scene_offset_x
 
@@ -258,45 +265,6 @@ func _load_game():
 	Logger.info("GameManager", "loading game data")
 	game_data = GameData.load()
 	syllablies_data = SyllabliesData.load()
-
-func get_combo_aura_color() -> Color:
-	if current_combo > 15:
-		return Color.PURPLE
-
-	if current_combo > 12:
-		return Color.RED
-
-	if current_combo > 9:
-		return Color.GOLD
-
-	if current_combo > 6:
-		return Color.AQUA
-		
-	if current_combo > 3:
-		return Color.GREEN
-
-	return Color.WHITE
-
-func has_aura() -> bool:
-	return current_combo > 3
-
-func get_combo_modifier() -> int:
-	if current_combo > 15:
-		return 6
-
-	if current_combo > 12:
-		return 5
-
-	if current_combo > 9:
-		return 4
-
-	if current_combo > 6:
-		return 3
-
-	if current_combo > 3:
-		return 2
-
-	return 1
 
 func _spawn_scene(scene: Node2D):
 	scene_spawn_node.add_child(scene)

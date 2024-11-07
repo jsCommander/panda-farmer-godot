@@ -19,6 +19,7 @@ var shop_item_scenes: Array[ShopItem]
 func _ready() -> void:
 	GM.star_count_changed.connect(_update_star_count)
 	_update_star_count(GM.game_data.star_count)
+	_update_equipped_items(GM.get_equipped_items())
 
 	for item in items:
 		var shop_item: ShopItem = item_scene.instantiate()
@@ -27,7 +28,7 @@ func _ready() -> void:
 
 		shop_item.item_clicked.connect(handle_item_selected)
 		shop_item_scenes.append(shop_item)
-		
+
 	if selected_item == null:
 		handle_item_selected(items[0])
 
@@ -45,14 +46,22 @@ func handle_item_selected(item: Item) -> void:
 		Logger.debug(logger_name, "Selected item: %s" % selected_item.id)
 		
 	_update_selected_items()
-	panda_sprite.set_item(selected_item)
+	panda_sprite.set_item(selected_item, !is_bought)
 	_update_buy_button(selected_item)
 
 func handle_buy_button_pressed() -> void:
-	if GM.can_buy_item(selected_item):
-		GM.buy_item(selected_item)
-		
-	_update_selected_items()
+	if !selected_item:
+		return
+
+	var is_bought = GM.buy_item(selected_item)
+
+	if is_bought:
+		panda_sprite.set_item(selected_item)
+		_update_selected_items()
+
+func _update_equipped_items(_items: Array[Item]) -> void:
+	for item in _items:
+		panda_sprite.set_item(item)
 
 func _update_selected_items() -> void:
 	for shop_item in shop_item_scenes:

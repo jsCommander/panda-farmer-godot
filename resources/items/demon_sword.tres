@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_ch3hw")
 id = "demon_sword"
-name = "топор"
+type = 0
 price = 500
 texture = ExtResource("2_ibgfj")
+offset = Vector2(8, -50)

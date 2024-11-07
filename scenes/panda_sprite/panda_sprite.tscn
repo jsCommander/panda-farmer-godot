@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://brq3y05c1o80c"]
+[gd_scene load_steps=14 format=3 uid="uid://brq3y05c1o80c"]
 
 [ext_resource type="Script" path="res://scenes/panda_sprite/panda_sprite.gd" id="1_2ltp8"]
 [ext_resource type="Texture2D" uid="uid://bd4fgeoppxm48" path="res://assets/images/panda/panda_r_leg.png" id="1_y1owx"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://dojygjs8r6wwl" path="res://assets/images/panda/panda_body.png" id="5_fhwo2"]
 [ext_resource type="Texture2D" uid="uid://c1eq71k7objy6" path="res://assets/images/panda/panda_mouth.png" id="6_olwcu"]
 [ext_resource type="Texture2D" uid="uid://c3cc1sppquy4q" path="res://assets/images/panda/panda_eyes.png" id="7_qc38q"]
-[ext_resource type="Texture2D" uid="uid://deiloajl8405p" path="res://assets/images/hand_items/item_sword.png" id="8_xkuw2"]
 [ext_resource type="Texture2D" uid="uid://c2slaymw3bjj" path="res://assets/images/panda/panda_r_hand.png" id="9_rk78d"]
 
 [sub_resource type="Animation" id="Animation_tevj4"]
@@ -95,7 +94,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(48.1228, 4.91936)]
+"values": [Vector2(24.5486, 2.57183)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -703,22 +702,30 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_qc38q")
 region_rect = Rect2(357.82, 10.3948, 144.864, 78.5427)
 
+[node name="HeadItemSprite" type="Sprite2D" parent="Rig/All/Body/Face"]
+unique_name_in_owner = true
+position = Vector2(4, -56.5)
+rotation = 1.55059
+scale = Vector2(0.5, 0.5)
+offset = Vector2(2.84646, -12.8091)
+region_rect = Rect2(256, 111, 55, 69)
+
 [node name="R_hand" type="Node2D" parent="Rig/All/Body"]
 position = Vector2(-33, 6)
 rotation = 1.34457
-scale = Vector2(0.5, 0.5)
 
 [node name="HandItemSprite" type="Sprite2D" parent="Rig/All/Body/R_hand"]
 unique_name_in_owner = true
-position = Vector2(48.1228, 4.91936)
+position = Vector2(24.5486, 2.57183)
 rotation = 0.332889
-texture = ExtResource("8_xkuw2")
+scale = Vector2(0.5, 0.5)
 offset = Vector2(2.84646, -12.8091)
 region_rect = Rect2(256, 111, 55, 69)
 
 [node name="R_hand" type="Sprite2D" parent="Rig/All/Body/R_hand"]
 position = Vector2(-0.224302, 0.974519)
 rotation = -1.33638
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("9_rk78d")
 offset = Vector2(-12.2754, 28.138)
 region_rect = Rect2(256, 111, 55, 69)

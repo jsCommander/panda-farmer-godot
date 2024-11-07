@@ -20,4 +20,5 @@ static func load() -> GameData:
 @export var current_save_version = 1
 @export var star_count: int = 0
 @export var bought_items: Dictionary = {}
-@export var hand_item: Item = null
+# key: item_type, value: item
+@export var equipped_items: Dictionary = {}

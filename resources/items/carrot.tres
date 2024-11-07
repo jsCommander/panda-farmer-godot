@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_sfxju")
 id = "carrot"
-name = "Морковь"
+type = 0
 price = 300
 texture = ExtResource("2_vt0d3")
+offset = Vector2(8, -50)
