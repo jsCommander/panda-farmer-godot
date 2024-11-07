@@ -1,3 +1,4 @@
+extends RefCounted
 # Utils library, contains some useful functions
 # Should not contain any game logic or dependencies
 class_name Utils

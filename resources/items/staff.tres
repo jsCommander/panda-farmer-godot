@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://fddjf3ffan1x"]
 
-[ext_resource type="Script" path="res://scripts/item.gd" id="1_sffg7"]
+[ext_resource type="Script" path="res://resources/item.gd" id="1_sffg7"]
 [ext_resource type="Texture2D" uid="uid://c2rb3tg7cla2g" path="res://assets/images/weapon/staff.PNG" id="2_db3w1"]
 
 [resource]

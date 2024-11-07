@@ -2,6 +2,8 @@ extends PanelContainer
 
 class_name ShopItem
 
+const logger_name = "ShopItem"
+
 @onready var item_texture: TextureRect = %ItemTexture
 @onready var eqip_icon: TextureRect = %EqipIcon
 
@@ -11,13 +13,13 @@ var item: Item
 var selected = false
 
 func _ready():
-	GM.game_data.item_bought.connect(_update_item_modulate)
-	GM.game_data.item_equiped.connect(_update_equiped_icon)
+	GM.item_bought.connect(_update_item_modulate)
+	GM.item_equiped.connect(_update_equiped_icon)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == 1:
-			Logger.log("ShopItem", "item clicked: %s" % item.id)
+			Logger.debug(logger_name, "item clicked: %s" % item.id)
 			item_clicked.emit(item)
 
 func set_item(_item: Item):
@@ -25,7 +27,7 @@ func set_item(_item: Item):
 	item_texture.texture = _item.texture
 	_update_item_modulate(_item)
 	_update_equiped_icon(_item)
-	Logger.log("ShopItem", "set item: %s" % _item.id)
+	Logger.debug(logger_name, "set item: %s" % _item.id)
 
 func set_selected(value: bool):
 	selected = value

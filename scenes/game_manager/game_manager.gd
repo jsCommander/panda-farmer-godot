@@ -2,6 +2,8 @@ extends Node
 
 class_name GameManager
 
+const logger_name := "GameManager"
+
 @export var state: GameState: get = _get_game_state, set = _set_game_state
 @export var scene_offset_x: float = 2500.0
 @export var move_speed: float = 600
@@ -36,23 +38,89 @@ var syllablies_data: SyllabliesData
 
 var current_combo: int = 0
 
+#region Signals
+
 signal game_state_changed(new_state: GameState)
 signal combo_changed(combo: int)
+signal star_count_changed(star_count: int)
+signal item_equiped(item: Item)
+signal item_bought(item: Item)
+
+#endregion
 
 func _ready():
 	_load_game()
 
 func initialize(_panda: Panda, _scene_spawn_node: Node2D):
-	Logger.log("GameManager", "starting initialization...")
+	Logger.info(logger_name, "starting initialization...")
 	self.panda = _panda
 	self.scene_spawn_node = _scene_spawn_node
 	$MainSoundtrack.play()
 
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
-	Logger.log("GameManager", "initialization completed")
+	Logger.info(logger_name, "initialization completed")
 
 func can_select_animals() -> bool:
 	return current_state == GameState.ANIMALS_SELECTION
+
+#region GameData
+
+func add_to_star_count(count: int):
+	Logger.debug(logger_name, "Adding to star count: %s" % count)
+	game_data.star_count += count
+	star_count_changed.emit(game_data.star_count)
+
+#endregion
+
+#region Shop
+
+func buy_item(item: Item):
+	Logger.debug(logger_name, "Buying item: %s" % item.id)
+
+	if is_item_bought(item):
+		Logger.warn(logger_name, "Item already bought: %s" % item.id)
+		return
+
+	if !is_enough_stars_to_buy_item(item):
+		Logger.warn(logger_name, "Not enough stars to buy item: %s" % item.id)
+		return
+	
+	game_data.bought_items[item.id] = true
+	item_bought.emit(item)
+	add_to_star_count(-item.price)
+	Logger.info(logger_name, "Item bought: %s" % item.id)
+
+	equip_item(item)
+
+func is_enough_stars_to_buy_item(item: Item) -> bool:
+	return game_data.star_count >= item.price
+
+func can_buy_item(item: Item) -> bool:
+	if is_item_bought(item):
+		return false
+
+	return game_data.star_count >= item.price
+
+func is_item_bought(item: Item) -> bool:
+	return game_data.bought_items.has(item.id)
+
+#endregion
+
+#region Items
+
+func equip_item(item: Item):
+	game_data.hand_item = item
+	item_equiped.emit(item)
+	Logger.info(logger_name, "Equipped item: %s" % item.name)
+
+
+func is_equiped_item(item: Item) -> bool:
+	if game_data.hand_item and game_data.hand_item.id == item.id:
+		return true
+
+	return false
+
+#endregion
 
 # Handlers
 
@@ -64,7 +132,7 @@ func handle_animal_selected(_sheep: Sheep):
 		_set_combo(0)
 	else:
 		_set_combo(current_combo + 1)
-		game_data.add_to_star_count(get_combo_modifier())
+		GM.add_to_star_count(get_combo_modifier())
 		_sheep.wait_for_pickup()
 
 	audio_to_play.play()
@@ -92,23 +160,6 @@ func handle_panda_arrived_to_shop():
 
 func handle_cart_finished_unloading():
 	_next_state()
-
-func buy_item(item: Item):
-	if can_buy_item(item):
-		game_data.buy_item(item)
-		_save_game()
-
-func equip_item(item: Item):
-	game_data.equip_item(item)
-
-func is_item_bought(item: Item) -> bool:
-	return game_data.is_item_bought(item)
-
-func is_equiped_item(item: Item) -> bool:
-	return game_data.is_equiped_item(item)
-
-func can_buy_item(item: Item) -> bool:
-	return game_data.can_buy_item(item)
 
 func _next_state():
 	if animals_selection_round_count > cart_capacity:
@@ -183,7 +234,7 @@ func _set_game_state(new_state: GameState):
 
 	current_state = new_state
 	game_state_changed.emit(new_state)
-	Logger.log("GameManager", "game state changed to %s" % Utils.get_enum_key_name(GameState, new_state))
+	Logger.info("GameManager", "game state changed to %s" % Utils.get_enum_key_name(GameState, new_state))
 
 func _get_game_state() -> GameState:
 	return current_state
@@ -204,7 +255,7 @@ func _reset_game_data():
 	syllablies_data = SyllabliesData.new()
 
 func _load_game():
-	Logger.log("GameManager", "loading game data")
+	Logger.info("GameManager", "loading game data")
 	game_data = GameData.load()
 	syllablies_data = SyllabliesData.load()
 

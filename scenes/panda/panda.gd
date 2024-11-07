@@ -12,7 +12,7 @@ var current_state = State.WAITING
 
 func _ready():
 	
-	GM.game_data.item_equiped.connect(_update_item)
+	GM.item_equiped.connect(_update_item)
 
 	if GM.game_data.hand_item:
 		_update_item(GM.game_data.hand_item)
@@ -41,7 +41,7 @@ func _set_state(new_state: State):
 		velocity = Vector2.RIGHT * GM.move_speed
 
 	current_state = new_state
-	Logger.log("Panda", "set state: %s" % Utils.get_enum_key_name(State, new_state))
+	Logger.info("Panda", "set state: %s" % Utils.get_enum_key_name(State, new_state))
 
 
 func _update_item(item: Item):

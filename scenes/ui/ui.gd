@@ -6,7 +6,7 @@ extends HBoxContainer
 @onready var progress := $Progress/ProgressBar
 
 func _ready() -> void:
-	GM.game_data.star_count_changed.connect(_update_star_count)
+	GM.star_count_changed.connect(_update_star_count)
 	GM.combo_changed.connect(_update_combo_count)
 	GM.syllablies_data.progress_changed.connect(_update_progress)
 	GM.game_state_changed.connect(_update_visibility)

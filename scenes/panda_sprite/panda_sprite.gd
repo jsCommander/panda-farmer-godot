@@ -2,6 +2,8 @@ extends Node2D
 
 class_name PandaSprite
 
+const logger_name = "PandaSprite"
+
 enum PandaAnimation {
 	IDLE,
 	RUN,
@@ -14,10 +16,10 @@ var hand_item: Item = null
 
 func _ready():
 	
-	GM.game_data.item_bought.connect(_update_items_modulate)
+	GM.item_bought.connect(_update_items_modulate)
 
 func set_animation(new_animation: PandaAnimation):
-	Logger.log("PandaSprite", "set animation: %s" % Utils.get_enum_key_name(PandaAnimation, new_animation))
+	Logger.debug(logger_name, "set animation: %s" % Utils.get_enum_key_name(PandaAnimation, new_animation))
 
 	match new_animation:
 		PandaAnimation.IDLE:
@@ -29,7 +31,7 @@ func set_item(item: Item) -> void:
 	hand_item = item
 	hand_item_sprite.texture = item.texture
 	_update_items_modulate(item)
-	Logger.log("PandaSprite", "set item: %s" % item.id)
+	Logger.debug(logger_name, "set item: %s" % item.id)
 
 func _update_items_modulate(_item: Item) -> void:
 	if hand_item:

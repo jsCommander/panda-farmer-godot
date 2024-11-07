@@ -1,19 +1,18 @@
 [gd_scene load_steps=8 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://scenes/map/map.tscn" id="1_1pit0"]
-[ext_resource type="Script" path="res://scenes/main.gd" id="1_qsuq6"]
+[ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://scenes/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://das5mxdv6gtfu" path="res://scenes/game_manager/game_manager.tscn" id="3_xhscn"]
 [ext_resource type="PackedScene" uid="uid://vv3r7c25u32b" path="res://scenes/zones/animals_selection_zone/ui.tscn" id="6_01eo0"]
+[ext_resource type="Script" path="res://shared/following_camera.gd" id="7_bdhlo"]
 [ext_resource type="PackedScene" uid="uid://2yhen1735l1g" path="res://scenes/cart/cart.tscn" id="7_defsk"]
-[ext_resource type="Script" path="res://utils/following_camera.gd" id="7_qujlw"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_qsuq6")
 
-[node name="GameManager" parent="." node_paths=PackedStringArray("scene_spawn_node") instance=ExtResource("3_xhscn")]
+[node name="GameManager" parent="." instance=ExtResource("3_xhscn")]
 unique_name_in_owner = true
-scene_spawn_node = NodePath("../SceneSpawnNode")
 
 [node name="SceneSpawnNode" type="Node2D" parent="."]
 
@@ -21,8 +20,8 @@ scene_spawn_node = NodePath("../SceneSpawnNode")
 
 [node name="Cart" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("7_defsk")]
 position = Vector2(254, 688)
-follow_distance = 400.0
 follow_target = NodePath("../Panda")
+follow_distance = 400.0
 
 [node name="Panda" parent="." instance=ExtResource("2_0blv3")]
 position = Vector2(635, 693)
@@ -34,7 +33,6 @@ process_mode = 3
 
 [node name="FollowingCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
 anchor_mode = 0
-script = ExtResource("7_qujlw")
+script = ExtResource("7_bdhlo")
 target = NodePath("../Panda")
-target_offset_x = -620.0
-smoothing = 10.0
+target_offset_x = -600.0

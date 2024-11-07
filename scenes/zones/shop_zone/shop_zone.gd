@@ -2,11 +2,12 @@ extends Node2D
 
 class_name ShopZone
 
+const logger_name = "ShopZone"
 const item_scene = preload("res://scenes/zones/shop_zone/shop_item.tscn")
 
 @export var items: Array[Item]
 
-@onready var _grid = %GridContainer
+@onready var grid = %GridContainer
 @onready var shop_ui = %ShopUI
 @onready var panda_sprite: PandaSprite = %PandaSprite
 @onready var buy_button: Button = %BuyButton
@@ -16,12 +17,12 @@ var selected_item: Item = null
 var shop_item_scenes: Array[ShopItem]
 
 func _ready() -> void:
-	GM.game_data.star_count_changed.connect(_update_star_count)
+	GM.star_count_changed.connect(_update_star_count)
 	_update_star_count(GM.game_data.star_count)
 
 	for item in items:
 		var shop_item: ShopItem = item_scene.instantiate()
-		_grid.add_child(shop_item)
+		grid.add_child(shop_item)
 		shop_item.set_item(item)
 
 		shop_item.item_clicked.connect(handle_item_selected)
@@ -41,7 +42,7 @@ func handle_item_selected(item: Item) -> void:
 	if is_bought:
 		GM.equip_item(item)
 	else:
-		Logger.log("ShopZone", "Selected item: %s" % selected_item.id)
+		Logger.debug(logger_name, "Selected item: %s" % selected_item.id)
 		
 	_update_selected_items()
 	panda_sprite.set_item(selected_item)

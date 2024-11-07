@@ -12,4 +12,4 @@ func _on_barn_enter(body: Node2D) -> void:
 	var animal: Sheep = body as Sheep
 	animal.queue_free()
 
-	GM.game_data.add_to_star_count(1)
+	GM.add_to_star_count(1)
