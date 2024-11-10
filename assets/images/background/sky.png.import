@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5scjiftxbqon"
-path="res://.godot/imported/demon_sword.PNG-2908646cabcdd1fa9a9df7685e0de8d0.ctex"
+uid="uid://b56tm04e2hvmv"
+path="res://.godot/imported/sky.png-985040d1a549fde3336d0884ec7752ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/demon_sword.PNG"
-dest_files=["res://.godot/imported/demon_sword.PNG-2908646cabcdd1fa9a9df7685e0de8d0.ctex"]
+source_file="res://assets/images/background/sky.png"
+dest_files=["res://.godot/imported/sky.png-985040d1a549fde3336d0884ec7752ef.ctex"]
 
 [params]
 

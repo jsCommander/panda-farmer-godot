@@ -2,7 +2,7 @@ extends Resource
 
 class_name GameData
 
-static var save_version = 5
+static var save_version = 6
 static var data_path := "user://game_data.tres"
 
 static func save(data: GameData):

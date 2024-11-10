@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://chby8s815pevj"]
 
 [ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_item.gd" id="1_13s3i"]
-[ext_resource type="Texture2D" uid="uid://jdwk18m85sx1" path="res://assets/images/weapon/sword.PNG" id="1_u6kqt"]
 [ext_resource type="Texture2D" uid="uid://d37nci8rhnxk7" path="res://assets/images/UI/badge_eqqiped.png" id="2_44tru"]
+[ext_resource type="Texture2D" uid="uid://c5tvutcmflwrf" path="res://assets/images/items/item_sword.png" id="2_xntn0"]
 
 [node name="ShopItem" type="PanelContainer"]
 custom_minimum_size = Vector2(160, 160)
@@ -14,8 +14,9 @@ script = ExtResource("1_13s3i")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-texture = ExtResource("1_u6kqt")
+texture = ExtResource("2_xntn0")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="EqipIcon" type="TextureRect" parent="."]
 unique_name_in_owner = true

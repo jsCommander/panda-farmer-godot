@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1q8bk5i5dvr5"
-path="res://.godot/imported/chiken_leg.PNG-c5cca733278f0012fbd76f2e7d30a375.ctex"
+uid="uid://bxd8o5auefrxf"
+path="res://.godot/imported/panda_mouth.png-8439711dca2f2b4dfafd2daf6c243d7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/chiken_leg.PNG"
-dest_files=["res://.godot/imported/chiken_leg.PNG-c5cca733278f0012fbd76f2e7d30a375.ctex"]
+source_file="res://assets/images/panda/panda_mouth.png"
+dest_files=["res://.godot/imported/panda_mouth.png-8439711dca2f2b4dfafd2daf6c243d7a.ctex"]
 
 [params]
 

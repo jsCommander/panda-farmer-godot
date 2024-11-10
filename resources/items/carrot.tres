@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://brh05jv6ldao7"]
+[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://brh05jv6ldao7"]
 
 [ext_resource type="Script" path="res://resources/item.gd" id="1_sfxju"]
-[ext_resource type="Texture2D" uid="uid://owbq444267wy" path="res://assets/images/weapon/carrot.PNG" id="2_vt0d3"]
 
 [resource]
 script = ExtResource("1_sfxju")
 id = "carrot"
 type = 0
 price = 300
-texture = ExtResource("2_vt0d3")
-offset = Vector2(8, -50)
+offset = Vector2(0, 0)

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://brq3y05c1o80c" path="res://scenes/panda_sprite/panda_sprite.tscn" id="2_k5v4c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr6te"]
-size = Vector2(120, 120)
+size = Vector2(207.5, 250.5)
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["panda"]]
 y_sort_enabled = true
@@ -13,7 +13,9 @@ collision_mask = 4
 script = ExtResource("1_4j54w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.25, -17.75)
 shape = SubResource("RectangleShape2D_xr6te")
 
 [node name="PandaSprite" parent="." instance=ExtResource("2_k5v4c")]
 unique_name_in_owner = true
+scale = Vector2(0.6, 0.6)

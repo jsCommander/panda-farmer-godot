@@ -13,7 +13,7 @@ enum State {
 var current_state = State.WAITING
 
 func _ready():
-	GM.item_equiped.connect(_update_item)
+	GM.equipped_items_changed.connect(_update_item)
 
 	for item in GM.game_data.equipped_items.values():
 		_update_item(item)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf4pbk0r5dwp5"
-path="res://.godot/imported/hachapuri.PNG-de9fb5d80aaf4cc32b84122e968c4a9d.ctex"
+uid="uid://cwbsgtg1jjnpn"
+path="res://.godot/imported/item_axe.png-8c078659313fd6c8c8a1b9dc4f132262.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/hachapuri.PNG"
-dest_files=["res://.godot/imported/hachapuri.PNG-de9fb5d80aaf4cc32b84122e968c4a9d.ctex"]
+source_file="res://assets/images/items/item_axe.png"
+dest_files=["res://.godot/imported/item_axe.png-8c078659313fd6c8c8a1b9dc4f132262.ctex"]
 
 [params]
 

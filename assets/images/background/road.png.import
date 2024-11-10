@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deiloajl8405p"
-path="res://.godot/imported/item_sword.png-ea993cb52211fa505ba6a837d01f1ea0.ctex"
+uid="uid://c87t7cqhmbck"
+path="res://.godot/imported/road.png-db7d9a00477e240bda949734b5408415.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/hand_items/item_sword.png"
-dest_files=["res://.godot/imported/item_sword.png-ea993cb52211fa505ba6a837d01f1ea0.ctex"]
+source_file="res://assets/images/background/road.png"
+dest_files=["res://.godot/imported/road.png-db7d9a00477e240bda949734b5408415.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://owbq444267wy"
-path="res://.godot/imported/carrot.PNG-6d301d295fb9fb71f4ddf06bf7c60e00.ctex"
+uid="uid://cmriig48263t7"
+path="res://.godot/imported/hills.png-7a0d1d78d26f30c7d03b13cff33df195.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/carrot.PNG"
-dest_files=["res://.godot/imported/carrot.PNG-6d301d295fb9fb71f4ddf06bf7c60e00.ctex"]
+source_file="res://assets/images/background/hills.png"
+dest_files=["res://.godot/imported/hills.png-7a0d1d78d26f30c7d03b13cff33df195.ctex"]
 
 [params]
 

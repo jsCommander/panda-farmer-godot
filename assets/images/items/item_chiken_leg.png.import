@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2rb3tg7cla2g"
-path="res://.godot/imported/staff.PNG-16f2023ef6f77a306adc7e14438d8bc3.ctex"
+uid="uid://bw2x17s0mropp"
+path="res://.godot/imported/item_chiken_leg.png-865bf849df44d0bac9dade04b8ce1bdd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/staff.PNG"
-dest_files=["res://.godot/imported/staff.PNG-16f2023ef6f77a306adc7e14438d8bc3.ctex"]
+source_file="res://assets/images/items/item_chiken_leg.png"
+dest_files=["res://.godot/imported/item_chiken_leg.png-865bf849df44d0bac9dade04b8ce1bdd.ctex"]
 
 [params]
 

@@ -48,7 +48,8 @@ signal item_bought(item: Item)
 #endregion
 
 func _ready():
-	_load_game()
+	_reset_game_data()
+	#_load_game()
 
 func initialize(_panda: Panda, _scene_spawn_node: Node2D):
 	Logger.info(logger_name, "starting initialization...")
@@ -56,7 +57,7 @@ func initialize(_panda: Panda, _scene_spawn_node: Node2D):
 	self.scene_spawn_node = _scene_spawn_node
 	$MainSoundtrack.play()
 
-	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
+	_set_game_state(GameState.GO_TO_SHOP)
 	Logger.info(logger_name, "initialization completed")
 
 func can_select_animals() -> bool:

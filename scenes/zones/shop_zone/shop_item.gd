@@ -14,7 +14,7 @@ var selected = false
 
 func _ready():
 	GM.item_bought.connect(_update_item_modulate)
-	GM.item_equiped.connect(_update_equiped_icon)
+	GM.equipped_items_changed.connect(_update_equiped_icon)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

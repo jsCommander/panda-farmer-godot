@@ -1,18 +1,25 @@
-[gd_scene load_steps=5 format=3 uid="uid://c22kedvppjxyd"]
+[gd_scene load_steps=7 format=3 uid="uid://c22kedvppjxyd"]
 
-[ext_resource type="Texture2D" uid="uid://btnmr0pw55onb" path="res://assets/images/background/background.png" id="1_7f0yo"]
+[ext_resource type="Texture2D" uid="uid://b56tm04e2hvmv" path="res://assets/images/background/sky.png" id="1_5y1mo"]
 [ext_resource type="Texture2D" uid="uid://5qe1f2phocyc" path="res://assets/images/front.png" id="2_2o4xf"]
-[ext_resource type="Texture2D" uid="uid://bi0lfwsovq0i4" path="res://assets/images/background/cloud.png" id="2_ewwcd"]
-[ext_resource type="Texture2D" uid="uid://cwjwwctop58ox" path="res://assets/images/background/road.png" id="3_s5cnr"]
+[ext_resource type="Texture2D" uid="uid://gyewedcwp18y" path="res://assets/images/background/cloud.png" id="2_ewwcd"]
+[ext_resource type="Texture2D" uid="uid://blrd08jrg8kui" path="res://assets/images/background/ground.png" id="2_lxpvs"]
+[ext_resource type="Texture2D" uid="uid://c87t7cqhmbck" path="res://assets/images/background/road.png" id="3_s5cnr"]
+[ext_resource type="Texture2D" uid="uid://cmriig48263t7" path="res://assets/images/background/hills.png" id="4_yyptt"]
 
 [node name="ParallaxBackground" type="ParallaxBackground"]
 
 [node name="BackgroundParallaxLayer" type="ParallaxLayer" parent="."]
 motion_scale = Vector2(0, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundParallaxLayer"]
+[node name="Sky" type="Sprite2D" parent="BackgroundParallaxLayer"]
 position = Vector2(960, 543)
-texture = ExtResource("1_7f0yo")
+texture = ExtResource("1_5y1mo")
+
+[node name="Ground" type="Sprite2D" parent="BackgroundParallaxLayer"]
+position = Vector2(0, 689)
+texture = ExtResource("2_lxpvs")
+centered = false
 
 [node name="SkyParallaxLayer" type="ParallaxLayer" parent="."]
 motion_scale = Vector2(0.1, 0.1)
@@ -23,6 +30,16 @@ motion_mirroring = Vector2(1920, 0)
 [node name="Sprite2D" type="Sprite2D" parent="SkyParallaxLayer/Cloud"]
 position = Vector2(424, 128)
 texture = ExtResource("2_ewwcd")
+
+[node name="HillsParallaxLayer" type="ParallaxLayer" parent="."]
+position = Vector2(0, -5)
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="HillsParallaxLayer"]
+position = Vector2(1, 367)
+texture = ExtResource("4_yyptt")
+centered = false
 
 [node name="RoadParallaxLayer" type="ParallaxLayer" parent="."]
 motion_mirroring = Vector2(1920, 0)

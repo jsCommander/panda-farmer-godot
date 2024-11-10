@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jdwk18m85sx1"
-path="res://.godot/imported/sword.PNG-33c869d3da26e9ca362c9b573b9690ca.ctex"
+uid="uid://c2qii8uybfi4b"
+path="res://.godot/imported/panda_eyes_closed.png-171209d6dbaa18473009302f53ed4477.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/weapon/sword.PNG"
-dest_files=["res://.godot/imported/sword.PNG-33c869d3da26e9ca362c9b573b9690ca.ctex"]
+source_file="res://assets/images/panda/panda_eyes_closed.png"
+dest_files=["res://.godot/imported/panda_eyes_closed.png-171209d6dbaa18473009302f53ed4477.ctex"]
 
 [params]
 
