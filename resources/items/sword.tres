@@ -7,6 +7,6 @@
 script = ExtResource("1_wlwrp")
 id = "sword"
 type = 0
-price = 150
+price = 60
 texture = ExtResource("2_ialbg")
 offset = Vector2(0, 0)

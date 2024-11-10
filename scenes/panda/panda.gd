@@ -14,9 +14,7 @@ var current_state = State.WAITING
 
 func _ready():
 	GM.equiped_items_changed.connect(_update_item)
-
-	for item in GM.game_data.equipped_items.values():
-		_update_item(item)
+	_update_item(GM.get_equipped_items_dict())
 
 func _physics_process(_delta):
 	if current_state == State.WAITING:

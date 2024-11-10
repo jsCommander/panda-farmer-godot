@@ -7,6 +7,6 @@
 script = ExtResource("1_exi1c")
 id = "red_visor"
 type = 1
-price = 50
+price = 150
 texture = ExtResource("2_8hdjg")
 offset = Vector2(10, 60)

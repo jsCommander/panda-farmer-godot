@@ -49,8 +49,7 @@ signal progress_changed(percent: int)
 #endregion
 
 func _ready():
-	_reset_game_data()
-	#_load_game()
+	_load_game()
 
 func initialize(_panda: Panda, _scene_spawn_node: Node2D):
 	Logger.info(logger_name, "starting initialization...")

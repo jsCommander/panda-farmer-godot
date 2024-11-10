@@ -7,6 +7,6 @@
 script = ExtResource("1_sffg7")
 id = "staff"
 type = 0
-price = 200
+price = 100
 texture = ExtResource("2_dbnol")
 offset = Vector2(0, 0)
