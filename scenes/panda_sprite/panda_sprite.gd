@@ -26,6 +26,13 @@ func set_animation(new_animation: PandaAnimation):
 		PandaAnimation.RUN:
 			animation_player.play("run")
 
+func reset_items() -> void:
+	hand_item = null
+	_reset_sprite(hand_item_sprite)
+	head_item = null
+	_reset_sprite(head_item_sprite)
+	leg_item = null
+
 func set_item(item: Item, _hidden: bool = false) -> void:
 	match item.type:
 		Item.Type.HAND:
@@ -44,3 +51,8 @@ func _update_sprite(sprite: Sprite2D, item: Item, _hidden: bool) -> void:
 	sprite.texture = item.texture
 	sprite.offset = item.offset
 	sprite.modulate = Color.BLACK if _hidden else Color.WHITE
+
+func _reset_sprite(sprite: Sprite2D) -> void:
+	sprite.texture = null
+	sprite.offset = Vector2.ZERO
+	sprite.modulate = Color.WHITE

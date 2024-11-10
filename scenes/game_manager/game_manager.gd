@@ -42,7 +42,7 @@ var current_combo: int = 0
 
 signal game_state_changed(new_state: GameState)
 signal star_count_changed(star_count: int)
-signal item_equiped(item: Item)
+signal equiped_items_changed(items: Dictionary)
 signal item_bought(item: Item)
 
 #endregion
@@ -110,17 +110,12 @@ func is_item_bought(item: Item) -> bool:
 
 #region Items
 
-func get_equipped_items() -> Array[Item]:
-	var equipped_items: Array[Item] = []
-
-	for item in game_data.equipped_items.values():
-		equipped_items.append(item)
-
-	return equipped_items
+func get_equipped_items_dict() -> Dictionary:
+	return game_data.equipped_items
 
 func equip_item(item: Item):
 	game_data.equipped_items[item.type] = item
-	item_equiped.emit(item)
+	equiped_items_changed.emit(game_data.equipped_items)
 	Logger.info(logger_name, "Equipped item: %s" % item.id)
 	_save_game()
 

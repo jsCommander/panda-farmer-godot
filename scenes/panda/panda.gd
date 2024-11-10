@@ -13,7 +13,7 @@ enum State {
 var current_state = State.WAITING
 
 func _ready():
-	GM.equipped_items_changed.connect(_update_item)
+	GM.equiped_items_changed.connect(_update_item)
 
 	for item in GM.game_data.equipped_items.values():
 		_update_item(item)
@@ -45,5 +45,7 @@ func _set_state(new_state: State):
 	Logger.info(logger_name, "set state: %s" % Utils.get_enum_key_name(State, new_state))
 
 
-func _update_item(item: Item):
-	panda_sprite.set_item(item)
+func _update_item(_items_dict: Dictionary):
+	panda_sprite.reset_items()
+	for item in _items_dict.values():
+		panda_sprite.set_item(item)
