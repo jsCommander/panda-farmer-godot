@@ -12,6 +12,8 @@ enum PandaAnimation {
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hand_item_sprite: Sprite2D = %HandItemSprite
 @onready var head_item_sprite: Sprite2D = %HeadItemSprite
+@onready var r_ear_sprite: Sprite2D = %R_ear
+@onready var l_ear_sprite: Sprite2D = %L_ear
 
 var hand_item: Item = null
 var head_item: Item = null
@@ -30,6 +32,8 @@ func reset_items() -> void:
 	hand_item = null
 	_reset_sprite(hand_item_sprite)
 	head_item = null
+	r_ear_sprite.visible = true
+	l_ear_sprite.visible = true
 	_reset_sprite(head_item_sprite)
 	leg_item = null
 
@@ -41,6 +45,8 @@ func set_item(item: Item, _hidden: bool = false) -> void:
 
 		Item.Type.HEAD:
 			head_item = item
+			r_ear_sprite.visible = false
+			l_ear_sprite.visible = false
 			_update_sprite(head_item_sprite, item, _hidden)
 		Item.Type.LEG:
 			leg_item = item
