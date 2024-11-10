@@ -15,8 +15,6 @@ const syllables_path := "res://assets/syllables"
 var learning_syllables: Array[Syllable] = []
 var current_learning_batch: Array[Syllable] = []
 
-signal progress_changed(percent: int)
-
 static func save(data: SyllabliesData):
 	data.current_save_version = save_version
 	ResourceSaver.save(data, data_path)
@@ -63,8 +61,6 @@ func update_syllable_stats(id: String, correct: bool):
 
 	current_progress = get_avg_progress()
 
-	progress_changed.emit(current_progress)
-
 func get_next_syllable() -> Syllable:
 	if current_learning_batch.size() == 0:
 		_init_current_learn_batch()
@@ -90,7 +86,6 @@ func _init_current_learn_batch():
 
 	var new_syllables = learning_syllables.filter(func(s): return s.current_state == Syllable.STATE.NEW)
 	new_syllables.shuffle()
-
 
 	for i in range(min(NEW_SYLLABLES_COUNT, new_syllables.size())):
 		var syllable = new_syllables[i]

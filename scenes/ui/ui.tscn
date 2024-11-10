@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://vv3r7c25u32b"]
+
+[ext_resource type="Script" path="res://scenes/ui/ui.gd" id="1_tku1b"]
+[ext_resource type="Texture2D" uid="uid://3aa2vh5snfea" path="res://assets/images/UI/star.png" id="2_el7wd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_75a7e"]
+font_size = 64
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="UI" type="MarginContainer"]
+offset_right = 1920.0
+offset_bottom = 142.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_tku1b")
+
+[node name="Hbox" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="StarsContainer" type="PanelContainer" parent="Hbox"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hbox/StarsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Hbox/StarsContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_el7wd")
+expand_mode = 2
+
+[node name="StarCount" type="Label" parent="Hbox/StarsContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "50"
+label_settings = SubResource("LabelSettings_75a7e")
+
+[node name="ProgressContainer" type="PanelContainer" parent="Hbox"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+
+[node name="Progress" type="Label" parent="Hbox/ProgressContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "50"
+label_settings = SubResource("LabelSettings_75a7e")

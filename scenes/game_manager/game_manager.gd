@@ -44,6 +44,7 @@ signal game_state_changed(new_state: GameState)
 signal star_count_changed(star_count: int)
 signal equiped_items_changed(items: Dictionary)
 signal item_bought(item: Item)
+signal progress_changed(percent: int)
 
 #endregion
 
@@ -57,7 +58,7 @@ func initialize(_panda: Panda, _scene_spawn_node: Node2D):
 	self.scene_spawn_node = _scene_spawn_node
 	$MainSoundtrack.play()
 
-	_set_game_state(GameState.GO_TO_SHOP)
+	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 	Logger.info(logger_name, "initialization completed")
 
 func can_select_animals() -> bool:
@@ -69,6 +70,9 @@ func add_to_star_count(count: int):
 	Logger.debug(logger_name, "Adding to star count: %s" % count)
 	game_data.star_count += count
 	star_count_changed.emit(game_data.star_count)
+
+func get_current_progress() -> int:
+	return syllablies_data.current_progress
 
 #endregion
 
@@ -143,7 +147,10 @@ func handle_animal_selected(_sheep: Sheep):
 		_sheep.wait_for_pickup()
 
 	audio_to_play.play()
+
 	syllablies_data.update_syllable_stats(current_syllable.id, is_correct)
+	progress_changed.emit(get_current_progress())
+	Logger.debug(logger_name, "Progress changed: %s" % get_current_progress())
 
 	_save_game()
 	_next_state()
