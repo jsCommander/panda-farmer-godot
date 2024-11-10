@@ -7,6 +7,6 @@
 script = ExtResource("1_y1d82")
 id = "chicken_leg"
 type = 0
-price = 15
+price = 30
 texture = ExtResource("2_edc0i")
 offset = Vector2(0, 0)

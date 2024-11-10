@@ -7,6 +7,6 @@
 script = ExtResource("1_m404r")
 id = "axe"
 type = 0
-price = 80
+price = 120
 texture = ExtResource("2_l0n41")
 offset = Vector2(0, 0)
