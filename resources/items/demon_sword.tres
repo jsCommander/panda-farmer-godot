@@ -1,10 +1,14 @@
-[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://c65t0bk1nao5w"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c65t0bk1nao5w"]
 
 [ext_resource type="Script" path="res://resources/item.gd" id="1_ch3hw"]
+[ext_resource type="Texture2D" uid="uid://bhhqnc34mgqn" path="res://assets/images/items/item_demon_sword.png" id="2_ct3wy"]
 
 [resource]
 script = ExtResource("1_ch3hw")
 id = "demon_sword"
 type = 0
-price = 500
-offset = Vector2(0, 0)
+price = 200
+texture = ExtResource("2_ct3wy")
+offset = Vector2(0, -10)
+hide_ears = false
+modulate = Color(1, 1, 1, 1)

@@ -35,7 +35,7 @@ func set_selected(value: bool):
 	self.set_theme_type_variation(theme_variation)
 
 func _update_item_modulate() -> void:
-	item_texture.modulate = Color(1, 1, 1, 1) if GM.is_item_bought(item) else Color.BLACK
+	item_texture.modulate = item.modulate if GM.is_item_bought(item) else Color.BLACK
 
 func _update_equiped_icon() -> void:
 	eqip_icon.visible = GM.is_equiped_item(item)

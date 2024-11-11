@@ -45,9 +45,9 @@ func set_item(item: Item, _hidden: bool = false) -> void:
 
 		Item.Type.HEAD:
 			head_item = item
-			r_ear_sprite.visible = false
-			l_ear_sprite.visible = false
+			_update_ears(item)
 			_update_sprite(head_item_sprite, item, _hidden)
+
 		Item.Type.LEG:
 			leg_item = item
 
@@ -56,9 +56,13 @@ func set_item(item: Item, _hidden: bool = false) -> void:
 func _update_sprite(sprite: Sprite2D, item: Item, _hidden: bool) -> void:
 	sprite.texture = item.texture
 	sprite.offset = item.offset
-	sprite.modulate = Color.BLACK if _hidden else Color.WHITE
+	sprite.modulate = Color.BLACK if _hidden else item.modulate
 
 func _reset_sprite(sprite: Sprite2D) -> void:
 	sprite.texture = null
 	sprite.offset = Vector2.ZERO
 	sprite.modulate = Color.WHITE
+
+func _update_ears(item: Item) -> void:
+	r_ear_sprite.visible = !item.hide_ears
+	l_ear_sprite.visible = !item.hide_ears

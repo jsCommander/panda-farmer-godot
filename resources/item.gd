@@ -13,3 +13,5 @@ enum Type {
 @export var price: int
 @export var texture: Texture
 @export var offset: Vector2 = Vector2.ZERO
+@export var hide_ears: bool = false
+@export var modulate: Color = Color.WHITE

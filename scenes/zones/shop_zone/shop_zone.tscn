@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bn6bwbbx5jwtj"]
+[gd_scene load_steps=22 format=3 uid="uid://bn6bwbbx5jwtj"]
 
 [ext_resource type="Texture2D" uid="uid://dtd5lh453a5yl" path="res://assets/images/shop.png" id="1_hxk6t"]
 [ext_resource type="Script" path="res://scenes/zones/shop_zone/shop_zone.gd" id="1_w45ya"]
@@ -7,18 +7,26 @@
 [ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/items/chicken_leg.tres" id="5_duvsu"]
 [ext_resource type="PackedScene" uid="uid://bshs37fccs8rd" path="res://scenes/player_detector/player_detector.tscn" id="5_mdwu3"]
 [ext_resource type="Resource" uid="uid://tujhpxmuai8k" path="res://resources/items/farmer_hat.tres" id="8_io0wq"]
+[ext_resource type="Resource" uid="uid://brh05jv6ldao7" path="res://resources/items/carrot.tres" id="9_d37l6"]
 [ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/items/staff.tres" id="10_n00wi"]
+[ext_resource type="Resource" uid="uid://c65t0bk1nao5w" path="res://resources/items/demon_sword.tres" id="10_yy6sd"]
+[ext_resource type="Resource" uid="uid://cw5cbllgkt5q0" path="res://resources/items/fries.tres" id="11_abirv"]
 [ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/items/sword.tres" id="11_d7424"]
+[ext_resource type="Resource" uid="uid://b8ybtg63y58b4" path="res://resources/items/hachapuri.tres" id="12_0alxp"]
 [ext_resource type="Resource" uid="uid://ch8rqwp4adqe0" path="res://resources/items/red_visor.tres" id="12_oxhgk"]
+[ext_resource type="Resource" uid="uid://dke4s08oovvnc" path="res://resources/items/ruby.tres" id="13_vsg0i"]
 [ext_resource type="PackedScene" uid="uid://brq3y05c1o80c" path="res://scenes/panda_sprite/panda_sprite.tscn" id="14_3bh0o"]
+[ext_resource type="Resource" uid="uid://csau20ke1ujyo" path="res://resources/items/viking_helmet.tres" id="14_a5rtu"]
 [ext_resource type="Texture2D" uid="uid://3aa2vh5snfea" path="res://assets/images/UI/star.png" id="14_bm0x0"]
+[ext_resource type="Resource" uid="uid://j1qyvu6jpnlj" path="res://resources/items/glasses.tres" id="15_rqr5r"]
+[ext_resource type="Resource" uid="uid://df0dbffsvsjvb" path="res://resources/items/emerald.tres" id="16_3o7oj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0r0a2"]
 font_size = 64
 
 [node name="ShopZone" type="Node2D"]
 script = ExtResource("1_w45ya")
-items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("5_duvsu"), ExtResource("10_n00wi"), ExtResource("11_d7424"), ExtResource("12_oxhgk"), ExtResource("8_io0wq")])
+items = Array[ExtResource("4_t0gtw")]([ExtResource("3_nw4xm"), ExtResource("5_duvsu"), ExtResource("10_n00wi"), ExtResource("11_d7424"), ExtResource("12_oxhgk"), ExtResource("8_io0wq"), ExtResource("9_d37l6"), ExtResource("10_yy6sd"), ExtResource("11_abirv"), ExtResource("12_0alxp"), ExtResource("13_vsg0i"), ExtResource("14_a5rtu"), ExtResource("15_rqr5r"), ExtResource("16_3o7oj")])
 
 [node name="PlayerDetector" parent="." instance=ExtResource("5_mdwu3")]
 

@@ -22,7 +22,7 @@ func _ready() -> void:
 	_update_star_count(GM.game_data.star_count)
 	_update_equipped_items(GM.get_equipped_items_dict())
 
-	for item in items:
+	for item in _sort_items_by_price(items):
 		var shop_item: ShopItem = item_scene.instantiate()
 		grid.add_child(shop_item)
 		shop_item.set_item(item)
@@ -93,3 +93,9 @@ func _update_buy_button(item: Item) -> void:
 
 	buy_button.disabled = !GM.can_buy_item(item)
 	buy_button.text = str(item.price) if !is_bought else "Куплено"
+	
+func _sort_items_by_price(items: Array[Item]) -> Array[Item]:
+	var sorted_items = items.duplicate()
+	sorted_items.sort_custom(func(a: Item, b: Item): return a.price < b.price)
+
+	return sorted_items

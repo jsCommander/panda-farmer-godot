@@ -16,6 +16,7 @@ const logger_name := "GameManager"
 const animals_selection_packed_scene: PackedScene = preload("res://scenes/zones/animals_selection_zone/animals_selection_zone.tscn")
 const animals_unload_packed_scene: PackedScene = preload("res://scenes/zones/animals_unload_zone/animals_unload_zone.tscn")
 const shop_packed_scene: PackedScene = preload("res://scenes/zones/shop_zone/shop_zone.tscn")
+const shop_items: ShopItems = preload("res://resources/shop_items.tres")
 
 enum GameState {
 	UNINITIALIZED,
