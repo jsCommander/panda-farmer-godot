@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c5tvutcmflwrf" path="res://assets/images/items/item_sword.png" id="2_xntn0"]
 
 [node name="ShopItem" type="PanelContainer"]
-custom_minimum_size = Vector2(160, 160)
+custom_minimum_size = Vector2(190, 190)
 offset_right = 160.0
 offset_bottom = 160.0
 script = ExtResource("1_13s3i")

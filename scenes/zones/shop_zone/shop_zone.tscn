@@ -85,6 +85,10 @@ layout_mode = 2
 unique_name_in_owner = true
 position = Vector2(389, 365)
 
+[node name="Control" type="Control" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
 [node name="RightContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -108,10 +112,10 @@ size_flags_horizontal = 6
 size_flags_vertical = 3
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 32
-columns = 5
+columns = 4
 
 [node name="Actions" type="HBoxContainer" parent="CanvasLayer/ShopUI/VBoxContainer"]
-custom_minimum_size = Vector2(0, 160)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 
 [node name="ExitButton" type="Button" parent="CanvasLayer/ShopUI/VBoxContainer/Actions"]
@@ -121,6 +125,10 @@ theme_type_variation = &"ButtonSecondary"
 theme_override_font_sizes/font_size = 64
 text = "Выход
 "
+
+[node name="Control" type="Control" parent="CanvasLayer/ShopUI/VBoxContainer/Actions"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
 
 [node name="BuyButton" type="Button" parent="CanvasLayer/ShopUI/VBoxContainer/Actions"]
 unique_name_in_owner = true
