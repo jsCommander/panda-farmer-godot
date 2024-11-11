@@ -136,7 +136,7 @@ func is_equiped_item(item: Item) -> bool:
 
 #endregion
 
-# Handlers
+#region Handlers
 
 func handle_animal_selected(_sheep: Sheep):
 	var is_correct: bool = _sheep.syllable.id == current_syllable.id
@@ -174,6 +174,14 @@ func handle_panda_arrived_to_shop():
 
 func handle_cart_finished_unloading():
 	_next_state()
+
+func handle_animal_unloaded():
+	add_to_star_count(1)
+	correct_sound.play()
+
+#endregion
+
+#region State
 
 func _next_state():
 	if animals_selection_round_count > cart_capacity:
@@ -271,3 +279,5 @@ func _load_game():
 
 func _spawn_scene(scene: Node2D):
 	scene_spawn_node.add_child(scene)
+
+#endregion
