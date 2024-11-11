@@ -6,6 +6,7 @@ static var save_version = 5
 static var data_path := "user://syllable_data.tres"
 
 const syllables_path := "res://assets/syllables"
+const logger_name = "SyllableData"
 
 @export var current_save_version = 1
 @export var syllables: Dictionary = {}
@@ -33,11 +34,11 @@ func _init():
 	_init_current_learn_batch()
 
 func _add_syllable(id: String, name: String, difficulty: Syllable.DIFFICULTY):
-	var syllable = Syllable.new()
-	syllable.init(id, name, difficulty, syllables_path + "/%s.ogg" % id)
-
 	if syllables.has(id):
 		return
+
+	var syllable = Syllable.new()
+	syllable.init(id, name, difficulty, syllables_path + "/%s.ogg" % id)
 
 	syllables[id] = syllable
 
@@ -58,8 +59,9 @@ func get_other_syllable(banned_syllable: Syllable) -> Syllable:
 func update_syllable_stats(id: String, correct: bool):
 	var syllable = syllables.get(id)
 	syllable.update_stats(correct)
-
 	current_progress = get_avg_progress()
+
+	Logger.debug(logger_name, "update_stats for syllable '%s': learn_rating: %s, moving_learn_rating: %s, total_count: %s, success_count: %s" % [id, syllable.learn_rating, syllable.moving_learn_rating, syllable.total_count, syllable.success_count])
 
 func get_next_syllable() -> Syllable:
 	if current_learning_batch.size() == 0:
