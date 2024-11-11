@@ -4,20 +4,22 @@ class_name ShopItems
 
 @export var items: Array[Item]: set = set_items, get = get_items
 
-var sorted_items: Array[Item]
+var sorted_items: Array[Item] = []
+var items_dict: Dictionary = {}
 
-func set_items(items: Array[Item]) -> void:
-	sorted_items = _sort_items_by_price(items)
+func set_items(_items: Array[Item]) -> void:
+	sorted_items = _sort_items_by_price(_items)
+	for item in sorted_items:
+		items_dict[item.id] = item
 
 func get_items() -> Array[Item]:
 	return sorted_items
 
 func get_item(id: String) -> Item:
-	var index = sorted_items.find(func(item: Item): return item.id == id)
-	return sorted_items[index]
+	return items_dict[id]
 
-func _sort_items_by_price(items: Array[Item]) -> Array[Item]:
-	var sorted_items = items.duplicate()
-	sorted_items.sort_custom(func(a: Item, b: Item): return a.price < b.price)
+func _sort_items_by_price(_items: Array[Item]) -> Array[Item]:
+	var _sorted_items = _items.duplicate()
+	_sorted_items.sort_custom(func(a: Item, b: Item): return a.price < b.price)
 
-	return sorted_items
+	return _sorted_items

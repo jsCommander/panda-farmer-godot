@@ -14,7 +14,7 @@ var current_state = State.WAITING
 
 func _ready():
 	GM.equiped_items_changed.connect(_update_item)
-	_update_item(GM.get_equipped_items_dict())
+	_update_item(GM.get_equipped_items())
 
 func _physics_process(_delta):
 	if current_state == State.WAITING:
@@ -43,7 +43,7 @@ func _set_state(new_state: State):
 	Logger.info(logger_name, "set state: %s" % Utils.get_enum_key_name(State, new_state))
 
 
-func _update_item(_items_dict: Dictionary):
+func _update_item(_items: Array[Item]):
 	panda_sprite.reset_items()
-	for item in _items_dict.values():
+	for item in _items:
 		panda_sprite.set_item(item)

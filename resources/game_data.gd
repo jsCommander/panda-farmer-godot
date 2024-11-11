@@ -18,7 +18,7 @@ static func load() -> GameData:
 		return old_game_data
 
 @export var current_save_version = 1
-@export var star_count: int = 0
+@export var star_count: int = 200
 @export var bought_items: Dictionary = {}
-# key: item_type, value: item
+# key: item_type, value: item.id
 @export var equipped_items: Dictionary = {}

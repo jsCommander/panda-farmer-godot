@@ -50,7 +50,6 @@ signal progress_changed(percent: int)
 #endregion
 
 func _ready():
-	#_reset_game_data()
 	_load_game()
 
 func initialize(_panda: Panda, _scene_spawn_node: Node2D):
@@ -79,6 +78,12 @@ func get_current_progress() -> int:
 
 #region Shop
 
+func get_all_items() -> Array[Item]:
+	return shop_items.get_items()
+
+func get_item(id: String) -> Item:
+	return shop_items.get_item(id)
+
 func buy_item(item: Item) -> bool:
 	Logger.debug(logger_name, "Buying item: %s" % item.id)
 
@@ -95,7 +100,7 @@ func buy_item(item: Item) -> bool:
 	add_to_star_count(-item.price)
 	Logger.info(logger_name, "Item bought: %s" % item.id)
 
-	equip_item(item)
+	equip_item(item.id)
 
 	return true
 
@@ -115,12 +120,18 @@ func is_item_bought(item: Item) -> bool:
 
 #region Items
 
-func get_equipped_items_dict() -> Dictionary:
-	return game_data.equipped_items
+func get_equipped_items() -> Array[Item]:
+	var items: Array[Item] = []
 
-func equip_item(item: Item):
-	game_data.equipped_items[item.type] = item
-	equiped_items_changed.emit(game_data.equipped_items)
+	for item_id in game_data.equipped_items.values():
+		items.append(get_item(item_id))
+
+	return items
+
+func equip_item(id: String):
+	var item: Item = get_item(id)
+	game_data.equipped_items[item.type] = item.id
+	equiped_items_changed.emit(get_equipped_items())
 	Logger.info(logger_name, "Equipped item: %s" % item.id)
 	_save_game()
 
@@ -128,7 +139,7 @@ func is_equiped_item(item: Item) -> bool:
 	if !game_data.equipped_items.has(item.type):
 		return false
 
-	var equiped_item: Item = game_data.equipped_items[item.type]
+	var equiped_item: Item = get_item(game_data.equipped_items[item.type])
 
 	if equiped_item and equiped_item.id == item.id:
 		return true

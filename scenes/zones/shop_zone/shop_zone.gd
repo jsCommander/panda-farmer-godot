@@ -5,8 +5,6 @@ class_name ShopZone
 const logger_name = "ShopZone"
 const item_scene = preload("res://scenes/zones/shop_zone/shop_item.tscn")
 
-@export var items: Array[Item]
-
 @onready var grid = %GridContainer
 @onready var shop_ui = %ShopUI
 @onready var panda_sprite: PandaSprite = %PandaSprite
@@ -20,9 +18,11 @@ func _ready() -> void:
 	GM.star_count_changed.connect(_update_star_count)
 	GM.equiped_items_changed.connect(_update_equipped_items)
 	_update_star_count(GM.game_data.star_count)
-	_update_equipped_items(GM.get_equipped_items_dict())
+	_update_equipped_items(GM.get_equipped_items())
 
-	for item in _sort_items_by_price(items):
+	var items = GM.get_all_items()
+
+	for item in items:
 		var shop_item: ShopItem = item_scene.instantiate()
 		grid.add_child(shop_item)
 		shop_item.set_item(item)
@@ -42,12 +42,12 @@ func handle_item_selected(item: Item) -> void:
 	selected_item = item
 
 	if is_bought:
-		GM.equip_item(item)
+		GM.equip_item(item.id)
 	else:
 		Logger.debug(logger_name, "Selected item: %s" % selected_item.id)
 		
 	_update_selected_items()
-	_update_equipped_items(GM.get_equipped_items_dict())
+	_update_equipped_items(GM.get_equipped_items())
 	panda_sprite.set_item(selected_item, !is_bought)
 	_update_buy_button(selected_item)
 
@@ -62,9 +62,9 @@ func handle_buy_button_pressed() -> void:
 		_update_selected_items()
 		_update_buy_button(selected_item)
 
-func _update_equipped_items(_items_dict: Dictionary) -> void:
+func _update_equipped_items(_items: Array[Item]) -> void:
 	panda_sprite.reset_items()
-	for item in _items_dict.values():
+	for item in _items:
 		panda_sprite.set_item(item)
 
 func _update_selected_items() -> void:
@@ -93,9 +93,3 @@ func _update_buy_button(item: Item) -> void:
 
 	buy_button.disabled = !GM.can_buy_item(item)
 	buy_button.text = str(item.price) if !is_bought else "Куплено"
-	
-func _sort_items_by_price(items: Array[Item]) -> Array[Item]:
-	var sorted_items = items.duplicate()
-	sorted_items.sort_custom(func(a: Item, b: Item): return a.price < b.price)
-
-	return sorted_items
