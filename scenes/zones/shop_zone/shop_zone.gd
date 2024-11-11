@@ -60,6 +60,7 @@ func handle_buy_button_pressed() -> void:
 	if is_bought:
 		panda_sprite.set_item(selected_item)
 		_update_selected_items()
+		_update_buy_button(selected_item)
 
 func _update_equipped_items(_items_dict: Dictionary) -> void:
 	panda_sprite.reset_items()

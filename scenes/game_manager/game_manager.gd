@@ -281,3 +281,32 @@ func _spawn_scene(scene: Node2D):
 	scene_spawn_node.add_child(scene)
 
 #endregion
+
+#region Debug
+
+func _process(_delta: float):
+	if Input.is_action_just_pressed("debug_1"):
+		_go_to_shop()
+
+	if Input.is_action_just_pressed("debug_2"):
+		_go_to_shop_rich()
+
+	if Input.is_action_just_pressed("debug_3"):
+		_go_to_animals_unload()
+
+	if Input.is_action_just_pressed("debug_4"):
+		_reset_game_data()
+
+
+func _go_to_animals_unload():
+	_set_game_state(GameState.GO_TO_ANIMALS_UNLOAD)
+
+func _go_to_shop():
+	_set_game_state(GameState.GO_TO_SHOP)
+
+func _go_to_shop_rich():
+	add_to_star_count(9999)
+	_set_game_state(GameState.GO_TO_SHOP)
+
+
+#endregion
