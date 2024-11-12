@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gyewedcwp18y"
-path="res://.godot/imported/cloud.png-462aff75bde995059e91140c7c5e598a.ctex"
+uid="uid://h5js6h58naha"
+path="res://.godot/imported/item_bone.png-6d29a8b4c98c8504493ad385298678f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/background/cloud.png"
-dest_files=["res://.godot/imported/cloud.png-462aff75bde995059e91140c7c5e598a.ctex"]
+source_file="res://assets/images/items/item_bone.png"
+dest_files=["res://.godot/imported/item_bone.png-6d29a8b4c98c8504493ad385298678f4.ctex"]
 
 [params]
 

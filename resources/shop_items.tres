@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ShopItems" load_steps=17 format=3 uid="uid://cgmy2qr8yi6su"]
+[gd_resource type="Resource" script_class="ShopItems" load_steps=21 format=3 uid="uid://cgmy2qr8yi6su"]
 
 [ext_resource type="Script" path="res://resources/item.gd" id="1_c5gb0"]
 [ext_resource type="Script" path="res://scripts/shop_items.gd" id="2_3u8ix"]
@@ -16,7 +16,11 @@
 [ext_resource type="Resource" uid="uid://fddjf3ffan1x" path="res://resources/items/staff.tres" id="13_dqhi6"]
 [ext_resource type="Resource" uid="uid://kwkthksrbr1w" path="res://resources/items/sword.tres" id="14_0kt1p"]
 [ext_resource type="Resource" uid="uid://csau20ke1ujyo" path="res://resources/items/viking_helmet.tres" id="15_4q0wi"]
+[ext_resource type="Resource" uid="uid://bd5uj005ersvh" path="res://resources/items/bone.tres" id="16_dke5p"]
+[ext_resource type="Resource" uid="uid://cbp2gv7te1mil" path="res://resources/items/scull_hat.tres" id="17_y5dja"]
+[ext_resource type="Resource" uid="uid://1gfhmpp7ry5r" path="res://resources/items/gop_hat.tres" id="18_oncxe"]
+[ext_resource type="Resource" uid="uid://blch7vd1dsjyr" path="res://resources/items/beer.tres" id="19_7icp1"]
 
 [resource]
 script = ExtResource("2_3u8ix")
-items = Array[ExtResource("1_c5gb0")]([ExtResource("2_luh6n"), ExtResource("3_51iy7"), ExtResource("4_ymr6c"), ExtResource("5_35w7j"), ExtResource("6_vfkrx"), ExtResource("7_1q5yi"), ExtResource("8_823xp"), ExtResource("9_iak41"), ExtResource("10_ko44p"), ExtResource("11_u0a4g"), ExtResource("12_yy58b"), ExtResource("13_dqhi6"), ExtResource("14_0kt1p"), ExtResource("15_4q0wi")])
+items = Array[ExtResource("1_c5gb0")]([ExtResource("2_luh6n"), ExtResource("3_51iy7"), ExtResource("4_ymr6c"), ExtResource("5_35w7j"), ExtResource("6_vfkrx"), ExtResource("7_1q5yi"), ExtResource("8_823xp"), ExtResource("9_iak41"), ExtResource("10_ko44p"), ExtResource("11_u0a4g"), ExtResource("12_yy58b"), ExtResource("13_dqhi6"), ExtResource("14_0kt1p"), ExtResource("15_4q0wi"), ExtResource("16_dke5p"), ExtResource("17_y5dja"), ExtResource("18_oncxe"), ExtResource("19_7icp1")])

@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3 uid="uid://c22kedvppjxyd"]
 
-[ext_resource type="Texture2D" uid="uid://b56tm04e2hvmv" path="res://assets/images/background/sky.png" id="1_5y1mo"]
+[ext_resource type="Texture2D" uid="uid://cxk6nqa1fh4nk" path="res://assets/images/background/sky.png" id="1_5y1mo"]
 [ext_resource type="Texture2D" uid="uid://5qe1f2phocyc" path="res://assets/images/front.png" id="2_2o4xf"]
-[ext_resource type="Texture2D" uid="uid://gyewedcwp18y" path="res://assets/images/background/cloud.png" id="2_ewwcd"]
-[ext_resource type="Texture2D" uid="uid://blrd08jrg8kui" path="res://assets/images/background/ground.png" id="2_lxpvs"]
-[ext_resource type="Texture2D" uid="uid://c87t7cqhmbck" path="res://assets/images/background/road.png" id="3_s5cnr"]
-[ext_resource type="Texture2D" uid="uid://cmriig48263t7" path="res://assets/images/background/hills.png" id="4_yyptt"]
+[ext_resource type="Texture2D" uid="uid://dd7v7ft76sj7g" path="res://assets/images/background/ground.png" id="2_lxpvs"]
+[ext_resource type="Texture2D" uid="uid://dopx3epmagyl8" path="res://assets/images/background/cloud_normal.png" id="3_2i1oh"]
+[ext_resource type="Texture2D" uid="uid://dmveuluptapa0" path="res://assets/images/background/road.png" id="3_s5cnr"]
+[ext_resource type="Texture2D" uid="uid://vl64wxnwyp8c" path="res://assets/images/background/hills.png" id="4_yyptt"]
 
 [node name="ParallaxBackground" type="ParallaxBackground"]
 
@@ -25,11 +25,9 @@ centered = false
 motion_scale = Vector2(0.1, 0.1)
 motion_mirroring = Vector2(1920, 0)
 
-[node name="Cloud" type="Node2D" parent="SkyParallaxLayer"]
-
-[node name="Sprite2D" type="Sprite2D" parent="SkyParallaxLayer/Cloud"]
+[node name="CloudNormal" type="Sprite2D" parent="SkyParallaxLayer"]
 position = Vector2(424, 128)
-texture = ExtResource("2_ewwcd")
+texture = ExtResource("3_2i1oh")
 
 [node name="HillsParallaxLayer" type="ParallaxLayer" parent="."]
 position = Vector2(0, -5)

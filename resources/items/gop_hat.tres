@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://1gfhmpp7ry5r"]
+
+[ext_resource type="Script" path="res://resources/item.gd" id="1_p1nmn"]
+[ext_resource type="Texture2D" uid="uid://deqw7v3odh48n" path="res://assets/images/items/item_gop_hat.png" id="2_ckted"]
+
+[resource]
+script = ExtResource("1_p1nmn")
+id = "gop_hat"
+type = 1
+price = 200
+texture = ExtResource("2_ckted")
+offset = Vector2(10, 10)
+hide_ears = true
+modulate = Color(1, 1, 1, 1)
