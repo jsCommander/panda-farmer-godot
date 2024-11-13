@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=28 format=3 uid="uid://cbei35oicc204"]
+[gd_resource type="Theme" load_steps=32 format=3 uid="uid://cbei35oicc204"]
 
 [ext_resource type="Texture2D" uid="uid://csicgjbepiha" path="res://assets/images/UI/panel_background.png" id="1_5srp0"]
 [ext_resource type="Texture2D" uid="uid://dl5meq5l240al" path="res://assets/images/UI/panel_primary.png" id="1_ly0dw"]
@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://cjrjn5ja5kqk6" path="res://assets/images/UI/panel_primary_selected.png" id="7_1giaf"]
 [ext_resource type="Texture2D" uid="uid://clhcl0qb7u1ks" path="res://assets/images/UI/button-secondary.png" id="7_oj5be"]
 [ext_resource type="Texture2D" uid="uid://d21o11iokf8mu" path="res://assets/images/UI/button-secondary_active.png" id="8_1w8wy"]
+[ext_resource type="Texture2D" uid="uid://claxdq7k5f8fi" path="res://assets/images/UI/progress_bar_background.png" id="13_i7ak4"]
+[ext_resource type="Texture2D" uid="uid://cgitcbt10suly" path="res://assets/images/UI/progress_bar_fill.png" id="14_56ose"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ly6lc"]
 texture = ExtResource("1_p2pwl")
@@ -102,6 +104,16 @@ texture_margin_top = 16.0
 texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3su2"]
+texture = ExtResource("13_i7ak4")
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7o4cv"]
+texture = ExtResource("14_56ose")
+
 [resource]
 default_font = ExtResource("5_5s5dl")
 Button/colors/font_disabled_color = Color(1, 1, 1, 1)
@@ -123,3 +135,6 @@ PanelSelected/base_type = &"PanelContainer"
 PanelSelected/styles/panel = SubResource("StyleBoxTexture_3w7ic")
 PanelWhite/base_type = &"PanelContainer"
 PanelWhite/styles/panel = SubResource("StyleBoxTexture_nlysv")
+ProgressBar/font_sizes/font_size = 64
+ProgressBar/styles/background = SubResource("StyleBoxTexture_h3su2")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_7o4cv")

@@ -5,7 +5,6 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_75a7e"]
 font_size = 64
-outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [node name="UI" type="MarginContainer"]
@@ -41,13 +40,16 @@ layout_mode = 2
 text = "50"
 label_settings = SubResource("LabelSettings_75a7e")
 
-[node name="ProgressContainer" type="PanelContainer" parent="Hbox"]
+[node name="MarginContainer" type="MarginContainer" parent="Hbox"]
 layout_mode = 2
-size_flags_horizontal = 10
-size_flags_vertical = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="Progress" type="Label" parent="Hbox/ProgressContainer"]
+[node name="ProgressBar" type="ProgressBar" parent="Hbox/MarginContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
-text = "50"
-label_settings = SubResource("LabelSettings_75a7e")
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 48

@@ -1,6 +1,6 @@
 extends Control
 
-@onready var progress: Label = %Progress
+@onready var progress_bar: ProgressBar = %ProgressBar
 @onready var star_count: Label = %StarCount
 
 func _ready() -> void:
@@ -22,4 +22,4 @@ func _update_visibility(game_state: GameManager.GameState):
 			self.visible = true
 
 func _update_progress(percent: int):
-	progress.text = str(percent) + "%"
+	progress_bar.value = percent
