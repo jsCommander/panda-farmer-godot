@@ -8,6 +8,7 @@
 custom_minimum_size = Vector2(190, 190)
 offset_right = 160.0
 offset_bottom = 160.0
+mouse_filter = 1
 script = ExtResource("1_13s3i")
 
 [node name="ItemTexture" type="TextureRect" parent="."]
