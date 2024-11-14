@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=32 format=3 uid="uid://cbei35oicc204"]
+[gd_resource type="Theme" load_steps=34 format=3 uid="uid://cbei35oicc204"]
 
 [ext_resource type="Texture2D" uid="uid://csicgjbepiha" path="res://assets/images/UI/panel_background.png" id="1_5srp0"]
 [ext_resource type="Texture2D" uid="uid://dl5meq5l240al" path="res://assets/images/UI/panel_primary.png" id="1_ly0dw"]
@@ -114,6 +114,12 @@ expand_margin_bottom = 8.0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7o4cv"]
 texture = ExtResource("14_56ose")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pvree"]
+texture = ExtResource("14_56ose")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tp7h"]
+content_margin_left = 8.0
+
 [resource]
 default_font = ExtResource("5_5s5dl")
 Button/colors/font_disabled_color = Color(1, 1, 1, 1)
@@ -138,3 +144,5 @@ PanelWhite/styles/panel = SubResource("StyleBoxTexture_nlysv")
 ProgressBar/font_sizes/font_size = 64
 ProgressBar/styles/background = SubResource("StyleBoxTexture_h3su2")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_7o4cv")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_pvree")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_7tp7h")

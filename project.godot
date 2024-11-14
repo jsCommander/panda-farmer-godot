@@ -21,6 +21,7 @@ general/text_to_speech=true
 
 [autoload]
 
+Logger="*res://shared/logger/logger.tscn"
 Globals="*res://scripts/globals.gd"
 GM="*res://scenes/game_manager/game_manager.tscn"
 
