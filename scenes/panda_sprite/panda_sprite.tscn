@@ -1670,8 +1670,7 @@ offset = Vector2(6, -5)
 region_rect = Rect2(444, 102, 45, 41)
 
 [node name="L_hand" type="Sprite2D" parent="Rig/All/Body"]
-position = Vector2(75, 20.5)
-rotation = 0.132297
+position = Vector2(91, 6.5)
 texture = ExtResource("4_dypdw")
 offset = Vector2(51.8399, 42.9965)
 region_rect = Rect2(256, 111, 55, 69)
@@ -1702,9 +1701,14 @@ position = Vector2(23, 26.5)
 texture = ExtResource("6_olwcu")
 region_rect = Rect2(239.046, 29.4023, 92.0843, 62.7703)
 
+[node name="HeadItemSprite" type="Sprite2D" parent="Rig/All/Body"]
+unique_name_in_owner = true
+position = Vector2(-14, -151.5)
+offset = Vector2(2.84646, -12.8091)
+region_rect = Rect2(256, 111, 55, 69)
+
 [node name="R_hand" type="Node2D" parent="Rig/All/Body"]
 position = Vector2(-112, 41.5)
-rotation = 0.149358
 
 [node name="HandItemSprite" type="Sprite2D" parent="Rig/All/Body/R_hand"]
 unique_name_in_owner = true
@@ -1717,12 +1721,6 @@ region_rect = Rect2(256, 111, 55, 69)
 position = Vector2(4, -12)
 texture = ExtResource("9_rk78d")
 offset = Vector2(-32.2754, 73.638)
-region_rect = Rect2(256, 111, 55, 69)
-
-[node name="HeadItemSprite" type="Sprite2D" parent="Rig/All/Body"]
-unique_name_in_owner = true
-position = Vector2(-14, -151.5)
-offset = Vector2(2.84646, -12.8091)
 region_rect = Rect2(256, 111, 55, 69)
 
 [node name="Ears" type="Node2D" parent="Rig/All/Body"]
