@@ -30,9 +30,6 @@ func _ready() -> void:
 		shop_item.item_clicked.connect(handle_item_selected)
 		shop_item_scenes.append(shop_item)
 
-	if selected_item == null:
-		handle_item_selected(items[0])
-
 	_update_selected_items()
 	panda_sprite.set_animation(PandaSprite.PandaAnimation.IDLE)
 	shop_ui.visible = false
