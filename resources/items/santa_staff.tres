@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dctjmt7eb7pva"]
+
+[ext_resource type="Script" path="res://resources/item.gd" id="1_6bfg1"]
+[ext_resource type="Texture2D" uid="uid://b0d46cu6rlhu6" path="res://assets/images/items/item_santa_staff.png" id="2_f5kat"]
+
+[resource]
+script = ExtResource("1_6bfg1")
+id = "santa_staff"
+type = 0
+price = 120
+texture = ExtResource("2_f5kat")
+offset = Vector2(20, 50)
+hide_ears = false
+modulate = Color(1, 1, 1, 1)

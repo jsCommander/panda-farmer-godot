@@ -10,3 +10,5 @@ type = 0
 price = 120
 texture = ExtResource("2_dbnol")
 offset = Vector2(0, 0)
+hide_ears = false
+modulate = Color(1, 1, 1, 1)
