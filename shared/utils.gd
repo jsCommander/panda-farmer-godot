@@ -1,7 +1,6 @@
-extends RefCounted
 # Utils library, contains some useful functions
 # Should not contain any game logic or dependencies
-class_name Utils
+class_name Utils extends RefCounted
 
 static func random_point_in_rect(rect: Rect2) -> Vector2:
 	return Vector2(
@@ -27,3 +26,27 @@ static func get_enum_key_name(_enum, key) -> String:
 
 static func get_timestamp() -> String:
 	return Time.get_datetime_string_from_system(true)
+
+#region Logging
+static func get_log_message(type: String, component_name: String, message: String) -> String:
+	var timestamp = Utils.get_timestamp()
+	return "[%s] [%s] (%s) %s" % [timestamp, type, component_name, message]
+
+static func log_debug(component_name: String, message: String):
+	var log_message = Utils.get_log_message("DEBUG", component_name, message)
+	print(log_message)
+
+static func log_info(component_name: String, message: String):
+	var log_message = Utils.get_log_message("INFO", component_name, message)
+	print(log_message)
+
+static func log_warn(component_name: String, message: String):
+	var log_message = Utils.get_log_message("WARN", component_name, message)
+	print(log_message)
+	push_warning(log_message)
+
+static func log_error(component_name: String, message: String):
+	var log_message = Utils.get_log_message("ERROR", component_name, message)
+	print(log_message)
+	push_error(log_message)
+#endregion
