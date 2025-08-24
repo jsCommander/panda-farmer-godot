@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://rf0set3um6a2"]
 
-[ext_resource type="Script" path="res://shared/logger/logger.gd" id="1_hcdjg"]
+[ext_resource type="Script" uid="uid://vtfwcqsywaag" path="res://shared/logger/logger.gd" id="1_hcdjg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6uoo6"]
 font_size = 24

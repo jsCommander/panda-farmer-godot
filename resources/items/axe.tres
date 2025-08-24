@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dd2u2fdvifrq6"]
 
-[ext_resource type="Script" path="res://resources/item.gd" id="1_m404r"]
+[ext_resource type="Script" uid="uid://rws0j3doxu8d" path="res://resources/item.gd" id="1_m404r"]
 [ext_resource type="Texture2D" uid="uid://cwbsgtg1jjnpn" path="res://assets/images/items/item_axe.png" id="2_l0n41"]
 
 [resource]
@@ -10,3 +10,5 @@ type = 0
 price = 120
 texture = ExtResource("2_l0n41")
 offset = Vector2(0, 0)
+hide_ears = false
+modulate = Color(1, 1, 1, 1)

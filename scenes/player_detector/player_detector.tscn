@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bshs37fccs8rd"]
 
-[ext_resource type="Script" path="res://scenes/player_detector/player_detector.gd" id="1_qdi8i"]
+[ext_resource type="Script" uid="uid://d10tauw6iofyu" path="res://scenes/player_detector/player_detector.gd" id="1_qdi8i"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_7h6eq"]
 a = Vector2(0, 1088)

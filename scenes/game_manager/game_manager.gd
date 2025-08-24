@@ -56,7 +56,7 @@ func initialize(_panda: Panda, _scene_spawn_node: Node2D):
 	Logger.info(logger_name, "starting initialization...")
 	self.panda = _panda
 	self.scene_spawn_node = _scene_spawn_node
-	$MainSoundtrack.play()
+	#$MainSoundtrack.play()
 
 	_set_game_state(GameState.GO_TO_ANIMALS_SELECTION)
 	Logger.info(logger_name, "initialization completed")
@@ -156,7 +156,6 @@ func handle_animal_selected(_sheep: Sheep):
 
 	if is_correct:
 		GM.add_to_star_count(1)
-		_sheep.wait_for_pickup()
 
 	audio_to_play.play()
 

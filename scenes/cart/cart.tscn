@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://2yhen1735l1g"]
 
 [ext_resource type="Texture2D" uid="uid://cebo8c05fo76l" path="res://assets/images/cart/cart_body.png" id="1_c2d4d"]
-[ext_resource type="Script" path="res://scenes/cart/cart.gd" id="1_fcgro"]
+[ext_resource type="Script" uid="uid://djepcrg2f2vl8" path="res://scenes/cart/cart.gd" id="1_fcgro"]
 [ext_resource type="PackedScene" uid="uid://ly80vmbflcp1" path="res://scenes/cart_animal/cart_animal.tscn" id="2_77o42"]
 [ext_resource type="Texture2D" uid="uid://20scyybnbybr" path="res://assets/images/cart/cart_wheel.png" id="2_fydu2"]
 
@@ -175,9 +175,9 @@ tracks/5/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_72sb2"]
 _data = {
-"RESET": SubResource("Animation_o40hh"),
-"idle": SubResource("Animation_j05hx"),
-"run": SubResource("Animation_rief1")
+&"RESET": SubResource("Animation_o40hh"),
+&"idle": SubResource("Animation_j05hx"),
+&"run": SubResource("Animation_rief1")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3qfqd"]

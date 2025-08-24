@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://wpuqums3dvrm"]
 
-[ext_resource type="Script" path="res://scenes/zones/animals_selection_zone/animals_selection_zone.gd" id="1_x7yjj"]
+[ext_resource type="Script" uid="uid://bxa3fy4dxgrb4" path="res://scenes/zones/animals_selection_zone/animals_selection_zone.gd" id="1_x7yjj"]
 [ext_resource type="PackedScene" uid="uid://bshs37fccs8rd" path="res://scenes/player_detector/player_detector.tscn" id="2_gsors"]
 
 [node name="AnimalSelectionZone" type="Node2D"]

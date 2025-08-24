@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cw5cbllgkt5q0"]
 
-[ext_resource type="Script" path="res://resources/item.gd" id="1_ksvh3"]
+[ext_resource type="Script" uid="uid://rws0j3doxu8d" path="res://resources/item.gd" id="1_ksvh3"]
 [ext_resource type="Texture2D" uid="uid://cfhidjeyqa21" path="res://assets/images/items/item_fries.png" id="2_mouhx"]
 
 [resource]

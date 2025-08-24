@@ -1,11 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://s4n0wrecbi34"]
+[gd_scene load_steps=6 format=3 uid="uid://s4n0wrecbi34"]
 
 [ext_resource type="PackedScene" uid="uid://c22kedvppjxyd" path="res://scenes/map/map.tscn" id="1_1pit0"]
-[ext_resource type="Script" path="res://main.gd" id="1_qsuq6"]
+[ext_resource type="Script" uid="uid://rqng1gyq13w2" path="res://main.gd" id="1_qsuq6"]
 [ext_resource type="PackedScene" uid="uid://787d3imsybek" path="res://scenes/panda/panda.tscn" id="2_0blv3"]
 [ext_resource type="PackedScene" uid="uid://vv3r7c25u32b" path="res://scenes/ui/ui.tscn" id="6_01eo0"]
-[ext_resource type="Script" path="res://shared/following_camera.gd" id="7_bdhlo"]
-[ext_resource type="PackedScene" uid="uid://2yhen1735l1g" path="res://scenes/cart/cart.tscn" id="7_defsk"]
+[ext_resource type="Script" uid="uid://co1sfy888s4e5" path="res://shared/following_camera.gd" id="7_bdhlo"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_qsuq6")
@@ -14,13 +13,8 @@ script = ExtResource("1_qsuq6")
 
 [node name="Map" parent="." instance=ExtResource("1_1pit0")]
 
-[node name="Cart" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("7_defsk")]
-position = Vector2(253, 704)
-follow_target = NodePath("../Panda")
-follow_distance = 400.0
-
 [node name="Panda" parent="." instance=ExtResource("2_0blv3")]
-position = Vector2(600, 688)
+position = Vector2(320, 689)
 scale = Vector2(1, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]

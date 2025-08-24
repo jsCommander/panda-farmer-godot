@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bjbp3ks2ra82"]
 
-[ext_resource type="Script" path="res://scenes/zones/animals_unload_zone/animals_unload_zone.gd" id="1_f60u8"]
+[ext_resource type="Script" uid="uid://bnjebdpwho6oa" path="res://scenes/zones/animals_unload_zone/animals_unload_zone.gd" id="1_f60u8"]
 [ext_resource type="Texture2D" uid="uid://b86icriat7bp0" path="res://assets/images/barn/barn.PNG" id="2_wgunv"]
 [ext_resource type="PackedScene" uid="uid://bshs37fccs8rd" path="res://scenes/player_detector/player_detector.tscn" id="3_dt7k3"]
 

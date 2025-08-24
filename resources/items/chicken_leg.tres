@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c5b4jmprorqhh"]
 
-[ext_resource type="Script" path="res://resources/item.gd" id="1_y1d82"]
+[ext_resource type="Script" uid="uid://rws0j3doxu8d" path="res://resources/item.gd" id="1_y1d82"]
 [ext_resource type="Texture2D" uid="uid://bw2x17s0mropp" path="res://assets/images/items/item_chiken_leg.png" id="2_edc0i"]
 
 [resource]
@@ -10,3 +10,5 @@ type = 0
 price = 30
 texture = ExtResource("2_edc0i")
 offset = Vector2(0, 0)
+hide_ears = false
+modulate = Color(1, 1, 1, 1)

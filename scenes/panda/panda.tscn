@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://787d3imsybek"]
 
-[ext_resource type="Script" path="res://scenes/panda/panda.gd" id="1_4j54w"]
+[ext_resource type="Script" uid="uid://t7ksflg4lu7q" path="res://scenes/panda/panda.gd" id="1_4j54w"]
 [ext_resource type="PackedScene" uid="uid://brq3y05c1o80c" path="res://scenes/panda_sprite/panda_sprite.tscn" id="2_k5v4c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr6te"]

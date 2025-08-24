@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://das5mxdv6gtfu"]
 
-[ext_resource type="Script" path="res://scenes/game_manager/game_manager.gd" id="1_tvsuu"]
+[ext_resource type="Script" uid="uid://dwsdkq0dktus7" path="res://scenes/game_manager/game_manager.gd" id="1_tvsuu"]
 [ext_resource type="AudioStream" uid="uid://bdvcnxs5mmeln" path="res://assets/music/powerUp.wav" id="2_qgtjx"]
 [ext_resource type="AudioStream" uid="uid://bsawyjp7phwmc" path="res://assets/music/explosion.wav" id="3_oi5dk"]
 [ext_resource type="AudioStream" uid="uid://j41mc5jxsqx8" path="res://assets/music/soundtrack.ogg" id="4_yko17"]

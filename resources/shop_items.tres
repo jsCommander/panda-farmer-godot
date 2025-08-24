@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ShopItems" load_steps=23 format=3 uid="uid://cgmy2qr8yi6su"]
 
-[ext_resource type="Script" path="res://resources/item.gd" id="1_c5gb0"]
-[ext_resource type="Script" path="res://scripts/shop_items.gd" id="2_3u8ix"]
+[ext_resource type="Script" uid="uid://rws0j3doxu8d" path="res://resources/item.gd" id="1_c5gb0"]
+[ext_resource type="Script" uid="uid://cwdoxcuwu244q" path="res://scripts/shop_items.gd" id="2_3u8ix"]
 [ext_resource type="Resource" uid="uid://dd2u2fdvifrq6" path="res://resources/items/axe.tres" id="2_luh6n"]
 [ext_resource type="Resource" uid="uid://brh05jv6ldao7" path="res://resources/items/carrot.tres" id="3_51iy7"]
 [ext_resource type="Resource" uid="uid://c5b4jmprorqhh" path="res://resources/items/chicken_leg.tres" id="4_ymr6c"]

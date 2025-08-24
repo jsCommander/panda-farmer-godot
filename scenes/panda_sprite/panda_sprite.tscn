@@ -1,6 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://brq3y05c1o80c"]
+[gd_scene load_steps=18 format=3 uid="uid://brq3y05c1o80c"]
 
-[ext_resource type="Script" path="res://scenes/panda_sprite/panda_sprite.gd" id="1_2ltp8"]
+[ext_resource type="Script" uid="uid://dxr7k0d7254km" path="res://scenes/panda_sprite/panda_sprite.gd" id="1_2ltp8"]
 [ext_resource type="Texture2D" uid="uid://cfejtabo3et3r" path="res://assets/images/panda/panda_r_leg.png" id="1_y1owx"]
 [ext_resource type="Texture2D" uid="uid://dm8iv4vuliudw" path="res://assets/images/panda/panda_r_ear.png" id="2_pkabh"]
 [ext_resource type="Texture2D" uid="uid://c5yurajolmg1g" path="res://assets/images/panda/panda_l_ear.png" id="3_xsoia"]
@@ -604,6 +604,9 @@ tracks/47/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+
+[sub_resource type="Animation" id="Animation_xgjq6"]
+resource_name = "attack"
 
 [sub_resource type="Animation" id="Animation_7jn6o"]
 resource_name = "idle"
@@ -1627,9 +1630,10 @@ tracks/41/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pqtpg"]
 _data = {
-"RESET": SubResource("Animation_tevj4"),
-"idle": SubResource("Animation_7jn6o"),
-"run": SubResource("Animation_x17gb")
+&"RESET": SubResource("Animation_tevj4"),
+&"attack": SubResource("Animation_xgjq6"),
+&"idle": SubResource("Animation_7jn6o"),
+&"run": SubResource("Animation_x17gb")
 }
 
 [node name="PandaSprite" type="Node2D"]
@@ -1728,6 +1732,6 @@ region_rect = Rect2(256, 111, 55, 69)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../..")
 libraries = {
-"": SubResource("AnimationLibrary_pqtpg")
+&"": SubResource("AnimationLibrary_pqtpg")
 }
 autoplay = "RESET"
