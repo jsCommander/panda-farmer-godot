@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_body.png" id="body"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_r_leg.png" id="leg"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_l_ear.png" id="left_ear"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_r_ear.png" id="right_ear"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_l_hand.png" id="left_hand"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_r_hand.png" id="right_hand"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_eyes_background.png" id="eyes_bg"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_eyes_normal.png" id="eyes"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_eyes_closed.png" id="closed"]
+[ext_resource type="Texture2D" path="res://assets/images/panda/panda_mouth.png" id="mouth"]
+
+[sub_resource type="SpriteFrames" id="blink"]
+animations = [{"frames": [{"duration": 5.0, "texture": ExtResource("eyes")}, {"duration": 0.3, "texture": ExtResource("closed")}], "loop": true, "name": &"blink", "speed": 1.0}]
+
+[node name="PandaRig" type="Node2D"]
+position = Vector2(0, -160)
+scale = Vector2(0.64, 0.64)
+
+[node name="LeftLeg" type="Sprite2D" parent="."]
+position = Vector2(53, 181)
+offset = Vector2(21, 22)
+texture = ExtResource("leg")
+
+[node name="RightLeg" type="Sprite2D" parent="."]
+position = Vector2(-37, 193)
+offset = Vector2(18, 26)
+texture = ExtResource("leg")
+
+[node name="RightEar" type="Sprite2D" parent="."]
+position = Vector2(-112, -115)
+offset = Vector2(-7, -10)
+texture = ExtResource("right_ear")
+
+[node name="LeftEar" type="Sprite2D" parent="."]
+position = Vector2(101, -143)
+offset = Vector2(6, -5)
+texture = ExtResource("left_ear")
+
+[node name="LeftHand" type="Sprite2D" parent="."]
+position = Vector2(91, 6)
+offset = Vector2(52, 43)
+texture = ExtResource("left_hand")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("body")
+
+[node name="EyesBackground" type="Sprite2D" parent="."]
+position = Vector2(16, -53)
+texture = ExtResource("eyes_bg")
+
+[node name="Eyes" type="AnimatedSprite2D" parent="."]
+position = Vector2(21, -57)
+sprite_frames = SubResource("blink")
+animation = &"blink"
+autoplay = "blink"
+
+[node name="Mouth" type="Sprite2D" parent="."]
+position = Vector2(23, 26)
+texture = ExtResource("mouth")
+
+[node name="RightHand" type="Sprite2D" parent="."]
+position = Vector2(-108, 29)
+offset = Vector2(-32, 74)
+texture = ExtResource("right_hand")

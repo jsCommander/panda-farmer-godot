@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://levels/battle/battle_level.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="data"]
+[ext_resource type="PackedScene" path="res://components/battle/battle_controller.tscn" id="controller"]
+[ext_resource type="Script" path="res://components/battle/battle_presenter.gd" id="presenter"]
+[ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
+[ext_resource type="PackedScene" path="res://components/ui/battle_hud.tscn" id="hud"]
+[ext_resource type="Texture2D" path="res://assets/battle/arena.svg" id="background"]
+
+[node name="BattleLevel" type="Node2D"]
+script = ExtResource("level")
+battle = ExtResource("data")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("background")
+centered = false
+
+[node name="BattleController" parent="." instance=ExtResource("controller")]
+unique_name_in_owner = true
+
+[node name="Arena" type="Node2D" parent="."]
+script = ExtResource("presenter")
+
+[node name="Player" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(345, 795)
+
+[node name="Enemy1" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(980, 795)
+
+[node name="Enemy2" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(1310, 795)
+
+[node name="Enemy3" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(1640, 795)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BattleHud" parent="CanvasLayer" instance=ExtResource("hud")]

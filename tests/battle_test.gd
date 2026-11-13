@@ -1,0 +1,202 @@
+extends Node
+
+const CONFIG: BattleData = preload("res://game_data/battle/encounters/meadow.tres")
+const LEVEL: PackedScene = preload("res://levels/battle/battle_level.tscn")
+const MATH: LearningDeck = preload("res://tests/fixtures/math_deck.tres")
+
+var _checks: int = 0
+var _failures: int = 0
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_test_content()
+	_test_sampler()
+	_test_hit_and_lock()
+	_test_mistake_and_defeat()
+	_test_victory_and_resources()
+	_test_other_subject()
+	await _test_level_integration()
+	AM.stop_battle_sfx()
+	await get_tree().create_timer(0.1).timeout
+	print("Battle tests: %d checks, %d failures" % [_checks, _failures])
+	get_tree().quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, message: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+		push_error("FAIL: %s" % message)
+
+
+func _session(seed_value: int = 10, config: BattleData = CONFIG) -> BattleSession:
+	var session: BattleSession = BattleSession.new()
+	session.start(config, 1, seed_value)
+	return session
+
+
+func _wrong_slot(session: BattleSession) -> int:
+	for slot: int in session.options.size():
+		if session.enemy_health[slot] > 0 and session.options[slot] != session.entry:
+			return slot
+	return -1
+
+
+func _test_content() -> void:
+	_check(CONFIG.validate().is_empty(), "Demo config validates")
+	_check(CONFIG.deck.entries.size() == 12, "Demo has 12 entries")
+	var invalid: BattleData = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	invalid.deck.entries[1].answer = invalid.deck.entries[0].answer
+	_check(not invalid.validate().is_empty(), "Ambiguous answers are rejected")
+	invalid = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	invalid.enemies.clear()
+	_check(not invalid.validate().is_empty(), "Empty enemy list is rejected")
+	invalid = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	invalid.player = null
+	_check(not invalid.validate().is_empty(), "Missing player is rejected")
+	invalid = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	invalid.approach_duration = 0.0
+	_check(not invalid.validate().is_empty(), "Zero animation duration is rejected")
+
+
+func _test_sampler() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 35
+	var sampler: QuestionSampler = QuestionSampler.new(CONFIG.deck, rng)
+	var seen: Array[String] = []
+	for index: int in CONFIG.deck.entries.size():
+		seen.append(sampler.next_entry().id)
+	var unique: Dictionary = {}
+	for id: String in seen:
+		unique[id] = true
+	_check(unique.size() == CONFIG.deck.entries.size(), "Shuffle bag has no repeats")
+	_check(sampler.next_entry().id != seen.back(), "Bag boundary has no immediate repeat")
+	for seed_value: int in 100:
+		var session: BattleSession = _session(seed_value)
+		var words: Dictionary = {}
+		var correct: int = 0
+		for option: LearningEntry in session.options:
+			words[option.answer] = true
+			if option == session.entry:
+				correct += 1
+		_check(correct == 1 and words.size() == 3, "Exactly one correct unique answer (seed %d)" % seed_value)
+
+
+func _test_hit_and_lock() -> void:
+	var session: BattleSession = _session()
+	var correct_slot: int = session.options.find(session.entry)
+	var before: int = session.enemy_health[correct_slot]
+	_check(session.answer(-1) == null and session.answer(3) == null, "Out-of-range input is rejected")
+	var turn: BattleTurn = session.answer(correct_slot)
+	_check(turn.is_correct, "Correct answer hits")
+	_check(session.enemy_health[correct_slot] == before - CONFIG.hit_damage, "Hit damages selected enemy")
+	_check(session.player_health == CONFIG.player.max_health, "Correct answer does not hurt panda")
+	_check(session.answer(correct_slot) == null and session.turns == 1, "Double input is locked")
+	session.finish_turn()
+	_check(session.state == Constants.BattleState.AWAITING_ANSWER, "Next turn unlocks after presentation")
+	session.finish_turn()
+	_check(session.turns == 1, "Repeated completion does nothing")
+
+
+func _test_mistake_and_defeat() -> void:
+	var session: BattleSession = _session()
+	var prompt: LearningEntry = session.entry
+	var before: Array[int] = session.enemy_health.duplicate()
+	var turn: BattleTurn = session.answer(_wrong_slot(session))
+	_check(not turn.is_correct and session.enemy_health == before, "Block prevents enemy damage")
+	_check(session.player_health == CONFIG.player.max_health - CONFIG.mistake_damage, "Mistake causes counter damage")
+	_check(turn.expected_answer == prompt.answer, "Result teaches the correct pair")
+	session.finish_turn()
+	_check(session.entry == prompt, "Mistaken prompt is repeated")
+	while not session.is_finished():
+		session.answer(_wrong_slot(session))
+		session.finish_turn()
+	_check(session.state == Constants.BattleState.DEFEAT and session.player_health == 0, "Mistakes lead to defeat at zero HP")
+	_check(session.answer(0) == null, "Post-defeat input is rejected")
+
+
+func _test_victory_and_resources() -> void:
+	# Runtime state must not live in shared Resources.
+	var original_health: int = CONFIG.enemies[0].max_health
+	var original_entry: String = CONFIG.deck.entries[0].answer
+	var session: BattleSession = _session()
+	while not session.is_finished():
+		var slot: int = session.options.find(session.entry)
+		session.answer(slot)
+		session.finish_turn()
+		for enemy_slot: int in session.enemy_health.size():
+			if session.enemy_health[enemy_slot] == 0:
+				_check(session.answer(enemy_slot) == null, "Dead enemy cannot be selected")
+	_check(session.state == Constants.BattleState.VICTORY and session.turns == 6, "Six hits win demo battle")
+	_check(session.correct_answers == 6 and session.player_health == 5, "Victory statistics are accurate")
+	_check(CONFIG.enemies[0].max_health == original_health and CONFIG.deck.entries[0].answer == original_entry,
+		"Shared .tres resources are unchanged")
+	session.start(CONFIG, 2, 5)
+	_check(session.turns == 0 and session.alive_count() == 3 and session.player_health == 5, "Restart resets entire session")
+	_check(LearningUtils.accuracy(0, 0) == 0 and LearningUtils.accuracy(2, 3) == 67, "Accuracy handles zero and rounding")
+
+
+func _test_other_subject() -> void:
+	var config: BattleData = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	config.deck = MATH
+	_check(config.validate().is_empty(), "Math deck validates without gameplay changes")
+	var session: BattleSession = _session(22, config)
+	_check(session.entry.prompt.contains("+") and session.entry.answer.is_valid_int(), "Questions are subject-independent")
+	config.enemies.resize(1)
+	session = _session(2, config)
+	_check(session.options.size() == 1 and session.options[0] == session.entry, "Single-enemy encounter has one valid option")
+
+
+func _test_level_integration() -> void:
+	var bus: Node = get_tree().root.get_node("SB")
+	var config: BattleData = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	config.approach_duration = 0.01
+	config.impact_duration = 0.01
+	config.return_duration = 0.01
+	config.feedback_duration = 0.01
+	var level: Node2D = LEVEL.instantiate()
+	level.battle = config
+	get_tree().root.add_child(level)
+	await get_tree().process_frame
+	var controller: BattleController = level.get_node("BattleController")
+	_check(controller.session != null, "Level starts independently without a GameManager")
+	var hud: Control = level.get_node("CanvasLayer/BattleHud")
+	_check(hud.get_node("QuestionPanel/QuestionContent/PromptLabel").text == controller.session.entry.prompt,
+		"HUD displays current prompt")
+	var wrong: int = _wrong_slot(controller.session)
+	var button: Button = level.get_node("Arena/Enemy%d/AnswerButton" % (wrong + 1))
+	button.pressed.emit()
+	_check(controller.session.state == Constants.BattleState.RESOLVING, "Word button starts animated turn")
+	bus.answer_selected.emit(wrong)
+	_check(controller.session.turns == 1, "Controller ignores rapid duplicate choices")
+	var previous_id: int = controller.session.battle_id
+	bus.restart_requested.emit()
+	bus.turn_presented.emit(previous_id, 1)
+	_check(controller.session.turns == 0 and controller.session.battle_id != previous_id, "Mid-animation restart ignores stale completions")
+	await get_tree().create_timer(0.2).timeout
+	_check(controller.session.turns == 0 and controller.session.player_health == 5, "Killed animation cannot damage restarted battle")
+	for index: int in 6:
+		bus.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await get_tree().create_timer(0.2).timeout
+	_check(controller.session.state == Constants.BattleState.VICTORY, "Full level reaches victory through presentation signals")
+	_check(hud.get_node("ResultOverlay").visible, "Victory result overlay is shown")
+	bus.restart_requested.emit()
+	for index: int in 5:
+		bus.answer_selected.emit(_wrong_slot(controller.session))
+		await get_tree().create_timer(0.25).timeout
+	_check(controller.session.state == Constants.BattleState.DEFEAT, "Full level reaches defeat through animated blocks")
+	_check(hud.get_node("ResultOverlay").visible, "Defeat result overlay is shown")
+	bus.restart_requested.emit()
+	_check(not hud.get_node("ResultOverlay").visible, "Restart closes result overlay")
+	level.queue_free()
+	await get_tree().process_frame
+	level = LEVEL.instantiate()
+	get_tree().root.add_child(level)
+	await get_tree().process_frame
+	_check(level.get_node("BattleController").session.turns == 0, "Fresh level has no inherited session state")
+	level.queue_free()
+	await get_tree().process_frame
