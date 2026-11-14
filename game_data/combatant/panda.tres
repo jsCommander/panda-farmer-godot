@@ -7,3 +7,5 @@ id = "panda"
 display_name = "Панда"
 max_health = 5
 rig_scene = ExtResource("2")
+overhead_offset = Vector2(0, -365)
+impact_offset = Vector2(0, -140)

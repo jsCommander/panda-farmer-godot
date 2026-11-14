@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LearningDeck" load_steps=11 format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/house.tres" id="3"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/book.tres" id="4"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/chair.tres" id="5"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/table.tres" id="6"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/door.tres" id="7"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/window.tres" id="8"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/bed.tres" id="9"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/key.tres" id="10"]
+[resource]
+script = ExtResource("1")
+id = "home"
+title = "English · дом и предметы"
+instruction = "Выбери перевод на английский"
+entries = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])

@@ -6,18 +6,20 @@ var _deck: LearningDeck
 var _rng: RandomNumberGenerator
 var _remaining: Array[LearningEntry] = []
 var _previous: LearningEntry
+var _entries: Array[LearningEntry] = []
 
 # --- Lifecycle ---
 
 func _init(deck: LearningDeck, rng: RandomNumberGenerator) -> void:
 	_deck = deck
 	_rng = rng
+	_entries = deck.question_entries()
 
 # --- Public ---
 
 func next_entry() -> LearningEntry:
 	if _remaining.is_empty():
-		_remaining.assign(LearningUtils.shuffled_copy(_deck.entries, _rng))
+		_remaining.assign(LearningUtils.shuffled_copy(_entries, _rng))
 		if _remaining.size() > 1 and _remaining.back() == _previous:
 			var first: LearningEntry = _remaining[0]
 			_remaining[0] = _remaining.back()
@@ -38,7 +40,7 @@ func options_for(entry: LearningEntry, health: Array[int]) -> Array[LearningEntr
 	var correct_slot: int = alive[_rng.randi_range(0, alive.size() - 1)]
 	options[correct_slot] = entry
 	var distractors: Array[LearningEntry] = []
-	for candidate: LearningEntry in _deck.entries:
+	for candidate: LearningEntry in _entries:
 		if candidate != entry:
 			distractors.append(candidate)
 	distractors.assign(LearningUtils.shuffled_copy(distractors, _rng))

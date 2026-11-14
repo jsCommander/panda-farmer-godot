@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RewardRules" load_steps=2 format=3]
+[ext_resource type="Script" path="res://game_data/campaign/reward_rules.gd" id="1"]
+[resource]
+script = ExtResource("1")
+combo_bonus = 0.15
+mistake_penalty = 0.2
+defeat_factor = 0.2
+two_star_accuracy = 0.8
+three_star_max_mistakes = 0
+max_skill_multiplier = 1.6

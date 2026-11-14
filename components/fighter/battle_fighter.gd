@@ -13,6 +13,9 @@ signal selected(slot: int)
 @onready var floating_label: Label = %FloatingLabel
 @onready var shield: Polygon2D = %Shield
 @onready var clickable: ClickableTrait = %ClickableTrait
+@onready var overhead: Node2D = %Overhead
+@onready var status_effects: FighterStatus = %StatusEffects
+@onready var ailment_effect: AilmentEffect = %AilmentEffect
 
 # --- State ---
 
@@ -22,11 +25,19 @@ var _slot: int = -1
 var _selectable: bool = false
 var _idle: Tween
 var _effect: Tween
+var _attack: Tween
+var _feedback: Tween
+var _health: int = 0
+var _spawn: Tween
+var _frozen: bool = false
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	home_position = position
+	# Keep keyboard input, but never show Godot's automatic shortcut tooltip.
+	answer_button.shortcut_in_tooltip = false
+	answer_button.tooltip_text = ""
 	answer_button.pressed.connect(_on_selected)
 	clickable.clicked.connect(_on_selected)
 
@@ -48,13 +59,20 @@ func configure(data: CombatantData, slot: int) -> void:
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
 	visual.modulate = data.tint
+	overhead.position = data.overhead_offset
+	ailment_effect.position = data.impact_offset
+	_frozen = false
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
 	visual.add_child(data.rig_scene.instantiate())
 	shield.hide()
+	show_statuses()
 	floating_label.hide()
 	name_label.text = data.display_name if slot < 0 else ""
+	name_label.hide()
+	health_display.visible = slot >= 0
+	health_display.value_label.hide()
 	answer_button.visible = slot >= 0
 	if slot >= 0:
 		answer_button.shortcut = LearningUtils.number_shortcut(slot)
@@ -69,7 +87,9 @@ func configure(data: CombatantData, slot: int) -> void:
 func set_option(entry: LearningEntry, enabled: bool) -> void:
 	answer_button.modulate = Color.WHITE
 	if entry != null:
-		answer_button.text = "%d   %s" % [_slot + 1, entry.answer]
+		answer_button.text = entry.answer
+		var font_size: int = 22 if entry.answer.length() > 18 else (26 if entry.answer.length() > 12 else 32)
+		answer_button.add_theme_font_size_override("font_size", font_size)
 	answer_button.visible = entry != null
 	set_selectable(enabled and entry != null)
 
@@ -82,48 +102,109 @@ func set_selectable(enabled: bool) -> void:
 		answer_button.release_focus()
 
 
+func set_boss_target(enabled: bool) -> void:
+	$Shadow.visible = not enabled
+	if enabled and _idle != null:
+		_idle.kill()
+		visual.position = Vector2.ZERO
+
+
 func mark_answer(color: Color) -> void:
 	answer_button.modulate = color.lightened(0.35)
 
 
 func show_health(current: int) -> void:
+	_health = current
 	health_display.display(current, _data.max_health)
+	visual.modulate.a = 0.2 if current == 0 else 1.0
 	if current == 0:
+		status_effects.hide()
+		ailment_effect.clear()
 		set_selectable(false)
 		answer_button.hide()
 		visual.modulate.a = 0.2
 
 
+func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
+		reflect_amount: int = 0, hint_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0) -> void:
+	status_effects.display(shield_amount, freeze_amount, reflect_amount, hint_amount, burn_turns, poison_turns)
+	ailment_effect.display(burn_turns, poison_turns, freeze_amount)
+	if _frozen != (freeze_amount > 0):
+		_frozen = freeze_amount > 0
+		if _idle != null and _idle.is_valid():
+			if _frozen:
+				_idle.pause()
+			else:
+				_idle.play()
+	if _health <= 0:
+		status_effects.hide()
+		ailment_effect.clear()
+
+
+func effect_position() -> Vector2:
+	return position + _data.impact_offset
+
+
+func home_effect_position() -> Vector2:
+	return home_position + _data.impact_offset
+
+
+func home_status_position() -> Vector2:
+	return home_position + overhead.position
+
+
 func punch(duration: float) -> void:
-	if _effect != null:
-		_effect.kill()
-	_effect = create_tween()
-	_effect.tween_property(visual, "rotation", 0.16, duration * 0.3)
-	_effect.tween_property(visual, "rotation", 0.0, duration * 0.7)
+	if _attack != null:
+		_attack.kill()
+	shield.hide()
+	_attack = create_tween()
+	_attack.tween_property(visual, "rotation", 0.16, duration * 0.3)
+	_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
 
 
 func impact(text: String, color: Color, duration: float, blocked: bool = false) -> void:
 	if _effect != null:
 		_effect.kill()
+	if _attack != null:
+		_attack.kill()
+	if _feedback != null:
+		_feedback.kill()
+	visual.rotation = 0.0
 	shield.visible = blocked
 	shield.color = Color(color, 0.72)
 	floating_label.text = text
 	floating_label.modulate = color
-	floating_label.position.y = -230.0
+	floating_label.position.y = -190.0
 	floating_label.show()
 	visual.modulate = color.lightened(0.5)
+	duration = maxf(duration, 0.12)
 	_effect = create_tween().set_parallel(true)
+	visual.scale = Vector2(1.14, 0.87)
+	_effect.tween_property(visual, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_effect.tween_property(visual, "position:x", 12.0, duration * 0.2)
 	_effect.tween_property(visual, "position:x", -8.0, duration * 0.2).set_delay(duration * 0.2)
 	_effect.tween_property(visual, "position:x", 0.0, duration * 0.2).set_delay(duration * 0.4)
-	_effect.tween_property(visual, "modulate", _data.tint, duration)
-	_effect.tween_property(floating_label, "position:y", -270.0, duration * 2.0)
-	_effect.chain().tween_callback(shield.hide)
-	_effect.tween_property(floating_label, "modulate:a", 0.0, duration)
+	_effect.tween_property(visual, "modulate", Color(_data.tint, 0.2 if _health == 0 else 1.0), duration)
+	# Counterattacks must not cancel the preceding block text's cleanup.
+	var text_duration: float = maxf(duration * 2.0, 0.45)
+	_feedback = create_tween().set_parallel(true)
+	_feedback.tween_property(floating_label, "position:y", -210.0, text_duration)
+	_feedback.tween_property(floating_label, "modulate:a", 0.0, text_duration * 0.5).set_delay(text_duration * 0.5)
+	_feedback.chain().tween_callback(func() -> void:
+		floating_label.hide()
+		shield.hide())
 
 
 func reset_effects() -> void:
 	_cancel_effects()
+
+
+func arrive(duration: float = 0.22) -> void:
+	visual.position.x = 65.0
+	visual.modulate.a = 0.0
+	_spawn = create_tween().set_parallel(true)
+	_spawn.tween_property(visual, "position:x", 0.0, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_spawn.tween_property(visual, "modulate:a", 1.0, duration)
 
 # --- Private ---
 
@@ -132,3 +213,18 @@ func _cancel_effects() -> void:
 		_idle.kill()
 	if _effect != null:
 		_effect.kill()
+	if _attack != null:
+		_attack.kill()
+	if _feedback != null:
+		_feedback.kill()
+	if _spawn != null:
+		_spawn.kill()
+	floating_label.hide()
+	shield.hide()
+	status_effects.hide()
+	ailment_effect.clear()
+	visual.position = Vector2.ZERO
+	visual.rotation = 0.0
+	visual.scale = Vector2.ONE
+	if _data != null:
+		visual.modulate = Color(_data.tint, 0.2 if _health == 0 else 1.0)

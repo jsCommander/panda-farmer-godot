@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[resource]
+script = ExtResource("1")
+id = "shield"
+display_name = "Щит"
+description = "Даёт 2 защиты до контратаки: закрывает текущий удар и оставляет запас на следующий. Ошибки всё равно учитываются."
+icon = "◇"
+color = Color(0.36, 0.57, 0.85, 1)
+visual = 2
+slot = ExtResource("slot")
+price = 45
+shielding = 2

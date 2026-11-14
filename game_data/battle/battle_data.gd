@@ -7,17 +7,35 @@ class_name BattleData extends BaseGameData
 @export var enemies: Array[CombatantData] = []
 @export_range(1, 100) var hit_damage: int = 1
 @export_range(1, 100) var mistake_damage: int = 1
-@export_range(0.01, 2.0) var approach_duration: float = 0.28
-@export_range(0.01, 2.0) var impact_duration: float = 0.24
-@export_range(0.01, 2.0) var return_duration: float = 0.22
-@export_range(0.01, 3.0) var feedback_duration: float = 0.9
+@export_range(0.01, 2.0) var approach_duration: float = 0.22
+@export_range(0.01, 2.0) var impact_duration: float = 0.12
+@export_range(0.01, 2.0) var return_duration: float = 0.20
+@export_range(0.01, 3.0) var feedback_duration: float = 0.10
 @export var feedback: BattleFeedback
+@export_range(0, 10000) var base_coins: int = 0
+@export var reward_rules: RewardRules
+@export_range(1, 100) var max_shield: int = 5
+@export_range(0.01, 3.0) var skill_duration: float = 0.55
+@export_range(0.01, 3.0) var ultimate_duration: float = 0.85
+@export_range(0.01, 2.0) var impact_effect_duration: float = 0.40
+@export_range(0.0, 20.0) var shake_strength: float = 4.0
+@export_range(0, 100) var defeat_target: int = 0
+@export var replenish_enemies: bool = true
+@export_range(0, 100) var coins_per_enemy: int = 3
+@export var boss_texture: Texture2D
+@export_range(0.05, 1.0) var status_tick_duration: float = 0.30
+
+
+func victory_target() -> int:
+	return defeat_target if defeat_target > 0 else enemies.size()
 
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if enemies.is_empty() or enemies.size() > 3:
 		errors.append("Prototype supports 1–3 enemies.")
+	if defeat_target < 0 or coins_per_enemy < 0 or (not replenish_enemies and victory_target() > enemies.size()):
+		errors.append("Invalid enemy goal or bounty.")
 	if player == null or player.max_health < 1 or player.rig_scene == null:
 		errors.append("Player needs a rig and positive HP.")
 	for enemy: CombatantData in enemies:
@@ -25,10 +43,16 @@ func validate() -> PackedStringArray:
 			errors.append("Enemy needs a rig and positive HP.")
 	if hit_damage < 1 or mistake_damage < 1:
 		errors.append("Damage must be positive.")
+	if max_shield < 1 or minf(skill_duration, minf(ultimate_duration, impact_effect_duration)) <= 0.0 or base_coins < 0 or shake_strength < 0:
+		errors.append("Invalid skill or reward configuration.")
 	if minf(approach_duration, minf(impact_duration, minf(return_duration, feedback_duration))) <= 0.0:
 		errors.append("Animation durations must be positive.")
+	if status_tick_duration <= 0.0:
+		errors.append("Status tick duration must be positive.")
 	if feedback == null:
 		errors.append("Battle feedback is missing.")
+	if reward_rules != null:
+		errors.append_array(reward_rules.validate())
 	if deck == null:
 		errors.append("Learning deck is missing.")
 	else:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LearningDeck" load_steps=11 format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/apple.tres" id="3"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/bread.tres" id="4"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/fish.tres" id="5"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/water.tres" id="6"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/carrot.tres" id="7"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/cheese.tres" id="8"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/milk.tres" id="9"]
+[ext_resource type="Resource" path="res://game_data/learning/entries/egg.tres" id="10"]
+[resource]
+script = ExtResource("1")
+id = "food"
+title = "English · еда и напитки"
+instruction = "Выбери перевод на английский"
+entries = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])

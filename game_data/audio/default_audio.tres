@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AudioProfile" load_steps=8 format=3]
+[ext_resource type="Script" path="res://game_data/audio/audio_profile.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/map_calm.mp3" id="map"]
+[ext_resource type="AudioStream" path="res://assets/audio/battle_bass.mp3" id="battle"]
+[ext_resource type="AudioStream" path="res://assets/audio/click.wav" id="click"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin.wav" id="coin"]
+[ext_resource type="AudioStream" path="res://assets/audio/dash.mp3" id="dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/explosion.wav" id="explosion"]
+[resource]
+script = ExtResource("1")
+map_music = ExtResource("map")
+battle_music = ExtResource("battle")
+click = ExtResource("click")
+coin = ExtResource("coin")
+dash = ExtResource("dash")
+explosion = ExtResource("explosion")
+music_gain = 0.28
+ui_gain = 0.35
+crossfade_seconds = 0.45

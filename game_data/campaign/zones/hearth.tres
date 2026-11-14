@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="2"]
+[resource]
+script = ExtResource("1")
+id = "hearth"
+display_name = "Уютная роща"
+theme_name = "Дом и предметы"
+description = "Слова, которые окружают нас дома."
+encounter = ExtResource("2")
+map_position = Vector2(1100, 610)
+color = Color(0.79, 0.54, 0.33, 1)
+icon = "03"

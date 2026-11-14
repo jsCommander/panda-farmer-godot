@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="2"]
+[resource]
+script = ExtResource("1")
+id = "meadow"
+display_name = "Яблочная долина"
+theme_name = "Еда и напитки"
+description = "Начни с простых слов о вкусной еде."
+encounter = ExtResource("2")
+map_position = Vector2(420, 640)
+color = Color(0.48, 0.65, 0.37, 1)
+icon = "01"

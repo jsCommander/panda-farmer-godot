@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="2"]
+[resource]
+script = ExtResource("1")
+id = "highlands"
+display_name = "Небесные вершины"
+theme_name = "Природа"
+description = "Заверши путешествие среди гор и облаков."
+encounter = ExtResource("2")
+map_position = Vector2(1450, 330)
+color = Color(0.53, 0.53, 0.73, 1)
+icon = "04"

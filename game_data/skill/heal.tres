@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[resource]
+script = ExtResource("1")
+id = "heal"
+display_name = "Лечение"
+description = "Перед контратакой восстанавливает 2 HP. Помогает пережить ошибки; здоровье не превышает максимум."
+icon = "+"
+color = Color(0.3, 0.7, 0.44, 1)
+visual = 3
+slot = ExtResource("slot")
+healing = 2

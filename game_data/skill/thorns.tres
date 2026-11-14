@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[resource]
+script = ExtResource("1")
+id = "thorns"
+display_name = "Бамбуковый страж"
+description = "На 4 контратаки призывает стража: он отвечает обидчику на 2 урона, даже если удар принят щитом. Не защищает HP сам по себе."
+icon = "♧"
+color = Color(0.44, 0.62, 0.26, 1)
+visual = 8
+slot = ExtResource("slot")
+price = 90
+required_stars = 6
+reflect_damage = 2
+reflect_charges = 4

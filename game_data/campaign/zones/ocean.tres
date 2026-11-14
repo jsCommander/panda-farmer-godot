@@ -1,0 +1,147 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_kraken.svg" id="boss"]
+[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+
+[sub_resource type="Resource" id="nouns"]
+script = ExtResource("deck")
+id = "ocean_nouns"
+title = "Коралловый риф"
+instruction = "Найди перевод"
+prompts = PackedStringArray("рыба", "краб", "ракушка", "кит", "лодка", "море", "песок", "осьминог")
+answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
+
+[sub_resource type="Resource" id="adjectives"]
+script = ExtResource("deck")
+id = "ocean_adjectives"
+title = "В глубине"
+instruction = "Найди перевод"
+prompts = PackedStringArray("длинный хвост", "короткий хвост", "глубокое море", "мелкая вода", "синее море", "маленькая рыба", "большой кит", "холодная вода")
+answers = PackedStringArray("a long tail", "a short tail", "a deep sea", "shallow water", "a blue sea", "a small fish", "a big whale", "cold water")
+
+[sub_resource type="Resource" id="verbs"]
+script = ExtResource("deck")
+id = "ocean_verbs"
+title = "Подводная экспедиция"
+instruction = "Найди перевод действия"
+prompts = PackedStringArray("плавать", "нырять", "найти ракушку", "прятаться", "помогать", "рыба плывёт", "посмотри на кита", "открой коробку")
+answers = PackedStringArray("swim", "dive", "find a shell", "hide", "help", "the fish swims", "look at the whale", "open the box")
+
+[sub_resource type="Resource" id="math"]
+script = ExtResource("deck")
+id = "ocean_math"
+title = "Сундуки сокровищ"
+instruction = "Реши пример"
+prompts = PackedStringArray("27 + 15", "42 − 18", "36 + 27", "73 − 28", "48 + 16", "61 − 34", "59 + 24", "82 − 46")
+answers = PackedStringArray("42", "24", "63", "45", "64", "27", "83", "36")
+
+[sub_resource type="Resource" id="quiz"]
+script = ExtResource("deck")
+id = "ocean_quiz"
+title = "Кто живёт в океане"
+instruction = "Выбери ответ на английском"
+prompts = PackedStringArray("Чем дышит дельфин?", "Кто из этих животных — млекопитающее?", "Зачем осьминог меняет окраску?", "Что защищает тело краба?", "Какая вода в океане?", "Кто строит коралловые рифы?", "Чем рыба отталкивается от воды?", "Где морская черепаха откладывает яйца?")
+answers = PackedStringArray("With lungs", "A whale", "To hide", "A shell", "Salty", "Coral polyps", "With fins", "On the beach")
+
+[sub_resource type="Resource" id="gaps"]
+script = ExtResource("deck")
+id = "ocean_gaps"
+title = "Послание с глубины"
+instruction = "Заполни пропуск английским словом"
+prompts = PackedStringArray("Жабрами под водой дышит ___.", "Боком по дну ходит ___ с клешнями.", "На берегу лежит пустая морская ___.", "Фонтан брызг выпускает огромный ___.", "По воде на вёслах плывёт ___.", "За пляжем до горизонта тянется синее ___.", "Под ногами на пляже шуршит ___.", "Восемь щупалец есть у ___.")
+answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
+
+[sub_resource type="Resource" id="review"]
+script = ExtResource("deck")
+id = "ocean_review"
+title = "Кракен глубин"
+instruction = "Вспомни английские слова"
+prompts = PackedStringArray("рыба", "ракушка", "осьминог", "длинный хвост", "глубокое море", "маленькая рыба", "плавать", "нырять", "найти ракушку", "рыба плывёт")
+answers = PackedStringArray("fish", "shell", "octopus", "a long tail", "a deep sea", "a small fish", "swim", "dive", "find a shell", "the fish swims")
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("level")
+id = "hearth"
+display_name = "Коралловый риф"
+description = "Встречаем морских обитателей и запоминаем их английские названия."
+topic_tag = "Английский · существительные"
+map_position = Vector2(1315, 465)
+encounter = ExtResource("balance")
+deck = SubResource("nouns")
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("level")
+id = "ocean_adjectives"
+display_name = "В глубине"
+description = "Описываем океан: глубину, цвет и размеры его обитателей."
+topic_tag = "Английский · прилагательные"
+map_position = Vector2(1385, 370)
+encounter = ExtResource("balance")
+deck = SubResource("adjectives")
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("level")
+id = "ocean_verbs"
+display_name = "Подводная экспедиция"
+description = "Ныряем, ищем ракушки и соединяем знакомые слова в короткие фразы."
+topic_tag = "Английский · глаголы и фразы"
+map_position = Vector2(1510, 330)
+encounter = ExtResource("balance")
+deck = SubResource("verbs")
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("level")
+id = "ocean_math"
+display_name = "Сундуки сокровищ"
+description = "Складываем и вычитаем двузначные числа с переходом через десяток."
+topic_tag = "Математика · переход через десяток"
+map_position = Vector2(1640, 365)
+encounter = ExtResource("balance")
+deck = SubResource("math")
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("level")
+id = "ocean_quiz"
+display_name = "Кто живёт в океане"
+description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
+topic_tag = "Окружающий мир · океан"
+map_position = Vector2(1740, 460)
+encounter = ExtResource("balance")
+deck = SubResource("quiz")
+
+[sub_resource type="Resource" id="l_gaps"]
+script = ExtResource("level")
+id = "ocean_gaps"
+display_name = "Послание с глубины"
+description = "В морском послании не хватает слов. Восстанови русские фразы, выбирая английские названия."
+topic_tag = "Английский · слово в контексте"
+map_position = Vector2(1545, 565)
+encounter = ExtResource("balance")
+deck = SubResource("gaps")
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("level")
+id = "ocean_boss"
+display_name = "Кракен глубин"
+description = "Из глубин поднялся кракен. Знакомые слова помогут поразить его три цели."
+topic_tag = "Босс · повторение английского"
+map_position = Vector2(1660, 550)
+encounter = ExtResource("balance")
+deck = SubResource("review")
+is_boss = true
+boss_texture = ExtResource("boss")
+boss_target_rig = ExtResource("target")
+
+[resource]
+script = ExtResource("zone")
+id = "ocean"
+display_name = "Подводный мир"
+theme_name = "Океан"
+description = "Коралловые рифы, сокровища и тайны глубин."
+encounter = ExtResource("balance")
+map_position = Vector2(1390, 230)
+color = Color(0.25, 0.58, 0.66, 1)
+levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])

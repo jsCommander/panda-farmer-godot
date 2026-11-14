@@ -35,7 +35,15 @@ func _check(condition: bool, message: String) -> void:
 
 func _session(seed_value: int = 10, config: BattleData = CONFIG) -> BattleSession:
 	var session: BattleSession = BattleSession.new()
-	session.start(config, 1, seed_value)
+	var fixture: BattleData = config.duplicate()
+	fixture.defeat_target = 0
+	fixture.replenish_enemies = false
+	fixture.enemies = []
+	for enemy: CombatantData in config.enemies:
+		var small_enemy: CombatantData = enemy.duplicate()
+		small_enemy.max_health = 2
+		fixture.enemies.append(small_enemy)
+	session.start(fixture, 1, seed_value)
 	return session
 
 
@@ -48,7 +56,7 @@ func _wrong_slot(session: BattleSession) -> int:
 
 func _test_content() -> void:
 	_check(CONFIG.validate().is_empty(), "Demo config validates")
-	_check(CONFIG.deck.entries.size() == 12, "Demo has 12 entries")
+	_check(CONFIG.deck.entries.size() == 8, "First zone has eight food words")
 	var invalid: BattleData = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	invalid.deck.entries[1].answer = invalid.deck.entries[0].answer
 	_check(not invalid.validate().is_empty(), "Ambiguous answers are rejected")
@@ -158,14 +166,21 @@ func _test_level_integration() -> void:
 	config.impact_duration = 0.01
 	config.return_duration = 0.01
 	config.feedback_duration = 0.01
+	config.defeat_target = 0
+	config.replenish_enemies = false
+	for enemy: CombatantData in config.enemies:
+		enemy.max_health = 2
 	var level: Node2D = LEVEL.instantiate()
 	level.battle = config
+	level.use_campaign_selection = false
+	level.use_profile_skills = false
+	level.record_rewards = false
 	get_tree().root.add_child(level)
 	await get_tree().process_frame
 	var controller: BattleController = level.get_node("BattleController")
 	_check(controller.session != null, "Level starts independently without a GameManager")
 	var hud: Control = level.get_node("CanvasLayer/BattleHud")
-	_check(hud.get_node("QuestionPanel/QuestionContent/PromptLabel").text == controller.session.entry.prompt,
+	_check(hud.get_node("QuestionPanel/PromptLabel").text == controller.session.entry.prompt,
 		"HUD displays current prompt")
 	var wrong: int = _wrong_slot(controller.session)
 	var button: Button = level.get_node("Arena/Enemy%d/AnswerButton" % (wrong + 1))
@@ -195,6 +210,7 @@ func _test_level_integration() -> void:
 	level.queue_free()
 	await get_tree().process_frame
 	level = LEVEL.instantiate()
+	level.record_rewards = false
 	get_tree().root.add_child(level)
 	await get_tree().process_frame
 	_check(level.get_node("BattleController").session.turns == 0, "Fresh level has no inherited session state")

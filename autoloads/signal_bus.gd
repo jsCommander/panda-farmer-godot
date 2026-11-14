@@ -12,6 +12,21 @@ signal turn_presented(battle_id: int, turn_id: int)
 signal battle_finished(session: BattleSession)
 signal audio_toggle_requested
 signal audio_mute_changed(muted: bool)
+signal map_requested
+signal zone_requested(id: String)
+signal level_requested(id: String)
+signal shop_requested
+signal loadout_requested
+signal profile_changed
+signal cosmetic_purchase_requested(id: String)
+signal cosmetic_equip_requested(id: String)
+signal cosmetic_unequip_requested(slot: int)
+signal skill_equip_requested(slot: int, id: String)
+signal skill_purchase_requested(id: String)
+signal skill_presented(activation: SkillActivation)
+signal coin_pickup_presented(origin: Vector2, amount: int)
+signal player_health_presented(health: int)
+signal save_failed(reason: String)
 
 # --- Lifecycle ---
 

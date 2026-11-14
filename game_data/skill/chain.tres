@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[resource]
+script = ExtResource("1")
+id = "chain"
+display_name = "Цепная реакция"
+description = "3 точных разряда добивают самых слабых. После победы над целью остаток урона переходит дальше. Плата за точность — меньше общего урона."
+icon = "∞"
+color = Color(0.54, 0.48, 0.8, 1)
+visual = 9
+slot = ExtResource("slot")
+price = 75
+required_stars = 6
+ricochet_damage = 3

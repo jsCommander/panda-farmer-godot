@@ -5,6 +5,6 @@
 script = ExtResource("1")
 id = "sheep_peach"
 display_name = "Персиковая овечка"
-max_health = 2
+max_health = 10
 rig_scene = ExtResource("2")
 tint = Color(1, 0.87, 0.8, 1)

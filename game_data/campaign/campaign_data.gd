@@ -1,0 +1,58 @@
+class_name CampaignData extends BaseGameData
+
+@export var title: String
+@export var zones: Array[ZoneData] = []
+@export var skill_slots: Array[SkillSlotData] = []
+@export var default_skills: Array[SkillData] = []
+@export_range(0, 10000) var starting_coins: int = 0
+
+
+func validate() -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if zones.is_empty():
+		errors.append("Campaign must contain zones.")
+	var ids: Dictionary[String, bool] = {}
+	var level_ids: Dictionary[String, bool] = {}
+	for zone: ZoneData in zones:
+		if zone == null or zone.id.is_empty() or zone.encounter == null:
+			errors.append("Zone requires an id and encounter.")
+			continue
+		if ids.has(zone.id):
+			errors.append("Duplicate zone: %s" % zone.id)
+		ids[zone.id] = true
+		errors.append_array(zone.encounter.validate())
+		if zone.levels.is_empty():
+			errors.append("Zone requires levels: %s" % zone.id)
+		for level: CampaignLevelData in zone.levels:
+			if level == null or level.id.is_empty() or level.encounter == null:
+				errors.append("Level requires an id and encounter.")
+				continue
+			if level_ids.has(level.id):
+				errors.append("Duplicate level: %s" % level.id)
+			level_ids[level.id] = true
+			if level.display_name.is_empty() or level.topic_tag.is_empty():
+				errors.append("Level needs a title and topic: %s" % level.id)
+			if level.is_boss and (level.boss_texture == null or level.boss_target_rig == null):
+				errors.append("Boss needs a body and target rig: %s" % level.id)
+			errors.append_array(level.create_encounter().validate())
+	if skill_slots.size() != 3 or default_skills.size() != 3:
+		errors.append("Campaign needs three skill slots.")
+	for index: int in skill_slots.size():
+		if skill_slots[index] == null or skill_slots[index].kind != index:
+			errors.append("Slots must be attack, support, ultimate.")
+		else:
+			errors.append_array(skill_slots[index].validate())
+	for index: int in default_skills.size():
+		var skill: SkillData = default_skills[index]
+		if skill == null or skill.slot == null or skill.slot.kind != index or skill.price != 0:
+			errors.append("Default skill is missing.")
+		else:
+			errors.append_array(skill.validate())
+	return errors
+
+
+func all_levels() -> Array[CampaignLevelData]:
+	var result: Array[CampaignLevelData] = []
+	for zone: ZoneData in zones:
+		result.append_array(zone.levels)
+	return result

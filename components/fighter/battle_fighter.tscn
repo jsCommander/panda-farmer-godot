@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://components/traits/clickable_trait.tscn" id="3"]
+[ext_resource type="Script" path="res://components/fighter/fighter_status.gd" id="status"]
+[ext_resource type="Script" path="res://components/effects/ailment_effect.gd" id="ailment"]
 
 [sub_resource type="Gradient" id="shadow_gradient"]
 colors = PackedColorArray(0.2, 0.3, 0.18, 0.18, 0.2, 0.3, 0.18, 0)
@@ -21,6 +23,21 @@ color = Color(0.24, 0.35, 0.2, 0.13)
 [node name="Visual" type="Node2D" parent="."]
 unique_name_in_owner = true
 
+[node name="AilmentEffect" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -120)
+script = ExtResource("ailment")
+
+[node name="Overhead" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -385)
+z_index = 20
+
+[node name="StatusEffects" type="Node2D" parent="Overhead"]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("status")
+
 [node name="Shield" type="Polygon2D" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -36,12 +53,14 @@ default_color = Color(0.96, 0.98, 1, 1)
 [node name="AnswerButton" type="Button" parent="."]
 unique_name_in_owner = true
 offset_left = -145.0
-offset_top = -325.0
+offset_top = -300.0
 offset_right = 145.0
-offset_bottom = -240.0
+offset_bottom = -220.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"Answer"
-text = "1   apple"
+text = "apple"
+shortcut_in_tooltip = false
+autowrap_mode = 3
 
 [node name="NameLabel" type="Label" parent="."]
 unique_name_in_owner = true
@@ -63,13 +82,14 @@ offset_bottom = 118.0
 unique_name_in_owner = true
 visible = false
 offset_left = -180.0
-offset_top = -230.0
+offset_top = -190.0
 offset_right = 180.0
-offset_bottom = -175.0
+offset_bottom = -146.0
+z_index = 20
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(1, 1, 0.96, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 
 [node name="ClickableTrait" parent="." instance=ExtResource("3")]

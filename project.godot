@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Panda · Learning Battle"
-run/main_scene="res://levels/battle/battle_level.tscn"
+run/main_scene="res://levels/world/world_map.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,8 @@ buses/default_bus_layout="res://game_kit/resources/default_audio_bus_layout.tres
 
 SB="*res://autoloads/signal_bus.gd"
 DR="*res://autoloads/data_registry.gd"
+SD="*res://autoloads/save_data.gd"
+PD="*res://autoloads/player_data.gd"
 AM="*res://autoloads/audio_manager.gd"
 
 [display]

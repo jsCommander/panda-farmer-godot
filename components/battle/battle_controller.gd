@@ -5,6 +5,8 @@ class_name BattleController extends Node
 var session: BattleSession
 var _config: BattleData
 var _battle_id: int = 0
+var _skills: Array[SkillData] = []
+var _slots: Array[SkillSlotData] = []
 
 # --- Lifecycle ---
 
@@ -16,7 +18,7 @@ func _ready() -> void:
 # --- Handlers ---
 
 func _on_answer_selected(slot: int) -> void:
-	if session == null:
+	if session == null or get_tree().paused:
 		return
 	var turn: BattleTurn = session.answer(slot)
 	if turn == null:
@@ -28,7 +30,7 @@ func _on_answer_selected(slot: int) -> void:
 
 func _on_restart_requested() -> void:
 	if _config != null:
-		start(_config)
+		start(_config, _skills, _slots)
 
 
 func _on_turn_presented(battle_id: int, turn_id: int) -> void:
@@ -46,18 +48,30 @@ func _on_turn_presented(battle_id: int, turn_id: int) -> void:
 
 # --- Public ---
 
-func start(config: BattleData) -> void:
+func start(config: BattleData, skills: Array[SkillData] = [], slots: Array[SkillSlotData] = []) -> void:
 	if config == null:
 		Log.log_error(name, "Assign a BattleData .tres to this level.")
 		return
 	var errors: PackedStringArray = config.validate()
+	if skills.size() != slots.size():
+		errors.append("Each skill requires a slot rule.")
+	for index: int in mini(skills.size(), slots.size()):
+		if skills[index] == null or slots[index] == null or skills[index].slot == null:
+			errors.append("Missing skill or slot.")
+			continue
+		errors.append_array(skills[index].validate())
+		errors.append_array(slots[index].validate())
+		if skills[index].slot.kind != slots[index].kind or slots[index].kind != index:
+			errors.append("Skill does not fit this slot.")
 	if not errors.is_empty():
 		Log.log_error(name, "Invalid battle: %s" % "; ".join(errors))
 		return
 	_config = config
+	_skills = skills.duplicate()
+	_slots = slots.duplicate()
 	_battle_id += 1
 	session = BattleSession.new()
-	session.start(config, _battle_id)
+	session.start(config, _battle_id, -1, _skills, _slots)
 	Log.log_info(name, "Starting battle: %s" % config.id)
 	SB.battle_started.emit(config)
 	SB.battle_changed.emit(session)

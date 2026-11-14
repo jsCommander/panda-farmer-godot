@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="BattleFeedback" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="BattleFeedback" load_steps=6 format=3]
 [ext_resource type="Script" path="res://game_data/battle/battle_feedback.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/music/pickupCoin.wav" id="2"]
-[ext_resource type="AudioStream" path="res://assets/music/explosion.wav" id="3"]
-[ext_resource type="AudioStream" path="res://assets/music/powerUp.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/punch.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/block.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/counter.ogg" id="5"]
 [resource]
 script = ExtResource("1")
-hit_sound = ExtResource("2")
-block_sound = ExtResource("3")
-counter_sound = ExtResource("3")
-win_sound = ExtResource("4")
-lose_sound = ExtResource("3")
+hit_sound = ExtResource("3")
+block_sound = ExtResource("4")
+counter_sound = ExtResource("5")
+win_sound = ExtResource("2")
+lose_sound = ExtResource("4")
+coin_sound = ExtResource("2")
 volume = 0.4
 hit_color = Color(0.36, 0.73, 0.59, 1)
 block_color = Color(0.49, 0.58, 0.84, 1)

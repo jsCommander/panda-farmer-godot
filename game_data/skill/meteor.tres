@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[resource]
+script = ExtResource("1")
+id = "meteor"
+display_name = "Метеоритный дождь"
+description = "1 урон каждому врагу и горение: ещё 1 урон после следующего ответа. Звёздный осколок даёт 1 защиты."
+icon = "☄"
+color = Color(0.82, 0.48, 0.26, 1)
+visual = 6
+slot = ExtResource("slot")
+area_damage = 1
+shielding = 1
+burn_damage = 1
+burn_turns = 1
+ailments_hit_all = true

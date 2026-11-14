@@ -1,25 +1,54 @@
 extends BaseAudioManager
 
+const PROFILE: AudioProfile = preload("res://game_data/audio/default_audio.tres")
+
 # --- State ---
 
 var _volume: float = 0.5
 var muted: bool = false
+var _last_hover: int = 0
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	super._ready()
+	crossfade_duration = PROFILE.crossfade_seconds
+	register_music(Constants.Music.MAP, PROFILE.map_music)
+	register_music(Constants.Music.BATTLE, PROFILE.battle_music)
+	for id: int in [Constants.Sfx.CLICK, Constants.Sfx.HOVER, Constants.Sfx.EQUIP, Constants.Sfx.MENU_OPEN, Constants.Sfx.MENU_CLOSE]:
+		register_sfx(id, PROFILE.click)
+	for id: int in [Constants.Sfx.PURCHASE, Constants.Sfx.SPAWN, Constants.Sfx.SKILL_SUPPORT]:
+		register_sfx(id, PROFILE.coin)
+	for id: int in [Constants.Sfx.DASH, Constants.Sfx.SKILL_ATTACK]:
+		register_sfx(id, PROFILE.dash)
+	register_sfx(Constants.Sfx.ULTIMATE, PROFILE.explosion)
+	register_sfx(Constants.Sfx.BURN, PROFILE.explosion)
+	register_sfx(Constants.Sfx.POISON, PROFILE.click)
+	register_sfx(Constants.Sfx.FREEZE, PROFILE.dash)
+	_apply_volume("Music", SD.music_volume)
+	_apply_volume("Sfx", SD.sfx_volume)
+	muted = SD.sfx_volume == 0.0
 	SB.battle_started.connect(_on_battle_started)
 	SB.audio_toggle_requested.connect(_on_audio_toggle_requested)
+	get_tree().node_added.connect(_watch_ui)
 
 
 func _exit_tree() -> void:
 	stop_battle_sfx()
+	for id: int in Constants.Sfx.values():
+		stop_sfx(id)
+	if _crossfade_tween != null:
+		_crossfade_tween.kill()
+	for player: AudioStreamPlayer in [_active_music_player, _standby_music_player]:
+		player.stop()
+		player.stream = null
 
 # --- Handlers ---
 
 func _on_battle_started(config: BattleData) -> void:
 	stop_battle_sfx()
+	if _current_music_id != Constants.Music.BATTLE:
+		play_playlist([Constants.Music.BATTLE])
 	var feedback: BattleFeedback = config.feedback
 	_volume = feedback.volume
 	register_sfx(Constants.Sfx.HIT, feedback.hit_sound)
@@ -27,14 +56,39 @@ func _on_battle_started(config: BattleData) -> void:
 	register_sfx(Constants.Sfx.COUNTER, feedback.counter_sound)
 	register_sfx(Constants.Sfx.WIN, feedback.win_sound)
 	register_sfx(Constants.Sfx.LOSE, feedback.lose_sound)
+	register_sfx(Constants.Sfx.COIN, feedback.coin_sound)
 
 
 func _on_audio_toggle_requested() -> void:
-	muted = not muted
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("Sfx"), muted)
-	SB.audio_mute_changed.emit(muted)
+	set_sfx_volume(1.0 if muted else 0.0)
 
 # --- Public ---
+
+func play_map_music() -> void:
+	if _current_music_id != Constants.Music.MAP:
+		play_playlist([Constants.Music.MAP])
+
+
+func play_ui_sfx(id: Constants.Sfx = Constants.Sfx.CLICK) -> void:
+	play_sfx(id, 0.035, PROFILE.ui_gain)
+
+func set_music_volume(value: float) -> void:
+	SD.save_audio(value, SD.sfx_volume)
+	_apply_volume("Music", SD.music_volume)
+
+
+func set_sfx_volume(value: float) -> void:
+	SD.save_audio(SD.music_volume, value)
+	_apply_volume("Sfx", SD.sfx_volume)
+	muted = SD.sfx_volume == 0.0
+	SB.audio_mute_changed.emit(muted)
+
+
+func _apply_volume(bus_name: String, value: float) -> void:
+	var index: int = AudioServer.get_bus_index(bus_name)
+	AudioServer.set_bus_mute(index, value == 0.0)
+	var gain: float = PROFILE.music_gain if bus_name == "Music" else 1.0
+	AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.001, value * gain)))
 
 func play_battle_sfx(id: Constants.Sfx) -> void:
 	if _sfx_registry.get(id) != null:
@@ -42,8 +96,30 @@ func play_battle_sfx(id: Constants.Sfx) -> void:
 
 
 func stop_battle_sfx() -> void:
-	_sfx_queue.clear()
-	for id: int in Constants.Sfx.values():
+	# Keep UI confirmation sounds alive across restart/scene navigation.
+	for id: int in [Constants.Sfx.HIT, Constants.Sfx.BLOCK, Constants.Sfx.COUNTER,
+		Constants.Sfx.WIN, Constants.Sfx.LOSE, Constants.Sfx.COIN, Constants.Sfx.DASH,
+		Constants.Sfx.SPAWN, Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT, Constants.Sfx.ULTIMATE,
+		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE]:
 		stop_sfx(id)
 	for player: AudioStreamPlayer in _sfx_available_players:
 		player.stream = null
+
+# --- UI feedback ---
+
+func _watch_ui(node: Node) -> void:
+	if node is BaseButton:
+		node.pressed.connect(func() -> void: play_ui_sfx())
+		node.mouse_entered.connect(_ui_hover)
+		node.focus_entered.connect(_ui_hover)
+	elif node is Slider:
+		node.drag_started.connect(func() -> void: play_ui_sfx())
+		node.drag_ended.connect(func(_changed: bool) -> void: play_ui_sfx())
+
+
+func _ui_hover() -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_hover < 100:
+		return
+	_last_hover = now
+	play_sfx(Constants.Sfx.HOVER, 0.02, PROFILE.ui_gain * 0.25)

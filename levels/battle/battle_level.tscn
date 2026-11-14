@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://levels/battle/battle_level.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="data"]
@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
 [ext_resource type="PackedScene" path="res://components/ui/battle_hud.tscn" id="hud"]
 [ext_resource type="Texture2D" path="res://assets/battle/arena.svg" id="background"]
+[ext_resource type="PackedScene" path="res://components/effects/skill_effect.tscn" id="effect"]
+[ext_resource type="PackedScene" path="res://components/effects/combat_effect.tscn" id="combat_effect"]
+[ext_resource type="PackedScene" path="res://components/ui/pause_menu_host.tscn" id="pause"]
 
 [node name="BattleLevel" type="Node2D"]
 script = ExtResource("level")
@@ -21,6 +24,11 @@ unique_name_in_owner = true
 
 [node name="Arena" type="Node2D" parent="."]
 script = ExtResource("presenter")
+
+[node name="BossBody" type="Sprite2D" parent="Arena"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(1310, 655)
 
 [node name="Player" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
@@ -42,3 +50,11 @@ position = Vector2(1640, 795)
 layer = 2
 
 [node name="BattleHud" parent="CanvasLayer" instance=ExtResource("hud")]
+
+[node name="SkillEffect" parent="Arena" instance=ExtResource("effect")]
+unique_name_in_owner = true
+
+[node name="CombatEffect" parent="Arena" instance=ExtResource("combat_effect")]
+unique_name_in_owner = true
+
+[node name="PauseMenuHost" parent="." instance=ExtResource("pause")]

@@ -1,0 +1,540 @@
+extends Node
+
+var _checks: int = 0
+var _failures: int = 0
+
+
+func _ready() -> void:
+	if SD.enabled:
+		push_error("Run campaign tests with -- --test-profile to protect real progress.")
+		get_tree().quit(1)
+		return
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_test_content()
+	_test_skills()
+	_test_combos_and_shield()
+	_test_special_effects()
+	_test_ailments()
+	_test_balance_simulation()
+	_test_rewards()
+	_test_profile_codec()
+	_test_shop_and_loadout()
+	_test_campaign_progress()
+	_test_save_roundtrip()
+	await _test_navigation()
+	AM.stop_battle_sfx()
+	await get_tree().create_timer(0.1).timeout
+	print("Campaign tests: %d checks, %d failures" % [_checks, _failures])
+	get_tree().quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, description: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+		push_error("FAIL: " + description)
+
+
+func _fresh_profile() -> void:
+	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.selected_zone_id = ""
+	PD.selected_level_id = ""
+
+
+func _large_session(skill: SkillData = null) -> BattleSession:
+	var config: BattleData = DR.campaign.zones[0].encounter.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	config.defeat_target = 0
+	config.replenish_enemies = false
+	for enemy: CombatantData in config.enemies:
+		enemy.max_health = 100
+	var session: BattleSession = BattleSession.new()
+	var loadout: Array[SkillData] = DR.campaign.default_skills.duplicate()
+	if skill != null:
+		loadout[skill.slot.kind] = skill
+	session.start(config, 1, 42, loadout, DR.campaign.skill_slots)
+	return session
+
+
+func _correct(session: BattleSession, count: int = 1) -> BattleTurn:
+	var last: BattleTurn
+	for index: int in count:
+		last = session.answer(session.options.find(session.entry))
+		session.finish_turn()
+	return last
+
+
+func _wrong(session: BattleSession) -> BattleTurn:
+	for slot: int in session.options.size():
+		if session.enemy_health[slot] > 0 and session.options[slot] != session.entry:
+			var result: BattleTurn = session.answer(slot)
+			session.finish_turn()
+			return result
+	return null
+
+
+func _won_session(zone: ZoneData, mistakes: int = 0) -> BattleSession:
+	return _won_level(zone.levels[0], mistakes)
+
+
+func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
+	var session: BattleSession = BattleSession.new()
+	session.start(level.create_encounter(), 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+	for index: int in mistakes:
+		_wrong(session)
+	var safety: int = 0
+	while not session.is_finished() and safety < 100:
+		_correct(session)
+		safety += 1
+	return session
+
+
+func _test_content() -> void:
+	_check(DR.campaign.validate().is_empty(), "Campaign validates")
+	_check(DR.campaign.zones.size() == 5 and DR.campaign.all_levels().size() == 35, "Five zones with thirty-five locations")
+	_check(DR.skills.size() == 11 and DR.cosmetics.size() == 8, "Eleven skills and eight cosmetics")
+	var cyrillic: RegEx = RegEx.new()
+	cyrillic.compile("[А-Яа-яЁё]")
+	var english_word: RegEx = RegEx.new()
+	english_word.compile("^[A-Za-z]+$")
+	var decks: Dictionary = {}
+	for zone: ZoneData in DR.campaign.zones:
+		_check(zone.levels.size() == 7 and zone.levels.back().is_boss, "Six lessons and a boss per zone")
+		var gap_lessons: int = 0
+		for level: CampaignLevelData in zone.levels:
+			decks[level.deck.id] = true
+			_check(level.deck.question_entries().size() == (10 if level.is_boss else 8), "Complete lesson deck: " + level.id)
+			var battle: BattleData = level.create_encounter()
+			_check(battle.id == level.id and battle.deck == level.deck, "Each lesson gets its own encounter")
+			if level.id.ends_with("_quiz"):
+				for question: LearningEntry in level.deck.question_entries():
+					_check(cyrillic.search(question.answer) == null, "Quiz answers are in English: " + question.id)
+			if level.id.ends_with("_gaps"):
+				gap_lessons += 1
+				for question: LearningEntry in level.deck.question_entries():
+					_check(question.prompt.count("___") == 1 and cyrillic.search(question.prompt) != null,
+						"Russian phrase has exactly one missing word: " + question.id)
+					_check(english_word.search(question.answer) != null,
+						"Missing-word answer is one English word, not a number: " + question.id)
+			if level.is_boss:
+				_check(battle.boss_texture != null and battle.enemies.size() == 3, "One boss body with three targets")
+				_check(battle.enemies[0].rig_scene == level.boss_target_rig and battle.enemies[0] != level.encounter.enemies[0], "Boss never edits shared enemy content")
+		_check(gap_lessons == 1 and zone.levels[zone.levels.size() - 2].id == zone.id + "_gaps",
+			"Each zone has a missing-word lesson immediately before its boss")
+		var hit_time: float = zone.encounter.approach_duration + zone.encounter.impact_duration + zone.encounter.return_duration
+		_check(hit_time + zone.encounter.feedback_duration >= 0.6 and hit_time + zone.encounter.feedback_duration <= 0.8, "Standard hit has a readable pace without a long wait")
+		_check(hit_time * 2 + zone.encounter.feedback_duration >= 1.0 and hit_time * 2 + zone.encounter.feedback_duration <= 1.4, "Mistake gives both attacks time to read")
+		for enemy: CombatantData in zone.encounter.enemies:
+			_check(enemy.max_health == 10, "Each sheep has ten HP")
+	_check(decks.size() == 35, "Every location has its own deck")
+
+
+func _test_skills() -> void:
+	for skill: SkillData in DR.skills.values():
+		_check(skill.validate().is_empty(), "Content validates: " + skill.id)
+		_check(is_equal_approx(skill.point_cost(), skill.slot.power_budget), "Exact point budget: " + skill.id)
+		var session: BattleSession = _large_session(skill)
+		session.player_health = 4
+		var turn: BattleTurn
+		if skill.slot.kind == Constants.SkillKind.SUPPORT:
+			for index: int in skill.slot.threshold:
+				turn = _wrong(session)
+		else:
+			turn = _correct(session, skill.slot.threshold)
+		_check(turn.skills.size() == 1 and turn.skills[0].skill == skill, "Typed trigger: " + skill.id)
+		var effect: SkillActivation = turn.skills[0]
+		_check(effect.healing == mini(3 if skill.slot.kind == Constants.SkillKind.SUPPORT else 1, skill.healing), "Skill healing matches data: " + skill.id)
+		_check(effect.shielding == skill.shielding, "Skill shield matches data: " + skill.id)
+		var damage: int = 0
+		for amount: int in effect.enemy_damage:
+			damage += amount
+		_check(damage == skill.target_damage + skill.area_damage * 3 + skill.distributed_damage + skill.ricochet_damage, "Skill damage matches data: " + skill.id)
+		_check(effect.freeze_charges == skill.freeze_charges and effect.reflect_charges == skill.reflect_charges, "Special charges match data")
+		_check(session.turns == skill.slot.threshold and session.correct_answers <= session.turns, "Skills do not generate answers")
+	var lightning: BattleSession = _large_session(DR.skills["lightning"])
+	var bolt: BattleTurn = _correct(lightning, 4)
+	_check(bolt.skills[0].enemy_damage == [2, 1, 1], "Lightning divides a fixed budget among living enemies")
+	var fireball: BattleSession = _large_session(DR.skills["fireball"])
+	_correct(fireball, 3)
+	var target: int = fireball.options.find(fireball.entry)
+	fireball.enemy_health[target] = 1
+	var fire: BattleTurn = _correct(fireball)
+	_check(fire.skills[0].enemy_damage[target] == 0 and fire.skills[0].enemy_damage.has(2), "Fireball retargets if basic hit kills target")
+	var invalid: SkillData = DR.skills["fireball"].duplicate()
+	invalid.target_damage += 1
+	_check(not invalid.validate().is_empty(), "Over-budget skill rejected")
+	invalid.target_damage = 1
+	_check(not invalid.validate().is_empty(), "Under-budget skill rejected too")
+
+
+func _test_combos_and_shield() -> void:
+	var session: BattleSession = _large_session(DR.skills["shield"])
+	_correct(session, 2)
+	_wrong(session)
+	_check(session.charges == [2, 1, 0] and session.combo == 0, "Mistake preserves attack charge, charges support, resets only ult")
+	_correct(session, 2)
+	_check(session.offensive_skills_triggered == 1 and session.charges == [0, 1, 2], "Four total correct answers activate attack across mistakes")
+	_wrong(session)
+	_correct(session)
+	var saved_hp: int = session.player_health
+	var rescue: BattleTurn = _wrong(session)
+	_check(rescue.skills.size() == 1 and rescue.skills[0].skill.id == "shield", "Support counts separated errors")
+	_check(rescue.player_damage == 0 and session.player_health == saved_hp and session.shield == 1,
+		"Support shield blocks the triggering counter, not just later ones")
+	_check(session.charges[0] == 1 and session.charges[1] == 0, "Support neither resets nor fills attack")
+	_correct(session, 6)
+	_check(session.combo == 6 and session.charges[2] == 0, "Ult activates after six consecutive correct answers")
+	var ult_count: int = session.skills_triggered
+	_correct(session, 6)
+	_check(session.combo == 12 and session.skills_triggered > ult_count, "Ult repeats on a continuing streak")
+	var lethal: BattleSession = _large_session(DR.skills["shield"])
+	_wrong(lethal)
+	_wrong(lethal)
+	lethal.player_health = 1
+	var saved: BattleTurn = _wrong(lethal)
+	_check(lethal.player_health == 1 and saved.player_damage == 0 and not lethal.is_finished(), "Support saves a lethal third-error counter")
+	var healing: BattleSession = _large_session()
+	_wrong(healing)
+	_wrong(healing)
+	var heal: BattleTurn = _wrong(healing)
+	_check(heal.skills[0].healing == 2 and healing.player_health == 4, "Starter support heals even without a single correct answer")
+	healing.shield = healing.config.max_shield
+	_check(healing.player_health <= healing.config.player.max_health, "Healing never exceeds max HP")
+	var both: BattleSession = _large_session()
+	_correct(both, 11)
+	var twelfth: BattleTurn = _correct(both)
+	_check(twelfth.skills.size() == 2 and twelfth.skills[0].slot == 0 and twelfth.skills[1].slot == 2,
+		"Attack and ult can activate on the same answer in a deterministic order")
+
+
+func _test_special_effects() -> void:
+	var frozen: BattleSession = _large_session(DR.skills["ice"])
+	_correct(frozen, 6)
+	var shield_before: int = frozen.shield
+	var miss: BattleTurn = _wrong(frozen)
+	_check(miss.counter_frozen and miss.player_damage == 0 and frozen.freeze_charges == 3, "Freeze cancels a counter and consumes one charge")
+	_check(frozen.shield == shield_before and frozen.combo == 0 and frozen.charges[1] == 1, "Frozen mistake still counts, without spending shield")
+	var guardian: BattleSession = _large_session(DR.skills["thorns"])
+	_correct(guardian, 6)
+	guardian.shield = 1
+	var reflected: BattleTurn = _wrong(guardian)
+	_check(reflected.reflected_damage == 2 and reflected.player_damage == 0 and guardian.reflect_charges == 3, "Guardian retaliates through shield, consumes a charge")
+	var advice: BattleSession = _large_session(DR.skills["renewal"])
+	_wrong(advice)
+	_wrong(advice)
+	_wrong(advice)
+	_check(advice.hint_visible and advice.hint_charges == 1, "Advice exposes two next answers")
+	_correct(advice)
+	_check(advice.hint_visible and advice.hint_charges == 0, "Second hint is available for the next question")
+	_correct(advice)
+	_check(not advice.hint_visible, "Hints expire after exactly two questions")
+	var chain: BattleSession = _large_session(DR.skills["chain"])
+	_correct(chain, 3)
+	chain.enemy_health.assign([1, 1, 100])
+	var strike: BattleTurn = _correct(chain)
+	var effect: SkillActivation = strike.skills[0]
+	_check(effect.enemy_damage.has(1) and chain.alive_count() == 1, "Ricochet executes weak targets and carries remaining damage")
+	var single: BattleSession = _large_session(DR.skills["lightning"])
+	_correct(single, 3)
+	single.enemy_health.assign([0, 0, 100])
+	single.options = [null, null, single.entry]
+	var bolt: BattleTurn = _correct(single)
+	_check(bolt.skills[0].enemy_damage == [0, 0, 4], "Lightning concentrates its whole budget on a lone survivor")
+
+
+func _test_ailments() -> void:
+	for id: String in ["fireball", "poison"]:
+		var skill: SkillData = DR.skills[id]
+		var session: BattleSession = _large_session(skill)
+		session.skills[2] = DR.skills["ice"] # Keep later ticks free of meteor applications.
+		var application: BattleTurn = _correct(session, 4)
+		var effect: SkillActivation = application.skills[0]
+		var affected: int = effect.applied_burn.find(true) if id == "fireball" else effect.applied_poison.find(true)
+		_check(affected >= 0 and not application.burn_damage.has(1) and not application.poison_damage.has(1), "New ailment waits for the next answer: " + id)
+		var duration: int = skill.burn_turns if id == "fireball" else skill.poison_turns
+		for index: int in duration:
+			var tick: BattleTurn = _correct(session)
+			_check((tick.burn_damage[affected] if id == "fireball" else tick.poison_damage[affected]) == 1, "Ailment ticks once per answer: " + id)
+		_check((session.enemy_burn_turns[affected] if id == "fireball" else session.enemy_poison_turns[affected]) == 0, "Ailment expires on schedule: " + id)
+	var refreshed: BattleSession = _large_session()
+	_correct(refreshed, 4)
+	refreshed.charges[0] = 3
+	var burning_slot: int = refreshed.enemy_burn_turns.find(2)
+	var correct_slot: int = refreshed.options.find(refreshed.entry)
+	var swap: LearningEntry = refreshed.options[burning_slot]
+	refreshed.options[burning_slot] = refreshed.entry
+	refreshed.options[correct_slot] = swap
+	_correct(refreshed)
+	_check(refreshed.enemy_burn_turns[burning_slot] == 2, "Reapplication refreshes burning instead of stacking turns")
+	var combined: SkillData = DR.skills["fireball"].duplicate()
+	combined.target_damage = 0
+	combined.burn_turns = 1
+	combined.poison_damage = 1
+	combined.poison_turns = 3
+	_check(combined.validate().is_empty(), "Combined ailments obey the same four-point budget")
+	var replacement: BattleSession = _large_session()
+	replacement.skills[0] = combined
+	replacement.config.replenish_enemies = true
+	replacement.config.defeat_target = 6
+	var applied: BattleTurn = _correct(replacement, 4)
+	var victim: int = applied.skills[0].applied_burn.find(true)
+	replacement.enemy_health[victim] = 1
+	correct_slot = replacement.options.find(replacement.entry)
+	if correct_slot == victim:
+		var other: int = (victim + 1) % replacement.options.size()
+		swap = replacement.options[other]
+		replacement.options[other] = replacement.entry
+		replacement.options[victim] = swap
+	var death: BattleTurn = _correct(replacement)
+	_check(death.burn_damage[victim] == 1 and death.poison_damage[victim] == 0 and death.defeated_slots.count(victim) == 1, "Burning kill cannot also be claimed as a poison kill")
+	_check(replacement.kill_coins_earned == replacement.config.coins_per_enemy and replacement.enemy_generations[victim] == 1, "Periodic kill pays once and replaces the enemy")
+	_check(replacement.enemy_burn_turns[victim] == 0 and replacement.enemy_poison_turns[victim] == 0, "Replacement never inherits the previous enemy's ailments")
+	replacement.start(replacement.config, 2, 42)
+	_check(not replacement.enemy_burn_turns.has(1) and not replacement.enemy_poison_turns.has(1), "Restart clears all ailments")
+
+
+func _test_balance_simulation() -> void:
+	# No support may sustain deliberate mistakes indefinitely; every starter helps a struggling player.
+	for id: String in ["heal", "shield", "renewal"]:
+		var session: BattleSession = _large_session(DR.skills[id])
+		while not session.is_finished() and session.turns < 30:
+			_wrong(session)
+		_check(session.state == Constants.BattleState.DEFEAT and session.turns > 5 and session.turns < 20,
+			"Support extends survival but cannot farm infinite mistakes: " + id)
+	var combinations: int = 0
+	for attack: SkillData in DR.skills.values():
+		if attack.slot.kind != Constants.SkillKind.ATTACK:
+			continue
+		for support: SkillData in DR.skills.values():
+			if support.slot.kind != Constants.SkillKind.SUPPORT:
+				continue
+			for ultimate: SkillData in DR.skills.values():
+				if ultimate.slot.kind != Constants.SkillKind.ULTIMATE:
+					continue
+				var battle: BattleSession = BattleSession.new()
+				battle.start(DR.campaign.zones[0].encounter, 1, 42, [attack, support, ultimate], DR.campaign.skill_slots)
+				while not battle.is_finished() and battle.turns < 60:
+					_correct(battle)
+				_check(battle.state == Constants.BattleState.VICTORY and battle.turns >= 10 and battle.turns <= 60,
+					"Perfect-play pacing within bounds: %s/%s/%s" % [attack.id, support.id, ultimate.id])
+				combinations += 1
+	_check(combinations == 45, "All 45 legal loadouts simulated")
+
+
+func _test_rewards() -> void:
+	var zone: ZoneData = DR.campaign.zones[0]
+	var perfect: BattleSession = _won_session(zone)
+	_check(perfect.reward.stars == 3 and perfect.skills_triggered > 0, "Perfect battle yields three stars and combo bonuses")
+	_check(perfect.reward.coins > zone.encounter.base_coins, "Combo increases coin reward")
+	var imperfect: BattleSession = _won_session(zone, 1)
+	_check(imperfect.reward.stars == 2, "One mistake prevents three stars")
+	_check(imperfect.reward.coins > 0 and imperfect.reward.coins < perfect.reward.coins, "Mistakes lower but do not remove victory reward")
+	var weak: BattleSession = _large_session(DR.skills["heal"])
+	weak.state = Constants.BattleState.VICTORY
+	weak.turns = 10
+	weak.correct_answers = 5
+	_check(BattleBalance.reward(weak).stars == 1, "Low-accuracy victory yields one star")
+	var lost: BattleSession = _large_session(DR.skills["heal"])
+	lost.start(lost.config, 1, 42)
+	for index: int in 5:
+		_wrong(lost)
+	_check(lost.reward.stars == 0 and lost.reward.coins == 0, "Losing without damage earns nothing")
+	var supported: BattleSession = _large_session()
+	_wrong(supported)
+	_wrong(supported)
+	_wrong(supported)
+	supported.state = Constants.BattleState.VICTORY
+	_check(BattleBalance.reward(supported).combo_multiplier == 1.0, "Support activation does not increase coin multiplier")
+
+
+func _test_profile_codec() -> void:
+	var profile: CampaignProfile = CampaignProfile.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	_check(profile.coins == 0 and profile.skill_slots == ["fireball", "heal", "meteor"], "Defaults come from campaign resource")
+	_check(profile.owned_skills.size() == 3, "Only three starter skills owned")
+	_check(profile.is_zone_unlocked(0, DR.campaign) and not profile.is_zone_unlocked(1, DR.campaign), "Only first zone starts unlocked")
+	profile.coins = 123
+	profile.stars["meadow"] = 3
+	profile.owned_cosmetics.append("sword")
+	profile.equipped_cosmetics[Constants.CosmeticSlot.HAND] = "sword"
+	profile.owned_skills.append("ice")
+	profile.skill_slots[2] = "ice"
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(profile.serialize()))
+	var restored: CampaignProfile = CampaignProfile.new()
+	restored.restore(saved, DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.coins == 123 and restored.stars["meadow"] == 3, "Coins and stars survive JSON roundtrip")
+	_check(restored.equipped_cosmetics[Constants.CosmeticSlot.HAND] == "sword" and restored.skill_slots[2] == "ice" and restored.owned_skills.has("ice"), "Clothes, skill ownership and slots survive roundtrip")
+	restored.restore({"coins": -100, "stars": [], "owned_cosmetics": ["unknown"],
+		"equipped_cosmetics": {"0": "sword"}, "skill_slots": ["unknown", null], "last_zone": 42},
+		DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.coins == 0 and restored.owned_cosmetics.is_empty() and restored.equipped_cosmetics.is_empty(), "Malformed or unknown save values are sanitized")
+	_check(restored.skill_slots == ["fireball", "heal", "meteor"], "Invalid skill slots fall back independently")
+	_check(not restored.is_zone_unlocked(-1, DR.campaign) and not restored.is_zone_unlocked(5, DR.campaign), "Invalid zone index rejected")
+	restored.restore({"version": 1, "coins": 200, "stars": {"meadow": 3},
+		"skill_slots": ["lightning", "heal", "shield"]}, DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.coins == 200 and restored.stars["meadow"] == 3, "V1 migration preserves money and progress")
+	_check(restored.skill_slots == ["lightning", "shield", "meteor"] and restored.owned_skills.has("lightning"), "V1 choices are rehomed and grandfathered, not all skills unlocked")
+	restored.restore({"version": 2, "owned_skills": ["unknown"], "skill_slots": ["lightning", "meteor", "heal"]}, DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.skill_slots == ["fireball", "heal", "meteor"], "Unowned or wrong-type saved skills rejected")
+	restored.restore({"version": 2, "coins": 72, "stars": {"meadow": 3, "pastures": 2},
+		"owned_skills": ["ice"], "skill_slots": ["fireball", "heal", "ice"], "last_zone": "pastures"},
+		DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.last_zone == "robots" and restored.last_level == "pastures", "V2 last zone migrates to first lesson")
+	_check(restored.stars.get("pastures", 0) == 2 and restored.stars.get("forest_boss", 0) == 0 and restored.owned_skills.has("ice"), "V3 retains old progress and purchases without granting new lessons")
+
+
+func _test_shop_and_loadout() -> void:
+	_fresh_profile()
+	SB.cosmetic_purchase_requested.emit("farmer_hat")
+	_check(PD.profile.coins == 0 and PD.profile.owned_cosmetics.is_empty(), "Cannot buy with insufficient coins")
+	PD.profile.coins = 100
+	SB.cosmetic_purchase_requested.emit("farmer_hat")
+	_check(PD.profile.coins == 60 and PD.profile.owned_cosmetics == ["farmer_hat"], "Purchase debits exact price once")
+	SB.cosmetic_purchase_requested.emit("farmer_hat")
+	_check(PD.profile.coins == 60, "Duplicate purchase does not charge twice")
+	_check(PD.profile.equipped_cosmetics[Constants.CosmeticSlot.HEAD] == "farmer_hat", "Purchase auto-equips cosmetic")
+	SB.cosmetic_unequip_requested.emit(Constants.CosmeticSlot.HEAD)
+	_check(PD.profile.equipped_cosmetics.is_empty(), "Can remove equipped cosmetic")
+	SB.cosmetic_equip_requested.emit("sword")
+	_check(PD.profile.equipped_cosmetics.is_empty(), "Unowned cosmetic cannot be equipped")
+	SB.cosmetic_equip_requested.emit("farmer_hat")
+	_check(PD.profile.equipped_cosmetics[Constants.CosmeticSlot.HEAD] == "farmer_hat", "Owned cosmetic can be re-equipped for free")
+	SB.skill_equip_requested.emit(0, "lightning")
+	_check(PD.profile.skill_slots[0] == "fireball", "Cannot equip an unowned skill")
+	SB.skill_purchase_requested.emit("lightning")
+	_check(PD.profile.coins == 15 and PD.profile.skill_slots[0] == "lightning", "Skill purchase pays exact price and auto-equips matching slot")
+	SB.skill_purchase_requested.emit("lightning")
+	_check(PD.profile.coins == 15, "Skill purchase cannot charge twice")
+	SB.skill_purchase_requested.emit("shield")
+	_check(not PD.profile.owned_skills.has("shield"), "Skill purchase checks wallet")
+	PD.profile.coins = 1000
+	SB.skill_purchase_requested.emit("ice")
+	_check(not PD.profile.owned_skills.has("ice") and PD.profile.coins == 1000, "Cannot bypass progression gate with money")
+	PD.profile.stars["meadow"] = 3
+	PD.profile.stars["pastures"] = 3
+	for skill: SkillData in DR.skills.values():
+		SB.skill_purchase_requested.emit(skill.id)
+		SB.skill_equip_requested.emit(skill.slot.kind, skill.id)
+		_check(PD.loadout()[skill.slot.kind] == skill, "Can buy and equip eligible skill: " + skill.id)
+	var before: Array[String] = PD.profile.skill_slots.duplicate()
+	SB.skill_equip_requested.emit(-1, "fireball")
+	SB.skill_equip_requested.emit(3, "fireball")
+	SB.skill_equip_requested.emit(0, "missing")
+	SB.skill_equip_requested.emit(0, "heal")
+	SB.skill_equip_requested.emit(1, "meteor")
+	_check(PD.profile.skill_slots == before, "Invalid skill selection is ignored")
+	var rig: PandaRig = load("res://components/rigs/panda_rig.tscn").instantiate()
+	add_child(rig)
+	_check(rig.head_item.texture == DR.cosmetics["farmer_hat"].texture and not rig.left_ear.visible, "Rig renders hat and hides ears")
+	_check(DR.campaign.zones[0].encounter.hit_damage == 1 and DR.campaign.zones[0].encounter.player.max_health == 5, "Wardrobe cannot alter attack or health")
+	rig.queue_free()
+
+
+func _test_campaign_progress() -> void:
+	_fresh_profile()
+	_check(not PD.select_level("pastures"), "Cannot enter locked location")
+	var imperfect: BattleSession = _won_session(DR.campaign.zones[0], 1)
+	_check(PD.complete_battle(imperfect, "meadow"), "Completed battle grants rewards")
+	_check(not PD.profile.is_zone_unlocked(1, DR.campaign), "Two stars do not unlock next zone")
+	var coins: int = PD.profile.coins
+	_check(not PD.complete_battle(imperfect, "meadow") and PD.profile.coins == coins, "Same result cannot be claimed twice")
+	for lesson: CampaignLevelData in DR.campaign.all_levels():
+		_check(PD.select_level(lesson.id), "Unlocked lesson is selectable: " + lesson.id)
+		var session: BattleSession = _won_level(lesson)
+		_check(PD.complete_battle(session, lesson.id), "Lesson completion recorded: " + lesson.id)
+		_check(PD.profile.stars[lesson.id] == 3, "Best star rating recorded")
+	var replay: BattleSession = _won_session(DR.campaign.zones[0], 1)
+	coins = PD.profile.coins
+	PD.complete_battle(replay, "meadow")
+	_check(PD.profile.stars["meadow"] == 3 and PD.profile.coins > coins, "Replay earns coins without lowering best stars")
+	_check(DR.cosmetics["farmer_hat"].price == 40 and DR.skills["lightning"].distributed_damage == 4, "Shared content resources remain unchanged")
+
+
+func _test_save_roundtrip() -> void:
+	var original_path: String = SD.save_path
+	var path: String = "user://campaign_test_%d.json" % OS.get_process_id()
+	SD.save_path = path
+	SD.enabled = true
+	_check(SD.save_data(PD.profile.serialize()) == OK, "Save writes atomically")
+	var data: Dictionary = SD.load_data()
+	_check(data.get("coins") == PD.profile.coins, "Save reloads coin balance")
+	_check(data.get("version") == ProfileUtils.SAVE_VERSION and not data.is_empty(), "Current save version is accepted by the file loader")
+	_check(data.get("last_level") == PD.profile.last_level, "Last location survives saving and loading from disk")
+	var restored: CampaignProfile = CampaignProfile.new()
+	restored.restore(data, DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.stars == PD.profile.stars and restored.owned_skills == PD.profile.owned_skills,
+		"Current save reloads progress and purchased skills, not a fresh profile")
+	SD.save_data(PD.profile.serialize())
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string("corrupt")
+	file.close()
+	_check(not SD.load_data().is_empty(), "Corrupt primary recovers backup")
+	SD.enabled = false
+	SD.save_path = original_path
+	for suffix: String in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(path + suffix)
+
+
+func _test_navigation() -> void:
+	_fresh_profile()
+	var map: Node = load(Constants.MAP_SCENE).instantiate()
+	get_tree().root.add_child(map)
+	get_tree().current_scene = map
+	await get_tree().process_frame
+	var view: Control = map.get_node("CanvasLayer/WorldMapView")
+	var markers: Node = view.get_node("Markers")
+	_check(markers.get_child_count() == 35 and not view.get_node("LevelCard").visible,
+		"One map renders thirty-five anonymous points, with no card initially")
+	_check(not markers.get_child(1).disabled and not PD.profile.is_level_unlocked(markers.get_child(1).level.id, DR.campaign),
+		"Locked points can be previewed without launching a battle")
+	SB.shop_requested.emit()
+	_check(view.get_node("ShopPanel").visible, "Shop opens as overlay on map")
+	_check(view.get_node("ShopPanel").get_node("Panel/Content/Body/Scroll/ItemGrid").get_child_count() == 8, "Shop displays all cosmetics")
+	view.get_node("ShopPanel").hide()
+	SB.loadout_requested.emit()
+	_check(view.get_node("LoadoutPanel").visible, "Loadout opens as overlay")
+	_check(view.get_node("LoadoutPanel").get_node("Panel/Content/Scroll/SkillGrid").get_child_count() == 5, "Loadout displays only five matching attack skills")
+	view.get_node("LoadoutPanel").hide()
+	markers.get_child(0).pressed.emit()
+	await get_tree().create_timer(0.1).timeout
+	_check(get_tree().current_scene == map and view.get_node("LevelCard").visible, "Arrival opens a card instead of starting combat")
+	view.get_node("LevelCard/Content/PlayButton").pressed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var level: Node = get_tree().current_scene
+	_check(level != null and level.name == "BattleLevel", "Map choice loads battle scene")
+	if level == null or level.name != "BattleLevel":
+		return
+	var quick: BattleData = level.battle.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	quick.approach_duration = 0.01
+	quick.impact_duration = 0.01
+	quick.return_duration = 0.01
+	quick.feedback_duration = 0.01
+	quick.skill_duration = 0.01
+	quick.ultimate_duration = 0.01
+	quick.status_tick_duration = 0.01
+	var controller: BattleController = level.get_node("BattleController")
+	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
+	var safety: int = 0
+	while not controller.session.is_finished() and safety < 60:
+		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await get_tree().create_timer(0.13).timeout
+		safety += 1
+	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
+	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
+	SB.map_requested.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	map = get_tree().current_scene
+	_check(map != null and map.name == "WorldMap", "Result returns to map")
+	if map != null and map.name == "WorldMap":
+		view = map.get_node("CanvasLayer/WorldMapView")
+		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
+		_check(view.get_node("Wallet/MapCoins").text == str(PD.profile.coins), "Returned map shows updated coins")
+		map.queue_free()
+		await get_tree().process_frame

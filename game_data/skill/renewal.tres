@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[resource]
+script = ExtResource("1")
+id = "renewal"
+display_name = "Добрый совет"
+description = "Восстанавливает 1 HP и подсвечивает верный ответ на двух следующих ходах. Помогает не только выжить, но и разобраться."
+icon = "✚"
+color = Color(0.38, 0.72, 0.55, 1)
+visual = 7
+slot = ExtResource("slot")
+price = 60
+required_stars = 0
+healing = 1
+hints = 2

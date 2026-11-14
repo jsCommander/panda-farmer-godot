@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://components/ui/loadout_panel.gd" id="1"]
+
+[node name="LoadoutPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.15, 0.23, 0.17, 0.4)
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 1840.0
+offset_bottom = 1040.0
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "Навыки панды"
+
+[node name="CloseButton" type="Button" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Готово  ×"
+
+[node name="Info" type="Label" parent="Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Атака копит верные ответы. Поддержка копит ошибки. Только ульте нужна серия без ошибок."
+
+[node name="Slots" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Slot1Button" type="Button" parent="Panel/Content/Slots"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="Slot2Button" type="Button" parent="Panel/Content/Slots"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="Slot3Button" type="Button" parent="Panel/Content/Slots"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="SlotHint" type="Label" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SkillGrid" type="GridContainer" parent="Panel/Content/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16

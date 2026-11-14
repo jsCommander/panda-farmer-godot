@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/images/panda/panda_body.png" id="body"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/panda_r_leg.png" id="leg"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/panda/panda_eyes_normal.png" id="eyes"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/panda_eyes_closed.png" id="closed"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/panda_mouth.png" id="mouth"]
+[ext_resource type="Script" path="res://components/rigs/panda_rig.gd" id="script"]
 
 [sub_resource type="SpriteFrames" id="blink"]
 animations = [{"frames": [{"duration": 5.0, "texture": ExtResource("eyes")}, {"duration": 0.3, "texture": ExtResource("closed")}], "loop": true, "name": &"blink", "speed": 1.0}]
@@ -17,6 +18,7 @@ animations = [{"frames": [{"duration": 5.0, "texture": ExtResource("eyes")}, {"d
 [node name="PandaRig" type="Node2D"]
 position = Vector2(0, -160)
 scale = Vector2(0.64, 0.64)
+script = ExtResource("script")
 
 [node name="LeftLeg" type="Sprite2D" parent="."]
 position = Vector2(53, 181)
@@ -29,11 +31,13 @@ offset = Vector2(18, 26)
 texture = ExtResource("leg")
 
 [node name="RightEar" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(-112, -115)
 offset = Vector2(-7, -10)
 texture = ExtResource("right_ear")
 
 [node name="LeftEar" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(101, -143)
 offset = Vector2(6, -5)
 texture = ExtResource("left_ear")
@@ -59,6 +63,17 @@ autoplay = "blink"
 [node name="Mouth" type="Sprite2D" parent="."]
 position = Vector2(23, 26)
 texture = ExtResource("mouth")
+
+[node name="HeadItem" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-14, -151)
+
+[node name="HandAnchor" type="Node2D" parent="."]
+position = Vector2(-87, 155)
+rotation = 1.62077
+
+[node name="HandItem" type="Sprite2D" parent="HandAnchor"]
+unique_name_in_owner = true
 
 [node name="RightHand" type="Sprite2D" parent="."]
 position = Vector2(-108, 29)

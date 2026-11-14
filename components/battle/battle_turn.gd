@@ -11,3 +11,26 @@ var expected_answer: String
 var selected_answer: String
 var player_health: int
 var enemy_health: Array[int] = []
+var base_enemy_health: Array[int] = []
+var skills: Array[SkillActivation] = []
+var combo: int = 0
+var shield: int = 0
+var absorbed_damage: int = 0
+var player_damage: int = 0
+var base_player_health: int = 0
+var charges: Array[int] = []
+var counter_frozen: bool = false
+var freeze_charges: int = 0
+var reflect_charges: int = 0
+var hint_charges: int = 0
+var reflected_damage: int = 0
+var defeated_slots: Array[int] = []
+var action_enemy_health: Array[int] = []
+var after_burn_health: Array[int] = []
+var burn_damage: Array[int] = []
+var poison_damage: Array[int] = []
+var enemy_burn_turns: Array[int] = []
+var enemy_poison_turns: Array[int] = []
+var action_burn_turns: Array[int] = []
+var action_poison_turns: Array[int] = []
+var after_burn_turns: Array[int] = []
