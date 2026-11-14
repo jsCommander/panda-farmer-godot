@@ -34,6 +34,12 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	shutdown()
+
+
+func shutdown() -> void:
+	# Stop before quitting so the audio thread can release active MP3 playbacks.
+	_playlist.clear()
 	stop_battle_sfx()
 	for id: int in Constants.Sfx.values():
 		stop_sfx(id)

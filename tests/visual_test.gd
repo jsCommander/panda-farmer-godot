@@ -25,6 +25,13 @@ func _run() -> void:
 	await get_tree().create_timer(0.2).timeout
 	var controller: BattleController = level.get_node("BattleController")
 	await _capture("01-battle")
+	_press_escape()
+	await get_tree().process_frame
+	assert(get_tree().paused, "Escape must pause the battle")
+	await _capture("01-pause")
+	_press_escape()
+	await get_tree().process_frame
+	assert(not get_tree().paused, "A second Escape must resume the battle")
 	var slot: int = controller.session.options.find(controller.session.entry)
 	var key: InputEventKey = InputEventKey.new()
 	key.physical_keycode = KEY_1 + slot
@@ -53,7 +60,7 @@ func _run() -> void:
 	await _capture("04-victory")
 	level.queue_free()
 	await get_tree().process_frame
-	AM.stop_battle_sfx()
+	AM.shutdown()
 	await get_tree().create_timer(0.1).timeout
 	print("Visual smoke test passed; screenshots: %s" % _output)
 	get_tree().quit()
@@ -64,3 +71,14 @@ func _capture(label: String) -> void:
 	var path: String = _output.path_join(label + ".png")
 	get_viewport().get_texture().get_image().save_png(path)
 	print("Screenshot: %s" % path)
+
+
+func _press_escape() -> void:
+	var key: InputEventKey = InputEventKey.new()
+	key.keycode = KEY_ESCAPE
+	key.physical_keycode = KEY_ESCAPE
+	key.pressed = true
+	Input.parse_input_event(key)
+	var released: InputEventKey = key.duplicate()
+	released.pressed = false
+	Input.parse_input_event(released)

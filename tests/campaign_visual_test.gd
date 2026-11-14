@@ -42,7 +42,7 @@ func _run() -> void:
 	await _capture("04-ultimate-shop")
 	view.get_node("LoadoutPanel").hide()
 	view.get_node("Markers").get_child(0).pressed.emit()
-	await get_tree().create_timer(0.15).timeout
+	await view.get_node("LevelCard").visibility_changed
 	await _capture("04-location-card")
 	view.get_node("LevelCard/Content/PlayButton").pressed.emit()
 	await _scene_ready()
@@ -84,6 +84,7 @@ func _run() -> void:
 	SB.map_requested.emit()
 	await _scene_ready()
 	await _capture("08-map-unlocked")
+	await _capture_new_lessons()
 	# Render every visual variant, not only the three equipped skills.
 	var effect: SkillEffect = load("res://components/effects/skill_effect.tscn").instantiate()
 	get_tree().current_scene.add_child(effect)
@@ -94,10 +95,44 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 	get_tree().current_scene.queue_free()
 	await get_tree().process_frame
-	AM.stop_battle_sfx()
+	AM.shutdown()
 	await get_tree().create_timer(0.1).timeout
-	print("Campaign visual smoke test passed: purchases, typed slots, mistake rescue, attack, ultimate, reward, all ten VFX.")
+	print("Campaign visual smoke test passed: purchases, typed slots, mistake rescue, rewards, five missing-word lessons, bosses, burn/poison/freeze, all eleven skill VFX.")
 	get_tree().quit()
+
+
+func _capture_new_lessons() -> void:
+	# Replace the map: its CanvasLayer would otherwise cover the battle arena.
+	get_tree().current_scene.queue_free()
+	await get_tree().process_frame
+	var level: Node = load(Constants.BATTLE_SCENE).instantiate()
+	level.record_rewards = false
+	level.use_campaign_selection = false
+	get_tree().root.add_child(level)
+	get_tree().current_scene = level
+	var controller: BattleController = level.get_node("BattleController")
+	for zone: ZoneData in DR.campaign.zones:
+		var lesson: CampaignLevelData = DR.level_by_id(zone.id + "_gaps")
+		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		await _capture("09-" + lesson.id)
+		assert(level.get_node("CanvasLayer/BattleHud/QuestionPanel/PromptLabel").text.contains("___"))
+		for index: int in controller.session.options.size():
+			assert(level.get_node("Arena/Enemy%d/AnswerButton" % (index + 1)).text == controller.session.options[index].answer)
+		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		await _capture("10-" + zone.id + "-boss")
+	var loadout: Array[SkillData] = [DR.skills["poison"], DR.skills["heal"], DR.skills["ice"]]
+	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), loadout, DR.campaign.skill_slots)
+	for answer: int in 6:
+		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await SB.turn_presented
+	assert(controller.session.freeze_charges > 0 and controller.session.enemy_poison_turns.has(1))
+	await _capture("11-poison-and-freeze")
+	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), DR.campaign.default_skills, DR.campaign.skill_slots)
+	for answer: int in 4:
+		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await SB.turn_presented
+	assert(controller.session.enemy_burn_turns.has(2))
+	await _capture("12-burning")
 
 
 func _scene_ready() -> void:

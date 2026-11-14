@@ -25,7 +25,7 @@ func _run() -> void:
 	_test_campaign_progress()
 	_test_save_roundtrip()
 	await _test_navigation()
-	AM.stop_battle_sfx()
+	AM.shutdown()
 	await get_tree().create_timer(0.1).timeout
 	print("Campaign tests: %d checks, %d failures" % [_checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
@@ -36,6 +36,13 @@ func _check(condition: bool, description: String) -> void:
 	if not condition:
 		_failures += 1
 		push_error("FAIL: " + description)
+
+
+func _wait_for(condition: Callable, timeout_seconds: float = 3.0) -> bool:
+	var deadline: int = Time.get_ticks_msec() + int(timeout_seconds * 1000)
+	while not condition.call() and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	return condition.call()
 
 
 func _fresh_profile() -> void:
@@ -499,12 +506,14 @@ func _test_navigation() -> void:
 	_check(view.get_node("LoadoutPanel").get_node("Panel/Content/Scroll/SkillGrid").get_child_count() == 5, "Loadout displays only five matching attack skills")
 	view.get_node("LoadoutPanel").hide()
 	markers.get_child(0).pressed.emit()
-	await get_tree().create_timer(0.1).timeout
-	_check(get_tree().current_scene == map and view.get_node("LevelCard").visible, "Arrival opens a card instead of starting combat")
+	var arrived: bool = await _wait_for(func() -> bool: return view.get_node("LevelCard").visible)
+	_check(arrived and get_tree().current_scene == map, "Arrival opens a card instead of starting combat")
+	if not arrived:
+		return
 	view.get_node("LevelCard/Content/PlayButton").pressed.emit()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().process_frame
+	var map_id: int = map.get_instance_id()
+	await _wait_for(func() -> bool:
+		return get_tree().current_scene != null and get_tree().current_scene.get_instance_id() != map_id)
 	var level: Node = get_tree().current_scene
 	_check(level != null and level.name == "BattleLevel", "Map choice loads battle scene")
 	if level == null or level.name != "BattleLevel":

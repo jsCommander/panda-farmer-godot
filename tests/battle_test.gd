@@ -20,7 +20,7 @@ func _run() -> void:
 	_test_victory_and_resources()
 	_test_other_subject()
 	await _test_level_integration()
-	AM.stop_battle_sfx()
+	AM.shutdown()
 	await get_tree().create_timer(0.1).timeout
 	print("Battle tests: %d checks, %d failures" % [_checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
