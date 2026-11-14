@@ -4,8 +4,10 @@ class_name LearningDeck extends BaseGameData
 @export var instruction: String
 @export var entries: Array[LearningEntry] = []
 ## Compact, subject-independent authoring for larger courses. Use these OR entries.
-@export var prompts: PackedStringArray = []
-@export var answers: PackedStringArray = []
+# Keep the default's Variant type packed too: an Array default makes editor
+# placeholders discard authored strings when resources are exported to binary.
+@export var prompts: PackedStringArray = PackedStringArray()
+@export var answers: PackedStringArray = PackedStringArray()
 
 
 func question_entries() -> Array[LearningEntry]:

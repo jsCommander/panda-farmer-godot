@@ -1,31 +1,72 @@
 #!/bin/bash
 
-# Check if Godot is installed
-if ! command -v godot &>/dev/null; then
-    echo "Error: Godot is not installed. Please install it first."
+set -euo pipefail
+
+PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+EXPORT_PATH="${PROJECT_DIR}/releases/android/Panda.apk"
+BUILD_DIR="${PROJECT_DIR}/.godot/android-build"
+
+if [[ -n "${GODOT_BIN:-}" ]]; then
+    GODOT="${GODOT_BIN}"
+elif command -v godot >/dev/null 2>&1; then
+    GODOT="$(command -v godot)"
+elif [[ -x "/Applications/Godot.app/Contents/MacOS/Godot" ]]; then
+    GODOT="/Applications/Godot.app/Contents/MacOS/Godot"
+else
+    echo "Error: Godot not found. Install Godot or set GODOT_BIN to its executable." >&2
     exit 1
 fi
 
-# Variables
-EXPORT_NAME="android"
-RELEASE_FOLDER="./releases"
-EXPORT_PATH="${RELEASE_FOLDER}/${EXPORT_NAME}"
-APK_NAME="Panda.apk"
+# Keep machine-specific toolchain paths out of the export preset.
+if [[ -z "${JAVA_HOME:-}" ]] && command -v brew >/dev/null 2>&1; then
+    JAVA_CANDIDATE="$(brew --prefix)/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+    if [[ -x "${JAVA_CANDIDATE}/bin/java" ]]; then
+        export JAVA_HOME="${JAVA_CANDIDATE}"
+    fi
+fi
+if [[ -z "${JAVA_HOME:-}" && -x /usr/libexec/java_home ]]; then
+    export JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || true)"
+fi
+if [[ -z "${ANDROID_HOME:-}" ]]; then
+    for SDK_CANDIDATE in "${ANDROID_SDK_ROOT:-}" "${HOME}/Library/Android/sdk" "${HOME}/Android/Sdk"; do
+        if [[ -n "${SDK_CANDIDATE}" && -d "${SDK_CANDIDATE}/platform-tools" ]]; then
+            export ANDROID_HOME="${SDK_CANDIDATE}"
+            break
+        fi
+    done
+fi
 
-clean() {
-    echo "Cleaning build directory..."
-    rm -rf "${EXPORT_PATH}"
-    mkdir -p "${EXPORT_PATH}"
-}
+mkdir -p "$(dirname -- "${EXPORT_PATH}")" "${BUILD_DIR}"
 
-build() {
-    echo "Building APK for Android..."
-    godot --export-debug --headless "Android" "${EXPORT_PATH}/${APK_NAME}"
-}
+echo "Configuring Android toolchain..."
+"${GODOT}" --headless --path "${PROJECT_DIR}" \
+    --script res://scripts/build/configure_android.gd -- --test-profile
 
-echo "Starting Android build process..."
-clean
-build
+echo "Importing project resources..."
+"${GODOT}" --headless --path "${PROJECT_DIR}" --editor --import -- --test-profile
 
-echo "Android build process completed."
-echo "Your Android APK is now available in ${EXPORT_PATH}/${APK_NAME}"
+# Godot's conversion cache does not notice changed script property defaults.
+# Invalidate only generated cache indexes, never source resources or save data.
+for CACHE_INDEX in "${PROJECT_DIR}/.godot/exported/"*/file_cache; do
+    if [[ -f "${CACHE_INDEX}" ]]; then
+        rm -- "${CACHE_INDEX}"
+    fi
+done
+
+echo "Building debug APK for Android (ARM64)..."
+"${GODOT}" --headless --path "${PROJECT_DIR}" --export-debug "Android" "${BUILD_DIR}/Panda.apk"
+
+if [[ ! -s "${BUILD_DIR}/Panda.apk" ]]; then
+    echo "Error: Godot did not produce an APK." >&2
+    exit 1
+fi
+
+echo "Checking startup, questions and characters from the actual APK..."
+"${GODOT}" --headless --path "${PROJECT_DIR}" \
+    --script res://scripts/build/extract_apk_pack.gd -- \
+    "${BUILD_DIR}/Panda.apk" "${BUILD_DIR}/exported-assets.zip" --test-profile
+"${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
+    res://tests/export_test.tscn -- --test-profile
+
+mv -f "${BUILD_DIR}/Panda.apk" "${EXPORT_PATH}"
+echo "Android APK is ready: ${EXPORT_PATH}"
