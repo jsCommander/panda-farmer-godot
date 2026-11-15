@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://components/ui/battle_hud.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/panda_portrait.svg" id="portrait"]
 [ext_resource type="Texture2D" path="res://assets/battle/coin.svg" id="coin"]
 [ext_resource type="Script" path="res://components/effects/coin_flight.gd" id="flight"]
+[ext_resource type="Script" path="res://components/ui/battle_progress.gd" id="progress"]
 
 [node name="BattleHud" type="Control"]
 layout_mode = 3
@@ -140,9 +141,9 @@ horizontal_alignment = 1
 
 [node name="QuestionPanel" type="PanelContainer" parent="."]
 offset_left = 620.0
-offset_top = 54.0
+offset_top = 128.0
 offset_right = 1510.0
-offset_bottom = 250.0
+offset_bottom = 324.0
 mouse_filter = 2
 
 [node name="PromptLabel" type="Label" parent="QuestionPanel"]
@@ -155,23 +156,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
 
-[node name="Goal" type="HBoxContainer" parent="."]
-offset_left = 1610.0
-offset_top = 62.0
-offset_right = 1856.0
-offset_bottom = 122.0
-theme_override_constants/separation = 14
-
-[node name="Flag" type="Label" parent="Goal"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "⚑"
-
-[node name="ProgressLabel" type="Label" parent="Goal"]
+[node name="BattleProgress" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0 / 6"
+offset_left = 650.0
+offset_top = 24.0
+offset_right = 1480.0
+offset_bottom = 98.0
+mouse_filter = 2
+script = ExtResource("progress")
 
 [node name="CoinFlight" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -221,6 +213,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="StarsLabel" type="Label" parent="ResultOverlay/ResultPanel/Content"]
 unique_name_in_owner = true

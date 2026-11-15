@@ -5,5 +5,5 @@
 <path d="M340 320Q315 80 500 55q185 25 160 265l-60 100H400z" fill="#78a6ae" stroke="#466f87" stroke-width="12"/>
 <g fill="#edf3d8" stroke="#466f87" stroke-width="7"><ellipse cx="443" cy="205" rx="36" ry="44"/><ellipse cx="557" cy="205" rx="36" ry="44"/></g>
 <g fill="#34566d"><ellipse cx="452" cy="210" rx="12" ry="24"/><ellipse cx="548" cy="210" rx="12" ry="24"/><path d="M475 355q25 16 50 0l-25 30z"/></g>
-<g fill="#476e88" stroke="#d2e9d8" stroke-width="5"><circle cx="170" cy="290" r="72"/><circle cx="500" cy="290" r="72"/><circle cx="830" cy="290" r="72"/></g>
+<g fill="none" stroke="#7da7b3" stroke-width="58" stroke-linecap="round"><path d="M169 347q-38-58 2-104m660 104q38-58-2-104"/></g>
 </svg>

@@ -13,6 +13,8 @@ func validate() -> PackedStringArray:
 		errors.append("Campaign must contain zones.")
 	var ids: Dictionary[String, bool] = {}
 	var level_ids: Dictionary[String, bool] = {}
+	var available_stars: int = 0
+	var previous_gate: int = 0
 	for zone: ZoneData in zones:
 		if zone == null or zone.id.is_empty() or zone.encounter == null:
 			errors.append("Zone requires an id and encounter.")
@@ -20,6 +22,10 @@ func validate() -> PackedStringArray:
 		if ids.has(zone.id):
 			errors.append("Duplicate zone: %s" % zone.id)
 		ids[zone.id] = true
+		if zone.required_stars < previous_gate or zone.required_stars > available_stars:
+			errors.append("Zone star gate must increase and be reachable: %s" % zone.id)
+		previous_gate = zone.required_stars
+		available_stars += zone.levels.size() * 3
 		errors.append_array(zone.encounter.validate())
 		if zone.levels.is_empty():
 			errors.append("Zone requires levels: %s" % zone.id)
@@ -34,6 +40,8 @@ func validate() -> PackedStringArray:
 				errors.append("Level needs a title and topic: %s" % level.id)
 			if level.is_boss and (level.boss_texture == null or level.boss_target_rig == null):
 				errors.append("Boss needs a body and target rig: %s" % level.id)
+			if level.is_boss and level.boss_target_textures.size() != level.encounter.enemies.size():
+				errors.append("Boss needs artwork for each target: %s" % level.id)
 			errors.append_array(level.create_encounter().validate())
 	if skill_slots.size() != 3 or default_skills.size() != 3:
 		errors.append("Campaign needs three skill slots.")

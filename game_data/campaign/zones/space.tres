@@ -5,6 +5,19 @@
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_station.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_space.svg" id="parts"]
+
+[sub_resource type="AtlasTexture" id="part_left"]
+atlas = ExtResource("parts")
+region = Rect2(0, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_core"]
+atlas = ExtResource("parts")
+region = Rect2(170, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_right"]
+atlas = ExtResource("parts")
+region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
@@ -68,7 +81,7 @@ id = "highlands"
 display_name = "Космодром"
 description = "Готовимся к путешествию: ракеты, планеты и названия небесных тел."
 topic_tag = "Английский · существительные"
-map_position = Vector2(1670, 735)
+map_position = Vector2(1690, 735)
 encounter = ExtResource("balance")
 deck = SubResource("nouns")
 
@@ -78,7 +91,7 @@ id = "space_adjectives"
 display_name = "Далёкие миры"
 description = "Учимся описывать звёзды и планеты: яркие, далёкие, горячие и холодные."
 topic_tag = "Английский · прилагательные"
-map_position = Vector2(1550, 775)
+map_position = Vector2(1570, 790)
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
 
@@ -98,7 +111,7 @@ id = "space_math"
 display_name = "Грузовые ракеты"
 description = "Считаем одинаковые группы груза: первые примеры на умножение на 2, 5 и 10."
 topic_tag = "Математика · умножение ×2, ×5, ×10"
-map_position = Vector2(1310, 765)
+map_position = Vector2(1300, 770)
 encounter = ExtResource("balance")
 deck = SubResource("math")
 
@@ -108,7 +121,7 @@ id = "space_quiz"
 display_name = "Тайны космоса"
 description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
 topic_tag = "Окружающий мир · космос"
-map_position = Vector2(1210, 850)
+map_position = Vector2(1180, 855)
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
 
@@ -118,7 +131,7 @@ id = "space_gaps"
 display_name = "Космический сигнал"
 description = "В сигнале экспедиции потерялись слова. Прочитай русскую фразу и выбери английское слово для пропуска."
 topic_tag = "Английский · слово в контексте"
-map_position = Vector2(1225, 935)
+map_position = Vector2(1230, 985)
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
 
@@ -128,20 +141,22 @@ id = "space_boss"
 display_name = "Орбитальный страж"
 description = "Большая станция закрыла путь домой. Пора вспомнить слова экспедиции."
 topic_tag = "Босс · повторение английского"
-map_position = Vector2(1370, 920)
+map_position = Vector2(1380, 935)
 encounter = ExtResource("balance")
 deck = SubResource("review")
 is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
+boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
 
 [resource]
 script = ExtResource("zone")
 id = "space"
+required_stars = 38
 display_name = "Космическая экспедиция"
 theme_name = "Космос"
 description = "Путь от космодрома к далёким звёздам."
 encounter = ExtResource("balance")
-map_position = Vector2(1290, 630)
+map_position = Vector2(1260, 605)
 color = Color(0.52, 0.43, 0.67, 1)
 levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])

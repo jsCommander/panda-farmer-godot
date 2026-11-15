@@ -5,5 +5,23 @@
 [node name="PauseMenuHost" type="Node"]
 script = ExtResource("1")
 
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="MenuButton" type="Button" parent="MenuLayer"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 120.0
+grow_horizontal = 0
+custom_minimum_size = Vector2(200, 88)
+theme_override_font_sizes/font_size = 32
+mouse_default_cursor_shape = 2
+text = "Меню"
+
 [node name="DialogManager" parent="." instance=ExtResource("2")]
 unique_name_in_owner = true

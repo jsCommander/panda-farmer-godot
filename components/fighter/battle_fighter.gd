@@ -65,7 +65,10 @@ func configure(data: CombatantData, slot: int) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	visual.add_child(data.rig_scene.instantiate())
+	var rig: Node2D = data.rig_scene.instantiate()
+	visual.add_child(rig)
+	if rig is IllustratedRig:
+		(rig as IllustratedRig).configure(data.texture)
 	shield.hide()
 	show_statuses()
 	floating_label.hide()
@@ -88,7 +91,7 @@ func set_option(entry: LearningEntry, enabled: bool) -> void:
 	answer_button.modulate = Color.WHITE
 	if entry != null:
 		answer_button.text = entry.answer
-		var font_size: int = 22 if entry.answer.length() > 18 else (26 if entry.answer.length() > 12 else 32)
+		var font_size: int = 28 if entry.answer.length() > 18 else (30 if entry.answer.length() > 12 else 36)
 		answer_button.add_theme_font_size_override("font_size", font_size)
 	answer_button.visible = entry != null
 	set_selectable(enabled and entry != null)

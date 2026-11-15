@@ -1,13 +1,39 @@
-[gd_resource type="Resource" script_class="BattleData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="BattleData" load_steps=14 format=3]
 [ext_resource type="Script" path="res://game_data/battle/battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/learning/decks/animals.tres" id="3"]
 [ext_resource type="Resource" path="res://game_data/combatant/panda.tres" id="4"]
-[ext_resource type="Resource" path="res://game_data/combatant/sheep_mint.tres" id="5"]
-[ext_resource type="Resource" path="res://game_data/combatant/sheep_peach.tres" id="6"]
-[ext_resource type="Resource" path="res://game_data/combatant/sheep_lilac.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_worker.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_roller.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_drone.svg" id="7"]
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
 [ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
+[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
+
+[sub_resource type="Resource" id="worker"]
+script = ExtResource("2")
+id = "robot_worker"
+display_name = "Робот-сборщик"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("5")
+
+[sub_resource type="Resource" id="roller"]
+script = ExtResource("2")
+id = "robot_roller"
+display_name = "Гусеничный робот"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("6")
+
+[sub_resource type="Resource" id="drone"]
+script = ExtResource("2")
+id = "robot_drone"
+display_name = "Робот-дрон"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("7")
+
 [resource]
 script = ExtResource("1")
 id = "pastures"
@@ -15,7 +41,7 @@ title = "Пушистые луга"
 subtitle = "Зона 02 · животные"
 deck = ExtResource("3")
 player = ExtResource("4")
-enemies = Array[ExtResource("2")]([ExtResource("5"), ExtResource("6"), ExtResource("7")])
+enemies = Array[ExtResource("2")]([SubResource("worker"), SubResource("roller"), SubResource("drone")])
 hit_damage = 1
 mistake_damage = 1
 approach_duration = 0.22
@@ -31,6 +57,6 @@ ultimate_duration = 0.85
 impact_effect_duration = 0.40
 status_tick_duration = 0.30
 shake_strength = 4.0
-defeat_target = 6
+defeat_target = 8
 replenish_enemies = true
 coins_per_enemy = 3

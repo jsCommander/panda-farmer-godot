@@ -5,5 +5,5 @@
 <g stroke="#69768f" stroke-width="4"><path d="M130 110v70m45-70v70m45-70v70m560-70v70m45-70v70m45-70v70M130 405v70m45-70v70m45-70v70m560-70v70m45-70v70m45-70v70"/></g>
 <path d="M170 180v25m660-25v25M170 375v30m660-30v30" stroke="#5d617c" stroke-width="12"/>
 <path d="M450 163h100l-20 38h-60z" fill="#f2d48e"/>
-<g fill="#515b79" stroke="#e1e2ed" stroke-width="5"><circle cx="170" cy="290" r="72"/><circle cx="500" cy="290" r="72"/><circle cx="830" cy="290" r="72"/></g>
+<g fill="#75839f" stroke="#c6c9d8" stroke-width="5"><rect x="103" y="225" width="134" height="137" rx="18"/><path d="M500 212l63 38v80l-63 38-63-38v-80z"/><rect x="763" y="225" width="134" height="137" rx="18"/></g>
 </svg>

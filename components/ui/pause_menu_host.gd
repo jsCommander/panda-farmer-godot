@@ -3,6 +3,12 @@ extends Node
 const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/dialog_pause.tscn")
 @export var in_battle: bool = true
 @onready var dialog_manager: DialogManager = %DialogManager
+@onready var menu_button: Button = %MenuButton
+
+
+func _ready() -> void:
+	menu_button.visible = in_battle
+	menu_button.pressed.connect(open_pause)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

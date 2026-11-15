@@ -33,11 +33,17 @@ func set_selected(value: bool) -> void:
 	queue_redraw()
 
 
+func _has_point(point: Vector2) -> bool:
+	# Circular targets avoid stealing taps in the corners of neighbouring buttons.
+	var radius: float = minf(size.x, size.y) * 0.5
+	return point.distance_squared_to(size * 0.5) <= radius * radius
+
+
 func _draw() -> void:
 	if level == null:
 		return
 	var center: Vector2 = size * 0.5
-	var radius: float = 29.0 if level.is_boss else 23.0
+	var radius: float = 44.0 if level.is_boss else 38.0
 	var ink: Color = color.darkened(0.3) if _unlocked else Color("8c9994")
 	if _selected or is_hovered() or has_focus():
 		draw_circle(center, radius + 9, Color(1, 0.99, 0.91, 0.8))
@@ -50,4 +56,4 @@ func _draw() -> void:
 			center + Vector2(9, -2), center + Vector2(17, -10), center + Vector2(12, 13), center + Vector2(-12, 13)])
 		draw_colored_polygon(crown, ink)
 	else:
-		draw_circle(center, 7, ink)
+		draw_circle(center, 10, ink)

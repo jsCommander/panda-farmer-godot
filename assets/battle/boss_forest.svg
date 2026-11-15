@@ -4,5 +4,5 @@
 <g fill="#7d9d61" stroke="#58734b" stroke-width="9"><circle cx="365" cy="150" r="85"/><circle cx="490" cy="110" r="105"/><circle cx="620" cy="145" r="90"/><circle cx="440" cy="175" r="80"/><circle cx="560" cy="170" r="80"/></g>
 <g fill="#354b36"><path d="M440 230l35 10-27 12zM560 230l-35 10 27 12z"/><path d="M470 347q30 18 60 0l-10 23h-40z"/></g>
 <g fill="none" stroke="#c7ae80" stroke-width="7" opacity=".8"><path d="M426 353l13 50-16 35M566 355l-10 53 18 28M465 165l-18-30M548 165l15-32"/></g>
-<g fill="#526c48" stroke="#d4dfa6" stroke-width="5"><circle cx="170" cy="290" r="70"/><circle cx="500" cy="290" r="70"/><circle cx="830" cy="290" r="70"/></g>
+<g fill="none" stroke="#786c48" stroke-width="9" stroke-linecap="round"><path d="M121 263l28 22-8 35m51-60-12 32 25 19M457 278l18-22m53 54 19-25M788 265l28 22-8 35m51-60-12 32 25 19"/></g>
 </svg>

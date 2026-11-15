@@ -52,10 +52,11 @@ default_color = Color(0.96, 0.98, 1, 1)
 
 [node name="AnswerButton" type="Button" parent="."]
 unique_name_in_owner = true
-offset_left = -145.0
-offset_top = -300.0
-offset_right = 145.0
-offset_bottom = -220.0
+offset_left = -150.0
+offset_top = -328.0
+offset_right = 150.0
+offset_bottom = -216.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"Answer"
 text = "apple"

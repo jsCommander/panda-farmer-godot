@@ -95,18 +95,35 @@ func total_stars() -> int:
 func is_zone_unlocked(index: int, campaign: CampaignData) -> bool:
 	if index < 0 or index >= campaign.zones.size():
 		return false
-	for previous: int in index:
-		for level: CampaignLevelData in campaign.zones[previous].levels:
-			if stars.get(level.id, 0) < 3:
-				return false
-	return true
+	return incomplete_zone_before(index, campaign) == null and total_stars() >= campaign.zones[index].required_stars
+
+
+func completed_levels(zone: ZoneData) -> int:
+	var completed: int = 0
+	for level: CampaignLevelData in zone.levels:
+		if stars.get(level.id, 0) > 0:
+			completed += 1
+	return completed
+
+
+func incomplete_zone_before(index: int, campaign: CampaignData) -> ZoneData:
+	# Check every earlier zone so legacy replays cannot skip unfinished lessons.
+	for previous: int in mini(index, campaign.zones.size()):
+		var zone: ZoneData = campaign.zones[previous]
+		if completed_levels(zone) < zone.levels.size():
+			return zone
+	return null
 
 
 func is_level_unlocked(id: String, campaign: CampaignData) -> bool:
-	for zone: ZoneData in campaign.zones:
-		for level: CampaignLevelData in zone.levels:
+	for zone_index: int in campaign.zones.size():
+		var zone: ZoneData = campaign.zones[zone_index]
+		for level_index: int in zone.levels.size():
+			var level: CampaignLevelData = zone.levels[level_index]
 			if level.id == id:
-				return true
-			if stars.get(level.id, 0) < 3:
-				return false
+				# Preserve access to completed legacy lessons, even in a now-gated zone.
+				if stars.get(id, 0) > 0:
+					return true
+				return is_zone_unlocked(zone_index, campaign) and (level_index == 0
+					or stars.get(zone.levels[level_index - 1].id, 0) > 0)
 	return false

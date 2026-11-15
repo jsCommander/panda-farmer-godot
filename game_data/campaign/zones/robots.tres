@@ -5,6 +5,19 @@
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_robot.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
+
+[sub_resource type="AtlasTexture" id="part_left"]
+atlas = ExtResource("parts")
+region = Rect2(0, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_core"]
+atlas = ExtResource("parts")
+region = Rect2(170, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_right"]
+atlas = ExtResource("parts")
+region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
@@ -78,7 +91,7 @@ id = "robots_adjectives"
 display_name = "Испытательный цех"
 description = "Сравниваем роботов и детали: быстрые, тяжёлые, горячие и холодные."
 topic_tag = "Английский · прилагательные"
-map_position = Vector2(790, 370)
+map_position = Vector2(790, 350)
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
 
@@ -88,7 +101,7 @@ id = "robots_verbs"
 display_name = "Сборочный цех"
 description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
 topic_tag = "Английский · глаголы"
-map_position = Vector2(915, 330)
+map_position = Vector2(925, 320)
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
 
@@ -98,7 +111,7 @@ id = "robots_math"
 display_name = "Конвейер чисел"
 description = "Считаем детали: складываем и вычитаем двузначные числа без перехода через десяток."
 topic_tag = "Математика · двузначные числа"
-map_position = Vector2(1040, 365)
+map_position = Vector2(1060, 355)
 encounter = ExtResource("balance")
 deck = SubResource("math")
 
@@ -108,7 +121,7 @@ id = "robots_quiz"
 display_name = "Как это работает"
 description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
 topic_tag = "Окружающий мир · механизмы"
-map_position = Vector2(1120, 460)
+map_position = Vector2(1140, 465)
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
 
@@ -118,7 +131,7 @@ id = "robots_gaps"
 display_name = "Пробел в инструкции"
 description = "В инструкциях фабрики пропали названия деталей. Заполни пропуски английскими словами."
 topic_tag = "Английский · слово в контексте"
-map_position = Vector2(950, 555)
+map_position = Vector2(890, 560)
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
 
@@ -128,16 +141,18 @@ id = "robots_boss"
 display_name = "Главный сборщик"
 description = "Огромный робот охраняет выход с фабрики. Выбери одну из трёх точек атаки."
 topic_tag = "Босс · повторение английского"
-map_position = Vector2(1070, 550)
+map_position = Vector2(1040, 575)
 encounter = ExtResource("balance")
 deck = SubResource("review")
 is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
+boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
 
 [resource]
 script = ExtResource("zone")
 id = "robots"
+required_stars = 10
 display_name = "Фабрика роботов"
 theme_name = "Машины"
 description = "Мир конвейеров, механизмов и полезных действий."

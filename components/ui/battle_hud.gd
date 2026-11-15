@@ -4,13 +4,14 @@ extends Control
 @onready var prompt_label: Label = %PromptLabel
 @onready var hearts: HBoxContainer = %Hearts
 @onready var coins_label: Label = %CoinsLabel
-@onready var progress_label: Label = %ProgressLabel
+@onready var battle_progress: BattleProgress = %BattleProgress
 @onready var skill_icons: Array[Label] = [%Skill1Icon, %Skill2Icon, %Skill3Icon]
 @onready var skill_counts: Array[Label] = [%Skill1Count, %Skill2Count, %Skill3Count]
 @onready var coin_flight: CoinFlight = %CoinFlight
 @onready var result_overlay: Control = %ResultOverlay
 var _skills: Array[SkillData] = []
 var _slots: Array[SkillSlotData] = []
+var _zone_access: Array[bool] = []
 
 
 func _ready() -> void:
@@ -30,6 +31,10 @@ func _ready() -> void:
 
 
 func _on_battle_started(config: BattleData) -> void:
+	battle_progress.configure(config.victory_target(), config.boss_texture != null)
+	_zone_access.clear()
+	for index: int in DR.campaign.zones.size():
+		_zone_access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
 	for child: Node in hearts.get_children():
 		hearts.remove_child(child)
 		child.queue_free()
@@ -55,8 +60,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 	_slots = session.slot_rules
 	_show_health(session.player_health)
 	_refresh_skills(session.charges)
-	progress_label.text = "%d / %d" % [mini(session.defeated_count, session.config.victory_target()), session.config.victory_target()]
-	progress_label.tooltip_text = "Разбей %d целей босса" % session.config.victory_target() if session.config.boss_texture != null else "Победи %d врагов" % session.config.victory_target()
+	battle_progress.set_progress(session.defeated_count)
 
 
 func _on_turn_started(turn: BattleTurn) -> void:
@@ -74,10 +78,32 @@ func _on_battle_finished(session: BattleSession) -> void:
 	%ResultTitle.text = "Победа!" if won else "Попробуем ещё?"
 	%ResultDetail.text = "Ещё один шаг в путешествии!" if won else "Отдохни и попробуй снова."
 	var level: CampaignLevelData = DR.level_by_id(session.config.id)
-	if won and session.reward.stars == 3 and level != null:
-		%ResultDetail.text = "Следующая зона открыта!" if level.is_boss else "Следующая локация открыта!"
-		if level == DR.campaign.zones.back().levels.back():
+	if won and level != null:
+		var zone: ZoneData = DR.zone_for_level(level.id)
+		var zone_index: int = DR.campaign.zones.find(zone)
+		# Reward persistence is a separate listener; this works before or after it.
+		var projected: CampaignProfile = CampaignProfile.new()
+		projected.stars.assign(PD.profile.stars)
+		projected.stars[level.id] = maxi(session.reward.stars, projected.stars.get(level.id, 0))
+		if not level.is_boss:
+			var next: CampaignLevelData = zone.levels[zone.levels.find(level) + 1]
+			if projected.is_level_unlocked(next.id, DR.campaign):
+				%ResultDetail.text = "Следующая локация открыта!"
+			elif projected.incomplete_zone_before(zone_index, DR.campaign) != null:
+				%ResultDetail.text = "Уровень пройден! Сначала заверши предыдущие зоны."
+			else:
+				%ResultDetail.text = "Уровень пройден! Для продолжения зоны нужно ещё %d ★." % (zone.required_stars - projected.total_stars())
+		elif projected.incomplete_zone_before(zone_index + 1, DR.campaign) != null:
+			%ResultDetail.text = "Уровень пройден! Заверши все предыдущие уровни хотя бы на 1 ★."
+		elif zone_index == DR.campaign.zones.size() - 1:
 			%ResultDetail.text = "Остров пройден!"
+		else:
+			var needed: int = DR.campaign.zones[zone_index + 1].required_stars
+			%ResultDetail.text = "Следующая зона открыта!" if projected.is_zone_unlocked(zone_index + 1, DR.campaign) else "Зона пройдена! До следующей зоны осталось %d ★." % (needed - projected.total_stars())
+		for index: int in range(1, _zone_access.size()):
+			var next_zone: ZoneData = DR.campaign.zones[index]
+			if not _zone_access[index] and projected.is_zone_unlocked(index, DR.campaign):
+				%ResultDetail.text = "Открыта зона «%s»!" % next_zone.display_name
 	%ResultStats.text = "%d врагов  ·  %d ошибок  ·  %d%% верных" % [session.defeated_count,
 		session.turns - session.correct_answers, LearningUtils.accuracy(session.correct_answers, session.turns)]
 	%StarsLabel.text = BattleBalance.stars_text(session.reward.stars)

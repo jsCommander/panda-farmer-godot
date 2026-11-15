@@ -5,6 +5,19 @@
 [ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_forest.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_forest.svg" id="parts"]
+
+[sub_resource type="AtlasTexture" id="part_left"]
+atlas = ExtResource("parts")
+region = Rect2(0, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_core"]
+atlas = ExtResource("parts")
+region = Rect2(170, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_right"]
+atlas = ExtResource("parts")
+region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
@@ -68,7 +81,7 @@ id = "meadow"
 display_name = "Лесная тропинка"
 description = "Знакомимся с лесом: деревья, животные и первые английские слова."
 topic_tag = "Английский · существительные"
-map_position = Vector2(185, 410)
+map_position = Vector2(170, 415)
 encounter = ExtResource("balance")
 deck = SubResource("nouns")
 
@@ -78,7 +91,7 @@ id = "forest_adjectives"
 display_name = "Большие и маленькие"
 description = "Учимся описывать предметы: размер, цвет и простые сочетания слов."
 topic_tag = "Английский · прилагательные"
-map_position = Vector2(285, 350)
+map_position = Vector2(270, 320)
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
 
@@ -88,7 +101,7 @@ id = "forest_verbs"
 display_name = "Кто что делает"
 description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
 topic_tag = "Английский · глаголы"
-map_position = Vector2(410, 365)
+map_position = Vector2(405, 350)
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
 
@@ -98,7 +111,7 @@ id = "forest_math"
 display_name = "Лесные запасы"
 description = "Помоги собрать запасы: складываем и вычитаем в пределах двадцати."
 topic_tag = "Математика · счёт до 20"
-map_position = Vector2(475, 455)
+map_position = Vector2(490, 455)
 encounter = ExtResource("balance")
 deck = SubResource("math")
 
@@ -108,7 +121,7 @@ id = "forest_quiz"
 display_name = "Секреты леса"
 description = "Узнай, как живут растения и животные и что помогает им расти."
 topic_tag = "Окружающий мир · природа"
-map_position = Vector2(350, 530)
+map_position = Vector2(300, 520)
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
 
@@ -118,7 +131,7 @@ id = "forest_gaps"
 display_name = "Пропавшие слова"
 description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
 topic_tag = "Английский · слово в контексте"
-map_position = Vector2(440, 575)
+map_position = Vector2(425, 610)
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
 
@@ -128,12 +141,13 @@ id = "forest_boss"
 display_name = "Хранитель леса"
 description = "Древень преградил путь. Вспомни знакомые слова и выбери, куда ударить."
 topic_tag = "Босс · повторение английского"
-map_position = Vector2(535, 550)
+map_position = Vector2(565, 565)
 encounter = ExtResource("balance")
 deck = SubResource("review")
 is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
+boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
 
 [resource]
 script = ExtResource("zone")

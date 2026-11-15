@@ -68,5 +68,9 @@ echo "Checking startup, questions and characters from the actual APK..."
 "${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
     res://tests/export_test.tscn -- --test-profile
 
+echo "Checking map touch targets, level cards and answer highlights from the APK..."
+"${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
+    res://tests/usability_test.tscn -- --test-profile
+
 mv -f "${BUILD_DIR}/Panda.apk" "${EXPORT_PATH}"
 echo "Android APK is ready: ${EXPORT_PATH}"

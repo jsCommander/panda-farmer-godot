@@ -4,5 +4,5 @@
 <rect x="335" y="140" width="330" height="45" rx="8" fill="#6b7b6a"/>
 <g fill="none" stroke="#eaf0c6" stroke-width="7"><path d="M385 150v25m-12-13h25M490 152l22 23m0-23-22 23M590 155h30m-30 15h30"/></g>
 <g fill="#e9dab3" stroke="#aa8e65" stroke-width="4"><rect x="350" y="375" width="60" height="28" rx="5"/><rect x="430" y="375" width="60" height="28" rx="5"/><rect x="510" y="375" width="60" height="28" rx="5"/><rect x="590" y="375" width="60" height="28" rx="5"/></g>
-<g fill="#736955" stroke="#f0dfb2" stroke-width="5"><circle cx="170" cy="290" r="72"/><circle cx="500" cy="290" r="72"/><circle cx="830" cy="290" r="72"/></g>
+<g fill="#b19366" stroke="#e8d3a1" stroke-width="5"><rect x="98" y="217" width="144" height="146" rx="16"/><rect x="430" y="217" width="140" height="146" rx="16"/><rect x="760" y="217" width="140" height="146" rx="16"/></g>
 </svg>

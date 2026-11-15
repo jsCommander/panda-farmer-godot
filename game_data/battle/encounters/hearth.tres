@@ -1,13 +1,39 @@
-[gd_resource type="Resource" script_class="BattleData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="BattleData" load_steps=14 format=3]
 [ext_resource type="Script" path="res://game_data/battle/battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/learning/decks/home.tres" id="3"]
 [ext_resource type="Resource" path="res://game_data/combatant/panda.tres" id="4"]
-[ext_resource type="Resource" path="res://game_data/combatant/sheep_mint.tres" id="5"]
-[ext_resource type="Resource" path="res://game_data/combatant/sheep_peach.tres" id="6"]
-[ext_resource type="Resource" path="res://game_data/combatant/sheep_lilac.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/ocean_crab.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/ocean_jelly.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/ocean_puffer.svg" id="7"]
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
 [ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
+[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
+
+[sub_resource type="Resource" id="crab"]
+script = ExtResource("2")
+id = "ocean_crab"
+display_name = "Коралловый краб"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("5")
+
+[sub_resource type="Resource" id="jelly"]
+script = ExtResource("2")
+id = "ocean_jelly"
+display_name = "Лунная медуза"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("6")
+
+[sub_resource type="Resource" id="puffer"]
+script = ExtResource("2")
+id = "ocean_puffer"
+display_name = "Рыба-ёж"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("7")
+
 [resource]
 script = ExtResource("1")
 id = "hearth"
@@ -15,7 +41,7 @@ title = "Уютная роща"
 subtitle = "Зона 03 · дом и предметы"
 deck = ExtResource("3")
 player = ExtResource("4")
-enemies = Array[ExtResource("2")]([ExtResource("5"), ExtResource("6"), ExtResource("7")])
+enemies = Array[ExtResource("2")]([SubResource("crab"), SubResource("jelly"), SubResource("puffer")])
 hit_damage = 1
 mistake_damage = 1
 approach_duration = 0.22
@@ -31,6 +57,6 @@ ultimate_duration = 0.85
 impact_effect_duration = 0.40
 status_tick_duration = 0.30
 shake_strength = 4.0
-defeat_target = 6
+defeat_target = 8
 replenish_enemies = true
 coins_per_enemy = 3

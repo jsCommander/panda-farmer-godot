@@ -5,6 +5,19 @@
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_kraken.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_ocean.svg" id="parts"]
+
+[sub_resource type="AtlasTexture" id="part_left"]
+atlas = ExtResource("parts")
+region = Rect2(0, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_core"]
+atlas = ExtResource("parts")
+region = Rect2(170, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_right"]
+atlas = ExtResource("parts")
+region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
@@ -78,7 +91,7 @@ id = "ocean_adjectives"
 display_name = "В глубине"
 description = "Описываем океан: глубину, цвет и размеры его обитателей."
 topic_tag = "Английский · прилагательные"
-map_position = Vector2(1385, 370)
+map_position = Vector2(1390, 350)
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
 
@@ -88,7 +101,7 @@ id = "ocean_verbs"
 display_name = "Подводная экспедиция"
 description = "Ныряем, ищем ракушки и соединяем знакомые слова в короткие фразы."
 topic_tag = "Английский · глаголы и фразы"
-map_position = Vector2(1510, 330)
+map_position = Vector2(1525, 320)
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
 
@@ -98,7 +111,7 @@ id = "ocean_math"
 display_name = "Сундуки сокровищ"
 description = "Складываем и вычитаем двузначные числа с переходом через десяток."
 topic_tag = "Математика · переход через десяток"
-map_position = Vector2(1640, 365)
+map_position = Vector2(1660, 355)
 encounter = ExtResource("balance")
 deck = SubResource("math")
 
@@ -108,7 +121,7 @@ id = "ocean_quiz"
 display_name = "Кто живёт в океане"
 description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
 topic_tag = "Окружающий мир · океан"
-map_position = Vector2(1740, 460)
+map_position = Vector2(1765, 460)
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
 
@@ -118,7 +131,7 @@ id = "ocean_gaps"
 display_name = "Послание с глубины"
 description = "В морском послании не хватает слов. Восстанови русские фразы, выбирая английские названия."
 topic_tag = "Английский · слово в контексте"
-map_position = Vector2(1545, 565)
+map_position = Vector2(1490, 565)
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
 
@@ -128,16 +141,18 @@ id = "ocean_boss"
 display_name = "Кракен глубин"
 description = "Из глубин поднялся кракен. Знакомые слова помогут поразить его три цели."
 topic_tag = "Босс · повторение английского"
-map_position = Vector2(1660, 550)
+map_position = Vector2(1650, 580)
 encounter = ExtResource("balance")
 deck = SubResource("review")
 is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
+boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
 
 [resource]
 script = ExtResource("zone")
 id = "ocean"
+required_stars = 24
 display_name = "Подводный мир"
 theme_name = "Океан"
 description = "Коралловые рифы, сокровища и тайны глубин."

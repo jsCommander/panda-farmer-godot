@@ -22,6 +22,21 @@ func _run() -> void:
 	await get_tree().create_timer(0.2).timeout
 	await _capture("01-map")
 	var view: Control = map.get_node("CanvasLayer/WorldMapView")
+	# Preview a star gate without waiting for a long trip across the entire island.
+	view._selected = DR.campaign.zones[1].levels[0]
+	view._show_card()
+	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("10 ★"))
+	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("0/7"))
+	await _capture("01-zone-star-gate")
+	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
+		PD.profile.stars[lesson.id] = 2
+	SB.profile_changed.emit()
+	assert(view.get_node("LevelCard/Content/PlayButton").disabled)
+	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("5/7"))
+	await _capture("01-enough-stars-missing-levels")
+	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	SB.profile_changed.emit()
+	view._close_card()
 	view.get_node("Actions/ShopButton").pressed.emit()
 	await _capture("02-shop")
 	# In-memory test wallet only; real saves are disabled by --test-profile.
@@ -76,7 +91,8 @@ func _run() -> void:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
 	await _capture("07-reward")
-	# A clean replay unlocks the next location, not an entire zone.
+	assert(PD.profile.is_level_unlocked("forest_adjectives", DR.campaign), "Imperfect win opens next lesson")
+	# A perfect replay improves best stars, but is not required to advance.
 	SB.restart_requested.emit()
 	while not controller.session.is_finished():
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
@@ -115,11 +131,18 @@ func _capture_new_lessons() -> void:
 		var lesson: CampaignLevelData = DR.level_by_id(zone.id + "_gaps")
 		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		await _capture("09-" + lesson.id)
+		var progress: BattleProgress = level.get_node("CanvasLayer/BattleHud/BattleProgress")
+		assert(progress.total == 8 and progress.completed == 0)
+		assert(not progress.get_global_rect().intersects(level.get_node("CanvasLayer/BattleHud/QuestionPanel").get_global_rect()))
+		assert(progress.position.y <= 32 and progress.position.y + progress.size.y < level.get_node("CanvasLayer/BattleHud/QuestionPanel").position.y)
 		assert(level.get_node("CanvasLayer/BattleHud/QuestionPanel/PromptLabel").text.contains("___"))
 		for index: int in controller.session.options.size():
 			assert(level.get_node("Arena/Enemy%d/AnswerButton" % (index + 1)).text == controller.session.options[index].answer)
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		await _capture("10-" + zone.id + "-boss")
+		for slot: int in 3:
+			var part: Sprite2D = level.get_node("Arena/Enemy%d/Visual" % (slot + 1)).get_child(0).get_node("Artwork")
+			assert(part.texture == controller.session.config.enemies[slot].texture)
 	var loadout: Array[SkillData] = [DR.skills["poison"], DR.skills["heal"], DR.skills["ice"]]
 	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), loadout, DR.campaign.skill_slots)
 	for answer: int in 6:
@@ -133,6 +156,11 @@ func _capture_new_lessons() -> void:
 		await SB.turn_presented
 	assert(controller.session.enemy_burn_turns.has(2))
 	await _capture("12-burning")
+	while controller.session.defeated_count < 3:
+		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await SB.turn_presented
+	assert(level.get_node("CanvasLayer/BattleHud/BattleProgress").completed == controller.session.defeated_count)
+	await _capture("13-progress-partly-complete")
 
 
 func _scene_ready() -> void:

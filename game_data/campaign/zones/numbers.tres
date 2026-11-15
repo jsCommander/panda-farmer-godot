@@ -2,9 +2,22 @@
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_numbers.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_numbers.svg" id="parts"]
+
+[sub_resource type="AtlasTexture" id="part_left"]
+atlas = ExtResource("parts")
+region = Rect2(0, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_core"]
+atlas = ExtResource("parts")
+region = Rect2(170, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_right"]
+atlas = ExtResource("parts")
+region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="addition"]
 script = ExtResource("deck")
@@ -68,7 +81,7 @@ id = "numbers_addition"
 display_name = "Мосты суммы"
 description = "Прокладываем мосты между числами: закрепляем сложение двузначных чисел."
 topic_tag = "Математика · сложение"
-map_position = Vector2(1000, 850)
+map_position = Vector2(1010, 850)
 encounter = ExtResource("balance")
 deck = SubResource("addition")
 
@@ -78,7 +91,7 @@ id = "numbers_subtraction"
 display_name = "Башни разности"
 description = "Восстанавливаем башни: вычитаем двузначные числа с переходом через десяток."
 topic_tag = "Математика · вычитание"
-map_position = Vector2(875, 765)
+map_position = Vector2(885, 765)
 encounter = ExtResource("balance")
 deck = SubResource("subtraction")
 
@@ -88,7 +101,7 @@ id = "numbers_multiplication"
 display_name = "Машины умножения"
 description = "Продолжаем таблицу умножения: группы по три и по четыре."
 topic_tag = "Математика · умножение ×3, ×4"
-map_position = Vector2(740, 720)
+map_position = Vector2(745, 710)
 encounter = ExtResource("balance")
 deck = SubResource("multiplication")
 
@@ -98,7 +111,7 @@ id = "numbers_power"
 display_name = "Числовая электростанция"
 description = "Включаем энергоблоки и знакомимся с умножением на 6, 7, 8 и 9."
 topic_tag = "Математика · таблица умножения"
-map_position = Vector2(605, 760)
+map_position = Vector2(610, 755)
 encounter = ExtResource("balance")
 deck = SubResource("power")
 
@@ -108,7 +121,7 @@ id = "numbers_problems"
 display_name = "Задачи жителей"
 description = "Помогаем жителям города: читаем короткую задачу и выбираем действие."
 topic_tag = "Математика · текстовые задачи"
-map_position = Vector2(485, 845)
+map_position = Vector2(460, 825)
 encounter = ExtResource("balance")
 deck = SubResource("problems")
 
@@ -118,7 +131,7 @@ id = "numbers_gaps"
 display_name = "Числа по-английски"
 description = "В русских фразах пропали числа. Выбери английское слово вместо пропуска, а не цифру."
 topic_tag = "Английский · числа в контексте"
-map_position = Vector2(505, 935)
+map_position = Vector2(490, 965)
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
 
@@ -128,16 +141,18 @@ id = "numbers_boss"
 display_name = "Великий Арифмометр"
 description = "Запусти огромную вычислительную машину: сложение, вычитание и умножение вместе."
 topic_tag = "Босс · повторение математики"
-map_position = Vector2(645, 920)
+map_position = Vector2(655, 935)
 encounter = ExtResource("balance")
 deck = SubResource("review")
 is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
+boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
 
 [resource]
 script = ExtResource("zone")
 id = "numbers"
+required_stars = 52
 display_name = "Город чисел"
 theme_name = "Математика"
 description = "Мосты, башни и машины, которые работают благодаря счёту."

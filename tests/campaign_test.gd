@@ -23,6 +23,9 @@ func _run() -> void:
 	_test_profile_codec()
 	_test_shop_and_loadout()
 	_test_campaign_progress()
+	_test_star_gates()
+	_test_progress_display()
+	_test_reward_messages()
 	_test_save_roundtrip()
 	await _test_navigation()
 	AM.shutdown()
@@ -115,6 +118,7 @@ func _test_content() -> void:
 			_check(level.deck.question_entries().size() == (10 if level.is_boss else 8), "Complete lesson deck: " + level.id)
 			var battle: BattleData = level.create_encounter()
 			_check(battle.id == level.id and battle.deck == level.deck, "Each lesson gets its own encounter")
+			_check(battle.victory_target() == 8, "Every campaign battle requires eight defeats: " + level.id)
 			if level.id.ends_with("_quiz"):
 				for question: LearningEntry in level.deck.question_entries():
 					_check(cyrillic.search(question.answer) == null, "Quiz answers are in English: " + question.id)
@@ -128,13 +132,19 @@ func _test_content() -> void:
 			if level.is_boss:
 				_check(battle.boss_texture != null and battle.enemies.size() == 3, "One boss body with three targets")
 				_check(battle.enemies[0].rig_scene == level.boss_target_rig and battle.enemies[0] != level.encounter.enemies[0], "Boss never edits shared enemy content")
+				for slot: int in battle.enemies.size():
+					_check(battle.enemies[slot].texture == level.boss_target_textures[slot]
+						and battle.enemies[slot].texture.get_width() == 170 and battle.enemies[slot].tint == Color.WHITE,
+						"Boss has three distinct, untinted thematic parts: " + level.id)
 		_check(gap_lessons == 1 and zone.levels[zone.levels.size() - 2].id == zone.id + "_gaps",
 			"Each zone has a missing-word lesson immediately before its boss")
 		var hit_time: float = zone.encounter.approach_duration + zone.encounter.impact_duration + zone.encounter.return_duration
 		_check(hit_time + zone.encounter.feedback_duration >= 0.6 and hit_time + zone.encounter.feedback_duration <= 0.8, "Standard hit has a readable pace without a long wait")
 		_check(hit_time * 2 + zone.encounter.feedback_duration >= 1.0 and hit_time * 2 + zone.encounter.feedback_duration <= 1.4, "Mistake gives both attacks time to read")
 		for enemy: CombatantData in zone.encounter.enemies:
-			_check(enemy.max_health == 10, "Each sheep has ten HP")
+			_check(enemy.max_health == 10, "Each enemy has ten HP")
+			_check(enemy.id.begins_with(zone.id.trim_suffix("s")) or (zone.id == "forest" and enemy.id == "sheep_mint"),
+				"Enemy belongs to its zone: " + enemy.id)
 	_check(decks.size() == 35, "Every location has its own deck")
 
 
@@ -322,9 +332,11 @@ func _test_balance_simulation() -> void:
 					continue
 				var battle: BattleSession = BattleSession.new()
 				battle.start(DR.campaign.zones[0].encounter, 1, 42, [attack, support, ultimate], DR.campaign.skill_slots)
-				while not battle.is_finished() and battle.turns < 60:
+				# Even the defensive loadout must win within the basic-hit-only budget.
+				var turn_budget: int = battle.config.victory_target() * 10
+				while not battle.is_finished() and battle.turns < turn_budget:
 					_correct(battle)
-				_check(battle.state == Constants.BattleState.VICTORY and battle.turns >= 10 and battle.turns <= 60,
+				_check(battle.state == Constants.BattleState.VICTORY and battle.turns >= 10 and battle.turns <= turn_budget,
 					"Perfect-play pacing within bounds: %s/%s/%s" % [attack.id, support.id, ultimate.id])
 				combinations += 1
 	_check(combinations == 45, "All 45 legal loadouts simulated")
@@ -445,6 +457,7 @@ func _test_campaign_progress() -> void:
 	var imperfect: BattleSession = _won_session(DR.campaign.zones[0], 1)
 	_check(PD.complete_battle(imperfect, "meadow"), "Completed battle grants rewards")
 	_check(not PD.profile.is_zone_unlocked(1, DR.campaign), "Two stars do not unlock next zone")
+	_check(PD.profile.is_level_unlocked("forest_adjectives", DR.campaign), "Imperfect victory opens next lesson")
 	var coins: int = PD.profile.coins
 	_check(not PD.complete_battle(imperfect, "meadow") and PD.profile.coins == coins, "Same result cannot be claimed twice")
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
@@ -457,6 +470,140 @@ func _test_campaign_progress() -> void:
 	PD.complete_battle(replay, "meadow")
 	_check(PD.profile.stars["meadow"] == 3 and PD.profile.coins > coins, "Replay earns coins without lowering best stars")
 	_check(DR.cosmetics["farmer_hat"].price == 40 and DR.skills["lightning"].distributed_damage == 4, "Shared content resources remain unchanged")
+
+
+func _test_star_gates() -> void:
+	var profile: CampaignProfile = CampaignProfile.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	var forest: ZoneData = DR.campaign.zones[0]
+	profile.stars[forest.levels[0].id] = 0
+	_check(not profile.is_level_unlocked(forest.levels[1].id, DR.campaign), "A loss does not open next lesson")
+	for lesson: CampaignLevelData in forest.levels:
+		_check(profile.is_level_unlocked(lesson.id, DR.campaign), "One-star wins advance throughout a zone: " + lesson.id)
+		profile.stars[lesson.id] = 1
+	_check(profile.total_stars() == 7 and not profile.is_zone_unlocked(1, DR.campaign), "Seven one-star wins reach a zone gate, not a per-level gate")
+	for index: int in 2:
+		profile.stars[forest.levels[index].id] = 2
+	_check(profile.total_stars() == 9 and not profile.is_zone_unlocked(1, DR.campaign), "One star below gate stays locked")
+	profile.stars[forest.levels[4].id] = 2
+	_check(profile.total_stars() == 10 and profile.is_zone_unlocked(1, DR.campaign), "Chosen two-star replays open zone at exact threshold")
+	_check(profile.is_level_unlocked("pastures", DR.campaign) and not profile.is_level_unlocked("robots_adjectives", DR.campaign),
+		"New zone starts its own one-star lesson progression")
+	var restored: CampaignProfile = CampaignProfile.new()
+	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.cosmetics)
+	_check(restored.is_zone_unlocked(1, DR.campaign), "Zone gate survives save restore")
+	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	for lesson: CampaignLevelData in forest.levels.slice(0, 5):
+		profile.stars[lesson.id] = 2
+	_check(profile.total_stars() == 10 and not profile.is_zone_unlocked(1, DR.campaign),
+		"Enough stars cannot skip an unfinished lesson or boss")
+	_check(not profile.is_level_unlocked("pastures", DR.campaign), "First lesson in a new zone stays locked until all earlier lessons are complete")
+	for zone_index: int in range(1, DR.campaign.zones.size()):
+		profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+		for previous: int in zone_index:
+			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
+				profile.stars[lesson.id] = 3
+		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Complete earlier zones and enough stars open zone: %d" % zone_index)
+		for previous: int in zone_index:
+			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
+				profile.stars[lesson.id] = 0
+				_check(profile.total_stars() >= DR.campaign.zones[zone_index].required_stars
+					and not profile.is_zone_unlocked(zone_index, DR.campaign), "Every earlier lesson is mandatory, including bosses: " + lesson.id)
+				_check(not profile.is_level_unlocked(DR.campaign.zones[zone_index].levels[0].id, DR.campaign),
+					"No new lesson can bypass an earlier gap: " + lesson.id)
+				profile.stars[lesson.id] = 1
+				_check(profile.is_zone_unlocked(zone_index, DR.campaign), "One star is enough to fill an earlier gap: " + lesson.id)
+				profile.stars[lesson.id] = 3
+	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	for zone_index: int in DR.campaign.zones.size():
+		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Entire campaign is reachable with two-star results")
+		for lesson: CampaignLevelData in DR.campaign.zones[zone_index].levels:
+			_check(profile.is_level_unlocked(lesson.id, DR.campaign), "No perfect results required: " + lesson.id)
+			profile.stars[lesson.id] = 2
+	profile.restore({"stars": {"pastures": 2}}, DR.campaign, DR.skills, DR.cosmetics)
+	_check(profile.is_level_unlocked("pastures", DR.campaign), "Legacy completed lesson remains replayable below new zone gate")
+	_check(not profile.is_level_unlocked("robots_adjectives", DR.campaign) and not profile.is_level_unlocked("unknown", DR.campaign),
+		"Legacy access does not bypass gate for unplayed lessons or unknown ids")
+
+
+func _test_progress_display() -> void:
+	var progress: BattleProgress = BattleProgress.new()
+	add_child(progress)
+	progress.configure(8, false)
+	_check(progress.total == 8 and progress.completed == 0 and progress.get_child(1).get_child_count() == 8,
+		"Battle progress begins with eight separate segments")
+	progress.set_progress(3)
+	_check(progress.completed == 3 and progress.get_child(0).text.contains("5"), "Three defeats leave five visible steps")
+	_check(progress.get_child(1).get_child(2).get_child(0).text == "✓"
+		and progress.get_child(1).get_child(3).get_child(0).text == "·", "Only completed segments are checked")
+	progress.set_progress(10)
+	_check(progress.completed == 8 and progress.get_child(0).text == "Победа!", "Multi-kill cannot overflow progress bar")
+	progress.configure(8, true)
+	_check(progress.completed == 0 and progress.get_child(0).text.contains("целей"), "Restart clears progress and boss uses target wording")
+	progress.queue_free()
+
+
+func _test_reward_messages() -> void:
+	_fresh_profile()
+	var hud: Control = load("res://components/ui/battle_hud.tscn").instantiate()
+	add_child(hud)
+	var forest: ZoneData = DR.campaign.zones[0]
+	for index: int in 3:
+		PD.profile.stars[forest.levels[index].id] = 2
+	PD.profile.stars[forest.levels[3].id] = 1
+	var session: BattleSession = _won_level(forest.levels[4])
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	var detail: Label = hud.get_node("ResultOverlay/ResultPanel/Content/ResultDetail")
+	_check(not detail.text.contains("Фабрика роботов") and detail.text == "Следующая локация открыта!",
+		"Reaching star threshold without completing every lesson does not announce a new zone")
+	_fresh_profile()
+	for index: int in 6:
+		PD.profile.stars[forest.levels[index].id] = 2 if index < 3 else 1
+	session = _won_level(forest.levels.back())
+	session.reward.stars = 1
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	_check(detail.text.contains("Фабрика роботов"), "The last mandatory level opens and announces the zone at exact star threshold")
+	_check(PD.profile.stars.get("forest_boss", 0) == 0, "Projected unlock never mutates saved progress")
+	PD.complete_battle(session, session.config.id)
+	hud._on_battle_finished(session)
+	_check(detail.text.contains("Фабрика роботов") and PD.profile.total_stars() == 10,
+		"Unlock announcement does not depend on reward listener order")
+	_fresh_profile()
+	session = _won_level(forest.levels[0])
+	session.reward.stars = 1
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	_check(detail.text == "Следующая локация открыта!", "One-star result promises ordinary advancement")
+	for lesson: CampaignLevelData in forest.levels.slice(0, 6):
+		PD.profile.stars[lesson.id] = 1
+	session = _won_level(forest.levels.back())
+	session.reward.stars = 1
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	_check(detail.text.contains("осталось 3 ★"), "Boss victory below gate does not falsely claim the next zone is open")
+	# Once every level has a star, an ordinary replay can supply the missing total.
+	PD.complete_battle(session, session.config.id)
+	PD.profile.stars[forest.levels[0].id] = 2
+	PD.profile.stars[forest.levels[1].id] = 2
+	session = _won_level(forest.levels[2])
+	session.reward.stars = 2
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	_check(detail.text.contains("Фабрика роботов"), "A replay can unlock a zone only after every earlier level is complete")
+	PD.profile.restore({"stars": {"pastures": 1}}, DR.campaign, DR.skills, DR.cosmetics)
+	session = _won_level(DR.campaign.zones[1].levels[0])
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	_check(not detail.text.contains("Следующая локация открыта"), "Legacy replay below zone gate does not promise a locked lesson")
+	PD.profile.stars["forest_boss"] = 1
+	session = _won_level(forest.levels.back())
+	hud._on_battle_started(session.config)
+	hud._on_battle_finished(session)
+	_check(not detail.text.contains("Зона пройдена") and detail.text.contains("все предыдущие уровни"),
+		"Legacy boss replay cannot claim the whole zone is completed while earlier lessons are missing")
+	hud.queue_free()
 
 
 func _test_save_roundtrip() -> void:
@@ -505,6 +652,21 @@ func _test_navigation() -> void:
 	_check(view.get_node("LoadoutPanel").visible, "Loadout opens as overlay")
 	_check(view.get_node("LoadoutPanel").get_node("Panel/Content/Scroll/SkillGrid").get_child_count() == 5, "Loadout displays only five matching attack skills")
 	view.get_node("LoadoutPanel").hide()
+	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
+		PD.profile.stars[lesson.id] = 2
+	SB.profile_changed.emit()
+	view._selected = DR.campaign.zones[1].levels[0]
+	view._show_card()
+	_check(view.get_node("LevelCard/Content/PlayButton").disabled
+		and view.get_node("LevelCard/Content/UnlockLabel").text.contains("5/7")
+		and view.get_node("LevelCard/Content/UnlockLabel").text.contains("Живой лес"),
+		"Card explains missing levels even when the star total is sufficient")
+	_check(not PD.select_level("pastures"), "Direct level requests cannot bypass incomplete earlier zones")
+	view._play()
+	_check(get_tree().current_scene == map, "Play guard rejects a zone with enough stars but unfinished levels")
+	view._close_card()
+	_fresh_profile()
+	SB.profile_changed.emit()
 	markers.get_child(0).pressed.emit()
 	var arrived: bool = await _wait_for(func() -> bool: return view.get_node("LevelCard").visible)
 	_check(arrived and get_tree().current_scene == map, "Arrival opens a card instead of starting combat")
@@ -535,7 +697,11 @@ func _test_navigation() -> void:
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
 	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
-	SB.map_requested.emit()
+	level.get_node("PauseMenuHost/MenuLayer/MenuButton").pressed.emit()
+	_check(get_tree().paused, "On-screen menu can pause even over the result screen")
+	var manager: DialogManager = level.get_node("PauseMenuHost/DialogManager")
+	manager.dialog_root.get_child(0).get_node("Panel/Content/MapButton").pressed.emit()
+	_check(not get_tree().paused, "Mobile map exit closes the pause")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -545,5 +711,6 @@ func _test_navigation() -> void:
 		view = map.get_node("CanvasLayer/WorldMapView")
 		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
 		_check(view.get_node("Wallet/MapCoins").text == str(PD.profile.coins), "Returned map shows updated coins")
+		_check(not map.get_node("PauseMenuHost/MenuLayer/MenuButton").visible, "Battle menu does not overlap map actions")
 		map.queue_free()
 		await get_tree().process_frame

@@ -79,29 +79,43 @@ mouse_filter = 2
 offset_left = 1380.0
 offset_top = 34.0
 offset_right = 1872.0
-offset_bottom = 104.0
+offset_bottom = 130.0
 theme_override_constants/separation = 14
 
 [node name="ShopButton" type="Button" parent="Actions"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 text = "Гардероб"
 
 [node name="SkillsButton" type="Button" parent="Actions"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 text = "Навыки"
+
+[node name="MapStars" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 370.0
+offset_top = 38.0
+offset_right = 580.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.65, 0.43, 0.12, 1)
+tooltip_text = "Сумма лучших звёзд за уровни. Звёзды открывают новые зоны и не тратятся."
 
 [node name="LevelCard" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(550, 0)
-offset_right = 550.0
+custom_minimum_size = Vector2(760, 0)
+offset_right = 760.0
 offset_bottom = 360.0
+mouse_filter = 0
 
 [node name="Content" type="VBoxContainer" parent="LevelCard"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 20
 
 [node name="Heading" type="HBoxContainer" parent="LevelCard/Content"]
 layout_mode = 2
@@ -109,17 +123,18 @@ theme_override_constants/separation = 16
 
 [node name="LevelTitle" type="Label" parent="LevelCard/Content/Heading"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(410, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 34
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 40
 autowrap_mode = 3
 
 [node name="CloseButton" type="Button" parent="LevelCard/Content/Heading"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 40
 text = "×"
 tooltip_text = "Закрыть"
 
@@ -131,26 +146,33 @@ theme_override_styles/panel = SubResource("tag")
 [node name="TopicLabel" type="Label" parent="LevelCard/Content/TopicTag"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 26
 
 [node name="LevelDescription" type="Label" parent="LevelCard/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(490, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 
 [node name="UnlockLabel" type="Label" parent="LevelCard/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(0.55, 0.36, 0.26, 1)
 autowrap_mode = 3
 
-[node name="PlayButton" type="Button" parent="LevelCard/Content"]
+[node name="BestStars" type="Label" parent="LevelCard/Content"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.65, 0.43, 0.12, 1)
+
+[node name="PlayButton" type="Button" parent="LevelCard/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
 theme_type_variation = &"Primary"
+theme_override_font_sizes/font_size = 40
 text = "Играть"
 
 [node name="SaveError" type="Label" parent="."]

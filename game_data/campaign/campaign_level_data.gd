@@ -9,6 +9,7 @@ class_name CampaignLevelData extends BaseGameData
 @export var is_boss: bool = false
 @export var boss_texture: Texture2D
 @export var boss_target_rig: PackedScene
+@export var boss_target_textures: Array[Texture2D] = []
 @export var boss_overhead_offset: Vector2 = Vector2(0, -425)
 
 
@@ -24,9 +25,12 @@ func create_encounter() -> BattleData:
 	result.boss_texture = boss_texture if is_boss else null
 	if is_boss and boss_target_rig != null:
 		result.enemies = []
-		for enemy: CombatantData in encounter.enemies:
+		for slot: int in encounter.enemies.size():
+			var enemy: CombatantData = encounter.enemies[slot]
 			var target: CombatantData = enemy.duplicate()
 			target.rig_scene = boss_target_rig
+			target.tint = Color.WHITE
+			target.texture = boss_target_textures[slot] if slot < boss_target_textures.size() else null
 			target.overhead_offset = boss_overhead_offset
 			result.enemies.append(target)
 	return result
