@@ -22,6 +22,10 @@ region = Rect2(340, 0, 170, 170)
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
 id = "ocean_nouns"
+challenge_prompts = PackedStringArray("большой кит", "маленькая лодка", "морская ракушка", "жёлтый песок")
+challenge_answers = PackedStringArray("a big whale", "a small boat", "a sea shell", "yellow sand")
+master_prompts = PackedStringArray("Краб прячется в песке.", "Кит плывёт под лодкой.", "Рыба живёт в море.", "Осьминог нашёл ракушку.")
+master_answers = PackedStringArray("The crab hides in the sand.", "The whale swims under the boat.", "The fish lives in the sea.", "The octopus found a shell.")
 title = "Коралловый риф"
 instruction = "Найди перевод"
 prompts = PackedStringArray("рыба", "краб", "ракушка", "кит", "лодка", "море", "песок", "осьминог")
@@ -30,6 +34,10 @@ answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sa
 [sub_resource type="Resource" id="adjectives"]
 script = ExtResource("deck")
 id = "ocean_adjectives"
+challenge_prompts = PackedStringArray("длинный синий хвост", "маленькая быстрая рыба", "глубокое холодное море", "большой серый кит")
+challenge_answers = PackedStringArray("a long blue tail", "a small fast fish", "a deep cold sea", "a big grey whale")
+master_prompts = PackedStringArray("Это море глубже той реки.", "Этот хвост длиннее того.", "Этот кит больше той рыбы.", "Эта вода холоднее той.")
+master_answers = PackedStringArray("This sea is deeper than that river.", "This tail is longer than that one.", "This whale is bigger than that fish.", "This water is colder than that water.")
 title = "В глубине"
 instruction = "Найди перевод"
 prompts = PackedStringArray("длинный хвост", "короткий хвост", "глубокое море", "мелкая вода", "синее море", "маленькая рыба", "большой кит", "холодная вода")
@@ -38,6 +46,10 @@ answers = PackedStringArray("a long tail", "a short tail", "a deep sea", "shallo
 [sub_resource type="Resource" id="verbs"]
 script = ExtResource("deck")
 id = "ocean_verbs"
+challenge_prompts = PackedStringArray("Рыба прячется под лодкой.", "Кит ныряет глубоко.", "Помоги найти ракушку.", "Посмотри на плывущую рыбу.")
+challenge_answers = PackedStringArray("The fish hides under the boat.", "The whale dives deep.", "Help find a shell.", "Look at the swimming fish.")
+master_prompts = PackedStringArray("Рыба уплыла, чтобы спрятаться.", "Кит вынырнул, чтобы вдохнуть.", "Мы нашли ракушку под лодкой.", "Помоги крабу вернуться в море.")
+master_answers = PackedStringArray("The fish swam away to hide.", "The whale surfaced to breathe.", "We found a shell under the boat.", "Help the crab return to the sea.")
 title = "Подводная экспедиция"
 instruction = "Найди перевод действия"
 prompts = PackedStringArray("плавать", "нырять", "найти ракушку", "прятаться", "помогать", "рыба плывёт", "посмотри на кита", "открой коробку")
@@ -46,6 +58,10 @@ answers = PackedStringArray("swim", "dive", "find a shell", "hide", "help", "the
 [sub_resource type="Resource" id="math"]
 script = ExtResource("deck")
 id = "ocean_math"
+challenge_prompts = PackedStringArray("58 + 37", "94 − 48", "67 + 26", "83 − 57")
+challenge_answers = PackedStringArray("95", "46", "93", "26")
+master_prompts = PackedStringArray("58 + 37 − 28", "94 − 48 + 19", "67 + 26 − 35", "83 − 57 + 38")
+master_answers = PackedStringArray("67", "65", "58", "64")
 title = "Сундуки сокровищ"
 instruction = "Реши пример"
 prompts = PackedStringArray("27 + 15", "42 − 18", "36 + 27", "73 − 28", "48 + 16", "61 − 34", "59 + 24", "82 − 46")
@@ -54,6 +70,10 @@ answers = PackedStringArray("42", "24", "63", "45", "64", "27", "83", "36")
 [sub_resource type="Resource" id="quiz"]
 script = ExtResource("deck")
 id = "ocean_quiz"
+challenge_prompts = PackedStringArray("Почему кит поднимается к поверхности?", "Чем жабры помогают рыбе?", "Зачем морской черепахе нужен берег?", "Как панцирь помогает крабу?")
+challenge_answers = PackedStringArray("To breathe air", "They take oxygen from water", "To lay eggs", "It protects its body")
+master_prompts = PackedStringArray("Почему кораллу нужен солнечный свет?", "Какое животное фильтрует воду через китовый ус?", "Что происходит с давлением при погружении глубже?", "Как называют границу моря и суши?")
+master_answers = PackedStringArray("Its algae need light", "A baleen whale", "It increases", "The coastline")
 title = "Кто живёт в океане"
 instruction = "Выбери ответ на английском"
 prompts = PackedStringArray("Чем дышит дельфин?", "Кто из этих животных — млекопитающее?", "Зачем осьминог меняет окраску?", "Что защищает тело краба?", "Какая вода в океане?", "Кто строит коралловые рифы?", "Чем рыба отталкивается от воды?", "Где морская черепаха откладывает яйца?")
@@ -62,6 +82,10 @@ answers = PackedStringArray("With lungs", "A whale", "To hide", "A shell", "Salt
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
 id = "ocean_gaps"
+challenge_prompts = PackedStringArray("Воздухом дышит и кормит детёныша молоком морской ___.", "Тело с восемью щупальцами есть у ___.", "Твёрдая пустая ___ осталась после моллюска.", "Солёное ___ соединяется с океаном.")
+challenge_answers = PackedStringArray("whale", "octopus", "shell", "sea")
+master_prompts = PackedStringArray("В океане воздухом дышит и кормит детёныша молоком огромный ___.", "Восемь щупалец помогают двигаться животному по имени ___.", "Краб идёт по дну, а по поверхности на вёслах плывёт ___.", "На пляже под ногами шуршат мелкие крупинки — это ___.")
+master_answers = PackedStringArray("whale", "octopus", "boat", "sand")
 title = "Послание с глубины"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Жабрами под водой дышит ___.", "Боком по дну ходит ___ с клешнями.", "На берегу лежит пустая морская ___.", "Фонтан брызг выпускает огромный ___.", "По воде на вёслах плывёт ___.", "За пляжем до горизонта тянется синее ___.", "Под ногами на пляже шуршит ___.", "Восемь щупалец есть у ___.")
@@ -70,6 +94,10 @@ answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sa
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
 id = "ocean_review"
+challenge_prompts = PackedStringArray("Маленькая рыба плывёт под лодкой.", "У кита длинный хвост.", "Осьминог прячется в глубоком море.", "Найди ракушку в песке.")
+challenge_answers = PackedStringArray("The small fish swims under the boat.", "The whale has a long tail.", "The octopus hides in the deep sea.", "Find a shell in the sand.")
+master_prompts = PackedStringArray("Кит больше рыбы, но дышит воздухом.", "Осьминог сменил цвет, чтобы спрятаться.", "Помоги рыбе вернуться в глубокую воду.", "Мы нашли ракушку там, где был краб.")
+master_answers = PackedStringArray("The whale is bigger than the fish, but breathes air.", "The octopus changed colour to hide.", "Help the fish return to deep water.", "We found a shell where the crab was.")
 title = "Кракен глубин"
 instruction = "Вспомни английские слова"
 prompts = PackedStringArray("рыба", "ракушка", "осьминог", "длинный хвост", "глубокое море", "маленькая рыба", "плавать", "нырять", "найти ракушку", "рыба плывёт")

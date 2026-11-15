@@ -1,6 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 [ext_resource type="Script" path="res://components/ui/shop_panel.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/attack.svg" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/defense.svg" id="defense"]
 
 [node name="ShopPanel" type="Control"]
 visible = false
@@ -52,7 +54,8 @@ text = "Закрыть  ×"
 [node name="Info" type="Label" parent="Panel/Content"]
 layout_mode = 2
 theme_type_variation = &"Muted"
-text = "Одежда меняет только внешний вид. Покупка сразу надевается и остаётся у тебя навсегда."
+text = "Вещи усиливают панду. Защита поглощает урон и восстанавливается в новом паке. Покупка сразу надевается."
+autowrap_mode = 3
 
 [node name="Body" type="HBoxContainer" parent="Panel/Content"]
 layout_mode = 2
@@ -78,6 +81,39 @@ position = Vector2(160, 350)
 layout_mode = 2
 text = "Твой панда"
 horizontal_alignment = 1
+
+[node name="EquipmentStats" type="HBoxContainer" parent="Panel/Content/Body/Wardrobe"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="AttackIcon" type="TextureRect" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipmentAttack" type="Label" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "5"
+
+[node name="DefenseIcon" type="TextureRect" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("defense")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipmentDefense" type="Label" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
 
 [node name="RemoveHeadButton" type="Button" parent="Panel/Content/Body/Wardrobe"]
 unique_name_in_owner = true

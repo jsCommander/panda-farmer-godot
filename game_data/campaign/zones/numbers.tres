@@ -22,6 +22,10 @@ region = Rect2(340, 0, 170, 170)
 [sub_resource type="Resource" id="addition"]
 script = ExtResource("deck")
 id = "numbers_addition"
+challenge_prompts = PackedStringArray("47 + 28", "56 + 37", "39 + 46", "68 + 24")
+challenge_answers = PackedStringArray("75", "93", "85", "92")
+master_prompts = PackedStringArray("27 + 18 + 16", "36 + 28 + 19", "25 + 37 + 14", "19 + 26 + 37")
+master_answers = PackedStringArray("61", "83", "76", "82")
 title = "Мосты суммы"
 instruction = "Реши пример"
 prompts = PackedStringArray("38 + 27", "46 + 18", "57 + 26", "29 + 34", "48 + 25", "67 + 15", "36 + 41", "58 + 26")
@@ -30,6 +34,10 @@ answers = PackedStringArray("65", "64", "83", "63", "73", "82", "77", "84")
 [sub_resource type="Resource" id="subtraction"]
 script = ExtResource("deck")
 id = "numbers_subtraction"
+challenge_prompts = PackedStringArray("72 − 38", "91 − 46", "83 − 57", "64 − 29")
+challenge_answers = PackedStringArray("34", "45", "26", "35")
+master_prompts = PackedStringArray("92 − 38 − 17", "81 − 26 − 19", "93 − 47 − 19", "84 − 29 − 16")
+master_answers = PackedStringArray("37", "36", "27", "39")
 title = "Башни разности"
 instruction = "Реши пример"
 prompts = PackedStringArray("52 − 18", "71 − 26", "63 − 27", "84 − 35", "90 − 47", "62 − 38", "81 − 29", "73 − 46")
@@ -38,6 +46,10 @@ answers = PackedStringArray("34", "45", "36", "49", "43", "24", "52", "27")
 [sub_resource type="Resource" id="multiplication"]
 script = ExtResource("deck")
 id = "numbers_multiplication"
+challenge_prompts = PackedStringArray("3 × 7", "4 × 8", "3 × 9", "4 × 9")
+challenge_answers = PackedStringArray("21", "32", "27", "36")
+master_prompts = PackedStringArray("3 × 7 + 5", "4 × 8 − 5", "3 × 9 + 8", "4 × 9 − 7")
+master_answers = PackedStringArray("26", "27", "35", "29")
 title = "Машины умножения"
 instruction = "Реши пример"
 prompts = PackedStringArray("3 × 2", "3 × 3", "3 × 4", "3 × 5", "3 × 6", "4 × 4", "4 × 5", "4 × 6")
@@ -46,6 +58,10 @@ answers = PackedStringArray("6", "9", "12", "15", "18", "16", "20", "24")
 [sub_resource type="Resource" id="power"]
 script = ExtResource("deck")
 id = "numbers_power"
+challenge_prompts = PackedStringArray("7 × 9", "8 × 7", "9 × 8", "6 × 8")
+challenge_answers = PackedStringArray("63", "56", "72", "48")
+master_prompts = PackedStringArray("7 × 9 − 8", "8 × 7 + 9", "9 × 8 − 6", "6 × 8 + 9")
+master_answers = PackedStringArray("55", "65", "66", "57")
 title = "Числовая электростанция"
 instruction = "Реши пример"
 prompts = PackedStringArray("6 × 6", "6 × 7", "7 × 7", "7 × 8", "8 × 8", "8 × 9", "9 × 9", "6 × 9")
@@ -54,6 +70,10 @@ answers = PackedStringArray("36", "42", "49", "56", "64", "72", "81", "54")
 [sub_resource type="Resource" id="problems"]
 script = ExtResource("deck")
 id = "numbers_problems"
+challenge_prompts = PackedStringArray("В 7 коробках по 8 мячей. Сколько всего?", "Было 95 монет, потратили 37. Сколько осталось?", "Привезли 48 книг и ещё 37. Сколько всего?", "В 9 рядах по 6 деревьев. Сколько всего?")
+challenge_answers = PackedStringArray("56", "58", "85", "54")
+master_prompts = PackedStringArray("В 7 коробках по 8 мячей. 19 отдали. Сколько осталось?", "Было 95 монет. Потратили 37, нашли 28. Сколько стало?", "Привезли 48 и 37 книг. 26 раздали. Сколько осталось?", "В 9 рядах по 6 деревьев. Посадили ещё 17. Сколько стало?")
+master_answers = PackedStringArray("37", "86", "59", "71")
 title = "Задачи жителей"
 instruction = "Реши задачу"
 prompts = PackedStringArray("В 3 коробках по 4 мяча. Сколько мячей?", "Было 35 монет, потратили 18. Сколько осталось?", "У 5 роботов по 2 колеса. Сколько колёс?", "24 яблока и ещё 19. Сколько всего?", "В 6 рядах по 5 деревьев. Сколько деревьев?", "Было 62 детали, взяли 28. Сколько осталось?", "У 4 пауков по 8 ног. Сколько ног?", "Было 47 книг, привезли 26. Сколько стало?")
@@ -62,6 +82,10 @@ answers = PackedStringArray("12", "17", "10", "43", "30", "34", "32", "73")
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
 id = "numbers_gaps"
+challenge_prompts = PackedStringArray("Девять плюс три — это ___.", "Двадцать минус семь — это ___.", "Три умножить на пять — это ___.", "Четыре умножить на четыре — это ___.")
+challenge_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
+master_prompts = PackedStringArray("Семь плюс восемь минус три — это ___.", "Четыре умножить на четыре минус три — это ___.", "Три умножить на шесть минус три — это ___.", "Двадцать минус восемь плюс четыре — это ___.")
+master_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
 title = "Числа по-английски"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Один плюс ноль — это ___.", "В одной паре ___ предмета.", "У треугольника ___ стороны.", "У квадрата ___ стороны.", "Два плюс три — это ___.", "Три плюс три — это ___.", "В неделе ___ дней.", "Четыре плюс четыре — это ___.")
@@ -70,6 +94,10 @@ answers = PackedStringArray("one", "two", "three", "four", "five", "six", "seven
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
 id = "numbers_review"
+challenge_prompts = PackedStringArray("48 + 37", "93 − 58", "7 × 9", "8 × 8")
+challenge_answers = PackedStringArray("85", "35", "63", "64")
+master_prompts = PackedStringArray("48 + 37 − 29", "93 − 58 + 26", "7 × 9 − 17", "8 × 8 + 19")
+master_answers = PackedStringArray("56", "61", "46", "83")
 title = "Великий Арифмометр"
 instruction = "Реши пример"
 prompts = PackedStringArray("26 + 37", "82 − 47", "3 × 7", "4 × 8", "6 × 7", "7 × 8", "8 × 9", "9 × 9", "48 + 27", "91 − 38")

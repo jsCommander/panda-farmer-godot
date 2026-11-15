@@ -5,7 +5,9 @@
 script = ExtResource("1")
 id = "staff"
 display_name = "Посох мудреца"
-description = "Магия — в знаниях, не в посохе. Только внешний вид."
+description = "Чуть усиливает удар и даёт небольшой защитный запас."
+attack_bonus = 1
+defense_bonus = 1
 slot = 1
 price = 80
 texture = ExtResource("2")

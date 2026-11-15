@@ -145,15 +145,15 @@ func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
 
 
 func effect_position() -> Vector2:
-	return position + _data.impact_offset
+	return position + _data.impact_offset * scale
 
 
 func home_effect_position() -> Vector2:
-	return home_position + _data.impact_offset
+	return home_position + _data.impact_offset * scale
 
 
 func home_status_position() -> Vector2:
-	return home_position + overhead.position
+	return home_position + overhead.position * scale
 
 
 func punch(duration: float) -> void:

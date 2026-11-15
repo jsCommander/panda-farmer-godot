@@ -1,5 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 [ext_resource type="Script" path="res://components/ui/choice_card.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/attack.svg" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/defense.svg" id="defense"]
 
 [node name="ChoiceCard" type="PanelContainer"]
 custom_minimum_size = Vector2(280, 292)
@@ -35,6 +37,41 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="EquipmentBonuses" type="HBoxContainer" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="AttackIcon" type="TextureRect" parent="Content/EquipmentBonuses"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AttackBonus" type="Label" parent="Content/EquipmentBonuses"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "+0"
+
+[node name="DefenseIcon" type="TextureRect" parent="Content/EquipmentBonuses"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("defense")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DefenseBonus" type="Label" parent="Content/EquipmentBonuses"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "+0"
 
 [node name="CardDescription" type="Label" parent="Content"]
 unique_name_in_owner = true

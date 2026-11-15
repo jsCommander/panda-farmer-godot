@@ -88,6 +88,9 @@ func _run() -> void:
 			await _capture("06-attack" if combo == 4 else "06-ultimate")
 		await SB.turn_presented
 	while not controller.session.is_finished():
+		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+			SB.challenge_selected.emit(true)
+			continue
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
 	await _capture("07-reward")
@@ -95,6 +98,9 @@ func _run() -> void:
 	# A perfect replay improves best stars, but is not required to advance.
 	SB.restart_requested.emit()
 	while not controller.session.is_finished():
+		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+			SB.challenge_selected.emit(true)
+			continue
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
 	SB.map_requested.emit()
@@ -132,17 +138,21 @@ func _capture_new_lessons() -> void:
 		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		await _capture("09-" + lesson.id)
 		var progress: BattleProgress = level.get_node("CanvasLayer/BattleHud/BattleProgress")
-		assert(progress.total == 8 and progress.completed == 0)
+		assert(progress.total == 9 and progress.completed == 0)
 		assert(not progress.get_global_rect().intersects(level.get_node("CanvasLayer/BattleHud/QuestionPanel").get_global_rect()))
 		assert(progress.position.y <= 32 and progress.position.y + progress.size.y < level.get_node("CanvasLayer/BattleHud/QuestionPanel").position.y)
 		assert(level.get_node("CanvasLayer/BattleHud/QuestionPanel/PromptLabel").text.contains("___"))
 		for index: int in controller.session.options.size():
-			assert(level.get_node("Arena/Enemy%d/AnswerButton" % (index + 1)).text == controller.session.options[index].answer)
+			assert(level.get_node("CanvasLayer/BattleHud/Answers").get_child(index).text == controller.session.options[index].answer)
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		# Preview the final boss formation without playing the entire battle again.
+		controller.session.packs_completed = 8
+		controller.session._next_pack()
+		SB.battle_changed.emit(controller.session)
 		await _capture("10-" + zone.id + "-boss")
 		for slot: int in 3:
 			var part: Sprite2D = level.get_node("Arena/Enemy%d/Visual" % (slot + 1)).get_child(0).get_node("Artwork")
-			assert(part.texture == controller.session.config.enemies[slot].texture)
+			assert(part.texture == controller.session.config.boss_enemies[slot].texture)
 	var loadout: Array[SkillData] = [DR.skills["poison"], DR.skills["heal"], DR.skills["ice"]]
 	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), loadout, DR.campaign.skill_slots)
 	for answer: int in 6:
@@ -159,7 +169,7 @@ func _capture_new_lessons() -> void:
 	while controller.session.defeated_count < 3:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
-	assert(level.get_node("CanvasLayer/BattleHud/BattleProgress").completed == controller.session.defeated_count)
+	assert(level.get_node("CanvasLayer/BattleHud/BattleProgress").completed == controller.session.packs_completed)
 	await _capture("13-progress-partly-complete")
 
 

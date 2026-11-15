@@ -36,6 +36,14 @@ var total_damage_dealt: int = 0
 var reward: BattleReward
 var _sampler: QuestionSampler
 var _last_correct: bool = false
+var packs_completed: int = 0
+var pack_index: int = 0
+var challenges_taken: int = 0
+var choices_made: int = 0
+var _rng: RandomNumberGenerator
+var question_deck: LearningDeck
+var armor: int = 0
+var pack_healing_received: int = 0
 
 # --- Public ---
 
@@ -45,6 +53,8 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	battle_id = run_id
 	state = Constants.BattleState.AWAITING_ANSWER
 	player_health = config.player.max_health
+	armor = config.equipment_armor
+	pack_healing_received = 0
 	enemy_health.clear()
 	enemy_generations.clear()
 	enemy_burn_turns.clear()
@@ -58,6 +68,19 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 		enemy_poison_turns.append(0)
 		_enemy_burn_damage.append(0)
 		_enemy_poison_damage.append(0)
+	packs_completed = 0
+	pack_index = 0
+	challenges_taken = 0
+	choices_made = 0
+	if config.waves != null:
+		enemy_health.resize(6)
+		enemy_generations.resize(6)
+		enemy_burn_turns.resize(6)
+		enemy_poison_turns.resize(6)
+		_enemy_burn_damage.resize(6)
+		_enemy_poison_damage.resize(6)
+		enemy_generations.fill(0)
+		_spawn_pack()
 	turns = 0
 	correct_answers = 0
 	combo = 0
@@ -78,20 +101,24 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	kill_coins_claimed = 0
 	total_damage_dealt = 0
 	reward = null
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	_rng = RandomNumberGenerator.new()
 	if random_seed < 0:
-		rng.randomize()
+		_rng.randomize()
 	else:
-		rng.seed = random_seed
-	_sampler = QuestionSampler.new(config.deck, rng)
+		_rng.seed = random_seed
+	question_deck = config.deck
+	_sampler = QuestionSampler.new(question_deck, _rng)
 	entry = _sampler.next_entry()
-	options = _sampler.options_for(entry, enemy_health)
+	options = _sampler.answer_options(entry)
 
 
 func answer(slot: int) -> BattleTurn:
 	if state != Constants.BattleState.AWAITING_ANSWER:
 		return null
-	if slot < 0 or slot >= enemy_health.size() or enemy_health[slot] <= 0:
+	if slot < 0 or slot >= options.size():
+		return null
+	var target: int = target_slot()
+	if target < 0:
 		return null
 	state = Constants.BattleState.RESOLVING
 	turns += 1
@@ -106,29 +133,32 @@ func answer(slot: int) -> BattleTurn:
 		correct_answers += 1
 		combo += 1
 		best_combo = maxi(best_combo, combo)
-		enemy_health[slot] = maxi(0, enemy_health[slot] - config.hit_damage)
+		enemy_health[target] = maxi(0, enemy_health[target] - hit_damage())
 	else:
 		combo = 0
 	result.base_enemy_health = enemy_health.duplicate()
 	result.base_player_health = player_health
 	if _last_correct:
-		_charge_slot(Constants.SkillKind.ATTACK, slot, result)
-		_charge_slot(Constants.SkillKind.ULTIMATE, slot, result)
+		_charge_slot(Constants.SkillKind.ATTACK, target, result)
+		_charge_slot(Constants.SkillKind.ULTIMATE, target, result)
 	else:
 		charges[Constants.SkillKind.ULTIMATE] = 0
-		_charge_slot(Constants.SkillKind.SUPPORT, slot, result)
+		_charge_slot(Constants.SkillKind.SUPPORT, target, result)
 		result.counter_frozen = freeze_charges > 0
 		if result.counter_frozen:
 			freeze_charges -= 1
 		else:
-			result.absorbed_damage = mini(shield, config.mistake_damage)
-			shield -= result.absorbed_damage
+			var armored: int = mini(armor, config.mistake_damage)
+			armor -= armored
+			var shielded: int = mini(shield, config.mistake_damage - armored)
+			shield -= shielded
+			result.absorbed_damage = armored + shielded
 			result.player_damage = config.mistake_damage - result.absorbed_damage
 			player_health = maxi(0, player_health - result.player_damage)
 			if reflect_charges > 0:
 				reflect_charges -= 1
-				result.reflected_damage = mini(enemy_health[slot], reflect_damage)
-				enemy_health[slot] -= result.reflected_damage
+				result.reflected_damage = mini(enemy_health[target], reflect_damage)
+				enemy_health[target] -= result.reflected_damage
 	result.action_enemy_health = enemy_health.duplicate()
 	result.action_burn_turns = enemy_burn_turns.duplicate()
 	result.action_poison_turns = enemy_poison_turns.duplicate()
@@ -142,6 +172,8 @@ func answer(slot: int) -> BattleTurn:
 	result.battle_id = battle_id
 	result.turn_id = turns
 	result.selected_slot = slot
+	result.target_slot = target
+	result.hit_damage = hit_damage()
 	result.correct_slot = options.find(entry)
 	result.is_correct = _last_correct
 	result.prompt = entry.prompt
@@ -151,6 +183,7 @@ func answer(slot: int) -> BattleTurn:
 	result.enemy_health = enemy_health.duplicate()
 	result.combo = combo
 	result.shield = shield
+	result.armor = armor
 	result.charges = charges.duplicate()
 	result.freeze_charges = freeze_charges
 	result.reflect_charges = reflect_charges
@@ -165,24 +198,92 @@ func finish_turn() -> void:
 		return
 	if player_health <= 0:
 		state = Constants.BattleState.DEFEAT
-	elif defeated_count >= config.victory_target():
+	elif config.waves != null and alive_count() == 0:
+		packs_completed += 1
+		if packs_completed == config.waves.sizes.size():
+			state = Constants.BattleState.VICTORY
+		elif config.waves.choices_after.has(packs_completed):
+			state = Constants.BattleState.CHOOSING_CHALLENGE
+		else:
+			_next_pack()
+	elif config.waves == null and defeated_count >= config.victory_target():
 		state = Constants.BattleState.VICTORY
 	else:
 		state = Constants.BattleState.AWAITING_ANSWER
-		if config.replenish_enemies:
+		if config.waves == null and config.replenish_enemies:
 			for slot: int in enemy_health.size():
 				if enemy_health[slot] == 0:
 					enemy_health[slot] = config.enemies[slot].max_health
 					enemy_generations[slot] += 1
 					_clear_ailments(slot)
-		if _last_correct:
-			entry = _sampler.next_entry()
-		options = _sampler.options_for(entry, enemy_health)
-		hint_visible = hint_charges > 0
-		if hint_visible:
-			hint_charges -= 1
+	if state == Constants.BattleState.AWAITING_ANSWER:
+		_next_question()
 	if is_finished():
 		reward = BattleBalance.reward(self)
+
+
+func choose_challenge(accepted: bool) -> bool:
+	if state != Constants.BattleState.CHOOSING_CHALLENGE:
+		return false
+	choices_made += 1
+	if accepted:
+		challenges_taken += 1
+		question_deck = config.deck.difficulty(challenges_taken)
+		_sampler = QuestionSampler.new(question_deck, _rng)
+		shield = mini(config.max_shield, shield + config.waves.challenge_shield)
+	_next_pack()
+	_last_correct = true
+	_next_question()
+	return true
+
+
+func hit_damage() -> int:
+	return config.hit_damage + (config.waves.damage_bonuses[challenges_taken] if config.waves != null else 0)
+
+
+func target_slot() -> int:
+	for slot: int in enemy_health.size():
+		if enemy_health[slot] > 0:
+			return slot
+	return -1
+
+
+func enemy_data(slot: int) -> CombatantData:
+	var templates: Array[CombatantData] = config.enemies
+	if is_boss_pack() and not config.boss_enemies.is_empty():
+		templates = config.boss_enemies
+	return templates[slot % templates.size()]
+
+
+func is_boss_pack() -> bool:
+	return config.boss_texture != null and (config.waves == null or pack_index == config.waves.sizes.size() - 1)
+
+
+func _spawn_pack() -> void:
+	armor = config.equipment_armor
+	pack_healing_received = 0
+	if pack_index > 0:
+		pack_healing_received = mini(config.pack_healing, config.player.max_health - player_health)
+		player_health += pack_healing_received
+	for slot: int in enemy_health.size():
+		enemy_health[slot] = enemy_data(slot).max_health if slot < config.waves.sizes[pack_index] else 0
+		enemy_generations[slot] += 1
+		_clear_ailments(slot)
+
+
+func _next_pack() -> void:
+	pack_index = packs_completed
+	_spawn_pack()
+	state = Constants.BattleState.AWAITING_ANSWER
+
+
+func _next_question() -> void:
+	if _last_correct:
+		entry = _sampler.next_entry()
+	options = _sampler.answer_options(entry)
+	hint_visible = hint_charges > 0
+	if hint_visible:
+		hint_charges -= 1
 
 
 func alive_count() -> int:

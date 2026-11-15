@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "viking_helmet"
 display_name = "Шлем викинга"
-description = "Суровый вид, тот же добрый панда. Не меняет урон."
+description = "Крепкий шлем принимает первые удары каждого пака."
+defense_bonus = 2
 slot = 0
 price = 100
 texture = ExtResource("2")

@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "farmer_hat"
 display_name = "Соломенная шляпа"
-description = "Для настоящего исследователя. Только внешний вид."
+description = "Лёгкая защита для первых путешествий."
+defense_bonus = 1
 slot = 0
 price = 40
 texture = ExtResource("2")

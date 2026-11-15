@@ -20,13 +20,15 @@ static func reward(session: BattleSession) -> BattleReward:
 			result.stars = 2
 		if mistakes <= rules.three_star_max_mistakes:
 			result.stars = 3
+		if session.config.waves != null:
+			result.stars = 1 + session.challenges_taken
 		result.coins = roundi(result.base_coins * result.combo_multiplier * result.accuracy_multiplier)
 	else:
 		var average_health: float = 0.0
 		for enemy: CombatantData in session.config.enemies:
 			average_health += enemy.max_health
 		average_health /= maxi(1, session.config.enemies.size())
-		var fraction: float = minf(1.0, session.total_damage_dealt / maxf(1.0, average_health * session.config.victory_target()))
+		var fraction: float = minf(1.0, session.total_damage_dealt / maxf(1.0, average_health * session.config.enemy_goal()))
 		result.coins = roundi(result.base_coins * rules.defeat_factor * fraction)
 	return result
 

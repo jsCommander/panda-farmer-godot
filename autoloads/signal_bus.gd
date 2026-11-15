@@ -3,6 +3,7 @@ extends BaseSignalBus
 # --- Signals ---
 
 signal answer_selected(slot: int)
+signal challenge_selected(accepted: bool)
 signal restart_requested
 signal battle_started(config: BattleData)
 signal battle_changed(session: BattleSession)
@@ -26,6 +27,7 @@ signal skill_purchase_requested(id: String)
 signal skill_presented(activation: SkillActivation)
 signal coin_pickup_presented(origin: Vector2, amount: int)
 signal player_health_presented(health: int)
+signal player_stats_presented(armor: int)
 signal save_failed(reason: String)
 
 # --- Lifecycle ---

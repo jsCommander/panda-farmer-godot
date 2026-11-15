@@ -1,5 +1,7 @@
 class_name FighterStatus extends Node2D
 
+const DEFENSE_ICON: Texture2D = preload("res://assets/battle/icons/defense.svg")
+
 var _amounts: Array[int] = [0, 0, 0, 0, 0, 0]
 
 
@@ -23,7 +25,9 @@ func _draw() -> void:
 		var color: Color = [Color("639acb"), Color("82c4dd"), Color("9980c5"), Color("d9ac47"), Color("ef792c"), Color("72a943")][kind]
 		draw_circle(center, 26, Color(1, 0.99, 0.94, 0.95))
 		match kind:
-			0, 2:
+			0:
+				draw_texture_rect(DEFENSE_ICON, Rect2(center - Vector2(22, 22), Vector2(44, 44)), false)
+			2:
 				var points: PackedVector2Array = PackedVector2Array([
 					center + Vector2(-15, -17), center + Vector2(15, -17),
 					center + Vector2(13, 5), center + Vector2(0, 17), center + Vector2(-13, 5)])

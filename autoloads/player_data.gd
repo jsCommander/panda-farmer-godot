@@ -22,6 +22,8 @@ func _on_purchase_requested(id: String) -> void:
 	var item: CosmeticData = DR.cosmetics.get(id)
 	if item == null or profile.owned_cosmetics.has(id) or profile.coins < item.price:
 		return
+	if profile.total_stars() < item.required_stars:
+		return
 	profile.coins -= item.price
 	profile.owned_cosmetics.append(id)
 	profile.equipped_cosmetics[item.slot] = id

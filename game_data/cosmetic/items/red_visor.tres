@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/items/item_red_visor.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = "red_visor"
+display_name = "Защитный визор"
+description = "Прочный визор смягчает несколько ударов в каждом паке."
+slot = 0
+price = 320
+required_stars = 10
+texture = ExtResource("2")
+defense_bonus = 3
+hide_ears = true

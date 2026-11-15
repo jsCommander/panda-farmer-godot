@@ -22,6 +22,10 @@ region = Rect2(340, 0, 170, 170)
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
 id = "space_nouns"
+challenge_prompts = PackedStringArray("яркая звезда", "далёкая планета", "большая ракета", "смелый космонавт")
+challenge_answers = PackedStringArray("a bright star", "a distant planet", "a big rocket", "a brave astronaut")
+master_prompts = PackedStringArray("Космонавт смотрит на Землю.", "Ракета летит к Луне.", "Планета вращается вокруг звезды.", "Солнце освещает Землю.")
+master_answers = PackedStringArray("The astronaut looks at Earth.", "The rocket flies to the Moon.", "The planet orbits a star.", "The Sun lights Earth.")
 title = "Космодром"
 instruction = "Найди перевод"
 prompts = PackedStringArray("ракета", "звезда", "луна", "планета", "космонавт", "Солнце", "Земля", "космос")
@@ -30,6 +34,10 @@ answers = PackedStringArray("rocket", "star", "moon", "planet", "astronaut", "Su
 [sub_resource type="Resource" id="adjectives"]
 script = ExtResource("deck")
 id = "space_adjectives"
+challenge_prompts = PackedStringArray("маленькая яркая звезда", "большая далёкая планета", "холодная тёмная луна", "большая быстрая ракета")
+challenge_answers = PackedStringArray("a small bright star", "a big distant planet", "a cold dark moon", "a big fast rocket")
+master_prompts = PackedStringArray("Эта звезда ярче той.", "Эта планета дальше той.", "Эта луна холоднее той.", "Эта ракета больше той.")
+master_answers = PackedStringArray("This star is brighter than that one.", "This planet is farther away than that one.", "This moon is colder than that one.", "This rocket is bigger than that one.")
 title = "Далёкие миры"
 instruction = "Найди перевод"
 prompts = PackedStringArray("яркая звезда", "тёмное небо", "близкая планета", "далёкая планета", "горячее Солнце", "холодная луна", "большая ракета", "маленькая звезда")
@@ -38,6 +46,10 @@ answers = PackedStringArray("a bright star", "a dark sky", "a near planet", "a f
 [sub_resource type="Resource" id="verbs"]
 script = ExtResource("deck")
 id = "space_verbs"
+challenge_prompts = PackedStringArray("Космонавт исследует Луну.", "Ракета приземляется на планету.", "Поверни к яркой звезде.", "Открой дверь корабля.")
+challenge_answers = PackedStringArray("The astronaut explores the Moon.", "The rocket lands on the planet.", "Turn towards the bright star.", "Open the spaceship door.")
+master_prompts = PackedStringArray("Ракета повернула, прежде чем приземлиться.", "Космонавт вышел, чтобы исследовать Луну.", "Посмотри на звёзды перед полётом.", "Закрой дверь, прежде чем корабль полетит.")
+master_answers = PackedStringArray("The rocket turned before landing.", "The astronaut went out to explore the Moon.", "Look at the stars before the flight.", "Close the door before the spaceship flies.")
 title = "Полёт"
 instruction = "Найди перевод действия"
 prompts = PackedStringArray("летать", "приземляться", "смотреть", "поворачивать", "исследовать", "открой дверь", "посмотри на звёзды", "ракета летит")
@@ -46,6 +58,10 @@ answers = PackedStringArray("fly", "land", "look", "turn", "explore", "open the 
 [sub_resource type="Resource" id="math"]
 script = ExtResource("deck")
 id = "space_math"
+challenge_prompts = PackedStringArray("2 × 8", "5 × 7", "10 × 8", "5 × 8")
+challenge_answers = PackedStringArray("16", "35", "80", "40")
+master_prompts = PackedStringArray("2 × 8 + 3", "5 × 7 − 4", "10 × 8 + 6", "5 × 8 − 7")
+master_answers = PackedStringArray("19", "31", "86", "33")
 title = "Грузовые ракеты"
 instruction = "Реши пример"
 prompts = PackedStringArray("2 × 3", "2 × 7", "5 × 3", "5 × 6", "10 × 4", "10 × 7", "2 × 9", "5 × 9")
@@ -54,6 +70,10 @@ answers = PackedStringArray("6", "14", "15", "30", "40", "70", "18", "45")
 [sub_resource type="Resource" id="quiz"]
 script = ExtResource("deck")
 id = "space_quiz"
+challenge_prompts = PackedStringArray("Почему Луна видна ночью?", "Сколько длится один оборот Земли вокруг Солнца?", "Почему на Луне нельзя дышать без скафандра?", "Какая сила удерживает Луну возле Земли?")
+challenge_answers = PackedStringArray("It reflects sunlight", "One year", "There is no breathable air", "Gravity")
+master_prompts = PackedStringArray("Почему на Земле бывают времена года?", "Что находится между Марсом и Юпитером?", "Почему Солнце кажется больше других звёзд?", "Как называют путь планеты вокруг звезды?")
+master_answers = PackedStringArray("Earth's axis is tilted", "The asteroid belt", "It is much closer", "An orbit")
 title = "Тайны космоса"
 instruction = "Выбери ответ на английском"
 prompts = PackedStringArray("Вокруг чего вращается Земля?", "Что такое Луна?", "Какая звезда ближе всего к Земле?", "Почему на Земле сменяются день и ночь?", "Как называют человека, летящего в космос?", "Какая планета известна большими кольцами?", "Что удерживает нас на поверхности Земли?", "Что защищает космонавта снаружи корабля?")
@@ -62,6 +82,10 @@ answers = PackedStringArray("Around the Sun", "Earth's natural satellite", "The 
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
 id = "space_gaps"
+challenge_prompts = PackedStringArray("В отличие от планеты, ___ сама излучает свет.", "Естественный спутник Земли — ___.", "Вокруг Солнца по орбите движется наша ___.", "Защищённый скафандром человек в космосе — ___.")
+challenge_answers = PackedStringArray("star", "moon", "Earth", "astronaut")
+master_prompts = PackedStringArray("Вокруг Земли летает её естественный спутник — ___.", "В скафандре за пределами корабля работает ___.", "Наша родная планета, ___, вращается вокруг Солнца.", "В центре Солнечной системы светит звезда — ___.")
+master_answers = PackedStringArray("moon", "astronaut", "Earth", "Sun")
 title = "Космический сигнал"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Со стартовой площадки взлетает ___.", "Ночью на небе мерцает далёкая ___.", "Ближайший спутник Земли — ___.", "Марс — это ___, а не звезда.", "В скафандре за борт выходит ___.", "Днём Землю освещает ___.", "Планета, на которой мы живём, — ___.", "За пределами земной атмосферы начинается ___.")
@@ -70,6 +94,10 @@ answers = PackedStringArray("rocket", "star", "moon", "planet", "astronaut", "Su
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
 id = "space_review"
+challenge_prompts = PackedStringArray("Космонавт исследует далёкую планету.", "Большая ракета летит к Луне.", "Посмотри на яркую звезду.", "Ракета приземляется на Землю.")
+challenge_answers = PackedStringArray("The astronaut explores a distant planet.", "The big rocket flies to the Moon.", "Look at the bright star.", "The rocket lands on Earth.")
+master_prompts = PackedStringArray("Ракета повернула к планете, прежде чем приземлиться.", "Космонавт смотрит на Землю из космоса.", "Эта звезда ярче, но дальше той.", "Мы исследуем Луну, которая вращается вокруг Земли.")
+master_answers = PackedStringArray("The rocket turned towards the planet before landing.", "The astronaut looks at Earth from space.", "This star is brighter but farther away than that one.", "We explore the Moon, which orbits Earth.")
 title = "Орбитальный страж"
 instruction = "Вспомни английские слова"
 prompts = PackedStringArray("ракета", "звезда", "космонавт", "яркая звезда", "далёкая планета", "тёмное небо", "летать", "приземляться", "исследовать", "ракета летит")

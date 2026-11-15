@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/items/item_bone.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = "bone"
+display_name = "Костяной талисман"
+description = "Первый талисман для усиления удара."
+slot = 1
+price = 45
+texture = ExtResource("2")
+attack_bonus = 1

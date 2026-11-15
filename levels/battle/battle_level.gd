@@ -6,6 +6,7 @@ extends Node2D
 @export var use_campaign_selection: bool = true
 @export var use_profile_skills: bool = true
 @export var record_rewards: bool = true
+@export var use_profile_equipment: bool = true
 
 # --- @onready ---
 
@@ -21,6 +22,8 @@ func _ready() -> void:
 	var selected: CampaignLevelData = PD.selected_level() if use_campaign_selection else null
 	if selected != null:
 		battle = selected.create_encounter()
+	if use_profile_equipment and battle != null:
+		battle = EquipmentUtils.apply(battle, PD.profile, DR.cosmetics)
 	var skills: Array[SkillData] = []
 	var slots: Array[SkillSlotData] = []
 	if use_profile_skills:

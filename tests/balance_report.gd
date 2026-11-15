@@ -21,7 +21,9 @@ func _run() -> void:
 		for support: SkillData in groups[1]:
 			for ultimate: SkillData in groups[2]:
 				for accuracy: float in ACCURACIES:
-					output.append(_simulate([attack, support, ultimate], accuracy))
+					for gear: Vector2i in [Vector2i.ZERO, Vector2i(1, 1), Vector2i(4, 2)]:
+						for accept: bool in [false, true]:
+							output.append(_simulate([attack, support, ultimate], accuracy, gear, accept))
 	for skill: SkillData in DR.skills.values():
 		var rates: PackedStringArray = []
 		for accuracy: float in ACCURACIES:
@@ -43,24 +45,30 @@ func _run() -> void:
 				get_tree().quit(1)
 				return
 			file.store_string(JSON.stringify(output, "\t"))
-	print("Balance report: %d seeded battles, %d legal loadouts. Hints are followed; defeated enemies are replaced." % [
+	print("Balance report: %d seeded forest battles, %d legal loadouts, three equipment sets, nine packs, accept/refuse both challenges. Hints are followed." % [
 		output.size() * SAMPLES, groups[0].size() * groups[1].size() * groups[2].size()])
 	get_tree().quit()
 
 
-func _simulate(loadout: Array[SkillData], accuracy: float) -> Dictionary:
+func _simulate(loadout: Array[SkillData], accuracy: float, gear: Vector2i, accept: bool) -> Dictionary:
 	var wins: int = 0
 	var turns: int = 0
 	for seed_value: int in SAMPLES:
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = seed_value + 1000
 		var session: BattleSession = BattleSession.new()
-		session.start(DR.campaign.zones[0].levels[0].create_encounter(), 1, seed_value, loadout, DR.campaign.skill_slots)
+		var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
+		config.hit_damage += gear.x
+		config.equipment_armor = gear.y
+		session.start(config, 1, seed_value, loadout, DR.campaign.skill_slots)
 		while not session.is_finished() and session.turns < 100:
+			if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+				session.choose_challenge(accept)
+				continue
 			var slot: int = session.options.find(session.entry)
 			if rng.randf() > accuracy and not session.hint_visible:
 				for candidate: int in session.options.size():
-					if session.enemy_health[candidate] > 0 and session.options[candidate] != session.entry:
+					if session.options[candidate] != session.entry:
 						slot = candidate
 						break
 			session.answer(slot)
@@ -70,5 +78,5 @@ func _simulate(loadout: Array[SkillData], accuracy: float) -> Dictionary:
 	var ids: Array[String] = []
 	for skill: SkillData in loadout:
 		ids.append(skill.id)
-	return {"skills": ids, "accuracy": accuracy, "samples": SAMPLES,
+	return {"skills": ids, "accuracy": accuracy, "samples": SAMPLES, "attack_bonus": gear.x, "defense": gear.y, "accept_challenges": accept,
 		"win_rate": float(wins) / SAMPLES, "average_turns": float(turns) / SAMPLES}

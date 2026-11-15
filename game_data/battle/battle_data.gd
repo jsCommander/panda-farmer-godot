@@ -24,25 +24,42 @@ class_name BattleData extends BaseGameData
 @export_range(0, 100) var coins_per_enemy: int = 3
 @export var boss_texture: Texture2D
 @export_range(0.05, 1.0) var status_tick_duration: float = 0.30
+@export var waves: BattleWaves
+@export var boss_enemies: Array[CombatantData] = []
+@export_range(0, 20) var equipment_armor: int = 0
+@export_range(0, 5) var pack_healing: int = 0
 
 
 func victory_target() -> int:
+	if waves != null:
+		return waves.sizes.size()
 	return defeat_target if defeat_target > 0 else enemies.size()
+
+
+func enemy_goal() -> int:
+	if waves == null:
+		return victory_target()
+	var count: int = 0
+	for size: int in waves.sizes:
+		count += size
+	return count
 
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	if enemies.is_empty() or enemies.size() > 3:
-		errors.append("Prototype supports 1–3 enemies.")
-	if defeat_target < 0 or coins_per_enemy < 0 or (not replenish_enemies and victory_target() > enemies.size()):
+	if enemies.is_empty() or enemies.size() > 6:
+		errors.append("Battle needs 1–6 enemy templates.")
+	if defeat_target < 0 or coins_per_enemy < 0 or (waves == null and not replenish_enemies and victory_target() > enemies.size()):
 		errors.append("Invalid enemy goal or bounty.")
 	if player == null or player.max_health < 1 or player.rig_scene == null:
 		errors.append("Player needs a rig and positive HP.")
-	for enemy: CombatantData in enemies:
+	for enemy: CombatantData in enemies + boss_enemies:
 		if enemy == null or enemy.max_health < 1 or enemy.rig_scene == null:
 			errors.append("Enemy needs a rig and positive HP.")
 	if hit_damage < 1 or mistake_damage < 1:
 		errors.append("Damage must be positive.")
+	if equipment_armor < 0 or pack_healing < 0:
+		errors.append("Equipment defense and pack healing must be nonnegative.")
 	if max_shield < 1 or minf(skill_duration, minf(ultimate_duration, impact_effect_duration)) <= 0.0 or base_coins < 0 or shake_strength < 0:
 		errors.append("Invalid skill or reward configuration.")
 	if minf(approach_duration, minf(impact_duration, minf(return_duration, feedback_duration))) <= 0.0:
@@ -56,5 +73,10 @@ func validate() -> PackedStringArray:
 	if deck == null:
 		errors.append("Learning deck is missing.")
 	else:
-		errors.append_array(deck.validate(maxi(2, enemies.size())))
+		errors.append_array(deck.validate(3))
+	if waves != null:
+		errors.append_array(waves.validate())
+		if deck != null:
+			for index: int in range(1, 3):
+				errors.append_array(deck.difficulty(index).validate(3))
 	return errors

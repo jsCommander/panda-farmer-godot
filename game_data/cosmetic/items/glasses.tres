@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "glasses"
 display_name = "Очки знатока"
-description = "Стиль отличника. Только внешний вид."
+description = "Помогают заметить слабое место противника."
+attack_bonus = 1
 slot = 0
 price = 90
 texture = ExtResource("2")

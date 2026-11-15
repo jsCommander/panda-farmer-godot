@@ -8,6 +8,23 @@ class_name LearningDeck extends BaseGameData
 # placeholders discard authored strings when resources are exported to binary.
 @export var prompts: PackedStringArray = PackedStringArray()
 @export var answers: PackedStringArray = PackedStringArray()
+## Authored, subject-independent challenge tiers. No runtime subject/id checks.
+@export var challenge_prompts: PackedStringArray = PackedStringArray()
+@export var challenge_answers: PackedStringArray = PackedStringArray()
+@export var master_prompts: PackedStringArray = PackedStringArray()
+@export var master_answers: PackedStringArray = PackedStringArray()
+
+
+func difficulty(tier: int) -> LearningDeck:
+	if tier == 0:
+		return self
+	var result: LearningDeck = LearningDeck.new()
+	result.id = id + "_tier_%d" % tier
+	result.title = title
+	result.instruction = instruction
+	result.prompts = challenge_prompts if tier == 1 else master_prompts
+	result.answers = challenge_answers if tier == 1 else master_answers
+	return result
 
 
 func question_entries() -> Array[LearningEntry]:

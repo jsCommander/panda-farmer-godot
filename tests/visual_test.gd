@@ -73,6 +73,9 @@ func _run() -> void:
 	assert(not get_tree().paused and controller.session.turns == 0, "On-screen restart begins a fresh battle")
 	assert(level.get_node("CanvasLayer/BattleHud/BattleProgress").completed == 0, "Restart clears victory progress")
 	while not controller.session.is_finished():
+		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+			SB.challenge_selected.emit(true)
+			continue
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
 	await _capture("04-victory")

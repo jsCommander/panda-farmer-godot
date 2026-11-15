@@ -99,14 +99,14 @@ func _test_answers(level: Node) -> void:
 		var slot: int = controller.session.options.find(controller.session.entry)
 		if not correct:
 			slot = (slot + 1) % 3
-		var button: Button = level.get_node("Arena/Enemy%d/AnswerButton" % (slot + 1))
+		var button: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(slot)
 		_check(button.size.y >= 112, "Answer is large enough for a finger")
 		await _click(button)
 		_check(controller.session.state == Constants.BattleState.RESOLVING, "Pointer press selects an answer")
 		_check(await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER),
 			"Next question becomes available")
 		for index: int in 3:
-			var answer: Button = level.get_node("Arena/Enemy%d/AnswerButton" % (index + 1))
+			var answer: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(index)
 			_check(answer.modulate == Color.WHITE and not answer.button_pressed and not answer.has_focus(),
 				"No selection or previous feedback remains on the next question")
 			_check(answer.get_theme_stylebox("hover") == answer.get_theme_stylebox("normal"),
@@ -120,12 +120,12 @@ func _test_answers(level: Node) -> void:
 		await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER)
 	var marked: int = 0
 	for index: int in 3:
-		if level.get_node("Arena/Enemy%d/AnswerButton" % (index + 1)).modulate != Color.WHITE:
+		if level.get_node("CanvasLayer/BattleHud/Answers").get_child(index).modulate != Color.WHITE:
 			marked += 1
 	_check(controller.session.hint_visible and marked == 1, "Only the explicit Good Advice skill intentionally marks a future answer")
 	SB.restart_requested.emit()
 	for index: int in 3:
-		_check(level.get_node("Arena/Enemy%d/AnswerButton" % (index + 1)).modulate == Color.WHITE,
+		_check(level.get_node("CanvasLayer/BattleHud/Answers").get_child(index).modulate == Color.WHITE,
 			"Restart clears even an intentional hint")
 
 

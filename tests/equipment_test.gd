@@ -1,0 +1,98 @@
+extends Node
+
+var _checks: int = 0
+var _failures: int = 0
+
+
+func _ready() -> void:
+	if SD.enabled:
+		push_error("Use -- --test-profile.")
+		get_tree().quit(1)
+		return
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_check(DR.cosmetics.size() == 16, "Sixteen equipment items")
+	for item: CosmeticData in DR.cosmetics.values():
+		_check(item.validate().is_empty() and item.attack_bonus + item.defense_bonus > 0, "Every item has valid, useful stats: " + item.id)
+		_check(item.texture.resource_path.begins_with("res://assets/images/items/"), "Only existing drawn item artwork is used: " + item.id)
+	var base: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
+	var profile: CampaignProfile = CampaignProfile.new()
+	profile.restore({"version": 3, "owned_cosmetics": ["sword", "farmer_hat"],
+		"equipped_cosmetics": {"0": "farmer_hat", "1": "sword"}}, DR.campaign, DR.skills, DR.cosmetics)
+	var geared: BattleData = EquipmentUtils.apply(base, profile, DR.cosmetics)
+	_check(geared.hit_damage == 6 and geared.equipment_armor == 1 and base.hit_damage == 5 and base.equipment_armor == 0,
+		"Legacy owned/equipped items grant stats through a disposable battle configuration")
+	var restored: CampaignProfile = CampaignProfile.new()
+	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.cosmetics)
+	_check(EquipmentUtils.attack(restored, DR.cosmetics) == 1 and EquipmentUtils.defense(restored, DR.cosmetics) == 1,
+		"Equipment and stats survive the existing save format without storing derived stats")
+	var session: BattleSession = BattleSession.new()
+	session.start(geared, 1, 42)
+	var wrong: int = (session.options.find(session.entry) + 1) % 3
+	var turn: BattleTurn = session.answer(wrong)
+	_check(turn.player_damage == 0 and session.armor == 0 and session.player_health == 5, "Equipment absorbs damage, consuming its finite protection")
+	session.finish_turn()
+	session.answer((session.options.find(session.entry) + 1) % 3)
+	session.finish_turn()
+	_check(session.player_health == 4, "After protection is spent, mistakes still hurt")
+	while session.pack_index == 0:
+		session.answer(session.options.find(session.entry))
+		session.finish_turn()
+	_check(session.armor == 1 and session.player_health == mini(5, 4 + geared.pack_healing), "Next pack restores armor and only its configured rest healing")
+	for armor: int in [0, 1, 2, 7]:
+		var config: BattleData = base.duplicate()
+		config.equipment_armor = armor
+		session.start(config, 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+		while not session.is_finished() and session.turns < 70:
+			session.answer((session.options.find(session.entry) + 1) % 3)
+			session.finish_turn()
+		_check(session.state == Constants.BattleState.DEFEAT and session.packs_completed == 0, "Even maximum defense cannot sustain only wrong answers")
+	# Shop gates are server-side as well as labels; no money is charged on refusal.
+	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.profile.coins = 1000
+	SB.cosmetic_purchase_requested.emit("demon_sword")
+	_check(PD.profile.coins == 1000 and not PD.profile.owned_cosmetics.has("demon_sword"), "Late equipment cannot bypass star progression with coins")
+	SB.cosmetic_purchase_requested.emit("bone")
+	_check(PD.profile.coins == 955 and PD.profile.equipped_cosmetics.get(Constants.CosmeticSlot.HAND) == "bone", "Affordable early item auto-equips with its listed price")
+	SB.cosmetic_purchase_requested.emit("bone")
+	_check(PD.profile.coins == 955, "Duplicate item purchase cannot charge twice")
+	SB.cosmetic_unequip_requested.emit(Constants.CosmeticSlot.HAND)
+	_check(EquipmentUtils.attack(PD.profile, DR.cosmetics) == 0, "Removing an item removes its bonus")
+	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	# Every skill loadout can finish with no purchases, with either challenge policy.
+	for attack: SkillData in DR.skills.values():
+		if attack.slot.kind != Constants.SkillKind.ATTACK:
+			continue
+		for support: SkillData in DR.skills.values():
+			if support.slot.kind != Constants.SkillKind.SUPPORT:
+				continue
+			for ultimate: SkillData in DR.skills.values():
+				if ultimate.slot.kind != Constants.SkillKind.ULTIMATE:
+					continue
+				for accept: bool in [false, true]:
+					for gear: Vector2i in [Vector2i.ZERO, Vector2i(1, 1), Vector2i(4, 2)]:
+						var config: BattleData = base.duplicate()
+						config.hit_damage += gear.x
+						config.equipment_armor = gear.y
+						session.start(config, 1, 42, [attack, support, ultimate], DR.campaign.skill_slots)
+						while not session.is_finished() and session.turns < 80:
+							if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+								session.choose_challenge(accept)
+							else:
+								session.answer(session.options.find(session.entry))
+								session.finish_turn()
+						_check(session.state == Constants.BattleState.VICTORY and session.turns <= 66,
+							"Nine packs stay reachable and bounded for every gear/skill/challenge combination")
+	AM.shutdown()
+	await get_tree().create_timer(0.1).timeout
+	print("Equipment tests: %d checks, %d failures" % [_checks, _failures])
+	get_tree().quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, message: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+		push_error("FAIL: " + message)

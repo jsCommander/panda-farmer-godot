@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "sword"
 display_name = "Учебный меч"
-description = "Смотрится грозно, но не усиливает атаки."
+description = "Лёгкий меч для точных ударов."
+attack_bonus = 1
 slot = 1
 price = 65
 texture = ExtResource("2")

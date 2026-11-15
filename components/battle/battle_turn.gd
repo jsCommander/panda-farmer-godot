@@ -5,6 +5,9 @@ var battle_id: int
 var turn_id: int
 var selected_slot: int
 var correct_slot: int
+var target_slot: int
+var hit_damage: int
+var armor: int = 0
 var is_correct: bool
 var prompt: String
 var expected_answer: String

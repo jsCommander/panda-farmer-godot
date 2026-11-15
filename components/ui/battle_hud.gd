@@ -23,6 +23,8 @@ func _ready() -> void:
 	SB.skill_presented.connect(_on_skill_presented)
 	SB.profile_changed.connect(_on_profile_changed)
 	SB.player_health_presented.connect(_show_health)
+	SB.player_stats_presented.connect(func(armor: int) -> void:
+		%DefenseStat.text = str(armor))
 	SB.coin_pickup_presented.connect(_on_coin_pickup)
 	%ContinueButton.pressed.connect(func() -> void: SB.map_requested.emit())
 	coin_flight.arrived.connect(_on_coin_arrived)
@@ -31,7 +33,8 @@ func _ready() -> void:
 
 
 func _on_battle_started(config: BattleData) -> void:
-	battle_progress.configure(config.victory_target(), config.boss_texture != null)
+	battle_progress.configure(config.victory_target(), config.boss_texture != null, config.waves != null,
+		config.waves.choices_after if config.waves != null else PackedInt32Array())
 	_zone_access.clear()
 	for index: int in DR.campaign.zones.size():
 		_zone_access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
@@ -60,7 +63,11 @@ func _on_battle_changed(session: BattleSession) -> void:
 	_slots = session.slot_rules
 	_show_health(session.player_health)
 	_refresh_skills(session.charges)
-	battle_progress.set_progress(session.defeated_count)
+	battle_progress.set_progress(session.packs_completed if session.config.waves != null else session.defeated_count,
+		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
+	%AttackStat.text = str(session.hit_damage())
+	%DefenseStat.text = str(session.armor)
+	%DefenseStat.get_parent().tooltip_text = "Защита: экипировка поглощает %d урона в каждом паке. Восстанавливается с новым паком." % session.config.equipment_armor
 
 
 func _on_turn_started(turn: BattleTurn) -> void:

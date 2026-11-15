@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "santa_hat"
 display_name = "Новогодний колпак"
-description = "Праздник всегда с тобой. Только внешний вид."
+description = "Тёплый колпак смягчает первый удар в каждом паке."
+defense_bonus = 1
 slot = 0
 price = 60
 texture = ExtResource("2")

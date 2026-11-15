@@ -38,6 +38,8 @@ func _session(seed_value: int = 10, config: BattleData = CONFIG) -> BattleSessio
 	var fixture: BattleData = config.duplicate()
 	fixture.defeat_target = 0
 	fixture.replenish_enemies = false
+	fixture.waves = null
+	fixture.hit_damage = 1
 	fixture.enemies = []
 	for enemy: CombatantData in config.enemies:
 		var small_enemy: CombatantData = enemy.duplicate()
@@ -49,7 +51,7 @@ func _session(seed_value: int = 10, config: BattleData = CONFIG) -> BattleSessio
 
 func _wrong_slot(session: BattleSession) -> int:
 	for slot: int in session.options.size():
-		if session.enemy_health[slot] > 0 and session.options[slot] != session.entry:
+		if session.options[slot] != session.entry:
 			return slot
 	return -1
 
@@ -97,11 +99,12 @@ func _test_sampler() -> void:
 func _test_hit_and_lock() -> void:
 	var session: BattleSession = _session()
 	var correct_slot: int = session.options.find(session.entry)
-	var before: int = session.enemy_health[correct_slot]
+	var target: int = session.target_slot()
+	var before: int = session.enemy_health[target]
 	_check(session.answer(-1) == null and session.answer(3) == null, "Out-of-range input is rejected")
 	var turn: BattleTurn = session.answer(correct_slot)
 	_check(turn.is_correct, "Correct answer hits")
-	_check(session.enemy_health[correct_slot] == before - CONFIG.hit_damage, "Hit damages selected enemy")
+	_check(session.enemy_health[target] == before - session.config.hit_damage and turn.target_slot == target, "Correct answer damages the automatic target")
 	_check(session.player_health == CONFIG.player.max_health, "Correct answer does not hurt panda")
 	_check(session.answer(correct_slot) == null and session.turns == 1, "Double input is locked")
 	session.finish_turn()
@@ -136,27 +139,26 @@ func _test_victory_and_resources() -> void:
 		var slot: int = session.options.find(session.entry)
 		session.answer(slot)
 		session.finish_turn()
-		for enemy_slot: int in session.enemy_health.size():
-			if session.enemy_health[enemy_slot] == 0:
-				_check(session.answer(enemy_slot) == null, "Dead enemy cannot be selected")
+		_check(session.options.size() == 3, "Three answers remain independent of defeated enemies")
 	_check(session.state == Constants.BattleState.VICTORY and session.turns == 6, "Six hits win demo battle")
 	_check(session.correct_answers == 6 and session.player_health == 5, "Victory statistics are accurate")
 	_check(CONFIG.enemies[0].max_health == original_health and CONFIG.deck.entries[0].answer == original_entry,
 		"Shared .tres resources are unchanged")
 	session.start(CONFIG, 2, 5)
-	_check(session.turns == 0 and session.alive_count() == 3 and session.player_health == 5, "Restart resets entire session")
+	_check(session.turns == 0 and session.alive_count() == 1 and session.player_health == 5, "Restart resets entire wave session")
 	_check(LearningUtils.accuracy(0, 0) == 0 and LearningUtils.accuracy(2, 3) == 67, "Accuracy handles zero and rounding")
 
 
 func _test_other_subject() -> void:
 	var config: BattleData = CONFIG.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	config.deck = MATH
+	config.waves = null
 	_check(config.validate().is_empty(), "Math deck validates without gameplay changes")
 	var session: BattleSession = _session(22, config)
 	_check(session.entry.prompt.contains("+") and session.entry.answer.is_valid_int(), "Questions are subject-independent")
 	config.enemies.resize(1)
 	session = _session(2, config)
-	_check(session.options.size() == 1 and session.options[0] == session.entry, "Single-enemy encounter has one valid option")
+	_check(session.options.size() == 3 and session.options.has(session.entry), "Single-enemy encounter still has three answers")
 
 
 func _test_level_integration() -> void:
@@ -168,6 +170,8 @@ func _test_level_integration() -> void:
 	config.feedback_duration = 0.01
 	config.defeat_target = 0
 	config.replenish_enemies = false
+	config.waves = null
+	config.hit_damage = 1
 	for enemy: CombatantData in config.enemies:
 		enemy.max_health = 2
 	var level: Node2D = LEVEL.instantiate()
@@ -183,7 +187,7 @@ func _test_level_integration() -> void:
 	_check(hud.get_node("QuestionPanel/PromptLabel").text == controller.session.entry.prompt,
 		"HUD displays current prompt")
 	var wrong: int = _wrong_slot(controller.session)
-	var button: Button = level.get_node("Arena/Enemy%d/AnswerButton" % (wrong + 1))
+	var button: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(wrong)
 	button.pressed.emit()
 	_check(controller.session.state == Constants.BattleState.RESOLVING, "Word button starts animated turn")
 	bus.answer_selected.emit(wrong)

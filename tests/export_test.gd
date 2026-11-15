@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	_check(DR.skills.size() == 11, "All skills survive export")
-	_check(DR.cosmetics.size() == 8, "All cosmetic resources survive export")
+	_check(DR.cosmetics.size() == 16, "All equipment resources survive export")
 	_check(DR.campaign != null and DR.campaign.validate().is_empty(), "Exported campaign validates")
 	if DR.campaign == null:
 		_finish()
@@ -59,13 +59,13 @@ func _run() -> void:
 			var prompt: Label = level.get_node("CanvasLayer/BattleHud/QuestionPanel/PromptLabel")
 			_check(prompt.text == controller.session.entry.prompt, "HUD receives the real question: " + lesson.id)
 			var progress: BattleProgress = level.get_node("CanvasLayer/BattleHud/BattleProgress")
-			_check(progress.total == 8 and progress.completed == 0 and progress.get_child(1).get_child_count() == 8,
-				"Eight visible victory segments survive export: " + lesson.id)
+			_check(progress.total == 9 and progress.completed == 0 and progress.choices_after == PackedInt32Array([3, 6]),
+				"Nine pack points and both choice stages survive export: " + lesson.id)
 			var question: Control = prompt.get_parent()
 			_check(progress.position.y <= 32 and progress.position.y + progress.size.y < question.position.y,
 				"Progress stays at the top, entirely above the question: " + lesson.id)
 			for slot: int in controller.session.options.size():
-				var button: Button = level.get_node("Arena/Enemy%d/AnswerButton" % (slot + 1))
+				var button: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(slot)
 				_check(button.text == controller.session.options[slot].answer and not button.disabled
 					and button.size.y >= 112 and button.focus_mode == Control.FOCUS_NONE
 					and button.get_theme_stylebox("hover") == button.get_theme_stylebox("normal"),
@@ -90,16 +90,18 @@ func _check_fighters(level: Node, config: BattleData) -> void:
 	var player: BattleFighter = level.get_node("Arena/Player")
 	_check(player.visual.get_child_count() == 1, "Panda rig is instantiated: " + config.id)
 	_check_textures(player.visual, config.id + " panda")
-	for slot: int in config.enemies.size():
+	for slot: int in 6:
 		var enemy: BattleFighter = level.get_node("Arena/Enemy%d" % (slot + 1))
+		_check(not enemy.clickable.input_pickable and not enemy.answer_button.visible, "Enemies cannot be selected: " + config.id)
 		_check(enemy.visual.get_child_count() == 1, "Enemy rig is instantiated: " + config.id)
 		_check_textures(enemy.visual, config.id + " enemy")
-		if config.enemies[slot].texture != null:
+		var data: CombatantData = config.enemies[slot % config.enemies.size()]
+		if data.texture != null:
 			var artwork: Sprite2D = enemy.visual.get_child(0).get_node("Artwork")
-			_check(artwork.texture == config.enemies[slot].texture, "Themed enemy / boss part artwork survives export: " + config.id)
+			_check(artwork.texture == data.texture, "Themed enemy artwork survives export: " + config.id)
 	if config.boss_texture != null:
 		var boss: Sprite2D = level.get_node("Arena/BossBody")
-		_check(boss.visible and boss.texture != null and boss.texture.get_width() > 0, "Boss artwork is loaded: " + config.id)
+		_check(not boss.visible and boss.texture != null and boss.texture.get_width() > 0, "Boss art loads but appears only in the final pack: " + config.id)
 
 
 func _check_pause_menu(level: Node, controller: BattleController) -> void:
@@ -139,8 +141,8 @@ func _answer(controller: BattleController, slot: int) -> void:
 	while controller.session.state == Constants.BattleState.RESOLVING and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 	_check(controller.session.state == Constants.BattleState.AWAITING_ANSWER, "Combat presentation finishes and unlocks input")
-	for enemy: BattleFighter in controller.get_parent().get_node("Arena").enemies:
-		_check(enemy.answer_button.modulate == Color.WHITE and not enemy.answer_button.has_focus(),
+	for button: Button in controller.get_parent().get_node("CanvasLayer/BattleHud/Answers").get_children():
+		_check(button.modulate == Color.WHITE and not button.has_focus(),
 			"New question clears feedback from the previous answer")
 
 

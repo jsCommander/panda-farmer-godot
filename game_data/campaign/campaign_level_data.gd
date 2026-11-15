@@ -22,9 +22,10 @@ func create_encounter() -> BattleData:
 	result.title = display_name
 	result.subtitle = topic_tag
 	result.deck = deck
+	result.waves = preload("res://game_data/battle/default_waves.tres")
 	result.boss_texture = boss_texture if is_boss else null
 	if is_boss and boss_target_rig != null:
-		result.enemies = []
+		result.boss_enemies = []
 		for slot: int in encounter.enemies.size():
 			var enemy: CombatantData = encounter.enemies[slot]
 			var target: CombatantData = enemy.duplicate()
@@ -32,5 +33,5 @@ func create_encounter() -> BattleData:
 			target.tint = Color.WHITE
 			target.texture = boss_target_textures[slot] if slot < boss_target_textures.size() else null
 			target.overhead_offset = boss_overhead_offset
-			result.enemies.append(target)
+			result.boss_enemies.append(target)
 	return result

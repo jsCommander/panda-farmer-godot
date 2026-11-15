@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "gop_hat"
 display_name = "Кепка путешественника"
-description = "Удобная кепка на каждый день. Только внешний вид."
+description = "Удобная кепка защищает в дороге."
+defense_bonus = 1
 slot = 0
 price = 75
 texture = ExtResource("2")

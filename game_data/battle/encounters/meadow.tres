@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
 [ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
 [ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
+[ext_resource type="Resource" path="res://game_data/battle/default_waves.tres" id="waves"]
 
 [sub_resource type="Resource" id="mushroom"]
 script = ExtResource("2")
@@ -34,7 +35,9 @@ subtitle = "Зона 01 · еда и напитки"
 deck = ExtResource("3")
 player = ExtResource("4")
 enemies = Array[ExtResource("2")]([ExtResource("5"), SubResource("mushroom"), SubResource("sprout")])
-hit_damage = 1
+hit_damage = 5
+waves = ExtResource("waves")
+pack_healing = 1
 mistake_damage = 1
 approach_duration = 0.22
 impact_duration = 0.12

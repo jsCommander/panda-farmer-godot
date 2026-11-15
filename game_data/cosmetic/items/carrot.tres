@@ -5,7 +5,8 @@
 script = ExtResource("1")
 id = "carrot"
 display_name = "Морковный талисман"
-description = "Хрустящий аксессуар. Только внешний вид."
+description = "Самый доступный талисман защиты."
+defense_bonus = 1
 slot = 1
 price = 25
 texture = ExtResource("2")

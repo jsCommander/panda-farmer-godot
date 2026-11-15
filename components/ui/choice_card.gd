@@ -21,3 +21,9 @@ func configure(title: String, description: String, image: Texture2D,
 func set_action(text: String, unavailable: bool = false) -> void:
 	%ActionButton.text = text
 	%ActionButton.disabled = unavailable
+
+
+func set_stats(attack: int, defense: int) -> void:
+	%EquipmentBonuses.show()
+	%AttackBonus.text = "+%d" % attack
+	%DefenseBonus.text = "+%d" % defense

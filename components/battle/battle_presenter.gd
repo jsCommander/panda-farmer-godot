@@ -3,7 +3,7 @@ extends Node2D
 # --- @onready ---
 
 @onready var player: BattleFighter = %Player
-@onready var enemies: Array[BattleFighter] = [%Enemy1, %Enemy2, %Enemy3]
+@onready var enemies: Array[BattleFighter] = [%Enemy1, %Enemy2, %Enemy3, %Enemy4, %Enemy5, %Enemy6]
 @onready var skill_effect: SkillEffect = %SkillEffect
 @onready var combat_effect: CombatEffect = %CombatEffect
 @onready var boss_body: Sprite2D = %BossBody
@@ -20,12 +20,9 @@ var _dropped: Array[bool] = []
 
 func _ready() -> void:
 	SB.battle_started.connect(_on_battle_started)
-	SB.question_changed.connect(_on_question_changed)
 	SB.turn_started.connect(_on_turn_started)
 	SB.battle_changed.connect(_on_battle_changed)
 	SB.battle_finished.connect(_on_battle_finished)
-	for enemy: BattleFighter in enemies:
-		enemy.selected.connect(_on_enemy_selected)
 
 # --- Handlers ---
 
@@ -37,47 +34,39 @@ func _on_battle_started(config: BattleData) -> void:
 	position = Vector2.ZERO
 	_config = config
 	boss_body.texture = config.boss_texture
-	boss_body.visible = config.boss_texture != null
+	boss_body.hide()
 	skill_effect.cancel()
 	combat_effect.cancel()
 	player.configure(config.player, -1)
 	_generations.clear()
 	_dropped.clear()
 	for slot: int in enemies.size():
-		_generations.append(0)
+		_generations.append(-1)
 		_dropped.append(false)
 		enemies[slot].reset_effects()
-		enemies[slot].visible = slot < config.enemies.size()
-		if slot < config.enemies.size():
-			enemies[slot].configure(config.enemies[slot], slot)
-			enemies[slot].set_boss_target(config.boss_texture != null)
-		else:
-			enemies[slot].set_selectable(false)
-
-
-func _on_question_changed(session: BattleSession) -> void:
-	for slot: int in session.options.size():
-		enemies[slot].set_option(session.options[slot], true)
-	if session.hint_visible:
-		enemies[session.options.find(session.entry)].mark_answer(_config.feedback.hit_color)
-
-
-func _on_enemy_selected(slot: int) -> void:
-	SB.answer_selected.emit(slot)
+		enemies[slot].hide()
+		enemies[slot].set_selectable(false)
 
 
 func _on_battle_changed(session: BattleSession) -> void:
+	boss_body.visible = session.is_boss_pack()
+	if _generations[0] != session.enemy_generations[0] and session.pack_healing_received > 0:
+		player.impact("+%d HP" % session.pack_healing_received, _config.feedback.hit_color, _config.impact_effect_duration)
 	player.show_health(session.player_health)
 	player.show_statuses(session.shield, 0, session.reflect_charges,
 		session.hint_charges + int(session.hint_visible))
 	for slot: int in session.enemy_health.size():
 		if _generations[slot] != session.enemy_generations[slot]:
 			_generations[slot] = session.enemy_generations[slot]
-			enemies[slot].configure(_config.enemies[slot], slot)
-			enemies[slot].set_boss_target(_config.boss_texture != null)
-			if _config.boss_texture == null:
+			enemies[slot].configure(session.enemy_data(slot), slot)
+			enemies[slot].answer_button.hide()
+			enemies[slot].set_selectable(false)
+			enemies[slot].overhead.position = Vector2(0, -280)
+			enemies[slot].set_boss_target(session.is_boss_pack())
+			if session.enemy_health[slot] > 0:
 				enemies[slot].arrive(_config.approach_duration)
-			AM.play_battle_sfx(Constants.Sfx.SPAWN)
+				AM.play_battle_sfx(Constants.Sfx.SPAWN)
+		enemies[slot].visible = session.enemy_health[slot] > 0
 		enemies[slot].show_health(session.enemy_health[slot])
 		enemies[slot].show_statuses(0, session.freeze_charges, 0, 0,
 			session.enemy_burn_turns[slot], session.enemy_poison_turns[slot])
@@ -85,19 +74,21 @@ func _on_battle_changed(session: BattleSession) -> void:
 
 func _on_turn_started(turn: BattleTurn) -> void:
 	_dropped.fill(false)
-	AM.play_battle_sfx(Constants.Sfx.DASH)
-	for enemy: BattleFighter in enemies:
-		enemy.set_selectable(false)
-	var target: BattleFighter = enemies[turn.selected_slot]
+	var target: BattleFighter = enemies[turn.target_slot]
 	var contact: Vector2 = target.home_position + Vector2(-230, 0)
-	combat_effect.dash(player.home_effect_position(), contact + _config.player.impact_offset,
-		_config.approach_duration + _config.impact_duration, _config.feedback.hit_color)
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	_sequence.tween_property(player, "position", contact, _config.approach_duration)
-	_sequence.tween_callback(_player_impact.bind(turn))
-	_sequence.tween_interval(_config.impact_duration)
-	_sequence.tween_property(player, "position", player.home_position, _config.return_duration)
+	if turn.is_correct:
+		AM.play_battle_sfx(Constants.Sfx.DASH)
+		combat_effect.dash(player.home_effect_position(), contact + _config.player.impact_offset,
+			_config.approach_duration + _config.impact_duration, _config.feedback.hit_color)
+		_sequence.tween_property(player, "position", contact, _config.approach_duration)
+		_sequence.tween_callback(_player_impact.bind(turn))
+		_sequence.tween_interval(_config.impact_duration)
+		_sequence.tween_property(player, "position", player.home_position, _config.return_duration)
+	else:
+		# Dedicated wrong-answer feedback, even when a shield/freeze blocks damage.
+		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 	for activation: SkillActivation in turn.skills:
 		_sequence.tween_callback(_present_skill.bind(activation))
 		var duration: float = _config.ultimate_duration if activation.skill.slot.kind == Constants.SkillKind.ULTIMATE else _config.skill_duration
@@ -108,13 +99,13 @@ func _on_turn_started(turn: BattleTurn) -> void:
 		if not turn.counter_frozen:
 			_sequence.tween_callback(func() -> void: combat_effect.dash(target.home_effect_position(),
 				player.home_effect_position() + Vector2(220, 0), _config.approach_duration, _config.feedback.hurt_color))
-			if _config.boss_texture == null:
+			if not boss_body.visible:
 				_sequence.tween_property(target, "position", player.home_position + Vector2(220, 0), _config.approach_duration)
 			else:
 				_sequence.tween_interval(_config.approach_duration)
 		_sequence.tween_callback(_counter_impact.bind(turn))
 		_sequence.tween_interval(_config.impact_duration)
-		if _config.boss_texture == null:
+		if not boss_body.visible:
 			_sequence.tween_property(target, "position", target.home_position, _config.return_duration)
 		else:
 			_sequence.tween_interval(_config.return_duration)
@@ -134,30 +125,30 @@ func _on_battle_finished(session: BattleSession) -> void:
 # --- Private ---
 
 func _player_impact(turn: BattleTurn) -> void:
-	var target: BattleFighter = enemies[turn.selected_slot]
+	var target: BattleFighter = enemies[turn.target_slot]
 	player.punch(_config.impact_duration)
 	if turn.is_correct:
-		target.show_health(turn.base_enemy_health[turn.selected_slot])
-		target.impact("−%d" % _config.hit_damage, _config.feedback.hit_color, _config.impact_duration)
+		target.show_health(turn.base_enemy_health[turn.target_slot])
+		target.impact("−%d" % turn.hit_damage, _config.feedback.hit_color, _config.impact_duration)
 		AM.play_battle_sfx(Constants.Sfx.HIT)
 		combat_effect.burst(target.effect_position(), _config.feedback.hit_color, _config.impact_effect_duration)
 		shake(_config.shake_strength)
-		_drop_bounty(turn.selected_slot, turn.base_enemy_health[turn.selected_slot])
+		_drop_bounty(turn.target_slot, turn.base_enemy_health[turn.target_slot])
 	else:
 		target.impact("БЛОК", _config.feedback.block_color, _config.impact_duration, true)
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 		combat_effect.burst(target.effect_position(), _config.feedback.block_color, _config.impact_effect_duration, 0.7)
-	enemies[turn.correct_slot].mark_answer(_config.feedback.hit_color)
 
 
 func _counter_impact(turn: BattleTurn) -> void:
+	SB.player_stats_presented.emit(turn.armor)
 	player.show_statuses(turn.shield, 0, turn.reflect_charges, turn.hint_charges)
 	_show_enemy_ailments(turn.action_burn_turns, turn.action_poison_turns, turn.freeze_charges)
 	if turn.counter_frozen:
-		enemies[turn.selected_slot].impact("ЗАМОРОЖЕН", Color.SKY_BLUE, _config.impact_effect_duration)
+		enemies[turn.target_slot].impact("ЗАМОРОЖЕН", Color.SKY_BLUE, _config.impact_effect_duration)
 		AM.play_battle_sfx(Constants.Sfx.FREEZE)
 		return
-	enemies[turn.selected_slot].punch(_config.impact_duration)
+	enemies[turn.target_slot].punch(_config.impact_duration)
 	var protected: bool = turn.player_damage == 0
 	player.show_health(turn.player_health)
 	SB.player_health_presented.emit(turn.player_health)
@@ -169,10 +160,10 @@ func _counter_impact(turn: BattleTurn) -> void:
 		_config.feedback.block_color if protected else _config.feedback.hurt_color, _config.impact_effect_duration)
 	shake(_config.shake_strength * 0.7)
 	if turn.reflected_damage > 0:
-		var target: BattleFighter = enemies[turn.selected_slot]
-		target.show_health(turn.action_enemy_health[turn.selected_slot])
+		var target: BattleFighter = enemies[turn.target_slot]
+		target.show_health(turn.action_enemy_health[turn.target_slot])
 		target.impact("СТРАЖ −%d" % turn.reflected_damage, Color.YELLOW_GREEN, _config.impact_effect_duration)
-		_drop_bounty(turn.selected_slot, turn.action_enemy_health[turn.selected_slot])
+		_drop_bounty(turn.target_slot, turn.action_enemy_health[turn.target_slot])
 
 
 func _present_skill(activation: SkillActivation) -> void:

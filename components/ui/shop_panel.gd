@@ -34,6 +34,8 @@ func _on_open_requested() -> void:
 
 func _refresh() -> void:
 	%ShopCoins.text = "●  %d монет" % PD.profile.coins
+	%EquipmentAttack.text = str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
+	%EquipmentDefense.text = str(EquipmentUtils.defense(PD.profile, DR.cosmetics))
 	%RemoveHeadButton.disabled = not PD.profile.equipped_cosmetics.has(Constants.CosmeticSlot.HEAD)
 	%RemoveHandButton.disabled = not PD.profile.equipped_cosmetics.has(Constants.CosmeticSlot.HAND)
 	for child: Node in grid.get_children():
@@ -45,13 +47,18 @@ func _refresh() -> void:
 	for item: CosmeticData in items:
 		var card: ChoiceCard = CARD.instantiate()
 		grid.add_child(card)
-		card.configure(item.display_name, item.description, item.texture)
+		var slot: String = "На голову" if item.slot == Constants.CosmeticSlot.HEAD else "В руку"
+		card.configure(item.display_name, slot + "\n" + item.description, item.texture)
+		card.set_stats(item.attack_bonus, item.defense_bonus)
 		var owned: bool = PD.profile.owned_cosmetics.has(item.id)
 		var equipped: bool = PD.profile.equipped_cosmetics.get(item.slot, "") == item.id
 		if owned:
 			card.set_action("Надето" if equipped else "Надеть", equipped)
 			card.activated.connect(func() -> void: SB.cosmetic_equip_requested.emit(item.id))
 		else:
+			if PD.profile.total_stars() < item.required_stars:
+				card.set_action("Нужно %d ★" % item.required_stars, true)
+				continue
 			var affordable: bool = PD.profile.coins >= item.price
 			card.set_action("Купить · %d ●" % item.price if affordable else "Нужно %d ●" % item.price, not affordable)
 			card.activated.connect(func() -> void: SB.cosmetic_purchase_requested.emit(item.id))

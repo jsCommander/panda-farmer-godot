@@ -28,23 +28,42 @@ script = ExtResource("presenter")
 [node name="BossBody" type="Sprite2D" parent="Arena"]
 unique_name_in_owner = true
 visible = false
-position = Vector2(1310, 655)
+position = Vector2(1300, 790)
+scale = Vector2(0.75, 0.75)
 
 [node name="Player" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(345, 795)
+position = Vector2(345, 900)
 
 [node name="Enemy1" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(980, 795)
+position = Vector2(950, 750)
+scale = Vector2(0.68, 0.68)
 
 [node name="Enemy2" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1310, 795)
+position = Vector2(1300, 750)
+scale = Vector2(0.68, 0.68)
 
 [node name="Enemy3" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1640, 795)
+position = Vector2(1650, 750)
+scale = Vector2(0.68, 0.68)
+
+[node name="Enemy4" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(950, 1000)
+scale = Vector2(0.68, 0.68)
+
+[node name="Enemy5" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(1300, 1000)
+scale = Vector2(0.68, 0.68)
+
+[node name="Enemy6" parent="Arena" instance=ExtResource("fighter")]
+unique_name_in_owner = true
+position = Vector2(1650, 1000)
+scale = Vector2(0.68, 0.68)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 2

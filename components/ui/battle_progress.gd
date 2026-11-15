@@ -1,63 +1,86 @@
-class_name BattleProgress extends VBoxContainer
+class_name BattleProgress extends Control
 
 var total: int = 0
 var completed: int = 0
-var _boss: bool = false
-var _caption: Label
-var _segments: HBoxContainer
+var choices_after: PackedInt32Array = PackedInt32Array()
+var choices_made: int = 0
+var choosing_challenge: bool = false
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_theme_constant_override("separation", 8)
-	_caption = Label.new()
-	_caption.add_theme_font_size_override("font_size", 24)
-	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_caption)
-	_segments = HBoxContainer.new()
-	_segments.add_theme_constant_override("separation", 10)
-	_segments.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_segments)
+	resized.connect(queue_redraw)
 
 
-func configure(target: int, boss: bool) -> void:
+func configure(target: int, _boss: bool, packs: bool = false,
+		choices: PackedInt32Array = PackedInt32Array()) -> void:
 	total = target
 	completed = 0
-	_boss = boss
-	for child: Node in _segments.get_children():
-		_segments.remove_child(child)
-		child.queue_free()
-	for index: int in total:
-		var segment: PanelContainer = PanelContainer.new()
-		segment.custom_minimum_size = Vector2(0, 38)
-		segment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var mark: Label = Label.new()
-		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		mark.add_theme_font_size_override("font_size", 22)
-		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		segment.add_child(mark)
-		_segments.add_child(segment)
+	choices_after = choices.duplicate() if packs else PackedInt32Array()
 	set_progress(0)
 
 
-func set_progress(defeated: int) -> void:
-	var previous: int = completed
+func set_progress(defeated: int, decisions: int = 0, choosing: bool = false) -> void:
 	completed = clampi(defeated, 0, total)
-	_caption.text = "Победа!" if completed == total else (("До победы осталось целей: %d" if _boss else "До победы осталось врагов: %d") % (total - completed))
-	for index: int in _segments.get_child_count():
-		var done: bool = index < completed
-		var panel: PanelContainer = _segments.get_child(index)
-		var style: StyleBoxFlat = StyleBoxFlat.new()
-		style.bg_color = Color("70a45f") if done else Color("e4e9dc")
-		style.border_color = Color("537f49") if done else Color("b6c5ad")
-		style.set_border_width_all(2)
-		style.set_corner_radius_all(9)
-		panel.add_theme_stylebox_override("panel", style)
-		var mark: Label = panel.get_child(0)
-		mark.text = "✓" if done else "·"
-		mark.add_theme_color_override("font_color", Color.WHITE if done else Color("829577"))
-		if index >= previous and index < completed and is_visible_in_tree():
-			panel.modulate = Color(1.35, 1.35, 1.0)
-			create_tween().tween_property(panel, "modulate", Color.WHITE, 0.3)
+	choices_made = clampi(decisions, 0, choices_after.size())
+	choosing_challenge = choosing
+	queue_redraw()
+
+
+func _draw() -> void:
+	var stages: int = total + choices_after.size()
+	if stages == 0:
+		return
+	var spacing: float = maxf(0.0, size.x - 56.0) / maxi(1, stages - 1)
+	var stage: int = 0
+	var decision: int = 0
+	for pack: int in total:
+		var center: Vector2 = Vector2(28.0 + stage * spacing, size.y * 0.5)
+		_draw_stage(center, spacing, stage < stages - 1, false,
+			pack < completed, pack == completed and not choosing_challenge)
+		stage += 1
+		if choices_after.has(pack + 1):
+			center.x = 28.0 + stage * spacing
+			_draw_stage(center, spacing, stage < stages - 1, true,
+				decision < choices_made, choosing_challenge and completed == pack + 1)
+			decision += 1
+			stage += 1
+
+
+func _draw_stage(center: Vector2, spacing: float, has_next: bool,
+		choice: bool, done: bool, active: bool) -> void:
+	var stroke: Color = Color("537f49") if done or active else Color("b6c5ad")
+	var fill: Color = Color("70a45f") if done else Color("e4e9dc")
+	if choice and not done:
+		stroke = Color("bd9446")
+		fill = Color("f8edce")
+	elif active:
+		fill = Color("d7e8c9")
+	if has_next and spacing > 56.0:
+		draw_dashed_line(center + Vector2(26, 0), center + Vector2(spacing - 26, 0),
+			Color("70a45f") if done else Color("b6c5ad"), 3.0, 6.0)
+	if active:
+		draw_arc(center, 25.0, 0.0, TAU, 48, stroke, 3.0, true)
+	if choice:
+		var points: PackedVector2Array = PackedVector2Array([
+			center + Vector2(0, -18), center + Vector2(18, 0),
+			center + Vector2(0, 18), center + Vector2(-18, 0)])
+		draw_colored_polygon(points, fill)
+		points.append(points[0])
+		draw_polyline(points, stroke, 2.0, true)
+		var ink: Color = Color.WHITE if done else stroke
+		# Forked arrows distinguish a choice from an ordinary pack, without a caption.
+		draw_line(center + Vector2(0, 9), center, ink, 2.5, true)
+		for side: int in [-1, 1]:
+			var tip: Vector2 = center + Vector2(side * 7, -7)
+			draw_line(center, tip, ink, 2.5, true)
+			draw_line(tip, tip + Vector2(0, 5), ink, 2.5, true)
+			draw_line(tip, tip + Vector2(-side * 5, 0), ink, 2.5, true)
+	else:
+		draw_circle(center, 14.0, fill)
+		draw_arc(center, 14.0, 0.0, TAU, 40, stroke, 2.0, true)
+		if done:
+			draw_line(center + Vector2(-6, 0), center + Vector2(-1, 5), Color.WHITE, 2.5, true)
+			draw_line(center + Vector2(-1, 5), center + Vector2(7, -5), Color.WHITE, 2.5, true)
+		elif active:
+			draw_circle(center, 5.0, stroke)

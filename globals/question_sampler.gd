@@ -41,10 +41,15 @@ func options_for(entry: LearningEntry, health: Array[int]) -> Array[LearningEntr
 	options[correct_slot] = entry
 	var distractors: Array[LearningEntry] = []
 	for candidate: LearningEntry in _entries:
-		if candidate != entry:
+		if candidate.answer != entry.answer:
 			distractors.append(candidate)
 	distractors.assign(LearningUtils.shuffled_copy(distractors, _rng))
 	for slot: int in alive:
 		if slot != correct_slot:
 			options[slot] = distractors.pop_back()
 	return options
+
+
+func answer_options(entry: LearningEntry) -> Array[LearningEntry]:
+	# Answers are independent of enemy count, health and formation.
+	return options_for(entry, [1, 1, 1])

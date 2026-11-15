@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/items/item_gem.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = "gem"
+display_name = "Кристалл защиты"
+description = "Большой запас защиты для дальних зон. Занимает руку вместо оружия."
+slot = 1
+price = 560
+required_stars = 24
+texture = ExtResource("2")
+defense_bonus = 4

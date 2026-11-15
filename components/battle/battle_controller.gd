@@ -14,6 +14,7 @@ func _ready() -> void:
 	SB.answer_selected.connect(_on_answer_selected)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.turn_presented.connect(_on_turn_presented)
+	SB.challenge_selected.connect(_on_challenge_selected)
 
 # --- Handlers ---
 
@@ -43,8 +44,15 @@ func _on_turn_presented(battle_id: int, turn_id: int) -> void:
 	if session.is_finished():
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(session.state))
 		SB.battle_finished.emit(session)
-	else:
+	elif session.state == Constants.BattleState.AWAITING_ANSWER:
 		SB.question_changed.emit(session)
+
+
+func _on_challenge_selected(accepted: bool) -> void:
+	if session == null or get_tree().paused or not session.choose_challenge(accepted):
+		return
+	SB.battle_changed.emit(session)
+	SB.question_changed.emit(session)
 
 # --- Public ---
 

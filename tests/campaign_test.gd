@@ -58,6 +58,8 @@ func _large_session(skill: SkillData = null) -> BattleSession:
 	var config: BattleData = DR.campaign.zones[0].encounter.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	config.defeat_target = 0
 	config.replenish_enemies = false
+	config.waves = null
+	config.hit_damage = 1
 	for enemy: CombatantData in config.enemies:
 		enemy.max_health = 100
 	var session: BattleSession = BattleSession.new()
@@ -96,7 +98,10 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 		_wrong(session)
 	var safety: int = 0
 	while not session.is_finished() and safety < 100:
-		_correct(session)
+		if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+			session.choose_challenge(mistakes == 0 or session.choices_made == 0)
+		else:
+			_correct(session)
 		safety += 1
 	return session
 
@@ -104,7 +109,7 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 func _test_content() -> void:
 	_check(DR.campaign.validate().is_empty(), "Campaign validates")
 	_check(DR.campaign.zones.size() == 5 and DR.campaign.all_levels().size() == 35, "Five zones with thirty-five locations")
-	_check(DR.skills.size() == 11 and DR.cosmetics.size() == 8, "Eleven skills and eight cosmetics")
+	_check(DR.skills.size() == 11 and DR.cosmetics.size() == 16, "Eleven skills and sixteen equipment items")
 	var cyrillic: RegEx = RegEx.new()
 	cyrillic.compile("[А-Яа-яЁё]")
 	var english_word: RegEx = RegEx.new()
@@ -118,7 +123,7 @@ func _test_content() -> void:
 			_check(level.deck.question_entries().size() == (10 if level.is_boss else 8), "Complete lesson deck: " + level.id)
 			var battle: BattleData = level.create_encounter()
 			_check(battle.id == level.id and battle.deck == level.deck, "Each lesson gets its own encounter")
-			_check(battle.victory_target() == 8, "Every campaign battle requires eight defeats: " + level.id)
+			_check(battle.victory_target() == 9 and battle.hit_damage == 5, "Every campaign battle has nine packs and five base damage: " + level.id)
 			if level.id.ends_with("_quiz"):
 				for question: LearningEntry in level.deck.question_entries():
 					_check(cyrillic.search(question.answer) == null, "Quiz answers are in English: " + question.id)
@@ -130,11 +135,11 @@ func _test_content() -> void:
 					_check(english_word.search(question.answer) != null,
 						"Missing-word answer is one English word, not a number: " + question.id)
 			if level.is_boss:
-				_check(battle.boss_texture != null and battle.enemies.size() == 3, "One boss body with three targets")
-				_check(battle.enemies[0].rig_scene == level.boss_target_rig and battle.enemies[0] != level.encounter.enemies[0], "Boss never edits shared enemy content")
-				for slot: int in battle.enemies.size():
-					_check(battle.enemies[slot].texture == level.boss_target_textures[slot]
-						and battle.enemies[slot].texture.get_width() == 170 and battle.enemies[slot].tint == Color.WHITE,
+				_check(battle.boss_texture != null and battle.boss_enemies.size() == 3, "Boss has a body and three part templates for the final pack")
+				_check(battle.boss_enemies[0].rig_scene == level.boss_target_rig and battle.boss_enemies[0] != level.encounter.enemies[0], "Boss never edits shared enemy content")
+				for slot: int in battle.boss_enemies.size():
+					_check(battle.boss_enemies[slot].texture == level.boss_target_textures[slot]
+						and battle.boss_enemies[slot].texture.get_width() == 170 and battle.boss_enemies[slot].tint == Color.WHITE,
 						"Boss has three distinct, untinted thematic parts: " + level.id)
 		_check(gap_lessons == 1 and zone.levels[zone.levels.size() - 2].id == zone.id + "_gaps",
 			"Each zone has a missing-word lesson immediately before its boss")
@@ -295,8 +300,8 @@ func _test_ailments() -> void:
 	replacement.skills[0] = combined
 	replacement.config.replenish_enemies = true
 	replacement.config.defeat_target = 6
-	var applied: BattleTurn = _correct(replacement, 4)
-	var victim: int = applied.skills[0].applied_burn.find(true)
+	var applied: SkillActivation = replacement._activate_skill(combined, 0, 1)
+	var victim: int = applied.applied_burn.find(true)
 	replacement.enemy_health[victim] = 1
 	correct_slot = replacement.options.find(replacement.entry)
 	if correct_slot == victim:
@@ -335,7 +340,10 @@ func _test_balance_simulation() -> void:
 				# Even the defensive loadout must win within the basic-hit-only budget.
 				var turn_budget: int = battle.config.victory_target() * 10
 				while not battle.is_finished() and battle.turns < turn_budget:
-					_correct(battle)
+					if battle.state == Constants.BattleState.CHOOSING_CHALLENGE:
+						battle.choose_challenge(true)
+					else:
+						_correct(battle)
 				_check(battle.state == Constants.BattleState.VICTORY and battle.turns >= 10 and battle.turns <= turn_budget,
 					"Perfect-play pacing within bounds: %s/%s/%s" % [attack.id, support.id, ultimate.id])
 				combinations += 1
@@ -348,7 +356,7 @@ func _test_rewards() -> void:
 	_check(perfect.reward.stars == 3 and perfect.skills_triggered > 0, "Perfect battle yields three stars and combo bonuses")
 	_check(perfect.reward.coins > zone.encounter.base_coins, "Combo increases coin reward")
 	var imperfect: BattleSession = _won_session(zone, 1)
-	_check(imperfect.reward.stars == 2, "One mistake prevents three stars")
+	_check(imperfect.reward.stars == 2, "Winning with one challenge yields two stars")
 	_check(imperfect.reward.coins > 0 and imperfect.reward.coins < perfect.reward.coins, "Mistakes lower but do not remove victory reward")
 	var weak: BattleSession = _large_session(DR.skills["heal"])
 	weak.state = Constants.BattleState.VICTORY
@@ -447,7 +455,7 @@ func _test_shop_and_loadout() -> void:
 	var rig: PandaRig = load("res://components/rigs/panda_rig.tscn").instantiate()
 	add_child(rig)
 	_check(rig.head_item.texture == DR.cosmetics["farmer_hat"].texture and not rig.left_ear.visible, "Rig renders hat and hides ears")
-	_check(DR.campaign.zones[0].encounter.hit_damage == 1 and DR.campaign.zones[0].encounter.player.max_health == 5, "Wardrobe cannot alter attack or health")
+	_check(DR.campaign.zones[0].encounter.hit_damage == 5 and DR.campaign.zones[0].encounter.player.max_health == 5, "Equipment never mutates shared base damage or health")
 	rig.queue_free()
 
 
@@ -530,16 +538,20 @@ func _test_progress_display() -> void:
 	var progress: BattleProgress = BattleProgress.new()
 	add_child(progress)
 	progress.configure(8, false)
-	_check(progress.total == 8 and progress.completed == 0 and progress.get_child(1).get_child_count() == 8,
-		"Battle progress begins with eight separate segments")
+	_check(progress.total == 8 and progress.completed == 0 and progress.get_child_count() == 0,
+		"Progress draws points without a text caption")
 	progress.set_progress(3)
-	_check(progress.completed == 3 and progress.get_child(0).text.contains("5"), "Three defeats leave five visible steps")
-	_check(progress.get_child(1).get_child(2).get_child(0).text == "✓"
-		and progress.get_child(1).get_child(3).get_child(0).text == "·", "Only completed segments are checked")
+	_check(progress.completed == 3, "Three defeats complete three points")
+	progress.configure(9, false, true, PackedInt32Array([3, 6]))
+	progress.set_progress(3, 0, true)
+	_check(progress.choices_after == PackedInt32Array([3, 6]) and progress.choosing_challenge,
+		"Choice stages appear after the third and sixth pack and show the current choice")
+	progress.set_progress(3, 1)
+	_check(progress.choices_made == 1 and not progress.choosing_challenge, "Either decision completes the choice stage")
 	progress.set_progress(10)
-	_check(progress.completed == 8 and progress.get_child(0).text == "Победа!", "Multi-kill cannot overflow progress bar")
+	_check(progress.completed == 9, "Multi-kill cannot overflow progress bar")
 	progress.configure(8, true)
-	_check(progress.completed == 0 and progress.get_child(0).text.contains("целей"), "Restart clears progress and boss uses target wording")
+	_check(progress.completed == 0 and progress.choices_made == 0 and progress.choices_after.is_empty(), "Restart clears pack and choice progress")
 	progress.queue_free()
 
 
@@ -646,7 +658,7 @@ func _test_navigation() -> void:
 		"Locked points can be previewed without launching a battle")
 	SB.shop_requested.emit()
 	_check(view.get_node("ShopPanel").visible, "Shop opens as overlay on map")
-	_check(view.get_node("ShopPanel").get_node("Panel/Content/Body/Scroll/ItemGrid").get_child_count() == 8, "Shop displays all cosmetics")
+	_check(view.get_node("ShopPanel").get_node("Panel/Content/Body/Scroll/ItemGrid").get_child_count() == 16, "Shop displays all equipment")
 	view.get_node("ShopPanel").hide()
 	SB.loadout_requested.emit()
 	_check(view.get_node("LoadoutPanel").visible, "Loadout opens as overlay")
@@ -692,8 +704,11 @@ func _test_navigation() -> void:
 	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
 	var safety: int = 0
 	while not controller.session.is_finished() and safety < 60:
-		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
-		await get_tree().create_timer(0.13).timeout
+		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+			SB.challenge_selected.emit(true)
+		else:
+			SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+			await _wait_for(func() -> bool: return controller.session.state != Constants.BattleState.RESOLVING)
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
 	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
