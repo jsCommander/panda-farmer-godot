@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_forest.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_forest.svg" id="parts"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/forest.png" id="island"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -184,6 +185,8 @@ display_name = "Живой лес"
 theme_name = "Природа"
 description = "Первые слова и открытия на лесных тропинках."
 encounter = ExtResource("balance")
-map_position = Vector2(190, 240)
+map_position = Vector2(240, 410)
+island_texture = ExtResource("island")
+island_rect = Rect2(70, 200, 565, 460)
 color = Color(0.37, 0.59, 0.35, 1)
 levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])

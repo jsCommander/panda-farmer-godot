@@ -3,45 +3,25 @@
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/learning/decks/nature.tres" id="3"]
 [ext_resource type="Resource" path="res://game_data/combatant/panda.tres" id="4"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/space_alien.svg" id="5"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/space_rover.svg" id="6"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/space_ufo.svg" id="7"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_alien.tres" id="alien"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_rover.tres" id="rover"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_ufo.tres" id="ufo"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_meteor.tres" id="meteor"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_crystal.tres" id="crystal"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_satellite.tres" id="satellite"]
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
 [ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
-[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
-
-[sub_resource type="Resource" id="alien"]
-script = ExtResource("2")
-id = "space_alien"
-display_name = "Звёздный гость"
-max_health = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("5")
-
-[sub_resource type="Resource" id="rover"]
-script = ExtResource("2")
-id = "space_rover"
-display_name = "Луноход"
-max_health = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("6")
-
-[sub_resource type="Resource" id="ufo"]
-script = ExtResource("2")
-id = "space_ufo"
-display_name = "Летающая тарелка"
-max_health = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("7")
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 
 [resource]
 script = ExtResource("1")
 id = "highlands"
 title = "Небесные вершины"
 subtitle = "Зона 04 · природа"
+background_texture = ExtResource("background")
 deck = ExtResource("3")
 player = ExtResource("4")
-enemies = Array[ExtResource("2")]([SubResource("alien"), SubResource("rover"), SubResource("ufo")])
+enemies = Array[ExtResource("2")]([ExtResource("alien"), ExtResource("rover"), ExtResource("ufo"), ExtResource("meteor"), ExtResource("crystal"), ExtResource("satellite")])
 hit_damage = 5
 mistake_damage = 1
 approach_duration = 0.22

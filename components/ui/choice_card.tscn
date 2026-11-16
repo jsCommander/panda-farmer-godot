@@ -1,10 +1,12 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 [ext_resource type="Script" path="res://components/ui/choice_card.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/attack.svg" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/defense.svg" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 
 [node name="ChoiceCard" type="PanelContainer"]
 custom_minimum_size = Vector2(280, 292)
+size_flags_horizontal = 3
 script = ExtResource("1")
 
 [node name="Content" type="VBoxContainer" parent="."]
@@ -34,6 +36,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 28)
 layout_mode = 2
+theme_type_variation = &"Strong"
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -83,8 +86,37 @@ theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ActionButton" type="Button" parent="Content"]
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Price" type="HBoxContainer" parent="Content/Actions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Coin" type="TextureRect" parent="Content/Actions/Price"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceAmount" type="Label" parent="Content/Actions/Price"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 24
+
+[node name="ActionButton" type="Button" parent="Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 mouse_default_cursor_shape = 2

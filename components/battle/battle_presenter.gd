@@ -1,5 +1,8 @@
 extends Node2D
 
+const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
+const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
+
 # --- @onready ---
 
 @onready var player: BattleFighter = %Player
@@ -51,7 +54,8 @@ func _on_battle_started(config: BattleData) -> void:
 func _on_battle_changed(session: BattleSession) -> void:
 	boss_body.visible = session.is_boss_pack()
 	if _generations[0] != session.enemy_generations[0] and session.pack_healing_received > 0:
-		player.impact("+%d HP" % session.pack_healing_received, _config.feedback.hit_color, _config.impact_effect_duration)
+		player.impact("+%d" % session.pack_healing_received, _config.feedback.hit_color,
+			_config.impact_effect_duration, false, HEAL_ICON)
 	player.show_health(session.player_health)
 	player.show_statuses(session.shield, 0, session.reflect_charges,
 		session.hint_charges + int(session.hint_visible))
@@ -135,7 +139,7 @@ func _player_impact(turn: BattleTurn) -> void:
 		shake(_config.shake_strength)
 		_drop_bounty(turn.target_slot, turn.base_enemy_health[turn.target_slot])
 	else:
-		target.impact("БЛОК", _config.feedback.block_color, _config.impact_duration, true)
+		target.impact("0", _config.feedback.block_color, _config.impact_duration, true, SHIELD_ICON)
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 		combat_effect.burst(target.effect_position(), _config.feedback.block_color, _config.impact_effect_duration, 0.7)
 
@@ -152,9 +156,9 @@ func _counter_impact(turn: BattleTurn) -> void:
 	var protected: bool = turn.player_damage == 0
 	player.show_health(turn.player_health)
 	SB.player_health_presented.emit(turn.player_health)
-	player.impact("ЩИТ" if protected else "−%d" % turn.player_damage,
+	player.impact(str(turn.absorbed_damage) if protected else "−%d" % turn.player_damage,
 		_config.feedback.block_color if protected else _config.feedback.hurt_color,
-		_config.impact_duration, protected)
+		_config.impact_duration, protected, SHIELD_ICON if protected else null)
 	AM.play_battle_sfx(Constants.Sfx.COUNTER)
 	combat_effect.burst(player.effect_position(),
 		_config.feedback.block_color if protected else _config.feedback.hurt_color, _config.impact_effect_duration)
@@ -203,10 +207,11 @@ func _skill_impact(activation: SkillActivation) -> void:
 	if activation.skill.healing > 0:
 		player.show_health(activation.player_health)
 		SB.player_health_presented.emit(activation.player_health)
-		player.impact("+%d HP" % activation.healing if activation.healing > 0 else "HP полные",
-			activation.skill.color, _config.impact_duration)
+		player.impact("+%d" % activation.healing, activation.skill.color,
+			_config.impact_duration, false, HEAL_ICON)
 	if activation.skill.shielding > 0:
-		player.impact("+%d защиты" % activation.shielding, activation.skill.color, _config.impact_duration)
+		player.impact("+%d" % activation.shielding, activation.skill.color,
+			_config.impact_duration, false, SHIELD_ICON)
 	if activation.skill.hints > 0:
 		player.impact("ПОДСКАЗКА", activation.skill.color, _config.impact_effect_duration)
 	if activation.skill.freeze_charges > 0:

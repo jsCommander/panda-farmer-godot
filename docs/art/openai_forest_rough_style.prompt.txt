@@ -1,0 +1,22 @@
+Create exactly ONE isolated full-body enemy sprite for our 2D cartoon learning game, on a genuinely transparent background. The character species is specified after this common style brief.
+
+USE THE ACTUAL ATTACHED IMAGES AS VISUAL REFERENCES:
+Image 1, dev_head.png: scruffy hand-drawn green cartoon blob, irregular black outline, large simple white eyes, deliberately homemade raster drawing.
+Image 2, dev_front.png: slightly wonky black contours, blunt shapes and a few rough directional strokes. Match the drawing hand, NOT the humanoid anatomy, hoodie, hair, beard, clothes or pose.
+Image 3, dev_backend.png: the same loose early-indie/Flash-game cartoon style and rough silhouettes. Do NOT copy the humanoid torso, hair or costume.
+Image 4, shit_body.png: simple brown color masses and irregular silhouette ONLY. Do not draw that object or any excrement.
+Image 5, meadow_rough_v2.png: the background this enemy must fit into. Match the bold uneven black lines and simple saturated color masses, but do NOT include any scenery or background in the output.
+If Image 6 is present, it is a new goblin sprite used as the consistency anchor for this same generation batch. Match its body-to-limb proportions, outline weight, apparent drawing scale and left-facing stance. Replace its species, color and species-specific features with the requested new enemy. Do not keep goblin ears, green skin or a fang unless the new description requests them.
+
+BODY AND POSE:
+One broad round or plump oval shape combines head and body, with the face drawn directly on it. No separate head, neck, shoulders, waist or humanoid torso. The round body dominates, about 70–75 percent of the character height. Add two short but VISIBLE rounded legs below the ball and two short hanging capsule arms with simple mitten hands, slightly longer than little nubs. Both feet must be visible. No fingers, muscles, claws or complex joints.
+
+The WHOLE body is turned approximately 35–45 degrees toward the LEFT edge in a three-quarter stance, facing the panda that will be offscreen to its left. Face sits on the left-front surface of the body, with a broader plain cheek/side on the right. Both eyes visible, far eye narrower. Arms, feet and species features follow the same leftward turn. This must NOT be a symmetrical front view with only the pupils glancing left.
+
+EXPRESSION AND RENDERING:
+Make the enemy clearly cranky and ANGRY in a comical way: uneven large white eyes with tiny black pupils looking left, thick brows slanted down toward the center, simple frowning/snarly mouth and at most one little fang when requested. No happy or cute smile. No horror, gore or realistic anatomy. Keep eyes and any tooth solid opaque white inside the outlines.
+
+Match the references' homemade paint-program look: visibly imperfect near-black hand-drawn contours, blunt rounded shapes, limited simple color palette, mostly flat fills, and only a FEW short coarse pen/brush marks where the species needs them. Do not make polished vector clipart, slick mobile-game concept art, watercolor, photorealism, 3D, a plush toy or pixel art. No dense texture, gradients, airbrushed shading, elaborate fur, tiny decorations, clothes, equipment, weapons or extra accessories. Each species must read through color and one or two large simple features. Preserve readability at small battle-sprite scale.
+
+OUTPUT:
+One complete character only, upright, centered, with full limbs and generous empty padding on every side. Use roughly 80 percent of the square canvas height and keep the feet on a consistent low baseline. Genuine RGBA transparency around the silhouette and between limbs; NO white/colored rectangle, drawn checkerboard, scenery, floor, cast shadow, glow, aura, blurred halo, text, watermark, frame, panels, contact sheet, or multiple poses. Outside the actual black character contour, pixels must be fully transparent apart from the thin normal antialiasing edge. No pieces of the reference images pasted into the result.

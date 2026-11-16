@@ -1,0 +1,20 @@
+Create ONE finished background image for a 2D cartoon game's MEADOW battle arena, in a wide 16:9 landscape composition. The four supplied images are STYLE REFERENCES ONLY, not objects or characters to include in the scene. Replace their subject matter completely with an empty grassy meadow.
+
+REFERENCE ROLES:
+Image 1 (dev_head.png): simple saturated green fills, irregular black freehand contours, deliberately rough homemade digital drawing.
+Image 2 (dev_front.png): the same bold, slightly wonky cartoon outline, blunt angular/rounded shapes, simple color blocks, and a few rough short brush strokes.
+Image 3 (dev_backend.png): irregular silhouettes and loose directional strokes inside a few shapes, without realistic rendering.
+Image 4 (shit_body.png): rough dark-brown contour and simple brown color shapes ONLY. Do NOT depict this object, excrement, or any similar pile.
+
+ART DIRECTION:
+Match the homemade, slightly scruffy early indie/Flash-game cartoon feel of these specific references, as though the same person drew the scenery in the same raster paint program. Use visible uneven near-black outlines and deliberately imperfect, lumpy silhouettes. Use simple solid grass greens, dark leaf greens, earthy brown wood and a clear slightly muted cyan sky. Use only one or two rough strokes on a tree trunk, not texture across every surface. Keep almost all surfaces solid-color. The result should be intentionally hand-drawn, not pristine vector clipart, glossy mobile-game art, watercolor, an oil painting, photorealism, 3D, or pixel art. No paper/canvas texture, soft airbrush shading, lens effects, bloom or cinematic lighting. Do not turn the rough style into horror, gore or an ugly polluted landscape.
+
+SCENE AND PLAYABLE COMPOSITION:
+A sunny open meadow with a broad quiet grassy ground plane occupying roughly the lower TWO THIRDS of the picture. Use a nearly level battle stage seen from the side with a slightly elevated view of the ground, NOT a bird's-eye or top-down map. Keep the ground continuous, open and mostly plain: the panda will stand toward the lower left, and two rows of enemies will stand across the lower middle and lower right. Do not place any foreground object where these characters would stand.
+
+The low horizon sits around the upper third. Use one simple low hill contour and at most a few broad shrub shapes near the horizon. Put just TWO small crooked cartoon trees in total, one partly cropped at each extreme side, rather than enclosing the view as a dense forest tunnel. At most two simple black-outlined clouds may sit near the sky edges. Keep the central sky and central upper field calm so a game question panel can overlay them.
+
+VERY IMPORTANT: This is a MINIMAL, LOW-DETAIL BACKGROUND, not a standalone detailed landscape illustration. Aim for a handful of broad painted shapes and lots of quiet empty space. Most of the lower two thirds must be an uninterrupted nearly uniform green field. No flowers, stones, fences, scattered individual grass blades, stippling, shading patches, detailed leaf clusters, decorative swirls, heavy foreground grass or path dividing the arena. Do not add visual interest by sprinkling tiny objects everywhere. The gameplay characters, not the scenery, must be the focus.
+
+OUTPUT CONSTRAINTS:
+Background only. Absolutely NO characters, creatures, faces, eyes, goblins, pandas, people, animals, feces, buildings in the playable area, weapons, UI, lettering, logo, watermark, border, panels or sprite sheet. Do not paste the reference images onto the background. Fill the complete landscape canvas edge to edge with an OPAQUE environment; no transparency, blank margin or checkerboard. One cohesive meadow illustration in the references' rough black-outline cartoon style.

@@ -3,3 +3,7 @@
 releases
 
 .DS_Store
+
+# Local credentials (the art CLI reads OPENAI_API_KEY from the environment).
+.env
+.env.*

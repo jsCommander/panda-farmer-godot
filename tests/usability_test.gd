@@ -90,11 +90,13 @@ func _test_answers(level: Node) -> void:
 	var hud: Control = level.get_node("CanvasLayer/BattleHud")
 	var progress: Control = hud.get_node("BattleProgress")
 	var question: Control = hud.get_node("QuestionPanel")
-	_check(progress.position.y <= 32 and progress.get_global_rect().end.y < question.get_global_rect().position.y,
-		"Progress is at the very top above the question")
+	_check(progress.get_global_rect().position.y > question.get_global_rect().end.y
+		and is_equal_approx(progress.get_global_rect().get_center().x, hud.get_global_rect().get_center().x)
+		and hud.get_global_rect().end.y - progress.get_global_rect().end.y <= 24.0,
+		"Progress stays at the bottom center with a small screen-edge margin")
 	_check(not progress.get_global_rect().intersects(hud.get_node("PlayerPanel").get_global_rect())
 		and not progress.get_global_rect().intersects(level.get_node("PauseMenuHost/MenuLayer/MenuButton").get_global_rect()),
-		"Top progress does not overlap health or the touch menu")
+		"Bottom progress does not overlap health or the touch menu")
 	for correct: bool in [true, false]:
 		var slot: int = controller.session.options.find(controller.session.entry)
 		if not correct:

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CombatantData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/rough_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/numbers_calculator.png" id="art"]
+
+[resource]
+script = ExtResource("data")
+id = "numbers_calculator"
+display_name = "Калькулятор-злюка"
+max_health = 10
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+overhead_offset = Vector2(0, -280)

@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 [ext_resource type="Script" path="res://components/ui/shop_panel.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/attack.svg" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/defense.svg" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 
 [node name="ShopPanel" type="Control"]
 visible = false
@@ -38,18 +40,38 @@ theme_override_constants/separation = 24
 [node name="Title" type="Label" parent="Panel/Content/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
-text = "Лавка путешественника"
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 48
+text = "Шмотки"
 
-[node name="ShopCoins" type="Label" parent="Panel/Content/Header"]
+[node name="Wallet" type="HBoxContainer" parent="Panel/Content/Header"]
+layout_mode = 2
+mouse_filter = 2
+tooltip_text = "Монеты"
+theme_override_constants/separation = 10
+
+[node name="Coin" type="TextureRect" parent="Panel/Content/Header/Wallet"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopCoins" type="Label" parent="Panel/Content/Header/Wallet"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.66, 0.47, 0.16, 1)
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 30
 
 [node name="CloseButton" type="Button" parent="Panel/Content/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Закрыть  ×"
+text = "Закрыть"
+icon = ExtResource("close")
+expand_icon = false
+theme_override_constants/icon_max_width = 32
 
 [node name="Info" type="Label" parent="Panel/Content"]
 layout_mode = 2

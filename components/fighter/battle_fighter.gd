@@ -10,6 +10,8 @@ signal selected(slot: int)
 @onready var answer_button: Button = %AnswerButton
 @onready var health_display: HealthDisplay = %HealthDisplay
 @onready var name_label: Label = %NameLabel
+@onready var floating_feedback: HBoxContainer = %FloatingFeedback
+@onready var floating_icon: TextureRect = %FloatingIcon
 @onready var floating_label: Label = %FloatingLabel
 @onready var shield: Polygon2D = %Shield
 @onready var clickable: ClickableTrait = %ClickableTrait
@@ -53,6 +55,7 @@ func configure(data: CombatantData, slot: int) -> void:
 	_cancel_effects()
 	_data = data
 	_slot = slot
+	$Shadow.color = Color(0.08, 0.1, 0.08, 0.4) if slot >= 0 else Color(0.24, 0.35, 0.2, 0.13)
 	position = home_position
 	modulate = Color.WHITE
 	visual.position = Vector2.ZERO
@@ -71,11 +74,10 @@ func configure(data: CombatantData, slot: int) -> void:
 		(rig as IllustratedRig).configure(data.texture)
 	shield.hide()
 	show_statuses()
-	floating_label.hide()
+	floating_feedback.hide()
 	name_label.text = data.display_name if slot < 0 else ""
 	name_label.hide()
 	health_display.visible = slot >= 0
-	health_display.value_label.hide()
 	answer_button.visible = slot >= 0
 	if slot >= 0:
 		answer_button.shortcut = LearningUtils.number_shortcut(slot)
@@ -165,7 +167,8 @@ func punch(duration: float) -> void:
 	_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
 
 
-func impact(text: String, color: Color, duration: float, blocked: bool = false) -> void:
+func impact(text: String, color: Color, duration: float, blocked: bool = false,
+		icon: Texture2D = null) -> void:
 	if _effect != null:
 		_effect.kill()
 	if _attack != null:
@@ -176,9 +179,13 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false) 
 	shield.visible = blocked
 	shield.color = Color(color, 0.72)
 	floating_label.text = text
-	floating_label.modulate = color
-	floating_label.position.y = -190.0
-	floating_label.show()
+	floating_icon.texture = icon
+	floating_icon.visible = icon != null
+	# Fade the icon and number together without tinting the white font shadow.
+	floating_feedback.modulate = Color.WHITE
+	floating_label.add_theme_color_override("font_color", color.darkened(0.25))
+	floating_feedback.position.y = -190.0
+	floating_feedback.show()
 	visual.modulate = color.lightened(0.5)
 	duration = maxf(duration, 0.12)
 	_effect = create_tween().set_parallel(true)
@@ -191,10 +198,10 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false) 
 	# Counterattacks must not cancel the preceding block text's cleanup.
 	var text_duration: float = maxf(duration * 2.0, 0.45)
 	_feedback = create_tween().set_parallel(true)
-	_feedback.tween_property(floating_label, "position:y", -210.0, text_duration)
-	_feedback.tween_property(floating_label, "modulate:a", 0.0, text_duration * 0.5).set_delay(text_duration * 0.5)
+	_feedback.tween_property(floating_feedback, "position:y", -210.0, text_duration)
+	_feedback.tween_property(floating_feedback, "modulate:a", 0.0, text_duration * 0.5).set_delay(text_duration * 0.5)
 	_feedback.chain().tween_callback(func() -> void:
-		floating_label.hide()
+		floating_feedback.hide()
 		shield.hide())
 
 
@@ -222,7 +229,7 @@ func _cancel_effects() -> void:
 		_feedback.kill()
 	if _spawn != null:
 		_spawn.kill()
-	floating_label.hide()
+	floating_feedback.hide()
 	shield.hide()
 	status_effects.hide()
 	ailment_effect.clear()

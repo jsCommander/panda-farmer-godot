@@ -1,0 +1,288 @@
+# Generated art experiments
+
+## OpenAI API workflow
+
+`scripts/art/openai_image.py` generates images and edits local images/references
+with an environment-provided `OPENAI_API_KEY`. It has no third-party dependencies,
+supports offline `--dry-run`, and never automatically retries paid requests or
+overwrites source/output files. See `OPENAI_IMAGES.ru.md` for setup and examples.
+`openai_enemy_style.prompt.txt` adapts our approved style to transparent output.
+The Draw Things prompts and existing art below are retained as provenance.
+
+## All-zone battle art (OpenAI v1, generated and connected)
+
+See `ZONE_BATTLES.ru.md` and `openai_zone_battle_assets.json` for six ordinary
+enemy types and one 50/50 sky-or-distance/ground background per active zone.
+The approved Forest pack is retained; the other four themes add 24 individual
+rough-cartoon enemies and four wide backgrounds. The shared encounter templates
+wire these sets to every lesson in each zone, without changing boss parts,
+combat balance, campaign progression, interface or real saves.
+Original reference PNGs are supplied as actual API image inputs for every call.
+Sources, metadata and local review sheets: ignored
+`releases/art-openai/zone-battles-v1/`. These sheets are not game screenshots;
+Godot, software tests and APK builds are not run for this art installation.
+All 28 one-shot requests succeeded, without rerolls or retries. Estimated
+standard token cost: **$2.083936**; actual API billing is authoritative.
+
+## Shield/heal icons and combat feedback
+
+The shield and heal icons have been regenerated individually and replaced
+directly at `assets/battle/icons/skills/{shield,heal}.png`, with import settings
+retained and no backup copies. Both use the four actual original references
+plus the approved forest background. Settings: `gpt-image-2.6-sunburst`, high,
+medium complexity, transparent 1024×1024; locally cleaned and normalized to
+256×256 with the symbol fitted within 224 px. Two successful requests, no
+rerolls/retries, estimated standard token cost **$0.136847** (not an invoice).
+Prompt: `openai_feedback_icon_style.prompt.txt`; originals, metadata and review:
+ignored `releases/art-openai/feedback-icons-v1/`.
+
+Battle feedback uses an icon and number for healing, shield gain and absorbed
+damage, without word labels or backing panels. Numbers have a white font
+shadow; overhead statuses also have no white badge backgrounds. Stats and
+skills occupy separate white HUD panels, stats above skills. The panda keeps
+its health bar without a numeric caption, and ordinary enemy floor shadows
+are darker; player/boss shadow behavior is unchanged. Gold is no longer inside
+the panda HP panel; gold and profile stars have separate compact white blocks
+at the battle's lower left. The map uses the same counter style, two
+content-sized panels separated by 14 px instead of fixed distant coordinates.
+Gameplay and saves are untouched. No Godot execution, software tests or APK
+build for these changes.
+
+## Modular archipelago and interface icons (OpenAI v1, approved and connected)
+
+See `ARCHIPELAGO.ru.md` for the agreed **single-map** layout: five separate
+transparent island assets on one sea layer, with all 35 level markers visible
+together. There are no per-island screens or sub-zones. Generated layers,
+composite layout previews, 20 UI icons and 11 skill icons plus an ultimate-slot
+symbol are saved under ignored `releases/art-openai/archipelago-v1/`.
+Following the user's installation approval, the separate map layers are now
+installed under `assets/battle/world_map/`. Each active zone supplies an island
+texture and rectangle to the existing single world map; all level positions,
+the continuous route and progression rules are unchanged. Zone labels alone
+were moved into open areas of the new islands.
+
+Locally normalized 256 × 256 transparent UI and skill icons are installed under
+`assets/battle/icons/rough/` and `assets/battle/icons/skills/`. They are wired to
+the map, battle HUD, skill cards/slots, fighter statuses, wardrobe, challenge
+choice and pause/audio controls. Skill resources retain their legacy text glyphs
+alongside the new `icon_texture` field. Behavior, balance, saves and typography
+are unchanged. Installation required no additional paid image requests.
+
+Prompts and the complete asset manifest are kept alongside this document.
+Godot, software tests and APK builds were not run for this installation, so
+in-game rendering remains unverified. No real save access, commit or push.
+
+## Rough-cartoon meadow background (OpenAI v1, review only)
+
+- Preview: ignored `releases/art-openai/meadow_rough_v1.png`, 1536 × 864 PNG.
+  V1 was not installed; the live Forest background now uses V2 below.
+- The actual `dev_head.png`, `dev_front.png`, `dev_backend.png` and `shit_body.png`
+  files from `/Users/jscom/coding/ld60 - ai slop td/assets/exports/` were supplied
+  as four image inputs, not merely described in text. All four are style-only
+  references; no characters or reference objects belong in the background.
+- Direction: rough handmade black outlines, broad simple color shapes, a large
+  quiet grassy battle area, two edge trees, sparse shrubs and two clouds.
+  The user specifically requested a background without excessive detail.
+- Prompt: `meadow_rough_cartoon.prompt.txt`. One Images API edit request using
+  `gpt-image-2.6-sunburst`, high quality, low complexity and an opaque background.
+- CLI wall time: 24.191 s. Usage: 805 text input tokens, 356 image input tokens,
+  1078 image output tokens. Estimated standard token cost: $0.039213, excluding
+  any taxes/account adjustments; billing is authoritative. No rerolls or retries.
+- Full request provenance and usage are saved alongside the ignored preview as
+  `meadow_rough_v1.png.json`. Original reference PNGs and player saves are untouched.
+
+### OpenAI v2 — halfway horizon and a little more detail (connected)
+
+- Preview: ignored `releases/art-openai/meadow_rough_v2.png`, 1536 × 864 PNG.
+  Installed unchanged as `assets/battle/backgrounds/forest_clearing.png`,
+  replacing the previous live background directly, without a backup copy.
+- The existing `game_data/battle/encounters/meadow.tres` texture reference and
+  import settings are retained. All seven Forest lessons and the standalone
+  battle scene use V2; other zones are unchanged. Existing resource-driven
+  scaling fills the 1920 × 1080 battle canvas without changing the composition.
+- Input: V1 plus all four original reference PNGs. The horizon now runs around
+  the image's vertical midpoint: upper half sky, lower half meadow. Sparse edge
+  grass, two flowers, tree-base stones and a few canopy/shrub marks add detail
+  while the central battle area stays clear.
+- Prompt: `meadow_rough_cartoon_v2_edit.prompt.txt`. Same model, quality,
+  complexity and output settings as V1; one edit request, no rerolls or retries.
+- CLI wall time: 28.144 s. Usage: 668 text input tokens, 1652 image input tokens,
+  1078 image output tokens. Estimated standard token cost: $0.048896, before
+  taxes/account adjustments. Full provenance: `meadow_rough_v2.png.json`.
+
+## Rough-cartoon forest enemies (OpenAI v1, approved and connected)
+
+- Contact sheet: ignored `releases/art-openai/forest-rough-v1/monsters.png`.
+  Individual 1024 × 1024 transparent PNGs are `goblin.png`, `mushroom.png`,
+  `stump.png`, `acorn.png`, `sprout.png` and `troll.png` in the same directory.
+  The user approved this set. Normalized 512 × 512 RGBA versions now replace
+  the six live `assets/battle/enemies/forest_*.png` sprites through their existing
+  combatant resources and `forest_monster_rig.tscn`.
+- All seven lessons in «Живой лес» inherit the roster from the shared meadow
+  encounter, including ordinary packs before the boss. The standalone battle
+  scene uses the same template. The final Forest Guardian pack is unchanged.
+- Images are fitted within 464 px with a shared 24 px bottom margin; the rig's
+  existing 0.5 artwork scale and the fighters' 0.68 scale are unchanged. Source
+  PNGs remain 1024 × 1024; resizing/cropping was local, with no further API calls.
+- Old live enemy PNGs were overwritten directly, without creating backups, as
+  requested. The unused sheep combatant resources and battle-only sheep rig were
+  removed. Farm sheep assets/scenes and the learning word “sheep” are untouched.
+- Each request included the actual four user references (`dev_head.png`,
+  `dev_front.png`, `dev_backend.png`, `shit_body.png`) plus the new meadow V2.
+  The goblin was generated first; its PNG was also supplied to the other five
+  requests to keep their proportions, outline weight, face and stance consistent.
+- Direction: rough handmade black outlines, simple broad color shapes, cranky
+  large eyes, round combined head/body, visible short limbs and a left-facing
+  three-quarter stance. Species and roster order match the existing six enemies.
+- Prompts: `openai_forest_rough_style.prompt.txt` and
+  `openai_forest_rough_variants.json`. Exact prompts, input hashes, request IDs
+  and usage are recorded in each `<character>.png.json` beside the previews.
+- Model/settings: `gpt-image-2.6-sunburst`, high quality, medium complexity,
+  1024 × 1024, transparent PNG. Six requests total; no rerolls or retries.
+  The five requests after the goblin ran with at most three concurrent calls.
+- Estimated standard token cost totals **$0.466676**, before taxes/account
+  adjustments; the API billing record is authoritative.
+
+| Character | Request time | Estimated USD |
+| --- | --- | --- |
+| Лесной гоблин | 41.663 s | $0.070696 |
+| Гриб-злюка | 47.984 s | $0.079103 |
+| Пень-леший | 41.563 s | $0.079263 |
+| Жёлудь-ворчун | 45.457 s | $0.079218 |
+| Лесной росток | 42.745 s | $0.079178 |
+| Лесной тролль | 44.243 s | $0.079218 |
+
+Summed request time: 263.655 s, not elapsed wall time because some calls overlap.
+The contact sheet is a local Swift/CoreGraphics composition, not a game screenshot.
+Original reference images and player saves are untouched. The generated OpenAI
+source PNGs and request records remain beside the contact sheet.
+
+## Previous local Living Forest background (superseded)
+
+- Former game asset: `assets/battle/backgrounds/forest_clearing.png`, originally
+  1024 × 576 PNG. Its contents have been replaced by OpenAI V2 above; the history
+  below describes the former local generation, not the currently installed art.
+- Model: Draw Things `flux_3_klein_q8p.ckpt` (FLUX.3 Klein 5.6B), local inference.
+- Settings: 16 steps, CFG 1, shift 16; initial seed 20261116.
+- Style reference: the original `mergedimage.png` inside
+  `assets/images/source/panda.kra`, placed unmodified on a cream square canvas.
+- Initial generation erroneously included seven pandas. A second image edit,
+  using only that generated image and seed 20261117, removed all characters.
+- Prompt records: `forest_clearing.prompt.txt` and
+  `forest_clearing_cleanup.prompt.txt` in this directory.
+- Completed at 1024 × 576: 126.940 s + 118.972 s wall time, including CLI startup,
+  loading, inference, and saving. Draw Things reported 123.38 s + 115.75 s for
+  generation including model loading. The earlier 2048 × 1152 attempt timed out
+  after 600 s and produced no image; it is not included in these completed-run times.
+- The 1024 × 576 source is scaled to the existing 1920 × 1080 battle canvas; it
+  has not been AI-upscaled. Original panda and enemy art are unchanged.
+
+Check the exact model's [license](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md)
+before release. Local generation does not by itself imply unrestricted use.
+
+## Forest goblin prototype (v1 — rejected)
+
+- Archived sprite: ignored `releases/art-previews/forest_goblin_v1.png`,
+  512 × 512 RGBA PNG. The live roster now uses the approved OpenAI pack above.
+- **Art review only:** not assigned to encounters or added to the enemy roster yet.
+  This rejected version was never assigned to encounters.
+- Model: `flux_3_klein_q8p.ckpt`, local/offline; 768 × 768 source, 16 steps,
+  CFG 1, shift 16, strength 1, seed 20261118.
+- Reference: the same original panda illustration on a cream canvas.
+- Prompt: `forest_goblin.prompt.txt` in this directory.
+- One generation, 129.362 s wall time. Draw Things reported 126.06 s including
+  model loading. No corrective AI generation was used.
+- Postprocessing: remove border-connected near-white background, recover exterior
+  dark-outline antialiasing, preserve enclosed eye/tooth whites, trim and center
+  on a transparent 512 × 512 canvas with at least 24 px padding.
+- Local comparison montages are in ignored `releases/art-previews/`:
+  `forest_goblin_comparison.png` (next to the unmodified original panda) and
+  `forest_goblin_in_forest.png` (art-only composition, not a game screenshot).
+- Rejected in art review: too angular and detailed, with a separate head/body
+  and too much texture. Enemies must instead be round like the original panda,
+  with minimal detail. See `ENEMY_STYLE.ru.md` for the revised direction.
+
+## Round forest goblin prototype (v2 — style accepted, frontal pose superseded)
+
+- Archived sprite: ignored `releases/art-previews/forest_goblin_v2_front.png`,
+  512 × 512 RGBA PNG. Superseded by the left-facing design and final pack below.
+- One round combined head/body, short mitten arms and small oval feet. Minimal
+  flat colors, small pointed ears, angry eyebrows and one fang. No separate
+  torso, clothing, weapon, skin texture, or shading.
+- Model: `flux_3_klein_q8p.ckpt`, local/offline; 768 × 768 source, 16 steps,
+  CFG 1, shift 16, strength 1, seed 20261119.
+- Only the original panda was used as the image reference, not the rejected
+  detailed goblin. Prompt: `forest_goblin_round.prompt.txt`.
+- One generation: 132.819 s wall time; Draw Things reported 129.26 s including
+  model loading. Same transparent-background postprocessing as v1.
+- Previews in ignored `releases/art-previews/`:
+  `forest_goblin_round_comparison.png` and `forest_goblin_round_in_forest.png`.
+  These are comparison montages with the original panda, not game screenshots.
+
+## Left-facing round goblin (v3 — style/pose accepted; limbs superseded)
+
+- Archived sprite: ignored `releases/art-previews/forest_goblin_v3_short_limbs.png`,
+  512 × 512 RGBA PNG. The live sprite now has slightly longer limbs.
+- Same minimal round design, now in left-facing three-quarter view: face shifted
+  left on the body, asymmetric eyes, far arm mostly hidden, and leftward gaze.
+  No added clothes, weapon, texture, or anatomy.
+- Model/settings: `flux_3_klein_q8p.ckpt`, local/offline, 768 × 768 source,
+  16 steps, CFG 1, shift 16, strength 1, seed 20261120.
+- Image reference: v2's raw white-background generation (seed 20261119), to
+  preserve the approved design. Prompt: `forest_goblin_left.prompt.txt`.
+- One generation: 128.852 s wall time; Draw Things reported 125.45 s including
+  loading. Same transparent-background postprocessing as previous versions.
+- Ignored comparison montages: `releases/art-previews/forest_goblin_left_comparison.png`
+  and `releases/art-previews/forest_goblin_left_in_forest.png`.
+
+## Previous local Forest-zone pack (six types, art superseded)
+
+The shared encounter wiring below remains in use, but the live PNGs now contain
+the approved OpenAI sprites described above. Their older locally generated
+versions were overwritten without making new archives. The generation history
+below is retained as provenance, not as a description of the current art.
+
+- Assigned to the shared `game_data/battle/encounters/meadow.tres` template.
+  All seven lessons of the first zone («Живой лес») inherit this roster,
+  including ordinary packs before the Forest boss. Standalone battle-scene
+  launches use the same new sprites; no first-lesson-only override is needed.
+- The Forest boss's final pack still uses its three authored part textures and
+  original boss rig, repeated across the six slots. Expanding the ordinary
+  roster does not create untextured boss parts. Other zones are unchanged.
+- Resources are `game_data/combatant/forest_{goblin,mushroom_round,stump,acorn,sprout_round,troll}.tres`;
+  corresponding transparent 512 × 512 PNGs are in `assets/battle/enemies/`.
+- All six use `components/rigs/forest_monster_rig.tscn`, the existing
+  `IllustratedRig` script, a 0.5 artwork scale, and the existing fighter animation
+  system. Sprites share a 24 px bottom margin so their feet align to the ground.
+- The scene's 0.68 fighter scale is unchanged. Source art and presentation fit the
+  existing two-row grid; combat HP, damage, rewards and pack counts are unchanged.
+- Roster order introduces the goblin, mushroom, stump, acorn, sprout, then troll
+  as pack size grows. The ninth pack of each non-boss lesson contains one of
+  each type; the boss lesson's ninth pack remains the Forest Guardian.
+- Art direction: accepted round left-facing 3/4 goblin, flat colors, angry simple
+  faces, slightly longer mitten arms and rounded legs, no separate head/torso.
+- All six generated locally with `flux_3_klein_q8p.ckpt`, 768 × 768 source,
+  16 steps, CFG 1, shift 16, strength 1, no cloud or downloads.
+- The goblin used v3 as its reference; the other five used the revised goblin.
+  Prompts are authored as `forest_pack_style.prompt.txt` plus the individual
+  descriptions in `forest_pack_variants.json`.
+- The sprout's unwanted yellow body/leaf shading was flattened into solid green
+  fills during image cleanup; no extra AI generation was used.
+
+| Character | Seed | CLI wall time |
+| --- | --- | --- |
+| Лесной гоблин | 20261121 | 134.033 s |
+| Гриб-злюка | 20261122 | 136.315 s |
+| Пень-леший | 20261123 | 136.372 s |
+| Жёлудь-ворчун | 20261124 | 134.014 s |
+| Лесной росток | 20261125 | 134.367 s |
+| Лесной тролль | 20261126 | 138.747 s |
+
+Total completed inference/CLI wall time: 813.848 s (13 min 34 s), excluding
+editing, inspection and preview preparation. Six requested generations, no rerolls.
+
+Ignored previews: `releases/art-previews/forest-pack-20261116/monsters.png` and
+`formation.png`. The latter is a Swift/CoreGraphics montage at the authored
+fighter positions and artwork scale, not a game screenshot. Fonts were inspected
+separately; see `FONTS.ru.md`. The subsequently approved font pairing is now
+applied: Inter Medium/SemiBold for learning/UI and Caveat Bold for headings.

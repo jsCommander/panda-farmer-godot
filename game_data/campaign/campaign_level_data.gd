@@ -6,6 +6,7 @@ class_name CampaignLevelData extends BaseGameData
 @export var map_position: Vector2
 @export var encounter: BattleData
 @export var deck: LearningDeck
+@export var enemy_roster: Array[CombatantData] = []
 @export var is_boss: bool = false
 @export var boss_texture: Texture2D
 @export var boss_target_rig: PackedScene
@@ -22,12 +23,18 @@ func create_encounter() -> BattleData:
 	result.title = display_name
 	result.subtitle = topic_tag
 	result.deck = deck
+	if not enemy_roster.is_empty():
+		result.enemies = enemy_roster.duplicate()
 	result.waves = preload("res://game_data/battle/default_waves.tres")
 	result.boss_texture = boss_texture if is_boss else null
 	if is_boss and boss_target_rig != null:
 		result.boss_enemies = []
-		for slot: int in encounter.enemies.size():
-			var enemy: CombatantData = encounter.enemies[slot]
+		# Boss parts keep their authored roster when ordinary enemies are expanded.
+		var target_count: int = result.enemies.size()
+		if not boss_target_textures.is_empty():
+			target_count = mini(target_count, boss_target_textures.size())
+		for slot: int in target_count:
+			var enemy: CombatantData = result.enemies[slot]
 			var target: CombatantData = enemy.duplicate()
 			target.rig_scene = boss_target_rig
 			target.tint = Color.WHITE

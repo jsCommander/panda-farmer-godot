@@ -1,17 +1,22 @@
 extends Control
 
+const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.png")
+
 # Only actionable learning content and a compact player status stay on the battlefield.
 @onready var prompt_label: Label = %PromptLabel
-@onready var hearts: HBoxContainer = %Hearts
+@onready var player_health: HealthDisplay = %PlayerHealth
 @onready var coins_label: Label = %CoinsLabel
+@onready var stars_label: Label = %StarsLabel
 @onready var battle_progress: BattleProgress = %BattleProgress
-@onready var skill_icons: Array[Label] = [%Skill1Icon, %Skill2Icon, %Skill3Icon]
+@onready var skill_icons: Array[TextureRect] = [%Skill1Icon, %Skill2Icon, %Skill3Icon]
 @onready var skill_counts: Array[Label] = [%Skill1Count, %Skill2Count, %Skill3Count]
 @onready var coin_flight: CoinFlight = %CoinFlight
 @onready var result_overlay: Control = %ResultOverlay
+@onready var result_stars: HBoxContainer = %ResultStars
 var _skills: Array[SkillData] = []
 var _slots: Array[SkillSlotData] = []
 var _zone_access: Array[bool] = []
+var _player_max_health: int = 0
 
 
 func _ready() -> void:
@@ -29,6 +34,8 @@ func _ready() -> void:
 	%ContinueButton.pressed.connect(func() -> void: SB.map_requested.emit())
 	coin_flight.arrived.connect(_on_coin_arrived)
 	_on_profile_changed()
+	for index: int in 3:
+		result_stars.add_child(_make_icon(STAR_TEXTURE, Vector2(64, 64)))
 	result_overlay.hide()
 
 
@@ -38,16 +45,8 @@ func _on_battle_started(config: BattleData) -> void:
 	_zone_access.clear()
 	for index: int in DR.campaign.zones.size():
 		_zone_access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
-	for child: Node in hearts.get_children():
-		hearts.remove_child(child)
-		child.queue_free()
-	for index: int in config.player.max_health:
-		var heart: Label = Label.new()
-		heart.text = "♥"
-		heart.add_theme_font_size_override("font_size", 58)
-		heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hearts.add_child(heart)
-	_show_health(config.player.max_health)
+	_player_max_health = config.player.max_health
+	_show_health(_player_max_health)
 	coin_flight.cancel()
 	result_overlay.hide()
 
@@ -75,7 +74,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 
 
 func _on_skill_presented(activation: SkillActivation) -> void:
-	var icon: Label = skill_icons[activation.slot]
+	var icon: TextureRect = skill_icons[activation.slot]
 	icon.modulate = Color(1.7, 1.7, 1.7)
 	create_tween().tween_property(icon, "modulate", Color.WHITE, 0.3)
 
@@ -113,15 +112,18 @@ func _on_battle_finished(session: BattleSession) -> void:
 				%ResultDetail.text = "Открыта зона «%s»!" % next_zone.display_name
 	%ResultStats.text = "%d врагов  ·  %d ошибок  ·  %d%% верных" % [session.defeated_count,
 		session.turns - session.correct_answers, LearningUtils.accuracy(session.correct_answers, session.turns)]
-	%StarsLabel.text = BattleBalance.stars_text(session.reward.stars)
-	%RewardLabel.text = "+%d монет" % (session.reward.coins + session.reward.enemy_coins)
-	%RewardLabel.tooltip_text = "За врагов: %d · Бонус за бой: %d" % [session.reward.enemy_coins, session.reward.coins]
+	for index: int in result_stars.get_child_count():
+		(result_stars.get_child(index) as TextureRect).modulate = Color.WHITE if index < session.reward.stars else Color(1, 1, 1, 0.2)
+	result_stars.tooltip_text = "%d / 3" % session.reward.stars
+	%RewardLabel.text = "+%d" % (session.reward.coins + session.reward.enemy_coins)
+	%RewardRow.tooltip_text = "Монеты за врагов: %d · Бонус за бой: %d" % [session.reward.enemy_coins, session.reward.coins]
 	result_overlay.show()
 	%ContinueButton.grab_focus()
 
 
 func _on_profile_changed() -> void:
 	coins_label.text = str(PD.profile.coins)
+	stars_label.text = str(PD.profile.total_stars())
 
 
 func _on_coin_pickup(origin: Vector2, amount: int) -> void:
@@ -134,10 +136,7 @@ func _on_coin_arrived() -> void:
 
 
 func _show_health(current: int) -> void:
-	for index: int in hearts.get_child_count():
-		(hearts.get_child(index) as Label).add_theme_color_override("font_color",
-			Color("d9636d") if index < current else Color("d8dcd1"))
-	hearts.tooltip_text = "%d / %d HP" % [current, hearts.get_child_count()]
+	player_health.display(current, _player_max_health)
 
 
 func _refresh_skills(charges: Array[int]) -> void:
@@ -147,8 +146,17 @@ func _refresh_skills(charges: Array[int]) -> void:
 			continue
 		var skill: SkillData = _skills[index]
 		var rule: SkillSlotData = _slots[index]
-		skill_icons[index].text = skill.icon
-		skill_icons[index].add_theme_color_override("font_color", skill.color.darkened(0.25))
+		skill_icons[index].texture = skill.icon_texture
 		skill_counts[index].text = "%d/%d" % [charges[index], rule.threshold]
 		skill_icons[index].get_parent().tooltip_text = "%s\n%s\n\nСрабатывает: каждые %d %s." % [
 			skill.display_name, skill.description, rule.threshold, rule.trigger_text]
+
+
+func _make_icon(texture: Texture2D, minimum: Vector2) -> TextureRect:
+	var image: TextureRect = TextureRect.new()
+	image.texture = texture
+	image.custom_minimum_size = minimum
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return image

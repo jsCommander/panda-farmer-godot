@@ -1,0 +1,38 @@
+[
+  {
+    "key": "goblin",
+    "id": "forest_goblin",
+    "name": "Лесной гоблин",
+    "description": "Create one ANGRY FOREST GOBLIN: broad round medium-green combined head/body, darker green hanging mitten arms and two clearly visible short rounded green legs with simple brown feet. Its only species features are two small pointed green ears and one little opaque white lower fang. Draw the angry face on the left-front surface of the ball. No hair, beard, nose detail, hoodie, clothing or weapon. Match the attached rough cartoon references rather than a polished cute fantasy goblin."
+  },
+  {
+    "key": "mushroom",
+    "id": "forest_mushroom_round",
+    "name": "Гриб-злюка",
+    "description": "Create one ANGRY MUSHROOM MONSTER: broad round warm-cream combined head/body, simple darker tan hanging mitten arms and two clearly visible short tan legs with rounded brown feet. Its only species feature is one low broad red mushroom-cap dome sitting directly on the body, with just TWO large irregular off-white spots. Angry left-facing three-quarter face on the cream body. No tall mushroom stalk, detailed gills, multiple mushrooms, goblin ears, green skin, clothing or weapon."
+  },
+  {
+    "key": "stump",
+    "id": "forest_stump",
+    "name": "Пень-леший",
+    "description": "Create one ANGRY ROUND TREE-STUMP MONSTER / little woodland leshy: broad plump medium-brown combined head/body, darker brown hanging mitten arms and two clearly visible short rounded root-like legs. Its species features are one shallow flat cut at the top with ONE curved dark line, and ONE tiny simple green leaf near the upper-right edge. At most 2–3 coarse dark marks suggest wood; no dense bark texture or rings. Angry face on the left-front of the round stump, with at most one tiny opaque white fang. No long tree trunk, branch crown, hair, beard, ears, detailed roots, clothing or weapon."
+  },
+  {
+    "key": "acorn",
+    "id": "forest_acorn",
+    "name": "Жёлудь-ворчун",
+    "description": "Create one ANGRY ACORN MONSTER: broad plump golden-tan round nut combined head/body, simple dark-brown hanging mitten arms and two clearly visible short dark-brown rounded legs. Its species features are ONE low dark-brown acorn cup covering the upper quarter of the ball and ONE tiny short stem at its top. The cup can have only 2–3 simple coarse curved pen marks, no dense crosshatching or tiny scales. Angry face on the left-front tan surface, at most one little opaque white fang. No goblin ears, horns, leaves, clothing or weapon."
+  },
+  {
+    "key": "sprout",
+    "id": "forest_sprout_round",
+    "name": "Лесной росток",
+    "description": "Create one ANGRY SPROUT MONSTER: broad plump yellow-green round combined head/body, darker green hanging mitten arms and two clearly visible short rounded dark-green legs. Its only species feature is TWO large simple green leaves attached to one tiny short stem on top. Each leaf is a broad flat green shape with at most ONE simple central black stroke. Angry left-facing three-quarter face on the round body, at most one little opaque white fang. No leafy humanoid, ears, horns, grass fringe, detailed roots, hair, crown, clothing or weapon."
+  },
+  {
+    "key": "troll",
+    "id": "forest_troll",
+    "name": "Лесной тролль",
+    "description": "Create one ANGRY FOREST TROLL: broad plump muted lavender-purple round combined head/body, darker purple hanging mitten arms and two clearly visible short rounded purple legs with simple brown feet. Its only species features are TWO small blunt rounded ivory horns near the upper sides of the ball and ONE tiny lower fang. Large simple white angry eyes and thick black brows on the left-front surface. No long pointed ears, separate head, large nose, muscles, warts, hair, beard, claws, clothing, armor or weapon. Keep it a simple round rough cartoon, not a realistic or humanoid troll."
+  }
+]

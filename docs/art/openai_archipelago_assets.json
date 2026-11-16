@@ -1,0 +1,107 @@
+{
+  "maps": [
+    {
+      "key": "sea",
+      "name": "Общее море",
+      "size": "1536x864",
+      "background": "opaque",
+      "description": "Create ONLY the shared opaque ocean background for the complete world map, a landscape 16:9 canvas. One broad cheerful cyan-blue flat color field, with just a FEW large loose black or dark teal short paired wave curves near the outside edges, widely spaced and low contrast. Very quiet near the top because wallet and action buttons go there. No islands, land, shore, sky, horizon, clouds, boats, stars, fish, faces, text, border or UI. This is a sparse overhead sea layer; five separate island PNGs will be composed over it. Do not divide it into panels."
+    },
+    {
+      "key": "forest",
+      "name": "Живой лес",
+      "size": "1024x768",
+      "background": "transparent",
+      "description": "Create exactly ONE complete isolated FOREST ISLAND, overhead map camera, broad organic oval with gently uneven edges, genuinely transparent outside it. The island occupies about 88 percent of the image width and 80 percent of its height, centered with padding. Warm sandy rim and a large simple vivid grass-green interior. Just 3–4 chunky round-canopy trees at the OUTER EDGE, two low bushes and 2 tiny simple stones. Keep the central 75 percent open and walkable, including lower-center and lower-right. No buildings, giant central tree, mushroom characters, faces, water rectangle, roads or level dots. This whole PNG is ONE island among five on the same global map, not a standalone screen."
+    },
+    {
+      "key": "robots",
+      "name": "Фабрика роботов",
+      "size": "1024x768",
+      "background": "transparent",
+      "description": "Create exactly ONE complete isolated ROBOT FACTORY ISLAND, overhead map camera, broad organic oval with gently uneven edges, genuinely transparent outside it. Occupy about 88 percent of image width and 80 percent of height with padding. Warm sandy rim, broad muted blue-gray ground, a couple of simple green patches near the shore. One small very chunky factory with two short blunt chimneys near the UPPER EDGE, one large loose cog and two simple metal crates near outer corners. Only a few bolts/lines, no complex machinery, smoke, pollution, robots or faces. Keep central 75 percent empty and walkable for 7 level markers. No central building, water rectangle, roads or level dots. One modular island on the same global map."
+    },
+    {
+      "key": "ocean",
+      "name": "Подводный мир",
+      "size": "1024x768",
+      "background": "transparent",
+      "description": "Create exactly ONE complete isolated CORAL REEF ISLAND / shallow marine sandbank, overhead map camera, broad organic oval with gently uneven edges, genuinely transparent outside it. Occupy about 88 percent of image width and 80 percent of height with padding. Cream sandy rim and a broad flat light-turquoise lagoon/reef platform interior, enclosed inside the island silhouette, not a donut with an open water hole. Just 3 chunky pink/orange corals and two simple shells at OUTER EDGES, one small plain rock. No fish, creatures, eyes, treasure chest, palm trees or boat. Keep central 75 percent quiet and open for 7 interactive level markers. No water rectangle outside the island, no roads or level dots. One modular island on the same global map."
+    },
+    {
+      "key": "space",
+      "name": "Космическая экспедиция",
+      "size": "1536x768",
+      "background": "transparent",
+      "description": "Create exactly ONE complete isolated SPACE-THEMED ISLAND that still belongs to an ocean archipelago, overhead map camera, broad HORIZONTALLY ELONGATED organic oval, genuinely transparent outside it. Occupy about 88 percent of image width and 80 percent of height with padding. Warm sandy rim, broad muted lavender ground. A tiny chunky parked rocket at the UPPER-LEFT EDGE, a small observatory at the RIGHT EDGE, 2 broad shallow crater outlines near corners and one small simple ringed planet decoration at the lower edge. No central giant planet, starry space rectangle, galaxy, characters or faces. Keep central 75 percent empty and walkable for 7 level markers. No roads or level dots. One modular island on the same global map, not a separate space screen."
+    },
+    {
+      "key": "numbers",
+      "name": "Город чисел",
+      "size": "1536x768",
+      "background": "transparent",
+      "description": "Create exactly ONE complete isolated NUMBER CITY ISLAND, overhead map camera, broad HORIZONTALLY ELONGATED organic oval, genuinely transparent outside it. Occupy about 88 percent of image width and 80 percent of height with padding. Warm sandy rim, broad ochre/tan open ground with one or two green patches. At OUTER EDGES ONLY: 3 very chunky small toy-like towers in warm orange and cream, one small simple abacus with just two thick bars and large beads, and two plain counting blocks. No actual written numerals, letters or math signs, no tiny windows or dense city. Keep central 75 percent empty and walkable for 7 level markers. No water rectangle, roads or level dots. One modular island on the same global map."
+    }
+  ],
+  "sheets": [
+    {
+      "key": "ui_core",
+      "name": "Основные UI-иконки",
+      "columns": 4,
+      "rows": 3,
+      "size": "1536x1152",
+      "icons": [
+        {"key": "coin", "name": "Монета", "subject": "One chunky golden coin, slightly irregular circular black outline, simple inset ring, NO number, letter, face or currency sign."},
+        {"key": "heart", "name": "Здоровье", "subject": "One plain broad red heart, thick uneven black contour, no face, cross, shine or extra marks."},
+        {"key": "star", "name": "Звезда", "subject": "One simple golden five-point star with broad rounded tips and black outline, no face or sparkle halo."},
+        {"key": "attack", "name": "Атака", "subject": "One simple blunt cartoon sword diagonally up-right, broad light-gray blade, tan grip and small guard, no blood or sparkles."},
+        {"key": "defense", "name": "Защита", "subject": "One broad blue heraldic shield with thick black outline, one simple inset contour, no emblem, letters or cross."},
+        {"key": "wardrobe", "name": "Гардероб", "subject": "One chunky light-blue T-shirt silhouette, plain short sleeves and a small collar, no hanger, logo, person or buttons."},
+        {"key": "skills", "name": "Навыки", "subject": "One open cream book with a bold purple lightning-bolt emblem spanning its two pages, no writing, tiny lines or sparkles."},
+        {"key": "pause", "name": "Пауза", "subject": "Exactly two thick short upright dark-teal bars, side by side, with uneven black outlines. No surrounding button or circle."},
+        {"key": "play", "name": "Играть", "subject": "One broad right-pointing green triangle with slightly rounded corners and thick black outline. No button background."},
+        {"key": "map", "name": "Карта", "subject": "One simple folded cream map sheet with three broad folds and ONE green island blob on it. No text, road or tiny markers."},
+        {"key": "lock", "name": "Закрыто", "subject": "One simple chunky gold padlock with dark-gray U-shaped shackle and one dark keyhole. Closed lock, no face."},
+        {"key": "crown", "name": "Босс", "subject": "One simple low golden crown with THREE broad blunt points and thick black outline, no jewels or face."}
+      ]
+    },
+    {
+      "key": "ui_controls",
+      "name": "Кнопки и звук",
+      "columns": 4,
+      "rows": 2,
+      "size": "1536x768",
+      "icons": [
+        {"key": "close", "name": "Закрыть", "subject": "One thick red X made of two broad diagonal strokes with black contour, no circle or background."},
+        {"key": "confirm", "name": "Подтвердить", "subject": "One broad green checkmark with uneven black outline, no circle or background."},
+        {"key": "back", "name": "Назад", "subject": "One broad cream left-pointing arrow with black outline, short chunky shaft, no surrounding button."},
+        {"key": "restart", "name": "Заново", "subject": "One chunky orange circular clockwise return arrow, nearly closed ring with a single broad arrowhead, no number or extra symbols."},
+        {"key": "music_on", "name": "Музыка", "subject": "One chunky purple pair of joined music notes, two broad filled note heads, no staff, letters or extra notes."},
+        {"key": "music_off", "name": "Без музыки", "subject": "One chunky muted-purple pair of joined music notes crossed by ONE thick red diagonal slash. Same size as the adjacent music-on icon."},
+        {"key": "sound_on", "name": "Звук", "subject": "One simple blue speaker cone with two broad short sound arcs to its right, no radio box or circle."},
+        {"key": "sound_off", "name": "Без звука", "subject": "One simple muted-blue speaker cone crossed by ONE thick red diagonal slash, no sound arcs. Same size as the adjacent sound-on icon."}
+      ]
+    },
+    {
+      "key": "skills",
+      "name": "11 навыков и значок ульты",
+      "columns": 4,
+      "rows": 3,
+      "size": "1536x1152",
+      "icons": [
+        {"key": "fireball", "name": "Фаербол", "subject": "One compact red-orange fireball with a short flame tail curling up-left and a broad yellow center. No glow, sparks or face."},
+        {"key": "lightning", "name": "Молния", "subject": "One bold golden-yellow zigzag lightning bolt, thick black outline, no cloud, electricity halo or extra bolts."},
+        {"key": "poison", "name": "Ядовитый плевок", "subject": "One broad lime-green poison droplet with TWO small round dark-purple spots inside it. No skull, face, bottle or letters."},
+        {"key": "chain", "name": "Цепная реакция", "subject": "Exactly THREE chunky lavender chain links linked diagonally, with one simple yellow zigzag accent passing through them. No extra icons or tiny sparks."},
+        {"key": "heal", "name": "Лечение", "subject": "One broad leafy-green medical plus with rounded ends and thick black contour. No heart, circle or extra symbol."},
+        {"key": "shield", "name": "Щит", "subject": "One broad sky-blue shield with ONE large simple white four-point sparkle emblem in its center. Differentiate this magic shield from the plain UI defense shield. No glow."},
+        {"key": "renewal", "name": "Добрый совет", "subject": "One simple mint-green speech bubble with a large cream lightbulb silhouette inside. The lightbulb has no face or rays. Bold, readable and minimal."},
+        {"key": "drain", "name": "Вампиризм", "subject": "One broad plum-purple heart with TWO small blunt ivory fangs descending from its upper lobes. Comical and simple, no blood, face, wings or gore."},
+        {"key": "meteor", "name": "Метеоритный дождь", "subject": "One chunky brown meteor rock moving down-right, with a short orange-and-yellow flame tail behind it. Only one rock, no shower of tiny particles."},
+        {"key": "ice", "name": "Ледяное время", "subject": "One bold icy-cyan six-armed snowflake, each thick arm has just ONE short branch pair, uneven black outline, no ring, glow or tiny crystal detail."},
+        {"key": "thorns", "name": "Бамбуковый страж", "subject": "Two chunky green bamboo stalks with blunt nodes arranged as a small defensive crossed guard and TWO broad leaves. No panda, creature, face or spiky thicket."},
+        {"key": "ultimate", "name": "Ульта", "subject": "One bold purple four-point energy burst with a broad golden-yellow lightning bolt at its center. Compact and powerful, black outline, no glow, halo or tiny particles. This is the generic ultimate-skill slot symbol, not an additional purchasable skill."}
+      ]
+    }
+  ]
+}

@@ -1,7 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 [ext_resource type="Script" path="res://components/ui/challenge_choice.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/attack.svg" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/defense.svg" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/back.png" id="back"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/confirm.png" id="confirm"]
 [node name="ChallengeChoice" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -37,6 +40,7 @@ alignment = 1
 
 [node name="Title" type="Label" parent="Panel/Content"]
 layout_mode = 2
+theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 48
 text = "Усложним?"
 horizontal_alignment = 1
@@ -106,15 +110,13 @@ tooltip_text = "Звёзды за победу"
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Icon" type="Label" parent="Panel/Content/Changes/Stars"]
+[node name="Icon" type="TextureRect" parent="Panel/Content/Changes/Stars"]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.83, 0.61, 0.18, 1)
-theme_override_font_sizes/font_size = 64
-text = "★"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Value" type="Label" parent="Panel/Content/Changes/Stars"]
 layout_mode = 2
@@ -140,6 +142,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Без усложнения"
 theme_override_font_sizes/font_size = 30
+icon = ExtResource("back")
+expand_icon = false
+theme_override_constants/icon_max_width = 36
 
 [node name="Accept" type="Button" parent="Panel/Content/Actions"]
 custom_minimum_size = Vector2(0, 104)
@@ -148,3 +153,6 @@ size_flags_horizontal = 3
 theme_type_variation = &"Primary"
 text = "Усложнить"
 theme_override_font_sizes/font_size = 30
+icon = ExtResource("confirm")
+expand_icon = false
+theme_override_constants/icon_max_width = 36

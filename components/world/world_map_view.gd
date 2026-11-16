@@ -27,13 +27,32 @@ func _ready() -> void:
 	%SaveError.hide()
 	_levels = DR.campaign.all_levels()
 	for zone: ZoneData in DR.campaign.zones:
+		# Every zone contributes one independent island to the SAME world canvas.
+		if zone.island_texture != null:
+			var island: TextureRect = TextureRect.new()
+			island.name = zone.id
+			island.texture = zone.island_texture
+			island.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			island.position = zone.island_rect.position
+			island.size = zone.island_rect.size
+			island.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			%Islands.add_child(island)
 		var label: Label = Label.new()
 		label.text = zone.display_name
 		label.position = zone.map_position
-		label.add_theme_font_size_override("font_size", 28)
+		label.theme_type_variation = &"MapHeading"
 		label.add_theme_color_override("font_color", zone.color.darkened(0.38))
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		%ZoneNames.add_child(label)
+		# Keep unlock messages and numeric star counters in the straight UI font.
+		var status: Label = Label.new()
+		status.name = "Status"
+		status.position.y = label.get_minimum_size().y + 4.0
+		status.theme_type_variation = &"OverlayText"
+		status.add_theme_font_size_override("font_size", 22)
+		status.add_theme_color_override("font_color", zone.color.darkened(0.38))
+		status.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_child(status)
 		for level: CampaignLevelData in zone.levels:
 			var marker: LevelMarker = MARKER.instantiate()
 			%Markers.add_child(marker)
@@ -149,16 +168,19 @@ func _close_card() -> void:
 
 func _refresh() -> void:
 	%MapCoins.text = str(PD.profile.coins)
-	%MapStars.text = "%d ★" % PD.profile.total_stars()
+	%MapStars.text = str(PD.profile.total_stars())
 	for index: int in DR.campaign.zones.size():
 		var zone: ZoneData = DR.campaign.zones[index]
 		var label: Label = %ZoneNames.get_child(index)
 		label.text = zone.display_name
+		var status: Label = label.get_node("Status")
+		status.text = ""
 		if not PD.profile.is_zone_unlocked(index, DR.campaign):
 			if PD.profile.incomplete_zone_before(index, DR.campaign) != null:
-				label.text += "\nЗакрыто"
+				status.text = "Закрыто"
 			else:
-				label.text += "\n%d / %d ★" % [PD.profile.total_stars(), zone.required_stars]
+				status.text = "%d / %d ★" % [PD.profile.total_stars(), zone.required_stars]
+		status.visible = not status.text.is_empty()
 	for marker: LevelMarker in _markers:
 		marker.refresh()
 	%Route.configure(DR.campaign)

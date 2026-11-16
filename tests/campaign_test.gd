@@ -148,7 +148,7 @@ func _test_content() -> void:
 		_check(hit_time * 2 + zone.encounter.feedback_duration >= 1.0 and hit_time * 2 + zone.encounter.feedback_duration <= 1.4, "Mistake gives both attacks time to read")
 		for enemy: CombatantData in zone.encounter.enemies:
 			_check(enemy.max_health == 10, "Each enemy has ten HP")
-			_check(enemy.id.begins_with(zone.id.trim_suffix("s")) or (zone.id == "forest" and enemy.id == "sheep_mint"),
+			_check(enemy.id.begins_with(zone.id.trim_suffix("s")),
 				"Enemy belongs to its zone: " + enemy.id)
 	_check(decks.size() == 35, "Every location has its own deck")
 
@@ -725,7 +725,7 @@ func _test_navigation() -> void:
 	if map != null and map.name == "WorldMap":
 		view = map.get_node("CanvasLayer/WorldMapView")
 		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
-		_check(view.get_node("Wallet/MapCoins").text == str(PD.profile.coins), "Returned map shows updated coins")
+		_check(view.get_node("%MapCoins").text == str(PD.profile.coins), "Returned map shows updated coins")
 		_check(not map.get_node("PauseMenuHost/MenuLayer/MenuButton").visible, "Battle menu does not overlap map actions")
 		map.queue_free()
 		await get_tree().process_frame

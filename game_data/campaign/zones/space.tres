@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_station.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_space.svg" id="parts"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/space.png" id="island"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -185,6 +186,8 @@ display_name = "Космическая экспедиция"
 theme_name = "Космос"
 description = "Путь от космодрома к далёким звёздам."
 encounter = ExtResource("balance")
-map_position = Vector2(1260, 605)
+map_position = Vector2(1410, 855)
+island_texture = ExtResource("island")
+island_rect = Rect2(1120, 650, 750, 410)
 color = Color(0.52, 0.43, 0.67, 1)
 levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])

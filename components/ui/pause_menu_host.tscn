@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 [ext_resource type="Script" path="res://components/ui/pause_menu_host.gd" id="1"]
 [ext_resource type="PackedScene" path="res://game_kit/components/dialog_manager/dialog_manager.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/pause.png" id="pause"]
 
 [node name="PauseMenuHost" type="Node"]
 script = ExtResource("1")
@@ -13,15 +14,18 @@ unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -232.0
+offset_left = -128.0
 offset_top = 32.0
 offset_right = -32.0
-offset_bottom = 120.0
+offset_bottom = 128.0
 grow_horizontal = 0
-custom_minimum_size = Vector2(200, 88)
-theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(96, 96)
 mouse_default_cursor_shape = 2
-text = "Меню"
+tooltip_text = "Меню"
+icon = ExtResource("pause")
+icon_alignment = 1
+expand_icon = false
+theme_override_constants/icon_max_width = 48
 
 [node name="DialogManager" parent="." instance=ExtResource("2")]
 unique_name_in_owner = true

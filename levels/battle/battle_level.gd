@@ -11,6 +11,7 @@ extends Node2D
 # --- @onready ---
 
 @onready var controller: BattleController = %BattleController
+@onready var background: Sprite2D = $Background
 
 # --- Lifecycle ---
 
@@ -24,6 +25,11 @@ func _ready() -> void:
 		battle = selected.create_encounter()
 	if use_profile_equipment and battle != null:
 		battle = EquipmentUtils.apply(battle, PD.profile, DR.cosmetics)
+	if battle != null and battle.background_texture != null:
+		# Keep the scene's authored coverage, regardless of the source image size.
+		var authored_size: Vector2 = background.texture.get_size() * background.scale
+		background.texture = battle.background_texture
+		background.scale = authored_size / background.texture.get_size()
 	var skills: Array[SkillData] = []
 	var slots: Array[SkillSlotData] = []
 	if use_profile_skills:

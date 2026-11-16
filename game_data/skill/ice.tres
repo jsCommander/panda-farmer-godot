@@ -1,12 +1,14 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ice.png" id="art"]
 [resource]
 script = ExtResource("1")
 id = "ice"
 display_name = "Ледяное время"
 description = "Замораживает следующие 4 контратаки целиком. Ошибки сбрасывают комбо, но не отнимают HP и щит."
 icon = "❄"
+icon_texture = ExtResource("art")
 color = Color(0.33, 0.72, 0.85, 1)
 visual = 4
 slot = ExtResource("slot")

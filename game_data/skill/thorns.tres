@@ -1,12 +1,14 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/thorns.png" id="art"]
 [resource]
 script = ExtResource("1")
 id = "thorns"
 display_name = "Бамбуковый страж"
 description = "На 4 контратаки призывает стража: он отвечает обидчику на 2 урона, даже если удар принят щитом. Не защищает HP сам по себе."
 icon = "♧"
+icon_texture = ExtResource("art")
 color = Color(0.44, 0.62, 0.26, 1)
 visual = 8
 slot = ExtResource("slot")

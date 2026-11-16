@@ -1,6 +1,7 @@
 class_name CoinFlight extends Node2D
 
-const COIN: Texture2D = preload("res://assets/battle/coin.svg")
+const COIN: Texture2D = preload("res://assets/battle/icons/rough/coin.png")
+const AMOUNT_FONT: Font = preload("res://resources/fonts/inter_semibold.tres")
 signal arrived
 var _flights: Array[Dictionary] = []
 
@@ -22,7 +23,7 @@ func _draw() -> void:
 		var scale_x: float = 0.45 + absf(cos(t * TAU * 2)) * 0.55
 		draw_texture_rect(COIN, Rect2(point - Vector2(26 * scale_x, 26), Vector2(52 * scale_x, 52)), false)
 		if t < 0.65:
-			draw_string(ThemeDB.fallback_font, point + Vector2(28, -12), "+%d" % flight.amount,
+			draw_string(AMOUNT_FONT, point + Vector2(28, -12), "+%d" % flight.amount,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("9b691b"))
 
 

@@ -2,6 +2,9 @@ class_name LevelMarker extends Button
 
 signal level_selected(id: String)
 
+const CROWN: Texture2D = preload("res://assets/battle/icons/rough/crown.png")
+const LOCK: Texture2D = preload("res://assets/battle/icons/rough/lock.png")
+
 var level: CampaignLevelData
 var color: Color = Color.WHITE
 var _unlocked: bool = false
@@ -46,14 +49,16 @@ func _draw() -> void:
 	var radius: float = 44.0 if level.is_boss else 38.0
 	var ink: Color = color.darkened(0.3) if _unlocked else Color("8c9994")
 	if _selected or is_hovered() or has_focus():
-		draw_circle(center, radius + 9, Color(1, 0.99, 0.91, 0.8))
+		draw_circle(center, radius + 9, Color.WHITE)
 	draw_circle(center + Vector2(0, 4), radius + 3, Color(0.15, 0.23, 0.2, 0.15))
 	draw_circle(center, radius + 3, ink)
-	draw_circle(center, radius, Color("fff9e8") if _unlocked else Color("d6ddd1"))
+	draw_circle(center, radius, Color.WHITE)
 	if level.is_boss:
-		var crown: PackedVector2Array = PackedVector2Array([
-			center + Vector2(-17, -10), center + Vector2(-9, -2), center + Vector2(0, -15),
-			center + Vector2(9, -2), center + Vector2(17, -10), center + Vector2(12, 13), center + Vector2(-12, 13)])
-		draw_colored_polygon(crown, ink)
+		draw_texture_rect(CROWN, Rect2(center - Vector2(26, 26), Vector2(52, 52)), false)
+		if not _unlocked:
+			# Keep the boss identifiable even while its level is locked.
+			draw_texture_rect(LOCK, Rect2(center + Vector2(16, -42), Vector2(28, 28)), false)
+	elif not _unlocked:
+		draw_texture_rect(LOCK, Rect2(center - Vector2(24, 24), Vector2(48, 48)), false)
 	else:
 		draw_circle(center, 10, ink)

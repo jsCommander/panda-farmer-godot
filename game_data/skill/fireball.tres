@@ -1,12 +1,14 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/fireball.png" id="art"]
 [resource]
 script = ExtResource("1")
 id = "fireball"
 display_name = "Фаербол"
 description = "2 урона одной цели и горение: ещё по 1 урону после 2 следующих ответов. Если обычный удар победил цель, шар летит в следующую."
 icon = "✹"
+icon_texture = ExtResource("art")
 color = Color(0.94, 0.4, 0.18, 1)
 visual = 1
 slot = ExtResource("slot")

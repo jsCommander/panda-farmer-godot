@@ -33,7 +33,7 @@ func _on_open_requested() -> void:
 # --- Private ---
 
 func _refresh() -> void:
-	%ShopCoins.text = "●  %d монет" % PD.profile.coins
+	%ShopCoins.text = str(PD.profile.coins)
 	%EquipmentAttack.text = str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
 	%EquipmentDefense.text = str(EquipmentUtils.defense(PD.profile, DR.cosmetics))
 	%RemoveHeadButton.disabled = not PD.profile.equipped_cosmetics.has(Constants.CosmeticSlot.HEAD)
@@ -60,5 +60,5 @@ func _refresh() -> void:
 				card.set_action("Нужно %d ★" % item.required_stars, true)
 				continue
 			var affordable: bool = PD.profile.coins >= item.price
-			card.set_action("Купить · %d ●" % item.price if affordable else "Нужно %d ●" % item.price, not affordable)
+			card.set_price(item.price, not affordable)
 			card.activated.connect(func() -> void: SB.cosmetic_purchase_requested.emit(item.id))

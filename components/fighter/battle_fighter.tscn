@@ -69,17 +69,19 @@ offset_left = -170.0
 offset_top = 24.0
 offset_right = 170.0
 offset_bottom = 60.0
+theme_type_variation = &"OverlayText"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
 [node name="HealthDisplay" parent="." instance=ExtResource("2")]
 unique_name_in_owner = true
-offset_left = -100.0
-offset_top = 70.0
-offset_right = 100.0
-offset_bottom = 118.0
+offset_left = -110.0
+offset_top = 50.0
+offset_right = 110.0
+offset_bottom = 94.0
+show_value = false
 
-[node name="FloatingLabel" type="Label" parent="."]
+[node name="FloatingFeedback" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
 visible = false
 offset_left = -180.0
@@ -88,10 +90,31 @@ offset_right = 180.0
 offset_bottom = -146.0
 z_index = 20
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(1, 1, 0.96, 1)
-theme_override_constants/outline_size = 8
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="FloatingIcon" type="TextureRect" parent="FloatingFeedback"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FloatingLabel" type="Label" parent="FloatingFeedback"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 3
 theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ClickableTrait" parent="." instance=ExtResource("3")]
 unique_name_in_owner = true

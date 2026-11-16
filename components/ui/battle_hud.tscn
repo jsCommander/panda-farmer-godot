@@ -1,13 +1,20 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=17 format=3]
 [ext_resource type="Script" path="res://components/ui/battle_hud.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/panda_portrait.svg" id="portrait"]
-[ext_resource type="Texture2D" path="res://assets/battle/coin.svg" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 [ext_resource type="Script" path="res://components/effects/coin_flight.gd" id="flight"]
 [ext_resource type="Script" path="res://components/ui/battle_progress.gd" id="progress"]
 [ext_resource type="Script" path="res://components/ui/battle_answers.gd" id="answers"]
 [ext_resource type="PackedScene" path="res://components/ui/challenge_choice.tscn" id="challenge"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/attack.svg" id="attack_icon"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/defense.svg" id="defense_icon"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack_icon"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense_icon"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/fireball.png" id="fireball"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/heal.png" id="heal"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/meteor.png" id="meteor"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
+[ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="health"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
+[ext_resource type="StyleBox" path="res://resources/counter_panel.tres" id="counter_panel"]
 
 [node name="BattleHud" type="Control"]
 layout_mode = 3
@@ -39,59 +46,188 @@ stretch_mode = 5
 
 [node name="Vitals" type="VBoxContainer" parent="PlayerPanel/Content"]
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 alignment = 1
 theme_override_constants/separation = 2
 
-[node name="Hearts" type="HBoxContainer" parent="PlayerPanel/Content/Vitals"]
+[node name="PlayerHealth" parent="PlayerPanel/Content/Vitals" instance=ExtResource("health")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+show_value = false
+
+[node name="Resources" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -104.0
+offset_right = 380.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="CoinsPanel" type="PanelContainer" parent="Resources"]
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_styles/panel = ExtResource("counter_panel")
 
-[node name="Wallet" type="HBoxContainer" parent="PlayerPanel/Content/Vitals"]
+[node name="Wallet" type="HBoxContainer" parent="Resources/CoinsPanel"]
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
+tooltip_text = "Монеты"
 
-[node name="WalletIcon" type="TextureRect" parent="PlayerPanel/Content/Vitals/Wallet"]
+[node name="WalletIcon" type="TextureRect" parent="Resources/CoinsPanel/Wallet"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
+size_flags_vertical = 4
 texture = ExtResource("coin")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="CoinsLabel" type="Label" parent="PlayerPanel/Content/Vitals/Wallet"]
+[node name="CoinsLabel" type="Label" parent="Resources/CoinsPanel/Wallet"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 30
 text = "0"
 mouse_filter = 2
+vertical_alignment = 1
 
-[node name="Skills" type="HBoxContainer" parent="."]
-offset_left = 52.0
-offset_top = 218.0
-offset_right = 400.0
-offset_bottom = 336.0
-theme_override_constants/separation = 18
-
-[node name="Skill1" type="VBoxContainer" parent="Skills"]
-custom_minimum_size = Vector2(88, 106)
+[node name="StarsPanel" type="PanelContainer" parent="Resources"]
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("counter_panel")
+
+[node name="StarWallet" type="HBoxContainer" parent="Resources/StarsPanel"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 10
+tooltip_text = "Сумма лучших звёзд за уровни"
+
+[node name="Star" type="TextureRect" parent="Resources/StarsPanel/StarWallet"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StarsLabel" type="Label" parent="Resources/StarsPanel/StarWallet"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 30
+text = "0"
+vertical_alignment = 1
+
+[node name="StatsPanel" type="PanelContainer" parent="."]
+offset_left = 32.0
+offset_top = 218.0
+offset_right = 524.0
+offset_bottom = 322.0
+mouse_filter = 2
+
+[node name="Stats" type="HBoxContainer" parent="StatsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Attack" type="HBoxContainer" parent="StatsPanel/Stats"]
+custom_minimum_size = Vector2(160, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+tooltip_text = "Урон за верный ответ"
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="StatsPanel/Stats/Attack"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("attack_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AttackStat" type="Label" parent="StatsPanel/Stats/Attack"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 32
+text = "5"
+vertical_alignment = 1
+
+[node name="Defense" type="HBoxContainer" parent="StatsPanel/Stats"]
+custom_minimum_size = Vector2(160, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+tooltip_text = "Защита от экипировки"
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="StatsPanel/Stats/Defense"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("defense_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DefenseStat" type="Label" parent="StatsPanel/Stats/Defense"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="SkillsPanel" type="PanelContainer" parent="."]
+offset_left = 32.0
+offset_top = 340.0
+offset_right = 524.0
+offset_bottom = 482.0
+mouse_filter = 2
+
+[node name="Skills" type="HBoxContainer" parent="SkillsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Skill1" type="VBoxContainer" parent="SkillsPanel/Skills"]
+custom_minimum_size = Vector2(80, 106)
+layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 0
 theme_override_constants/separation = 0
 
-[node name="Skill1Icon" type="Label" parent="Skills/Skill1"]
+[node name="Skill1Icon" type="TextureRect" parent="SkillsPanel/Skills/Skill1"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 68)
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 56
-text = "✹"
-horizontal_alignment = 1
+texture = ExtResource("fireball")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Skill1Count" type="Label" parent="Skills/Skill1"]
+[node name="Skill1Count" type="Label" parent="SkillsPanel/Skills/Skill1"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -99,21 +235,23 @@ theme_override_font_sizes/font_size = 26
 text = "0/4"
 horizontal_alignment = 1
 
-[node name="Skill2" type="VBoxContainer" parent="Skills"]
-custom_minimum_size = Vector2(88, 106)
+[node name="Skill2" type="VBoxContainer" parent="SkillsPanel/Skills"]
+custom_minimum_size = Vector2(80, 106)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 0
 theme_override_constants/separation = 0
 
-[node name="Skill2Icon" type="Label" parent="Skills/Skill2"]
+[node name="Skill2Icon" type="TextureRect" parent="SkillsPanel/Skills/Skill2"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 68)
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 56
-text = "+"
-horizontal_alignment = 1
+texture = ExtResource("heal")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Skill2Count" type="Label" parent="Skills/Skill2"]
+[node name="Skill2Count" type="Label" parent="SkillsPanel/Skills/Skill2"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -121,21 +259,23 @@ theme_override_font_sizes/font_size = 26
 text = "0/3"
 horizontal_alignment = 1
 
-[node name="Skill3" type="VBoxContainer" parent="Skills"]
-custom_minimum_size = Vector2(88, 106)
+[node name="Skill3" type="VBoxContainer" parent="SkillsPanel/Skills"]
+custom_minimum_size = Vector2(80, 106)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 0
 theme_override_constants/separation = 0
 
-[node name="Skill3Icon" type="Label" parent="Skills/Skill3"]
+[node name="Skill3Icon" type="TextureRect" parent="SkillsPanel/Skills/Skill3"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 68)
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 56
-text = "☄"
-horizontal_alignment = 1
+texture = ExtResource("meteor")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Skill3Count" type="Label" parent="Skills/Skill3"]
+[node name="Skill3Count" type="Label" parent="SkillsPanel/Skills/Skill3"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -143,66 +283,17 @@ theme_override_font_sizes/font_size = 26
 text = "0/6"
 horizontal_alignment = 1
 
-[node name="Stats" type="HBoxContainer" parent="Skills"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Attack" type="VBoxContainer" parent="Skills/Stats"]
-custom_minimum_size = Vector2(72, 106)
-layout_mode = 2
-mouse_filter = 0
-tooltip_text = "Урон за верный ответ"
-theme_override_constants/separation = 0
-
-[node name="Icon" type="TextureRect" parent="Skills/Stats/Attack"]
-custom_minimum_size = Vector2(56, 68)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("attack_icon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="AttackStat" type="Label" parent="Skills/Stats/Attack"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 26
-text = "5"
-horizontal_alignment = 1
-
-[node name="Defense" type="VBoxContainer" parent="Skills/Stats"]
-custom_minimum_size = Vector2(72, 106)
-layout_mode = 2
-mouse_filter = 0
-tooltip_text = "Защита от экипировки"
-theme_override_constants/separation = 0
-
-[node name="Icon" type="TextureRect" parent="Skills/Stats/Defense"]
-custom_minimum_size = Vector2(56, 68)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("defense_icon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="DefenseStat" type="Label" parent="Skills/Stats/Defense"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 26
-text = "0"
-horizontal_alignment = 1
-
 [node name="QuestionPanel" type="PanelContainer" parent="."]
 offset_left = 620.0
-offset_top = 128.0
+offset_top = 32.0
 offset_right = 1740.0
-offset_bottom = 310.0
+offset_bottom = 214.0
 mouse_filter = 2
 
 [node name="PromptLabel" type="Label" parent="QuestionPanel"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Strong"
 theme_override_font_sizes/font_size = 86
 text = "яблоко"
 autowrap_mode = 3
@@ -212,19 +303,27 @@ mouse_filter = 2
 
 [node name="BattleProgress" type="Control" parent="."]
 unique_name_in_owner = true
-offset_left = 620.0
-offset_top = 24.0
-offset_right = 1656.0
-offset_bottom = 98.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -548.0
+offset_top = -104.0
+offset_right = 548.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("progress")
 
 [node name="Answers" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
 offset_left = 620.0
-offset_top = 330.0
+offset_top = 234.0
 offset_right = 1740.0
-offset_bottom = 490.0
+offset_bottom = 394.0
 script = ExtResource("answers")
 
 [node name="CoinFlight" type="Node2D" parent="."]
@@ -268,6 +367,7 @@ alignment = 1
 [node name="ResultTitle" type="Label" parent="ResultOverlay/ResultPanel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 66
 text = "Победа!"
 horizontal_alignment = 1
@@ -279,12 +379,11 @@ theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="StarsLabel" type="Label" parent="ResultOverlay/ResultPanel/Content"]
+[node name="ResultStars" type="HBoxContainer" parent="ResultOverlay/ResultPanel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 58
-theme_override_colors/font_color = Color(0.83, 0.61, 0.18, 1)
-horizontal_alignment = 1
+theme_override_constants/separation = 12
+alignment = 1
 
 [node name="ResultStats" type="Label" parent="ResultOverlay/ResultPanel/Content"]
 unique_name_in_owner = true
@@ -292,7 +391,22 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 
-[node name="RewardLabel" type="Label" parent="ResultOverlay/ResultPanel/Content"]
+[node name="RewardRow" type="HBoxContainer" parent="ResultOverlay/ResultPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Coin" type="TextureRect" parent="ResultOverlay/ResultPanel/Content/RewardRow"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardLabel" type="Label" parent="ResultOverlay/ResultPanel/Content/RewardRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
@@ -303,3 +417,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Primary"
 text = "Продолжить"
+icon = ExtResource("play")
+expand_icon = false
+theme_override_constants/icon_max_width = 40

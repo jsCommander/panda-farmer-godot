@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/drain.png" id="art"]
 [resource]
 script = ExtResource("1")
 id = "drain"
@@ -10,6 +11,7 @@ slot = ExtResource("slot")
 price = 60
 required_stars = 3
 icon = "♥"
+icon_texture = ExtResource("art")
 color = Color(0.67, 0.35, 0.64, 1)
 visual = 5
 target_damage = 2

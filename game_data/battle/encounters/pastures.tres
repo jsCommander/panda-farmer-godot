@@ -3,45 +3,25 @@
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/learning/decks/animals.tres" id="3"]
 [ext_resource type="Resource" path="res://game_data/combatant/panda.tres" id="4"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_worker.svg" id="5"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_roller.svg" id="6"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_drone.svg" id="7"]
+[ext_resource type="Resource" path="res://game_data/combatant/robot_worker.tres" id="worker"]
+[ext_resource type="Resource" path="res://game_data/combatant/robot_roller.tres" id="roller"]
+[ext_resource type="Resource" path="res://game_data/combatant/robot_drone.tres" id="drone"]
+[ext_resource type="Resource" path="res://game_data/combatant/robot_magnet.tres" id="magnet"]
+[ext_resource type="Resource" path="res://game_data/combatant/robot_battery.tres" id="battery"]
+[ext_resource type="Resource" path="res://game_data/combatant/robot_gear.tres" id="gear"]
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
 [ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
-[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
-
-[sub_resource type="Resource" id="worker"]
-script = ExtResource("2")
-id = "robot_worker"
-display_name = "Робот-сборщик"
-max_health = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("5")
-
-[sub_resource type="Resource" id="roller"]
-script = ExtResource("2")
-id = "robot_roller"
-display_name = "Гусеничный робот"
-max_health = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("6")
-
-[sub_resource type="Resource" id="drone"]
-script = ExtResource("2")
-id = "robot_drone"
-display_name = "Робот-дрон"
-max_health = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("7")
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 
 [resource]
 script = ExtResource("1")
 id = "pastures"
 title = "Пушистые луга"
 subtitle = "Зона 02 · животные"
+background_texture = ExtResource("background")
 deck = ExtResource("3")
 player = ExtResource("4")
-enemies = Array[ExtResource("2")]([SubResource("worker"), SubResource("roller"), SubResource("drone")])
+enemies = Array[ExtResource("2")]([ExtResource("worker"), ExtResource("roller"), ExtResource("drone"), ExtResource("magnet"), ExtResource("battery"), ExtResource("gear")])
 hit_damage = 5
 mistake_damage = 1
 approach_duration = 0.22

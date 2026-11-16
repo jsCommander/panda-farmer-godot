@@ -3,6 +3,7 @@ class_name SkillData extends BaseGameData
 @export var display_name: String
 @export_multiline var description: String
 @export var icon: String
+@export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
 @export var visual: Constants.SkillVisual
 @export var slot: SkillSlotData

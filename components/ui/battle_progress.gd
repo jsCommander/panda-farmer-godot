@@ -28,19 +28,23 @@ func set_progress(defeated: int, decisions: int = 0, choosing: bool = false) -> 
 
 
 func _draw() -> void:
+	var panel: StyleBox = get_theme_stylebox("panel", "PanelContainer")
+	draw_style_box(panel, Rect2(Vector2.ZERO, size))
 	var stages: int = total + choices_after.size()
 	if stages == 0:
 		return
-	var spacing: float = maxf(0.0, size.x - 56.0) / maxi(1, stages - 1)
+	var left: float = panel.get_content_margin(SIDE_LEFT)
+	var width: float = size.x - panel.get_minimum_size().x
+	var spacing: float = maxf(0.0, width - 56.0) / maxi(1, stages - 1)
 	var stage: int = 0
 	var decision: int = 0
 	for pack: int in total:
-		var center: Vector2 = Vector2(28.0 + stage * spacing, size.y * 0.5)
+		var center: Vector2 = Vector2(left + 28.0 + stage * spacing, size.y * 0.5)
 		_draw_stage(center, spacing, stage < stages - 1, false,
 			pack < completed, pack == completed and not choosing_challenge)
 		stage += 1
 		if choices_after.has(pack + 1):
-			center.x = 28.0 + stage * spacing
+			center.x = left + 28.0 + stage * spacing
 			_draw_stage(center, spacing, stage < stages - 1, true,
 				decision < choices_made, choosing_challenge and completed == pack + 1)
 			decision += 1

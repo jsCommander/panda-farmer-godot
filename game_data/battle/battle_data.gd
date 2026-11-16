@@ -2,6 +2,7 @@ class_name BattleData extends BaseGameData
 
 @export var title: String
 @export var subtitle: String
+@export var background_texture: Texture2D
 @export var deck: LearningDeck
 @export var player: CombatantData
 @export var enemies: Array[CombatantData] = []

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_robot.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/robots.png" id="island"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -185,6 +186,8 @@ display_name = "Фабрика роботов"
 theme_name = "Машины"
 description = "Мир конвейеров, механизмов и полезных действий."
 encounter = ExtResource("balance")
-map_position = Vector2(780, 230)
+map_position = Vector2(800, 425)
+island_texture = ExtResource("island")
+island_rect = Rect2(660, 180, 560, 460)
 color = Color(0.51, 0.55, 0.65, 1)
 levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])
