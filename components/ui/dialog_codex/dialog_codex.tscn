@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 [ext_resource type="Script" path="res://components/ui/dialog_codex/dialog_codex.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
 [node name="CodexDialog" type="MarginContainer"]
 anchors_preset = 15
@@ -16,8 +17,10 @@ theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 40
 script = ExtResource("script")
 
-[node name="Book" type="PanelContainer" parent="."]
+[node name="Book" parent="." instance=ExtResource("backplate")]
 layout_mode = 2
+mouse_filter = 0
+content_padding = Vector2(30, 18)
 
 [node name="Content" type="VBoxContainer" parent="Book"]
 layout_mode = 2

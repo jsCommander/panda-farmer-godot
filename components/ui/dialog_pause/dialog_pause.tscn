@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 [ext_resource type="Script" path="res://components/ui/dialog_pause/dialog_pause.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="restart"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/map.png" id="map"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
 [node name="PauseDialog" type="CenterContainer"]
 anchors_preset = 15
@@ -11,9 +12,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" parent="." instance=ExtResource("backplate")]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
+mouse_filter = 0
+content_padding = Vector2(30, 18)
 
 [node name="Content" type="VBoxContainer" parent="Panel"]
 layout_mode = 2

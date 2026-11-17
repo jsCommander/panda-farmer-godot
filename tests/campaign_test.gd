@@ -687,6 +687,22 @@ func _test_navigation() -> void:
 		"One map renders thirty-five anonymous points, with no card initially")
 	_check(not markers[1].disabled and not PD.profile.is_level_unlocked(markers[1].level.id, DR.campaign),
 		"Locked points can be previewed without launching a battle")
+	for child: Node in map.get_node("MapWorld").get_children():
+		if child is MapIsland:
+			var unlocked: bool = PD.profile.is_zone_unlocked(DR.campaign.zones.find(child.zone), DR.campaign)
+			_check(child.get_node("ZoneName/Name").text == (child.zone.display_name if unlocked else Constants.HIDDEN_MAP_TITLE),
+				"Map labels reveal island names only after unlocking: " + child.zone.id)
+	map._on_level_selected(markers[1].level.id)
+	_check(view.get_node("LevelCard/Content/Heading/LevelTitle").text == Constants.HIDDEN_MAP_TITLE
+		and view.get_node("LevelCard/Content/LevelDescription").text.is_empty()
+		and not view.get_node("LevelCard/Content/TopicTags").visible
+		and not view.get_node("LevelCard/Content/BestStars").visible
+		and view.get_node("LevelCard/Content/PlayButton").disabled,
+		"Locked lesson cards show question marks and a gate, not future learning content")
+	map._on_level_selected(markers[3].level.id)
+	_check(not view.get_node("LevelCard/Content/UnlockLabel").text.contains(markers[2].level.display_name),
+		"Prerequisite hints do not leak the names of other locked lessons")
+	map._close_card()
 	var map_dialogs: DialogManager = map.dialog_manager
 	_check(not map_dialogs.is_open and map_dialogs.dialog_root.get_child_count() == 0,
 		"Map starts without instantiated shop or loadout dialogs")
@@ -725,9 +741,29 @@ func _test_navigation() -> void:
 		"A locked zone never starts panda travel")
 	_check(not markers[7].visible and map.get_node("MapWorld/Robots").self_modulate == Color.BLACK,
 		"Locked island art is an opaque silhouette with no marker spoilers")
+	_check(view.get_node("LevelCard/Content/Heading/LevelTitle").text == Constants.HIDDEN_MAP_TITLE,
+		"Tapping a locked island does not reveal its name in the gate card")
 	_check(not PD.select_level("pastures"), "Direct level requests cannot bypass incomplete earlier zones")
 	map._play()
 	_check(get_tree().current_scene == map, "Play guard rejects a zone with enough stars but unfinished levels")
+	map._close_card()
+	for lesson: CampaignLevelData in DR.campaign.zones[0].levels:
+		PD.profile.stars[lesson.id] = 1
+	SB.profile_changed.emit()
+	map._on_level_selected(DR.campaign.zones[2].levels[0].id)
+	_check(view.get_node("LevelCard/Content/LevelDescription").text.contains(Constants.HIDDEN_MAP_TITLE)
+		and not view.get_node("LevelCard/Content/LevelDescription").text.contains(DR.campaign.zones[1].display_name),
+		"A later island gate also conceals a prerequisite island that is still closed by its star gate")
+	PD.profile.stars[DR.campaign.zones[0].levels[0].id] = 3
+	PD.profile.stars[DR.campaign.zones[0].levels[1].id] = 2
+	SB.profile_changed.emit()
+	_check(map.get_node("MapWorld/Robots/ZoneName/Name").text == DR.campaign.zones[1].display_name,
+		"Unlocking an island immediately reveals its real map label")
+	map.map_ui.show_level(markers[7].level, markers[7])
+	_check(view.get_node("LevelCard/Content/Heading/LevelTitle").text == markers[7].level.display_name
+		and view.get_node("LevelCard/Content/LevelDescription").text == markers[7].level.description
+		and view.get_node("LevelCard/Content/TopicTags").visible,
+		"Unlocked lessons reveal their authored name, description and topic tags")
 	map._close_card()
 	_fresh_profile()
 	SB.profile_changed.emit()

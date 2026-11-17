@@ -1,12 +1,16 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://components/ui/choice_card.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
-[node name="ChoiceCard" type="PanelContainer"]
+[node name="ChoiceCard" instance=ExtResource("backplate")]
 custom_minimum_size = Vector2(280, 292)
 size_flags_horizontal = 3
+mouse_filter = 0
+drop_shadow = false
+content_padding = Vector2(30, 18)
 script = ExtResource("1")
 
 [node name="Content" type="VBoxContainer" parent="."]

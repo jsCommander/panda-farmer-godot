@@ -1,9 +1,13 @@
-class_name ChoiceCard extends PanelContainer
+@tool
+class_name ChoiceCard extends Backplate
 
 signal activated
 
 
 func _ready() -> void:
+	super._ready()
+	if Engine.is_editor_hint():
+		return
 	%ActionButton.pressed.connect(func() -> void: activated.emit())
 
 

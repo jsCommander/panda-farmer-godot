@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="base"]
+
+[node name="WorldBackplate" instance=ExtResource("base")]
+drop_shadow = false

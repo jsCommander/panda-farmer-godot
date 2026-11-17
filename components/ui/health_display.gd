@@ -1,4 +1,5 @@
-class_name HealthDisplay extends PanelContainer
+@tool
+class_name HealthDisplay extends Backplate
 
 @export var show_value: bool = true
 
@@ -10,6 +11,7 @@ class_name HealthDisplay extends PanelContainer
 # --- Lifecycle ---
 
 func _ready() -> void:
+	super._ready()
 	value_label.visible = show_value
 	# Bars without a number row shrink their white backing to the bar's height.
 	reset_size()

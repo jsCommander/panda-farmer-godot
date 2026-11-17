@@ -28,7 +28,7 @@ func _ready() -> void:
 	SB.profile_changed.connect(_refresh_wallet)
 	SB.save_failed.connect(_on_save_failed)
 	hide_card()
-	%SaveError.hide()
+	%SaveErrorPlate.hide()
 	_refresh_wallet()
 
 
@@ -56,15 +56,15 @@ func hide_card() -> void:
 
 func show_level(level: CampaignLevelData, marker: LevelMarker) -> void:
 	_card_anchor = marker
-	%TopicTags.show()
-	%BestStars.show()
-	%PlayButton.show()
-	%LevelTitle.text = level.display_name
-	%LevelDescription.text = level.description
-	%LevelDescription.show()
-	_set_tags(level.topic_tag)
-	%BestStars.value = PD.profile.stars.get(level.id, 0)
 	var unlocked: bool = PD.profile.is_level_unlocked(level.id, DR.campaign)
+	%TopicTags.visible = unlocked
+	%BestStars.visible = unlocked
+	%PlayButton.show()
+	%LevelTitle.text = _level_title(level)
+	%LevelDescription.text = level.description if unlocked else ""
+	%LevelDescription.visible = unlocked
+	_set_tags(level.topic_tag if unlocked else "")
+	%BestStars.value = PD.profile.stars.get(level.id, 0)
 	%PlayButton.disabled = not unlocked
 	%UnlockLabel.visible = not unlocked
 	if not unlocked:
@@ -72,20 +72,20 @@ func show_level(level: CampaignLevelData, marker: LevelMarker) -> void:
 		var prerequisite: ZoneData = PD.profile.incomplete_zone_before(DR.campaign.zones.find(zone), DR.campaign)
 		if prerequisite != null:
 			%UnlockLabel.text = "Пройди «%s»: %d/%d. Нужно %d ★, собрано %d ★." % [
-				prerequisite.display_name, PD.profile.completed_levels(prerequisite), prerequisite.levels.size(),
+				_zone_title(prerequisite), PD.profile.completed_levels(prerequisite), prerequisite.levels.size(),
 				zone.required_stars, PD.profile.total_stars()]
 		elif PD.profile.total_stars() < zone.required_stars:
 			%UnlockLabel.text = "Нужно %d ★, собрано %d ★." % [zone.required_stars, PD.profile.total_stars()]
 		else:
 			var previous: CampaignLevelData = zone.levels[zone.levels.find(level) - 1]
-			%UnlockLabel.text = "Сначала пройди «%s»." % previous.display_name
+			%UnlockLabel.text = "Сначала пройди «%s»." % _level_title(previous)
 	card.show()
 	_resize_card.call_deferred()
 
 
 func show_zone_gate(zone: ZoneData) -> void:
 	_card_anchor = null
-	%LevelTitle.text = zone.display_name
+	%LevelTitle.text = _zone_title(zone)
 	%LevelDescription.text = ""
 	%TopicTags.hide()
 	%BestStars.hide()
@@ -94,11 +94,23 @@ func show_zone_gate(zone: ZoneData) -> void:
 	var prerequisite: ZoneData = PD.profile.incomplete_zone_before(DR.campaign.zones.find(zone), DR.campaign)
 	%UnlockLabel.text = "Нужно %d ★, собрано %d ★." % [zone.required_stars, PD.profile.total_stars()]
 	if prerequisite != null:
-		%LevelDescription.text = "Пройди «%s»: %d/%d." % [prerequisite.display_name,
+		%LevelDescription.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
 			PD.profile.completed_levels(prerequisite), prerequisite.levels.size()]
 	%LevelDescription.visible = not %LevelDescription.text.is_empty()
 	card.show()
 	_resize_card()
+
+
+func _level_title(level: CampaignLevelData) -> String:
+	if not PD.profile.is_level_unlocked(level.id, DR.campaign):
+		return Constants.HIDDEN_MAP_TITLE
+	return level.display_name
+
+
+func _zone_title(zone: ZoneData) -> String:
+	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+		return Constants.HIDDEN_MAP_TITLE
+	return zone.display_name
 
 
 func _set_tags(text: String) -> void:
@@ -142,4 +154,4 @@ func _refresh_wallet() -> void:
 func _on_save_failed(reason: String) -> void:
 	%SaveError.text = "Не удалось сохранить прогресс"
 	%SaveError.tooltip_text = reason
-	%SaveError.show()
+	%SaveErrorPlate.show()

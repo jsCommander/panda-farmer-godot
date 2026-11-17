@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/skills.png" id="skills_icon"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
-[ext_resource type="StyleBox" path="res://resources/counter_panel.tres" id="counter_panel"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
 [ext_resource type="PackedScene" path="res://components/ui/star_rating.tscn" id="rating"]
 
@@ -22,7 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="WalletPanel" type="PanelContainer" parent="MapCanvas"]
+[node name="WalletPanel" parent="MapCanvas" instance=ExtResource("backplate")]
 unique_name_in_owner = true
 z_index = 4
 custom_minimum_size = Vector2(0, 96)
@@ -31,7 +31,6 @@ offset_top = 34.0
 offset_right = 24.0
 offset_bottom = 130.0
 mouse_filter = 2
-theme_override_styles/panel = ExtResource("counter_panel")
 
 [node name="Counters" type="HBoxContainer" parent="MapCanvas/WalletPanel"]
 layout_mode = 2
@@ -133,7 +132,7 @@ expand_icon = false
 theme_override_constants/icon_max_width = 48
 theme_override_constants/h_separation = 12
 
-[node name="LevelCard" type="PanelContainer" parent="MapCanvas"]
+[node name="LevelCard" parent="MapCanvas" instance=ExtResource("backplate")]
 unique_name_in_owner = true
 z_index = 5
 visible = false
@@ -141,6 +140,7 @@ custom_minimum_size = Vector2(760, 0)
 offset_right = 760.0
 offset_bottom = 360.0
 mouse_filter = 0
+content_padding = Vector2(30, 18)
 
 [node name="Content" type="VBoxContainer" parent="MapCanvas/LevelCard"]
 layout_mode = 2
@@ -206,7 +206,7 @@ icon = ExtResource("play")
 expand_icon = false
 theme_override_constants/icon_max_width = 48
 
-[node name="SaveError" type="Label" parent="MapCanvas"]
+[node name="SaveErrorPlate" parent="MapCanvas" instance=ExtResource("backplate")]
 unique_name_in_owner = true
 z_index = 4
 visible = false
@@ -214,6 +214,9 @@ offset_left = 48.0
 offset_top = 1000.0
 offset_right = 900.0
 offset_bottom = 1040.0
-theme_type_variation = &"OverlayText"
+
+[node name="SaveError" type="Label" parent="MapCanvas/SaveErrorPlate"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.7, 0.2, 0.2, 1)

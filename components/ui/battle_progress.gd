@@ -1,4 +1,5 @@
-class_name BattleProgress extends Control
+@tool
+class_name BattleProgress extends Backplate
 
 var total: int = 0
 var completed: int = 0
@@ -8,6 +9,7 @@ var choosing_challenge: bool = false
 
 
 func _ready() -> void:
+	super._ready()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(queue_redraw)
 
@@ -28,8 +30,7 @@ func set_progress(defeated: int, decisions: int = 0, choosing: bool = false) -> 
 
 
 func _draw() -> void:
-	var panel: StyleBox = get_theme_stylebox("panel", "PanelContainer")
-	draw_style_box(panel, Rect2(Vector2.ZERO, size))
+	var panel: StyleBox = get_theme_stylebox("panel")
 	var stages: int = total + choices_after.size()
 	if stages == 0:
 		return

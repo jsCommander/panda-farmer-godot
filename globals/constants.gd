@@ -9,3 +9,4 @@ enum SkillKind { ATTACK, SUPPORT, ULTIMATE }
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"
+const HIDDEN_MAP_TITLE: String = "???"

@@ -1,22 +1,9 @@
-[gd_resource type="Theme" load_steps=15 format=3]
+[gd_resource type="Theme" load_steps=14 format=3]
 
 [ext_resource type="FontVariation" path="res://resources/fonts/inter_medium.tres" id="font"]
 [ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="semibold"]
 [ext_resource type="FontVariation" path="res://resources/fonts/caveat_bold.tres" id="heading"]
-
-[sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_left = 24
-corner_radius_bottom_right = 24
-content_margin_left = 30.0
-content_margin_right = 30.0
-content_margin_top = 18.0
-content_margin_bottom = 18.0
-shadow_color = Color(0.18, 0.28, 0.2, 0.06)
-shadow_size = 8
-shadow_offset = Vector2(0, 5)
+[ext_resource type="StyleBox" path="res://resources/ui_backplate.tres" id="backplate"]
 
 [sub_resource type="StyleBoxFlat" id="button"]
 bg_color = Color(1, 1, 1, 1)
@@ -123,17 +110,6 @@ corner_radius_bottom_right = 7
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
-[sub_resource type="StyleBoxFlat" id="chip"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
-content_margin_left = 12.0
-content_margin_right = 12.0
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-
 [resource]
 default_font = ExtResource("font")
 default_font_size = 26
@@ -147,9 +123,7 @@ Heading/font_sizes/font_size = 48
 MapHeading/base_type = &"Label"
 MapHeading/fonts/font = ExtResource("heading")
 MapHeading/font_sizes/font_size = 36
-MapHeading/styles/normal = SubResource("chip")
 OverlayText/base_type = &"Label"
-OverlayText/styles/normal = SubResource("chip")
 Muted/base_type = &"Label"
 Muted/colors/font_color = Color(0.4, 0.49, 0.4, 1)
 Muted/font_sizes/font_size = 22
@@ -174,8 +148,8 @@ Answer/styles/focus = SubResource("empty")
 Primary/base_type = &"Button"
 Primary/styles/normal = SubResource("primary")
 Primary/colors/font_color = Color(0.16, 0.25, 0.2, 1)
-PanelContainer/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = ExtResource("backplate")
 ProgressBar/styles/background = SubResource("bar_background")
 ProgressBar/styles/fill = SubResource("bar_fill")
-TooltipPanel/styles/panel = SubResource("chip")
+TooltipPanel/styles/panel = ExtResource("backplate")
 TooltipLabel/colors/font_color = Color(0.16, 0.25, 0.2, 1)

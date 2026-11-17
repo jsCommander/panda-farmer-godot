@@ -44,7 +44,8 @@ func refresh() -> void:
 	for marker: LevelMarker in markers():
 		marker.visible = unlocked
 	$Route.visible = unlocked
-	$ZoneName/Name.text = zone.display_name
+	$ZoneName/Name.text = zone.display_name if unlocked else Constants.HIDDEN_MAP_TITLE
+	$ZoneName.reset_size()
 
 
 func _get_configuration_warnings() -> PackedStringArray:

@@ -1,24 +1,11 @@
 [gd_scene load_steps=2 format=3]
 
-[sub_resource type="StyleBoxFlat" id="tag"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.72, 0.79, 0.66, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-content_margin_left = 14.0
-content_margin_right = 14.0
-content_margin_top = 6.0
-content_margin_bottom = 6.0
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
-[node name="TopicTag" type="PanelContainer"]
+[node name="TopicTag" instance=ExtResource("backplate")]
 mouse_filter = 2
-theme_override_styles/panel = SubResource("tag")
+drop_shadow = false
+content_padding = Vector2(14, 6)
 
 [node name="Text" type="Label" parent="."]
 layout_mode = 2

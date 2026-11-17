@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://components/traits/clickable_trait.tscn" id="3"]
-[ext_resource type="Script" path="res://components/fighter/fighter_status.gd" id="status"]
+[ext_resource type="PackedScene" path="res://components/fighter/fighter_status.tscn" id="status"]
 [ext_resource type="Script" path="res://components/effects/ailment_effect.gd" id="ailment"]
 
 [sub_resource type="Gradient" id="shadow_gradient"]
@@ -33,10 +33,9 @@ unique_name_in_owner = true
 position = Vector2(0, -385)
 z_index = 20
 
-[node name="StatusEffects" type="Node2D" parent="Overhead"]
+[node name="StatusEffects" parent="Overhead" instance=ExtResource("status")]
 unique_name_in_owner = true
 visible = false
-script = ExtResource("status")
 
 [node name="Shield" type="Polygon2D" parent="."]
 unique_name_in_owner = true

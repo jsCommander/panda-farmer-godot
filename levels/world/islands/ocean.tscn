@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/ocean.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
 [ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
-[ext_resource type="StyleBox" path="res://resources/map_zone_label.tres" id="label"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/world_backplate.tscn" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/hearth.tres" id="hearth"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_adjectives.tres" id="adjectives"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_verbs.tres" id="verbs"]
@@ -82,14 +82,14 @@ offset_bottom = 840.0
 level = ExtResource("boss")
 color = Color(0.25, 0.58, 0.66, 1)
 
-[node name="ZoneName" type="PanelContainer" parent="."]
+[node name="ZoneName" parent="." instance=ExtResource("label")]
 anchor_left = 0.5
 anchor_right = 0.5
 offset_top = 40.0
 offset_bottom = 110.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = ExtResource("label")
+content_padding = Vector2(24, 8)
 
 [node name="Name" type="Label" parent="ZoneName"]
 layout_mode = 2
