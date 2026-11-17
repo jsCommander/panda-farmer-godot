@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/heal.png" id="art"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/restoration.tres" id="heal"]
 [resource]
 script = ExtResource("1")
 id = "heal"
 display_name = "Лечение"
-description = "Перед контратакой восстанавливает 2 HP. Помогает пережить ошибки; здоровье не превышает максимум."
+description = "Восстанавливает владельцу 2 ед. здоровья."
 icon = "+"
 icon_texture = ExtResource("art")
 color = Color(0.3, 0.7, 0.44, 1)
 visual = 3
 slot = ExtResource("slot")
-healing = 2
+effects = Array[ExtResource("effect_type")]([ExtResource("heal")])

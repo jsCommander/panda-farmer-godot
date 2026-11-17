@@ -109,7 +109,7 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 func _test_content() -> void:
 	_check(DR.campaign.validate().is_empty(), "Campaign validates")
 	_check(DR.campaign.zones.size() == 5 and DR.campaign.all_levels().size() == 35, "Five zones with thirty-five locations")
-	_check(DR.skills.size() == 11 and DR.cosmetics.size() == 16, "Eleven skills and sixteen equipment items")
+	_check(DR.loadout_skills().size() == 11 and DR.cosmetics.size() == 16, "Eleven loadout skills and sixteen equipment items")
 	var cyrillic: RegEx = RegEx.new()
 	cyrillic.compile("[А-Яа-яЁё]")
 	var english_word: RegEx = RegEx.new()
@@ -154,7 +154,7 @@ func _test_content() -> void:
 
 
 func _test_skills() -> void:
-	for skill: SkillData in DR.skills.values():
+	for skill: SkillData in DR.loadout_skills():
 		_check(skill.validate().is_empty(), "Content validates: " + skill.id)
 		_check(is_equal_approx(skill.point_cost(), skill.slot.power_budget), "Exact point budget: " + skill.id)
 		var session: BattleSession = _large_session(skill)
@@ -167,13 +167,19 @@ func _test_skills() -> void:
 			turn = _correct(session, skill.slot.threshold)
 		_check(turn.skills.size() == 1 and turn.skills[0].skill == skill, "Typed trigger: " + skill.id)
 		var effect: SkillActivation = turn.skills[0]
-		_check(effect.healing == mini(3 if skill.slot.kind == Constants.SkillKind.SUPPORT else 1, skill.healing), "Skill healing matches data: " + skill.id)
-		_check(effect.shielding == skill.shielding, "Skill shield matches data: " + skill.id)
+		_check(effect.healing == mini(3 if skill.slot.kind == Constants.SkillKind.SUPPORT else 1,
+			skill.effect_power(SkillEffectData.Kind.HEAL)), "Skill healing matches data: " + skill.id)
+		_check(effect.shielding == skill.effect_power(SkillEffectData.Kind.SHIELD), "Skill shield matches data: " + skill.id)
 		var damage: int = 0
 		for amount: int in effect.enemy_damage:
 			damage += amount
-		_check(damage == skill.target_damage + skill.area_damage * 3 + skill.distributed_damage + skill.ricochet_damage, "Skill damage matches data: " + skill.id)
-		_check(effect.freeze_charges == skill.freeze_charges and effect.reflect_charges == skill.reflect_charges, "Special charges match data")
+		var authored_damage: int = 0
+		for entry: SkillEffectData in skill.effects:
+			if entry.kind == SkillEffectData.Kind.DAMAGE:
+				authored_damage += entry.power * (3 if entry.target == SkillEffectData.Target.ALL_OPPONENTS else 1)
+		_check(damage == authored_damage, "Skill damage matches data: " + skill.id)
+		_check(effect.freeze_charges == skill.effect_duration(SkillEffectData.Kind.FREEZE)
+			and effect.reflect_charges == skill.effect_duration(SkillEffectData.Kind.REFLECT), "Special charges match data")
 		_check(session.turns == skill.slot.threshold and session.correct_answers <= session.turns, "Skills do not generate answers")
 	var lightning: BattleSession = _large_session(DR.skills["lightning"])
 	var bolt: BattleTurn = _correct(lightning, 4)
@@ -185,9 +191,11 @@ func _test_skills() -> void:
 	var fire: BattleTurn = _correct(fireball)
 	_check(fire.skills[0].enemy_damage[target] == 0 and fire.skills[0].enemy_damage.has(2), "Fireball retargets if basic hit kills target")
 	var invalid: SkillData = DR.skills["fireball"].duplicate()
-	invalid.target_damage += 1
+	invalid.effects = invalid.effects.duplicate()
+	invalid.effects[0] = invalid.effects[0].duplicate()
+	invalid.effects[0].power += 1
 	_check(not invalid.validate().is_empty(), "Over-budget skill rejected")
-	invalid.target_damage = 1
+	invalid.effects[0].power = 1
 	_check(not invalid.validate().is_empty(), "Under-budget skill rejected too")
 
 
@@ -275,7 +283,7 @@ func _test_ailments() -> void:
 		var effect: SkillActivation = application.skills[0]
 		var affected: int = effect.applied_burn.find(true) if id == "fireball" else effect.applied_poison.find(true)
 		_check(affected >= 0 and not application.burn_damage.has(1) and not application.poison_damage.has(1), "New ailment waits for the next answer: " + id)
-		var duration: int = skill.burn_turns if id == "fireball" else skill.poison_turns
+		var duration: int = skill.effect_duration(SkillEffectData.Kind.BURN if id == "fireball" else SkillEffectData.Kind.POISON)
 		for index: int in duration:
 			var tick: BattleTurn = _correct(session)
 			_check((tick.burn_damage[affected] if id == "fireball" else tick.poison_damage[affected]) == 1, "Ailment ticks once per answer: " + id)
@@ -291,10 +299,12 @@ func _test_ailments() -> void:
 	_correct(refreshed)
 	_check(refreshed.enemy_burn_turns[burning_slot] == 2, "Reapplication refreshes burning instead of stacking turns")
 	var combined: SkillData = DR.skills["fireball"].duplicate()
-	combined.target_damage = 0
-	combined.burn_turns = 1
-	combined.poison_damage = 1
-	combined.poison_turns = 3
+	var burn: SkillEffectData = DR.skill_effects["burn"].duplicate()
+	burn.duration = 1
+	burn.requires_wound = false
+	var poison: SkillEffectData = DR.skill_effects["lasting_poison"].duplicate()
+	poison.requires_wound = false
+	combined.effects = [burn, poison]
 	_check(combined.validate().is_empty(), "Combined ailments obey the same four-point budget")
 	var replacement: BattleSession = _large_session()
 	replacement.skills[0] = combined
@@ -326,13 +336,13 @@ func _test_balance_simulation() -> void:
 		_check(session.state == Constants.BattleState.DEFEAT and session.turns > 5 and session.turns < 20,
 			"Support extends survival but cannot farm infinite mistakes: " + id)
 	var combinations: int = 0
-	for attack: SkillData in DR.skills.values():
+	for attack: SkillData in DR.loadout_skills():
 		if attack.slot.kind != Constants.SkillKind.ATTACK:
 			continue
-		for support: SkillData in DR.skills.values():
+		for support: SkillData in DR.loadout_skills():
 			if support.slot.kind != Constants.SkillKind.SUPPORT:
 				continue
-			for ultimate: SkillData in DR.skills.values():
+			for ultimate: SkillData in DR.loadout_skills():
 				if ultimate.slot.kind != Constants.SkillKind.ULTIMATE:
 					continue
 				var battle: BattleSession = BattleSession.new()
@@ -441,11 +451,16 @@ func _test_shop_and_loadout() -> void:
 	_check(not PD.profile.owned_skills.has("ice") and PD.profile.coins == 1000, "Cannot bypass progression gate with money")
 	PD.profile.stars["meadow"] = 3
 	PD.profile.stars["pastures"] = 3
-	for skill: SkillData in DR.skills.values():
+	for skill: SkillData in DR.loadout_skills():
 		SB.skill_purchase_requested.emit(skill.id)
 		SB.skill_equip_requested.emit(skill.slot.kind, skill.id)
 		_check(PD.loadout()[skill.slot.kind] == skill, "Can buy and equip eligible skill: " + skill.id)
 	var before: Array[String] = PD.profile.skill_slots.duplicate()
+	var wallet_before: int = PD.profile.coins
+	SB.skill_purchase_requested.emit("forest_spores")
+	SB.skill_equip_requested.emit(0, "forest_spores")
+	_check(PD.profile.coins == wallet_before and not PD.profile.owned_skills.has("forest_spores")
+		and PD.profile.skill_slots == before, "A combat-only skill cannot be purchased or equipped as a loadout item")
 	SB.skill_equip_requested.emit(-1, "fireball")
 	SB.skill_equip_requested.emit(3, "fireball")
 	SB.skill_equip_requested.emit(0, "missing")
@@ -477,7 +492,8 @@ func _test_campaign_progress() -> void:
 	coins = PD.profile.coins
 	PD.complete_battle(replay, "meadow")
 	_check(PD.profile.stars["meadow"] == 3 and PD.profile.coins > coins, "Replay earns coins without lowering best stars")
-	_check(DR.cosmetics["farmer_hat"].price == 40 and DR.skills["lightning"].distributed_damage == 4, "Shared content resources remain unchanged")
+	_check(DR.cosmetics["farmer_hat"].price == 40
+		and DR.skills["lightning"].effect_power(SkillEffectData.Kind.DAMAGE) == 4, "Shared content resources remain unchanged")
 
 
 func _test_star_gates() -> void:
@@ -529,7 +545,8 @@ func _test_star_gates() -> void:
 			_check(profile.is_level_unlocked(lesson.id, DR.campaign), "No perfect results required: " + lesson.id)
 			profile.stars[lesson.id] = 2
 	profile.restore({"stars": {"pastures": 2}}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(profile.is_level_unlocked("pastures", DR.campaign), "Legacy completed lesson remains replayable below new zone gate")
+	_check(not profile.is_level_unlocked("pastures", DR.campaign) and profile.stars["pastures"] == 2,
+		"Legacy results are preserved but cannot bypass a locked zone")
 	_check(not profile.is_level_unlocked("robots_adjectives", DR.campaign) and not profile.is_level_unlocked("unknown", DR.campaign),
 		"Legacy access does not bypass gate for unplayed lessons or unknown ids")
 
@@ -649,23 +666,28 @@ func _test_navigation() -> void:
 	var map: Node = load(Constants.MAP_SCENE).instantiate()
 	var island_count: int = 0
 	var marker_count: int = 0
-	for child: Node in map.get_node("CanvasLayer/MapCanvas").get_children():
+	for child: Node in map.get_node("MapWorld").get_children():
 		if child is MapIsland:
 			island_count += 1
 			marker_count += child.markers().size()
 			_check(child.markers().size() == 7, "Each authored island contains seven level markers")
 	_check(marker_count == 35 and island_count == 5,
 		"All thirty-five markers are authored in five island scenes before ready")
+	_check(map.get_node("UI").scene_file_path == "res://components/ui/map_ui.tscn"
+		and not map.has_node("CanvasLayer") and not map.has_node("MenuLayer") and not map.has_node("DialogManager"),
+		"The map contains one UI scene instance instead of an inline interface")
+	_check(is_equal_approx(map.get_node("MapWorld/PandaAnchor").travel_duration, 0.3),
+		"Every nonzero map trip has a shared 0.3 second travel budget")
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await get_tree().process_frame
-	var view: Control = map.get_node("CanvasLayer/MapCanvas")
+	var view: Control = map.get_node("UI/MapCanvas")
 	var markers: Array[LevelMarker] = map._markers
 	_check(markers.size() == 35 and not view.get_node("LevelCard").visible,
 		"One map renders thirty-five anonymous points, with no card initially")
 	_check(not markers[1].disabled and not PD.profile.is_level_unlocked(markers[1].level.id, DR.campaign),
 		"Locked points can be previewed without launching a battle")
-	var map_dialogs: DialogManager = map.get_node("DialogManager")
+	var map_dialogs: DialogManager = map.dialog_manager
 	_check(not map_dialogs.is_open and map_dialogs.dialog_root.get_child_count() == 0,
 		"Map starts without instantiated shop or loadout dialogs")
 	SB.shop_requested.emit()
@@ -691,12 +713,18 @@ func _test_navigation() -> void:
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
 		PD.profile.stars[lesson.id] = 2
 	SB.profile_changed.emit()
-	map._selected = DR.campaign.zones[1].levels[0]
-	map._show_card()
-	_check(view.get_node("LevelCard/Content/PlayButton").disabled
-		and view.get_node("LevelCard/Content/UnlockLabel").text.contains("5/7")
-		and view.get_node("LevelCard/Content/UnlockLabel").text.contains("Живой лес"),
+	_check(markers[0].rating.value == 2 and markers[0].star_panel.visible,
+		"Each available point shows its saved star rating directly on the map")
+	var panda_before: Vector2 = map.get_node("MapWorld/PandaAnchor").position
+	map._on_level_selected(DR.campaign.zones[1].levels[0].id)
+	_check(not view.get_node("LevelCard/Content/PlayButton").visible
+		and view.get_node("LevelCard/Content/LevelDescription").text.contains("5/7")
+		and view.get_node("LevelCard/Content/LevelDescription").text.contains("Живой лес"),
 		"Card explains missing levels even when the star total is sufficient")
+	_check(map.get_node("MapWorld/PandaAnchor").position == panda_before and not map._travelling,
+		"A locked zone never starts panda travel")
+	_check(not markers[7].visible and map.get_node("MapWorld/Robots").self_modulate == Color.BLACK,
+		"Locked island art is an opaque silhouette with no marker spoilers")
 	_check(not PD.select_level("pastures"), "Direct level requests cannot bypass incomplete earlier zones")
 	map._play()
 	_check(get_tree().current_scene == map, "Play guard rejects a zone with enough stars but unfinished levels")
@@ -708,6 +736,10 @@ func _test_navigation() -> void:
 	_check(arrived and get_tree().current_scene == map, "Arrival opens a card instead of starting combat")
 	if not arrived:
 		return
+	_check(view.get_node("LevelCard/Content/LevelDescription").text == markers[0].level.description
+		and view.get_node("LevelCard/Content/BestStars").value == 0
+		and view.get_node("LevelCard/Content/TopicTags").get_child_count() == 2,
+		"Level card contains authored description, separate tags and the saved star rating without stat advice")
 	view.get_node("LevelCard/Content/PlayButton").pressed.emit()
 	var map_id: int = map.get_instance_id()
 	await _wait_for(func() -> bool:
@@ -736,9 +768,9 @@ func _test_navigation() -> void:
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
 	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
-	level.get_node("MenuLayer/MenuButton").pressed.emit()
+	level.menu_button.pressed.emit()
 	_check(get_tree().paused, "On-screen menu can pause even over the result screen")
-	var manager: DialogManager = level.get_node("DialogManager")
+	var manager: DialogManager = level.dialog_manager
 	manager.dialog_root.get_child(0).get_node("Panel/Content/MapButton").pressed.emit()
 	_check(not get_tree().paused, "Mobile map exit closes the pause")
 	await get_tree().process_frame
@@ -747,9 +779,9 @@ func _test_navigation() -> void:
 	map = get_tree().current_scene
 	_check(map != null and map.name == "WorldMap", "Result returns to map")
 	if map != null and map.name == "WorldMap":
-		view = map.get_node("CanvasLayer/MapCanvas")
+		view = map.get_node("UI/MapCanvas")
 		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
 		_check(view.get_node("%MapCoins").text == str(PD.profile.coins), "Returned map shows updated coins")
-		_check(not map.get_node("MenuLayer/MenuButton").visible, "Battle menu does not overlap map actions")
+		_check(not map.menu_button.visible, "Battle menu does not overlap map actions")
 		map.queue_free()
 		await get_tree().process_frame

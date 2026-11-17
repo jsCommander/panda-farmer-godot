@@ -25,7 +25,11 @@ func _run() -> void:
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await _layout()
-	var view: Control = map.get_node("CanvasLayer/MapCanvas")
+	var view: Control = map.get_node("UI/MapCanvas")
+	for button: Button in [view.get_node("Actions/SkillsButton"), view.get_node("Actions/CodexButton")]:
+		for state: String in ["font_focus_color", "font_hover_pressed_color", "font_pressed_color", "font_hover_color"]:
+			_check(button.get_theme_color(state) == button.get_theme_color("font_color"),
+				"Map action text keeps its dark contrast in every state: %s / %s" % [button.name, state])
 	var markers: Array[LevelMarker] = map._markers
 	for marker: LevelMarker in markers:
 		_check(marker.size == Vector2(120, 120), "Large map touch target: " + marker.level.id)
@@ -33,7 +37,7 @@ func _run() -> void:
 			"Circular hit area includes padded edges but not corners: " + marker.level.id)
 		for other: LevelMarker in markers:
 			if markers.find(marker) < markers.find(other):
-				_check(marker.center_in(view).distance_to(other.center_in(view)) >= 128.0,
+				_check(marker.center_in(map.map_canvas).distance_to(other.center_in(map.map_canvas)) >= 128.0,
 					"Map touch targets never overlap: %s / %s" % [marker.level.id, other.level.id])
 	await _capture("01-larger-map-targets")
 	# Press outside the old 72px square, through the GUI rather than emitting a signal.
@@ -58,7 +62,7 @@ func _run() -> void:
 			var close: Button = card.get_node("Content/Heading/CloseButton")
 			var bounds: Rect2 = Rect2(Vector2.ZERO, view.size)
 			_check(bounds.encloses(card.get_global_rect()), "Full card stays on screen at %s: %s (card %s, bounds %s)" % [resolution, lesson.id, card.get_global_rect(), bounds])
-			_check(card.get_global_rect().encloses(play.get_global_rect()) and play.size.y >= 112,
+			_check(not play.visible or (card.get_global_rect().encloses(play.get_global_rect()) and play.size.y >= 112),
 				"Large Play button stays inside the card: " + lesson.id)
 			_check(close.size.x >= 96 and close.size.y >= 96, "Large close target: " + lesson.id)
 			_check(card.get_node("Content/LevelDescription").get_theme_font_size("font_size") >= 32,
@@ -87,7 +91,7 @@ func _run() -> void:
 
 func _test_answers(level: Node) -> void:
 	var controller: BattleController = level.get_node("BattleController")
-	var hud: Control = level.get_node("CanvasLayer/BattleHud")
+	var hud: Control = level.get_node("UI/BattleHud")
 	var progress: Control = hud.get_node("BattleProgress")
 	var question: Control = hud.get_node("QuestionPanel")
 	_check(progress.get_global_rect().position.y > question.get_global_rect().end.y
@@ -95,20 +99,20 @@ func _test_answers(level: Node) -> void:
 		and hud.get_global_rect().end.y - progress.get_global_rect().end.y <= 24.0,
 		"Progress stays at the bottom center with a small screen-edge margin")
 	_check(not progress.get_global_rect().intersects(hud.get_node("PlayerPanel").get_global_rect())
-		and not progress.get_global_rect().intersects(level.get_node("MenuLayer/MenuButton").get_global_rect()),
+		and not progress.get_global_rect().intersects(level.menu_button.get_global_rect()),
 		"Bottom progress does not overlap health or the touch menu")
 	for correct: bool in [true, false]:
 		var slot: int = controller.session.options.find(controller.session.entry)
 		if not correct:
 			slot = (slot + 1) % 3
-		var button: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(slot)
+		var button: Button = level.get_node("UI/BattleHud/Answers").get_child(slot)
 		_check(button.size.y >= 112, "Answer is large enough for a finger")
 		await _click(button)
 		_check(controller.session.state == Constants.BattleState.RESOLVING, "Pointer press selects an answer")
 		_check(await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER),
 			"Next question becomes available")
 		for index: int in 3:
-			var answer: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(index)
+			var answer: Button = level.get_node("UI/BattleHud/Answers").get_child(index)
 			_check(answer.modulate == Color.WHITE and not answer.button_pressed and not answer.has_focus(),
 				"No selection or previous feedback remains on the next question")
 			_check(answer.get_theme_stylebox("hover") == answer.get_theme_stylebox("normal"),
@@ -122,12 +126,12 @@ func _test_answers(level: Node) -> void:
 		await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER)
 	var marked: int = 0
 	for index: int in 3:
-		if level.get_node("CanvasLayer/BattleHud/Answers").get_child(index).modulate != Color.WHITE:
+		if level.get_node("UI/BattleHud/Answers").get_child(index).modulate != Color.WHITE:
 			marked += 1
 	_check(controller.session.hint_visible and marked == 1, "Only the explicit Good Advice skill intentionally marks a future answer")
 	SB.restart_requested.emit()
 	for index: int in 3:
-		_check(level.get_node("CanvasLayer/BattleHud/Answers").get_child(index).modulate == Color.WHITE,
+		_check(level.get_node("UI/BattleHud/Answers").get_child(index).modulate == Color.WHITE,
 			"Restart clears even an intentional hint")
 
 

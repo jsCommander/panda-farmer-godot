@@ -1,9 +1,12 @@
 [gd_resource type="Resource" script_class="CombatantData" load_steps=3 format=3]
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="2"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="skill"]
 [resource]
 script = ExtResource("1")
 id = "panda"
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 display_name = "Панда"
 max_health = 5
 rig_scene = ExtResource("2")

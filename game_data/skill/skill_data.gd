@@ -6,24 +6,35 @@ class_name SkillData extends BaseGameData
 @export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
 @export var visual: Constants.SkillVisual
+## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
 @export_range(0, 10000) var price: int = 0
 @export_range(0, 12) var required_stars: int = 0
-@export_range(0, 20) var target_damage: int = 0
-@export_range(0, 20) var area_damage: int = 0
-@export_range(0, 10) var healing: int = 0
-@export_range(0, 10) var shielding: int = 0
-@export_range(0, 20) var distributed_damage: int = 0
-@export_range(0, 20) var ricochet_damage: int = 0
-@export_range(0, 10) var hints: int = 0
-@export_range(0, 10) var freeze_charges: int = 0
-@export_range(0, 10) var reflect_damage: int = 0
-@export_range(0, 10) var reflect_charges: int = 0
-@export_range(0, 10) var burn_damage: int = 0
-@export_range(0, 10) var burn_turns: int = 0
-@export_range(0, 10) var poison_damage: int = 0
-@export_range(0, 10) var poison_turns: int = 0
-@export var ailments_hit_all: bool = false
+## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
+@export var effects: Array[SkillEffectData] = []
+
+
+func has_effect(kind: SkillEffectData.Kind) -> bool:
+	for effect: SkillEffectData in effects:
+		if effect != null and effect.kind == kind:
+			return true
+	return false
+
+
+func effect_power(kind: SkillEffectData.Kind) -> int:
+	var total: int = 0
+	for effect: SkillEffectData in effects:
+		if effect != null and effect.kind == kind:
+			total += effect.power
+	return total
+
+
+func effect_duration(kind: SkillEffectData.Kind) -> int:
+	var duration: int = 0
+	for effect: SkillEffectData in effects:
+		if effect != null and effect.kind == kind:
+			duration = maxi(duration, effect.duration)
+	return duration
 
 
 func point_cost() -> float:
@@ -34,23 +45,25 @@ func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if id.is_empty() or display_name.is_empty():
 		errors.append("Skill requires an id and name.")
-	for value: int in [target_damage, area_damage, healing, shielding, distributed_damage,
-			ricochet_damage, hints, freeze_charges, reflect_damage, reflect_charges,
-			burn_damage, burn_turns, poison_damage, poison_turns, price, required_stars]:
-		if value < 0:
-			errors.append("Skill values cannot be negative.")
+	if description.is_empty() or icon_texture == null or effects.is_empty():
+		errors.append("Skill needs a description, icon and effects: " + id)
+	if price < 0 or required_stars < 0:
+		errors.append("Skill prices and star gates cannot be negative.")
+	var damage: bool = false
+	for effect: SkillEffectData in effects:
+		if effect == null:
+			errors.append("Skill contains a null effect: " + id)
+			continue
+		errors.append_array(effect.validate())
+		damage = damage or effect.deals_damage()
+	# A slot is a player loadout rule, not a requirement of a combat skill.
 	if slot == null:
-		errors.append("Skill requires a typed slot.")
 		return errors
 	errors.append_array(slot.validate())
 	if not is_equal_approx(point_cost(), slot.power_budget):
 		errors.append("%s costs %.1f points; slot budget is %.1f." % [id, point_cost(), slot.power_budget])
-	if slot.kind == Constants.SkillKind.SUPPORT and target_damage + area_damage + distributed_damage + ricochet_damage + reflect_damage + burn_damage + poison_damage > 0:
+	if slot.kind == Constants.SkillKind.SUPPORT and damage:
 		errors.append("Support cannot deal damage.")
-	if slot.kind == Constants.SkillKind.ATTACK and target_damage + distributed_damage + ricochet_damage + area_damage + burn_damage + poison_damage <= 0:
+	if slot.kind == Constants.SkillKind.ATTACK and not damage:
 		errors.append("Attack requires damage.")
-	if (reflect_damage > 0) != (reflect_charges > 0):
-		errors.append("Reflection needs both damage and charges.")
-	if (burn_damage > 0) != (burn_turns > 0) or (poison_damage > 0) != (poison_turns > 0):
-		errors.append("Damage-over-time effects need both damage and duration.")
 	return errors

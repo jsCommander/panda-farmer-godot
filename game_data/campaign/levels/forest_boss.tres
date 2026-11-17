@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_forest.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_forest.svg" id="parts"]
+[ext_resource type="Resource" path="res://game_data/combatant/forest_boss.tres" id="enemy"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -33,8 +34,9 @@ answers = PackedStringArray("tree", "bird", "flower", "a small rabbit", "a green
 [resource]
 script = ExtResource("level")
 id = "forest_boss"
+boss_combatant = ExtResource("enemy")
 display_name = "Хранитель леса"
-description = "Древень преградил путь. Вспомни знакомые слова: панда сама выберет цель для удара."
+description = "Победи хранителя леса, повторяя знакомые английские слова."
 topic_tag = "Босс · повторение английского"
 encounter = ExtResource("balance")
 deck = SubResource("review")

@@ -4,12 +4,19 @@ extends BaseDataRegistry
 
 var battles: Dictionary[String, BattleData] = {}
 var skills: Dictionary[String, SkillData] = {}
+var skill_effects: Dictionary[String, SkillEffectData] = {}
 var cosmetics: Dictionary[String, CosmeticData] = {}
 var campaign: CampaignData
+var enemies: Dictionary[String, CombatantData] = {}
 
 # --- Lifecycle ---
 
 func _ready() -> void:
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/skill_effect").values():
+		if entry is SkillEffectData:
+			skill_effects[entry.id] = entry
+			for error: String in (entry as SkillEffectData).validate():
+				Log.log_error(name, error)
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/battle/encounters").values():
 		if entry is BattleData:
 			battles[entry.id] = entry
@@ -30,8 +37,23 @@ func _ready() -> void:
 		Log.log_error(name, error)
 	for level: CampaignLevelData in campaign.all_levels():
 		battles[level.id] = level.create_encounter()
+	for zone: ZoneData in campaign.zones:
+		for level: CampaignLevelData in zone.levels:
+			var roster: Array[CombatantData] = level.enemy_roster if not level.enemy_roster.is_empty() else level.encounter.enemies
+			for enemy: CombatantData in roster:
+				enemies[enemy.id] = enemy
+			if level.is_boss:
+				enemies[level.id] = level.boss_entry()
 
 # --- Public ---
+
+func loadout_skills() -> Array[SkillData]:
+	var result: Array[SkillData] = []
+	for skill: SkillData in skills.values():
+		if skill.slot != null:
+			result.append(skill)
+	return result
+
 
 func zone_by_id(id: String) -> ZoneData:
 	for zone: ZoneData in campaign.zones:

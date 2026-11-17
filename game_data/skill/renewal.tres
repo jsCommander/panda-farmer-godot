@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/renewal.png" id="art"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/mend.tres" id="heal"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/hint.tres" id="hint"]
 [resource]
 script = ExtResource("1")
 id = "renewal"
 display_name = "Добрый совет"
-description = "Восстанавливает 1 HP и подсвечивает верный ответ на двух следующих ходах. Помогает не только выжить, но и разобраться."
+description = "Восстанавливает 1 ед. здоровья и показывает верный ответ на следующие 2 хода."
 icon = "✚"
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.72, 0.55, 1)
@@ -14,5 +17,4 @@ visual = 7
 slot = ExtResource("slot")
 price = 60
 required_stars = 0
-healing = 1
-hints = 2
+effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("hint")])

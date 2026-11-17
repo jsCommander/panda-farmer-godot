@@ -2,14 +2,15 @@ class_name BaseLevel extends Node2D
 
 const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/dialog_pause.tscn")
 @export var in_battle: bool = false
-@onready var dialog_manager: DialogManager = %DialogManager
-@onready var menu_button: Button = %MenuButton
+@onready var ui: LevelUI = %UI
+@onready var dialog_manager: DialogManager = ui.dialog_manager
+@onready var menu_button: Button = ui.menu_button
 
 
 func _ready() -> void:
 	add_to_group("level")
-	menu_button.visible = in_battle
-	menu_button.pressed.connect(open_pause)
+	ui.set_battle_mode(in_battle)
+	ui.pause_requested.connect(open_pause)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

@@ -54,9 +54,13 @@ func validate() -> PackedStringArray:
 		errors.append("Invalid enemy goal or bounty.")
 	if player == null or player.max_health < 1 or player.rig_scene == null:
 		errors.append("Player needs a rig and positive HP.")
+	else:
+		errors.append_array(player.validate())
 	for enemy: CombatantData in enemies + boss_enemies:
 		if enemy == null or enemy.max_health < 1 or enemy.rig_scene == null:
 			errors.append("Enemy needs a rig and positive HP.")
+		else:
+			errors.append_array(enemy.validate())
 	if hit_damage < 1 or mistake_damage < 1:
 		errors.append("Damage must be positive.")
 	if equipment_armor < 0 or pack_healing < 0:

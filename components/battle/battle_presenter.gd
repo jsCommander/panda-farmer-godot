@@ -2,6 +2,7 @@ extends Node2D
 
 const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
+const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
 
 # --- @onready ---
 
@@ -58,7 +59,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 			_config.impact_effect_duration, false, HEAL_ICON)
 	player.show_health(session.player_health)
 	player.show_statuses(session.shield, 0, session.reflect_charges,
-		session.hint_charges + int(session.hint_visible))
+		session.hint_charges + int(session.hint_visible), session.player_burn_turns, session.player_poison_turns)
 	for slot: int in session.enemy_health.size():
 		if _generations[slot] != session.enemy_generations[slot]:
 			_generations[slot] = session.enemy_generations[slot]
@@ -119,6 +120,12 @@ func _on_turn_started(turn: BattleTurn) -> void:
 	if turn.poison_damage.any(func(amount: int) -> bool: return amount > 0):
 		_sequence.tween_callback(_present_ailment_tick.bind(turn, false))
 		_sequence.tween_interval(_config.status_tick_duration)
+	if turn.player_burn_damage > 0:
+		_sequence.tween_callback(_present_player_ailment.bind(turn, true))
+		_sequence.tween_interval(_config.status_tick_duration)
+	if turn.player_poison_damage > 0:
+		_sequence.tween_callback(_present_player_ailment.bind(turn, false))
+		_sequence.tween_interval(_config.status_tick_duration)
 	_sequence.tween_interval(_config.feedback_duration)
 	_sequence.tween_callback(func() -> void: SB.turn_presented.emit(turn.battle_id, turn.turn_id))
 
@@ -146,16 +153,17 @@ func _player_impact(turn: BattleTurn) -> void:
 
 func _counter_impact(turn: BattleTurn) -> void:
 	SB.player_stats_presented.emit(turn.armor)
-	player.show_statuses(turn.shield, 0, turn.reflect_charges, turn.hint_charges)
+	player.show_statuses(turn.shield, 0, turn.reflect_charges, turn.hint_charges,
+		turn.player_burn_turns, turn.player_poison_turns)
 	_show_enemy_ailments(turn.action_burn_turns, turn.action_poison_turns, turn.freeze_charges)
 	if turn.counter_frozen:
-		enemies[turn.target_slot].impact("ЗАМОРОЖЕН", Color.SKY_BLUE, _config.impact_effect_duration)
+		enemies[turn.target_slot].impact("0", Color.SKY_BLUE, _config.impact_effect_duration, true, ICE_ICON)
 		AM.play_battle_sfx(Constants.Sfx.FREEZE)
 		return
 	enemies[turn.target_slot].punch(_config.impact_duration)
 	var protected: bool = turn.player_damage == 0
-	player.show_health(turn.player_health)
-	SB.player_health_presented.emit(turn.player_health)
+	player.show_health(turn.counter_player_health)
+	SB.player_health_presented.emit(turn.counter_player_health)
 	player.impact(str(turn.absorbed_damage) if protected else "−%d" % turn.player_damage,
 		_config.feedback.block_color if protected else _config.feedback.hurt_color,
 		_config.impact_duration, protected, SHIELD_ICON if protected else null)
@@ -166,8 +174,23 @@ func _counter_impact(turn: BattleTurn) -> void:
 	if turn.reflected_damage > 0:
 		var target: BattleFighter = enemies[turn.target_slot]
 		target.show_health(turn.action_enemy_health[turn.target_slot])
-		target.impact("СТРАЖ −%d" % turn.reflected_damage, Color.YELLOW_GREEN, _config.impact_effect_duration)
+		target.impact("−%d" % turn.reflected_damage, Color.YELLOW_GREEN, _config.impact_effect_duration, false, SHIELD_ICON)
 		_drop_bounty(turn.target_slot, turn.action_enemy_health[turn.target_slot])
+	if turn.enemy_healing > 0:
+		var enemy: BattleFighter = enemies[turn.target_slot]
+		enemy.show_health(turn.action_enemy_health[turn.target_slot])
+		enemy.impact("+%d" % turn.enemy_healing, Color.GREEN, _config.impact_effect_duration, false, HEAL_ICON)
+
+
+func _present_player_ailment(turn: BattleTurn, burning: bool) -> void:
+	var damage: int = turn.player_burn_damage if burning else turn.player_poison_damage
+	var health: int = turn.after_player_burn_health if burning else turn.player_health
+	var color: Color = Color("ef792c") if burning else Color("72a943")
+	player.show_health(health)
+	SB.player_health_presented.emit(health)
+	player.impact("−%d" % damage, color, _config.status_tick_duration)
+	combat_effect.burst(player.effect_position(), color, _config.status_tick_duration, 0.65)
+	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
 
 
 func _present_skill(activation: SkillActivation) -> void:
@@ -175,7 +198,7 @@ func _present_skill(activation: SkillActivation) -> void:
 	for slot: int in activation.enemy_damage.size():
 		if activation.enemy_damage[slot] > 0 or activation.applied_burn[slot] or activation.applied_poison[slot]:
 			targets.append(enemies[slot].home_effect_position())
-	if activation.skill.freeze_charges > 0:
+	if activation.skill.has_effect(SkillEffectData.Kind.FREEZE):
 		for enemy: BattleFighter in enemies:
 			if enemy.visible:
 				targets.append(enemy.home_status_position())
@@ -204,20 +227,23 @@ func _skill_impact(activation: SkillActivation) -> void:
 			combat_effect.burst(enemies[slot].effect_position(), activation.skill.color,
 				_config.impact_effect_duration, 1.3)
 			_drop_bounty(slot, activation.enemy_health[slot])
-	if activation.skill.healing > 0:
+	if activation.skill.has_effect(SkillEffectData.Kind.HEAL):
 		player.show_health(activation.player_health)
 		SB.player_health_presented.emit(activation.player_health)
 		player.impact("+%d" % activation.healing, activation.skill.color,
 			_config.impact_duration, false, HEAL_ICON)
-	if activation.skill.shielding > 0:
+	if activation.skill.has_effect(SkillEffectData.Kind.SHIELD):
 		player.impact("+%d" % activation.shielding, activation.skill.color,
 			_config.impact_duration, false, SHIELD_ICON)
-	if activation.skill.hints > 0:
-		player.impact("ПОДСКАЗКА", activation.skill.color, _config.impact_effect_duration)
-	if activation.skill.freeze_charges > 0:
-		player.impact("ВРЕМЯ ЗАМЕРЛО", activation.skill.color, _config.impact_effect_duration)
-	if activation.skill.reflect_charges > 0:
-		player.impact("СТРАЖ ГОТОВ", activation.skill.color, _config.impact_effect_duration)
+	if activation.skill.has_effect(SkillEffectData.Kind.HINT):
+		player.impact("+%d" % activation.skill.effect_duration(SkillEffectData.Kind.HINT), activation.skill.color,
+			_config.impact_effect_duration, false, activation.skill.icon_texture)
+	if activation.skill.has_effect(SkillEffectData.Kind.FREEZE):
+		player.impact("+%d" % activation.skill.effect_duration(SkillEffectData.Kind.FREEZE), activation.skill.color,
+			_config.impact_effect_duration, false, activation.skill.icon_texture)
+	if activation.skill.has_effect(SkillEffectData.Kind.REFLECT):
+		player.impact("+%d" % activation.skill.effect_duration(SkillEffectData.Kind.REFLECT), activation.skill.color,
+			_config.impact_effect_duration, false, activation.skill.icon_texture)
 	if activation.skill.slot.kind != Constants.SkillKind.SUPPORT:
 		shake(_config.shake_strength * (1.5 if activation.skill.slot.kind == Constants.SkillKind.ULTIMATE else 1.0))
 	AM.play_battle_sfx(Constants.Sfx.HIT)

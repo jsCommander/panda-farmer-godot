@@ -20,4 +20,4 @@ func display(current: int, maximum: int) -> void:
 	bar.max_value = maximum
 	bar.value = current
 	value_label.text = "%d / %d HP" % [current, maximum]
-	tooltip_text = value_label.text
+	tooltip_text = value_label.text if show_value else ""

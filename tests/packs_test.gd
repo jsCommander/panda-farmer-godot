@@ -47,7 +47,7 @@ func _test_battle(config: BattleData, choices: int) -> void:
 	_check(session.alive_count() == 1 and session.options.size() == 3 and session.hit_damage() == 5, "One enemy, three independent answers, five damage")
 	var safety: int = 0
 	var decisions: int = 0
-	while not session.is_finished() and safety < 100:
+	while not session.is_finished() and safety < 400:
 		safety += 1
 		if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			_check(session.packs_completed in [3, 6] and session.alive_count() == 0 and session.reward == null, "Choice happens only between completed groups of three")
@@ -69,7 +69,8 @@ func _test_battle(config: BattleData, choices: int) -> void:
 		var old: Array[int] = session.enemy_health.duplicate()
 		var target: int = session.target_slot()
 		var turn: BattleTurn = session.answer(session.options.find(session.entry))
-		_check(turn.target_slot == target and turn.base_enemy_health[target] == maxi(0, old[target] - session.hit_damage()), "Correct answer attacks first surviving enemy, independent of answer position")
+		var expected_damage: int = maxi(1, session.hit_damage() - session.enemy_data(target).defense)
+		_check(turn.target_slot == target and turn.base_enemy_health[target] == maxi(0, old[target] - expected_damage), "Correct answer attacks first surviving enemy and respects its armor")
 		_check(session.answer(0) == null, "Input locks during all combat presentation")
 		_check(session.pack_index == pack, "No new pack spawns before presentation is complete")
 		session.finish_turn()
@@ -117,7 +118,7 @@ func _test_ui() -> void:
 	quick.status_tick_duration = 0.10
 	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
 	await _layout()
-	var hud: Control = level.get_node("CanvasLayer/BattleHud")
+	var hud: Control = level.get_node("UI/BattleHud")
 	var answers: BattleAnswers = hud.get_node("Answers")
 	_check(answers.position.y > hud.get_node("QuestionPanel").get_rect().end.y, "Answers sit directly below question")
 	for slot: int in 6:
@@ -147,10 +148,10 @@ func _test_ui() -> void:
 				await _layout()
 				_check(Rect2(Vector2.ZERO, hud.size).encloses(choice.get_node("Panel").get_global_rect()), "Challenge window and both choices fit the screen")
 			await _capture("02-choice-%d" % controller.session.packs_completed)
-			var menu: Button = level.get_node("MenuLayer/MenuButton")
+			var menu: Button = level.menu_button
 			await _click(menu)
 			_check(get_tree().paused, "Touch menu can pause even during a challenge choice")
-			var manager: DialogManager = level.get_node("DialogManager")
+			var manager: DialogManager = level.dialog_manager
 			await _click(manager.dialog_root.get_child(0).get_node("Panel/Content/ResumeButton"))
 			await _click(choice.get_node("Panel/Content/Actions/Accept"))
 			_check(not choice.visible and controller.session.hit_damage() > old_damage, "Accept button really grants the displayed boost")

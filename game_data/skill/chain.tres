@@ -1,12 +1,14 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/chain.png" id="art"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/ricochet.tres" id="damage"]
 [resource]
 script = ExtResource("1")
 id = "chain"
 display_name = "Цепная реакция"
-description = "3 точных разряда добивают самых слабых. После победы над целью остаток урона переходит дальше. Плата за точность — меньше общего урона."
+description = "3 урона слабейшим врагам. Остаток урона после добивания переходит к следующей цели."
 icon = "∞"
 icon_texture = ExtResource("art")
 color = Color(0.54, 0.48, 0.8, 1)
@@ -14,4 +16,4 @@ visual = 9
 slot = ExtResource("slot")
 price = 75
 required_stars = 6
-ricochet_damage = 3
+effects = Array[ExtResource("effect_type")]([ExtResource("damage")])

@@ -183,11 +183,11 @@ func _test_level_integration() -> void:
 	await get_tree().process_frame
 	var controller: BattleController = level.get_node("BattleController")
 	_check(controller.session != null, "Level starts independently without a GameManager")
-	var hud: Control = level.get_node("CanvasLayer/BattleHud")
+	var hud: Control = level.get_node("UI/BattleHud")
 	_check(hud.get_node("QuestionPanel/PromptLabel").text == controller.session.entry.prompt,
 		"HUD displays current prompt")
 	var wrong: int = _wrong_slot(controller.session)
-	var button: Button = level.get_node("CanvasLayer/BattleHud/Answers").get_child(wrong)
+	var button: Button = level.get_node("UI/BattleHud/Answers").get_child(wrong)
 	button.pressed.emit()
 	_check(controller.session.state == Constants.BattleState.RESOLVING, "Word button starts animated turn")
 	bus.answer_selected.emit(wrong)

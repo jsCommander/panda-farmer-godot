@@ -50,6 +50,10 @@ func _draw() -> void:
 	for link: Vector2i in _links:
 		var first: LevelMarker = _markers[link.x]
 		var next: LevelMarker = _markers[link.y]
+		if not Engine.is_editor_hint():
+			var zone: ZoneData = DR.zone_for_level(next.level.id)
+			if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+				continue
 		var start: Vector2 = first.center_in(self)
 		var end: Vector2 = next.center_in(self)
 		var unlocked: bool = Engine.is_editor_hint() or PD.profile.is_level_unlocked(next.level.id, DR.campaign)

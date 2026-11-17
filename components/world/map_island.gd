@@ -37,6 +37,16 @@ func ordered_markers() -> Array[LevelMarker]:
 	return result
 
 
+func refresh() -> void:
+	var unlocked: bool = PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign)
+	# Only the alpha silhouette remains: no art details or enemy/level spoilers.
+	self_modulate = Color.WHITE if unlocked else Color.BLACK
+	for marker: LevelMarker in markers():
+		marker.visible = unlocked
+	$Route.visible = unlocked
+	$ZoneName/Name.text = zone.display_name
+
+
 func _get_configuration_warnings() -> PackedStringArray:
 	if zone == null:
 		return ["Assign this island's ZoneData resource."]

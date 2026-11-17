@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 [ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/numbers.tres" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/numbers.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
 [ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="StyleBox" path="res://resources/map_zone_label.tres" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_addition.tres" id="addition"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_subtraction.tres" id="subtraction"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_multiplication.tres" id="multiplication"]
@@ -13,8 +14,8 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_boss.tres" id="boss"]
 
 [node name="Numbers" type="TextureRect"]
-offset_right = 820.0
-offset_bottom = 410.0
+offset_right = 1640.0
+offset_bottom = 820.0
 mouse_filter = 2
 texture = ExtResource("art")
 expand_mode = 1
@@ -26,57 +27,75 @@ z_index = 1
 script = ExtResource("route")
 
 [node name="NumbersAddition" parent="." instance=ExtResource("marker")]
-offset_left = 650.0
-offset_top = 140.0
-offset_right = 770.0
-offset_bottom = 260.0
+offset_left = 1360.0
+offset_top = 340.0
+offset_right = 1480.0
+offset_bottom = 460.0
 level = ExtResource("addition")
 color = Color(0.71, 0.51, 0.29, 1)
 
 [node name="NumbersSubtraction" parent="." instance=ExtResource("marker")]
-offset_left = 525.0
-offset_top = 55.0
-offset_right = 645.0
-offset_bottom = 175.0
+offset_left = 1110.0
+offset_top = 170.0
+offset_right = 1230.0
+offset_bottom = 290.0
 level = ExtResource("subtraction")
 color = Color(0.71, 0.51, 0.29, 1)
 
 [node name="NumbersMultiplication" parent="." instance=ExtResource("marker")]
-offset_left = 385.0
-offset_top = 0.0
-offset_right = 505.0
-offset_bottom = 120.0
+offset_left = 830.0
+offset_top = 60.0
+offset_right = 950.0
+offset_bottom = 180.0
 level = ExtResource("multiplication")
 color = Color(0.71, 0.51, 0.29, 1)
 
 [node name="NumbersPower" parent="." instance=ExtResource("marker")]
-offset_left = 250.0
-offset_top = 45.0
-offset_right = 370.0
-offset_bottom = 165.0
+offset_left = 560.0
+offset_top = 150.0
+offset_right = 680.0
+offset_bottom = 270.0
 level = ExtResource("power")
 color = Color(0.71, 0.51, 0.29, 1)
 
 [node name="NumbersProblems" parent="." instance=ExtResource("marker")]
-offset_left = 100.0
-offset_top = 115.0
-offset_right = 220.0
-offset_bottom = 235.0
+offset_left = 260.0
+offset_top = 290.0
+offset_right = 380.0
+offset_bottom = 410.0
 level = ExtResource("problems")
 color = Color(0.71, 0.51, 0.29, 1)
 
 [node name="NumbersGaps" parent="." instance=ExtResource("marker")]
-offset_left = 130.0
-offset_top = 255.0
-offset_right = 250.0
-offset_bottom = 375.0
+offset_left = 320.0
+offset_top = 570.0
+offset_right = 440.0
+offset_bottom = 690.0
 level = ExtResource("gaps")
 color = Color(0.71, 0.51, 0.29, 1)
 
 [node name="NumbersBoss" parent="." instance=ExtResource("marker")]
-offset_left = 295.0
-offset_top = 225.0
-offset_right = 415.0
-offset_bottom = 345.0
+offset_left = 650.0
+offset_top = 510.0
+offset_right = 770.0
+offset_bottom = 630.0
 level = ExtResource("boss")
 color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="ZoneName" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = -80.0
+offset_bottom = -10.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("label")
+
+[node name="Name" type="Label" parent="ZoneName"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.05, 0.07, 0.1, 1)
+text = "Город чисел"
+horizontal_alignment = 1

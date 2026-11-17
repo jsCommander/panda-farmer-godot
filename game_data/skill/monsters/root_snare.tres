@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/drain.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/weakness.tres" id="status"]
+[resource]
+script = ExtResource("data")
+id = "root_snare"
+display_name = "Цепкие корни"
+description = "При ранении снижает атаку цели на 1 на следующие 2 ответа."
+icon_texture = ExtResource("art")
+effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("status")])

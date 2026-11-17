@@ -25,6 +25,10 @@ func set_action(text: String, unavailable: bool = false) -> void:
 	%Price.hide()
 
 
+func configure_skill(skill: SkillData) -> void:
+	configure(skill.display_name, skill.description, skill.icon_texture, skill.icon, skill.color)
+
+
 func set_price(amount: int, unavailable: bool = false) -> void:
 	set_action("Купить", unavailable)
 	%PriceAmount.text = str(amount)

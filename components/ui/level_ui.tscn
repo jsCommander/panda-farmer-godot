@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/ui/level_ui.gd" id="script"]
+[ext_resource type="PackedScene" path="res://game_kit/components/dialog_manager/dialog_manager.tscn" id="dialogs"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/pause.png" id="pause"]
+
+[node name="LevelUI" type="CanvasLayer"]
+layer = 2
+script = ExtResource("script")
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="MenuButton" type="Button" parent="MenuLayer"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 128.0
+grow_horizontal = 0
+custom_minimum_size = Vector2(96, 96)
+mouse_default_cursor_shape = 2
+tooltip_text = "Меню"
+icon = ExtResource("pause")
+icon_alignment = 1
+expand_icon = false
+theme_override_constants/icon_max_width = 48
+
+[node name="DialogManager" parent="." instance=ExtResource("dialogs")]
+unique_name_in_owner = true

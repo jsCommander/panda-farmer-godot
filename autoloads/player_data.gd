@@ -49,7 +49,7 @@ func _on_unequip_requested(slot: int) -> void:
 func _on_skill_equip_requested(slot: int, id: String) -> void:
 	if slot < 0 or slot >= profile.skill_slots.size() or not DR.skills.has(id):
 		return
-	if not profile.owned_skills.has(id) or DR.skills[id].slot.kind != slot:
+	if not profile.owned_skills.has(id) or DR.skills[id].slot == null or DR.skills[id].slot.kind != slot:
 		return
 	profile.skill_slots[slot] = id
 	AM.play_ui_sfx(Constants.Sfx.EQUIP)
@@ -58,7 +58,7 @@ func _on_skill_equip_requested(slot: int, id: String) -> void:
 
 func _on_skill_purchase_requested(id: String) -> void:
 	var skill: SkillData = DR.skills.get(id)
-	if skill == null or profile.owned_skills.has(id) or profile.coins < skill.price:
+	if skill == null or skill.slot == null or profile.owned_skills.has(id) or profile.coins < skill.price:
 		return
 	if profile.total_stars() < skill.required_stars:
 		return
@@ -100,6 +100,23 @@ func selected_level() -> CampaignLevelData:
 
 func selected_zone() -> ZoneData:
 	return DR.zone_by_id(selected_zone_id)
+
+
+func record_encounters(session: BattleSession) -> void:
+	if session.state == Constants.BattleState.RESOLVING or not profile.is_level_unlocked(session.config.id, DR.campaign):
+		return
+	var changed: bool = false
+	for slot: int in session.enemy_health.size():
+		if session.enemy_health[slot] <= 0:
+			continue
+		var id: String = session.enemy_data(slot).id
+		if not DR.enemies.has(id):
+			continue
+		if not profile.encountered_enemies.has(id):
+			profile.encountered_enemies[id] = 1
+			changed = true
+	if changed:
+		_commit()
 
 
 func complete_battle(session: BattleSession, level_id: String) -> bool:

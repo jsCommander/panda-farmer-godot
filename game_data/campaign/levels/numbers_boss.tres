@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_numbers.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_numbers.svg" id="parts"]
+[ext_resource type="Resource" path="res://game_data/combatant/numbers_boss.tres" id="enemy"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -33,6 +34,7 @@ answers = PackedStringArray("63", "35", "21", "32", "42", "56", "72", "81", "75"
 [resource]
 script = ExtResource("level")
 id = "numbers_boss"
+boss_combatant = ExtResource("enemy")
 display_name = "Великий Арифмометр"
 description = "Запусти огромную вычислительную машину: сложение, вычитание и умножение вместе."
 topic_tag = "Босс · повторение математики"

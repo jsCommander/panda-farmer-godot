@@ -15,7 +15,7 @@ func _ready() -> void:
 func _run() -> void:
 	var output: Array[Dictionary] = []
 	var groups: Array[Array] = [[], [], []]
-	for skill: SkillData in DR.skills.values():
+	for skill: SkillData in DR.loadout_skills():
 		groups[skill.slot.kind].append(skill)
 	for attack: SkillData in groups[0]:
 		for support: SkillData in groups[1]:
@@ -24,7 +24,7 @@ func _run() -> void:
 					for gear: Vector2i in [Vector2i.ZERO, Vector2i(1, 1), Vector2i(4, 2)]:
 						for accept: bool in [false, true]:
 							output.append(_simulate([attack, support, ultimate], accuracy, gear, accept))
-	for skill: SkillData in DR.skills.values():
+	for skill: SkillData in DR.loadout_skills():
 		var rates: PackedStringArray = []
 		for accuracy: float in ACCURACIES:
 			var rate: float = 0.0

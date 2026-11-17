@@ -1,6 +1,7 @@
 @tool
 extends Node2D
 
+@export_range(0.1, 3.0) var travel_duration: float = 0.3
 @onready var rig: PandaRig = $PandaRig
 var _rest_position: Vector2
 var _travel: Tween
@@ -39,12 +40,16 @@ func travel(points: Array[Vector2], arrived: Callable) -> void:
 	for point: Vector2 in points:
 		total_distance += previous.distance_to(point)
 		previous = point
-	# Even a trip across the whole island stays short.
-	var speed: float = maxf(650.0, total_distance / 2.0)
+	if is_zero_approx(total_distance):
+		_stop()
+		arrived.call()
+		return
 	previous = position
 	for point: Vector2 in points:
 		var destination: Vector2 = point
-		_travel.tween_property(self, "position", destination, maxf(0.06, previous.distance_to(destination) / speed))
+		var duration: float = travel_duration * previous.distance_to(destination) / total_distance
+		if duration > 0.0:
+			_travel.tween_property(self, "position", destination, duration)
 		previous = destination
 	_travel.tween_callback(func() -> void:
 		_step.kill()

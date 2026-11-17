@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 [ext_resource type="Script" path="res://components/ui/battle_hud.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/panda_portrait.svg" id="portrait"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="health"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
 [ext_resource type="StyleBox" path="res://resources/counter_panel.tres" id="counter_panel"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/poison.png" id="poison"]
 
 [node name="BattleHud" type="Control"]
 layout_mode = 3
@@ -56,6 +57,65 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
 show_value = false
+
+[node name="PlayerAilments" type="HBoxContainer" parent="PlayerPanel/Content/Vitals"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PoisonStatus" type="HBoxContainer" parent="PlayerPanel/Content/Vitals/PlayerAilments"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="PlayerPanel/Content/Vitals/PlayerAilments/PoisonStatus"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("poison")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PoisonCount" type="Label" parent="PlayerPanel/Content/Vitals/PlayerAilments/PoisonStatus"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="BurnStatus" type="HBoxContainer" parent="PlayerPanel/Content/Vitals/PlayerAilments"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="PlayerPanel/Content/Vitals/PlayerAilments/BurnStatus"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("fireball")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BurnCount" type="Label" parent="PlayerPanel/Content/Vitals/PlayerAilments/BurnStatus"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="WeakStatus" type="HBoxContainer" parent="PlayerPanel/Content/Vitals/PlayerAilments"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="PlayerPanel/Content/Vitals/PlayerAilments/WeakStatus"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+modulate = Color(0.65, 0.35, 0.75, 1)
+texture = ExtResource("attack_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeakCount" type="Label" parent="PlayerPanel/Content/Vitals/PlayerAilments/WeakStatus"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 
 [node name="Resources" type="HBoxContainer" parent="."]
 layout_mode = 1

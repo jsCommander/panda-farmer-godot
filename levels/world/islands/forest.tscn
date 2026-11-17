@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 [ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/forest.tres" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/forest.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
 [ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="StyleBox" path="res://resources/map_zone_label.tres" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/meadow.tres" id="meadow"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_adjectives.tres" id="adjectives"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_verbs.tres" id="verbs"]
@@ -13,8 +14,8 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_boss.tres" id="boss"]
 
 [node name="Forest" type="TextureRect"]
-offset_right = 565.0
-offset_bottom = 460.0
+offset_right = 1130.0
+offset_bottom = 920.0
 mouse_filter = 2
 texture = ExtResource("art")
 expand_mode = 1
@@ -26,57 +27,75 @@ z_index = 1
 script = ExtResource("route")
 
 [node name="Meadow" parent="." instance=ExtResource("marker")]
-offset_left = 40.0
-offset_top = 155.0
-offset_right = 160.0
-offset_bottom = 275.0
+offset_left = 140.0
+offset_top = 370.0
+offset_right = 260.0
+offset_bottom = 490.0
 level = ExtResource("meadow")
 color = Color(0.37, 0.59, 0.35, 1)
 
 [node name="ForestAdjectives" parent="." instance=ExtResource("marker")]
-offset_left = 140.0
-offset_top = 60.0
-offset_right = 260.0
-offset_bottom = 180.0
+offset_left = 340.0
+offset_top = 180.0
+offset_right = 460.0
+offset_bottom = 300.0
 level = ExtResource("adjectives")
 color = Color(0.37, 0.59, 0.35, 1)
 
 [node name="ForestVerbs" parent="." instance=ExtResource("marker")]
-offset_left = 275.0
-offset_top = 90.0
-offset_right = 395.0
-offset_bottom = 210.0
+offset_left = 610.0
+offset_top = 240.0
+offset_right = 730.0
+offset_bottom = 360.0
 level = ExtResource("verbs")
 color = Color(0.37, 0.59, 0.35, 1)
 
 [node name="ForestMath" parent="." instance=ExtResource("marker")]
-offset_left = 360.0
-offset_top = 195.0
-offset_right = 480.0
-offset_bottom = 315.0
+offset_left = 780.0
+offset_top = 450.0
+offset_right = 900.0
+offset_bottom = 570.0
 level = ExtResource("math")
 color = Color(0.37, 0.59, 0.35, 1)
 
 [node name="ForestQuiz" parent="." instance=ExtResource("marker")]
-offset_left = 170.0
-offset_top = 260.0
-offset_right = 290.0
-offset_bottom = 380.0
+offset_left = 400.0
+offset_top = 580.0
+offset_right = 520.0
+offset_bottom = 700.0
 level = ExtResource("quiz")
 color = Color(0.37, 0.59, 0.35, 1)
 
 [node name="ForestGaps" parent="." instance=ExtResource("marker")]
-offset_left = 295.0
-offset_top = 350.0
-offset_right = 415.0
-offset_bottom = 470.0
+offset_left = 650.0
+offset_top = 760.0
+offset_right = 770.0
+offset_bottom = 880.0
 level = ExtResource("gaps")
 color = Color(0.37, 0.59, 0.35, 1)
 
 [node name="ForestBoss" parent="." instance=ExtResource("marker")]
-offset_left = 435.0
-offset_top = 305.0
-offset_right = 555.0
-offset_bottom = 425.0
+offset_left = 930.0
+offset_top = 670.0
+offset_right = 1050.0
+offset_bottom = 790.0
 level = ExtResource("boss")
 color = Color(0.37, 0.59, 0.35, 1)
+
+[node name="ZoneName" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 40.0
+offset_bottom = 110.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("label")
+
+[node name="Name" type="Label" parent="ZoneName"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.05, 0.07, 0.1, 1)
+text = "Живой лес"
+horizontal_alignment = 1

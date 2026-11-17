@@ -4,11 +4,16 @@
 [ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/forest_goblin.png" id="art"]
 
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="skill"]
 [resource]
 script = ExtResource("data")
 id = "forest_goblin"
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 display_name = "Лесной гоблин"
 max_health = 10
+attack = 1
+defense = 0
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 overhead_offset = Vector2(0, -280)

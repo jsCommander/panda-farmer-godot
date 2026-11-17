@@ -25,8 +25,8 @@ func _run() -> void:
 	get_tree().current_scene = level
 	await get_tree().create_timer(0.2).timeout
 	var controller: BattleController = level.get_node("BattleController")
-	var menu: Button = level.get_node("MenuLayer/MenuButton")
-	var manager: DialogManager = level.get_node("DialogManager")
+	var menu: Button = level.menu_button
+	var manager: DialogManager = level.dialog_manager
 	await _capture("01-battle")
 	await _click(menu)
 	assert(get_tree().paused and manager.is_open, "On-screen menu must open pause without a keyboard")
@@ -71,7 +71,7 @@ func _run() -> void:
 	await _click(menu)
 	await _click(manager.dialog_root.get_child(0).get_node("Panel/Content/RestartButton"))
 	assert(not get_tree().paused and controller.session.turns == 0, "On-screen restart begins a fresh battle")
-	assert(level.get_node("CanvasLayer/BattleHud/BattleProgress").completed == 0, "Restart clears victory progress")
+	assert(level.get_node("UI/BattleHud/BattleProgress").completed == 0, "Restart clears victory progress")
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			SB.challenge_selected.emit(true)

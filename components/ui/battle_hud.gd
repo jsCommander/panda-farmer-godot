@@ -66,7 +66,13 @@ func _on_battle_changed(session: BattleSession) -> void:
 		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
 	%AttackStat.text = str(session.hit_damage())
 	%DefenseStat.text = str(session.armor)
-	%DefenseStat.get_parent().tooltip_text = "Защита: экипировка поглощает %d урона в каждом паке. Восстанавливается с новым паком." % session.config.equipment_armor
+	%PoisonStatus.visible = session.player_poison_turns > 0
+	%BurnStatus.visible = session.player_burn_turns > 0
+	%WeakStatus.visible = session.player_weakness_turns > 0
+	%PoisonCount.text = str(session.player_poison_turns)
+	%BurnCount.text = str(session.player_burn_turns)
+	%WeakCount.text = str(session.player_weakness_turns)
+	%PlayerAilments.visible = session.player_poison_turns + session.player_burn_turns + session.player_weakness_turns > 0
 
 
 func _on_turn_started(turn: BattleTurn) -> void:
@@ -148,8 +154,6 @@ func _refresh_skills(charges: Array[int]) -> void:
 		var rule: SkillSlotData = _slots[index]
 		skill_icons[index].texture = skill.icon_texture
 		skill_counts[index].text = "%d/%d" % [charges[index], rule.threshold]
-		skill_icons[index].get_parent().tooltip_text = "%s\n%s\n\nСрабатывает: каждые %d %s." % [
-			skill.display_name, skill.description, rule.threshold, rule.trigger_text]
 
 
 func _make_icon(texture: Texture2D, minimum: Vector2) -> TextureRect:

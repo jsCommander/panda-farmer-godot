@@ -62,13 +62,13 @@ func _run() -> void:
 	_check(EquipmentUtils.attack(PD.profile, DR.cosmetics) == 0, "Removing an item removes its bonus")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	# Every skill loadout can finish with no purchases, with either challenge policy.
-	for attack: SkillData in DR.skills.values():
+	for attack: SkillData in DR.loadout_skills():
 		if attack.slot.kind != Constants.SkillKind.ATTACK:
 			continue
-		for support: SkillData in DR.skills.values():
+		for support: SkillData in DR.loadout_skills():
 			if support.slot.kind != Constants.SkillKind.SUPPORT:
 				continue
-			for ultimate: SkillData in DR.skills.values():
+			for ultimate: SkillData in DR.loadout_skills():
 				if ultimate.slot.kind != Constants.SkillKind.ULTIMATE:
 					continue
 				for accept: bool in [false, true]:

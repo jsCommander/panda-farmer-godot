@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_kraken.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_ocean.svg" id="parts"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_boss.tres" id="enemy"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -33,8 +34,9 @@ answers = PackedStringArray("fish", "shell", "octopus", "a long tail", "a deep s
 [resource]
 script = ExtResource("level")
 id = "ocean_boss"
+boss_combatant = ExtResource("enemy")
 display_name = "Кракен глубин"
-description = "Из глубин поднялся кракен. Знакомые слова помогут поразить его три цели."
+description = "Победи кракена, повторяя слова о подводном мире."
 topic_tag = "Босс · повторение английского"
 encounter = ExtResource("balance")
 deck = SubResource("review")

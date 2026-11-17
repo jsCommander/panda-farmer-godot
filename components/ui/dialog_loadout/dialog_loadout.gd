@@ -45,15 +45,14 @@ func _refresh() -> void:
 	for child: Node in grid.get_children():
 		grid.remove_child(child)
 		child.queue_free()
-	var skills: Array[SkillData] = []
-	skills.assign(DR.skills.values())
+	var skills: Array[SkillData] = DR.loadout_skills()
 	skills.sort_custom(func(a: SkillData, b: SkillData) -> bool: return a.price < b.price)
 	for skill: SkillData in skills:
 		if skill.slot.kind != _selected_slot:
 			continue
 		var card: ChoiceCard = CARD.instantiate()
 		grid.add_child(card)
-		card.configure(skill.display_name, skill.description, skill.icon_texture, skill.icon, skill.color)
+		card.configure_skill(skill)
 		var selected: bool = PD.profile.skill_slots[_selected_slot] == skill.id
 		if PD.profile.owned_skills.has(skill.id):
 			card.set_action("Выбран" if selected else "Назначить", selected)

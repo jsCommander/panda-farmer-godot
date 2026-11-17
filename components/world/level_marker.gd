@@ -21,6 +21,9 @@ const SPRITE_FILL: float = 224.0 / 256.0
 var _unlocked: bool = false
 var _selected: bool = false
 
+@onready var rating: StarRating = %Rating
+@onready var star_panel: PanelContainer = %Stars
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -52,6 +55,8 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 func refresh() -> void:
 	_unlocked = PD.profile.is_level_unlocked(level.id, DR.campaign)
+	rating.value = PD.profile.stars.get(level.id, 0)
+	star_panel.visible = _unlocked
 	queue_redraw()
 
 

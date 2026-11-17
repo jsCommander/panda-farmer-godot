@@ -5,28 +5,45 @@ class_name BattleSession extends RefCounted
 var config: BattleData
 var battle_id: int
 var state: Constants.BattleState = Constants.BattleState.AWAITING_ANSWER
-var player_health: int
+var _player: BattleCombatantState = BattleCombatantState.new()
+var _enemies: Array[BattleCombatantState] = []
+var player_health: int:
+	get:
+		return _player.health
+	set(value):
+		_player.health = value
 var enemy_health: Array[int] = []
-var enemy_burn_turns: Array[int] = []
-var enemy_poison_turns: Array[int] = []
-var _enemy_burn_damage: Array[int] = []
-var _enemy_poison_damage: Array[int] = []
+var enemy_burn_turns: Array[int]:
+	get:
+		return _status_durations(SkillEffectData.Kind.BURN)
+var enemy_poison_turns: Array[int]:
+	get:
+		return _status_durations(SkillEffectData.Kind.POISON)
 var entry: LearningEntry
 var options: Array[LearningEntry] = []
 var turns: int = 0
 var correct_answers: int = 0
 var combo: int = 0
 var best_combo: int = 0
-var shield: int = 0
+var shield: int:
+	get:
+		return _player.shield
+	set(value):
+		_player.shield = value
 var skills_triggered: int = 0
 var offensive_skills_triggered: int = 0
 var skills: Array[SkillData] = []
 var slot_rules: Array[SkillSlotData] = []
 var charges: Array[int] = []
-var freeze_charges: int = 0
-var reflect_charges: int = 0
-var reflect_damage: int = 0
-var hint_charges: int = 0
+var freeze_charges: int:
+	get:
+		return _player.status_turns(SkillEffectData.Kind.FREEZE)
+var reflect_charges: int:
+	get:
+		return _player.status_turns(SkillEffectData.Kind.REFLECT)
+var hint_charges: int:
+	get:
+		return _player.status_turns(SkillEffectData.Kind.HINT)
 var hint_visible: bool = false
 var defeated_count: int = 0
 var enemy_generations: Array[int] = []
@@ -42,8 +59,21 @@ var challenges_taken: int = 0
 var choices_made: int = 0
 var _rng: RandomNumberGenerator
 var question_deck: LearningDeck
-var armor: int = 0
+var armor: int:
+	get:
+		return _player.armor
+	set(value):
+		_player.armor = value
 var pack_healing_received: int = 0
+var player_poison_turns: int:
+	get:
+		return _player.status_turns(SkillEffectData.Kind.POISON)
+var player_burn_turns: int:
+	get:
+		return _player.status_turns(SkillEffectData.Kind.BURN)
+var player_weakness_turns: int:
+	get:
+		return _player.status_turns(SkillEffectData.Kind.WEAKEN)
 
 # --- Public ---
 
@@ -52,34 +82,29 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	config = data
 	battle_id = run_id
 	state = Constants.BattleState.AWAITING_ANSWER
+	var player_pool: Array[int] = [config.player.max_health]
+	_player.configure(config.player, player_pool, 0, config.max_shield)
 	player_health = config.player.max_health
 	armor = config.equipment_armor
 	pack_healing_received = 0
 	enemy_health.clear()
 	enemy_generations.clear()
-	enemy_burn_turns.clear()
-	enemy_poison_turns.clear()
-	_enemy_burn_damage.clear()
-	_enemy_poison_damage.clear()
-	for enemy: CombatantData in config.enemies:
-		enemy_health.append(enemy.max_health)
-		enemy_generations.append(0)
-		enemy_burn_turns.append(0)
-		enemy_poison_turns.append(0)
-		_enemy_burn_damage.append(0)
-		_enemy_poison_damage.append(0)
+	_enemies.clear()
 	packs_completed = 0
 	pack_index = 0
 	challenges_taken = 0
 	choices_made = 0
+	var enemy_count: int = 6 if config.waves != null else config.enemies.size()
+	enemy_health.resize(enemy_count)
+	enemy_generations.resize(enemy_count)
+	enemy_generations.fill(0)
+	for slot: int in enemy_count:
+		var actor: BattleCombatantState = BattleCombatantState.new()
+		actor.configure(enemy_data(slot), enemy_health, slot, config.max_shield)
+		actor.base_attack += config.mistake_damage - 1
+		actor.health = actor.data.max_health
+		_enemies.append(actor)
 	if config.waves != null:
-		enemy_health.resize(6)
-		enemy_generations.resize(6)
-		enemy_burn_turns.resize(6)
-		enemy_poison_turns.resize(6)
-		_enemy_burn_damage.resize(6)
-		_enemy_poison_damage.resize(6)
-		enemy_generations.fill(0)
 		_spawn_pack()
 	turns = 0
 	correct_answers = 0
@@ -91,10 +116,6 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	skills = loadout.duplicate()
 	slot_rules = slots.duplicate()
 	charges.assign([0, 0, 0])
-	freeze_charges = 0
-	reflect_charges = 0
-	reflect_damage = 0
-	hint_charges = 0
 	hint_visible = false
 	defeated_count = 0
 	kill_coins_earned = 0
@@ -125,15 +146,17 @@ func answer(slot: int) -> BattleTurn:
 	_last_correct = options[slot] == entry
 	var result: BattleTurn = BattleTurn.new()
 	var previous_health: Array[int] = enemy_health.duplicate()
-	var previous_burn: Array[int] = enemy_burn_turns.duplicate()
-	var previous_poison: Array[int] = enemy_poison_turns.duplicate()
-	var previous_burn_damage: Array[int] = _enemy_burn_damage.duplicate()
-	var previous_poison_damage: Array[int] = _enemy_poison_damage.duplicate()
+	var previous_statuses: Array[Dictionary] = []
+	for actor: BattleCombatantState in _enemies:
+		previous_statuses.append(actor.snapshot_statuses())
+	var previous_player_statuses: Dictionary[int, BattleStatusEffect] = _player.snapshot_statuses()
 	if _last_correct:
 		correct_answers += 1
 		combo += 1
 		best_combo = maxi(best_combo, combo)
-		enemy_health[target] = maxi(0, enemy_health[target] - hit_damage())
+		hit_damage() # Refresh attack from equipment/challenge context, not skill data.
+		var hit: SkillEffectResult = SkillEffectResolver.action(config.player.skills, _player, _enemies, target, turns)
+		result.hit_damage = hit.damage[target]
 	else:
 		combo = 0
 	result.base_enemy_health = enemy_health.duplicate()
@@ -144,27 +167,26 @@ func answer(slot: int) -> BattleTurn:
 	else:
 		charges[Constants.SkillKind.ULTIMATE] = 0
 		_charge_slot(Constants.SkillKind.SUPPORT, target, result)
-		result.counter_frozen = freeze_charges > 0
-		if result.counter_frozen:
-			freeze_charges -= 1
-		else:
-			var armored: int = mini(armor, config.mistake_damage)
-			armor -= armored
-			var shielded: int = mini(shield, config.mistake_damage - armored)
-			shield -= shielded
-			result.absorbed_damage = armored + shielded
-			result.player_damage = config.mistake_damage - result.absorbed_damage
-			player_health = maxi(0, player_health - result.player_damage)
-			if reflect_charges > 0:
-				reflect_charges -= 1
-				result.reflected_damage = mini(enemy_health[target], reflect_damage)
-				enemy_health[target] -= result.reflected_damage
+		var opponents: Array[BattleCombatantState] = [_player]
+		var counter: SkillEffectResult = SkillEffectResolver.action(enemy_data(target).skills,
+			_enemies[target], opponents, 0, turns)
+		result.counter_frozen = counter.frozen
+		result.absorbed_damage = counter.absorbed
+		result.player_damage = counter.damage[0]
+		result.reflected_damage = counter.reflected
+		result.enemy_healing = counter.healing
+		result.applied_player_effects.assign(counter.applied[0].keys())
+	result.counter_player_health = player_health
 	result.action_enemy_health = enemy_health.duplicate()
 	result.action_burn_turns = enemy_burn_turns.duplicate()
 	result.action_poison_turns = enemy_poison_turns.duplicate()
-	_tick_ailments(result, previous_burn, previous_poison, previous_burn_damage, previous_poison_damage)
+	_tick_effects(result, previous_statuses)
+	result.player_burn_damage = SkillEffectResolver.tick(_player, SkillEffectData.Kind.BURN, previous_player_statuses, turns)
+	result.after_player_burn_health = player_health
+	result.player_poison_damage = SkillEffectResolver.tick(_player, SkillEffectData.Kind.POISON, previous_player_statuses, turns)
+	SkillEffectResolver.tick(_player, SkillEffectData.Kind.WEAKEN, previous_player_statuses, turns)
 	for index: int in enemy_health.size():
-		total_damage_dealt += previous_health[index] - enemy_health[index]
+		total_damage_dealt += maxi(0, previous_health[index] - enemy_health[index])
 		if previous_health[index] > 0 and enemy_health[index] == 0:
 			result.defeated_slots.append(index)
 	defeated_count += result.defeated_slots.size()
@@ -173,7 +195,6 @@ func answer(slot: int) -> BattleTurn:
 	result.turn_id = turns
 	result.selected_slot = slot
 	result.target_slot = target
-	result.hit_damage = hit_damage()
 	result.correct_slot = options.find(entry)
 	result.is_correct = _last_correct
 	result.prompt = entry.prompt
@@ -190,6 +211,9 @@ func answer(slot: int) -> BattleTurn:
 	result.hint_charges = hint_charges
 	result.enemy_burn_turns = enemy_burn_turns.duplicate()
 	result.enemy_poison_turns = enemy_poison_turns.duplicate()
+	result.player_burn_turns = player_burn_turns
+	result.player_poison_turns = player_poison_turns
+	result.player_weakness_turns = player_weakness_turns
 	return result
 
 
@@ -215,7 +239,7 @@ func finish_turn() -> void:
 				if enemy_health[slot] == 0:
 					enemy_health[slot] = config.enemies[slot].max_health
 					enemy_generations[slot] += 1
-					_clear_ailments(slot)
+					_reset_enemy(slot)
 	if state == Constants.BattleState.AWAITING_ANSWER:
 		_next_question()
 	if is_finished():
@@ -238,7 +262,8 @@ func choose_challenge(accepted: bool) -> bool:
 
 
 func hit_damage() -> int:
-	return config.hit_damage + (config.waves.damage_bonuses[challenges_taken] if config.waves != null else 0)
+	_player.base_attack = config.hit_damage + (config.waves.damage_bonuses[challenges_taken] if config.waves != null else 0)
+	return _player.attack_power()
 
 
 func target_slot() -> int:
@@ -268,7 +293,7 @@ func _spawn_pack() -> void:
 	for slot: int in enemy_health.size():
 		enemy_health[slot] = enemy_data(slot).max_health if slot < config.waves.sizes[pack_index] else 0
 		enemy_generations[slot] += 1
-		_clear_ailments(slot)
+		_reset_enemy(slot)
 
 
 func _next_pack() -> void:
@@ -283,7 +308,7 @@ func _next_question() -> void:
 	options = _sampler.answer_options(entry)
 	hint_visible = hint_charges > 0
 	if hint_visible:
-		hint_charges -= 1
+		_player.consume_status(SkillEffectData.Kind.HINT)
 
 
 func alive_count() -> int:
@@ -320,55 +345,14 @@ func _activate_skill(skill: SkillData, skill_index: int, target: int) -> SkillAc
 	effect.skill = skill
 	effect.slot = skill_index
 	effect.combo = combo
-	var before: Array[int] = enemy_health.duplicate()
-	if enemy_health[target] <= 0:
-		for index: int in enemy_health.size():
-			if enemy_health[index] > 0:
-				target = index
-				break
+	hit_damage()
+	var resolved: SkillEffectResult = SkillEffectResolver.apply(skill, _player, _enemies, target, turns)
+	effect.enemy_damage = resolved.damage
 	for index: int in enemy_health.size():
-		if enemy_health[index] > 0:
-			var damage: int = skill.area_damage + (skill.target_damage if index == target else 0)
-			enemy_health[index] = maxi(0, enemy_health[index] - damage)
-	# Fixed total damage is deliberately independent of the number of surviving enemies.
-	for point: int in skill.distributed_damage:
-		var alive: Array[int] = []
-		for index: int in enemy_health.size():
-			if enemy_health[index] > 0:
-				alive.append(index)
-		if alive.is_empty():
-			break
-		enemy_health[alive[point % alive.size()]] -= 1
-	for point: int in skill.ricochet_damage:
-		var weakest: int = -1
-		for index: int in enemy_health.size():
-			if enemy_health[index] > 0 and (weakest < 0 or enemy_health[index] < enemy_health[weakest]):
-				weakest = index
-		if weakest < 0:
-			break
-		enemy_health[weakest] -= 1
-	for index: int in enemy_health.size():
-		effect.enemy_damage.append(before[index] - enemy_health[index])
-		var affected: bool = enemy_health[index] > 0 and (index == target or skill.ailments_hit_all)
-		effect.applied_burn.append(affected and skill.burn_turns > 0)
-		effect.applied_poison.append(affected and skill.poison_turns > 0)
-		if effect.applied_burn[index]:
-			enemy_burn_turns[index] = maxi(enemy_burn_turns[index], skill.burn_turns)
-			_enemy_burn_damage[index] = maxi(_enemy_burn_damage[index], skill.burn_damage)
-		if effect.applied_poison[index]:
-			enemy_poison_turns[index] = maxi(enemy_poison_turns[index], skill.poison_turns)
-			_enemy_poison_damage[index] = maxi(_enemy_poison_damage[index], skill.poison_damage)
-	var previous_health: int = player_health
-	var previous_shield: int = shield
-	player_health = mini(config.player.max_health, player_health + skill.healing)
-	shield = mini(config.max_shield, shield + skill.shielding)
-	hint_charges += skill.hints
-	freeze_charges = maxi(freeze_charges, skill.freeze_charges)
-	if skill.reflect_charges > 0:
-		reflect_charges = maxi(reflect_charges, skill.reflect_charges)
-		reflect_damage = skill.reflect_damage
-	effect.healing = player_health - previous_health
-	effect.shielding = shield - previous_shield
+		effect.applied_burn.append(resolved.applied[index].has(SkillEffectData.Kind.BURN))
+		effect.applied_poison.append(resolved.applied[index].has(SkillEffectData.Kind.POISON))
+	effect.healing = resolved.healing
+	effect.shielding = resolved.shielding
 	effect.player_health = player_health
 	effect.shield = shield
 	effect.enemy_health = enemy_health.duplicate()
@@ -380,45 +364,25 @@ func _activate_skill(skill: SkillData, skill_index: int, target: int) -> SkillAc
 	return effect
 
 
-func _tick_ailments(turn: BattleTurn, previous_burn: Array[int], previous_poison: Array[int],
-		previous_burn_damage: Array[int], previous_poison_damage: Array[int]) -> void:
-	# Only ailments present before this answer tick. New applications start next answer.
-	# Refreshing an existing ailment preserves its new duration, without stacking damage.
-	for slot: int in enemy_health.size():
-		var damage: int = 0
-		if enemy_health[slot] > 0 and previous_burn[slot] > 0:
-			damage = mini(enemy_health[slot], previous_burn_damage[slot])
-			enemy_health[slot] -= damage
-			if not _was_refreshed(turn, slot, true):
-				enemy_burn_turns[slot] = maxi(0, enemy_burn_turns[slot] - 1)
-		turn.burn_damage.append(damage)
+func _tick_effects(turn: BattleTurn, previous: Array[Dictionary]) -> void:
+	for slot: int in _enemies.size():
+		turn.burn_damage.append(SkillEffectResolver.tick(_enemies[slot], SkillEffectData.Kind.BURN, previous[slot], turns))
 	turn.after_burn_health = enemy_health.duplicate()
 	turn.after_burn_turns = enemy_burn_turns.duplicate()
-	for slot: int in enemy_health.size():
-		var damage: int = 0
-		if enemy_health[slot] > 0 and previous_poison[slot] > 0:
-			damage = mini(enemy_health[slot], previous_poison_damage[slot])
-			enemy_health[slot] -= damage
-			if not _was_refreshed(turn, slot, false):
-				enemy_poison_turns[slot] = maxi(0, enemy_poison_turns[slot] - 1)
-		turn.poison_damage.append(damage)
-		if enemy_health[slot] == 0:
-			_clear_ailments(slot)
-		if enemy_burn_turns[slot] == 0:
-			_enemy_burn_damage[slot] = 0
-		if enemy_poison_turns[slot] == 0:
-			_enemy_poison_damage[slot] = 0
+	for slot: int in _enemies.size():
+		turn.poison_damage.append(SkillEffectResolver.tick(_enemies[slot], SkillEffectData.Kind.POISON, previous[slot], turns))
+		SkillEffectResolver.tick(_enemies[slot], SkillEffectData.Kind.WEAKEN, previous[slot], turns)
+		if _enemies[slot].health <= 0:
+			_enemies[slot].statuses.clear()
 
 
-func _was_refreshed(turn: BattleTurn, slot: int, burning: bool) -> bool:
-	for activation: SkillActivation in turn.skills:
-		if (activation.applied_burn[slot] if burning else activation.applied_poison[slot]):
-			return true
-	return false
+func _reset_enemy(slot: int) -> void:
+	_enemies[slot].configure(enemy_data(slot), enemy_health, slot, config.max_shield)
+	_enemies[slot].base_attack += config.mistake_damage - 1
 
 
-func _clear_ailments(slot: int) -> void:
-	enemy_burn_turns[slot] = 0
-	enemy_poison_turns[slot] = 0
-	_enemy_burn_damage[slot] = 0
-	_enemy_poison_damage[slot] = 0
+func _status_durations(kind: SkillEffectData.Kind) -> Array[int]:
+	var result: Array[int] = []
+	for actor: BattleCombatantState in _enemies:
+		result.append(actor.status_turns(kind))
+	return result

@@ -21,12 +21,25 @@ func validate() -> PackedStringArray:
 
 
 func cost(skill: SkillData) -> float:
-	var damage: int = skill.target_damage + skill.area_damage * reference_enemies
-	damage += skill.distributed_damage
-	damage += skill.reflect_damage * skill.reflect_charges
-	var periodic_damage: int = skill.burn_damage * skill.burn_turns + skill.poison_damage * skill.poison_turns
-	if skill.ailments_hit_all:
-		periodic_damage *= reference_enemies
-	return damage * damage_cost + skill.healing * healing_cost + skill.shielding * shield_cost \
-		+ skill.hints * hint_cost + skill.freeze_charges * freeze_cost + skill.ricochet_damage * ricochet_cost \
-		+ periodic_damage * periodic_damage_cost
+	var total: float = 0.0
+	for effect: SkillEffectData in skill.effects:
+		if effect == null:
+			continue
+		var targets: int = reference_enemies if effect.target == SkillEffectData.Target.ALL_OPPONENTS else 1
+		match effect.kind:
+			SkillEffectData.Kind.DAMAGE:
+				var weight: float = ricochet_cost if effect.target == SkillEffectData.Target.WEAKEST_OPPONENTS else damage_cost
+				total += effect.power * targets * weight
+			SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN:
+				total += effect.power * effect.duration * targets * periodic_damage_cost
+			SkillEffectData.Kind.HEAL:
+				total += effect.power * targets * healing_cost
+			SkillEffectData.Kind.SHIELD:
+				total += effect.power * targets * shield_cost
+			SkillEffectData.Kind.HINT:
+				total += effect.duration * hint_cost
+			SkillEffectData.Kind.FREEZE:
+				total += effect.duration * freeze_cost
+			SkillEffectData.Kind.REFLECT:
+				total += effect.power * effect.duration * damage_cost
+	return total

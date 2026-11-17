@@ -1,0 +1,148 @@
+[gd_scene load_steps=7 format=3]
+[ext_resource type="Script" path="res://components/ui/dialog_codex/dialog_codex.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
+
+[node name="CodexDialog" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 40
+script = ExtResource("script")
+
+[node name="Book" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Book"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="Book/Content"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Book/Content/Header"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("book")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Book/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+text = "Кодекс"
+
+[node name="CloseButton" type="Button" parent="Book/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+icon = ExtResource("close")
+expand_icon = false
+theme_override_constants/icon_max_width = 40
+tooltip_text = "Закрыть"
+
+[node name="Empty" type="Label" parent="Book/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36
+text = "Здесь появятся встреченные враги."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pages" type="HBoxContainer" parent="Book/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="Scroll" type="ScrollContainer" parent="Book/Content/Pages"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Entries" type="VBoxContainer" parent="Book/Content/Pages/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Spine" type="VSeparator" parent="Book/Content/Pages"]
+layout_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="Book/Content/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="EnemyName" type="Label" parent="Book/Content/Pages/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 46
+autowrap_mode = 3
+
+[node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Pages/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="HBoxContainer" parent="Book/Content/Pages/Details"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HealthIcon" type="TextureRect" parent="Book/Content/Pages/Details/Stats"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("health")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Health" type="Label" parent="Book/Content/Pages/Details/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="AttackIcon" type="TextureRect" parent="Book/Content/Pages/Details/Stats"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Attack" type="Label" parent="Book/Content/Pages/Details/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="DefenseIcon" type="TextureRect" parent="Book/Content/Pages/Details/Stats"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("defense")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Defense" type="Label" parent="Book/Content/Pages/Details/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="Skills" type="VBoxContainer" parent="Book/Content/Pages/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 18

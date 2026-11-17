@@ -9,11 +9,19 @@ var skill_slots: Array[String] = []
 var owned_skills: Array[String] = []
 var last_zone: String = ""
 var last_level: String = ""
+var encountered_enemies: Dictionary[String, int] = {}
 
 
 func restore(data: Dictionary, campaign: CampaignData,
 		all_skills: Dictionary[String, SkillData], cosmetics: Dictionary[String, CosmeticData]) -> void:
 	coins = ProfileUtils.safe_int(data.get("coins"), campaign.starting_coins, 0, 2_000_000_000)
+	encountered_enemies.clear()
+	var encountered: Variant = data.get("encountered_enemies", {})
+	if encountered is Dictionary:
+		for enemy_id: Variant in encountered:
+			if enemy_id is String and enemy_id.length() <= 100:
+				# Keep the V4 dictionary format; old level values now mean discovery only.
+				encountered_enemies[enemy_id] = 1
 	stars.clear()
 	var saved_stars: Variant = data.get("stars", {})
 	if saved_stars is Dictionary:
@@ -38,7 +46,7 @@ func restore(data: Dictionary, campaign: CampaignData,
 	var purchased: Variant = data.get("owned_skills", [])
 	if ProfileUtils.safe_int(data.get("version"), 1, 1, 100) >= 2 and purchased is Array:
 		for id: Variant in purchased:
-			if id is String and all_skills.has(id) and not owned_skills.has(id):
+			if id is String and all_skills.has(id) and all_skills[id].slot != null and not owned_skills.has(id):
 				owned_skills.append(id)
 	skill_slots.clear()
 	var saved_skills: Variant = data.get("skill_slots", [])
@@ -46,7 +54,7 @@ func restore(data: Dictionary, campaign: CampaignData,
 	var legacy_slots: Dictionary[int, String] = {}
 	if data.get("version", 1) == 1 and saved_skills is Array:
 		for id: Variant in saved_skills.slice(0, 3):
-			if id is String and all_skills.has(id):
+			if id is String and all_skills.has(id) and all_skills[id].slot != null:
 				legacy_slots[all_skills[id].slot.kind] = id
 				if not owned_skills.has(id):
 					owned_skills.append(id)
@@ -82,7 +90,8 @@ func serialize() -> Dictionary:
 	return {"version": ProfileUtils.SAVE_VERSION, "coins": coins, "stars": stars.duplicate(),
 		"owned_cosmetics": owned_cosmetics.duplicate(), "equipped_cosmetics": equipped,
 		"skill_slots": skill_slots.duplicate(), "owned_skills": owned_skills.duplicate(),
-		"last_zone": last_zone, "last_level": last_level}
+		"last_zone": last_zone, "last_level": last_level,
+		"encountered_enemies": encountered_enemies.duplicate()}
 
 
 func total_stars() -> int:
@@ -121,9 +130,7 @@ func is_level_unlocked(id: String, campaign: CampaignData) -> bool:
 		for level_index: int in zone.levels.size():
 			var level: CampaignLevelData = zone.levels[level_index]
 			if level.id == id:
-				# Preserve access to completed legacy lessons, even in a now-gated zone.
-				if stars.get(id, 0) > 0:
-					return true
 				return is_zone_unlocked(zone_index, campaign) and (level_index == 0
+					or stars.get(id, 0) > 0
 					or stars.get(zone.levels[level_index - 1].id, 0) > 0)
 	return false

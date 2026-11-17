@@ -21,6 +21,9 @@ func _ready() -> void:
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.battle_changed.connect(_on_battle_changed)
 	var selected: CampaignLevelData = PD.selected_level() if use_campaign_selection else null
+	if selected != null and not PD.profile.is_level_unlocked(selected.id, DR.campaign):
+		_on_map_requested()
+		return
 	if selected != null:
 		battle = selected.create_encounter()
 	if use_profile_equipment and battle != null:
@@ -51,4 +54,5 @@ func _on_battle_finished(session: BattleSession) -> void:
 
 func _on_battle_changed(session: BattleSession) -> void:
 	if record_rewards:
+		PD.record_encounters(session)
 		PD.claim_enemy_coins(session, battle.id)

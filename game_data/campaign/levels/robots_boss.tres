@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/boss_robot.svg" id="boss"]
 [ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 [ext_resource type="Texture2D" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
+[ext_resource type="Resource" path="res://game_data/combatant/robots_boss.tres" id="enemy"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -33,6 +34,7 @@ answers = PackedStringArray("robot", "wheel", "button", "a fast robot", "a heavy
 [resource]
 script = ExtResource("level")
 id = "robots_boss"
+boss_combatant = ExtResource("enemy")
 display_name = "Главный сборщик"
 description = "Огромный робот охраняет выход с фабрики. Ответь на вопросы, чтобы панда разбила его механизмы."
 topic_tag = "Босс · повторение английского"

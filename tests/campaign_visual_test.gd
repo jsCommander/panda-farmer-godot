@@ -21,18 +21,18 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await get_tree().create_timer(0.2).timeout
 	await _capture("01-map")
-	var view: Control = map.get_node("CanvasLayer/MapCanvas")
+	var view: Control = map.get_node("UI/MapCanvas")
 	# Preview a star gate without waiting for a long trip across the entire island.
 	map._selected = DR.campaign.zones[1].levels[0]
 	map._show_card()
 	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("10 ★"))
-	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("0/7"))
+	assert(view.get_node("LevelCard/Content/LevelDescription").text.contains("0/7"))
 	await _capture("01-zone-star-gate")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
 		PD.profile.stars[lesson.id] = 2
 	SB.profile_changed.emit()
-	assert(view.get_node("LevelCard/Content/PlayButton").disabled)
-	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("5/7"))
+	assert(not view.get_node("LevelCard/Content/PlayButton").visible)
+	assert(view.get_node("LevelCard/Content/LevelDescription").text.contains("5/7"))
 	await _capture("01-enough-stars-missing-levels")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	SB.profile_changed.emit()
@@ -113,7 +113,7 @@ func _run() -> void:
 	var effect: SkillEffect = load("res://components/effects/skill_effect.tscn").instantiate()
 	get_tree().current_scene.add_child(effect)
 	var targets: Array[Vector2] = [Vector2(850, 700), Vector2(1160, 700), Vector2(1470, 700)]
-	for skill: SkillData in DR.skills.values():
+	for skill: SkillData in DR.loadout_skills():
 		effect.play(skill, Vector2(350, 650), targets, 0.2)
 		await get_tree().create_timer(0.12).timeout
 		await RenderingServer.frame_post_draw
@@ -126,7 +126,7 @@ func _run() -> void:
 
 
 func _capture_new_lessons() -> void:
-	# Replace the map: its CanvasLayer would otherwise cover the battle arena.
+	# Replace the map: its UI would otherwise cover the battle arena.
 	get_tree().current_scene.queue_free()
 	await get_tree().process_frame
 	var level: Node = load(Constants.BATTLE_SCENE).instantiate()
@@ -139,13 +139,13 @@ func _capture_new_lessons() -> void:
 		var lesson: CampaignLevelData = DR.level_by_id(zone.id + "_gaps")
 		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		await _capture("09-" + lesson.id)
-		var progress: BattleProgress = level.get_node("CanvasLayer/BattleHud/BattleProgress")
+		var progress: BattleProgress = level.get_node("UI/BattleHud/BattleProgress")
 		assert(progress.total == 9 and progress.completed == 0)
-		assert(not progress.get_global_rect().intersects(level.get_node("CanvasLayer/BattleHud/QuestionPanel").get_global_rect()))
-		assert(progress.position.y <= 32 and progress.position.y + progress.size.y < level.get_node("CanvasLayer/BattleHud/QuestionPanel").position.y)
-		assert(level.get_node("CanvasLayer/BattleHud/QuestionPanel/PromptLabel").text.contains("___"))
+		assert(not progress.get_global_rect().intersects(level.get_node("UI/BattleHud/QuestionPanel").get_global_rect()))
+		assert(progress.position.y <= 32 and progress.position.y + progress.size.y < level.get_node("UI/BattleHud/QuestionPanel").position.y)
+		assert(level.get_node("UI/BattleHud/QuestionPanel/PromptLabel").text.contains("___"))
 		for index: int in controller.session.options.size():
-			assert(level.get_node("CanvasLayer/BattleHud/Answers").get_child(index).text == controller.session.options[index].answer)
+			assert(level.get_node("UI/BattleHud/Answers").get_child(index).text == controller.session.options[index].answer)
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		# Preview the final boss formation without playing the entire battle again.
 		controller.session.packs_completed = 8
@@ -171,7 +171,7 @@ func _capture_new_lessons() -> void:
 	while controller.session.defeated_count < 3:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
-	assert(level.get_node("CanvasLayer/BattleHud/BattleProgress").completed == controller.session.packs_completed)
+	assert(level.get_node("UI/BattleHud/BattleProgress").completed == controller.session.packs_completed)
 	await _capture("13-progress-partly-complete")
 
 
