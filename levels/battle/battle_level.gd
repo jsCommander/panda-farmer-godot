@@ -1,4 +1,4 @@
-extends Node2D
+extends BaseLevel
 
 # --- Exports ---
 
@@ -16,7 +16,7 @@ extends Node2D
 # --- Lifecycle ---
 
 func _ready() -> void:
-	add_to_group("level")
+	super._ready()
 	SB.map_requested.connect(_on_map_requested)
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.battle_changed.connect(_on_battle_changed)

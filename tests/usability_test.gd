@@ -25,19 +25,19 @@ func _run() -> void:
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await _layout()
-	var view: Control = map.get_node("CanvasLayer/WorldMapView")
-	var markers: Node = view.get_node("Markers")
-	for marker: LevelMarker in markers.get_children():
+	var view: Control = map.get_node("CanvasLayer/MapCanvas")
+	var markers: Array[LevelMarker] = map._markers
+	for marker: LevelMarker in markers:
 		_check(marker.size == Vector2(120, 120), "Large map touch target: " + marker.level.id)
 		_check(marker._has_point(Vector2(6, 60)) and not marker._has_point(Vector2.ZERO),
 			"Circular hit area includes padded edges but not corners: " + marker.level.id)
-		for other: LevelMarker in markers.get_children():
-			if marker.get_index() < other.get_index():
-				_check(marker.level.map_position.distance_to(other.level.map_position) >= 128.0,
+		for other: LevelMarker in markers:
+			if markers.find(marker) < markers.find(other):
+				_check(marker.center_in(view).distance_to(other.center_in(view)) >= 128.0,
 					"Map touch targets never overlap: %s / %s" % [marker.level.id, other.level.id])
 	await _capture("01-larger-map-targets")
 	# Press outside the old 72px square, through the GUI rather than emitting a signal.
-	await _click(markers.get_child(0), Vector2(6, 60))
+	await _click(markers[0], Vector2(6, 60))
 	_check(await _wait_for(func() -> bool: return view.get_node("LevelCard").visible),
 		"Padded edge tap opens the description after travel")
 	_check(get_tree().current_scene == map, "Selecting a point does not automatically start battle")
@@ -50,8 +50,8 @@ func _run() -> void:
 		get_window().size = resolution
 		await _layout()
 		for lesson: CampaignLevelData in DR.campaign.all_levels():
-			view._selected = lesson
-			view._show_card()
+			map._selected = lesson
+			map._show_card()
 			await _layout()
 			var card: Control = view.get_node("LevelCard")
 			var play: Button = card.get_node("Content/PlayButton")
@@ -65,11 +65,11 @@ func _run() -> void:
 				"Readable description text: " + lesson.id)
 			if lesson.id in ["meadow", "forest_adjectives", "pastures", "space_gaps", "numbers_boss"] and resolution.x == 960:
 				await _capture("02-small-screen-" + lesson.id)
-		view._close_card()
+		map._close_card()
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
-	view._selected = DR.campaign.zones[0].levels[0]
-	view._show_card()
+	map._selected = DR.campaign.zones[0].levels[0]
+	map._show_card()
 	await _layout()
 	# The Play button must still be the explicit way to enter the encounter.
 	await _click(view.get_node("LevelCard/Content/PlayButton"))
@@ -95,7 +95,7 @@ func _test_answers(level: Node) -> void:
 		and hud.get_global_rect().end.y - progress.get_global_rect().end.y <= 24.0,
 		"Progress stays at the bottom center with a small screen-edge margin")
 	_check(not progress.get_global_rect().intersects(hud.get_node("PlayerPanel").get_global_rect())
-		and not progress.get_global_rect().intersects(level.get_node("PauseMenuHost/MenuLayer/MenuButton").get_global_rect()),
+		and not progress.get_global_rect().intersects(level.get_node("MenuLayer/MenuButton").get_global_rect()),
 		"Bottom progress does not overlap health or the touch menu")
 	for correct: bool in [true, false]:
 		var slot: int = controller.session.options.find(controller.session.entry)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
+
+[sub_resource type="Resource" id="nouns"]
+script = ExtResource("deck")
+id = "forest_nouns"
+challenge_prompts = PackedStringArray("высокое дерево", "зелёный лист", "красное яблоко", "чистая вода")
+challenge_answers = PackedStringArray("a tall tree", "a green leaf", "a red apple", "clean water")
+master_prompts = PackedStringArray("большое зелёное дерево", "маленький зелёный лист", "большое красное яблоко", "чистая холодная вода")
+master_answers = PackedStringArray("a big green tree", "a small green leaf", "a big red apple", "clean cold water")
+title = "Лесная тропинка"
+instruction = "Найди перевод"
+prompts = PackedStringArray("дерево", "лист", "яблоко", "вода", "птица", "кролик", "цветок", "трава")
+answers = PackedStringArray("tree", "leaf", "apple", "water", "bird", "rabbit", "flower", "grass")
+
+[resource]
+script = ExtResource("level")
+id = "meadow"
+display_name = "Лесная тропинка"
+description = "Знакомимся с лесом: деревья, животные и первые английские слова."
+topic_tag = "Английский · существительные"
+encounter = ExtResource("balance")
+deck = SubResource("nouns")

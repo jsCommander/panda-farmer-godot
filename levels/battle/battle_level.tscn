@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" path="res://assets/battle/arena.svg" id="background"]
 [ext_resource type="PackedScene" path="res://components/effects/skill_effect.tscn" id="effect"]
 [ext_resource type="PackedScene" path="res://components/effects/combat_effect.tscn" id="combat_effect"]
-[ext_resource type="PackedScene" path="res://components/ui/pause_menu_host.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 
-[node name="BattleLevel" type="Node2D"]
+[node name="BattleLevel" instance=ExtResource("base")]
 script = ExtResource("level")
+in_battle = true
 battle = ExtResource("data")
 
 [node name="Background" type="Sprite2D" parent="."]
@@ -75,5 +76,3 @@ unique_name_in_owner = true
 
 [node name="CombatEffect" parent="Arena" instance=ExtResource("combat_effect")]
 unique_name_in_owner = true
-
-[node name="PauseMenuHost" parent="." instance=ExtResource("pause")]

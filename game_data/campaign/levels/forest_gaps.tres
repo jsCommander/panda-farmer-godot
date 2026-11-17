@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
+
+[sub_resource type="Resource" id="gaps"]
+script = ExtResource("deck")
+id = "forest_gaps"
+challenge_prompts = PackedStringArray("Среди берёз выросло высокое ___ с желудями.", "Осенью зелёный ___ желтеет и падает.", "После дождя корни впитывают ___ из почвы.", "Из бутона распускается яркий ___.")
+challenge_answers = PackedStringArray("tree", "leaf", "water", "flower")
+master_prompts = PackedStringArray("Кролик вышел на поляну и ест зелёную ___ под ногами.", "У дуба есть корни и высокий ствол: дуб — это ___.", "В ручье журчит чистая ___, которую пьёт птица.", "Из ствола в сторону растёт деревянная ___ с листьями.")
+master_answers = PackedStringArray("grass", "tree", "water", "branch")
+title = "Пропавшие слова"
+instruction = "Заполни пропуск английским словом"
+prompts = PackedStringArray("Дуб — это большое ___.", "На ветке дерева растёт зелёный ___.", "На яблоне созрело красное ___.", "Чтобы напиться, панда пьёт ___.", "На ветке сидит и чирикает ___.", "Морковку грызёт ушастый ___.", "На клумбе распустился красивый ___.", "На поляне под ногами растёт зелёная ___.")
+answers = PackedStringArray("tree", "leaf", "apple", "water", "bird", "rabbit", "flower", "grass")
+
+[resource]
+script = ExtResource("level")
+id = "forest_gaps"
+display_name = "Пропавшие слова"
+description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
+topic_tag = "Английский · слово в контексте"
+encounter = ExtResource("balance")
+deck = SubResource("gaps")

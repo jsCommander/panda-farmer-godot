@@ -42,11 +42,55 @@ shadow; overhead statuses also have no white badge backgrounds. Stats and
 skills occupy separate white HUD panels, stats above skills. The panda keeps
 its health bar without a numeric caption, and ordinary enemy floor shadows
 are darker; player/boss shadow behavior is unchanged. Gold is no longer inside
-the panda HP panel; gold and profile stars have separate compact white blocks
-at the battle's lower left. The map uses the same counter style, two
-content-sized panels separated by 14 px instead of fixed distant coordinates.
-Gameplay and saves are untouched. No Godot execution, software tests or APK
-build for these changes.
+the panda HP panel; gold and profile stars share **one compact white wallet
+panel** at the battle's lower left. The map uses the same common panel style.
+Each wallet has two icon-plus-number groups separated by 24 px, without
+individual backing panels, borders or a divider. Panel width follows content;
+HP, stats and skills remain separate. Counter signals and the coin-flight
+target retain their existing unique node references.
+
+Both wallet layouts were checked in real graphical startup renders with
+Godot 4.7.2 and `--test-profile`, without real save access. Screenshots:
+`releases/ui-review/wallet-shared-v1/{map,battle}00000007.png`. This covers
+initial rendering, not a full playthrough or test suite. Existing forced-exit
+ObjectDB/resource warnings remain. No software test suites or APK build.
+
+## Round level and boss markers (OpenAI v1, connected)
+
+See `MAP_MARKERS.ru.md` for two generated circle sprites: a plain green level
+ring and a thicker golden boss ring displayed 25% larger, both with opaque
+white centers. Crown rendering is removed; locked levels of both types use
+neutral gray versions with a lock overlay, including gray hover/focus outlines.
+The boss keeps its larger size and thicker rim while locked. Gray variants
+are derived locally without additional API requests; white centers and alpha
+are retained. The 120×120 circular touch targets and selection/focus feedback remain.
+The same single 35-level route now uses separated antialiased round dots,
+with spacing outside each marker's actual radius rather than solid lines.
+Authored level coordinates, route order, star gates and progression are unchanged.
+Following the later map-cleanup request, island-name and locked-zone text badges
+are removed; level titles and unlock explanations remain in the level cards.
+The map panda now stands with the midpoint of its feet on the node center:
+the old (-42, -3) world offset is removed from placement, travel and retargeting.
+Only the map rig's local rest position is adjusted; battle/shop rigs are unchanged.
+
+Prompts/settings: `openai_map_marker_style.prompt.txt` and
+`openai_map_marker_assets.json`. Both one-shot requests received the four
+actual original reference PNGs plus the approved forest background.
+Settings: `gpt-image-2.6-sunburst`, high, low complexity, transparent 1024×1024;
+locally normalized to 256×256 with a 224 px silhouette. No retries/rerolls;
+estimated standard token cost **$0.138282**, not an invoice. Sources, metadata,
+contact sheet and current-coordinate map composition are under ignored
+`releases/art-openai/map-markers-v1/`. Previews are asset compositions, not
+runtime screenshots; `markers_review_locked.png` is the current state review.
+After the integration request, all four marker sprites were imported and the
+actual main map was launched graphically in Godot 4.7.2 with `--test-profile`.
+`runtime-map-integrated00000007.png` is a real 1280×720 game-rendered frame,
+not a composition. A stale boss-art validation rule was corrected to check
+the authored boss-part roster instead of the expanded ordinary enemy count;
+all five bosses retain three parts and campaign startup no longer logs errors.
+Verification covers startup/rendering, not a complete playthrough or test suite.
+Forced `--quit-after` still reports resource/ObjectDB cleanup warnings at exit;
+see `MAP_MARKERS.ru.md`. No software test suites, APK build or real save access.
 
 ## Modular archipelago and interface icons (OpenAI v1, approved and connected)
 
@@ -58,8 +102,11 @@ symbol are saved under ignored `releases/art-openai/archipelago-v1/`.
 Following the user's installation approval, the separate map layers are now
 installed under `assets/battle/world_map/`. Each active zone supplies an island
 texture and rectangle to the existing single world map; all level positions,
-the continuous route and progression rules are unchanged. Zone labels alone
-were moved into open areas of the new islands.
+the continuous route and progression rules are unchanged. Zone labels were
+originally moved into open areas, then removed following the user's clarification.
+Current map startup screenshot after centering the panda and removing island
+labels: `releases/ui-review/map-centered-panda-v1/map00000007.png`, captured
+graphically with `--test-profile` without accessing real saves.
 
 Locally normalized 256 × 256 transparent UI and skill icons are installed under
 `assets/battle/icons/rough/` and `assets/battle/icons/skills/`. They are wired to

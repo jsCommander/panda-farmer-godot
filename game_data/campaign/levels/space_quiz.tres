@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+
+[sub_resource type="Resource" id="quiz"]
+script = ExtResource("deck")
+id = "space_quiz"
+challenge_prompts = PackedStringArray("Почему Луна видна ночью?", "Сколько длится один оборот Земли вокруг Солнца?", "Почему на Луне нельзя дышать без скафандра?", "Какая сила удерживает Луну возле Земли?")
+challenge_answers = PackedStringArray("It reflects sunlight", "One year", "There is no breathable air", "Gravity")
+master_prompts = PackedStringArray("Почему на Земле бывают времена года?", "Что находится между Марсом и Юпитером?", "Почему Солнце кажется больше других звёзд?", "Как называют путь планеты вокруг звезды?")
+master_answers = PackedStringArray("Earth's axis is tilted", "The asteroid belt", "It is much closer", "An orbit")
+title = "Тайны космоса"
+instruction = "Выбери ответ на английском"
+prompts = PackedStringArray("Вокруг чего вращается Земля?", "Что такое Луна?", "Какая звезда ближе всего к Земле?", "Почему на Земле сменяются день и ночь?", "Как называют человека, летящего в космос?", "Какая планета известна большими кольцами?", "Что удерживает нас на поверхности Земли?", "Что защищает космонавта снаружи корабля?")
+answers = PackedStringArray("Around the Sun", "Earth's natural satellite", "The Sun", "Earth rotates", "An astronaut", "Saturn", "Gravity", "A spacesuit")
+
+[resource]
+script = ExtResource("level")
+id = "space_quiz"
+display_name = "Тайны космоса"
+description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
+topic_tag = "Окружающий мир · космос"
+encounter = ExtResource("balance")
+deck = SubResource("quiz")

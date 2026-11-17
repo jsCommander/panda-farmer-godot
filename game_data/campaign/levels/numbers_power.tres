@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("deck")
+id = "numbers_power"
+challenge_prompts = PackedStringArray("7 × 9", "8 × 7", "9 × 8", "6 × 8")
+challenge_answers = PackedStringArray("63", "56", "72", "48")
+master_prompts = PackedStringArray("7 × 9 − 8", "8 × 7 + 9", "9 × 8 − 6", "6 × 8 + 9")
+master_answers = PackedStringArray("55", "65", "66", "57")
+title = "Числовая электростанция"
+instruction = "Реши пример"
+prompts = PackedStringArray("6 × 6", "6 × 7", "7 × 7", "7 × 8", "8 × 8", "8 × 9", "9 × 9", "6 × 9")
+answers = PackedStringArray("36", "42", "49", "56", "64", "72", "81", "54")
+
+[resource]
+script = ExtResource("level")
+id = "numbers_power"
+display_name = "Числовая электростанция"
+description = "Включаем энергоблоки и знакомимся с умножением на 6, 7, 8 и 9."
+topic_tag = "Математика · таблица умножения"
+encounter = ExtResource("balance")
+deck = SubResource("power")

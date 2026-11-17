@@ -3,6 +3,7 @@
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [node name="LevelMarker" type="Button"]
+z_index = 2
 custom_minimum_size = Vector2(120, 120)
 offset_right = 120.0
 offset_bottom = 120.0

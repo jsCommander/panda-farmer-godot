@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
+
+[sub_resource type="Resource" id="verbs"]
+script = ExtResource("deck")
+id = "forest_verbs"
+challenge_prompts = PackedStringArray("быстро бегать", "высоко прыгать", "есть яблоко", "пить воду")
+challenge_answers = PackedStringArray("run fast", "jump high", "eat an apple", "drink water")
+master_prompts = PackedStringArray("бегать по траве", "прыгать под деревом", "есть красное яблоко", "пить холодную воду")
+master_answers = PackedStringArray("run on the grass", "jump under a tree", "eat a red apple", "drink cold water")
+title = "Кто что делает"
+instruction = "Найди перевод действия"
+prompts = PackedStringArray("бегать", "прыгать", "есть", "пить", "спать", "расти", "смотреть", "играть")
+answers = PackedStringArray("run", "jump", "eat", "drink", "sleep", "grow", "look", "play")
+
+[resource]
+script = ExtResource("level")
+id = "forest_verbs"
+display_name = "Кто что делает"
+description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
+topic_tag = "Английский · глаголы"
+encounter = ExtResource("balance")
+deck = SubResource("verbs")

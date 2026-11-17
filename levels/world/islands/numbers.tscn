@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3]
+[ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
+[ext_resource type="Resource" path="res://game_data/campaign/zones/numbers.tres" id="zone"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/numbers.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
+[ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_addition.tres" id="addition"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_subtraction.tres" id="subtraction"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_multiplication.tres" id="multiplication"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_power.tres" id="power"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_problems.tres" id="problems"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_boss.tres" id="boss"]
+
+[node name="Numbers" type="TextureRect"]
+offset_right = 820.0
+offset_bottom = 410.0
+mouse_filter = 2
+texture = ExtResource("art")
+expand_mode = 1
+script = ExtResource("island")
+zone = ExtResource("zone")
+
+[node name="Route" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("route")
+
+[node name="NumbersAddition" parent="." instance=ExtResource("marker")]
+offset_left = 650.0
+offset_top = 140.0
+offset_right = 770.0
+offset_bottom = 260.0
+level = ExtResource("addition")
+color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="NumbersSubtraction" parent="." instance=ExtResource("marker")]
+offset_left = 525.0
+offset_top = 55.0
+offset_right = 645.0
+offset_bottom = 175.0
+level = ExtResource("subtraction")
+color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="NumbersMultiplication" parent="." instance=ExtResource("marker")]
+offset_left = 385.0
+offset_top = 0.0
+offset_right = 505.0
+offset_bottom = 120.0
+level = ExtResource("multiplication")
+color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="NumbersPower" parent="." instance=ExtResource("marker")]
+offset_left = 250.0
+offset_top = 45.0
+offset_right = 370.0
+offset_bottom = 165.0
+level = ExtResource("power")
+color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="NumbersProblems" parent="." instance=ExtResource("marker")]
+offset_left = 100.0
+offset_top = 115.0
+offset_right = 220.0
+offset_bottom = 235.0
+level = ExtResource("problems")
+color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="NumbersGaps" parent="." instance=ExtResource("marker")]
+offset_left = 130.0
+offset_top = 255.0
+offset_right = 250.0
+offset_bottom = 375.0
+level = ExtResource("gaps")
+color = Color(0.71, 0.51, 0.29, 1)
+
+[node name="NumbersBoss" parent="." instance=ExtResource("marker")]
+offset_left = 295.0
+offset_top = 225.0
+offset_right = 415.0
+offset_bottom = 345.0
+level = ExtResource("boss")
+color = Color(0.71, 0.51, 0.29, 1)

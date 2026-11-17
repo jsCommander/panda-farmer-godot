@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+
+[sub_resource type="Resource" id="verbs"]
+script = ExtResource("deck")
+id = "robots_verbs"
+challenge_prompts = PackedStringArray("Робот толкает коробку.", "Открой дверь ключом.", "Нажми зелёную кнопку.", "Останови тележку.")
+challenge_answers = PackedStringArray("The robot pushes a box.", "Open the door with the key.", "Press the green button.", "Stop the cart.")
+master_prompts = PackedStringArray("Открой большую красную дверь.", "Медленно толкай тяжёлую коробку.", "Нажми маленькую зелёную кнопку.", "Построй новую дверь для робота.")
+master_answers = PackedStringArray("Open the big red door.", "Slowly push the heavy box.", "Press the small green button.", "Build a new door for the robot.")
+title = "Сборочный цех"
+instruction = "Найди перевод действия"
+prompts = PackedStringArray("строить", "двигаться", "открыть дверь", "закрыть дверь", "толкать", "тянуть", "нажать кнопку", "остановиться")
+answers = PackedStringArray("build", "move", "open the door", "close the door", "push", "pull", "press the button", "stop")
+
+[resource]
+script = ExtResource("level")
+id = "robots_verbs"
+display_name = "Сборочный цех"
+description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
+topic_tag = "Английский · глаголы"
+encounter = ExtResource("balance")
+deck = SubResource("verbs")

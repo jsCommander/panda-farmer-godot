@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+
+[sub_resource type="Resource" id="quiz"]
+script = ExtResource("deck")
+id = "robots_quiz"
+challenge_prompts = PackedStringArray("Чем собрать рассыпанные железные скрепки?", "Что нужно лампе вместо разрядившегося источника питания?", "Какой прибор поможет проверить длину новой детали?", "Какие детали передают вращение, цепляясь зубцами?")
+challenge_answers = PackedStringArray("A magnet", "A battery", "A ruler", "Gears")
+master_prompts = PackedStringArray("Что безопаснее сделать перед ремонтом лампы?", "Почему тележку с колёсами легче перемещать?", "Что нужно заменить, если батарейка разрядилась?", "Чем роботу измерить расстояние до препятствия?")
+master_answers = PackedStringArray("Turn off the power", "Wheels help it roll", "The battery", "A distance sensor")
+title = "Как это работает"
+instruction = "Выбери ответ на английском"
+prompts = PackedStringArray("Что притягивает железные скрепки?", "Что помогает тележке катиться?", "Что даёт лампе электрическую энергию?", "Что передают сцепленные шестерёнки?", "Чем измеряют длину детали?", "Как называется путь электрического тока?", "Для чего роботу нужен датчик света?", "Что нужно сделать перед ремонтом прибора?")
+answers = PackedStringArray("A magnet", "Wheels", "A battery", "Rotation", "A ruler", "An electric circuit", "To measure light", "Turn off the power")
+
+[resource]
+script = ExtResource("level")
+id = "robots_quiz"
+display_name = "Как это работает"
+description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
+topic_tag = "Окружающий мир · механизмы"
+encounter = ExtResource("balance")
+deck = SubResource("quiz")

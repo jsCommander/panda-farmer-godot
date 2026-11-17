@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
+
+[sub_resource type="Resource" id="multiplication"]
+script = ExtResource("deck")
+id = "numbers_multiplication"
+challenge_prompts = PackedStringArray("3 × 7", "4 × 8", "3 × 9", "4 × 9")
+challenge_answers = PackedStringArray("21", "32", "27", "36")
+master_prompts = PackedStringArray("3 × 7 + 5", "4 × 8 − 5", "3 × 9 + 8", "4 × 9 − 7")
+master_answers = PackedStringArray("26", "27", "35", "29")
+title = "Машины умножения"
+instruction = "Реши пример"
+prompts = PackedStringArray("3 × 2", "3 × 3", "3 × 4", "3 × 5", "3 × 6", "4 × 4", "4 × 5", "4 × 6")
+answers = PackedStringArray("6", "9", "12", "15", "18", "16", "20", "24")
+
+[resource]
+script = ExtResource("level")
+id = "numbers_multiplication"
+display_name = "Машины умножения"
+description = "Продолжаем таблицу умножения: группы по три и по четыре."
+topic_tag = "Математика · умножение ×3, ×4"
+encounter = ExtResource("balance")
+deck = SubResource("multiplication")

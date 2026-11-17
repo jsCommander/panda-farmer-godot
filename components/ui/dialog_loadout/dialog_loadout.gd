@@ -1,4 +1,4 @@
-extends Control
+extends BaseDialog
 
 # --- Constants ---
 
@@ -16,24 +16,14 @@ var _selected_slot: int = 0
 # --- Lifecycle ---
 
 func _ready() -> void:
-	SB.loadout_requested.connect(_on_open_requested)
 	SB.profile_changed.connect(_refresh)
-	%CloseButton.pressed.connect(hide)
+	%CloseButton.pressed.connect(func() -> void: close_dialog({}))
 	for index: int in slots.size():
 		slots[index].pressed.connect(_on_slot_selected.bind(index))
-	hide()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		hide()
+	_refresh()
+	%CloseButton.grab_focus()
 
 # --- Handlers ---
-
-func _on_open_requested() -> void:
-	_refresh()
-	show()
 
 
 func _on_slot_selected(index: int) -> void:

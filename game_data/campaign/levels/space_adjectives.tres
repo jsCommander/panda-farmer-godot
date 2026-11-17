@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+
+[sub_resource type="Resource" id="adjectives"]
+script = ExtResource("deck")
+id = "space_adjectives"
+challenge_prompts = PackedStringArray("маленькая яркая звезда", "большая далёкая планета", "холодная тёмная луна", "большая быстрая ракета")
+challenge_answers = PackedStringArray("a small bright star", "a big distant planet", "a cold dark moon", "a big fast rocket")
+master_prompts = PackedStringArray("Эта звезда ярче той.", "Эта планета дальше той.", "Эта луна холоднее той.", "Эта ракета больше той.")
+master_answers = PackedStringArray("This star is brighter than that one.", "This planet is farther away than that one.", "This moon is colder than that one.", "This rocket is bigger than that one.")
+title = "Далёкие миры"
+instruction = "Найди перевод"
+prompts = PackedStringArray("яркая звезда", "тёмное небо", "близкая планета", "далёкая планета", "горячее Солнце", "холодная луна", "большая ракета", "маленькая звезда")
+answers = PackedStringArray("a bright star", "a dark sky", "a near planet", "a far planet", "the hot Sun", "a cold moon", "a big rocket", "a small star")
+
+[resource]
+script = ExtResource("level")
+id = "space_adjectives"
+display_name = "Далёкие миры"
+description = "Учимся описывать звёзды и планеты: яркие, далёкие, горячие и холодные."
+topic_tag = "Английский · прилагательные"
+encounter = ExtResource("balance")
+deck = SubResource("adjectives")

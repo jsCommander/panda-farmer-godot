@@ -1,182 +1,14 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_forest.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_forest.svg" id="parts"]
-[ext_resource type="Texture2D" path="res://assets/battle/world_map/forest.png" id="island"]
-
-[sub_resource type="AtlasTexture" id="part_left"]
-atlas = ExtResource("parts")
-region = Rect2(0, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_core"]
-atlas = ExtResource("parts")
-region = Rect2(170, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_right"]
-atlas = ExtResource("parts")
-region = Rect2(340, 0, 170, 170)
-
-[sub_resource type="Resource" id="nouns"]
-script = ExtResource("deck")
-id = "forest_nouns"
-challenge_prompts = PackedStringArray("высокое дерево", "зелёный лист", "красное яблоко", "чистая вода")
-challenge_answers = PackedStringArray("a tall tree", "a green leaf", "a red apple", "clean water")
-master_prompts = PackedStringArray("большое зелёное дерево", "маленький зелёный лист", "большое красное яблоко", "чистая холодная вода")
-master_answers = PackedStringArray("a big green tree", "a small green leaf", "a big red apple", "clean cold water")
-title = "Лесная тропинка"
-instruction = "Найди перевод"
-prompts = PackedStringArray("дерево", "лист", "яблоко", "вода", "птица", "кролик", "цветок", "трава")
-answers = PackedStringArray("tree", "leaf", "apple", "water", "bird", "rabbit", "flower", "grass")
-
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-id = "forest_adjectives"
-challenge_prompts = PackedStringArray("большое зелёное дерево", "маленький белый кролик", "длинная тонкая ветка", "мягкая зелёная трава")
-challenge_answers = PackedStringArray("a big green tree", "a small white rabbit", "a long thin branch", "soft green grass")
-master_prompts = PackedStringArray("большое высокое дерево", "маленький мягкий кролик", "короткая зелёная ветка", "большой твёрдый камень")
-master_answers = PackedStringArray("a big tall tree", "a small soft rabbit", "a short green branch", "a big hard stone")
-title = "Большие и маленькие"
-instruction = "Найди перевод"
-prompts = PackedStringArray("большое дерево", "маленький кролик", "высокое дерево", "короткая ветка", "зелёный лист", "красное яблоко", "мягкая трава", "твёрдый камень")
-answers = PackedStringArray("a big tree", "a small rabbit", "a tall tree", "a short branch", "a green leaf", "a red apple", "soft grass", "a hard stone")
-
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-id = "forest_verbs"
-challenge_prompts = PackedStringArray("быстро бегать", "высоко прыгать", "есть яблоко", "пить воду")
-challenge_answers = PackedStringArray("run fast", "jump high", "eat an apple", "drink water")
-master_prompts = PackedStringArray("бегать по траве", "прыгать под деревом", "есть красное яблоко", "пить холодную воду")
-master_answers = PackedStringArray("run on the grass", "jump under a tree", "eat a red apple", "drink cold water")
-title = "Кто что делает"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("бегать", "прыгать", "есть", "пить", "спать", "расти", "смотреть", "играть")
-answers = PackedStringArray("run", "jump", "eat", "drink", "sleep", "grow", "look", "play")
-
-[sub_resource type="Resource" id="math"]
-script = ExtResource("deck")
-id = "forest_math"
-challenge_prompts = PackedStringArray("9 + 8", "16 − 7", "8 + 6", "20 − 8")
-challenge_answers = PackedStringArray("17", "9", "14", "12")
-master_prompts = PackedStringArray("7 + 8 − 4", "18 − 9 + 5", "6 + 7 + 3", "20 − 6 − 5")
-master_answers = PackedStringArray("11", "14", "16", "9")
-title = "Лесные запасы"
-instruction = "Реши пример"
-prompts = PackedStringArray("2 + 3", "7 − 3", "6 + 2", "9 − 3", "8 + 5", "14 − 5", "7 + 8", "18 − 6")
-answers = PackedStringArray("5", "4", "8", "6", "13", "9", "15", "12")
-
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-id = "forest_quiz"
-challenge_prompts = PackedStringArray("Почему растение вянет без полива?", "Как корни помогают дереву во время ветра?", "Зачем пчела летит к цветку?", "Откуда появляется молодое растение?")
-challenge_answers = PackedStringArray("It needs water", "They hold it in the soil", "To collect nectar", "From a seed")
-master_prompts = PackedStringArray("Какая часть дерева держит его в земле и впитывает воду?", "Кем станет гусеница после превращения?", "Кто опыляет цветы, когда собирает нектар?", "Что помогает рыбе получать воздух из воды?")
-master_answers = PackedStringArray("Roots", "A butterfly", "A bee", "Gills")
-title = "Секреты леса"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Что впитывает воду из почвы?", "Во что превращается гусеница?", "Что нужно растению для питья?", "Кто вьёт гнездо?", "Где белка может устроить дом?", "Что вырастает из жёлудя?", "Кто опыляет цветы?", "Что помогает рыбе дышать?")
-answers = PackedStringArray("Roots", "A butterfly", "Water", "A bird", "In a tree hollow", "An oak tree", "A bee", "Gills")
-
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-id = "forest_gaps"
-challenge_prompts = PackedStringArray("Среди берёз выросло высокое ___ с желудями.", "Осенью зелёный ___ желтеет и падает.", "После дождя корни впитывают ___ из почвы.", "Из бутона распускается яркий ___.")
-challenge_answers = PackedStringArray("tree", "leaf", "water", "flower")
-master_prompts = PackedStringArray("Кролик вышел на поляну и ест зелёную ___ под ногами.", "У дуба есть корни и высокий ствол: дуб — это ___.", "В ручье журчит чистая ___, которую пьёт птица.", "Из ствола в сторону растёт деревянная ___ с листьями.")
-master_answers = PackedStringArray("grass", "tree", "water", "branch")
-title = "Пропавшие слова"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Дуб — это большое ___.", "На ветке дерева растёт зелёный ___.", "На яблоне созрело красное ___.", "Чтобы напиться, панда пьёт ___.", "На ветке сидит и чирикает ___.", "Морковку грызёт ушастый ___.", "На клумбе распустился красивый ___.", "На поляне под ногами растёт зелёная ___.")
-answers = PackedStringArray("tree", "leaf", "apple", "water", "bird", "rabbit", "flower", "grass")
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-id = "forest_review"
-challenge_prompts = PackedStringArray("маленькая птица", "прыгать по траве", "зелёный лист", "есть яблоко")
-challenge_answers = PackedStringArray("a small bird", "jump on the grass", "a green leaf", "eat an apple")
-master_prompts = PackedStringArray("маленькая белая птица", "прыгать по зелёной траве", "маленький зелёный лист", "есть большое красное яблоко")
-master_answers = PackedStringArray("a small white bird", "jump on green grass", "a small green leaf", "eat a big red apple")
-title = "Хранитель леса"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("дерево", "птица", "цветок", "маленький кролик", "зелёный лист", "красное яблоко", "прыгать", "пить", "спать", "расти")
-answers = PackedStringArray("tree", "bird", "flower", "a small rabbit", "a green leaf", "a red apple", "jump", "drink", "sleep", "grow")
-
-[sub_resource type="Resource" id="l1"]
-script = ExtResource("level")
-id = "meadow"
-display_name = "Лесная тропинка"
-description = "Знакомимся с лесом: деревья, животные и первые английские слова."
-topic_tag = "Английский · существительные"
-map_position = Vector2(170, 415)
-encounter = ExtResource("balance")
-deck = SubResource("nouns")
-
-[sub_resource type="Resource" id="l2"]
-script = ExtResource("level")
-id = "forest_adjectives"
-display_name = "Большие и маленькие"
-description = "Учимся описывать предметы: размер, цвет и простые сочетания слов."
-topic_tag = "Английский · прилагательные"
-map_position = Vector2(270, 320)
-encounter = ExtResource("balance")
-deck = SubResource("adjectives")
-
-[sub_resource type="Resource" id="l3"]
-script = ExtResource("level")
-id = "forest_verbs"
-display_name = "Кто что делает"
-description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
-topic_tag = "Английский · глаголы"
-map_position = Vector2(405, 350)
-encounter = ExtResource("balance")
-deck = SubResource("verbs")
-
-[sub_resource type="Resource" id="l4"]
-script = ExtResource("level")
-id = "forest_math"
-display_name = "Лесные запасы"
-description = "Помоги собрать запасы: складываем и вычитаем в пределах двадцати."
-topic_tag = "Математика · счёт до 20"
-map_position = Vector2(490, 455)
-encounter = ExtResource("balance")
-deck = SubResource("math")
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("level")
-id = "forest_quiz"
-display_name = "Секреты леса"
-description = "Узнай, как живут растения и животные и что помогает им расти."
-topic_tag = "Окружающий мир · природа"
-map_position = Vector2(300, 520)
-encounter = ExtResource("balance")
-deck = SubResource("quiz")
-
-[sub_resource type="Resource" id="l_gaps"]
-script = ExtResource("level")
-id = "forest_gaps"
-display_name = "Пропавшие слова"
-description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
-topic_tag = "Английский · слово в контексте"
-map_position = Vector2(425, 610)
-encounter = ExtResource("balance")
-deck = SubResource("gaps")
-
-[sub_resource type="Resource" id="l6"]
-script = ExtResource("level")
-id = "forest_boss"
-display_name = "Хранитель леса"
-description = "Древень преградил путь. Вспомни знакомые слова: панда сама выберет цель для удара."
-topic_tag = "Босс · повторение английского"
-map_position = Vector2(565, 565)
-encounter = ExtResource("balance")
-deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_target_rig = ExtResource("target")
-boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+[ext_resource type="Resource" path="res://game_data/campaign/levels/meadow.tres" id="l1"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_adjectives.tres" id="l2"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_verbs.tres" id="l3"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_math.tres" id="l4"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_quiz.tres" id="l5"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_gaps.tres" id="l_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_boss.tres" id="l6"]
 
 [resource]
 script = ExtResource("zone")
@@ -185,8 +17,5 @@ display_name = "Живой лес"
 theme_name = "Природа"
 description = "Первые слова и открытия на лесных тропинках."
 encounter = ExtResource("balance")
-map_position = Vector2(240, 410)
-island_texture = ExtResource("island")
-island_rect = Rect2(70, 200, 565, 460)
 color = Color(0.37, 0.59, 0.35, 1)
-levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

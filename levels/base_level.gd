@@ -1,12 +1,13 @@
-extends Node
+class_name BaseLevel extends Node2D
 
 const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/dialog_pause.tscn")
-@export var in_battle: bool = true
+@export var in_battle: bool = false
 @onready var dialog_manager: DialogManager = %DialogManager
 @onready var menu_button: Button = %MenuButton
 
 
 func _ready() -> void:
+	add_to_group("level")
 	menu_button.visible = in_battle
 	menu_button.pressed.connect(open_pause)
 
@@ -17,12 +18,17 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		open_pause()
 
 
-func open_pause() -> void:
+func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
 	if dialog_manager.is_open:
-		return
+		return {}
 	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
-	var result: Dictionary = await dialog_manager.open_dialog(PAUSE, {"in_battle": in_battle}, true)
+	var result: Dictionary = await dialog_manager.open_dialog(scene, data, true)
 	AM.play_ui_sfx(Constants.Sfx.MENU_CLOSE)
+	return result
+
+
+func open_pause() -> void:
+	var result: Dictionary = await open_modal(PAUSE, {"in_battle": in_battle})
 	if result.get("restart"):
 		SB.restart_requested.emit()
 	elif result.get("map"):

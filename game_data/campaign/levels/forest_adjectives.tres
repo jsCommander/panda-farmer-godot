@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
+
+[sub_resource type="Resource" id="adjectives"]
+script = ExtResource("deck")
+id = "forest_adjectives"
+challenge_prompts = PackedStringArray("большое зелёное дерево", "маленький белый кролик", "длинная тонкая ветка", "мягкая зелёная трава")
+challenge_answers = PackedStringArray("a big green tree", "a small white rabbit", "a long thin branch", "soft green grass")
+master_prompts = PackedStringArray("большое высокое дерево", "маленький мягкий кролик", "короткая зелёная ветка", "большой твёрдый камень")
+master_answers = PackedStringArray("a big tall tree", "a small soft rabbit", "a short green branch", "a big hard stone")
+title = "Большие и маленькие"
+instruction = "Найди перевод"
+prompts = PackedStringArray("большое дерево", "маленький кролик", "высокое дерево", "короткая ветка", "зелёный лист", "красное яблоко", "мягкая трава", "твёрдый камень")
+answers = PackedStringArray("a big tree", "a small rabbit", "a tall tree", "a short branch", "a green leaf", "a red apple", "soft grass", "a hard stone")
+
+[resource]
+script = ExtResource("level")
+id = "forest_adjectives"
+display_name = "Большие и маленькие"
+description = "Учимся описывать предметы: размер, цвет и простые сочетания слов."
+topic_tag = "Английский · прилагательные"
+encounter = ExtResource("balance")
+deck = SubResource("adjectives")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
+
+[sub_resource type="Resource" id="problems"]
+script = ExtResource("deck")
+id = "numbers_problems"
+challenge_prompts = PackedStringArray("В 7 коробках по 8 мячей. Сколько всего?", "Было 95 монет, потратили 37. Сколько осталось?", "Привезли 48 книг и ещё 37. Сколько всего?", "В 9 рядах по 6 деревьев. Сколько всего?")
+challenge_answers = PackedStringArray("56", "58", "85", "54")
+master_prompts = PackedStringArray("В 7 коробках по 8 мячей. 19 отдали. Сколько осталось?", "Было 95 монет. Потратили 37, нашли 28. Сколько стало?", "Привезли 48 и 37 книг. 26 раздали. Сколько осталось?", "В 9 рядах по 6 деревьев. Посадили ещё 17. Сколько стало?")
+master_answers = PackedStringArray("37", "86", "59", "71")
+title = "Задачи жителей"
+instruction = "Реши задачу"
+prompts = PackedStringArray("В 3 коробках по 4 мяча. Сколько мячей?", "Было 35 монет, потратили 18. Сколько осталось?", "У 5 роботов по 2 колеса. Сколько колёс?", "24 яблока и ещё 19. Сколько всего?", "В 6 рядах по 5 деревьев. Сколько деревьев?", "Было 62 детали, взяли 28. Сколько осталось?", "У 4 пауков по 8 ног. Сколько ног?", "Было 47 книг, привезли 26. Сколько стало?")
+answers = PackedStringArray("12", "17", "10", "43", "30", "34", "32", "73")
+
+[resource]
+script = ExtResource("level")
+id = "numbers_problems"
+display_name = "Задачи жителей"
+description = "Помогаем жителям города: читаем короткую задачу и выбираем действие."
+topic_tag = "Математика · текстовые задачи"
+encounter = ExtResource("balance")
+deck = SubResource("problems")

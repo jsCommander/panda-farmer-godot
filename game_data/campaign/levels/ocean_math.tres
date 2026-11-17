@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+
+[sub_resource type="Resource" id="math"]
+script = ExtResource("deck")
+id = "ocean_math"
+challenge_prompts = PackedStringArray("58 + 37", "94 − 48", "67 + 26", "83 − 57")
+challenge_answers = PackedStringArray("95", "46", "93", "26")
+master_prompts = PackedStringArray("58 + 37 − 28", "94 − 48 + 19", "67 + 26 − 35", "83 − 57 + 38")
+master_answers = PackedStringArray("67", "65", "58", "64")
+title = "Сундуки сокровищ"
+instruction = "Реши пример"
+prompts = PackedStringArray("27 + 15", "42 − 18", "36 + 27", "73 − 28", "48 + 16", "61 − 34", "59 + 24", "82 − 46")
+answers = PackedStringArray("42", "24", "63", "45", "64", "27", "83", "36")
+
+[resource]
+script = ExtResource("level")
+id = "ocean_math"
+display_name = "Сундуки сокровищ"
+description = "Складываем и вычитаем двузначные числа с переходом через десяток."
+topic_tag = "Математика · переход через десяток"
+encounter = ExtResource("balance")
+deck = SubResource("math")

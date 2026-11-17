@@ -1,13 +1,12 @@
 [gd_scene load_steps=7 format=3]
-[ext_resource type="Script" path="res://components/ui/shop_panel.gd" id="1"]
+[ext_resource type="Script" path="res://components/ui/dialog_shop/dialog_shop.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 
-[node name="ShopPanel" type="Control"]
-visible = false
+[node name="ShopDialog" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,13 +14,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
-
-[node name="Dim" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.15, 0.23, 0.17, 0.4)
 
 [node name="Panel" type="PanelContainer" parent="."]
 offset_left = 80.0
@@ -94,10 +86,8 @@ custom_minimum_size = Vector2(320, 410)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="PandaAnchor" type="Node2D" parent="Panel/Content/Body/Wardrobe/Preview"]
+[node name="PandaRig" parent="Panel/Content/Body/Wardrobe/Preview" instance=ExtResource("panda")]
 position = Vector2(160, 350)
-
-[node name="PandaRig" parent="Panel/Content/Body/Wardrobe/Preview/PandaAnchor" instance=ExtResource("panda")]
 
 [node name="Name" type="Label" parent="Panel/Content/Body/Wardrobe"]
 layout_mode = 2

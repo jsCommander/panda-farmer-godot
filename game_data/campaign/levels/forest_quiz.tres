@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
+
+[sub_resource type="Resource" id="quiz"]
+script = ExtResource("deck")
+id = "forest_quiz"
+challenge_prompts = PackedStringArray("Почему растение вянет без полива?", "Как корни помогают дереву во время ветра?", "Зачем пчела летит к цветку?", "Откуда появляется молодое растение?")
+challenge_answers = PackedStringArray("It needs water", "They hold it in the soil", "To collect nectar", "From a seed")
+master_prompts = PackedStringArray("Какая часть дерева держит его в земле и впитывает воду?", "Кем станет гусеница после превращения?", "Кто опыляет цветы, когда собирает нектар?", "Что помогает рыбе получать воздух из воды?")
+master_answers = PackedStringArray("Roots", "A butterfly", "A bee", "Gills")
+title = "Секреты леса"
+instruction = "Выбери ответ на английском"
+prompts = PackedStringArray("Что впитывает воду из почвы?", "Во что превращается гусеница?", "Что нужно растению для питья?", "Кто вьёт гнездо?", "Где белка может устроить дом?", "Что вырастает из жёлудя?", "Кто опыляет цветы?", "Что помогает рыбе дышать?")
+answers = PackedStringArray("Roots", "A butterfly", "Water", "A bird", "In a tree hollow", "An oak tree", "A bee", "Gills")
+
+[resource]
+script = ExtResource("level")
+id = "forest_quiz"
+display_name = "Секреты леса"
+description = "Узнай, как живут растения и животные и что помогает им расти."
+topic_tag = "Окружающий мир · природа"
+encounter = ExtResource("balance")
+deck = SubResource("quiz")

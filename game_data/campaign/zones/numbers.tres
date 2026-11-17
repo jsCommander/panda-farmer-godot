@@ -1,182 +1,14 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_numbers.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_numbers.svg" id="parts"]
-[ext_resource type="Texture2D" path="res://assets/battle/world_map/numbers.png" id="island"]
-
-[sub_resource type="AtlasTexture" id="part_left"]
-atlas = ExtResource("parts")
-region = Rect2(0, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_core"]
-atlas = ExtResource("parts")
-region = Rect2(170, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_right"]
-atlas = ExtResource("parts")
-region = Rect2(340, 0, 170, 170)
-
-[sub_resource type="Resource" id="addition"]
-script = ExtResource("deck")
-id = "numbers_addition"
-challenge_prompts = PackedStringArray("47 + 28", "56 + 37", "39 + 46", "68 + 24")
-challenge_answers = PackedStringArray("75", "93", "85", "92")
-master_prompts = PackedStringArray("27 + 18 + 16", "36 + 28 + 19", "25 + 37 + 14", "19 + 26 + 37")
-master_answers = PackedStringArray("61", "83", "76", "82")
-title = "Мосты суммы"
-instruction = "Реши пример"
-prompts = PackedStringArray("38 + 27", "46 + 18", "57 + 26", "29 + 34", "48 + 25", "67 + 15", "36 + 41", "58 + 26")
-answers = PackedStringArray("65", "64", "83", "63", "73", "82", "77", "84")
-
-[sub_resource type="Resource" id="subtraction"]
-script = ExtResource("deck")
-id = "numbers_subtraction"
-challenge_prompts = PackedStringArray("72 − 38", "91 − 46", "83 − 57", "64 − 29")
-challenge_answers = PackedStringArray("34", "45", "26", "35")
-master_prompts = PackedStringArray("92 − 38 − 17", "81 − 26 − 19", "93 − 47 − 19", "84 − 29 − 16")
-master_answers = PackedStringArray("37", "36", "27", "39")
-title = "Башни разности"
-instruction = "Реши пример"
-prompts = PackedStringArray("52 − 18", "71 − 26", "63 − 27", "84 − 35", "90 − 47", "62 − 38", "81 − 29", "73 − 46")
-answers = PackedStringArray("34", "45", "36", "49", "43", "24", "52", "27")
-
-[sub_resource type="Resource" id="multiplication"]
-script = ExtResource("deck")
-id = "numbers_multiplication"
-challenge_prompts = PackedStringArray("3 × 7", "4 × 8", "3 × 9", "4 × 9")
-challenge_answers = PackedStringArray("21", "32", "27", "36")
-master_prompts = PackedStringArray("3 × 7 + 5", "4 × 8 − 5", "3 × 9 + 8", "4 × 9 − 7")
-master_answers = PackedStringArray("26", "27", "35", "29")
-title = "Машины умножения"
-instruction = "Реши пример"
-prompts = PackedStringArray("3 × 2", "3 × 3", "3 × 4", "3 × 5", "3 × 6", "4 × 4", "4 × 5", "4 × 6")
-answers = PackedStringArray("6", "9", "12", "15", "18", "16", "20", "24")
-
-[sub_resource type="Resource" id="power"]
-script = ExtResource("deck")
-id = "numbers_power"
-challenge_prompts = PackedStringArray("7 × 9", "8 × 7", "9 × 8", "6 × 8")
-challenge_answers = PackedStringArray("63", "56", "72", "48")
-master_prompts = PackedStringArray("7 × 9 − 8", "8 × 7 + 9", "9 × 8 − 6", "6 × 8 + 9")
-master_answers = PackedStringArray("55", "65", "66", "57")
-title = "Числовая электростанция"
-instruction = "Реши пример"
-prompts = PackedStringArray("6 × 6", "6 × 7", "7 × 7", "7 × 8", "8 × 8", "8 × 9", "9 × 9", "6 × 9")
-answers = PackedStringArray("36", "42", "49", "56", "64", "72", "81", "54")
-
-[sub_resource type="Resource" id="problems"]
-script = ExtResource("deck")
-id = "numbers_problems"
-challenge_prompts = PackedStringArray("В 7 коробках по 8 мячей. Сколько всего?", "Было 95 монет, потратили 37. Сколько осталось?", "Привезли 48 книг и ещё 37. Сколько всего?", "В 9 рядах по 6 деревьев. Сколько всего?")
-challenge_answers = PackedStringArray("56", "58", "85", "54")
-master_prompts = PackedStringArray("В 7 коробках по 8 мячей. 19 отдали. Сколько осталось?", "Было 95 монет. Потратили 37, нашли 28. Сколько стало?", "Привезли 48 и 37 книг. 26 раздали. Сколько осталось?", "В 9 рядах по 6 деревьев. Посадили ещё 17. Сколько стало?")
-master_answers = PackedStringArray("37", "86", "59", "71")
-title = "Задачи жителей"
-instruction = "Реши задачу"
-prompts = PackedStringArray("В 3 коробках по 4 мяча. Сколько мячей?", "Было 35 монет, потратили 18. Сколько осталось?", "У 5 роботов по 2 колеса. Сколько колёс?", "24 яблока и ещё 19. Сколько всего?", "В 6 рядах по 5 деревьев. Сколько деревьев?", "Было 62 детали, взяли 28. Сколько осталось?", "У 4 пауков по 8 ног. Сколько ног?", "Было 47 книг, привезли 26. Сколько стало?")
-answers = PackedStringArray("12", "17", "10", "43", "30", "34", "32", "73")
-
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-id = "numbers_gaps"
-challenge_prompts = PackedStringArray("Девять плюс три — это ___.", "Двадцать минус семь — это ___.", "Три умножить на пять — это ___.", "Четыре умножить на четыре — это ___.")
-challenge_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
-master_prompts = PackedStringArray("Семь плюс восемь минус три — это ___.", "Четыре умножить на четыре минус три — это ___.", "Три умножить на шесть минус три — это ___.", "Двадцать минус восемь плюс четыре — это ___.")
-master_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
-title = "Числа по-английски"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Один плюс ноль — это ___.", "В одной паре ___ предмета.", "У треугольника ___ стороны.", "У квадрата ___ стороны.", "Два плюс три — это ___.", "Три плюс три — это ___.", "В неделе ___ дней.", "Четыре плюс четыре — это ___.")
-answers = PackedStringArray("one", "two", "three", "four", "five", "six", "seven", "eight")
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-id = "numbers_review"
-challenge_prompts = PackedStringArray("48 + 37", "93 − 58", "7 × 9", "8 × 8")
-challenge_answers = PackedStringArray("85", "35", "63", "64")
-master_prompts = PackedStringArray("48 + 37 − 29", "93 − 58 + 26", "7 × 9 − 17", "8 × 8 + 19")
-master_answers = PackedStringArray("56", "61", "46", "83")
-title = "Великий Арифмометр"
-instruction = "Реши пример"
-prompts = PackedStringArray("26 + 37", "82 − 47", "3 × 7", "4 × 8", "6 × 7", "7 × 8", "8 × 9", "9 × 9", "48 + 27", "91 − 38")
-answers = PackedStringArray("63", "35", "21", "32", "42", "56", "72", "81", "75", "53")
-
-[sub_resource type="Resource" id="l1"]
-script = ExtResource("level")
-id = "numbers_addition"
-display_name = "Мосты суммы"
-description = "Прокладываем мосты между числами: закрепляем сложение двузначных чисел."
-topic_tag = "Математика · сложение"
-map_position = Vector2(1010, 850)
-encounter = ExtResource("balance")
-deck = SubResource("addition")
-
-[sub_resource type="Resource" id="l2"]
-script = ExtResource("level")
-id = "numbers_subtraction"
-display_name = "Башни разности"
-description = "Восстанавливаем башни: вычитаем двузначные числа с переходом через десяток."
-topic_tag = "Математика · вычитание"
-map_position = Vector2(885, 765)
-encounter = ExtResource("balance")
-deck = SubResource("subtraction")
-
-[sub_resource type="Resource" id="l3"]
-script = ExtResource("level")
-id = "numbers_multiplication"
-display_name = "Машины умножения"
-description = "Продолжаем таблицу умножения: группы по три и по четыре."
-topic_tag = "Математика · умножение ×3, ×4"
-map_position = Vector2(745, 710)
-encounter = ExtResource("balance")
-deck = SubResource("multiplication")
-
-[sub_resource type="Resource" id="l4"]
-script = ExtResource("level")
-id = "numbers_power"
-display_name = "Числовая электростанция"
-description = "Включаем энергоблоки и знакомимся с умножением на 6, 7, 8 и 9."
-topic_tag = "Математика · таблица умножения"
-map_position = Vector2(610, 755)
-encounter = ExtResource("balance")
-deck = SubResource("power")
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("level")
-id = "numbers_problems"
-display_name = "Задачи жителей"
-description = "Помогаем жителям города: читаем короткую задачу и выбираем действие."
-topic_tag = "Математика · текстовые задачи"
-map_position = Vector2(460, 825)
-encounter = ExtResource("balance")
-deck = SubResource("problems")
-
-[sub_resource type="Resource" id="l_gaps"]
-script = ExtResource("level")
-id = "numbers_gaps"
-display_name = "Числа по-английски"
-description = "В русских фразах пропали числа. Выбери английское слово вместо пропуска, а не цифру."
-topic_tag = "Английский · числа в контексте"
-map_position = Vector2(490, 965)
-encounter = ExtResource("balance")
-deck = SubResource("gaps")
-
-[sub_resource type="Resource" id="l6"]
-script = ExtResource("level")
-id = "numbers_boss"
-display_name = "Великий Арифмометр"
-description = "Запусти огромную вычислительную машину: сложение, вычитание и умножение вместе."
-topic_tag = "Босс · повторение математики"
-map_position = Vector2(655, 935)
-encounter = ExtResource("balance")
-deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_target_rig = ExtResource("target")
-boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_addition.tres" id="l1"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_subtraction.tres" id="l2"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_multiplication.tres" id="l3"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_power.tres" id="l4"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_problems.tres" id="l5"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_gaps.tres" id="l_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_boss.tres" id="l6"]
 
 [resource]
 script = ExtResource("zone")
@@ -186,8 +18,5 @@ display_name = "Город чисел"
 theme_name = "Математика"
 description = "Мосты, башни и машины, которые работают благодаря счёту."
 encounter = ExtResource("balance")
-map_position = Vector2(690, 835)
-island_texture = ExtResource("island")
-island_rect = Rect2(300, 650, 820, 410)
 color = Color(0.71, 0.51, 0.29, 1)
-levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

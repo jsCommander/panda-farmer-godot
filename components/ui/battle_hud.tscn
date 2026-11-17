@@ -68,22 +68,27 @@ offset_right = 380.0
 offset_bottom = -16.0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 14
 
-[node name="CoinsPanel" type="PanelContainer" parent="Resources"]
+[node name="WalletPanel" type="PanelContainer" parent="Resources"]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("counter_panel")
 
-[node name="Wallet" type="HBoxContainer" parent="Resources/CoinsPanel"]
+[node name="Counters" type="HBoxContainer" parent="Resources/WalletPanel"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Wallet" type="HBoxContainer" parent="Resources/WalletPanel/Counters"]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 10
 tooltip_text = "Монеты"
 
-[node name="WalletIcon" type="TextureRect" parent="Resources/CoinsPanel/Wallet"]
+[node name="WalletIcon" type="TextureRect" parent="Resources/WalletPanel/Counters/Wallet"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
@@ -93,7 +98,7 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="CoinsLabel" type="Label" parent="Resources/CoinsPanel/Wallet"]
+[node name="CoinsLabel" type="Label" parent="Resources/WalletPanel/Counters/Wallet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Strong"
@@ -102,20 +107,14 @@ text = "0"
 mouse_filter = 2
 vertical_alignment = 1
 
-[node name="StarsPanel" type="PanelContainer" parent="Resources"]
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = ExtResource("counter_panel")
-
-[node name="StarWallet" type="HBoxContainer" parent="Resources/StarsPanel"]
+[node name="StarWallet" type="HBoxContainer" parent="Resources/WalletPanel/Counters"]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 10
 tooltip_text = "Сумма лучших звёзд за уровни"
 
-[node name="Star" type="TextureRect" parent="Resources/StarsPanel/StarWallet"]
+[node name="Star" type="TextureRect" parent="Resources/WalletPanel/Counters/StarWallet"]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_vertical = 4
@@ -124,7 +123,7 @@ texture = ExtResource("star")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StarsLabel" type="Label" parent="Resources/StarsPanel/StarWallet"]
+[node name="StarsLabel" type="Label" parent="Resources/WalletPanel/Counters/StarWallet"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2

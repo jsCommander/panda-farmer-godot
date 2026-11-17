@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+
+[sub_resource type="Resource" id="verbs"]
+script = ExtResource("deck")
+id = "ocean_verbs"
+challenge_prompts = PackedStringArray("Рыба прячется под лодкой.", "Кит ныряет глубоко.", "Помоги найти ракушку.", "Посмотри на плывущую рыбу.")
+challenge_answers = PackedStringArray("The fish hides under the boat.", "The whale dives deep.", "Help find a shell.", "Look at the swimming fish.")
+master_prompts = PackedStringArray("Рыба уплыла, чтобы спрятаться.", "Кит вынырнул, чтобы вдохнуть.", "Мы нашли ракушку под лодкой.", "Помоги крабу вернуться в море.")
+master_answers = PackedStringArray("The fish swam away to hide.", "The whale surfaced to breathe.", "We found a shell under the boat.", "Help the crab return to the sea.")
+title = "Подводная экспедиция"
+instruction = "Найди перевод действия"
+prompts = PackedStringArray("плавать", "нырять", "найти ракушку", "прятаться", "помогать", "рыба плывёт", "посмотри на кита", "открой коробку")
+answers = PackedStringArray("swim", "dive", "find a shell", "hide", "help", "the fish swims", "look at the whale", "open the box")
+
+[resource]
+script = ExtResource("level")
+id = "ocean_verbs"
+display_name = "Подводная экспедиция"
+description = "Ныряем, ищем ракушки и соединяем знакомые слова в короткие фразы."
+topic_tag = "Английский · глаголы и фразы"
+encounter = ExtResource("balance")
+deck = SubResource("verbs")

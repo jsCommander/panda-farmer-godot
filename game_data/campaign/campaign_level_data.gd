@@ -3,7 +3,6 @@ class_name CampaignLevelData extends BaseGameData
 @export var display_name: String
 @export_multiline var description: String
 @export var topic_tag: String
-@export var map_position: Vector2
 @export var encounter: BattleData
 @export var deck: LearningDeck
 @export var enemy_roster: Array[CombatantData] = []

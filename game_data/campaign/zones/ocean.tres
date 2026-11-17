@@ -1,182 +1,14 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_kraken.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_ocean.svg" id="parts"]
-[ext_resource type="Texture2D" path="res://assets/battle/world_map/ocean.png" id="island"]
-
-[sub_resource type="AtlasTexture" id="part_left"]
-atlas = ExtResource("parts")
-region = Rect2(0, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_core"]
-atlas = ExtResource("parts")
-region = Rect2(170, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_right"]
-atlas = ExtResource("parts")
-region = Rect2(340, 0, 170, 170)
-
-[sub_resource type="Resource" id="nouns"]
-script = ExtResource("deck")
-id = "ocean_nouns"
-challenge_prompts = PackedStringArray("большой кит", "маленькая лодка", "морская ракушка", "жёлтый песок")
-challenge_answers = PackedStringArray("a big whale", "a small boat", "a sea shell", "yellow sand")
-master_prompts = PackedStringArray("Краб прячется в песке.", "Кит плывёт под лодкой.", "Рыба живёт в море.", "Осьминог нашёл ракушку.")
-master_answers = PackedStringArray("The crab hides in the sand.", "The whale swims under the boat.", "The fish lives in the sea.", "The octopus found a shell.")
-title = "Коралловый риф"
-instruction = "Найди перевод"
-prompts = PackedStringArray("рыба", "краб", "ракушка", "кит", "лодка", "море", "песок", "осьминог")
-answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
-
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-id = "ocean_adjectives"
-challenge_prompts = PackedStringArray("длинный синий хвост", "маленькая быстрая рыба", "глубокое холодное море", "большой серый кит")
-challenge_answers = PackedStringArray("a long blue tail", "a small fast fish", "a deep cold sea", "a big grey whale")
-master_prompts = PackedStringArray("Это море глубже той реки.", "Этот хвост длиннее того.", "Этот кит больше той рыбы.", "Эта вода холоднее той.")
-master_answers = PackedStringArray("This sea is deeper than that river.", "This tail is longer than that one.", "This whale is bigger than that fish.", "This water is colder than that water.")
-title = "В глубине"
-instruction = "Найди перевод"
-prompts = PackedStringArray("длинный хвост", "короткий хвост", "глубокое море", "мелкая вода", "синее море", "маленькая рыба", "большой кит", "холодная вода")
-answers = PackedStringArray("a long tail", "a short tail", "a deep sea", "shallow water", "a blue sea", "a small fish", "a big whale", "cold water")
-
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-id = "ocean_verbs"
-challenge_prompts = PackedStringArray("Рыба прячется под лодкой.", "Кит ныряет глубоко.", "Помоги найти ракушку.", "Посмотри на плывущую рыбу.")
-challenge_answers = PackedStringArray("The fish hides under the boat.", "The whale dives deep.", "Help find a shell.", "Look at the swimming fish.")
-master_prompts = PackedStringArray("Рыба уплыла, чтобы спрятаться.", "Кит вынырнул, чтобы вдохнуть.", "Мы нашли ракушку под лодкой.", "Помоги крабу вернуться в море.")
-master_answers = PackedStringArray("The fish swam away to hide.", "The whale surfaced to breathe.", "We found a shell under the boat.", "Help the crab return to the sea.")
-title = "Подводная экспедиция"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("плавать", "нырять", "найти ракушку", "прятаться", "помогать", "рыба плывёт", "посмотри на кита", "открой коробку")
-answers = PackedStringArray("swim", "dive", "find a shell", "hide", "help", "the fish swims", "look at the whale", "open the box")
-
-[sub_resource type="Resource" id="math"]
-script = ExtResource("deck")
-id = "ocean_math"
-challenge_prompts = PackedStringArray("58 + 37", "94 − 48", "67 + 26", "83 − 57")
-challenge_answers = PackedStringArray("95", "46", "93", "26")
-master_prompts = PackedStringArray("58 + 37 − 28", "94 − 48 + 19", "67 + 26 − 35", "83 − 57 + 38")
-master_answers = PackedStringArray("67", "65", "58", "64")
-title = "Сундуки сокровищ"
-instruction = "Реши пример"
-prompts = PackedStringArray("27 + 15", "42 − 18", "36 + 27", "73 − 28", "48 + 16", "61 − 34", "59 + 24", "82 − 46")
-answers = PackedStringArray("42", "24", "63", "45", "64", "27", "83", "36")
-
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-id = "ocean_quiz"
-challenge_prompts = PackedStringArray("Почему кит поднимается к поверхности?", "Чем жабры помогают рыбе?", "Зачем морской черепахе нужен берег?", "Как панцирь помогает крабу?")
-challenge_answers = PackedStringArray("To breathe air", "They take oxygen from water", "To lay eggs", "It protects its body")
-master_prompts = PackedStringArray("Почему кораллу нужен солнечный свет?", "Какое животное фильтрует воду через китовый ус?", "Что происходит с давлением при погружении глубже?", "Как называют границу моря и суши?")
-master_answers = PackedStringArray("Its algae need light", "A baleen whale", "It increases", "The coastline")
-title = "Кто живёт в океане"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Чем дышит дельфин?", "Кто из этих животных — млекопитающее?", "Зачем осьминог меняет окраску?", "Что защищает тело краба?", "Какая вода в океане?", "Кто строит коралловые рифы?", "Чем рыба отталкивается от воды?", "Где морская черепаха откладывает яйца?")
-answers = PackedStringArray("With lungs", "A whale", "To hide", "A shell", "Salty", "Coral polyps", "With fins", "On the beach")
-
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-id = "ocean_gaps"
-challenge_prompts = PackedStringArray("Воздухом дышит и кормит детёныша молоком морской ___.", "Тело с восемью щупальцами есть у ___.", "Твёрдая пустая ___ осталась после моллюска.", "Солёное ___ соединяется с океаном.")
-challenge_answers = PackedStringArray("whale", "octopus", "shell", "sea")
-master_prompts = PackedStringArray("В океане воздухом дышит и кормит детёныша молоком огромный ___.", "Восемь щупалец помогают двигаться животному по имени ___.", "Краб идёт по дну, а по поверхности на вёслах плывёт ___.", "На пляже под ногами шуршат мелкие крупинки — это ___.")
-master_answers = PackedStringArray("whale", "octopus", "boat", "sand")
-title = "Послание с глубины"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Жабрами под водой дышит ___.", "Боком по дну ходит ___ с клешнями.", "На берегу лежит пустая морская ___.", "Фонтан брызг выпускает огромный ___.", "По воде на вёслах плывёт ___.", "За пляжем до горизонта тянется синее ___.", "Под ногами на пляже шуршит ___.", "Восемь щупалец есть у ___.")
-answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-id = "ocean_review"
-challenge_prompts = PackedStringArray("Маленькая рыба плывёт под лодкой.", "У кита длинный хвост.", "Осьминог прячется в глубоком море.", "Найди ракушку в песке.")
-challenge_answers = PackedStringArray("The small fish swims under the boat.", "The whale has a long tail.", "The octopus hides in the deep sea.", "Find a shell in the sand.")
-master_prompts = PackedStringArray("Кит больше рыбы, но дышит воздухом.", "Осьминог сменил цвет, чтобы спрятаться.", "Помоги рыбе вернуться в глубокую воду.", "Мы нашли ракушку там, где был краб.")
-master_answers = PackedStringArray("The whale is bigger than the fish, but breathes air.", "The octopus changed colour to hide.", "Help the fish return to deep water.", "We found a shell where the crab was.")
-title = "Кракен глубин"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("рыба", "ракушка", "осьминог", "длинный хвост", "глубокое море", "маленькая рыба", "плавать", "нырять", "найти ракушку", "рыба плывёт")
-answers = PackedStringArray("fish", "shell", "octopus", "a long tail", "a deep sea", "a small fish", "swim", "dive", "find a shell", "the fish swims")
-
-[sub_resource type="Resource" id="l1"]
-script = ExtResource("level")
-id = "hearth"
-display_name = "Коралловый риф"
-description = "Встречаем морских обитателей и запоминаем их английские названия."
-topic_tag = "Английский · существительные"
-map_position = Vector2(1315, 465)
-encounter = ExtResource("balance")
-deck = SubResource("nouns")
-
-[sub_resource type="Resource" id="l2"]
-script = ExtResource("level")
-id = "ocean_adjectives"
-display_name = "В глубине"
-description = "Описываем океан: глубину, цвет и размеры его обитателей."
-topic_tag = "Английский · прилагательные"
-map_position = Vector2(1390, 350)
-encounter = ExtResource("balance")
-deck = SubResource("adjectives")
-
-[sub_resource type="Resource" id="l3"]
-script = ExtResource("level")
-id = "ocean_verbs"
-display_name = "Подводная экспедиция"
-description = "Ныряем, ищем ракушки и соединяем знакомые слова в короткие фразы."
-topic_tag = "Английский · глаголы и фразы"
-map_position = Vector2(1525, 320)
-encounter = ExtResource("balance")
-deck = SubResource("verbs")
-
-[sub_resource type="Resource" id="l4"]
-script = ExtResource("level")
-id = "ocean_math"
-display_name = "Сундуки сокровищ"
-description = "Складываем и вычитаем двузначные числа с переходом через десяток."
-topic_tag = "Математика · переход через десяток"
-map_position = Vector2(1660, 355)
-encounter = ExtResource("balance")
-deck = SubResource("math")
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("level")
-id = "ocean_quiz"
-display_name = "Кто живёт в океане"
-description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
-topic_tag = "Окружающий мир · океан"
-map_position = Vector2(1765, 460)
-encounter = ExtResource("balance")
-deck = SubResource("quiz")
-
-[sub_resource type="Resource" id="l_gaps"]
-script = ExtResource("level")
-id = "ocean_gaps"
-display_name = "Послание с глубины"
-description = "В морском послании не хватает слов. Восстанови русские фразы, выбирая английские названия."
-topic_tag = "Английский · слово в контексте"
-map_position = Vector2(1490, 565)
-encounter = ExtResource("balance")
-deck = SubResource("gaps")
-
-[sub_resource type="Resource" id="l6"]
-script = ExtResource("level")
-id = "ocean_boss"
-display_name = "Кракен глубин"
-description = "Из глубин поднялся кракен. Знакомые слова помогут поразить его три цели."
-topic_tag = "Босс · повторение английского"
-map_position = Vector2(1650, 580)
-encounter = ExtResource("balance")
-deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_target_rig = ExtResource("target")
-boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+[ext_resource type="Resource" path="res://game_data/campaign/levels/hearth.tres" id="l1"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_adjectives.tres" id="l2"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_verbs.tres" id="l3"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_math.tres" id="l4"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_quiz.tres" id="l5"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_gaps.tres" id="l_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_boss.tres" id="l6"]
 
 [resource]
 script = ExtResource("zone")
@@ -186,8 +18,5 @@ display_name = "Подводный мир"
 theme_name = "Океан"
 description = "Коралловые рифы, сокровища и тайны глубин."
 encounter = ExtResource("balance")
-map_position = Vector2(1390, 430)
-island_texture = ExtResource("island")
-island_rect = Rect2(1250, 190, 610, 460)
 color = Color(0.25, 0.58, 0.66, 1)
-levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

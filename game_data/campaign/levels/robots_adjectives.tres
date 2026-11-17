@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+
+[sub_resource type="Resource" id="adjectives"]
+script = ExtResource("deck")
+id = "robots_adjectives"
+challenge_prompts = PackedStringArray("быстрый маленький робот", "тяжёлая металлическая коробка", "новая красная дверь", "холодная чистая вода")
+challenge_answers = PackedStringArray("a fast small robot", "a heavy metal box", "a new red door", "cold clean water")
+master_prompts = PackedStringArray("быстрый маленький красный робот", "тяжёлая новая металлическая коробка", "новая большая красная дверь", "чистая очень холодная вода")
+master_answers = PackedStringArray("a fast small red robot", "a heavy new metal box", "a new big red door", "clean very cold water")
+title = "Испытательный цех"
+instruction = "Найди перевод"
+prompts = PackedStringArray("быстрый робот", "медленный робот", "тяжёлая коробка", "лёгкая коробка", "горячая вода", "холодная вода", "новая дверь", "старая дверь")
+answers = PackedStringArray("a fast robot", "a slow robot", "a heavy box", "a light box", "hot water", "cold water", "a new door", "an old door")
+
+[resource]
+script = ExtResource("level")
+id = "robots_adjectives"
+display_name = "Испытательный цех"
+description = "Сравниваем роботов и детали: быстрые, тяжёлые, горячие и холодные."
+topic_tag = "Английский · прилагательные"
+encounter = ExtResource("balance")
+deck = SubResource("adjectives")

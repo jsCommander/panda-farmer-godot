@@ -40,9 +40,13 @@ func validate() -> PackedStringArray:
 				errors.append("Level needs a title and topic: %s" % level.id)
 			if level.is_boss and (level.boss_texture == null or level.boss_target_rig == null):
 				errors.append("Boss needs a body and target rig: %s" % level.id)
-			if level.is_boss and level.boss_target_textures.size() != level.encounter.enemies.size():
+			var battle: BattleData = level.create_encounter()
+			# Boss parts have their own authored roster, not the ordinary enemy count.
+			if level.is_boss and (battle.boss_enemies.is_empty()
+					or level.boss_target_textures.size() != battle.boss_enemies.size()
+					or level.boss_target_textures.has(null)):
 				errors.append("Boss needs artwork for each target: %s" % level.id)
-			errors.append_array(level.create_encounter().validate())
+			errors.append_array(battle.validate())
 	if skill_slots.size() != 3 or default_skills.size() != 3:
 		errors.append("Campaign needs three skill slots.")
 	for index: int in skill_slots.size():

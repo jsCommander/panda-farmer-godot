@@ -25,8 +25,8 @@ func _run() -> void:
 	get_tree().current_scene = level
 	await get_tree().create_timer(0.2).timeout
 	var controller: BattleController = level.get_node("BattleController")
-	var menu: Button = level.get_node("PauseMenuHost/MenuLayer/MenuButton")
-	var manager: DialogManager = level.get_node("PauseMenuHost/DialogManager")
+	var menu: Button = level.get_node("MenuLayer/MenuButton")
+	var manager: DialogManager = level.get_node("DialogManager")
 	await _capture("01-battle")
 	await _click(menu)
 	assert(get_tree().paused and manager.is_open, "On-screen menu must open pause without a keyboard")

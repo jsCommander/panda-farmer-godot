@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+
+[sub_resource type="Resource" id="nouns"]
+script = ExtResource("deck")
+id = "ocean_nouns"
+challenge_prompts = PackedStringArray("большой кит", "маленькая лодка", "морская ракушка", "жёлтый песок")
+challenge_answers = PackedStringArray("a big whale", "a small boat", "a sea shell", "yellow sand")
+master_prompts = PackedStringArray("Краб прячется в песке.", "Кит плывёт под лодкой.", "Рыба живёт в море.", "Осьминог нашёл ракушку.")
+master_answers = PackedStringArray("The crab hides in the sand.", "The whale swims under the boat.", "The fish lives in the sea.", "The octopus found a shell.")
+title = "Коралловый риф"
+instruction = "Найди перевод"
+prompts = PackedStringArray("рыба", "краб", "ракушка", "кит", "лодка", "море", "песок", "осьминог")
+answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
+
+[resource]
+script = ExtResource("level")
+id = "hearth"
+display_name = "Коралловый риф"
+description = "Встречаем морских обитателей и запоминаем их английские названия."
+topic_tag = "Английский · существительные"
+encounter = ExtResource("balance")
+deck = SubResource("nouns")

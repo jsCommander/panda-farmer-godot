@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
+
+[sub_resource type="Resource" id="subtraction"]
+script = ExtResource("deck")
+id = "numbers_subtraction"
+challenge_prompts = PackedStringArray("72 − 38", "91 − 46", "83 − 57", "64 − 29")
+challenge_answers = PackedStringArray("34", "45", "26", "35")
+master_prompts = PackedStringArray("92 − 38 − 17", "81 − 26 − 19", "93 − 47 − 19", "84 − 29 − 16")
+master_answers = PackedStringArray("37", "36", "27", "39")
+title = "Башни разности"
+instruction = "Реши пример"
+prompts = PackedStringArray("52 − 18", "71 − 26", "63 − 27", "84 − 35", "90 − 47", "62 − 38", "81 − 29", "73 − 46")
+answers = PackedStringArray("34", "45", "36", "49", "43", "24", "52", "27")
+
+[resource]
+script = ExtResource("level")
+id = "numbers_subtraction"
+display_name = "Башни разности"
+description = "Восстанавливаем башни: вычитаем двузначные числа с переходом через десяток."
+topic_tag = "Математика · вычитание"
+encounter = ExtResource("balance")
+deck = SubResource("subtraction")

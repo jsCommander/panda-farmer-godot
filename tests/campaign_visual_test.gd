@@ -21,10 +21,10 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await get_tree().create_timer(0.2).timeout
 	await _capture("01-map")
-	var view: Control = map.get_node("CanvasLayer/WorldMapView")
+	var view: Control = map.get_node("CanvasLayer/MapCanvas")
 	# Preview a star gate without waiting for a long trip across the entire island.
-	view._selected = DR.campaign.zones[1].levels[0]
-	view._show_card()
+	map._selected = DR.campaign.zones[1].levels[0]
+	map._show_card()
 	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("10 ★"))
 	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("0/7"))
 	await _capture("01-zone-star-gate")
@@ -36,8 +36,9 @@ func _run() -> void:
 	await _capture("01-enough-stars-missing-levels")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	SB.profile_changed.emit()
-	view._close_card()
+	map._close_card()
 	view.get_node("Actions/ShopButton").pressed.emit()
+	var shop: BaseDialog = map.dialog_manager.current_dialog
 	await _capture("02-shop")
 	# In-memory test wallet only; real saves are disabled by --test-profile.
 	PD.profile.coins = 300
@@ -45,18 +46,19 @@ func _run() -> void:
 	SB.cosmetic_purchase_requested.emit("farmer_hat")
 	SB.cosmetic_purchase_requested.emit("sword")
 	await _capture("03-wardrobe")
-	view.get_node("ShopPanel").hide()
+	shop.get_node("Panel/Content/Header/CloseButton").pressed.emit()
 	view.get_node("Actions/SkillsButton").pressed.emit()
+	var loadout: BaseDialog = map.dialog_manager.current_dialog
 	await _capture("04-attack-shop")
 	SB.skill_purchase_requested.emit("lightning")
-	view.get_node("LoadoutPanel/Panel/Content/Slots/Slot2Button").pressed.emit()
+	loadout.get_node("Panel/Content/Slots/Slot2Button").pressed.emit()
 	await _capture("04-support-shop")
 	SB.skill_purchase_requested.emit("shield")
 	SB.skill_equip_requested.emit(1, "heal")
-	view.get_node("LoadoutPanel/Panel/Content/Slots/Slot3Button").pressed.emit()
+	loadout.get_node("Panel/Content/Slots/Slot3Button").pressed.emit()
 	await _capture("04-ultimate-shop")
-	view.get_node("LoadoutPanel").hide()
-	view.get_node("Markers").get_child(0).pressed.emit()
+	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
+	map._markers[0].pressed.emit()
 	await view.get_node("LevelCard").visibility_changed
 	await _capture("04-location-card")
 	view.get_node("LevelCard/Content/PlayButton").pressed.emit()

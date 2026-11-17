@@ -1,24 +1,16 @@
 [gd_scene load_steps=6 format=3]
-[ext_resource type="Script" path="res://components/ui/loadout_panel.gd" id="1"]
+[ext_resource type="Script" path="res://components/ui/dialog_loadout/dialog_loadout.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="PackedScene" path="res://components/ui/skill_slot_button.tscn" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
 
-[node name="LoadoutPanel" type="Control"]
-visible = false
+[node name="LoadoutDialog" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1")
-
-[node name="Dim" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.15, 0.23, 0.17, 0.4)
 
 [node name="Panel" type="PanelContainer" parent="."]
 offset_left = 80.0

@@ -647,39 +647,63 @@ func _test_save_roundtrip() -> void:
 func _test_navigation() -> void:
 	_fresh_profile()
 	var map: Node = load(Constants.MAP_SCENE).instantiate()
+	var island_count: int = 0
+	var marker_count: int = 0
+	for child: Node in map.get_node("CanvasLayer/MapCanvas").get_children():
+		if child is MapIsland:
+			island_count += 1
+			marker_count += child.markers().size()
+			_check(child.markers().size() == 7, "Each authored island contains seven level markers")
+	_check(marker_count == 35 and island_count == 5,
+		"All thirty-five markers are authored in five island scenes before ready")
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await get_tree().process_frame
-	var view: Control = map.get_node("CanvasLayer/WorldMapView")
-	var markers: Node = view.get_node("Markers")
-	_check(markers.get_child_count() == 35 and not view.get_node("LevelCard").visible,
+	var view: Control = map.get_node("CanvasLayer/MapCanvas")
+	var markers: Array[LevelMarker] = map._markers
+	_check(markers.size() == 35 and not view.get_node("LevelCard").visible,
 		"One map renders thirty-five anonymous points, with no card initially")
-	_check(not markers.get_child(1).disabled and not PD.profile.is_level_unlocked(markers.get_child(1).level.id, DR.campaign),
+	_check(not markers[1].disabled and not PD.profile.is_level_unlocked(markers[1].level.id, DR.campaign),
 		"Locked points can be previewed without launching a battle")
+	var map_dialogs: DialogManager = map.get_node("DialogManager")
+	_check(not map_dialogs.is_open and map_dialogs.dialog_root.get_child_count() == 0,
+		"Map starts without instantiated shop or loadout dialogs")
 	SB.shop_requested.emit()
-	_check(view.get_node("ShopPanel").visible, "Shop opens as overlay on map")
-	_check(view.get_node("ShopPanel").get_node("Panel/Content/Body/Scroll/ItemGrid").get_child_count() == 16, "Shop displays all equipment")
-	view.get_node("ShopPanel").hide()
+	var shop: BaseDialog = map_dialogs.current_dialog
+	_check(shop != null and shop.name == "ShopDialog" and get_tree().paused,
+		"Shop is created as a modal and pauses the map")
+	_check(shop.get_node("Panel/Content/Body/Scroll/ItemGrid").get_child_count() == 16, "Shop displays all equipment")
 	SB.loadout_requested.emit()
-	_check(view.get_node("LoadoutPanel").visible, "Loadout opens as overlay")
-	_check(view.get_node("LoadoutPanel").get_node("Panel/Content/Scroll/SkillGrid").get_child_count() == 5, "Loadout displays only five matching attack skills")
-	view.get_node("LoadoutPanel").hide()
+	map.open_pause()
+	_check(map_dialogs.current_dialog == shop and map_dialogs.dialog_root.get_child_count() == 1,
+		"Shop cannot be stacked with skills or pause")
+	shop.get_node("Panel/Content/Header/CloseButton").pressed.emit()
+	_check(not map_dialogs.is_open and not get_tree().paused and map_dialogs.dialog_root.get_child_count() == 0,
+		"Closing shop removes its modal and resumes the map")
+	SB.loadout_requested.emit()
+	var loadout: BaseDialog = map_dialogs.current_dialog
+	_check(loadout != null and loadout.name == "LoadoutDialog" and get_tree().paused,
+		"Loadout is created through the same modal manager")
+	_check(loadout.get_node("Panel/Content/Scroll/SkillGrid").get_child_count() == 5, "Loadout displays only five matching attack skills")
+	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
+	_check(not map_dialogs.is_open and not get_tree().paused,
+		"Closing loadout restores the previous pause state")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
 		PD.profile.stars[lesson.id] = 2
 	SB.profile_changed.emit()
-	view._selected = DR.campaign.zones[1].levels[0]
-	view._show_card()
+	map._selected = DR.campaign.zones[1].levels[0]
+	map._show_card()
 	_check(view.get_node("LevelCard/Content/PlayButton").disabled
 		and view.get_node("LevelCard/Content/UnlockLabel").text.contains("5/7")
 		and view.get_node("LevelCard/Content/UnlockLabel").text.contains("Живой лес"),
 		"Card explains missing levels even when the star total is sufficient")
 	_check(not PD.select_level("pastures"), "Direct level requests cannot bypass incomplete earlier zones")
-	view._play()
+	map._play()
 	_check(get_tree().current_scene == map, "Play guard rejects a zone with enough stars but unfinished levels")
-	view._close_card()
+	map._close_card()
 	_fresh_profile()
 	SB.profile_changed.emit()
-	markers.get_child(0).pressed.emit()
+	markers[0].pressed.emit()
 	var arrived: bool = await _wait_for(func() -> bool: return view.get_node("LevelCard").visible)
 	_check(arrived and get_tree().current_scene == map, "Arrival opens a card instead of starting combat")
 	if not arrived:
@@ -712,9 +736,9 @@ func _test_navigation() -> void:
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
 	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
-	level.get_node("PauseMenuHost/MenuLayer/MenuButton").pressed.emit()
+	level.get_node("MenuLayer/MenuButton").pressed.emit()
 	_check(get_tree().paused, "On-screen menu can pause even over the result screen")
-	var manager: DialogManager = level.get_node("PauseMenuHost/DialogManager")
+	var manager: DialogManager = level.get_node("DialogManager")
 	manager.dialog_root.get_child(0).get_node("Panel/Content/MapButton").pressed.emit()
 	_check(not get_tree().paused, "Mobile map exit closes the pause")
 	await get_tree().process_frame
@@ -723,9 +747,9 @@ func _test_navigation() -> void:
 	map = get_tree().current_scene
 	_check(map != null and map.name == "WorldMap", "Result returns to map")
 	if map != null and map.name == "WorldMap":
-		view = map.get_node("CanvasLayer/WorldMapView")
+		view = map.get_node("CanvasLayer/MapCanvas")
 		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
 		_check(view.get_node("%MapCoins").text == str(PD.profile.coins), "Returned map shows updated coins")
-		_check(not map.get_node("PauseMenuHost/MenuLayer/MenuButton").visible, "Battle menu does not overlap map actions")
+		_check(not map.get_node("MenuLayer/MenuButton").visible, "Battle menu does not overlap map actions")
 		map.queue_free()
 		await get_tree().process_frame

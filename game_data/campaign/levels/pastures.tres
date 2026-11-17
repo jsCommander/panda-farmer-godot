@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+
+[sub_resource type="Resource" id="nouns"]
+script = ExtResource("deck")
+id = "robots_nouns"
+challenge_prompts = PackedStringArray("круглое колесо", "красная кнопка", "механическая рука", "тяжёлая коробка")
+challenge_answers = PackedStringArray("a round wheel", "a red button", "a mechanical arm", "a heavy box")
+master_prompts = PackedStringArray("большое круглое колесо", "маленькая красная кнопка", "большая механическая рука", "новая тяжёлая коробка")
+master_answers = PackedStringArray("a big round wheel", "a small red button", "a big mechanical arm", "a new heavy box")
+title = "Склад деталей"
+instruction = "Найди перевод"
+prompts = PackedStringArray("робот", "колесо", "дверь", "кнопка", "коробка", "рука", "лампа", "ключ")
+answers = PackedStringArray("robot", "wheel", "door", "button", "box", "arm", "lamp", "key")
+
+[resource]
+script = ExtResource("level")
+id = "pastures"
+display_name = "Склад деталей"
+description = "Разбираем детали и знакомимся с английскими словами о машинах."
+topic_tag = "Английский · существительные"
+encounter = ExtResource("balance")
+deck = SubResource("nouns")

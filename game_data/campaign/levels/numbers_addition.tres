@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
+
+[sub_resource type="Resource" id="addition"]
+script = ExtResource("deck")
+id = "numbers_addition"
+challenge_prompts = PackedStringArray("47 + 28", "56 + 37", "39 + 46", "68 + 24")
+challenge_answers = PackedStringArray("75", "93", "85", "92")
+master_prompts = PackedStringArray("27 + 18 + 16", "36 + 28 + 19", "25 + 37 + 14", "19 + 26 + 37")
+master_answers = PackedStringArray("61", "83", "76", "82")
+title = "Мосты суммы"
+instruction = "Реши пример"
+prompts = PackedStringArray("38 + 27", "46 + 18", "57 + 26", "29 + 34", "48 + 25", "67 + 15", "36 + 41", "58 + 26")
+answers = PackedStringArray("65", "64", "83", "63", "73", "82", "77", "84")
+
+[resource]
+script = ExtResource("level")
+id = "numbers_addition"
+display_name = "Мосты суммы"
+description = "Прокладываем мосты между числами: закрепляем сложение двузначных чисел."
+topic_tag = "Математика · сложение"
+encounter = ExtResource("balance")
+deck = SubResource("addition")

@@ -1,182 +1,14 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_robot.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
-[ext_resource type="Texture2D" path="res://assets/battle/world_map/robots.png" id="island"]
-
-[sub_resource type="AtlasTexture" id="part_left"]
-atlas = ExtResource("parts")
-region = Rect2(0, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_core"]
-atlas = ExtResource("parts")
-region = Rect2(170, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_right"]
-atlas = ExtResource("parts")
-region = Rect2(340, 0, 170, 170)
-
-[sub_resource type="Resource" id="nouns"]
-script = ExtResource("deck")
-id = "robots_nouns"
-challenge_prompts = PackedStringArray("круглое колесо", "красная кнопка", "механическая рука", "тяжёлая коробка")
-challenge_answers = PackedStringArray("a round wheel", "a red button", "a mechanical arm", "a heavy box")
-master_prompts = PackedStringArray("большое круглое колесо", "маленькая красная кнопка", "большая механическая рука", "новая тяжёлая коробка")
-master_answers = PackedStringArray("a big round wheel", "a small red button", "a big mechanical arm", "a new heavy box")
-title = "Склад деталей"
-instruction = "Найди перевод"
-prompts = PackedStringArray("робот", "колесо", "дверь", "кнопка", "коробка", "рука", "лампа", "ключ")
-answers = PackedStringArray("robot", "wheel", "door", "button", "box", "arm", "lamp", "key")
-
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-id = "robots_adjectives"
-challenge_prompts = PackedStringArray("быстрый маленький робот", "тяжёлая металлическая коробка", "новая красная дверь", "холодная чистая вода")
-challenge_answers = PackedStringArray("a fast small robot", "a heavy metal box", "a new red door", "cold clean water")
-master_prompts = PackedStringArray("быстрый маленький красный робот", "тяжёлая новая металлическая коробка", "новая большая красная дверь", "чистая очень холодная вода")
-master_answers = PackedStringArray("a fast small red robot", "a heavy new metal box", "a new big red door", "clean very cold water")
-title = "Испытательный цех"
-instruction = "Найди перевод"
-prompts = PackedStringArray("быстрый робот", "медленный робот", "тяжёлая коробка", "лёгкая коробка", "горячая вода", "холодная вода", "новая дверь", "старая дверь")
-answers = PackedStringArray("a fast robot", "a slow robot", "a heavy box", "a light box", "hot water", "cold water", "a new door", "an old door")
-
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-id = "robots_verbs"
-challenge_prompts = PackedStringArray("Робот толкает коробку.", "Открой дверь ключом.", "Нажми зелёную кнопку.", "Останови тележку.")
-challenge_answers = PackedStringArray("The robot pushes a box.", "Open the door with the key.", "Press the green button.", "Stop the cart.")
-master_prompts = PackedStringArray("Открой большую красную дверь.", "Медленно толкай тяжёлую коробку.", "Нажми маленькую зелёную кнопку.", "Построй новую дверь для робота.")
-master_answers = PackedStringArray("Open the big red door.", "Slowly push the heavy box.", "Press the small green button.", "Build a new door for the robot.")
-title = "Сборочный цех"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("строить", "двигаться", "открыть дверь", "закрыть дверь", "толкать", "тянуть", "нажать кнопку", "остановиться")
-answers = PackedStringArray("build", "move", "open the door", "close the door", "push", "pull", "press the button", "stop")
-
-[sub_resource type="Resource" id="math"]
-script = ExtResource("deck")
-id = "robots_math"
-challenge_prompts = PackedStringArray("36 + 23", "87 − 34", "42 + 35", "96 − 52")
-challenge_answers = PackedStringArray("59", "53", "77", "44")
-master_prompts = PackedStringArray("36 + 23 − 12", "87 − 34 + 21", "42 + 35 − 16", "96 − 52 + 23")
-master_answers = PackedStringArray("47", "74", "61", "67")
-title = "Конвейер чисел"
-instruction = "Реши пример"
-prompts = PackedStringArray("23 + 14", "48 − 12", "31 + 25", "67 − 24", "42 + 16", "89 − 35", "54 + 23", "76 − 41")
-answers = PackedStringArray("37", "36", "56", "43", "58", "54", "77", "35")
-
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-id = "robots_quiz"
-challenge_prompts = PackedStringArray("Чем собрать рассыпанные железные скрепки?", "Что нужно лампе вместо разрядившегося источника питания?", "Какой прибор поможет проверить длину новой детали?", "Какие детали передают вращение, цепляясь зубцами?")
-challenge_answers = PackedStringArray("A magnet", "A battery", "A ruler", "Gears")
-master_prompts = PackedStringArray("Что безопаснее сделать перед ремонтом лампы?", "Почему тележку с колёсами легче перемещать?", "Что нужно заменить, если батарейка разрядилась?", "Чем роботу измерить расстояние до препятствия?")
-master_answers = PackedStringArray("Turn off the power", "Wheels help it roll", "The battery", "A distance sensor")
-title = "Как это работает"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Что притягивает железные скрепки?", "Что помогает тележке катиться?", "Что даёт лампе электрическую энергию?", "Что передают сцепленные шестерёнки?", "Чем измеряют длину детали?", "Как называется путь электрического тока?", "Для чего роботу нужен датчик света?", "Что нужно сделать перед ремонтом прибора?")
-answers = PackedStringArray("A magnet", "Wheels", "A battery", "Rotation", "A ruler", "An electric circuit", "To measure light", "Turn off the power")
-
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-id = "robots_gaps"
-challenge_prompts = PackedStringArray("Робот видит препятствие и закрытую ___.", "Для начала работы нажми зелёную ___.", "Вращаясь на оси, ___ помогает тележке ехать.", "Механическая ___ поднимает деталь.")
-challenge_answers = PackedStringArray("door", "button", "wheel", "arm")
-master_prompts = PackedStringArray("Чтобы держать инструмент, робот использует механическую ___.", "Вращаясь вокруг оси, круглое ___ везёт тележку.", "Для запуска машины нужно нажать зелёную ___.", "Чтобы отпереть замок, поверни в нём подходящий ___.")
-master_answers = PackedStringArray("arm", "wheel", "button", "key")
-title = "Пробел в инструкции"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Вместо человека детали собирает ___.", "Чтобы тележка ехала, ей нужно круглое ___.", "В комнату входят через ___.", "Для запуска нажми красную ___.", "Детали хранятся в картонной ___.", "Детали хватает механическая ___.", "В тёмном цехе светит ___.", "Замок открывает подходящий ___.")
-answers = PackedStringArray("robot", "wheel", "door", "button", "box", "arm", "lamp", "key")
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-id = "robots_review"
-challenge_prompts = PackedStringArray("Робот строит новую дверь.", "Нажми кнопку и открой коробку.", "Тяжёлая коробка стоит у двери.", "Быстрый робот тянет тележку.")
-challenge_answers = PackedStringArray("The robot builds a new door.", "Press the button and open the box.", "The heavy box is by the door.", "The fast robot pulls the cart.")
-master_prompts = PackedStringArray("быстрый робот с тяжёлой коробкой", "Открой новую красную дверь.", "Медленно тяни большую коробку.", "Нажми кнопку у маленькой лампы.")
-master_answers = PackedStringArray("a fast robot with a heavy box", "Open the new red door.", "Slowly pull the big box.", "Press the button by the small lamp.")
-title = "Главный сборщик"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("робот", "колесо", "кнопка", "быстрый робот", "тяжёлая коробка", "холодная вода", "строить", "открыть дверь", "тянуть", "нажать кнопку")
-answers = PackedStringArray("robot", "wheel", "button", "a fast robot", "a heavy box", "cold water", "build", "open the door", "pull", "press the button")
-
-[sub_resource type="Resource" id="l1"]
-script = ExtResource("level")
-id = "pastures"
-display_name = "Склад деталей"
-description = "Разбираем детали и знакомимся с английскими словами о машинах."
-topic_tag = "Английский · существительные"
-map_position = Vector2(715, 465)
-encounter = ExtResource("balance")
-deck = SubResource("nouns")
-
-[sub_resource type="Resource" id="l2"]
-script = ExtResource("level")
-id = "robots_adjectives"
-display_name = "Испытательный цех"
-description = "Сравниваем роботов и детали: быстрые, тяжёлые, горячие и холодные."
-topic_tag = "Английский · прилагательные"
-map_position = Vector2(790, 350)
-encounter = ExtResource("balance")
-deck = SubResource("adjectives")
-
-[sub_resource type="Resource" id="l3"]
-script = ExtResource("level")
-id = "robots_verbs"
-display_name = "Сборочный цех"
-description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
-topic_tag = "Английский · глаголы"
-map_position = Vector2(925, 320)
-encounter = ExtResource("balance")
-deck = SubResource("verbs")
-
-[sub_resource type="Resource" id="l4"]
-script = ExtResource("level")
-id = "robots_math"
-display_name = "Конвейер чисел"
-description = "Считаем детали: складываем и вычитаем двузначные числа без перехода через десяток."
-topic_tag = "Математика · двузначные числа"
-map_position = Vector2(1060, 355)
-encounter = ExtResource("balance")
-deck = SubResource("math")
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("level")
-id = "robots_quiz"
-display_name = "Как это работает"
-description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
-topic_tag = "Окружающий мир · механизмы"
-map_position = Vector2(1140, 465)
-encounter = ExtResource("balance")
-deck = SubResource("quiz")
-
-[sub_resource type="Resource" id="l_gaps"]
-script = ExtResource("level")
-id = "robots_gaps"
-display_name = "Пробел в инструкции"
-description = "В инструкциях фабрики пропали названия деталей. Заполни пропуски английскими словами."
-topic_tag = "Английский · слово в контексте"
-map_position = Vector2(890, 560)
-encounter = ExtResource("balance")
-deck = SubResource("gaps")
-
-[sub_resource type="Resource" id="l6"]
-script = ExtResource("level")
-id = "robots_boss"
-display_name = "Главный сборщик"
-description = "Огромный робот охраняет выход с фабрики. Ответь на вопросы, чтобы панда разбила его механизмы."
-topic_tag = "Босс · повторение английского"
-map_position = Vector2(1040, 575)
-encounter = ExtResource("balance")
-deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_target_rig = ExtResource("target")
-boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+[ext_resource type="Resource" path="res://game_data/campaign/levels/pastures.tres" id="l1"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_adjectives.tres" id="l2"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_verbs.tres" id="l3"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_math.tres" id="l4"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_quiz.tres" id="l5"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_gaps.tres" id="l_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_boss.tres" id="l6"]
 
 [resource]
 script = ExtResource("zone")
@@ -186,8 +18,5 @@ display_name = "Фабрика роботов"
 theme_name = "Машины"
 description = "Мир конвейеров, механизмов и полезных действий."
 encounter = ExtResource("balance")
-map_position = Vector2(800, 425)
-island_texture = ExtResource("island")
-island_rect = Rect2(660, 180, 560, 460)
 color = Color(0.51, 0.55, 0.65, 1)
-levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

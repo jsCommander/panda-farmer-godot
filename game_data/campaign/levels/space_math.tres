@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+
+[sub_resource type="Resource" id="math"]
+script = ExtResource("deck")
+id = "space_math"
+challenge_prompts = PackedStringArray("2 × 8", "5 × 7", "10 × 8", "5 × 8")
+challenge_answers = PackedStringArray("16", "35", "80", "40")
+master_prompts = PackedStringArray("2 × 8 + 3", "5 × 7 − 4", "10 × 8 + 6", "5 × 8 − 7")
+master_answers = PackedStringArray("19", "31", "86", "33")
+title = "Грузовые ракеты"
+instruction = "Реши пример"
+prompts = PackedStringArray("2 × 3", "2 × 7", "5 × 3", "5 × 6", "10 × 4", "10 × 7", "2 × 9", "5 × 9")
+answers = PackedStringArray("6", "14", "15", "30", "40", "70", "18", "45")
+
+[resource]
+script = ExtResource("level")
+id = "space_math"
+display_name = "Грузовые ракеты"
+description = "Считаем одинаковые группы груза: первые примеры на умножение на 2, 5 и 10."
+topic_tag = "Математика · умножение ×2, ×5, ×10"
+encounter = ExtResource("balance")
+deck = SubResource("math")

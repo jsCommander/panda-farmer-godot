@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+
+[sub_resource type="Resource" id="verbs"]
+script = ExtResource("deck")
+id = "space_verbs"
+challenge_prompts = PackedStringArray("Космонавт исследует Луну.", "Ракета приземляется на планету.", "Поверни к яркой звезде.", "Открой дверь корабля.")
+challenge_answers = PackedStringArray("The astronaut explores the Moon.", "The rocket lands on the planet.", "Turn towards the bright star.", "Open the spaceship door.")
+master_prompts = PackedStringArray("Ракета повернула, прежде чем приземлиться.", "Космонавт вышел, чтобы исследовать Луну.", "Посмотри на звёзды перед полётом.", "Закрой дверь, прежде чем корабль полетит.")
+master_answers = PackedStringArray("The rocket turned before landing.", "The astronaut went out to explore the Moon.", "Look at the stars before the flight.", "Close the door before the spaceship flies.")
+title = "Полёт"
+instruction = "Найди перевод действия"
+prompts = PackedStringArray("летать", "приземляться", "смотреть", "поворачивать", "исследовать", "открой дверь", "посмотри на звёзды", "ракета летит")
+answers = PackedStringArray("fly", "land", "look", "turn", "explore", "open the door", "look at the stars", "the rocket flies")
+
+[resource]
+script = ExtResource("level")
+id = "space_verbs"
+display_name = "Полёт"
+description = "Летим и исследуем: используем глаголы и короткие фразы в новом мире."
+topic_tag = "Английский · глаголы и фразы"
+encounter = ExtResource("balance")
+deck = SubResource("verbs")

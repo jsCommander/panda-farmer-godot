@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+
+[sub_resource type="Resource" id="math"]
+script = ExtResource("deck")
+id = "robots_math"
+challenge_prompts = PackedStringArray("36 + 23", "87 − 34", "42 + 35", "96 − 52")
+challenge_answers = PackedStringArray("59", "53", "77", "44")
+master_prompts = PackedStringArray("36 + 23 − 12", "87 − 34 + 21", "42 + 35 − 16", "96 − 52 + 23")
+master_answers = PackedStringArray("47", "74", "61", "67")
+title = "Конвейер чисел"
+instruction = "Реши пример"
+prompts = PackedStringArray("23 + 14", "48 − 12", "31 + 25", "67 − 24", "42 + 16", "89 − 35", "54 + 23", "76 − 41")
+answers = PackedStringArray("37", "36", "56", "43", "58", "54", "77", "35")
+
+[resource]
+script = ExtResource("level")
+id = "robots_math"
+display_name = "Конвейер чисел"
+description = "Считаем детали: складываем и вычитаем двузначные числа без перехода через десяток."
+topic_tag = "Математика · двузначные числа"
+encounter = ExtResource("balance")
+deck = SubResource("math")

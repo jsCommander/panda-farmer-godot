@@ -53,7 +53,7 @@ func _run() -> void:
 		_check(controller.session != null, "Battle actually starts: " + lesson.id)
 		if controller.session != null:
 			_check_fighters(level, config)
-			var menu: Button = level.get_node("PauseMenuHost/MenuLayer/MenuButton")
+			var menu: Button = level.get_node("MenuLayer/MenuButton")
 			_check(menu.is_visible_in_tree() and not menu.disabled and menu.size.y >= 88,
 				"Touch-sized menu button is available: " + lesson.id)
 			var prompt: Label = level.get_node("CanvasLayer/BattleHud/QuestionPanel/PromptLabel")
@@ -105,8 +105,8 @@ func _check_fighters(level: Node, config: BattleData) -> void:
 
 
 func _check_pause_menu(level: Node, controller: BattleController) -> void:
-	var menu: Button = level.get_node("PauseMenuHost/MenuLayer/MenuButton")
-	var manager: DialogManager = level.get_node("PauseMenuHost/DialogManager")
+	var menu: Button = level.get_node("MenuLayer/MenuButton")
+	var manager: DialogManager = level.get_node("DialogManager")
 	menu.pressed.emit()
 	_check(get_tree().paused and manager.is_open, "On-screen menu opens the same modal pause as Escape")
 	menu.pressed.emit()

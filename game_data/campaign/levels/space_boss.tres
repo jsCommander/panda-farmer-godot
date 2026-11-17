@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_station.svg" id="boss"]
+[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
+[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_space.svg" id="parts"]
+
+[sub_resource type="AtlasTexture" id="part_left"]
+atlas = ExtResource("parts")
+region = Rect2(0, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_core"]
+atlas = ExtResource("parts")
+region = Rect2(170, 0, 170, 170)
+
+[sub_resource type="AtlasTexture" id="part_right"]
+atlas = ExtResource("parts")
+region = Rect2(340, 0, 170, 170)
+
+[sub_resource type="Resource" id="review"]
+script = ExtResource("deck")
+id = "space_review"
+challenge_prompts = PackedStringArray("Космонавт исследует далёкую планету.", "Большая ракета летит к Луне.", "Посмотри на яркую звезду.", "Ракета приземляется на Землю.")
+challenge_answers = PackedStringArray("The astronaut explores a distant planet.", "The big rocket flies to the Moon.", "Look at the bright star.", "The rocket lands on Earth.")
+master_prompts = PackedStringArray("Ракета повернула к планете, прежде чем приземлиться.", "Космонавт смотрит на Землю из космоса.", "Эта звезда ярче, но дальше той.", "Мы исследуем Луну, которая вращается вокруг Земли.")
+master_answers = PackedStringArray("The rocket turned towards the planet before landing.", "The astronaut looks at Earth from space.", "This star is brighter but farther away than that one.", "We explore the Moon, which orbits Earth.")
+title = "Орбитальный страж"
+instruction = "Вспомни английские слова"
+prompts = PackedStringArray("ракета", "звезда", "космонавт", "яркая звезда", "далёкая планета", "тёмное небо", "летать", "приземляться", "исследовать", "ракета летит")
+answers = PackedStringArray("rocket", "star", "astronaut", "a bright star", "a far planet", "a dark sky", "fly", "land", "explore", "the rocket flies")
+
+[resource]
+script = ExtResource("level")
+id = "space_boss"
+display_name = "Орбитальный страж"
+description = "Большая станция закрыла путь домой. Пора вспомнить слова экспедиции."
+topic_tag = "Босс · повторение английского"
+encounter = ExtResource("balance")
+deck = SubResource("review")
+is_boss = true
+boss_texture = ExtResource("boss")
+boss_target_rig = ExtResource("target")
+boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])

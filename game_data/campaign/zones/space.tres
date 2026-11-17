@@ -1,182 +1,14 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_station.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_space.svg" id="parts"]
-[ext_resource type="Texture2D" path="res://assets/battle/world_map/space.png" id="island"]
-
-[sub_resource type="AtlasTexture" id="part_left"]
-atlas = ExtResource("parts")
-region = Rect2(0, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_core"]
-atlas = ExtResource("parts")
-region = Rect2(170, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_right"]
-atlas = ExtResource("parts")
-region = Rect2(340, 0, 170, 170)
-
-[sub_resource type="Resource" id="nouns"]
-script = ExtResource("deck")
-id = "space_nouns"
-challenge_prompts = PackedStringArray("яркая звезда", "далёкая планета", "большая ракета", "смелый космонавт")
-challenge_answers = PackedStringArray("a bright star", "a distant planet", "a big rocket", "a brave astronaut")
-master_prompts = PackedStringArray("Космонавт смотрит на Землю.", "Ракета летит к Луне.", "Планета вращается вокруг звезды.", "Солнце освещает Землю.")
-master_answers = PackedStringArray("The astronaut looks at Earth.", "The rocket flies to the Moon.", "The planet orbits a star.", "The Sun lights Earth.")
-title = "Космодром"
-instruction = "Найди перевод"
-prompts = PackedStringArray("ракета", "звезда", "луна", "планета", "космонавт", "Солнце", "Земля", "космос")
-answers = PackedStringArray("rocket", "star", "moon", "planet", "astronaut", "Sun", "Earth", "space")
-
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-id = "space_adjectives"
-challenge_prompts = PackedStringArray("маленькая яркая звезда", "большая далёкая планета", "холодная тёмная луна", "большая быстрая ракета")
-challenge_answers = PackedStringArray("a small bright star", "a big distant planet", "a cold dark moon", "a big fast rocket")
-master_prompts = PackedStringArray("Эта звезда ярче той.", "Эта планета дальше той.", "Эта луна холоднее той.", "Эта ракета больше той.")
-master_answers = PackedStringArray("This star is brighter than that one.", "This planet is farther away than that one.", "This moon is colder than that one.", "This rocket is bigger than that one.")
-title = "Далёкие миры"
-instruction = "Найди перевод"
-prompts = PackedStringArray("яркая звезда", "тёмное небо", "близкая планета", "далёкая планета", "горячее Солнце", "холодная луна", "большая ракета", "маленькая звезда")
-answers = PackedStringArray("a bright star", "a dark sky", "a near planet", "a far planet", "the hot Sun", "a cold moon", "a big rocket", "a small star")
-
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-id = "space_verbs"
-challenge_prompts = PackedStringArray("Космонавт исследует Луну.", "Ракета приземляется на планету.", "Поверни к яркой звезде.", "Открой дверь корабля.")
-challenge_answers = PackedStringArray("The astronaut explores the Moon.", "The rocket lands on the planet.", "Turn towards the bright star.", "Open the spaceship door.")
-master_prompts = PackedStringArray("Ракета повернула, прежде чем приземлиться.", "Космонавт вышел, чтобы исследовать Луну.", "Посмотри на звёзды перед полётом.", "Закрой дверь, прежде чем корабль полетит.")
-master_answers = PackedStringArray("The rocket turned before landing.", "The astronaut went out to explore the Moon.", "Look at the stars before the flight.", "Close the door before the spaceship flies.")
-title = "Полёт"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("летать", "приземляться", "смотреть", "поворачивать", "исследовать", "открой дверь", "посмотри на звёзды", "ракета летит")
-answers = PackedStringArray("fly", "land", "look", "turn", "explore", "open the door", "look at the stars", "the rocket flies")
-
-[sub_resource type="Resource" id="math"]
-script = ExtResource("deck")
-id = "space_math"
-challenge_prompts = PackedStringArray("2 × 8", "5 × 7", "10 × 8", "5 × 8")
-challenge_answers = PackedStringArray("16", "35", "80", "40")
-master_prompts = PackedStringArray("2 × 8 + 3", "5 × 7 − 4", "10 × 8 + 6", "5 × 8 − 7")
-master_answers = PackedStringArray("19", "31", "86", "33")
-title = "Грузовые ракеты"
-instruction = "Реши пример"
-prompts = PackedStringArray("2 × 3", "2 × 7", "5 × 3", "5 × 6", "10 × 4", "10 × 7", "2 × 9", "5 × 9")
-answers = PackedStringArray("6", "14", "15", "30", "40", "70", "18", "45")
-
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-id = "space_quiz"
-challenge_prompts = PackedStringArray("Почему Луна видна ночью?", "Сколько длится один оборот Земли вокруг Солнца?", "Почему на Луне нельзя дышать без скафандра?", "Какая сила удерживает Луну возле Земли?")
-challenge_answers = PackedStringArray("It reflects sunlight", "One year", "There is no breathable air", "Gravity")
-master_prompts = PackedStringArray("Почему на Земле бывают времена года?", "Что находится между Марсом и Юпитером?", "Почему Солнце кажется больше других звёзд?", "Как называют путь планеты вокруг звезды?")
-master_answers = PackedStringArray("Earth's axis is tilted", "The asteroid belt", "It is much closer", "An orbit")
-title = "Тайны космоса"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Вокруг чего вращается Земля?", "Что такое Луна?", "Какая звезда ближе всего к Земле?", "Почему на Земле сменяются день и ночь?", "Как называют человека, летящего в космос?", "Какая планета известна большими кольцами?", "Что удерживает нас на поверхности Земли?", "Что защищает космонавта снаружи корабля?")
-answers = PackedStringArray("Around the Sun", "Earth's natural satellite", "The Sun", "Earth rotates", "An astronaut", "Saturn", "Gravity", "A spacesuit")
-
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-id = "space_gaps"
-challenge_prompts = PackedStringArray("В отличие от планеты, ___ сама излучает свет.", "Естественный спутник Земли — ___.", "Вокруг Солнца по орбите движется наша ___.", "Защищённый скафандром человек в космосе — ___.")
-challenge_answers = PackedStringArray("star", "moon", "Earth", "astronaut")
-master_prompts = PackedStringArray("Вокруг Земли летает её естественный спутник — ___.", "В скафандре за пределами корабля работает ___.", "Наша родная планета, ___, вращается вокруг Солнца.", "В центре Солнечной системы светит звезда — ___.")
-master_answers = PackedStringArray("moon", "astronaut", "Earth", "Sun")
-title = "Космический сигнал"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Со стартовой площадки взлетает ___.", "Ночью на небе мерцает далёкая ___.", "Ближайший спутник Земли — ___.", "Марс — это ___, а не звезда.", "В скафандре за борт выходит ___.", "Днём Землю освещает ___.", "Планета, на которой мы живём, — ___.", "За пределами земной атмосферы начинается ___.")
-answers = PackedStringArray("rocket", "star", "moon", "planet", "astronaut", "Sun", "Earth", "space")
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-id = "space_review"
-challenge_prompts = PackedStringArray("Космонавт исследует далёкую планету.", "Большая ракета летит к Луне.", "Посмотри на яркую звезду.", "Ракета приземляется на Землю.")
-challenge_answers = PackedStringArray("The astronaut explores a distant planet.", "The big rocket flies to the Moon.", "Look at the bright star.", "The rocket lands on Earth.")
-master_prompts = PackedStringArray("Ракета повернула к планете, прежде чем приземлиться.", "Космонавт смотрит на Землю из космоса.", "Эта звезда ярче, но дальше той.", "Мы исследуем Луну, которая вращается вокруг Земли.")
-master_answers = PackedStringArray("The rocket turned towards the planet before landing.", "The astronaut looks at Earth from space.", "This star is brighter but farther away than that one.", "We explore the Moon, which orbits Earth.")
-title = "Орбитальный страж"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("ракета", "звезда", "космонавт", "яркая звезда", "далёкая планета", "тёмное небо", "летать", "приземляться", "исследовать", "ракета летит")
-answers = PackedStringArray("rocket", "star", "astronaut", "a bright star", "a far planet", "a dark sky", "fly", "land", "explore", "the rocket flies")
-
-[sub_resource type="Resource" id="l1"]
-script = ExtResource("level")
-id = "highlands"
-display_name = "Космодром"
-description = "Готовимся к путешествию: ракеты, планеты и названия небесных тел."
-topic_tag = "Английский · существительные"
-map_position = Vector2(1690, 735)
-encounter = ExtResource("balance")
-deck = SubResource("nouns")
-
-[sub_resource type="Resource" id="l2"]
-script = ExtResource("level")
-id = "space_adjectives"
-display_name = "Далёкие миры"
-description = "Учимся описывать звёзды и планеты: яркие, далёкие, горячие и холодные."
-topic_tag = "Английский · прилагательные"
-map_position = Vector2(1570, 790)
-encounter = ExtResource("balance")
-deck = SubResource("adjectives")
-
-[sub_resource type="Resource" id="l3"]
-script = ExtResource("level")
-id = "space_verbs"
-display_name = "Полёт"
-description = "Летим и исследуем: используем глаголы и короткие фразы в новом мире."
-topic_tag = "Английский · глаголы и фразы"
-map_position = Vector2(1430, 720)
-encounter = ExtResource("balance")
-deck = SubResource("verbs")
-
-[sub_resource type="Resource" id="l4"]
-script = ExtResource("level")
-id = "space_math"
-display_name = "Грузовые ракеты"
-description = "Считаем одинаковые группы груза: первые примеры на умножение на 2, 5 и 10."
-topic_tag = "Математика · умножение ×2, ×5, ×10"
-map_position = Vector2(1300, 770)
-encounter = ExtResource("balance")
-deck = SubResource("math")
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("level")
-id = "space_quiz"
-display_name = "Тайны космоса"
-description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
-topic_tag = "Окружающий мир · космос"
-map_position = Vector2(1180, 855)
-encounter = ExtResource("balance")
-deck = SubResource("quiz")
-
-[sub_resource type="Resource" id="l_gaps"]
-script = ExtResource("level")
-id = "space_gaps"
-display_name = "Космический сигнал"
-description = "В сигнале экспедиции потерялись слова. Прочитай русскую фразу и выбери английское слово для пропуска."
-topic_tag = "Английский · слово в контексте"
-map_position = Vector2(1230, 985)
-encounter = ExtResource("balance")
-deck = SubResource("gaps")
-
-[sub_resource type="Resource" id="l6"]
-script = ExtResource("level")
-id = "space_boss"
-display_name = "Орбитальный страж"
-description = "Большая станция закрыла путь домой. Пора вспомнить слова экспедиции."
-topic_tag = "Босс · повторение английского"
-map_position = Vector2(1380, 935)
-encounter = ExtResource("balance")
-deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_target_rig = ExtResource("target")
-boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+[ext_resource type="Resource" path="res://game_data/campaign/levels/highlands.tres" id="l1"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_adjectives.tres" id="l2"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_verbs.tres" id="l3"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_math.tres" id="l4"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_quiz.tres" id="l5"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_gaps.tres" id="l_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_boss.tres" id="l6"]
 
 [resource]
 script = ExtResource("zone")
@@ -186,8 +18,5 @@ display_name = "Космическая экспедиция"
 theme_name = "Космос"
 description = "Путь от космодрома к далёким звёздам."
 encounter = ExtResource("balance")
-map_position = Vector2(1410, 855)
-island_texture = ExtResource("island")
-island_rect = Rect2(1120, 650, 750, 410)
 color = Color(0.52, 0.43, 0.67, 1)
-levels = Array[ExtResource("level")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l_gaps"), SubResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])
