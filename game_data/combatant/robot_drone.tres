@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "robot_drone"
 display_name = "Робот-дрон"
+description = "Неутомимый наблюдатель фабричных коридоров. Облетает конвейеры и заносит каждую мелочь в бесконечный список замечаний."
 max_health = 13
 defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

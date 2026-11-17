@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "space_boss"
 display_name = "Орбитальный страж"
+description = "Охраняет дальние подступы космического острова. Сверяет каждого гостя со своими звёздными картами."
 max_health = 26
 attack = 3
 defense = 4

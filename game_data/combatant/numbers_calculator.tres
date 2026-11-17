@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "numbers_calculator"
 display_name = "Калькулятор-злюка"
+description = "Знает множество ответов, но редко бывает доволен вопросом. Сердито щёлкает кнопками, когда кто-нибудь считает в уме."
 max_health = 22
 attack = 3
 defense = 4

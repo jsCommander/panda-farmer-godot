@@ -1,5 +1,7 @@
 class_name PandaRig extends Node2D
 
+@export var follow_profile: bool = true
+
 # --- @onready ---
 
 @onready var head_item: Sprite2D = %HeadItem
@@ -10,8 +12,9 @@ class_name PandaRig extends Node2D
 # --- Lifecycle ---
 
 func _ready() -> void:
-	SB.profile_changed.connect(_on_profile_changed)
-	_on_profile_changed()
+	if follow_profile:
+		SB.profile_changed.connect(_on_profile_changed)
+		_on_profile_changed()
 
 # --- Handlers ---
 

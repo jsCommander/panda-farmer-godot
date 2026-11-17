@@ -1,7 +1,7 @@
 class_name SkillDescription extends HBoxContainer
 
 
-func configure(skill: SkillData) -> void:
+func configure(skill: SkillData, caster_attack: int = -1) -> void:
 	%Icon.texture = skill.icon_texture
 	%Title.text = skill.display_name
-	%Description.text = skill.description
+	%Facts.text = SkillText.facts(skill, caster_attack)

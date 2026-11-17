@@ -11,6 +11,7 @@ script = ExtResource("data")
 id = "robot_worker"
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 display_name = "Робот-сборщик"
+description = "Трудолюбивый житель фабрики. Собирает всё по инструкции, даже если инструкция давно перевёрнута вверх ногами."
 max_health = 13
 attack = 1
 defense = 1

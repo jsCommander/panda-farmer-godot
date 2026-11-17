@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "robot_magnet"
 display_name = "Робот-магнит"
+description = "Притягивает гайки, инструменты и чужие неприятности. Уверен, что порядок — это когда всё железное лежит рядом с ним."
 max_health = 13
 defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

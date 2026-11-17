@@ -47,6 +47,20 @@ func _ready() -> void:
 
 # --- Public ---
 
+func zone_enemies(zone: ZoneData) -> Array[CombatantData]:
+	var result: Array[CombatantData] = []
+	var seen: Dictionary[String, bool] = {}
+	for level: CampaignLevelData in zone.levels:
+		var roster: Array[CombatantData] = level.enemy_roster if not level.enemy_roster.is_empty() else level.encounter.enemies
+		for enemy: CombatantData in roster:
+			if not seen.has(enemy.id):
+				seen[enemy.id] = true
+				result.append(enemies[enemy.id])
+		if level.is_boss and not seen.has(level.boss_combatant.id):
+			seen[level.boss_combatant.id] = true
+			result.append(level.boss_entry())
+	return result
+
 func loadout_skills() -> Array[SkillData]:
 	var result: Array[SkillData] = []
 	for skill: SkillData in skills.values():

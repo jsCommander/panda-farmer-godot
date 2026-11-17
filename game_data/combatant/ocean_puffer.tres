@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "ocean_puffer"
 display_name = "Рыба-ёж"
+description = "Предпочитает казаться больше и страшнее, чем есть. Считает свои колючки лучшим аргументом в любом споре."
 max_health = 16
 attack = 2
 defense = 2

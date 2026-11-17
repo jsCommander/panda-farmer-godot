@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "space_crystal"
 display_name = "Лунный кристалл"
+description = "Вырос среди безмолвных лунных камней. Переливается холодным светом и не любит, когда его принимают за украшение."
 max_health = 19
 attack = 2
 defense = 3

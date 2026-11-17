@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "space_ufo"
 display_name = "Летающая тарелка"
+description = "Кружит над островом в поисках удобной посадочной площадки. На любые замечания отвечает загадочным миганием."
 max_health = 19
 attack = 2
 defense = 3

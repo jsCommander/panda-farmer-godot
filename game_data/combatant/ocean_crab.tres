@@ -11,6 +11,7 @@ script = ExtResource("data")
 id = "ocean_crab"
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 display_name = "Коралловый краб"
+description = "Деловито обходит риф и пересчитывает камешки. Любой новый след на песке считает нарушением своего порядка."
 max_health = 16
 attack = 2
 defense = 3

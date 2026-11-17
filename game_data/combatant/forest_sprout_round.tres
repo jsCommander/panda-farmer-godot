@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "forest_sprout_round"
 display_name = "Лесной росток"
+description = "Упрямый побег, который решил не ждать, пока станет деревом. Теперь сам гуляет по лесу и ищет место посолнечнее."
 max_health = 10
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")

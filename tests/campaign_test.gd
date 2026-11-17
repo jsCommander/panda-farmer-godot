@@ -782,7 +782,7 @@ func _test_navigation() -> void:
 	var shop: BaseDialog = map_dialogs.current_dialog
 	_check(shop != null and shop.name == "ShopDialog" and get_tree().paused,
 		"Shop is created as a modal and pauses the map")
-	_check(shop.get_node("Panel/Content/Body/Scroll/ItemGrid").get_child_count() == 16, "Shop displays all equipment")
+	_check(shop.get_node("%ItemGrid").get_child_count() == 16, "Shop displays all equipment")
 	SB.loadout_requested.emit()
 	map.open_pause()
 	_check(map_dialogs.current_dialog == shop and map_dialogs.dialog_root.get_child_count() == 1,
@@ -794,7 +794,9 @@ func _test_navigation() -> void:
 	var loadout: BaseDialog = map_dialogs.current_dialog
 	_check(loadout != null and loadout.name == "LoadoutDialog" and get_tree().paused,
 		"Loadout is created through the same modal manager")
-	_check(loadout.get_node("Panel/Content/Scroll/SkillGrid").get_child_count() == 5, "Loadout displays only five matching attack skills")
+	_check(loadout.get_node("%LoadoutPanel").visible and not loadout.get_node("%Equipment").visible
+		and loadout.get_node("%LoadoutPanel").get_node("%SkillGrid").get_child_count() == 5,
+		"The skills shortcut opens the shared shop on its skills tab with five matching attack skills")
 	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
 	_check(not map_dialogs.is_open and not get_tree().paused,
 		"Closing loadout restores the previous pause state")

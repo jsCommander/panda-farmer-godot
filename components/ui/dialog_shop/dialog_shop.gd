@@ -1,52 +1,119 @@
 extends BaseDialog
 
-# --- Constants ---
+const TILE: PackedScene = preload("res://components/ui/catalog_tile.tscn")
 
-const CARD: PackedScene = preload("res://components/ui/choice_card.tscn")
+@export_enum("Вещи", "Навыки") var initial_tab: int = 0
 
-# --- @onready ---
+var _selected_id: String = ""
+var _buttons: Dictionary[String, CatalogTile] = {}
+var _selection: ButtonGroup = ButtonGroup.new()
 
-@onready var grid: GridContainer = %ItemGrid
-
-# --- Lifecycle ---
 
 func _ready() -> void:
-	SB.profile_changed.connect(_refresh)
 	%CloseButton.pressed.connect(func() -> void: close_dialog({}))
-	%RemoveHeadButton.pressed.connect(func() -> void: SB.cosmetic_unequip_requested.emit(Constants.CosmeticSlot.HEAD))
-	%RemoveHandButton.pressed.connect(func() -> void: SB.cosmetic_unequip_requested.emit(Constants.CosmeticSlot.HAND))
-	_refresh()
-	%CloseButton.grab_focus()
-
-# --- Private ---
-
-func _refresh() -> void:
-	%ShopCoins.text = str(PD.profile.coins)
-	%EquipmentAttack.text = str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
-	%EquipmentDefense.text = str(EquipmentUtils.defense(PD.profile, DR.cosmetics))
-	%RemoveHeadButton.disabled = not PD.profile.equipped_cosmetics.has(Constants.CosmeticSlot.HEAD)
-	%RemoveHandButton.disabled = not PD.profile.equipped_cosmetics.has(Constants.CosmeticSlot.HAND)
-	for child: Node in grid.get_children():
-		grid.remove_child(child)
-		child.queue_free()
+	%Tabs.set_tab_title(0, "Вещи")
+	%Tabs.set_tab_title(1, "Навыки")
+	%Tabs.set_tab_icon(0, preload("res://assets/battle/icons/rough/wardrobe.png"))
+	%Tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
+	%ItemAction.pressed.connect(_activate_item)
 	var items: Array[CosmeticData] = []
 	items.assign(DR.cosmetics.values())
 	items.sort_custom(func(a: CosmeticData, b: CosmeticData) -> bool: return a.price < b.price)
 	for item: CosmeticData in items:
-		var card: ChoiceCard = CARD.instantiate()
-		grid.add_child(card)
-		var slot: String = "На голову" if item.slot == Constants.CosmeticSlot.HEAD else "В руку"
-		card.configure(item.display_name, slot + "\n" + item.description, item.texture)
-		card.set_stats(item.attack_bonus, item.defense_bonus)
-		var owned: bool = PD.profile.owned_cosmetics.has(item.id)
-		var equipped: bool = PD.profile.equipped_cosmetics.get(item.slot, "") == item.id
-		if owned:
-			card.set_action("Надето" if equipped else "Надеть", equipped)
-			card.activated.connect(func() -> void: SB.cosmetic_equip_requested.emit(item.id))
-		else:
-			if PD.profile.total_stars() < item.required_stars:
-				card.set_action("Нужно %d ★" % item.required_stars, true)
-				continue
-			var affordable: bool = PD.profile.coins >= item.price
-			card.set_price(item.price, not affordable)
-			card.activated.connect(func() -> void: SB.cosmetic_purchase_requested.emit(item.id))
+		var tile: CatalogTile = TILE.instantiate()
+		tile.custom_minimum_size = Vector2(112, 112)
+		tile.button_group = _selection
+		%ItemGrid.add_child(tile)
+		tile.pressed.connect(select_item.bind(item.id))
+		_buttons[item.id] = tile
+	_selected_id = items[0].id
+	for item: CosmeticData in items:
+		if PD.profile.owned_cosmetics.has(item.id):
+			_selected_id = item.id
+			break
+	SB.profile_changed.connect(_refresh)
+	select_tab(initial_tab)
+	_refresh()
+	%CloseButton.grab_focus()
+
+
+func select_tab(index: int) -> void:
+	%Tabs.current_tab = index
+
+
+func select_item(id: String) -> void:
+	_selected_id = id
+	_refresh()
+
+
+func _refresh() -> void:
+	%ShopCoins.text = str(PD.profile.coins)
+	%ShopStars.text = str(PD.profile.total_stars())
+	for id: String in _buttons:
+		var item: CosmeticData = DR.cosmetics[id]
+		_buttons[id].configure(item.texture, item.display_name, not PD.profile.owned_cosmetics.has(id), PD.profile.equipped_cosmetics.get(item.slot) == id)
+		_buttons[id].set_pressed_no_signal(id == _selected_id)
+	var selected: CosmeticData = DR.cosmetics[_selected_id]
+	var owned: bool = PD.profile.owned_cosmetics.has(_selected_id)
+	var equipped: bool = PD.profile.equipped_cosmetics.get(selected.slot) == _selected_id
+	%ItemName.text = selected.display_name if owned else "???"
+	%ItemIcon.texture = selected.texture
+	%ItemIcon.self_modulate = Color.WHITE if owned else Color.BLACK
+	%ItemIcon.material = null if owned else CatalogTile.CONCEALED
+	%ItemDescription.text = selected.description if owned else ""
+	%ItemDescription.visible = not %ItemDescription.text.is_empty()
+	_show_bonus(%ItemHealth, selected.health_bonus, owned, "Здоровье")
+	_show_bonus(%ItemAttack, selected.attack_bonus, owned, "Атака")
+	_show_bonus(%ItemDefense, selected.defense_bonus, owned, "Защита")
+	%ItemRequirement.text = "Нужно %d ★" % selected.required_stars if not owned and PD.profile.total_stars() < selected.required_stars else ""
+	%ItemRequirement.visible = not %ItemRequirement.text.is_empty()
+	if not owned and %ItemRequirement.text.is_empty() and PD.profile.coins < selected.price:
+		%ItemRequirement.text = "Не хватает %d монет" % (selected.price - PD.profile.coins)
+		%ItemRequirement.show()
+	%ItemAction.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % selected.price
+	%ItemAction.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
+	%ItemAction.disabled = not owned and (PD.profile.coins < selected.price or PD.profile.total_stars() < selected.required_stars)
+	var preview_items: Dictionary[int, String] = PD.profile.equipped_cosmetics.duplicate()
+	preview_items[selected.slot] = _selected_id
+	%PandaPreview.configure(preview_items, -1 if owned else selected.slot)
+	var base: BattleData = DR.campaign.zones[0].encounter
+	var current: Vector3i = Vector3i(base.player.max_health + EquipmentUtils.health(PD.profile, DR.cosmetics), base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics), base.player.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics))
+	var previous: CosmeticData = DR.cosmetics.get(PD.profile.equipped_cosmetics.get(selected.slot, ""))
+	var delta: Vector3i = Vector3i.ZERO
+	if owned:
+		delta = Vector3i(selected.health_bonus, selected.attack_bonus, selected.defense_bonus)
+		if previous != null:
+			delta -= Vector3i(previous.health_bonus, previous.attack_bonus, previous.defense_bonus)
+	_show_stat(%EquipmentHealth, %HealthDelta, current.x, delta.x, owned, "Здоровье")
+	_show_stat(%EquipmentAttack, %AttackDelta, current.y, delta.y, owned, "Атака")
+	_show_stat(%EquipmentDefense, %DefenseDelta, current.z, delta.z, owned, "Защита")
+
+
+func _show_bonus(value: Label, bonus: int, known: bool, stat_name: String) -> void:
+	value.text = "%+d" % bonus if known else "???"
+	value.get_parent().visible = not known or bonus != 0
+	value.get_parent().tooltip_text = "%s: %s" % [stat_name, value.text]
+	value.accessibility_name = value.get_parent().tooltip_text
+
+
+func _show_stat(value: Label, change: Label, current: int, delta: int, known: bool, stat_name: String) -> void:
+	value.text = str(current + delta) if known else str(current)
+	change.text = ("+%d" % delta if delta > 0 else str(delta)) if known else "???"
+	change.visible = not known or delta != 0
+	value.accessibility_name = "%s после замены: %s" % [stat_name, value.text] if known else "%s сейчас: %s · бонус неизвестен" % [stat_name, value.text]
+	change.accessibility_name = "%s: изменение %s" % [stat_name, change.text]
+	value.get_parent().get_parent().tooltip_text = value.accessibility_name
+	var color: Color = Color(0.4, 0.49, 0.4)
+	if known and delta != 0:
+		color = Color(0.2, 0.48, 0.27) if delta > 0 else Color(0.7, 0.24, 0.2)
+	change.add_theme_color_override("font_color", color)
+
+
+func _activate_item() -> void:
+	var item: CosmeticData = DR.cosmetics[_selected_id]
+	if not PD.profile.owned_cosmetics.has(item.id):
+		SB.cosmetic_purchase_requested.emit(item.id)
+	elif PD.profile.equipped_cosmetics.get(item.slot) == item.id:
+		SB.cosmetic_unequip_requested.emit(item.slot)
+	else:
+		SB.cosmetic_equip_requested.emit(item.id)

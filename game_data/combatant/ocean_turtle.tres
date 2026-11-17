@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "ocean_turtle"
 display_name = "Рифовая черепаха"
+description = "Знает на рифе каждый поворот. Никуда не торопится и искренне удивляется тем, кто пытается её обогнать."
 max_health = 18
 attack = 2
 defense = 4

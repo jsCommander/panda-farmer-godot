@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "forest_boss"
 display_name = "Хранитель леса"
+description = "Древний хозяин лесных троп. Следит за каждым ростком и не пропускает незнакомцев, пока не убедится в их упорстве."
 max_health = 17
 attack = 2
 defense = 1

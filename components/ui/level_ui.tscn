@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_ui.gd" id="script"]
 [ext_resource type="PackedScene" path="res://game_kit/components/dialog_manager/dialog_manager.tscn" id="dialogs"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/pause.png" id="pause"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/skills.png" id="skills"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/panda_status.tscn" id="panda_status"]
 [ext_resource type="Script" path="res://components/effects/coin_flight.gd" id="flight"]
@@ -49,19 +48,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-tooltip_text = "Шмотки"
+tooltip_text = "Магазин: вещи и навыки"
 icon = ExtResource("wardrobe")
-icon_alignment = 1
-expand_icon = false
-theme_override_constants/icon_max_width = 48
-
-[node name="SkillsButton" type="Button" parent="Header/Actions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-tooltip_text = "Навыки"
-icon = ExtResource("skills")
 icon_alignment = 1
 expand_icon = false
 theme_override_constants/icon_max_width = 48

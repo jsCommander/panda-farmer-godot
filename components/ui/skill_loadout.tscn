@@ -1,0 +1,126 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ui/skill_loadout.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/skill_slot_button.tscn" id="slot"]
+
+[node name="SkillLoadout" type="HBoxContainer"]
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+script = ExtResource("script")
+
+[node name="SlotsSection" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Slots" type="VBoxContainer" parent="SlotsSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Slot1Button" parent="SlotsSection/Slots" instance=ExtResource("slot")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSlot"
+
+[node name="Slot2Button" parent="SlotsSection/Slots" instance=ExtResource("slot")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSlot"
+
+[node name="Slot3Button" parent="SlotsSection/Slots" instance=ExtResource("slot")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSlot"
+
+[node name="Right" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="SkillSection" type="PanelContainer" parent="Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="DetailScroll" type="ScrollContainer" parent="Right/SkillSection"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Details" type="VBoxContainer" parent="Right/SkillSection/DetailScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Heading" type="HBoxContainer" parent="Right/SkillSection/DetailScroll/Details"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SkillIcon" type="TextureRect" parent="Right/SkillSection/DetailScroll/Details/Heading"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="VBoxContainer" parent="Right/SkillSection/DetailScroll/Details/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="SkillName" type="Label" parent="Right/SkillSection/DetailScroll/Details/Heading/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+autowrap_mode = 3
+
+[node name="SkillFacts" type="Label" parent="Right/SkillSection/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Right/SkillSection/DetailScroll/Details"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SkillAction" type="Button" parent="Right/SkillSection/DetailScroll/Details/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 76)
+layout_mode = 2
+theme_type_variation = &"CatalogAction"
+theme_override_constants/icon_max_width = 28
+icon_alignment = 2
+
+[node name="SkillRequirement" type="Label" parent="Right/SkillSection/DetailScroll/Details/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 3
+
+[node name="CatalogSection" type="PanelContainer" parent="Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Content" type="VBoxContainer" parent="Right/CatalogSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CatalogScroll" type="ScrollContainer" parent="Right/CatalogSection/Content"]
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="SkillGrid" type="GridContainer" parent="Right/CatalogSection/Content/CatalogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 5

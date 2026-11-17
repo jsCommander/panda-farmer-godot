@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "forest_troll"
 display_name = "Лесной тролль"
+description = "Ворчливый великан, охраняющий тихие уголки леса. Не любит шум, спешку и тех, кто наступает на мох."
 max_health = 12
 attack = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

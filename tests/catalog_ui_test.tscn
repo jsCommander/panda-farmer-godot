@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://tests/catalog_ui_test.gd" id="script"]
+
+[node name="CatalogUITest" type="Node"]
+script = ExtResource("script")

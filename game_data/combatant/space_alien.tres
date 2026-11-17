@@ -11,6 +11,7 @@ script = ExtResource("data")
 id = "space_alien"
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 display_name = "Звёздный гость"
+description = "Прилетел издалека и теперь изучает всё вокруг. Пока не решил, кто здесь местный, а кто такой же путешественник."
 max_health = 19
 attack = 2
 defense = 3

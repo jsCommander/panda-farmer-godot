@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "space_meteor"
 display_name = "Метеорит-ворчун"
+description = "Долго летел сквозь космос и всё ещё не может остановиться. Считает каждое столкновение чужой ошибкой."
 max_health = 19
 attack = 2
 defense = 3

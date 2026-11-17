@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "ocean_jelly"
 display_name = "Лунная медуза"
+description = "Плавно покачивается в воде, будто слушает неслышную музыку. Совсем не рада тем, кто мешает её неспешному танцу."
 max_health = 16
 attack = 2
 defense = 2

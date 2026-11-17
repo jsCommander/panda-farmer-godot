@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "numbers_ruler"
 display_name = "Линейка-ворчун"
+description = "Проверяет длину тропинок и прямоту чужих намерений. Даже отдыхать предпочитает строго по разметке."
 max_health = 22
 attack = 3
 defense = 4

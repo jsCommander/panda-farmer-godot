@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "robot_battery"
 display_name = "Батарейка-злюка"
+description = "Вечно заряжена плохим настроением. Катится по цеху и возмущается, когда другие роботы просят поделиться энергией."
 max_health = 13
 defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

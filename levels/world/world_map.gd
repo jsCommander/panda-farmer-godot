@@ -26,7 +26,6 @@ func _ready() -> void:
 	SB.shop_requested.connect(_open_map_dialog.bind(SHOP))
 	SB.loadout_requested.connect(_open_map_dialog.bind(LOADOUT))
 	map_ui.shop_requested.connect(SB.shop_requested.emit)
-	map_ui.skills_requested.connect(SB.loadout_requested.emit)
 	map_ui.codex_requested.connect(_open_map_dialog.bind(CODEX))
 	camera.target = %PandaAnchor
 	camera.tapped.connect(_on_map_tapped)

@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "ocean_shell"
 display_name = "Ракушка-злюка"
+description = "Запирает внутри всё самое ценное, включая хорошее настроение. Щёлкает створками, когда на рифе становится слишком людно."
 max_health = 16
 attack = 2
 defense = 3

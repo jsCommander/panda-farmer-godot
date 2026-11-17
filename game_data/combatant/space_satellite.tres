@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "space_satellite"
 display_name = "Спутник-задира"
+description = "Следит за орбитой и раздаёт непрошеные советы. Уверен, что с высоты ему виднее абсолютно всё."
 max_health = 19
 attack = 2
 defense = 3

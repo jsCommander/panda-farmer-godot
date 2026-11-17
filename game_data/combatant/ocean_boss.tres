@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "ocean_boss"
 display_name = "Кракен глубин"
+description = "Огромный страж подводного острова. Редко показывается целиком: обычно путники сначала замечают его любопытные щупальца."
 max_health = 23
 attack = 3
 defense = 4

@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "numbers_abacus"
 display_name = "Счёты-счётчики"
+description = "Пересчитывают всё, что движется, а потом пересчитывают ещё раз. Больше всего не любят потерянные костяшки."
 max_health = 22
 attack = 3
 defense = 5

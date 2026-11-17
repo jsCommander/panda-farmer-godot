@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "numbers_compass"
 display_name = "Шагающий циркуль"
+description = "Рисует круги и считает их идеальными маршрутами. Искренне не понимает, зачем кому-то ходить по прямой."
 max_health = 22
 attack = 3
 defense = 4

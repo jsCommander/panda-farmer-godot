@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://components/ui/skill_slot_button.gd" id="1"]
 
 [node name="SkillSlotButton" type="Button"]
-custom_minimum_size = Vector2(0, 204)
+custom_minimum_size = Vector2(0, 176)
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
@@ -23,7 +23,7 @@ theme_override_constants/separation = 18
 
 [node name="SkillImage" type="TextureRect" parent="Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(112, 112)
+custom_minimum_size = Vector2(88, 88)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -49,7 +49,7 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 25
 autowrap_mode = 3
 
 [node name="TriggerLabel" type="Label" parent="Content/Details"]

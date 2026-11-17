@@ -2,7 +2,6 @@ class_name LevelUI extends CanvasLayer
 
 signal pause_requested
 signal shop_requested
-signal skills_requested
 signal codex_requested
 
 var panda_data: PandaStatusData = PandaStatusData.new()
@@ -20,7 +19,6 @@ var _coin_flash: Tween
 func _ready() -> void:
 	menu_button.pressed.connect(pause_requested.emit)
 	%ShopButton.pressed.connect(shop_requested.emit)
-	%SkillsButton.pressed.connect(skills_requested.emit)
 	%CodexButton.pressed.connect(codex_requested.emit)
 	panda_status.data = panda_data
 	SB.profile_changed.connect(_refresh_panda_profile)
@@ -35,7 +33,7 @@ func _ready() -> void:
 
 func set_battle_mode(enabled: bool) -> void:
 	_in_battle = enabled
-	for button: Button in [%ShopButton, %SkillsButton, %CodexButton]:
+	for button: Button in [%ShopButton, %CodexButton]:
 		button.visible = not enabled
 	menu_button.show()
 	_refresh_panda_profile()

@@ -11,6 +11,7 @@ script = ExtResource("data")
 id = "forest_goblin"
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 display_name = "Лесной гоблин"
+description = "Маленький задира с лесной тропинки. Считает каждый куст своей собственностью и громко спорит с путниками."
 max_health = 10
 attack = 1
 defense = 0

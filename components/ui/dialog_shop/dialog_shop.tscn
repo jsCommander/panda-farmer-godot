@@ -1,54 +1,65 @@
-[gd_scene load_steps=8 format=3]
-[ext_resource type="Script" path="res://components/ui/dialog_shop/dialog_shop.gd" id="1"]
-[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialog_shop/dialog_shop.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/equipment_preview.tscn" id="preview"]
+[ext_resource type="PackedScene" path="res://components/ui/skill_loadout.tscn" id="loadout"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
 
-[node name="ShopDialog" type="Control"]
-layout_mode = 3
+[node name="ShopDialog" type="MarginContainer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1")
+theme = ExtResource("theme")
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 36
+script = ExtResource("script")
 
 [node name="Panel" parent="." instance=ExtResource("backplate")]
-offset_left = 80.0
-offset_top = 60.0
-offset_right = 1840.0
-offset_bottom = 1020.0
+layout_mode = 2
 mouse_filter = 0
-content_padding = Vector2(30, 18)
+content_padding = Vector2(28, 20)
 
 [node name="Content" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="Header" type="HBoxContainer" parent="Panel/Content"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 18
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Header"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("wardrobe")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
 [node name="Title" type="Label" parent="Panel/Content/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 48
-text = "Шмотки"
+theme_override_font_sizes/font_size = 52
+text = "Магазин"
 
 [node name="Wallet" type="HBoxContainer" parent="Panel/Content/Header"]
 layout_mode = 2
 mouse_filter = 2
-tooltip_text = "Монеты"
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="Coin" type="TextureRect" parent="Panel/Content/Header/Wallet"]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("coin")
 expand_mode = 1
@@ -60,87 +71,300 @@ layout_mode = 2
 theme_type_variation = &"Strong"
 theme_override_font_sizes/font_size = 30
 
-[node name="CloseButton" type="Button" parent="Panel/Content/Header"]
+[node name="Star" type="TextureRect" parent="Panel/Content/Header/Wallet"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopStars" type="Label" parent="Panel/Content/Header/Wallet"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Закрыть"
-icon = ExtResource("close")
-expand_icon = false
-theme_override_constants/icon_max_width = 32
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 30
 
-[node name="Body" type="HBoxContainer" parent="Panel/Content"]
+[node name="CloseButton" type="Button" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+tooltip_text = "Закрыть"
+icon = ExtResource("close")
+theme_override_constants/icon_max_width = 40
+
+[node name="Tabs" type="TabContainer" parent="Panel/Content"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 28
+tab_alignment = 0
+current_tab = 0
 
-[node name="Wardrobe" type="VBoxContainer" parent="Panel/Content/Body"]
-custom_minimum_size = Vector2(320, 0)
+[node name="Equipment" type="HBoxContainer" parent="Panel/Content/Tabs"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 22
 
-[node name="Preview" type="Control" parent="Panel/Content/Body/Wardrobe"]
-custom_minimum_size = Vector2(320, 410)
+[node name="PreviewSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
-mouse_filter = 2
+theme_type_variation = &"CatalogSection"
 
-[node name="PandaRig" parent="Panel/Content/Body/Wardrobe/Preview" instance=ExtResource("panda")]
-position = Vector2(160, 350)
-
-[node name="EquipmentStats" type="HBoxContainer" parent="Panel/Content/Body/Wardrobe"]
+[node name="Wardrobe" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection"]
 layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
+theme_override_constants/separation = 14
 
-[node name="AttackIcon" type="TextureRect" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
-custom_minimum_size = Vector2(48, 48)
+[node name="EquipmentStats" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe"]
 layout_mode = 2
-mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Health" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Здоровье после замены · разница с надетым"
+theme_override_constants/separation = 4
+
+[node name="Value" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Health"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Health/Value"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("health")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipmentHealth" type="Label" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Health/Value"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
+
+[node name="HealthDelta" type="Label" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Health"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Attack" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Атака после замены · разница с надетым"
+theme_override_constants/separation = 4
+
+[node name="Value" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Attack"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Attack/Value"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
 texture = ExtResource("attack")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EquipmentAttack" type="Label" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
+[node name="EquipmentAttack" type="Label" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Attack/Value"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "5"
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
 
-[node name="DefenseIcon" type="TextureRect" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
-custom_minimum_size = Vector2(48, 48)
+[node name="AttackDelta" type="Label" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Attack"]
+unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Defense" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Защита после замены · разница с надетым"
+theme_override_constants/separation = 4
+
+[node name="Value" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Defense"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Defense/Value"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
 texture = ExtResource("defense")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EquipmentDefense" type="Label" parent="Panel/Content/Body/Wardrobe/EquipmentStats"]
+[node name="EquipmentDefense" type="Label" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Defense/Value"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "0"
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
 
-[node name="RemoveHeadButton" type="Button" parent="Panel/Content/Body/Wardrobe"]
+[node name="DefenseDelta" type="Label" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe/EquipmentStats/Defense"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Снять головной убор"
+theme_override_font_sizes/font_size = 24
 
-[node name="RemoveHandButton" type="Button" parent="Panel/Content/Body/Wardrobe"]
+[node name="PandaPreview" parent="Panel/Content/Tabs/Equipment/PreviewSection/Wardrobe" instance=ExtResource("preview")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Убрать предмет"
+accessibility_name = "Примерка"
 
-[node name="Scroll" type="ScrollContainer" parent="Panel/Content/Body"]
+[node name="Right" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="ItemSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
 size_flags_vertical = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="DetailScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection"]
+layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="ItemGrid" type="GridContainer" parent="Panel/Content/Body/Scroll"]
+[node name="Details" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Heading" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ItemIcon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/Heading"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ItemName" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/Heading/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+autowrap_mode = 3
+
+[node name="ItemDescription" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="ItemStats" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Health" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats"]
+layout_mode = 2
+tooltip_text = "Бонус здоровья"
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats/Health"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("health")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ItemHealth" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats/Health"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+
+[node name="Attack" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats"]
+layout_mode = 2
+tooltip_text = "Бонус атаки"
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats/Attack"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("attack")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ItemAttack" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats/Attack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+
+[node name="Defense" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats"]
+layout_mode = 2
+tooltip_text = "Бонус защиты"
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats/Defense"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("defense")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ItemDefense" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/ItemStats/Defense"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ItemAction" type="Button" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 76)
+layout_mode = 2
+theme_type_variation = &"CatalogAction"
+theme_override_constants/icon_max_width = 28
+icon_alignment = 2
+
+[node name="ItemRequirement" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/DetailScroll/Details/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-columns = 4
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 3
+
+[node name="CatalogSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Content" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CatalogScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection/Content"]
+custom_minimum_size = Vector2(0, 236)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="ItemGrid" type="GridContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection/Content/CatalogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 8
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="LoadoutPanel" parent="Panel/Content/Tabs" instance=ExtResource("loadout")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

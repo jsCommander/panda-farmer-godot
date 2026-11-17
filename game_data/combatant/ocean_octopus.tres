@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "ocean_octopus"
 display_name = "Осьминог-бука"
+description = "У этого угрюмого жителя глубин всегда много дел. Одними щупальцами собирает ракушки, другими отгоняет гостей."
 max_health = 16
 attack = 2
 defense = 2

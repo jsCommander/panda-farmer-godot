@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "numbers_boss"
 display_name = "Великий Арифмометр"
+description = "Старейший вычислитель числового острова. Хранит порядок среди знаков и требует, чтобы каждый расчёт сходился до конца."
 max_health = 29
 attack = 4
 defense = 5

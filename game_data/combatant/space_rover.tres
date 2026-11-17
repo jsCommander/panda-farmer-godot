@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "space_rover"
 display_name = "Луноход"
+description = "Исследователь с колёсами вместо терпения. Оставляет следы на лунной пыли и сердится, когда кто-нибудь их пересекает."
 max_health = 21
 attack = 2
 defense = 4

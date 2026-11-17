@@ -1,4 +1,5 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
+
 [ext_resource type="Script" path="res://components/ui/dialog_codex/dialog_codex.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
@@ -6,33 +7,36 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
 
 [node name="CodexDialog" type="MarginContainer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 40
+theme = ExtResource("theme")
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 36
 script = ExtResource("script")
 
 [node name="Book" parent="." instance=ExtResource("backplate")]
 layout_mode = 2
 mouse_filter = 0
-content_padding = Vector2(30, 18)
+content_padding = Vector2(28, 20)
 
 [node name="Content" type="VBoxContainer" parent="Book"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 16
 
 [node name="Header" type="HBoxContainer" parent="Book/Content"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 18
 
 [node name="Icon" type="TextureRect" parent="Book/Content/Header"]
-custom_minimum_size = Vector2(72, 72)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("book")
 expand_mode = 1
 stretch_mode = 5
@@ -49,103 +53,139 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 icon = ExtResource("close")
-expand_icon = false
 theme_override_constants/icon_max_width = 40
 tooltip_text = "Закрыть"
 
-[node name="Empty" type="Label" parent="Book/Content"]
+[node name="Canvas" type="PanelContainer" parent="Book/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"CatalogCanvas"
+
+[node name="Pages" type="HBoxContainer" parent="Book/Content/Canvas"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="CatalogSection" type="PanelContainer" parent="Book/Content/Canvas/Pages"]
+custom_minimum_size = Vector2(678, 0)
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Content" type="VBoxContainer" parent="Book/Content/Canvas/Pages/CatalogSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Catalog" type="ScrollContainer" parent="Book/Content/Canvas/Pages/CatalogSection/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 36
-text = "Здесь появятся встреченные враги."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Pages" type="HBoxContainer" parent="Book/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 32
-
-[node name="Scroll" type="ScrollContainer" parent="Book/Content/Pages"]
-custom_minimum_size = Vector2(440, 0)
-layout_mode = 2
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Entries" type="VBoxContainer" parent="Book/Content/Pages/Scroll"]
+[node name="Entries" type="VBoxContainer" parent="Book/Content/Canvas/Pages/CatalogSection/Content/Catalog"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="Spine" type="VSeparator" parent="Book/Content/Pages"]
+[node name="DetailsSection" type="PanelContainer" parent="Book/Content/Canvas/Pages"]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CatalogSection"
 
-[node name="Details" type="VBoxContainer" parent="Book/Content/Pages"]
+[node name="Scroll" type="ScrollContainer" parent="Book/Content/Canvas/Pages/DetailsSection"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Details" type="VBoxContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="EnemyName" type="Label" parent="Book/Content/Pages/Details"]
+[node name="EnemyName" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 48
 autowrap_mode = 3
 
-[node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Pages/Details"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 280)
+[node name="Overview" type="HBoxContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 240)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Stats" type="HBoxContainer" parent="Book/Content/Pages/Details"]
+[node name="Stats" type="GridContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview"]
 layout_mode = 2
-theme_override_constants/separation = 24
-alignment = 1
+size_flags_vertical = 4
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 20
+columns = 2
 
-[node name="HealthIcon" type="TextureRect" parent="Book/Content/Pages/Details/Stats"]
-custom_minimum_size = Vector2(40, 40)
+[node name="HealthIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("health")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Health" type="Label" parent="Book/Content/Pages/Details/Stats"]
+[node name="Health" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 32
+tooltip_text = "Здоровье"
 
-[node name="AttackIcon" type="TextureRect" parent="Book/Content/Pages/Details/Stats"]
-custom_minimum_size = Vector2(40, 40)
+[node name="AttackIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("attack")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Attack" type="Label" parent="Book/Content/Pages/Details/Stats"]
+[node name="Attack" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 32
+tooltip_text = "Атака"
 
-[node name="DefenseIcon" type="TextureRect" parent="Book/Content/Pages/Details/Stats"]
-custom_minimum_size = Vector2(40, 40)
+[node name="DefenseIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("defense")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Defense" type="Label" parent="Book/Content/Pages/Details/Stats"]
+[node name="Defense" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 32
+tooltip_text = "Защита"
 
-[node name="Skills" type="VBoxContainer" parent="Book/Content/Pages/Details"]
+[node name="SkillSeparator" type="HSeparator" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 18
+
+[node name="Skills" type="VBoxContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DescriptionSeparator" type="HSeparator" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnemyDescription" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3

@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "forest_stump"
 display_name = "Пень-леший"
+description = "Старый пень, которому наскучило стоять на месте. Собирает лесные слухи и прячет их между корнями."
 max_health = 10
 defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

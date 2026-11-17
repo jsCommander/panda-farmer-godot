@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "robot_gear"
 display_name = "Шестерёнка-ворчун"
+description = "Выбралась из механизма, чтобы выяснить, кто мешает ему работать. С тех пор шумит ещё громче самого конвейера."
 max_health = 13
 defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

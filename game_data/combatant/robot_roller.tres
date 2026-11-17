@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "robot_roller"
 display_name = "Гусеничный робот"
+description = "Тяжёлый фабричный вездеход. Прокладывает себе дорогу между станками и никогда не уступает очередь у зарядки."
 max_health = 15
 defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])

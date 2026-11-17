@@ -10,6 +10,7 @@
 script = ExtResource("data")
 id = "robots_boss"
 display_name = "Главный сборщик"
+description = "Руководит всей фабрикой и лично проверяет каждую деталь. Его любимая команда — ещё один контрольный проход."
 max_health = 20
 attack = 2
 defense = 2
