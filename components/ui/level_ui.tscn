@@ -1,33 +1,111 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_ui.gd" id="script"]
 [ext_resource type="PackedScene" path="res://game_kit/components/dialog_manager/dialog_manager.tscn" id="dialogs"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/pause.png" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/skills.png" id="skills"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
+[ext_resource type="PackedScene" path="res://components/ui/panda_status/panda_status.tscn" id="panda_status"]
+[ext_resource type="Script" path="res://components/effects/coin_flight.gd" id="flight"]
 
 [node name="LevelUI" type="CanvasLayer"]
 layer = 2
 script = ExtResource("script")
 
-[node name="MenuLayer" type="CanvasLayer" parent="."]
-layer = 3
-
-[node name="MenuButton" type="Button" parent="MenuLayer"]
+[node name="Header" type="GridContainer" parent="."]
 unique_name_in_owner = true
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-offset_left = -128.0
+offset_left = 32.0
 offset_top = 32.0
 offset_right = -32.0
-offset_bottom = 128.0
-grow_horizontal = 0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="PandaStatus" parent="Header" instance=ExtResource("panda_status")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="QuestionSlot" type="MarginContainer" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="Header"]
+unique_name_in_owner = true
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="ShopButton" type="Button" parent="Header/Actions"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Шмотки"
+icon = ExtResource("wardrobe")
+icon_alignment = 1
+expand_icon = false
+theme_override_constants/icon_max_width = 48
+
+[node name="SkillsButton" type="Button" parent="Header/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Навыки"
+icon = ExtResource("skills")
+icon_alignment = 1
+expand_icon = false
+theme_override_constants/icon_max_width = 48
+
+[node name="CodexButton" type="Button" parent="Header/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Кодекс"
+icon = ExtResource("book")
+icon_alignment = 1
+expand_icon = false
+theme_override_constants/icon_max_width = 48
+
+[node name="MenuButton" type="Button" parent="Header/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
 mouse_default_cursor_shape = 2
 tooltip_text = "Меню"
 icon = ExtResource("pause")
 icon_alignment = 1
 expand_icon = false
 theme_override_constants/icon_max_width = 48
+
+[node name="PlayerDetailsSlot" type="MarginContainer" parent="Header"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="AnswersSlot" type="MarginContainer" parent="Header"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="CoinFlight" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = 2
+script = ExtResource("flight")
 
 [node name="DialogManager" parent="." instance=ExtResource("dialogs")]
 unique_name_in_owner = true

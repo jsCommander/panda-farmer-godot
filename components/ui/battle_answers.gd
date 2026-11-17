@@ -5,7 +5,6 @@ var buttons: Array[Button] = []
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 18)
-	minimum_size_changed.connect(func() -> void: _fit_height.call_deferred())
 	for slot: int in 3:
 		var button: Button = Button.new()
 		button.custom_minimum_size = Vector2(0, 160)
@@ -33,12 +32,6 @@ func _question(session: BattleSession) -> void:
 		button.add_theme_font_size_override("font_size", font_size)
 	if session.hint_visible:
 		buttons[session.options.find(session.entry)].modulate = session.config.feedback.hit_color.lightened(0.35)
-	_fit_height.call_deferred()
-
-
-func _fit_height() -> void:
-	# Keep width fixed while wrapped text settles; shrink after a longer answer.
-	size.y = maxf(160.0, get_combined_minimum_size().y)
 
 
 func _turn(turn: BattleTurn) -> void:

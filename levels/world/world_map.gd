@@ -3,6 +3,7 @@ extends BaseLevel
 const SHOP: PackedScene = preload("res://components/ui/dialog_shop/dialog_shop.tscn")
 const LOADOUT: PackedScene = preload("res://components/ui/dialog_loadout/dialog_loadout.tscn")
 const CODEX: PackedScene = preload("res://components/ui/dialog_codex/dialog_codex.tscn")
+const LEVEL_CARD: PackedScene = preload("res://components/ui/dialog_level/dialog_level.tscn")
 
 var _markers: Array[LevelMarker] = []
 var _markers_by_id: Dictionary[String, LevelMarker] = {}
@@ -11,7 +12,6 @@ var _selected: CampaignLevelData
 var _at_level: String = ""
 var _travelling: bool = false
 var _leaving: bool = false
-var _blocked_zone: ZoneData
 
 @onready var map_canvas: Control = %MapWorld
 @onready var map_ui: MapUI = %UI
@@ -28,8 +28,6 @@ func _ready() -> void:
 	map_ui.shop_requested.connect(SB.shop_requested.emit)
 	map_ui.skills_requested.connect(SB.loadout_requested.emit)
 	map_ui.codex_requested.connect(_open_map_dialog.bind(CODEX))
-	map_ui.card_closed.connect(_close_card)
-	map_ui.play_requested.connect(_play)
 	camera.target = %PandaAnchor
 	camera.tapped.connect(_on_map_tapped)
 	_levels = DR.campaign.all_levels()
@@ -103,11 +101,11 @@ func _on_map_tapped(point: Vector2) -> void:
 			if child.get_global_rect().has_point(point):
 				_show_zone_gate(child.zone)
 				return
-	_close_card()
+	_clear_selection()
 
 
 func _on_level_selected(id: String) -> void:
-	if dialog_manager.is_open:
+	if _leaving or dialog_manager.is_open:
 		return
 	var destination: CampaignLevelData = DR.level_by_id(id)
 	if destination == null:
@@ -116,8 +114,6 @@ func _on_level_selected(id: String) -> void:
 	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
 		_show_zone_gate(zone)
 		return
-	_blocked_zone = null
-	map_ui.hide_card()
 	_selected = destination
 	for marker: LevelMarker in _markers:
 		marker.set_selected(marker.level == destination)
@@ -157,28 +153,33 @@ func _on_level_selected(id: String) -> void:
 
 
 func _show_card() -> void:
+	if _selected == null or _leaving or dialog_manager.is_open:
+		return
 	var zone: ZoneData = DR.zone_for_level(_selected.id)
 	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
 		_show_zone_gate(zone)
 		return
-	map_ui.show_level(_selected, _markers_by_id[_selected.id])
+	_open_level_dialog({"level": _selected})
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
-	_close_card()
-	_blocked_zone = zone
-	map_ui.show_zone_gate(zone)
+	if _leaving or dialog_manager.is_open:
+		return
+	_clear_selection()
+	_open_level_dialog({"zone": zone})
 
 
-func _play() -> void:
-	if _selected != null and not _travelling and PD.profile.is_level_unlocked(_selected.id, DR.campaign):
-		SB.level_requested.emit(_selected.id)
+func _open_level_dialog(data: Dictionary) -> void:
+	camera.cancel_pointer()
+	var result: Dictionary = await open_modal(LEVEL_CARD, data)
+	_clear_selection()
+	var id: String = result.get("level_id", "")
+	if not id.is_empty() and not _travelling:
+		SB.level_requested.emit(id)
 
 
-func _close_card() -> void:
+func _clear_selection() -> void:
 	_selected = null
-	_blocked_zone = null
-	map_ui.hide_card()
 	for marker: LevelMarker in _markers:
 		marker.set_selected(false)
 
@@ -191,14 +192,6 @@ func _refresh() -> void:
 		marker.refresh()
 	if not _travelling:
 		_update_camera_route()
-	if _selected != null and map_ui.is_card_visible():
-		_show_card()
-	elif _blocked_zone != null and map_ui.is_card_visible():
-		var zone: ZoneData = _blocked_zone
-		if PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
-			_close_card()
-		else:
-			_show_zone_gate(zone)
 
 
 func _update_camera_route() -> void:
@@ -222,6 +215,6 @@ func _on_level_requested(id: String) -> void:
 func _open_map_dialog(scene: PackedScene) -> void:
 	if _leaving or dialog_manager.is_open:
 		return
-	_close_card()
+	_clear_selection()
 	camera.cancel_pointer()
 	await open_modal(scene)

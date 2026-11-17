@@ -57,16 +57,16 @@ func _run() -> void:
 			var menu: Button = level.menu_button
 			_check(menu.is_visible_in_tree() and not menu.disabled and menu.size.y >= 88,
 				"Touch-sized menu button is available: " + lesson.id)
-			var prompt: Label = level.get_node("UI/BattleHud/QuestionPanel/PromptLabel")
+			var prompt: Label = level.ui.prompt_label
 			_check(prompt.text == controller.session.entry.prompt, "HUD receives the real question: " + lesson.id)
-			var progress: BattleProgress = level.get_node("UI/BattleHud/BattleProgress")
+			var progress: BattleProgress = level.ui.battle_progress
 			_check(progress.total == 9 and progress.completed == 0 and progress.choices_after == PackedInt32Array([3, 6]),
 				"Nine pack points and both choice stages survive export: " + lesson.id)
 			var question: Control = prompt.get_parent()
 			_check(progress.position.y <= 32 and progress.position.y + progress.size.y < question.position.y,
 				"Progress stays at the top, entirely above the question: " + lesson.id)
 			for slot: int in controller.session.options.size():
-				var button: Button = level.get_node("UI/BattleHud/Answers").get_child(slot)
+				var button: Button = level.ui.answers.buttons[slot]
 				_check(button.text == controller.session.options[slot].answer and not button.disabled
 					and button.size.y >= 112 and button.focus_mode == Control.FOCUS_NONE
 					and button.get_theme_stylebox("hover") == button.get_theme_stylebox("normal"),
@@ -142,7 +142,7 @@ func _answer(controller: BattleController, slot: int) -> void:
 	while controller.session.state == Constants.BattleState.RESOLVING and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 	_check(controller.session.state == Constants.BattleState.AWAITING_ANSWER, "Combat presentation finishes and unlocks input")
-	for button: Button in controller.get_parent().get_node("UI/BattleHud/Answers").get_children():
+	for button: Button in controller.get_parent().ui.answers.buttons:
 		_check(button.modulate == Color.WHITE and not button.has_focus(),
 			"New question clears feedback from the previous answer")
 

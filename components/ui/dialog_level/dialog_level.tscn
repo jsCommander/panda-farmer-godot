@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialog_level/dialog_level.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
+[ext_resource type="PackedScene" path="res://components/ui/star_rating.tscn" id="rating"]
+
+[node name="LevelDialog" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+script = ExtResource("script")
+
+[node name="LevelCard" parent="." instance=ExtResource("backplate")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+mouse_filter = 0
+content_padding = Vector2(30, 18)
+
+[node name="Content" type="VBoxContainer" parent="LevelCard"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Heading" type="HBoxContainer" parent="LevelCard/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LevelTitle" type="Label" parent="LevelCard/Content/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 48
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="LevelCard/Content/Heading"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Закрыть"
+icon = ExtResource("close")
+expand_icon = false
+theme_override_constants/icon_max_width = 40
+
+[node name="TopicTags" type="HFlowContainer" parent="LevelCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+
+[node name="LevelDescription" type="Label" parent="LevelCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="UnlockLabel" type="Label" parent="LevelCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.55, 0.36, 0.26, 1)
+autowrap_mode = 3
+
+[node name="BestStars" parent="LevelCard/Content" instance=ExtResource("rating")]
+unique_name_in_owner = true
+layout_mode = 2
+icon_size = 44
+
+[node name="PlayButton" type="Button" parent="LevelCard/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_type_variation = &"Primary"
+theme_override_font_sizes/font_size = 40
+text = "Играть"
+icon = ExtResource("play")
+expand_icon = false
+theme_override_constants/icon_max_width = 48

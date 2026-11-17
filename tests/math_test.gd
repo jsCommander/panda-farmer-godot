@@ -64,7 +64,7 @@ func _run() -> void:
 	_test_deck(load("res://tests/fixtures/math_deck.tres"))
 	# A real HUD/controller pair: click the button with the computed result,
 	# rather than selecting the sampler's supposedly correct object.
-	var hud: Control = load("res://components/ui/battle_hud.tscn").instantiate()
+	var hud: BattleUI = load("res://components/ui/battle_ui.tscn").instantiate()
 	add_child(hud)
 	var controller: BattleController = BattleController.new()
 	add_child(controller)
@@ -79,19 +79,19 @@ func _run() -> void:
 				var session: BattleSession = controller.session
 				if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 					var accept: bool = (choices & (1 << decisions)) != 0
-					var path: String = "ChallengeChoice/Panel/Content/Actions/" + ("Accept" if accept else "Decline")
+					var path: String = "BattleOverlays/ChallengeChoice/Panel/Content/Actions/" + ("Accept" if accept else "Decline")
 					(hud.get_node(path) as Button).pressed.emit()
 					decisions += 1
 					continue
 				var expected: String = _expected(session.entry.prompt)
-				var buttons: Array[Button] = (hud.get_node("Answers") as BattleAnswers).buttons
+				var buttons: Array[Button] = hud.answers.buttons
 				var correct: int = -1
 				var matches: int = 0
 				for index: int in buttons.size():
 					if buttons[index].text == expected:
 						correct = index
 						matches += 1
-				_check(hud.get_node("QuestionPanel/PromptLabel").text == session.entry.prompt and matches == 1,
+				_check(hud.prompt_label.text == session.entry.prompt and matches == 1,
 					"Visible question has exactly one true solution: %s; expected %s; buttons %s" % [session.entry.prompt, expected, buttons.map(func(button: Button) -> String: return button.text)])
 				if correct < 0:
 					break
@@ -100,7 +100,7 @@ func _run() -> void:
 				var selected: int = (correct + 1) % 3 if mistake else correct
 				_last_turn = null
 				buttons[selected].pressed.emit()
-				_check(_last_turn != null and _last_turn.is_correct == not mistake,
+				_check(_last_turn != null and _last_turn.is_correct == (not mistake),
 					"Clicking the actual solution is judged correctly: " + session.entry.prompt)
 				SB.turn_presented.emit(session.battle_id, session.turns)
 			_check(controller.session.state == Constants.BattleState.VICTORY and decisions == 2,

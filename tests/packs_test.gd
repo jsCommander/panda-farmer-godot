@@ -118,9 +118,9 @@ func _test_ui() -> void:
 	quick.status_tick_duration = 0.10
 	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
 	await _layout()
-	var hud: Control = level.get_node("UI/BattleHud")
-	var answers: BattleAnswers = hud.get_node("Answers")
-	_check(answers.position.y > hud.get_node("QuestionPanel").get_rect().end.y, "Answers sit directly below question")
+	var hud: BattleUI = level.ui
+	var answers: BattleAnswers = hud.answers
+	_check(answers.get_global_rect().position.y > hud.question_panel.get_global_rect().end.y, "Answers sit directly below question")
 	for slot: int in 6:
 		var enemy: BattleFighter = level.get_node("Arena/Enemy%d" % (slot + 1))
 		_check(not enemy.clickable.input_pickable and not enemy.answer_button.visible, "No monster has an answer button or selectable body")
@@ -136,7 +136,7 @@ func _test_ui() -> void:
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			await _layout()
-			var choice: Control = hud.get_node("ChallengeChoice")
+			var choice: Control = hud.get_node("%ChallengeChoice")
 			var old_damage: int = controller.session.hit_damage()
 			_check(choice.visible and choice.get_node("Panel/Content/Warning").text.contains("Вопросы станут сложнее")
 				and choice.get_node("Panel/Content/Changes/Attack/Value").text == "%d → %d" % [old_damage, 7 if old_damage == 5 else 10]
@@ -146,7 +146,7 @@ func _test_ui() -> void:
 			for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720)]:
 				get_window().size = resolution
 				await _layout()
-				_check(Rect2(Vector2.ZERO, hud.size).encloses(choice.get_node("Panel").get_global_rect()), "Challenge window and both choices fit the screen")
+				_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()), "Challenge window and both choices fit the screen")
 			await _capture("02-choice-%d" % controller.session.packs_completed)
 			var menu: Button = level.menu_button
 			await _click(menu)
@@ -161,10 +161,13 @@ func _test_ui() -> void:
 			await _capture("03-pack-%d" % (controller.session.pack_index + 1))
 		await _click(answers.buttons[controller.session.options.find(controller.session.entry)])
 		await _resolved(controller)
-	_check(hud.get_node("BattleProgress").completed == 9 and controller.session.reward.stars == 3, "UI finishes nine packs and awards three stars despite the earlier mistake")
+	_check(hud.battle_progress.completed == 9 and controller.session.reward.stars == 3, "UI finishes nine packs and awards three stars despite the earlier mistake")
+	await _click(level.menu_button)
+	_check(get_tree().paused and level.dialog_manager.is_open, "Menu accepts a pointer tap over the result overlay")
+	await _click(level.dialog_manager.current_dialog.get_node("Panel/Content/ResumeButton"))
 	await _capture("04-three-star-victory")
 	SB.restart_requested.emit()
-	_check(not hud.get_node("ChallengeChoice").visible and not hud.get_node("ResultOverlay").visible
+	_check(not hud.get_node("%ChallengeChoice").visible and not hud.result_overlay.visible
 		and controller.session.hit_damage() == 5, "Restart clears both overlays and all boosts")
 	# Exercise every authored question/answer length, not only the short demo words.
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
@@ -181,8 +184,14 @@ func _test_ui() -> void:
 				for button: Button in answers.buttons:
 					_check(button.get_global_rect().end.y <= 500.0,
 						"Long answer stays above battle scene/status: %s/%d (%s; size %s)" % [lesson.id, tier, button.text, button.size])
-				_check(hud.get_node("QuestionPanel").get_rect().end.y < answers.position.y,
+				_check(hud.question_panel.get_global_rect().end.y < answers.get_global_rect().position.y,
 					"Long prompt stays above answers: %s/%d" % [lesson.id, tier])
+				var question_rect: Rect2 = hud.question_panel.get_global_rect()
+				var menu_rect: Rect2 = level.menu_button.get_global_rect()
+				_check(not question_rect.intersects(menu_rect)
+					and absf(question_rect.get_center().y - menu_rect.get_center().y) <= 1.0
+					and absf(question_rect.get_center().y - hud.panda_status.get_global_rect().get_center().y) <= 1.0,
+					"Every authored prompt keeps HP, question and menu centered without overlap: %s/%d" % [lesson.id, tier])
 			if tier == 2 and lesson.id in ["meadow", "robots_boss", "space_quiz"]:
 				await _capture("05-long-answers-" + lesson.id)
 		var preview: BattleSession = BattleSession.new()
@@ -191,10 +200,10 @@ func _test_ui() -> void:
 		preview.packs_completed = 3
 		for tier: int in 2:
 			preview.challenges_taken = tier
-			var choice: Control = hud.get_node("ChallengeChoice")
+			var choice: Control = hud.get_node("%ChallengeChoice")
 			choice._refresh(preview)
 			await _layout()
-			_check(Rect2(Vector2.ZERO, hud.size).encloses(choice.get_node("Panel").get_global_rect()),
+			_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()),
 				"Every challenge window fits with its actual example: %s/%d" % [lesson.id, tier])
 			choice.hide()
 	for zone: ZoneData in DR.campaign.zones:

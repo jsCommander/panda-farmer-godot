@@ -21,23 +21,24 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await get_tree().create_timer(0.2).timeout
 	await _capture("01-map")
-	var view: Control = map.get_node("UI/MapCanvas")
+	var manager: DialogManager = map.dialog_manager
 	# Preview a star gate without waiting for a long trip across the entire island.
 	map._selected = DR.campaign.zones[1].levels[0]
 	map._show_card()
-	assert(view.get_node("LevelCard/Content/UnlockLabel").text.contains("10 ★"))
-	assert(view.get_node("LevelCard/Content/LevelDescription").text.contains("0/7"))
+	var card: Control = manager.current_dialog.get_node("LevelCard")
+	assert(card.get_node("Content/UnlockLabel").text.contains("10 ★"))
+	assert(card.get_node("Content/LevelDescription").text.contains("0/7"))
 	await _capture("01-zone-star-gate")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
 		PD.profile.stars[lesson.id] = 2
 	SB.profile_changed.emit()
-	assert(not view.get_node("LevelCard/Content/PlayButton").visible)
-	assert(view.get_node("LevelCard/Content/LevelDescription").text.contains("5/7"))
+	assert(not card.get_node("Content/PlayButton").visible)
+	assert(card.get_node("Content/LevelDescription").text.contains("5/7"))
 	await _capture("01-enough-stars-missing-levels")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	SB.profile_changed.emit()
-	map._close_card()
-	view.get_node("Actions/ShopButton").pressed.emit()
+	manager.current_dialog.close_dialog({})
+	map.ui.get_node("%ShopButton").pressed.emit()
 	var shop: BaseDialog = map.dialog_manager.current_dialog
 	await _capture("02-shop")
 	# In-memory test wallet only; real saves are disabled by --test-profile.
@@ -47,7 +48,7 @@ func _run() -> void:
 	SB.cosmetic_purchase_requested.emit("sword")
 	await _capture("03-wardrobe")
 	shop.get_node("Panel/Content/Header/CloseButton").pressed.emit()
-	view.get_node("Actions/SkillsButton").pressed.emit()
+	map.ui.get_node("%SkillsButton").pressed.emit()
 	var loadout: BaseDialog = map.dialog_manager.current_dialog
 	await _capture("04-attack-shop")
 	SB.skill_purchase_requested.emit("lightning")
@@ -59,9 +60,10 @@ func _run() -> void:
 	await _capture("04-ultimate-shop")
 	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
 	map._markers[0].pressed.emit()
-	await view.get_node("LevelCard").visibility_changed
+	while not manager.is_open:
+		await get_tree().process_frame
 	await _capture("04-location-card")
-	view.get_node("LevelCard/Content/PlayButton").pressed.emit()
+	manager.current_dialog.get_node("LevelCard/Content/PlayButton").pressed.emit()
 	await _scene_ready()
 	var level: Node = get_tree().current_scene
 	assert(level.name == "BattleLevel")
@@ -139,13 +141,14 @@ func _capture_new_lessons() -> void:
 		var lesson: CampaignLevelData = DR.level_by_id(zone.id + "_gaps")
 		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		await _capture("09-" + lesson.id)
-		var progress: BattleProgress = level.get_node("UI/BattleHud/BattleProgress")
+		var progress: BattleProgress = level.ui.battle_progress
 		assert(progress.total == 9 and progress.completed == 0)
-		assert(not progress.get_global_rect().intersects(level.get_node("UI/BattleHud/QuestionPanel").get_global_rect()))
-		assert(progress.position.y <= 32 and progress.position.y + progress.size.y < level.get_node("UI/BattleHud/QuestionPanel").position.y)
-		assert(level.get_node("UI/BattleHud/QuestionPanel/PromptLabel").text.contains("___"))
+		assert(not progress.get_global_rect().intersects(level.ui.question_panel.get_global_rect()))
+		assert(progress.get_global_rect().position.y > level.ui.answers.get_global_rect().end.y)
+		assert(not level.menu_button.get_global_rect().intersects(level.ui.question_panel.get_global_rect()))
+		assert(level.ui.prompt_label.text.contains("___"))
 		for index: int in controller.session.options.size():
-			assert(level.get_node("UI/BattleHud/Answers").get_child(index).text == controller.session.options[index].answer)
+			assert(level.ui.answers.buttons[index].text == controller.session.options[index].answer)
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		# Preview the final boss formation without playing the entire battle again.
 		controller.session.packs_completed = 8
@@ -171,7 +174,7 @@ func _capture_new_lessons() -> void:
 	while controller.session.defeated_count < 3:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
-	assert(level.get_node("UI/BattleHud/BattleProgress").completed == controller.session.packs_completed)
+	assert(level.ui.battle_progress.completed == controller.session.packs_completed)
 	await _capture("13-progress-partly-complete")
 
 

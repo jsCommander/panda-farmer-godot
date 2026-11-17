@@ -71,7 +71,7 @@ func _run() -> void:
 	await _click(menu)
 	await _click(manager.dialog_root.get_child(0).get_node("Panel/Content/RestartButton"))
 	assert(not get_tree().paused and controller.session.turns == 0, "On-screen restart begins a fresh battle")
-	assert(level.get_node("UI/BattleHud/BattleProgress").completed == 0, "Restart clears victory progress")
+	assert(level.ui.battle_progress.completed == 0, "Restart clears victory progress")
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			SB.challenge_selected.emit(true)

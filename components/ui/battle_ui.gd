@@ -1,39 +1,32 @@
-extends Control
+class_name BattleUI extends LevelUI
 
 const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.png")
 
 # Only actionable learning content and a compact player status stay on the battlefield.
 @onready var prompt_label: Label = %PromptLabel
-@onready var player_health: HealthDisplay = %PlayerHealth
-@onready var coins_label: Label = %CoinsLabel
-@onready var stars_label: Label = %StarsLabel
+@onready var question_panel: PanelContainer = %QuestionPanel
+@onready var answers: BattleAnswers = %Answers
+@onready var skills_panel: PanelContainer = %SkillsPanel
 @onready var battle_progress: BattleProgress = %BattleProgress
 @onready var skill_icons: Array[TextureRect] = [%Skill1Icon, %Skill2Icon, %Skill3Icon]
 @onready var skill_counts: Array[Label] = [%Skill1Count, %Skill2Count, %Skill3Count]
-@onready var coin_flight: CoinFlight = %CoinFlight
 @onready var result_overlay: Control = %ResultOverlay
 @onready var result_stars: HBoxContainer = %ResultStars
 var _skills: Array[SkillData] = []
 var _slots: Array[SkillSlotData] = []
 var _zone_access: Array[bool] = []
-var _player_max_health: int = 0
 
 
 func _ready() -> void:
+	super._ready()
+	set_battle_mode(true)
 	SB.battle_started.connect(_on_battle_started)
 	SB.question_changed.connect(_on_question_changed)
 	SB.battle_changed.connect(_on_battle_changed)
 	SB.turn_started.connect(_on_turn_started)
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.skill_presented.connect(_on_skill_presented)
-	SB.profile_changed.connect(_on_profile_changed)
-	SB.player_health_presented.connect(_show_health)
-	SB.player_stats_presented.connect(func(armor: int) -> void:
-		%DefenseStat.text = str(armor))
-	SB.coin_pickup_presented.connect(_on_coin_pickup)
 	%ContinueButton.pressed.connect(func() -> void: SB.map_requested.emit())
-	coin_flight.arrived.connect(_on_coin_arrived)
-	_on_profile_changed()
 	for index: int in 3:
 		result_stars.add_child(_make_icon(STAR_TEXTURE, Vector2(64, 64)))
 	result_overlay.hide()
@@ -45,9 +38,6 @@ func _on_battle_started(config: BattleData) -> void:
 	_zone_access.clear()
 	for index: int in DR.campaign.zones.size():
 		_zone_access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
-	_player_max_health = config.player.max_health
-	_show_health(_player_max_health)
-	coin_flight.cancel()
 	result_overlay.hide()
 
 
@@ -60,19 +50,16 @@ func _on_question_changed(session: BattleSession) -> void:
 func _on_battle_changed(session: BattleSession) -> void:
 	_skills = session.skills
 	_slots = session.slot_rules
-	_show_health(session.player_health)
 	_refresh_skills(session.charges)
 	battle_progress.set_progress(session.packs_completed if session.config.waves != null else session.defeated_count,
 		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
-	%AttackStat.text = str(session.hit_damage())
-	%DefenseStat.text = str(session.armor)
 	%PoisonStatus.visible = session.player_poison_turns > 0
 	%BurnStatus.visible = session.player_burn_turns > 0
 	%WeakStatus.visible = session.player_weakness_turns > 0
 	%PoisonCount.text = str(session.player_poison_turns)
 	%BurnCount.text = str(session.player_burn_turns)
 	%WeakCount.text = str(session.player_weakness_turns)
-	%PlayerAilments.visible = session.player_poison_turns + session.player_burn_turns + session.player_weakness_turns > 0
+	%AilmentsPanel.visible = session.player_poison_turns + session.player_burn_turns + session.player_weakness_turns > 0
 
 
 func _on_turn_started(turn: BattleTurn) -> void:
@@ -125,24 +112,6 @@ func _on_battle_finished(session: BattleSession) -> void:
 	%RewardRow.tooltip_text = "Монеты за врагов: %d · Бонус за бой: %d" % [session.reward.enemy_coins, session.reward.coins]
 	result_overlay.show()
 	%ContinueButton.grab_focus()
-
-
-func _on_profile_changed() -> void:
-	coins_label.text = str(PD.profile.coins)
-	stars_label.text = str(PD.profile.total_stars())
-
-
-func _on_coin_pickup(origin: Vector2, amount: int) -> void:
-	coin_flight.launch(origin, %WalletIcon.get_global_rect().get_center(), amount)
-
-
-func _on_coin_arrived() -> void:
-	coins_label.modulate = Color("e4a42e")
-	create_tween().tween_property(coins_label, "modulate", Color.WHITE, 0.2)
-
-
-func _show_health(current: int) -> void:
-	player_health.display(current, _player_max_health)
 
 
 func _refresh_skills(charges: Array[int]) -> void:

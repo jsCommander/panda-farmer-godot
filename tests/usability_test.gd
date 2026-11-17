@@ -26,10 +26,16 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await _layout()
 	var view: Control = map.get_node("UI/MapCanvas")
-	for button: Button in [view.get_node("Actions/SkillsButton"), view.get_node("Actions/CodexButton")]:
-		for state: String in ["font_focus_color", "font_hover_pressed_color", "font_pressed_color", "font_hover_color"]:
-			_check(button.get_theme_color(state) == button.get_theme_color("font_color"),
-				"Map action text keeps its dark contrast in every state: %s / %s" % [button.name, state])
+	var manager: DialogManager = map.dialog_manager
+	for button: Button in map.ui.actions.get_children():
+		_check(button.visible and button.text.is_empty() and button.icon != null
+			and button.size == Vector2(96, 96), "Compact icon-only map action: " + button.name)
+		_check(map.map_ui.contains_pointer(button.get_global_transform_with_canvas() * (button.size * 0.5)),
+			"Shared action presses are excluded from map travel input: " + button.name)
+	await _click(map.menu_button)
+	_check(manager.is_open and get_tree().paused, "The map menu opens with a real pointer tap")
+	await _click(manager.current_dialog.get_node("Panel/Content/ResumeButton"))
+	_check(not manager.is_open and not get_tree().paused, "Map menu resumes with a pointer tap")
 	var markers: Array[LevelMarker] = map._markers
 	for marker: LevelMarker in markers:
 		_check(marker.size == Vector2(120, 120), "Large map touch target: " + marker.level.id)
@@ -42,26 +48,41 @@ func _run() -> void:
 	await _capture("01-larger-map-targets")
 	# Press outside the old 72px square, through the GUI rather than emitting a signal.
 	await _click(markers[0], Vector2(6, 60))
-	_check(await _wait_for(func() -> bool: return view.get_node("LevelCard").visible),
+	_check(await _wait_for(func() -> bool: return manager.is_open),
 		"Padded edge tap opens the description after travel")
 	_check(get_tree().current_scene == map, "Selecting a point does not automatically start battle")
-	await _click(view.get_node("LevelCard/Content/LevelDescription"))
-	_check(view.get_node("LevelCard").visible and get_tree().current_scene == map,
+	var dialog: BaseDialog = manager.current_dialog
+	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1024, 768), Vector2i(1280, 720)]:
+		get_window().size = resolution
+		await _layout()
+		_check(dialog.get_node("LevelCard").get_global_rect().get_center().distance_to(get_viewport().get_visible_rect().get_center()) <= 1.0,
+			"An open level modal stays centered while resizing the window: " + str(resolution))
+	await _click(dialog.get_node("LevelCard/Content/LevelDescription"))
+	_check(manager.current_dialog == dialog and get_tree().current_scene == map,
 		"Touching description text keeps the card open and does not start a battle")
-	await _click(view.get_node("LevelCard/Content/Heading/CloseButton"))
-	_check(not view.get_node("LevelCard").visible, "Large close button closes the card")
+	await _click(dialog.get_node("LevelCard/Content/Heading/CloseButton"))
+	_check(not manager.is_open and manager.dialog_root.get_child_count() == 0, "Large close button removes the card scene")
+	map._selected = markers[0].level
+	map._show_card()
+	await _layout()
+	await _click(manager.current_dialog, Vector2(8, 8))
+	_check(not manager.is_open and not get_tree().paused and not map._travelling,
+		"Clicking outside the card dismisses the modal without moving the panda")
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		get_window().size = resolution
 		await _layout()
+		await _test_status_layout(map.ui)
 		for lesson: CampaignLevelData in DR.campaign.all_levels():
 			map._selected = lesson
 			map._show_card()
 			await _layout()
-			var card: Control = view.get_node("LevelCard")
+			var card: Control = manager.current_dialog.get_node("LevelCard")
 			var play: Button = card.get_node("Content/PlayButton")
 			var close: Button = card.get_node("Content/Heading/CloseButton")
 			var bounds: Rect2 = Rect2(Vector2.ZERO, view.size)
 			_check(bounds.encloses(card.get_global_rect()), "Full card stays on screen at %s: %s (card %s, bounds %s)" % [resolution, lesson.id, card.get_global_rect(), bounds])
+			_check(card.get_global_rect().get_center().distance_to(bounds.get_center()) <= 1.0,
+				"Level descriptions and locked-location gates are centered regardless of marker or content: " + lesson.id)
 			_check(not play.visible or (card.get_global_rect().encloses(play.get_global_rect()) and play.size.y >= 112),
 				"Large Play button stays inside the card: " + lesson.id)
 			_check(close.size.x >= 96 and close.size.y >= 96, "Large close target: " + lesson.id)
@@ -69,14 +90,14 @@ func _run() -> void:
 				"Readable description text: " + lesson.id)
 			if lesson.id in ["meadow", "forest_adjectives", "pastures", "space_gaps", "numbers_boss"] and resolution.x == 960:
 				await _capture("02-small-screen-" + lesson.id)
-		map._close_card()
+			manager.current_dialog.close_dialog({})
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
 	map._selected = DR.campaign.zones[0].levels[0]
 	map._show_card()
 	await _layout()
 	# The Play button must still be the explicit way to enter the encounter.
-	await _click(view.get_node("LevelCard/Content/PlayButton"))
+	await _click(manager.current_dialog.get_node("LevelCard/Content/PlayButton"))
 	var entered: bool = await _wait_for(func() -> bool: return get_tree().current_scene != null and get_tree().current_scene.name == "BattleLevel")
 	_check(entered, "Large Play button enters the selected battle")
 	if entered:
@@ -91,28 +112,43 @@ func _run() -> void:
 
 func _test_answers(level: Node) -> void:
 	var controller: BattleController = level.get_node("BattleController")
-	var hud: Control = level.get_node("UI/BattleHud")
-	var progress: Control = hud.get_node("BattleProgress")
-	var question: Control = hud.get_node("QuestionPanel")
+	var hud: BattleUI = level.ui
+	var progress: Control = hud.battle_progress
+	var question: Control = hud.question_panel
+	var viewport_rect: Rect2 = hud.get_viewport().get_visible_rect()
 	_check(progress.get_global_rect().position.y > question.get_global_rect().end.y
-		and is_equal_approx(progress.get_global_rect().get_center().x, hud.get_global_rect().get_center().x)
-		and hud.get_global_rect().end.y - progress.get_global_rect().end.y <= 24.0,
+		and is_equal_approx(progress.get_global_rect().get_center().x, viewport_rect.get_center().x)
+		and viewport_rect.end.y - progress.get_global_rect().end.y <= 24.0,
 		"Progress stays at the bottom center with a small screen-edge margin")
-	_check(not progress.get_global_rect().intersects(hud.get_node("PlayerPanel").get_global_rect())
+	_check(not progress.get_global_rect().intersects(level.ui.panda_status.get_global_rect())
 		and not progress.get_global_rect().intersects(level.menu_button.get_global_rect()),
 		"Bottom progress does not overlap health or the touch menu")
+	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(1024, 768), Vector2i(2160, 1080)]:
+		get_window().size = resolution
+		await _layout()
+		await _test_status_layout(hud)
+		_check_battle_header(hud)
+	get_window().size = Vector2i(1280, 720)
+	await _layout()
+	await _click(level.menu_button)
+	_check(level.dialog_manager.is_open and get_tree().paused, "The container-aligned battle menu accepts a real pointer tap")
+	await _click(level.dialog_manager.current_dialog.get_node("Panel/Content/ResumeButton"))
 	for correct: bool in [true, false]:
 		var slot: int = controller.session.options.find(controller.session.entry)
 		if not correct:
 			slot = (slot + 1) % 3
-		var button: Button = level.get_node("UI/BattleHud/Answers").get_child(slot)
+		var button: Button = hud.answers.buttons[slot]
 		_check(button.size.y >= 112, "Answer is large enough for a finger")
 		await _click(button)
 		_check(controller.session.state == Constants.BattleState.RESOLVING, "Pointer press selects an answer")
 		_check(await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER),
 			"Next question becomes available")
+		_check(level.ui.panda_data.health == controller.session.player_health
+			and level.ui.panda_data.max_health == controller.session.config.player.max_health
+			and level.ui.panda_data.defense == controller.session.config.player.defense + controller.session.armor,
+			"Shared panda values match presented battle health and permanent defense")
 		for index: int in 3:
-			var answer: Button = level.get_node("UI/BattleHud/Answers").get_child(index)
+			var answer: Button = hud.answers.buttons[index]
 			_check(answer.modulate == Color.WHITE and not answer.button_pressed and not answer.has_focus(),
 				"No selection or previous feedback remains on the next question")
 			_check(answer.get_theme_stylebox("hover") == answer.get_theme_stylebox("normal"),
@@ -126,13 +162,67 @@ func _test_answers(level: Node) -> void:
 		await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER)
 	var marked: int = 0
 	for index: int in 3:
-		if level.get_node("UI/BattleHud/Answers").get_child(index).modulate != Color.WHITE:
+		if hud.answers.buttons[index].modulate != Color.WHITE:
 			marked += 1
 	_check(controller.session.hint_visible and marked == 1, "Only the explicit Good Advice skill intentionally marks a future answer")
 	SB.restart_requested.emit()
 	for index: int in 3:
-		_check(level.get_node("UI/BattleHud/Answers").get_child(index).modulate == Color.WHITE,
+		_check(hud.answers.buttons[index].modulate == Color.WHITE,
 			"Restart clears even an intentional hint")
+
+
+func _test_status_layout(ui: LevelUI) -> void:
+	var original: PandaStatusData = ui.panda_status.data
+	var large: PandaStatusData = PandaStatusData.new()
+	large.health = 19
+	large.max_health = 19
+	large.attack = 10
+	large.defense = 7
+	large.coins = 2_000_000_000
+	large.stars = 105
+	ui.panda_status.data = large
+	await _layout()
+	var rect: Rect2 = ui.panda_status.get_global_rect()
+	_check(rect.size.x <= 768 and rect.size.y <= 80,
+		"Even the maximum wallet fits the single-row stats and resources layout")
+	var stats: Backplate = ui.panda_status.get_node("StatsPanel")
+	var wallet: Backplate = ui.panda_status.get_node("WalletPanel")
+	_check(stats.get_global_rect().end.x < wallet.get_global_rect().position.x
+		and is_equal_approx(stats.get_global_rect().get_center().y, wallet.get_global_rect().get_center().y),
+		"Separate stats and resource surfaces stay side by side on one line")
+	var stats_style: StyleBoxFlat = stats.get_theme_stylebox("panel") as StyleBoxFlat
+	var wallet_style: StyleBoxFlat = wallet.get_theme_stylebox("panel") as StyleBoxFlat
+	_check(stats_style != null and wallet_style != null
+		and stats_style.shadow_size > 0 and wallet_style.shadow_size > 0,
+		"Only the two outer backplates cast shadows, with no enclosing surface")
+	_check(not rect.intersects(ui.actions.get_global_rect()), "Panda values do not overlap common action icons")
+	if ui is BattleUI:
+		var battle_ui: BattleUI = ui as BattleUI
+		_check(not rect.intersects(battle_ui.question_panel.get_global_rect())
+			and not rect.intersects(battle_ui.skills_panel.get_global_rect()),
+			"The common block fits beside questions and above battle-only skills")
+		_check_battle_header(battle_ui)
+	ui.panda_status.data = original
+	await _layout()
+
+
+func _check_battle_header(ui: BattleUI) -> void:
+	var panda: Rect2 = ui.panda_status.get_global_rect()
+	var question: Rect2 = ui.question_panel.get_global_rect()
+	var menu: Rect2 = ui.menu_button.get_global_rect()
+	var answers: Rect2 = ui.answers.get_global_rect()
+	_check(not menu.intersects(question) and not menu.intersects(panda) and not menu.intersects(answers),
+		"Menu has its own header column and never covers the question, HP or answers")
+	_check(absf(menu.get_center().y - question.get_center().y) <= 1.0
+		and absf(panda.get_center().y - question.get_center().y) <= 1.0,
+		"HP, question and menu share one vertical center regardless of screen or wallet size")
+	_check(is_equal_approx(answers.position.x, question.position.x)
+		and is_equal_approx(answers.size.x, question.size.x)
+		and answers.position.y > question.end.y,
+		"Answers follow the question in the same grid column, with a separate row")
+	_check(ui.get_viewport().get_visible_rect().encloses(menu)
+		and ui.get_viewport().get_visible_rect().encloses(question),
+		"Question and menu stay within the viewport")
 
 
 func _layout() -> void:

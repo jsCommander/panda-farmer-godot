@@ -1,214 +1,21 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://components/ui/level_ui.tscn" id="base"]
 [ext_resource type="Script" path="res://components/ui/map_ui.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/skills.png" id="skills_icon"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
-[ext_resource type="PackedScene" path="res://components/ui/star_rating.tscn" id="rating"]
 
 [node name="MapUI" instance=ExtResource("base")]
 script = ExtResource("script")
 
-[node name="MapCanvas" type="Control" parent="."]
+[node name="MapCanvas" type="Control" parent="." index="0"]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="WalletPanel" parent="MapCanvas" instance=ExtResource("backplate")]
-unique_name_in_owner = true
-z_index = 4
-custom_minimum_size = Vector2(0, 96)
-offset_left = 24.0
-offset_top = 34.0
-offset_right = 24.0
-offset_bottom = 130.0
-mouse_filter = 2
-
-[node name="Counters" type="HBoxContainer" parent="MapCanvas/WalletPanel"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = 24
-
-[node name="Wallet" type="HBoxContainer" parent="MapCanvas/WalletPanel/Counters"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-tooltip_text = "Монеты"
-theme_override_constants/separation = 12
-
-[node name="Coin" type="TextureRect" parent="MapCanvas/WalletPanel/Counters/Wallet"]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("coin")
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-
-[node name="MapCoins" type="Label" parent="MapCanvas/WalletPanel/Counters/Wallet"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 34
-theme_override_colors/font_color = Color(0.23, 0.17, 0.1, 1)
-mouse_filter = 2
-vertical_alignment = 1
-
-[node name="StarWallet" type="HBoxContainer" parent="MapCanvas/WalletPanel/Counters"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = 12
-tooltip_text = "Всего звёзд"
-
-[node name="Star" type="TextureRect" parent="MapCanvas/WalletPanel/Counters/StarWallet"]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("star")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MapStars" type="Label" parent="MapCanvas/WalletPanel/Counters/StarWallet"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 34
-theme_override_colors/font_color = Color(0.4, 0.27, 0.07, 1)
-vertical_alignment = 1
-
-[node name="Actions" type="HBoxContainer" parent="MapCanvas"]
-unique_name_in_owner = true
-z_index = 4
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -840.0
-offset_top = 34.0
-offset_right = -32.0
-offset_bottom = 130.0
-theme_override_constants/separation = 14
-
-[node name="ShopButton" type="Button" parent="MapCanvas/Actions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(232, 96)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Шмотки"
-icon = ExtResource("wardrobe")
-expand_icon = false
-theme_override_constants/icon_max_width = 48
-theme_override_constants/h_separation = 12
-
-[node name="SkillsButton" type="Button" parent="MapCanvas/Actions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(232, 96)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Навыки"
-icon = ExtResource("skills_icon")
-expand_icon = false
-theme_override_constants/icon_max_width = 48
-theme_override_constants/h_separation = 12
-
-[node name="CodexButton" type="Button" parent="MapCanvas/Actions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(232, 96)
-layout_mode = 2
-text = "Кодекс"
-icon = ExtResource("book")
-expand_icon = false
-theme_override_constants/icon_max_width = 48
-theme_override_constants/h_separation = 12
-
-[node name="LevelCard" parent="MapCanvas" instance=ExtResource("backplate")]
-unique_name_in_owner = true
-z_index = 5
-visible = false
-custom_minimum_size = Vector2(760, 0)
-offset_right = 760.0
-offset_bottom = 360.0
-mouse_filter = 0
-content_padding = Vector2(30, 18)
-
-[node name="Content" type="VBoxContainer" parent="MapCanvas/LevelCard"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Heading" type="HBoxContainer" parent="MapCanvas/LevelCard/Content"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="LevelTitle" type="Label" parent="MapCanvas/LevelCard/Content/Heading"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 48
-autowrap_mode = 3
-
-[node name="CloseButton" type="Button" parent="MapCanvas/LevelCard/Content/Heading"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 40
-tooltip_text = "Закрыть"
-icon = ExtResource("close")
-expand_icon = false
-theme_override_constants/icon_max_width = 40
-
-[node name="TopicTags" type="HFlowContainer" parent="MapCanvas/LevelCard/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 8
-
-[node name="LevelDescription" type="Label" parent="MapCanvas/LevelCard/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-autowrap_mode = 3
-
-[node name="UnlockLabel" type="Label" parent="MapCanvas/LevelCard/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-theme_override_colors/font_color = Color(0.55, 0.36, 0.26, 1)
-autowrap_mode = 3
-
-[node name="BestStars" parent="MapCanvas/LevelCard/Content" instance=ExtResource("rating")]
-unique_name_in_owner = true
-layout_mode = 2
-icon_size = 44
-
-[node name="PlayButton" type="Button" parent="MapCanvas/LevelCard/Content"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 112)
-layout_mode = 2
-theme_type_variation = &"Primary"
-theme_override_font_sizes/font_size = 40
-text = "Играть"
-icon = ExtResource("play")
-expand_icon = false
-theme_override_constants/icon_max_width = 48
-
 [node name="SaveErrorPlate" parent="MapCanvas" instance=ExtResource("backplate")]
 unique_name_in_owner = true
-z_index = 4
 visible = false
 offset_left = 48.0
 offset_top = 1000.0

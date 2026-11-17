@@ -183,11 +183,11 @@ func _test_level_integration() -> void:
 	await get_tree().process_frame
 	var controller: BattleController = level.get_node("BattleController")
 	_check(controller.session != null, "Level starts independently without a GameManager")
-	var hud: Control = level.get_node("UI/BattleHud")
-	_check(hud.get_node("QuestionPanel/PromptLabel").text == controller.session.entry.prompt,
+	var hud: BattleUI = level.ui
+	_check(hud.prompt_label.text == controller.session.entry.prompt,
 		"HUD displays current prompt")
 	var wrong: int = _wrong_slot(controller.session)
-	var button: Button = level.get_node("UI/BattleHud/Answers").get_child(wrong)
+	var button: Button = hud.answers.buttons[wrong]
 	button.pressed.emit()
 	_check(controller.session.state == Constants.BattleState.RESOLVING, "Word button starts animated turn")
 	bus.answer_selected.emit(wrong)
@@ -202,15 +202,15 @@ func _test_level_integration() -> void:
 		bus.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await get_tree().create_timer(0.2).timeout
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Full level reaches victory through presentation signals")
-	_check(hud.get_node("ResultOverlay").visible, "Victory result overlay is shown")
+	_check(hud.result_overlay.visible, "Victory result overlay is shown")
 	bus.restart_requested.emit()
 	for index: int in 5:
 		bus.answer_selected.emit(_wrong_slot(controller.session))
 		await get_tree().create_timer(0.25).timeout
 	_check(controller.session.state == Constants.BattleState.DEFEAT, "Full level reaches defeat through animated blocks")
-	_check(hud.get_node("ResultOverlay").visible, "Defeat result overlay is shown")
+	_check(hud.result_overlay.visible, "Defeat result overlay is shown")
 	bus.restart_requested.emit()
-	_check(not hud.get_node("ResultOverlay").visible, "Restart closes result overlay")
+	_check(not hud.result_overlay.visible, "Restart closes result overlay")
 	level.queue_free()
 	await get_tree().process_frame
 	level = LEVEL.instantiate()
