@@ -2,7 +2,7 @@ class_name BattleCombatantState extends RefCounted
 
 var data: CombatantData
 var base_attack: int = 1
-var armor: int = 0
+var armor: int = 0 # Permanent equipment defense; never a consumable shield.
 var shield: int = 0
 var max_shield: int = 5
 var statuses: Dictionary[int, BattleStatusEffect] = {}

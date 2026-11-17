@@ -11,3 +11,4 @@ price = 600
 required_stars = 24
 texture = ExtResource("2")
 attack_bonus = 4
+health_bonus = 6

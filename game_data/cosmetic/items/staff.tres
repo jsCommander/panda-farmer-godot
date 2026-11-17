@@ -5,9 +5,10 @@
 script = ExtResource("1")
 id = "staff"
 display_name = "Посох мудреца"
-description = "Чуть усиливает удар и даёт небольшой защитный запас."
+description = "Чуть усиливает удар, снижает урон и повышает запас здоровья."
 attack_bonus = 1
 defense_bonus = 1
+health_bonus = 2
 slot = 1
 price = 80
 texture = ExtResource("2")

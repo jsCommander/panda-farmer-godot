@@ -5,8 +5,9 @@
 script = ExtResource("1")
 id = "bottle"
 display_name = "Защитное зелье"
-description = "Даёт запас защиты на каждый пак. Предмет не расходуется."
+description = "Укрепляет здоровье и постоянно снижает урон. Предмет не расходуется."
 slot = 1
 price = 80
 texture = ExtResource("2")
 defense_bonus = 2
+health_bonus = 3

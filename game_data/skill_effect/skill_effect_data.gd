@@ -15,7 +15,7 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 @export_range(0, 100) var duration: int = 0
 ## Вместо фиксированной силы удар использует атаку своего владельца.
 @export var use_attack: bool = false
-## Сколько единиц расходуемой брони игнорирует удар, не тратя их.
+## Сколько единиц постоянной защиты экипировки игнорирует удар; щит не пробивает.
 @export_range(0, 100) var armor_piercing: int = 0
 @export var bypass_defense: bool = false
 @export var bypass_armor: bool = false

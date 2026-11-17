@@ -27,6 +27,7 @@ class_name BattleData extends BaseGameData
 @export_range(0.05, 1.0) var status_tick_duration: float = 0.30
 @export var waves: BattleWaves
 @export var boss_enemies: Array[CombatantData] = []
+## Постоянное снижение обычного урона от экипировки, отдельно от щитов навыков.
 @export_range(0, 20) var equipment_armor: int = 0
 @export_range(0, 5) var pack_healing: int = 0
 

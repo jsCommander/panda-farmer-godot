@@ -5,8 +5,9 @@
 script = ExtResource("1")
 id = "hachapuri"
 display_name = "Походный перекус"
-description = "Придаёт сил и помогает выдержать первый удар."
+description = "Придаёт сил, повышает здоровье и смягчает удары."
 slot = 1
 price = 35
 texture = ExtResource("2")
 defense_bonus = 1
+health_bonus = 2

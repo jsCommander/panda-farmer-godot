@@ -5,8 +5,9 @@
 script = ExtResource("1")
 id = "santa_hat"
 display_name = "Новогодний колпак"
-description = "Тёплый колпак смягчает первый удар в каждом паке."
+description = "Тёплый колпак смягчает удары и добавляет выносливости."
 defense_bonus = 1
+health_bonus = 3
 slot = 0
 price = 60
 texture = ExtResource("2")

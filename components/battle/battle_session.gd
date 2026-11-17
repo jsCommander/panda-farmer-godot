@@ -285,7 +285,6 @@ func is_boss_pack() -> bool:
 
 
 func _spawn_pack() -> void:
-	armor = config.equipment_armor
 	pack_healing_received = 0
 	if pack_index > 0:
 		pack_healing_received = mini(config.pack_healing, config.player.max_health - player_health)

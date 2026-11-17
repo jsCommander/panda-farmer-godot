@@ -7,6 +7,7 @@ id = "carrot"
 display_name = "Морковный талисман"
 description = "Самый доступный талисман защиты."
 defense_bonus = 1
+health_bonus = 1
 slot = 1
 price = 25
 texture = ExtResource("2")

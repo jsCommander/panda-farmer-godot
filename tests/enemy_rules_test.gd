@@ -60,9 +60,14 @@ func _test_traits() -> void:
 	_check(turn.player_poison_damage == 0, "Expired poison causes no extra damage")
 	for skill_id: String in ["forest_spores", "short_circuit", "root_snare"]:
 		session = _session(skill_id, 1)
+		session.shield = 1
 		turn = _answer(session, false)
-		_check(turn.player_damage == 0 and turn.applied_player_effects.is_empty(),
-			"A fully armored hit does not inflict a debuff")
+		_check(turn.player_damage == 0 and turn.applied_player_effects.is_empty() and session.armor == 1 and session.shield == 0,
+			"A hit fully blocked by a separate skill shield does not inflict a debuff")
+		session = _session(skill_id, 1)
+		turn = _answer(session, false)
+		_check(turn.player_damage == 1 and not turn.applied_player_effects.is_empty() and session.armor == 1,
+			"Permanent defense leaves minimum damage, so wound-dependent effects still apply")
 		session = _session(skill_id)
 		session._activate_skill(DR.skills["ice"], 2, 0)
 		turn = _answer(session, false)
@@ -74,6 +79,11 @@ func _test_traits() -> void:
 	turn = _answer(session, true)
 	_check(turn.player_burn_damage == 0 and session.player_burn_turns == 1 and session.shield == 0,
 		"A skill shield absorbs existing burn, without extending it")
+	session = _session("short_circuit", 10)
+	_answer(session, false)
+	turn = _answer(session, true)
+	_check(turn.player_burn_damage == 1 and session.armor == 10,
+		"Periodic burn bypasses permanent defense but never consumes it")
 	session = _session("magnetic_interference")
 	_answer(session, false)
 	_check(session.hit_damage() == 3, "Weakness reduces the next ordinary attacks")
@@ -83,6 +93,12 @@ func _test_traits() -> void:
 	session = _session("acorn_strike", 1)
 	turn = _answer(session, false)
 	_check(turn.player_damage == 1 and session.armor == 1, "Piercing bypasses one armor without consuming it")
+	session = _session("acorn_strike", 2)
+	session.config.enemies[0].attack = 3
+	session.start(session.config, 2, 42)
+	turn = _answer(session, false)
+	_check(turn.player_damage == 2 and session.armor == 2,
+		"Piercing ignores part of permanent defense without removing it")
 	session = _session("infinite_recount")
 	session.enemy_health[0] = 40
 	turn = _answer(session, false)

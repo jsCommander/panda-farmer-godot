@@ -5,9 +5,10 @@
 script = ExtResource("1")
 id = "gem"
 display_name = "Кристалл защиты"
-description = "Большой запас защиты для дальних зон. Занимает руку вместо оружия."
+description = "Высокая защита и большой запас здоровья для дальних зон. Занимает руку вместо оружия."
 slot = 1
 price = 560
 required_stars = 24
 texture = ExtResource("2")
 defense_bonus = 4
+health_bonus = 8

@@ -7,6 +7,7 @@ id = "gop_hat"
 display_name = "Кепка путешественника"
 description = "Удобная кепка защищает в дороге."
 defense_bonus = 1
+health_bonus = 3
 slot = 0
 price = 75
 texture = ExtResource("2")

@@ -10,3 +10,4 @@ slot = 1
 price = 45
 texture = ExtResource("2")
 attack_bonus = 1
+health_bonus = 1

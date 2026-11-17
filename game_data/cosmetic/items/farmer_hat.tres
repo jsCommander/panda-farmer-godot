@@ -7,6 +7,7 @@ id = "farmer_hat"
 display_name = "Соломенная шляпа"
 description = "Лёгкая защита для первых путешествий."
 defense_bonus = 1
+health_bonus = 2
 slot = 0
 price = 40
 texture = ExtResource("2")

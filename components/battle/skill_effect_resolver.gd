@@ -107,14 +107,16 @@ static func _hit(effect: SkillEffectData, caster: BattleCombatantState,
 static func _take_damage(target: BattleCombatantState, raw: int, effect: SkillEffectData) -> Vector2i:
 	if raw <= 0 or target.health <= 0:
 		return Vector2i.ZERO
-	var damage: int = raw if effect.bypass_defense else maxi(1, raw - target.data.defense)
-	var armored: int = 0 if effect.bypass_armor else mini(maxi(0, target.armor - effect.armor_piercing), damage)
-	target.armor -= armored
-	var shielded: int = mini(target.shield, damage - armored)
+	var defense: int = 0 if effect.bypass_defense else target.data.defense
+	var armor: int = 0 if effect.bypass_armor else maxi(0, target.armor - effect.armor_piercing)
+	# Permanent defense reduces each hit, but cannot make the actor invulnerable.
+	# Only a skill shield is a consumable pool and can fully block the remainder.
+	var damage: int = maxi(1, raw - defense - armor)
+	var shielded: int = mini(target.shield, damage)
 	target.shield -= shielded
-	var lost: int = mini(target.health, damage - armored - shielded)
+	var lost: int = mini(target.health, damage - shielded)
 	target.health -= lost
-	return Vector2i(lost, armored + shielded)
+	return Vector2i(lost, shielded)
 
 
 static func _first_alive(opponents: Array[BattleCombatantState]) -> int:
