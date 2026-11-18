@@ -80,6 +80,7 @@ func _run() -> void:
 	_check(_console() == menu and map.dialog_manager.dialog_root.get_child_count() == 1,
 		"Repeated requests cannot create a second modal")
 	_check(PD.profile.serialize() == initial and _commands.is_empty(), "Opening the console never emits a command or changes the profile")
+	_check_menu_copy()
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(1920, 1080)]:
 		get_window().size = resolution
 		await _layout()
@@ -108,6 +109,8 @@ func _run() -> void:
 	await _click(_console().get_node("%ResourcesButton"))
 	_check(_commands.back() == Constants.DevConsoleCommand.GRANT_RESOURCES and _results.back().error == OK
 		and _profile_changes == changes_before + 1, "Activation communicates with PD through the command and completion signals")
+	_check(_console().feedback.visible and _console().feedback.text == "Готово",
+		"Success is acknowledged without an unrelated profile-statistics footer")
 	_check(PD.profile.coins == Constants.DEV_COINS and PD.profile.total_stars() == DR.campaign.all_levels().size() * 3,
 		"The grant gives a million coins and the maximum legitimate campaign stars")
 	for level: CampaignLevelData in DR.campaign.all_levels():
@@ -148,6 +151,8 @@ func _run() -> void:
 	_check(_console() != null and not _console().get_node("%ConfirmActions").visible
 		and PD.profile.serialize() == revealed and _commands.size() == commands_before,
 		"Escape cancels a pending reset before closing the dialog")
+	_check(not _console().feedback.visible and _console().feedback.text.is_empty(),
+		"Cancelling confirmation leaves no service notice or empty footer")
 	await _click(_console().get_node("%ResetCodexButton"))
 	await _click(_console().get_node("%CancelButton"))
 	_check(PD.profile.serialize() == revealed and _commands.size() == commands_before, "The Cancel button emits no command and preserves discovery")
@@ -259,6 +264,33 @@ func _seed_purchases() -> void:
 	SB.profile_changed.emit()
 
 
+func _check_menu_copy() -> void:
+	var menu: DevConsoleDialog = _console()
+	_check(not menu.feedback.visible and menu.feedback.text.is_empty(),
+		"Opening the menu shows no editor instructions, profile notice or idle feedback")
+	var visible_labels: Array[Node] = menu.find_children("*", "Label", true, false).filter(
+		func(label: Label) -> bool: return label.is_visible_in_tree())
+	_check(visible_labels.size() == 6,
+		"The idle menu contains only its title and five effect descriptions, without duplicate action headings")
+	var captions: Dictionary[String, String] = {
+		"ResetSaveButton": "Сбросить прогресс",
+		"ResourcesButton": "Выдать ресурсы",
+		"ResetPurchasesButton": "Сбросить покупки",
+		"RevealCodexButton": "Открыть весь кодекс",
+		"ResetCodexButton": "Сбросить кодекс",
+	}
+	for node_name: String in captions:
+		var button: Button = menu.get_node("%" + node_name)
+		_check(button.text == captions[node_name], "Every activation button names its own action: " + node_name)
+	_check(menu.get_node("%ResetSaveDescription").text.contains("Звук останется")
+		and menu.resource_description.text.contains(str(Constants.DEV_COINS))
+		and menu.resource_description.text.contains("3 ★")
+		and menu.get_node("%ResetPurchasesDescription").text.contains("Без возврата монет")
+		and menu.get_node("%ResetCodexDescription").text.contains("Новые встречи"),
+		"Short descriptions retain important effects, limits and reset consequences")
+	_check(menu.confirm_button.text == "Сбросить", "The destructive confirmation button names the action instead of generic confirmation")
+
+
 func _check_layout() -> void:
 	var menu: DevConsoleDialog = _console()
 	var panel: Control = menu.get_node("%Panel")
@@ -270,14 +302,16 @@ func _check_layout() -> void:
 		and scroll.get_global_rect().encloses(grid.get_global_rect()) and scroll.scroll_vertical == 0,
 		"All five feature descriptions and activation buttons fit without clipping")
 	for index: int in 5:
-		var text: VBoxContainer = grid.get_child(index * 2)
+		var description: Label = grid.get_child(index * 2)
 		var button: Button = grid.get_child(index * 2 + 1)
-		_check(not text.get_child(0).text.is_empty() and not text.get_child(1).text.is_empty()
+		_check(not description.text.is_empty() and not button.text.is_empty()
 			and button.is_visible_in_tree() and button.size.y >= 80
-			and text.get_global_rect().end.x < button.get_global_rect().position.x
-			and grid.get_global_rect().encloses(text.get_global_rect()) and grid.get_global_rect().encloses(button.get_global_rect()),
+			and description.get_global_rect().end.x < button.get_global_rect().position.x
+			and grid.get_global_rect().encloses(description.get_global_rect()) and grid.get_global_rect().encloses(button.get_global_rect()),
 			"Each feature has an explanation beside a visible, large activation button")
-	_check(panel.get_global_rect().encloses(menu.get_node("%Feedback").get_global_rect()), "Feedback and confirmation text stay inside the menu")
+	_check(menu.feedback.visible == not menu.feedback.text.is_empty(), "Feedback takes space only when there is a result, error or pending confirmation")
+	if menu.feedback.visible:
+		_check(panel.get_global_rect().encloses(menu.feedback.get_global_rect()), "Feedback and confirmation text stay inside the menu")
 	if menu.get_node("%ConfirmActions").visible:
 		_check(panel.get_global_rect().encloses(menu.get_node("%ConfirmActions").get_global_rect()), "Confirmation buttons fit the menu too")
 
@@ -311,6 +345,8 @@ func _check_persistence(fresh: CampaignProfile) -> void:
 	_check(_results.back().error != OK and PD.profile.serialize() == before and _console() != null
 		and get_tree().paused and _console().get_node("%Feedback").text.begins_with("Не удалось сохранить"),
 		"A failed write reports through the result signal, keeps the dialog open and does not mutate the live profile")
+	_check_layout()
+	await _capture("04-dev-menu-save-error")
 	await _key(KEY_ESCAPE)
 	SD.enabled = false
 	SD.save_path = SD.SAVE_PATH

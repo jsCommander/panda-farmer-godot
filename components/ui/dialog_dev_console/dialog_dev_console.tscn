@@ -23,6 +23,7 @@ mouse_filter = 2
 [node name="Panel" parent="Margin" instance=ExtResource("backplate")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 0
 content_padding = Vector2(36, 24)
 
@@ -49,15 +50,9 @@ tooltip_text = "Закрыть (~ / Ё или Esc)"
 icon = ExtResource("close")
 theme_override_constants/icon_max_width = 36
 
-[node name="Hint" type="Label" parent="Margin/Panel/Content"]
-layout_mode = 2
-theme_type_variation = &"Muted"
-theme_override_font_sizes/font_size = 26
-text = "Только для запуска из редактора. ~ / Ё — открыть или закрыть. Игра на паузе."
-autowrap_mode = 3
-
 [node name="Scroll" type="ScrollContainer" parent="Margin/Panel/Content"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 496)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
@@ -70,67 +65,42 @@ theme_override_constants/h_separation = 36
 theme_override_constants/v_separation = 24
 columns = 2
 
-[node name="ResetSave" type="VBoxContainer" parent="Margin/Panel/Content/Scroll/Features"]
+[node name="ResetSaveDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="Title" type="Label" parent="Margin/Panel/Content/Scroll/Features/ResetSave"]
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
-text = "Сбросить сохранение"
-
-[node name="Description" type="Label" parent="Margin/Panel/Content/Scroll/Features/ResetSave"]
-layout_mode = 2
-text = "Начать заново: деньги, звёзды, уровни, покупки и кодекс. Настройки звука останутся."
+text = "Монеты, звёзды, покупки и кодекс — с нуля. Звук останется."
 autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="ResetSaveButton" type="Button" parent="Margin/Panel/Content/Scroll/Features"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
-text = "Сбросить"
+text = "Сбросить прогресс"
 
-[node name="Resources" type="VBoxContainer" parent="Margin/Panel/Content/Scroll/Features"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="Title" type="Label" parent="Margin/Panel/Content/Scroll/Features/Resources"]
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
-text = "Деньги, звёзды и все уровни"
-
-[node name="ResourceDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features/Resources"]
+[node name="ResourceDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="ResourcesButton" type="Button" parent="Margin/Panel/Content/Scroll/Features"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
-text = "Выдать и открыть"
+text = "Выдать ресурсы"
 
-[node name="ResetPurchases" type="VBoxContainer" parent="Margin/Panel/Content/Scroll/Features"]
+[node name="ResetPurchasesDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="Title" type="Label" parent="Margin/Panel/Content/Scroll/Features/ResetPurchases"]
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
-text = "Сбросить покупки"
-
-[node name="Description" type="Label" parent="Margin/Panel/Content/Scroll/Features/ResetPurchases"]
-layout_mode = 2
-text = "Убрать купленные вещи и навыки, вернуть стартовый набор. Деньги и пройденные уровни останутся."
+text = "Убрать вещи, вернуть стартовые навыки. Без возврата монет."
 autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="ResetPurchasesButton" type="Button" parent="Margin/Panel/Content/Scroll/Features"]
 unique_name_in_owner = true
@@ -139,44 +109,28 @@ layout_mode = 2
 size_flags_vertical = 4
 text = "Сбросить покупки"
 
-[node name="RevealCodex" type="VBoxContainer" parent="Margin/Panel/Content/Scroll/Features"]
+[node name="RevealCodexDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="Title" type="Label" parent="Margin/Panel/Content/Scroll/Features/RevealCodex"]
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
-text = "Открыть весь кодекс"
-
-[node name="Description" type="Label" parent="Margin/Panel/Content/Scroll/Features/RevealCodex"]
-layout_mode = 2
-text = "Показать все виды существ, их характеристики и навыки, включая боссов."
+text = "Все существа, их характеристики и навыки."
 autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="RevealCodexButton" type="Button" parent="Margin/Panel/Content/Scroll/Features"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
-text = "Открыть кодекс"
+text = "Открыть весь кодекс"
 
-[node name="ResetCodex" type="VBoxContainer" parent="Margin/Panel/Content/Scroll/Features"]
+[node name="ResetCodexDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="Title" type="Label" parent="Margin/Panel/Content/Scroll/Features/ResetCodex"]
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
-text = "Сбросить кодекс"
-
-[node name="Description" type="Label" parent="Margin/Panel/Content/Scroll/Features/ResetCodex"]
-layout_mode = 2
-text = "Скрыть все записи. Новые встречи в бою снова будут открывать существ."
+text = "Скрыть все записи. Новые встречи откроют их заново."
 autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="ResetCodexButton" type="Button" parent="Margin/Panel/Content/Scroll/Features"]
 unique_name_in_owner = true
@@ -187,7 +141,7 @@ text = "Сбросить кодекс"
 
 [node name="Feedback" type="Label" parent="Margin/Panel/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 autowrap_mode = 3
@@ -209,4 +163,4 @@ text = "Отмена"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 76)
 layout_mode = 2
-text = "Подтвердить"
+text = "Сбросить"

@@ -33,8 +33,8 @@ func _ready() -> void:
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	cancel_button.pressed.connect(cancel_confirmation)
 	SB.dev_console_command_executed.connect(_on_command_executed)
-	resource_description.text = "%s монет, максимум звёзд за каждую локацию и доступ ко всем уровням." % Constants.DEV_COINS
-	show_feedback(_profile_notice())
+	resource_description.text = "Не меньше %d монет. Все уровни — на 3 ★." % Constants.DEV_COINS
+	show_feedback("")
 	close_button.grab_focus()
 
 
@@ -57,8 +57,8 @@ func _on_command_executed(command: Constants.DevConsoleCommand, error: Error) ->
 	elif command in [Constants.DevConsoleCommand.RESET_PROGRESS, Constants.DevConsoleCommand.RESET_PURCHASES]:
 		close_dialog({"map": true})
 	else:
-		show_feedback("Готово. Монеты: %d · звёзды: %d · кодекс: %d/%d" % [
-			PD.profile.coins, PD.profile.total_stars(), PD.profile.encountered_enemies.size(), DR.enemies.size()])
+		show_feedback("Готово")
+
 
 func _on_action_pressed(command: Constants.DevConsoleCommand) -> void:
 	if not Constants.is_dev_console_enabled() or _closing:
@@ -70,12 +70,13 @@ func _on_action_pressed(command: Constants.DevConsoleCommand) -> void:
 	_pending_action = command
 	match command:
 		Constants.DevConsoleCommand.RESET_PROGRESS:
-			feedback.text = "Сбросить весь игровой прогресс? Игра вернётся на карту. Это действие нельзя отменить."
+			feedback.text = "Сбросить весь прогресс и выйти на карту? Это нельзя отменить."
 		Constants.DevConsoleCommand.RESET_PURCHASES:
-			feedback.text = "Сбросить вещи и навыки к стартовому набору без возврата монет? Игра вернётся на карту."
+			feedback.text = "Сбросить покупки без возврата монет и выйти на карту?"
 		Constants.DevConsoleCommand.RESET_CODEX:
-			feedback.text = "Скрыть все записи кодекса? Новые встречи снова будут открывать существ."
+			feedback.text = "Скрыть все записи кодекса?"
 	feedback.theme_type_variation = &"Warning"
+	feedback.show()
 	confirm_actions.show()
 	cancel_button.grab_focus()
 
@@ -86,23 +87,20 @@ func _on_confirm_pressed() -> void:
 	var command: Constants.DevConsoleCommand = _pending_action as Constants.DevConsoleCommand
 	show_feedback("")
 	SB.execute_dev_console_command.emit(command)
+
 # --- Public ---
 
 func show_feedback(message: String, failed: bool = false) -> void:
 	_pending_action = -1
 	confirm_actions.hide()
 	feedback.text = message
+	feedback.visible = not message.is_empty()
 	feedback.theme_type_variation = &"Warning" if failed else &"Label"
 
 
 func cancel_confirmation() -> bool:
 	if _pending_action < 0:
 		return false
-	show_feedback("Действие отменено. " + _profile_notice())
+	show_feedback("")
 	close_button.grab_focus()
 	return true
-
-# --- Private ---
-
-func _profile_notice() -> String:
-	return "Изменения сохраняются в текущий профиль." if SD.enabled else "Тестовый профиль: изменения только в памяти, сохранения не затрагиваются."
