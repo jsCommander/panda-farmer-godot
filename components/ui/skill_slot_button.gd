@@ -6,4 +6,4 @@ func configure(skill: SkillData, rule: SkillSlotData) -> void:
 	%SkillName.text = skill.display_name
 	%SlotName.text = rule.display_name
 	%TriggerLabel.text = SkillText.trigger(rule)
-	tooltip_text = skill.description
+	tooltip_text = SkillText.behavior(skill)

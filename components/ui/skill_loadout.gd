@@ -32,6 +32,7 @@ func select_slot(index: int) -> void:
 			continue
 		var tile: CatalogTile = TILE.instantiate()
 		tile.custom_minimum_size = Vector2(144, 144)
+		tile.show_ownership = true
 		tile.button_group = _selection
 		%SkillGrid.add_child(tile)
 		tile.pressed.connect(select_skill.bind(skill.id))
@@ -50,24 +51,34 @@ func _refresh() -> void:
 		slots[index].set_pressed_no_signal(index == _selected_slot)
 	for id: String in _buttons:
 		var skill: SkillData = DR.skills[id]
-		_buttons[id].configure(skill.icon_texture, skill.display_name, false, PD.profile.skill_slots[_selected_slot] == id)
+		_buttons[id].configure(skill.icon_texture, skill.display_name, false, PD.profile.skill_slots.has(id), PD.profile.owned_skills.has(id))
 		_buttons[id].set_pressed_no_signal(id == _selected_id)
 	var selected: SkillData = DR.skills[_selected_id]
 	%SkillName.text = selected.display_name
 	%SkillIcon.texture = selected.icon_texture
 	var base: BattleData = DR.campaign.zones[0].encounter
-	%SkillFacts.text = SkillText.facts(selected, base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
+	%SkillBehavior.text = SkillText.behavior(selected)
+	%SkillStats.configure(selected, base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
 	var owned: bool = PD.profile.owned_skills.has(_selected_id)
 	var equipped: bool = PD.profile.skill_slots[_selected_slot] == _selected_id
-	%SkillRequirement.text = "Нужно %d ★" % selected.required_stars if not owned and PD.profile.total_stars() < selected.required_stars else ""
 	%SkillAction.text = "Назначить" if owned else "Купить за %d" % selected.price
 	%SkillAction.visible = not equipped
-	%SkillAction.disabled = equipped or (not owned and (PD.profile.coins < selected.price or PD.profile.total_stars() < selected.required_stars))
-	%SkillRequirement.visible = not %SkillRequirement.text.is_empty()
-	if not owned and %SkillRequirement.text.is_empty() and PD.profile.coins < selected.price:
-		%SkillRequirement.text = "Не хватает %d монет" % (selected.price - PD.profile.coins)
-		%SkillRequirement.show()
 	%SkillAction.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
+	%SkillAction.accessibility_name = %SkillAction.text if owned else "Купить за %d монет" % selected.price
+	var missing_coins: int = maxi(0, selected.price - PD.profile.coins)
+	var missing_stars: int = maxi(0, selected.required_stars - PD.profile.total_stars())
+	if not owned:
+		if missing_stars > 0 and missing_coins > 0:
+			%SkillAction.text = "Не хватает %d ★ и %d" % [missing_stars, missing_coins]
+			%SkillAction.accessibility_name = "Не хватает %d звёзд и %d монет" % [missing_stars, missing_coins]
+		elif missing_stars > 0:
+			%SkillAction.text = "Не хватает %d" % missing_stars
+			%SkillAction.icon = preload("res://assets/battle/icons/rough/star.png")
+			%SkillAction.accessibility_name = "Не хватает %d звёзд" % missing_stars
+		elif missing_coins > 0:
+			%SkillAction.text = "Не хватает %d" % missing_coins
+			%SkillAction.accessibility_name = "Не хватает %d монет" % missing_coins
+	%SkillAction.disabled = equipped or (not owned and (missing_coins > 0 or missing_stars > 0))
 
 
 func _activate() -> void:

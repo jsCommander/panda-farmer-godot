@@ -32,6 +32,8 @@ func _run() -> void:
 			and button.size == Vector2(96, 96), "Compact icon-only map action: " + button.name)
 		_check(map.map_ui.contains_pointer(button.get_global_transform_with_canvas() * (button.size * 0.5)),
 			"Shared action presses are excluded from map travel input: " + button.name)
+	_check_header_top(map.ui)
+	await _capture("00-map-header-top")
 	await _click(map.menu_button)
 	_check(manager.is_open and get_tree().paused, "The map menu opens with a real pointer tap")
 	await _click(manager.current_dialog.get_node("Panel/Content/ResumeButton"))
@@ -116,6 +118,8 @@ func _test_answers(level: Node) -> void:
 	var progress: Control = hud.battle_progress
 	var question: Control = hud.question_panel
 	var viewport_rect: Rect2 = hud.get_viewport().get_visible_rect()
+	_check_header_top(hud)
+	await _capture("00-battle-header-top")
 	_check(progress.get_global_rect().position.y > question.get_global_rect().end.y
 		and is_equal_approx(progress.get_global_rect().get_center().x, viewport_rect.get_center().x)
 		and viewport_rect.end.y - progress.get_global_rect().end.y <= 24.0,
@@ -128,6 +132,8 @@ func _test_answers(level: Node) -> void:
 		await _layout()
 		await _test_status_layout(hud)
 		_check_battle_header(hud)
+		if resolution == Vector2i(960, 540):
+			await _capture("00-battle-header-960x540")
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
 	await _click(level.menu_button)
@@ -172,6 +178,7 @@ func _test_answers(level: Node) -> void:
 
 
 func _test_status_layout(ui: LevelUI) -> void:
+	_check_header_top(ui)
 	var original: PandaStatusData = ui.panda_status.data
 	var large: PandaStatusData = PandaStatusData.new()
 	large.health = 19
@@ -196,6 +203,8 @@ func _test_status_layout(ui: LevelUI) -> void:
 		and stats_style.shadow_size > 0 and wallet_style.shadow_size > 0,
 		"Only the two outer backplates cast shadows, with no enclosing surface")
 	_check(not rect.intersects(ui.actions.get_global_rect()), "Panda values do not overlap common action icons")
+	_check_header_top(ui)
+	await _test_header_height_independence(ui)
 	if ui is BattleUI:
 		var battle_ui: BattleUI = ui as BattleUI
 		_check(not rect.intersects(battle_ui.question_panel.get_global_rect())
@@ -203,6 +212,64 @@ func _test_status_layout(ui: LevelUI) -> void:
 			"The common block fits beside questions and above battle-only skills")
 		_check_battle_header(battle_ui)
 	ui.panda_status.data = original
+	await _layout()
+	_check_header_top(ui)
+
+
+func _check_header_top(ui: LevelUI) -> void:
+	var header: Control = ui.get_node("%Header")
+	var panda: Control = ui.panda_status
+	var stats: Control = panda.get_node("StatsPanel")
+	var wallet: Control = panda.get_node("WalletPanel")
+	var top: float = header.get_global_rect().position.y
+	_check(is_equal_approx(top, 32.0)
+		and is_equal_approx(panda.get_global_rect().position.y, top)
+		and is_equal_approx(ui.actions.get_global_rect().position.y, top)
+		and is_equal_approx(stats.get_global_rect().position.y, top)
+		and is_equal_approx(wallet.get_global_rect().position.y, top),
+		"Stats, wallet and actions share the fixed top inset on " + ui.name)
+	_check(is_equal_approx(panda.size.y, ceilf(panda.get_combined_minimum_size().y)),
+		"The compact status keeps its natural height instead of stretching to buttons or questions")
+	for panel: Control in [stats, wallet]:
+		var style: StyleBox = panel.get_theme_stylebox("panel")
+		_check(style.content_margin_left == 18.0 and style.content_margin_right == 18.0
+			and style.content_margin_top == 12.0 and style.content_margin_bottom == 12.0,
+			"The status panel's content insets remain independent of the header row: " + panel.name)
+	for button: Button in ui.actions.get_children():
+		if button.visible:
+			_check(is_equal_approx(button.get_global_rect().position.y, top) and button.size.x >= 96 and button.size.y >= 96,
+				"Top alignment preserves the action's touch target: " + button.name)
+
+
+func _test_header_height_independence(ui: LevelUI) -> void:
+	var panda: Rect2 = ui.panda_status.get_global_rect()
+	var stats: Rect2 = ui.panda_status.get_node("StatsPanel").get_global_rect()
+	var wallet: Rect2 = ui.panda_status.get_node("WalletPanel").get_global_rect()
+	var menu_minimum: Vector2 = ui.menu_button.custom_minimum_size
+	var question: Control = (ui as BattleUI).question_panel if ui is BattleUI else null
+	var question_height: float = question.size.y if question != null else 0.0
+	ui.menu_button.custom_minimum_size = Vector2(menu_minimum.x, 256)
+	await _layout()
+	_check(ui.panda_status.get_global_rect() == panda
+		and ui.panda_status.get_node("StatsPanel").get_global_rect() == stats
+		and ui.panda_status.get_node("WalletPanel").get_global_rect() == wallet,
+		"Even a 256px-tall menu cannot move or enlarge stats and wallet on " + ui.name)
+	_check_header_top(ui)
+	if question != null:
+		_check(is_equal_approx(question.size.y, question_height),
+			"A taller action does not stretch the question panel either")
+	ui.menu_button.custom_minimum_size = menu_minimum
+	if question != null:
+		var question_minimum: Vector2 = question.custom_minimum_size
+		question.custom_minimum_size = Vector2(question_minimum.x, 320)
+		await _layout()
+		_check(ui.panda_status.get_global_rect() == panda
+			and ui.panda_status.get_node("StatsPanel").get_global_rect() == stats
+			and ui.panda_status.get_node("WalletPanel").get_global_rect() == wallet
+			and is_equal_approx(ui.menu_button.size.y, menu_minimum.y),
+			"A taller question cannot shift stats, wallet or menu away from the top edge")
+		_check_header_top(ui)
+		question.custom_minimum_size = question_minimum
 	await _layout()
 
 
@@ -213,9 +280,9 @@ func _check_battle_header(ui: BattleUI) -> void:
 	var answers: Rect2 = ui.answers.get_global_rect()
 	_check(not menu.intersects(question) and not menu.intersects(panda) and not menu.intersects(answers),
 		"Menu has its own header column and never covers the question, HP or answers")
-	_check(absf(menu.get_center().y - question.get_center().y) <= 1.0
-		and absf(panda.get_center().y - question.get_center().y) <= 1.0,
-		"HP, question and menu share one vertical center regardless of screen or wallet size")
+	_check(absf(menu.position.y - question.position.y) <= 1.0
+		and absf(panda.position.y - question.position.y) <= 1.0,
+		"HP, question and menu share the top edge regardless of screen or wallet size")
 	_check(is_equal_approx(answers.position.x, question.position.x)
 		and is_equal_approx(answers.size.x, question.size.x)
 		and answers.position.y > question.end.y,
@@ -257,7 +324,7 @@ func _wait_for(condition: Callable) -> bool:
 func _capture(label: String) -> void:
 	if _output.is_empty() or DisplayServer.get_name() == "headless":
 		return
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 	_check(get_viewport().get_texture().get_image().save_png(_output.path_join(label + ".png")) == OK, "Capture " + label)
 
 

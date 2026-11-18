@@ -22,6 +22,7 @@ func _ready() -> void:
 	for item: CosmeticData in items:
 		var tile: CatalogTile = TILE.instantiate()
 		tile.custom_minimum_size = Vector2(112, 112)
+		tile.show_ownership = true
 		tile.button_group = _selection
 		%ItemGrid.add_child(tile)
 		tile.pressed.connect(select_item.bind(item.id))
@@ -30,6 +31,11 @@ func _ready() -> void:
 	for item: CosmeticData in items:
 		if PD.profile.owned_cosmetics.has(item.id):
 			_selected_id = item.id
+			break
+	for slot: int in [Constants.CosmeticSlot.HAND, Constants.CosmeticSlot.HEAD]:
+		var equipped_id: String = PD.profile.equipped_cosmetics.get(slot, "")
+		if _buttons.has(equipped_id):
+			_selected_id = equipped_id
 			break
 	SB.profile_changed.connect(_refresh)
 	select_tab(initial_tab)
@@ -51,7 +57,8 @@ func _refresh() -> void:
 	%ShopStars.text = str(PD.profile.total_stars())
 	for id: String in _buttons:
 		var item: CosmeticData = DR.cosmetics[id]
-		_buttons[id].configure(item.texture, item.display_name, not PD.profile.owned_cosmetics.has(id), PD.profile.equipped_cosmetics.get(item.slot) == id)
+		var owned: bool = PD.profile.owned_cosmetics.has(id)
+		_buttons[id].configure(item.texture, item.display_name, not owned, PD.profile.equipped_cosmetics.get(item.slot) == id, owned)
 		_buttons[id].set_pressed_no_signal(id == _selected_id)
 	var selected: CosmeticData = DR.cosmetics[_selected_id]
 	var owned: bool = PD.profile.owned_cosmetics.has(_selected_id)
@@ -65,14 +72,23 @@ func _refresh() -> void:
 	_show_bonus(%ItemHealth, selected.health_bonus, owned, "Здоровье")
 	_show_bonus(%ItemAttack, selected.attack_bonus, owned, "Атака")
 	_show_bonus(%ItemDefense, selected.defense_bonus, owned, "Защита")
-	%ItemRequirement.text = "Нужно %d ★" % selected.required_stars if not owned and PD.profile.total_stars() < selected.required_stars else ""
-	%ItemRequirement.visible = not %ItemRequirement.text.is_empty()
-	if not owned and %ItemRequirement.text.is_empty() and PD.profile.coins < selected.price:
-		%ItemRequirement.text = "Не хватает %d монет" % (selected.price - PD.profile.coins)
-		%ItemRequirement.show()
 	%ItemAction.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % selected.price
 	%ItemAction.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
-	%ItemAction.disabled = not owned and (PD.profile.coins < selected.price or PD.profile.total_stars() < selected.required_stars)
+	%ItemAction.accessibility_name = %ItemAction.text if owned else "Купить за %d монет" % selected.price
+	var missing_coins: int = maxi(0, selected.price - PD.profile.coins)
+	var missing_stars: int = maxi(0, selected.required_stars - PD.profile.total_stars())
+	if not owned:
+		if missing_stars > 0 and missing_coins > 0:
+			%ItemAction.text = "Не хватает %d ★ и %d" % [missing_stars, missing_coins]
+			%ItemAction.accessibility_name = "Не хватает %d звёзд и %d монет" % [missing_stars, missing_coins]
+		elif missing_stars > 0:
+			%ItemAction.text = "Не хватает %d" % missing_stars
+			%ItemAction.icon = preload("res://assets/battle/icons/rough/star.png")
+			%ItemAction.accessibility_name = "Не хватает %d звёзд" % missing_stars
+		elif missing_coins > 0:
+			%ItemAction.text = "Не хватает %d" % missing_coins
+			%ItemAction.accessibility_name = "Не хватает %d монет" % missing_coins
+	%ItemAction.disabled = not owned and (missing_coins > 0 or missing_stars > 0)
 	var preview_items: Dictionary[int, String] = PD.profile.equipped_cosmetics.duplicate()
 	preview_items[selected.slot] = _selected_id
 	%PandaPreview.configure(preview_items, -1 if owned else selected.slot)

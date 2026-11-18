@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/ui/skill_parameters.gd" id="script"]
+
+[node name="SkillParameters" type="HFlowContainer"]
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 12
+alignment = 1
+script = ExtResource("script")

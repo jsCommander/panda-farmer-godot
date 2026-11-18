@@ -30,7 +30,7 @@ func set_action(text: String, unavailable: bool = false) -> void:
 
 
 func configure_skill(skill: SkillData) -> void:
-	configure(skill.display_name, skill.description, skill.icon_texture, skill.icon, skill.color)
+	configure(skill.display_name, SkillText.behavior(skill), skill.icon_texture, skill.icon, skill.color)
 
 
 func set_price(amount: int, unavailable: bool = false) -> void:

@@ -65,10 +65,12 @@ func _show_entry(id: String) -> void:
 	%Health.accessibility_name = "Здоровье: " + %Health.text
 	%Attack.accessibility_name = "Атака: " + %Attack.text
 	%Defense.accessibility_name = "Защита: " + %Defense.text
-	%EnemyDescription.text = enemy.description if discovered else ""
+	%EnemyDescription.text = enemy.description if discovered else "???"
 	%EnemyDescription.visible = not %EnemyDescription.text.is_empty()
-	%DescriptionSeparator.visible = %EnemyDescription.visible
-	%SkillSeparator.visible = discovered and not enemy.skills.is_empty()
+	%UnknownSkillsSection.visible = not discovered
+	%Skills.visible = discovered and not enemy.skills.is_empty()
+	%DetailsScroll.scroll_vertical = 0
+	%SkillsScroll.scroll_vertical = 0
 	for child: Node in %Skills.get_children():
 		%Skills.remove_child(child)
 		child.queue_free()

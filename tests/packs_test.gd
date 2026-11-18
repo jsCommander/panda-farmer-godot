@@ -189,9 +189,9 @@ func _test_ui() -> void:
 				var question_rect: Rect2 = hud.question_panel.get_global_rect()
 				var menu_rect: Rect2 = level.menu_button.get_global_rect()
 				_check(not question_rect.intersects(menu_rect)
-					and absf(question_rect.get_center().y - menu_rect.get_center().y) <= 1.0
-					and absf(question_rect.get_center().y - hud.panda_status.get_global_rect().get_center().y) <= 1.0,
-					"Every authored prompt keeps HP, question and menu centered without overlap: %s/%d" % [lesson.id, tier])
+					and absf(question_rect.position.y - menu_rect.position.y) <= 1.0
+					and absf(question_rect.position.y - hud.panda_status.get_global_rect().position.y) <= 1.0,
+					"Every authored prompt keeps HP, question and menu top-aligned without overlap: %s/%d" % [lesson.id, tier])
 			if tier == 2 and lesson.id in ["meadow", "robots_boss", "space_quiz"]:
 				await _capture("05-long-answers-" + lesson.id)
 		var preview: BattleSession = BattleSession.new()

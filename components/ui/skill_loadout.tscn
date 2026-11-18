@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://components/ui/skill_loadout.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/skill_slot_button.tscn" id="slot"]
+[ext_resource type="PackedScene" path="res://components/ui/skill_parameters.tscn" id="parameters"]
 
 [node name="SkillLoadout" type="HBoxContainer"]
 size_flags_vertical = 3
@@ -40,87 +41,105 @@ theme_override_constants/separation = 18
 
 [node name="SkillSection" type="PanelContainer" parent="Right"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"CatalogSection"
 
-[node name="DetailScroll" type="ScrollContainer" parent="Right/SkillSection"]
+[node name="SkillColumns" type="HBoxContainer" parent="Right/SkillSection"]
+unique_name_in_owner = true
 layout_mode = 2
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 62
 
-[node name="Details" type="VBoxContainer" parent="Right/SkillSection/DetailScroll"]
+[node name="SkillVisuals" type="MarginContainer" parent="Right/SkillSection/SkillColumns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 14
 
-[node name="Heading" type="HBoxContainer" parent="Right/SkillSection/DetailScroll/Details"]
+[node name="Content" type="VBoxContainer" parent="Right/SkillSection/SkillColumns/SkillVisuals"]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="SkillIcon" type="TextureRect" parent="Right/SkillSection/DetailScroll/Details/Heading"]
+[node name="SkillArtSection" type="MarginContainer" parent="Right/SkillSection/SkillColumns/SkillVisuals/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SkillIcon" type="TextureRect" parent="Right/SkillSection/SkillColumns/SkillVisuals/Content/SkillArtSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="VBoxContainer" parent="Right/SkillSection/DetailScroll/Details/Heading"]
+[node name="SkillStatsSection" type="MarginContainer" parent="Right/SkillSection/SkillColumns/SkillVisuals/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="SkillStats" parent="Right/SkillSection/SkillColumns/SkillVisuals/Content/SkillStatsSection" instance=ExtResource("parameters")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SkillDetailsSection" type="MarginContainer" parent="Right/SkillSection/SkillColumns"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
 
-[node name="SkillName" type="Label" parent="Right/SkillSection/DetailScroll/Details/Heading/Title"]
+[node name="SkillDetails" type="VBoxContainer" parent="Right/SkillSection/SkillColumns/SkillDetailsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SkillName" type="Label" parent="Right/SkillSection/SkillColumns/SkillDetailsSection/SkillDetails"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 44
 autowrap_mode = 3
 
-[node name="SkillFacts" type="Label" parent="Right/SkillSection/DetailScroll/Details"]
+[node name="FactsScroll" type="ScrollContainer" parent="Right/SkillSection/SkillColumns/SkillDetailsSection/SkillDetails"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SkillBehavior" type="Label" parent="Right/SkillSection/SkillColumns/SkillDetailsSection/SkillDetails/FactsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
 autowrap_mode = 3
 
-[node name="Actions" type="HBoxContainer" parent="Right/SkillSection/DetailScroll/Details"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="SkillAction" type="Button" parent="Right/SkillSection/DetailScroll/Details/Actions"]
+[node name="SkillActionCenter" type="CenterContainer" parent="Right/SkillSection/SkillColumns/SkillDetailsSection/SkillDetails"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 76)
 layout_mode = 2
+
+[node name="SkillAction" type="Button" parent="Right/SkillSection/SkillColumns/SkillDetailsSection/SkillDetails/SkillActionCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_type_variation = &"CatalogAction"
 theme_override_constants/icon_max_width = 28
 icon_alignment = 2
 
-[node name="SkillRequirement" type="Label" parent="Right/SkillSection/DetailScroll/Details/Actions"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 23
-autowrap_mode = 3
-
 [node name="CatalogSection" type="PanelContainer" parent="Right"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
 theme_type_variation = &"CatalogSection"
 
-[node name="Content" type="VBoxContainer" parent="Right/CatalogSection"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="CatalogScroll" type="ScrollContainer" parent="Right/CatalogSection/Content"]
-custom_minimum_size = Vector2(0, 144)
+[node name="CatalogScroll" type="ScrollContainer" parent="Right/CatalogSection"]
 layout_mode = 2
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="SkillGrid" type="GridContainer" parent="Right/CatalogSection/Content/CatalogScroll"]
+[node name="SkillGrid" type="GridContainer" parent="Right/CatalogSection/CatalogScroll"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/h_separation = 18
 theme_override_constants/v_separation = 18
 columns = 5

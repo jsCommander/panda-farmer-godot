@@ -66,6 +66,7 @@ layout_mode = 2
 theme_override_constants/separation = 22
 
 [node name="CatalogSection" type="PanelContainer" parent="Book/Content/Canvas/Pages"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(678, 0)
 layout_mode = 2
 theme_type_variation = &"CatalogSection"
@@ -87,105 +88,173 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="DetailsSection" type="PanelContainer" parent="Book/Content/Canvas/Pages"]
+[node name="EntryColumn" type="VBoxContainer" parent="Book/Content/Canvas/Pages"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="EntrySection" type="HBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="EnemyVisuals" type="PanelContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(404, 0)
+layout_mode = 2
 theme_type_variation = &"CatalogSection"
 
-[node name="Scroll" type="ScrollContainer" parent="Book/Content/Canvas/Pages/DetailsSection"]
+[node name="Content" type="VBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals"]
 layout_mode = 2
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 18
 
-[node name="Details" type="VBoxContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll"]
+[node name="EnemyArtSection" type="MarginContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 12
+size_flags_vertical = 3
 
-[node name="EnemyName" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+[node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyArtSection"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 140)
 layout_mode = 2
-theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 48
-autowrap_mode = 3
-
-[node name="Overview" type="HBoxContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 240)
-layout_mode = 2
-size_flags_horizontal = 3
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Stats" type="GridContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview"]
+[node name="EnemyStatsSection" type="MarginContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="EnemyStats" type="HBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 20
-columns = 2
+theme_override_constants/separation = 18
+alignment = 1
 
-[node name="HealthIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+[node name="HealthStat" type="HBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats"]
+layout_mode = 2
+tooltip_text = "Здоровье"
+theme_override_constants/separation = 8
+
+[node name="HealthIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/HealthStat"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
 texture = ExtResource("health")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Health" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+[node name="Health" type="Label" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/HealthStat"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 28
 tooltip_text = "Здоровье"
 
-[node name="AttackIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+[node name="AttackStat" type="HBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats"]
+layout_mode = 2
+tooltip_text = "Атака"
+theme_override_constants/separation = 8
+
+[node name="AttackIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/AttackStat"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
 texture = ExtResource("attack")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Attack" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+[node name="Attack" type="Label" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/AttackStat"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 28
 tooltip_text = "Атака"
 
-[node name="DefenseIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+[node name="DefenseStat" type="HBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats"]
+layout_mode = 2
+tooltip_text = "Защита"
+theme_override_constants/separation = 8
+
+[node name="DefenseIcon" type="TextureRect" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/DefenseStat"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
 texture = ExtResource("defense")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Defense" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details/Overview/Stats"]
+[node name="Defense" type="Label" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/DefenseStat"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 28
 tooltip_text = "Защита"
 
-[node name="SkillSeparator" type="HSeparator" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+[node name="DetailsSection" type="PanelContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CatalogSection"
 
-[node name="Skills" type="VBoxContainer" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+[node name="Details" type="VBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/DetailsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EnemyName" type="Label" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/DetailsSection/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+autowrap_mode = 3
+
+[node name="DetailsScroll" type="ScrollContainer" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/DetailsSection/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EnemyDescription" type="Label" parent="Book/Content/Canvas/Pages/EntryColumn/EntrySection/DetailsSection/Details/DetailsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="SkillsSection" type="MarginContainer" parent="Book/Content/Canvas/Pages/EntryColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SkillsScroll" type="ScrollContainer" parent="Book/Content/Canvas/Pages/EntryColumn/SkillsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/SkillsSection/SkillsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Skills" type="VBoxContainer" parent="Book/Content/Canvas/Pages/EntryColumn/SkillsSection/SkillsScroll/Body"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="DescriptionSeparator" type="HSeparator" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+[node name="UnknownSkillsSection" type="PanelContainer" parent="Book/Content/Canvas/Pages/EntryColumn/SkillsSection/SkillsScroll/Body"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"CatalogSection"
 
-[node name="EnemyDescription" type="Label" parent="Book/Content/Canvas/Pages/DetailsSection/Scroll/Details"]
+[node name="UnknownSkills" type="Label" parent="Book/Content/Canvas/Pages/EntryColumn/SkillsSection/SkillsScroll/Body/UnknownSkillsSection"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
-autowrap_mode = 3
+text = "???"
