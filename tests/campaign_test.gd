@@ -750,7 +750,7 @@ func _test_navigation() -> void:
 		"One map renders thirty-five anonymous points, with no card initially")
 	_check(map.menu_button.visible and not map.ui.has_node("MenuLayer")
 		and map.menu_button.get_parent() == map.ui.actions,
-		"Menu stays in the shared UI action row and is visible on the map")
+		"Menu stays in the minimal base action row beside map-owned shop and codex buttons")
 	for button: Button in map.ui.actions.get_children():
 		_check(button.visible and button.text.is_empty() and button.icon != null
 			and button.custom_minimum_size == Vector2(96, 96) and not button.tooltip_text.is_empty(),
@@ -900,12 +900,12 @@ func _test_navigation() -> void:
 		"Profile wallet updates never reset combat HP to full")
 	_check(level.menu_button.visible and not level.ui.has_node("MenuLayer")
 		and not level.ui.has_node("BattleHud")
-		and level.ui.actions.get_parent() == level.ui.panda_status.get_parent()
-		and level.ui.question_panel.get_parent().get_parent() == level.ui.actions.get_parent(),
-		"Panda, question and menu belong to one shared header grid, not separate fullscreen layouts")
-	for button: Button in level.ui.actions.get_children():
-		_check(button.visible == (button == level.menu_button),
-			"Battle mode hides only map actions, not the menu: " + button.name)
+		and level.ui.actions.get_parent() == level.ui
+		and level.ui.question_panel.get_parent().get_parent() == level.ui.panda_status.get_parent(),
+		"Battle owns its question/status grid separately from the base menu controls")
+	_check(level.ui.actions.get_child_count() == 1 and level.menu_button.visible
+		and not level.ui.has_node("Actions/ShopButton") and not level.ui.has_node("Actions/CodexButton"),
+		"Battle contains only its menu, not hidden map buttons or a map/battle display mode")
 	var quick: BattleData = level.battle.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	quick.approach_duration = 0.01
 	quick.impact_duration = 0.01

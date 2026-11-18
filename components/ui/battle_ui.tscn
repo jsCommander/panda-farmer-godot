@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://bpktt3ywfss0s" path="res://assets/battle/icons/rough/play.png" id="play"]
 [ext_resource type="Texture2D" uid="uid://d1qud47tsn4lt" path="res://assets/battle/icons/skills/poison.png" id="poison"]
 [ext_resource type="Script" uid="uid://caddohf4bs8uv" path="res://components/ui/battle_progress.gd" id="progress"]
+[ext_resource type="PackedScene" path="res://components/ui/panda_status/panda_status.tscn" id="panda_status"]
+[ext_resource type="Script" path="res://components/effects/coin_flight.gd" id="flight"]
 
 [sub_resource type="Resource" id="Resource_lrh13"]
 resource_local_to_scene = true
@@ -120,8 +122,30 @@ shadow_offset = Vector2(0, 4)
 [node name="BattleUI" unique_id=1804480012 instance=ExtResource("base")]
 script = ExtResource("1")
 
-[node name="PandaStatus" parent="Header" index="0"]
+[node name="Header" type="GridContainer" parent="." index="2"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = -152.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="PandaStatus" parent="Header" index="0" instance=ExtResource("panda_status")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
 data = SubResource("Resource_lrh13")
+
+[node name="QuestionSlot" type="MarginContainer" parent="Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
 
 [node name="QuestionPanel" parent="Header/QuestionSlot" index="0" unique_id=993799751 instance=ExtResource("backplate")]
 unique_name_in_owner = true
@@ -140,8 +164,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PlayerDetailsSlot" parent="Header" index="3"]
-visible = true
+[node name="PlayerDetailsSlot" type="MarginContainer" parent="Header" index="2"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
 
 [node name="PlayerDetails" type="VBoxContainer" parent="Header/PlayerDetailsSlot" index="0" unique_id=2111513997]
 layout_mode = 2
@@ -296,15 +323,18 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 
-[node name="AnswersSlot" parent="Header" index="4"]
-visible = true
+[node name="AnswersSlot" type="MarginContainer" parent="Header" index="3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
 
 [node name="Answers" type="HBoxContainer" parent="Header/AnswersSlot" index="0" unique_id=1460146460]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("answers")
 
-[node name="BattleOverlays" type="Control" parent="." index="2" unique_id=1869845434]
+[node name="BattleOverlays" type="Control" parent="." index="3" unique_id=1869845434]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -434,3 +464,8 @@ theme_type_variation = &"Primary"
 theme_override_constants/icon_max_width = 40
 text = "Продолжить"
 icon = ExtResource("play")
+
+[node name="CoinFlight" type="Node2D" parent="." index="4"]
+unique_name_in_owner = true
+z_index = 2
+script = ExtResource("flight")

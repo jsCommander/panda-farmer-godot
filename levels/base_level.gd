@@ -23,7 +23,6 @@ var _previous_auto_accept_quit: bool = true
 
 func _ready() -> void:
 	add_to_group("level")
-	ui.set_battle_mode(in_battle)
 	ui.pause_requested.connect(open_pause)
 	SB.dev_console_requested.connect(open_dev_console)
 	_previous_auto_accept_quit = get_tree().auto_accept_quit

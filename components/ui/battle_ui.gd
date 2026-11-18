@@ -7,6 +7,8 @@ const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.pn
 # --- @onready ---
 
 # Only actionable learning content and a compact player status stay on the battlefield.
+@onready var panda_status: PandaStatus = %PandaStatus
+@onready var coin_flight: CoinFlight = %CoinFlight
 @onready var prompt_label: Label = %PromptLabel
 @onready var question_panel: PanelContainer = %QuestionPanel
 @onready var answers: BattleAnswers = %Answers
@@ -32,6 +34,8 @@ const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.pn
 @onready var reward_row: HBoxContainer = %RewardRow
 # --- State ---
 
+var panda_data: PandaStatusData = PandaStatusData.new()
+var _battle_config: BattleData
 var _skills: Array[SkillData] = []
 var _slots: Array[SkillSlotData] = []
 var _zone_access: Array[bool] = []
@@ -42,24 +46,58 @@ var _result_star_icons: Array[TextureRect] = []
 
 func _ready() -> void:
 	super._ready()
-	set_battle_mode(true)
+	panda_status.data = panda_data
+	SB.profile_changed.connect(_on_profile_changed)
 	SB.battle_started.connect(_on_battle_started)
 	SB.question_changed.connect(_on_question_changed)
 	SB.battle_changed.connect(_on_battle_changed)
 	SB.turn_started.connect(_on_turn_started)
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.skill_presented.connect(_on_skill_presented)
+	SB.player_health_presented.connect(_on_player_health_presented)
+	SB.player_stats_presented.connect(_on_player_stats_presented)
+	SB.coin_pickup_presented.connect(_on_coin_pickup)
+	coin_flight.arrived.connect(_on_coin_arrived)
 	continue_button.pressed.connect(func() -> void: SB.map_requested.emit())
 	for index: int in 3:
 		var star: TextureRect = _make_icon(STAR_TEXTURE, Vector2(64, 64))
 		result_stars.add_child(star)
 		_result_star_icons.append(star)
 	result_overlay.hide()
+	_refresh_wallet()
 
 
 # --- Handlers ---
 
+func _on_profile_changed() -> void:
+	# A purchase/reward notification must not overwrite live combat stats.
+	_refresh_wallet()
+
+
+func _on_player_health_presented(current: int) -> void:
+	panda_data.health = current
+
+
+func _on_player_stats_presented(armor: int) -> void:
+	_show_player_defense(armor)
+
+
+func _on_coin_pickup(origin: Vector2, amount: int) -> void:
+	coin_flight.launch(origin, panda_status.coin_target(), amount)
+
+
+func _on_coin_arrived() -> void:
+	panda_status.flash_coins()
+
+
 func _on_battle_started(config: BattleData) -> void:
+	_battle_config = config
+	panda_data.max_health = config.player.max_health
+	panda_data.health = config.player.max_health
+	panda_data.attack = config.hit_damage
+	_show_player_defense(config.equipment_armor)
+	coin_flight.cancel()
+	panda_status.reset_coin_flash()
 	battle_progress.configure(config.victory_target(), config.boss_texture != null, config.waves != null,
 		config.waves.choices_after if config.waves != null else PackedInt32Array())
 	_zone_access.clear()
@@ -75,6 +113,10 @@ func _on_question_changed(session: BattleSession) -> void:
 
 
 func _on_battle_changed(session: BattleSession) -> void:
+	panda_data.max_health = session.config.player.max_health
+	panda_data.health = session.player_health
+	panda_data.attack = session.hit_damage()
+	_show_player_defense(session.armor)
 	_skills = session.skills
 	_slots = session.slot_rules
 	_refresh_skills(session.charges)
@@ -142,6 +184,16 @@ func _on_battle_finished(session: BattleSession) -> void:
 
 
 # --- Private ---
+
+func _refresh_wallet() -> void:
+	panda_data.coins = PD.profile.coins
+	panda_data.stars = PD.profile.total_stars()
+
+
+func _show_player_defense(armor: int) -> void:
+	if _battle_config != null:
+		panda_data.defense = _battle_config.player.defense + armor
+
 
 func _refresh_skills(charges: Array[int]) -> void:
 	for index: int in skill_icons.size():
