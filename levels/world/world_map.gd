@@ -15,11 +15,10 @@ const CODEX: PackedScene = preload("res://components/ui/dialog_codex/dialog_code
 
 # --- State ---
 
-var _markers: Array[LevelMarker] = []
-var _markers_by_id: Dictionary[String, LevelMarker] = {}
-var _levels: Array[CampaignLevelData] = []
+var _points: Array[MapPointData] = []
+var _route_indices: Array[int] = []
 var _selected: CampaignLevelData
-var _at_level: String = ""
+var _at_index: int = 0
 var _travelling: bool = false
 var _leaving: bool = false
 
@@ -39,14 +38,15 @@ func _ready() -> void:
 	map_ui.level_play_requested.connect(_on_level_play_requested)
 	camera.tapped.connect(_on_map_tapped)
 	camera.browsing_started.connect(_on_selection_dismissed)
-	_levels = DR.campaign.all_levels()
-	if not _bind_markers():
+	map_canvas.level_selected.connect(_on_level_selected)
+	panda_anchor.arrived.connect(_on_panda_arrived)
+	_points = map_canvas.points
+	if _points.is_empty():
 		return
-	var current: CampaignLevelData = DR.level_by_id(PD.profile.last_level)
-	if current == null or not PD.profile.is_level_unlocked(current.id, DR.campaign):
-		current = _levels[0]
-	_at_level = current.id
-	panda_anchor.place(_marker_position(current.id))
+	var saved_index: int = _point_index(PD.profile.last_level)
+	if saved_index >= 0 and PD.profile.is_level_unlocked(PD.profile.last_level, DR.campaign):
+		_at_index = saved_index
+	panda_anchor.place(_points[_at_index].position)
 	_refresh()
 	camera.snap_to_target()
 
@@ -96,65 +96,48 @@ func _on_map_dialog_requested(scene: PackedScene) -> void:
 
 
 func _on_map_tapped(point: Vector2) -> void:
-	for marker: LevelMarker in _markers:
-		if marker.is_visible_in_tree() and marker._has_point(marker.get_global_transform().affine_inverse() * point):
-			_on_level_selected(marker.level.id)
-			return
-	for child: Node in map_canvas.get_children():
-		if child is MapIsland and not PD.profile.is_zone_unlocked(DR.campaign.zones.find(child.zone), DR.campaign):
-			if child.get_global_rect().has_point(point):
-				_show_zone_gate(child.zone)
-				return
+	var level: CampaignLevelData = map_canvas.level_at(point)
+	if level != null:
+		_on_level_selected(level.id)
+		return
+	var zone: ZoneData = map_canvas.zone_at(point)
+	if zone != null and not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+		_show_zone_gate(zone)
+		return
 	_clear_selection()
 
 
 func _on_level_selected(id: String) -> void:
 	if _leaving or dialog_manager.is_open:
 		return
-	var destination: CampaignLevelData = DR.level_by_id(id)
-	if destination == null:
+	var to: int = _point_index(id)
+	if to < 0:
 		return
+	var destination: CampaignLevelData = _points[to].level
 	_clear_selection()
 	var zone: ZoneData = DR.zone_for_level(id)
 	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
 		_show_zone_gate(zone)
 		return
 	_selected = destination
-	for marker: LevelMarker in _markers:
-		marker.set_selected(marker.level == destination)
+	map_canvas.set_selected(destination)
 	# Locked lessons can explain their prerequisite, but never move the panda.
 	if not PD.profile.is_level_unlocked(id, DR.campaign):
 		_show_card()
 		return
-	var points: Array[Vector2] = []
-	if _travelling:
-		# Rejoin the route at the nearest location when the destination changes mid-trip.
-		var nearest: float = INF
-		for level: CampaignLevelData in _levels:
-			if not PD.profile.is_level_unlocked(level.id, DR.campaign):
-				continue
-			var distance: float = panda_anchor.position.distance_squared_to(_marker_position(level.id))
-			if distance < nearest:
-				nearest = distance
-				_at_level = level.id
-		points.append(_marker_position(_at_level))
-	var from: int = _levels.find(DR.level_by_id(_at_level))
-	var to: int = _levels.find(destination)
-	var step: int = 1 if to > from else -1
-	if from != to:
-		for index: int in range(from + step, to + step, step):
-			points.append(_marker_position(_levels[index].id))
-	else:
-		points.append(_marker_position(destination.id))
+	var path: Array[Vector2] = _path_to(to)
 	camera.cancel_pointer()
-	camera.arrive_to_point(_marker_position(id) + camera.follow_target_offset)
+	camera.arrive_to_point(map_canvas.get_global_transform() * _points[to].position + camera.follow_target_offset)
 	_travelling = true
-	panda_anchor.travel(points, func() -> void:
-		_at_level = id
-		_travelling = false
-		AM.play_ui_sfx(Constants.Sfx.EQUIP)
-		if _selected == destination:
-			_show_card())
+	panda_anchor.travel(path)
+
+
+func _on_panda_arrived() -> void:
+	_at_index = _route_indices.back()
+	_travelling = false
+	AM.play_ui_sfx(Constants.Sfx.EQUIP)
+	if _selected == _points[_at_index].level:
+		_show_card()
 
 
 func _on_level_requested(id: String) -> void:
@@ -166,43 +149,36 @@ func _on_level_requested(id: String) -> void:
 
 # --- Private ---
 
-func _bind_markers() -> bool:
-	var islands: Dictionary[String, MapIsland] = {}
-	for child: Node in map_canvas.get_children():
-		if child is not MapIsland:
-			continue
-		var island: MapIsland = child
-		if island.zone == null or DR.zone_by_id(island.zone.id) != island.zone:
-			Log.log_error(name, "Map island must reference a zone from the campaign: %s" % island.name)
-			return false
-		if islands.has(island.zone.id):
-			Log.log_error(name, "Duplicate map island: %s" % island.zone.id)
-			return false
-		islands[island.zone.id] = island
-		for marker: LevelMarker in island.markers():
-			if marker.level == null or not island.zone.levels.has(marker.level):
-				Log.log_error(name, "Map marker must reference a level from its island's zone: %s" % marker.name)
-				return false
-			if _markers_by_id.has(marker.level.id):
-				Log.log_error(name, "Duplicate map marker: %s" % marker.level.id)
-				return false
-			_markers_by_id[marker.level.id] = marker
-	for zone: ZoneData in DR.campaign.zones:
-		if not islands.has(zone.id):
-			Log.log_error(name, "Missing authored map island: %s" % zone.id)
-			return false
-	for level: CampaignLevelData in _levels:
-		if not _markers_by_id.has(level.id):
-			Log.log_error(name, "Missing authored map marker: %s" % level.id)
-			return false
-		var marker: LevelMarker = _markers_by_id[level.id]
-		marker.level_selected.connect(_on_level_selected)
-		_markers.append(marker)
-	return true
+func _point_index(id: String) -> int:
+	for index: int in _points.size():
+		if _points[index].level.id == id:
+			return index
+	return -1
 
 
-func _marker_position(id: String) -> Vector2:
-	return _markers_by_id[id].center_in(map_canvas)
+func _path_to(to: int) -> Array[Vector2]:
+	var path: Array[Vector2] = []
+	var from: int = _at_index
+	var segment_start: int = from
+	if _travelling:
+		# Stay on the current edge, choosing its endpoint in the new direction.
+		# Never search for a nearby button or cut across the authored route.
+		var first: int = _route_indices[panda_anchor.current_segment]
+		var second: int = _route_indices[panda_anchor.current_segment + 1]
+		from = mini(first, second) if to <= mini(first, second) else maxi(first, second)
+		segment_start = second if from == first else first
+		path.append(_points[from].position)
+	_route_indices = [segment_start]
+	if _travelling:
+		_route_indices.append(from)
+	var step: int = 1 if to > from else -1
+	for index: int in range(from + step, to + step, step):
+		path.append(_points[index].position)
+		_route_indices.append(index)
+	if path.is_empty():
+		path.append(_points[to].position)
+		_route_indices.append(to)
+	return path
 
 
 func _show_card() -> void:
@@ -225,13 +201,8 @@ func _show_zone_gate(zone: ZoneData) -> void:
 func _clear_selection() -> void:
 	_selected = null
 	map_ui.hide_level_preview()
-	for marker: LevelMarker in _markers:
-		marker.set_selected(false)
+	map_canvas.set_selected(null)
 
 
 func _refresh() -> void:
-	for child: Node in map_canvas.get_children():
-		if child is MapIsland:
-			child.refresh()
-	for marker: LevelMarker in _markers:
-		marker.refresh()
+	map_canvas.refresh()

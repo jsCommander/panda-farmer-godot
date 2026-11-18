@@ -53,14 +53,16 @@ func _run() -> void:
 	_check(manager.is_open and get_tree().paused, "The map menu opens with a real pointer tap")
 	await _click(manager.current_dialog.get_node("Panel/Content/ResumeButton"))
 	_check(not manager.is_open and not get_tree().paused, "Map menu resumes with a pointer tap")
-	var markers: Array[LevelMarker] = map._markers
+	var markers: Array[LevelMarker] = []
+	for island: MapIsland in map.map_canvas._islands:
+		markers.append_array(island._markers)
 	for marker: LevelMarker in markers:
 		_check(marker.size == Vector2(120, 120), "Large map touch target: " + marker.level.id)
 		_check(marker._has_point(Vector2(6, 60)) and not marker._has_point(Vector2.ZERO),
 			"Circular hit area includes padded edges but not corners: " + marker.level.id)
 		for other: LevelMarker in markers:
 			if markers.find(marker) < markers.find(other):
-				_check(marker.center_in(map.map_canvas).distance_to(other.center_in(map.map_canvas)) >= 128.0,
+				_check(map._points[markers.find(marker)].position.distance_to(map._points[markers.find(other)].position) >= 128.0,
 					"Map touch targets never overlap: %s / %s" % [marker.level.id, other.level.id])
 	_capture("01-larger-map-targets")
 	# Press outside the old 72px square, through the GUI rather than emitting a signal.

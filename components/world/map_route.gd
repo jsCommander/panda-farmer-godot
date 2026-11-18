@@ -9,8 +9,7 @@ const DOT_SPACING: float = 22.0
 const MARKER_GAP: float = 4.0
 
 # --- State ---
-var _markers: Array[LevelMarker] = []
-var _links: Array[Vector2i] = []
+var _points: Array[MapPointData] = []
 
 
 # --- Lifecycle ---
@@ -22,19 +21,19 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	for link: Vector2i in _links:
-		var first: LevelMarker = _markers[link.x]
-		var next: LevelMarker = _markers[link.y]
+	for index: int in range(_points.size() - 1):
+		var first: MapPointData = _points[index]
+		var next: MapPointData = _points[index + 1]
 		if not Engine.is_editor_hint():
 			var zone: ZoneData = DR.zone_for_level(next.level.id)
 			if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
 				continue
-		var start: Vector2 = first.center_in(self)
-		var end: Vector2 = next.center_in(self)
+		var start: Vector2 = first.position
+		var end: Vector2 = next.position
 		var unlocked: bool = Engine.is_editor_hint() or PD.profile.is_level_unlocked(next.level.id, DR.campaign)
 		# Stop outside both illustrated rims; no dots show through their padding.
-		var start_clearance: float = first.artwork_radius_in(self) + DOT_RADIUS + MARKER_GAP
-		var end_clearance: float = next.artwork_radius_in(self) + DOT_RADIUS + MARKER_GAP
+		var start_clearance: float = LevelMarker.artwork_radius(first.level) + DOT_RADIUS + MARKER_GAP
+		var end_clearance: float = LevelMarker.artwork_radius(next.level) + DOT_RADIUS + MARKER_GAP
 		var visible_length: float = start.distance_to(end) - start_clearance - end_clearance
 		if visible_length <= 0.0:
 			continue
@@ -50,13 +49,6 @@ func _draw() -> void:
 
 # --- Public ---
 
-func configure(markers: Array[LevelMarker], links: Array[Vector2i]) -> void:
-	for marker: LevelMarker in _markers:
-		if is_instance_valid(marker) and marker.item_rect_changed.is_connected(queue_redraw):
-			marker.item_rect_changed.disconnect(queue_redraw)
-	_markers = markers.duplicate()
-	_links = links.duplicate()
-	for marker: LevelMarker in _markers:
-		if not marker.item_rect_changed.is_connected(queue_redraw):
-			marker.item_rect_changed.connect(queue_redraw)
+func configure(points: Array[MapPointData]) -> void:
+	_points = points
 	queue_redraw()

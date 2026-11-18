@@ -91,14 +91,8 @@ func _draw() -> void:
 
 # --- Public ---
 
-func center_in(canvas: CanvasItem) -> Vector2:
-	# Read the authored node transform, never a second position in campaign data.
-	return canvas.get_global_transform().affine_inverse() * get_global_transform() * (size * 0.5)
-
-
-func artwork_radius_in(canvas: CanvasItem) -> float:
-	var relative: Transform2D = canvas.get_global_transform().affine_inverse() * get_global_transform()
-	return artwork_radius(level) * maxf(relative.x.length(), relative.y.length())
+func contains_world_point(point: Vector2) -> bool:
+	return is_visible_in_tree() and _has_point(get_global_transform().affine_inverse() * point)
 
 
 func refresh() -> void:

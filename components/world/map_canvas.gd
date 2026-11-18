@@ -1,6 +1,10 @@
 @tool
 class_name MapCanvas extends TextureRect
 
+# --- Signals ---
+
+signal level_selected(id: String)
+
 # --- Exports ---
 
 @export var campaign: CampaignData
@@ -9,6 +13,11 @@ class_name MapCanvas extends TextureRect
 
 @onready var connections: MapRoute = %Connections
 
+# --- State ---
+
+var points: Array[MapPointData] = []
+var _islands: Array[MapIsland] = []
+
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -16,22 +25,61 @@ func _ready() -> void:
 		return
 	var islands: Dictionary[String, MapIsland] = {}
 	for child: Node in get_children():
-		if child is MapIsland and child.zone != null:
-			islands[child.zone.id] = child
-			child.item_rect_changed.connect(connections.queue_redraw)
-			child.layout_changed.connect(connections.queue_redraw)
-	var markers: Array[LevelMarker] = []
-	var links: Array[Vector2i] = []
-	for index: int in range(campaign.zones.size() - 1):
-		var from_id: String = campaign.zones[index].id
-		var to_id: String = campaign.zones[index + 1].id
-		if not islands.has(from_id) or not islands.has(to_id):
+		if child is not MapIsland:
 			continue
-		var from: Array[LevelMarker] = islands[from_id].ordered_markers()
-		var to: Array[LevelMarker] = islands[to_id].ordered_markers()
-		if from.is_empty() or to.is_empty():
-			continue
-		markers.append(from.back())
-		markers.append(to.front())
-		links.append(Vector2i(markers.size() - 2, markers.size() - 1))
-	connections.configure(markers, links)
+		var island: MapIsland = child
+		if not island.validate_points().is_empty() or not campaign.zones.has(island.zone):
+			Log.log_error(name, "Map island must contain its campaign zone's ordered points: %s" % island.name)
+			return
+		if islands.has(island.zone.id):
+			Log.log_error(name, "Duplicate map island: %s" % island.zone.id)
+			return
+		islands[island.zone.id] = island
+	for zone: ZoneData in campaign.zones:
+		if not islands.has(zone.id):
+			Log.log_error(name, "Missing map island: %s" % zone.id)
+			return
+		var island: MapIsland = islands[zone.id]
+		_islands.append(island)
+		island.level_selected.connect(level_selected.emit)
+		if Engine.is_editor_hint():
+			island.item_rect_changed.connect(_on_layout_changed)
+			island.layout_changed.connect(_on_layout_changed)
+	_on_layout_changed()
+
+# --- Handlers ---
+
+func _on_layout_changed() -> void:
+	points.clear()
+	for island: MapIsland in _islands:
+		if not island.validate_points().is_empty():
+			connections.configure(points)
+			return
+		points.append_array(island.points_in(self))
+	connections.configure(points)
+
+# --- Public ---
+
+func level_at(point: Vector2) -> CampaignLevelData:
+	for island: MapIsland in _islands:
+		var level: CampaignLevelData = island.level_at(point)
+		if level != null:
+			return level
+	return null
+
+
+func zone_at(point: Vector2) -> ZoneData:
+	for island: MapIsland in _islands:
+		if island.get_global_rect().has_point(point):
+			return island.zone
+	return null
+
+
+func set_selected(level: CampaignLevelData) -> void:
+	for island: MapIsland in _islands:
+		island.set_selected(level)
+
+
+func refresh() -> void:
+	for island: MapIsland in _islands:
+		island.refresh()

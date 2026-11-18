@@ -63,7 +63,7 @@ func _run() -> void:
 	loadout.get_node("%LoadoutPanel").get_node("%Slot3Button").pressed.emit()
 	await _capture("04-ultimate-shop")
 	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
-	map._markers[0].pressed.emit()
+	map.map_canvas._islands[0]._markers[0].pressed.emit()
 	while not map.map_ui.is_level_preview_visible() or map._travelling:
 		await get_tree().process_frame
 	await _capture("04-location-card")

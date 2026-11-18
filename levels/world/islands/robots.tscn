@@ -1,9 +1,8 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 [ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/robots.tres" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/robots.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
-[ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/world_backplate.tscn" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/pastures.tres" id="pastures"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_adjectives.tres" id="adjectives"]
@@ -13,6 +12,41 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_boss.tres" id="boss"]
 
+[sub_resource type="Resource" id="Point_Pastures"]
+script = ExtResource("point")
+position = Vector2(110, 570)
+level = ExtResource("pastures")
+
+[sub_resource type="Resource" id="Point_RobotsAdjectives"]
+script = ExtResource("point")
+position = Vector2(260, 340)
+level = ExtResource("adjectives")
+
+[sub_resource type="Resource" id="Point_RobotsVerbs"]
+script = ExtResource("point")
+position = Vector2(530, 280)
+level = ExtResource("verbs")
+
+[sub_resource type="Resource" id="Point_RobotsMath"]
+script = ExtResource("point")
+position = Vector2(800, 350)
+level = ExtResource("math")
+
+[sub_resource type="Resource" id="Point_RobotsQuiz"]
+script = ExtResource("point")
+position = Vector2(960, 570)
+level = ExtResource("quiz")
+
+[sub_resource type="Resource" id="Point_RobotsGaps"]
+script = ExtResource("point")
+position = Vector2(460, 760)
+level = ExtResource("gaps")
+
+[sub_resource type="Resource" id="Point_RobotsBoss"]
+script = ExtResource("point")
+position = Vector2(760, 790)
+level = ExtResource("boss")
+
 [node name="Robots" type="TextureRect"]
 offset_right = 1120.0
 offset_bottom = 920.0
@@ -21,67 +55,7 @@ texture = ExtResource("art")
 expand_mode = 1
 script = ExtResource("island")
 zone = ExtResource("zone")
-
-[node name="Route" type="Node2D" parent="."]
-unique_name_in_owner = true
-z_index = 1
-script = ExtResource("route")
-
-[node name="Pastures" parent="." instance=ExtResource("marker")]
-offset_left = 50.0
-offset_top = 510.0
-offset_right = 170.0
-offset_bottom = 630.0
-level = ExtResource("pastures")
-color = Color(0.51, 0.55, 0.65, 1)
-
-[node name="RobotsAdjectives" parent="." instance=ExtResource("marker")]
-offset_left = 200.0
-offset_top = 280.0
-offset_right = 320.0
-offset_bottom = 400.0
-level = ExtResource("adjectives")
-color = Color(0.51, 0.55, 0.65, 1)
-
-[node name="RobotsVerbs" parent="." instance=ExtResource("marker")]
-offset_left = 470.0
-offset_top = 220.0
-offset_right = 590.0
-offset_bottom = 340.0
-level = ExtResource("verbs")
-color = Color(0.51, 0.55, 0.65, 1)
-
-[node name="RobotsMath" parent="." instance=ExtResource("marker")]
-offset_left = 740.0
-offset_top = 290.0
-offset_right = 860.0
-offset_bottom = 410.0
-level = ExtResource("math")
-color = Color(0.51, 0.55, 0.65, 1)
-
-[node name="RobotsQuiz" parent="." instance=ExtResource("marker")]
-offset_left = 900.0
-offset_top = 510.0
-offset_right = 1020.0
-offset_bottom = 630.0
-level = ExtResource("quiz")
-color = Color(0.51, 0.55, 0.65, 1)
-
-[node name="RobotsGaps" parent="." instance=ExtResource("marker")]
-offset_left = 400.0
-offset_top = 700.0
-offset_right = 520.0
-offset_bottom = 820.0
-level = ExtResource("gaps")
-color = Color(0.51, 0.55, 0.65, 1)
-
-[node name="RobotsBoss" parent="." instance=ExtResource("marker")]
-offset_left = 700.0
-offset_top = 730.0
-offset_right = 820.0
-offset_bottom = 850.0
-level = ExtResource("boss")
-color = Color(0.51, 0.55, 0.65, 1)
+points = Array[ExtResource("point")]([SubResource("Point_Pastures"), SubResource("Point_RobotsAdjectives"), SubResource("Point_RobotsVerbs"), SubResource("Point_RobotsMath"), SubResource("Point_RobotsQuiz"), SubResource("Point_RobotsGaps"), SubResource("Point_RobotsBoss")])
 
 [node name="ZoneName" parent="." instance=ExtResource("label")]
 unique_name_in_owner = true

@@ -727,10 +727,10 @@ func _test_navigation() -> void:
 	for child: Node in map.get_node("MapWorld").get_children():
 		if child is MapIsland:
 			island_count += 1
-			marker_count += child.markers().size()
-			_check(child.markers().size() == 7, "Each authored island contains seven level markers")
+			marker_count += child.points.size()
+			_check(child.points.size() == 7 and child.validate_points().is_empty(), "Each authored island contains seven typed level points")
 	_check(marker_count == 35 and island_count == 5,
-		"All thirty-five markers are authored in five island scenes before ready")
+		"All thirty-five positions and level references are authored in five island arrays before ready")
 	_check(map.get_node("UI").scene_file_path == "res://components/ui/map_ui.tscn"
 		and not map.has_node("CanvasLayer") and not map.has_node("MenuLayer") and not map.has_node("DialogManager"),
 		"The map contains one UI scene instance instead of an inline interface")
@@ -741,7 +741,9 @@ func _test_navigation() -> void:
 	get_tree().current_scene = map
 	await get_tree().process_frame
 	var view: Control = map.get_node("UI/MapCanvas")
-	var markers: Array[LevelMarker] = map._markers
+	var markers: Array[LevelMarker] = []
+	for island: MapIsland in map.map_canvas._islands:
+		markers.append_array(island._markers)
 	var map_dialogs: DialogManager = map.dialog_manager
 	_check(map.ui.panda_status.scene_file_path == "res://components/ui/panda_status/panda_status.tscn"
 		and map.ui.panda_status.data == map.ui.panda_data and not view.has_node("WalletPanel"),

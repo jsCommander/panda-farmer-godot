@@ -1,9 +1,8 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 [ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/ocean.tres" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/ocean.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
-[ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/world_backplate.tscn" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/hearth.tres" id="hearth"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_adjectives.tres" id="adjectives"]
@@ -13,6 +12,41 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_boss.tres" id="boss"]
 
+[sub_resource type="Resource" id="Point_Hearth"]
+script = ExtResource("point")
+position = Vector2(130, 550)
+level = ExtResource("hearth")
+
+[sub_resource type="Resource" id="Point_OceanAdjectives"]
+script = ExtResource("point")
+position = Vector2(280, 320)
+level = ExtResource("adjectives")
+
+[sub_resource type="Resource" id="Point_OceanVerbs"]
+script = ExtResource("point")
+position = Vector2(550, 260)
+level = ExtResource("verbs")
+
+[sub_resource type="Resource" id="Point_OceanMath"]
+script = ExtResource("point")
+position = Vector2(820, 330)
+level = ExtResource("math")
+
+[sub_resource type="Resource" id="Point_OceanQuiz"]
+script = ExtResource("point")
+position = Vector2(1030, 540)
+level = ExtResource("quiz")
+
+[sub_resource type="Resource" id="Point_OceanGaps"]
+script = ExtResource("point")
+position = Vector2(480, 750)
+level = ExtResource("gaps")
+
+[sub_resource type="Resource" id="Point_OceanBoss"]
+script = ExtResource("point")
+position = Vector2(800, 780)
+level = ExtResource("boss")
+
 [node name="Ocean" type="TextureRect"]
 offset_right = 1220.0
 offset_bottom = 920.0
@@ -21,67 +55,7 @@ texture = ExtResource("art")
 expand_mode = 1
 script = ExtResource("island")
 zone = ExtResource("zone")
-
-[node name="Route" type="Node2D" parent="."]
-unique_name_in_owner = true
-z_index = 1
-script = ExtResource("route")
-
-[node name="Hearth" parent="." instance=ExtResource("marker")]
-offset_left = 70.0
-offset_top = 490.0
-offset_right = 190.0
-offset_bottom = 610.0
-level = ExtResource("hearth")
-color = Color(0.25, 0.58, 0.66, 1)
-
-[node name="OceanAdjectives" parent="." instance=ExtResource("marker")]
-offset_left = 220.0
-offset_top = 260.0
-offset_right = 340.0
-offset_bottom = 380.0
-level = ExtResource("adjectives")
-color = Color(0.25, 0.58, 0.66, 1)
-
-[node name="OceanVerbs" parent="." instance=ExtResource("marker")]
-offset_left = 490.0
-offset_top = 200.0
-offset_right = 610.0
-offset_bottom = 320.0
-level = ExtResource("verbs")
-color = Color(0.25, 0.58, 0.66, 1)
-
-[node name="OceanMath" parent="." instance=ExtResource("marker")]
-offset_left = 760.0
-offset_top = 270.0
-offset_right = 880.0
-offset_bottom = 390.0
-level = ExtResource("math")
-color = Color(0.25, 0.58, 0.66, 1)
-
-[node name="OceanQuiz" parent="." instance=ExtResource("marker")]
-offset_left = 970.0
-offset_top = 480.0
-offset_right = 1090.0
-offset_bottom = 600.0
-level = ExtResource("quiz")
-color = Color(0.25, 0.58, 0.66, 1)
-
-[node name="OceanGaps" parent="." instance=ExtResource("marker")]
-offset_left = 420.0
-offset_top = 690.0
-offset_right = 540.0
-offset_bottom = 810.0
-level = ExtResource("gaps")
-color = Color(0.25, 0.58, 0.66, 1)
-
-[node name="OceanBoss" parent="." instance=ExtResource("marker")]
-offset_left = 740.0
-offset_top = 720.0
-offset_right = 860.0
-offset_bottom = 840.0
-level = ExtResource("boss")
-color = Color(0.25, 0.58, 0.66, 1)
+points = Array[ExtResource("point")]([SubResource("Point_Hearth"), SubResource("Point_OceanAdjectives"), SubResource("Point_OceanVerbs"), SubResource("Point_OceanMath"), SubResource("Point_OceanQuiz"), SubResource("Point_OceanGaps"), SubResource("Point_OceanBoss")])
 
 [node name="ZoneName" parent="." instance=ExtResource("label")]
 unique_name_in_owner = true

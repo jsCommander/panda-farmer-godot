@@ -1,9 +1,8 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 [ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/numbers.tres" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/numbers.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/world/level_marker.tscn" id="marker"]
-[ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/world_backplate.tscn" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_addition.tres" id="addition"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_subtraction.tres" id="subtraction"]
@@ -13,6 +12,41 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_boss.tres" id="boss"]
 
+[sub_resource type="Resource" id="Point_NumbersAddition"]
+script = ExtResource("point")
+position = Vector2(1420, 400)
+level = ExtResource("addition")
+
+[sub_resource type="Resource" id="Point_NumbersSubtraction"]
+script = ExtResource("point")
+position = Vector2(1170, 230)
+level = ExtResource("subtraction")
+
+[sub_resource type="Resource" id="Point_NumbersMultiplication"]
+script = ExtResource("point")
+position = Vector2(890, 120)
+level = ExtResource("multiplication")
+
+[sub_resource type="Resource" id="Point_NumbersPower"]
+script = ExtResource("point")
+position = Vector2(620, 210)
+level = ExtResource("power")
+
+[sub_resource type="Resource" id="Point_NumbersProblems"]
+script = ExtResource("point")
+position = Vector2(320, 350)
+level = ExtResource("problems")
+
+[sub_resource type="Resource" id="Point_NumbersGaps"]
+script = ExtResource("point")
+position = Vector2(380, 630)
+level = ExtResource("gaps")
+
+[sub_resource type="Resource" id="Point_NumbersBoss"]
+script = ExtResource("point")
+position = Vector2(710, 570)
+level = ExtResource("boss")
+
 [node name="Numbers" type="TextureRect"]
 offset_right = 1640.0
 offset_bottom = 820.0
@@ -21,67 +55,7 @@ texture = ExtResource("art")
 expand_mode = 1
 script = ExtResource("island")
 zone = ExtResource("zone")
-
-[node name="Route" type="Node2D" parent="."]
-unique_name_in_owner = true
-z_index = 1
-script = ExtResource("route")
-
-[node name="NumbersAddition" parent="." instance=ExtResource("marker")]
-offset_left = 1360.0
-offset_top = 340.0
-offset_right = 1480.0
-offset_bottom = 460.0
-level = ExtResource("addition")
-color = Color(0.71, 0.51, 0.29, 1)
-
-[node name="NumbersSubtraction" parent="." instance=ExtResource("marker")]
-offset_left = 1110.0
-offset_top = 170.0
-offset_right = 1230.0
-offset_bottom = 290.0
-level = ExtResource("subtraction")
-color = Color(0.71, 0.51, 0.29, 1)
-
-[node name="NumbersMultiplication" parent="." instance=ExtResource("marker")]
-offset_left = 830.0
-offset_top = 60.0
-offset_right = 950.0
-offset_bottom = 180.0
-level = ExtResource("multiplication")
-color = Color(0.71, 0.51, 0.29, 1)
-
-[node name="NumbersPower" parent="." instance=ExtResource("marker")]
-offset_left = 560.0
-offset_top = 150.0
-offset_right = 680.0
-offset_bottom = 270.0
-level = ExtResource("power")
-color = Color(0.71, 0.51, 0.29, 1)
-
-[node name="NumbersProblems" parent="." instance=ExtResource("marker")]
-offset_left = 260.0
-offset_top = 290.0
-offset_right = 380.0
-offset_bottom = 410.0
-level = ExtResource("problems")
-color = Color(0.71, 0.51, 0.29, 1)
-
-[node name="NumbersGaps" parent="." instance=ExtResource("marker")]
-offset_left = 320.0
-offset_top = 570.0
-offset_right = 440.0
-offset_bottom = 690.0
-level = ExtResource("gaps")
-color = Color(0.71, 0.51, 0.29, 1)
-
-[node name="NumbersBoss" parent="." instance=ExtResource("marker")]
-offset_left = 650.0
-offset_top = 510.0
-offset_right = 770.0
-offset_bottom = 630.0
-level = ExtResource("boss")
-color = Color(0.71, 0.51, 0.29, 1)
+points = Array[ExtResource("point")]([SubResource("Point_NumbersAddition"), SubResource("Point_NumbersSubtraction"), SubResource("Point_NumbersMultiplication"), SubResource("Point_NumbersPower"), SubResource("Point_NumbersProblems"), SubResource("Point_NumbersGaps"), SubResource("Point_NumbersBoss")])
 
 [node name="ZoneName" parent="." instance=ExtResource("label")]
 unique_name_in_owner = true

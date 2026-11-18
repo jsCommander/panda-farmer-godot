@@ -36,7 +36,8 @@ func _run() -> void:
 	var manager: DialogManager = map.dialog_manager
 	camera.tapped.connect(func(_point: Vector2) -> void: _taps += 1)
 	await _frames()
-	_test_travel_timing(panda)
+	_test_map_points(map)
+	_test_travel_timing()
 	var fresh: Dictionary = PD.profile.serialize()
 	var panda_before: Vector2 = panda.position
 	var origin: Vector2 = camera.position
@@ -79,21 +80,26 @@ func _run() -> void:
 	SB.profile_changed.emit()
 	await _frames()
 	_check(camera.position.is_equal_approx(manual), "Unlocking content does not steal the manually positioned camera")
-	var last: LevelMarker = map._markers.back()
+	_test_route_reselection(map, panda, ui)
+	var markers: Array[LevelMarker] = []
+	for island: MapIsland in map.map_canvas._islands:
+		markers.append_array(island._markers)
+	var last: LevelMarker = markers.back()
+	var last_position: Vector2 = map._points.back().position
 	var destination: String = last.level.id
-	await _pan_to(camera, last.center_in(map.map_canvas))
+	await _pan_to(camera, last_position)
 	_check(not get_viewport().get_visible_rect().has_point(panda.get_global_transform_with_canvas().origin),
 		"The last island can be browsed while the panda remains at the first location off screen")
 	_capture("03-distant-level")
 	await _click_at(last.get_global_transform_with_canvas() * (last.size * 0.5))
 	_check(map._travelling and not ui.is_level_preview_visible()
 		and camera._current_mode == CameraMan.CameraMode.ARRIVE_TO_POINT
-		and camera._arrive_point.is_equal_approx(last.center_in(map.map_canvas) + camera.follow_target_offset),
+		and camera._arrive_point.is_equal_approx(last_position + camera.follow_target_offset),
 		"One tap sends the camera directly to the destination while the panda independently travels its distance-timed route")
 	_capture("03b-travelling-without-card")
 	_check(await _wait_for(func() -> bool: return not map._travelling and ui.is_level_preview_visible()),
 		"A single distant selection reaches its destination without adjacent selections")
-	_check(map._at_level == destination and panda.position.is_equal_approx(last.center_in(map.map_canvas))
+	_check(map._points[map._at_index].level.id == destination and panda.position.is_equal_approx(last_position)
 		and get_tree().current_scene == map and manager.dialog_root.get_child_count() == 0
 		and not manager.is_open and not get_tree().paused,
 		"Arrival shows one inline preview without a modal, pause, dimmer or automatic battle")
@@ -114,12 +120,12 @@ func _run() -> void:
 	await _drag(Vector2(500, 900), Vector2(300, 800))
 	_check(camera.position.distance_to(manual) > 50.0 and not manager.is_open and not ui.is_level_preview_visible(),
 		"Dragging the unobscured map dismisses the preview and resumes free browsing immediately")
-	await _pan_to(camera, last.center_in(map.map_canvas))
+	await _pan_to(camera, last_position)
 	await _click_at(last.get_global_transform_with_canvas() * (last.size * 0.5))
 	_check(await _wait_for(func() -> bool: return ui.is_level_preview_visible() and not map._travelling),
 		"The current far location remains selectable after browsing")
 	await _test_live_selection(map, camera, panda, ui)
-	await _pan_to(camera, last.center_in(map.map_canvas))
+	await _pan_to(camera, last_position)
 	await _click_at(last.get_global_transform_with_canvas() * (last.size * 0.5))
 	await _wait_for(func() -> bool: return ui.is_level_preview_visible() and not map._travelling)
 	var play: Button = ui.level_card.play_button
@@ -132,13 +138,110 @@ func _run() -> void:
 	await _cleanup()
 
 
-func _test_travel_timing(panda: MapPanda) -> void:
+func _test_map_points(map: Node) -> void:
+	var levels: Array[CampaignLevelData] = DR.campaign.all_levels()
+	_check(map._points.size() == levels.size() and levels.size() == 35,
+		"The map assembles one point per campaign level from the five island arrays")
+	_check(is_same(map._points, map.map_canvas.points)
+		and is_same(map._points, map.map_canvas.connections._points),
+		"Drawing and navigation share the same final point array, not separate marker/link collections")
+	var index: int = 0
+	for island: MapIsland in map.map_canvas._islands:
+		_check(not island.has_node("Route") and island.points.size() == island._markers.size(),
+			"Island markers are only views of its typed points; islands own no separate route: " + island.zone.id)
+		for local_index: int in island.points.size():
+			var authored: MapPointData = island.points[local_index]
+			var point: MapPointData = map._points[index]
+			var marker: LevelMarker = island._markers[local_index]
+			var expected: Vector2 = map.map_canvas.get_global_transform().affine_inverse() * island.get_global_transform() * authored.position
+			_check(point.level == levels[index] and point.level == authored.level and point.position.is_equal_approx(expected),
+				"Each point carries its campaign level and map-local coordinate: " + point.level.id)
+			_check(point != authored and marker.position + marker.size * 0.5 == authored.position,
+				"Coordinate conversion leaves shared authored resources immutable and renders the marker from the data: " + point.level.id)
+			index += 1
+	var first_marker: LevelMarker = map.map_canvas._islands[0]._markers[0]
+	var marker_position: Vector2 = first_marker.position
+	var point_position: Vector2 = map._points[0].position
+	first_marker.position += Vector2(30, -20)
+	_check(map._points[0].position == point_position and map.map_canvas.connections._points[0].position == point_position,
+		"Moving a visual marker does not redefine the route or the panda's destination")
+	first_marker.position = marker_position
+	# A fresh, scene-local fixture exercises assembly without starting another BaseLevel.
+	var fixture: Node = load(Constants.MAP_SCENE).instantiate()
+	var canvas: MapCanvas = fixture.get_node("MapWorld")
+	canvas.get_node("Connections").owner = canvas
+	fixture.remove_child(canvas)
+	fixture.free()
+	canvas.get_node("PandaAnchor").free()
+	var forest: MapIsland = canvas.get_node("Forest")
+	canvas.move_child(forest, canvas.get_child_count() - 1)
+	canvas.position = Vector2(83, 19)
+	canvas.scale = Vector2(1.25, 1.25)
+	forest.position += Vector2(150, -75)
+	canvas.hide()
+	add_child(canvas)
+	_check(canvas.points.size() == 35 and canvas.points[0].level == levels[0]
+		and canvas.points[-1].level == levels[-1], "Campaign order is independent of island order in the scene tree")
+	_check(canvas.points[0].position.is_equal_approx(forest.position + forest.points[0].position)
+		and forest.points[0].position == map.map_canvas._islands[0].points[0].position,
+		"Moved islands are converted into map-local coordinates once, without double-applying the map transform or mutating resources")
+	canvas.free()
+
+
+func _test_route_reselection(map: Node, panda: MapPanda, ui: MapUI) -> void:
+	var start: int = map._at_index
+	map._on_level_selected(map._points[2].level.id)
+	panda._travel.pause()
+	panda._travel.custom_step(0.1)
+	var before: Vector2 = panda.position
+	_check(panda.current_segment == 0 and not before.is_equal_approx(map._points[0].position),
+		"Reselection fixture begins between the first two route points")
+	map._on_level_selected(map._points[-1].level.id)
+	_check(panda.position == before and map._route_indices[0] == 0 and map._route_indices[1] == 1,
+		"A farther selection continues toward the next point even when the previous point is nearer")
+	panda._travel.pause()
+	panda._travel.custom_step(0.01)
+	_check(panda.position.distance_to(map._points[1].position) < before.distance_to(map._points[1].position),
+		"Same-direction reselection never returns to the closest previous marker")
+	before = panda.position
+	map._on_level_selected(map._points[0].level.id)
+	_check(panda.position == before and map._route_indices == [1, 0],
+		"Reversing mid-edge uses the other endpoint of that same edge without snapping")
+	panda._travel.pause()
+	panda._travel.custom_step(0.01)
+	before = panda.position
+	map._on_level_selected(map._points[-1].level.id)
+	_check(panda.position == before and map._route_indices[0] == 0 and map._route_indices[1] == 1,
+		"Repeated reversals preserve the active edge rather than searching all map points")
+	panda._travel.pause()
+	panda._travel.custom_step(0.5)
+	var first: int = map._route_indices[panda.current_segment]
+	var second: int = map._route_indices[panda.current_segment + 1]
+	_check(first > 1 and second == first + 1 and not ui.is_level_preview_visible(),
+		"A long trip tracks its actual current edge after crossing intermediate points, without showing a premature card")
+	before = panda.position
+	map._on_level_selected(map._points[start].level.id)
+	_check(panda.position == before and map._route_indices[0] == second and map._route_indices[1] == first,
+		"A late reversal starts with the endpoint behind the panda on its actual current edge")
+	panda._travel.pause()
+	panda._travel.custom_step(1.1)
+	_check(not map._travelling and map._at_index == start and panda.position.is_equal_approx(map._points[start].position),
+		"The replacement route arrives exactly at its final coordinate")
+	map._clear_selection()
+
+
+func _test_travel_timing() -> void:
+	var panda: MapPanda = preload("res://components/world/map_panda.tscn").instantiate()
+	panda.visible = false
+	add_child(panda)
+	var arrivals: Array[bool] = []
+	panda.arrived.connect(func() -> void: arrivals.append(true))
 	var origin: Vector2 = panda.position
 	for sample: Vector2 in [Vector2(60, 0.5), Vector2(1350, 0.75), Vector2(12000, 1.0)]:
-		var arrivals: Array[bool] = []
+		arrivals.clear()
 		var destination: Vector2 = origin + Vector2(sample.x, 0)
 		panda.place(origin)
-		panda.travel([destination], func() -> void: arrivals.append(true))
+		panda.travel([destination])
 		panda._travel.pause()
 		panda._travel.custom_step(sample.y - 0.01)
 		_check(arrivals.is_empty(), "Travel cannot finish before its distance-based duration: " + str(sample))
@@ -147,7 +250,7 @@ func _test_travel_timing(panda: MapPanda) -> void:
 			"Travel arrives once at the expected time, with a 0.5-second floor and 1-second cap: " + str(sample))
 	# A multi-leg trip eases once and crosses its intermediate marker at full speed.
 	panda.place(origin)
-	panda.travel([origin, origin + Vector2(1200, 0), origin + Vector2(2400, 0)], func() -> void: pass)
+	panda.travel([origin, origin + Vector2(1200, 0), origin + Vector2(2400, 0)])
 	panda._travel.pause()
 	panda._travel.custom_step(0.25)
 	_check(panda.position.x > origin.x and panda.position.x < origin.x + 600,
@@ -159,6 +262,12 @@ func _test_travel_timing(panda: MapPanda) -> void:
 	_check(panda.position.x > origin.x + 1800 and panda.position.x < origin.x + 2400,
 		"A route decelerates gently before arrival")
 	panda.place(origin)
+	arrivals.clear()
+	panda.travel([origin, origin])
+	_check(arrivals.size() == 1 and panda.position == origin, "A zero-length route arrives once without a delayed tween")
+	panda.travel([])
+	_check(arrivals.size() == 2, "An empty route also completes synchronously")
+	panda.free()
 
 
 func _check_composition(panda: MapPanda, ui: MapUI) -> void:
@@ -176,38 +285,38 @@ func _check_composition(panda: MapPanda, ui: MapUI) -> void:
 
 func _test_live_selection(map: Node, camera: MapCamera, panda: MapPanda, ui: MapUI) -> void:
 	# No modal closes first: another point can be selected while this preview is open.
-	var next: LevelMarker = map._markers[-2]
+	var next: MapPointData = map._points[-2]
 	camera.snap_to_target()
-	var point: Vector2 = next.get_global_transform_with_canvas() * (next.size * 0.5)
+	var point: Vector2 = map.map_canvas.get_global_transform_with_canvas() * next.position
 	_check(get_viewport().get_visible_rect().has_point(point) and not ui.contains_pointer(point),
 		"An adjacent marker remains tappable beside the open preview")
 	await _click_at(point)
-	_check(await _wait_for(func() -> bool: return not map._travelling and map._at_level == next.level.id),
+	_check(await _wait_for(func() -> bool: return not map._travelling and map._points[map._at_index].level.id == next.level.id),
 		"Selecting another map point replaces the preview and travels without closing a modal first")
 	_check(ui.level_card.level_title.text == next.level.display_name and not get_tree().paused,
 		"Replacement preview contains the newly selected level and never pauses travel")
-	map._on_level_selected(map._markers[0].level.id)
+	map._on_level_selected(map._points[0].level.id)
 	ui.level_card.play_button.pressed.emit()
 	_check(map._travelling and not ui.is_level_preview_visible() and not map.dialog_manager.is_open
 		and get_tree().current_scene == map,
 		"A new selection immediately hides the old preview; travel stays interactive and stale Play cannot start combat")
 	_capture("08-reselection-without-card")
 	map._on_level_selected(next.level.id)
-	_check(await _wait_for(func() -> bool: return not map._travelling and map._at_level == next.level.id),
+	_check(await _wait_for(func() -> bool: return not map._travelling and map._points[map._at_index].level.id == next.level.id),
 		"A second destination can replace an in-flight trip without a modal blocking the request")
 	_check(ui.level_card.level_title.text == next.level.display_name and not ui.level_card.play_button.disabled,
 		"The cancelled trip cannot reopen stale content or leave Play disabled after the replacement arrives")
 	map.open_pause()
 	var selected_before: String = map._selected.id
 	ui.level_card.play_button.pressed.emit()
-	map._on_level_selected(map._markers[0].level.id)
+	map._on_level_selected(map._points[0].level.id)
 	_check(map.dialog_manager.is_open and get_tree().paused and not map._travelling
 		and get_tree().current_scene == map and map._selected.id == selected_before,
 		"Real pause dialogs still block preview actions and destination changes, including direct signal emissions")
 	map.dialog_manager.current_dialog.close_dialog({"resume": true})
 	_check(ui.is_level_preview_visible() and not get_tree().paused,
 		"Resuming a real pause preserves the selected inline preview")
-	map._on_level_selected(map._markers[0].level.id)
+	map._on_level_selected(map._points[0].level.id)
 	var escape_during_trip: InputEventMouseButton = InputEventMouseButton.new()
 	escape_during_trip.position = Vector2(8, get_viewport().get_visible_rect().size.y - 8)
 	escape_during_trip.button_index = MOUSE_BUTTON_LEFT
