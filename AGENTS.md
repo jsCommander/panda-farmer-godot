@@ -140,8 +140,9 @@ tests/       isolated logic/UI/regression runners
   bootstrap scene or GameManager.
 - Preserve handmade art, Inter/Caveat, learning content, combat balance, authored
   islands/markers/routes, normal purchases/progression and approved UI geometry.
-- Gameplay/UI icons use generated PNG artwork. Use `scripts/art/openai_image.py`
-  with the approved style references for missing icons; do not hand-author SVG
+- Gameplay/UI icons and particle textures use generated PNG artwork. Do not add
+  new SVG artwork. Use `scripts/art/openai_image.py`
+  with the approved style references for missing art; do not hand-author SVG
   substitutes or rasterize them and call that generation. Preserve original
   user-authored artwork, including the existing application icon.
 - Dev-console entry and command execution must both reject exported debug and

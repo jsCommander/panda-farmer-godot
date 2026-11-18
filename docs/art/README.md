@@ -9,6 +9,56 @@ overwrites source/output files. See `OPENAI_IMAGES.ru.md` for setup and examples
 `openai_enemy_style.prompt.txt` adapts our approved style to transparent output.
 The Draw Things prompts and existing art below are retained as provenance.
 
+## Battle particle textures (OpenAI v1, connected)
+
+Sixteen generated transparent **256×256 PNGs** are installed under
+`assets/battle/effects/particles/`: flame, ember, smoke, impact,
+poison drop, poison bubble, toxic puff, thorn, ice shard, snowflake, frost puff,
+lightning, heal sparkle, heal leaf, drain mote and speed streak. These are small
+individual emission textures, not animated spells or UI badges. The clean
+`particles_atlas.png` arranges them in a 4×4 grid; `battle_particles_png.zip`
+contains the sixteen separate textures, atlas and crop/hash manifest.
+
+The request used the four actual original style-reference PNGs plus the approved
+forest background. `gpt-image-2.6-sunburst`, high quality, medium complexity,
+transparent 1536×1536. The first connection closed without a response; billing
+status is unknown. The user authorized one further paid request, which succeeded.
+No automatic retries or further rerolls. Prompt and provenance:
+`openai_particle_sheet_style.prompt.txt` and `openai_particle_assets.json`.
+
+Local preparation cuts the generated raster cells, removes unintended low-alpha
+exterior haze, repairs near-opaque interiors and fits each silhouette within
+208 px on its transparent 256 px canvas. No SVG or replacement drawing was used.
+`particles_review.png` shows large samples and actual 48/24 px renders on light
+and dark backgrounds; these are asset previews, **not in-game screenshots**.
+All sixteen PNGs passed RGBA/size/transparent-padding/opaque-interior checks.
+
+Following approval to connect the set, the prepared PNGs were copied byte-for-byte
+to live assets without another paid request. `SkillEffect` uses them for all eleven
+existing skill visuals; `AilmentEffect` renders looping fire/embers, poison bubbles/
+clouds and ice/snow on affected fighters. `CombatEffect` uses generated hit sparks,
+speed streaks and the correct flame/poison/skill particle at impacts and ticks.
+The existing generated shield icon remains the center of the shield cast.
+Procedural circle/arc/line/polygon artwork was removed from these three effect
+renderers; motion and fading still follow their existing local visual clocks.
+`BattleParticleArt` is a stateless texture/drawing helper, not a new manager,
+autoload or particle-node lifetime system.
+
+Game rules, damage/status durations, manual card activation, learning content,
+progression, approved geometry, original artwork and hit-stop remain unchanged.
+Pause stops particle motion; restart cancels old spell/impact state, and clearing
+statuses stops idle processing. New artwork must be PNG; do not introduce more
+SVG assets. Original user-authored artwork is retained.
+
+Verification with `-- --test-profile`: all ten project-convention tests, headless
+import and the normal `godot_diagnostics_test.py` suite pass without warnings,
+errors or shutdown leaks. The focused particle runner checks RGBA imports,
+all eleven cast variants, overlapping lifetimes, pause/resume, clearing/restart,
+real manual fireball/poison/freeze casts and a real periodic poison tick.
+Actual game-rendered screenshots and logs are under ignored
+`releases/ui-review/particle-effects-v1/`, separate from the asset review sheet.
+No APK build or full campaign/balance rerun; real saves were not accessed.
+
 ## Manual battle skill-card front (OpenAI v1, connected)
 
 `assets/battle/ui/skill_card.png` is the generated blank front shared by all three

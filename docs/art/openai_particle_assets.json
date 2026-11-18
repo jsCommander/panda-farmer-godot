@@ -1,0 +1,56 @@
+{
+  "status": "generated_and_connected",
+  "purpose": "Individual transparent particle sprites for fire, poison, frost and other battle effects",
+  "generator": "scripts/art/openai_image.py edit",
+  "prompt": "docs/art/openai_particle_sheet_style.prompt.txt",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "complexity": "medium",
+  "source_size": "1536x1536",
+  "background": "transparent",
+  "grid": [4, 4],
+  "prepared_sprite_size": [256, 256],
+  "maximum_silhouette_size": [208, 208],
+  "attempts": 2,
+  "successful_requests": 1,
+  "automatic_retries": 0,
+  "attempt_notes": "The first connection closed without a response after 22.191 seconds; no image or request ID was received, and its billing status is unknown. The user explicitly authorized one further paid attempt, which succeeded. No further requests were made.",
+  "request_id": "req_88bd0b1c4d0f4a29b084b45e9e2b0d25",
+  "source_sha256": "2c69ad54e6d9ada4fbe3f6efb260a07f8b11261dfb3347ecd9d90159c1655f32",
+  "prepared_atlas_sha256": "76dc66ae8e68b21d13d467d771a5e52896b98d525e3d682d4f1ed201e3136f0e",
+  "style_references": [
+    "ld60 - ai slop td/assets/exports/dev_head.png",
+    "ld60 - ai slop td/assets/exports/dev_front.png",
+    "ld60 - ai slop td/assets/exports/dev_backend.png",
+    "ld60 - ai slop td/assets/exports/shit_body.png",
+    "assets/battle/backgrounds/forest_clearing.png"
+  ],
+  "row_major_particles": [
+    "flame", "ember", "smoke", "impact",
+    "poison_drop", "poison_bubble", "toxic_puff", "thorn",
+    "ice_shard", "snowflake", "frost_puff", "lightning",
+    "heal_sparkle", "heal_leaf", "drain_mote", "speed_streak"
+  ],
+  "local_preparation": "Crop actual generated raster cells, remove low-alpha exterior haze and repair near-opaque interiors, normalize each silhouette inside a transparent 256x256 canvas. No replacement silhouettes, SVGs, SVG rasterization or manual drawing of particle art. Preview backgrounds and labels are presentation only.",
+  "source_metadata_and_preparation": "releases/art-openai/vfx-particles-v1/",
+  "prepared_png_directory": "releases/art-openai/vfx-particles-v1/particles/",
+  "installed_png_directory": "assets/battle/effects/particles/",
+  "installation": "All sixteen prepared PNGs copied byte-for-byte into live assets. Their individual hashes remain in prepared_assets.json beside the source. No additional image requests were made for integration.",
+  "runtime_components": [
+    "components/effects/battle_particle_art.gd",
+    "components/effects/skill_effect.gd",
+    "components/effects/combat_effect.gd",
+    "components/effects/ailment_effect.gd",
+    "components/battle/battle_presenter.gd"
+  ],
+  "prepared_atlas": "releases/art-openai/vfx-particles-v1/particles_atlas.png",
+  "review": "releases/art-openai/vfx-particles-v1/particles_review.png",
+  "archive": "releases/art-openai/vfx-particles-v1/battle_particles_png.zip",
+  "successful_usage": {
+    "input_tokens": 2785,
+    "image_input_tokens": 1652,
+    "text_input_tokens": 1133,
+    "output_image_tokens": 2511
+  },
+  "verification": "All sixteen installed files are real 256x256 RGBA PNGs with transparent padding. Headless import, ten project convention tests, the focused particle regression and the normal diagnostic suite passed. Graphical review covers all eleven SkillVisual variants, persistent fire/poison/freeze and real manually cast skills. Pause/resume, overlapping lifetimes, restart cleanup and periodic poison art are covered. Screenshots/logs: releases/ui-review/particle-effects-v1/. No combat values, progression, saves, approved layout, hit-stop implementation or export settings were changed. No APK build or full campaign/balance rerun."
+}

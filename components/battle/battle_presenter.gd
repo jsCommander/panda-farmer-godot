@@ -204,7 +204,8 @@ func _present_player_ailment(turn: BattleTurn, burning: bool) -> void:
 	player.show_health(health)
 	SB.player_health_presented.emit(health)
 	player.impact("−%d" % damage, color, _config.status_tick_duration)
-	combat_effect.burst(player.effect_position(), color, _config.status_tick_duration, 0.65)
+	combat_effect.burst(player.effect_position(), color, _config.status_tick_duration, 0.65,
+		BattleParticleArt.FLAME if burning else BattleParticleArt.POISON_BUBBLE)
 	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
 
 
@@ -242,7 +243,7 @@ func _skill_impact(activation: SkillActivation) -> void:
 			enemies[slot].show_health(activation.enemy_health[slot])
 			enemies[slot].impact("−%d" % activation.enemy_damage[slot], activation.skill.color, _config.impact_duration, false, null, true)
 			combat_effect.burst(enemies[slot].effect_position(), activation.skill.color,
-				_config.impact_effect_duration, 1.3)
+				_config.impact_effect_duration, 1.3, BattleParticleArt.for_visual(activation.skill.visual))
 			_drop_bounty(slot, activation.enemy_health[slot])
 	if activation.skill.has_effect(SkillEffectData.Kind.HEAL):
 		player.show_health(activation.player_health)
@@ -280,7 +281,8 @@ func _present_ailment_tick(turn: BattleTurn, burning: bool) -> void:
 			continue
 		enemies[slot].show_health(health[slot])
 		enemies[slot].impact("−%d" % amounts[slot], color, _config.impact_duration)
-		combat_effect.burst(enemies[slot].effect_position(), color, _config.status_tick_duration, 0.65)
+		combat_effect.burst(enemies[slot].effect_position(), color, _config.status_tick_duration, 0.65,
+			BattleParticleArt.FLAME if burning else BattleParticleArt.POISON_BUBBLE)
 		_drop_bounty(slot, health[slot])
 	if burning:
 		_show_enemy_ailments(turn.after_burn_turns, turn.action_poison_turns, turn.freeze_charges)

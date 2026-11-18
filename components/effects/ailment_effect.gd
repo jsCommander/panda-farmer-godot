@@ -15,8 +15,6 @@ func _ready() -> void:
 	clear()
 
 
-
-
 func _process(delta: float) -> void:
 	_time += delta
 	queue_redraw()
@@ -24,35 +22,36 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	if _frozen:
-		var ice: PackedVector2Array = PackedVector2Array([
-			Vector2(-75, -70), Vector2(0, -105), Vector2(75, -70),
-			Vector2(88, 55), Vector2(0, 93), Vector2(-88, 55)])
-		draw_colored_polygon(ice, Color(0.5, 0.8, 0.95, 0.25))
-		ice.append(ice[0])
-		draw_polyline(ice, Color(0.76, 0.94, 1, 0.85), 4, true)
-		draw_polyline(PackedVector2Array([Vector2(-48, -63), Vector2(-12, -20), Vector2(-30, 20), Vector2(5, 65)]),
-			Color(0.9, 0.98, 1, 0.8), 3, true)
-		draw_polyline(PackedVector2Array([Vector2(55, -42), Vector2(10, -5), Vector2(37, 30)]),
-			Color(0.9, 0.98, 1, 0.7), 3, true)
+		for index: int in 6:
+			var direction: Vector2 = Vector2.from_angle(index * TAU / 6 + 0.3)
+			BattleParticleArt.draw(self, BattleParticleArt.ICE_SHARD, direction * Vector2(72, 80),
+				Vector2(62, 86), 0.85, direction.angle() + PI * 0.25)
+		for index: int in 3:
+			var phase: float = fmod(_time * 0.35 + index / 3.0, 1.0)
+			var point: Vector2 = Vector2(sin(index * 3.5) * 85, 60 - phase * 155)
+			BattleParticleArt.draw(self, BattleParticleArt.SNOWFLAKE, point, Vector2.ONE * 36,
+				0.35 + sin(phase * PI) * 0.5, _time * 0.15)
+		BattleParticleArt.draw(self, BattleParticleArt.FROST_PUFF, Vector2(0, 65), Vector2(160, 60), 0.4)
 	if _poisoned:
-		draw_circle(Vector2.ZERO, 77, Color(0.4, 0.73, 0.2, 0.1))
 		for index: int in 7:
 			var phase: float = fmod(_time * 0.65 + index / 7.0, 1.0)
 			var point: Vector2 = Vector2(sin(index * 4.2 + _time) * 67, 75 - phase * 155)
-			var color: Color = Color(0.48, 0.82, 0.25, sin(phase * PI) * 0.7)
-			draw_circle(point, 6 + sin(index + _time * 2) * 2, color)
-			draw_arc(point, 9, 0, TAU, 16, Color(color, color.a * 0.5), 2, true)
+			BattleParticleArt.draw(self, BattleParticleArt.POISON_BUBBLE, point,
+				Vector2.ONE * (24 + sin(index + _time * 2) * 6), sin(phase * PI) * 0.85)
+		for index: int in 2:
+			var phase: float = fmod(_time * 0.3 + index * 0.5, 1.0)
+			BattleParticleArt.draw(self, BattleParticleArt.TOXIC_PUFF, Vector2((index * 2 - 1) * 45, 50 - phase * 120),
+				Vector2.ONE * 78, sin(phase * PI) * 0.35)
 	if _burning:
-		draw_circle(Vector2(0, 20), 80, Color(1, 0.4, 0.1, 0.08))
 		for index: int in 5:
 			var base: Vector2 = Vector2((index - 2) * 33 + sin(_time * 7 + index) * 5, 72)
 			var height: float = 48 + sin(_time * 9 + index * 2) * 18
-			var flame: PackedVector2Array = PackedVector2Array([
-				base + Vector2(-13, 0), base + Vector2(-16, -24), base + Vector2(-4, -height),
-				base + Vector2(7, -32), base + Vector2(15, -12), base + Vector2(10, 0)])
-			draw_colored_polygon(flame, Color(1, 0.39, 0.08, 0.8))
-			draw_colored_polygon(PackedVector2Array([base + Vector2(-7, 0), base + Vector2(0, -height * 0.55), base + Vector2(7, 0)]),
-				Color(1, 0.83, 0.28, 0.9))
+			BattleParticleArt.draw(self, BattleParticleArt.FLAME, base - Vector2(0, height * 0.5),
+				Vector2(46, height * 1.5), 0.9, sin(_time * 3 + index) * 0.1)
+		for index: int in 4:
+			var phase: float = fmod(_time * 0.8 + index * 0.25, 1.0)
+			BattleParticleArt.draw(self, BattleParticleArt.EMBER, Vector2(sin(index * 3 + _time) * 60, 65 - phase * 155),
+				Vector2(16, 26), sin(phase * PI), sin(index + _time) * 0.5)
 
 # --- Public ---
 

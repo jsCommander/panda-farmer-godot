@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -171,6 +172,20 @@ class ProjectConventionsTest(unittest.TestCase):
         self.assertNotIn("NotA", code)
         self.assertIn("%Button", code)
         self.assertEqual(code.count("\n"), 2)
+
+    def test_particle_art_is_png_not_svg(self) -> None:
+        directory = ROOT / "assets/battle/effects/particles"
+        manifest = json.loads((ROOT / "docs/art/openai_particle_assets.json").read_text())
+        expected = {name + ".png" for name in manifest["row_major_particles"]}
+        self.assertEqual({path.name for path in directory.glob("*.png")}, expected)
+        self.assertEqual(list(directory.rglob("*.svg")), [], "Particle art must be generated PNG, never SVG")
+        for path in directory.glob("*.png"):
+            with self.subTest(particle=path.name):
+                self.assertEqual(path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+        for name in ("skill_effect.gd", "combat_effect.gd", "ailment_effect.gd"):
+            source = (ROOT / "components/effects" / name).read_text()
+            self.assertNotRegex(source, r"\bdraw_(?:circle|arc|line|polyline|colored_polygon)\(",
+                                "Use generated particle textures, not substitute primitive artwork")
 
     def test_ui_icons_are_png_not_svg(self) -> None:
         icon_directory = ROOT / "assets/battle/icons"
