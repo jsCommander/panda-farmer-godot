@@ -3,7 +3,10 @@ class_name MapPanda extends Node2D
 
 # --- Exports ---
 
-@export_range(0.1, 3.0) var travel_duration: float = 0.3
+# Time grows with the square root of distance, rather than a fixed walking speed.
+@export_range(0.1, 3.0) var travel_duration: float = 0.5
+@export_range(0.1, 3.0) var max_travel_duration: float = 1.0
+@export_range(1.0, 10000.0) var reference_travel_distance: float = 600.0
 # --- @onready ---
 
 @onready var rig: PandaRig = %PandaRig
@@ -42,20 +45,21 @@ func travel(points: Array[Vector2], arrived: Callable) -> void:
 	_travel = create_tween()
 	var previous: Vector2 = position
 	var total_distance: float = 0.0
+	var route: Array[Vector2] = [position]
+	var distances: Array[float] = [0.0]
 	for point: Vector2 in points:
 		total_distance += previous.distance_to(point)
+		route.append(point)
+		distances.append(total_distance)
 		previous = point
 	if is_zero_approx(total_distance):
 		_stop()
 		arrived.call()
 		return
-	previous = position
-	for point: Vector2 in points:
-		var destination: Vector2 = point
-		var duration: float = travel_duration * previous.distance_to(destination) / total_distance
-		if duration > 0.0:
-			_travel.tween_property(self, "position", destination, duration)
-		previous = destination
+	var total_duration: float = clampf(travel_duration * sqrt(total_distance / reference_travel_distance), travel_duration, max_travel_duration)
+	# Ease the entire trip, not each leg: intermediate markers never cause a stop.
+	_travel.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_travel.tween_method(_move_along_route.bind(route, distances), 0.0, total_distance, total_duration)
 	_travel.tween_callback(func() -> void:
 		_step.kill()
 		rig.position = _rest_position
@@ -71,3 +75,12 @@ func _stop() -> void:
 		_step.kill()
 	if is_instance_valid(rig):
 		rig.position = _rest_position
+
+
+func _move_along_route(distance: float, route: Array[Vector2], distances: Array[float]) -> void:
+	for index: int in range(1, route.size()):
+		var segment_length: float = distances[index] - distances[index - 1]
+		if distance <= distances[index] and segment_length > 0.0:
+			position = route[index - 1].lerp(route[index], (distance - distances[index - 1]) / segment_length)
+			return
+	position = route.back()

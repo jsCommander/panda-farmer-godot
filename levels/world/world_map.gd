@@ -5,7 +5,6 @@ extends BaseLevel
 const SHOP: PackedScene = preload("res://components/ui/dialog_shop/dialog_shop.tscn")
 const LOADOUT: PackedScene = preload("res://components/ui/dialog_loadout/dialog_loadout.tscn")
 const CODEX: PackedScene = preload("res://components/ui/dialog_codex/dialog_codex.tscn")
-const LEVEL_CARD: PackedScene = preload("res://components/ui/dialog_level/dialog_level.tscn")
 
 # --- @onready ---
 
@@ -36,8 +35,10 @@ func _ready() -> void:
 	SB.loadout_requested.connect(_on_map_dialog_requested.bind(LOADOUT))
 	map_ui.shop_requested.connect(SB.shop_requested.emit)
 	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(CODEX))
-	camera.target = panda_anchor
+	map_ui.level_preview_closed.connect(_on_selection_dismissed)
+	map_ui.level_play_requested.connect(_on_level_play_requested)
 	camera.tapped.connect(_on_map_tapped)
+	camera.browsing_started.connect(_on_selection_dismissed)
 	_levels = DR.campaign.all_levels()
 	if not _bind_markers():
 		return
@@ -54,13 +55,31 @@ func _input(event: InputEvent) -> void:
 	if dialog_manager.is_open or _leaving:
 		camera.cancel_pointer()
 		return
-	if event is InputEventMouseButton or event is InputEventMouseMotion:
+	if event is InputEventMouseButton or event is InputEventMouseMotion or event is InputEventPanGesture:
 		if not camera.pointer_down and map_ui.contains_pointer(event.position):
 			return
 		camera.handle_input(event)
 
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not event.is_echo() and map_ui.is_level_preview_visible() and not dialog_manager.is_open:
+		get_viewport().set_input_as_handled()
+		_clear_selection()
+		return
+	super._unhandled_key_input(event)
+
+
 # --- Handlers ---
+
+func _on_selection_dismissed() -> void:
+	_clear_selection()
+
+
+func _on_level_play_requested(id: String) -> void:
+	if _travelling or _selected == null or _selected.id != id or dialog_manager.is_open or _leaving:
+		return
+	SB.level_requested.emit(id)
+
 
 func _on_profile_changed() -> void:
 	if is_inside_tree():
@@ -95,6 +114,7 @@ func _on_level_selected(id: String) -> void:
 	var destination: CampaignLevelData = DR.level_by_id(id)
 	if destination == null:
 		return
+	_clear_selection()
 	var zone: ZoneData = DR.zone_for_level(id)
 	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
 		_show_zone_gate(zone)
@@ -126,21 +146,22 @@ func _on_level_selected(id: String) -> void:
 			points.append(_marker_position(_levels[index].id))
 	else:
 		points.append(_marker_position(destination.id))
-	camera.route_neighbors.clear()
+	camera.cancel_pointer()
+	camera.arrive_to_point(_marker_position(id) + camera.follow_target_offset)
 	_travelling = true
 	panda_anchor.travel(points, func() -> void:
 		_at_level = id
 		_travelling = false
-		_update_camera_route()
 		AM.play_ui_sfx(Constants.Sfx.EQUIP)
 		if _selected == destination:
 			_show_card())
 
 
 func _on_level_requested(id: String) -> void:
-	if _leaving or dialog_manager.is_open or not PD.select_level(id):
+	if _leaving or _travelling or dialog_manager.is_open or not PD.select_level(id):
 		return
 	_leaving = true
+	_clear_selection()
 	get_tree().change_scene_to_file.call_deferred(Constants.BATTLE_SCENE)
 
 # --- Private ---
@@ -191,27 +212,19 @@ func _show_card() -> void:
 	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
 		_show_zone_gate(zone)
 		return
-	_open_level_dialog({"level": _selected})
+	map_ui.show_level_preview(_selected)
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
 	if _leaving or dialog_manager.is_open:
 		return
 	_clear_selection()
-	_open_level_dialog({"zone": zone})
-
-
-func _open_level_dialog(data: Dictionary) -> void:
-	camera.cancel_pointer()
-	var result: Dictionary = await open_modal(LEVEL_CARD, data)
-	_clear_selection()
-	var id: String = result.get("level_id", "")
-	if not id.is_empty() and not _travelling:
-		SB.level_requested.emit(id)
+	map_ui.show_zone_gate(zone)
 
 
 func _clear_selection() -> void:
 	_selected = null
+	map_ui.hide_level_preview()
 	for marker: LevelMarker in _markers:
 		marker.set_selected(false)
 
@@ -222,16 +235,3 @@ func _refresh() -> void:
 			child.refresh()
 	for marker: LevelMarker in _markers:
 		marker.refresh()
-	if not _travelling:
-		_update_camera_route()
-
-
-func _update_camera_route() -> void:
-	camera.route_neighbors.clear()
-	var current: int = _levels.find(DR.level_by_id(_at_level))
-	for index: int in [current - 1, current + 1]:
-		if index < 0 or index >= _levels.size():
-			continue
-		var marker: LevelMarker = _markers_by_id[_levels[index].id]
-		if marker.is_visible_in_tree():
-			camera.route_neighbors.append(marker.get_global_transform() * (marker.size * 0.5))

@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://de78lalpxassh"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="5_4kyl2"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="8_lfus8"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_numbers.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_numbers.svg" id="parts"]
+[ext_resource type="Texture2D" uid="uid://bhwho215k22ch" path="res://assets/battle/boss_numbers.svg" id="boss"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/combatant/numbers_boss.tres" id="enemy"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" uid="uid://db1qutqssu36q" path="res://assets/battle/boss_parts_numbers.svg" id="parts"]
+[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -21,20 +24,18 @@ region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
-id = "numbers_review"
-challenge_prompts = PackedStringArray("48 + 37", "93 − 58", "7 × 9", "8 × 8")
-challenge_answers = PackedStringArray("85", "35", "63", "64")
-master_prompts = PackedStringArray("48 + 37 − 29", "93 − 58 + 26", "7 × 9 − 17", "8 × 8 + 19")
-master_answers = PackedStringArray("56", "61", "46", "83")
 title = "Великий Арифмометр"
 instruction = "Реши пример"
 prompts = PackedStringArray("26 + 37", "82 − 47", "3 × 7", "4 × 8", "6 × 7", "7 × 8", "8 × 9", "9 × 9", "48 + 27", "91 − 38")
 answers = PackedStringArray("63", "35", "21", "32", "42", "56", "72", "81", "75", "53")
+challenge_prompts = PackedStringArray("48 + 37", "93 − 58", "7 × 9", "8 × 8")
+challenge_answers = PackedStringArray("85", "35", "63", "64")
+master_prompts = PackedStringArray("48 + 37 − 29", "93 − 58 + 26", "7 × 9 − 17", "8 × 8 + 19")
+master_answers = PackedStringArray("56", "61", "46", "83")
+id = "numbers_review"
 
 [resource]
 script = ExtResource("level")
-id = "numbers_boss"
-boss_combatant = ExtResource("enemy")
 display_name = "Великий Арифмометр"
 description = "Запусти огромную вычислительную машину: сложение, вычитание и умножение вместе."
 topic_tag = "Босс · повторение математики"
@@ -44,3 +45,5 @@ is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
 boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+boss_combatant = ExtResource("enemy")
+id = "numbers_boss"

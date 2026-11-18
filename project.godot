@@ -31,6 +31,10 @@ SD="*res://autoloads/save_data.gd"
 PD="*res://autoloads/player_data.gd"
 AM="*res://autoloads/audio_manager.gd"
 
+[debug]
+
+logs/enabled=false
+
 [display]
 
 window/size/viewport_width=1920

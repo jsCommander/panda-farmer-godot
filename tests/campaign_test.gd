@@ -67,8 +67,13 @@ func _large_session(skill: SkillData = null) -> BattleSession:
 	config.replenish_enemies = false
 	config.waves = null
 	config.hit_damage = 1
+	# Skill-unit fixtures use three neutral targets, not campaign abilities/armor.
+	config.enemies = config.enemies.slice(0, 3)
 	for enemy: CombatantData in config.enemies:
 		enemy.max_health = 100
+		enemy.attack = 1
+		enemy.defense = 0
+		enemy.skills = [DR.skills["basic_attack"]]
 	var session: BattleSession = BattleSession.new()
 	var loadout: Array[SkillData] = DR.campaign.default_skills.duplicate()
 	if skill != null:
@@ -104,7 +109,14 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 	for index: int in mistakes:
 		_wrong(session)
 	var safety: int = 0
-	while not session.is_finished() and safety < 100:
+	# Even minimum one-damage attacks must finish within this content-derived cap.
+	var highest_health: int = 0
+	for enemy: CombatantData in session.config.enemies + session.config.boss_enemies:
+		highest_health = maxi(highest_health, enemy.max_health)
+	var turn_limit: int = 2 + mistakes
+	for size: int in session.config.waves.sizes:
+		turn_limit += size * highest_health
+	while not session.is_finished() and safety < turn_limit:
 		if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			session.choose_challenge(mistakes == 0 or session.choices_made == 0)
 		else:
@@ -154,7 +166,8 @@ func _test_content() -> void:
 		_check(hit_time + zone.encounter.feedback_duration >= 0.6 and hit_time + zone.encounter.feedback_duration <= 0.8, "Standard hit has a readable pace without a long wait")
 		_check(hit_time * 2 + zone.encounter.feedback_duration >= 1.0 and hit_time * 2 + zone.encounter.feedback_duration <= 1.4, "Mistake gives both attacks time to read")
 		for enemy: CombatantData in zone.encounter.enemies:
-			_check(enemy.max_health == 10, "Each enemy has ten HP")
+			_check(enemy.max_health == DR.enemies[enemy.id].max_health,
+				"Encounter preserves the species' authored HP: " + enemy.id)
 			_check(enemy.id.begins_with(zone.id.trim_suffix("s")),
 				"Enemy belongs to its zone: " + enemy.id)
 	_check(decks.size() == 35, "Every location has its own deck")
@@ -721,8 +734,9 @@ func _test_navigation() -> void:
 	_check(map.get_node("UI").scene_file_path == "res://components/ui/map_ui.tscn"
 		and not map.has_node("CanvasLayer") and not map.has_node("MenuLayer") and not map.has_node("DialogManager"),
 		"The map contains one UI scene instance instead of an inline interface")
-	_check(is_equal_approx(map.get_node("MapWorld/PandaAnchor").travel_duration, 0.3),
-		"Every nonzero map trip has a shared 0.3 second travel budget")
+	var panda: MapPanda = map.get_node("MapWorld/PandaAnchor")
+	_check(is_equal_approx(panda.travel_duration, 0.5) and is_equal_approx(panda.max_travel_duration, 1.0),
+		"Map trips scale with distance between a 0.5-second minimum and 1-second maximum")
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await get_tree().process_frame
@@ -732,7 +746,7 @@ func _test_navigation() -> void:
 	_check(map.ui.panda_status.scene_file_path == "res://components/ui/panda_status/panda_status.tscn"
 		and map.ui.panda_status.data == map.ui.panda_data and not view.has_node("WalletPanel"),
 		"The map uses the common resource-driven panda block, not a second wallet")
-	_check(markers.size() == 35 and not view.has_node("LevelCard") and not map_dialogs.is_open,
+	_check(markers.size() == 35 and not map.map_ui.is_level_preview_visible() and not map_dialogs.is_open,
 		"One map renders thirty-five anonymous points, with no card initially")
 	_check(map.menu_button.visible and not map.ui.has_node("MenuLayer")
 		and map.menu_button.get_parent() == map.ui.actions,
@@ -757,10 +771,12 @@ func _test_navigation() -> void:
 			_check(child.get_node("ZoneName/Name").text == (child.zone.display_name if unlocked else Constants.HIDDEN_MAP_TITLE),
 				"Map labels reveal island names only after unlocking: " + child.zone.id)
 	map._on_level_selected(markers[1].level.id)
-	var card: Control = map_dialogs.current_dialog.get_node("LevelCard")
-	_check(map_dialogs.current_dialog.scene_file_path == "res://components/ui/dialog_level/dialog_level.tscn"
-		and map_dialogs.dialog_root.get_child_count() == 1 and get_tree().paused,
-		"A level card is instantiated as a standalone modal through DialogManager")
+	var preview: MapLevelCard = map.map_ui.level_card
+	var card: Control = preview.get_node("LevelCard")
+	_check(preview.scene_file_path == "res://components/ui/level_card/level_card.tscn"
+		and map.map_ui.is_level_preview_visible() and map_dialogs.dialog_root.get_child_count() == 0
+		and not map_dialogs.is_open and not get_tree().paused,
+		"A composed level card belongs to MapUI and never opens a modal or pauses the map")
 	_check(card.get_node("Content/Heading/LevelTitle").text == Constants.HIDDEN_MAP_TITLE
 		and card.get_node("Content/LevelDescription").text.is_empty()
 		and not card.get_node("Content/TopicTags").visible
@@ -768,20 +784,20 @@ func _test_navigation() -> void:
 		and card.get_node("Content/PlayButton").disabled,
 		"Locked lesson cards show question marks and a gate, not future learning content")
 	card.get_node("Content/PlayButton").pressed.emit()
-	_check(map_dialogs.is_open and get_tree().current_scene == map,
+	_check(map.map_ui.is_level_preview_visible() and not map_dialogs.is_open and get_tree().current_scene == map,
 		"Even a direct Play signal cannot start a locked lesson")
 	SB.shop_requested.emit()
 	map.open_pause()
-	_check(map_dialogs.current_dialog.get_node("LevelCard") == card and map_dialogs.dialog_root.get_child_count() == 1,
-		"Level cards cannot be stacked with shop or pause dialogs")
+	_check(not map.map_ui.is_level_preview_visible() and map_dialogs.current_dialog.name == "ShopDialog"
+		and map_dialogs.dialog_root.get_child_count() == 1 and get_tree().paused,
+		"The shop can replace an inline preview, while pause cannot stack a second real modal")
 	map_dialogs.current_dialog.close_dialog({})
 	_check(not map_dialogs.is_open and not get_tree().paused and map_dialogs.dialog_root.get_child_count() == 0,
-		"Closing a level card removes its scene and restores the map pause state")
+		"Closing the shop removes its modal and restores the map pause state")
 	map._on_level_selected(markers[3].level.id)
-	card = map_dialogs.current_dialog.get_node("LevelCard")
 	_check(not card.get_node("Content/UnlockLabel").text.contains(markers[2].level.display_name),
 		"Prerequisite hints do not leak the names of other locked lessons")
-	map_dialogs.current_dialog.close_dialog({})
+	preview.close_button.pressed.emit()
 	_check(not map_dialogs.is_open and map_dialogs.dialog_root.get_child_count() == 0,
 		"Map starts without instantiated shop or loadout dialogs")
 	SB.shop_requested.emit()
@@ -813,7 +829,6 @@ func _test_navigation() -> void:
 		"Each available point shows its saved star rating directly on the map")
 	var panda_before: Vector2 = map.get_node("MapWorld/PandaAnchor").position
 	map._on_level_selected(DR.campaign.zones[1].levels[0].id)
-	card = map_dialogs.current_dialog.get_node("LevelCard")
 	_check(not card.get_node("Content/PlayButton").visible
 		and card.get_node("Content/LevelDescription").text.contains("5/7")
 		and card.get_node("Content/LevelDescription").text.contains("Живой лес"),
@@ -827,12 +842,11 @@ func _test_navigation() -> void:
 	_check(not PD.select_level("pastures"), "Direct level requests cannot bypass incomplete earlier zones")
 	card.get_node("Content/PlayButton").pressed.emit()
 	_check(get_tree().current_scene == map, "Play guard rejects a zone with enough stars but unfinished levels")
-	map_dialogs.current_dialog.close_dialog({})
+	preview.close_button.pressed.emit()
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels:
 		PD.profile.stars[lesson.id] = 1
 	SB.profile_changed.emit()
 	map._on_level_selected(DR.campaign.zones[2].levels[0].id)
-	card = map_dialogs.current_dialog.get_node("LevelCard")
 	_check(card.get_node("Content/LevelDescription").text.contains(Constants.HIDDEN_MAP_TITLE)
 		and not card.get_node("Content/LevelDescription").text.contains(DR.campaign.zones[1].display_name),
 		"A later island gate also conceals a prerequisite island that is still closed by its star gate")
@@ -841,10 +855,9 @@ func _test_navigation() -> void:
 	SB.profile_changed.emit()
 	_check(map.get_node("MapWorld/Robots/ZoneName/Name").text == DR.campaign.zones[1].display_name,
 		"Unlocking an island immediately reveals its real map label")
-	map_dialogs.current_dialog.close_dialog({})
+	preview.close_button.pressed.emit()
 	map._selected = markers[7].level
 	map._show_card()
-	card = map_dialogs.current_dialog.get_node("LevelCard")
 	_check(card.get_node("Content/Heading/LevelTitle").text == markers[7].level.display_name
 		and card.get_node("Content/LevelDescription").text == markers[7].level.description
 		and card.get_node("Content/TopicTags").visible,
@@ -852,23 +865,22 @@ func _test_navigation() -> void:
 	PD.profile.stars[markers[7].level.id] = 2
 	SB.profile_changed.emit()
 	_check(card.get_node("Content/BestStars").value == 2,
-		"The independent level dialog refreshes saved results while open")
-	map_dialogs.current_dialog.close_dialog({})
+		"The inline level card refreshes saved results while open")
+	preview.close_button.pressed.emit()
 	_fresh_profile()
 	SB.profile_changed.emit()
 	markers[0].pressed.emit()
-	var arrived: bool = await _wait_for(func() -> bool: return map_dialogs.is_open)
+	var arrived: bool = await _wait_for(func() -> bool: return map.map_ui.is_level_preview_visible() and not map._travelling)
 	_check(arrived and get_tree().current_scene == map, "Arrival opens a card instead of starting combat")
 	if not arrived:
 		return
-	card = map_dialogs.current_dialog.get_node("LevelCard")
 	_check(card.get_node("Content/LevelDescription").text == markers[0].level.description
 		and card.get_node("Content/BestStars").value == 0
 		and card.get_node("Content/TopicTags").get_child_count() == 2,
 		"Level card contains authored description, separate tags and the saved star rating without stat advice")
 	card.get_node("Content/PlayButton").pressed.emit()
-	_check(not map_dialogs.is_open and not get_tree().paused,
-		"Play closes and unpauses the level dialog before requesting the battle")
+	_check(not map.map_ui.is_level_preview_visible() and not map_dialogs.is_open and not get_tree().paused,
+		"Play hides the inline card before requesting battle, without changing modal or pause state")
 	var map_id: int = map.get_instance_id()
 	await _wait_for(func() -> bool:
 		return get_tree().current_scene != null and get_tree().current_scene.get_instance_id() != map_id)

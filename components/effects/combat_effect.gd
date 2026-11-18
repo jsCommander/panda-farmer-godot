@@ -9,11 +9,11 @@ var _trails: Array[Dictionary] = []
 # --- Lifecycle ---
 
 func _process(delta: float) -> void:
-	for burst: Dictionary in _bursts:
-		burst.time += delta
+	for particle_burst: Dictionary in _bursts:
+		particle_burst.time += delta
 	for trail: Dictionary in _trails:
 		trail.time += delta
-	_bursts = _bursts.filter(func(burst: Dictionary) -> bool: return burst.time < burst.duration)
+	_bursts = _bursts.filter(func(particle_burst: Dictionary) -> bool: return particle_burst.time < particle_burst.duration)
 	_trails = _trails.filter(func(trail: Dictionary) -> bool: return trail.time < trail.duration)
 	queue_redraw()
 
@@ -27,12 +27,12 @@ func _draw() -> void:
 			var offset: Vector2 = Vector2(0, (index - 2) * 22)
 			draw_line(trail.start.lerp(trail.end, t * 0.7) + offset,
 				trail.end + offset, color, 8.0 - index, true)
-	for burst: Dictionary in _bursts:
-		var t: float = burst.time / burst.duration
-		var color: Color = burst.color
+	for particle_burst: Dictionary in _bursts:
+		var t: float = particle_burst.time / particle_burst.duration
+		var color: Color = particle_burst.color
 		color.a = 1.0 - t
-		var center: Vector2 = burst.center
-		var size: float = burst.size
+		var center: Vector2 = particle_burst.center
+		var size: float = particle_burst.size
 		draw_arc(center, (12 + t * 90) * size, 0, TAU, 32, color, (1.0 - t) * 6 + 1, true)
 		for index: int in 12:
 			var direction: Vector2 = Vector2.from_angle(index * TAU / 12 + 0.2)

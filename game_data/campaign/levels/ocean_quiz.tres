@@ -1,25 +1,28 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cexgxli1m1t3g"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_fjddg"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_go3as"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="quiz"]
 script = ExtResource("deck")
-id = "ocean_quiz"
-challenge_prompts = PackedStringArray("Почему кит поднимается к поверхности?", "Чем жабры помогают рыбе?", "Зачем морской черепахе нужен берег?", "Как панцирь помогает крабу?")
-challenge_answers = PackedStringArray("To breathe air", "They take oxygen from water", "To lay eggs", "It protects its body")
-master_prompts = PackedStringArray("Почему кораллу нужен солнечный свет?", "Какое животное фильтрует воду через китовый ус?", "Что происходит с давлением при погружении глубже?", "Как называют границу моря и суши?")
-master_answers = PackedStringArray("Its algae need light", "A baleen whale", "It increases", "The coastline")
 title = "Кто живёт в океане"
 instruction = "Выбери ответ на английском"
 prompts = PackedStringArray("Чем дышит дельфин?", "Кто из этих животных — млекопитающее?", "Зачем осьминог меняет окраску?", "Что защищает тело краба?", "Какая вода в океане?", "Кто строит коралловые рифы?", "Чем рыба отталкивается от воды?", "Где морская черепаха откладывает яйца?")
 answers = PackedStringArray("With lungs", "A whale", "To hide", "A shell", "Salty", "Coral polyps", "With fins", "On the beach")
+challenge_prompts = PackedStringArray("Почему кит поднимается к поверхности?", "Чем жабры помогают рыбе?", "Зачем морской черепахе нужен берег?", "Как панцирь помогает крабу?")
+challenge_answers = PackedStringArray("To breathe air", "They take oxygen from water", "To lay eggs", "It protects its body")
+master_prompts = PackedStringArray("Почему кораллу нужен солнечный свет?", "Какое животное фильтрует воду через китовый ус?", "Что происходит с давлением при погружении глубже?", "Как называют границу моря и суши?")
+master_answers = PackedStringArray("Its algae need light", "A baleen whale", "It increases", "The coastline")
+id = "ocean_quiz"
 
 [resource]
 script = ExtResource("level")
-id = "ocean_quiz"
 display_name = "Кто живёт в океане"
 description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
 topic_tag = "Окружающий мир · океан"
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
+id = "ocean_quiz"

@@ -48,7 +48,7 @@ func _run() -> void:
 	assert(not get_tree().paused, "A second Escape must resume the battle")
 	var slot: int = controller.session.options.find(controller.session.entry)
 	var key: InputEventKey = InputEventKey.new()
-	key.physical_keycode = KEY_1 + slot
+	key.physical_keycode = (KEY_1 + slot) as Key
 	key.pressed = true
 	var hit_started: int = Time.get_ticks_msec()
 	Input.parse_input_event(key)

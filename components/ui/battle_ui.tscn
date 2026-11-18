@@ -1,107 +1,165 @@
-[gd_scene load_steps=15 format=3]
-[ext_resource type="PackedScene" path="res://components/ui/level_ui.tscn" id="base"]
-[ext_resource type="Script" path="res://components/ui/battle_ui.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
-[ext_resource type="Script" path="res://components/ui/battle_progress.gd" id="progress"]
-[ext_resource type="Script" path="res://components/ui/battle_answers.gd" id="answers"]
-[ext_resource type="PackedScene" path="res://components/ui/challenge_choice.tscn" id="challenge"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack_icon"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/fireball.png" id="fireball"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/heal.png" id="heal"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/meteor.png" id="meteor"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/poison.png" id="poison"]
+[gd_scene format=3 uid="uid://1x8kbvm6v6y4"]
 
-[node name="BattleUI" instance=ExtResource("base")]
+[ext_resource type="Script" uid="uid://dxf15mypmbb3x" path="res://components/ui/battle_ui.gd" id="1"]
+[ext_resource type="Script" uid="uid://ba2yh5pk7r83m" path="res://components/ui/panda_status/panda_status_data.gd" id="3_cavhk"]
+[ext_resource type="Script" uid="uid://vcl3c7t6q6ft" path="res://components/ui/battle_answers.gd" id="answers"]
+[ext_resource type="Texture2D" uid="uid://dp8jrl5y6n0ob" path="res://assets/battle/icons/rough/attack.png" id="attack_icon"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://components/ui/level_ui.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://components/ui/challenge_choice.tscn" id="challenge"]
+[ext_resource type="Texture2D" uid="uid://dsjgr8xg3gn4l" path="res://assets/battle/icons/rough/coin.png" id="coin"]
+[ext_resource type="Texture2D" uid="uid://dpfii3jbdqfmx" path="res://assets/battle/icons/skills/fireball.png" id="fireball"]
+[ext_resource type="Texture2D" uid="uid://dup4sq2guv7y5" path="res://assets/battle/icons/skills/heal.png" id="heal"]
+[ext_resource type="Texture2D" uid="uid://b2ghllorij1y0" path="res://assets/battle/icons/skills/meteor.png" id="meteor"]
+[ext_resource type="Texture2D" uid="uid://bpktt3ywfss0s" path="res://assets/battle/icons/rough/play.png" id="play"]
+[ext_resource type="Texture2D" uid="uid://d1qud47tsn4lt" path="res://assets/battle/icons/skills/poison.png" id="poison"]
+[ext_resource type="Script" uid="uid://caddohf4bs8uv" path="res://components/ui/battle_progress.gd" id="progress"]
+
+[sub_resource type="Resource" id="Resource_lrh13"]
+resource_local_to_scene = true
+script = ExtResource("3_cavhk")
+health = 5
+max_health = 5
+attack = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tmwe"]
+content_margin_left = 30.0
+content_margin_top = 18.0
+content_margin_right = 30.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22, 0.34, 0.25, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.08, 0.17, 0.17, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr3ib"]
+content_margin_left = 30.0
+content_margin_top = 18.0
+content_margin_right = 30.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22, 0.34, 0.25, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.08, 0.17, 0.17, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hfwys"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22, 0.34, 0.25, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.08, 0.17, 0.17, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k73im"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22, 0.34, 0.25, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.08, 0.17, 0.17, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wd58"]
+content_margin_left = 30.0
+content_margin_top = 18.0
+content_margin_right = 30.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22, 0.34, 0.25, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.08, 0.17, 0.17, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[node name="BattleUI" unique_id=1804480012 instance=ExtResource("base")]
 script = ExtResource("1")
+
+[node name="PandaStatus" parent="Header" index="0"]
+data = SubResource("Resource_lrh13")
+
+[node name="QuestionPanel" parent="Header/QuestionSlot" index="0" unique_id=993799751 instance=ExtResource("backplate")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 182)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8tmwe")
+content_padding = Vector2(30, 18)
+
+[node name="PromptLabel" type="Label" parent="Header/QuestionSlot/QuestionPanel" index="0" unique_id=356100740]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 86
+text = "яблоко"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="PlayerDetailsSlot" parent="Header" index="3"]
 visible = true
 
-[node name="PlayerDetails" type="VBoxContainer" parent="Header/PlayerDetailsSlot"]
+[node name="PlayerDetails" type="VBoxContainer" parent="Header/PlayerDetailsSlot" index="0" unique_id=2111513997]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 18
 
-[node name="AilmentsPanel" parent="Header/PlayerDetailsSlot/PlayerDetails" instance=ExtResource("backplate")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-mouse_filter = 2
-content_padding = Vector2(18, 8)
-
-[node name="PlayerAilments" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel"]
+[node name="SkillsPanel" parent="Header/PlayerDetailsSlot/PlayerDetails" index="0" unique_id=291033598 instance=ExtResource("backplate")]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="PoisonStatus" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/PoisonStatus"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("poison")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="PoisonCount" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/PoisonStatus"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-
-[node name="BurnStatus" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/BurnStatus"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("fireball")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="BurnCount" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/BurnStatus"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-
-[node name="WeakStatus" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-modulate = Color(0.65, 0.35, 0.75, 1)
-texture = ExtResource("attack_icon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="WeakCount" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-
-[node name="SkillsPanel" parent="Header/PlayerDetailsSlot/PlayerDetails" index="0" instance=ExtResource("backplate")]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gr3ib")
 content_padding = Vector2(30, 18)
 
-[node name="Skills" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel"]
+[node name="Skills" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel" index="0" unique_id=1791215355]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Skill1" type="VBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills"]
+[node name="Skill1" type="VBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills" index="0" unique_id=1803118111]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 106)
 layout_mode = 2
@@ -109,7 +167,7 @@ size_flags_horizontal = 3
 mouse_filter = 0
 theme_override_constants/separation = 0
 
-[node name="Skill1Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill1"]
+[node name="Skill1Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill1" index="0" unique_id=1215425496]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 68)
 layout_mode = 2
@@ -118,15 +176,14 @@ texture = ExtResource("fireball")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Skill1Count" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill1"]
+[node name="Skill1Count" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill1" index="1" unique_id=1173707082]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 26
 text = "0/4"
 horizontal_alignment = 1
 
-[node name="Skill2" type="VBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills"]
+[node name="Skill2" type="VBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills" index="1" unique_id=910502911]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 106)
 layout_mode = 2
@@ -134,7 +191,7 @@ size_flags_horizontal = 3
 mouse_filter = 0
 theme_override_constants/separation = 0
 
-[node name="Skill2Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill2"]
+[node name="Skill2Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill2" index="0" unique_id=37269958]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 68)
 layout_mode = 2
@@ -143,15 +200,14 @@ texture = ExtResource("heal")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Skill2Count" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill2"]
+[node name="Skill2Count" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill2" index="1" unique_id=1102033897]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 26
 text = "0/3"
 horizontal_alignment = 1
 
-[node name="Skill3" type="VBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills"]
+[node name="Skill3" type="VBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills" index="2" unique_id=1216555578]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 106)
 layout_mode = 2
@@ -159,7 +215,7 @@ size_flags_horizontal = 3
 mouse_filter = 0
 theme_override_constants/separation = 0
 
-[node name="Skill3Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill3"]
+[node name="Skill3Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill3" index="0" unique_id=810921259]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 68)
 layout_mode = 2
@@ -168,48 +224,96 @@ texture = ExtResource("meteor")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Skill3Count" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill3"]
+[node name="Skill3Count" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/SkillsPanel/Skills/Skill3" index="1" unique_id=1540384456]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 26
 text = "0/6"
 horizontal_alignment = 1
 
-[node name="QuestionPanel" parent="Header/QuestionSlot" instance=ExtResource("backplate")]
+[node name="AilmentsPanel" parent="Header/PlayerDetailsSlot/PlayerDetails" index="1" unique_id=799923295 instance=ExtResource("backplate")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 182)
+visible = false
 layout_mode = 2
-mouse_filter = 2
-content_padding = Vector2(30, 18)
+theme_override_styles/panel = SubResource("StyleBoxFlat_hfwys")
+content_padding = Vector2(18, 8)
 
-[node name="PromptLabel" type="Label" parent="Header/QuestionSlot/QuestionPanel"]
+[node name="PlayerAilments" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel" index="0" unique_id=1890306586]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 86
-text = "яблоко"
-autowrap_mode = 3
-horizontal_alignment = 1
-vertical_alignment = 1
 mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PoisonStatus" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="0" unique_id=1126456918]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/PoisonStatus" index="0" unique_id=1689453584]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("poison")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PoisonCount" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/PoisonStatus" index="1" unique_id=650050823]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="BurnStatus" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="1" unique_id=360368082]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/BurnStatus" index="0" unique_id=845431951]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("fireball")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BurnCount" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/BurnStatus" index="1" unique_id=2141318587]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="WeakStatus" type="HBoxContainer" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="2" unique_id=1768214912]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus" index="0" unique_id=1543584533]
+modulate = Color(0.65, 0.35, 0.75, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("attack_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeakCount" type="Label" parent="Header/PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus" index="1" unique_id=1264955145]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 
 [node name="AnswersSlot" parent="Header" index="4"]
 visible = true
 
-[node name="Answers" type="HBoxContainer" parent="Header/AnswersSlot"]
+[node name="Answers" type="HBoxContainer" parent="Header/AnswersSlot" index="0" unique_id=1460146460]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("answers")
 
-[node name="BattleOverlays" type="Control" parent="." index="2"]
+[node name="BattleOverlays" type="Control" parent="." index="2" unique_id=1869845434]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="BattleProgress" parent="BattleOverlays" instance=ExtResource("backplate")]
+[node name="BattleProgress" parent="BattleOverlays" index="0" unique_id=849624285 instance=ExtResource("backplate")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -223,30 +327,37 @@ offset_right = 548.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k73im")
 script = ExtResource("progress")
 
-[node name="ChallengeChoice" parent="BattleOverlays" instance=ExtResource("challenge")]
+[node name="ChallengeChoice" parent="BattleOverlays" index="1" unique_id=1908541891 instance=ExtResource("challenge")]
 unique_name_in_owner = true
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="ResultOverlay" type="Control" parent="BattleOverlays"]
+[node name="ResultOverlay" type="Control" parent="BattleOverlays" index="2" unique_id=1507595110]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Dim" type="ColorRect" parent="BattleOverlays/ResultOverlay"]
+[node name="Dim" type="ColorRect" parent="BattleOverlays/ResultOverlay" index="0" unique_id=611171319]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.12, 0.2, 0.15, 0.55)
 
-[node name="ResultPanel" parent="BattleOverlays/ResultOverlay" instance=ExtResource("backplate")]
+[node name="ResultPanel" parent="BattleOverlays/ResultOverlay" index="1" unique_id=1249186776 instance=ExtResource("backplate")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -257,15 +368,18 @@ offset_left = -460.0
 offset_top = -300.0
 offset_right = 460.0
 offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3wd58")
 content_padding = Vector2(30, 18)
 
-[node name="Content" type="VBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel"]
+[node name="Content" type="VBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel" index="0" unique_id=1221085914]
 layout_mode = 2
 theme_override_constants/separation = 22
 alignment = 1
 
-[node name="ResultTitle" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content"]
+[node name="ResultTitle" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="0" unique_id=931613081]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
@@ -273,32 +387,32 @@ theme_override_font_sizes/font_size = 66
 text = "Победа!"
 horizontal_alignment = 1
 
-[node name="ResultDetail" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content"]
+[node name="ResultDetail" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="1" unique_id=15192972]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ResultStars" type="HBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel/Content"]
+[node name="ResultStars" type="HBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="2" unique_id=1367386943]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="ResultStats" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content"]
+[node name="ResultStats" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="3" unique_id=133910260]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 
-[node name="RewardRow" type="HBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel/Content"]
+[node name="RewardRow" type="HBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="4" unique_id=3761933]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Coin" type="TextureRect" parent="BattleOverlays/ResultOverlay/ResultPanel/Content/RewardRow"]
+[node name="Coin" type="TextureRect" parent="BattleOverlays/ResultOverlay/ResultPanel/Content/RewardRow" index="0" unique_id=1134344185]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
@@ -307,17 +421,16 @@ texture = ExtResource("coin")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RewardLabel" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content/RewardRow"]
+[node name="RewardLabel" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content/RewardRow" index="1" unique_id=755987025]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 horizontal_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="BattleOverlays/ResultOverlay/ResultPanel/Content"]
+[node name="ContinueButton" type="Button" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="5" unique_id=1152322968]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Primary"
+theme_override_constants/icon_max_width = 40
 text = "Продолжить"
 icon = ExtResource("play")
-expand_icon = false
-theme_override_constants/icon_max_width = 40

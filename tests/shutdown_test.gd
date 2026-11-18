@@ -1,0 +1,67 @@
+extends Node
+
+# --- State ---
+
+var _checks: int = 0
+var _failures: int = 0
+
+# --- Lifecycle ---
+
+func _ready() -> void:
+	if SD.enabled:
+		push_error("Use -- --test-profile to protect real saves.")
+		get_tree().quit(1)
+		return
+	_run.call_deferred()
+
+# --- Private ---
+
+func _run() -> void:
+	var battle: bool = "--battle" in OS.get_cmdline_user_args()
+	var window_close: bool = "--window-close" in OS.get_cmdline_user_args()
+	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.selected_level_id = ""
+	var level: BaseLevel = load(Constants.BATTLE_SCENE if battle else Constants.MAP_SCENE).instantiate()
+	get_tree().root.add_child(level)
+	get_tree().current_scene = level
+	await get_tree().create_timer(0.2).timeout
+	_check(level.is_node_ready() and not level.dialog_manager.is_open and not get_tree().paused,
+		"The standalone map or battle starts normally before the exit request")
+	_check(not get_tree().auto_accept_quit, "A live level routes window-close requests through orderly shutdown")
+	_check(AM._active_music_player.playing, "The shutdown fixture really has active MP3 music")
+	var playing_before: int = AM._sfx_playing.size()
+	for index: int in 100:
+		for id: Constants.Sfx in [Constants.Sfx.CLICK, Constants.Sfx.EQUIP, Constants.Sfx.PURCHASE,
+			Constants.Sfx.MENU_OPEN, Constants.Sfx.MENU_CLOSE]:
+			AM.play_ui_sfx(id)
+	_check(AM._sfx_queue.is_empty() and AM._sfx_playing.size() <= playing_before + 5,
+		"Rapid UI cues replace their own previous copy instead of exhausting the shared pool or queuing stale sounds")
+	var ui_copies: int = 0
+	for player: AudioStreamPlayer in AM._sfx_playing:
+		if AM._sfx_playing[player] == Constants.Sfx.CLICK:
+			ui_copies += 1
+	_check(ui_copies == 1, "The latest click is still audible, with exactly one active copy")
+	AM.play_ui_sfx()
+	if window_close:
+		get_window().close_requested.emit()
+	else:
+		level.open_pause()
+		_check(level.dialog_manager.is_open and get_tree().paused, "Exit is requested through a real pause dialog")
+		var exit_button: Button = level.dialog_manager.current_dialog.get_node("%ExitButton")
+		exit_button.pressed.emit()
+	_check(get_tree().paused and not AM._active_music_player.playing and not AM._standby_music_player.playing
+		and AM._active_music_player.stream == null and AM._standby_music_player.stream == null,
+		"Exit stops and releases music before destroying the scene, including from pause")
+	_check(AM._sfx_playing.is_empty() and AM._sfx_queue.is_empty(), "Exit also stops pending UI and battle audio")
+	level.quit_game()
+	_check(not get_tree().auto_accept_quit, "Repeated quit requests do not bypass the pending orderly shutdown")
+	print("Shutdown: %d checks, %d failures" % [_checks, _failures])
+	if _failures > 0:
+		get_tree().quit(1)
+
+
+func _check(condition: bool, message: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+		push_error("FAIL: " + message)

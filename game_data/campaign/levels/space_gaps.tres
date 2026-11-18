@@ -1,25 +1,28 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://qi40ijhq6slt"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_4jtup"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_v27vj"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
-id = "space_gaps"
-challenge_prompts = PackedStringArray("В отличие от планеты, ___ сама излучает свет.", "Естественный спутник Земли — ___.", "Вокруг Солнца по орбите движется наша ___.", "Защищённый скафандром человек в космосе — ___.")
-challenge_answers = PackedStringArray("star", "moon", "Earth", "astronaut")
-master_prompts = PackedStringArray("Вокруг Земли летает её естественный спутник — ___.", "В скафандре за пределами корабля работает ___.", "Наша родная планета, ___, вращается вокруг Солнца.", "В центре Солнечной системы светит звезда — ___.")
-master_answers = PackedStringArray("moon", "astronaut", "Earth", "Sun")
 title = "Космический сигнал"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Со стартовой площадки взлетает ___.", "Ночью на небе мерцает далёкая ___.", "Ближайший спутник Земли — ___.", "Марс — это ___, а не звезда.", "В скафандре за борт выходит ___.", "Днём Землю освещает ___.", "Планета, на которой мы живём, — ___.", "За пределами земной атмосферы начинается ___.")
 answers = PackedStringArray("rocket", "star", "moon", "planet", "astronaut", "Sun", "Earth", "space")
+challenge_prompts = PackedStringArray("В отличие от планеты, ___ сама излучает свет.", "Естественный спутник Земли — ___.", "Вокруг Солнца по орбите движется наша ___.", "Защищённый скафандром человек в космосе — ___.")
+challenge_answers = PackedStringArray("star", "moon", "Earth", "astronaut")
+master_prompts = PackedStringArray("Вокруг Земли летает её естественный спутник — ___.", "В скафандре за пределами корабля работает ___.", "Наша родная планета, ___, вращается вокруг Солнца.", "В центре Солнечной системы светит звезда — ___.")
+master_answers = PackedStringArray("moon", "astronaut", "Earth", "Sun")
+id = "space_gaps"
 
 [resource]
 script = ExtResource("level")
-id = "space_gaps"
 display_name = "Космический сигнал"
 description = "В сигнале экспедиции потерялись слова. Прочитай русскую фразу и выбери английское слово для пропуска."
 topic_tag = "Английский · слово в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
+id = "space_gaps"

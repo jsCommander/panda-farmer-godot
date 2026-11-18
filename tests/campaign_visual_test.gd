@@ -27,11 +27,10 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await get_tree().create_timer(0.2).timeout
 	await _capture("01-map")
-	var manager: DialogManager = map.dialog_manager
 	# Preview a star gate without waiting for a long trip across the entire island.
 	map._selected = DR.campaign.zones[1].levels[0]
 	map._show_card()
-	var card: Control = manager.current_dialog.get_node("LevelCard")
+	var card: Control = map.map_ui.level_card.get_node("LevelCard")
 	assert(card.get_node("Content/UnlockLabel").text.contains("10 ★"))
 	assert(card.get_node("Content/LevelDescription").text.contains("0/7"))
 	await _capture("01-zone-star-gate")
@@ -43,7 +42,7 @@ func _run() -> void:
 	await _capture("01-enough-stars-missing-levels")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	SB.profile_changed.emit()
-	manager.current_dialog.close_dialog({})
+	map.map_ui.level_card.close_button.pressed.emit()
 	map.ui.get_node("%ShopButton").pressed.emit()
 	var shop: BaseDialog = map.dialog_manager.current_dialog
 	await _capture("02-shop")
@@ -65,10 +64,10 @@ func _run() -> void:
 	await _capture("04-ultimate-shop")
 	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
 	map._markers[0].pressed.emit()
-	while not manager.is_open:
+	while not map.map_ui.is_level_preview_visible() or map._travelling:
 		await get_tree().process_frame
 	await _capture("04-location-card")
-	manager.current_dialog.get_node("LevelCard/Content/PlayButton").pressed.emit()
+	map.map_ui.level_card.play_button.pressed.emit()
 	await _scene_ready()
 	var level: Node = get_tree().current_scene
 	assert(level.name == "BattleLevel")

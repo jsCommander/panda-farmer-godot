@@ -1,25 +1,28 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cb2hip38kg5n8"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_s5tob"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_exo75"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
-id = "numbers_gaps"
-challenge_prompts = PackedStringArray("Девять плюс три — это ___.", "Двадцать минус семь — это ___.", "Три умножить на пять — это ___.", "Четыре умножить на четыре — это ___.")
-challenge_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
-master_prompts = PackedStringArray("Семь плюс восемь минус три — это ___.", "Четыре умножить на четыре минус три — это ___.", "Три умножить на шесть минус три — это ___.", "Двадцать минус восемь плюс четыре — это ___.")
-master_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
 title = "Числа по-английски"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Один плюс ноль — это ___.", "В одной паре ___ предмета.", "У треугольника ___ стороны.", "У квадрата ___ стороны.", "Два плюс три — это ___.", "Три плюс три — это ___.", "В неделе ___ дней.", "Четыре плюс четыре — это ___.")
 answers = PackedStringArray("one", "two", "three", "four", "five", "six", "seven", "eight")
+challenge_prompts = PackedStringArray("Девять плюс три — это ___.", "Двадцать минус семь — это ___.", "Три умножить на пять — это ___.", "Четыре умножить на четыре — это ___.")
+challenge_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
+master_prompts = PackedStringArray("Семь плюс восемь минус три — это ___.", "Четыре умножить на четыре минус три — это ___.", "Три умножить на шесть минус три — это ___.", "Двадцать минус восемь плюс четыре — это ___.")
+master_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
+id = "numbers_gaps"
 
 [resource]
 script = ExtResource("level")
-id = "numbers_gaps"
 display_name = "Числа по-английски"
 description = "В русских фразах пропали числа. Выбери английское слово вместо пропуска, а не цифру."
 topic_tag = "Английский · числа в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
+id = "numbers_gaps"

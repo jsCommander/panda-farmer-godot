@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dprthi3l5v1vp"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="5_mion5"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="8_ntrea"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_forest.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_forest.svg" id="parts"]
+[ext_resource type="Texture2D" uid="uid://delw6s27rqr1p" path="res://assets/battle/boss_forest.svg" id="boss"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/combatant/forest_boss.tres" id="enemy"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" uid="uid://l2xvgs1fv0r3" path="res://assets/battle/boss_parts_forest.svg" id="parts"]
+[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -21,20 +24,18 @@ region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
-id = "forest_review"
-challenge_prompts = PackedStringArray("маленькая птица", "прыгать по траве", "зелёный лист", "есть яблоко")
-challenge_answers = PackedStringArray("a small bird", "jump on the grass", "a green leaf", "eat an apple")
-master_prompts = PackedStringArray("маленькая белая птица", "прыгать по зелёной траве", "маленький зелёный лист", "есть большое красное яблоко")
-master_answers = PackedStringArray("a small white bird", "jump on green grass", "a small green leaf", "eat a big red apple")
 title = "Хранитель леса"
 instruction = "Вспомни английские слова"
 prompts = PackedStringArray("дерево", "птица", "цветок", "маленький кролик", "зелёный лист", "красное яблоко", "прыгать", "пить", "спать", "расти")
 answers = PackedStringArray("tree", "bird", "flower", "a small rabbit", "a green leaf", "a red apple", "jump", "drink", "sleep", "grow")
+challenge_prompts = PackedStringArray("маленькая птица", "прыгать по траве", "зелёный лист", "есть яблоко")
+challenge_answers = PackedStringArray("a small bird", "jump on the grass", "a green leaf", "eat an apple")
+master_prompts = PackedStringArray("маленькая белая птица", "прыгать по зелёной траве", "маленький зелёный лист", "есть большое красное яблоко")
+master_answers = PackedStringArray("a small white bird", "jump on green grass", "a small green leaf", "eat a big red apple")
+id = "forest_review"
 
 [resource]
 script = ExtResource("level")
-id = "forest_boss"
-boss_combatant = ExtResource("enemy")
 display_name = "Хранитель леса"
 description = "Победи хранителя леса, повторяя знакомые английские слова."
 topic_tag = "Босс · повторение английского"
@@ -44,3 +45,5 @@ is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
 boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+boss_combatant = ExtResource("enemy")
+id = "forest_boss"

@@ -36,6 +36,43 @@ signal save_failed(reason: String)
 # --- Lifecycle ---
 
 func _ready() -> void:
-	Log.show_debug = false
 	is_debug_mode = false
 	super._ready()
+
+
+# --- Private ---
+
+func _get_debug_signals() -> Array[Signal]:
+	# Explicit trace catalog: signals are emitted and connected by other systems.
+	return [
+		answer_selected,
+		challenge_selected,
+		restart_requested,
+		battle_started,
+		battle_changed,
+		question_changed,
+		turn_started,
+		turn_presented,
+		battle_finished,
+		audio_toggle_requested,
+		audio_mute_changed,
+		map_requested,
+		zone_requested,
+		level_requested,
+		shop_requested,
+		loadout_requested,
+		dev_console_requested,
+		execute_dev_console_command,
+		dev_console_command_executed,
+		profile_changed,
+		cosmetic_purchase_requested,
+		cosmetic_equip_requested,
+		cosmetic_unequip_requested,
+		skill_equip_requested,
+		skill_purchase_requested,
+		skill_presented,
+		coin_pickup_presented,
+		player_health_presented,
+		player_stats_presented,
+		save_failed,
+	]

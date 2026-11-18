@@ -1,25 +1,28 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bmffgja07xija"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_mmjj7"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_b7jw6"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
-id = "robots_gaps"
-challenge_prompts = PackedStringArray("Робот видит препятствие и закрытую ___.", "Для начала работы нажми зелёную ___.", "Вращаясь на оси, ___ помогает тележке ехать.", "Механическая ___ поднимает деталь.")
-challenge_answers = PackedStringArray("door", "button", "wheel", "arm")
-master_prompts = PackedStringArray("Чтобы держать инструмент, робот использует механическую ___.", "Вращаясь вокруг оси, круглое ___ везёт тележку.", "Для запуска машины нужно нажать зелёную ___.", "Чтобы отпереть замок, поверни в нём подходящий ___.")
-master_answers = PackedStringArray("arm", "wheel", "button", "key")
 title = "Пробел в инструкции"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Вместо человека детали собирает ___.", "Чтобы тележка ехала, ей нужно круглое ___.", "В комнату входят через ___.", "Для запуска нажми красную ___.", "Детали хранятся в картонной ___.", "Детали хватает механическая ___.", "В тёмном цехе светит ___.", "Замок открывает подходящий ___.")
 answers = PackedStringArray("robot", "wheel", "door", "button", "box", "arm", "lamp", "key")
+challenge_prompts = PackedStringArray("Робот видит препятствие и закрытую ___.", "Для начала работы нажми зелёную ___.", "Вращаясь на оси, ___ помогает тележке ехать.", "Механическая ___ поднимает деталь.")
+challenge_answers = PackedStringArray("door", "button", "wheel", "arm")
+master_prompts = PackedStringArray("Чтобы держать инструмент, робот использует механическую ___.", "Вращаясь вокруг оси, круглое ___ везёт тележку.", "Для запуска машины нужно нажать зелёную ___.", "Чтобы отпереть замок, поверни в нём подходящий ___.")
+master_answers = PackedStringArray("arm", "wheel", "button", "key")
+id = "robots_gaps"
 
 [resource]
 script = ExtResource("level")
-id = "robots_gaps"
 display_name = "Пробел в инструкции"
 description = "В инструкциях фабрики пропали названия деталей. Заполни пропуски английскими словами."
 topic_tag = "Английский · слово в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
+id = "robots_gaps"

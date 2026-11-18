@@ -74,6 +74,7 @@ func _on_ui_hover() -> void:
 	if now - _last_hover < 100:
 		return
 	_last_hover = now
+	stop_sfx(Constants.Sfx.HOVER)
 	play_sfx(Constants.Sfx.HOVER, 0.02, PROFILE.ui_gain * 0.25)
 
 # --- Public ---
@@ -97,6 +98,9 @@ func play_map_music() -> void:
 
 
 func play_ui_sfx(id: Constants.Sfx = Constants.Sfx.CLICK) -> void:
+	# A new UI cue replaces its previous copy instead of building a delayed
+	# backlog during rapid browsing.
+	stop_sfx(id)
 	play_sfx(id, 0.035, PROFILE.ui_gain)
 
 func set_music_volume(value: float) -> void:
@@ -114,6 +118,9 @@ func set_sfx_volume(value: float) -> void:
 
 func play_battle_sfx(id: Constants.Sfx) -> void:
 	if _sfx_registry.get(id) != null:
+		# Six simultaneous spawns/status ticks need one cue, not six copies of
+		# the same stream that saturate the pool and play late on later turns.
+		stop_sfx(id)
 		play_sfx(id, 0.04, _volume)
 
 

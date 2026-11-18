@@ -82,7 +82,8 @@ func _run() -> void:
 	_check(EquipmentUtils.attack(PD.profile, DR.cosmetics) == 0 and EquipmentUtils.health(PD.profile, DR.cosmetics) == 0,
 		"Removing an item removes attack and HP bonuses")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	# Every skill loadout can finish with no purchases, with either challenge policy.
+	# Every loadout must beat the actual roster within its basic-hit-only bound,
+	# with no purchases and both challenge policies. HP/armor are species-specific.
 	for attack: SkillData in DR.loadout_skills():
 		if attack.slot.kind != Constants.SkillKind.ATTACK:
 			continue
@@ -97,15 +98,20 @@ func _run() -> void:
 						var config: BattleData = base.duplicate()
 						config.hit_damage += gear.x
 						config.equipment_armor = gear.y
+						var turn_budget: int = 0
+						for size: int in config.waves.sizes:
+							for slot: int in size:
+								var enemy: CombatantData = config.enemies[slot % config.enemies.size()]
+								turn_budget += ceili(float(enemy.max_health) / maxi(1, config.hit_damage - enemy.defense))
 						session.start(config, 1, 42, [attack, support, ultimate], DR.campaign.skill_slots)
-						while not session.is_finished() and session.turns < 80:
+						while not session.is_finished() and session.turns < turn_budget:
 							if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 								session.choose_challenge(accept)
 							else:
 								session.answer(session.options.find(session.entry))
 								session.finish_turn()
-						_check(session.state == Constants.BattleState.VICTORY and session.turns <= 66,
-							"Nine packs stay reachable and bounded for every gear/skill/challenge combination")
+						_check(session.state == Constants.BattleState.VICTORY and session.turns <= turn_budget,
+							"Nine packs beat the roster's basic-hit bound for every gear/skill/challenge combination")
 	AM.shutdown()
 	await get_tree().create_timer(0.1).timeout
 	print("Equipment tests: %d checks, %d failures" % [_checks, _failures])

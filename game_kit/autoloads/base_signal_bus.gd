@@ -15,13 +15,23 @@ func _ready() -> void:
 # --- Private ---
 
 func _subscribe_to_all_signals() -> void:
+	var traced_signals: Array[Signal] = _get_debug_signals()
 	for sig_info: Dictionary in get_signal_list():
 		var sig_name: String = sig_info.name
-		if _is_builtin_signal(sig_name):
+		if not traced_signals.has(Signal(self, sig_name)):
 			continue
 		var arg_count: int = sig_info.args.size()
 		connect(sig_name, _make_logger(sig_name, arg_count))
 		Log.log_debug(name, "Subscribed to signal: %s (args: %d)" % [sig_name, arg_count])
+
+
+func _get_debug_signals() -> Array[Signal]:
+	# Subclasses may supply typed event references instead of reflective discovery.
+	var result: Array[Signal] = []
+	for sig_info: Dictionary in get_signal_list():
+		if not _is_builtin_signal(sig_info.name):
+			result.append(Signal(self, sig_info.name))
+	return result
 
 
 func _make_logger(sig_name: String, arg_count: int) -> Callable:

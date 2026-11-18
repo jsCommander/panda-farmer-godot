@@ -19,7 +19,7 @@ static func accuracy(correct: int, total: int) -> int:
 
 static func number_shortcut(index: int) -> Shortcut:
 	var event: InputEventKey = InputEventKey.new()
-	event.physical_keycode = KEY_1 + index
+	event.physical_keycode = (KEY_1 + index) as Key
 	var shortcut: Shortcut = Shortcut.new()
 	shortcut.events = [event]
 	return shortcut

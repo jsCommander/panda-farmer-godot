@@ -86,10 +86,10 @@ func _run() -> void:
 		await _layout()
 		_check_layout()
 		if resolution == Vector2i(960, 540):
-			await _capture("01-dev-menu-960x540")
+			_capture("01-dev-menu-960x540")
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
-	await _capture("00-dev-menu")
+	_capture("00-dev-menu")
 	await _key(KEY_NONE, KEY_QUOTELEFT, false, false, 0x451)
 	_check(not map.dialog_manager.is_open and not get_tree().paused and map.menu_button.has_focus(),
 		"The physical Ё key closes the console; DialogManager restores pause and keyboard focus")
@@ -146,7 +146,7 @@ func _run() -> void:
 		get_window().size = resolution
 		await _layout()
 		_check_layout()
-	await _capture("02-dev-menu-confirmation")
+	_capture("02-dev-menu-confirmation")
 	await _key(KEY_ESCAPE)
 	_check(_console() != null and not _console().get_node("%ConfirmActions").visible
 		and PD.profile.serialize() == revealed and _commands.size() == commands_before,
@@ -174,7 +174,11 @@ func _run() -> void:
 		"External reset commands also refresh the existing UI through profile_changed")
 	await _click(codex.get_node("%CloseButton"))
 	var before_invalid: Dictionary = PD.profile.serialize()
-	_check(_execute(-1 as Constants.DevConsoleCommand) == ERR_INVALID_PARAMETER and PD.profile.serialize() == before_invalid,
+	var results_before_invalid: int = _results.size()
+	# Simulate an untyped external caller, not a valid member of the command enum.
+	SB.emit_signal(&"execute_dev_console_command", -1)
+	_check(_results.size() == results_before_invalid + 1 and _results.back().command == -1
+		and _results.back().error == ERR_INVALID_PARAMETER and PD.profile.serialize() == before_invalid,
 		"Unknown command ids are rejected without mutation")
 	_seed_purchases()
 	_check(PD.select_level(DR.campaign.all_levels().back().id), "The grant permits selecting the last campaign level")
@@ -212,7 +216,7 @@ func _run() -> void:
 	await _key(KEY_QUOTELEFT)
 	SB.answer_selected.emit(0)
 	_check(_console() != null and get_tree().paused and controller.session.turns == turns, "The shared modal contract pauses battle and blocks answers")
-	await _capture("03-dev-menu-over-battle")
+	_capture("03-dev-menu-over-battle")
 	await _key(KEY_QUOTELEFT)
 	_check(not get_tree().paused and not battle.dialog_manager.is_open, "Closing the console resumes a previously running battle")
 	await _click(battle.menu_button)
@@ -346,7 +350,7 @@ func _check_persistence(fresh: CampaignProfile) -> void:
 		and get_tree().paused and _console().get_node("%Feedback").text.begins_with("Не удалось сохранить"),
 		"A failed write reports through the result signal, keeps the dialog open and does not mutate the live profile")
 	_check_layout()
-	await _capture("04-dev-menu-save-error")
+	_capture("04-dev-menu-save-error")
 	await _key(KEY_ESCAPE)
 	SD.enabled = false
 	SD.save_path = SD.SAVE_PATH

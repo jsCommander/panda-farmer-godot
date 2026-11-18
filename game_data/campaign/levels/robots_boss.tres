@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://fxihr2cklt5m"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="5_vwhwc"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="8_xibsy"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_robot.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
+[ext_resource type="Texture2D" uid="uid://c8hxfe5ryspgk" path="res://assets/battle/boss_robot.svg" id="boss"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/combatant/robots_boss.tres" id="enemy"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" uid="uid://fybrspj0a27d" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
+[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -21,20 +24,18 @@ region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
-id = "robots_review"
-challenge_prompts = PackedStringArray("Робот строит новую дверь.", "Нажми кнопку и открой коробку.", "Тяжёлая коробка стоит у двери.", "Быстрый робот тянет тележку.")
-challenge_answers = PackedStringArray("The robot builds a new door.", "Press the button and open the box.", "The heavy box is by the door.", "The fast robot pulls the cart.")
-master_prompts = PackedStringArray("быстрый робот с тяжёлой коробкой", "Открой новую красную дверь.", "Медленно тяни большую коробку.", "Нажми кнопку у маленькой лампы.")
-master_answers = PackedStringArray("a fast robot with a heavy box", "Open the new red door.", "Slowly pull the big box.", "Press the button by the small lamp.")
 title = "Главный сборщик"
 instruction = "Вспомни английские слова"
 prompts = PackedStringArray("робот", "колесо", "кнопка", "быстрый робот", "тяжёлая коробка", "холодная вода", "строить", "открыть дверь", "тянуть", "нажать кнопку")
 answers = PackedStringArray("robot", "wheel", "button", "a fast robot", "a heavy box", "cold water", "build", "open the door", "pull", "press the button")
+challenge_prompts = PackedStringArray("Робот строит новую дверь.", "Нажми кнопку и открой коробку.", "Тяжёлая коробка стоит у двери.", "Быстрый робот тянет тележку.")
+challenge_answers = PackedStringArray("The robot builds a new door.", "Press the button and open the box.", "The heavy box is by the door.", "The fast robot pulls the cart.")
+master_prompts = PackedStringArray("быстрый робот с тяжёлой коробкой", "Открой новую красную дверь.", "Медленно тяни большую коробку.", "Нажми кнопку у маленькой лампы.")
+master_answers = PackedStringArray("a fast robot with a heavy box", "Open the new red door.", "Slowly pull the big box.", "Press the button by the small lamp.")
+id = "robots_review"
 
 [resource]
 script = ExtResource("level")
-id = "robots_boss"
-boss_combatant = ExtResource("enemy")
 display_name = "Главный сборщик"
 description = "Огромный робот охраняет выход с фабрики. Ответь на вопросы, чтобы панда разбила его механизмы."
 topic_tag = "Босс · повторение английского"
@@ -44,3 +45,5 @@ is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
 boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+boss_combatant = ExtResource("enemy")
+id = "robots_boss"

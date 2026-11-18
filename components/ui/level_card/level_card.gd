@@ -1,8 +1,13 @@
-extends BaseDialog
+class_name MapLevelCard extends VBoxContainer
 
 # --- Constants ---
 
 const TAG: PackedScene = preload("res://components/ui/topic_tag.tscn")
+
+# --- Signals ---
+
+signal close_requested
+signal play_requested(level_id: String)
 
 # --- @onready ---
 
@@ -23,16 +28,9 @@ var _zone: ZoneData
 # --- Lifecycle ---
 
 func _ready() -> void:
-	close_button.pressed.connect(func() -> void: close_dialog({}))
+	close_button.pressed.connect(close_requested.emit)
 	play_button.pressed.connect(_on_play_pressed)
 	SB.profile_changed.connect(_on_profile_changed)
-	close_button.grab_focus()
-
-
-func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		accept_event()
-		close_dialog({})
 
 # --- Handlers ---
 
@@ -43,16 +41,19 @@ func _on_profile_changed() -> void:
 
 func _on_play_pressed() -> void:
 	if _level != null and PD.profile.is_level_unlocked(_level.id, DR.campaign):
-		close_dialog({"level_id": _level.id})
+		play_requested.emit(_level.id)
 
 # --- Public ---
 
-func set_data(data: Dictionary) -> void:
-	_level = data.get("level") as CampaignLevelData
-	_zone = data.get("zone") as ZoneData
-	if _level == null and _zone == null:
-		close_dialog.call_deferred({})
-		return
+func show_level(level: CampaignLevelData) -> void:
+	_level = level
+	_zone = null
+	_refresh()
+
+
+func show_zone_gate(zone: ZoneData) -> void:
+	_level = null
+	_zone = zone
 	_refresh()
 
 
@@ -60,7 +61,7 @@ func set_data(data: Dictionary) -> void:
 
 
 func _refresh() -> void:
-	if _closing:
+	if not is_node_ready():
 		return
 	if _level != null:
 		var zone: ZoneData = DR.zone_for_level(_level.id)
@@ -70,7 +71,7 @@ func _refresh() -> void:
 			_show_zone_gate(zone)
 	elif _zone != null:
 		if PD.profile.is_zone_unlocked(DR.campaign.zones.find(_zone), DR.campaign):
-			close_dialog.call_deferred({})
+			close_requested.emit()
 			return
 		_show_zone_gate(_zone)
 

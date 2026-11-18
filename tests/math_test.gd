@@ -79,7 +79,11 @@ func _run() -> void:
 	SB.turn_started.connect(func(turn: BattleTurn) -> void: _last_turn = turn)
 	for lesson: CampaignLevelData in lessons:
 		for choices: int in 4:
-			controller.start(lesson.create_encounter(), DR.campaign.default_skills, DR.campaign.skill_slots)
+			# This tests solutions, HUD input and repeat questions, not late-game
+			# survival without equipment. Keep the reference fight/deck independent.
+			var config: BattleData = DR.level_by_id("meadow").create_encounter()
+			config.deck = lesson.deck
+			controller.start(config, DR.campaign.default_skills, DR.campaign.skill_slots)
 			var decisions: int = 0
 			var safety: int = 0
 			while not controller.session.is_finished() and safety < 120:
@@ -117,6 +121,9 @@ func _run() -> void:
 	controller.queue_free()
 	await get_tree().process_frame
 	AM.shutdown()
+	# The synchronous solver can occupy a whole long frame. Create the grace
+	# timer on the next frame so that old delta cannot expire it immediately.
+	await get_tree().process_frame
 	await get_tree().create_timer(0.1).timeout
 	print("Math tests: %d authored questions, %d checks, %d failures" % [_questions, _checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)

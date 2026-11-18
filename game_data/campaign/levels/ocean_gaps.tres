@@ -1,25 +1,28 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dja7uijq70xp5"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_4binx"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_fjbhk"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
-id = "ocean_gaps"
-challenge_prompts = PackedStringArray("Воздухом дышит и кормит детёныша молоком морской ___.", "Тело с восемью щупальцами есть у ___.", "Твёрдая пустая ___ осталась после моллюска.", "Солёное ___ соединяется с океаном.")
-challenge_answers = PackedStringArray("whale", "octopus", "shell", "sea")
-master_prompts = PackedStringArray("В океане воздухом дышит и кормит детёныша молоком огромный ___.", "Восемь щупалец помогают двигаться животному по имени ___.", "Краб идёт по дну, а по поверхности на вёслах плывёт ___.", "На пляже под ногами шуршат мелкие крупинки — это ___.")
-master_answers = PackedStringArray("whale", "octopus", "boat", "sand")
 title = "Послание с глубины"
 instruction = "Заполни пропуск английским словом"
 prompts = PackedStringArray("Жабрами под водой дышит ___.", "Боком по дну ходит ___ с клешнями.", "На берегу лежит пустая морская ___.", "Фонтан брызг выпускает огромный ___.", "По воде на вёслах плывёт ___.", "За пляжем до горизонта тянется синее ___.", "Под ногами на пляже шуршит ___.", "Восемь щупалец есть у ___.")
 answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
+challenge_prompts = PackedStringArray("Воздухом дышит и кормит детёныша молоком морской ___.", "Тело с восемью щупальцами есть у ___.", "Твёрдая пустая ___ осталась после моллюска.", "Солёное ___ соединяется с океаном.")
+challenge_answers = PackedStringArray("whale", "octopus", "shell", "sea")
+master_prompts = PackedStringArray("В океане воздухом дышит и кормит детёныша молоком огромный ___.", "Восемь щупалец помогают двигаться животному по имени ___.", "Краб идёт по дну, а по поверхности на вёслах плывёт ___.", "На пляже под ногами шуршат мелкие крупинки — это ___.")
+master_answers = PackedStringArray("whale", "octopus", "boat", "sand")
+id = "ocean_gaps"
 
 [resource]
 script = ExtResource("level")
-id = "ocean_gaps"
 display_name = "Послание с глубины"
 description = "В морском послании не хватает слов. Восстанови русские фразы, выбирая английские названия."
 topic_tag = "Английский · слово в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
+id = "ocean_gaps"

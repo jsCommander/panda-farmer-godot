@@ -39,7 +39,7 @@ func _run() -> void:
 		_check(map.map_ui.contains_pointer(button.get_global_transform_with_canvas() * (button.size * 0.5)),
 			"Shared action presses are excluded from map travel input: " + button.name)
 	_check_header_top(map.ui)
-	await _capture("00-map-header-top")
+	_capture("00-map-header-top")
 	await _click(map.menu_button)
 	_check(manager.is_open and get_tree().paused, "The map menu opens with a real pointer tap")
 	await _click(manager.current_dialog.get_node("Panel/Content/ResumeButton"))
@@ -53,29 +53,32 @@ func _run() -> void:
 			if markers.find(marker) < markers.find(other):
 				_check(marker.center_in(map.map_canvas).distance_to(other.center_in(map.map_canvas)) >= 128.0,
 					"Map touch targets never overlap: %s / %s" % [marker.level.id, other.level.id])
-	await _capture("01-larger-map-targets")
+	_capture("01-larger-map-targets")
 	# Press outside the old 72px square, through the GUI rather than emitting a signal.
 	await _click(markers[0], Vector2(6, 60))
-	_check(await _wait_for(func() -> bool: return manager.is_open),
+	_check(await _wait_for(func() -> bool: return map.map_ui.is_level_preview_visible() and not map._travelling),
 		"Padded edge tap opens the description after travel")
-	_check(get_tree().current_scene == map, "Selecting a point does not automatically start battle")
-	var dialog: BaseDialog = manager.current_dialog
+	_check(get_tree().current_scene == map and not manager.is_open and not get_tree().paused,
+		"Selecting a point shows a nonmodal preview without automatically starting battle")
+	var preview: MapLevelCard = map.map_ui.level_card
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1024, 768), Vector2i(1280, 720)]:
 		get_window().size = resolution
 		await _layout()
-		_check(dialog.get_node("LevelCard").get_global_rect().get_center().distance_to(get_viewport().get_visible_rect().get_center()) <= 1.0,
-			"An open level modal stays centered while resizing the window: " + str(resolution))
-	await _click(dialog.get_node("LevelCard/Content/LevelDescription"))
-	_check(manager.current_dialog == dialog and get_tree().current_scene == map,
+		var composition: Rect2 = preview.get_global_rect().merge(map.map_ui.panda_slot.get_global_rect())
+		_check(absf(composition.get_center().x - get_viewport().get_visible_rect().get_center().x) <= 1.0,
+			"The panda and open level preview stay centered together when resizing: " + str(resolution))
+	await _click(preview.level_description)
+	_check(map.map_ui.is_level_preview_visible() and get_tree().current_scene == map,
 		"Touching description text keeps the card open and does not start a battle")
-	await _click(dialog.get_node("LevelCard/Content/Heading/CloseButton"))
-	_check(not manager.is_open and manager.dialog_root.get_child_count() == 0, "Large close button removes the card scene")
+	await _click(preview.close_button)
+	_check(not map.map_ui.is_level_preview_visible() and manager.dialog_root.get_child_count() == 0,
+		"Large close button hides the preview without involving the modal manager")
 	map._selected = markers[0].level
 	map._show_card()
 	await _layout()
-	await _click(manager.current_dialog, Vector2(8, 8))
-	_check(not manager.is_open and not get_tree().paused and not map._travelling,
-		"Clicking outside the card dismisses the modal without moving the panda")
+	await _click(view, Vector2(8, view.size.y - 8))
+	_check(not map.map_ui.is_level_preview_visible() and not get_tree().paused and not map._travelling,
+		"Clicking empty map dismisses the preview without moving the panda")
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		get_window().size = resolution
 		await _layout()
@@ -84,28 +87,31 @@ func _run() -> void:
 			map._selected = lesson
 			map._show_card()
 			await _layout()
-			var card: Control = manager.current_dialog.get_node("LevelCard")
+			var card: Control = preview.get_node("LevelCard")
 			var play: Button = card.get_node("Content/PlayButton")
 			var close: Button = card.get_node("Content/Heading/CloseButton")
 			var bounds: Rect2 = Rect2(Vector2.ZERO, view.size)
 			_check(bounds.encloses(card.get_global_rect()), "Full card stays on screen at %s: %s (card %s, bounds %s)" % [resolution, lesson.id, card.get_global_rect(), bounds])
-			_check(card.get_global_rect().get_center().distance_to(bounds.get_center()) <= 1.0,
-				"Level descriptions and locked-location gates are centered regardless of marker or content: " + lesson.id)
+			var composition: Rect2 = card.get_global_rect().merge(map.map_ui.panda_slot.get_global_rect())
+			_check(absf(composition.get_center().x - bounds.get_center().x) <= 1.0
+				and card.get_global_rect().position.x > map.map_ui.panda_slot.get_global_rect().end.x
+				and not manager.is_open and not get_tree().paused,
+				"Descriptions and gates sit to the panda's right in one centered, nonmodal composition: " + lesson.id)
 			_check(not play.visible or (card.get_global_rect().encloses(play.get_global_rect()) and play.size.y >= 112),
 				"Large Play button stays inside the card: " + lesson.id)
 			_check(close.size.x >= 96 and close.size.y >= 96, "Large close target: " + lesson.id)
 			_check(card.get_node("Content/LevelDescription").get_theme_font_size("font_size") >= 32,
 				"Readable description text: " + lesson.id)
 			if lesson.id in ["meadow", "forest_adjectives", "pastures", "space_gaps", "numbers_boss"] and resolution.x == 960:
-				await _capture("02-small-screen-" + lesson.id)
-			manager.current_dialog.close_dialog({})
+				_capture("02-small-screen-" + lesson.id)
+			preview.close_button.pressed.emit()
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
 	map._selected = DR.campaign.zones[0].levels[0]
 	map._show_card()
 	await _layout()
 	# The Play button must still be the explicit way to enter the encounter.
-	await _click(manager.current_dialog.get_node("LevelCard/Content/PlayButton"))
+	await _click(preview.play_button)
 	var entered: bool = await _wait_for(func() -> bool: return get_tree().current_scene != null and get_tree().current_scene.name == "BattleLevel")
 	_check(entered, "Large Play button enters the selected battle")
 	if entered:
@@ -125,7 +131,7 @@ func _test_answers(level: Node) -> void:
 	var question: Control = hud.question_panel
 	var viewport_rect: Rect2 = hud.get_viewport().get_visible_rect()
 	_check_header_top(hud)
-	await _capture("00-battle-header-top")
+	_capture("00-battle-header-top")
 	_check(progress.get_global_rect().position.y > question.get_global_rect().end.y
 		and is_equal_approx(progress.get_global_rect().get_center().x, viewport_rect.get_center().x)
 		and viewport_rect.end.y - progress.get_global_rect().end.y <= 24.0,
@@ -139,7 +145,7 @@ func _test_answers(level: Node) -> void:
 		await _test_status_layout(hud)
 		_check_battle_header(hud)
 		if resolution == Vector2i(960, 540):
-			await _capture("00-battle-header-960x540")
+			_capture("00-battle-header-960x540")
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
 	await _click(level.menu_button)
@@ -165,7 +171,7 @@ func _test_answers(level: Node) -> void:
 				"No selection or previous feedback remains on the next question")
 			_check(answer.get_theme_stylebox("hover") == answer.get_theme_stylebox("normal"),
 				"A pointer left over an answer cannot look like a hint")
-		await _capture("03-after-correct" if correct else "04-after-mistake")
+		_capture("03-after-correct" if correct else "04-after-mistake")
 	# Genuine hints from the purchased support skill must still work, not hover states.
 	controller.start(controller.session.config, [DR.skills["fireball"], DR.skills["renewal"], DR.skills["meteor"]], DR.campaign.skill_slots)
 	for mistake: int in 3:

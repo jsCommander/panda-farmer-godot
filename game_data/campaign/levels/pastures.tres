@@ -1,25 +1,28 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://gg5q1chm1egh"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_0oeoc"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_m17gn"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="nouns"]
 script = ExtResource("deck")
-id = "robots_nouns"
-challenge_prompts = PackedStringArray("круглое колесо", "красная кнопка", "механическая рука", "тяжёлая коробка")
-challenge_answers = PackedStringArray("a round wheel", "a red button", "a mechanical arm", "a heavy box")
-master_prompts = PackedStringArray("большое круглое колесо", "маленькая красная кнопка", "большая механическая рука", "новая тяжёлая коробка")
-master_answers = PackedStringArray("a big round wheel", "a small red button", "a big mechanical arm", "a new heavy box")
 title = "Склад деталей"
 instruction = "Найди перевод"
 prompts = PackedStringArray("робот", "колесо", "дверь", "кнопка", "коробка", "рука", "лампа", "ключ")
 answers = PackedStringArray("robot", "wheel", "door", "button", "box", "arm", "lamp", "key")
+challenge_prompts = PackedStringArray("круглое колесо", "красная кнопка", "механическая рука", "тяжёлая коробка")
+challenge_answers = PackedStringArray("a round wheel", "a red button", "a mechanical arm", "a heavy box")
+master_prompts = PackedStringArray("большое круглое колесо", "маленькая красная кнопка", "большая механическая рука", "новая тяжёлая коробка")
+master_answers = PackedStringArray("a big round wheel", "a small red button", "a big mechanical arm", "a new heavy box")
+id = "robots_nouns"
 
 [resource]
 script = ExtResource("level")
-id = "pastures"
 display_name = "Склад деталей"
 description = "Разбираем детали и знакомимся с английскими словами о машинах."
 topic_tag = "Английский · существительные"
 encounter = ExtResource("balance")
 deck = SubResource("nouns")
+id = "pastures"

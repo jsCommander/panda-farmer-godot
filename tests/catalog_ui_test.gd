@@ -34,7 +34,7 @@ func _run() -> void:
 	var manager: DialogManager = map.dialog_manager
 	_check(map.ui.actions.get_child_count() == 3 and map.ui.actions.get_node_or_null("SkillsButton") == null,
 		"The map has one shop entrance, codex and menu, with no duplicate skills button")
-	await _capture("00-map-single-shop")
+	_capture("00-map-single-shop")
 	await _click(map.ui.get_node("%CodexButton"))
 	var codex: BaseDialog = manager.current_dialog
 	_check(codex != null and get_tree().paused, "Codex opens and pauses through a pointer press")
@@ -55,7 +55,7 @@ func _run() -> void:
 	_check_visible_labels(codex, ["Title", "ZoneName", "EnemyName", "Health", "Attack", "Defense", "ParameterValue", "Behavior", "UnknownSkills", "EnemyDescription", "Marker"],
 		"Codex")
 	_check_codex_layout(codex, Vector2i(1280, 720))
-	await _capture("01-codex-undiscovered")
+	_capture("01-codex-undiscovered")
 	for id: String in ["forest_goblin", "forest_mushroom_round", "forest_sprout_round", "forest_acorn"]:
 		PD.profile.encountered_enemies[id] = 1
 	SB.profile_changed.emit()
@@ -87,10 +87,10 @@ func _run() -> void:
 				"Shop ownership/equipment styling does not change the discovery-only codex")
 		_check(bounds.encloses(codex.get_node("%EnemyDescription").get_global_rect()), "Monster description stays on screen: " + str(resolution))
 		if resolution == Vector2i(960, 540):
-			await _capture("20-codex-960x540")
+			_capture("20-codex-960x540")
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
-	await _capture("02-codex-discovered")
+	_capture("02-codex-discovered")
 	await _click(codex._buttons["forest_boss"])
 	_check(codex.get_node("%EnemyName").text == "???" and codex.get_node("%Skills").get_child_count() == 0
 		and codex.get_node("%EnemyPortrait").self_modulate == Color.BLACK
@@ -126,7 +126,7 @@ func _run() -> void:
 	_check(PD.profile.serialize() == revealed_profile, "Browsing all thirty-five species does not mutate the profile")
 	get_window().size = Vector2i(1280, 720)
 	await _click(codex._buttons["forest_boss"])
-	await _capture("21-codex-boss")
+	_capture("21-codex-boss")
 	# Exercise more than one card without changing any authored monster or skill resource.
 	await _click(codex._buttons["forest_mushroom_round"])
 	var extra_skill: SkillDescription = load("res://components/ui/skill_description.tscn").instantiate()
@@ -137,11 +137,11 @@ func _run() -> void:
 		"A UI-only two-skill fixture exercises independent skill backplates without changing game data")
 	_check_codex_skill(extra_skill, DR.skills["heal"], enemy.attack)
 	_check_codex_layout(codex, Vector2i(1280, 720))
-	await _capture("22-codex-individual-skill-cards-test-fixture")
+	_capture("22-codex-individual-skill-cards-test-fixture")
 	get_window().size = Vector2i(960, 540)
 	await _layout()
 	_check_codex_layout(codex, Vector2i(960, 540))
-	await _capture("23-codex-individual-skill-cards-960x540-test-fixture")
+	_capture("23-codex-individual-skill-cards-960x540-test-fixture")
 	_check(PD.profile.serialize() == revealed_profile, "The multiple-card fixture leaves the profile unchanged")
 	get_window().size = Vector2i(1280, 720)
 	await _click(codex._buttons["forest_boss"])
@@ -183,7 +183,7 @@ func _run() -> void:
 	_check_equipped_markers(shop)
 	await _click(shop.get_node("%ItemAction"))
 	_check(PD.profile.serialize() == before, "A disabled shortage button cannot spend money or equip an item")
-	await _capture("12-item-missing-coins")
+	_capture("12-item-missing-coins")
 	_check_visible_labels(shop, ["Title", "ShopCoins", "ShopStars", "EquipmentHealth", "EquipmentAttack", "EquipmentDefense",
 		"HealthDelta", "AttackDelta", "DefenseDelta", "ItemName", "ItemDescription", "ItemHealth", "ItemAttack", "ItemDefense", "Marker"],
 		"Equipment")
@@ -193,7 +193,7 @@ func _run() -> void:
 		and shop.get_node("%ItemAction").icon == preload("res://assets/battle/icons/rough/coin.png"),
 		"An affordable purchase restores its price and coin icon on the same button")
 	await _layout()
-	await _capture("13-item-buy-price")
+	_capture("13-item-buy-price")
 	await _click(shop.get_node("%ItemAction"))
 	_check(PD.profile.coins == 935 and PD.profile.equipped_cosmetics.get(Constants.CosmeticSlot.HAND) == "sword",
 		"Only the explicit Buy action spends the listed price and equips the purchase")
@@ -243,10 +243,10 @@ func _run() -> void:
 		_check(shop.get_node("%PreviewSection").get_global_rect().encloses(shop.get_node("%PandaPreview").get_global_rect()),
 			"The panda preview fits inside its card: " + str(resolution))
 		if resolution == Vector2i(960, 540):
-			await _capture("09-equipment-960x540")
+			_capture("09-equipment-960x540")
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
-	await _capture("03-equipment-comparison")
+	_capture("03-equipment-comparison")
 	await _click(shop._buttons["demon_sword"])
 	_check(shop.get_node("%ItemAction").disabled and shop.get_node("%ItemAction").text == "Не хватает 24"
 		and shop.get_node("%ItemAction").icon == preload("res://assets/battle/icons/rough/star.png"),
@@ -254,7 +254,7 @@ func _run() -> void:
 	_check(shop.get_node("%ItemName").text == "???" and not shop.get_node("%ItemDescription").visible
 		and shop.get_node("%ItemHealth").text == "???" and shop.get_node("%ItemDefense").text == "???",
 		"Switching from an owned item to an unknown one clears the previous name, prose and bonuses")
-	await _capture("04-equipment-unknown")
+	_capture("04-equipment-unknown")
 	var wallet: int = PD.profile.coins
 	PD.profile.coins = 0
 	SB.profile_changed.emit()
@@ -263,7 +263,7 @@ func _run() -> void:
 		"The same button explains both resource shortages when both gates fail")
 	await _layout()
 	_check_equipment_layout(shop, Vector2i(1280, 720))
-	await _capture("11-item-missing-both")
+	_capture("11-item-missing-both")
 	PD.profile.coins = wallet
 	PD.profile.stars[DR.campaign.all_levels()[0].id] = 3
 	SB.profile_changed.emit()
@@ -283,7 +283,7 @@ func _run() -> void:
 	_check(loadout.get_node("%SkillBehavior").text == SkillText.behavior(DR.skills["lightning"])
 		and loadout.get_node("%SkillStats").get_child(0).get_node("ParameterValue").text == "4",
 		"Skill rules are on the right and numerical damage is below the picture")
-	await _capture("05-skills-attack")
+	_capture("05-skills-attack")
 	var skill_wallet: int = PD.profile.coins
 	PD.profile.coins = 0
 	SB.profile_changed.emit()
@@ -293,7 +293,7 @@ func _run() -> void:
 		"Skill coin shortages are on the same compact button as equipment shortages")
 	await _click(loadout.get_node("%SkillAction"))
 	_check(PD.profile.serialize() == before, "A disabled skill purchase cannot spend coins or change the slot")
-	await _capture("14-skill-missing-coins")
+	_capture("14-skill-missing-coins")
 	PD.profile.coins = skill_wallet
 	SB.profile_changed.emit()
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(1920, 1080)]:
@@ -311,7 +311,7 @@ func _run() -> void:
 			_check(loadout.get_node("%CatalogSection").get_global_rect().encloses(tile.get_global_rect()),
 				"Skill tiles fit the catalog card without clipping: " + str(resolution))
 		if resolution == Vector2i(960, 540):
-			await _capture("08-skills-960x540")
+			_capture("08-skills-960x540")
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
 	await _click(loadout.get_node("%SkillAction"))
@@ -330,7 +330,7 @@ func _run() -> void:
 	_check(PD.profile.serialize() == before and loadout.get_node("%SkillAction").text == "Назначить",
 		"Selecting an owned skill previews it without moving the equipped checkmark")
 	_check_skill_markers(loadout)
-	await _capture("19-skill-ownership-and-equipment")
+	_capture("19-skill-ownership-and-equipment")
 	await _click(loadout.get_node("%SkillAction"))
 	_check(PD.profile.skill_slots[0] == "fireball" and PD.profile.coins == before.coins,
 		"Explicitly assigning an owned skill moves the checkmark without charging again")
@@ -342,14 +342,14 @@ func _run() -> void:
 	await _click(loadout.get_node("%Slot2Button"))
 	_check(loadout._buttons.size() == 3 and loadout._selected_slot == 1, "Support slot filters to three matching skills")
 	await _click(loadout._buttons["shield"])
-	await _capture("06-skills-support")
+	_capture("06-skills-support")
 	await _click(loadout.get_node("%Slot3Button"))
 	_check(loadout._buttons.size() == 3, "Ultimate slot filters to three matching skills")
 	await _click(loadout._buttons["ice"])
 	_check(loadout.get_node("%SkillAction").disabled and loadout.get_node("%SkillAction").text == "Не хватает 3"
 		and loadout.get_node("%SkillAction").icon == preload("res://assets/battle/icons/rough/star.png"),
 		"Skill star shortages use the star icon directly on the action")
-	await _capture("07-skills-ultimate")
+	_capture("07-skills-ultimate")
 	skill_wallet = PD.profile.coins
 	PD.profile.coins = 0
 	SB.profile_changed.emit()
@@ -357,7 +357,7 @@ func _run() -> void:
 		"Skill purchases explain both resource shortages on one button")
 	await _layout()
 	_check_skill_layout(loadout, Vector2i(1280, 720))
-	await _capture("15-skill-missing-both")
+	_capture("15-skill-missing-both")
 	PD.profile.coins = skill_wallet
 	SB.profile_changed.emit()
 	before = PD.profile.serialize().duplicate(true)
@@ -372,13 +372,13 @@ func _run() -> void:
 				"Even the longest skill details keep the action visible: " + skill.id + " at " + str(resolution))
 			if resolution == Vector2i(1280, 720):
 				if skill.id == "meteor":
-					await _capture("16-skill-multiple-effects")
+					_capture("16-skill-multiple-effects")
 				elif skill.id == "fireball":
-					await _capture("17-skill-damage-and-ticks")
+					_capture("17-skill-damage-and-ticks")
 				elif skill.id == "thorns":
-					await _capture("18-skill-damage-and-charges")
+					_capture("18-skill-damage-and-charges")
 			elif resolution == Vector2i(960, 540) and skill.id == "meteor":
-				await _capture("24-skill-multiple-effects-960x540")
+				_capture("24-skill-multiple-effects-960x540")
 	get_window().size = Vector2i(1280, 720)
 	_check(PD.profile.serialize() == before, "Browsing every typed skill leaves the profile unchanged")
 	# The longest description must also fit when its explicit Assign action is visible.
@@ -394,7 +394,7 @@ func _run() -> void:
 			"The UI-only unequipped meteor fixture keeps its explicit action")
 		_check_skill_layout(loadout, resolution)
 		if resolution == Vector2i(960, 540):
-			await _capture("25-skill-multiple-effects-with-action-960x540-test-fixture")
+			_capture("25-skill-multiple-effects-with-action-960x540-test-fixture")
 	PD.profile.skill_slots.assign(before.skill_slots)
 	PD.profile.owned_skills.assign(before.owned_skills)
 	SB.profile_changed.emit()
@@ -428,7 +428,7 @@ func _run() -> void:
 		and shop.get_node("%PandaPreview").rig.hand_item.texture == DR.cosmetics["sword"].texture,
 		"Opening the shop selects the equipped hand item rather than the cheaper owned hat")
 	_check(PD.profile.serialize() == before, "Selecting the equipped item on open does not mutate the profile")
-	await _capture("10-shop-default-hand")
+	_capture("10-shop-default-hand")
 	await _click_tab(manager.current_dialog, 1)
 	_check(manager.current_dialog.get_node("%LoadoutPanel").visible, "The single shop entrance gives access to skills through its tab")
 	await _click(manager.current_dialog.get_node("%CloseButton"))

@@ -49,9 +49,13 @@ func _session(seed_value: int = 10, config: BattleData = CONFIG) -> BattleSessio
 	fixture.waves = null
 	fixture.hit_damage = 1
 	fixture.enemies = []
-	for enemy: CombatantData in config.enemies:
+	# Three neutral targets isolate this fixture from campaign roster changes.
+	for enemy: CombatantData in config.enemies.slice(0, 3):
 		var small_enemy: CombatantData = enemy.duplicate()
 		small_enemy.max_health = 2
+		small_enemy.attack = 1
+		small_enemy.defense = 0
+		small_enemy.skills = [DR.skills["basic_attack"]]
 		fixture.enemies.append(small_enemy)
 	session.start(fixture, 1, seed_value)
 	return session
@@ -180,6 +184,7 @@ func _test_level_integration() -> void:
 	config.replenish_enemies = false
 	config.waves = null
 	config.hit_damage = 1
+	config.enemies = _session().config.enemies
 	for enemy: CombatantData in config.enemies:
 		enemy.max_health = 2
 	var level: Node2D = LEVEL.instantiate()

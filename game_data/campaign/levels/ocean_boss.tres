@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
-[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://b6x7tad78e081"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="5_10gsk"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="8_ioi1s"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_kraken.svg" id="boss"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_parts_ocean.svg" id="parts"]
+[ext_resource type="Texture2D" uid="uid://b2r4tuhesulq7" path="res://assets/battle/boss_kraken.svg" id="boss"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/combatant/ocean_boss.tres" id="enemy"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" uid="uid://sysk6gvwia1e" path="res://assets/battle/boss_parts_ocean.svg" id="parts"]
+[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
 
 [sub_resource type="AtlasTexture" id="part_left"]
 atlas = ExtResource("parts")
@@ -21,20 +24,18 @@ region = Rect2(340, 0, 170, 170)
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
-id = "ocean_review"
-challenge_prompts = PackedStringArray("Маленькая рыба плывёт под лодкой.", "У кита длинный хвост.", "Осьминог прячется в глубоком море.", "Найди ракушку в песке.")
-challenge_answers = PackedStringArray("The small fish swims under the boat.", "The whale has a long tail.", "The octopus hides in the deep sea.", "Find a shell in the sand.")
-master_prompts = PackedStringArray("Кит больше рыбы, но дышит воздухом.", "Осьминог сменил цвет, чтобы спрятаться.", "Помоги рыбе вернуться в глубокую воду.", "Мы нашли ракушку там, где был краб.")
-master_answers = PackedStringArray("The whale is bigger than the fish, but breathes air.", "The octopus changed colour to hide.", "Help the fish return to deep water.", "We found a shell where the crab was.")
 title = "Кракен глубин"
 instruction = "Вспомни английские слова"
 prompts = PackedStringArray("рыба", "ракушка", "осьминог", "длинный хвост", "глубокое море", "маленькая рыба", "плавать", "нырять", "найти ракушку", "рыба плывёт")
 answers = PackedStringArray("fish", "shell", "octopus", "a long tail", "a deep sea", "a small fish", "swim", "dive", "find a shell", "the fish swims")
+challenge_prompts = PackedStringArray("Маленькая рыба плывёт под лодкой.", "У кита длинный хвост.", "Осьминог прячется в глубоком море.", "Найди ракушку в песке.")
+challenge_answers = PackedStringArray("The small fish swims under the boat.", "The whale has a long tail.", "The octopus hides in the deep sea.", "Find a shell in the sand.")
+master_prompts = PackedStringArray("Кит больше рыбы, но дышит воздухом.", "Осьминог сменил цвет, чтобы спрятаться.", "Помоги рыбе вернуться в глубокую воду.", "Мы нашли ракушку там, где был краб.")
+master_answers = PackedStringArray("The whale is bigger than the fish, but breathes air.", "The octopus changed colour to hide.", "Help the fish return to deep water.", "We found a shell where the crab was.")
+id = "ocean_review"
 
 [resource]
 script = ExtResource("level")
-id = "ocean_boss"
-boss_combatant = ExtResource("enemy")
 display_name = "Кракен глубин"
 description = "Победи кракена, повторяя слова о подводном мире."
 topic_tag = "Босс · повторение английского"
@@ -44,3 +45,5 @@ is_boss = true
 boss_texture = ExtResource("boss")
 boss_target_rig = ExtResource("target")
 boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
+boss_combatant = ExtResource("enemy")
+id = "ocean_boss"

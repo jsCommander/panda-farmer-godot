@@ -1,15 +1,14 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://components/ui/dialog_level/dialog_level.gd" id="script"]
+[ext_resource type="Script" path="res://components/ui/level_card/level_card.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
 [ext_resource type="PackedScene" path="res://components/ui/star_rating.tscn" id="rating"]
 
-[node name="LevelDialog" type="CenterContainer"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="LevelPreview" type="VBoxContainer"]
+custom_minimum_size = Vector2(760, 0)
+size_flags_vertical = 4
 mouse_filter = 0
 script = ExtResource("script")
 

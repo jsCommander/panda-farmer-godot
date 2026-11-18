@@ -13,6 +13,11 @@ const DEV_CONSOLE: PackedScene = preload("res://components/ui/dialog_dev_console
 @onready var dialog_manager: DialogManager = ui.dialog_manager
 @onready var menu_button: Button = ui.menu_button
 
+# --- State ---
+
+var _quitting: bool = false
+var _previous_auto_accept_quit: bool = true
+
 
 # --- Lifecycle ---
 
@@ -21,6 +26,13 @@ func _ready() -> void:
 	ui.set_battle_mode(in_battle)
 	ui.pause_requested.connect(open_pause)
 	SB.dev_console_requested.connect(open_dev_console)
+	_previous_auto_accept_quit = get_tree().auto_accept_quit
+	get_tree().auto_accept_quit = false
+	get_window().close_requested.connect(quit_game)
+
+
+func _exit_tree() -> void:
+	get_tree().auto_accept_quit = _previous_auto_accept_quit
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -35,7 +47,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 # --- Public ---
 
 func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
-	if dialog_manager.is_open:
+	if _quitting or dialog_manager.is_open:
 		return {}
 	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
 	var result: Dictionary = await dialog_manager.open_dialog(scene, data, true)
@@ -59,4 +71,17 @@ func open_pause() -> void:
 	elif result.get("map"):
 		SB.map_requested.emit()
 	elif result.get("exit"):
-		get_tree().quit()
+		quit_game()
+
+
+func quit_game() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	get_tree().paused = true
+	AM.shutdown()
+	await get_tree().process_frame
+	# MP3 stop requests need an audio/update cycle before the tree is destroyed.
+	# A nonblocking, real-time grace period also works when exiting a paused game.
+	await get_tree().create_timer(0.1, true, false, true).timeout
+	get_tree().quit()

@@ -130,7 +130,7 @@ func _test_ui() -> void:
 	for slot: int in 6:
 		var enemy: BattleFighter = level.get_node("Arena/Enemy%d" % (slot + 1))
 		_check(not enemy.clickable.input_pickable and not enemy.answer_button.visible, "No monster has an answer button or selectable body")
-		_check(enemy.position == Vector2(950 + (slot % 3) * 350, 750 + (slot / 3) * 250), "Enemy slot belongs to a two-row, three-column grid")
+		_check(enemy.position == Vector2(950 + (slot % 3) * 350, 650 + floori(slot / 3.0) * 250), "Enemy slot belongs to the authored two-row, three-column grid")
 	await _click_at(Vector2(950, 650))
 	_check(controller.session.turns == 0, "Clicking the monster does not answer or select a target")
 	await _capture("01-one-enemy")

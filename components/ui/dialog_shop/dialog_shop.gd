@@ -113,8 +113,8 @@ func _refresh() -> void:
 	shop_stars.text = str(PD.profile.total_stars())
 	for id: String in _buttons:
 		var item: CosmeticData = DR.cosmetics[id]
-		var owned: bool = PD.profile.owned_cosmetics.has(id)
-		_buttons[id].configure(item.texture, item.display_name, not owned, PD.profile.equipped_cosmetics.get(item.slot) == id, owned)
+		var item_owned: bool = PD.profile.owned_cosmetics.has(id)
+		_buttons[id].configure(item.texture, item.display_name, not item_owned, PD.profile.equipped_cosmetics.get(item.slot) == id, item_owned)
 		_buttons[id].set_pressed_no_signal(id == _selected_id)
 	var selected: CosmeticData = DR.cosmetics[_selected_id]
 	var owned: bool = PD.profile.owned_cosmetics.has(_selected_id)
