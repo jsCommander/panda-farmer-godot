@@ -1,0 +1,85 @@
+{
+  "sources": {
+    "impact-sounds": {"title": "Impact Sounds", "author": "Kenney", "url": "https://kenney.nl/assets/impact-sounds", "mirror": "https://gamesounds.xyz/?dir=Kenney%27s%20Sound%20Pack/Impact%20Sounds"},
+    "foley-sounds": {"title": "Foley Sounds", "author": "Kenney", "url": "https://gamesounds.xyz/?dir=Kenney%27s%20Sound%20Pack/Foley%20Sounds"},
+    "rpg-audio": {"title": "RPG Audio", "author": "Kenney", "url": "https://kenney.nl/assets/rpg-audio", "mirror": "https://gamesounds.xyz/?dir=Kenney%27s%20Sound%20Pack/RPG%20Audio"},
+    "interface-sounds": {"title": "Interface Sounds", "author": "Kenney", "url": "https://kenney.nl/assets/interface-sounds", "mirror": "https://gamesounds.xyz/?dir=Kenney%27s%20Sound%20Pack/Interface%20Sounds"},
+    "ui-audio": {"title": "UI Audio", "author": "Kenney", "url": "https://kenney.nl/assets/ui-audio", "mirror": "https://gamesounds.xyz/?dir=Kenney%27s%20Sound%20Pack/UI%20Audio"},
+    "music-jingles": {"title": "Music Jingles", "author": "Kenney", "url": "https://kenney.nl/assets/music-jingles", "mirror": "https://gamesounds.xyz/?dir=Kenney%27s%20Sound%20Pack/Music%20Jingles"},
+    "magic-spell-sfx": {"title": "Magic Spell SFX", "author": "JaggedStone", "url": "https://opengameart.org/content/magic-spell-sfx"},
+    "freeze-spell": {"title": "Freeze Spell", "author": "artisticdude", "url": "https://opengameart.org/content/freeze-spell-0"},
+    "teleport-spell": {"title": "Teleport Spell", "author": "Ogrebane", "url": "https://opengameart.org/content/teleport-spell"}
+  },
+  "categories": [
+    {"id": "hit", "title": "Удар", "section": "game", "note": "Попадание / столкновение. Три характера: обычный, тяжёлый и металлический.", "variants": [
+      {"title": "Обычный удар", "description": "Кандидат для частого попадания без оружейного звона.", "source": "impact-sounds", "file": "impactPunch_medium_000.ogg"},
+      {"title": "Тяжёлый удар", "description": "Альтернатива для сильного попадания или критического удара.", "source": "impact-sounds", "file": "impactPunch_heavy_001.ogg"},
+      {"title": "Звон оружия", "description": "Металлическое столкновение меча; более оружейный характер.", "source": "foley-sounds", "file": "Swords/swordMetal3.ogg"}
+    ]},
+    {"id": "whoosh", "title": "Взмах / рывок", "section": "game", "note": "Движение до попадания: взмах, быстрый перелёт или рывок.", "variants": [
+      {"title": "Взмах 01", "description": "Первый вариант воздушного движения из Foley Sounds.", "source": "foley-sounds", "file": "Woosh/woosh1.ogg"},
+      {"title": "Взмах 04", "description": "Другой тембр движения из того же набора.", "source": "foley-sounds", "file": "Woosh/woosh4.ogg"},
+      {"title": "Взмах лезвия", "description": "Предметный вариант для оружия вместо чистого whoosh.", "source": "rpg-audio", "file": "knifeSlice2.ogg"}
+    ]},
+    {"id": "magic", "title": "Магия", "section": "game", "note": "Три разных направления: тональное заклинание, заморозка и телепорт.", "variants": [
+      {"title": "Тональное заклинание", "description": "Обработанная последовательность нот от JaggedStone.", "source": "magic-spell-sfx", "file": "magical_2.ogg"},
+      {"title": "Заморозка", "description": "Отдельный эффект ледяного заклинания для Summoning Wars.", "source": "freeze-spell", "file": "freeze.wav"},
+      {"title": "Телепорт", "description": "Эффект перемещения; можно примерить на каст или появление.", "source": "teleport-spell", "file": "teleport.wav"}
+    ]},
+    {"id": "landing", "title": "Приземление / прыжок", "section": "game", "note": "Контакт с землёй или телегой после прыжка. Это не звук отталкивания.", "variants": [
+      {"title": "Мягкий контакт", "description": "Мягкий удар для приземления персонажа или овечки.", "source": "impact-sounds", "file": "impactSoft_medium_001.ogg"},
+      {"title": "Предметное падение", "description": "Падение кожаного предмета — альтернатива сухому удару.", "source": "rpg-audio", "file": "dropLeather.ogg"},
+      {"title": "Деревянная телега", "description": "Удар по дереву, если важен материал поверхности.", "source": "impact-sounds", "file": "impactWood_medium_002.ogg"}
+    ]},
+    {"id": "footstep", "title": "Шаги", "section": "game", "note": "По одному образцу для выбора тембра. После выбора нужны соседние вариации, а не один звук на каждый шаг.", "variants": [
+      {"title": "По траве", "description": "Контакт с травой для фермы и открытых локаций.", "source": "impact-sounds", "file": "footstep_grass_000.ogg"},
+      {"title": "Мягкая поверхность", "description": "Ковровый шаг как кандидат для менее заметного движения.", "source": "impact-sounds", "file": "footstep_carpet_000.ogg"},
+      {"title": "RPG-шаг", "description": "Альтернативный шаг из предметного RPG-набора.", "source": "rpg-audio", "file": "footstep04.ogg"}
+    ]},
+    {"id": "reward", "title": "Звезда / награда", "section": "game", "note": "Звезда, монета, подбор предмета. Не длинная фанфара на каждую награду.", "variants": [
+      {"title": "Монеты", "description": "Предметный звук денег; подходит также для покупки.", "source": "rpg-audio", "file": "handleCoins.ogg"},
+      {"title": "Стеклянный сигнал", "description": "Вариант из серии glass для звёзд и небольших наград.", "source": "interface-sounds", "file": "glass_001.ogg"},
+      {"title": "Щипковый сигнал", "description": "Вариант pluck вместо монетного или стеклянного тембра.", "source": "interface-sounds", "file": "pluck_001.ogg"}
+    ]},
+    {"id": "correct", "title": "Правильный ответ", "section": "game", "note": "На замену текущему powerUp.wav. Для частой обратной связи, не для конца уровня.", "variants": [
+      {"title": "Подтверждение 01", "description": "Первый вариант из серии confirmation.", "source": "interface-sounds", "file": "confirmation_001.ogg"},
+      {"title": "Подтверждение 04", "description": "Альтернативная интонация положительной обратной связи.", "source": "interface-sounds", "file": "confirmation_004.ogg"},
+      {"title": "Сигнал выбора", "description": "Более нейтральный вариант из серии select.", "source": "interface-sounds", "file": "select_003.ogg"}
+    ]},
+    {"id": "incorrect", "title": "Ошибка / неверный ответ", "section": "game", "note": "На замену текущему explosion.wav. Сравни с успехом: сигналы не должны путаться.", "variants": [
+      {"title": "Ошибка 01", "description": "Специальный интерфейсный сигнал ошибки, без взрыва.", "source": "interface-sounds", "file": "error_001.ogg"},
+      {"title": "Ошибка 04", "description": "Альтернативный сигнал из серии error.", "source": "interface-sounds", "file": "error_004.ogg"},
+      {"title": "Вопрос вместо наказания", "description": "Вариант question для более нейтрального «попробуй ещё».", "source": "interface-sounds", "file": "question_002.ogg"}
+    ]},
+    {"id": "complete", "title": "Раунд / уровень завершён", "section": "game", "note": "Короткая музыкальная отбивка для редкого события; не на каждый правильный ответ.", "variants": [
+      {"title": "Пиццикато", "description": "Отбивка в щипковом оркестровом тембре.", "source": "music-jingles", "file": "Audio (Pizzicato)/jingles-pizzicato_00.ogg"},
+      {"title": "Стальной барабан", "description": "Та же музыкальная идея в тембре steel drum.", "source": "music-jingles", "file": "Audio (Steeldrum)/jingles-steel_00.ogg"},
+      {"title": "Саксофон", "description": "Духовой вариант для более характерной отбивки.", "source": "music-jingles", "file": "Audio (Saxophone)/jingles-saxophone_00.ogg"}
+    ]},
+    {"id": "ui_hover", "title": "UI · наведение / фокус", "section": "ui", "note": "Кнопки и перемещение фокуса. Необязательный звук: в игре его стоит делать очень тихим.", "variants": [
+      {"title": "Rollover", "description": "Специальный звук наведения из UI Audio.", "source": "ui-audio", "file": "rollover1.ogg"},
+      {"title": "Select", "description": "Альтернатива для смены выделенного элемента.", "source": "interface-sounds", "file": "select_007.ogg"},
+      {"title": "Tick", "description": "Тиковый вариант для навигации по списку.", "source": "interface-sounds", "file": "tick_001.ogg"}
+    ]},
+    {"id": "ui_click", "title": "UI · нажатие", "section": "ui", "note": "Самый частый UI-звук: сравни несколько раз подряд, чтобы проверить утомляемость.", "variants": [
+      {"title": "Click · Interface", "description": "Щелчок из более нового набора Interface Sounds.", "source": "interface-sounds", "file": "click_001.ogg"},
+      {"title": "Click · UI Audio", "description": "Другой характер щелчка из набора UI Audio.", "source": "ui-audio", "file": "click3.ogg"},
+      {"title": "Переключатель", "description": "Предметный вариант из серии switch.", "source": "interface-sounds", "file": "switch_003.ogg"}
+    ]},
+    {"id": "ui_confirm", "title": "UI · покупка / применить", "section": "ui", "note": "Покупка, экипировка и подтверждение действия в магазине.", "variants": [
+      {"title": "Подтверждение 02", "description": "Сигнал завершённого действия из серии confirmation.", "source": "interface-sounds", "file": "confirmation_002.ogg"},
+      {"title": "Подтверждение 03", "description": "Альтернативная интонация подтверждения.", "source": "interface-sounds", "file": "confirmation_003.ogg"},
+      {"title": "Переключение состояния", "description": "Toggle для применения или экипировки без фанфары.", "source": "interface-sounds", "file": "toggle_002.ogg"}
+    ]},
+    {"id": "ui_open", "title": "UI · открыть меню", "section": "ui", "note": "Открытие магазина, инвентаря или панели.", "variants": [
+      {"title": "Открытие", "description": "Специальный сигнал open.", "source": "interface-sounds", "file": "open_001.ogg"},
+      {"title": "Разворачивание", "description": "Сигнал maximize для появления панели.", "source": "interface-sounds", "file": "maximize_006.ogg"},
+      {"title": "Книга / каталог", "description": "Предметное открытие книги для магазина или инвентаря.", "source": "rpg-audio", "file": "bookOpen.ogg"}
+    ]},
+    {"id": "ui_back", "title": "UI · назад / закрыть", "section": "ui", "note": "Выход из магазина, отмена действия и закрытие панели.", "variants": [
+      {"title": "Назад", "description": "Сигнал back для возврата на предыдущий экран.", "source": "interface-sounds", "file": "back_001.ogg"},
+      {"title": "Закрытие", "description": "Альтернативный сигнал close.", "source": "interface-sounds", "file": "close_002.ogg"},
+      {"title": "Сворачивание", "description": "Сигнал minimize в пару к разворачиванию панели.", "source": "interface-sounds", "file": "minimize_006.ogg"}
+    ]}
+  ]
+}

@@ -60,6 +60,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-feedback", ["res://tests/battle_feedback_test.tscn"], [], r"Battle feedback: \d+ checks, 0 failures"),
+            ("audio", ["res://tests/audio_test.tscn"], [], r"Audio: \d+ checks, 0 failures"),
             ("particle-effects", ["res://tests/particle_effects_test.tscn"], [], r"Particle effects: \d+ checks, 0 failures"),
             ("forest-boss", ["res://tests/forest_boss_test.tscn"], [], r"Forest boss: \d+ checks, 0 failures"),
             ("battle-dialogs", ["res://tests/battle_dialogs_test.tscn"], [], r"Battle dialogs: \d+ checks, 0 failures"),

@@ -114,6 +114,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if turn.is_correct and not turn.is_skill_action:
+		AM.play_battle_sfx(Constants.Sfx.CORRECT)
 		AM.play_battle_sfx(Constants.Sfx.DASH)
 		combat_effect.dash(player.home_effect_position(), contact + _config.player.impact_offset,
 			_config.approach_duration + _config.impact_duration, _config.feedback.hit_color)
@@ -314,7 +315,8 @@ func _present_skill(activation: SkillActivation) -> void:
 
 
 func _skill_impact(activation: SkillActivation) -> void:
-	if activation.enemy_damage.any(func(amount: int) -> bool: return amount > 0):
+	var damaging: bool = activation.enemy_damage.any(func(amount: int) -> bool: return amount > 0)
+	if damaging:
 		hit_stop.play()
 	player.show_statuses(activation.shield, 0, activation.reflect_charges, activation.hint_charges,
 		0, 0, _player_poison_particle())
@@ -345,7 +347,8 @@ func _skill_impact(activation: SkillActivation) -> void:
 			_config.impact_effect_duration, false, activation.skill.icon_texture)
 	if activation.skill.slot.kind != Constants.SkillKind.SUPPORT:
 		shake(_config.shake_strength * (1.5 if activation.skill.slot.kind == Constants.SkillKind.ULTIMATE else 1.0))
-	AM.play_battle_sfx(Constants.Sfx.HIT)
+	if damaging:
+		AM.play_battle_sfx(Constants.Sfx.HIT)
 
 
 func _show_enemy_ailments(burn_turns: Array[int], poison_turns: Array[int], freeze: int) -> void:

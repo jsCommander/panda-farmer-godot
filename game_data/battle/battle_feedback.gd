@@ -3,6 +3,7 @@ class_name BattleFeedback extends Resource
 # --- Exports ---
 
 @export var hit_sound: AudioStream
+@export var correct_sound: AudioStream
 @export var block_sound: AudioStream
 @export var counter_sound: AudioStream
 @export var win_sound: AudioStream

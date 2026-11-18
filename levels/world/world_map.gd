@@ -40,6 +40,8 @@ func _ready() -> void:
 	camera.browsing_started.connect(_on_selection_dismissed)
 	map_canvas.level_selected.connect(_on_level_selected)
 	panda_anchor.arrived.connect(_on_panda_arrived)
+	panda_anchor.stepped.connect(_on_panda_stepped)
+	panda_anchor.landed.connect(_on_panda_landed)
 	_points = map_canvas.points
 	if _points.is_empty():
 		return
@@ -49,6 +51,12 @@ func _ready() -> void:
 	panda_anchor.place(_points[_at_index].position)
 	_refresh()
 	camera.snap_to_target()
+
+
+func _exit_tree() -> void:
+	AM.stop_sfx(Constants.Sfx.FOOTSTEP)
+	AM.stop_sfx(Constants.Sfx.LANDING)
+	super._exit_tree()
 
 
 func _input(event: InputEvent) -> void:
@@ -135,9 +143,16 @@ func _on_level_selected(id: String) -> void:
 func _on_panda_arrived() -> void:
 	_at_index = _route_indices.back()
 	_travelling = false
-	AM.play_ui_sfx(Constants.Sfx.EQUIP)
 	if _selected == _points[_at_index].level:
 		_show_card()
+
+
+func _on_panda_stepped() -> void:
+	AM.play_movement_sfx(Constants.Sfx.FOOTSTEP)
+
+
+func _on_panda_landed() -> void:
+	AM.play_movement_sfx(Constants.Sfx.LANDING)
 
 
 func _on_level_requested(id: String) -> void:
@@ -189,6 +204,7 @@ func _show_card() -> void:
 		_show_zone_gate(zone)
 		return
 	map_ui.show_level_preview(_selected)
+	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
@@ -196,10 +212,13 @@ func _show_zone_gate(zone: ZoneData) -> void:
 		return
 	_clear_selection()
 	map_ui.show_zone_gate(zone)
+	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
 
 
 func _clear_selection() -> void:
 	_selected = null
+	if map_ui.is_level_preview_visible():
+		AM.play_ui_sfx(Constants.Sfx.MENU_CLOSE)
 	map_ui.hide_level_preview()
 	map_canvas.set_selected(null)
 
