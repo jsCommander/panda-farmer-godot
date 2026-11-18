@@ -13,9 +13,9 @@ const EFFECT_ICONS: Dictionary[int, Texture2D] = {
 	SkillEffectData.Kind.REFLECT: preload("res://assets/battle/icons/skills/thorns.png"),
 	SkillEffectData.Kind.HINT: preload("res://assets/battle/icons/skills/renewal.png"),
 }
-const TICKS: Texture2D = preload("res://assets/battle/icons/rough/effect_ticks.svg")
-const CHARGES: Texture2D = preload("res://assets/battle/icons/rough/effect_charges.svg")
-const PIERCING: Texture2D = preload("res://assets/battle/icons/rough/armor_piercing.svg")
+const TICKS: Texture2D = preload("res://assets/battle/icons/rough/effect_ticks.png")
+const CHARGES: Texture2D = preload("res://assets/battle/icons/rough/effect_charges.png")
+const PIERCING: Texture2D = preload("res://assets/battle/icons/rough/armor_piercing.png")
 
 
 # --- Public ---

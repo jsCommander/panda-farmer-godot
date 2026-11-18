@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8xthiyty2iv1"
-path="res://.godot/imported/effect_ticks.svg-d51699276537c93ca22522643e126b1a.ctex"
+uid="uid://c14d2iprsqfj4"
+path="res://.godot/imported/book.png-aa8e4e5ee12c6d5235fb63b4f3790762.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/icons/rough/effect_ticks.svg"
-dest_files=["res://.godot/imported/effect_ticks.svg-d51699276537c93ca22522643e126b1a.ctex"]
+source_file="res://assets/battle/icons/rough/book.png"
+dest_files=["res://.godot/imported/book.png-aa8e4e5ee12c6d5235fb63b4f3790762.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

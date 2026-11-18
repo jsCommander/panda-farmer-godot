@@ -172,6 +172,21 @@ class ProjectConventionsTest(unittest.TestCase):
         self.assertIn("%Button", code)
         self.assertEqual(code.count("\n"), 2)
 
+    def test_ui_icons_are_png_not_svg(self) -> None:
+        icon_directory = ROOT / "assets/battle/icons"
+        self.assertEqual(list(icon_directory.rglob("*.svg")), [], "Generate missing UI icons with scripts/art/openai_image.py")
+        for path in icon_directory.rglob("*.png"):
+            with self.subTest(icon=path.relative_to(ROOT)):
+                self.assertEqual(path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n", "Icons must be real PNG files, not renamed SVGs")
+        for directory in SOURCE_DIRS:
+            for path in (ROOT / directory).rglob("*"):
+                if path.suffix not in (".gd", ".tscn", ".tres"):
+                    continue
+                for icon in re.findall(r'res://assets/battle/icons/[^"\s]+', path.read_text()):
+                    with self.subTest(source=path.relative_to(ROOT), icon=icon):
+                        self.assertTrue(icon.endswith(".png"), "Gameplay/UI icons must use generated PNG artwork")
+                        self.assertTrue((ROOT / icon.removeprefix("res://")).is_file(), "Referenced icon must exist")
+
 
 if __name__ == "__main__":
     print(f"Checking project conventions across {len(scripts())} GDScript files", flush=True)

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://components/ui/level_card/level_card.tscn" id="level_card"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/panda_status.tscn" id="panda_status"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.png" id="book"]
 
 [node name="MapUI" instance=ExtResource("base")]
 script = ExtResource("script")

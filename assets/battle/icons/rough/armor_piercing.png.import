@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f0ui3cxcg8xk"
-path="res://.godot/imported/book.svg-79b3e1f19266ada4cf4f8ccb7453e92e.ctex"
+uid="uid://dj5nmqkg6x7tf"
+path="res://.godot/imported/armor_piercing.png-a32bc4e208f908d2dd5b28c8cf3012c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/icons/rough/book.svg"
-dest_files=["res://.godot/imported/book.svg-79b3e1f19266ada4cf4f8ccb7453e92e.ctex"]
+source_file="res://assets/battle/icons/rough/armor_piercing.png"
+dest_files=["res://.godot/imported/armor_piercing.png-a32bc4e208f908d2dd5b28c8cf3012c0.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

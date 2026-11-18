@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_codex/dialog_codex.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.svg" id="book"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.png" id="book"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]

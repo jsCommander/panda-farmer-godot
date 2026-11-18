@@ -9,6 +9,39 @@ overwrites source/output files. See `OPENAI_IMAGES.ru.md` for setup and examples
 `openai_enemy_style.prompt.txt` adapts our approved style to transparent output.
 The Draw Things prompts and existing art below are retained as provenance.
 
+## Supplemental UI icons (OpenAI v1, connected)
+
+The four hand-authored SVG additions have been replaced with actual image-model
+outputs: `book`, `effect_ticks`, `effect_charges` and `armor_piercing`, installed
+as transparent 256×256 PNGs under `assets/battle/icons/rough/`. The book is shared
+by the map codex button and codex header; the other three icons represent answer
+duration, remaining activations and partial armor piercing in skill parameters.
+No SVG rasterization was used. Gameplay, values and approved UI geometry are unchanged.
+
+All four were generated through `scripts/art/openai_image.py edit`, with the four
+actual original style-reference PNGs plus the approved forest background.
+Settings: `gpt-image-2.6-sunburst`, high quality, medium complexity, transparent
+1024×1024. Four successful one-shot requests, no retries or rerolls. Local work
+only cleaned exterior alpha and normalized each silhouette to a 224 px maximum
+inside a 256×256 canvas, using the accepted heal/shield preparation procedure.
+Prompts: `openai_feedback_icon_style.prompt.txt` and
+`openai_ui_supplement_assets.json`. Originals, per-request metadata, hashes,
+installation record and 256/48 px review: ignored
+`releases/art-openai/ui-supplement-v1/`.
+
+The four replaced SVGs and three unused legacy SVG icons (attack, defense and
+coin) are removed. `assets/battle/icons/` contains only generated PNG icons and
+their import settings. The original user-authored application icon and older
+non-icon boss/background artwork are not part of this replacement and are retained.
+`AGENTS.md` records the generated-art requirement; project convention checks
+reject SVGs in the icon directory and missing/non-PNG icon references.
+
+Verification with Godot 4.7.2 and `-- --test-profile`: convention checks pass;
+normal import/map/battle/navigation/UI diagnostics are clean, including shutdown.
+The graphical catalog runner passes **10416 checks / 0 failures**. Actual rendered
+map, codex and skill-parameter screenshots are under ignored
+`releases/ui-review/ui-icons-generated-v1/`. Real saves were not accessed.
+
 ## All-zone battle art (OpenAI v1, generated and connected)
 
 See `ZONE_BATTLES.ru.md` and `openai_zone_battle_assets.json` for six ordinary

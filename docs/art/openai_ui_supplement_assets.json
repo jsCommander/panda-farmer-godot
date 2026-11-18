@@ -1,0 +1,30 @@
+{
+  "style_prompt": "docs/art/openai_feedback_icon_style.prompt.txt",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "complexity": "medium",
+  "size": "1024x1024",
+  "background": "transparent",
+  "icons": [
+    {
+      "key": "book",
+      "name": "Бестиарий",
+      "subject": "One OPEN CREAM BOOK with a chunky SKY-BLUE COVER visible around its edges. Front-facing, two broad slightly uneven pages, one bold black center-fold stroke and at most one short dark stroke on each page. This is the bestiary / creature catalog button, NOT a spell book: no lightning bolt, creature, face, letters, numbers, writing, bookmark, stars, decorative emblem or surrounding tile. Keep it broad, compact and immediately readable as a book at 40 px."
+    },
+    {
+      "key": "effect_ticks",
+      "name": "Длительность эффекта в ответах",
+      "subject": "One chunky upright HOURGLASS for effect duration. Two broad blunt dark-brown horizontal end caps, cream glass pinched clearly at the middle, and two simple GOLDEN-YELLOW sand triangles, one in the upper chamber and one in the lower chamber. Thick imperfect black outline. Flat front view, compact silhouette. No clock face, hands, numerals, writing, arrows, particles, decorative stand, glow or backing tile. The game draws the answer count separately next to this icon."
+    },
+    {
+      "key": "effect_charges",
+      "name": "Оставшиеся срабатывания",
+      "subject": "One chunky horizontal BATTERY symbol representing remaining effect charges / activations. Broad cream rounded rectangular body, a short blunt terminal on its RIGHT edge, and exactly TWO large LEAFY-GREEN vertical filled charge bars inside. Thick rough black outer contour, flat front view. The rectangular shape belongs to the battery itself, NOT a separate UI tile. No plus/minus marks, lightning bolt, numerals, text, extra bars, wires, shine, glow or background. The game draws the number of activations separately."
+    },
+    {
+      "key": "armor_piercing",
+      "name": "Пробитие брони",
+      "subject": "One compact ARMOR-PIERCING symbol: a broad SKY-BLUE SHIELD with a blunt bottom point, crossed and visibly pierced by ONE thick GOLDEN-YELLOW ARROW running diagonally from lower-left to upper-right. The arrow has a broad triangular head protruding just beyond the shield's upper-right edge and a short chunky shaft visible at lower-left. Thick imperfect black contours, simple flat colors. Only this shield-and-arrow combined silhouette. No additional shield emblem, cracks, shrapnel, sparks, metal texture, letters, numerals, damage burst, glow or backing tile. Make the arrow unmistakeable at 40 px."
+    }
+  ]
+}

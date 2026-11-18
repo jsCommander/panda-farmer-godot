@@ -34,10 +34,14 @@ func _run() -> void:
 	var manager: DialogManager = map.dialog_manager
 	_check(map.ui.actions.get_child_count() == 3 and map.ui.actions.get_node_or_null("SkillsButton") == null,
 		"The map has one shop entrance, codex and menu, with no duplicate skills button")
+	_check(map.ui.get_node("%CodexButton").icon == preload("res://assets/battle/icons/rough/book.png"),
+		"The map's codex button uses the generated book PNG")
 	_capture("00-map-single-shop")
 	await _click(map.ui.get_node("%CodexButton"))
 	var codex: BaseDialog = manager.current_dialog
 	_check(codex != null and get_tree().paused, "Codex opens and pauses through a pointer press")
+	_check(codex.get_node("Book/Content/Header/Icon").texture == preload("res://assets/battle/icons/rough/book.png"),
+		"The codex header uses the same generated book PNG as its map button")
 	_check(codex._buttons.size() == 35 and codex.get_node("%Entries").get_child_count() == 5,
 		"All thirty-five species including bosses are grouped into five zones")
 	for zone: ZoneData in DR.campaign.zones:
@@ -833,6 +837,10 @@ func _check_visual_card(card: PanelContainer, art: Control, stats: Control, cont
 
 
 func _check_skill_parameters() -> void:
+	for icon: Texture2D in [SkillText.TICKS, SkillText.CHARGES, SkillText.PIERCING]:
+		_check(icon.resource_path.ends_with(".png") and icon.get_size() == Vector2(256, 256)
+			and icon.get_image().detect_alpha() != Image.ALPHA_NONE,
+			"Effect metrics use normalized, transparent generated PNG icons: " + icon.resource_path)
 	var expected: Dictionary = {
 		"fireball": ["2", "1", "2"], "lightning": ["4"], "drain": ["2", "+1"],
 		"poison": ["1", "1", "3"], "chain": ["3"], "heal": ["+2"], "shield": ["2"],
