@@ -4,6 +4,8 @@ class_name MapPanda extends Node2D
 # --- Signals ---
 
 signal arrived
+signal stepped
+signal landed
 
 # --- Exports ---
 
@@ -45,11 +47,6 @@ func travel(points: Array[Vector2]) -> void:
 	if points.is_empty():
 		arrived.emit()
 		return
-	_step = create_tween().set_loops()
-	_step.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_step.tween_property(rig, "position:y", _rest_position.y - 20.0, 0.12)
-	_step.tween_property(rig, "position:y", _rest_position.y, 0.12)
-	_travel = create_tween()
 	var previous: Vector2 = position
 	var total_distance: float = 0.0
 	var route: Array[Vector2] = [position]
@@ -63,6 +60,12 @@ func travel(points: Array[Vector2]) -> void:
 		_stop()
 		arrived.emit()
 		return
+	_step = create_tween().set_loops()
+	_step.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_step.tween_property(rig, "position:y", _rest_position.y - 20.0, 0.12)
+	_step.tween_property(rig, "position:y", _rest_position.y, 0.12)
+	_step.tween_callback(stepped.emit)
+	_travel = create_tween()
 	var total_duration: float = clampf(travel_duration * sqrt(total_distance / reference_travel_distance), travel_duration, max_travel_duration)
 	# Ease the entire trip, not each leg: intermediate markers never cause a stop.
 	_travel.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -70,6 +73,7 @@ func travel(points: Array[Vector2]) -> void:
 	_travel.tween_callback(func() -> void:
 		_step.kill()
 		rig.position = _rest_position
+		landed.emit()
 		arrived.emit())
 
 

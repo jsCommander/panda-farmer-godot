@@ -1,19 +1,34 @@
-[gd_resource type="Resource" script_class="AudioProfile" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="AudioProfile" load_steps=14 format=3]
 [ext_resource type="Script" path="res://game_data/audio/audio_profile.gd" id="1"]
 [ext_resource type="AudioStream" path="res://assets/audio/map_calm.mp3" id="map"]
 [ext_resource type="AudioStream" path="res://assets/audio/battle_bass.mp3" id="battle"]
-[ext_resource type="AudioStream" path="res://assets/audio/click.wav" id="click"]
-[ext_resource type="AudioStream" path="res://assets/audio/coin.wav" id="coin"]
-[ext_resource type="AudioStream" path="res://assets/audio/dash.mp3" id="dash"]
-[ext_resource type="AudioStream" path="res://assets/audio/explosion.wav" id="explosion"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.wav" id="click"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_hover.wav" id="hover"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_confirm.wav" id="confirm"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_open.wav" id="open"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_back.wav" id="close"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/reward.wav" id="coin"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/whoosh.wav" id="dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic.wav" id="magic"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/landing.wav" id="landing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep.wav" id="footstep"]
 [resource]
 script = ExtResource("1")
 map_music = ExtResource("map")
 battle_music = ExtResource("battle")
 click = ExtResource("click")
+hover = ExtResource("hover")
+confirm = ExtResource("confirm")
+menu_open = ExtResource("open")
+menu_close = ExtResource("close")
 coin = ExtResource("coin")
 dash = ExtResource("dash")
-explosion = ExtResource("explosion")
+magic = ExtResource("magic")
+landing = ExtResource("landing")
+footstep = ExtResource("footstep")
 music_gain = 0.28
 ui_gain = 0.35
+movement_gain = 0.22
+answer_gain = 0.6
+status_gain = 0.3
 crossfade_seconds = 0.45
