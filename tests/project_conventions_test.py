@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import unittest
@@ -186,6 +187,24 @@ class ProjectConventionsTest(unittest.TestCase):
             source = (ROOT / "components/effects" / name).read_text()
             self.assertNotRegex(source, r"\bdraw_(?:circle|arc|line|polyline|colored_polygon)\(",
                                 "Use generated particle textures, not substitute primitive artwork")
+
+    def test_forest_boss_uses_generated_png_poses(self) -> None:
+        manifest = json.loads((ROOT / "docs/art/openai_forest_boss_assets.json").read_text())
+        expected = {f"phase_{phase}{pose}.png" for phase in (1, 2, 3) for pose in ("", "_weakened")}
+        directory = ROOT / "assets/battle/bosses/forest"
+        self.assertEqual({path.name for path in directory.glob("*.png")}, expected)
+        self.assertEqual(list(directory.rglob("*.svg")), [])
+        self.assertEqual(len(manifest["assets"]), 6)
+        for asset in manifest["assets"]:
+            path = ROOT / asset["path"]
+            with self.subTest(pose=path.name):
+                self.assertEqual(path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset["sha256"])
+        effect = (ROOT / "components/effects/boss_phase_effect.gd").read_text()
+        self.assertNotIn("BattleParticleArt.IMPACT", effect,
+                         "Boss transformations use an organic aura, never a blown-up impact particle")
+        self.assertLessEqual(set(re.findall(r"BattleParticleArt\.([A-Z_]+)", effect)), {"HEAL_LEAF", "THORN"},
+                             "Treant transformation and summoning particles must be natural leaves/thorns only")
 
     def test_ui_icons_are_png_not_svg(self) -> None:
         icon_directory = ROOT / "assets/battle/icons"

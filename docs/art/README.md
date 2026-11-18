@@ -9,6 +9,30 @@ overwrites source/output files. See `OPENAI_IMAGES.ru.md` for setup and examples
 `openai_enemy_style.prompt.txt` adapts our approved style to transparent output.
 The Draw Things prompts and existing art below are retained as provenance.
 
+## Evil forest treant (OpenAI v1, connected)
+
+The first zone's boss now uses three increasingly powerful full-body PNG forms
+and three matching intact weakened poses, installed under `assets/battle/bosses/forest/`.
+One successful `gpt-image-2.6-sunburst` edit request, high quality, medium complexity,
+transparent 1536×1536, using the four actual approved original PNG references plus
+the forest arena. No retries/rerolls. The returned columns were not equal; local
+preparation crops the six actual raster silhouettes, cleans unintended alpha haze
+and aligns their feet on 768×1024 transparent canvases. No replacement drawings,
+SVGs or SVG rasterization. Prompt, source hash, request id and all six installed
+hashes: `openai_forest_boss_assets.json`. Preparation: `scripts/art/prepare_forest_boss.py`.
+
+Only `forest_boss` is migrated: one large fighter on the right with two/three/four
+existing forest helpers, persistent weakened forms, PNG leaf/aura/flash transitions,
+leaf summons and progressively stronger leaf/thorn attacks. The boss slot is raised
+80 px without changing its size or ordinary battle geometry. All treant-owned
+particles, including hit bursts and lingering poison on the panda, use the existing
+generated leaf/thorn PNGs, not impact stars, bubbles, toxic smoke or magic motes.
+Poison mechanics and player spell visuals are unchanged. The old forest SVG files
+are preserved but no longer referenced by this encounter; the other four bosses
+retain their existing artwork and behavior. No paid particle request was needed.
+Rules, runtime boundaries and verification: [../FOREST_BOSS.ru.md](../FOREST_BOSS.ru.md).
+Actual game-rendered screenshots/logs: ignored `releases/ui-review/forest-boss-v1/`.
+
 ## Battle particle textures (OpenAI v1, connected)
 
 Sixteen generated transparent **256×256 PNGs** are installed under

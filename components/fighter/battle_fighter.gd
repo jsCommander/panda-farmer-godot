@@ -33,6 +33,7 @@ var _feedback: Tween
 var _health: int = 0
 var _spawn: Tween
 var _frozen: bool = false
+var _illustrated_rig: IllustratedRig
 
 # --- Lifecycle ---
 
@@ -72,8 +73,9 @@ func configure(data: CombatantData, slot: int) -> void:
 	var rig: Node2D = data.rig_scene.instantiate()
 	visual.add_child(rig)
 	visual.prepare(rig)
-	if rig is IllustratedRig:
-		(rig as IllustratedRig).configure(data.texture)
+	_illustrated_rig = rig as IllustratedRig
+	if _illustrated_rig != null:
+		_illustrated_rig.configure(data.texture)
 	shield.hide()
 	show_statuses()
 	floating_feedback.hide()
@@ -123,19 +125,24 @@ func mark_answer(color: Color) -> void:
 func show_health(current: int) -> void:
 	_health = current
 	health_display.display(current, _data.max_health)
-	visual.modulate.a = 0.2 if current == 0 else 1.0
+	visual.modulate.a = _rest_alpha()
+	if _illustrated_rig != null:
+		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture)
 	if current == 0:
 		status_effects.hide()
 		ailment_effect.clear()
 		set_selectable(false)
 		answer_button.hide()
-		visual.modulate.a = 0.2
+		if _data.defeated_texture != null and _idle != null:
+			_idle.kill()
+			visual.position = Vector2.ZERO
 
 
 func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
-		reflect_amount: int = 0, hint_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0) -> void:
+		reflect_amount: int = 0, hint_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0,
+		poison_particle: Texture2D = null) -> void:
 	status_effects.display(shield_amount, freeze_amount, reflect_amount, hint_amount, burn_turns, poison_turns)
-	ailment_effect.display(burn_turns, poison_turns, freeze_amount)
+	ailment_effect.display(burn_turns, poison_turns, freeze_amount, poison_particle)
 	if _frozen != (freeze_amount > 0):
 		_frozen = freeze_amount > 0
 		if _idle != null and _idle.is_valid():
@@ -169,6 +176,10 @@ func punch(duration: float) -> void:
 	_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
 
 
+func flash_visual() -> void:
+	visual.play()
+
+
 func impact(text: String, color: Color, duration: float, blocked: bool = false,
 		icon: Texture2D = null, hit: bool = false) -> void:
 	if _effect != null:
@@ -198,7 +209,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	_effect.tween_property(visual, "position:x", 12.0, duration * 0.2)
 	_effect.tween_property(visual, "position:x", -8.0, duration * 0.2).set_delay(duration * 0.2)
 	_effect.tween_property(visual, "position:x", 0.0, duration * 0.2).set_delay(duration * 0.4)
-	_effect.tween_property(visual, "modulate", Color(_data.tint, 0.2 if _health == 0 else 1.0), duration)
+	_effect.tween_property(visual, "modulate", Color(_data.tint, _rest_alpha()), duration)
 	# Counterattacks must not cancel the preceding block text's cleanup.
 	var text_duration: float = maxf(duration * 2.0, 0.45)
 	_feedback = create_tween().set_parallel(true)
@@ -213,6 +224,12 @@ func reset_effects() -> void:
 	_cancel_effects()
 
 
+func set_formation(point: Vector2, actor_scale: Vector2) -> void:
+	home_position = point
+	position = point
+	scale = actor_scale
+
+
 func arrive(duration: float = 0.22) -> void:
 	visual.position.x = 65.0
 	visual.modulate.a = 0.0
@@ -221,6 +238,10 @@ func arrive(duration: float = 0.22) -> void:
 	_spawn.tween_property(visual, "modulate:a", 1.0, duration)
 
 # --- Private ---
+
+func _rest_alpha() -> float:
+	return 0.2 if _health == 0 and _data.defeated_texture == null else 1.0
+
 
 func _cancel_effects() -> void:
 	visual.reset()
@@ -242,4 +263,4 @@ func _cancel_effects() -> void:
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
 	if _data != null:
-		visual.modulate = Color(_data.tint, 0.2 if _health == 0 else 1.0)
+		visual.modulate = Color(_data.tint, _rest_alpha())

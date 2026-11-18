@@ -2,7 +2,7 @@ class_name Constants extends RefCounted
 
 # --- Enums ---
 
-enum BattleState { AWAITING_ANSWER, RESOLVING, VICTORY, DEFEAT, CHOOSING_CHALLENGE }
+enum BattleState { AWAITING_ANSWER, RESOLVING, VICTORY, DEFEAT, CHOOSING_CHALLENGE, BOSS_TRANSITION, BOSS_SUMMONING }
 enum Sfx { HIT, BLOCK, COUNTER, WIN, LOSE, COIN, CLICK, HOVER, PURCHASE, EQUIP, MENU_OPEN, MENU_CLOSE, DASH, SPAWN, SKILL_ATTACK, SKILL_SUPPORT, ULTIMATE, BURN, POISON, FREEZE }
 enum Music { MAP, BATTLE }
 enum CosmeticSlot { HEAD, HAND }
@@ -14,6 +14,7 @@ enum DevConsoleCommand { RESET_PROGRESS, GRANT_RESOURCES, RESET_PURCHASES, REVEA
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"
+const BOSS_SLOT: int = 4
 const HIDDEN_MAP_TITLE: String = "???"
 const DEV_COINS: int = 1_000_000
 

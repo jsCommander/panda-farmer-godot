@@ -7,6 +7,8 @@ var _burning: bool = false
 var _poisoned: bool = false
 var _frozen: bool = false
 var _time: float = 0.0
+var _poison_particle: Texture2D = BattleParticleArt.POISON_BUBBLE
+var _poison_ambient: Texture2D = BattleParticleArt.TOXIC_PUFF
 
 
 # --- Lifecycle ---
@@ -36,11 +38,11 @@ func _draw() -> void:
 		for index: int in 7:
 			var phase: float = fmod(_time * 0.65 + index / 7.0, 1.0)
 			var point: Vector2 = Vector2(sin(index * 4.2 + _time) * 67, 75 - phase * 155)
-			BattleParticleArt.draw(self, BattleParticleArt.POISON_BUBBLE, point,
+			BattleParticleArt.draw(self, _poison_particle, point,
 				Vector2.ONE * (24 + sin(index + _time * 2) * 6), sin(phase * PI) * 0.85)
 		for index: int in 2:
 			var phase: float = fmod(_time * 0.3 + index * 0.5, 1.0)
-			BattleParticleArt.draw(self, BattleParticleArt.TOXIC_PUFF, Vector2((index * 2 - 1) * 45, 50 - phase * 120),
+			BattleParticleArt.draw(self, _poison_ambient, Vector2((index * 2 - 1) * 45, 50 - phase * 120),
 				Vector2.ONE * 78, sin(phase * PI) * 0.35)
 	if _burning:
 		for index: int in 5:
@@ -55,7 +57,9 @@ func _draw() -> void:
 
 # --- Public ---
 
-func display(burn_turns: int, poison_turns: int, freeze_charges: int) -> void:
+func display(burn_turns: int, poison_turns: int, freeze_charges: int, poison_particle: Texture2D = null) -> void:
+	_poison_particle = poison_particle if poison_particle != null else BattleParticleArt.POISON_BUBBLE
+	_poison_ambient = poison_particle if poison_particle != null else BattleParticleArt.TOXIC_PUFF
 	_burning = burn_turns > 0
 	_poisoned = poison_turns > 0
 	_frozen = freeze_charges > 0

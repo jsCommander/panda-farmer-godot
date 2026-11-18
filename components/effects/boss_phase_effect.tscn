@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://components/effects/boss_phase_effect.gd" id="script"]
+[node name="BossPhaseEffect" type="Node2D"]
+z_index = 12
+script = ExtResource("script")

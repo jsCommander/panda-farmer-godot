@@ -130,10 +130,9 @@ func _test_codex() -> void:
 		PD.profile.stars[level.id] = 2
 	encounter = DR.level_by_id("forest_boss").create_encounter()
 	session.start(encounter, 2, 42)
-	session.pack_index = encounter.waves.sizes.size() - 1
-	session._spawn_pack()
+	_check(session.enemy_health[Constants.BOSS_SLOT] > 0, "The new forest boss is present from its opening summon")
 	PD.record_encounters(session)
-	_check(PD.profile.encountered_enemies.has("forest_boss"), "Boss is discovered only when its actual pack appears")
+	_check(PD.profile.encountered_enemies.has("forest_boss"), "Boss is discovered when its actual first form appears")
 	var restored: CampaignProfile = CampaignProfile.new()
 	restored.restore(PD.profile.serialize(), DR.campaign, DR.skills, DR.cosmetics)
 	_check(restored.encountered_enemies == PD.profile.encountered_enemies, "Book survives save/restore")

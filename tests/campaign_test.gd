@@ -125,11 +125,16 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 	var highest_health: int = 0
 	for enemy: CombatantData in session.config.enemies + session.config.boss_enemies:
 		highest_health = maxi(highest_health, enemy.max_health)
+	for phase: BossPhaseData in session.config.boss_phases:
+		highest_health = maxi(highest_health, phase.boss.max_health)
 	var turn_limit: int = 2 + mistakes
-	for size: int in session.config.waves.sizes:
-		turn_limit += size * highest_health
+	turn_limit += session.config.enemy_goal() * highest_health
 	while not session.is_finished() and safety < turn_limit:
-		if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
+		if session.state == Constants.BattleState.BOSS_SUMMONING:
+			session.finish_boss_entry()
+		elif session.state == Constants.BattleState.BOSS_TRANSITION:
+			session.advance_boss_phase()
+		elif session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			session.choose_challenge(mistakes == 0 or session.choices_made == 0)
 		else:
 			_correct(session)
@@ -155,7 +160,8 @@ func _test_content() -> void:
 			_check(level.deck.question_entries().size() == (10 if level.is_boss else 8), "Complete lesson deck: " + level.id)
 			var battle: BattleData = level.create_encounter()
 			_check(battle.id == level.id and battle.deck == level.deck, "Each lesson gets its own encounter")
-			_check(battle.victory_target() == 9 and battle.hit_damage == 5, "Every campaign battle has nine packs and five base damage: " + level.id)
+			_check(battle.victory_target() == (3 if level.id == "forest_boss" else 9) and battle.hit_damage == 5,
+				"Forest boss has three phases; all other campaign encounters retain nine packs and five base damage: " + level.id)
 			if level.id.ends_with("_quiz"):
 				for question: LearningEntry in level.deck.question_entries():
 					_check(cyrillic.search(question.answer) == null, "Quiz answers are in English: " + question.id)
@@ -166,7 +172,11 @@ func _test_content() -> void:
 						"Russian phrase has exactly one missing word: " + question.id)
 					_check(english_word.search(question.answer) != null,
 						"Missing-word answer is one English word, not a number: " + question.id)
-			if level.is_boss:
+			if level.id == "forest_boss":
+				_check(battle.boss_phases.size() == 3 and battle.boss_phases[0].helpers.size() == 2
+					and battle.boss_phases[1].helpers.size() == 3 and battle.boss_phases[2].helpers.size() == 4,
+					"Forest has three distinct boss forms, each with its own helper group")
+			elif level.is_boss:
 				_check(battle.boss_texture != null and battle.boss_enemies.size() == 3, "Boss has a body and three part templates for the final pack")
 				_check(battle.boss_enemies[0].rig_scene == level.boss_target_rig and battle.boss_enemies[0] != level.encounter.enemies[0], "Boss never edits shared enemy content")
 				for slot: int in battle.boss_enemies.size():

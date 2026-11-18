@@ -14,6 +14,7 @@ class_name CampaignLevelData extends BaseGameData
 @export var boss_target_textures: Array[Texture2D] = []
 @export var boss_overhead_offset: Vector2 = Vector2(0, -425)
 @export var boss_combatant: CombatantData
+@export var boss_phases: Array[BossPhaseData] = []
 
 
 # --- Public ---
@@ -33,6 +34,12 @@ func create_encounter() -> BattleData:
 		result.enemies.append(enemy.duplicate())
 	result.waves = preload("res://game_data/battle/default_waves.tres")
 	result.boss_texture = boss_texture if is_boss else null
+	if is_boss and not boss_phases.is_empty():
+		result.boss_phases = boss_phases.duplicate()
+		result.waves = null
+		result.replenish_enemies = false
+		result.pack_healing = 0
+		return result
 	if is_boss and boss_target_rig != null and boss_combatant != null:
 		result.boss_enemies = []
 		# Boss parts keep their authored roster when ordinary enemies are expanded.

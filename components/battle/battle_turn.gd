@@ -10,6 +10,7 @@ var is_skill_action: bool = false
 var selected_slot: int = -1
 var correct_slot: int
 var target_slot: int
+var counter_slot: int = -1
 var hit_damage: int
 var armor: int = 0
 var is_correct: bool

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://components/rigs/illustrated_rig.gd" id="rig"]
+[node name="LargeMonsterRig" type="Node2D"]
+script = ExtResource("rig")
+[node name="Artwork" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -412.16)
+scale = Vector2(0.92, 0.92)

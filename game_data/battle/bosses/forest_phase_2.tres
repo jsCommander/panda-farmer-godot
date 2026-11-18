@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BossPhaseData" format=3]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/combatant/boss_forms/forest_phase_2.tres" id="boss"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="combatant"]
+[ext_resource type="Resource" path="res://game_data/combatant/forest_goblin.tres" id="goblin"]
+[ext_resource type="Resource" path="res://game_data/combatant/forest_mushroom_round.tres" id="mushroom"]
+[ext_resource type="Resource" path="res://game_data/combatant/forest_sprout_round.tres" id="sprout"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="particle"]
+[resource]
+script = ExtResource("data")
+boss = ExtResource("boss")
+helpers = Array[ExtResource("combatant")]([ExtResource("goblin"), ExtResource("mushroom"), ExtResource("sprout")])
+attack_particle = ExtResource("particle")
+poison_particle = ExtResource("particle")
+transformation_duration = 1.2

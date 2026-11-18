@@ -67,6 +67,7 @@ var armor: int:
 	set(value):
 		_player.armor = value
 var pack_healing_received: int = 0
+var _advance_question_after_phase: bool = false
 var player_poison_turns: int:
 	get:
 		return _player.status_turns(SkillEffectData.Kind.POISON)
@@ -89,6 +90,7 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	player_health = config.player.max_health
 	armor = config.equipment_armor
 	pack_healing_received = 0
+	_advance_question_after_phase = false
 	enemy_health.clear()
 	enemy_generations.clear()
 	_enemies.clear()
@@ -96,7 +98,7 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	pack_index = 0
 	challenges_taken = 0
 	choices_made = 0
-	var enemy_count: int = 6 if config.waves != null else config.enemies.size()
+	var enemy_count: int = 6 if config.waves != null or not config.boss_phases.is_empty() else config.enemies.size()
 	enemy_health.resize(enemy_count)
 	enemy_generations.resize(enemy_count)
 	enemy_generations.fill(0)
@@ -106,7 +108,7 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 		actor.base_attack += config.mistake_damage - 1
 		actor.health = actor.data.max_health
 		_enemies.append(actor)
-	if config.waves != null:
+	if config.waves != null or not config.boss_phases.is_empty():
 		_spawn_pack()
 	turns = 0
 	action_id = 0
@@ -135,6 +137,8 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	_sampler = QuestionSampler.new(question_deck, _rng)
 	entry = _sampler.next_entry()
 	options = _sampler.answer_options(entry)
+	if not config.boss_phases.is_empty():
+		state = Constants.BattleState.BOSS_SUMMONING
 
 
 func answer(slot: int) -> BattleTurn:
@@ -153,6 +157,7 @@ func answer(slot: int) -> BattleTurn:
 	var result: BattleTurn = BattleTurn.new()
 	result.selected_slot = slot
 	result.target_slot = target
+	result.counter_slot = Constants.BOSS_SLOT if not config.boss_phases.is_empty() and enemy_health[Constants.BOSS_SLOT] > 0 else target
 	result.is_correct = _last_correct
 	result.selected_answer = options[slot].answer
 	var previous_health: Array[int] = enemy_health.duplicate()
@@ -179,8 +184,8 @@ func answer(slot: int) -> BattleTurn:
 			charges[Constants.SkillKind.ULTIMATE] = 0
 		_charge_slot(Constants.SkillKind.SUPPORT)
 		var opponents: Array[BattleCombatantState] = [_player]
-		var counter: SkillEffectResult = SkillEffectResolver.action(enemy_data(target).skills,
-			_enemies[target], opponents, 0, turns)
+		var counter: SkillEffectResult = SkillEffectResolver.action(enemy_data(result.counter_slot).skills,
+			_enemies[result.counter_slot], opponents, 0, turns)
 		result.counter_frozen = counter.frozen
 		result.absorbed_damage = counter.absorbed
 		result.player_damage = counter.damage[0]
@@ -245,6 +250,13 @@ func finish_turn() -> void:
 	_resolving_skill = false
 	if player_health <= 0:
 		state = Constants.BattleState.DEFEAT
+	elif not config.boss_phases.is_empty() and alive_count() == 0:
+		packs_completed += 1
+		if packs_completed == config.boss_phases.size():
+			state = Constants.BattleState.VICTORY
+		else:
+			_advance_question_after_phase = advance_question
+			state = Constants.BattleState.BOSS_TRANSITION
 	elif config.waves != null and alive_count() == 0:
 		packs_completed += 1
 		if packs_completed == config.waves.sizes.size():
@@ -253,11 +265,11 @@ func finish_turn() -> void:
 			state = Constants.BattleState.CHOOSING_CHALLENGE
 		else:
 			_next_pack()
-	elif config.waves == null and defeated_count >= config.victory_target():
+	elif config.boss_phases.is_empty() and config.waves == null and defeated_count >= config.victory_target():
 		state = Constants.BattleState.VICTORY
 	else:
 		state = Constants.BattleState.AWAITING_ANSWER
-		if config.waves == null and config.replenish_enemies:
+		if config.boss_phases.is_empty() and config.waves == null and config.replenish_enemies:
 			for slot: int in enemy_health.size():
 				if enemy_health[slot] == 0:
 					enemy_health[slot] = config.enemies[slot].max_health
@@ -284,6 +296,24 @@ func choose_challenge(accepted: bool) -> bool:
 	return true
 
 
+func advance_boss_phase() -> bool:
+	if state != Constants.BattleState.BOSS_TRANSITION:
+		return false
+	_next_pack()
+	state = Constants.BattleState.BOSS_SUMMONING
+	return true
+
+
+func finish_boss_entry() -> bool:
+	if state != Constants.BattleState.BOSS_SUMMONING:
+		return false
+	state = Constants.BattleState.AWAITING_ANSWER
+	if _advance_question_after_phase:
+		_next_question()
+	_advance_question_after_phase = false
+	return true
+
+
 func hit_damage() -> int:
 	_player.base_attack = config.hit_damage + (config.waves.damage_bonuses[challenges_taken] if config.waves != null else 0)
 	return _player.attack_power()
@@ -297,6 +327,9 @@ func target_slot() -> int:
 
 
 func enemy_data(slot: int) -> CombatantData:
+	if not config.boss_phases.is_empty():
+		var phase: BossPhaseData = config.boss_phases[pack_index]
+		return phase.helpers[slot] if slot < phase.helpers.size() else phase.boss
 	var templates: Array[CombatantData] = config.enemies
 	if is_boss_pack() and not config.boss_enemies.is_empty():
 		templates = config.boss_enemies
@@ -327,7 +360,9 @@ func _snapshot_action(result: BattleTurn, previous_health: Array[int]) -> void:
 			result.defeated_slots.append(index)
 			_enemies[index].statuses.clear()
 	defeated_count += result.defeated_slots.size()
-	kill_coins_earned += result.defeated_slots.size() * config.coins_per_enemy
+	for slot: int in result.defeated_slots:
+		if config.boss_phases.is_empty() or slot != Constants.BOSS_SLOT or pack_index == config.boss_phases.size() - 1:
+			kill_coins_earned += config.coins_per_enemy
 	result.battle_id = battle_id
 	result.turn_id = turns
 	result.action_id = action_id
@@ -356,7 +391,9 @@ func _spawn_pack() -> void:
 		pack_healing_received = mini(config.pack_healing, config.player.max_health - player_health)
 		player_health += pack_healing_received
 	for slot: int in enemy_health.size():
-		enemy_health[slot] = enemy_data(slot).max_health if slot < config.waves.sizes[pack_index] else 0
+		var active: bool = slot < config.waves.sizes[pack_index] if config.boss_phases.is_empty() else \
+			slot < config.boss_phases[pack_index].helpers.size() or slot == Constants.BOSS_SLOT
+		enemy_health[slot] = enemy_data(slot).max_health if active else 0
 		enemy_generations[slot] += 1
 		_reset_enemy(slot)
 

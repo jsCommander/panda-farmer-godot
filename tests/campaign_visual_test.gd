@@ -157,6 +157,12 @@ func _capture_new_lessons() -> void:
 		for index: int in controller.session.options.size():
 			assert(level.ui.answers.buttons[index].text == controller.session.options[index].answer)
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		if not controller.session.config.boss_phases.is_empty():
+			await get_tree().create_timer(1.0).timeout
+			await _capture("10-" + zone.id + "-boss")
+			var boss_art: Sprite2D = level.get_node("Arena/Enemy5/Visual").get_child(0).get_node("Artwork")
+			assert(boss_art.texture == controller.session.config.boss_phases[0].boss.texture)
+			continue
 		# Preview the final boss formation without playing the entire battle again.
 		controller.session.packs_completed = 8
 		controller.session._next_pack()

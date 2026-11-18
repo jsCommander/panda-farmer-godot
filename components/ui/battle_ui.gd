@@ -94,7 +94,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 	panda_data.attack = session.hit_damage()
 	_show_player_defense(session.armor)
 	skill_hand.configure(session)
-	battle_progress.set_progress(session.packs_completed if session.config.waves != null else session.defeated_count,
+	battle_progress.set_progress(session.packs_completed if session.config.waves != null or not session.config.boss_phases.is_empty() else session.defeated_count,
 		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
 	poison_status.visible = session.player_poison_turns > 0
 	burn_status.visible = session.player_burn_turns > 0

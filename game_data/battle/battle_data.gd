@@ -29,6 +29,7 @@ class_name BattleData extends BaseGameData
 @export_range(0.05, 1.0) var status_tick_duration: float = 0.30
 @export var waves: BattleWaves
 @export var boss_enemies: Array[CombatantData] = []
+@export var boss_phases: Array[BossPhaseData] = []
 ## Постоянное снижение обычного урона от экипировки, отдельно от щитов навыков.
 @export_range(0, 20) var equipment_armor: int = 0
 @export_range(0, 5) var pack_healing: int = 0
@@ -37,12 +38,19 @@ class_name BattleData extends BaseGameData
 # --- Public ---
 
 func victory_target() -> int:
+	if not boss_phases.is_empty():
+		return boss_phases.size()
 	if waves != null:
 		return waves.sizes.size()
 	return defeat_target if defeat_target > 0 else enemies.size()
 
 
 func enemy_goal() -> int:
+	if not boss_phases.is_empty():
+		var total: int = 0
+		for phase: BossPhaseData in boss_phases:
+			total += phase.helpers.size() + 1
+		return total
 	if waves == null:
 		return victory_target()
 	var count: int = 0
@@ -55,7 +63,7 @@ func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if enemies.is_empty() or enemies.size() > 6:
 		errors.append("Battle needs 1–6 enemy templates.")
-	if defeat_target < 0 or coins_per_enemy < 0 or (waves == null and not replenish_enemies and victory_target() > enemies.size()):
+	if defeat_target < 0 or coins_per_enemy < 0 or (boss_phases.is_empty() and waves == null and not replenish_enemies and victory_target() > enemies.size()):
 		errors.append("Invalid enemy goal or bounty.")
 	if player == null or player.max_health < 1 or player.rig_scene == null:
 		errors.append("Player needs a rig and positive HP.")
@@ -66,6 +74,14 @@ func validate() -> PackedStringArray:
 			errors.append("Enemy needs a rig and positive HP.")
 		else:
 			errors.append_array(enemy.validate())
+	if not boss_phases.is_empty():
+		if boss_phases.size() != 3 or waves != null or replenish_enemies:
+			errors.append("A phased boss needs exactly three phases, without ordinary waves or replenishment.")
+		for phase: BossPhaseData in boss_phases:
+			if phase == null:
+				errors.append("Boss phase is missing.")
+			else:
+				errors.append_array(phase.validate())
 	if hit_damage < 1 or mistake_damage < 1:
 		errors.append("Damage must be positive.")
 	if equipment_armor < 0 or pack_healing < 0:

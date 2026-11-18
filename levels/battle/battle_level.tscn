@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://b7xl3so8vvohk" path="res://levels/battle/battle_level.gd" id="level"]
 [ext_resource type="Script" uid="uid://bja3mxq8r55gn" path="res://components/battle/battle_presenter.gd" id="presenter"]
 [ext_resource type="PackedScene" uid="uid://1x8kbvm6v6y4" path="res://components/ui/battle_ui.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://components/effects/boss_phase_effect.tscn" id="boss_effect"]
 
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
@@ -75,6 +76,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="HitStop" parent="Arena" index="10" instance=ExtResource("hit_stop")]
+unique_name_in_owner = true
+
+[node name="BossPhaseEffect" parent="Arena" instance=ExtResource("boss_effect")]
 unique_name_in_owner = true
 
 [node name="UI" parent="." index="2" unique_id=414971498 instance=ExtResource("ui")]

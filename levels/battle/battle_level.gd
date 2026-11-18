@@ -36,6 +36,7 @@ func _ready() -> void:
 	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.turn_presented.connect(_on_turn_presented)
+	SB.boss_phase_presented.connect(_on_boss_phase_presented)
 	SB.challenge_selected.connect(_on_challenge_selected)
 	SB.map_requested.connect(_on_map_requested)
 	SB.battle_finished.connect(_on_battle_finished)
@@ -128,6 +129,18 @@ func _on_turn_presented(battle_id: int, action_id: int) -> void:
 
 func _on_challenge_selected(accepted: bool) -> void:
 	if session == null or get_tree().paused or _leaving or not session.choose_challenge(accepted):
+		return
+	SB.battle_changed.emit(session)
+	SB.question_changed.emit(session)
+
+
+func _on_boss_phase_presented(battle_id: int, phase_index: int, presentation_state: Constants.BattleState) -> void:
+	if session == null or session.battle_id != battle_id or session.pack_index != phase_index or _leaving:
+		return
+	if session.state != presentation_state:
+		return
+	var advanced: bool = session.finish_boss_entry() if session.state == Constants.BattleState.BOSS_SUMMONING else session.advance_boss_phase()
+	if not advanced:
 		return
 	SB.battle_changed.emit(session)
 	SB.question_changed.emit(session)

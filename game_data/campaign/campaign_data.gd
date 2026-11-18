@@ -42,13 +42,13 @@ func validate() -> PackedStringArray:
 			level_ids[level.id] = true
 			if level.display_name.is_empty() or level.topic_tag.is_empty():
 				errors.append("Level needs a title and topic: %s" % level.id)
-			if level.is_boss and (level.boss_texture == null or level.boss_target_rig == null):
+			if level.is_boss and level.boss_phases.is_empty() and (level.boss_texture == null or level.boss_target_rig == null):
 				errors.append("Boss needs a body and target rig: %s" % level.id)
 			if level.is_boss and (level.boss_combatant == null or level.boss_combatant.id != level.id):
 				errors.append("Boss needs its own combatant resource: %s" % level.id)
 			var battle: BattleData = level.create_encounter()
 			# Boss parts have their own authored roster, not the ordinary enemy count.
-			if level.is_boss and (battle.boss_enemies.is_empty()
+			if level.is_boss and level.boss_phases.is_empty() and (battle.boss_enemies.is_empty()
 					or level.boss_target_textures.size() != battle.boss_enemies.size()
 					or level.boss_target_textures.has(null)):
 				errors.append("Boss needs artwork for each target: %s" % level.id)

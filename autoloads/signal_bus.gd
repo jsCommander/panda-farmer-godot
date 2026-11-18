@@ -11,6 +11,7 @@ signal battle_changed(session: BattleSession)
 signal question_changed(session: BattleSession)
 signal turn_started(turn: BattleTurn)
 signal turn_presented(battle_id: int, action_id: int)
+signal boss_phase_presented(battle_id: int, phase_index: int, presentation_state: Constants.BattleState)
 signal battle_finished(session: BattleSession)
 signal audio_toggle_requested
 signal audio_mute_changed(muted: bool)
@@ -55,6 +56,7 @@ func _get_debug_signals() -> Array[Signal]:
 		question_changed,
 		turn_started,
 		turn_presented,
+		boss_phase_presented,
 		battle_finished,
 		audio_toggle_requested,
 		audio_mute_changed,
