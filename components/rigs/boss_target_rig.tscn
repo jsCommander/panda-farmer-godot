@@ -4,4 +4,5 @@
 script = ExtResource("1")
 
 [node name="Artwork" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(0, -120)

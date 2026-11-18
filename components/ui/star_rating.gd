@@ -1,6 +1,8 @@
 @tool
 class_name StarRating extends HBoxContainer
 
+# --- Exports ---
+
 @export_range(0, 3) var value: int = 0:
 	set(amount):
 		value = clampi(amount, 0, 3)
@@ -11,15 +13,25 @@ class_name StarRating extends HBoxContainer
 		_refresh()
 
 
+# --- @onready ---
+
+@onready var stars: Array[TextureRect] = [%Star1, %Star2, %Star3]
+
+# --- Lifecycle ---
+
 func _ready() -> void:
 	_refresh()
 
 
+# --- Private ---
+
 func _refresh() -> void:
-	if not is_node_ready():
+	if stars.is_empty():
 		return
-	for index: int in get_child_count():
-		var star: TextureRect = get_child(index)
+	for index: int in stars.size():
+		var star: TextureRect = stars[index]
+		if not is_instance_valid(star):
+			continue
 		star.custom_minimum_size = Vector2.ONE * icon_size
 		star.modulate = Color.WHITE if index < value else Color(1, 1, 1, 0.2)
 	tooltip_text = "%d / 3" % value

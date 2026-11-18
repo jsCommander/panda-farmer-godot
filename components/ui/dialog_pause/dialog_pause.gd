@@ -1,37 +1,61 @@
 extends BaseDialog
 
+# --- Constants ---
+
 const MUSIC_ON: Texture2D = preload("res://assets/battle/icons/rough/music_on.png")
 const MUSIC_OFF: Texture2D = preload("res://assets/battle/icons/rough/music_off.png")
 const SOUND_ON: Texture2D = preload("res://assets/battle/icons/rough/sound_on.png")
 const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.png")
 
+# --- @onready ---
+
+@onready var music_slider: HSlider = %MusicSlider
+@onready var sfx_slider: HSlider = %SfxSlider
+@onready var music_icon: TextureRect = %MusicIcon
+@onready var sfx_icon: TextureRect = %SfxIcon
+@onready var resume_button: Button = %ResumeButton
+@onready var restart_button: Button = %RestartButton
+@onready var map_button: Button = %MapButton
+@onready var exit_button: Button = %ExitButton
+
+# --- Lifecycle ---
+
 # Adapted from the pause menu shared by game-teamlead and ld60.
 func _ready() -> void:
-	%MusicSlider.set_value_no_signal(SD.music_volume)
-	%SfxSlider.set_value_no_signal(SD.sfx_volume)
-	%MusicSlider.value_changed.connect(AM.set_music_volume)
-	%SfxSlider.value_changed.connect(AM.set_sfx_volume)
-	%MusicSlider.value_changed.connect(_refresh_audio_icons)
-	%SfxSlider.value_changed.connect(_refresh_audio_icons)
+	music_slider.set_value_no_signal(SD.music_volume)
+	sfx_slider.set_value_no_signal(SD.sfx_volume)
+	music_slider.value_changed.connect(AM.set_music_volume)
+	sfx_slider.value_changed.connect(AM.set_sfx_volume)
+	music_slider.value_changed.connect(_on_volume_changed)
+	sfx_slider.value_changed.connect(_on_volume_changed)
 	_refresh_audio_icons()
-	%ResumeButton.pressed.connect(func() -> void: close_dialog({"resume": true}))
-	%RestartButton.pressed.connect(func() -> void: close_dialog({"restart": true}))
-	%MapButton.pressed.connect(func() -> void: close_dialog({"map": true}))
-	%ExitButton.pressed.connect(func() -> void: close_dialog({"exit": true}))
-	%ResumeButton.grab_focus()
-
-
-func _refresh_audio_icons(_value: float = 0.0) -> void:
-	%MusicIcon.texture = MUSIC_OFF if is_zero_approx(%MusicSlider.value) else MUSIC_ON
-	%SfxIcon.texture = SOUND_OFF if is_zero_approx(%SfxSlider.value) else SOUND_ON
-
-
-func set_data(data: Dictionary) -> void:
-	%RestartButton.visible = data.get("in_battle", true)
-	%MapButton.visible = data.get("in_battle", true)
+	resume_button.pressed.connect(func() -> void: close_dialog({"resume": true}))
+	restart_button.pressed.connect(func() -> void: close_dialog({"restart": true}))
+	map_button.pressed.connect(func() -> void: close_dialog({"map": true}))
+	exit_button.pressed.connect(func() -> void: close_dialog({"exit": true}))
+	resume_button.grab_focus()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
 		accept_event()
 		close_dialog({"resume": true})
+
+
+# --- Handlers ---
+
+func _on_volume_changed(_value: float) -> void:
+	_refresh_audio_icons()
+
+# --- Public ---
+
+func set_data(data: Dictionary) -> void:
+	restart_button.visible = data.get("in_battle", true)
+	map_button.visible = data.get("in_battle", true)
+
+
+# --- Private ---
+
+func _refresh_audio_icons(_value: float = 0.0) -> void:
+	music_icon.texture = MUSIC_OFF if is_zero_approx(music_slider.value) else MUSIC_ON
+	sfx_icon.texture = SOUND_OFF if is_zero_approx(sfx_slider.value) else SOUND_ON

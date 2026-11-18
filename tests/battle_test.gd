@@ -1,16 +1,24 @@
 extends Node
 
+# --- Constants ---
+
 const CONFIG: BattleData = preload("res://game_data/battle/encounters/meadow.tres")
 const LEVEL: PackedScene = preload("res://levels/battle/battle_level.tscn")
 const MATH: LearningDeck = preload("res://tests/fixtures/math_deck.tres")
+
+# --- State ---
 
 var _checks: int = 0
 var _failures: int = 0
 
 
+# --- Lifecycle ---
+
 func _ready() -> void:
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	_test_content()

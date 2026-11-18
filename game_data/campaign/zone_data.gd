@@ -1,5 +1,7 @@
 class_name ZoneData extends BaseGameData
 
+# --- Exports ---
+
 @export var display_name: String
 @export var theme_name: String
 @export_multiline var description: String

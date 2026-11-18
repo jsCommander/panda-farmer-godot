@@ -1,15 +1,21 @@
 class_name BaseSignalBus extends Node
 
+# --- State ---
+
 var is_debug_mode: bool = OS.is_debug_build()
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	if is_debug_mode:
 		_subscribe_to_all_signals()
 
 
+# --- Private ---
+
 func _subscribe_to_all_signals() -> void:
-	for sig_info in get_signal_list():
+	for sig_info: Dictionary in get_signal_list():
 		var sig_name: String = sig_info.name
 		if _is_builtin_signal(sig_name):
 			continue

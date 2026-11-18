@@ -1,5 +1,7 @@
 class_name EquipmentUtils extends RefCounted
 
+# --- Public ---
+
 
 static func attack(profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> int:
 	var total: int = 0

@@ -1,5 +1,7 @@
 class_name AudioProfile extends Resource
 
+# --- Exports ---
+
 @export var map_music: AudioStream
 @export var battle_music: AudioStream
 @export var click: AudioStream

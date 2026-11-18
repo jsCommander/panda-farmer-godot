@@ -1,5 +1,7 @@
 class_name BattleData extends BaseGameData
 
+# --- Exports ---
+
 @export var title: String
 @export var subtitle: String
 @export var background_texture: Texture2D
@@ -31,6 +33,8 @@ class_name BattleData extends BaseGameData
 @export_range(0, 20) var equipment_armor: int = 0
 @export_range(0, 5) var pack_healing: int = 0
 
+
+# --- Public ---
 
 func victory_target() -> int:
 	if waves != null:

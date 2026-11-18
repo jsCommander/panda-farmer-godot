@@ -1,5 +1,7 @@
 class_name CosmeticData extends BaseGameData
 
+# --- Exports ---
+
 @export var display_name: String
 @export_multiline var description: String
 @export var slot: Constants.CosmeticSlot
@@ -14,6 +16,8 @@ class_name CosmeticData extends BaseGameData
 @export_range(0, 100) var health_bonus: int = 0
 @export_range(0, 100) var required_stars: int = 0
 
+
+# --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []

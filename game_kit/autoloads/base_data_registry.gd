@@ -1,5 +1,7 @@
 class_name BaseDataRegistry extends Node
 
+# --- Private ---
+
 
 func _find_game_data_in_path(path: String) -> Dictionary[String, BaseGameData]:
 	var result: Dictionary[String, BaseGameData] = {}

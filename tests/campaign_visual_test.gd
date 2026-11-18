@@ -1,7 +1,11 @@
 extends Node
 
+# --- State ---
+
 var _output: String
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	for argument: String in OS.get_cmdline_user_args():
@@ -14,6 +18,8 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_output)
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	var map: Node = load(Constants.MAP_SCENE).instantiate()

@@ -1,7 +1,26 @@
 extends BaseDialog
 
+# --- Constants ---
+
 const TILE: PackedScene = preload("res://components/ui/catalog_tile.tscn")
 const SKILL_DESCRIPTION: PackedScene = preload("res://components/ui/skill_description.tscn")
+
+# --- @onready ---
+
+@onready var close_button: Button = %CloseButton
+@onready var entries: VBoxContainer = %Entries
+@onready var enemy_name: Label = %EnemyName
+@onready var enemy_portrait: TextureRect = %EnemyPortrait
+@onready var health: Label = %Health
+@onready var attack: Label = %Attack
+@onready var defense: Label = %Defense
+@onready var enemy_description: Label = %EnemyDescription
+@onready var unknown_skills_section: PanelContainer = %UnknownSkillsSection
+@onready var skills: VBoxContainer = %Skills
+@onready var details_scroll: ScrollContainer = %DetailsScroll
+@onready var skills_scroll: ScrollContainer = %SkillsScroll
+
+# --- State ---
 
 var _buttons: Dictionary[String, CatalogTile] = {}
 var _zone_labels: Array[Label] = []
@@ -9,12 +28,14 @@ var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
 
 
+# --- Lifecycle ---
+
 func _ready() -> void:
-	%CloseButton.pressed.connect(func() -> void: close_dialog({}))
+	close_button.pressed.connect(func() -> void: close_dialog({}))
 	for zone: ZoneData in DR.campaign.zones:
 		var group: VBoxContainer = VBoxContainer.new()
 		group.add_theme_constant_override("separation", 6)
-		%Entries.add_child(group)
+		entries.add_child(group)
 		var heading: Label = Label.new()
 		heading.name = "ZoneName"
 		heading.theme_type_variation = &"Heading"
@@ -30,16 +51,28 @@ func _ready() -> void:
 			button.custom_minimum_size = Vector2(82, 82)
 			button.button_group = _selection
 			grid.add_child(button)
-			button.pressed.connect(_show_entry.bind(enemy.id))
+			button.pressed.connect(_on_entry_pressed.bind(enemy.id))
 			_buttons[enemy.id] = button
 			if _selected_id.is_empty() and PD.profile.encountered_enemies.has(enemy.id):
 				_selected_id = enemy.id
 	if _selected_id.is_empty():
 		_selected_id = _buttons.keys()[0]
-	SB.profile_changed.connect(_refresh)
+	SB.profile_changed.connect(_on_profile_changed)
 	_refresh()
-	%CloseButton.grab_focus()
+	close_button.grab_focus()
 
+
+# --- Handlers ---
+
+func _on_profile_changed() -> void:
+	if is_inside_tree() and not _closing:
+		_refresh()
+
+
+func _on_entry_pressed(id: String) -> void:
+	_show_entry(id)
+
+# --- Private ---
 
 func _refresh() -> void:
 	for index: int in DR.campaign.zones.size():
@@ -56,26 +89,26 @@ func _show_entry(id: String) -> void:
 	var enemy: CombatantData = DR.enemies[id]
 	var discovered: bool = PD.profile.encountered_enemies.has(id)
 	_buttons[id].set_pressed_no_signal(true)
-	%EnemyName.text = enemy.display_name if discovered else "???"
-	%EnemyPortrait.texture = enemy.texture
-	%EnemyPortrait.self_modulate = Color.WHITE if discovered else Color.BLACK
-	%Health.text = str(enemy.max_health) if discovered else "???"
-	%Attack.text = str(enemy.attack) if discovered else "???"
-	%Defense.text = str(enemy.defense) if discovered else "???"
-	%Health.accessibility_name = "Здоровье: " + %Health.text
-	%Attack.accessibility_name = "Атака: " + %Attack.text
-	%Defense.accessibility_name = "Защита: " + %Defense.text
-	%EnemyDescription.text = enemy.description if discovered else "???"
-	%EnemyDescription.visible = not %EnemyDescription.text.is_empty()
-	%UnknownSkillsSection.visible = not discovered
-	%Skills.visible = discovered and not enemy.skills.is_empty()
-	%DetailsScroll.scroll_vertical = 0
-	%SkillsScroll.scroll_vertical = 0
-	for child: Node in %Skills.get_children():
-		%Skills.remove_child(child)
+	enemy_name.text = enemy.display_name if discovered else "???"
+	enemy_portrait.texture = enemy.texture
+	enemy_portrait.self_modulate = Color.WHITE if discovered else Color.BLACK
+	health.text = str(enemy.max_health) if discovered else "???"
+	attack.text = str(enemy.attack) if discovered else "???"
+	defense.text = str(enemy.defense) if discovered else "???"
+	health.accessibility_name = "Здоровье: " + health.text
+	attack.accessibility_name = "Атака: " + attack.text
+	defense.accessibility_name = "Защита: " + defense.text
+	enemy_description.text = enemy.description if discovered else "???"
+	enemy_description.visible = not enemy_description.text.is_empty()
+	unknown_skills_section.visible = not discovered
+	skills.visible = discovered and not enemy.skills.is_empty()
+	details_scroll.scroll_vertical = 0
+	skills_scroll.scroll_vertical = 0
+	for child: Node in skills.get_children():
+		skills.remove_child(child)
 		child.queue_free()
 	if discovered:
 		for skill: SkillData in enemy.skills:
 			var row: SkillDescription = SKILL_DESCRIPTION.instantiate()
-			%Skills.add_child(row)
+			skills.add_child(row)
 			row.configure(skill, enemy.attack)

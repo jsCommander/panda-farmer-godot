@@ -1,7 +1,12 @@
 class_name DialogManager extends CanvasLayer
 
+# --- @onready ---
+
 # Same modal/pause contract as game-teamlead, with duplicate-open and cleanup guards.
 @onready var dialog_root: Control = %DialogRoot
+
+# --- State ---
+
 var is_open: bool = false
 var current_dialog: BaseDialog
 var _previous_pause: bool = false
@@ -9,26 +14,17 @@ var _pause_game: bool = false
 var _previous_focus: Control
 
 
+# --- Lifecycle ---
+
 func _ready() -> void:
 	hide()
 
 
-func open_dialog(scene: PackedScene, data: Dictionary, pause_game: bool = false) -> Signal:
-	if is_open:
-		return current_dialog.finished
-	var dialog: BaseDialog = scene.instantiate()
-	current_dialog = dialog
-	is_open = true
-	_previous_pause = get_tree().paused
-	_pause_game = pause_game
-	_previous_focus = get_viewport().gui_get_focus_owner()
-	dialog.finished.connect(_on_dialog_finished, CONNECT_ONE_SHOT)
-	show()
-	dialog_root.add_child(dialog)
-	dialog.set_data(data)
-	if pause_game:
-		get_tree().paused = true
-	return dialog.finished
+func _exit_tree() -> void:
+	if is_open and _pause_game:
+		get_tree().paused = _previous_pause
+
+# --- Handlers ---
 
 
 func _on_dialog_finished(_result: Dictionary) -> void:
@@ -47,6 +43,21 @@ func _on_dialog_finished(_result: Dictionary) -> void:
 	_previous_focus = null
 
 
-func _exit_tree() -> void:
-	if is_open and _pause_game:
-		get_tree().paused = _previous_pause
+# --- Public ---
+
+func open_dialog(scene: PackedScene, data: Dictionary, pause_game: bool = false) -> Signal:
+	if is_open:
+		return current_dialog.finished
+	var dialog: BaseDialog = scene.instantiate()
+	current_dialog = dialog
+	is_open = true
+	_previous_pause = get_tree().paused
+	_pause_game = pause_game
+	_previous_focus = get_viewport().gui_get_focus_owner()
+	dialog.finished.connect(_on_dialog_finished, CONNECT_ONE_SHOT)
+	show()
+	dialog_root.add_child(dialog)
+	dialog.set_data(data)
+	if pause_game:
+		get_tree().paused = true
+	return dialog.finished

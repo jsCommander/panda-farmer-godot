@@ -1,5 +1,7 @@
 class_name RewardRules extends Resource
 
+# --- Exports ---
+
 @export_range(0.0, 1.0) var combo_bonus: float = 0.15
 @export_range(0.0, 1.0) var mistake_penalty: float = 0.2
 @export_range(0.0, 1.0) var defeat_factor: float = 0.2
@@ -7,6 +9,8 @@ class_name RewardRules extends Resource
 @export_range(0, 100) var three_star_max_mistakes: int = 0
 @export var max_skill_multiplier: float = 1.6
 
+
+# --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []

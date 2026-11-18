@@ -1,8 +1,12 @@
 extends Node
 
+# --- State ---
+
 var _checks: int = 0
 var _failures: int = 0
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	if SD.enabled:
@@ -11,6 +15,8 @@ func _ready() -> void:
 		return
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	_test_content()

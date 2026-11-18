@@ -1,5 +1,7 @@
 class_name SkillText extends RefCounted
 
+# --- Constants ---
+
 const EFFECT_ICONS: Dictionary[int, Texture2D] = {
 	SkillEffectData.Kind.DAMAGE: preload("res://assets/battle/icons/rough/attack.png"),
 	SkillEffectData.Kind.HEAL: preload("res://assets/battle/icons/rough/heart.png"),
@@ -15,6 +17,8 @@ const TICKS: Texture2D = preload("res://assets/battle/icons/rough/effect_ticks.s
 const CHARGES: Texture2D = preload("res://assets/battle/icons/rough/effect_charges.svg")
 const PIERCING: Texture2D = preload("res://assets/battle/icons/rough/armor_piercing.svg")
 
+
+# --- Public ---
 
 static func facts(skill: SkillData, caster_attack: int = -1) -> String:
 	var lines: PackedStringArray = []
@@ -116,6 +120,16 @@ static func behavior(skill: SkillData) -> String:
 	return " ".join(sentences)
 
 
+static func trigger(rule: SkillSlotData) -> String:
+	match rule.kind:
+		Constants.SkillKind.ATTACK:
+			return "Каждые %d верных ответа" % rule.threshold
+		Constants.SkillKind.SUPPORT:
+			return "Каждые %d ошибки" % rule.threshold
+	return "%d верных ответов подряд" % rule.threshold
+
+# --- Private ---
+
 static func _action(effect: SkillEffectData, same_target: bool = false) -> String:
 	var recipient: String = "одного противника"
 	var to_recipient: String = "одному противнику"
@@ -216,12 +230,3 @@ static func _rules(effect: SkillEffectData, include_numbers: bool = true) -> Pac
 	if effect.requires_wound:
 		rules.append("только после ранения")
 	return rules
-
-
-static func trigger(rule: SkillSlotData) -> String:
-	match rule.kind:
-		Constants.SkillKind.ATTACK:
-			return "Каждые %d верных ответа" % rule.threshold
-		Constants.SkillKind.SUPPORT:
-			return "Каждые %d ошибки" % rule.threshold
-	return "%d верных ответов подряд" % rule.threshold

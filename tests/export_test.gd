@@ -1,9 +1,13 @@
 extends Node
 
+# --- State ---
+
 var _checks: int = 0
 var _failures: int = 0
 var _output: String
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	for argument: String in OS.get_cmdline_user_args():
@@ -17,6 +21,8 @@ func _ready() -> void:
 		return
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	_check(DR.loadout_skills().size() == 11 and DR.skills.has("forest_spores")

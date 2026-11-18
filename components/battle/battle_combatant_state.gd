@@ -1,5 +1,7 @@
 class_name BattleCombatantState extends RefCounted
 
+# --- State ---
+
 var data: CombatantData
 var base_attack: int = 1
 var armor: int = 0 # Permanent equipment defense; never a consumable shield.
@@ -15,6 +17,8 @@ var health: int:
 	set(value):
 		_health[_slot] = maxi(0, value)
 
+
+# --- Public ---
 
 func configure(combatant: CombatantData, health_pool: Array[int], slot: int, shield_limit: int) -> void:
 	data = combatant

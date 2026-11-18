@@ -18,6 +18,9 @@ signal zone_requested(id: String)
 signal level_requested(id: String)
 signal shop_requested
 signal loadout_requested
+signal dev_console_requested
+signal execute_dev_console_command(command: Constants.DevConsoleCommand)
+signal dev_console_command_executed(command: Constants.DevConsoleCommand, error: Error)
 signal profile_changed
 signal cosmetic_purchase_requested(id: String)
 signal cosmetic_equip_requested(id: String)

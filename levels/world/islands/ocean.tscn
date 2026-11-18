@@ -23,6 +23,7 @@ script = ExtResource("island")
 zone = ExtResource("zone")
 
 [node name="Route" type="Node2D" parent="."]
+unique_name_in_owner = true
 z_index = 1
 script = ExtResource("route")
 
@@ -83,6 +84,7 @@ level = ExtResource("boss")
 color = Color(0.25, 0.58, 0.66, 1)
 
 [node name="ZoneName" parent="." instance=ExtResource("label")]
+unique_name_in_owner = true
 anchor_left = 0.5
 anchor_right = 0.5
 offset_top = 40.0
@@ -92,6 +94,7 @@ mouse_filter = 2
 content_padding = Vector2(24, 8)
 
 [node name="Name" type="Label" parent="ZoneName"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"Heading"

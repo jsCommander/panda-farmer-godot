@@ -1,5 +1,7 @@
 class_name CampaignLevelData extends BaseGameData
 
+# --- Exports ---
+
 @export var display_name: String
 @export_multiline var description: String
 @export var topic_tag: String
@@ -13,6 +15,8 @@ class_name CampaignLevelData extends BaseGameData
 @export var boss_overhead_offset: Vector2 = Vector2(0, -425)
 @export var boss_combatant: CombatantData
 
+
+# --- Public ---
 
 func create_encounter() -> BattleData:
 	if encounter == null:

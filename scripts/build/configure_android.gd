@@ -1,7 +1,11 @@
 extends SceneTree
 
+# --- State ---
+
 var _settings_text: String
 
+
+# --- Lifecycle ---
 
 func _initialize() -> void:
 	# Do not combine --editor and --script: Godot 4.7 leaks an unused SceneTree.
@@ -65,6 +69,8 @@ func _initialize() -> void:
 	print("Android SDK: " + sdk_home)
 	quit()
 
+
+# --- Private ---
 
 func _setting(key: String, fallback: String = "") -> String:
 	for line: String in _settings_text.split("\n"):

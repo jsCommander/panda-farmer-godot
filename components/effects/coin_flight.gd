@@ -1,10 +1,18 @@
 class_name CoinFlight extends Node2D
 
+# --- Constants ---
+
 const COIN: Texture2D = preload("res://assets/battle/icons/rough/coin.png")
 const AMOUNT_FONT: Font = preload("res://resources/fonts/inter_semibold.tres")
+# --- Signals ---
+
 signal arrived
+
+# --- State ---
 var _flights: Array[Dictionary] = []
 
+
+# --- Lifecycle ---
 
 func _process(delta: float) -> void:
 	for flight: Dictionary in _flights:
@@ -26,6 +34,8 @@ func _draw() -> void:
 			draw_string(AMOUNT_FONT, point + Vector2(28, -12), "+%d" % flight.amount,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("9b691b"))
 
+
+# --- Public ---
 
 func launch(origin: Vector2, target: Vector2, amount: int) -> void:
 	_flights.append({"start": origin, "end": target, "amount": amount, "time": 0.0})

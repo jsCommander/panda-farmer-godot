@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 [ext_resource type="Script" path="res://levels/world/world_map.gd" id="level"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/main_campaign.tres" id="campaign"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://levels/world/islands/numbers.tscn" id="numbers"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/sea.png" id="sea"]
 [ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
+[ext_resource type="Script" path="res://components/world/map_canvas.gd" id="canvas"]
 [ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
 [ext_resource type="Script" path="res://components/world/map_panda.gd" id="walk"]
 [ext_resource type="Script" path="res://components/world/map_camera.gd" id="camera"]
@@ -24,6 +25,8 @@ offset_bottom = 2600.0
 mouse_filter = 2
 texture = ExtResource("sea")
 expand_mode = 1
+script = ExtResource("canvas")
+campaign = ExtResource("campaign")
 
 [node name="Forest" parent="MapWorld" instance=ExtResource("forest")]
 offset_left = 200.0
@@ -56,9 +59,9 @@ offset_right = 2340.0
 offset_bottom = 2270.0
 
 [node name="Connections" type="Node2D" parent="MapWorld"]
+unique_name_in_owner = true
 z_index = 1
 script = ExtResource("route")
-campaign = ExtResource("campaign")
 
 [node name="PandaAnchor" type="Node2D" parent="MapWorld"]
 unique_name_in_owner = true
@@ -68,6 +71,7 @@ scale = Vector2(0.42, 0.42)
 script = ExtResource("walk")
 
 [node name="PandaRig" parent="MapWorld/PandaAnchor" instance=ExtResource("panda")]
+unique_name_in_owner = true
 
 [node name="MapCamera" type="Camera2D" parent="."]
 unique_name_in_owner = true

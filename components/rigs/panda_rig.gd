@@ -1,4 +1,11 @@
+@tool
 class_name PandaRig extends Node2D
+
+# --- Constants ---
+
+const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
+
+# --- Exports ---
 
 @export var follow_profile: bool = true
 
@@ -8,10 +15,14 @@ class_name PandaRig extends Node2D
 @onready var hand_item: Sprite2D = %HandItem
 @onready var left_ear: Sprite2D = %LeftEar
 @onready var right_ear: Sprite2D = %RightEar
+@onready var left_leg: Sprite2D = %LeftLeg
+@onready var right_leg: Sprite2D = %RightLeg
 
 # --- Lifecycle ---
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	if follow_profile:
 		SB.profile_changed.connect(_on_profile_changed)
 		_on_profile_changed()
@@ -22,6 +33,12 @@ func _on_profile_changed() -> void:
 	apply_items(PD.profile.equipped_cosmetics)
 
 # --- Public ---
+
+func standing_point() -> Vector2:
+	var feet: Rect2 = (left_leg.transform * left_leg.get_rect()).merge(
+		right_leg.transform * right_leg.get_rect())
+	return Vector2(feet.get_center().x, feet.end.y)
+
 
 func apply_items(items: Dictionary[int, String]) -> void:
 	head_item.texture = null
@@ -40,3 +57,10 @@ func apply_items(items: Dictionary[int, String]) -> void:
 		if slot == Constants.CosmeticSlot.HEAD:
 			left_ear.visible = not item.hide_ears
 			right_ear.visible = not item.hide_ears
+
+
+func set_concealed_slot(slot: int = -1) -> void:
+	head_item.self_modulate = Color.BLACK if slot == Constants.CosmeticSlot.HEAD else Color.WHITE
+	hand_item.self_modulate = Color.BLACK if slot == Constants.CosmeticSlot.HAND else Color.WHITE
+	head_item.material = CONCEALED if slot == Constants.CosmeticSlot.HEAD else null
+	hand_item.material = CONCEALED if slot == Constants.CosmeticSlot.HAND else null

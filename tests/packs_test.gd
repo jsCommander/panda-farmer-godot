@@ -1,9 +1,13 @@
 extends Node
 
+# --- State ---
+
 var _checks: int = 0
 var _failures: int = 0
 var _output: String
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	if SD.enabled:
@@ -17,6 +21,8 @@ func _ready() -> void:
 		DirAccess.make_dir_recursive_absolute(_output)
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
@@ -139,9 +145,9 @@ func _test_ui() -> void:
 			var choice: Control = hud.get_node("%ChallengeChoice")
 			var old_damage: int = controller.session.hit_damage()
 			_check(choice.visible and choice.get_node("Panel/Content/Warning").text.contains("Вопросы станут сложнее")
-				and choice.get_node("Panel/Content/Changes/Attack/Value").text == "%d → %d" % [old_damage, 7 if old_damage == 5 else 10]
+				and choice.get_node("%AttackValue").text == "%d → %d" % [old_damage, 7 if old_damage == 5 else 10]
 				and choice.get_node("Panel/Content/Changes/Defense/Icon").texture != null
-				and choice.get_node("Panel/Content/Changes/Stars/Value").text == "%d → %d" % [1 + controller.session.challenges_taken, 2 + controller.session.challenges_taken],
+				and choice.get_node("%StarsValue").text == "%d → %d" % [1 + controller.session.challenges_taken, 2 + controller.session.challenges_taken],
 				"Choice shows harder questions and icon-based damage, shield and victory stars")
 			for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720)]:
 				get_window().size = resolution
@@ -201,7 +207,7 @@ func _test_ui() -> void:
 		for tier: int in 2:
 			preview.challenges_taken = tier
 			var choice: Control = hud.get_node("%ChallengeChoice")
-			choice._refresh(preview)
+			choice._on_battle_changed(preview)
 			await _layout()
 			_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()),
 				"Every challenge window fits with its actual example: %s/%d" % [lesson.id, tier])

@@ -1,6 +1,10 @@
 class_name BattleUI extends LevelUI
 
+# --- Constants ---
+
 const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.png")
+
+# --- @onready ---
 
 # Only actionable learning content and a compact player status stay on the battlefield.
 @onready var prompt_label: Label = %PromptLabel
@@ -10,12 +14,31 @@ const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.pn
 @onready var battle_progress: BattleProgress = %BattleProgress
 @onready var skill_icons: Array[TextureRect] = [%Skill1Icon, %Skill2Icon, %Skill3Icon]
 @onready var skill_counts: Array[Label] = [%Skill1Count, %Skill2Count, %Skill3Count]
+@onready var skill_views: Array[VBoxContainer] = [%Skill1, %Skill2, %Skill3]
 @onready var result_overlay: Control = %ResultOverlay
 @onready var result_stars: HBoxContainer = %ResultStars
+@onready var continue_button: Button = %ContinueButton
+@onready var poison_status: HBoxContainer = %PoisonStatus
+@onready var burn_status: HBoxContainer = %BurnStatus
+@onready var weak_status: HBoxContainer = %WeakStatus
+@onready var poison_count: Label = %PoisonCount
+@onready var burn_count: Label = %BurnCount
+@onready var weak_count: Label = %WeakCount
+@onready var ailments_panel: PanelContainer = %AilmentsPanel
+@onready var result_title: Label = %ResultTitle
+@onready var result_detail: Label = %ResultDetail
+@onready var result_stats: Label = %ResultStats
+@onready var reward_label: Label = %RewardLabel
+@onready var reward_row: HBoxContainer = %RewardRow
+# --- State ---
+
 var _skills: Array[SkillData] = []
 var _slots: Array[SkillSlotData] = []
 var _zone_access: Array[bool] = []
+var _result_star_icons: Array[TextureRect] = []
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	super._ready()
@@ -26,11 +49,15 @@ func _ready() -> void:
 	SB.turn_started.connect(_on_turn_started)
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.skill_presented.connect(_on_skill_presented)
-	%ContinueButton.pressed.connect(func() -> void: SB.map_requested.emit())
+	continue_button.pressed.connect(func() -> void: SB.map_requested.emit())
 	for index: int in 3:
-		result_stars.add_child(_make_icon(STAR_TEXTURE, Vector2(64, 64)))
+		var star: TextureRect = _make_icon(STAR_TEXTURE, Vector2(64, 64))
+		result_stars.add_child(star)
+		_result_star_icons.append(star)
 	result_overlay.hide()
 
+
+# --- Handlers ---
 
 func _on_battle_started(config: BattleData) -> void:
 	battle_progress.configure(config.victory_target(), config.boss_texture != null, config.waves != null,
@@ -53,13 +80,13 @@ func _on_battle_changed(session: BattleSession) -> void:
 	_refresh_skills(session.charges)
 	battle_progress.set_progress(session.packs_completed if session.config.waves != null else session.defeated_count,
 		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
-	%PoisonStatus.visible = session.player_poison_turns > 0
-	%BurnStatus.visible = session.player_burn_turns > 0
-	%WeakStatus.visible = session.player_weakness_turns > 0
-	%PoisonCount.text = str(session.player_poison_turns)
-	%BurnCount.text = str(session.player_burn_turns)
-	%WeakCount.text = str(session.player_weakness_turns)
-	%AilmentsPanel.visible = session.player_poison_turns + session.player_burn_turns + session.player_weakness_turns > 0
+	poison_status.visible = session.player_poison_turns > 0
+	burn_status.visible = session.player_burn_turns > 0
+	weak_status.visible = session.player_weakness_turns > 0
+	poison_count.text = str(session.player_poison_turns)
+	burn_count.text = str(session.player_burn_turns)
+	weak_count.text = str(session.player_weakness_turns)
+	ailments_panel.visible = session.player_poison_turns + session.player_burn_turns + session.player_weakness_turns > 0
 
 
 func _on_turn_started(turn: BattleTurn) -> void:
@@ -74,8 +101,8 @@ func _on_skill_presented(activation: SkillActivation) -> void:
 
 func _on_battle_finished(session: BattleSession) -> void:
 	var won: bool = session.state == Constants.BattleState.VICTORY
-	%ResultTitle.text = "Победа!" if won else "Попробуем ещё?"
-	%ResultDetail.text = "Ещё один шаг в путешествии!" if won else "Отдохни и попробуй снова."
+	result_title.text = "Победа!" if won else "Попробуем ещё?"
+	result_detail.text = "Ещё один шаг в путешествии!" if won else "Отдохни и попробуй снова."
 	var level: CampaignLevelData = DR.level_by_id(session.config.id)
 	if won and level != null:
 		var zone: ZoneData = DR.zone_for_level(level.id)
@@ -87,36 +114,38 @@ func _on_battle_finished(session: BattleSession) -> void:
 		if not level.is_boss:
 			var next: CampaignLevelData = zone.levels[zone.levels.find(level) + 1]
 			if projected.is_level_unlocked(next.id, DR.campaign):
-				%ResultDetail.text = "Следующая локация открыта!"
+				result_detail.text = "Следующая локация открыта!"
 			elif projected.incomplete_zone_before(zone_index, DR.campaign) != null:
-				%ResultDetail.text = "Уровень пройден! Сначала заверши предыдущие зоны."
+				result_detail.text = "Уровень пройден! Сначала заверши предыдущие зоны."
 			else:
-				%ResultDetail.text = "Уровень пройден! Для продолжения зоны нужно ещё %d ★." % (zone.required_stars - projected.total_stars())
+				result_detail.text = "Уровень пройден! Для продолжения зоны нужно ещё %d ★." % (zone.required_stars - projected.total_stars())
 		elif projected.incomplete_zone_before(zone_index + 1, DR.campaign) != null:
-			%ResultDetail.text = "Уровень пройден! Заверши все предыдущие уровни хотя бы на 1 ★."
+			result_detail.text = "Уровень пройден! Заверши все предыдущие уровни хотя бы на 1 ★."
 		elif zone_index == DR.campaign.zones.size() - 1:
-			%ResultDetail.text = "Остров пройден!"
+			result_detail.text = "Остров пройден!"
 		else:
 			var needed: int = DR.campaign.zones[zone_index + 1].required_stars
-			%ResultDetail.text = "Следующая зона открыта!" if projected.is_zone_unlocked(zone_index + 1, DR.campaign) else "Зона пройдена! До следующей зоны осталось %d ★." % (needed - projected.total_stars())
+			result_detail.text = "Следующая зона открыта!" if projected.is_zone_unlocked(zone_index + 1, DR.campaign) else "Зона пройдена! До следующей зоны осталось %d ★." % (needed - projected.total_stars())
 		for index: int in range(1, _zone_access.size()):
 			var next_zone: ZoneData = DR.campaign.zones[index]
 			if not _zone_access[index] and projected.is_zone_unlocked(index, DR.campaign):
-				%ResultDetail.text = "Открыта зона «%s»!" % next_zone.display_name
-	%ResultStats.text = "%d врагов  ·  %d ошибок  ·  %d%% верных" % [session.defeated_count,
+				result_detail.text = "Открыта зона «%s»!" % next_zone.display_name
+	result_stats.text = "%d врагов  ·  %d ошибок  ·  %d%% верных" % [session.defeated_count,
 		session.turns - session.correct_answers, LearningUtils.accuracy(session.correct_answers, session.turns)]
-	for index: int in result_stars.get_child_count():
-		(result_stars.get_child(index) as TextureRect).modulate = Color.WHITE if index < session.reward.stars else Color(1, 1, 1, 0.2)
+	for index: int in _result_star_icons.size():
+		_result_star_icons[index].modulate = Color.WHITE if index < session.reward.stars else Color(1, 1, 1, 0.2)
 	result_stars.tooltip_text = "%d / 3" % session.reward.stars
-	%RewardLabel.text = "+%d" % (session.reward.coins + session.reward.enemy_coins)
-	%RewardRow.tooltip_text = "Монеты за врагов: %d · Бонус за бой: %d" % [session.reward.enemy_coins, session.reward.coins]
+	reward_label.text = "+%d" % (session.reward.coins + session.reward.enemy_coins)
+	reward_row.tooltip_text = "Монеты за врагов: %d · Бонус за бой: %d" % [session.reward.enemy_coins, session.reward.coins]
 	result_overlay.show()
-	%ContinueButton.grab_focus()
+	continue_button.grab_focus()
 
+
+# --- Private ---
 
 func _refresh_skills(charges: Array[int]) -> void:
 	for index: int in skill_icons.size():
-		skill_icons[index].get_parent().visible = index < _skills.size()
+		skill_views[index].visible = index < _skills.size()
 		if index >= _slots.size() or index >= _skills.size():
 			continue
 		var skill: SkillData = _skills[index]

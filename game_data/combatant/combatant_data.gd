@@ -1,5 +1,7 @@
 class_name CombatantData extends BaseGameData
 
+# --- Exports ---
+
 @export var display_name: String
 @export_multiline var description: String
 @export_range(1, 100) var max_health: int = 1
@@ -12,6 +14,8 @@ class_name CombatantData extends BaseGameData
 @export_range(0, 100) var defense: int = 0
 @export var skills: Array[SkillData] = []
 
+
+# --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []

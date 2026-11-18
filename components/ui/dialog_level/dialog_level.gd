@@ -1,17 +1,51 @@
 extends BaseDialog
 
+# --- Constants ---
+
 const TAG: PackedScene = preload("res://components/ui/topic_tag.tscn")
+
+# --- @onready ---
+
+@onready var close_button: Button = %CloseButton
+@onready var play_button: Button = %PlayButton
+@onready var topic_tags: HFlowContainer = %TopicTags
+@onready var best_stars: StarRating = %BestStars
+@onready var level_title: Label = %LevelTitle
+@onready var level_description: Label = %LevelDescription
+@onready var unlock_label: Label = %UnlockLabel
+
+# --- State ---
 
 var _level: CampaignLevelData
 var _zone: ZoneData
 
 
-func _ready() -> void:
-	%CloseButton.pressed.connect(func() -> void: close_dialog({}))
-	%PlayButton.pressed.connect(_play)
-	SB.profile_changed.connect(_refresh)
-	%CloseButton.grab_focus()
+# --- Lifecycle ---
 
+func _ready() -> void:
+	close_button.pressed.connect(func() -> void: close_dialog({}))
+	play_button.pressed.connect(_on_play_pressed)
+	SB.profile_changed.connect(_on_profile_changed)
+	close_button.grab_focus()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		accept_event()
+		close_dialog({})
+
+# --- Handlers ---
+
+func _on_profile_changed() -> void:
+	if is_inside_tree():
+		_refresh()
+
+
+func _on_play_pressed() -> void:
+	if _level != null and PD.profile.is_level_unlocked(_level.id, DR.campaign):
+		close_dialog({"level_id": _level.id})
+
+# --- Public ---
 
 func set_data(data: Dictionary) -> void:
 	_level = data.get("level") as CampaignLevelData
@@ -22,10 +56,7 @@ func set_data(data: Dictionary) -> void:
 	_refresh()
 
 
-func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		accept_event()
-		close_dialog({})
+# --- Private ---
 
 
 func _refresh() -> void:
@@ -46,43 +77,38 @@ func _refresh() -> void:
 
 func _show_level() -> void:
 	var unlocked: bool = PD.profile.is_level_unlocked(_level.id, DR.campaign)
-	%TopicTags.visible = unlocked
-	%BestStars.visible = unlocked
-	%PlayButton.show()
-	%LevelTitle.text = _level_title(_level)
-	%LevelDescription.text = _level.description if unlocked else ""
-	%LevelDescription.visible = unlocked
+	topic_tags.visible = unlocked
+	best_stars.visible = unlocked
+	play_button.show()
+	level_title.text = _level_title(_level)
+	level_description.text = _level.description if unlocked else ""
+	level_description.visible = unlocked
 	_set_tags(_level.topic_tag if unlocked else "")
-	%BestStars.value = PD.profile.stars.get(_level.id, 0)
-	%PlayButton.disabled = not unlocked
-	%UnlockLabel.visible = not unlocked
+	best_stars.value = PD.profile.stars.get(_level.id, 0)
+	play_button.disabled = not unlocked
+	unlock_label.visible = not unlocked
 	if unlocked:
 		return
 	var zone: ZoneData = DR.zone_for_level(_level.id)
 	var previous: CampaignLevelData = zone.levels[zone.levels.find(_level) - 1]
-	%UnlockLabel.text = "Сначала пройди «%s»." % _level_title(previous)
+	unlock_label.text = "Сначала пройди «%s»." % _level_title(previous)
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
-	%LevelTitle.text = _zone_title(zone)
-	%LevelDescription.text = ""
-	%TopicTags.hide()
+	level_title.text = _zone_title(zone)
+	level_description.text = ""
+	topic_tags.hide()
 	_set_tags("")
-	%BestStars.hide()
-	%PlayButton.hide()
-	%PlayButton.disabled = true
-	%UnlockLabel.show()
+	best_stars.hide()
+	play_button.hide()
+	play_button.disabled = true
+	unlock_label.show()
 	var prerequisite: ZoneData = PD.profile.incomplete_zone_before(DR.campaign.zones.find(zone), DR.campaign)
-	%UnlockLabel.text = "Нужно %d ★, собрано %d ★." % [zone.required_stars, PD.profile.total_stars()]
+	unlock_label.text = "Нужно %d ★, собрано %d ★." % [zone.required_stars, PD.profile.total_stars()]
 	if prerequisite != null:
-		%LevelDescription.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
+		level_description.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
 			PD.profile.completed_levels(prerequisite), prerequisite.levels.size()]
-	%LevelDescription.visible = not %LevelDescription.text.is_empty()
-
-
-func _play() -> void:
-	if _level != null and PD.profile.is_level_unlocked(_level.id, DR.campaign):
-		close_dialog({"level_id": _level.id})
+	level_description.visible = not level_description.text.is_empty()
 
 
 func _level_title(level: CampaignLevelData) -> String:
@@ -98,10 +124,10 @@ func _zone_title(zone: ZoneData) -> String:
 
 
 func _set_tags(text: String) -> void:
-	for child: Node in %TopicTags.get_children():
-		%TopicTags.remove_child(child)
+	for child: Node in topic_tags.get_children():
+		topic_tags.remove_child(child)
 		child.queue_free()
 	for part: String in text.split(" · ", false):
-		var tag: PanelContainer = TAG.instantiate()
-		tag.get_node("Text").text = part
-		%TopicTags.add_child(tag)
+		var tag: TopicTag = TAG.instantiate()
+		topic_tags.add_child(tag)
+		tag.configure(part)

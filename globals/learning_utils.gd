@@ -1,5 +1,7 @@
 class_name LearningUtils extends RefCounted
 
+# --- Public ---
+
 
 static func shuffled_copy(values: Array, rng: RandomNumberGenerator) -> Array:
 	var result: Array = values.duplicate()

@@ -1,6 +1,8 @@
 @tool
 class_name PandaStatusData extends Resource
 
+# --- Exports ---
+
 ## A presentation snapshot, not a combatant or a saved profile.
 @export var health: int = 0:
 	set(value):

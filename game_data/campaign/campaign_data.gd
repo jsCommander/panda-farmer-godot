@@ -1,11 +1,15 @@
 class_name CampaignData extends BaseGameData
 
+# --- Exports ---
+
 @export var title: String
 @export var zones: Array[ZoneData] = []
 @export var skill_slots: Array[SkillSlotData] = []
 @export var default_skills: Array[SkillData] = []
 @export_range(0, 10000) var starting_coins: int = 0
 
+
+# --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []

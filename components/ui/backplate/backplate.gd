@@ -1,7 +1,11 @@
 @tool
 class_name Backplate extends PanelContainer
 
+# --- Constants ---
+
 const STYLE: StyleBoxFlat = preload("res://resources/ui_backplate.tres")
+
+# --- Exports ---
 
 ## Only an outermost floating surface may cast a shadow. Nested backplates stay flat.
 @export var drop_shadow: bool = true:
@@ -15,16 +19,25 @@ const STYLE: StyleBoxFlat = preload("res://resources/ui_backplate.tres")
 		_refresh_style()
 
 
+# --- Lifecycle ---
+
 func _enter_tree() -> void:
 	# Recompute when an existing card is moved into or out of another surface.
 	_refresh_style()
 
 
 func _ready() -> void:
-	if not STYLE.changed.is_connected(_refresh_style):
-		STYLE.changed.connect(_refresh_style)
+	if not STYLE.changed.is_connected(_on_style_changed):
+		STYLE.changed.connect(_on_style_changed)
 	_refresh_style()
 
+
+# --- Handlers ---
+
+func _on_style_changed() -> void:
+	_refresh_style()
+
+# --- Private ---
 
 func _refresh_style() -> void:
 	var panel: StyleBoxFlat = STYLE.duplicate()

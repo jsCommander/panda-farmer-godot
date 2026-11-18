@@ -56,6 +56,15 @@ func save_data(data: Dictionary) -> Error:
 	var error: Error = DirAccess.rename_absolute(temporary, save_path)
 	return _failed(error) if error != OK else OK
 
+
+func replace_progress(data: Dictionary) -> Error:
+	# A deliberate reset must not resurrect the old progress through the backup.
+	var error: Error = save_data(data)
+	if error != OK or not enabled:
+		return error
+	error = DirAccess.copy_absolute(save_path, save_path + ".bak")
+	return _failed(error) if error != OK else OK
+
 # --- Private ---
 
 func _failed(error: Error) -> Error:

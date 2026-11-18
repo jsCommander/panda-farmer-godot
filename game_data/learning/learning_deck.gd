@@ -1,5 +1,7 @@
 class_name LearningDeck extends BaseGameData
 
+# --- Exports ---
+
 @export var title: String
 @export var instruction: String
 @export var entries: Array[LearningEntry] = []
@@ -14,6 +16,8 @@ class_name LearningDeck extends BaseGameData
 @export var master_prompts: PackedStringArray = PackedStringArray()
 @export var master_answers: PackedStringArray = PackedStringArray()
 
+
+# --- Public ---
 
 func difficulty(tier: int) -> LearningDeck:
 	if tier == 0:

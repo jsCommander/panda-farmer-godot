@@ -1,5 +1,7 @@
 class_name SkillData extends BaseGameData
 
+# --- Exports ---
+
 @export var display_name: String
 @export_multiline var description: String
 @export var icon: String
@@ -13,6 +15,8 @@ class_name SkillData extends BaseGameData
 ## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
 @export var effects: Array[SkillEffectData] = []
 
+
+# --- Public ---
 
 func has_effect(kind: SkillEffectData.Kind) -> bool:
 	for effect: SkillEffectData in effects:

@@ -1,9 +1,13 @@
 extends Node
 
+# --- State ---
+
 var _checks: int = 0
 var _failures: int = 0
 var _output: String
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	if SD.enabled:
@@ -17,6 +21,8 @@ func _ready() -> void:
 		DirAccess.make_dir_recursive_absolute(_output)
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)

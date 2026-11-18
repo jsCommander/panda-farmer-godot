@@ -1,7 +1,11 @@
 class_name ProfileUtils extends RefCounted
 
+# --- Constants ---
+
 const SAVE_VERSION: int = 4
 
+
+# --- Public ---
 
 static func safe_int(value: Variant, fallback: int, minimum: int, maximum: int) -> int:
 	if value is int:

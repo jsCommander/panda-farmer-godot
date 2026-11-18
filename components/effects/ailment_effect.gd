@@ -1,5 +1,7 @@
 class_name AilmentEffect extends Node2D
 
+# --- State ---
+
 # Persistent body visuals only. Turns/damage are owned by BattleSession, not a timer.
 var _burning: bool = false
 var _poisoned: bool = false
@@ -7,22 +9,12 @@ var _frozen: bool = false
 var _time: float = 0.0
 
 
+# --- Lifecycle ---
+
 func _ready() -> void:
 	clear()
 
 
-func display(burn_turns: int, poison_turns: int, freeze_charges: int) -> void:
-	_burning = burn_turns > 0
-	_poisoned = poison_turns > 0
-	_frozen = freeze_charges > 0
-	visible = _burning or _poisoned or _frozen
-	set_process(visible)
-	queue_redraw()
-
-
-func clear() -> void:
-	_time = 0.0
-	display(0, 0, 0)
 
 
 func _process(delta: float) -> void:
@@ -61,3 +53,18 @@ func _draw() -> void:
 			draw_colored_polygon(flame, Color(1, 0.39, 0.08, 0.8))
 			draw_colored_polygon(PackedVector2Array([base + Vector2(-7, 0), base + Vector2(0, -height * 0.55), base + Vector2(7, 0)]),
 				Color(1, 0.83, 0.28, 0.9))
+
+# --- Public ---
+
+func display(burn_turns: int, poison_turns: int, freeze_charges: int) -> void:
+	_burning = burn_turns > 0
+	_poisoned = poison_turns > 0
+	_frozen = freeze_charges > 0
+	visible = _burning or _poisoned or _frozen
+	set_process(visible)
+	queue_redraw()
+
+
+func clear() -> void:
+	_time = 0.0
+	display(0, 0, 0)

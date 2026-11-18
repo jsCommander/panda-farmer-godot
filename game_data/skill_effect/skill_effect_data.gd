@@ -1,7 +1,11 @@
 class_name SkillEffectData extends BaseGameData
 
+# --- Enums ---
+
 enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, HINT }
 enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPONENTS }
+
+# --- Exports ---
 
 @export var display_name: String
 @export_multiline var description: String
@@ -22,6 +26,8 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 ## Накладывать статус, только если предыдущий удар этого навыка отнял здоровье.
 @export var requires_wound: bool = false
 
+
+# --- Public ---
 
 func deals_damage() -> bool:
 	return kind in [Kind.DAMAGE, Kind.POISON, Kind.BURN, Kind.REFLECT]

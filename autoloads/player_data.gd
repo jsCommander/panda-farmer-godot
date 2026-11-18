@@ -15,6 +15,7 @@ func _ready() -> void:
 	SB.cosmetic_unequip_requested.connect(_on_unequip_requested)
 	SB.skill_equip_requested.connect(_on_skill_equip_requested)
 	SB.skill_purchase_requested.connect(_on_skill_purchase_requested)
+	SB.execute_dev_console_command.connect(_on_execute_dev_console_command)
 
 # --- Handlers ---
 
@@ -67,6 +68,47 @@ func _on_skill_purchase_requested(id: String) -> void:
 	profile.skill_slots[skill.slot.kind] = id
 	AM.play_ui_sfx(Constants.Sfx.PURCHASE)
 	_commit()
+
+func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> void:
+	if not Constants.is_dev_console_enabled():
+		SB.dev_console_command_executed.emit(command, ERR_UNAUTHORIZED)
+		return
+	var data: Dictionary = profile.serialize()
+	match command:
+		Constants.DevConsoleCommand.RESET_PROGRESS:
+			var fresh: CampaignProfile = CampaignProfile.new()
+			fresh.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+			data = fresh.serialize()
+		Constants.DevConsoleCommand.GRANT_RESOURCES:
+			data.coins = maxi(data.coins, Constants.DEV_COINS)
+			for level: CampaignLevelData in DR.campaign.all_levels():
+				data.stars[level.id] = 3
+		Constants.DevConsoleCommand.RESET_PURCHASES:
+			data.owned_cosmetics.clear()
+			data.equipped_cosmetics.clear()
+			data.owned_skills.clear()
+			data.skill_slots.clear()
+			for skill: SkillData in DR.campaign.default_skills:
+				data.owned_skills.append(skill.id)
+				data.skill_slots.append(skill.id)
+		Constants.DevConsoleCommand.REVEAL_CODEX:
+			for id: String in DR.enemies:
+				data.encountered_enemies[id] = 1
+		Constants.DevConsoleCommand.RESET_CODEX:
+			data.encountered_enemies.clear()
+		_:
+			SB.dev_console_command_executed.emit(command, ERR_INVALID_PARAMETER)
+			return
+	var resets_progress: bool = command in [Constants.DevConsoleCommand.RESET_PROGRESS,
+		Constants.DevConsoleCommand.RESET_PURCHASES, Constants.DevConsoleCommand.RESET_CODEX]
+	var error: Error = SD.replace_progress(data) if resets_progress else SD.save_data(data)
+	if error == OK:
+		profile.restore(data, DR.campaign, DR.skills, DR.cosmetics)
+		if command == Constants.DevConsoleCommand.RESET_PROGRESS:
+			selected_zone_id = ""
+			selected_level_id = ""
+		SB.profile_changed.emit()
+	SB.dev_console_command_executed.emit(command, error)
 
 # --- Public ---
 

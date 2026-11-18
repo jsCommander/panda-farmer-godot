@@ -1,5 +1,7 @@
 class_name BattleTurn extends RefCounted
 
+# --- State ---
+
 # A disposable result, not content/configuration. No Resource is mutated.
 var battle_id: int
 var turn_id: int

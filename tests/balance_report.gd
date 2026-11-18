@@ -1,8 +1,12 @@
 extends Node
 
+# --- Constants ---
+
 const SAMPLES: int = 64
 const ACCURACIES: Array[float] = [0.65, 0.8, 0.95]
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	if SD.enabled:
@@ -11,6 +15,8 @@ func _ready() -> void:
 		return
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	var output: Array[Dictionary] = []

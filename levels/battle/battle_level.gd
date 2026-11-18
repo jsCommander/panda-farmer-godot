@@ -11,7 +11,7 @@ extends BaseLevel
 # --- @onready ---
 
 @onready var controller: BattleController = %BattleController
-@onready var background: Sprite2D = $Background
+@onready var background: Sprite2D = %Background
 
 # --- Lifecycle ---
 

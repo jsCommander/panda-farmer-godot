@@ -1,6 +1,8 @@
 @tool
 class_name HealthDisplay extends Backplate
 
+# --- Exports ---
+
 @export var show_value: bool = true
 
 # --- @onready ---

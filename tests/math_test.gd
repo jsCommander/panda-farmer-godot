@@ -1,5 +1,7 @@
 extends Node
 
+# --- Constants ---
+
 # Independent solutions for word problems, rather than trusting the answer column.
 const WORD_PROBLEMS: Dictionary[String, String] = {
 	"В 3 коробках по 4 мяча. Сколько мячей?": "3 * 4",
@@ -38,12 +40,16 @@ const NUMBER_WORDS: Dictionary[String, String] = {
 	"Двадцать минус восемь плюс четыре — это ___.": "sixteen",
 }
 
+# --- State ---
+
 var _checks: int = 0
 var _failures: int = 0
 var _questions: int = 0
 var _last_turn: BattleTurn
 var _arithmetic: RegEx = RegEx.new()
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	if SD.enabled:
@@ -53,6 +59,8 @@ func _ready() -> void:
 	_arithmetic.compile("^[0-9 +×−()]+$")
 	_run.call_deferred()
 
+
+# --- Private ---
 
 func _run() -> void:
 	var lessons: Array[CampaignLevelData] = []

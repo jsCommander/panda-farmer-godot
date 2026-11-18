@@ -21,11 +21,13 @@ scale = Vector2(0.64, 0.64)
 script = ExtResource("script")
 
 [node name="LeftLeg" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(53, 181)
 offset = Vector2(21, 22)
 texture = ExtResource("leg")
 
 [node name="RightLeg" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(-37, 193)
 offset = Vector2(18, 26)
 texture = ExtResource("leg")

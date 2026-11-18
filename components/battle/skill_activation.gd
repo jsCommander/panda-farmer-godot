@@ -1,5 +1,7 @@
 class_name SkillActivation extends RefCounted
 
+# --- State ---
+
 var skill: SkillData
 var slot: int
 var combo: int

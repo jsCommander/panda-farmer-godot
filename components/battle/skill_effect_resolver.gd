@@ -1,5 +1,7 @@
 class_name SkillEffectResolver extends RefCounted
 
+# --- Public ---
+
 # Neither caster nor target has a player/enemy flag. Both sides execute the same
 # SkillData and SkillEffectData; BattleSession supplies only turn/trigger context.
 static func action(skills: Array[SkillData], caster: BattleCombatantState,
@@ -68,6 +70,8 @@ static func tick(actor: BattleCombatantState, kind: SkillEffectData.Kind,
 		actor.consume_status(kind)
 	return damage
 
+
+# --- Private ---
 
 static func _apply_to(effect: SkillEffectData, caster: BattleCombatantState,
 		target: BattleCombatantState, index: int, turn: int, result: SkillEffectResult) -> void:

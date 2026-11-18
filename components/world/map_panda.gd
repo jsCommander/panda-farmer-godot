@@ -1,24 +1,29 @@
 @tool
-extends Node2D
+class_name MapPanda extends Node2D
+
+# --- Exports ---
 
 @export_range(0.1, 3.0) var travel_duration: float = 0.3
-@onready var rig: PandaRig = $PandaRig
+# --- @onready ---
+
+@onready var rig: PandaRig = %PandaRig
+
+# --- State ---
 var _rest_position: Vector2
 var _travel: Tween
 var _step: Tween
 
 
+# --- Lifecycle ---
+
 func _ready() -> void:
 	# Use the middle of the feet as the map anchor, not the body's artwork origin.
 	# This adjustment belongs only to the map, leaving battle/shop rigs unchanged.
-	var left_leg: Sprite2D = rig.get_node("LeftLeg")
-	var right_leg: Sprite2D = rig.get_node("RightLeg")
-	var feet: Rect2 = (left_leg.transform * left_leg.get_rect()).merge(
-		right_leg.transform * right_leg.get_rect())
-	var standing_point: Vector2 = Vector2(feet.get_center().x, feet.end.y)
-	_rest_position = rig.position - rig.transform * standing_point
+	_rest_position = rig.position - rig.transform * rig.standing_point()
 	rig.position = _rest_position
 
+
+# --- Public ---
 
 func place(point: Vector2) -> void:
 	_stop()
@@ -56,6 +61,8 @@ func travel(points: Array[Vector2], arrived: Callable) -> void:
 		rig.position = _rest_position
 		arrived.call())
 
+
+# --- Private ---
 
 func _stop() -> void:
 	if _travel != null:

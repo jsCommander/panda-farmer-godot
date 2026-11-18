@@ -1,5 +1,7 @@
 class_name CampaignProfile extends RefCounted
 
+# --- State ---
+
 # Persistent player state, deliberately separate from immutable content Resources.
 var coins: int = 0
 var stars: Dictionary[String, int] = {}
@@ -11,6 +13,8 @@ var last_zone: String = ""
 var last_level: String = ""
 var encountered_enemies: Dictionary[String, int] = {}
 
+
+# --- Public ---
 
 func restore(data: Dictionary, campaign: CampaignData,
 		all_skills: Dictionary[String, SkillData], cosmetics: Dictionary[String, CosmeticData]) -> void:

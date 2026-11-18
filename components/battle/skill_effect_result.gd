@@ -1,5 +1,7 @@
 class_name SkillEffectResult extends RefCounted
 
+# --- State ---
+
 var damage: Array[int] = []
 var applied: Array[Dictionary] = []
 var healing: int = 0
@@ -9,12 +11,16 @@ var reflected: int = 0
 var frozen: bool = false
 
 
+# --- Lifecycle ---
+
 func _init(target_count: int = 0) -> void:
 	damage.resize(target_count)
 	damage.fill(0)
 	for index: int in target_count:
 		applied.append({})
 
+
+# --- Public ---
 
 func merge(other: SkillEffectResult) -> void:
 	for index: int in damage.size():

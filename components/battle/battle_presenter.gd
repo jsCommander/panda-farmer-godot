@@ -1,5 +1,7 @@
 extends Node2D
 
+# --- Constants ---
+
 const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
 const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
@@ -132,6 +134,16 @@ func _on_turn_started(turn: BattleTurn) -> void:
 
 func _on_battle_finished(session: BattleSession) -> void:
 	AM.play_battle_sfx(Constants.Sfx.WIN if session.state == Constants.BattleState.VICTORY else Constants.Sfx.LOSE)
+
+# --- Public ---
+
+func shake(strength: float) -> void:
+	if _shake != null:
+		_shake.kill()
+	_shake = create_tween()
+	_shake.tween_property(self, "position", Vector2(strength, -strength * 0.5), 0.025)
+	_shake.tween_property(self, "position", Vector2(-strength * 0.6, strength * 0.3), 0.035)
+	_shake.tween_property(self, "position", Vector2.ZERO, 0.06)
 
 # --- Private ---
 
@@ -281,12 +293,3 @@ func _drop_bounty(slot: int, health: int) -> void:
 	if _config.coins_per_enemy > 0:
 		SB.coin_pickup_presented.emit(origin, _config.coins_per_enemy)
 		AM.play_battle_sfx(Constants.Sfx.COIN)
-
-
-func shake(strength: float) -> void:
-	if _shake != null:
-		_shake.kill()
-	_shake = create_tween()
-	_shake.tween_property(self, "position", Vector2(strength, -strength * 0.5), 0.025)
-	_shake.tween_property(self, "position", Vector2(-strength * 0.6, strength * 0.3), 0.035)
-	_shake.tween_property(self, "position", Vector2.ZERO, 0.06)

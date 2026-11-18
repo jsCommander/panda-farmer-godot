@@ -1,5 +1,7 @@
 class_name BattleBalance extends RefCounted
 
+# --- Public ---
+
 
 static func reward(session: BattleSession) -> BattleReward:
 	var result: BattleReward = BattleReward.new()

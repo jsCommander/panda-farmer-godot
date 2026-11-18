@@ -10,4 +10,5 @@ mouse_filter = 2
 script = ExtResource("script")
 
 [node name="PandaRig" parent="." instance=ExtResource("panda")]
+unique_name_in_owner = true
 follow_profile = false

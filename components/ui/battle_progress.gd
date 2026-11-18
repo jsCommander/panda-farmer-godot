@@ -1,6 +1,8 @@
 @tool
 class_name BattleProgress extends Backplate
 
+# --- State ---
+
 var total: int = 0
 var completed: int = 0
 var choices_after: PackedInt32Array = PackedInt32Array()
@@ -8,25 +10,14 @@ var choices_made: int = 0
 var choosing_challenge: bool = false
 
 
+# --- Lifecycle ---
+
 func _ready() -> void:
 	super._ready()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(queue_redraw)
 
 
-func configure(target: int, _boss: bool, packs: bool = false,
-		choices: PackedInt32Array = PackedInt32Array()) -> void:
-	total = target
-	completed = 0
-	choices_after = choices.duplicate() if packs else PackedInt32Array()
-	set_progress(0)
-
-
-func set_progress(defeated: int, decisions: int = 0, choosing: bool = false) -> void:
-	completed = clampi(defeated, 0, total)
-	choices_made = clampi(decisions, 0, choices_after.size())
-	choosing_challenge = choosing
-	queue_redraw()
 
 
 func _draw() -> void:
@@ -51,6 +42,24 @@ func _draw() -> void:
 			decision += 1
 			stage += 1
 
+
+# --- Public ---
+
+func configure(target: int, _boss: bool, packs: bool = false,
+		choices: PackedInt32Array = PackedInt32Array()) -> void:
+	total = target
+	completed = 0
+	choices_after = choices.duplicate() if packs else PackedInt32Array()
+	set_progress(0)
+
+
+func set_progress(defeated: int, decisions: int = 0, choosing: bool = false) -> void:
+	completed = clampi(defeated, 0, total)
+	choices_made = clampi(decisions, 0, choices_after.size())
+	choosing_challenge = choosing
+	queue_redraw()
+
+# --- Private ---
 
 func _draw_stage(center: Vector2, spacing: float, has_next: bool,
 		choice: bool, done: bool, active: bool) -> void:

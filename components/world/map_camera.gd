@@ -1,10 +1,16 @@
 class_name MapCamera extends Camera2D
 
+# --- Signals ---
+
 signal tapped(point: Vector2)
+
+# --- Exports ---
 
 @export var world_size: Vector2 = Vector2(4300, 2600)
 @export var drag_threshold: float = 16.0
 @export var follow_offset: Vector2 = Vector2(0, -140)
+# --- State ---
+
 var target: Node2D
 var route_neighbors: Array[Vector2] = []
 var pointer_down: bool = false
@@ -12,10 +18,14 @@ var _dragging: bool = false
 var _press_position: Vector2
 
 
+# --- Lifecycle ---
+
 func _process(_delta: float) -> void:
 	if is_instance_valid(target):
 		position = _follow_position()
 
+
+# --- Public ---
 
 func snap_to_target() -> void:
 	if is_instance_valid(target):
@@ -47,6 +57,8 @@ func handle_input(event: InputEvent) -> void:
 			_dragging = true
 		get_viewport().set_input_as_handled()
 
+
+# --- Private ---
 
 func _follow_position() -> Vector2:
 	var point: Vector2 = target.global_position + follow_offset

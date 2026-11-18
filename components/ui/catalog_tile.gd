@@ -1,25 +1,39 @@
 class_name CatalogTile extends Button
 
+# --- Constants ---
+
 const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
 const OWNED_BORDER: Color = Color(0.25, 0.46, 0.29, 1)
 const UNOWNED_BORDER: Color = Color(0.62, 0.62, 0.62, 1)
+
+# --- @onready ---
+
+@onready var artwork: TextureRect = %Artwork
+@onready var equipped_badge: PanelContainer = %EquippedBadge
+@onready var marker: Label = %Marker
+
+# --- State ---
 
 var show_ownership: bool = false
 var _ownership: int = -1
 
 
+# --- Public ---
+
 func configure(art: Texture2D, title: String, concealed: bool = false, equipped: bool = false, purchased: bool = false) -> void:
-	%Artwork.texture = art
-	%Artwork.self_modulate = Color.BLACK if concealed else Color.WHITE
-	%Artwork.material = CONCEALED if concealed else null
-	%EquippedBadge.visible = equipped and not concealed
-	%Marker.text = "✓" if %EquippedBadge.visible else ""
-	%Marker.visible = %EquippedBadge.visible
+	artwork.texture = art
+	artwork.self_modulate = Color.BLACK if concealed else Color.WHITE
+	artwork.material = CONCEALED if concealed else null
+	equipped_badge.visible = equipped and not concealed
+	marker.text = "✓" if equipped_badge.visible else ""
+	marker.visible = equipped_badge.visible
 	if show_ownership and _ownership != int(purchased):
 		_set_ownership(purchased)
 	tooltip_text = "???" if concealed else title
 	accessibility_name = tooltip_text
 
+
+# --- Private ---
 
 func _set_ownership(purchased: bool) -> void:
 	_ownership = int(purchased)

@@ -1,7 +1,11 @@
 class_name BattleAnswers extends HBoxContainer
 
+# --- State ---
+
 var buttons: Array[Button] = []
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 18)
@@ -17,12 +21,14 @@ func _ready() -> void:
 		button.pressed.connect(func() -> void: SB.answer_selected.emit(slot))
 		add_child(button)
 		buttons.append(button)
-	SB.question_changed.connect(_question)
-	SB.turn_started.connect(_turn)
-	SB.battle_changed.connect(_state)
+	SB.question_changed.connect(_on_question_changed)
+	SB.turn_started.connect(_on_turn_started)
+	SB.battle_changed.connect(_on_battle_changed)
 
 
-func _question(session: BattleSession) -> void:
+# --- Handlers ---
+
+func _on_question_changed(session: BattleSession) -> void:
 	for slot: int in buttons.size():
 		var button: Button = buttons[slot]
 		button.text = session.options[slot].answer
@@ -34,12 +40,12 @@ func _question(session: BattleSession) -> void:
 		buttons[session.options.find(session.entry)].modulate = session.config.feedback.hit_color.lightened(0.35)
 
 
-func _turn(turn: BattleTurn) -> void:
+func _on_turn_started(turn: BattleTurn) -> void:
 	for button: Button in buttons:
 		button.disabled = true
 	buttons[turn.selected_slot].modulate = Color("a9d58c") if turn.is_correct else Color("edb5ae")
 
 
-func _state(session: BattleSession) -> void:
+func _on_battle_changed(session: BattleSession) -> void:
 	for button: Button in buttons:
 		button.disabled = session.state != Constants.BattleState.AWAITING_ANSWER

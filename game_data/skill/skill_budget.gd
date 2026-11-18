@@ -1,5 +1,7 @@
 class_name SkillBudget extends Resource
 
+# --- Exports ---
+
 @export var damage_cost: float = 1.0
 @export var healing_cost: float = 2.0
 @export var shield_cost: float = 2.0
@@ -9,6 +11,8 @@ class_name SkillBudget extends Resource
 @export var reference_enemies: int = 3
 @export var periodic_damage_cost: float = 1.0
 
+
+# --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []

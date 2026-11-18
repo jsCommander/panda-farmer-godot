@@ -1,5 +1,7 @@
 class_name SkillSlotData extends Resource
 
+# --- Exports ---
+
 @export var kind: Constants.SkillKind
 @export var display_name: String
 @export var icon_texture: Texture2D
@@ -8,6 +10,8 @@ class_name SkillSlotData extends Resource
 @export var power_budget: float = 4.0
 @export var balance: SkillBudget
 
+
+# --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []

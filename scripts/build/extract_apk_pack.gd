@@ -1,5 +1,7 @@
 extends SceneTree
 
+# --- Lifecycle ---
+
 
 func _initialize() -> void:
 	var arguments: PackedStringArray = OS.get_cmdline_user_args()
@@ -40,6 +42,8 @@ func _initialize() -> void:
 	print("Prepared %d resources from the actual APK for startup checks." % count)
 	quit()
 
+
+# --- Private ---
 
 func _fail(message: String) -> void:
 	push_error(message)

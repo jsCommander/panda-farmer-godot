@@ -1,22 +1,30 @@
 class_name EquipmentPreview extends Control
 
-const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
+# --- @onready ---
 
-@onready var rig: PandaRig = $PandaRig
+@onready var rig: PandaRig = %PandaRig
 
+
+# --- Lifecycle ---
 
 func _ready() -> void:
-	resized.connect(_layout)
+	resized.connect(_on_resized)
 	_layout()
 
 
+# --- Handlers ---
+
+func _on_resized() -> void:
+	_layout()
+
+# --- Public ---
+
 func configure(items: Dictionary[int, String], concealed_slot: int = -1) -> void:
 	rig.apply_items(items)
-	rig.head_item.self_modulate = Color.BLACK if concealed_slot == Constants.CosmeticSlot.HEAD else Color.WHITE
-	rig.hand_item.self_modulate = Color.BLACK if concealed_slot == Constants.CosmeticSlot.HAND else Color.WHITE
-	rig.head_item.material = CONCEALED if concealed_slot == Constants.CosmeticSlot.HEAD else null
-	rig.hand_item.material = CONCEALED if concealed_slot == Constants.CosmeticSlot.HAND else null
+	rig.set_concealed_slot(concealed_slot)
 
+
+# --- Private ---
 
 func _layout() -> void:
 	rig.position = size * Vector2(0.5, 0.52)

@@ -1,8 +1,12 @@
 class_name CombatEffect extends Node2D
 
+# --- State ---
+
 var _bursts: Array[Dictionary] = []
 var _trails: Array[Dictionary] = []
 
+
+# --- Lifecycle ---
 
 func _process(delta: float) -> void:
 	for burst: Dictionary in _bursts:
@@ -37,6 +41,8 @@ func _draw() -> void:
 		if t < 0.35:
 			draw_circle(center, 26 * (1.0 - t / 0.35) * size, Color(1, 1, 0.9, 0.85))
 
+
+# --- Public ---
 
 func burst(center: Vector2, color: Color, duration: float, size: float = 1.0) -> void:
 	_bursts.append({"center": center, "color": color, "time": 0.0, "duration": duration, "size": size})

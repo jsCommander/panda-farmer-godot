@@ -18,6 +18,7 @@ signal selected(slot: int)
 @onready var overhead: Node2D = %Overhead
 @onready var status_effects: FighterStatus = %StatusEffects
 @onready var ailment_effect: AilmentEffect = %AilmentEffect
+@onready var shadow: Polygon2D = %Shadow
 
 # --- State ---
 
@@ -55,7 +56,7 @@ func configure(data: CombatantData, slot: int) -> void:
 	_cancel_effects()
 	_data = data
 	_slot = slot
-	$Shadow.color = Color(0.08, 0.1, 0.08, 0.4) if slot >= 0 else Color(0.24, 0.35, 0.2, 0.13)
+	shadow.color = Color(0.08, 0.1, 0.08, 0.4) if slot >= 0 else Color(0.24, 0.35, 0.2, 0.13)
 	position = home_position
 	modulate = Color.WHITE
 	visual.position = Vector2.ZERO
@@ -108,7 +109,7 @@ func set_selectable(enabled: bool) -> void:
 
 
 func set_boss_target(enabled: bool) -> void:
-	$Shadow.visible = not enabled
+	shadow.visible = not enabled
 	if enabled and _idle != null:
 		_idle.kill()
 		visual.position = Vector2.ZERO

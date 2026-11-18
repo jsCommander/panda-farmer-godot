@@ -284,6 +284,19 @@ func is_boss_pack() -> bool:
 	return config.boss_texture != null and (config.waves == null or pack_index == config.waves.sizes.size() - 1)
 
 
+func alive_count() -> int:
+	var count: int = 0
+	for health: int in enemy_health:
+		if health > 0:
+			count += 1
+	return count
+
+
+func is_finished() -> bool:
+	return state in [Constants.BattleState.VICTORY, Constants.BattleState.DEFEAT]
+
+# --- Private ---
+
 func _spawn_pack() -> void:
 	pack_healing_received = 0
 	if pack_index > 0:
@@ -310,18 +323,6 @@ func _next_question() -> void:
 		_player.consume_status(SkillEffectData.Kind.HINT)
 
 
-func alive_count() -> int:
-	var count: int = 0
-	for health: int in enemy_health:
-		if health > 0:
-			count += 1
-	return count
-
-
-func is_finished() -> bool:
-	return state in [Constants.BattleState.VICTORY, Constants.BattleState.DEFEAT]
-
-# --- Private ---
 
 func _charge_slot(index: int, target: int, turn: BattleTurn) -> void:
 	if index >= slot_rules.size() or index >= skills.size():

@@ -7,3 +7,6 @@ releases
 # Local credentials (the art CLI reads OPENAI_API_KEY from the environment).
 .env
 .env.*
+
+# Python project-convention checks.
+__pycache__/

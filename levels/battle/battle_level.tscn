@@ -17,6 +17,7 @@ in_battle = true
 battle = ExtResource("data")
 
 [node name="Background" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 texture = ExtResource("background")
 centered = false
 
