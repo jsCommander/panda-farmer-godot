@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/effects/hit_stop.gd" id="script"]
+
+[node name="HitStop" type="Node"]
+process_mode = 3
+script = ExtResource("script")
+
+[node name="Recovery" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.06
+one_shot = true
+ignore_time_scale = true

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/effects/hit_flash.gd" id="script"]
+[ext_resource type="Material" path="res://resources/hit_flash.tres" id="material"]
+
+[node name="HitFlash" type="Node2D"]
+material = ExtResource("material")
+script = ExtResource("script")

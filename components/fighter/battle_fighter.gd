@@ -6,7 +6,7 @@ signal selected(slot: int)
 
 # --- @onready ---
 
-@onready var visual: Node2D = %Visual
+@onready var visual: HitFlash = %Visual
 @onready var answer_button: Button = %AnswerButton
 @onready var health_display: HealthDisplay = %HealthDisplay
 @onready var name_label: Label = %NameLabel
@@ -71,6 +71,7 @@ func configure(data: CombatantData, slot: int) -> void:
 		child.queue_free()
 	var rig: Node2D = data.rig_scene.instantiate()
 	visual.add_child(rig)
+	visual.prepare(rig)
 	if rig is IllustratedRig:
 		(rig as IllustratedRig).configure(data.texture)
 	shield.hide()
@@ -169,7 +170,7 @@ func punch(duration: float) -> void:
 
 
 func impact(text: String, color: Color, duration: float, blocked: bool = false,
-		icon: Texture2D = null) -> void:
+		icon: Texture2D = null, hit: bool = false) -> void:
 	if _effect != null:
 		_effect.kill()
 	if _attack != null:
@@ -187,7 +188,9 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	floating_label.add_theme_color_override("font_color", color.darkened(0.25))
 	floating_feedback.position.y = -190.0
 	floating_feedback.show()
-	visual.modulate = color.lightened(0.5)
+	visual.modulate = _data.tint if hit else color.lightened(0.5)
+	if hit:
+		visual.play()
 	duration = maxf(duration, 0.12)
 	_effect = create_tween().set_parallel(true)
 	visual.scale = Vector2(1.14, 0.87)
@@ -220,6 +223,7 @@ func arrive(duration: float = 0.22) -> void:
 # --- Private ---
 
 func _cancel_effects() -> void:
+	visual.reset()
 	if _idle != null:
 		_idle.kill()
 	if _effect != null:

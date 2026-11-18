@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://components/traits/clickable_trait.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://components/fighter/fighter_status.tscn" id="status"]
 [ext_resource type="Script" path="res://components/effects/ailment_effect.gd" id="ailment"]
+[ext_resource type="PackedScene" path="res://components/effects/hit_flash.tscn" id="flash"]
 
 [sub_resource type="Gradient" id="shadow_gradient"]
 colors = PackedColorArray(0.2, 0.3, 0.18, 0.18, 0.2, 0.3, 0.18, 0)
@@ -21,7 +22,7 @@ scale = Vector2(1, 0.25)
 polygon = PackedVector2Array(-120, 0, -104, -60, -60, -104, 0, -120, 60, -104, 104, -60, 120, 0, 104, 60, 60, 104, 0, 120, -60, 104, -104, 60)
 color = Color(0.24, 0.35, 0.2, 0.13)
 
-[node name="Visual" type="Node2D" parent="."]
+[node name="Visual" parent="." instance=ExtResource("flash")]
 unique_name_in_owner = true
 
 [node name="AilmentEffect" type="Node2D" parent="."]
@@ -75,11 +76,7 @@ horizontal_alignment = 1
 
 [node name="HealthDisplay" parent="." instance=ExtResource("2")]
 unique_name_in_owner = true
-offset_left = -110.0
-offset_top = 50.0
-offset_right = 110.0
-offset_bottom = 94.0
-show_value = false
+offset_top = 22.0
 
 [node name="FloatingFeedback" type="HBoxContainer" parent="."]
 unique_name_in_owner = true

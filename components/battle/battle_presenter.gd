@@ -13,6 +13,7 @@ const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
 @onready var skill_effect: SkillEffect = %SkillEffect
 @onready var combat_effect: CombatEffect = %CombatEffect
 @onready var boss_body: Sprite2D = %BossBody
+@onready var hit_stop: HitStop = %HitStop
 
 # --- State ---
 
@@ -33,6 +34,7 @@ func _ready() -> void:
 # --- Handlers ---
 
 func _on_battle_started(config: BattleData) -> void:
+	hit_stop.cancel()
 	if _sequence != null:
 		_sequence.kill()
 	if _shake != null:
@@ -152,7 +154,8 @@ func _player_impact(turn: BattleTurn) -> void:
 	player.punch(_config.impact_duration)
 	if turn.is_correct:
 		target.show_health(turn.base_enemy_health[turn.target_slot])
-		target.impact("−%d" % turn.hit_damage, _config.feedback.hit_color, _config.impact_duration)
+		target.impact("−%d" % turn.hit_damage, _config.feedback.hit_color, _config.impact_duration, false, null, true)
+		hit_stop.play()
 		AM.play_battle_sfx(Constants.Sfx.HIT)
 		combat_effect.burst(target.effect_position(), _config.feedback.hit_color, _config.impact_effect_duration)
 		shake(_config.shake_strength)
@@ -178,7 +181,7 @@ func _counter_impact(turn: BattleTurn) -> void:
 	SB.player_health_presented.emit(turn.counter_player_health)
 	player.impact(str(turn.absorbed_damage) if protected else "−%d" % turn.player_damage,
 		_config.feedback.block_color if protected else _config.feedback.hurt_color,
-		_config.impact_duration, protected, SHIELD_ICON if protected else null)
+		_config.impact_duration, protected, SHIELD_ICON if protected else null, not protected)
 	AM.play_battle_sfx(Constants.Sfx.COUNTER)
 	combat_effect.burst(player.effect_position(),
 		_config.feedback.block_color if protected else _config.feedback.hurt_color, _config.impact_effect_duration)
@@ -230,12 +233,14 @@ func _present_skill(activation: SkillActivation) -> void:
 
 
 func _skill_impact(activation: SkillActivation) -> void:
+	if activation.enemy_damage.any(func(amount: int) -> bool: return amount > 0):
+		hit_stop.play()
 	player.show_statuses(activation.shield, 0, activation.reflect_charges, activation.hint_charges)
 	_show_enemy_ailments(activation.enemy_burn_turns, activation.enemy_poison_turns, activation.freeze_charges)
 	for slot: int in activation.enemy_damage.size():
 		if activation.enemy_damage[slot] > 0:
 			enemies[slot].show_health(activation.enemy_health[slot])
-			enemies[slot].impact("−%d" % activation.enemy_damage[slot], activation.skill.color, _config.impact_duration)
+			enemies[slot].impact("−%d" % activation.enemy_damage[slot], activation.skill.color, _config.impact_duration, false, null, true)
 			combat_effect.burst(enemies[slot].effect_position(), activation.skill.color,
 				_config.impact_effect_duration, 1.3)
 			_drop_bounty(slot, activation.enemy_health[slot])

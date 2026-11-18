@@ -59,6 +59,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             ("map-window-exit", ["res://tests/shutdown_test.tscn"], ["--window-close"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: \d+ checks, 0 failures"),
+            ("battle-feedback", ["res://tests/battle_feedback_test.tscn"], [], r"Battle feedback: \d+ checks, 0 failures"),
             ("navigation", ["res://tests/map_navigation_test.tscn"], [], r"Map navigation: \d+ checks, 0 failures"),
             ("usability", ["res://tests/usability_test.tscn"], [], r"Usability tests: \d+ checks, 0 failures"),
             ("catalog", ["res://tests/catalog_ui_test.tscn"], [], r"Catalog UI: \d+ checks, 0 failures"),
