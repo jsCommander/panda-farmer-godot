@@ -22,6 +22,8 @@ var enemy_poison_turns: Array[int]:
 var entry: LearningEntry
 var options: Array[LearningEntry] = []
 var turns: int = 0
+var action_id: int = 0
+var _resolving_skill: bool = false
 var correct_answers: int = 0
 var combo: int = 0
 var best_combo: int = 0
@@ -107,6 +109,8 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	if config.waves != null:
 		_spawn_pack()
 	turns = 0
+	action_id = 0
+	_resolving_skill = false
 	correct_answers = 0
 	combo = 0
 	best_combo = 0
@@ -142,9 +146,15 @@ func answer(slot: int) -> BattleTurn:
 	if target < 0:
 		return null
 	state = Constants.BattleState.RESOLVING
+	_resolving_skill = false
+	action_id += 1
 	turns += 1
 	_last_correct = options[slot] == entry
 	var result: BattleTurn = BattleTurn.new()
+	result.selected_slot = slot
+	result.target_slot = target
+	result.is_correct = _last_correct
+	result.selected_answer = options[slot].answer
 	var previous_health: Array[int] = enemy_health.duplicate()
 	var previous_statuses: Array[Dictionary] = []
 	for actor: BattleCombatantState in _enemies:
@@ -162,11 +172,12 @@ func answer(slot: int) -> BattleTurn:
 	result.base_enemy_health = enemy_health.duplicate()
 	result.base_player_health = player_health
 	if _last_correct:
-		_charge_slot(Constants.SkillKind.ATTACK, target, result)
-		_charge_slot(Constants.SkillKind.ULTIMATE, target, result)
+		_charge_slot(Constants.SkillKind.ATTACK)
+		_charge_slot(Constants.SkillKind.ULTIMATE)
 	else:
-		charges[Constants.SkillKind.ULTIMATE] = 0
-		_charge_slot(Constants.SkillKind.SUPPORT, target, result)
+		if not is_skill_ready(Constants.SkillKind.ULTIMATE):
+			charges[Constants.SkillKind.ULTIMATE] = 0
+		_charge_slot(Constants.SkillKind.SUPPORT)
 		var opponents: Array[BattleCombatantState] = [_player]
 		var counter: SkillEffectResult = SkillEffectResolver.action(enemy_data(target).skills,
 			_enemies[target], opponents, 0, turns)
@@ -185,41 +196,53 @@ func answer(slot: int) -> BattleTurn:
 	result.after_player_burn_health = player_health
 	result.player_poison_damage = SkillEffectResolver.tick(_player, SkillEffectData.Kind.POISON, previous_player_statuses, turns)
 	SkillEffectResolver.tick(_player, SkillEffectData.Kind.WEAKEN, previous_player_statuses, turns)
-	for index: int in enemy_health.size():
-		total_damage_dealt += maxi(0, previous_health[index] - enemy_health[index])
-		if previous_health[index] > 0 and enemy_health[index] == 0:
-			result.defeated_slots.append(index)
-	defeated_count += result.defeated_slots.size()
-	kill_coins_earned += result.defeated_slots.size() * config.coins_per_enemy
-	result.battle_id = battle_id
-	result.turn_id = turns
-	result.selected_slot = slot
-	result.target_slot = target
-	result.correct_slot = options.find(entry)
-	result.is_correct = _last_correct
-	result.prompt = entry.prompt
-	result.expected_answer = entry.answer
-	result.selected_answer = options[slot].answer
-	result.player_health = player_health
-	result.enemy_health = enemy_health.duplicate()
-	result.combo = combo
-	result.shield = shield
-	result.armor = armor
-	result.charges = charges.duplicate()
-	result.freeze_charges = freeze_charges
-	result.reflect_charges = reflect_charges
-	result.hint_charges = hint_charges
-	result.enemy_burn_turns = enemy_burn_turns.duplicate()
-	result.enemy_poison_turns = enemy_poison_turns.duplicate()
-	result.player_burn_turns = player_burn_turns
-	result.player_poison_turns = player_poison_turns
-	result.player_weakness_turns = player_weakness_turns
+	_snapshot_action(result, previous_health)
+	return result
+
+
+func is_skill_ready(slot: int) -> bool:
+	return slot >= 0 and slot < skills.size() and slot < slot_rules.size() and slot < charges.size() \
+		and skills[slot] != null and slot_rules[slot] != null and slot_rules[slot].threshold > 0 \
+		and charges[slot] >= slot_rules[slot].threshold
+
+
+func can_use_skill(slot: int) -> bool:
+	if state != Constants.BattleState.AWAITING_ANSWER or player_health <= 0 or not is_skill_ready(slot):
+		return false
+	# A pure heal cannot accidentally consume a stored card at full health.
+	var skill: SkillData = skills[slot]
+	return not (skill.effects.size() == 1 and skill.has_effect(SkillEffectData.Kind.HEAL) \
+		and player_health >= config.player.max_health)
+
+
+func use_skill(slot: int) -> BattleTurn:
+	if not can_use_skill(slot) or target_slot() < 0:
+		return null
+	var result: BattleTurn = BattleTurn.new()
+	result.is_skill_action = true
+	result.target_slot = target_slot()
+	var previous_health: Array[int] = enemy_health.duplicate()
+	state = Constants.BattleState.RESOLVING
+	_resolving_skill = true
+	action_id += 1
+	charges[slot] = 0
+	result.skills.append(_activate_skill(skills[slot], slot, result.target_slot))
+	skills_triggered += 1
+	if slot_rules[slot].kind != Constants.SkillKind.SUPPORT:
+		offensive_skills_triggered += 1
+	# Good Advice applies to the visible question, without shuffling or answering it.
+	if not hint_visible and hint_charges > 0:
+		hint_visible = true
+		_player.consume_status(SkillEffectData.Kind.HINT)
+	_snapshot_action(result, previous_health)
 	return result
 
 
 func finish_turn() -> void:
 	if state != Constants.BattleState.RESOLVING:
 		return
+	var advance_question: bool = not _resolving_skill
+	_resolving_skill = false
 	if player_health <= 0:
 		state = Constants.BattleState.DEFEAT
 	elif config.waves != null and alive_count() == 0:
@@ -240,7 +263,7 @@ func finish_turn() -> void:
 					enemy_health[slot] = config.enemies[slot].max_health
 					enemy_generations[slot] += 1
 					_reset_enemy(slot)
-	if state == Constants.BattleState.AWAITING_ANSWER:
+	if state == Constants.BattleState.AWAITING_ANSWER and advance_question:
 		_next_question()
 	if is_finished():
 		reward = BattleBalance.reward(self)
@@ -297,6 +320,36 @@ func is_finished() -> bool:
 
 # --- Private ---
 
+func _snapshot_action(result: BattleTurn, previous_health: Array[int]) -> void:
+	for index: int in enemy_health.size():
+		total_damage_dealt += maxi(0, previous_health[index] - enemy_health[index])
+		if previous_health[index] > 0 and enemy_health[index] == 0:
+			result.defeated_slots.append(index)
+			_enemies[index].statuses.clear()
+	defeated_count += result.defeated_slots.size()
+	kill_coins_earned += result.defeated_slots.size() * config.coins_per_enemy
+	result.battle_id = battle_id
+	result.turn_id = turns
+	result.action_id = action_id
+	result.correct_slot = options.find(entry)
+	result.prompt = entry.prompt
+	result.expected_answer = entry.answer
+	result.player_health = player_health
+	result.enemy_health = enemy_health.duplicate()
+	result.combo = combo
+	result.shield = shield
+	result.armor = armor
+	result.charges = charges.duplicate()
+	result.freeze_charges = freeze_charges
+	result.reflect_charges = reflect_charges
+	result.hint_charges = hint_charges
+	result.enemy_burn_turns = enemy_burn_turns.duplicate()
+	result.enemy_poison_turns = enemy_poison_turns.duplicate()
+	result.player_burn_turns = player_burn_turns
+	result.player_poison_turns = player_poison_turns
+	result.player_weakness_turns = player_weakness_turns
+
+
 func _spawn_pack() -> void:
 	pack_healing_received = 0
 	if pack_index > 0:
@@ -324,21 +377,14 @@ func _next_question() -> void:
 
 
 
-func _charge_slot(index: int, target: int, turn: BattleTurn) -> void:
+func _charge_slot(index: int) -> void:
 	if index >= slot_rules.size() or index >= skills.size():
 		return
 	var skill: SkillData = skills[index]
 	var rule: SkillSlotData = slot_rules[index]
 	if skill == null or rule == null or skill.slot == null or skill.slot.kind != rule.kind or rule.kind != index or rule.threshold <= 0:
 		return
-	charges[index] += 1
-	if charges[index] < rule.threshold:
-		return
-	charges[index] = 0
-	turn.skills.append(_activate_skill(skill, index, target))
-	skills_triggered += 1
-	if rule.kind != Constants.SkillKind.SUPPORT:
-		offensive_skills_triggered += 1
+	charges[index] = mini(charges[index] + 1, rule.threshold)
 
 func _activate_skill(skill: SkillData, skill_index: int, target: int) -> SkillActivation:
 	var effect: SkillActivation = SkillActivation.new()

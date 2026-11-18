@@ -9,6 +9,25 @@ overwrites source/output files. See `OPENAI_IMAGES.ru.md` for setup and examples
 `openai_enemy_style.prompt.txt` adapts our approved style to transparent output.
 The Draw Things prompts and existing art below are retained as provenance.
 
+## Manual battle skill-card front (OpenAI v1, connected)
+
+`assets/battle/ui/skill_card.png` is the generated blank front shared by all three
+small skill cards. One successful `gpt-image-2.6-sunburst` edit request, high quality,
+medium complexity, transparent 1024×1536, using the four actual original style
+references and approved forest background. No retries or rerolls. Local preparation
+repairs unintended paper transparency, flattens the cloudy ivory interior and
+downsamples to 512×768; the generated raster outline and green/yellow border remain.
+No SVG rasterization or hand-drawn substitute. Prompt and hashes:
+`openai_skill_card_style.prompt.txt`, `openai_skill_card_asset.json`. Original image,
+request metadata and preparation script: ignored `releases/art-openai/skill-cards-v1/`.
+
+Cards show only the equipped generated icon and a large remaining-condition count
+while gray. Ready cards are colored, with no text. They form a small fan below the
+panda at the lower left, lifting above neighbors on hover/focus. The battle wallet
+is upper left, compact progress upper center, pause upper right; HP is below the
+panda and combat stats are hidden in battle. Graphical pointer/activation captures:
+ignored `releases/ui-review/active-skills-v1/`.
+
 ## Supplemental UI icons (OpenAI v1, connected)
 
 The four hand-authored SVG additions have been replaced with actual image-model

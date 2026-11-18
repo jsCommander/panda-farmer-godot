@@ -12,11 +12,8 @@ const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.pn
 @onready var prompt_label: Label = %PromptLabel
 @onready var question_panel: PanelContainer = %QuestionPanel
 @onready var answers: BattleAnswers = %Answers
-@onready var skills_panel: PanelContainer = %SkillsPanel
+@onready var skill_hand: BattleSkillHand = %SkillHand
 @onready var battle_progress: BattleProgress = %BattleProgress
-@onready var skill_icons: Array[TextureRect] = [%Skill1Icon, %Skill2Icon, %Skill3Icon]
-@onready var skill_counts: Array[Label] = [%Skill1Count, %Skill2Count, %Skill3Count]
-@onready var skill_views: Array[VBoxContainer] = [%Skill1, %Skill2, %Skill3]
 @onready var result_overlay: Control = %ResultOverlay
 @onready var result_stars: HBoxContainer = %ResultStars
 @onready var continue_button: Button = %ContinueButton
@@ -36,8 +33,6 @@ const STAR_TEXTURE: Texture2D = preload("res://assets/battle/icons/rough/star.pn
 
 var panda_data: PandaStatusData = PandaStatusData.new()
 var _battle_config: BattleData
-var _skills: Array[SkillData] = []
-var _slots: Array[SkillSlotData] = []
 var _zone_access: Array[bool] = []
 var _result_star_icons: Array[TextureRect] = []
 
@@ -58,6 +53,7 @@ func _ready() -> void:
 	SB.player_stats_presented.connect(_on_player_stats_presented)
 	SB.coin_pickup_presented.connect(_on_coin_pickup)
 	coin_flight.arrived.connect(_on_coin_arrived)
+	skill_hand.skill_requested.connect(_on_skill_requested)
 	continue_button.pressed.connect(func() -> void: SB.map_requested.emit())
 	for index: int in 3:
 		var star: TextureRect = _make_icon(STAR_TEXTURE, Vector2(64, 64))
@@ -90,6 +86,10 @@ func _on_coin_arrived() -> void:
 	panda_status.flash_coins()
 
 
+func _on_skill_requested(slot: int) -> void:
+	SB.skill_use_requested.emit(slot)
+
+
 func _on_battle_started(config: BattleData) -> void:
 	_battle_config = config
 	panda_data.max_health = config.player.max_health
@@ -109,7 +109,7 @@ func _on_battle_started(config: BattleData) -> void:
 func _on_question_changed(session: BattleSession) -> void:
 	prompt_label.text = session.entry.prompt
 	var length: int = session.entry.prompt.length()
-	prompt_label.add_theme_font_size_override("font_size", 44 if length > 30 else (60 if length > 16 else 86))
+	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
 
 
 func _on_battle_changed(session: BattleSession) -> void:
@@ -117,9 +117,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 	panda_data.health = session.player_health
 	panda_data.attack = session.hit_damage()
 	_show_player_defense(session.armor)
-	_skills = session.skills
-	_slots = session.slot_rules
-	_refresh_skills(session.charges)
+	skill_hand.configure(session)
 	battle_progress.set_progress(session.packs_completed if session.config.waves != null else session.defeated_count,
 		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
 	poison_status.visible = session.player_poison_turns > 0
@@ -132,13 +130,11 @@ func _on_battle_changed(session: BattleSession) -> void:
 
 
 func _on_turn_started(turn: BattleTurn) -> void:
-	_refresh_skills(turn.charges)
+	skill_hand.lock(turn.charges)
 
 
 func _on_skill_presented(activation: SkillActivation) -> void:
-	var icon: TextureRect = skill_icons[activation.slot]
-	icon.modulate = Color(1.7, 1.7, 1.7)
-	create_tween().tween_property(icon, "modulate", Color.WHITE, 0.3)
+	skill_hand.flash(activation.slot)
 
 
 func _on_battle_finished(session: BattleSession) -> void:
@@ -193,17 +189,6 @@ func _refresh_wallet() -> void:
 func _show_player_defense(armor: int) -> void:
 	if _battle_config != null:
 		panda_data.defense = _battle_config.player.defense + armor
-
-
-func _refresh_skills(charges: Array[int]) -> void:
-	for index: int in skill_icons.size():
-		skill_views[index].visible = index < _skills.size()
-		if index >= _slots.size() or index >= _skills.size():
-			continue
-		var skill: SkillData = _skills[index]
-		var rule: SkillSlotData = _slots[index]
-		skill_icons[index].texture = skill.icon_texture
-		skill_counts[index].text = "%d/%d" % [charges[index], rule.threshold]
 
 
 func _make_icon(texture: Texture2D, minimum: Vector2) -> TextureRect:

@@ -87,7 +87,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 	var contact: Vector2 = target.home_position + Vector2(-230, 0)
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	if turn.is_correct:
+	if turn.is_correct and not turn.is_skill_action:
 		AM.play_battle_sfx(Constants.Sfx.DASH)
 		combat_effect.dash(player.home_effect_position(), contact + _config.player.impact_offset,
 			_config.approach_duration + _config.impact_duration, _config.feedback.hit_color)
@@ -95,7 +95,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 		_sequence.tween_callback(_player_impact.bind(turn))
 		_sequence.tween_interval(_config.impact_duration)
 		_sequence.tween_property(player, "position", player.home_position, _config.return_duration)
-	else:
+	elif not turn.is_skill_action:
 		# Dedicated wrong-answer feedback, even when a shield/freeze blocks damage.
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 	for activation: SkillActivation in turn.skills:
@@ -104,7 +104,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 		_sequence.tween_interval(duration * 0.45)
 		_sequence.tween_callback(_skill_impact.bind(activation))
 		_sequence.tween_interval(duration * 0.55)
-	if not turn.is_correct:
+	if not turn.is_correct and not turn.is_skill_action:
 		if not turn.counter_frozen:
 			_sequence.tween_callback(func() -> void: combat_effect.dash(target.home_effect_position(),
 				player.home_effect_position() + Vector2(220, 0), _config.approach_duration, _config.feedback.hurt_color))
@@ -131,7 +131,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 		_sequence.tween_callback(_present_player_ailment.bind(turn, false))
 		_sequence.tween_interval(_config.status_tick_duration)
 	_sequence.tween_interval(_config.feedback_duration)
-	_sequence.tween_callback(func() -> void: SB.turn_presented.emit(turn.battle_id, turn.turn_id))
+	_sequence.tween_callback(func() -> void: SB.turn_presented.emit(turn.battle_id, turn.action_id))
 
 
 func _on_battle_finished(session: BattleSession) -> void:

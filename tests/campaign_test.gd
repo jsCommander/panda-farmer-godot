@@ -99,6 +99,18 @@ func _wrong(session: BattleSession) -> BattleTurn:
 	return null
 
 
+func _cast(session: BattleSession, slot: int) -> BattleTurn:
+	var action: BattleTurn = session.use_skill(slot)
+	session.finish_turn()
+	return action
+
+
+func _use_ready_cards(session: BattleSession) -> void:
+	for slot: int in session.skills.size():
+		if session.can_use_skill(slot):
+			_cast(session, slot)
+
+
 func _won_session(zone: ZoneData, mistakes: int = 0) -> BattleSession:
 	return _won_level(zone.levels[0], mistakes)
 
@@ -121,6 +133,7 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 			session.choose_challenge(mistakes == 0 or session.choices_made == 0)
 		else:
 			_correct(session)
+			_use_ready_cards(session)
 		safety += 1
 	return session
 
@@ -185,8 +198,10 @@ func _test_skills() -> void:
 				turn = _wrong(session)
 		else:
 			turn = _correct(session, skill.slot.threshold)
-		_check(turn.skills.size() == 1 and turn.skills[0].skill == skill, "Typed trigger: " + skill.id)
-		var effect: SkillActivation = turn.skills[0]
+		_check(turn.skills.is_empty() and session.is_skill_ready(skill.slot.kind), "Typed charge without automatic activation: " + skill.id)
+		var action: BattleTurn = _cast(session, skill.slot.kind)
+		_check(action != null and action.skills[0].skill == skill, "Typed manual activation: " + skill.id)
+		var effect: SkillActivation = action.skills[0]
 		_check(effect.healing == mini(3 if skill.slot.kind == Constants.SkillKind.SUPPORT else 1,
 			skill.effect_power(SkillEffectData.Kind.HEAL)), "Skill healing matches data: " + skill.id)
 		_check(effect.shielding == skill.effect_power(SkillEffectData.Kind.SHIELD), "Skill shield matches data: " + skill.id)
@@ -202,14 +217,16 @@ func _test_skills() -> void:
 			and effect.reflect_charges == skill.effect_duration(SkillEffectData.Kind.REFLECT), "Special charges match data")
 		_check(session.turns == skill.slot.threshold and session.correct_answers <= session.turns, "Skills do not generate answers")
 	var lightning: BattleSession = _large_session(DR.skills["lightning"])
-	var bolt: BattleTurn = _correct(lightning, 4)
+	_correct(lightning, 4)
+	var bolt: BattleTurn = _cast(lightning, 0)
 	_check(bolt.skills[0].enemy_damage == [2, 1, 1], "Lightning divides a fixed budget among living enemies")
 	var fireball: BattleSession = _large_session(DR.skills["fireball"])
 	_correct(fireball, 3)
-	var target: int = fireball.options.find(fireball.entry)
+	var target: int = fireball.target_slot()
 	fireball.enemy_health[target] = 1
-	var fire: BattleTurn = _correct(fireball)
-	_check(fire.skills[0].enemy_damage[target] == 0 and fire.skills[0].enemy_damage.has(2), "Fireball retargets if basic hit kills target")
+	_correct(fireball)
+	var fire: BattleTurn = _cast(fireball, 0)
+	_check(fire.skills[0].enemy_damage[target] == 0 and fire.skills[0].enemy_damage.has(2), "Manual fireball targets the next living enemy after a basic kill")
 	var invalid: SkillData = DR.skills["fireball"].duplicate()
 	invalid.effects = invalid.effects.duplicate()
 	invalid.effects[0] = invalid.effects[0].duplicate()
@@ -225,49 +242,61 @@ func _test_combos_and_shield() -> void:
 	_wrong(session)
 	_check(session.charges == [2, 1, 0] and session.combo == 0, "Mistake preserves attack charge, charges support, resets only ult")
 	_correct(session, 2)
-	_check(session.offensive_skills_triggered == 1 and session.charges == [0, 1, 2], "Four total correct answers activate attack across mistakes")
+	_check(session.offensive_skills_triggered == 0 and session.charges == [4, 1, 2], "Four total correct answers store attack across mistakes")
+	_cast(session, 0)
 	_wrong(session)
 	_correct(session)
 	var saved_hp: int = session.player_health
-	var rescue: BattleTurn = _wrong(session)
-	_check(rescue.skills.size() == 1 and rescue.skills[0].skill.id == "shield", "Support counts separated errors")
-	_check(rescue.player_damage == 0 and session.player_health == saved_hp and session.shield == 1,
-		"Support shield blocks the triggering counter, not just later ones")
+	var mistake: BattleTurn = _wrong(session)
+	_check(mistake.skills.is_empty() and session.is_skill_ready(1), "Support counts separated errors without auto-rescue")
+	var rescue: BattleTurn = _cast(session, 1)
+	_check(rescue.skills[0].skill.id == "shield" and session.player_health == saved_hp - 1 and session.shield == 2,
+		"Manual support applies after the triggering counter, ready for later errors")
 	_check(session.charges[0] == 1 and session.charges[1] == 0, "Support neither resets nor fills attack")
 	_correct(session, 6)
-	_check(session.combo == 6 and session.charges[2] == 0, "Ult activates after six consecutive correct answers")
+	_check(session.combo == 6 and session.charges[2] == 6, "Ult becomes ready after six consecutive correct answers")
+	_cast(session, 2)
 	var ult_count: int = session.skills_triggered
 	_correct(session, 6)
-	_check(session.combo == 12 and session.skills_triggered > ult_count, "Ult repeats on a continuing streak")
+	_check(session.combo == 12 and session.is_skill_ready(2) and session.skills_triggered == ult_count,
+		"Ult recharges on a continuing streak but waits for another explicit use")
+	_cast(session, 2)
+	_check(session.skills_triggered == ult_count + 1, "Recharged ultimate can be manually applied again")
 	var lethal: BattleSession = _large_session(DR.skills["shield"])
 	_wrong(lethal)
 	_wrong(lethal)
 	lethal.player_health = 1
 	var saved: BattleTurn = _wrong(lethal)
-	_check(lethal.player_health == 1 and saved.player_damage == 0 and not lethal.is_finished(), "Support saves a lethal third-error counter")
+	_check(lethal.player_health == 0 and saved.player_damage == 1 and lethal.is_finished(), "Charging support cannot automatically save a lethal third error")
 	var healing: BattleSession = _large_session()
 	_wrong(healing)
 	_wrong(healing)
-	var heal: BattleTurn = _wrong(healing)
+	_wrong(healing)
+	var heal: BattleTurn = _cast(healing, 1)
 	_check(heal.skills[0].healing == 2 and healing.player_health == 4, "Starter support heals even without a single correct answer")
 	healing.shield = healing.config.max_shield
 	_check(healing.player_health <= healing.config.player.max_health, "Healing never exceeds max HP")
 	var both: BattleSession = _large_session()
 	_correct(both, 11)
 	var twelfth: BattleTurn = _correct(both)
-	_check(twelfth.skills.size() == 2 and twelfth.skills[0].slot == 0 and twelfth.skills[1].slot == 2,
-		"Attack and ult can activate on the same answer in a deterministic order")
+	_check(twelfth.skills.is_empty() and both.charges == [4, 0, 6], "Several cards can remain ready without automatic use")
+	var turns_before: int = both.turns
+	_cast(both, 2)
+	_cast(both, 0)
+	_check(both.turns == turns_before and both.skills_triggered == 2, "Player chooses the order of ready cards without generating answers")
 
 
 func _test_special_effects() -> void:
 	var frozen: BattleSession = _large_session(DR.skills["ice"])
 	_correct(frozen, 6)
+	_cast(frozen, 2)
 	var shield_before: int = frozen.shield
 	var miss: BattleTurn = _wrong(frozen)
 	_check(miss.counter_frozen and miss.player_damage == 0 and frozen.freeze_charges == 3, "Freeze cancels a counter and consumes one charge")
 	_check(frozen.shield == shield_before and frozen.combo == 0 and frozen.charges[1] == 1, "Frozen mistake still counts, without spending shield")
 	var guardian: BattleSession = _large_session(DR.skills["thorns"])
 	_correct(guardian, 6)
+	_cast(guardian, 2)
 	guardian.shield = 1
 	var reflected: BattleTurn = _wrong(guardian)
 	_check(reflected.reflected_damage == 2 and reflected.player_damage == 0 and guardian.reflect_charges == 3, "Guardian retaliates through shield, consumes a charge")
@@ -275,6 +304,7 @@ func _test_special_effects() -> void:
 	_wrong(advice)
 	_wrong(advice)
 	_wrong(advice)
+	_cast(advice, 1)
 	_check(advice.hint_visible and advice.hint_charges == 1, "Advice exposes two next answers")
 	_correct(advice)
 	_check(advice.hint_visible and advice.hint_charges == 0, "Second hint is available for the next question")
@@ -283,14 +313,16 @@ func _test_special_effects() -> void:
 	var chain: BattleSession = _large_session(DR.skills["chain"])
 	_correct(chain, 3)
 	chain.enemy_health.assign([1, 1, 100])
-	var strike: BattleTurn = _correct(chain)
+	_correct(chain)
+	var strike: BattleTurn = _cast(chain, 0)
 	var effect: SkillActivation = strike.skills[0]
 	_check(effect.enemy_damage.has(1) and chain.alive_count() == 1, "Ricochet executes weak targets and carries remaining damage")
 	var single: BattleSession = _large_session(DR.skills["lightning"])
 	_correct(single, 3)
 	single.enemy_health.assign([0, 0, 100])
 	single.options = [null, null, single.entry]
-	var bolt: BattleTurn = _correct(single)
+	_correct(single)
+	var bolt: BattleTurn = _cast(single, 0)
 	_check(bolt.skills[0].enemy_damage == [0, 0, 4], "Lightning concentrates its whole budget on a lone survivor")
 
 
@@ -299,7 +331,8 @@ func _test_ailments() -> void:
 		var skill: SkillData = DR.skills[id]
 		var session: BattleSession = _large_session(skill)
 		session.skills[2] = DR.skills["ice"] # Keep later ticks free of meteor applications.
-		var application: BattleTurn = _correct(session, 4)
+		_correct(session, 4)
+		var application: BattleTurn = _cast(session, 0)
 		var effect: SkillActivation = application.skills[0]
 		var affected: int = effect.applied_burn.find(true) if id == "fireball" else effect.applied_poison.find(true)
 		_check(affected >= 0 and not application.burn_damage.has(1) and not application.poison_damage.has(1), "New ailment waits for the next answer: " + id)
@@ -310,6 +343,7 @@ func _test_ailments() -> void:
 		_check((session.enemy_burn_turns[affected] if id == "fireball" else session.enemy_poison_turns[affected]) == 0, "Ailment expires on schedule: " + id)
 	var refreshed: BattleSession = _large_session()
 	_correct(refreshed, 4)
+	_cast(refreshed, 0)
 	refreshed.charges[0] = 3
 	var burning_slot: int = refreshed.enemy_burn_turns.find(2)
 	var correct_slot: int = refreshed.options.find(refreshed.entry)
@@ -317,6 +351,7 @@ func _test_ailments() -> void:
 	refreshed.options[burning_slot] = refreshed.entry
 	refreshed.options[correct_slot] = swap
 	_correct(refreshed)
+	_cast(refreshed, 0)
 	_check(refreshed.enemy_burn_turns[burning_slot] == 2, "Reapplication refreshes burning instead of stacking turns")
 	var combined: SkillData = DR.skills["fireball"].duplicate()
 	var burn: SkillEffectData = DR.skill_effects["burn"].duplicate()
@@ -353,6 +388,7 @@ func _test_balance_simulation() -> void:
 		var session: BattleSession = _large_session(DR.skills[id])
 		while not session.is_finished() and session.turns < 30:
 			_wrong(session)
+			_use_ready_cards(session)
 		_check(session.state == Constants.BattleState.DEFEAT and session.turns > 5 and session.turns < 20,
 			"Support extends survival but cannot farm infinite mistakes: " + id)
 	var combinations: int = 0
@@ -374,6 +410,7 @@ func _test_balance_simulation() -> void:
 						battle.choose_challenge(true)
 					else:
 						_correct(battle)
+						_use_ready_cards(battle)
 				_check(battle.state == Constants.BattleState.VICTORY and battle.turns >= 10 and battle.turns <= turn_budget,
 					"Perfect-play pacing within bounds: %s/%s/%s" % [attack.id, support.id, ultimate.id])
 				combinations += 1
@@ -903,8 +940,9 @@ func _test_navigation() -> void:
 	_check(level.menu_button.visible and not level.ui.has_node("MenuLayer")
 		and not level.ui.has_node("BattleHud")
 		and level.ui.actions.get_parent() == level.ui
-		and level.ui.question_panel.get_parent().get_parent() == level.ui.panda_status.get_parent(),
-		"Battle owns its question/status grid separately from the base menu controls")
+		and level.ui.question_panel.get_parent().get_parent() == level.ui.get_node("%Header")
+		and level.ui.panda_status.get_parent() == level.ui,
+		"Battle owns its centered question grid and independent wallet separately from the base menu controls")
 	_check(level.ui.actions.get_child_count() == 1 and level.menu_button.visible
 		and not level.ui.has_node("Actions/ShopButton") and not level.ui.has_node("Actions/CodexButton"),
 		"Battle contains only its menu, not hidden map buttons or a map/battle display mode")

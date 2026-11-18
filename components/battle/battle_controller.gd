@@ -12,6 +12,7 @@ var _slots: Array[SkillSlotData] = []
 
 func _ready() -> void:
 	SB.answer_selected.connect(_on_answer_selected)
+	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.turn_presented.connect(_on_turn_presented)
 	SB.challenge_selected.connect(_on_challenge_selected)
@@ -29,13 +30,23 @@ func _on_answer_selected(slot: int) -> void:
 	SB.turn_started.emit(turn)
 
 
+func _on_skill_use_requested(slot: int) -> void:
+	if session == null or get_tree().paused:
+		return
+	var action: BattleTurn = session.use_skill(slot)
+	if action == null:
+		return
+	Log.log_info(name, "Applying skill: %s" % action.skills[0].skill.id)
+	SB.turn_started.emit(action)
+
+
 func _on_restart_requested() -> void:
 	if _config != null:
 		start(_config, _skills, _slots)
 
 
-func _on_turn_presented(battle_id: int, turn_id: int) -> void:
-	if session == null or session.battle_id != battle_id or session.turns != turn_id:
+func _on_turn_presented(battle_id: int, action_id: int) -> void:
+	if session == null or session.battle_id != battle_id or session.action_id != action_id:
 		return
 	if session.state != Constants.BattleState.RESOLVING:
 		return

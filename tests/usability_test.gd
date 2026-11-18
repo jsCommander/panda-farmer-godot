@@ -139,20 +139,21 @@ func _test_answers(level: Node) -> void:
 	var controller: BattleController = level.get_node("BattleController")
 	var hud: BattleUI = level.ui
 	_check(not hud.has_node("Actions/ShopButton") and not hud.has_node("Actions/CodexButton")
-		and hud.has_node("CoinFlight") and hud.get_node("%Header") is GridContainer,
-		"Battle owns its grid and coin effects without instantiating hidden map buttons")
+		and hud.has_node("CoinFlight") and hud.get_node("%Header") is GridContainer
+		and hud.get_node("%Header").columns == 1,
+		"Battle owns its centered question/answer column and coin effects without hidden map buttons")
 	var progress: Control = hud.battle_progress
 	var question: Control = hud.question_panel
 	var viewport_rect: Rect2 = hud.get_viewport().get_visible_rect()
 	_check_header_top(hud, hud.panda_status)
 	_capture("00-battle-header-top")
-	_check(progress.get_global_rect().position.y > question.get_global_rect().end.y
+	_check(progress.get_global_rect().end.y < question.get_global_rect().position.y
 		and is_equal_approx(progress.get_global_rect().get_center().x, viewport_rect.get_center().x)
-		and viewport_rect.end.y - progress.get_global_rect().end.y <= 24.0,
-		"Progress stays at the bottom center with a small screen-edge margin")
+		and progress.get_global_rect().position.y <= 24.0,
+		"Progress stays at the top center, above the question")
 	_check(not progress.get_global_rect().intersects(level.ui.panda_status.get_global_rect())
 		and not progress.get_global_rect().intersects(level.menu_button.get_global_rect()),
-		"Bottom progress does not overlap health or the touch menu")
+		"Top progress does not overlap health or the touch menu")
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(1024, 768), Vector2i(2160, 1080)]:
 		get_window().size = resolution
 		await _layout()
@@ -192,6 +193,10 @@ func _test_answers(level: Node) -> void:
 		var wrong: int = (controller.session.options.find(controller.session.entry) + 1) % 3
 		SB.answer_selected.emit(wrong)
 		await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER)
+	_check(not controller.session.hint_visible and controller.session.is_skill_ready(1),
+		"Good Advice is stored instead of revealing an answer automatically")
+	SB.skill_use_requested.emit(1)
+	await _wait_for(func() -> bool: return controller.session.state == Constants.BattleState.AWAITING_ANSWER)
 	var marked: int = 0
 	for index: int in 3:
 		if hud.answers.buttons[index].modulate != Color.WHITE:
@@ -216,6 +221,17 @@ func _test_status_layout(ui: LevelUI, status: PandaStatus, battle_ui: BattleUI =
 	status.data = large
 	await _layout()
 	var rect: Rect2 = status.get_global_rect()
+	if battle_ui != null:
+		_check(not status.stats_panel.visible and not status.show_combat_stats,
+			"Battle hides HP/attack/defense in the header and shows only the wallet")
+		_check(rect.size.x < 500 and not rect.intersects(battle_ui.battle_progress.get_global_rect())
+			and not rect.intersects(ui.actions.get_global_rect()),
+			"Even a maximum battle wallet fits left of progress and pause")
+		await _test_header_height_independence(ui, status, battle_ui.question_panel)
+		_check_battle_header(battle_ui)
+		status.data = original
+		await _layout()
+		return
 	_check(rect.size.x <= 768 and rect.size.y <= 80,
 		"Even the maximum wallet fits the single-row stats and resources layout")
 	var stats: Backplate = status.get_node("StatsPanel")
@@ -233,7 +249,7 @@ func _test_status_layout(ui: LevelUI, status: PandaStatus, battle_ui: BattleUI =
 	await _test_header_height_independence(ui, status, battle_ui.question_panel if battle_ui != null else null)
 	if battle_ui != null:
 		_check(not rect.intersects(battle_ui.question_panel.get_global_rect())
-			and not rect.intersects(battle_ui.skills_panel.get_global_rect()),
+			and not rect.intersects(battle_ui.skill_hand.get_global_rect()),
 			"The common block fits beside questions and above battle-only skills")
 		_check_battle_header(battle_ui)
 	status.data = original
@@ -246,6 +262,13 @@ func _check_header_top(ui: LevelUI, status: PandaStatus) -> void:
 	var panda: Control = status
 	var stats: Control = panda.get_node("StatsPanel")
 	var wallet: Control = panda.get_node("WalletPanel")
+	if ui is BattleUI:
+		_check(is_equal_approx(panda.get_global_rect().position.y, 16.0)
+			and is_equal_approx(wallet.get_global_rect().position.y, 16.0)
+			and is_equal_approx(ui.actions.get_global_rect().position.y, 16.0),
+			"Battle wallet and pause occupy the top edge independently of the question grid")
+		_check(not stats.visible and wallet.visible, "Only coins and stars remain in the battle's upper-left corner")
+		return
 	var top: float = header.get_global_rect().position.y
 	_check(is_equal_approx(top, 32.0)
 		and is_equal_approx(panda.get_global_rect().position.y, top)
@@ -304,13 +327,18 @@ func _check_battle_header(ui: BattleUI) -> void:
 	var answers: Rect2 = ui.answers.get_global_rect()
 	_check(not menu.intersects(question) and not menu.intersects(panda) and not menu.intersects(answers),
 		"Menu has its own header column and never covers the question, HP or answers")
-	_check(absf(menu.position.y - question.position.y) <= 1.0
-		and absf(panda.position.y - question.position.y) <= 1.0,
-		"HP, question and menu share the top edge regardless of screen or wallet size")
+	_check(panda.end.y < question.position.y and ui.battle_progress.get_global_rect().end.y < question.position.y
+		and menu.position.y < question.position.y,
+		"Wallet, progress and pause sit above the question block")
 	_check(is_equal_approx(answers.position.x, question.position.x)
 		and is_equal_approx(answers.size.x, question.size.x)
 		and answers.position.y > question.end.y,
-		"Answers follow the question in the same grid column, with a separate row")
+		"Answers follow the question in the same centered column, with a separate row")
+	var center_x: float = ui.get_viewport().get_visible_rect().get_center().x
+	_check(is_equal_approx(question.get_center().x, center_x)
+		and is_equal_approx(answers.get_center().x, center_x)
+		and is_equal_approx(question.size.x, 1080.0),
+		"Question and answers share a compact, screen-centered 1080px column at every aspect ratio")
 	_check(ui.get_viewport().get_visible_rect().encloses(menu)
 		and ui.get_viewport().get_visible_rect().encloses(question),
 		"Question and menu stay within the viewport")

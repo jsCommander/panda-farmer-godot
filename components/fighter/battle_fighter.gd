@@ -79,7 +79,7 @@ func configure(data: CombatantData, slot: int) -> void:
 	floating_feedback.hide()
 	name_label.text = data.display_name if slot < 0 else ""
 	name_label.hide()
-	health_display.visible = slot >= 0
+	health_display.show()
 	answer_button.visible = slot >= 0
 	if slot >= 0:
 		answer_button.shortcut = LearningUtils.number_shortcut(slot)

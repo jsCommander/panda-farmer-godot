@@ -1,0 +1,28 @@
+{
+  "asset": "assets/battle/ui/skill_card.png",
+  "purpose": "Shared blank front for the three manual battle skill cards; skill icons and countdowns are separate UI elements",
+  "generator": "scripts/art/openai_image.py edit",
+  "prompt": "docs/art/openai_skill_card_style.prompt.txt",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "complexity": "medium",
+  "source_size": "1024x1536",
+  "background": "transparent",
+  "installed_size": "512x768",
+  "requests": 1,
+  "retries": 0,
+  "request_id": "req_3a1a747d1d5e4b2baa58dacf870db5f7",
+  "source_sha256": "9645c240b11325e5eefba0675899fce607c19a7942b1cee3da6cb68ade285368",
+  "installed_sha256": "077f19276beceba03ccc3d739730ebc7634fc5b7e33ffabb31f3d4dfe54652aa",
+  "style_references": [
+    "ld60 - ai slop td/assets/exports/dev_head.png",
+    "ld60 - ai slop td/assets/exports/dev_front.png",
+    "ld60 - ai slop td/assets/exports/dev_backend.png",
+    "ld60 - ai slop td/assets/exports/shit_body.png",
+    "assets/battle/backgrounds/forest_clearing.png"
+  ],
+  "local_preparation": "Preserve the generated raster contour and border, repair unintended translucent paper, flatten its cloudy ivory interior and downsample with Lanczos. No SVG or hand-authored replacement silhouette.",
+  "source_and_metadata": "releases/art-openai/skill-cards-v1/",
+  "input_tokens": 2141,
+  "output_image_tokens": 1372
+}

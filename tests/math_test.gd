@@ -114,7 +114,7 @@ func _run() -> void:
 				buttons[selected].pressed.emit()
 				_check(_last_turn != null and _last_turn.is_correct == (not mistake),
 					"Clicking the actual solution is judged correctly: " + session.entry.prompt)
-				SB.turn_presented.emit(session.battle_id, session.turns)
+				SB.turn_presented.emit(session.battle_id, session.action_id)
 			_check(controller.session.state == Constants.BattleState.VICTORY and decisions == 2,
 				"Math battle finishes through all packs and both choice points: %s/%d" % [lesson.id, choices])
 	hud.queue_free()

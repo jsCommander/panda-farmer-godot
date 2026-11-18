@@ -110,7 +110,8 @@ func _test_recovery() -> void:
 
 
 func _test_health_and_statuses(arena: Node) -> void:
-	_check(not arena.player.health_display.visible, "The panda's existing HUD is unchanged; it gains no extra world HP card")
+	_check(arena.player.health_display.visible and arena.player.health_display.position.y > 0,
+		"Panda HP is visible below the panda, using the same heart and number component")
 	for enemy: BattleFighter in arena.enemies:
 		if not enemy.visible:
 			continue

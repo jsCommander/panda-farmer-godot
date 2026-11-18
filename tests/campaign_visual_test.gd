@@ -82,19 +82,22 @@ func _run() -> void:
 			if controller.session.options[slot] != controller.session.entry:
 				wrong = slot
 		SB.answer_selected.emit(wrong)
-		if mistake == 2:
-			await SB.skill_presented
-			await get_tree().create_timer(quick.skill_duration * 0.5).timeout
-			await _capture("06-support-rescue")
 		await SB.turn_presented
+	SB.skill_use_requested.emit(1)
+	await SB.skill_presented
+	await get_tree().create_timer(quick.skill_duration * 0.5).timeout
+	await _capture("06-manual-support")
+	await SB.turn_presented
 	for combo: int in range(1, 7):
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await SB.turn_presented
 		if combo in [4, 6]:
+			SB.skill_use_requested.emit(0 if combo == 4 else 2)
 			await SB.skill_presented
 			var duration: float = quick.skill_duration if combo == 4 else quick.ultimate_duration
 			await get_tree().create_timer(duration * 0.5).timeout
 			await _capture("06-attack" if combo == 4 else "06-ultimate")
-		await SB.turn_presented
+			await SB.turn_presented
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			SB.challenge_selected.emit(true)
@@ -148,7 +151,7 @@ func _capture_new_lessons() -> void:
 		var progress: BattleProgress = level.ui.battle_progress
 		assert(progress.total == 9 and progress.completed == 0)
 		assert(not progress.get_global_rect().intersects(level.ui.question_panel.get_global_rect()))
-		assert(progress.get_global_rect().position.y > level.ui.answers.get_global_rect().end.y)
+		assert(progress.get_global_rect().end.y < level.ui.question_panel.get_global_rect().position.y)
 		assert(not level.menu_button.get_global_rect().intersects(level.ui.question_panel.get_global_rect()))
 		assert(level.ui.prompt_label.text.contains("___"))
 		for index: int in controller.session.options.size():
@@ -167,12 +170,17 @@ func _capture_new_lessons() -> void:
 	for answer: int in 6:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
+		if answer in [3, 5]:
+			SB.skill_use_requested.emit(0 if answer == 3 else 2)
+			await SB.turn_presented
 	assert(controller.session.freeze_charges > 0 and controller.session.enemy_poison_turns.has(1))
 	await _capture("11-poison-and-freeze")
 	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), DR.campaign.default_skills, DR.campaign.skill_slots)
 	for answer: int in 4:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
+	SB.skill_use_requested.emit(0)
+	await SB.turn_presented
 	assert(controller.session.enemy_burn_turns.has(2))
 	await _capture("12-burning")
 	while controller.session.defeated_count < 3:

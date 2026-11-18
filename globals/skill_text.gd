@@ -123,10 +123,11 @@ static func behavior(skill: SkillData) -> String:
 static func trigger(rule: SkillSlotData) -> String:
 	match rule.kind:
 		Constants.SkillKind.ATTACK:
-			return "Каждые %d верных ответа" % rule.threshold
+			return "Заряд: %d верных ответа" % rule.threshold
 		Constants.SkillKind.SUPPORT:
-			return "Каждые %d ошибки" % rule.threshold
-	return "%d верных ответов подряд" % rule.threshold
+			return "Заряд: %d ошибки" % rule.threshold
+	return "Заряд: %d верных ответов подряд" % rule.threshold
+
 
 # --- Private ---
 

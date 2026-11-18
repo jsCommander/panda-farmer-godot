@@ -11,7 +11,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 18)
 	for slot: int in 3:
 		var button: Button = Button.new()
-		button.custom_minimum_size = Vector2(0, 160)
+		button.custom_minimum_size = Vector2(0, 112)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.theme_type_variation = &"Answer"
 		button.focus_mode = Control.FOCUS_NONE
@@ -43,6 +43,8 @@ func _on_question_changed(session: BattleSession) -> void:
 func _on_turn_started(turn: BattleTurn) -> void:
 	for button: Button in buttons:
 		button.disabled = true
+	if turn.is_skill_action:
+		return
 	buttons[turn.selected_slot].modulate = Color("a9d58c") if turn.is_correct else Color("edb5ae")
 
 

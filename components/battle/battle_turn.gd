@@ -5,7 +5,9 @@ class_name BattleTurn extends RefCounted
 # A disposable result, not content/configuration. No Resource is mutated.
 var battle_id: int
 var turn_id: int
-var selected_slot: int
+var action_id: int
+var is_skill_action: bool = false
+var selected_slot: int = -1
 var correct_slot: int
 var target_slot: int
 var hit_damage: int

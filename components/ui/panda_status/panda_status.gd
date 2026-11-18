@@ -3,6 +3,12 @@ class_name PandaStatus extends HBoxContainer
 
 # --- Exports ---
 
+@export var show_combat_stats: bool = true:
+	set(value):
+		show_combat_stats = value
+		if is_node_ready():
+			stats_panel.visible = value
+
 ## Only renders the supplied resource; no profile, equipment or combat lookups.
 @export var data: PandaStatusData:
 	set(value):
@@ -22,6 +28,7 @@ class_name PandaStatus extends HBoxContainer
 @onready var attack_value: Label = %AttackValue
 @onready var defense_value: Label = %DefenseValue
 @onready var stars_value: Label = %StarsValue
+@onready var stats_panel: Backplate = %StatsPanel
 
 # --- State ---
 
@@ -30,6 +37,7 @@ var _coin_flash: Tween
 # --- Lifecycle ---
 
 func _ready() -> void:
+	stats_panel.visible = show_combat_stats
 	_render()
 
 
