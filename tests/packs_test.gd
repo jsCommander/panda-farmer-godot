@@ -113,7 +113,7 @@ func _test_ui() -> void:
 	level.use_campaign_selection = false
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	var quick: BattleData = level.battle.duplicate()
 	quick.approach_duration = 0.10
 	quick.impact_duration = 0.10
@@ -130,7 +130,7 @@ func _test_ui() -> void:
 	for slot: int in 6:
 		var enemy: BattleFighter = level.get_node("Arena/Enemy%d" % (slot + 1))
 		_check(not enemy.clickable.input_pickable and not enemy.answer_button.visible, "No monster has an answer button or selectable body")
-		_check(enemy.position == Vector2(950 + (slot % 3) * 350, 650 + floori(slot / 3.0) * 250), "Enemy slot belongs to the authored two-row, three-column grid")
+		_check(enemy.position == Vector2(950 + (slot % 3) * 350, 642 + floori(slot / 3.0) * 290), "Enemy slot belongs to the authored two-row, three-column grid")
 	await _click_at(Vector2(950, 650))
 	_check(controller.session.turns == 0, "Clicking the monster does not answer or select a target")
 	await _capture("01-one-enemy")
@@ -142,7 +142,7 @@ func _test_ui() -> void:
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 			await _layout()
-			var choice: Control = hud.get_node("%ChallengeChoice")
+			var choice: BattleChallengeDialog = level.dialog_manager.current_dialog
 			var old_damage: int = controller.session.hit_damage()
 			_check(choice.visible and choice.get_node("Panel/Content/Warning").text.contains("Вопросы станут сложнее")
 				and choice.get_node("%AttackValue").text == "%d → %d" % [old_damage, 7 if old_damage == 5 else 10]
@@ -154,13 +154,15 @@ func _test_ui() -> void:
 				await _layout()
 				_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()), "Challenge window and both choices fit the screen")
 			await _capture("02-choice-%d" % controller.session.packs_completed)
-			var menu: Button = level.menu_button
+			var menu: Button = choice.pause_button
 			await _click(menu)
 			_check(get_tree().paused, "Touch menu can pause even during a challenge choice")
 			var manager: DialogManager = level.dialog_manager
 			await _click(manager.dialog_root.get_child(0).get_node("Panel/Content/ResumeButton"))
-			await _click(choice.get_node("Panel/Content/Actions/Accept"))
-			_check(not choice.visible and controller.session.hit_damage() > old_damage, "Accept button really grants the displayed boost")
+			choice = manager.current_dialog
+			await _click(choice.accept_button)
+			_check(not manager.is_open and not get_tree().paused and controller.session.hit_damage() > old_damage,
+				"Accept closes the managed dialog before granting the displayed boost")
 			continue
 		if not captured.has(controller.session.pack_index):
 			captured[controller.session.pack_index] = true
@@ -168,13 +170,13 @@ func _test_ui() -> void:
 		await _click(answers.buttons[controller.session.options.find(controller.session.entry)])
 		await _resolved(controller)
 	_check(hud.battle_progress.completed == 9 and controller.session.reward.stars == 3, "UI finishes nine packs and awards three stars despite the earlier mistake")
-	await _click(level.menu_button)
+	await _click(level.dialog_manager.current_dialog.get_node("%PauseButton"))
 	_check(get_tree().paused and level.dialog_manager.is_open, "Menu accepts a pointer tap over the result overlay")
 	await _click(level.dialog_manager.current_dialog.get_node("Panel/Content/ResumeButton"))
 	await _capture("04-three-star-victory")
 	SB.restart_requested.emit()
-	_check(not hud.get_node("%ChallengeChoice").visible and not hud.result_overlay.visible
-		and controller.session.hit_damage() == 5, "Restart clears both overlays and all boosts")
+	_check(not level.dialog_manager.is_open and not get_tree().paused
+		and controller.session.hit_damage() == 5, "Restart clears battle dialogs and all boosts")
 	# Exercise every authored question/answer length, not only the short demo words.
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
 		for tier: int in 3:
@@ -195,9 +197,9 @@ func _test_ui() -> void:
 				var question_rect: Rect2 = hud.question_panel.get_global_rect()
 				var menu_rect: Rect2 = level.menu_button.get_global_rect()
 				_check(not question_rect.intersects(menu_rect)
-					and absf(question_rect.position.y - menu_rect.position.y) <= 1.0
-					and absf(question_rect.position.y - hud.panda_status.get_global_rect().position.y) <= 1.0,
-					"Every authored prompt keeps HP, question and menu top-aligned without overlap: %s/%d" % [lesson.id, tier])
+					and is_equal_approx(question_rect.get_center().x, hud.get_viewport().get_visible_rect().get_center().x)
+					and hud.battle_progress.get_global_rect().end.y < question_rect.position.y,
+					"Every authored prompt stays centered below progress and clear of the menu: %s/%d" % [lesson.id, tier])
 			if tier == 2 and lesson.id in ["meadow", "robots_boss", "space_quiz"]:
 				await _capture("05-long-answers-" + lesson.id)
 		var preview: BattleSession = BattleSession.new()
@@ -206,12 +208,13 @@ func _test_ui() -> void:
 		preview.packs_completed = 3
 		for tier: int in 2:
 			preview.challenges_taken = tier
-			var choice: Control = hud.get_node("%ChallengeChoice")
-			choice._on_battle_changed(preview)
+			var choice: BattleChallengeDialog = BattleLevel.CHALLENGE_DIALOG.instantiate()
+			add_child(choice)
+			choice.set_data(BattleText.challenge(preview))
 			await _layout()
 			_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()),
 				"Every challenge window fits with its actual example: %s/%d" % [lesson.id, tier])
-			choice.hide()
+			choice.queue_free()
 	for zone: ZoneData in DR.campaign.zones:
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
 		controller.session.packs_completed = 8
@@ -224,7 +227,7 @@ func _test_ui() -> void:
 	await get_tree().process_frame
 
 
-func _resolved(controller: BattleController) -> void:
+func _resolved(controller: BattleLevel) -> void:
 	var deadline: int = Time.get_ticks_msec() + 5000
 	while controller.session.state == Constants.BattleState.RESOLVING and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame

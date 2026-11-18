@@ -56,7 +56,7 @@ func _run() -> void:
 		level.record_rewards = false
 		level.use_campaign_selection = false
 		get_tree().root.add_child(level)
-		var controller: BattleController = level.get_node("BattleController")
+		var controller: BattleLevel = level
 		_check(controller.session != null, "Battle actually starts: " + lesson.id)
 		if controller.session != null:
 			_check_fighters(level, config)
@@ -111,7 +111,7 @@ func _check_fighters(level: Node, config: BattleData) -> void:
 		_check(not boss.visible and boss.texture != null and boss.texture.get_width() > 0, "Boss art loads but appears only in the final pack: " + config.id)
 
 
-func _check_pause_menu(level: Node, controller: BattleController) -> void:
+func _check_pause_menu(level: Node, controller: BattleLevel) -> void:
 	var menu: Button = level.menu_button
 	var manager: DialogManager = level.dialog_manager
 	menu.pressed.emit()
@@ -140,7 +140,7 @@ func _check_textures(visual: Node, label: String) -> void:
 	_check(loaded >= expected, "Character textures are present: " + label)
 
 
-func _answer(controller: BattleController, slot: int) -> void:
+func _answer(controller: BattleLevel, slot: int) -> void:
 	var previous: int = controller.session.turns
 	SB.answer_selected.emit(slot)
 	_check(controller.session.turns == previous + 1, "Exported battle accepts an answer")
@@ -148,7 +148,7 @@ func _answer(controller: BattleController, slot: int) -> void:
 	while controller.session.state == Constants.BattleState.RESOLVING and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 	_check(controller.session.state == Constants.BattleState.AWAITING_ANSWER, "Combat presentation finishes and unlocks input")
-	for button: Button in controller.get_parent().ui.answers.buttons:
+	for button: Button in controller.ui.answers.buttons:
 		_check(button.modulate == Color.WHITE and not button.has_focus(),
 			"New question clears feedback from the previous answer")
 

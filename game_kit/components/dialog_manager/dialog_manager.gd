@@ -45,6 +45,11 @@ func _on_dialog_finished(_result: Dictionary) -> void:
 
 # --- Public ---
 
+func close_dialog(result: Dictionary = {}) -> void:
+	if is_open:
+		current_dialog.close_dialog(result)
+
+
 func open_dialog(scene: PackedScene, data: Dictionary, pause_game: bool = false) -> Signal:
 	if is_open:
 		return current_dialog.finished

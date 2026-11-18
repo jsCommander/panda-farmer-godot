@@ -4,7 +4,11 @@ Reusable base classes, audio pooling and logging are taken from
 https://github.com/jsCommander/ld-59 at `3753e2a` (`origin/main`, 2026-11-13).
 Only the modules used by this prototype are included. Dependencies go from
 game code to `game_kit`, never the reverse. There is deliberately no global
-game/scene manager; each level owns its controller and disposable battle state.
+game/scene manager; each level owns its orchestration and disposable battle state.
+
+`DialogManager.close_dialog()` routes explicit cancellation through the current
+`BaseDialog` and the existing pause/focus/cleanup path. The kit remains unaware
+of battle states or dialog-specific choices.
 
 `camera/camera_man.gd` is the same upstream CameraMan, adapted to typed project
 conventions and safe interpolation. The map uses arrive/idle with one fixed

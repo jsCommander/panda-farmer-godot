@@ -72,7 +72,7 @@ func _run() -> void:
 	var level: Node = get_tree().current_scene
 	assert(level.name == "BattleLevel")
 	var quick: BattleData = level.battle.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
 	await _capture("05-battle")
 	# A real support activation with no correct answers at all.
@@ -100,7 +100,7 @@ func _run() -> void:
 			await SB.turn_presented
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			SB.challenge_selected.emit(true)
+			level.dialog_manager.close_dialog({"accepted": true})
 			continue
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
@@ -110,7 +110,7 @@ func _run() -> void:
 	SB.restart_requested.emit()
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			SB.challenge_selected.emit(true)
+			level.dialog_manager.close_dialog({"accepted": true})
 			continue
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
@@ -143,7 +143,7 @@ func _capture_new_lessons() -> void:
 	level.use_campaign_selection = false
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	for zone: ZoneData in DR.campaign.zones:
 		var lesson: CampaignLevelData = DR.level_by_id(zone.id + "_gaps")
 		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)

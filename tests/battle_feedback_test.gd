@@ -52,7 +52,7 @@ func _run() -> void:
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	var arena: Node = level.get_node("Arena")
-	var controller: BattleController = level.controller
+	var controller: BattleLevel = level
 	var player: BattleFighter = arena.player
 	var target: BattleFighter = arena.enemies[3]
 	await _layout()
@@ -164,7 +164,7 @@ func _test_health_and_statuses(arena: Node) -> void:
 	_check(not target.status_effects.visible, "Clearing the last status removes its backing too")
 
 
-func _test_impacts(level: Node, arena: Node, controller: BattleController) -> void:
+func _test_impacts(level: Node, arena: Node, controller: BattleLevel) -> void:
 	var slot: int = controller.session.options.find(controller.session.entry)
 	var target_slot: int = controller.session.target_slot()
 	var target: BattleFighter = arena.enemies[target_slot]

@@ -180,7 +180,7 @@ func _test_ui() -> void:
 	level.battle = _config()
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
-	var controller: BattleController = level.controller
+	var controller: BattleLevel = level
 	controller.start(level.battle, DR.campaign.default_skills, DR.campaign.skill_slots)
 	var hud: BattleUI = level.ui
 	var hand: BattleSkillHand = hud.skill_hand

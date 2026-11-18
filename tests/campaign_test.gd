@@ -669,16 +669,16 @@ func _test_panda_status() -> void:
 
 func _test_reward_messages() -> void:
 	_fresh_profile()
-	var hud: BattleUI = load("res://components/ui/battle_ui.tscn").instantiate()
-	add_child(hud)
+	var dialog: BattleResultDialog = load("res://components/ui/dialog_battle_result/dialog_battle_result.tscn").instantiate()
+	add_child(dialog)
 	var forest: ZoneData = DR.campaign.zones[0]
 	for index: int in 3:
 		PD.profile.stars[forest.levels[index].id] = 2
 	PD.profile.stars[forest.levels[3].id] = 1
 	var session: BattleSession = _won_level(forest.levels[4])
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
-	var detail: Label = hud.get_node("%ResultDetail")
+	var access: Array[bool] = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
+	var detail: Label = dialog.detail_label
 	_check(not detail.text.contains("Фабрика роботов") and detail.text == "Следующая локация открыта!",
 		"Reaching star threshold without completing every lesson does not announce a new zone")
 	_fresh_profile()
@@ -686,26 +686,26 @@ func _test_reward_messages() -> void:
 		PD.profile.stars[forest.levels[index].id] = 2 if index < 3 else 1
 	session = _won_level(forest.levels.back())
 	session.reward.stars = 1
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
+	access = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(detail.text.contains("Фабрика роботов"), "The last mandatory level opens and announces the zone at exact star threshold")
 	_check(PD.profile.stars.get("forest_boss", 0) == 0, "Projected unlock never mutates saved progress")
 	PD.complete_battle(session, session.config.id)
-	hud._on_battle_finished(session)
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(detail.text.contains("Фабрика роботов") and PD.profile.total_stars() == 10,
 		"Unlock announcement does not depend on reward listener order")
 	_fresh_profile()
 	session = _won_level(forest.levels[0])
 	session.reward.stars = 1
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
+	access = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(detail.text == "Следующая локация открыта!", "One-star result promises ordinary advancement")
 	for lesson: CampaignLevelData in forest.levels.slice(0, 6):
 		PD.profile.stars[lesson.id] = 1
 	session = _won_level(forest.levels.back())
 	session.reward.stars = 1
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
+	access = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(detail.text.contains("осталось 3 ★"), "Boss victory below gate does not falsely claim the next zone is open")
 	# Once every level has a star, an ordinary replay can supply the missing total.
 	PD.complete_battle(session, session.config.id)
@@ -713,21 +713,28 @@ func _test_reward_messages() -> void:
 	PD.profile.stars[forest.levels[1].id] = 2
 	session = _won_level(forest.levels[2])
 	session.reward.stars = 2
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
+	access = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(detail.text.contains("Фабрика роботов"), "A replay can unlock a zone only after every earlier level is complete")
 	PD.profile.restore({"stars": {"pastures": 1}}, DR.campaign, DR.skills, DR.cosmetics)
 	session = _won_level(DR.campaign.zones[1].levels[0])
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
+	access = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(not detail.text.contains("Следующая локация открыта"), "Legacy replay below zone gate does not promise a locked lesson")
 	PD.profile.stars["forest_boss"] = 1
 	session = _won_level(forest.levels.back())
-	hud._on_battle_started(session.config)
-	hud._on_battle_finished(session)
+	access = _zone_access()
+	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
 	_check(not detail.text.contains("Зона пройдена") and detail.text.contains("все предыдущие уровни"),
 		"Legacy boss replay cannot claim the whole zone is completed while earlier lessons are missing")
-	hud.queue_free()
+	dialog.queue_free()
+
+
+func _zone_access() -> Array[bool]:
+	var access: Array[bool] = []
+	for index: int in DR.campaign.zones.size():
+		access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
+	return access
 
 
 func _test_save_roundtrip() -> void:
@@ -954,19 +961,19 @@ func _test_navigation() -> void:
 	quick.skill_duration = 0.01
 	quick.ultimate_duration = 0.01
 	quick.status_tick_duration = 0.01
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
 	var safety: int = 0
 	while not controller.session.is_finished() and safety < 60:
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			SB.challenge_selected.emit(true)
+			level.dialog_manager.close_dialog({"accepted": true})
 		else:
 			SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 			await _wait_for(func() -> bool: return controller.session.state != Constants.BattleState.RESOLVING)
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
 	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
-	level.menu_button.pressed.emit()
+	level.dialog_manager.current_dialog.get_node("%PauseButton").pressed.emit()
 	_check(get_tree().paused, "On-screen menu can pause even over the result screen")
 	var manager: DialogManager = level.dialog_manager
 	manager.dialog_root.get_child(0).get_node("Panel/Content/MapButton").pressed.emit()

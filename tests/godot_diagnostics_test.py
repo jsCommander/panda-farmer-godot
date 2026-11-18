@@ -60,6 +60,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-feedback", ["res://tests/battle_feedback_test.tscn"], [], r"Battle feedback: \d+ checks, 0 failures"),
+            ("battle-dialogs", ["res://tests/battle_dialogs_test.tscn"], [], r"Battle dialogs: \d+ checks, 0 failures"),
             ("active-skills", ["res://tests/active_skills_test.tscn"], [], r"Active skills: \d+ checks, 0 failures"),
             ("navigation", ["res://tests/map_navigation_test.tscn"], [], r"Map navigation: \d+ checks, 0 failures"),
             ("usability", ["res://tests/usability_test.tscn"], [], r"Usability tests: \d+ checks, 0 failures"),

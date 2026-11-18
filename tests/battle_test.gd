@@ -194,7 +194,7 @@ func _test_level_integration() -> void:
 	level.record_rewards = false
 	get_tree().root.add_child(level)
 	await get_tree().process_frame
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	_check(controller.session != null, "Level starts independently without a GameManager")
 	var hud: BattleUI = level.ui
 	_check(hud.prompt_label.text == controller.session.entry.prompt,
@@ -215,21 +215,23 @@ func _test_level_integration() -> void:
 		bus.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await get_tree().create_timer(0.2).timeout
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Full level reaches victory through presentation signals")
-	_check(hud.result_overlay.visible, "Victory result overlay is shown")
+	_check(level.dialog_manager.current_dialog is BattleResultDialog and get_tree().paused,
+		"Victory result opens through DialogManager and owns modal pause")
 	bus.restart_requested.emit()
 	for index: int in 5:
 		bus.answer_selected.emit(_wrong_slot(controller.session))
 		await get_tree().create_timer(0.25).timeout
 	_check(controller.session.state == Constants.BattleState.DEFEAT, "Full level reaches defeat through animated blocks")
-	_check(hud.result_overlay.visible, "Defeat result overlay is shown")
+	_check(level.dialog_manager.current_dialog is BattleResultDialog and get_tree().paused,
+		"Defeat result opens through the same dialog manager")
 	bus.restart_requested.emit()
-	_check(not hud.result_overlay.visible, "Restart closes result overlay")
+	_check(not level.dialog_manager.is_open and not get_tree().paused, "Restart closes the result dialog and restores pause")
 	level.queue_free()
 	await get_tree().process_frame
 	level = LEVEL.instantiate()
 	level.record_rewards = false
 	get_tree().root.add_child(level)
 	await get_tree().process_frame
-	_check(level.get_node("BattleController").session.turns == 0, "Fresh level has no inherited session state")
+	_check(level.session.turns == 0 and not level.has_node("BattleController"), "Fresh level owns its session without a controller node")
 	level.queue_free()
 	await get_tree().process_frame

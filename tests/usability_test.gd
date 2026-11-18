@@ -136,7 +136,7 @@ func _run() -> void:
 
 
 func _test_answers(level: Node) -> void:
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	var hud: BattleUI = level.ui
 	_check(not hud.has_node("Actions/ShopButton") and not hud.has_node("Actions/CodexButton")
 		and hud.has_node("CoinFlight") and hud.get_node("%Header") is GridContainer

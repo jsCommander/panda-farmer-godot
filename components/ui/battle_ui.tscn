@@ -6,12 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://dp8jrl5y6n0ob" path="res://assets/battle/icons/rough/attack.png" id="attack_icon"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/level_ui.tscn" id="base"]
-[ext_resource type="PackedScene" path="res://components/ui/challenge_choice.tscn" id="challenge"]
-[ext_resource type="Texture2D" uid="uid://dsjgr8xg3gn4l" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 [ext_resource type="Texture2D" uid="uid://dpfii3jbdqfmx" path="res://assets/battle/icons/skills/fireball.png" id="fireball"]
 [ext_resource type="Script" uid="uid://b2yyjqax0vrpg" path="res://components/effects/coin_flight.gd" id="flight"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/panda_status.tscn" id="panda_status"]
-[ext_resource type="Texture2D" uid="uid://bpktt3ywfss0s" path="res://assets/battle/icons/rough/play.png" id="play"]
 [ext_resource type="Texture2D" uid="uid://d1qud47tsn4lt" path="res://assets/battle/icons/skills/poison.png" id="poison"]
 [ext_resource type="Script" uid="uid://caddohf4bs8uv" path="res://components/ui/battle_progress.gd" id="progress"]
 [ext_resource type="PackedScene" path="res://components/ui/battle_skill_hand.tscn" id="skill_hand"]
@@ -28,25 +25,6 @@ content_margin_left = 16.0
 content_margin_top = 12.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.22, 0.34, 0.25, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_color = Color(0.08, 0.17, 0.17, 0.22)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr3ib"]
-content_margin_left = 30.0
-content_margin_top = 18.0
-content_margin_right = 30.0
-content_margin_bottom = 18.0
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 3
 border_width_top = 3
@@ -151,111 +129,6 @@ offset_right = 576.0
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="ChallengeChoice" parent="BattleOverlays" index="2" unique_id=1908541891 instance=ExtResource("challenge")]
-unique_name_in_owner = true
-layout_mode = 1
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ResultOverlay" type="Control" parent="BattleOverlays" index="3" unique_id=1507595110]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Dim" type="ColorRect" parent="BattleOverlays/ResultOverlay" index="0" unique_id=611171319]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.12, 0.2, 0.15, 0.55)
-
-[node name="ResultPanel" parent="BattleOverlays/ResultOverlay" index="1" unique_id=1249186776 instance=ExtResource("backplate")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -460.0
-offset_top = -300.0
-offset_right = 460.0
-offset_bottom = 300.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_gr3ib")
-content_padding = Vector2(30, 18)
-
-[node name="Content" type="VBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel" index="0" unique_id=1221085914]
-layout_mode = 2
-theme_override_constants/separation = 22
-alignment = 1
-
-[node name="ResultTitle" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="0" unique_id=931613081]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 66
-text = "Победа!"
-horizontal_alignment = 1
-
-[node name="ResultDetail" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="1" unique_id=15192972]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="ResultStars" type="HBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="2" unique_id=1367386943]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="ResultStats" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="3" unique_id=133910260]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 25
-horizontal_alignment = 1
-
-[node name="RewardRow" type="HBoxContainer" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="4" unique_id=3761933]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="Coin" type="TextureRect" parent="BattleOverlays/ResultOverlay/ResultPanel/Content/RewardRow" index="0" unique_id=1134344185]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="RewardLabel" type="Label" parent="BattleOverlays/ResultOverlay/ResultPanel/Content/RewardRow" index="1" unique_id=755987025]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 42
-horizontal_alignment = 1
-
-[node name="ContinueButton" type="Button" parent="BattleOverlays/ResultOverlay/ResultPanel/Content" index="5" unique_id=1152322968]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Primary"
-theme_override_constants/icon_max_width = 40
-text = "Продолжить"
-icon = ExtResource("play")
 
 [node name="CoinFlight" type="Node2D" parent="." index="4" unique_id=1932846035]
 unique_name_in_owner = true

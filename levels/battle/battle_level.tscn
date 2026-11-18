@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://fvlt8a4nn4ex" path="res://assets/battle/arena.svg" id="background"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://components/effects/combat_effect.tscn" id="combat_effect"]
-[ext_resource type="PackedScene" path="res://components/battle/battle_controller.tscn" id="controller"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/skill_effect.tscn" id="effect"]
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
@@ -26,10 +25,7 @@ unique_name_in_owner = true
 texture = ExtResource("background")
 centered = false
 
-[node name="BattleController" parent="." index="1" unique_id=1794965890 instance=ExtResource("controller")]
-unique_name_in_owner = true
-
-[node name="Arena" type="Node2D" parent="." index="2" unique_id=739176116]
+[node name="Arena" type="Node2D" parent="." index="1" unique_id=739176116]
 script = ExtResource("presenter")
 
 [node name="BossBody" type="Sprite2D" parent="Arena" index="0" unique_id=866094621]
@@ -81,5 +77,5 @@ unique_name_in_owner = true
 [node name="HitStop" parent="Arena" index="10" instance=ExtResource("hit_stop")]
 unique_name_in_owner = true
 
-[node name="UI" parent="." index="3" unique_id=414971498 instance=ExtResource("ui")]
+[node name="UI" parent="." index="2" unique_id=414971498 instance=ExtResource("ui")]
 unique_name_in_owner = true

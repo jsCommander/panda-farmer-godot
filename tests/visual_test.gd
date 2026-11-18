@@ -30,7 +30,7 @@ func _run() -> void:
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	await get_tree().create_timer(0.2).timeout
-	var controller: BattleController = level.get_node("BattleController")
+	var controller: BattleLevel = level
 	var menu: Button = level.menu_button
 	var manager: DialogManager = level.dialog_manager
 	await _capture("01-battle")
@@ -80,12 +80,12 @@ func _run() -> void:
 	assert(level.ui.battle_progress.completed == 0, "Restart clears victory progress")
 	while not controller.session.is_finished():
 		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			SB.challenge_selected.emit(true)
+			level.dialog_manager.close_dialog({"accepted": true})
 			continue
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
 	await _capture("04-victory")
-	await _click(menu)
+	await _click(manager.current_dialog.get_node("%PauseButton"))
 	assert(get_tree().paused, "Menu remains available over the victory overlay")
 	await _click(manager.dialog_root.get_child(0).get_node("Panel/Content/MapButton"))
 	await get_tree().process_frame

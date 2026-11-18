@@ -70,12 +70,17 @@ func _run() -> void:
 			for tier: int in 3:
 				_test_deck(lesson.deck.difficulty(tier))
 	_test_deck(load("res://tests/fixtures/math_deck.tres"))
-	# A real HUD/controller pair: click the button with the computed result,
+	# A real level/HUD pair: click the button with the computed result,
 	# rather than selecting the sampler's supposedly correct object.
-	var hud: BattleUI = load("res://components/ui/battle_ui.tscn").instantiate()
-	add_child(hud)
-	var controller: BattleController = BattleController.new()
+	var controller: BattleLevel = load(Constants.BATTLE_SCENE).instantiate()
+	controller.use_campaign_selection = false
+	controller.use_profile_skills = false
+	controller.use_profile_equipment = false
+	controller.record_rewards = false
+	# This solver completes presentation synchronously; no animation scene is needed.
+	controller.get_node("Arena").free()
 	add_child(controller)
+	var hud: BattleUI = controller.ui
 	SB.turn_started.connect(func(turn: BattleTurn) -> void: _last_turn = turn)
 	for lesson: CampaignLevelData in lessons:
 		for choices: int in 4:
@@ -91,8 +96,8 @@ func _run() -> void:
 				var session: BattleSession = controller.session
 				if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 					var accept: bool = (choices & (1 << decisions)) != 0
-					var path: String = "BattleOverlays/ChallengeChoice/Panel/Content/Actions/" + ("Accept" if accept else "Decline")
-					(hud.get_node(path) as Button).pressed.emit()
+					var dialog: BattleChallengeDialog = controller.dialog_manager.current_dialog
+					(dialog.accept_button if accept else dialog.decline_button).pressed.emit()
 					decisions += 1
 					continue
 				var expected: String = _expected(session.entry.prompt)
@@ -117,7 +122,6 @@ func _run() -> void:
 				SB.turn_presented.emit(session.battle_id, session.action_id)
 			_check(controller.session.state == Constants.BattleState.VICTORY and decisions == 2,
 				"Math battle finishes through all packs and both choice points: %s/%d" % [lesson.id, choices])
-	hud.queue_free()
 	controller.queue_free()
 	await get_tree().process_frame
 	AM.shutdown()

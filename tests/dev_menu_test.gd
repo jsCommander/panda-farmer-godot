@@ -211,7 +211,7 @@ func _run() -> void:
 	await _layout()
 	var battle: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(battle != null and battle.in_battle, "The inherited BaseLevel shortcut is tested in a real battle too")
-	var controller: BattleController = battle.get_node("BattleController")
+	var controller: BattleLevel = battle
 	var turns: int = controller.session.turns
 	await _key(KEY_QUOTELEFT)
 	SB.answer_selected.emit(0)

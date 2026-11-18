@@ -1,26 +1,21 @@
-[gd_scene load_steps=8 format=3]
-[ext_resource type="Script" path="res://components/ui/challenge_choice.gd" id="1"]
+[gd_scene load_steps=9 format=3]
+[ext_resource type="Script" path="res://components/ui/dialog_battle_challenge/dialog_battle_challenge.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/back.png" id="back"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/confirm.png" id="confirm"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[node name="ChallengeChoice" type="Control"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_pause_button.tscn" id="pause"]
+[node name="BattleChallengeDialog" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
 script = ExtResource("1")
 
-[node name="Dim" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.12, 0.2, 0.15, 0.65)
+[node name="PauseButton" parent="." instance=ExtResource("pause")]
+unique_name_in_owner = true
 
 [node name="Panel" parent="." instance=ExtResource("backplate")]
 layout_mode = 1
