@@ -2,7 +2,7 @@
   "asset": "assets/battle/ui/skill_card.png",
   "purpose": "Shared blank front for the three manual battle skill cards; skill icons and countdowns are separate UI elements",
   "generator": "scripts/art/openai_image.py edit",
-  "prompt": "docs/art/openai_skill_card_style.prompt.txt",
+  "prompt": "scripts/art/data/openai_skill_card_style.prompt.txt",
   "model": "gpt-image-2.6-sunburst",
   "quality": "high",
   "complexity": "medium",

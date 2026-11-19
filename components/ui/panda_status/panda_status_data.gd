@@ -29,8 +29,3 @@ class_name PandaStatusData extends Resource
 		if coins != value:
 			coins = value
 			emit_changed()
-@export var stars: int = 0:
-	set(value):
-		if stars != value:
-			stars = value
-			emit_changed()

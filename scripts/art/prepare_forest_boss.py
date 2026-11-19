@@ -53,7 +53,7 @@ def main() -> None:
         "model": metadata["parameters"]["model"], "quality": "high", "complexity": "medium",
         "request_id": metadata["request_id"], "requests": 1, "retries": 0,
         "source": str(SOURCE.relative_to(ROOT)), "request_metadata": str(SOURCE.relative_to(ROOT)) + ".json",
-        "prompt": "docs/art/openai_forest_boss.prompt.txt", "preparation_script": "scripts/art/prepare_forest_boss.py",
+        "prompt": "scripts/art/data/openai_forest_boss.prompt.txt", "preparation_script": "scripts/art/prepare_forest_boss.py",
         "style_references": ["ld60 - ai slop td/assets/exports/" + name for name in
                              ("dev_head.png", "dev_front.png", "dev_backend.png", "shit_body.png")]
                             + ["assets/battle/backgrounds/forest_clearing.png"],
@@ -63,7 +63,7 @@ def main() -> None:
         "preparation": "Crop generated raster poses, clean alpha, scale and align feet. No drawn substitutes or SVG rasterization.",
         "assets": records,
     }
-    (ROOT / "docs/art/openai_forest_boss_assets.json").write_text(json.dumps(record, indent=2) + "\n")
+    (ROOT / "scripts/art/data/openai_forest_boss_assets.json").write_text(json.dumps(record, indent=2) + "\n")
     print(f"Installed {len(records)} generated treant PNGs with a shared foot baseline.")
 
 

@@ -44,7 +44,7 @@ func set_data(data: Dictionary) -> void:
 		row.queue_free()
 	reward_rows.clear()
 	for tier: BattleResultTier in data["tiers"]:
-		for reward: ContentRewardData in tier.rewards:
+		for reward: BaseGameData in tier.rewards:
 			var row: BattleResultRow = REWARD.instantiate()
 			rewards.add_child(row)
 			row.configure(tier, reward)

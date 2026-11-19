@@ -40,13 +40,13 @@ func _run() -> void:
 
 
 func _config() -> BattleData:
-	var config: BattleData = DR.campaign.zones[0].encounter.duplicate()
+	var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
 	config.waves = null
 	config.defeat_target = 0
 	config.replenish_enemies = false
 	config.hit_damage = 1
 	config.enemies = []
-	for source: CombatantData in DR.campaign.zones[0].encounter.enemies:
+	for source: CombatantData in DR.campaign.zones[0].levels[0].encounter.enemies:
 		var enemy: CombatantData = source.duplicate()
 		enemy.max_health = 50
 		enemy.attack = 1
@@ -58,7 +58,7 @@ func _config() -> BattleData:
 
 func _session() -> BattleSession:
 	var session: BattleSession = BattleSession.new()
-	session.start(_config(), 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+	session.start(_config(), 1, 42, DR.player.default_skills, DR.player.skill_slots)
 	return session
 
 
@@ -157,7 +157,7 @@ func _test_manual_effects() -> void:
 func _test_pack_completion() -> void:
 	var session: BattleSession = _session()
 	var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
-	session.start(config, 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+	session.start(config, 1, 42, DR.player.default_skills, DR.player.skill_slots)
 	session.charges.assign([4, 0, 5])
 	session.enemy_health[0] = 1
 	var question: LearningEntry = session.entry
@@ -187,7 +187,7 @@ func _test_ui() -> void:
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	var controller: BattleLevel = level
-	controller.start(level.battle, DR.campaign.default_skills, DR.campaign.skill_slots)
+	controller.start(level.battle, DR.player.default_skills, DR.player.skill_slots)
 	var hud: BattleUI = level.ui
 	var hand: BattleSkillHand = hud.skill_hand
 	await _layout()
@@ -328,8 +328,8 @@ func _test_ui() -> void:
 func _test_charge_overlay() -> void:
 	var card: BattleSkillCard = CARD.instantiate()
 	get_tree().root.add_child(card)
-	var skill: SkillData = DR.campaign.default_skills[0]
-	var rule: SkillSlotData = DR.campaign.skill_slots[0]
+	var skill: SkillData = DR.player.default_skills[0]
+	var rule: SkillSlotData = DR.player.skill_slots[0]
 	card.configure(skill, rule, 0, false)
 	await _layout()
 	var icon_rect: Rect2 = card.skill_icon.get_rect()

@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cexgxli1m1t3g"]
 
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_dnd1f"]
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_fjddg"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_go3as"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_vveqw"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_vveqw"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/shell_helmet.tres" id="7_rmtvd"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/depth_pressure.tres" id="8_7pn5m"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("Почему кораллу нужен со�
 master_answers = PackedStringArray("Its algae need light", "A baleen whale", "It increases", "The coastline")
 id = "ocean_quiz"
 
-[sub_resource type="Resource" id="Resource_rmtvd"]
-script = ExtResource("6_vveqw")
-content = ExtResource("7_rmtvd")
-
-[sub_resource type="Resource" id="Resource_7pn5m"]
-script = ExtResource("6_vveqw")
-content = ExtResource("8_7pn5m")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Кто живёт в океане"
@@ -38,5 +26,6 @@ description = "Исследуем морских животных: дыхани�
 topic_tag = "Окружающий мир · океан"
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
-rewards = Array[ExtResource("6_vveqw")]([SubResource("Resource_rmtvd"), SubResource("Resource_7pn5m")])
+two_star_unlocks = Array[ExtResource("6_vveqw")]([ExtResource("7_rmtvd")])
+three_star_unlocks = Array[ExtResource("6_vveqw")]([ExtResource("8_7pn5m")])
 id = "ocean_quiz"

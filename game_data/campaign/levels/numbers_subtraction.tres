@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cr6mdxrppbe3i"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_esjcs"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_sn3sa"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_1bntf"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_lu1l1"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_lu1l1"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/soul_staff.tres" id="7_fgdw2"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/soul_wave.tres" id="8_th82o"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_subtraction"
 
-[sub_resource type="Resource" id="Resource_fgdw2"]
-script = ExtResource("6_lu1l1")
-content = ExtResource("7_fgdw2")
-
-[sub_resource type="Resource" id="Resource_th82o"]
-script = ExtResource("6_lu1l1")
-content = ExtResource("8_th82o")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Свет и тени"
@@ -38,5 +26,6 @@ description = "Описываем Некрополь: тёмный, яркий, 
 topic_tag = "Английский · прилагательные"
 encounter = ExtResource("balance")
 deck = SubResource("subtraction")
-rewards = Array[ExtResource("6_lu1l1")]([SubResource("Resource_fgdw2"), SubResource("Resource_th82o")])
+two_star_unlocks = Array[ExtResource("6_lu1l1")]([ExtResource("7_fgdw2")])
+three_star_unlocks = Array[ExtResource("6_lu1l1")]([ExtResource("8_th82o")])
 id = "numbers_subtraction"

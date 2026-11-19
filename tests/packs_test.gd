@@ -49,7 +49,7 @@ func _run() -> void:
 
 func _test_battle(config: BattleData, choices: int) -> void:
 	var session: BattleSession = BattleSession.new()
-	session.start(config, 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+	session.start(config, 1, 42, DR.player.default_skills, DR.player.skill_slots)
 	var phased: bool = not config.boss_phases.is_empty()
 	_check(session.alive_count() == (config.boss_phases[0].helpers.size() + 1 if phased else 1)
 		and session.options.size() == 3 and session.hit_damage() == 5, "Opening group, three independent answers, five base damage")
@@ -133,7 +133,7 @@ func _test_ui() -> void:
 	quick.skill_duration = 0.20
 	quick.ultimate_duration = 0.30
 	quick.status_tick_duration = 0.10
-	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
+	controller.start(quick, PD.loadout(), DR.player.skill_slots)
 	await _layout()
 	var hud: BattleUI = level.ui
 	var answers: BattleAnswers = hud.answers
@@ -200,13 +200,13 @@ func _test_ui() -> void:
 			if tier == 2 and lesson.id in ["meadow", "robots_boss", "space_quiz"]:
 				await _capture("05-long-answers-" + lesson.id)
 	for zone: ZoneData in DR.campaign.zones:
-		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.player.skill_slots)
 		await _resolved(controller)
 		_check(not level.get_node("Arena/BossBody").visible and controller.session.config.boss_phases.size() == 3
 			and controller.session.alive_count() == controller.session.config.boss_phases[0].helpers.size() + 1,
 			"Each boss starts as one full-body form with its own real helpers: " + zone.id)
 		await _capture("06-boss-" + zone.id)
-	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
+	controller.start(quick, PD.loadout(), DR.player.skill_slots)
 	await _layout()
 	_check_pack_formation(controller)
 	_check(level.get_node("Arena/Enemy5").home_position == Vector2(1650, 642),

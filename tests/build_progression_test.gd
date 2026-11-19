@@ -51,7 +51,7 @@ func _test_unlocks() -> void:
 	var before: Dictionary = PD.profile.serialize()
 	SB.cosmetic_purchase_requested.emit("rootbreaker")
 	SB.skill_purchase_requested.emit("heavy_root")
-	_check(PD.profile.serialize() == before, "A large total star count cannot replace the exact reward-level result")
+	_check(PD.profile.serialize() == before, "Perfect ratings on other levels cannot replace this level's result")
 	PD.profile.stars["meadow"] = 2
 	SB.cosmetic_purchase_requested.emit("rootbreaker")
 	_check(PD.profile.owned_cosmetics.has("rootbreaker") and PD.profile.coins == 9940,
@@ -67,7 +67,7 @@ func _test_unlocks() -> void:
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	for level: CampaignLevelData in DR.campaign.zones[0].levels:
 		PD.profile.stars[level.id] = 1
-	_check(PD.profile.total_stars() == 7 and PD.profile.is_zone_unlocked(1, DR.campaign),
+	_check(PD.profile.completed_levels(DR.campaign.zones[0]) == 7 and PD.profile.is_zone_unlocked(1, DR.campaign),
 		"Seven one-star wins, including the boss, open zone two without a cumulative gate")
 	PD.profile.stars["forest_boss"] = 0
 	_check(not PD.profile.is_zone_unlocked(1, DR.campaign), "The previous boss remains a required one-star completion")
@@ -77,18 +77,18 @@ func _test_unlocks() -> void:
 		_check(PD.profile.ordinary_attack == skill.id and PD.profile.skill_slots.size() == 3,
 			"A free ordinary attack occupies no fourth charged slot: " + skill.id)
 	for level: CampaignLevelData in DR.campaign.zones[0].levels:
-		_check(level.rewards.size() == (3 if level.id == "forest_gaps" else 2), "Every forest level has its exact Resource rewards: " + level.id)
+		_check(level.all_unlocks().size() == (3 if level.id == "forest_gaps" else 2), "Every forest level directly references its exact unlocks: " + level.id)
 
 
 func _config() -> BattleData:
-	var config: BattleData = DR.campaign.zones[0].encounter.duplicate()
+	var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
 	config.player = config.player.duplicate()
 	config.player.max_health = 100
 	config.hit_damage = 1
 	config.waves = null
 	config.replenish_enemies = false
 	config.enemies = []
-	for source: CombatantData in DR.campaign.zones[0].encounter.enemies:
+	for source: CombatantData in DR.campaign.zones[0].levels[0].encounter.enemies:
 		var enemy: CombatantData = source.duplicate()
 		enemy.max_health = 100
 		enemy.attack = 1

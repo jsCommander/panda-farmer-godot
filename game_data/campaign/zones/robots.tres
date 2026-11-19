@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/pastures.tres" id="l1"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_adjectives.tres" id="l2"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_verbs.tres" id="l3"]
@@ -13,10 +12,6 @@
 [resource]
 script = ExtResource("zone")
 id = "robots"
-required_stars = 10
 display_name = "Фабрика роботов"
-theme_name = "Машины"
-description = "Мир конвейеров, механизмов и полезных действий."
-encounter = ExtResource("balance")
 color = Color(0.51, 0.55, 0.65, 1)
 levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

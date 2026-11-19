@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleData" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_data.gd" id="battle"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="actor"]
+[ext_resource type="Resource" path="res://game_data/learning/decks/home.tres" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="feedback"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_crab.tres" id="crab"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_jelly.tres" id="jelly"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_puffer.tres" id="puffer"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_octopus.tres" id="octopus"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_turtle.tres" id="turtle"]
+[ext_resource type="Resource" path="res://game_data/combatant/ocean_shell.tres" id="shell"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/ocean/phase_1.png" id="body"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="phase_type"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/ocean_phase_1.tres" id="phase1"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/ocean_phase_2.tres" id="phase2"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/ocean_phase_3.tres" id="phase3"]
+
+[resource]
+script = ExtResource("battle")
+id = "ocean_boss"
+title = "Кракен глубин"
+background_texture = ExtResource("background")
+deck = ExtResource("deck")
+enemies = Array[ExtResource("actor")]([ExtResource("crab"), ExtResource("jelly"), ExtResource("puffer"), ExtResource("octopus"), ExtResource("turtle"), ExtResource("shell")])
+feedback = ExtResource("feedback")
+base_coins = 50
+replenish_enemies = false
+boss_texture = ExtResource("body")
+boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])

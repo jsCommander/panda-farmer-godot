@@ -122,7 +122,6 @@ func _on_skill_presented(activation: SkillActivation) -> void:
 
 func _refresh_wallet() -> void:
 	panda_data.coins = PD.profile.coins
-	panda_data.stars = PD.profile.total_stars()
 
 
 func _show_player_defense(armor: int) -> void:

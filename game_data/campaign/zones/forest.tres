@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/meadow.tres" id="l1"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_adjectives.tres" id="l2"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_verbs.tres" id="l3"]
@@ -14,8 +13,5 @@
 script = ExtResource("zone")
 id = "forest"
 display_name = "Живой лес"
-theme_name = "Природа"
-description = "Первые слова и открытия на лесных тропинках."
-encounter = ExtResource("balance")
 color = Color(0.37, 0.59, 0.35, 1)
 levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

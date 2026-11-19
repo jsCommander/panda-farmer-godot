@@ -17,7 +17,6 @@ signal battle_finished(session: BattleSession)
 signal audio_toggle_requested
 signal audio_mute_changed(muted: bool)
 signal map_requested
-signal zone_requested(id: String)
 signal level_requested(id: String)
 signal shop_requested
 signal loadout_requested
@@ -63,7 +62,6 @@ func _get_debug_signals() -> Array[Signal]:
 		audio_toggle_requested,
 		audio_mute_changed,
 		map_requested,
-		zone_requested,
 		level_requested,
 		shop_requested,
 		loadout_requested,

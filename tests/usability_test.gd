@@ -188,7 +188,7 @@ func _test_answers(level: Node) -> void:
 				"A pointer left over an answer cannot look like a hint")
 		_capture("03-after-correct" if correct else "04-after-mistake")
 	# Genuine hints from the purchased support skill must still work, not hover states.
-	controller.start(controller.session.config, [DR.skills["fireball"], DR.skills["renewal"], DR.skills["meteor"]], DR.campaign.skill_slots)
+	controller.start(controller.session.config, [DR.skills["fireball"], DR.skills["renewal"], DR.skills["meteor"]], DR.player.skill_slots)
 	for mistake: int in 3:
 		var wrong: int = (controller.session.options.find(controller.session.entry) + 1) % 3
 		SB.answer_selected.emit(wrong)

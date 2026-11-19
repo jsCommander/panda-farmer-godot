@@ -94,8 +94,9 @@ func _test_map_after_reset() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var status: PandaStatus = map.map_ui.panda_status
-	_check(status.coins_value.text == str(DR.campaign.starting_coins) and status.stars_value.text == "0",
-		"The actual map wallet renders the fresh balance and zero stars after reset")
+	_check(status.coins_value.text == str(DR.player.starting_coins)
+		and not status.has_node("WalletPanel/Wallet/Stars"),
+		"The actual map wallet renders fresh coins without an accumulated-star counter")
 	var unlocked: int = 0
 	for level: CampaignLevelData in DR.campaign.all_levels():
 		unlocked += int(PD.profile.is_level_unlocked(level.id, DR.campaign))

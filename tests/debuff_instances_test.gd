@@ -40,7 +40,7 @@ func _run() -> void:
 
 
 func _actor() -> BattleCombatantState:
-	var data: CombatantData = DR.campaign.zones[0].encounter.player.duplicate()
+	var data: CombatantData = DR.player.duplicate()
 	data.max_health = 100
 	data.attack = 7
 	data.defense = 0
@@ -178,7 +178,7 @@ func _test_badge() -> void:
 
 
 func _config() -> BattleData:
-	var config: BattleData = DR.campaign.zones[0].encounter.duplicate()
+	var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
 	config.waves = null
 	config.replenish_enemies = false
 	config.defeat_target = 0
@@ -187,7 +187,7 @@ func _config() -> BattleData:
 	config.player.max_health = 100
 	config.player.skills = [DR.skills["poison_needle"]]
 	config.enemies = []
-	for source: CombatantData in DR.campaign.zones[0].encounter.enemies:
+	for source: CombatantData in DR.campaign.zones[0].levels[0].encounter.enemies:
 		var enemy: CombatantData = source.duplicate()
 		enemy.max_health = 100
 		enemy.defense = 0
@@ -207,7 +207,7 @@ func _test_battle() -> void:
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	var skills: Array[SkillData] = [DR.skills["caustic_spores"], DR.skills["heal"], DR.skills["meteor"]]
-	level.start(level.battle, skills, DR.campaign.skill_slots)
+	level.start(level.battle, skills, DR.player.skill_slots)
 	var arena: Node = level.get_node("Arena")
 	await _answer(level, true)
 	_check_badges(arena.enemies[0].status_effects, level.session.timed_statuses(0))

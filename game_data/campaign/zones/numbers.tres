@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_addition.tres" id="l1"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_subtraction.tres" id="l2"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_multiplication.tres" id="l3"]
@@ -13,10 +12,6 @@
 [resource]
 script = ExtResource("zone")
 id = "numbers"
-required_stars = 0
 display_name = "Некрополь"
-theme_name = "Некромантия"
-description = "Костяные ворота, призраки и хранители душ. Последняя остановка путешествия."
-encounter = ExtResource("balance")
 color = Color(0.58, 0.36, 0.72, 1)
 levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

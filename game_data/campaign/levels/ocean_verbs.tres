@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cf5tkfnpu70gl"]
 
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_h1en5"]
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_wa6bh"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_8bbmg"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_qdcrb"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qdcrb"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/jelly_wand.tres" id="7_tmo4l"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/venom_tentacles.tres" id="8_yyxig"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("Рыба уплыла, чтобы спрят
 master_answers = PackedStringArray("The fish swam away to hide.", "The whale surfaced to breathe.", "We found a shell under the boat.", "Help the crab return to the sea.")
 id = "ocean_verbs"
 
-[sub_resource type="Resource" id="Resource_tmo4l"]
-script = ExtResource("6_qdcrb")
-content = ExtResource("7_tmo4l")
-
-[sub_resource type="Resource" id="Resource_yyxig"]
-script = ExtResource("6_qdcrb")
-content = ExtResource("8_yyxig")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Подводная экспедиция"
@@ -38,5 +26,6 @@ description = "Ныряем, ищем ракушки и соединяем зн�
 topic_tag = "Английский · глаголы и фразы"
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
-rewards = Array[ExtResource("6_qdcrb")]([SubResource("Resource_tmo4l"), SubResource("Resource_yyxig")])
+two_star_unlocks = Array[ExtResource("6_qdcrb")]([ExtResource("7_tmo4l")])
+three_star_unlocks = Array[ExtResource("6_qdcrb")]([ExtResource("8_yyxig")])
 id = "ocean_verbs"

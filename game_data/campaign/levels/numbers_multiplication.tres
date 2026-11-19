@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c1i77fnh38n2h"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_qwf34"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_tgwrx"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_shlth"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_b6ano"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_b6ano"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/decay_wand.tres" id="7_in0ec"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/blight.tres" id="8_8tt58"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_multiplication"
 
-[sub_resource type="Resource" id="Resource_in0ec"]
-script = ExtResource("6_b6ano")
-content = ExtResource("7_in0ec")
-
-[sub_resource type="Resource" id="Resource_8tt58"]
-script = ExtResource("6_b6ano")
-content = ExtResource("8_8tt58")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Хранители огня"
@@ -38,5 +26,6 @@ description = "Зажигаем свечи, ищем ключ и учимся п
 topic_tag = "Английский · глаголы"
 encounter = ExtResource("balance")
 deck = SubResource("multiplication")
-rewards = Array[ExtResource("6_b6ano")]([SubResource("Resource_in0ec"), SubResource("Resource_8tt58")])
+two_star_unlocks = Array[ExtResource("6_b6ano")]([ExtResource("7_in0ec")])
+three_star_unlocks = Array[ExtResource("6_b6ano")]([ExtResource("8_8tt58")])
 id = "numbers_multiplication"

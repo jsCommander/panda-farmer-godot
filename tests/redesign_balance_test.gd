@@ -48,18 +48,18 @@ func _simulate(zone: ZoneData, archetype: int, boss: bool, mistakes: bool, seed_
 	var profile: CampaignProfile = CampaignProfile.new()
 	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	for index: int in [archetype, 4 if archetype == 0 else (6 if archetype == 3 else 5)]:
-		var item: CosmeticData = zone.levels[index].rewards[0].content as CosmeticData
+		var item: CosmeticData = zone.levels[index].two_star_unlocks[0] as CosmeticData
 		profile.owned_cosmetics.append(item.id)
 		profile.equipped_cosmetics[item.slot] = item.id
-	var attack: SkillData = zone.levels[archetype].rewards[1].content as SkillData
-	var ultimate: SkillData = zone.levels[4 if archetype == 0 else (6 if archetype == 3 else 5)].rewards[1].content as SkillData
+	var attack: SkillData = zone.levels[archetype].three_star_unlocks[0] as SkillData
+	var ultimate: SkillData = zone.levels[4 if archetype == 0 else (6 if archetype == 3 else 5)].three_star_unlocks[0] as SkillData
 	if archetype == 2:
-		ultimate = zone.levels[5].rewards[2].content as SkillData
+		ultimate = zone.levels[5].three_star_unlocks[1] as SkillData
 	var loadout: Array[SkillData] = [attack, DR.skills["arcane_shield" if archetype == 1 else "heal"], ultimate]
 	var config: BattleData = EquipmentUtils.apply(zone.levels[6 if boss else 0].create_encounter(), profile, DR.cosmetics)
 	config.player.skills = [DR.skills[ORDINARY[archetype]]]
 	var session: BattleSession = BattleSession.new()
-	session.start(config, 1, seed_value, loadout, DR.campaign.skill_slots)
+	session.start(config, 1, seed_value, loadout, DR.player.skill_slots)
 	var steps: int = 0
 	while not session.is_finished() and steps < 600:
 		steps += 1

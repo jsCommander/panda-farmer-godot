@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bplxe17ryh3gu"]
 
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_j4l2k"]
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_ygpm8"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_r3ftt"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_kwj0d"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_kwj0d"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/tesla_coil.tres" id="7_elctg"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/chain_lightning.tres" id="8_vj0bp"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("быстрый маленький красн
 master_answers = PackedStringArray("a fast small red robot", "a heavy new metal box", "a new big red door", "clean very cold water")
 id = "robots_adjectives"
 
-[sub_resource type="Resource" id="Resource_j4l2k"]
-script = ExtResource("6_kwj0d")
-content = ExtResource("7_elctg")
-
-[sub_resource type="Resource" id="Resource_kwj0d"]
-script = ExtResource("6_kwj0d")
-content = ExtResource("8_vj0bp")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Испытательный цех"
@@ -38,5 +26,6 @@ description = "Сравниваем роботов и детали: быстры
 topic_tag = "Английский · прилагательные"
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
-rewards = Array[ExtResource("6_kwj0d")]([SubResource("Resource_j4l2k"), SubResource("Resource_kwj0d")])
+two_star_unlocks = Array[ExtResource("6_kwj0d")]([ExtResource("7_elctg")])
+three_star_unlocks = Array[ExtResource("6_kwj0d")]([ExtResource("8_vj0bp")])
 id = "robots_adjectives"

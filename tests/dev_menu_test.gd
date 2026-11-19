@@ -111,8 +111,8 @@ func _run() -> void:
 		and _profile_changes == changes_before + 1, "Activation communicates with PD through the command and completion signals")
 	_check(_console().feedback.visible and _console().feedback.text == "Готово",
 		"Success is acknowledged without an unrelated profile-statistics footer")
-	_check(PD.profile.coins == Constants.DEV_COINS and PD.profile.total_stars() == DR.campaign.all_levels().size() * 3,
-		"The grant gives a million coins and the maximum legitimate campaign stars")
+	_check(PD.profile.coins == Constants.DEV_COINS and PD.profile.stars.size() == DR.campaign.all_levels().size(),
+		"The grant gives a million coins and sets a rating for every campaign level")
 	for level: CampaignLevelData in DR.campaign.all_levels():
 		_check(PD.profile.stars[level.id] == 3 and PD.profile.is_level_unlocked(level.id, DR.campaign),
 			"The grant unlocks every level and boss through real progression: " + level.id)

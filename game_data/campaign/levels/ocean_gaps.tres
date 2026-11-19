@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dja7uijq70xp5"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_4binx"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_73w52"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_fjbhk"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_rs5m2"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_rs5m2"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/pearl_crown.tres" id="7_b4w4b"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/ice_storm.tres" id="8_27hm3"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/black_water.tres" id="9_51qnp"]
@@ -23,20 +20,6 @@ master_prompts = PackedStringArray("В океане воздухом дышит 
 master_answers = PackedStringArray("whale", "octopus", "boat", "sand")
 id = "ocean_gaps"
 
-[sub_resource type="Resource" id="Resource_b4w4b"]
-script = ExtResource("6_rs5m2")
-content = ExtResource("7_b4w4b")
-
-[sub_resource type="Resource" id="Resource_27hm3"]
-script = ExtResource("6_rs5m2")
-content = ExtResource("8_27hm3")
-stars = 3
-
-[sub_resource type="Resource" id="Resource_51qnp"]
-script = ExtResource("6_rs5m2")
-content = ExtResource("9_51qnp")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Послание с глубины"
@@ -44,5 +27,6 @@ description = "В морском послании не хватает слов. 
 topic_tag = "Английский · слово в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
-rewards = Array[ExtResource("6_rs5m2")]([SubResource("Resource_b4w4b"), SubResource("Resource_27hm3"), SubResource("Resource_51qnp")])
+two_star_unlocks = Array[ExtResource("6_rs5m2")]([ExtResource("7_b4w4b")])
+three_star_unlocks = Array[ExtResource("6_rs5m2")]([ExtResource("8_27hm3"), ExtResource("9_51qnp")])
 id = "ocean_gaps"

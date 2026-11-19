@@ -5,9 +5,9 @@ class_name ProgressionUtils extends RefCounted
 static func requirement(content: BaseGameData, campaign: CampaignData) -> Dictionary:
 	for zone: ZoneData in campaign.zones:
 		for level: CampaignLevelData in zone.levels:
-			for reward: ContentRewardData in level.rewards:
-				if reward.content != null and reward.content.id == content.id:
-					return {"zone": zone, "level": level, "stars": reward.stars}
+			var rating: int = level.unlock_rating(content)
+			if rating > 0:
+				return {"zone": zone, "level": level, "stars": rating}
 	return {}
 
 

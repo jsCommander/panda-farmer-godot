@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="CosmeticData" format=3]
-[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/forest/spore_wand.png" id="art"]
+[gd_resource type="Resource" script_class="CosmeticData" format=3 uid="uid://dy4bf70wlaarb"]
+
+[ext_resource type="Texture2D" uid="uid://d2xkwi74y8uvk" path="res://assets/images/items/forest/spore_wand.png" id="art"]
+[ext_resource type="Script" uid="uid://bdaaq3bwfslwd" path="res://game_data/cosmetic/cosmetic_data.gd" id="data"]
+
 [resource]
 script = ExtResource("data")
-id = "spore_wand"
 display_name = "Споровый жезл"
 description = "Магия спор усиливает яд. Совместим с ядовитой иглой, ослаблением и любыми другими навыками."
 slot = 1
 price = 70
 texture = ExtResource("art")
-magic_bonus = 3
-item_scale = Vector2(0.6, 0.6)
 offset = Vector2(36.14, -45.748)
+item_scale = Vector2(0.6, 0.6)
 rotation_degrees = -16.165
+magic_bonus = 3
+id = "spore_wand"

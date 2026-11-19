@@ -78,7 +78,7 @@ func _test_tiers() -> void:
 	for fixture: Dictionary in cases:
 		var session: BattleSession = _session(level, fixture.correct, fixture.total, fixture.won)
 		var data: Dictionary = _data(session)
-		_check(data.stars == fixture.stars and data.tiers.size() == 2, "The total comes from the real reward; the list has only item/skill tiers: " + str(fixture))
+		_check(data.stars == fixture.stars and data.tiers.size() == 2, "The attempt rating comes from the real reward; the list has only item/skill tiers: " + str(fixture))
 		_check(data.stats == "Верно: %d из %d   ·   Ошибок: %d" % [fixture.correct, fixture.total, fixture.total - fixture.correct],
 			"The summary distinguishes correct answers from mistakes, not defeated enemies")
 		_check(data.coins == "+%d" % (session.reward.coins + session.reward.enemy_coins)
@@ -105,30 +105,27 @@ func _test_tiers() -> void:
 	var defeat: Dictionary = _data(_session(level, 10, 10, false))
 	_check(defeat.stars == 0 and not defeat.tiers[0].unlocked and not defeat.tiers[1].unlocked,
 		"Even 100% accuracy cannot claim victory rewards after defeat")
-	var custom: BattleSession = _session(level, 8, 10)
-	custom.config.reward_rules = custom.config.reward_rules.duplicate()
-	custom.config.reward_rules.two_star_accuracy = 0.75
-	custom.config.reward_rules.three_star_accuracy = 0.95
-	custom.reward = BattleBalance.reward(custom)
-	var custom_data: Dictionary = _data(custom)
-	_check(custom_data.tiers[0].requirement.contains("75%") and custom_data.tiers[0].unlocked
-		and custom_data.tiers[1].requirement.contains("95%") and not custom_data.tiers[1].unlocked,
-		"Both accuracy conditions use the actual Resource rules, without time requirements")
-	for invalid: float in [-0.1, 1.1, NAN, INF]:
-		custom.config.reward_rules.three_star_accuracy = invalid
-		_check(not custom.config.reward_rules.validate().is_empty(), "Invalid three-star accuracy thresholds are rejected")
-	custom.config.reward_rules.three_star_accuracy = 0.7
-	_check(not custom.config.reward_rules.validate().is_empty(), "The three-star threshold cannot be below the two-star threshold")
+	_check(is_finite(BattleBalance.TWO_STAR_ACCURACY) and is_finite(BattleBalance.THREE_STAR_ACCURACY)
+		and BattleBalance.TWO_STAR_ACCURACY >= 0.0 and BattleBalance.THREE_STAR_ACCURACY <= 1.0
+		and BattleBalance.THREE_STAR_ACCURACY >= BattleBalance.TWO_STAR_ACCURACY,
+		"Shared balance thresholds are valid, ordered accuracy fractions")
+	var boosted: BattleSession = _session(level, 8, 10)
+	boosted.offensive_skills_triggered = 100
+	boosted.reward = BattleBalance.reward(boosted)
+	_check(is_equal_approx(boosted.reward.combo_multiplier, BattleBalance.MAX_SKILL_MULTIPLIER)
+		and is_equal_approx(boosted.reward.accuracy_multiplier, 1.0 / (1.0 + 2 * BattleBalance.MISTAKE_PENALTY))
+		and boosted.reward.coins == roundi(level.encounter.base_coins * boosted.reward.combo_multiplier * boosted.reward.accuracy_multiplier),
+		"Removing the rules Resource preserves the coin multiplier cap and mistake penalty")
 	for campaign_level: CampaignLevelData in DR.campaign.all_levels():
 		var data: Dictionary = _data(_session(campaign_level, 9, 10))
-		var rewards: Array[ContentRewardData] = []
+		var rewards: Array[BaseGameData] = []
 		for index: int in 2:
 			var tier: BattleResultTier = data.tiers[index]
-			for reward: ContentRewardData in tier.rewards:
-				_check(reward.stars == index + 2 and campaign_level.rewards.has(reward),
+			for reward: BaseGameData in tier.rewards:
+				_check(campaign_level.unlock_rating(reward) == index + 2 and campaign_level.unlocks_for_rating(index + 2).has(reward),
 					"Every displayed reward is from this exact lesson and correct star tier: " + campaign_level.id)
 				rewards.append(reward)
-		_check(rewards.size() == campaign_level.rewards.size(), "All authored rewards are shown, including both three-star skills: " + campaign_level.id)
+		_check(rewards == campaign_level.all_unlocks(), "All direct unlocks are shown in authored order, including both three-star skills: " + campaign_level.id)
 
 
 func _test_previous_rewards() -> void:
@@ -140,11 +137,11 @@ func _test_previous_rewards() -> void:
 	_check(data.stars == 1 and data.tiers[0].unlocked and data.tiers[1].unlocked,
 		"A weaker replay distinguishes this attempt from already unlocked content")
 	_check(profile.serialize() == before, "Projecting current unlocks preserves saved records and ownership")
-	profile.owned_cosmetics.append(level.rewards[0].content.id)
+	profile.owned_cosmetics.append(level.two_star_unlocks[0].id)
 	data = _data(_session(level, 7, 10), profile)
 	_check(data.tiers[0].unlocked and data.tiers[1].unlocked
-		and profile.owned_cosmetics.has(level.rewards[0].content.id)
-		and not profile.owned_skills.has(level.rewards[1].content.id),
+		and profile.owned_cosmetics.has(level.two_star_unlocks[0].id)
+		and not profile.owned_skills.has(level.three_star_unlocks[0].id),
 		"Displaying unlocked content never implies that the item or skill was purchased")
 
 
@@ -210,11 +207,12 @@ func _test_layouts() -> void:
 				total += tier.rewards.size()
 			_check(dialog.reward_rows.size() == total, "Each reward has its own table row, including both three-star skills")
 			for row: BattleResultRow in dialog.reward_rows:
-				_check(row.data.rewards.has(row.content) and _star_count(row.stars) == row.content.stars,
+				var content_name: String = (row.content as CosmeticData).display_name if row.content is CosmeticData else (row.content as SkillData).display_name
+				_check(row.data.rewards.has(row.content) and _star_count(row.stars) == row.data.stars,
 					"Each table row has the exact reward and two or three real star icons")
 				_check(row.reward_icon.artwork.material == (null if row.data.unlocked else LevelReward.CONCEALED)
 					and not row.reward_icon.artwork.check_badge.visible
-					and row.reward_icon.artwork.tooltip_text.contains(row.content.content.display_name)
+					and row.reward_icon.artwork.tooltip_text.contains(content_name)
 					and row.reward_icon.get_node_or_null("%RewardName") == null,
 					"Rewards are icon-only, with concealment preserved and the name available only as a tooltip")
 			await _capture(fixture.id + "-%dx%d" % [resolution.x, resolution.y])

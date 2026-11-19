@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleData" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_data.gd" id="battle"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="actor"]
+[ext_resource type="Resource" path="res://game_data/learning/decks/nature.tres" id="deck"]
+[ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="feedback"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_alien.tres" id="alien"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_rover.tres" id="rover"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_ufo.tres" id="ufo"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_meteor.tres" id="meteor"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_crystal.tres" id="crystal"]
+[ext_resource type="Resource" path="res://game_data/combatant/space_satellite.tres" id="satellite"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/space/phase_1.png" id="body"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="phase_type"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/space_phase_1.tres" id="phase1"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/space_phase_2.tres" id="phase2"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/space_phase_3.tres" id="phase3"]
+
+[resource]
+script = ExtResource("battle")
+id = "space_boss"
+title = "Орбитальный страж"
+background_texture = ExtResource("background")
+deck = ExtResource("deck")
+enemies = Array[ExtResource("actor")]([ExtResource("alien"), ExtResource("rover"), ExtResource("ufo"), ExtResource("meteor"), ExtResource("crystal"), ExtResource("satellite")])
+feedback = ExtResource("feedback")
+base_coins = 60
+replenish_enemies = false
+boss_texture = ExtResource("body")
+boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])

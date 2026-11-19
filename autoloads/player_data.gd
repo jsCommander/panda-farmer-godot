@@ -82,7 +82,7 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 	match command:
 		Constants.DevConsoleCommand.RESET_PROGRESS:
 			var fresh: CampaignProfile = CampaignProfile.new()
-			fresh.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+			fresh.restore({}, DR.campaign, DR.skills, DR.cosmetics, DR.player)
 			data = fresh.serialize()
 		Constants.DevConsoleCommand.GRANT_RESOURCES:
 			data.coins = maxi(data.coins, Constants.DEV_COINS)
@@ -93,7 +93,7 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 			data.equipped_cosmetics.clear()
 			data.owned_skills.clear()
 			data.skill_slots.clear()
-			for skill: SkillData in DR.campaign.default_skills:
+			for skill: SkillData in DR.player.default_skills:
 				data.owned_skills.append(skill.id)
 				data.skill_slots.append(skill.id)
 		Constants.DevConsoleCommand.REVEAL_CODEX:
@@ -108,7 +108,7 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 		Constants.DevConsoleCommand.RESET_PURCHASES, Constants.DevConsoleCommand.RESET_CODEX]
 	var error: Error = SD.replace_progress(data) if resets_progress else SD.save_data(data)
 	if error == OK:
-		profile.restore(data, DR.campaign, DR.skills, DR.cosmetics)
+		profile.restore(data, DR.campaign, DR.skills, DR.cosmetics, DR.player)
 		if command == Constants.DevConsoleCommand.RESET_PROGRESS:
 			selected_zone_id = ""
 			selected_level_id = ""
@@ -122,11 +122,6 @@ func loadout() -> Array[SkillData]:
 	for id: String in profile.skill_slots:
 		result.append(DR.skills[id])
 	return result
-
-
-func select_zone(id: String) -> bool:
-	var zone: ZoneData = DR.zone_by_id(id)
-	return select_level(zone.levels[0].id) if zone != null and not zone.levels.is_empty() else false
 
 
 func select_level(id: String) -> bool:
@@ -202,7 +197,7 @@ func claim_enemy_coins(session: BattleSession, level_id: String) -> int:
 
 func _restore_profile() -> void:
 	var data: Dictionary = SD.load_data()
-	profile.restore(data, DR.campaign, DR.skills, DR.cosmetics)
+	profile.restore(data, DR.campaign, DR.skills, DR.cosmetics, DR.player)
 	if data.is_empty() and SD.enabled:
 		# Replace both files now: a backup must never resurrect pre-reset progress.
 		if SD.replace_progress(profile.serialize()) == OK:

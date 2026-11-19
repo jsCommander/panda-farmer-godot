@@ -176,7 +176,7 @@ class ProjectConventionsTest(unittest.TestCase):
 
     def test_particle_art_is_png_not_svg(self) -> None:
         directory = ROOT / "assets/battle/effects/particles"
-        manifest = json.loads((ROOT / "docs/art/openai_particle_assets.json").read_text())
+        manifest = json.loads((ROOT / "scripts/art/data/openai_particle_assets.json").read_text())
         expected = {name + ".png" for name in manifest["row_major_particles"]}
         self.assertEqual({path.name for path in directory.glob("*.png")}, expected)
         self.assertEqual(list(directory.rglob("*.svg")), [], "Particle art must be generated PNG, never SVG")
@@ -189,7 +189,7 @@ class ProjectConventionsTest(unittest.TestCase):
                                 "Use generated particle textures, not substitute primitive artwork")
 
     def test_forest_boss_uses_generated_png_poses(self) -> None:
-        manifest = json.loads((ROOT / "docs/art/openai_forest_boss_assets.json").read_text())
+        manifest = json.loads((ROOT / "scripts/art/data/openai_forest_boss_assets.json").read_text())
         expected = {f"phase_{phase}{pose}.png" for phase in (1, 2, 3) for pose in ("", "_weakened")}
         directory = ROOT / "assets/battle/bosses/forest"
         self.assertEqual({path.name for path in directory.glob("*.png")}, expected)

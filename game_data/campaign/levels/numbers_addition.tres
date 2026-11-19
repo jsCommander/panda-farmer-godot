@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dhst6i5ieai8w"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_gkdlq"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_glekc"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_t0v47"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_n7ric"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_n7ric"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/bone_hammer.tres" id="7_e5wm5"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/bonebreaker.tres" id="8_fwbfb"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_addition"
 
-[sub_resource type="Resource" id="Resource_e5wm5"]
-script = ExtResource("6_n7ric")
-content = ExtResource("7_e5wm5")
-
-[sub_resource type="Resource" id="Resource_fwbfb"]
-script = ExtResource("6_n7ric")
-content = ExtResource("8_fwbfb")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "У костяных ворот"
@@ -38,5 +26,6 @@ description = "Знакомимся с Некрополем: кости, све�
 topic_tag = "Английский · существительные"
 encounter = ExtResource("balance")
 deck = SubResource("addition")
-rewards = Array[ExtResource("6_n7ric")]([SubResource("Resource_e5wm5"), SubResource("Resource_fwbfb")])
+two_star_unlocks = Array[ExtResource("6_n7ric")]([ExtResource("7_e5wm5")])
+three_star_unlocks = Array[ExtResource("6_n7ric")]([ExtResource("8_fwbfb")])
 id = "numbers_addition"

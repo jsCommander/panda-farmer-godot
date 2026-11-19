@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3]
+
+[ext_resource type="Script" path="res://game_data/player/player_data.gd" id="player"]
+[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="rig"]
+[ext_resource type="Script" path="res://game_data/skill/skill_slot_data.gd" id="slot_type"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="attack"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="support"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="ultimate"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="ordinary_attack"]
+[ext_resource type="Resource" path="res://game_data/skill/fireball.tres" id="fireball"]
+[ext_resource type="Resource" path="res://game_data/skill/heal.tres" id="heal"]
+[ext_resource type="Resource" path="res://game_data/skill/meteor.tres" id="meteor"]
+
+[resource]
+script = ExtResource("player")
+id = "panda"
+display_name = "Панда"
+max_health = 5
+attack = 5
+defense = 0
+magic = 1
+summoning = 1
+rig_scene = ExtResource("rig")
+overhead_offset = Vector2(0, -365)
+impact_offset = Vector2(0, -140)
+skills = Array[ExtResource("skill_type")]([ExtResource("ordinary_attack")])
+skill_slots = Array[ExtResource("slot_type")]([ExtResource("attack"), ExtResource("support"), ExtResource("ultimate")])
+default_skills = Array[ExtResource("skill_type")]([ExtResource("fireball"), ExtResource("heal"), ExtResource("meteor")])
+starting_coins = 0

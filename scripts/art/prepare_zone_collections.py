@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "releases/art-openai/zone-collections-v1"
-ZONES = json.loads((ROOT / "docs/art/zone_collections.json").read_text())
+ZONES = json.loads((ROOT / "scripts/art/data/zone_collections.json").read_text())
 PET_GUTTERS = {"robots": (366, 920), "ocean": (368, 832), "space": (388, 892), "necropolis": (348, 830)}
 
 
@@ -58,7 +58,7 @@ def main() -> None:
                                 "cell_bounds": bounds, "content_bounds": box, "alpha_cleanup": {"floor": 200, "span": 53},
                                 "request_id": metadata.get("request_id"), "sources": metadata.get("sources", {}),
                                 "usage": metadata.get("response", {}).get("usage")})
-    (ROOT / "docs/art/openai_zone_collections.json").write_text(json.dumps({"assets": records}, ensure_ascii=False, indent=2) + "\n")
+    (ROOT / "scripts/art/data/openai_zone_collections.json").write_text(json.dumps({"assets": records}, ensure_ascii=False, indent=2) + "\n")
     print(f"Prepared {len(records)} generated location sprites; no API calls.")
 
 

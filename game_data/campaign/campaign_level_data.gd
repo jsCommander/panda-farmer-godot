@@ -7,15 +7,15 @@ class_name CampaignLevelData extends BaseGameData
 @export var topic_tag: String
 @export var encounter: BattleData
 @export var deck: LearningDeck
-@export var enemy_roster: Array[CombatantData] = []
-@export var is_boss: bool = false
-@export var boss_texture: Texture2D
-@export var boss_target_rig: PackedScene
-@export var boss_target_textures: Array[Texture2D] = []
-@export var boss_overhead_offset: Vector2 = Vector2(0, -425)
-@export var boss_combatant: CombatantData
-@export var boss_phases: Array[BossPhaseData] = []
-@export var rewards: Array[ContentRewardData] = []
+## Availability only: unlocked content still requires its normal coin purchase.
+@export var two_star_unlocks: Array[BaseGameData] = []
+@export var three_star_unlocks: Array[BaseGameData] = []
+
+# --- State ---
+
+var is_boss: bool:
+	get:
+		return encounter != null and encounter.is_boss()
 
 
 # --- Public ---
@@ -23,40 +23,42 @@ class_name CampaignLevelData extends BaseGameData
 func create_encounter() -> BattleData:
 	if encounter == null:
 		return null
-	# A disposable configuration: shared balance/decks/combatants are never edited.
+	# Only lesson identity and learning content vary; combat is authored in the encounter.
 	var result: BattleData = encounter.duplicate()
 	result.id = id
 	result.title = display_name
 	result.subtitle = topic_tag
 	result.deck = deck
-	var roster: Array[CombatantData] = enemy_roster if not enemy_roster.is_empty() else encounter.enemies
+	# Preserve a disposable roster for callers that explicitly customize a battle copy.
 	result.enemies = []
-	for enemy: CombatantData in roster:
+	for enemy: CombatantData in encounter.enemies:
 		result.enemies.append(enemy.duplicate())
-	result.waves = preload("res://game_data/battle/default_waves.tres")
-	result.boss_texture = boss_texture if is_boss else null
-	if is_boss and not boss_phases.is_empty():
-		result.boss_phases = boss_phases.duplicate()
-		result.waves = null
-		result.replenish_enemies = false
-		result.pack_healing = 0
-		return result
-	if is_boss and boss_target_rig != null and boss_combatant != null:
-		result.boss_enemies = []
-		# Boss parts keep their authored roster when ordinary enemies are expanded.
-		var target_count: int = result.enemies.size()
-		if not boss_target_textures.is_empty():
-			target_count = mini(target_count, boss_target_textures.size())
-		for slot: int in target_count:
-			# Parts share one boss identity/stats; textures remain individually authored.
-			var target: CombatantData = boss_combatant.duplicate()
-			target.rig_scene = boss_target_rig
-			target.tint = Color.WHITE
-			target.texture = boss_target_textures[slot] if slot < boss_target_textures.size() else null
-			target.overhead_offset = boss_overhead_offset
-			result.boss_enemies.append(target)
 	return result
 
 
 func boss_entry() -> CombatantData:
-	return boss_combatant
+	return encounter.boss_entry() if encounter != null else null
+
+
+func unlocks_for_rating(rating: int) -> Array[BaseGameData]:
+	if rating == 2:
+		return two_star_unlocks
+	if rating == 3:
+		return three_star_unlocks
+	return []
+
+
+func all_unlocks() -> Array[BaseGameData]:
+	var result: Array[BaseGameData] = two_star_unlocks.duplicate()
+	result.append_array(three_star_unlocks)
+	return result
+
+
+func unlock_rating(content: BaseGameData) -> int:
+	if content == null:
+		return 0
+	for rating: int in range(2, 4):
+		for candidate: BaseGameData in unlocks_for_rating(rating):
+			if candidate != null and candidate.id == content.id and candidate.get_script() == content.get_script():
+				return rating
+	return 0

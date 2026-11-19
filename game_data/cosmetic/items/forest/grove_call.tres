@@ -1,16 +1,18 @@
-[gd_resource type="Resource" script_class="CosmeticData" format=3]
-[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/forest/grove_call.png" id="art"]
+[gd_resource type="Resource" script_class="CosmeticData" format=3 uid="uid://cfsktyma3odsh"]
+
+[ext_resource type="Texture2D" uid="uid://knvnitidamlg" path="res://assets/images/items/forest/grove_call.png" id="art"]
+[ext_resource type="Script" uid="uid://bdaaq3bwfslwd" path="res://game_data/cosmetic/cosmetic_data.gd" id="data"]
+
 [resource]
 script = ExtResource("data")
-id = "grove_call"
 display_name = "Зов чащи"
 description = "Тотем призывателя усиливает только питомца и его временный баф. Обычная атака панды не меняется."
 slot = 1
 price = 80
 texture = ExtResource("art")
-summoning_bonus = 2
-health_bonus = 1
-item_scale = Vector2(0.56, 0.56)
 offset = Vector2(20.348, -29.475)
+item_scale = Vector2(0.56, 0.56)
 rotation_degrees = -7.4
+health_bonus = 1
+summoning_bonus = 2
+id = "grove_call"

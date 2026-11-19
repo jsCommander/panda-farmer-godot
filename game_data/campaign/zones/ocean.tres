@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/hearth.tres" id="l1"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_adjectives.tres" id="l2"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_verbs.tres" id="l3"]
@@ -13,10 +12,6 @@
 [resource]
 script = ExtResource("zone")
 id = "ocean"
-required_stars = 24
 display_name = "Подводный мир"
-theme_name = "Океан"
-description = "Коралловые рифы, сокровища и тайны глубин."
-encounter = ExtResource("balance")
 color = Color(0.25, 0.58, 0.66, 1)
 levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

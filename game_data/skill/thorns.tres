@@ -15,5 +15,4 @@ color = Color(0.44, 0.62, 0.26, 1)
 visual = 8
 slot = ExtResource("slot")
 price = 90
-required_stars = 6
 effects = Array[ExtResource("effect_type")]([ExtResource("reflect")])

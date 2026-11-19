@@ -1,5 +1,5 @@
 {
-  "style_prompt": "docs/art/openai_feedback_icon_style.prompt.txt",
+  "style_prompt": "scripts/art/data/openai_feedback_icon_style.prompt.txt",
   "model": "gpt-image-2.6-sunburst",
   "quality": "high",
   "complexity": "medium",

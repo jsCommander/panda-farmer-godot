@@ -39,12 +39,10 @@ static func _result_tiers(session: BattleSession, campaign: CampaignData, profil
 		for level: CampaignLevelData in campaign.all_levels():
 			if level.id != session.config.id:
 				continue
-			for reward: ContentRewardData in level.rewards:
-				if reward.stars == count:
-					tier.rewards.append(reward)
+			tier.rewards.assign(level.unlocks_for_rating(count))
 		tiers.append(tier)
-	tiers[0].requirement = "Не менее %s%% верных ответов" % _percent(session.config.reward_rules.two_star_accuracy)
-	tiers[1].requirement = "Не менее %s%% верных ответов" % _percent(session.config.reward_rules.three_star_accuracy)
+	tiers[0].requirement = "Не менее %s%% верных ответов" % _percent(BattleBalance.TWO_STAR_ACCURACY)
+	tiers[1].requirement = "Не менее %s%% верных ответов" % _percent(BattleBalance.THREE_STAR_ACCURACY)
 	return tiers
 
 

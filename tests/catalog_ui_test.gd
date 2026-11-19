@@ -168,6 +168,9 @@ func _run() -> void:
 		"Shop shortcut opens the equipment tab")
 	_check(shop.get_node("%Tabs") is TabContainer and shop.get_node("%Tabs").get_tab_count() == 2,
 		"Equipment and skills are real tabs sharing one content surface")
+	_check(shop.get_node_or_null("%ShopStars") == null
+		and not map.ui.panda_status.has_node("WalletPanel/Wallet/Stars"),
+		"Neither the shop nor map wallet displays an accumulated star count")
 	_check(shop._buttons.size() == DR.cosmetics.size() and shop.item_groups.get_child_count() == 6
 		and shop._groups[""].heading.text == "Общее", "Equipment is listed in common and five explicit location groups")
 	_check(shop._selected_id == "carrot", "A fresh profile without purchases still selects the first catalog item")
@@ -175,7 +178,7 @@ func _run() -> void:
 	await _click(shop._buttons["sword"])
 	_check(PD.profile.serialize() == before, "Selecting an item neither spends money nor equips it")
 	_check(shop.get_node("%ItemAttack").text == "+1" and panda_attack_row.change_label.text == "+1"
-		and panda_attack_row.value_label.text == str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
+		and panda_attack_row.value_label.text == str(DR.player.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics))
 		and shop.get_node("%PandaPreview").rig.hand_item.self_modulate == Color.WHITE,
 		"Unowned bonuses reveal only the difference while the main value stays at the currently equipped stat")
 	_check(shop.get_node("%ItemName").text == DR.cosmetics["sword"].display_name
@@ -197,7 +200,7 @@ func _run() -> void:
 	await _click(shop.get_node("%ItemAction"))
 	_check(PD.profile.serialize() == before, "A disabled shortage button cannot spend money or equip an item")
 	_capture("12-item-missing-coins")
-	_check_visible_labels(shop, ["Title", "ShopCoins", "ShopStars", "StatName", "StatValue", "StatChange",
+	_check_visible_labels(shop, ["Title", "ShopCoins", "StatName", "StatValue", "StatChange",
 		"ItemName", "ItemDescription", "ItemHealth", "ItemAttack", "ItemDefense", "Marker", "ParameterValue", "GroupHeading"],
 		"Equipment")
 	PD.profile.coins = 1000
@@ -216,7 +219,7 @@ func _run() -> void:
 	_check_equipped_markers(shop)
 	_check(not panda_attack_row.change_label.visible and not panda_health_row.change_label.visible
 		and not panda_defense_row.change_label.visible
-		and panda_attack_row.value_label.text == str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics)),
+		and panda_attack_row.value_label.text == str(DR.player.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics)),
 		"Only actually equipping the item updates the main stat; the zero difference is hidden")
 	await _click(shop._buttons["farmer_hat"])
 	await _click(shop.get_node("%ItemAction"))
@@ -274,7 +277,7 @@ func _run() -> void:
 		and shop.get_node("%ItemAttack").text == "?" and shop.get_node("%ItemIcon").material == CatalogTile.CONCEALED,
 		"A locked item keeps its name and description-based source while concealing artwork and stats")
 	_check(panda_attack_row.change_label.text == "?" and panda_attack_row.change_label.visible
-		and panda_attack_row.value_label.text == str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics)),
+		and panda_attack_row.value_label.text == str(DR.player.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics)),
 		"A locked comparison keeps the panda's real current stat and conceals the unknown change")
 	_capture("04-equipment-unknown")
 	var wallet: int = PD.profile.coins
@@ -526,7 +529,7 @@ func _test_level_rewards(ui: MapUI) -> void:
 						PD.profile.stars[prerequisite.id] = maxi(1, stars)
 				ui.show_level_preview(lesson)
 				await _layout()
-				_check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == lesson.rewards.size()
+				_check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == lesson.all_unlocks().size()
 					and card.get_node_or_null("%RewardDetails") == null,
 					"A level has only its bottom reward icons, without the old explanatory list")
 				_check(card.get_viewport_rect().encloses(card.get_global_rect())
@@ -534,14 +537,14 @@ func _test_level_rewards(ui: MapUI) -> void:
 					and card.level_description.get_global_rect().end.y < card.rewards_section.get_global_rect().position.y
 					and card.rewards_section.get_global_rect().end.y < card.play_button.get_global_rect().position.y,
 					"Reward icons stay below the description and above Play at " + str(resolution))
-				for index: int in lesson.rewards.size():
-					var reward: ContentRewardData = lesson.rewards[index]
+				for index: int in lesson.all_unlocks().size():
+					var reward: BaseGameData = lesson.all_unlocks()[index]
 					var icon: LevelReward = card.rewards.get_child(index)
-					var unlocked: bool = stars >= reward.stars
-					var art: Texture2D = reward.content.texture if reward.content is CosmeticData else reward.content.icon_texture
+					var unlocked: bool = stars >= lesson.unlock_rating(reward)
+					var art: Texture2D = (reward as CosmeticData).texture if reward is CosmeticData else (reward as SkillData).icon_texture
 					_check(icon.texture == art and icon.material == (null if unlocked else CatalogTile.CONCEALED)
 						and icon.check_badge.visible == unlocked and icon.check_badge.scene_file_path == "res://components/ui/check_badge.tscn",
-						"An exact result reveals only its reward and the common check badge: %s at %d★" % [reward.content.id, stars])
+						"An exact result reveals only its reward and the common check badge: %s at %d★" % [reward.id, stars])
 					_check(card.rewards.get_global_rect().encloses(icon.get_global_rect())
 						and icon.get_global_rect().encloses(icon.check_badge.get_global_rect()),
 						"Each reward and its corner check fit their own bounds")
@@ -795,13 +798,13 @@ func _check_equipment_layout(shop: BaseDialog, resolution: Vector2i) -> void:
 	_check(shop.get_node_or_null("%ItemRequirement") == null, "There is no separate shortage label beside the purchase button")
 	var row_names: Array[String] = ["EquipmentHealthStat", "EquipmentAttackStat", "EquipmentDefenseStat", "EquipmentMagic", "EquipmentSummoning"]
 	var stat_names: Array[String] = ["Здоровье", "Сила", "Защита", "Магия", "Призыв"]
-	var base: BattleData = DR.campaign.zones[0].encounter
+	var base: CombatantData = DR.player
 	var current_stats: Array[int] = [
-		base.player.max_health + EquipmentUtils.health(PD.profile, DR.cosmetics),
-		base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
-		base.player.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics),
-		base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
-		base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics),
+		base.max_health + EquipmentUtils.health(PD.profile, DR.cosmetics),
+		base.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics),
+		base.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics),
+		base.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
+		base.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics),
 	]
 	_check(stat_list.get_child_count() == row_names.size(), "All five panda stats have their own named list row")
 	var value_column_offset: float = 0.0
@@ -933,19 +936,19 @@ func _check_skill_layout(loadout: SkillLoadout, resolution: Vector2i) -> void:
 	_check(behavior.text == (SkillText.behavior(selected) if known else ProgressionUtils.unlock_text(selected, DR.campaign))
 		and facts.get_global_rect().encloses(behavior.get_global_rect()) and facts.scroll_vertical == 0,
 		"The complete plain-language description fits above the action without scrolling: " + loadout._selected_id + " at " + str(resolution))
-	var base: BattleData = DR.campaign.zones[0].encounter
+	var base: CombatantData = DR.player
 	var caster_stats: Dictionary[int, int] = {
-		Constants.CombatStat.STRENGTH: base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
-		Constants.CombatStat.MAGIC: base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
-		Constants.CombatStat.SUMMONING: base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics)}
+		Constants.CombatStat.STRENGTH: base.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics),
+		Constants.CombatStat.MAGIC: base.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
+		Constants.CombatStat.SUMMONING: base.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics)}
 	var parameters: Array[Dictionary] = []
 	if known:
-		parameters = SkillText.parameters(selected, base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics), caster_stats)
+		parameters = SkillText.parameters(selected, base.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics), caster_stats)
 	else:
 		parameters.append({"icon": null, "value": "?", "meaning": "Эффекты скрыты"})
 	var stats: HFlowContainer = loadout.get_node("%SkillStats")
 	if known:
-		_check_parameter_widgets(stats, selected, base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
+		_check_parameter_widgets(stats, selected, base.attack + EquipmentUtils.attack(PD.profile, DR.cosmetics),
 			"Shop: " + loadout._selected_id, caster_stats)
 	_check(stats.get_child_count() == parameters.size(), "Every effect parameter has its own icon/value pair: " + loadout._selected_id)
 	for index: int in parameters.size():

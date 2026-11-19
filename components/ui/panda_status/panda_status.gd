@@ -34,7 +34,6 @@ class_name PandaStatus extends HBoxContainer
 @onready var health_value: Label = %HealthValue
 @onready var attack_value: Label = %AttackValue
 @onready var defense_value: Label = %DefenseValue
-@onready var stars_value: Label = %StarsValue
 @onready var stats_panel: Backplate = %StatsPanel
 
 # --- State ---
@@ -83,4 +82,3 @@ func _render() -> void:
 	attack_value.text = str(data.attack) if data != null else "—"
 	defense_value.text = str(data.defense) if data != null else "—"
 	coins_value.text = str(data.coins) if data != null else "—"
-	stars_value.text = str(data.stars) if data != null else "—"

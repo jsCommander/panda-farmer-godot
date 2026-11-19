@@ -6,6 +6,6 @@ class_name BattleResultUnlock extends HBoxContainer
 
 # --- Public ---
 
-func configure(reward: ContentRewardData, unlocked: bool) -> void:
+func configure(content: BaseGameData, rating: int, unlocked: bool) -> void:
 	# Names remain in the accessible tooltip, not in the table's icon-only column.
-	artwork.configure(reward, unlocked, false)
+	artwork.configure(content, rating, unlocked, false)

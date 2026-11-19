@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cb2hip38kg5n8"]
 
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_nf4jr"]
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_s5tob"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_exo75"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_qog7c"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qog7c"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/spirit_crown.tres" id="7_bi2yk"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/spectral_storm.tres" id="8_bqm62"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/great_curse.tres" id="9_ko616"]
@@ -23,20 +20,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_gaps"
 
-[sub_resource type="Resource" id="Resource_bi2yk"]
-script = ExtResource("6_qog7c")
-content = ExtResource("7_bi2yk")
-
-[sub_resource type="Resource" id="Resource_bqm62"]
-script = ExtResource("6_qog7c")
-content = ExtResource("8_bqm62")
-stars = 3
-
-[sub_resource type="Resource" id="Resource_ko616"]
-script = ExtResource("6_qog7c")
-content = ExtResource("9_ko616")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Пропавшие заклинания"
@@ -44,5 +27,6 @@ description = "Верни английские слова в фразы о св�
 topic_tag = "Английский · слова в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
-rewards = Array[ExtResource("6_qog7c")]([SubResource("Resource_bi2yk"), SubResource("Resource_bqm62"), SubResource("Resource_ko616")])
+two_star_unlocks = Array[ExtResource("6_qog7c")]([ExtResource("7_bi2yk")])
+three_star_unlocks = Array[ExtResource("6_qog7c")]([ExtResource("8_bqm62"), ExtResource("9_ko616")])
 id = "numbers_gaps"

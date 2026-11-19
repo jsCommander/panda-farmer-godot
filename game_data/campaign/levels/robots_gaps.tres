@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bmffgja07xija"]
 
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_kawoh"]
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_mmjj7"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_b7jw6"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_tnqli"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_tnqli"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/capacitor_crown.tres" id="7_hy8q2"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/storm_circuit.tres" id="8_pkbyn"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/system_failure.tres" id="9_d61xw"]
@@ -23,20 +20,6 @@ master_prompts = PackedStringArray("Чтобы держать инструмен
 master_answers = PackedStringArray("arm", "wheel", "button", "key")
 id = "robots_gaps"
 
-[sub_resource type="Resource" id="Resource_kawoh"]
-script = ExtResource("6_tnqli")
-content = ExtResource("7_hy8q2")
-
-[sub_resource type="Resource" id="Resource_tnqli"]
-script = ExtResource("6_tnqli")
-content = ExtResource("8_pkbyn")
-stars = 3
-
-[sub_resource type="Resource" id="Resource_hy8q2"]
-script = ExtResource("6_tnqli")
-content = ExtResource("9_d61xw")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Пробел в инструкции"
@@ -44,5 +27,6 @@ description = "В инструкциях фабрики пропали назв�
 topic_tag = "Английский · слово в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
-rewards = Array[ExtResource("6_tnqli")]([SubResource("Resource_kawoh"), SubResource("Resource_tnqli"), SubResource("Resource_hy8q2")])
+two_star_unlocks = Array[ExtResource("6_tnqli")]([ExtResource("7_hy8q2")])
+three_star_unlocks = Array[ExtResource("6_tnqli")]([ExtResource("8_pkbyn"), ExtResource("9_d61xw")])
 id = "robots_gaps"

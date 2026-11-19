@@ -1,14 +1,11 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dil72sc7w42a7"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_q3ukc"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_thi22"]
 [ext_resource type="Resource" uid="uid://ctc3ck24rkwhe" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="reward_type"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/forest/spore_wand.tres" id="reward_item"]
+[ext_resource type="Resource" uid="uid://dy4bf70wlaarb" path="res://game_data/cosmetic/items/forest/spore_wand.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/caustic_spores.tres" id="reward_skill"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
 [sub_resource type="Resource" id="verbs"]
 script = ExtResource("deck")
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("бегать по траве", "прыгат
 master_answers = PackedStringArray("run on the grass", "jump under a tree", "eat a red apple", "drink cold water")
 id = "forest_verbs"
 
-[sub_resource type="Resource" id="item_unlock"]
-script = ExtResource("reward_type")
-content = ExtResource("reward_item")
-stars = 2
-[sub_resource type="Resource" id="skill_unlock"]
-script = ExtResource("reward_type")
-content = ExtResource("reward_skill")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Кто что делает"
@@ -38,5 +26,6 @@ description = "Бегаем, прыгаем и играем: запоминае�
 topic_tag = "Английский · глаголы"
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
+two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
+three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_verbs"
-rewards = Array[ExtResource("reward_type")]([SubResource("item_unlock"), SubResource("skill_unlock")])

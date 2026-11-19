@@ -26,7 +26,7 @@ def command(zone: str) -> list[str]:
         args += ["--image", str(REFS / name)]
     args += ["--image", str(ROOT / "assets/battle/backgrounds" / background),
              "--image", str(ROOT / "assets/battle/bosses/forest/phase_3.png"),
-             "--prompt-file", str(ROOT / "docs/art/bosses_three_forms.prompt.txt"),
+             "--prompt-file", str(ROOT / "scripts/art/data/bosses_three_forms.prompt.txt"),
              "--prompt", subject, "--out", str(OUT / (zone + ".png")),
              "--size", "1536x1536", "--quality", "high", "--timeout", "600"]
     return args

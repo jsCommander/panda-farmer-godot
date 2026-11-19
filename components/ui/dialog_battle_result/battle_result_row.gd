@@ -9,13 +9,13 @@ class_name BattleResultRow extends PanelContainer
 # --- State ---
 
 var data: BattleResultTier
-var content: ContentRewardData
+var content: BaseGameData
 
 # --- Public ---
 
-func configure(tier: BattleResultTier, reward: ContentRewardData) -> void:
+func configure(tier: BattleResultTier, reward: BaseGameData) -> void:
 	data = tier
 	content = reward
-	reward_icon.configure(reward, tier.unlocked)
+	reward_icon.configure(reward, tier.stars, tier.unlocked)
 	stars.value = tier.stars
 	requirement_label.text = tier.requirement

@@ -1,20 +1,11 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dprthi3l5v1vp"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="5_mion5"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="8_ntrea"]
-[ext_resource type="Resource" uid="uid://ctc3ck24rkwhe" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/forest/phase_1.png" id="boss"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/forest_boss.tres" id="balance"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Resource" path="res://game_data/combatant/forest_boss.tres" id="enemy"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="phase_type"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/forest_phase_1.tres" id="phase1"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/forest_phase_2.tres" id="phase2"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/forest_phase_3.tres" id="phase3"]
-
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="reward_type"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/forest/shepherd_hood.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/wild_growth.tres" id="reward_skill"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
@@ -28,15 +19,6 @@ master_prompts = PackedStringArray("маленькая белая птица", "
 master_answers = PackedStringArray("a small white bird", "jump on green grass", "a small green leaf", "eat a big red apple")
 id = "forest_review"
 
-[sub_resource type="Resource" id="item_unlock"]
-script = ExtResource("reward_type")
-content = ExtResource("reward_item")
-stars = 2
-[sub_resource type="Resource" id="skill_unlock"]
-script = ExtResource("reward_type")
-content = ExtResource("reward_skill")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Злой древень"
@@ -44,9 +26,6 @@ description = "Три формы разгневанного древня и ег
 topic_tag = "Босс · повторение английского"
 encounter = ExtResource("balance")
 deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_combatant = ExtResource("enemy")
-boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])
+two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
+three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_boss"
-rewards = Array[ExtResource("reward_type")]([SubResource("item_unlock"), SubResource("skill_unlock")])

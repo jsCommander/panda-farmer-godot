@@ -88,7 +88,7 @@ func _run() -> void:
 			# survival without equipment. Keep the reference fight/deck independent.
 			var config: BattleData = DR.level_by_id("meadow").create_encounter()
 			config.deck = lesson.deck
-			controller.start(config, DR.campaign.default_skills, DR.campaign.skill_slots)
+			controller.start(config, DR.player.default_skills, DR.player.skill_slots)
 			var safety: int = 0
 			while not controller.session.is_finished() and safety < 120:
 				safety += 1

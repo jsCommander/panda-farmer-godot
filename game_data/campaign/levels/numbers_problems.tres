@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://ctb81ta2qutni"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_qom8d"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_wtpem"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_qbs5v"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_1m06b"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_1m06b"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/bone_helmet.tres" id="7_j7v8i"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/guardian_verdict.tres" id="8_j63fv"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_problems"
 
-[sub_resource type="Resource" id="Resource_j7v8i"]
-script = ExtResource("6_1m06b")
-content = ExtResource("7_j7v8i")
-
-[sub_resource type="Resource" id="Resource_j63fv"]
-script = ExtResource("6_1m06b")
-content = ExtResource("8_j63fv")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Секреты ночи"
@@ -38,5 +26,6 @@ description = "Разгадываем тайны света, теней и но�
 topic_tag = "Викторина · ночной мир"
 encounter = ExtResource("balance")
 deck = SubResource("problems")
-rewards = Array[ExtResource("6_1m06b")]([SubResource("Resource_j7v8i"), SubResource("Resource_j63fv")])
+two_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("7_j7v8i")])
+three_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("8_j63fv")])
 id = "numbers_problems"

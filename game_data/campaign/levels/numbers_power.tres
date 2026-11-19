@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cs6yf0ogb1npa"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_11705"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_pbcy2"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_j5bed"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_noych"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_noych"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/necromancer_lantern.tres" id="7_0ewdm"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_helper.tres" id="8_xuljd"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_power"
 
-[sub_resource type="Resource" id="Resource_0ewdm"]
-script = ExtResource("6_noych")
-content = ExtResource("7_0ewdm")
-
-[sub_resource type="Resource" id="Resource_xuljd"]
-script = ExtResource("6_noych")
-content = ExtResource("8_xuljd")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Счёт хранителя"
@@ -38,5 +26,6 @@ description = "Закрепляем счёт до сорока и таблицу
 topic_tag = "Математика · до 40, таблица и цепочки"
 encounter = ExtResource("balance")
 deck = SubResource("power")
-rewards = Array[ExtResource("6_noych")]([SubResource("Resource_0ewdm"), SubResource("Resource_xuljd")])
+two_star_unlocks = Array[ExtResource("6_noych")]([ExtResource("7_0ewdm")])
+three_star_unlocks = Array[ExtResource("6_noych")]([ExtResource("8_xuljd")])
 id = "numbers_power"

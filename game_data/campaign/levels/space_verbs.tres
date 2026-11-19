@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c2rwo710bdav4"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_h72sn"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_kfdoi"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_3mb22"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_fmxio"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_fmxio"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/space/eclipse_wand.tres" id="7_iae0s"]
 [ext_resource type="Resource" path="res://game_data/skill/space/cosmic_erosion.tres" id="8_61lpi"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("Ракета повернула, прежд�
 master_answers = PackedStringArray("The rocket turned before landing.", "The astronaut went out to explore the Moon.", "Look at the stars before the flight.", "Close the door before the spaceship flies.")
 id = "space_verbs"
 
-[sub_resource type="Resource" id="Resource_iae0s"]
-script = ExtResource("6_fmxio")
-content = ExtResource("7_iae0s")
-
-[sub_resource type="Resource" id="Resource_61lpi"]
-script = ExtResource("6_fmxio")
-content = ExtResource("8_61lpi")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Полёт"
@@ -38,5 +26,6 @@ description = "Летим и исследуем: используем глаго
 topic_tag = "Английский · глаголы и фразы"
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
-rewards = Array[ExtResource("6_fmxio")]([SubResource("Resource_iae0s"), SubResource("Resource_61lpi")])
+two_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("7_iae0s")])
+three_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("8_61lpi")])
 id = "space_verbs"

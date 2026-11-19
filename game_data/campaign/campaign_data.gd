@@ -4,9 +4,6 @@ class_name CampaignData extends BaseGameData
 
 @export var title: String
 @export var zones: Array[ZoneData] = []
-@export var skill_slots: Array[SkillSlotData] = []
-@export var default_skills: Array[SkillData] = []
-@export_range(0, 10000) var starting_coins: int = 0
 
 
 # --- Public ---
@@ -17,14 +14,14 @@ func validate() -> PackedStringArray:
 		errors.append("Campaign must contain zones.")
 	var ids: Dictionary[String, bool] = {}
 	var level_ids: Dictionary[String, bool] = {}
+	var unlocks: Dictionary[String, bool] = {}
 	for zone: ZoneData in zones:
-		if zone == null or zone.id.is_empty() or zone.encounter == null:
-			errors.append("Zone requires an id and encounter.")
+		if zone == null or zone.id.is_empty():
+			errors.append("Zone requires an id.")
 			continue
 		if ids.has(zone.id):
 			errors.append("Duplicate zone: %s" % zone.id)
 		ids[zone.id] = true
-		errors.append_array(zone.encounter.validate())
 		if zone.levels.is_empty():
 			errors.append("Zone requires levels: %s" % zone.id)
 		for level: CampaignLevelData in zone.levels:
@@ -36,35 +33,15 @@ func validate() -> PackedStringArray:
 			level_ids[level.id] = true
 			if level.display_name.is_empty() or level.topic_tag.is_empty():
 				errors.append("Level needs a title and topic: %s" % level.id)
-			for reward: ContentRewardData in level.rewards:
-				if reward == null:
-					errors.append("Null content reward: " + level.id)
-				else:
-					errors.append_array(reward.validate())
-			if level.is_boss and level.boss_phases.is_empty() and (level.boss_texture == null or level.boss_target_rig == null):
-				errors.append("Boss needs a body and target rig: %s" % level.id)
-			if level.is_boss and (level.boss_combatant == null or level.boss_combatant.id != level.id):
-				errors.append("Boss needs its own combatant resource: %s" % level.id)
-			var battle: BattleData = level.create_encounter()
-			# Boss parts have their own authored roster, not the ordinary enemy count.
-			if level.is_boss and level.boss_phases.is_empty() and (battle.boss_enemies.is_empty()
-					or level.boss_target_textures.size() != battle.boss_enemies.size()
-					or level.boss_target_textures.has(null)):
-				errors.append("Boss needs artwork for each target: %s" % level.id)
-			errors.append_array(battle.validate())
-	if skill_slots.size() != 3 or default_skills.size() != 3:
-		errors.append("Campaign needs three skill slots.")
-	for index: int in skill_slots.size():
-		if skill_slots[index] == null or skill_slots[index].kind != index:
-			errors.append("Slots must be attack, support, ultimate.")
-		else:
-			errors.append_array(skill_slots[index].validate())
-	for index: int in default_skills.size():
-		var skill: SkillData = default_skills[index]
-		if skill == null or skill.slot == null or skill.slot.kind != index or skill.price != 0:
-			errors.append("Default skill is missing.")
-		else:
-			errors.append_array(skill.validate())
+			for content: BaseGameData in level.all_unlocks():
+				if content == null or not (content is CosmeticData or content is SkillData) or content.id.is_empty():
+					errors.append("Level unlocks must be items or skills with an id: " + level.id)
+					continue
+				var key: String = ("item:" if content is CosmeticData else "skill:") + content.id
+				if unlocks.has(key):
+					errors.append("Duplicate content unlock: " + key)
+				unlocks[key] = true
+			errors.append_array(level.create_encounter().validate())
 	return errors
 
 

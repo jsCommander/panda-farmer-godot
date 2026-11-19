@@ -16,7 +16,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--update-reviewed", action="store_true")
     args = parser.parse_args()
-    manifest = ROOT / "docs/art/openai_necropolis_assets.json"
+    manifest = ROOT / "scripts/art/data/openai_necropolis_assets.json"
     previous = {row["path"]: row["sha256"] for row in json.loads(manifest.read_text())["assets"]} if manifest.exists() else {}
     records = []
     for name in ("mobs", "island", "background"):

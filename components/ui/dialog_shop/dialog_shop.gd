@@ -17,7 +17,6 @@ const GROUP: PackedScene = preload("res://components/ui/catalog_group.tscn")
 @onready var item_groups: VBoxContainer = %ItemGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
 @onready var shop_coins: Label = %ShopCoins
-@onready var shop_stars: Label = %ShopStars
 @onready var item_name: Label = %ItemName
 @onready var item_icon: TextureRect = %ItemIcon
 @onready var item_description: Label = %ItemDescription
@@ -134,7 +133,6 @@ func _scroll_to_selection() -> void:
 
 func _refresh() -> void:
 	shop_coins.text = str(PD.profile.coins)
-	shop_stars.text = str(PD.profile.total_stars())
 	for id: String in _buttons:
 		var item: CosmeticData = DR.cosmetics[id]
 		var item_owned: bool = PD.profile.owned_cosmetics.has(id)
@@ -166,8 +164,9 @@ func _refresh() -> void:
 	var preview_items: Dictionary[int, String] = PD.profile.equipped_cosmetics.duplicate()
 	preview_items[selected.slot] = _selected_id
 	panda_preview.configure(preview_items, -1 if unlocked else selected.slot)
-	var base: BattleData = DR.campaign.zones[0].encounter
-	var current: Vector3i = Vector3i(base.player.max_health + EquipmentUtils.health(PD.profile, DR.cosmetics), base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics), base.player.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics))
+	var stats: CombatantData = EquipmentUtils.player_stats(DR.player, PD.profile, DR.cosmetics)
+	var current: Vector3i = Vector3i(stats.max_health, stats.attack,
+		stats.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics))
 	var previous: CosmeticData = DR.cosmetics.get(PD.profile.equipped_cosmetics.get(selected.slot, ""))
 	var delta: Vector3i = Vector3i.ZERO
 	delta = Vector3i(selected.health_bonus, selected.attack_bonus, selected.defense_bonus)
@@ -180,10 +179,10 @@ func _refresh() -> void:
 	equipment_defense_stat.configure("Защита", preload("res://assets/battle/icons/rough/defense.png"),
 		current.z, delta.z, unlocked)
 	equipment_magic.configure("Магия", SkillText.stat_icon(Constants.CombatStat.MAGIC),
-		base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
+		stats.magic,
 		selected.magic_bonus - (previous.magic_bonus if previous != null else 0), unlocked)
 	equipment_summoning.configure("Призыв", SkillText.stat_icon(Constants.CombatStat.SUMMONING),
-		base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics),
+		stats.summoning,
 		selected.summoning_bonus - (previous.summoning_bonus if previous != null else 0), unlocked)
 
 

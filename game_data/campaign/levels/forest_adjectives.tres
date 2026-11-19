@@ -1,14 +1,11 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bpefcruonm2g3"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_c4a4t"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_030p5"]
 [ext_resource type="Resource" uid="uid://ctc3ck24rkwhe" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="reward_type"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/forest/thicket_staff.tres" id="reward_item"]
+[ext_resource type="Resource" uid="uid://dghchjhgkwyc6" path="res://game_data/cosmetic/items/forest/thicket_staff.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/root_wave.tres" id="reward_skill"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
 [sub_resource type="Resource" id="adjectives"]
 script = ExtResource("deck")
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("большое высокое дерево",
 master_answers = PackedStringArray("a big tall tree", "a small soft rabbit", "a short green branch", "a big hard stone")
 id = "forest_adjectives"
 
-[sub_resource type="Resource" id="item_unlock"]
-script = ExtResource("reward_type")
-content = ExtResource("reward_item")
-stars = 2
-[sub_resource type="Resource" id="skill_unlock"]
-script = ExtResource("reward_type")
-content = ExtResource("reward_skill")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Большие и маленькие"
@@ -38,5 +26,6 @@ description = "Учимся описывать предметы: размер, �
 topic_tag = "Английский · прилагательные"
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
+two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
+three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_adjectives"
-rewards = Array[ExtResource("reward_type")]([SubResource("item_unlock"), SubResource("skill_unlock")])

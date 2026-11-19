@@ -20,6 +20,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	_test_content()
+	_test_player_data()
 	_test_skills()
 	_test_combos_and_shield()
 	_test_special_effects()
@@ -62,7 +63,7 @@ func _fresh_profile() -> void:
 
 
 func _large_session(skill: SkillData = null) -> BattleSession:
-	var config: BattleData = DR.campaign.zones[0].encounter.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter().duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	config.defeat_target = 0
 	config.replenish_enemies = false
 	config.waves = null
@@ -75,10 +76,10 @@ func _large_session(skill: SkillData = null) -> BattleSession:
 		enemy.defense = 0
 		enemy.skills = [DR.skills["basic_attack"]]
 	var session: BattleSession = BattleSession.new()
-	var loadout: Array[SkillData] = DR.campaign.default_skills.duplicate()
+	var loadout: Array[SkillData] = DR.player.default_skills.duplicate()
 	if skill != null:
 		loadout[skill.slot.kind] = skill
-	session.start(config, 1, 42, loadout, DR.campaign.skill_slots)
+	session.start(config, 1, 42, loadout, DR.player.skill_slots)
 	return session
 
 
@@ -117,7 +118,7 @@ func _won_session(zone: ZoneData, mistakes: int = 0) -> BattleSession:
 
 func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 	var session: BattleSession = BattleSession.new()
-	session.start(level.create_encounter(), 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+	session.start(level.create_encounter(), 1, 42, DR.player.default_skills, DR.player.skill_slots)
 	for index: int in mistakes:
 		_wrong(session)
 	var safety: int = 0
@@ -179,15 +180,45 @@ func _test_content() -> void:
 						"Every boss form has complete untinted active and weakened artwork: " + level.id)
 		_check(gap_lessons == 1 and zone.levels[zone.levels.size() - 2].id == zone.id + "_gaps",
 			"Each zone has a missing-word lesson immediately before its boss")
-		var hit_time: float = zone.encounter.approach_duration + zone.encounter.impact_duration + zone.encounter.return_duration
-		_check(hit_time + zone.encounter.feedback_duration >= 0.6 and hit_time + zone.encounter.feedback_duration <= 0.8, "Standard hit has a readable pace without a long wait")
-		_check(hit_time * 2 + zone.encounter.feedback_duration >= 1.0 and hit_time * 2 + zone.encounter.feedback_duration <= 1.4, "Mistake gives both attacks time to read")
-		for enemy: CombatantData in zone.encounter.enemies:
+		var encounter: BattleData = zone.levels[0].encounter
+		var hit_time: float = encounter.approach_duration + encounter.impact_duration + encounter.return_duration
+		_check(hit_time + encounter.feedback_duration >= 0.6 and hit_time + encounter.feedback_duration <= 0.8, "Standard hit has a readable pace without a long wait")
+		_check(hit_time * 2 + encounter.feedback_duration >= 1.0 and hit_time * 2 + encounter.feedback_duration <= 1.4, "Mistake gives both attacks time to read")
+		for enemy: CombatantData in encounter.enemies:
 			_check(enemy.max_health == DR.enemies[enemy.id].max_health,
 				"Encounter preserves the species' authored HP: " + enemy.id)
 			_check(enemy.id.begins_with("necropolis" if zone.id == "numbers" else zone.id.trim_suffix("s")),
 				"Enemy belongs to its zone: " + enemy.id)
 	_check(decks.size() == 35, "Every location has its own deck")
+
+
+func _test_player_data() -> void:
+	_check(DR.player.validate().is_empty(), "The independent player configuration validates")
+	var player: PlayerData = DR.player.duplicate()
+	player.starting_coins = 123
+	player.default_skills = DR.player.default_skills.duplicate()
+	player.default_skills[0] = DR.skills["lightning"].duplicate()
+	player.default_skills[0].price = 0
+	var profile: CampaignProfile = CampaignProfile.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics, player)
+	_check(profile.coins == 123 and profile.skill_slots[0] == "lightning" and profile.owned_skills.has("lightning"),
+		"Starting coins and build come from the supplied player, not the campaign")
+	profile.owned_cosmetics.append("sword")
+	profile.equipped_cosmetics[Constants.CosmeticSlot.HAND] = "sword"
+	var stats: CombatantData = EquipmentUtils.player_stats(DR.player, profile, DR.cosmetics)
+	for level: CampaignLevelData in DR.campaign.all_levels():
+		_check(level.encounter.player == DR.player, "Every encounter uses the player resource directly: " + level.id)
+		var battle: BattleData = EquipmentUtils.apply(level.create_encounter(), profile, DR.cosmetics)
+		_check(battle.player.max_health == stats.max_health and battle.hit_damage == stats.attack
+			and battle.player.magic == stats.magic and battle.player.summoning == stats.summoning
+			and battle.player.defense + battle.equipment_armor == stats.defense + EquipmentUtils.defense(profile, DR.cosmetics),
+			"Every battle agrees with the map/shop stat calculation: " + level.id)
+	_check(DR.player.starting_coins == 0 and DR.player.default_skills[0].id == "fireball"
+		and DR.player.max_health == 5 and DR.player.attack == 5,
+		"Configuring another player or applying equipment never mutates shared player data")
+	var restored: CampaignProfile = CampaignProfile.new()
+	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.cosmetics, player)
+	_check(restored.serialize() == profile.serialize(), "The player configuration refactor preserves the current save format")
 
 
 func _test_skills() -> void:
@@ -417,7 +448,7 @@ func _test_balance_simulation() -> void:
 				if ultimate.slot.kind != Constants.SkillKind.ULTIMATE:
 					continue
 				var battle: BattleSession = BattleSession.new()
-				battle.start(DR.campaign.zones[0].encounter, 1, 42, [attack, support, ultimate], DR.campaign.skill_slots)
+				battle.start(DR.campaign.zones[0].levels[0].create_encounter(), 1, 42, [attack, support, ultimate], DR.player.skill_slots)
 				# Even the defensive loadout must win within the basic-hit-only budget.
 				var turn_budget: int = battle.config.victory_target() * 10
 				while not battle.is_finished() and battle.turns < turn_budget:
@@ -433,7 +464,7 @@ func _test_rewards() -> void:
 	var zone: ZoneData = DR.campaign.zones[0]
 	var perfect: BattleSession = _won_session(zone)
 	_check(perfect.reward.stars == 3 and perfect.skills_triggered > 0, "Perfect battle yields three stars and combo bonuses")
-	_check(perfect.reward.coins > zone.encounter.base_coins, "Combo increases coin reward")
+	_check(perfect.reward.coins > zone.levels[0].encounter.base_coins, "Combo increases coin reward")
 	var imperfect: BattleSession = _won_session(zone, 1)
 	_check(imperfect.reward.stars == 3, "One mistake retains the third star when total accuracy is at least ninety percent")
 	imperfect.turns = 10
@@ -546,7 +577,7 @@ func _test_shop_and_loadout() -> void:
 	var rig: PandaRig = load("res://components/rigs/panda_rig.tscn").instantiate()
 	add_child(rig)
 	_check(rig.head_item.texture == DR.cosmetics["farmer_hat"].texture and not rig.left_ear.visible, "Rig renders hat and hides ears")
-	_check(DR.campaign.zones[0].encounter.hit_damage == 5 and DR.campaign.zones[0].encounter.player.max_health == 5, "Equipment never mutates shared base damage or health")
+	_check(DR.player.attack == 5 and DR.player.max_health == 5, "Equipment never mutates shared base damage or health")
 	rig.queue_free()
 
 
@@ -581,12 +612,13 @@ func _test_star_gates() -> void:
 	for lesson: CampaignLevelData in forest.levels:
 		_check(profile.is_level_unlocked(lesson.id, DR.campaign), "One-star wins advance throughout a zone: " + lesson.id)
 		profile.stars[lesson.id] = 1
-	_check(profile.total_stars() == 7 and profile.is_zone_unlocked(1, DR.campaign), "Seven one-star wins, including the boss, open the next zone")
+	_check(profile.completed_levels(forest) == 7 and profile.is_zone_unlocked(1, DR.campaign), "Seven one-star wins, including the boss, open the next zone")
 	for index: int in 2:
 		profile.stars[forest.levels[index].id] = 2
-	_check(profile.total_stars() == 9 and profile.is_zone_unlocked(1, DR.campaign), "Two-star replays are optional, not a zone gate")
+	_check(profile.stars[forest.levels[0].id] == 2 and profile.stars[forest.levels[1].id] == 2
+		and profile.is_zone_unlocked(1, DR.campaign), "Two-star replays are optional, not a zone gate")
 	profile.stars[forest.levels[4].id] = 2
-	_check(profile.total_stars() == 10 and profile.is_zone_unlocked(1, DR.campaign), "Replays preserve access without spending stars")
+	_check(profile.stars[forest.levels[4].id] == 2 and profile.is_zone_unlocked(1, DR.campaign), "Replays preserve access without spending ratings")
 	_check(profile.is_level_unlocked("pastures", DR.campaign) and not profile.is_level_unlocked("robots_adjectives", DR.campaign),
 		"New zone starts its own one-star lesson progression")
 	var restored: CampaignProfile = CampaignProfile.new()
@@ -595,15 +627,15 @@ func _test_star_gates() -> void:
 	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	for lesson: CampaignLevelData in forest.levels.slice(0, 5):
 		profile.stars[lesson.id] = 2
-	_check(profile.total_stars() == 10 and not profile.is_zone_unlocked(1, DR.campaign),
-		"Enough stars cannot skip an unfinished lesson or boss")
+	_check(profile.completed_levels(forest) == 5 and not profile.is_zone_unlocked(1, DR.campaign),
+		"High ratings cannot skip an unfinished lesson or boss")
 	_check(not profile.is_level_unlocked("pastures", DR.campaign), "First lesson in a new zone stays locked until all earlier lessons are complete")
 	for zone_index: int in range(1, DR.campaign.zones.size()):
 		profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 		for previous: int in zone_index:
 			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
 				profile.stars[lesson.id] = 3
-		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Complete earlier zones and enough stars open zone: %d" % zone_index)
+		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Completing every earlier level opens zone: %d" % zone_index)
 		for previous: int in zone_index:
 			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
 				profile.stars[lesson.id] = 0
@@ -654,7 +686,6 @@ func _test_panda_status() -> void:
 	data.attack = 9
 	data.defense = 3
 	data.coins = 123
-	data.stars = 8
 	var view: PandaStatus = load("res://components/ui/panda_status/panda_status.tscn").instantiate()
 	view.data = data
 	add_child(view)
@@ -662,7 +693,7 @@ func _test_panda_status() -> void:
 		and view.get_node("%AttackValue").text == "9"
 		and view.get_node("%DefenseValue").text == "3"
 		and view.get_node("%CoinsValue").text == "123"
-		and view.get_node("%StarsValue").text == "8",
+		and not view.has_node("WalletPanel/Wallet/Stars"),
 		"The reusable panda block renders only the values supplied by its resource")
 	_check(view.get_child_count() == 2 and view.get_node("StatsPanel") is Backplate
 		and view.get_node("WalletPanel") is Backplate
@@ -715,7 +746,8 @@ func _test_reward_messages() -> void:
 	_check(PD.profile.stars.get("forest_boss", 0) == 0, "Projected unlock never mutates saved progress")
 	PD.complete_battle(session, session.config.id)
 	data = BattleText.result(session, DR.campaign, PD.profile, access)
-	_check(data.detail.contains("Фабрика роботов") and PD.profile.total_stars() == 10,
+	_check(data.detail.contains("Фабрика роботов") and PD.profile.stars["forest_boss"] == 1
+		and PD.profile.completed_levels(forest) == forest.levels.size(),
 		"Unlock announcement does not depend on reward listener order")
 	_fresh_profile()
 	session = _won_level(forest.levels[0])
@@ -910,7 +942,7 @@ func _test_navigation() -> void:
 	_check(not card.get_node("Content/PlayButton").visible
 		and card.get_node("Content/UnlockLabel").text.contains("5/7")
 		and card.get_node("Content/UnlockLabel").text.contains("Живой лес"),
-		"Card explains missing levels even when the star total is sufficient")
+		"Card explains missing levels regardless of high ratings on completed levels")
 	_check(map.get_node("MapWorld/PandaAnchor").position == panda_before and not map._travelling,
 		"A locked zone never starts panda travel")
 	_check(not markers[7].visible and map.get_node("MapWorld/Robots").self_modulate == Color.BLACK,
@@ -994,7 +1026,7 @@ func _test_navigation() -> void:
 	quick.ultimate_duration = 0.01
 	quick.status_tick_duration = 0.01
 	var controller: BattleLevel = level
-	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
+	controller.start(quick, PD.loadout(), DR.player.skill_slots)
 	var safety: int = 0
 	var basic_budget: int = 0
 	for pack_size: int in quick.waves.sizes:
@@ -1023,7 +1055,7 @@ func _test_navigation() -> void:
 		view = map.get_node("UI/MapCanvas")
 		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
 		_check(map.ui.panda_data.coins == PD.profile.coins
-			and map.ui.panda_data.stars == PD.profile.total_stars(), "Returned map shows updated coins and stars in the common block")
+			and not map.ui.panda_status.has_node("WalletPanel/Wallet/Stars"), "Returned map shows updated coins without a cumulative-star counter")
 		_check(map.menu_button.visible, "Returned map keeps the shared menu visible beside map actions")
 		map.queue_free()
 		await get_tree().process_frame

@@ -2,7 +2,7 @@ extends SceneTree
 
 # --- Constants ---
 
-const BLUEPRINT: String = "res://docs/art/zone_collections.json"
+const BLUEPRINT: String = "res://scripts/art/data/zone_collections.json"
 const ZONE_IDS: Array[String] = ["robots", "ocean", "space", "necropolis"]
 const SKILL_ART: String = "res://assets/battle/icons/" + "skills"
 const HAND_DESCRIPTIONS: Array[String] = [
@@ -91,24 +91,17 @@ func _author() -> void:
 		var zone: ZoneData = campaign.zones[zone_index + 1]
 		for index: int in zone.levels.size():
 			var level: CampaignLevelData = zone.levels[index]
-			if not level.rewards.is_empty() and not OS.get_cmdline_user_args().has("--normalize-references"):
+			if not level.all_unlocks().is_empty() and not OS.get_cmdline_user_args().has("--normalize-references"):
 				continue
-			level.rewards.clear()
-			var item_reward: ContentRewardData = ContentRewardData.new()
-			item_reward.content = items[index]
-			item_reward.stars = 2
-			level.rewards.append(item_reward)
+			level.two_star_unlocks.assign([items[index]])
+			level.three_star_unlocks.clear()
 			var reward_skills: Array[SkillData] = []
 			reward_skills.append(skills[index] if index < 4 else skills[index + 1])
 			if index == 4:
 				reward_skills = [skills[4]]
 			elif index == 5:
 				reward_skills = [skills[5], skills[6]]
-			for skill: SkillData in reward_skills:
-				var skill_reward: ContentRewardData = ContentRewardData.new()
-				skill_reward.content = skill
-				skill_reward.stars = 3
-				level.rewards.append(skill_reward)
+			level.three_star_unlocks.assign(reward_skills)
 			_save(level, level.resource_path)
 	await create_timer(0.15).timeout
 	print("Location collection authoring: %d errors" % _errors)

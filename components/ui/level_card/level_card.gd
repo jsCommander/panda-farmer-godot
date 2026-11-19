@@ -89,7 +89,7 @@ func _show_level() -> void:
 	level_description.visible = unlocked
 	_set_tags(_level.topic_tag if unlocked else "")
 	best_stars.value = PD.profile.stars.get(_level.id, 0)
-	rewards_section.visible = unlocked and not _level.rewards.is_empty()
+	rewards_section.visible = unlocked and not _level.all_unlocks().is_empty()
 	_refresh_rewards()
 	play_button.disabled = not unlocked
 	unlock_label.visible = not unlocked
@@ -146,7 +146,8 @@ func _refresh_rewards() -> void:
 		child.queue_free()
 	if not rewards_section.visible:
 		return
-	for reward: ContentRewardData in _level.rewards:
-		var icon: LevelReward = REWARD.instantiate()
-		rewards.add_child(icon)
-		icon.configure(reward, PD.profile.is_content_unlocked(reward.content, DR.campaign))
+	for rating: int in range(2, 4):
+		for content: BaseGameData in _level.unlocks_for_rating(rating):
+			var icon: LevelReward = REWARD.instantiate()
+			rewards.add_child(icon)
+			icon.configure(content, rating, PD.profile.is_content_unlocked(content, DR.campaign))

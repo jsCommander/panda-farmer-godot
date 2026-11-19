@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/forest/summon_grove.png" id="art"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://b6bby6i7f8v5d"]
+
+[ext_resource type="Texture2D" uid="uid://cp2iuqpj1wjpj" path="res://assets/battle/icons/skills/forest/summon_grove.png" id="art"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forest/summon_grove.tres" id="summon"]
+
 [resource]
 script = ExtResource("data")
-id = "summon_grove"
 display_name = "Призыв чащи"
 description = "Вызывает Ростка; повторно развивает до Шиповика и Стража чащи с полным восстановлением здоровья. На третьей форме только лечит. Враги сначала атакуют питомца."
 icon_texture = ExtResource("art")
@@ -15,3 +16,4 @@ visual = 7
 slot = ExtResource("slot")
 price = 90
 effects = Array[ExtResource("effect_type")]([ExtResource("summon")])
+id = "summon_grove"

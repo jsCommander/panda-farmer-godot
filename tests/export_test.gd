@@ -46,8 +46,8 @@ func _run() -> void:
 	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
 		profile.stars[lesson.id] = 2
-	_check(profile.total_stars() == 10 and not profile.is_level_unlocked("pastures", DR.campaign),
-		"Export cannot unlock a new zone just from stars when earlier lessons are unfinished")
+	_check(profile.completed_levels(DR.campaign.zones[0]) == 5 and not profile.is_level_unlocked("pastures", DR.campaign),
+		"Export cannot unlock a new zone from high ratings while earlier lessons are unfinished")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(5):
 		profile.stars[lesson.id] = 1
 	_check(profile.is_level_unlocked("pastures", DR.campaign), "Export opens a zone once every earlier lesson and boss has a star")

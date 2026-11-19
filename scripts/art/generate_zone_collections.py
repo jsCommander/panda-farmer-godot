@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "releases/art-openai/zone-collections-v1"
 REFS = Path("/Users/jscom/coding/ld60 - ai slop td/assets/exports")
-ZONES = json.loads((ROOT / "docs/art/zone_collections.json").read_text())
+ZONES = json.loads((ROOT / "scripts/art/data/zone_collections.json").read_text())
 STYLE = "Match the first four actual original handmade cartoon style references: thick uneven near-black outlines, large flat saturated color fills, minimal chunky details, no polished vector detail, no realism, no gradients, no 3D. True transparent RGBA outside silhouettes, enclosed color fills opaque. No text, captions, grid, borders, frame, ground, shadows or checkerboard. "
 
 

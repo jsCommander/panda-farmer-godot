@@ -9,7 +9,7 @@
   "retries": 0,
   "source": "releases/art-openai/forest-boss-v1/treant_forms.png",
   "request_metadata": "releases/art-openai/forest-boss-v1/treant_forms.png.json",
-  "prompt": "docs/art/openai_forest_boss.prompt.txt",
+  "prompt": "scripts/art/data/openai_forest_boss.prompt.txt",
   "preparation_script": "scripts/art/prepare_forest_boss.py",
   "style_references": [
     "ld60 - ai slop td/assets/exports/dev_head.png",

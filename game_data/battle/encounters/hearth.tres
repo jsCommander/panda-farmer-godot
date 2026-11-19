@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="BattleData" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="BattleData" format=3]
 [ext_resource type="Script" path="res://game_data/battle/battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/learning/decks/home.tres" id="3"]
-[ext_resource type="Resource" path="res://game_data/combatant/panda.tres" id="4"]
 [ext_resource type="Resource" path="res://game_data/combatant/ocean_crab.tres" id="crab"]
 [ext_resource type="Resource" path="res://game_data/combatant/ocean_jelly.tres" id="jelly"]
 [ext_resource type="Resource" path="res://game_data/combatant/ocean_puffer.tres" id="puffer"]
@@ -10,7 +9,7 @@
 [ext_resource type="Resource" path="res://game_data/combatant/ocean_turtle.tres" id="turtle"]
 [ext_resource type="Resource" path="res://game_data/combatant/ocean_shell.tres" id="shell"]
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
-[ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
+[ext_resource type="Resource" path="res://game_data/battle/default_waves.tres" id="waves"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 
 [resource]
@@ -20,9 +19,7 @@ title = "Уютная роща"
 subtitle = "Зона 03 · дом и предметы"
 background_texture = ExtResource("background")
 deck = ExtResource("3")
-player = ExtResource("4")
 enemies = Array[ExtResource("2")]([ExtResource("crab"), ExtResource("jelly"), ExtResource("puffer"), ExtResource("octopus"), ExtResource("turtle"), ExtResource("shell")])
-hit_damage = 5
 mistake_damage = 1
 approach_duration = 0.22
 impact_duration = 0.12
@@ -30,7 +27,7 @@ return_duration = 0.20
 feedback_duration = 0.10
 feedback = ExtResource("8")
 base_coins = 50
-reward_rules = ExtResource("9")
+waves = ExtResource("waves")
 max_shield = 5
 skill_duration = 0.55
 ultimate_duration = 0.85

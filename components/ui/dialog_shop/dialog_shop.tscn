@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_shop/dialog_shop.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/equipment_preview.tscn" id="preview"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/star.png" id="star"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
@@ -68,20 +67,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="ShopCoins" type="Label" parent="Panel/Content/Header/Wallet"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 30
-
-[node name="Star" type="TextureRect" parent="Panel/Content/Header/Wallet"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("star")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ShopStars" type="Label" parent="Panel/Content/Header/Wallet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Strong"

@@ -78,12 +78,8 @@ func contains_pointer(point: Vector2) -> bool:
 
 func _refresh_panda_profile() -> void:
 	panda_data.coins = PD.profile.coins
-	panda_data.stars = PD.profile.total_stars()
-	var level: CampaignLevelData = DR.level_by_id(PD.profile.last_level)
-	if level == null or not PD.profile.is_level_unlocked(level.id, DR.campaign):
-		level = DR.campaign.zones[0].levels[0]
-	var config: BattleData = EquipmentUtils.apply(level.encounter, PD.profile, DR.cosmetics)
-	panda_data.max_health = config.player.max_health
+	var stats: CombatantData = EquipmentUtils.player_stats(DR.player, PD.profile, DR.cosmetics)
+	panda_data.max_health = stats.max_health
 	panda_data.health = panda_data.max_health
-	panda_data.attack = config.hit_damage
-	panda_data.defense = config.player.defense + config.equipment_armor
+	panda_data.attack = stats.attack
+	panda_data.defense = stats.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics)

@@ -73,7 +73,7 @@ func _run() -> void:
 	assert(level.name == "BattleLevel")
 	var quick: BattleData = level.battle.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	var controller: BattleLevel = level
-	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
+	controller.start(quick, PD.loadout(), DR.player.skill_slots)
 	await _capture("05-battle")
 	# A real support activation with no correct answers at all.
 	for mistake: int in 3:
@@ -146,7 +146,7 @@ func _capture_new_lessons() -> void:
 	var controller: BattleLevel = level
 	for zone: ZoneData in DR.campaign.zones:
 		var lesson: CampaignLevelData = DR.level_by_id(zone.id + "_gaps")
-		controller.start(lesson.create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		controller.start(lesson.create_encounter(), PD.loadout(), DR.player.skill_slots)
 		await _capture("09-" + lesson.id)
 		var progress: BattleProgress = level.ui.battle_progress
 		assert(progress.total == 9 and progress.completed == 0)
@@ -156,7 +156,7 @@ func _capture_new_lessons() -> void:
 		assert(level.ui.prompt_label.text.contains("___"))
 		for index: int in controller.session.options.size():
 			assert(level.ui.answers.buttons[index].text == controller.session.options[index].answer)
-		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
+		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.player.skill_slots)
 		if not controller.session.config.boss_phases.is_empty():
 			await get_tree().create_timer(1.0).timeout
 			await _capture("10-" + zone.id + "-boss")
@@ -172,7 +172,7 @@ func _capture_new_lessons() -> void:
 			var part: Sprite2D = level.get_node("Arena/Enemy%d/Visual" % (slot + 1)).get_child(0).get_node("Artwork")
 			assert(part.texture == controller.session.config.boss_enemies[slot].texture)
 	var loadout: Array[SkillData] = [DR.skills["poison"], DR.skills["heal"], DR.skills["ice"]]
-	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), loadout, DR.campaign.skill_slots)
+	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), loadout, DR.player.skill_slots)
 	for answer: int in 6:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented
@@ -181,7 +181,7 @@ func _capture_new_lessons() -> void:
 			await SB.turn_presented
 	assert(controller.session.freeze_charges > 0 and controller.session.enemy_poison_turns.has(1))
 	await _capture("11-poison-and-freeze")
-	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), DR.campaign.default_skills, DR.campaign.skill_slots)
+	controller.start(DR.campaign.zones[0].levels[0].create_encounter(), DR.player.default_skills, DR.player.skill_slots)
 	for answer: int in 4:
 		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
 		await SB.turn_presented

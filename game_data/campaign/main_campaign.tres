@@ -1,24 +1,13 @@
-[gd_resource type="Resource" script_class="CampaignData" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="CampaignData" load_steps=8 format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_data.gd" id="1"]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="2"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="3"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/forest.tres" id="4"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/robots.tres" id="5"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/ocean.tres" id="6"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/space.tres" id="7"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/numbers.tres" id="15"]
-[ext_resource type="Resource" path="res://game_data/skill/fireball.tres" id="8"]
-[ext_resource type="Resource" path="res://game_data/skill/heal.tres" id="9"]
-[ext_resource type="Resource" path="res://game_data/skill/meteor.tres" id="10"]
-[ext_resource type="Script" path="res://game_data/skill/skill_slot_data.gd" id="11"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="12"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="13"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="14"]
 [resource]
 script = ExtResource("1")
 id = "word_island"
 title = "Остров открытий"
 zones = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("15")])
-skill_slots = Array[ExtResource("11")]([ExtResource("12"), ExtResource("13"), ExtResource("14")])
-default_skills = Array[ExtResource("3")]([ExtResource("8"), ExtResource("9"), ExtResource("10")])
-starting_coins = 0

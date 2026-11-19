@@ -45,11 +45,17 @@ static func summoning(profile: CampaignProfile, catalog: Dictionary[String, Cosm
 
 static func apply(config: BattleData, profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> BattleData:
 	var result: BattleData = config.duplicate()
-	# HP is authored on a shared combatant; only the disposable battle copy changes.
-	result.player = config.player.duplicate()
-	result.player.max_health += health(profile, catalog)
-	result.player.magic += magic(profile, catalog)
-	result.player.summoning += summoning(profile, catalog)
-	result.hit_damage += attack(profile, catalog)
+	result.player = player_stats(config.player, profile, catalog)
+	# Equipment armor stays separate from innate defense during damage resolution.
 	result.equipment_armor = defense(profile, catalog)
+	return result
+
+
+static func player_stats(base: CombatantData, profile: CampaignProfile,
+		catalog: Dictionary[String, CosmeticData]) -> CombatantData:
+	var result: CombatantData = base.duplicate()
+	result.max_health += health(profile, catalog)
+	result.attack += attack(profile, catalog)
+	result.magic += magic(profile, catalog)
+	result.summoning += summoning(profile, catalog)
 	return result

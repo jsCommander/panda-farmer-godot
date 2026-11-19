@@ -8,7 +8,6 @@ display_name = "Топор путешественника"
 description = "Тяжёлое оружие для опытного путешественника."
 slot = 1
 price = 180
-required_stars = 3
 texture = ExtResource("2")
 attack_bonus = 2
 health_bonus = 2

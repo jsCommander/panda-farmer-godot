@@ -1,19 +1,11 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://84enrcf6abjo"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="5_syl4l"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="8_gt7vk"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="11_r62qw"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_r62qw"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/space/navigator_helmet.tres" id="12_uv6ae"]
 [ext_resource type="Resource" path="res://game_data/skill/space/stellar_resonance.tres" id="13_5uywi"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/space/phase_1.png" id="boss"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/space_boss.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Resource" path="res://game_data/combatant/space_boss.tres" id="enemy"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/space_phase_1.tres" id="phase1"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/space_phase_2.tres" id="phase2"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/space_phase_3.tres" id="phase3"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="phase_type"]
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
@@ -27,15 +19,6 @@ master_prompts = PackedStringArray("Ракета повернула к план�
 master_answers = PackedStringArray("The rocket turned towards the planet before landing.", "The astronaut looks at Earth from space.", "This star is brighter but farther away than that one.", "We explore the Moon, which orbits Earth.")
 id = "space_review"
 
-[sub_resource type="Resource" id="Resource_uv6ae"]
-script = ExtResource("11_r62qw")
-content = ExtResource("12_uv6ae")
-
-[sub_resource type="Resource" id="Resource_5uywi"]
-script = ExtResource("11_r62qw")
-content = ExtResource("13_5uywi")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Орбитальный страж"
@@ -43,9 +26,6 @@ description = "Орбитальный страж закрывает путь д�
 topic_tag = "Босс · повторение английского"
 encounter = ExtResource("balance")
 deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_combatant = ExtResource("enemy")
-boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])
-rewards = Array[ExtResource("11_r62qw")]([SubResource("Resource_uv6ae"), SubResource("Resource_5uywi")])
+two_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("12_uv6ae")])
+three_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("13_5uywi")])
 id = "space_boss"

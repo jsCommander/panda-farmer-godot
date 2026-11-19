@@ -1,19 +1,11 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://de78lalpxassh"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="5_4kyl2"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="8_lfus8"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="11_o8mmo"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_o8mmo"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/soul_keeper_hood.tres" id="12_si0n2"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="13_juoc5"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/necropolis/phase_1.png" id="boss"]
+[ext_resource type="Resource" path="res://game_data/battle/encounters/numbers_boss.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_boss.tres" id="enemy"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/necropolis_phase_1.tres" id="phase1"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/necropolis_phase_2.tres" id="phase2"]
-[ext_resource type="Resource" path="res://game_data/battle/bosses/necropolis_phase_3.tres" id="phase3"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="phase_type"]
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
@@ -27,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "numbers_review"
 
-[sub_resource type="Resource" id="Resource_si0n2"]
-script = ExtResource("11_o8mmo")
-content = ExtResource("12_si0n2")
-
-[sub_resource type="Resource" id="Resource_juoc5"]
-script = ExtResource("11_o8mmo")
-content = ExtResource("13_juoc5")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Владыка Некрополя"
@@ -43,9 +26,6 @@ description = "Победи три формы хранителя душ и вс�
 topic_tag = "Босс · повторение английского"
 encounter = ExtResource("balance")
 deck = SubResource("review")
-is_boss = true
-boss_texture = ExtResource("boss")
-boss_combatant = ExtResource("enemy")
-boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])
-rewards = Array[ExtResource("11_o8mmo")]([SubResource("Resource_si0n2"), SubResource("Resource_juoc5")])
+two_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("12_si0n2")])
+three_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("13_juoc5")])
 id = "numbers_boss"

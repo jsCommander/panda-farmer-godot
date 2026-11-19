@@ -2,7 +2,7 @@
   "status": "generated_and_connected",
   "purpose": "Individual transparent particle sprites for fire, poison, frost and other battle effects",
   "generator": "scripts/art/openai_image.py edit",
-  "prompt": "docs/art/openai_particle_sheet_style.prompt.txt",
+  "prompt": "scripts/art/data/openai_particle_sheet_style.prompt.txt",
   "model": "gpt-image-2.6-sunburst",
   "quality": "high",
   "complexity": "medium",

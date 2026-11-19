@@ -109,7 +109,7 @@ func _scroll_to_selection() -> void:
 
 func _refresh() -> void:
 	for index: int in slots.size():
-		slots[index].configure(DR.skills[PD.profile.skill_slots[index]], DR.campaign.skill_slots[index])
+		slots[index].configure(DR.skills[PD.profile.skill_slots[index]], DR.player.skill_slots[index])
 		slots[index].set_pressed_no_signal(index == _selected_slot)
 	ordinary_button.configure(DR.skills[PD.profile.ordinary_attack], null)
 	ordinary_button.set_pressed_no_signal(_selected_slot == -1)
@@ -126,12 +126,12 @@ func _refresh() -> void:
 	skill_name.text = selected.display_name
 	skill_icon.texture = selected.icon_texture
 	skill_icon.material = null if unlocked else CatalogTile.CONCEALED
-	var base: BattleData = DR.campaign.zones[0].encounter
+	var player: CombatantData = EquipmentUtils.player_stats(DR.player, PD.profile, DR.cosmetics)
 	skill_behavior.text = SkillText.behavior(selected) if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
-	var attack: int = base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics)
+	var attack: int = player.attack
 	var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: attack,
-		Constants.CombatStat.MAGIC: base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
-		Constants.CombatStat.SUMMONING: base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics)}
+		Constants.CombatStat.MAGIC: player.magic,
+		Constants.CombatStat.SUMMONING: player.summoning}
 	skill_stats.configure(selected, attack, stats, unlocked)
 	var equipped: bool = PD.profile.ordinary_attack == _selected_id if _selected_slot == -1 else PD.profile.skill_slots[_selected_slot] == _selected_id
 	skill_action.text = "Назначить" if owned else ("Взять" if selected.price == 0 else "Купить за %d" % selected.price)

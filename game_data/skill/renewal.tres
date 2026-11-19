@@ -16,5 +16,4 @@ color = Color(0.38, 0.72, 0.55, 1)
 visual = 7
 slot = ExtResource("slot")
 price = 60
-required_stars = 0
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("hint")])

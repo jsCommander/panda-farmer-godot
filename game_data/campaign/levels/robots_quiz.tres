@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cmwydalcmncgv"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_4uh7y"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_ti5kx"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_3qo27"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_qy6wn"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qy6wn"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/grounded_helmet.tres" id="7_oxqew"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/core_discharge.tres" id="8_m7jc1"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray("Что безопаснее сделать �
 master_answers = PackedStringArray("Turn off the power", "Wheels help it roll", "The battery", "A distance sensor")
 id = "robots_quiz"
 
-[sub_resource type="Resource" id="Resource_ti5kx"]
-script = ExtResource("6_qy6wn")
-content = ExtResource("7_oxqew")
-
-[sub_resource type="Resource" id="Resource_qy6wn"]
-script = ExtResource("6_qy6wn")
-content = ExtResource("8_m7jc1")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Как это работает"
@@ -38,5 +26,6 @@ description = "Разбираемся в магнитах, колёсах, эл�
 topic_tag = "Окружающий мир · механизмы"
 encounter = ExtResource("balance")
 deck = SubResource("quiz")
-rewards = Array[ExtResource("6_qy6wn")]([SubResource("Resource_ti5kx"), SubResource("Resource_qy6wn")])
+two_star_unlocks = Array[ExtResource("6_qy6wn")]([ExtResource("7_oxqew")])
+three_star_unlocks = Array[ExtResource("6_qy6wn")]([ExtResource("8_m7jc1")])
 id = "robots_quiz"

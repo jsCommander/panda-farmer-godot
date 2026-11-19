@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bxqgmhkcyxgrq"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_b0m06"]
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_ul6fi"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_xvxtt"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_3d6vq"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_3d6vq"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/summoning_shell.tres" id="7_x6akl"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/reef_dweller.tres" id="8_sw3m1"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "ocean_math"
 
-[sub_resource type="Resource" id="Resource_x6akl"]
-script = ExtResource("6_3d6vq")
-content = ExtResource("7_x6akl")
-
-[sub_resource type="Resource" id="Resource_sw3m1"]
-script = ExtResource("6_3d6vq")
-content = ExtResource("8_sw3m1")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Сундуки сокровищ"
@@ -38,5 +26,6 @@ description = "Складываем и вычитаем до тридцати, �
 topic_tag = "Математика · до 30 и ×3, ×4"
 encounter = ExtResource("balance")
 deck = SubResource("math")
-rewards = Array[ExtResource("6_3d6vq")]([SubResource("Resource_x6akl"), SubResource("Resource_sw3m1")])
+two_star_unlocks = Array[ExtResource("6_3d6vq")]([ExtResource("7_x6akl")])
+three_star_unlocks = Array[ExtResource("6_3d6vq")]([ExtResource("8_sw3m1")])
 id = "ocean_math"

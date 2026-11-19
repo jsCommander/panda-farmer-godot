@@ -64,7 +64,7 @@ func _run() -> void:
 	for armor: int in [0, 1, 2, 7]:
 		var config: BattleData = base.duplicate()
 		config.equipment_armor = armor
-		session.start(config, 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
+		session.start(config, 1, 42, DR.player.default_skills, DR.player.skill_slots)
 		while not session.is_finished() and session.turns < 70:
 			session.answer((session.options.find(session.entry) + 1) % 3)
 			session.finish_turn()
@@ -103,7 +103,7 @@ func _run() -> void:
 							for slot: int in size:
 								var enemy: CombatantData = config.enemies[slot % config.enemies.size()]
 								turn_budget += ceili(float(enemy.max_health) / maxi(1, config.hit_damage - enemy.defense))
-						session.start(config, 1, 42, [attack, support, ultimate], DR.campaign.skill_slots)
+						session.start(config, 1, 42, [attack, support, ultimate], DR.player.skill_slots)
 						while not session.is_finished() and session.turns < turn_budget:
 							if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 								session.choose_challenge(accept)

@@ -60,7 +60,7 @@ func _ready() -> void:
 	var slots: Array[SkillSlotData] = []
 	if use_profile_skills:
 		skills = PD.loadout()
-		slots = DR.campaign.skill_slots
+		slots = DR.player.skill_slots
 	start(battle, skills, slots)
 
 

@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://m8tmlcuaf046"]
 
-[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_p6rho"]
-[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_q7kq3"]
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_6welu"]
-[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_dcnc0"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_dcnc0"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/items/space/orbital_beacon.tres" id="7_ndlea"]
 [ext_resource type="Resource" path="res://game_data/skill/space/satellite.tres" id="8_bac1p"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
@@ -22,15 +19,6 @@ master_prompts = PackedStringArray()
 master_answers = PackedStringArray()
 id = "space_math"
 
-[sub_resource type="Resource" id="Resource_ndlea"]
-script = ExtResource("6_dcnc0")
-content = ExtResource("7_ndlea")
-
-[sub_resource type="Resource" id="Resource_bac1p"]
-script = ExtResource("6_dcnc0")
-content = ExtResource("8_bac1p")
-stars = 3
-
 [resource]
 script = ExtResource("level")
 display_name = "Грузовые ракеты"
@@ -38,5 +26,6 @@ description = "Считаем груз до сорока и закрепляем
 topic_tag = "Математика · до 40 и ×6–×9"
 encounter = ExtResource("balance")
 deck = SubResource("math")
-rewards = Array[ExtResource("6_dcnc0")]([SubResource("Resource_ndlea"), SubResource("Resource_bac1p")])
+two_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("7_ndlea")])
+three_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("8_bac1p")])
 id = "space_math"

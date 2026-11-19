@@ -4,6 +4,7 @@ class_name CampaignProfile extends RefCounted
 
 # Persistent player state, deliberately separate from immutable content Resources.
 var coins: int = 0
+## Best rating per level (0–3), not an accumulated or spendable currency.
 var stars: Dictionary[String, int] = {}
 var owned_cosmetics: Array[String] = []
 var equipped_cosmetics: Dictionary[int, String] = {}
@@ -18,8 +19,9 @@ var ordinary_attack: String = "basic_attack"
 # --- Public ---
 
 func restore(data: Dictionary, campaign: CampaignData,
-		all_skills: Dictionary[String, SkillData], cosmetics: Dictionary[String, CosmeticData]) -> void:
-	coins = ProfileUtils.safe_int(data.get("coins"), campaign.starting_coins, 0, 2_000_000_000)
+		all_skills: Dictionary[String, SkillData], cosmetics: Dictionary[String, CosmeticData],
+		player: PlayerData = preload("res://game_data/player/default_player.tres")) -> void:
+	coins = ProfileUtils.safe_int(data.get("coins"), player.starting_coins, 0, 2_000_000_000)
 	encountered_enemies.clear()
 	var encountered: Variant = data.get("encountered_enemies", {})
 	if encountered is Dictionary:
@@ -46,7 +48,7 @@ func restore(data: Dictionary, campaign: CampaignData,
 			if id is String and owned_cosmetics.has(id) and cosmetics[id].slot == slot:
 				equipped_cosmetics[slot] = id
 	owned_skills.clear()
-	for skill: SkillData in campaign.default_skills:
+	for skill: SkillData in player.default_skills:
 		owned_skills.append(skill.id)
 	var purchased: Variant = data.get("owned_skills", [])
 	if ProfileUtils.safe_int(data.get("version"), 1, 1, 100) >= 2 and purchased is Array:
@@ -63,8 +65,8 @@ func restore(data: Dictionary, campaign: CampaignData,
 				legacy_slots[all_skills[id].slot.kind] = id
 				if not owned_skills.has(id):
 					owned_skills.append(id)
-	for slot: int in campaign.default_skills.size():
-		var id: String = campaign.default_skills[slot].id
+	for slot: int in player.default_skills.size():
+		var id: String = player.default_skills[slot].id
 		if legacy_slots.has(slot):
 			id = legacy_slots[slot]
 		elif saved_skills is Array and slot < saved_skills.size():
@@ -101,13 +103,6 @@ func serialize() -> Dictionary:
 		"skill_slots": skill_slots.duplicate(), "owned_skills": owned_skills.duplicate(),
 		"last_zone": last_zone, "last_level": last_level,
 		"encountered_enemies": encountered_enemies.duplicate(), "ordinary_attack": ordinary_attack}
-
-
-func total_stars() -> int:
-	var total: int = 0
-	for count: int in stars.values():
-		total += count
-	return total
 
 
 func is_content_unlocked(content: BaseGameData, campaign: CampaignData) -> bool:

@@ -11,7 +11,6 @@ class_name SkillData extends BaseGameData
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
 @export_range(0, 10000) var price: int = 0
-@export_range(0, 12) var required_stars: int = 0
 ## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
 @export var effects: Array[SkillEffectData] = []
 @export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
@@ -54,8 +53,8 @@ func validate() -> PackedStringArray:
 		errors.append("Skill requires an id and name.")
 	if description.is_empty() or icon_texture == null or effects.is_empty():
 		errors.append("Skill needs a description, icon and effects: " + id)
-	if price < 0 or required_stars < 0:
-		errors.append("Skill prices and star gates cannot be negative.")
+	if price < 0:
+		errors.append("Skill prices cannot be negative.")
 	var damage: bool = false
 	for effect: SkillEffectData in effects:
 		if effect == null:
