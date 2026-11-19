@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1_excyt"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/anchor_hammer.png" id="2_cy88f"]
+
+[resource]
+script = ExtResource("1_excyt")
+display_name = "Якорный молот"
+description = "Сила для физического удара и приёмов, плюс постоянная защита."
+slot = 1
+price = 150
+texture = ExtResource("2_cy88f")
+offset = Vector2(-1.844, -32.264)
+item_scale = Vector2(0.6, 0.6)
+rotation_degrees = -1.848
+attack_bonus = 3
+defense_bonus = 2
+health_bonus = 2
+id = "ocean_anchor_hammer"

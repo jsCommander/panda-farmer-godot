@@ -9,8 +9,8 @@ signal highlighted(card: BattleSkillCard, active: bool)
 @onready var artwork: Control = %Artwork
 @onready var frame: TextureRect = %Frame
 @onready var skill_icon: TextureRect = %SkillIcon
-@onready var countdown: Label = %Countdown
-@onready var card_material: ShaderMaterial = frame.material as ShaderMaterial
+@onready var charge_overlay: TextureRect = %ChargeOverlay
+@onready var card_material: ShaderMaterial = charge_overlay.material as ShaderMaterial
 
 # --- State ---
 
@@ -21,6 +21,7 @@ var _motion: Tween
 var _feedback: Tween
 var _configured: bool = false
 var _threshold: int = 1
+var _charge_motion: Tween
 
 # --- Lifecycle ---
 
@@ -107,8 +108,11 @@ func lock(charge: int) -> void:
 # --- Private ---
 
 func _show_charge(charge: int) -> void:
-	countdown.text = str(maxi(0, _threshold - charge))
-	countdown.visible = not ready_to_use
-	card_material.set_shader_parameter("saturation", 1.0 if ready_to_use else 0.0)
-	card_material.set_shader_parameter("brightness", 1.0 if ready_to_use else 0.8)
-	skill_icon.offset_bottom = -20.0 if ready_to_use else -68.0
+	var progress: float = clampf(float(charge) / maxi(1, _threshold), 0.0, 1.0)
+	if _charge_motion != null:
+		_charge_motion.kill()
+	if not _configured:
+		card_material.set_shader_parameter("progress", progress)
+		return
+	_charge_motion = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_charge_motion.tween_property(card_material, "shader_parameter/progress", progress, 0.18)

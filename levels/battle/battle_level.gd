@@ -2,7 +2,6 @@ class_name BattleLevel extends BaseLevel
 
 # --- Constants ---
 
-const CHALLENGE_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_challenge/dialog_battle_challenge.tscn")
 const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_result/dialog_battle_result.tscn")
 
 # --- Exports ---
@@ -37,7 +36,6 @@ func _ready() -> void:
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.turn_presented.connect(_on_turn_presented)
 	SB.boss_phase_presented.connect(_on_boss_phase_presented)
-	SB.challenge_selected.connect(_on_challenge_selected)
 	SB.map_requested.connect(_on_map_requested)
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.battle_changed.connect(_on_battle_changed)
@@ -49,6 +47,10 @@ func _ready() -> void:
 		battle = selected.create_encounter()
 	if use_profile_equipment and battle != null:
 		battle = EquipmentUtils.apply(battle, PD.profile, DR.cosmetics)
+	if use_profile_skills and battle != null:
+		battle = battle.duplicate()
+		battle.player = battle.player.duplicate()
+		battle.player.skills = [DR.skills[PD.profile.ordinary_attack]]
 	if battle != null and battle.background_texture != null:
 		# Keep the scene's authored coverage, regardless of the source image size.
 		var authored_size: Vector2 = background.texture.get_size() * background.scale
@@ -60,6 +62,7 @@ func _ready() -> void:
 		skills = PD.loadout()
 		slots = DR.campaign.skill_slots
 	start(battle, skills, slots)
+
 
 # --- Handlers ---
 
@@ -84,8 +87,6 @@ func _on_battle_changed(current: BattleSession) -> void:
 	if record_rewards:
 		PD.record_encounters(session)
 		PD.claim_enemy_coins(session, session.config.id)
-	if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-		_show_battle_dialog()
 
 
 func _on_answer_selected(slot: int) -> void:
@@ -125,13 +126,6 @@ func _on_turn_presented(battle_id: int, action_id: int) -> void:
 		SB.battle_finished.emit(session)
 	elif session.state == Constants.BattleState.AWAITING_ANSWER:
 		SB.question_changed.emit(session)
-
-
-func _on_challenge_selected(accepted: bool) -> void:
-	if session == null or get_tree().paused or _leaving or not session.choose_challenge(accepted):
-		return
-	SB.battle_changed.emit(session)
-	SB.question_changed.emit(session)
 
 
 func _on_boss_phase_presented(battle_id: int, phase_index: int, presentation_state: Constants.BattleState) -> void:
@@ -190,22 +184,21 @@ func _show_battle_dialog() -> void:
 		return
 	_dialog_session = current
 	while is_inside_tree() and not _leaving and not _quitting and current == session:
-		var choosing: bool = current.state == Constants.BattleState.CHOOSING_CHALLENGE
-		if not choosing and not current.is_finished():
+		if not current.is_finished():
 			break
 		# An already-open pause/console keeps ownership until it closes.
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
-		var data: Dictionary = BattleText.challenge(current) if choosing else BattleText.result(current, DR.campaign, PD.profile, _zone_access)
-		var result: Dictionary = await open_modal(CHALLENGE_DIALOG if choosing else RESULT_DIALOG, data)
+		var data: Dictionary = BattleText.result(current, DR.campaign, PD.profile, _zone_access)
+		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
 		if current != session or _leaving or _quitting:
 			return
 		if result.get("pause", false):
 			await open_pause()
-		elif choosing and result.has("accepted"):
-			# DialogManager has already restored pause/focus and removed the dialog.
-			SB.challenge_selected.emit(bool(result["accepted"]))
+		elif result.get("retry", false):
+			_on_restart_requested()
+			return
 		elif result.get("map", false):
 			SB.map_requested.emit()
 			return

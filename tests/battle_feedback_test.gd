@@ -151,6 +151,12 @@ func _test_health_and_statuses(arena: Node) -> void:
 		if badge.visible:
 			visible_badges += 1
 			_check_white_plate(badge, "Status")
+			var content: HBoxContainer = badge.get_node("Content")
+			_check(is_equal_approx(content.position.x, 12.0)
+				and is_equal_approx(badge.size.x - content.position.x - content.size.x, 12.0),
+				"Buff and debuff backings keep 12 px of horizontal padding on both sides")
+			_check(badge.content_padding.y == 4.0,
+				"Wider status backings preserve their existing vertical padding")
 			var rect: Rect2 = badge.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, badge.size)
 			_check(rect.end.y < target.get_global_transform_with_canvas().origin.y,
 				"Active status icons and counts stay above the enemy, separate from bottom HP")

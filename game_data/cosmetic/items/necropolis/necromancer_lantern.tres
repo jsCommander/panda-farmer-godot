@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1_bpe3n"]
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/necromancer_lantern.png" id="2_wnygk"]
+
+[resource]
+script = ExtResource("1_bpe3n")
+display_name = "Фонарь некроманта"
+description = "Призыв усиливает только единственного питомца и его временный баф."
+slot = 1
+price = 280
+texture = ExtResource("2_wnygk")
+offset = Vector2(-274.714, 167.286)
+item_scale = Vector2(0.28, 0.28)
+rotation_degrees = -92.863
+health_bonus = 4
+summoning_bonus = 5
+id = "necropolis_necromancer_lantern"

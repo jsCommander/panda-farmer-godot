@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_yc085"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="2_4qhqh"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/defense_down.tres" id="3_rphyu"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/space/cosmic_erosion.png" id="4_rlc10"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_cvprq"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="6_qo0p2"]
+
+[resource]
+script = ExtResource("5_cvprq")
+display_name = "Космическая эрозия"
+description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Ослабляет одного противника: защита."
+icon_texture = ExtResource("4_rlc10")
+color = Color(0.62, 0.45, 0.86, 1)
+visual = 10
+slot = ExtResource("6_qo0p2")
+price = 230
+effects = Array[ExtResource("1_yc085")]([ExtResource("2_4qhqh"), ExtResource("3_rphyu")])
+target_rule = 3
+id = "space_cosmic_erosion"

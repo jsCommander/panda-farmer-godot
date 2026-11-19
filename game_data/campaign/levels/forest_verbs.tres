@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="reward_type"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/forest/spore_wand.tres" id="reward_item"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/caustic_spores.tres" id="reward_skill"]
+
 [sub_resource type="Resource" id="verbs"]
 script = ExtResource("deck")
 title = "Кто что делает"
@@ -18,6 +22,15 @@ master_prompts = PackedStringArray("бегать по траве", "прыгат
 master_answers = PackedStringArray("run on the grass", "jump under a tree", "eat a red apple", "drink cold water")
 id = "forest_verbs"
 
+[sub_resource type="Resource" id="item_unlock"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_item")
+stars = 2
+[sub_resource type="Resource" id="skill_unlock"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_skill")
+stars = 3
+
 [resource]
 script = ExtResource("level")
 display_name = "Кто что делает"
@@ -26,3 +39,4 @@ topic_tag = "Английский · глаголы"
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
 id = "forest_verbs"
+rewards = Array[ExtResource("reward_type")]([SubResource("item_unlock"), SubResource("skill_unlock")])

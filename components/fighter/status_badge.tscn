@@ -5,7 +5,7 @@
 
 [node name="StatusBadge" instance=ExtResource("backplate")]
 script = ExtResource("script")
-content_padding = Vector2(6, 4)
+content_padding = Vector2(12, 4)
 
 [node name="Content" type="HBoxContainer" parent="."]
 layout_mode = 2

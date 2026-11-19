@@ -9,6 +9,7 @@ class_name SkillParameter extends HBoxContainer
 
 func configure(parameter: Dictionary) -> void:
 	icon.texture = parameter.icon
+	icon.visible = icon.texture != null
 	parameter_value.text = parameter.value
 	parameter_value.accessibility_name = parameter.meaning
 	tooltip_text = parameter.meaning

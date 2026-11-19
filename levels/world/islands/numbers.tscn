@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=3]
 [ext_resource type="Script" path="res://components/world/map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/numbers.tres" id="zone"]
-[ext_resource type="Texture2D" path="res://assets/battle/world_map/numbers.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/necropolis.png" id="art"]
 [ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/world_backplate.tscn" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/numbers_addition.tres" id="addition"]
@@ -74,5 +74,5 @@ mouse_filter = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 52
 theme_override_colors/font_color = Color(0.05, 0.07, 0.1, 1)
-text = "Город чисел"
+text = "Некрополь"
 horizontal_alignment = 1

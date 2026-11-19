@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_qiphr"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/pet_empowerment.tres" id="2_qq011"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/necropolis/dark_power.png" id="3_gwou7"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_t8yr6"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="5_eg30b"]
+
+[resource]
+script = ExtResource("4_t8yr6")
+display_name = "Тёмное могущество"
+description = "На четыре ответа усиливает текущего питомца от призыва. Не вызывает нового и не меняет форму."
+icon_texture = ExtResource("3_gwou7")
+color = Color(0.58, 0.36, 0.72, 1)
+visual = 7
+slot = ExtResource("5_eg30b")
+price = 355
+effects = Array[ExtResource("1_qiphr")]([ExtResource("2_qq011")])
+id = "necropolis_dark_power"

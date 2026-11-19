@@ -1,5 +1,49 @@
 # Generated art experiments
 
+## Five-zone build/progression artwork (connected)
+
+[Build and progression rules](../BUILD_PROGRESSION_PLAN.ru.md) describe the four
+unrestricted archetypes and the connected five-zone collections. Generated PNGs
+include 35 items (right-facing 3/4), 40 zonal skill icons, 15 pet forms, common
+icons, 24 additional boss poses, six Necropolis mobs, its opaque arena and island.
+The original panda, approved treant, existing zones and sound selection remain.
+
+- `openai_build_assets.json`: forest/common assets and the reviewed replacement
+  forest hood; the rejected face-covering hood is not installed.
+- `openai_zone_collections.json`: the other four collections, extracted with
+  reviewed pet gutters by `scripts/art/prepare_zone_collections.py`.
+- `openai_boss_assets.json`: four three-form boss sheets. Unequal figure bounds
+  and connected-alpha cleanup in `scripts/art/prepare_boss_art.py` preserve whole
+  weapons, tentacles and feet, excluding neighbouring sprites and alpha haze.
+- `openai_necropolis_assets.json`: six mobs, island and opaque arena. The arena
+  comes from `necropolis-v2-opaque`, not the transparent v1 background; the
+  bottom-row mob gutters keep the bat wing separate from the bone guard.
+- Provenance records source/request hashes and usage; completed sources remain
+  under ignored `releases/art-openai/`. No automatic paid retries. Extraction's
+  `--update-reviewed` only replaces files matching the prior recorded hash.
+- Runtime data/icons live in the normal skill/item directories grouped by zone,
+  not a parallel `builds` tree. Item fitting is in `.tres`, not changed panda anchors.
+- The initial `fitting-final/` weapon placement was rejected by the user: paw overlap
+  alone did not establish a correct grip, and the new weapons pointed up the forearm.
+  Current captures are in `releases/ui-review/redesign/grip-correction/`: all 51 items,
+  30 pairs, 51 battle views and 20 unlocked shop views. Per-zone comparisons preserve
+  the rejected hand-item poses alongside corrected renders.
+- All 20 generated hand items are calibrated to the original sword's lower-palm
+  grip, preserving the existing HandAnchor rotation (about 93 degrees). Staffs and
+  weapons extend forward like the user's sword/axe; the lantern hangs from its upper
+  handle. Pixel annotations live in `tests/equipment_hand_grips.json`.
+- `equipment_fit_test.tscn` checks the marked handle's position beneath actual
+  foreground fingers and its forward direction, not just any opaque overlap. It
+  rejects the old club pose, and retains 630 slot-pair, eye-clearance, four-resolution
+  shop-bound and battle-HUD checks. Authored glasses and the transparent visor may
+  intentionally overlay eyes.
+- Fitting changes only item Resource offsets/scales/rotations, not PNG artwork,
+  panda anchors, combat numbers or approved interface geometry. No paid generation
+  was needed for this fitting pass.
+- Actual graphical captures and the browsable `index.html` gallery live under
+  ignored `releases/ui-review/redesign/`. Contact sheets are labelled compositions
+  of real renders, not single game screens; full original captures are linked.
+
 ## OpenAI API workflow
 
 `scripts/art/openai_image.py` generates images and edits local images/references

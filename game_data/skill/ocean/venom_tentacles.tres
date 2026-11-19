@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_eahgw"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="2_v5s1j"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/outgoing_down.tres" id="3_pkkad"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/venom_tentacles.png" id="4_64cqd"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_5a6qr"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="6_60pe5"]
+
+[resource]
+script = ExtResource("5_5a6qr")
+display_name = "Ядовитые щупальца"
+description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Ослабляет одного противника: наносимый урон."
+icon_texture = ExtResource("4_64cqd")
+color = Color(0.22, 0.64, 0.82, 1)
+visual = 10
+slot = ExtResource("6_60pe5")
+price = 180
+effects = Array[ExtResource("1_eahgw")]([ExtResource("2_v5s1j"), ExtResource("3_pkkad")])
+target_rule = 3
+id = "ocean_venom_tentacles"

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/ui/skill_parameter.tscn" id="parameter"]
 
 [node name="ShopDialog" type="MarginContainer"]
 anchors_preset = 15
@@ -130,10 +131,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 
-[node name="EquipmentStats" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection"]
+[node name="EquipmentStats" type="GridContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection"]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 22
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 12
+columns = 3
 
 [node name="EquipmentHealthStat" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats"]
 unique_name_in_owner = true
@@ -232,6 +235,14 @@ theme_override_font_sizes/font_size = 24
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 18
+
+[node name="EquipmentMagic" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquipmentSummoning" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="ItemSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment/Right"]
 unique_name_in_owner = true
@@ -351,6 +362,14 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="ItemMagic" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemColumns/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemSummoning" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemColumns/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="ItemDetails" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemColumns/ItemDetailsSection"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -378,6 +397,7 @@ autowrap_mode = 3
 
 [node name="ItemActionCenter" type="CenterContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemColumns/ItemDetailsSection/ItemDetails"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 
 [node name="ItemAction" type="Button" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemColumns/ItemDetailsSection/ItemDetails/ItemActionCenter"]
@@ -396,18 +416,23 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"CatalogSection"
 
-[node name="CatalogScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection"]
+[node name="CatalogContent" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection"]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CatalogScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection/CatalogContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="ItemGrid" type="GridContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection/CatalogScroll"]
+[node name="ItemGroups" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/CatalogSection/CatalogContent/CatalogScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-columns = 8
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
 
 [node name="LoadoutPanel" parent="Panel/Content/Tabs" instance=ExtResource("loadout")]
 unique_name_in_owner = true

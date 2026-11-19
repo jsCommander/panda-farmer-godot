@@ -14,6 +14,9 @@ class_name SkillData extends BaseGameData
 @export_range(0, 12) var required_stars: int = 0
 ## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
 @export var effects: Array[SkillEffectData] = []
+@export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
+@export var preferred_unafflicted: SkillEffectData.Kind = SkillEffectData.Kind.POISON
+@export var ordinary_attack: bool = false
 
 
 # --- Public ---
@@ -68,6 +71,10 @@ func validate() -> PackedStringArray:
 		errors.append("%s costs %.1f points; slot budget is %.1f." % [id, point_cost(), slot.power_budget])
 	if slot.kind == Constants.SkillKind.SUPPORT and damage:
 		errors.append("Support cannot deal damage.")
-	if slot.kind == Constants.SkillKind.ATTACK and not damage:
-		errors.append("Attack requires damage.")
+	if slot.kind == Constants.SkillKind.ATTACK and not damage and not has_effect(SkillEffectData.Kind.SUMMON):
+		errors.append("Attack requires damage or a summon.")
+	if ordinary_attack:
+		errors.append("Ordinary attacks cannot occupy a charged slot: " + id)
+	if not Constants.TargetRule.values().has(target_rule):
+		errors.append("Unknown target selection rule: " + id)
 	return errors

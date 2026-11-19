@@ -1,28 +1,42 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bxqgmhkcyxgrq"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_b0m06"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_xvxtt"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_b0m06"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_ul6fi"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_xvxtt"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_3d6vq"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/summoning_shell.tres" id="7_x6akl"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/reef_dweller.tres" id="8_sw3m1"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="math"]
 script = ExtResource("deck")
 title = "Сундуки сокровищ"
 instruction = "Реши пример"
-prompts = PackedStringArray("27 + 15", "42 − 18", "36 + 27", "73 − 28", "48 + 16", "61 − 34", "59 + 24", "82 − 46")
-answers = PackedStringArray("42", "24", "63", "45", "64", "27", "83", "36")
-challenge_prompts = PackedStringArray("58 + 37", "94 − 48", "67 + 26", "83 − 57")
-challenge_answers = PackedStringArray("95", "46", "93", "26")
-master_prompts = PackedStringArray("58 + 37 − 28", "94 − 48 + 19", "67 + 26 − 35", "83 − 57 + 38")
-master_answers = PackedStringArray("67", "65", "58", "64")
+prompts = PackedStringArray("17 + 8", "30 − 12", "13 + 16", "28 − 9", "3 × 4", "4 × 7", "3 × 9", "4 × 8", "5 × 6", "2 × 8")
+answers = PackedStringArray("25", "18", "29", "19", "12", "28", "27", "32", "30", "16")
+challenge_prompts = PackedStringArray()
+challenge_answers = PackedStringArray()
+master_prompts = PackedStringArray()
+master_answers = PackedStringArray()
 id = "ocean_math"
+
+[sub_resource type="Resource" id="Resource_x6akl"]
+script = ExtResource("6_3d6vq")
+content = ExtResource("7_x6akl")
+
+[sub_resource type="Resource" id="Resource_sw3m1"]
+script = ExtResource("6_3d6vq")
+content = ExtResource("8_sw3m1")
+stars = 3
 
 [resource]
 script = ExtResource("level")
 display_name = "Сундуки сокровищ"
-description = "Складываем и вычитаем двузначные числа с переходом через десяток."
-topic_tag = "Математика · переход через десяток"
+description = "Складываем и вычитаем до тридцати, продолжаем таблицу умножения на 3 и 4."
+topic_tag = "Математика · до 30 и ×3, ×4"
 encounter = ExtResource("balance")
 deck = SubResource("math")
+rewards = Array[ExtResource("6_3d6vq")]([SubResource("Resource_x6akl"), SubResource("Resource_sw3m1")])
 id = "ocean_math"

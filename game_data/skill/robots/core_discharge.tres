@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_82a73"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/piercing_finisher.tres" id="2_7fqxb"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/robots/core_discharge.png" id="3_je6fj"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_ip7u7"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="5_aiqp5"]
+
+[resource]
+script = ExtResource("4_ip7u7")
+display_name = "Разряд ядра"
+description = "Наносит урон одному противнику. Частично пробивает защиту экипировки."
+icon_texture = ExtResource("3_je6fj")
+color = Color(0.32, 0.65, 0.88, 1)
+slot = ExtResource("5_aiqp5")
+price = 160
+effects = Array[ExtResource("1_82a73")]([ExtResource("2_7fqxb")])
+target_rule = 1
+id = "robots_core_discharge"

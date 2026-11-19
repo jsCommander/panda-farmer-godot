@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_uj4ew"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_wave.tres" id="2_uj4ew"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_guard.tres" id="3_jv855"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/robots/storm_circuit.png" id="4_bs1pu"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_afebw"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="6_j6jkh"]
+
+[resource]
+script = ExtResource("5_afebw")
+display_name = "Грозовой контур"
+description = "Бьёт всех врагов. Даёт себе щит, который поглощает урон и ломается."
+icon_texture = ExtResource("4_bs1pu")
+color = Color(0.32, 0.65, 0.88, 1)
+slot = ExtResource("6_j6jkh")
+price = 175
+effects = Array[ExtResource("1_uj4ew")]([ExtResource("2_uj4ew"), ExtResource("3_jv855")])
+id = "robots_storm_circuit"

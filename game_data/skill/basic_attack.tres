@@ -10,3 +10,4 @@ display_name = "Удар"
 description = "Наносит цели урон, равный своей атаке."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit")])
+ordinary_attack = true

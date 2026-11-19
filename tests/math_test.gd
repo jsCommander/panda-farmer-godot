@@ -65,10 +65,10 @@ func _ready() -> void:
 func _run() -> void:
 	var lessons: Array[CampaignLevelData] = []
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
-		if lesson.deck.instruction in ["Реши пример", "Реши задачу"] or lesson.id == "numbers_gaps":
+		if lesson.topic_tag.begins_with("Математика"):
 			lessons.append(lesson)
-			for tier: int in 3:
-				_test_deck(lesson.deck.difficulty(tier))
+			_test_deck(lesson.deck)
+	_check(lessons.size() == 5, "Exactly one live math lesson per zone; Necropolis gaps and boss remain verbal")
 	_test_deck(load("res://tests/fixtures/math_deck.tres"))
 	# A real level/HUD pair: click the button with the computed result,
 	# rather than selecting the sampler's supposedly correct object.
@@ -89,17 +89,12 @@ func _run() -> void:
 			var config: BattleData = DR.level_by_id("meadow").create_encounter()
 			config.deck = lesson.deck
 			controller.start(config, DR.campaign.default_skills, DR.campaign.skill_slots)
-			var decisions: int = 0
 			var safety: int = 0
 			while not controller.session.is_finished() and safety < 120:
 				safety += 1
 				var session: BattleSession = controller.session
-				if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-					var accept: bool = (choices & (1 << decisions)) != 0
-					var dialog: BattleChallengeDialog = controller.dialog_manager.current_dialog
-					(dialog.accept_button if accept else dialog.decline_button).pressed.emit()
-					decisions += 1
-					continue
+				_check(not session.choose_challenge((choices & 1) != 0) and session.question_deck == lesson.deck,
+					"Legacy accept/decline requests never switch the live math deck")
 				var expected: String = _expected(session.entry.prompt)
 				var buttons: Array[Button] = hud.answers.buttons
 				var correct: int = -1
@@ -120,15 +115,18 @@ func _run() -> void:
 				_check(_last_turn != null and _last_turn.is_correct == (not mistake),
 					"Clicking the actual solution is judged correctly: " + session.entry.prompt)
 				SB.turn_presented.emit(session.battle_id, session.action_id)
-			_check(controller.session.state == Constants.BattleState.VICTORY and decisions == 2,
-				"Math battle finishes through all packs and both choice points: %s/%d" % [lesson.id, choices])
+				# Real clicks occur on separate frames. Let the HUD and audio mixer
+				# retire each playback instead of queuing a whole campaign in one frame.
+				await get_tree().process_frame
+			_check(controller.session.state == Constants.BattleState.VICTORY and controller.session.choices_made == 0,
+				"Computed math answers finish all packs without inter-wave choices: %s/%d" % [lesson.id, choices])
 	controller.queue_free()
 	await get_tree().process_frame
 	AM.shutdown()
 	# The synchronous solver can occupy a whole long frame. Create the grace
 	# timer on the next frame so that old delta cannot expire it immediately.
 	await get_tree().process_frame
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.1, true, false, true).timeout
 	print("Math tests: %d authored questions, %d checks, %d failures" % [_questions, _checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
 

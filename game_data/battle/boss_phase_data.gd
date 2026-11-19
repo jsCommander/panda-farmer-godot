@@ -7,6 +7,8 @@ class_name BossPhaseData extends Resource
 @export var attack_particle: Texture2D
 ## Optional body/tick artwork for poison inflicted during this phase.
 @export var poison_particle: Texture2D
+## Generic phase presentation artwork; null preserves the approved forest leaves.
+@export var transition_particle: Texture2D
 @export_range(0.5, 3.0) var transformation_duration: float = 1.6
 
 # --- Public ---

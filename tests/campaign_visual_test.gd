@@ -27,18 +27,18 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await get_tree().create_timer(0.2).timeout
 	await _capture("01-map")
-	# Preview a star gate without waiting for a long trip across the entire island.
+	# Preview the previous-zone completion gate without a long trip across the island.
 	map._selected = DR.campaign.zones[1].levels[0]
 	map._show_card()
 	var card: Control = map.map_ui.level_card.get_node("LevelCard")
-	assert(card.get_node("Content/UnlockLabel").text.contains("10 ★"))
-	assert(card.get_node("Content/LevelDescription").text.contains("0/7"))
-	await _capture("01-zone-star-gate")
+	assert(card.get_node("Content/UnlockLabel").text.contains("0/7"))
+	assert(not card.get_node("Content/LevelDescription").visible)
+	await _capture("01-zone-completion-gate")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
 		PD.profile.stars[lesson.id] = 2
 	SB.profile_changed.emit()
 	assert(not card.get_node("Content/PlayButton").visible)
-	assert(card.get_node("Content/LevelDescription").text.contains("5/7"))
+	assert(card.get_node("Content/UnlockLabel").text.contains("5/7"))
 	await _capture("01-enough-stars-missing-levels")
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	SB.profile_changed.emit()

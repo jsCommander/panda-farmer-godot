@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_7mfvd"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/pet_empowerment.tres" id="2_07tys"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/space/stellar_resonance.png" id="3_enl06"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_w03tp"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="5_rm0pw"]
+
+[resource]
+script = ExtResource("4_w03tp")
+display_name = "Звёздный резонанс"
+description = "На четыре ответа усиливает текущего питомца от призыва. Не вызывает нового и не меняет форму."
+icon_texture = ExtResource("3_enl06")
+color = Color(0.62, 0.45, 0.86, 1)
+visual = 7
+slot = ExtResource("5_rm0pw")
+price = 305
+effects = Array[ExtResource("1_7mfvd")]([ExtResource("2_07tys")])
+id = "space_stellar_resonance"

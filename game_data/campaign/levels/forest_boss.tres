@@ -12,6 +12,10 @@
 [ext_resource type="Resource" path="res://game_data/battle/bosses/forest_phase_2.tres" id="phase2"]
 [ext_resource type="Resource" path="res://game_data/battle/bosses/forest_phase_3.tres" id="phase3"]
 
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="reward_type"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/forest/shepherd_hood.tres" id="reward_item"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/wild_growth.tres" id="reward_skill"]
+
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
 title = "Злой древень"
@@ -23,6 +27,15 @@ challenge_answers = PackedStringArray("a small bird", "jump on the grass", "a gr
 master_prompts = PackedStringArray("маленькая белая птица", "прыгать по зелёной траве", "маленький зелёный лист", "есть большое красное яблоко")
 master_answers = PackedStringArray("a small white bird", "jump on green grass", "a small green leaf", "eat a big red apple")
 id = "forest_review"
+
+[sub_resource type="Resource" id="item_unlock"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_item")
+stars = 2
+[sub_resource type="Resource" id="skill_unlock"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_skill")
+stars = 3
 
 [resource]
 script = ExtResource("level")
@@ -36,3 +49,4 @@ boss_texture = ExtResource("boss")
 boss_combatant = ExtResource("enemy")
 boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])
 id = "forest_boss"
+rewards = Array[ExtResource("reward_type")]([SubResource("item_unlock"), SubResource("skill_unlock")])

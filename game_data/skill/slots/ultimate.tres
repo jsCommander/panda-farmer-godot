@@ -8,6 +8,6 @@ kind = 2
 display_name = "Ульта"
 icon_texture = ExtResource("art")
 trigger_text = "подряд"
-threshold = 6
+threshold = 5
 power_budget = 8.0
 balance = ExtResource("2")

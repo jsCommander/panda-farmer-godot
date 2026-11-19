@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_436i2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_poison.tres" id="2_360pm"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/defense_down.tres" id="3_5ykgn"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/black_water.png" id="4_gqkse"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_40dng"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="6_1uv5t"]
+
+[resource]
+script = ExtResource("5_40dng")
+display_name = "Чёрная вода"
+description = "Отравляет всех противников. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Ослабляет одного противника: защита."
+icon_texture = ExtResource("4_gqkse")
+color = Color(0.22, 0.64, 0.82, 1)
+visual = 10
+slot = ExtResource("6_1uv5t")
+price = 240
+effects = Array[ExtResource("1_436i2")]([ExtResource("2_360pm"), ExtResource("3_5ykgn")])
+id = "ocean_black_water"

@@ -9,8 +9,7 @@ const UNOWNED_BORDER: Color = Color(0.62, 0.62, 0.62, 1)
 # --- @onready ---
 
 @onready var artwork: TextureRect = %Artwork
-@onready var equipped_badge: PanelContainer = %EquippedBadge
-@onready var marker: Label = %Marker
+@onready var equipped_badge: CheckBadge = %EquippedBadge
 
 # --- State ---
 
@@ -20,16 +19,15 @@ var _ownership: int = -1
 
 # --- Public ---
 
-func configure(art: Texture2D, title: String, concealed: bool = false, equipped: bool = false, purchased: bool = false) -> void:
+func configure(art: Texture2D, title: String, concealed: bool = false, equipped: bool = false, purchased: bool = false, reveal_title: bool = false) -> void:
 	artwork.texture = art
 	artwork.self_modulate = Color.BLACK if concealed else Color.WHITE
 	artwork.material = CONCEALED if concealed else null
 	equipped_badge.visible = equipped and not concealed
-	marker.text = "✓" if equipped_badge.visible else ""
-	marker.visible = equipped_badge.visible
+	equipped_badge.configure("Экипировано")
 	if show_ownership and _ownership != int(purchased):
 		_set_ownership(purchased)
-	tooltip_text = "???" if concealed else title
+	tooltip_text = "???" if concealed and not reveal_title else title
 	accessibility_name = tooltip_text
 
 

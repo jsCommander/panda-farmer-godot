@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_q80x1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/ocean/summon.tres" id="2_gprbp"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_8afjp"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/reef_dweller.png" id="10_6llgu"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_safkx"]
+
+[resource]
+script = ExtResource("4_8afjp")
+display_name = "Обитатель рифа"
+description = "Один питомец: Крабик → Коралловый краб → Панцирный титан. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
+icon_texture = ExtResource("10_6llgu")
+color = Color(0.22, 0.64, 0.82, 1)
+visual = 7
+slot = ExtResource("11_safkx")
+price = 195
+effects = Array[ExtResource("1_q80x1")]([ExtResource("2_gprbp")])
+id = "ocean_reef_dweller"

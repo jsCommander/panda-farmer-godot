@@ -17,8 +17,6 @@ func validate() -> PackedStringArray:
 		errors.append("Campaign must contain zones.")
 	var ids: Dictionary[String, bool] = {}
 	var level_ids: Dictionary[String, bool] = {}
-	var available_stars: int = 0
-	var previous_gate: int = 0
 	for zone: ZoneData in zones:
 		if zone == null or zone.id.is_empty() or zone.encounter == null:
 			errors.append("Zone requires an id and encounter.")
@@ -26,10 +24,6 @@ func validate() -> PackedStringArray:
 		if ids.has(zone.id):
 			errors.append("Duplicate zone: %s" % zone.id)
 		ids[zone.id] = true
-		if zone.required_stars < previous_gate or zone.required_stars > available_stars:
-			errors.append("Zone star gate must increase and be reachable: %s" % zone.id)
-		previous_gate = zone.required_stars
-		available_stars += zone.levels.size() * 3
 		errors.append_array(zone.encounter.validate())
 		if zone.levels.is_empty():
 			errors.append("Zone requires levels: %s" % zone.id)
@@ -42,6 +36,11 @@ func validate() -> PackedStringArray:
 			level_ids[level.id] = true
 			if level.display_name.is_empty() or level.topic_tag.is_empty():
 				errors.append("Level needs a title and topic: %s" % level.id)
+			for reward: ContentRewardData in level.rewards:
+				if reward == null:
+					errors.append("Null content reward: " + level.id)
+				else:
+					errors.append_array(reward.validate())
 			if level.is_boss and level.boss_phases.is_empty() and (level.boss_texture == null or level.boss_target_rig == null):
 				errors.append("Boss needs a body and target rig: %s" % level.id)
 			if level.is_boss and (level.boss_combatant == null or level.boss_combatant.id != level.id):

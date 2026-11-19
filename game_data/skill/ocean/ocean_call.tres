@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_b8gwo"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/pet_empowerment.tres" id="2_3ce03"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/ocean_call.png" id="3_1lulo"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_nnjwi"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="5_gyvjn"]
+
+[resource]
+script = ExtResource("4_nnjwi")
+display_name = "Зов океана"
+description = "На четыре ответа усиливает текущего питомца от призыва. Не вызывает нового и не меняет форму."
+icon_texture = ExtResource("3_1lulo")
+color = Color(0.22, 0.64, 0.82, 1)
+visual = 7
+slot = ExtResource("5_gyvjn")
+price = 255
+effects = Array[ExtResource("1_b8gwo")]([ExtResource("2_3ce03")])
+id = "ocean_ocean_call"

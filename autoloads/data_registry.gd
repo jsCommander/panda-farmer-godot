@@ -47,6 +47,14 @@ func _ready() -> void:
 
 # --- Public ---
 
+func ordinary_attacks() -> Array[SkillData]:
+	var result: Array[SkillData] = []
+	for skill: SkillData in skills.values():
+		if skill.ordinary_attack:
+			result.append(skill)
+	return result
+
+
 func zone_enemies(zone: ZoneData) -> Array[CombatantData]:
 	var result: Array[CombatantData] = []
 	var seen: Dictionary[String, bool] = {}

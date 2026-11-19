@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_5rgmm"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/heavy_strike.tres" id="2_eprua"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/robots/charged_strike.png" id="3_akpw7"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_bnifl"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="5_0tos5"]
+
+[resource]
+script = ExtResource("4_bnifl")
+display_name = "Заряженный удар"
+description = "Наносит урон одному противнику."
+icon_texture = ExtResource("3_akpw7")
+color = Color(0.32, 0.65, 0.88, 1)
+slot = ExtResource("5_0tos5")
+price = 100
+effects = Array[ExtResource("1_5rgmm")]([ExtResource("2_eprua")])
+target_rule = 1
+id = "robots_charged_strike"

@@ -3,6 +3,7 @@ extends BaseDialog
 # --- Constants ---
 
 const TILE: PackedScene = preload("res://components/ui/catalog_tile.tscn")
+const GROUP: PackedScene = preload("res://components/ui/catalog_group.tscn")
 
 # --- Exports ---
 
@@ -13,7 +14,8 @@ const TILE: PackedScene = preload("res://components/ui/catalog_tile.tscn")
 @onready var close_button: Button = %CloseButton
 @onready var tabs: TabContainer = %Tabs
 @onready var item_action: Button = %ItemAction
-@onready var item_grid: GridContainer = %ItemGrid
+@onready var item_groups: VBoxContainer = %ItemGroups
+@onready var catalog_scroll: ScrollContainer = %CatalogScroll
 @onready var shop_coins: Label = %ShopCoins
 @onready var shop_stars: Label = %ShopStars
 @onready var item_name: Label = %ItemName
@@ -35,11 +37,16 @@ const TILE: PackedScene = preload("res://components/ui/catalog_tile.tscn")
 @onready var equipment_health_stat: VBoxContainer = %EquipmentHealthStat
 @onready var equipment_attack_stat: VBoxContainer = %EquipmentAttackStat
 @onready var equipment_defense_stat: VBoxContainer = %EquipmentDefenseStat
+@onready var item_magic: SkillParameter = %ItemMagic
+@onready var item_summoning: SkillParameter = %ItemSummoning
+@onready var equipment_magic: SkillParameter = %EquipmentMagic
+@onready var equipment_summoning: SkillParameter = %EquipmentSummoning
 
 # --- State ---
 
 var _selected_id: String = ""
 var _buttons: Dictionary[String, CatalogTile] = {}
+var _groups: Dictionary[String, CatalogGroup] = {}
 var _selection: ButtonGroup = ButtonGroup.new()
 
 
@@ -52,6 +59,9 @@ func _ready() -> void:
 	tabs.set_tab_icon(0, preload("res://assets/battle/icons/rough/wardrobe.png"))
 	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
+	_add_group("", "Общее")
+	for zone: ZoneData in DR.campaign.zones:
+		_add_group(zone.id, zone.display_name)
 	var items: Array[CosmeticData] = []
 	items.assign(DR.cosmetics.values())
 	items.sort_custom(func(a: CosmeticData, b: CosmeticData) -> bool: return a.price < b.price)
@@ -60,7 +70,7 @@ func _ready() -> void:
 		tile.custom_minimum_size = Vector2(112, 112)
 		tile.show_ownership = true
 		tile.button_group = _selection
-		item_grid.add_child(tile)
+		_groups[ProgressionUtils.zone_id(item, DR.campaign)].add_entry(tile)
 		tile.pressed.connect(select_item.bind(item.id))
 		_buttons[item.id] = tile
 	_selected_id = items[0].id
@@ -77,6 +87,7 @@ func _ready() -> void:
 	select_tab(initial_tab)
 	_refresh()
 	close_button.grab_focus()
+	_scroll_to_selection.call_deferred()
 
 
 # --- Handlers ---
@@ -104,9 +115,28 @@ func select_tab(index: int) -> void:
 func select_item(id: String) -> void:
 	_selected_id = id
 	_refresh()
+	_scroll_to_selection.call_deferred()
 
 
 # --- Private ---
+
+func _add_group(id: String, title: String) -> void:
+	var group: CatalogGroup = GROUP.instantiate()
+	item_groups.add_child(group)
+	group.configure(title, 8)
+	_groups[id] = group
+
+
+func _scroll_to_selection() -> void:
+	for frame: int in 2:
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	catalog_scroll.ensure_control_visible(_groups[ProgressionUtils.zone_id(DR.cosmetics[_selected_id], DR.campaign)].heading)
+	catalog_scroll.ensure_control_visible(_buttons[_selected_id])
+
 
 func _refresh() -> void:
 	shop_coins.text = str(PD.profile.coins)
@@ -114,55 +144,65 @@ func _refresh() -> void:
 	for id: String in _buttons:
 		var item: CosmeticData = DR.cosmetics[id]
 		var item_owned: bool = PD.profile.owned_cosmetics.has(id)
-		_buttons[id].configure(item.texture, item.display_name, not item_owned, PD.profile.equipped_cosmetics.get(item.slot) == id, item_owned)
+		var item_known: bool = item_owned or PD.profile.is_content_unlocked(item, DR.campaign)
+		_buttons[id].configure(item.texture, item.display_name, not item_known,
+			PD.profile.equipped_cosmetics.get(item.slot) == id, item_owned, true)
 		_buttons[id].set_pressed_no_signal(id == _selected_id)
 	var selected: CosmeticData = DR.cosmetics[_selected_id]
 	var owned: bool = PD.profile.owned_cosmetics.has(_selected_id)
 	var equipped: bool = PD.profile.equipped_cosmetics.get(selected.slot) == _selected_id
-	item_name.text = selected.display_name if owned else "???"
+	var unlocked: bool = owned or PD.profile.is_content_unlocked(selected, DR.campaign)
+	item_name.text = selected.display_name
 	item_icon.texture = selected.texture
-	item_icon.self_modulate = Color.WHITE if owned else Color.BLACK
-	item_icon.material = null if owned else CatalogTile.CONCEALED
-	item_description.text = selected.description if owned else ""
+	item_icon.material = null if unlocked else CatalogTile.CONCEALED
+	item_description.text = "" if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
 	item_description.visible = not item_description.text.is_empty()
-	_show_bonus(item_health_stat, item_health, selected.health_bonus, owned, "Здоровье")
-	_show_bonus(item_attack_stat, item_attack, selected.attack_bonus, owned, "Атака")
-	_show_bonus(item_defense_stat, item_defense, selected.defense_bonus, owned, "Защита")
+	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")
+	_show_bonus(item_attack_stat, item_attack, selected.attack_bonus, unlocked, "Сила")
+	_show_bonus(item_defense_stat, item_defense, selected.defense_bonus, unlocked, "Защита")
+	_show_secondary_stat(item_magic, Constants.CombatStat.MAGIC, selected.magic_bonus, 0, true, unlocked)
+	_show_secondary_stat(item_summoning, Constants.CombatStat.SUMMONING, selected.summoning_bonus, 0, true, unlocked)
 	item_action.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % selected.price
 	item_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
 	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % selected.price
 	var missing_coins: int = maxi(0, selected.price - PD.profile.coins)
-	var missing_stars: int = maxi(0, selected.required_stars - PD.profile.total_stars())
-	if not owned:
-		if missing_stars > 0 and missing_coins > 0:
-			item_action.text = "Не хватает %d ★ и %d" % [missing_stars, missing_coins]
-			item_action.accessibility_name = "Не хватает %d звёзд и %d монет" % [missing_stars, missing_coins]
-		elif missing_stars > 0:
-			item_action.text = "Не хватает %d" % missing_stars
-			item_action.icon = preload("res://assets/battle/icons/rough/star.png")
-			item_action.accessibility_name = "Не хватает %d звёзд" % missing_stars
-		elif missing_coins > 0:
-			item_action.text = "Не хватает %d" % missing_coins
-			item_action.accessibility_name = "Не хватает %d монет" % missing_coins
-	item_action.disabled = not owned and (missing_coins > 0 or missing_stars > 0)
+	item_action.visible = unlocked
+	item_action.tooltip_text = "Не хватает %d монет" % missing_coins if not owned and missing_coins > 0 else ""
+	item_action.disabled = not owned and (missing_coins > 0 or not unlocked)
 	var preview_items: Dictionary[int, String] = PD.profile.equipped_cosmetics.duplicate()
 	preview_items[selected.slot] = _selected_id
-	panda_preview.configure(preview_items, -1 if owned else selected.slot)
+	panda_preview.configure(preview_items, -1 if unlocked else selected.slot)
 	var base: BattleData = DR.campaign.zones[0].encounter
 	var current: Vector3i = Vector3i(base.player.max_health + EquipmentUtils.health(PD.profile, DR.cosmetics), base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics), base.player.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics))
 	var previous: CosmeticData = DR.cosmetics.get(PD.profile.equipped_cosmetics.get(selected.slot, ""))
 	var delta: Vector3i = Vector3i.ZERO
-	if owned:
-		delta = Vector3i(selected.health_bonus, selected.attack_bonus, selected.defense_bonus)
-		if previous != null:
-			delta -= Vector3i(previous.health_bonus, previous.attack_bonus, previous.defense_bonus)
-	_show_stat(equipment_health_stat, equipment_health, health_delta, current.x, delta.x, owned, "Здоровье")
-	_show_stat(equipment_attack_stat, equipment_attack, attack_delta, current.y, delta.y, owned, "Атака")
-	_show_stat(equipment_defense_stat, equipment_defense, defense_delta, current.z, delta.z, owned, "Защита")
+	delta = Vector3i(selected.health_bonus, selected.attack_bonus, selected.defense_bonus)
+	if previous != null:
+		delta -= Vector3i(previous.health_bonus, previous.attack_bonus, previous.defense_bonus)
+	_show_stat(equipment_health_stat, equipment_health, health_delta, current.x, delta.x, unlocked, "Здоровье")
+	_show_stat(equipment_attack_stat, equipment_attack, attack_delta, current.y, delta.y, unlocked, "Сила")
+	_show_stat(equipment_defense_stat, equipment_defense, defense_delta, current.z, delta.z, unlocked, "Защита")
+	_show_secondary_stat(equipment_magic, Constants.CombatStat.MAGIC,
+		base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
+		selected.magic_bonus - (previous.magic_bonus if previous != null else 0), false, unlocked)
+	_show_secondary_stat(equipment_summoning, Constants.CombatStat.SUMMONING,
+		base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics),
+		selected.summoning_bonus - (previous.summoning_bonus if previous != null else 0), false, unlocked)
+
+
+func _show_secondary_stat(row: SkillParameter, stat: Constants.CombatStat, current: int, delta: int, bonus_only: bool = false, known: bool = true) -> void:
+	var value: String = ("%+d" % current) if bonus_only else str(current + delta)
+	if not known:
+		value = "?" if bonus_only else str(current) + " (?)"
+	elif not bonus_only and delta != 0:
+		value += " (%+d)" % delta
+	row.configure({"icon": SkillText.stat_icon(stat), "value": value,
+		"meaning": SkillText.stat_name(stat) + ": " + value, "effect_id": "", "metric": "stat"})
+	row.visible = not known or not bonus_only or current != 0
 
 
 func _show_bonus(row: Control, value: Label, bonus: int, known: bool, stat_name: String) -> void:
-	value.text = "%+d" % bonus if known else "???"
+	value.text = "%+d" % bonus if known else "?"
 	row.visible = not known or bonus != 0
 	row.tooltip_text = "%s: %s" % [stat_name, value.text]
 	value.accessibility_name = row.tooltip_text
@@ -170,7 +210,7 @@ func _show_bonus(row: Control, value: Label, bonus: int, known: bool, stat_name:
 
 func _show_stat(row: Control, value: Label, change: Label, current: int, delta: int, known: bool, stat_name: String) -> void:
 	value.text = str(current + delta) if known else str(current)
-	change.text = ("+%d" % delta if delta > 0 else str(delta)) if known else "???"
+	change.text = ("+%d" % delta if delta > 0 else str(delta)) if known else "?"
 	change.visible = not known or delta != 0
 	value.accessibility_name = "%s после замены: %s" % [stat_name, value.text] if known else "%s сейчас: %s · бонус неизвестен" % [stat_name, value.text]
 	change.accessibility_name = "%s: изменение %s" % [stat_name, change.text]

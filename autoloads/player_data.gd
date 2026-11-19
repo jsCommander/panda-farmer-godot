@@ -23,7 +23,7 @@ func _on_purchase_requested(id: String) -> void:
 	var item: CosmeticData = DR.cosmetics.get(id)
 	if item == null or profile.owned_cosmetics.has(id) or profile.coins < item.price:
 		return
-	if profile.total_stars() < item.required_stars:
+	if not profile.is_content_unlocked(item, DR.campaign):
 		return
 	profile.coins -= item.price
 	profile.owned_cosmetics.append(id)
@@ -48,6 +48,11 @@ func _on_unequip_requested(slot: int) -> void:
 
 
 func _on_skill_equip_requested(slot: int, id: String) -> void:
+	if slot == -1 and DR.skills.has(id) and DR.skills[id].ordinary_attack:
+		profile.ordinary_attack = id
+		AM.play_ui_sfx(Constants.Sfx.EQUIP)
+		_commit()
+		return
 	if slot < 0 or slot >= profile.skill_slots.size() or not DR.skills.has(id):
 		return
 	if not profile.owned_skills.has(id) or DR.skills[id].slot == null or DR.skills[id].slot.kind != slot:
@@ -61,7 +66,7 @@ func _on_skill_purchase_requested(id: String) -> void:
 	var skill: SkillData = DR.skills.get(id)
 	if skill == null or skill.slot == null or profile.owned_skills.has(id) or profile.coins < skill.price:
 		return
-	if profile.total_stars() < skill.required_stars:
+	if not profile.is_content_unlocked(skill, DR.campaign):
 		return
 	profile.coins -= skill.price
 	profile.owned_skills.append(id)

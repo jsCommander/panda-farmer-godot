@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+[resource]
+script = ExtResource("data")
+id = "wounding_outgoing_down"
+display_name = "Ослабляющий удар"
+kind = 9
+power = 1
+duration = 2
+modified_stat = 5
+modifier_sign = -1
+requires_wound = true

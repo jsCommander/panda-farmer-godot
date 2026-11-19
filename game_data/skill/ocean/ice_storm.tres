@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_ewuqe"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_wave.tres" id="2_ewuqe"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_guard.tres" id="3_i5m57"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/ice_storm.png" id="4_888yk"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_1i7qe"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="6_gllnn"]
+
+[resource]
+script = ExtResource("5_1i7qe")
+display_name = "Ледяной шторм"
+description = "Бьёт всех врагов. Даёт себе щит, который поглощает урон и ломается."
+icon_texture = ExtResource("4_888yk")
+color = Color(0.22, 0.64, 0.82, 1)
+slot = ExtResource("6_gllnn")
+price = 225
+effects = Array[ExtResource("1_ewuqe")]([ExtResource("2_ewuqe"), ExtResource("3_i5m57")])
+id = "ocean_ice_storm"

@@ -1,10 +1,14 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bj4v2yq0py763"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_apfa7"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_hxhbs"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_apfa7"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_rhxhr"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_hxhbs"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_a7q6p"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/stellar_staff.tres" id="7_e7iap"]
+[ext_resource type="Resource" path="res://game_data/skill/space/star_rain.tres" id="8_dbf81"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="adjectives"]
 script = ExtResource("deck")
@@ -18,6 +22,15 @@ master_prompts = PackedStringArray("Эта звезда ярче той.", "Эт
 master_answers = PackedStringArray("This star is brighter than that one.", "This planet is farther away than that one.", "This moon is colder than that one.", "This rocket is bigger than that one.")
 id = "space_adjectives"
 
+[sub_resource type="Resource" id="Resource_e7iap"]
+script = ExtResource("6_a7q6p")
+content = ExtResource("7_e7iap")
+
+[sub_resource type="Resource" id="Resource_dbf81"]
+script = ExtResource("6_a7q6p")
+content = ExtResource("8_dbf81")
+stars = 3
+
 [resource]
 script = ExtResource("level")
 display_name = "Далёкие миры"
@@ -25,4 +38,5 @@ description = "Учимся описывать звёзды и планеты: �
 topic_tag = "Английский · прилагательные"
 encounter = ExtResource("balance")
 deck = SubResource("adjectives")
+rewards = Array[ExtResource("6_a7q6p")]([SubResource("Resource_e7iap"), SubResource("Resource_dbf81")])
 id = "space_adjectives"

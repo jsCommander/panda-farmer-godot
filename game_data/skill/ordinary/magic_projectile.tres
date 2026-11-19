@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/common/magic_projectile.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_projectile.tres" id="hit"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[resource]
+script = ExtResource("data")
+id = "magic_projectile"
+display_name = "Магический снаряд"
+description = "Каждый верный ответ: снаряд в первого живого врага. Усиливается магией, не призывом."
+icon_texture = ExtResource("art")
+ordinary_attack = true
+effects = Array[ExtResource("effect_type")]([ExtResource("hit")])

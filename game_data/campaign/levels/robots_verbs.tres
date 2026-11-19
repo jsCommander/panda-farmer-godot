@@ -1,10 +1,14 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dm6ef78bksm8w"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_bd76l"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_iiaui"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_bd76l"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_f215n"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_iiaui"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_5mrky"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/corrosion_emitter.tres" id="7_f28rh"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/insulation_breach.tres" id="8_0qna2"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="verbs"]
 script = ExtResource("deck")
@@ -18,6 +22,15 @@ master_prompts = PackedStringArray("Открой большую красную �
 master_answers = PackedStringArray("Open the big red door.", "Slowly push the heavy box.", "Press the small green button.", "Build a new door for the robot.")
 id = "robots_verbs"
 
+[sub_resource type="Resource" id="Resource_f215n"]
+script = ExtResource("6_5mrky")
+content = ExtResource("7_f28rh")
+
+[sub_resource type="Resource" id="Resource_5mrky"]
+script = ExtResource("6_5mrky")
+content = ExtResource("8_0qna2")
+stars = 3
+
 [resource]
 script = ExtResource("level")
 display_name = "Сборочный цех"
@@ -25,4 +38,5 @@ description = "Запускаем фабрику: открываем двери,
 topic_tag = "Английский · глаголы"
 encounter = ExtResource("balance")
 deck = SubResource("verbs")
+rewards = Array[ExtResource("6_5mrky")]([SubResource("Resource_f215n"), SubResource("Resource_5mrky")])
 id = "robots_verbs"

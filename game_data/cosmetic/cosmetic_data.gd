@@ -15,6 +15,8 @@ class_name CosmeticData extends BaseGameData
 @export_range(0, 10) var defense_bonus: int = 0
 @export_range(0, 100) var health_bonus: int = 0
 @export_range(0, 100) var required_stars: int = 0
+@export_range(0, 100) var magic_bonus: int = 0
+@export_range(0, 100) var summoning_bonus: int = 0
 
 
 # --- Public ---
@@ -25,6 +27,6 @@ func validate() -> PackedStringArray:
 		errors.append("Cosmetic requires id, texture and nonnegative price.")
 	if not Constants.CosmeticSlot.values().has(slot):
 		errors.append("Unknown cosmetic slot.")
-	if attack_bonus < 0 or defense_bonus < 0 or health_bonus < 0 or required_stars < 0:
+	if attack_bonus < 0 or defense_bonus < 0 or health_bonus < 0 or required_stars < 0 or magic_bonus < 0 or summoning_bonus < 0:
 		errors.append("Equipment stats and requirements must be nonnegative.")
 	return errors

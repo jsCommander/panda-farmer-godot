@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_kfqrq"]
+
+[resource]
+script = ExtResource("1_kfqrq")
+display_name = "Масштабируемый урон"
+target = 3
+power = 2
+scaling_stat = 2
+scaling = 2.0
+id = "distributed_magic_budget"

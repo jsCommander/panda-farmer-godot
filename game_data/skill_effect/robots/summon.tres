@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Resource" path="res://game_data/pet/robots/pet.tres" id="1_tvm6m"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="9_ywp5l"]
+
+[resource]
+script = ExtResource("9_ywp5l")
+display_name = "Призыв и развитие питомца"
+kind = 10
+target = 2
+pet = ExtResource("1_tvm6m")
+id = "summon_robots"

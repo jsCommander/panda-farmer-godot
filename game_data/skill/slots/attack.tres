@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 kind = 0
-display_name = "Атака"
+display_name = "Навык"
 icon_texture = ExtResource("art")
 trigger_text = "верных"
 threshold = 4

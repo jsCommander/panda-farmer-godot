@@ -1,0 +1,22 @@
+{
+  "grove_call": {"grip": [220, 415], "guide_start": [220, 415], "guide_end": [230, 338], "direction": [1, 0.05]},
+  "rootbreaker": {"grip": [210, 417], "guide_start": [210, 417], "guide_end": [230, 326], "direction": [1, 0.05]},
+  "spore_wand": {"grip": [187, 419], "guide_start": [187, 419], "guide_end": [207, 350], "direction": [1, 0.05]},
+  "thicket_staff": {"grip": [225, 417], "guide_start": [225, 417], "guide_end": [239, 333], "direction": [1, 0.05]},
+  "necropolis_bone_hammer": {"grip": [239, 402], "guide_start": [239, 402], "guide_end": [258, 296], "direction": [1, 0.05]},
+  "necropolis_decay_wand": {"grip": [202, 387], "guide_start": [202, 387], "guide_end": [212, 299], "direction": [1, 0.05]},
+  "necropolis_necromancer_lantern": {"grip": [270, 78], "guide_start": [270, 78], "guide_end": [256, 432], "direction": [0, 1]},
+  "necropolis_soul_staff": {"grip": [259, 405], "guide_start": [259, 405], "guide_end": [246, 304], "direction": [1, 0.05]},
+  "ocean_anchor_hammer": {"grip": [255, 410], "guide_start": [255, 410], "guide_end": [258, 317], "direction": [1, 0.05]},
+  "ocean_jelly_wand": {"grip": [245, 410], "guide_start": [245, 410], "guide_end": [245, 345], "direction": [1, 0.05]},
+  "ocean_summoning_shell": {"grip": [250, 407], "guide_start": [250, 407], "guide_end": [250, 337], "direction": [1, 0.05]},
+  "ocean_tide_wand": {"grip": [239, 414], "guide_start": [239, 414], "guide_end": [239, 343], "direction": [1, 0.05]},
+  "robots_corrosion_emitter": {"grip": [254, 410], "guide_start": [254, 410], "guide_end": [252, 331], "direction": [1, 0.05]},
+  "robots_drone_remote": {"grip": [185, 425], "guide_start": [185, 425], "guide_end": [270, 80], "direction": [1, 0.05]},
+  "robots_electro_hammer": {"grip": [243, 403], "guide_start": [243, 403], "guide_end": [247, 300], "direction": [1, 0.05]},
+  "robots_tesla_coil": {"grip": [257, 403], "guide_start": [257, 403], "guide_end": [255, 331], "direction": [1, 0.05]},
+  "space_eclipse_wand": {"grip": [242, 408], "guide_start": [242, 408], "guide_end": [254, 315], "direction": [1, 0.05]},
+  "space_meteor_hammer": {"grip": [211, 407], "guide_start": [211, 407], "guide_end": [263, 147], "direction": [1, 0.05]},
+  "space_orbital_beacon": {"grip": [190, 420], "guide_start": [190, 420], "guide_end": [278, 148], "direction": [1, -0.15]},
+  "space_stellar_staff": {"grip": [255, 415], "guide_start": [255, 415], "guide_end": [259, 316], "direction": [1, 0.05]}
+}

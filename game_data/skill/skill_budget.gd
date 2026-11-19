@@ -10,13 +10,16 @@ class_name SkillBudget extends Resource
 @export var ricochet_cost: float = 1.3333333333
 @export var reference_enemies: int = 3
 @export var periodic_damage_cost: float = 1.0
+@export var modifier_cost: float = 1.0
+@export var summon_cost: float = 4.0
+@export var reference_stat: float = 1.0
 
 
 # --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	for weight: float in [damage_cost, healing_cost, shield_cost, hint_cost, freeze_cost, ricochet_cost, periodic_damage_cost]:
+	for weight: float in [damage_cost, healing_cost, shield_cost, hint_cost, freeze_cost, ricochet_cost, periodic_damage_cost, modifier_cost, summon_cost, reference_stat]:
 		if not is_finite(weight) or weight <= 0:
 			errors.append("Point costs must be positive and finite.")
 	if reference_enemies != 3:
@@ -30,20 +33,25 @@ func cost(skill: SkillData) -> float:
 		if effect == null:
 			continue
 		var targets: int = reference_enemies if effect.target == SkillEffectData.Target.ALL_OPPONENTS else 1
+		var power: float = effect.power + effect.scaling * reference_stat + effect.damage_per_debuff
 		match effect.kind:
 			SkillEffectData.Kind.DAMAGE:
 				var weight: float = ricochet_cost if effect.target == SkillEffectData.Target.WEAKEST_OPPONENTS else damage_cost
-				total += effect.power * targets * weight
+				total += power * targets * weight
 			SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN:
-				total += effect.power * effect.duration * targets * periodic_damage_cost
+				total += power * effect.duration * targets * periodic_damage_cost
 			SkillEffectData.Kind.HEAL:
-				total += effect.power * targets * healing_cost
+				total += power * targets * healing_cost
 			SkillEffectData.Kind.SHIELD:
-				total += effect.power * targets * shield_cost
+				total += power * targets * shield_cost
 			SkillEffectData.Kind.HINT:
 				total += effect.duration * hint_cost
 			SkillEffectData.Kind.FREEZE:
 				total += effect.duration * freeze_cost
 			SkillEffectData.Kind.REFLECT:
-				total += effect.power * effect.duration * damage_cost
+				total += power * effect.duration * damage_cost
+			SkillEffectData.Kind.MODIFY_STAT:
+				total += power * effect.duration * targets * modifier_cost
+			SkillEffectData.Kind.SUMMON:
+				total += summon_cost
 	return total

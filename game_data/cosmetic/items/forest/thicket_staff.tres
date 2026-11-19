@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forest/thicket_staff.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "thicket_staff"
+display_name = "Посох чащи"
+description = "Природная магия усиливает снаряды, заклинания и периодический урон, но не физические удары."
+slot = 1
+price = 70
+texture = ExtResource("art")
+magic_bonus = 2
+health_bonus = 1
+item_scale = Vector2(0.62, 0.62)
+offset = Vector2(12.661, -44.594)
+rotation_degrees = -9.463

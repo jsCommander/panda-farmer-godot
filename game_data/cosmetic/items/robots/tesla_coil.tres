@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1_l1kqj"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/tesla_coil.png" id="2_2ie8u"]
+
+[resource]
+script = ExtResource("1_l1kqj")
+display_name = "Катушка Теслы"
+description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+slot = 1
+price = 110
+texture = ExtResource("2_2ie8u")
+offset = Vector2(3.319, -29.238)
+item_scale = Vector2(0.62, 0.62)
+rotation_degrees = 1.59
+health_bonus = 1
+magic_bonus = 2
+id = "robots_tesla_coil"

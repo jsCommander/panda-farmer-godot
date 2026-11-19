@@ -39,7 +39,7 @@ func refresh() -> void:
 	var unlocked: bool = PD.profile.is_zone_unlocked(_index, DR.campaign)
 	disabled = not unlocked
 	stars_label.text = BattleBalance.stars_text(PD.profile.stars.get(_zone.id, 0))
-	status_label.text = "В бой  →" if unlocked else "Нужно %d ★ всего" % _zone.required_stars
+	status_label.text = "В бой  →" if unlocked else "Пройди предыдущую зону, включая босса"
 	if not unlocked and PD.profile.incomplete_zone_before(_index, DR.campaign) != null:
 		status_label.text = "Сначала все уровни предыдущих зон на 1 ★"
 	modulate = Color.WHITE if unlocked else Color(0.82, 0.85, 0.83, 0.88)

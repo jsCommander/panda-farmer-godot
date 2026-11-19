@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_b6ens"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/robots/summon.tres" id="2_mrqqt"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_ufp8k"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/robots/launch_drone.png" id="10_it8sx"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_1yxwm"]
+
+[resource]
+script = ExtResource("4_ufp8k")
+display_name = "Запуск дрона"
+description = "Один питомец: Искра → Разряд → Громовой дрон. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
+icon_texture = ExtResource("10_it8sx")
+color = Color(0.32, 0.65, 0.88, 1)
+visual = 7
+slot = ExtResource("11_1yxwm")
+price = 145
+effects = Array[ExtResource("1_b6ens")]([ExtResource("2_mrqqt")])
+id = "robots_launch_drone"

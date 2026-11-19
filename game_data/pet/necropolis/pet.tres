@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PetData" format=3]
+
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="1_02kmr"]
+[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="2_uf5j3"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="3_gv1ai"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="4_iv8si"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_1.png" id="5_nht3h"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_2.png" id="6_dgsqd"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_3.png" id="7_ru0qi"]
+[ext_resource type="Script" path="res://game_data/pet/pet_data.gd" id="8_122by"]
+
+[sub_resource type="Resource" id="Resource_rqkdo"]
+script = ExtResource("1_02kmr")
+display_name = "Скелетик"
+rig_scene = ExtResource("2_uf5j3")
+texture = ExtResource("5_nht3h")
+attack = 4
+skills = Array[ExtResource("3_gv1ai")]([ExtResource("4_iv8si")])
+id = "necropolis_pet_form_1"
+max_health = 3
+
+[sub_resource type="Resource" id="Resource_hd1p7"]
+script = ExtResource("1_02kmr")
+display_name = "Костяной страж"
+rig_scene = ExtResource("2_uf5j3")
+texture = ExtResource("6_dgsqd")
+attack = 5
+skills = Array[ExtResource("3_gv1ai")]([ExtResource("4_iv8si")])
+id = "necropolis_pet_form_2"
+max_health = 4
+
+[sub_resource type="Resource" id="Resource_xaje3"]
+script = ExtResource("1_02kmr")
+display_name = "Костяной рыцарь"
+rig_scene = ExtResource("2_uf5j3")
+texture = ExtResource("7_ru0qi")
+attack = 6
+skills = Array[ExtResource("3_gv1ai")]([ExtResource("4_iv8si")])
+id = "necropolis_pet_form_3"
+max_health = 5
+
+[resource]
+script = ExtResource("8_122by")
+display_name = "Скелетик"
+forms = Array[ExtResource("1_02kmr")]([SubResource("Resource_rqkdo"), SubResource("Resource_hd1p7"), SubResource("Resource_xaje3")])
+id = "necropolis_pet"

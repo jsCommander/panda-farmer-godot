@@ -6,6 +6,11 @@
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="reward_type"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/forest/druid_wreath.tres" id="reward_item"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/forest_awakening.tres" id="reward_skill"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/contagion.tres" id="reward_skill2"]
+
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
 title = "Пропавшие слова"
@@ -18,6 +23,19 @@ master_prompts = PackedStringArray("Кролик вышел на поляну и
 master_answers = PackedStringArray("grass", "tree", "water", "branch")
 id = "forest_gaps"
 
+[sub_resource type="Resource" id="item_unlock"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_item")
+stars = 2
+[sub_resource type="Resource" id="skill_unlock"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_skill")
+stars = 3
+[sub_resource type="Resource" id="skill_unlock2"]
+script = ExtResource("reward_type")
+content = ExtResource("reward_skill2")
+stars = 3
+
 [resource]
 script = ExtResource("level")
 display_name = "Пропавшие слова"
@@ -26,3 +44,4 @@ topic_tag = "Английский · слово в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
 id = "forest_gaps"
+rewards = Array[ExtResource("reward_type")]([SubResource("item_unlock"), SubResource("skill_unlock"), SubResource("skill_unlock2")])

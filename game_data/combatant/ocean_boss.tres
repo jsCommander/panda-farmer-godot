@@ -1,8 +1,9 @@
 [gd_resource type="Resource" script_class="CombatantData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="data"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/boss_kraken.svg" id="art"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/ocean/phase_1.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/ocean/phase_1_weakened.png" id="down"]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/deep_pressure.tres" id="skill"]
@@ -17,3 +18,6 @@ defense = 4
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+overhead_offset = Vector2(0, -570)
+impact_offset = Vector2(0, -275)

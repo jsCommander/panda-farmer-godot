@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_n8dus"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_wave.tres" id="2_suh1u"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/tide.png" id="3_5kfv6"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_uc5qm"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="5_6lrr6"]
+
+[resource]
+script = ExtResource("4_uc5qm")
+display_name = "Прилив"
+description = "Бьёт всех врагов."
+icon_texture = ExtResource("3_5kfv6")
+color = Color(0.22, 0.64, 0.82, 1)
+slot = ExtResource("5_6lrr6")
+price = 165
+effects = Array[ExtResource("1_n8dus")]([ExtResource("2_suh1u")])
+id = "ocean_tide"

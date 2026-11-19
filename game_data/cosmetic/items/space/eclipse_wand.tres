@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1_p30kf"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/eclipse_wand.png" id="2_5n2of"]
+
+[resource]
+script = ExtResource("1_p30kf")
+display_name = "Жезл затмения"
+description = "Магия для периодического урона и заклинаний; без классовых ограничений."
+slot = 1
+price = 220
+texture = ExtResource("2_5n2of")
+offset = Vector2(-0.041, -34.998)
+item_scale = Vector2(0.62, 0.62)
+rotation_degrees = -7.353
+health_bonus = 3
+magic_bonus = 5
+id = "space_eclipse_wand"

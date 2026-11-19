@@ -46,8 +46,8 @@ func _test_fixed_stats() -> void:
 				_check(part.id == level.id and part.max_health == entry.max_health
 					and part.attack == entry.attack and part.defense == entry.defense and part.skills == entry.skills,
 					"Boss parts and book share identity and stats: " + level.id)
-	_check(DR.enemies["numbers_dice"].max_health > source.max_health
-		and DR.enemies["numbers_dice"].attack > source.attack,
+	_check(DR.enemies["necropolis_skeleton"].max_health > source.max_health
+		and DR.enemies["necropolis_skeleton"].attack > source.attack,
 		"Later islands introduce stronger species, not scaled versions of the same enemy")
 	_check(source.max_health == 10 and source.defense == 0, "Authored templates are not mutated")
 

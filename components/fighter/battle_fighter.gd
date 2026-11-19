@@ -77,6 +77,7 @@ func configure(data: CombatantData, slot: int) -> void:
 	if _illustrated_rig != null:
 		_illustrated_rig.configure(data.texture)
 	shield.hide()
+	status_effects.display_modifiers([])
 	show_statuses()
 	floating_feedback.hide()
 	name_label.text = data.display_name if slot < 0 else ""
@@ -122,6 +123,11 @@ func mark_answer(color: Color) -> void:
 	answer_button.modulate = color.lightened(0.35)
 
 
+func highlight_target(active: bool) -> void:
+	shadow.color = Color(0.94, 0.71, 0.18, 0.8) if active else Color(0.08, 0.1, 0.08, 0.4)
+	health_display.modulate = Color(1.0, 0.85, 0.32) if active else Color.WHITE
+
+
 func show_health(current: int) -> void:
 	_health = current
 	health_display.display(current, _data.max_health)
@@ -157,6 +163,13 @@ func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
 
 func effect_position() -> Vector2:
 	return position + _data.impact_offset * scale
+
+
+func show_stat_statuses(effects: Array[BattleStatusEffect]) -> void:
+	if _health > 0:
+		status_effects.display_modifiers(effects)
+	else:
+		status_effects.display_modifiers([])
 
 
 func home_effect_position() -> Vector2:

@@ -15,6 +15,7 @@ class_name CampaignLevelData extends BaseGameData
 @export var boss_overhead_offset: Vector2 = Vector2(0, -425)
 @export var boss_combatant: CombatantData
 @export var boss_phases: Array[BossPhaseData] = []
+@export var rewards: Array[ContentRewardData] = []
 
 
 # --- Public ---

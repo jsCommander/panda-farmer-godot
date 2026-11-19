@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/equipment_fit_test.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
+
+[node name="EquipmentFitTest" type="Node"]
+script = ExtResource("script")
+
+[node name="Portrait" type="SubViewport" parent="."]
+unique_name_in_owner = true
+size = Vector2i(640, 800)
+own_world_2d = true
+render_target_update_mode = 4
+
+[node name="Background" type="ColorRect" parent="Portrait"]
+offset_right = 640.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="PandaRig" parent="Portrait" instance=ExtResource("panda")]
+unique_name_in_owner = true
+position = Vector2(340, 450)
+scale = Vector2(1, 1)
+follow_profile = false

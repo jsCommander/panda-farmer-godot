@@ -3,20 +3,20 @@
 [ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/learning/decks/nature.tres" id="3"]
 [ext_resource type="Resource" path="res://game_data/combatant/panda.tres" id="4"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_dice.tres" id="dice"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_compass.tres" id="compass"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_abacus.tres" id="abacus"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_calculator.tres" id="calculator"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_ruler.tres" id="ruler"]
-[ext_resource type="Resource" path="res://game_data/combatant/numbers_plus.tres" id="plus"]
+[ext_resource type="Resource" path="res://game_data/combatant/necropolis/skeleton.tres" id="dice"]
+[ext_resource type="Resource" path="res://game_data/combatant/necropolis/ghost.tres" id="compass"]
+[ext_resource type="Resource" path="res://game_data/combatant/necropolis/ghoul.tres" id="abacus"]
+[ext_resource type="Resource" path="res://game_data/combatant/necropolis/bone_guard.tres" id="calculator"]
+[ext_resource type="Resource" path="res://game_data/combatant/necropolis/bat.tres" id="ruler"]
+[ext_resource type="Resource" path="res://game_data/combatant/necropolis/apprentice.tres" id="plus"]
 [ext_resource type="Resource" path="res://game_data/battle/default_feedback.tres" id="8"]
 [ext_resource type="Resource" path="res://game_data/campaign/default_rewards.tres" id="9"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/numbers_square.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
 
 [resource]
 script = ExtResource("1")
 id = "numbers"
-title = "Город чисел"
+title = "Некрополь"
 background_texture = ExtResource("background")
 deck = ExtResource("3")
 player = ExtResource("4")

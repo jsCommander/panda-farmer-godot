@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_g3g6w"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="2_ivcei"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_dot_vulnerability.tres" id="3_6wv3g"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_outgoing_down.tres" id="4_c5uep"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/space/collapse.png" id="5_fn6xl"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="6_jword"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="7_2e8vp"]
+
+[resource]
+script = ExtResource("6_jword")
+display_name = "Коллапс"
+description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Усиливает всех противников: уязвимость к яду и ожогу. Ослабляет всех противников: наносимый урон."
+icon_texture = ExtResource("5_fn6xl")
+color = Color(0.62, 0.45, 0.86, 1)
+visual = 10
+slot = ExtResource("7_2e8vp")
+price = 290
+effects = Array[ExtResource("1_g3g6w")]([ExtResource("2_ivcei"), ExtResource("3_6wv3g"), ExtResource("4_c5uep")])
+id = "space_collapse"

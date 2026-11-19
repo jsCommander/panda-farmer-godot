@@ -1,28 +1,48 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cb2hip38kg5n8"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_s5tob"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_exo75"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_nf4jr"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_s5tob"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_exo75"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_qog7c"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/spirit_crown.tres" id="7_bi2yk"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/spectral_storm.tres" id="8_bqm62"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/great_curse.tres" id="9_ko616"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="gaps"]
 script = ExtResource("deck")
-title = "Числа по-английски"
+title = "Пропавшие заклинания"
 instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Один плюс ноль — это ___.", "В одной паре ___ предмета.", "У треугольника ___ стороны.", "У квадрата ___ стороны.", "Два плюс три — это ___.", "Три плюс три — это ___.", "В неделе ___ дней.", "Четыре плюс четыре — это ___.")
-answers = PackedStringArray("one", "two", "three", "four", "five", "six", "seven", "eight")
-challenge_prompts = PackedStringArray("Девять плюс три — это ___.", "Двадцать минус семь — это ___.", "Три умножить на пять — это ___.", "Четыре умножить на четыре — это ___.")
-challenge_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
-master_prompts = PackedStringArray("Семь плюс восемь минус три — это ___.", "Четыре умножить на четыре минус три — это ___.", "Три умножить на шесть минус три — это ___.", "Двадцать минус восемь плюс четыре — это ___.")
-master_answers = PackedStringArray("twelve", "thirteen", "fifteen", "sixteen")
+prompts = PackedStringArray("Свеча горит и даёт ___ комнате.", "Замок открывает маленький ___.", "После заката наступает тёмная ___.", "Скелет состоит из крепких ___.", "За камнем от солнца прячется его ___.", "Высоко над воротами стоит каменная ___.", "Над башней летает летучая ___.", "Тихий прозрачный дух — это ___.")
+answers = PackedStringArray("light", "key", "night", "bones", "shadow", "tower", "bat", "ghost")
+challenge_prompts = PackedStringArray()
+challenge_answers = PackedStringArray()
+master_prompts = PackedStringArray()
+master_answers = PackedStringArray()
 id = "numbers_gaps"
+
+[sub_resource type="Resource" id="Resource_bi2yk"]
+script = ExtResource("6_qog7c")
+content = ExtResource("7_bi2yk")
+
+[sub_resource type="Resource" id="Resource_bqm62"]
+script = ExtResource("6_qog7c")
+content = ExtResource("8_bqm62")
+stars = 3
+
+[sub_resource type="Resource" id="Resource_ko616"]
+script = ExtResource("6_qog7c")
+content = ExtResource("9_ko616")
+stars = 3
 
 [resource]
 script = ExtResource("level")
-display_name = "Числа по-английски"
-description = "В русских фразах пропали числа. Выбери английское слово вместо пропуска, а не цифру."
-topic_tag = "Английский · числа в контексте"
+display_name = "Пропавшие заклинания"
+description = "Верни английские слова в фразы о свечах, ключах, костях и тенях."
+topic_tag = "Английский · слова в контексте"
 encounter = ExtResource("balance")
 deck = SubResource("gaps")
+rewards = Array[ExtResource("6_qog7c")]([SubResource("Resource_bi2yk"), SubResource("Resource_bqm62"), SubResource("Resource_ko616")])
 id = "numbers_gaps"

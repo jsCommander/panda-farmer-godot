@@ -4,6 +4,7 @@ extends BaseSignalBus
 
 signal answer_selected(slot: int)
 signal skill_use_requested(slot: int)
+signal skill_preview_requested(slot: int)
 signal challenge_selected(accepted: bool)
 signal restart_requested
 signal battle_started(config: BattleData)
@@ -49,6 +50,7 @@ func _get_debug_signals() -> Array[Signal]:
 	return [
 		answer_selected,
 		skill_use_requested,
+		skill_preview_requested,
 		challenge_selected,
 		restart_requested,
 		battle_started,

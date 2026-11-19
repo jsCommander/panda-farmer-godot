@@ -12,6 +12,7 @@ var owned_skills: Array[String] = []
 var last_zone: String = ""
 var last_level: String = ""
 var encountered_enemies: Dictionary[String, int] = {}
+var ordinary_attack: String = "basic_attack"
 
 
 # --- Public ---
@@ -71,6 +72,10 @@ func restore(data: Dictionary, campaign: CampaignData,
 			if saved_id is String and owned_skills.has(saved_id) and all_skills[saved_id].slot.kind == slot:
 				id = saved_id
 		skill_slots.append(id)
+	ordinary_attack = "basic_attack"
+	var saved_attack: Variant = data.get("ordinary_attack", "basic_attack")
+	if saved_attack is String and all_skills.has(saved_attack) and all_skills[saved_attack].ordinary_attack:
+		ordinary_attack = saved_attack
 	last_zone = data.get("last_zone", "") if data.get("last_zone", "") is String else ""
 	last_level = data.get("last_level", "") if data.get("last_level", "") is String else ""
 	# V1/V2 zone ids are retained as the first level ids of the first four new zones.
@@ -95,7 +100,7 @@ func serialize() -> Dictionary:
 		"owned_cosmetics": owned_cosmetics.duplicate(), "equipped_cosmetics": equipped,
 		"skill_slots": skill_slots.duplicate(), "owned_skills": owned_skills.duplicate(),
 		"last_zone": last_zone, "last_level": last_level,
-		"encountered_enemies": encountered_enemies.duplicate()}
+		"encountered_enemies": encountered_enemies.duplicate(), "ordinary_attack": ordinary_attack}
 
 
 func total_stars() -> int:
@@ -105,10 +110,15 @@ func total_stars() -> int:
 	return total
 
 
+func is_content_unlocked(content: BaseGameData, campaign: CampaignData) -> bool:
+	var rule: Dictionary = ProgressionUtils.requirement(content, campaign)
+	return rule.is_empty() or stars.get(rule.level.id, 0) >= rule.stars
+
+
 func is_zone_unlocked(index: int, campaign: CampaignData) -> bool:
 	if index < 0 or index >= campaign.zones.size():
 		return false
-	return incomplete_zone_before(index, campaign) == null and total_stars() >= campaign.zones[index].required_stars
+	return incomplete_zone_before(index, campaign) == null
 
 
 func completed_levels(zone: ZoneData) -> int:

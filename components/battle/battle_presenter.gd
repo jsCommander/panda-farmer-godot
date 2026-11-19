@@ -17,6 +17,7 @@ const BOSS_FORMATION: Array[Vector2] = [Vector2(950, 642), Vector2(950, 932),
 @onready var boss_body: Sprite2D = %BossBody
 @onready var hit_stop: HitStop = %HitStop
 @onready var boss_phase_effect: BossPhaseEffect = %BossPhaseEffect
+@onready var pet: BattlePet = %Pet
 
 # --- State ---
 
@@ -28,6 +29,7 @@ var _dropped: Array[bool] = []
 var _home_positions: Array[Vector2] = []
 var _home_scales: Array[Vector2] = []
 var _phase_animation_key: Vector2i = Vector2i(-1, -1)
+var _session: BattleSession
 
 # --- Lifecycle ---
 
@@ -39,6 +41,7 @@ func _ready() -> void:
 	SB.turn_started.connect(_on_turn_started)
 	SB.battle_changed.connect(_on_battle_changed)
 	SB.battle_finished.connect(_on_battle_finished)
+	SB.skill_preview_requested.connect(_on_skill_preview_requested)
 
 # --- Handlers ---
 
@@ -57,6 +60,7 @@ func _on_battle_started(config: BattleData) -> void:
 	combat_effect.cancel()
 	boss_phase_effect.cancel()
 	player.configure(config.player, -1)
+	pet.reset()
 	_generations.clear()
 	_dropped.clear()
 	for slot: int in enemies.size():
@@ -69,15 +73,18 @@ func _on_battle_started(config: BattleData) -> void:
 
 
 func _on_battle_changed(session: BattleSession) -> void:
+	_session = session
 	var phased: bool = not _config.boss_phases.is_empty()
 	boss_body.visible = not phased and session.is_boss_pack()
 	if _generations[0] != session.enemy_generations[0] and session.pack_healing_received > 0:
 		player.impact("+%d" % session.pack_healing_received, _config.feedback.hit_color,
 			_config.impact_effect_duration, false, HEAL_ICON)
 	player.show_health(session.player_health)
+	pet.display(session.pet)
 	player.show_statuses(session.shield, 0, session.reflect_charges,
 		session.hint_charges + int(session.hint_visible), session.player_burn_turns, session.player_poison_turns,
 		_player_poison_particle())
+	player.show_stat_statuses(session.stat_statuses())
 	for slot: int in session.enemy_health.size():
 		if _generations[slot] != session.enemy_generations[slot]:
 			_generations[slot] = session.enemy_generations[slot]
@@ -98,6 +105,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 		enemies[slot].show_health(session.enemy_health[slot])
 		enemies[slot].show_statuses(0, session.freeze_charges, 0, 0,
 			session.enemy_burn_turns[slot], session.enemy_poison_turns[slot])
+		enemies[slot].show_stat_statuses(session.stat_statuses(slot))
 	if phased and session.state in [Constants.BattleState.BOSS_TRANSITION, Constants.BattleState.BOSS_SUMMONING]:
 		var key: Vector2i = Vector2i(session.pack_index, session.state)
 		if key != _phase_animation_key:
@@ -106,11 +114,14 @@ func _on_battle_changed(session: BattleSession) -> void:
 
 
 func _on_turn_started(turn: BattleTurn) -> void:
+	_on_skill_preview_requested(-1)
 	_dropped.fill(false)
 	var target: BattleFighter = enemies[turn.target_slot]
 	var counter: BattleFighter = enemies[turn.counter_slot] if turn.counter_slot >= 0 else target
 	var boss_counter: bool = not _config.boss_phases.is_empty() and turn.counter_slot == Constants.BOSS_SLOT
 	var contact: Vector2 = target.home_position + Vector2(-230, 0)
+	var counter_contact: Vector2 = pet.position if turn.counter_targets_pet else player.home_position
+	var counter_impact: Vector2 = pet.effect_position() if turn.counter_targets_pet else player.home_effect_position()
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if turn.is_correct and not turn.is_skill_action:
@@ -125,6 +136,11 @@ func _on_turn_started(turn: BattleTurn) -> void:
 	elif not turn.is_skill_action:
 		# Dedicated wrong-answer feedback, even when a shield/freeze blocks damage.
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
+	if turn.pet_target_slot >= 0:
+		_sequence.tween_callback(func() -> void: pet.strike(_config.approach_duration + _config.impact_duration))
+		_sequence.tween_interval(_config.approach_duration)
+		_sequence.tween_callback(_pet_impact.bind(turn))
+		_sequence.tween_interval(_config.impact_duration)
 	for activation: SkillActivation in turn.skills:
 		_sequence.tween_callback(_present_skill.bind(activation))
 		var duration: float = _config.ultimate_duration if activation.skill.slot.kind == Constants.SkillKind.ULTIMATE else _config.skill_duration
@@ -137,9 +153,9 @@ func _on_turn_started(turn: BattleTurn) -> void:
 				_sequence.tween_callback(_present_boss_attack.bind(turn))
 			else:
 				_sequence.tween_callback(func() -> void: combat_effect.dash(counter.home_effect_position(),
-					player.home_effect_position() + Vector2(220, 0), _config.approach_duration, _config.feedback.hurt_color))
+					counter_impact + Vector2(140, 0), _config.approach_duration, _config.feedback.hurt_color))
 			if not boss_body.visible and not boss_counter:
-				_sequence.tween_property(counter, "position", player.home_position + Vector2(220, 0), _config.approach_duration)
+				_sequence.tween_property(counter, "position", counter_contact + Vector2(220, 0), _config.approach_duration)
 			else:
 				_sequence.tween_interval(_config.approach_duration)
 		_sequence.tween_callback(_counter_impact.bind(turn))
@@ -160,12 +176,26 @@ func _on_turn_started(turn: BattleTurn) -> void:
 	if turn.player_poison_damage > 0:
 		_sequence.tween_callback(_present_player_ailment.bind(turn, false))
 		_sequence.tween_interval(_config.status_tick_duration)
+	if turn.pet_burn_damage > 0:
+		_sequence.tween_callback(_present_pet_ailment.bind(turn, true))
+		_sequence.tween_interval(_config.status_tick_duration)
+	if turn.pet_poison_damage > 0:
+		_sequence.tween_callback(_present_pet_ailment.bind(turn, false))
+		_sequence.tween_interval(_config.status_tick_duration)
 	_sequence.tween_interval(_config.feedback_duration)
 	_sequence.tween_callback(func() -> void: SB.turn_presented.emit(turn.battle_id, turn.action_id))
 
 
 func _on_battle_finished(session: BattleSession) -> void:
 	AM.play_battle_sfx(Constants.Sfx.WIN if session.state == Constants.BattleState.VICTORY else Constants.Sfx.LOSE)
+
+
+func _on_skill_preview_requested(slot: int) -> void:
+	var targets: Array[int] = []
+	if _session != null:
+		targets = _session.skill_targets(slot)
+	for index: int in enemies.size():
+		enemies[index].highlight_target(targets.has(index))
 
 # --- Public ---
 
@@ -179,6 +209,15 @@ func shake(strength: float) -> void:
 
 # --- Private ---
 
+func _pet_impact(turn: BattleTurn) -> void:
+	var target: BattleFighter = enemies[turn.pet_target_slot]
+	target.show_health(turn.pet_enemy_health[turn.pet_target_slot])
+	target.impact("−%d" % turn.pet_damage, _config.feedback.hit_color, _config.impact_duration, false, null, true)
+	combat_effect.burst(target.effect_position(), _config.feedback.hit_color, _config.impact_effect_duration, 0.7)
+	AM.play_battle_sfx(Constants.Sfx.HIT)
+	_drop_bounty(turn.pet_target_slot, turn.pet_enemy_health[turn.pet_target_slot])
+
+
 func _present_boss_phase(session: BattleSession) -> void:
 	var boss: BattleFighter = enemies[Constants.BOSS_SLOT]
 	var presentation_state: Constants.BattleState = session.state
@@ -187,7 +226,8 @@ func _present_boss_phase(session: BattleSession) -> void:
 		var duration: float = _config.boss_phases[session.pack_index].transformation_duration
 		_sequence.tween_interval(0.18)
 		_sequence.tween_callback(func() -> void:
-			boss_phase_effect.transform_form(boss.home_effect_position(), duration)
+			boss_phase_effect.transform_form(boss.home_effect_position(), duration,
+				_config.boss_phases[session.pack_index].transition_particle)
 			AM.play_battle_sfx(Constants.Sfx.ULTIMATE))
 		_sequence.tween_interval(duration * 0.65)
 		_sequence.tween_callback(boss.flash_visual)
@@ -197,7 +237,8 @@ func _present_boss_phase(session: BattleSession) -> void:
 		for slot: int in _config.boss_phases[session.pack_index].helpers.size():
 			targets.append(enemies[slot].home_effect_position())
 		boss.punch(0.35)
-		boss_phase_effect.summon(boss.home_effect_position(), targets, 0.7)
+		boss_phase_effect.summon(boss.home_effect_position(), targets, 0.7,
+			_config.boss_phases[session.pack_index].transition_particle)
 		_sequence.tween_interval(0.25)
 		for slot: int in targets.size():
 			_sequence.tween_callback(_summon_helper.bind(slot))
@@ -208,7 +249,9 @@ func _present_boss_phase(session: BattleSession) -> void:
 
 
 func _summon_helper(slot: int) -> void:
-	combat_effect.burst(enemies[slot].home_effect_position(), Color.WHITE, 0.35, 1.0, BattleParticleArt.HEAL_LEAF)
+	var particle: Texture2D = _config.boss_phases[_phase_animation_key.x].transition_particle
+	combat_effect.burst(enemies[slot].home_effect_position(), Color.WHITE, 0.35, 1.0,
+		particle if particle != null else BattleParticleArt.HEAL_LEAF)
 	AM.play_battle_sfx(Constants.Sfx.SPAWN)
 	enemies[slot].show()
 	enemies[slot].arrive(0.22)
@@ -217,7 +260,8 @@ func _summon_helper(slot: int) -> void:
 func _present_boss_attack(turn: BattleTurn) -> void:
 	var phase: BossPhaseData = _config.boss_phases[_phase_animation_key.x]
 	enemies[turn.counter_slot].punch(_config.approach_duration)
-	boss_phase_effect.attack(enemies[turn.counter_slot].home_effect_position(), player.home_effect_position(),
+	var destination: Vector2 = pet.effect_position() if turn.counter_targets_pet else player.home_effect_position()
+	boss_phase_effect.attack(enemies[turn.counter_slot].home_effect_position(), destination,
 		phase.attack_particle, _config.approach_duration + _config.impact_duration, _phase_animation_key.x + 1)
 
 
@@ -248,16 +292,21 @@ func _counter_impact(turn: BattleTurn) -> void:
 		AM.play_battle_sfx(Constants.Sfx.FREEZE)
 		return
 	enemies[turn.counter_slot].punch(_config.impact_duration)
-	var protected: bool = turn.player_damage == 0
+	var damage: int = turn.pet_damage_taken if turn.counter_targets_pet else turn.player_damage
+	var protected: bool = damage == 0
 	player.show_health(turn.counter_player_health)
 	SB.player_health_presented.emit(turn.counter_player_health)
-	player.impact(str(turn.absorbed_damage) if protected else "−%d" % turn.player_damage,
-		_config.feedback.block_color if protected else _config.feedback.hurt_color,
-		_config.impact_duration, protected, SHIELD_ICON if protected else null, not protected)
+	if turn.counter_targets_pet:
+		pet.show_health(turn.counter_pet_health)
+		pet.impact(_config.feedback.hurt_color, _config.impact_duration)
+	else:
+		player.impact(str(turn.absorbed_damage) if protected else "−%d" % damage,
+			_config.feedback.block_color if protected else _config.feedback.hurt_color,
+			_config.impact_duration, protected, SHIELD_ICON if protected else null, not protected)
 	AM.play_battle_sfx(Constants.Sfx.COUNTER)
 	var particle: Texture2D = _config.boss_phases[_phase_animation_key.x].attack_particle \
 		if not _config.boss_phases.is_empty() and turn.counter_slot == Constants.BOSS_SLOT else BattleParticleArt.IMPACT
-	combat_effect.burst(player.effect_position(),
+	combat_effect.burst(pet.effect_position() if turn.counter_targets_pet else player.effect_position(),
 		_config.feedback.block_color if protected else _config.feedback.hurt_color, _config.impact_effect_duration, 1.0, particle)
 	shake(_config.shake_strength * 0.7)
 	if turn.reflected_damage > 0:
@@ -281,6 +330,15 @@ func _present_player_ailment(turn: BattleTurn, burning: bool) -> void:
 	var poison_particle: Texture2D = _player_poison_particle()
 	combat_effect.burst(player.effect_position(), color, _config.status_tick_duration, 0.65,
 		BattleParticleArt.FLAME if burning else (poison_particle if poison_particle != null else BattleParticleArt.POISON_BUBBLE))
+	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
+
+
+func _present_pet_ailment(turn: BattleTurn, burning: bool) -> void:
+	var color: Color = Color("ef792c") if burning else Color("72a943")
+	pet.show_health(turn.after_pet_burn_health if burning else turn.pet_health)
+	pet.impact(color, _config.status_tick_duration)
+	combat_effect.burst(pet.effect_position(), color, _config.status_tick_duration, 0.65,
+		BattleParticleArt.FLAME if burning else BattleParticleArt.POISON_BUBBLE)
 	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
 
 
@@ -345,6 +403,11 @@ func _skill_impact(activation: SkillActivation) -> void:
 	if activation.skill.has_effect(SkillEffectData.Kind.REFLECT):
 		player.impact("+%d" % activation.skill.effect_duration(SkillEffectData.Kind.REFLECT), activation.skill.color,
 			_config.impact_effect_duration, false, activation.skill.icon_texture)
+	if activation.pet_state != null:
+		pet.display(activation.pet_state)
+		if activation.pet_healing > 0:
+			pet.impact(Color.GREEN, _config.impact_effect_duration)
+			combat_effect.burst(pet.effect_position(), Color.GREEN, _config.impact_effect_duration, 0.8, BattleParticleArt.HEAL_LEAF)
 	if activation.skill.slot.kind != Constants.SkillKind.SUPPORT:
 		shake(_config.shake_strength * (1.5 if activation.skill.slot.kind == Constants.SkillKind.ULTIMATE else 1.0))
 	if damaging:

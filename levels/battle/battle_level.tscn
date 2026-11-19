@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bja3mxq8r55gn" path="res://components/battle/battle_presenter.gd" id="presenter"]
 [ext_resource type="PackedScene" uid="uid://1x8kbvm6v6y4" path="res://components/ui/battle_ui.tscn" id="ui"]
 [ext_resource type="PackedScene" path="res://components/effects/boss_phase_effect.tscn" id="boss_effect"]
+[ext_resource type="PackedScene" path="res://components/fighter/battle_pet.tscn" id="pet"]
 
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
@@ -46,22 +47,22 @@ scale = Vector2(0.68, 0.68)
 
 [node name="Enemy2" parent="Arena" index="3" unique_id=858755657 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1300, 642)
+position = Vector2(950, 932)
 scale = Vector2(0.68, 0.68)
 
 [node name="Enemy3" parent="Arena" index="4" unique_id=1577880148 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1650, 642)
+position = Vector2(1300, 642)
 scale = Vector2(0.68, 0.68)
 
 [node name="Enemy4" parent="Arena" index="5" unique_id=534442725 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(950, 932)
+position = Vector2(1300, 932)
 scale = Vector2(0.68, 0.68)
 
 [node name="Enemy5" parent="Arena" index="6" unique_id=1117840263 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1300, 932)
+position = Vector2(1650, 642)
 scale = Vector2(0.68, 0.68)
 
 [node name="Enemy6" parent="Arena" index="7" unique_id=1504182277 instance=ExtResource("fighter")]
@@ -80,6 +81,11 @@ unique_name_in_owner = true
 
 [node name="BossPhaseEffect" parent="Arena" instance=ExtResource("boss_effect")]
 unique_name_in_owner = true
+
+[node name="Pet" parent="Arena" instance=ExtResource("pet")]
+unique_name_in_owner = true
+position = Vector2(620, 810)
+scale = Vector2(0.75, 0.75)
 
 [node name="UI" parent="." index="2" unique_id=414971498 instance=ExtResource("ui")]
 unique_name_in_owner = true

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/forest/contagion.png" id="art"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_poison.tres" id="poison"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/outgoing_down.tres" id="weakness"]
+[resource]
+script = ExtResource("data")
+id = "contagion"
+display_name = "Заражение"
+description = "Распространяет магический яд на всю группу и снижает урон выбранного врага."
+icon_texture = ExtResource("art")
+color = Color(0.62, 0.37, 0.72, 1)
+visual = 10
+slot = ExtResource("slot")
+price = 130
+target_rule = 1
+effects = Array[ExtResource("effect_type")]([ExtResource("poison"), ExtResource("weakness")])

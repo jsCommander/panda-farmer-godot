@@ -1,0 +1,13 @@
+Create a production sprite sheet showing THREE successive forms of ONE friendly forest pet for our handmade cartoon learning game. The first four images are the actual approved rough-cartoon style references. The fifth is the approved forest arena for palette/style only. Do not copy the original characters or scenery.
+
+OUTPUT: transparent 1536x1024 RGBA PNG, THREE equal 512x1024 columns, ONE whole creature in each column. No text, labels, numbers, frames, grid, floor, ground shadows, scenery, particles, auras or checkerboard. Generous transparent gutters at least 40 px between silhouettes. All three forms face three-quarter RIGHT toward enemies. Feet share a local baseline near y=930 and horizontal body centers align within the columns so swapping the sprite does not jump. Every silhouette including leaves and feet stays fully inside its own column.
+
+STYLE: deliberately handmade uneven heavy near-black raster contour, broad flat opaque green/brown fills, minimal internal marks, round simple body, short mitten hands and root feet. Both eyes visible, far eye narrower, opaque white eyes and small black pupils, friendly determined expression. It must read as the panda's ally, not the evil treant boss, not a human in costume. No elaborate realistic bark, muscles, tiny fingers, dense leaf texture, gradients, glossy lighting, polished vector art, or detailed fantasy rendering.
+
+LEFT, FORM ONE, SPROUT: small round pale-green seed body, two big green leaves sprouting from the head, two very short root feet and tiny mitten-like leaf hands. Approximately 420 px tall, confident curious expression, simple tiny mouth.
+
+CENTER, FORM TWO, THORN GUARD: visibly the SAME friendly sprout grown sturdier: round brown-green woody body, broader two-leaf crest, short thick branch arms with three blunt thorn points, firm root feet. Approximately 570 px tall, one simple green chest leaf. Friendly determined, not angry or monstrous.
+
+RIGHT, FORM THREE, GROVE GUARDIAN: SAME pet evolved into a strong compact forest guardian. Approximately 720 px tall, broader round trunk body, a crown of three large green leaves, chunky short root arms and broad feet, two simple blunt wooden shoulder points. Recognizable same eyes and face as the first forms, still child-friendly and friendly. Powerful silhouette within the same reserved pet slot, NOT a huge boss. No weapons, extra pets, floating effects or hidden background.
+
+These are three evolution states of the SAME SINGLE PET, never a group of three different species. Later stat upgrades keep the third form; ultimate buffs will use separate particles, so do not paint glowing effects into these sprites. Preserve solid eye whites and all enclosed fills with transparent alpha only outside the creature.

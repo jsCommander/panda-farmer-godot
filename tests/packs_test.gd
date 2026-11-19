@@ -50,27 +50,32 @@ func _run() -> void:
 func _test_battle(config: BattleData, choices: int) -> void:
 	var session: BattleSession = BattleSession.new()
 	session.start(config, 1, 42, DR.campaign.default_skills, DR.campaign.skill_slots)
-	_check(session.alive_count() == 1 and session.options.size() == 3 and session.hit_damage() == 5, "One enemy, three independent answers, five damage")
+	var phased: bool = not config.boss_phases.is_empty()
+	_check(session.alive_count() == (config.boss_phases[0].helpers.size() + 1 if phased else 1)
+		and session.options.size() == 3 and session.hit_damage() == 5, "Opening group, three independent answers, five base damage")
 	var safety: int = 0
-	var decisions: int = 0
-	while not session.is_finished() and safety < 400:
+	var hit_bound: int = 0
+	if phased:
+		for phase: BossPhaseData in config.boss_phases:
+			hit_bound += ceili(float(phase.boss.max_health) / maxi(1, config.hit_damage - phase.boss.defense)) + 2
+			for helper: CombatantData in phase.helpers:
+				hit_bound += ceili(float(helper.max_health) / maxi(1, config.hit_damage - helper.defense))
+	else:
+		for size: int in config.waves.sizes:
+			for index: int in size:
+				var enemy: CombatantData = config.enemies[index % config.enemies.size()]
+				hit_bound += ceili(float(enemy.max_health) / maxi(1, config.hit_damage - enemy.defense))
+	while not session.is_finished() and safety <= hit_bound:
 		safety += 1
-		if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			_check(session.packs_completed in [3, 6] and session.alive_count() == 0 and session.reward == null, "Choice happens only between completed groups of three")
-			_check(session.answer(0) == null, "Questions cannot be answered during a challenge choice")
-			var accepted: bool = (choices & (1 << decisions)) != 0
-			var old_damage: int = session.hit_damage()
-			var old_shield: int = session.shield
-			var old_deck: LearningDeck = session.question_deck
-			_check(session.choose_challenge(accepted), "Challenge choice succeeds once")
-			_check(not session.choose_challenge(true), "Duplicate challenge choice cannot stack boosts or skip a pack")
-			if accepted:
-				_check(session.hit_damage() > old_damage and session.question_deck != old_deck
-					and session.shield == mini(config.max_shield, old_shield + 1), "Accepting changes real questions, damage and shield")
-			else:
-				_check(session.hit_damage() == old_damage and session.question_deck == old_deck and session.shield == old_shield, "Declining preserves all existing power and difficulty")
-			decisions += 1
+		if session.state == Constants.BattleState.BOSS_SUMMONING:
+			_check(session.answer(0) == null and session.finish_boss_entry(), "Answers wait until the boss helper entrance completes")
 			continue
+		if session.state == Constants.BattleState.BOSS_TRANSITION:
+			_check(session.answer(0) == null and session.advance_boss_phase(), "Clearing the whole group advances the boss form")
+			continue
+		_check(not session.choose_challenge((choices & (1 << (session.pack_index % 2))) != 0)
+			and session.hit_damage() == 5 and session.shield == 0 and session.question_deck == config.deck,
+			"Obsolete accept/decline requests cannot change power, shield or question difficulty")
 		var pack: int = session.pack_index
 		var old: Array[int] = session.enemy_health.duplicate()
 		var target: int = session.target_slot()
@@ -80,13 +85,19 @@ func _test_battle(config: BattleData, choices: int) -> void:
 		_check(session.answer(0) == null, "Input locks during all combat presentation")
 		_check(session.pack_index == pack, "No new pack spawns before presentation is complete")
 		session.finish_turn()
-		if session.pack_index != pack:
+		if session.pack_index != pack and not phased:
 			_check(session.alive_count() == config.waves.sizes[session.pack_index], "Whole next pack arrives together")
 		_check(session.options.size() == 3, "Always three unique answers, including with one or six enemies")
-	_check(session.state == Constants.BattleState.VICTORY and session.packs_completed == 9 and decisions == 2, "All nine packs and both choices complete")
-	_check(session.defeated_count == 33 and session.kill_coins_earned == 33 * config.coins_per_enemy, "Each of the 33 enemies pays exactly once")
-	var stars: int = 1 + int((choices & 1) != 0) + int((choices & 2) != 0)
-	_check(session.reward != null and session.reward.stars == stars, "Victory stars depend on accepted challenges, not perfect accuracy")
+	_check(session.state == Constants.BattleState.VICTORY and session.packs_completed == (3 if phased else 9)
+		and session.choices_made == 0, "All nine packs or three boss forms complete without inter-wave choices")
+	var enemies: int = 33
+	if phased:
+		enemies = 0
+		for phase: BossPhaseData in config.boss_phases:
+			enemies += phase.helpers.size() + 1
+	_check(session.defeated_count == enemies and session.kill_coins_earned == (enemies - (2 if phased else 0)) * config.coins_per_enemy,
+		"Each helper pays once; three forms count as three defeats but the same boss pays only on its final defeat")
+	_check(session.reward != null and session.reward.stars == 3, "Perfect accuracy earns three stars independently of time and obsolete challenge requests")
 	_check(config.hit_damage == 5 and config.deck.difficulty(0) == config.deck, "No shared power or content resource is mutated")
 
 
@@ -130,7 +141,8 @@ func _test_ui() -> void:
 	for slot: int in 6:
 		var enemy: BattleFighter = level.get_node("Arena/Enemy%d" % (slot + 1))
 		_check(not enemy.clickable.input_pickable and not enemy.answer_button.visible, "No monster has an answer button or selectable body")
-		_check(enemy.position == Vector2(950 + (slot % 3) * 350, 642 + floori(slot / 3.0) * 290), "Enemy slot belongs to the authored two-row, three-column grid")
+		_check(enemy.home_position == Vector2(950 + floori(slot / 2.0) * 350, 642 + (slot % 2) * 290),
+			"Enemy slots fill the left column top-to-bottom, then the middle and right columns, including during entrance")
 	await _click_at(Vector2(950, 650))
 	_check(controller.session.turns == 0, "Clicking the monster does not answer or select a target")
 	await _capture("01-one-enemy")
@@ -140,32 +152,17 @@ func _test_ui() -> void:
 	_check(controller.session.player_health == 4, "Wrong HUD answer triggers an animated counterattack")
 	var captured: Dictionary = {}
 	while not controller.session.is_finished():
-		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			await _layout()
-			var choice: BattleChallengeDialog = level.dialog_manager.current_dialog
-			var old_damage: int = controller.session.hit_damage()
-			_check(choice.visible and choice.get_node("Panel/Content/Warning").text.contains("Вопросы станут сложнее")
-				and choice.get_node("%AttackValue").text == "%d → %d" % [old_damage, 7 if old_damage == 5 else 10]
-				and choice.get_node("Panel/Content/Changes/Defense/Icon").texture != null
-				and choice.get_node("%StarsValue").text == "%d → %d" % [1 + controller.session.challenges_taken, 2 + controller.session.challenges_taken],
-				"Choice shows harder questions and icon-based damage, shield and victory stars")
-			for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720)]:
-				get_window().size = resolution
-				await _layout()
-				_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()), "Challenge window and both choices fit the screen")
-			await _capture("02-choice-%d" % controller.session.packs_completed)
-			var menu: Button = choice.pause_button
-			await _click(menu)
-			_check(get_tree().paused, "Touch menu can pause even during a challenge choice")
-			var manager: DialogManager = level.dialog_manager
-			await _click(manager.dialog_root.get_child(0).get_node("Panel/Content/ResumeButton"))
-			choice = manager.current_dialog
-			await _click(choice.accept_button)
-			_check(not manager.is_open and not get_tree().paused and controller.session.hit_damage() > old_damage,
-				"Accept closes the managed dialog before granting the displayed boost")
-			continue
 		if not captured.has(controller.session.pack_index):
 			captured[controller.session.pack_index] = true
+			_check_pack_formation(controller)
+			_check(not level.dialog_manager.is_open and controller.session.hit_damage() == 5
+				and controller.session.question_deck == quick.deck, "The next wave starts without a modal or hidden stat/deck boost")
+			if controller.session.packs_completed in [3, 6]:
+				level.open_pause()
+				await _layout()
+				_check(get_tree().paused, "The existing pause remains available between ordinary packs")
+				await _click(level.dialog_manager.current_dialog.get_node("%ResumeButton"))
+				_check(not level.dialog_manager.is_open and not get_tree().paused, "Resume returns directly to the same pack")
 			await _capture("03-pack-%d" % (controller.session.pack_index + 1))
 		await _click(answers.buttons[controller.session.options.find(controller.session.entry)])
 		await _resolved(controller)
@@ -202,36 +199,40 @@ func _test_ui() -> void:
 					"Every authored prompt stays centered below progress and clear of the menu: %s/%d" % [lesson.id, tier])
 			if tier == 2 and lesson.id in ["meadow", "robots_boss", "space_quiz"]:
 				await _capture("05-long-answers-" + lesson.id)
-		var preview: BattleSession = BattleSession.new()
-		preview.start(lesson.create_encounter(), 1, 42)
-		preview.state = Constants.BattleState.CHOOSING_CHALLENGE
-		preview.packs_completed = 3
-		for tier: int in 2:
-			preview.challenges_taken = tier
-			var choice: BattleChallengeDialog = BattleLevel.CHALLENGE_DIALOG.instantiate()
-			add_child(choice)
-			choice.set_data(BattleText.challenge(preview))
-			await _layout()
-			_check(hud.get_viewport().get_visible_rect().encloses(choice.get_node("Panel").get_global_rect()),
-				"Every challenge window fits with its actual example: %s/%d" % [lesson.id, tier])
-			choice.queue_free()
 	for zone: ZoneData in DR.campaign.zones:
 		controller.start(zone.levels.back().create_encounter(), PD.loadout(), DR.campaign.skill_slots)
-		controller.session.packs_completed = 8
-		controller.session._next_pack()
-		SB.battle_changed.emit(controller.session)
-		_check(level.get_node("Arena/BossBody").visible and controller.session.alive_count() == 6,
-			"Final boss pack has six grid targets: " + zone.id)
+		await _resolved(controller)
+		_check(not level.get_node("Arena/BossBody").visible and controller.session.config.boss_phases.size() == 3
+			and controller.session.alive_count() == controller.session.config.boss_phases[0].helpers.size() + 1,
+			"Each boss starts as one full-body form with its own real helpers: " + zone.id)
 		await _capture("06-boss-" + zone.id)
+	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
+	await _layout()
+	_check_pack_formation(controller)
+	_check(level.get_node("Arena/Enemy5").home_position == Vector2(1650, 642),
+		"Returning from a boss restores the ordinary column formation, including the boss's reused slot")
 	level.queue_free()
 	await get_tree().process_frame
 
 
+func _check_pack_formation(level: BattleLevel) -> void:
+	var count: int = level.session.config.waves.sizes[level.session.pack_index]
+	for slot: int in 6:
+		var enemy: BattleFighter = level.get_node("Arena/Enemy%d" % (slot + 1))
+		_check(enemy.visible == (slot < count), "Each new wave fills consecutive column slots without gaps: " + str(count))
+		if slot < count:
+			_check(enemy.home_position == Vector2(950 + floori(slot / 2.0) * 350, 642 + (slot % 2) * 290),
+				"A wave completes each vertical pair before starting the next column: " + str(count))
+	_check(level.session.target_slot() == 0, "A new column-filled wave still targets the first living slot")
+
+
 func _resolved(controller: BattleLevel) -> void:
 	var deadline: int = Time.get_ticks_msec() + 5000
-	while controller.session.state == Constants.BattleState.RESOLVING and Time.get_ticks_msec() < deadline:
+	while controller.session.state in [Constants.BattleState.RESOLVING, Constants.BattleState.BOSS_SUMMONING,
+			Constants.BattleState.BOSS_TRANSITION] and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
-	_check(controller.session.state != Constants.BattleState.RESOLVING, "Animation completes before next input")
+	_check(controller.session.state not in [Constants.BattleState.RESOLVING, Constants.BattleState.BOSS_SUMMONING,
+		Constants.BattleState.BOSS_TRANSITION], "Animation completes before next input")
 
 
 func _layout() -> void:
@@ -259,7 +260,8 @@ func _capture(label: String) -> void:
 	if _output.is_empty() or DisplayServer.get_name() == "headless":
 		return
 	await get_tree().create_timer(0.7).timeout
-	await RenderingServer.frame_post_draw
+	# Occluded macOS test windows may stop presenting; explicitly draw the real viewport.
+	RenderingServer.force_draw(false)
 	_check(get_viewport().get_texture().get_image().save_png(_output.path_join(label + ".png")) == OK, "Capture " + label)
 
 

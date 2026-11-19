@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/forest/oak_wrath.png" id="art"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/piercing_finisher.tres" id="hit"]
+[resource]
+script = ExtResource("data")
+id = "oak_wrath"
+display_name = "Гнев дуба"
+description = "Пробивающий физический удар в самого здорового врага."
+icon_texture = ExtResource("art")
+color = Color(0.46, 0.65, 0.24, 1)
+visual = 6
+slot = ExtResource("slot")
+price = 120
+target_rule = 1
+effects = Array[ExtResource("effect_type")]([ExtResource("hit")])

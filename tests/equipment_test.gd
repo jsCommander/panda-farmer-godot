@@ -19,10 +19,10 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(DR.cosmetics.size() == 16, "Sixteen equipment items")
+	_check(DR.cosmetics.size() == 51, "Sixteen legacy and thirty-five zonal equipment items")
 	for item: CosmeticData in DR.cosmetics.values():
-		_check(item.validate().is_empty() and item.health_bonus > 0
-			and item.attack_bonus + item.defense_bonus > 0, "Every item grants HP and valid combat stats: " + item.id)
+		_check(item.validate().is_empty() and item.health_bonus + item.attack_bonus + item.defense_bonus
+			+ item.magic_bonus + item.summoning_bonus > 0, "Every item grants valid, useful combat stats: " + item.id)
 		_check(item.texture.resource_path.begins_with("res://assets/images/items/"), "Only existing drawn item artwork is used: " + item.id)
 	var base: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
 	var profile: CampaignProfile = CampaignProfile.new()
@@ -72,8 +72,8 @@ func _run() -> void:
 	# Shop gates are server-side as well as labels; no money is charged on refusal.
 	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	PD.profile.coins = 1000
-	SB.cosmetic_purchase_requested.emit("demon_sword")
-	_check(PD.profile.coins == 1000 and not PD.profile.owned_cosmetics.has("demon_sword"), "Late equipment cannot bypass star progression with coins")
+	SB.cosmetic_purchase_requested.emit("necropolis_bone_hammer")
+	_check(PD.profile.coins == 1000 and not PD.profile.owned_cosmetics.has("necropolis_bone_hammer"), "Late zonal equipment cannot bypass its exact-level result with coins")
 	SB.cosmetic_purchase_requested.emit("bone")
 	_check(PD.profile.coins == 955 and PD.profile.equipped_cosmetics.get(Constants.CosmeticSlot.HAND) == "bone", "Affordable early item auto-equips with its listed price")
 	SB.cosmetic_purchase_requested.emit("bone")

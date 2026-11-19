@@ -18,12 +18,10 @@ static func reward(session: BattleSession) -> BattleReward:
 	result.accuracy_multiplier = 1.0 / (1.0 + mistakes * rules.mistake_penalty)
 	if session.state == Constants.BattleState.VICTORY:
 		result.stars = 1
-		if accuracy >= rules.two_star_accuracy:
+		if session.turns > 0 and accuracy >= rules.two_star_accuracy:
 			result.stars = 2
-		if mistakes <= rules.three_star_max_mistakes:
-			result.stars = 3
-		if session.config.waves != null:
-			result.stars = 1 + session.challenges_taken
+			if accuracy >= rules.three_star_accuracy:
+				result.stars = 3
 		result.coins = roundi(result.base_coins * result.combo_multiplier * result.accuracy_multiplier)
 	else:
 		var average_health: float = 0.0

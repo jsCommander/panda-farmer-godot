@@ -40,6 +40,7 @@ func _ready() -> void:
 	SB.coin_pickup_presented.connect(_on_coin_pickup)
 	coin_flight.arrived.connect(_on_coin_arrived)
 	skill_hand.skill_requested.connect(_on_skill_requested)
+	skill_hand.skill_preview_requested.connect(_on_skill_preview_requested)
 	_refresh_wallet()
 
 
@@ -68,6 +69,10 @@ func _on_coin_arrived() -> void:
 
 func _on_skill_requested(slot: int) -> void:
 	SB.skill_use_requested.emit(slot)
+
+
+func _on_skill_preview_requested(slot: int) -> void:
+	SB.skill_preview_requested.emit(slot)
 
 
 func _on_battle_started(config: BattleData) -> void:

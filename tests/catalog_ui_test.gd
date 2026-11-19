@@ -31,6 +31,7 @@ func _run() -> void:
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await _layout()
+	await _test_level_rewards(map.map_ui)
 	var manager: DialogManager = map.dialog_manager
 	_check(map.ui.actions.get_child_count() == 3 and map.ui.actions.get_node_or_null("SkillsButton") == null,
 		"The map has one shop entrance, codex and menu, with no duplicate skills button")
@@ -164,32 +165,35 @@ func _run() -> void:
 		"Shop shortcut opens the equipment tab")
 	_check(shop.get_node("%Tabs") is TabContainer and shop.get_node("%Tabs").get_tab_count() == 2,
 		"Equipment and skills are real tabs sharing one content surface")
-	_check(shop._buttons.size() == 16, "The compact equipment catalog contains all sixteen items")
+	_check(shop._buttons.size() == DR.cosmetics.size() and shop.item_groups.get_child_count() == 6
+		and shop._groups[""].heading.text == "Общее", "Equipment is listed in common and five explicit location groups")
 	_check(shop._selected_id == "carrot", "A fresh profile without purchases still selects the first catalog item")
 	var before: Dictionary = PD.profile.serialize().duplicate(true)
 	await _click(shop._buttons["sword"])
 	_check(PD.profile.serialize() == before, "Selecting an item neither spends money nor equips it")
-	_check(shop.get_node("%ItemHealth").text == "???" and shop.get_node("%ItemAttack").text == "???"
-		and shop.get_node("%ItemDefense").text == "???" and shop.get_node("%AttackDelta").text == "???"
-		and shop.get_node("%PandaPreview").rig.hand_item.self_modulate == Color.BLACK,
-		"Unowned bonuses stay unknown even in the panda preview and comparison")
-	_check(shop.get_node("%ItemName").text == "???" and shop.get_node("%ItemDescription").text.is_empty(),
-		"An unknown item conceals its name and description, not only its numbers")
-	_check(shop.get_node("%ItemHealth").accessibility_name == "Здоровье: ???"
-		and shop.get_node("%EquipmentAttack").accessibility_name.contains("бонус неизвестен"),
-		"Icon-only stats retain accessible meanings without revealing unknown bonuses")
-	_check(shop._buttons["sword"].tooltip_text == "???" and shop._buttons["sword"].accessibility_name == "???"
-		and shop._buttons["sword"].get_node("%Marker").text.is_empty(),
-		"An unknown item leaks no name through its tooltip or accessibility name, and has no redundant question badge")
-	_check(shop.get_node("%ItemAction").disabled and shop.get_node("%ItemAction").text == "Не хватает 65"
+	_check(shop.get_node("%ItemAttack").text == "+1" and shop.get_node("%AttackDelta").text == "+1"
+		and shop.get_node("%PandaPreview").rig.hand_item.self_modulate == Color.WHITE,
+		"Unowned bonuses and the equipped comparison are revealed before purchase")
+	_check(shop.get_node("%ItemName").text == DR.cosmetics["sword"].display_name
+		and shop.get_node("%ItemDescription").text.is_empty(),
+		"An unlocked item shows its name and stats without redundant prose")
+	_check(shop.get_node("%ItemAttack").accessibility_name == "Сила: +1"
+		and shop.get_node("%EquipmentAttack").accessibility_name.contains("после замены"),
+		"Icon-only stats retain their real accessible meanings")
+	_check(shop._buttons["sword"].tooltip_text == DR.cosmetics["sword"].display_name
+		and shop._buttons["sword"].accessibility_name == DR.cosmetics["sword"].display_name
+		and not shop._buttons["sword"].equipped_badge.visible,
+		"An unowned tile reveals its name and has no redundant question badge")
+	_check(shop.get_node("%ItemAction").disabled and shop.get_node("%ItemAction").text == "Купить за 65"
+		and shop.get_node("%ItemAction").tooltip_text == "Не хватает 65 монет"
 		and shop.get_node("%ItemAction").icon == preload("res://assets/battle/icons/rough/coin.png"),
-		"A coin shortage appears directly on the purchase button with the coin icon")
+		"An unaffordable item keeps one price; its shortage is available as a tooltip")
 	_check_equipped_markers(shop)
 	await _click(shop.get_node("%ItemAction"))
 	_check(PD.profile.serialize() == before, "A disabled shortage button cannot spend money or equip an item")
 	_capture("12-item-missing-coins")
 	_check_visible_labels(shop, ["Title", "ShopCoins", "ShopStars", "EquipmentHealth", "EquipmentAttack", "EquipmentDefense",
-		"HealthDelta", "AttackDelta", "DefenseDelta", "ItemName", "ItemDescription", "ItemHealth", "ItemAttack", "ItemDefense", "Marker"],
+		"HealthDelta", "AttackDelta", "DefenseDelta", "ItemName", "ItemDescription", "ItemHealth", "ItemAttack", "ItemDefense", "Marker", "ParameterValue", "GroupHeading"],
 		"Equipment")
 	PD.profile.coins = 1000
 	SB.profile_changed.emit()
@@ -202,8 +206,8 @@ func _run() -> void:
 	_check(PD.profile.coins == 935 and PD.profile.equipped_cosmetics.get(Constants.CosmeticSlot.HAND) == "sword",
 		"Only the explicit Buy action spends the listed price and equips the purchase")
 	_check(shop.get_node("%ItemName").text == DR.cosmetics["sword"].display_name
-		and shop.get_node("%ItemDescription").text == DR.cosmetics["sword"].description,
-		"Buying reveals the actual name and authored description immediately")
+		and shop.get_node("%ItemDescription").text.is_empty(),
+		"Buying retains the actual name without adding filler text")
 	_check_equipped_markers(shop)
 	_check(not shop.get_node("%AttackDelta").visible and not shop.get_node("%HealthDelta").visible
 		and not shop.get_node("%DefenseDelta").visible,
@@ -236,9 +240,13 @@ func _run() -> void:
 		_check_equipment_layout(shop, resolution)
 		_check_equipped_markers(shop)
 		for tile: CatalogTile in shop._buttons.values():
-			_check(shop.get_viewport_rect().encloses(tile.get_global_rect()), "All equipment tiles remain on screen: " + str(resolution))
+			shop.catalog_scroll.ensure_control_visible(tile)
+			await _layout()
+			_check(shop.get_viewport_rect().encloses(tile.get_global_rect()), "Every equipment tile can be scrolled fully on screen: " + str(resolution))
 			_check(shop.get_node("%CatalogSection").get_global_rect().encloses(tile.get_global_rect()),
-				"Equipment tiles fit the catalog card without clipping: " + str(resolution))
+				"Scrolled equipment tiles fit the catalog card without clipping: " + str(resolution))
+		shop.catalog_scroll.ensure_control_visible(shop._buttons[shop._selected_id])
+		await _layout()
 		_check(shop.get_viewport_rect().encloses(shop.get_node("%ItemAction").get_global_rect()), "Item action remains on screen")
 		_check(shop.get_node("%ItemSection").get_global_rect().encloses(shop.get_node("%ItemAction").get_global_rect()),
 			"Item action stays visible inside its own detail card: " + str(resolution))
@@ -251,39 +259,48 @@ func _run() -> void:
 	get_window().size = Vector2i(1280, 720)
 	await _layout()
 	_capture("03-equipment-comparison")
-	await _click(shop._buttons["demon_sword"])
-	_check(shop.get_node("%ItemAction").disabled and shop.get_node("%ItemAction").text == "Не хватает 24"
-		and shop.get_node("%ItemAction").icon == preload("res://assets/battle/icons/rough/star.png"),
-		"A star gate appears directly on the purchase button with the star icon")
-	_check(shop.get_node("%ItemName").text == "???" and not shop.get_node("%ItemDescription").visible
-		and shop.get_node("%ItemHealth").text == "???" and shop.get_node("%ItemDefense").text == "???",
-		"Switching from an owned item to an unknown one clears the previous name, prose and bonuses")
+	shop.select_item("rootbreaker")
+	await _layout()
+	_check(shop.get_node("%ItemAction").disabled and not shop.get_node("%ItemAction").visible,
+		"A locked item's unavailable action does not repeat the unlock instruction")
+	_check(shop.get_node("%ItemName").text == DR.cosmetics["rootbreaker"].display_name
+		and shop.get_node("%ItemDescription").text.contains("Лесная тропинка")
+		and shop.get_node("%ItemAttack").text == "?" and shop.get_node("%ItemIcon").material == CatalogTile.CONCEALED,
+		"A locked item keeps its name and description-based source while concealing artwork and stats")
 	_capture("04-equipment-unknown")
 	var wallet: int = PD.profile.coins
 	PD.profile.coins = 0
 	SB.profile_changed.emit()
-	_check(shop.get_node("%ItemAction").text == "Не хватает 24 ★ и 600"
+	_check(shop.get_node("%ItemDescription").text.contains("2★")
+		and shop.get_node_or_null("%ItemSource") == null
 		and shop.get_node("%ItemAction").disabled,
-		"The same button explains both resource shortages when both gates fail")
+		"The unlock condition appears only in the description, never in a catalog heading")
 	await _layout()
 	_check_equipment_layout(shop, Vector2i(1280, 720))
 	_capture("11-item-missing-both")
 	PD.profile.coins = wallet
-	PD.profile.stars[DR.campaign.all_levels()[0].id] = 3
+	PD.profile.stars[DR.campaign.all_levels()[0].id] = 2
 	SB.profile_changed.emit()
-	_check(shop.get_node("%ItemAction").text == "Не хватает 21",
-		"The star shortage reports the missing amount, not the full threshold")
+	_check(shop.get_node("%ItemAction").text == "Купить за 60" and not shop.get_node("%ItemAction").disabled,
+		"Exactly two stars in the source lesson allow its coin purchase")
 	PD.profile.stars.clear()
 	SB.profile_changed.emit()
 	await _click_tab(shop, 1)
 	var loadout: SkillLoadout = shop.get_node("%LoadoutPanel")
 	_check(loadout.visible and not shop.get_node("%Equipment").visible, "Tabs switch the same modal without stacking windows")
-	_check(loadout._buttons.size() == 5, "Attack slot shows five matching skills")
+	_check(loadout._selected_slot == -1 and loadout._buttons.size() == 4
+		and loadout.ordinary_button.get_index() == 0 and loadout.ordinary_button.button_pressed,
+		"Skills open with the first ordinary-attack row selected, ahead of charged cards")
+	_check(loadout.ordinary_button.slot_name.text == "Обычная атака" and loadout.slots[0].slot_name.text == "Навык",
+		"The ordinary attack and charged skill have distinct, requested captions")
+	_capture("26-skills-ordinary-first")
+	await _click(loadout.slots[0])
+	_check(loadout._buttons.size() == 26, "Attack slot includes five legacy, one free and twenty zonal skills")
 	before = PD.profile.serialize().duplicate(true)
 	await _click(loadout._buttons["lightning"])
 	_check(PD.profile.serialize() == before and loadout.get_node("%SkillName").text == DR.skills["lightning"].display_name,
 		"Selecting a skill only changes the detail panel")
-	_check_visible_labels(loadout, ["SlotName", "SkillName", "TriggerLabel", "SkillBehavior", "ParameterValue", "Marker"], "Skills")
+	_check_visible_labels(loadout, ["SlotName", "SkillName", "TriggerLabel", "SkillBehavior", "ParameterValue", "Marker", "GroupHeading"], "Skills")
 	_check(loadout.get_node("%SkillBehavior").text == SkillText.behavior(DR.skills["lightning"])
 		and loadout.get_node("%SkillStats").get_child(0).get_node("ParameterValue").text == "4",
 		"Skill rules are on the right and numerical damage is below the picture")
@@ -292,7 +309,8 @@ func _run() -> void:
 	PD.profile.coins = 0
 	SB.profile_changed.emit()
 	before = PD.profile.serialize().duplicate(true)
-	_check(loadout.get_node("%SkillAction").disabled and loadout.get_node("%SkillAction").text == "Не хватает 45"
+	_check(loadout.get_node("%SkillAction").disabled and loadout.get_node("%SkillAction").text == "Купить за 45"
+		and loadout.get_node("%SkillAction").tooltip_text == "Не хватает 45 монет"
 		and loadout.get_node("%SkillAction").icon == preload("res://assets/battle/icons/rough/coin.png"),
 		"Skill coin shortages are on the same compact button as equipment shortages")
 	await _click(loadout.get_node("%SkillAction"))
@@ -311,9 +329,13 @@ func _run() -> void:
 			_check(loadout.get_node("%SlotsSection").get_global_rect().encloses(slot.get_global_rect()),
 				"All three current slots fit their own card: " + str(resolution))
 		for tile: CatalogTile in loadout._buttons.values():
-			_check(loadout.get_viewport_rect().encloses(tile.get_global_rect()), "Every matching skill is visible: " + str(resolution))
+			loadout.catalog_scroll.ensure_control_visible(tile)
+			await _layout()
+			_check(loadout.get_viewport_rect().encloses(tile.get_global_rect()), "Every grouped skill can be scrolled fully on screen: " + str(resolution))
 			_check(loadout.get_node("%CatalogSection").get_global_rect().encloses(tile.get_global_rect()),
-				"Skill tiles fit the catalog card without clipping: " + str(resolution))
+				"Scrolled skill tiles fit the catalog card without clipping: " + str(resolution))
+		loadout.catalog_scroll.ensure_control_visible(loadout._buttons[loadout._selected_id])
+		await _layout()
 		if resolution == Vector2i(960, 540):
 			_capture("08-skills-960x540")
 	get_window().size = Vector2i(1280, 720)
@@ -344,21 +366,23 @@ func _run() -> void:
 	_check(PD.profile.serialize() == before, "Reassigning the previous skill restores the loadout without changing ownership")
 	_check_skill_markers(loadout)
 	await _click(loadout.get_node("%Slot2Button"))
-	_check(loadout._buttons.size() == 3 and loadout._selected_slot == 1, "Support slot filters to three matching skills")
+	_check(loadout._buttons.size() == 4 and loadout._selected_slot == 1, "Support filters to the three legacy skills and magic shield")
 	await _click(loadout._buttons["shield"])
 	_capture("06-skills-support")
 	await _click(loadout.get_node("%Slot3Button"))
-	_check(loadout._buttons.size() == 3, "Ultimate slot filters to three matching skills")
-	await _click(loadout._buttons["ice"])
-	_check(loadout.get_node("%SkillAction").disabled and loadout.get_node("%SkillAction").text == "Не хватает 3"
-		and loadout.get_node("%SkillAction").icon == preload("res://assets/battle/icons/rough/star.png"),
-		"Skill star shortages use the star icon directly on the action")
+	_check(loadout._buttons.size() == 24, "Ultimate includes three legacy, one free and twenty zonal skills")
+	loadout.select_skill("wild_growth")
+	await _layout()
+	_check(loadout.get_node("%SkillAction").disabled and not loadout.get_node("%SkillAction").visible
+		and loadout.get_node("%SkillBehavior").text.contains("3★"),
+		"A locked zonal skill puts its unlock condition in its description, not on a redundant button")
 	_capture("07-skills-ultimate")
 	skill_wallet = PD.profile.coins
 	PD.profile.coins = 0
 	SB.profile_changed.emit()
-	_check(loadout.get_node("%SkillAction").disabled and loadout.get_node("%SkillAction").text == "Не хватает 3 ★ и 90",
-		"Skill purchases explain both resource shortages on one button")
+	_check(loadout.get_node("%SkillAction").disabled and not loadout.get_node("%SkillAction").visible
+		and loadout.get_node_or_null("%SkillSource") == null,
+		"There is no extra source/price heading or impossible action for a locked skill")
 	await _layout()
 	_check_skill_layout(loadout, Vector2i(1280, 720))
 	_capture("15-skill-missing-both")
@@ -405,19 +429,20 @@ func _run() -> void:
 	await _layout()
 	_check(PD.profile.serialize() == before, "The unequipped meteor fixture restores the complete test profile")
 	await _click_tab(shop, 0)
-	_check(shop._selected_id == "demon_sword", "Switching tabs preserves the chosen equipment")
+	_check(shop._selected_id == "rootbreaker", "Switching tabs preserves the chosen equipment")
 	for id: String in shop._buttons:
-		await _click(shop._buttons[id])
+		shop.select_item(id)
+		await _layout()
 		_check_equipped_markers(shop)
-		var owned: bool = PD.profile.owned_cosmetics.has(id)
-		_check(shop.get_node("%ItemName").text == (DR.cosmetics[id].display_name if owned else "???"),
-			"Each item reveals its name only after purchase: " + id)
-		_check(shop._buttons[id].tooltip_text == (DR.cosmetics[id].display_name if owned else "???"),
-			"Each item tooltip respects the same name concealment: " + id)
+		_check(shop.get_node("%ItemName").text == DR.cosmetics[id].display_name,
+			"Each item reveals its name before purchase: " + id)
+		_check(shop._buttons[id].tooltip_text == DR.cosmetics[id].display_name,
+			"Each item tooltip uses the same revealed name: " + id)
 		_check(shop.get_node("%ItemSection").get_global_rect().encloses(shop.get_node("%ItemAction").get_global_rect()),
 			"Every item description keeps its explicit action visible: " + id)
 	_check(PD.profile.serialize() == before, "Browsing every item leaves the profile unchanged")
-	await _click(shop._buttons["sword"])
+	shop.select_item("sword")
+	await _layout()
 	await _click(shop.get_node("%ItemAction"))
 	_check(not PD.profile.equipped_cosmetics.has(Constants.CosmeticSlot.HAND), "An equipped item's explicit Remove action unequips only its slot")
 	_check_equipped_markers(shop)
@@ -461,9 +486,8 @@ func _run() -> void:
 		await _layout()
 		_check_equipment_layout(shop, Vector2i(1280, 720))
 		var description: Label = shop.get_node("%ItemDescription")
-		_check(description.text == DR.cosmetics[id].description
-			and description.get_parent().size.y >= description.size.y,
-			"Every revealed description fits above the centered action without scrolling: " + id)
+		_check(description.text.is_empty() and not description.visible,
+			"Revealed equipment needs no prose repeating its numerical bonuses: " + id)
 	PD.profile.restore(before, DR.campaign, DR.skills, DR.cosmetics)
 	SB.profile_changed.emit()
 	await _layout()
@@ -477,12 +501,62 @@ func _run() -> void:
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
+func _test_level_rewards(ui: MapUI) -> void:
+	var before: Dictionary = PD.profile.serialize().duplicate(true)
+	var card: MapLevelCard = ui.level_card
+	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(1920, 1080)]:
+		get_window().size = resolution
+		for stars: int in 4:
+			for lesson: CampaignLevelData in DR.campaign.all_levels():
+				PD.profile.stars[lesson.id] = stars
+			# Includes the lesson with three rewards, not only a two-icon example.
+			for lesson_index: int in [0, 5]:
+				var lesson: CampaignLevelData = DR.campaign.zones[0].levels[lesson_index]
+				if lesson_index == 5:
+					for prerequisite: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
+						PD.profile.stars[prerequisite.id] = maxi(1, stars)
+				ui.show_level_preview(lesson)
+				await _layout()
+				_check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == lesson.rewards.size()
+					and card.get_node_or_null("%RewardDetails") == null,
+					"A level has only its bottom reward icons, without the old explanatory list")
+				_check(card.get_viewport_rect().encloses(card.get_global_rect())
+					and card.get_global_rect().encloses(card.rewards_section.get_global_rect())
+					and card.level_description.get_global_rect().end.y < card.rewards_section.get_global_rect().position.y
+					and card.rewards_section.get_global_rect().end.y < card.play_button.get_global_rect().position.y,
+					"Reward icons stay below the description and above Play at " + str(resolution))
+				for index: int in lesson.rewards.size():
+					var reward: ContentRewardData = lesson.rewards[index]
+					var icon: LevelReward = card.rewards.get_child(index)
+					var unlocked: bool = stars >= reward.stars
+					var art: Texture2D = reward.content.texture if reward.content is CosmeticData else reward.content.icon_texture
+					_check(icon.texture == art and icon.material == (null if unlocked else CatalogTile.CONCEALED)
+						and icon.check_badge.visible == unlocked and icon.check_badge.scene_file_path == "res://components/ui/check_badge.tscn",
+						"An exact result reveals only its reward and the common check badge: %s at %d★" % [reward.content.id, stars])
+					_check(card.rewards.get_global_rect().encloses(icon.get_global_rect())
+						and icon.get_global_rect().encloses(icon.check_badge.get_global_rect()),
+						"Each reward and its corner check fit their own bounds")
+				if resolution == Vector2i(1280, 720) or (resolution == Vector2i(960, 540) and lesson_index == 5):
+					_capture("24-rewards-%d-%d-stars-%dx%d" % [lesson_index, stars, resolution.x, resolution.y])
+	PD.profile.restore(before, DR.campaign, DR.skills, DR.cosmetics)
+	ui.hide_level_preview()
+	get_window().size = Vector2i(1280, 720)
+	await _layout()
+	_check(PD.profile.serialize() == before, "Reward review restores the isolated fixture without purchasing anything")
+
+
 func _layout() -> void:
 	for frame: int in 4:
 		await get_tree().process_frame
 
 
 func _click(control: Control) -> void:
+	var ancestor: Node = control.get_parent()
+	while ancestor != null:
+		if ancestor is ScrollContainer:
+			(ancestor as ScrollContainer).ensure_control_visible(control)
+			await _layout()
+		ancestor = ancestor.get_parent()
 	var point: Vector2 = control.get_global_transform_with_canvas() * (control.size * 0.5)
 	await _click_at(point)
 
@@ -619,8 +693,9 @@ func _check_codex_skill(card: SkillDescription, skill: SkillData, caster_attack:
 	_check_visible_labels(card, ["Title", "ParameterValue", "Behavior"], "Codex: " + skill.id)
 
 
-func _check_parameter_widgets(stats: HFlowContainer, skill: SkillData, caster_attack: int, context: String) -> void:
-	var parameters: Array[Dictionary] = SkillText.parameters(skill, caster_attack)
+func _check_parameter_widgets(stats: HFlowContainer, skill: SkillData, caster_attack: int, context: String,
+		caster_stats: Dictionary[int, int] = {}) -> void:
+	var parameters: Array[Dictionary] = SkillText.parameters(skill, caster_attack, caster_stats)
 	_check(stats.scene_file_path == "res://components/ui/skill_parameters.tscn",
 		context + ": codex and shop use the same parameter rendering component")
 	_check(stats.get_child_count() == parameters.size(), context + ": every numerical parameter has its own icon/value pair")
@@ -683,16 +758,18 @@ func _check_equipment_layout(shop: BaseDialog, resolution: Vector2i) -> void:
 	_check(icon.get_global_rect().end.y < bonuses.get_global_rect().position.y
 		and description.get_global_rect().end.y < action_center.get_global_rect().position.y
 		and absf(bonuses.get_global_rect().get_center().x - icon.get_global_rect().get_center().x) <= 1.0
-		and absf(bonuses.get_global_rect().get_center().y - action.get_global_rect().get_center().y) <= 1.0
+		and absf(bonuses.get_global_rect().get_center().y - action_center.get_global_rect().get_center().y) <= 1.0
 		and stats_section.get_global_rect().encloses(bonuses.get_global_rect()),
 		"Bonuses sit under the icon, alongside the action beneath the description at " + str(resolution))
-	_check(details_section.get_global_rect().encloses(action_center.get_global_rect())
-		and action_center.get_global_rect().encloses(action.get_global_rect())
+	_check(details_section.get_global_rect().encloses(action_center.get_global_rect()),
+		"The action block stays inside the detail card even when the locked action is absent")
+	if action.visible:
+		_check(action_center.get_global_rect().encloses(action.get_global_rect())
 		and action.size.x < action_center.size.x
 		and action.size.x <= ceilf(action.get_combined_minimum_size().x)
 		and action.size.y <= ceilf(action.get_combined_minimum_size().y)
 		and action.get_global_rect().get_center().distance_to(action_center.get_global_rect().get_center()) <= 1.0,
-		"The action stays at compact natural size in the center of its block at " + str(resolution))
+			"The action stays at compact natural size in the center of its block at " + str(resolution))
 	_check(shop.get_node_or_null("%ItemRequirement") == null, "There is no separate shortage label beside the purchase button")
 	var values: Array[String] = ["EquipmentHealth", "EquipmentAttack", "EquipmentDefense"]
 	var changes: Array[String] = ["HealthDelta", "AttackDelta", "DefenseDelta"]
@@ -734,6 +811,11 @@ func _check_skill_layout(loadout: SkillLoadout, resolution: Vector2i) -> void:
 	for index: int in loadout.slots.size():
 		_check(loadout.slots[index].tooltip_text == SkillText.behavior(DR.skills[PD.profile.skill_slots[index]]),
 			"Slot tooltips use the same plain-language description without numeric stats")
+	_check(loadout.ordinary_button.get_global_rect().end.y < loadout.slots[0].get_global_rect().position.y
+		and loadout.slots[0].slot_name.text == "Навык"
+		and loadout.slots[0].get_global_rect().end.y < loadout.slots[1].get_global_rect().position.y
+		and loadout.slots[1].get_global_rect().end.y < loadout.slots[2].get_global_rect().position.y,
+		"Rows stay ordered Ordinary attack, Skill, Support, Ultimate at " + str(resolution))
 	_check_merged_sections(section, columns, visuals, art_section, stats_section, details_section, "Skills at " + str(resolution))
 	_check(absf(section.size.y - catalog.size.y) <= 1.0 and section.get_global_rect().end.y < catalog.get_global_rect().position.y,
 		"The selected skill and skill catalog share equal halves, like equipment at " + str(resolution))
@@ -747,15 +829,25 @@ func _check_skill_layout(loadout: SkillLoadout, resolution: Vector2i) -> void:
 		and title.get_global_rect().end.y < facts.get_global_rect().position.y
 		and facts.get_global_rect().end.y < action_center.get_global_rect().position.y,
 		"Skill art is large and all right-column fields stay in order at " + str(resolution))
-	_check(behavior.text == SkillText.behavior(DR.skills[loadout._selected_id])
+	var selected: SkillData = DR.skills[loadout._selected_id]
+	var known: bool = selected.ordinary_attack or PD.profile.owned_skills.has(selected.id) or PD.profile.is_content_unlocked(selected, DR.campaign)
+	_check(behavior.text == (SkillText.behavior(selected) if known else ProgressionUtils.unlock_text(selected, DR.campaign))
 		and facts.get_global_rect().encloses(behavior.get_global_rect()) and facts.scroll_vertical == 0,
 		"The complete plain-language description fits above the action without scrolling: " + loadout._selected_id + " at " + str(resolution))
 	var base: BattleData = DR.campaign.zones[0].encounter
-	var parameters: Array[Dictionary] = SkillText.parameters(DR.skills[loadout._selected_id],
-		base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
+	var caster_stats: Dictionary[int, int] = {
+		Constants.CombatStat.STRENGTH: base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
+		Constants.CombatStat.MAGIC: base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
+		Constants.CombatStat.SUMMONING: base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics)}
+	var parameters: Array[Dictionary] = []
+	if known:
+		parameters = SkillText.parameters(selected, base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics), caster_stats)
+	else:
+		parameters.append({"icon": null, "value": "?", "meaning": "Эффекты скрыты"})
 	var stats: HFlowContainer = loadout.get_node("%SkillStats")
-	_check_parameter_widgets(stats, DR.skills[loadout._selected_id], base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
-		"Shop: " + loadout._selected_id)
+	if known:
+		_check_parameter_widgets(stats, selected, base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
+			"Shop: " + loadout._selected_id, caster_stats)
 	_check(stats.get_child_count() == parameters.size(), "Every effect parameter has its own icon/value pair: " + loadout._selected_id)
 	for index: int in parameters.size():
 		var row: HBoxContainer = stats.get_child(index)
@@ -856,6 +948,7 @@ func _check_skill_parameters() -> void:
 			"Every skill has connected, child-friendly sentences without numerical stats or rule separators: " + skill.id)
 		var source_parameters: Array[Dictionary] = SkillText.parameters(skill, 6)
 		var changed: SkillData = SkillData.new()
+		changed.target_rule = skill.target_rule
 		for effect: SkillEffectData in skill.effects:
 			# External .tres effects can stay shared even with Resource.duplicate(true).
 			var copy: SkillEffectData = effect.duplicate()
@@ -878,7 +971,10 @@ func _check_skill_parameters() -> void:
 				_check(parameter.icon == SkillText.TICKS and parameter.meaning.contains("ответах"), "Ticks use the hourglass, not an attack count: " + skill.id)
 			elif parameter.metric == "charges":
 				_check(parameter.icon == SkillText.CHARGES and parameter.meaning.contains("срабатывания"), "Reflection uses charges, not answer ticks")
-		_check(values == expected[skill.id], "Real power, healing, tick and charge counts: " + skill.id)
+		if expected.has(skill.id):
+			_check(values == expected[skill.id], "Real power, healing, tick and charge counts: " + skill.id)
+		else:
+			_check(not values.is_empty() and skill.validate().is_empty(), "Every new skill exposes its valid effect parameters: " + skill.id)
 		_check(digits.search(SkillText.behavior(skill)) == null, "The right description does not repeat numeric stats: " + skill.id)
 	_check_skill_descriptions()
 	var attack_skill: SkillData = SkillData.new()
@@ -935,11 +1031,11 @@ func _check_skill_markers(loadout: SkillLoadout) -> void:
 
 
 func _check_catalog_state(tile: CatalogTile, owned: bool, equipped: bool, context: String) -> void:
-	var badge: PanelContainer = tile.get_node("%EquippedBadge")
-	var marker: Label = tile.get_node("%Marker")
+	var badge: CheckBadge = tile.equipped_badge
+	var marker: Label = badge.marker
 	_check(not equipped or owned, context + ": an equipped object is always owned and has a green border")
-	_check(badge.is_visible_in_tree() == equipped and marker.is_visible_in_tree() == equipped
-		and marker.text == ("✓" if equipped else ""),
+	_check(badge.visible == equipped and marker.is_visible_in_tree() == (equipped and tile.is_visible_in_tree())
+		and marker.text == "✓",
 		context + ": a checkmark means equipped, never just purchased or selected")
 	_check(tile.show_ownership and tile.get_node_or_null("%PurchasedBadge") == null
 		and tile.find_children("Marker", "Label", true, true).size() == 1,

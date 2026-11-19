@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1_lxf78"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/tide_wand.png" id="2_iv6ew"]
+
+[resource]
+script = ExtResource("1_lxf78")
+display_name = "Жезл прилива"
+description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+slot = 1
+price = 160
+texture = ExtResource("2_iv6ew")
+offset = Vector2(18.047, -40.163)
+item_scale = Vector2(0.62, 0.62)
+rotation_degrees = -0.001
+health_bonus = 2
+magic_bonus = 3
+id = "ocean_tide_wand"

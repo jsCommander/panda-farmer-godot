@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/necropolis/phase_3.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/necropolis/phase_3_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/poison_lead.tres" id="skill"]
+[resource]
+script = ExtResource("data")
+id = "necropolis_phase_3"
+display_name = "Владыка Некрополя · форма 3"
+description = "Усиленная форма босса. Превращение начинается только после зачистки всей группы."
+max_health = 47
+attack = 6
+defense = 6
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+overhead_offset = Vector2(0, -570)
+impact_offset = Vector2(0, -275)

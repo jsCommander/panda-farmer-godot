@@ -1,18 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/ui/catalog_tile.gd" id="script"]
-
-[sub_resource type="StyleBoxFlat" id="equipped_badge"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.06, 0.07, 0.06, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_left = 22
-corner_radius_bottom_right = 22
+[ext_resource type="PackedScene" path="res://components/ui/check_badge.tscn" id="badge"]
 
 [node name="CatalogTile" type="Button"]
 custom_minimum_size = Vector2(120, 120)
@@ -35,7 +24,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EquippedBadge" type="PanelContainer" parent="."]
+[node name="EquippedBadge" parent="." instance=ExtResource("badge")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -47,16 +36,3 @@ offset_top = 4.0
 offset_right = -4.0
 offset_bottom = 48.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("equipped_badge")
-
-[node name="Marker" type="Label" parent="EquippedBadge"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-accessibility_name = "Экипировано"
-theme_type_variation = &"Strong"
-theme_override_colors/font_color = Color(0.13, 0.55, 0.23, 1)
-theme_override_font_sizes/font_size = 30
-text = "✓"
-horizontal_alignment = 1
-vertical_alignment = 1

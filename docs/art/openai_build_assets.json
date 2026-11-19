@@ -1,0 +1,2524 @@
+{
+  "generator": "scripts/art/openai_image.py",
+  "preparation": "scripts/art/prepare_build_art.py",
+  "assets": [
+    {
+      "path": "assets/battle/icons/skills/forest/heavy_root.png",
+      "sha256": "3c9910a4a0060bb71d54a7596df1d3a698407de724d50d19ce294148a96fbdf4",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "content_bounds": [
+        43,
+        54,
+        348,
+        367
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/root_wave.png",
+      "sha256": "41f7e930c4d2b804a37c89434f9d9b2917601ff04127d784a55610c4cb385116",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        384,
+        0,
+        768,
+        384
+      ],
+      "content_bounds": [
+        13,
+        117,
+        361,
+        320
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/caustic_spores.png",
+      "sha256": "34953dcc651000db9fed840a80eb4ed98b6303b48d39d921e8851d5ab525d567",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        768,
+        0,
+        1152,
+        384
+      ],
+      "content_bounds": [
+        46,
+        48,
+        340,
+        363
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/summon_grove.png",
+      "sha256": "8b5224bcdc70b4ac8e554f0bc69f4204bb42db2358f391d444008f5e775d05c7",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        1152,
+        0,
+        1536,
+        384
+      ],
+      "content_bounds": [
+        42,
+        72,
+        343,
+        353
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/oak_wrath.png",
+      "sha256": "a5d318bf5716e2f6cec66bc0d1db7e29d918fba1c235b35a0bc973485cf245c9",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        0,
+        384,
+        384,
+        768
+      ],
+      "content_bounds": [
+        27,
+        19,
+        359,
+        364
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/forest_awakening.png",
+      "sha256": "c175a21cec9c07490f29a5a08ebde8b14429d1dc519965be7cb74ea51b2ef109",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        384,
+        384,
+        768,
+        768
+      ],
+      "content_bounds": [
+        37,
+        27,
+        344,
+        364
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/contagion.png",
+      "sha256": "db3e25adbfb2837150ee54f34b15946e4a18a92cfa0a38b39024d796fd766c0e",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        768,
+        384,
+        1152,
+        768
+      ],
+      "content_bounds": [
+        35,
+        36,
+        347,
+        350
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/forest/wild_growth.png",
+      "sha256": "782ab8f25c3c68df6a5ce0e43120f738a50988acc06a040fa383b97a906c2dbf",
+      "source": "releases/art-openai/builds-forest-v1/forest_skills.png",
+      "source_sha256": "37f0c55aee34230b0995c7dd3acfa2bdba650ca44a75781f38de5bcabb174b99",
+      "cell_bounds": [
+        1152,
+        384,
+        1536,
+        768
+      ],
+      "content_bounds": [
+        28,
+        56,
+        358,
+        346
+      ],
+      "alpha_cleanup": {
+        "floor": 220,
+        "span": 31
+      },
+      "request_id": "req_3b9bfb1d31cb4a69ae11e960d7a88f56",
+      "usage": {
+        "input_tokens": 2222,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 570
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3138
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/rootbreaker.png",
+      "sha256": "dc90bcf96e3bbf4206e81b7c6437a278c857167df14ad5a5a54117f475b70df4",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "content_bounds": [
+        60,
+        29,
+        335,
+        367
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/thicket_staff.png",
+      "sha256": "81a46ee6c7354633166be60be7d27271d42c28d8f6e9e6dd99fd287de50f0920",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        384,
+        0,
+        768,
+        384
+      ],
+      "content_bounds": [
+        112,
+        17,
+        275,
+        373
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/spore_wand.png",
+      "sha256": "d5b4693df3de6fcd78a20db8e98eff479d6b3854d65fb27d805032c45763b64d",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        768,
+        0,
+        1152,
+        384
+      ],
+      "content_bounds": [
+        87,
+        38,
+        323,
+        361
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/grove_call.png",
+      "sha256": "49195e3f0a087be77b9812da7d4530f7e9bf2d389ac9686b1a8abe9e9a075ead",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        1152,
+        0,
+        1536,
+        384
+      ],
+      "content_bounds": [
+        106,
+        49,
+        296,
+        348
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/bark_guard.png",
+      "sha256": "4f548d33a958350264bbe844ee6292303fba8e4e43313e75b1ad30842476472e",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        0,
+        384,
+        384,
+        768
+      ],
+      "content_bounds": [
+        27,
+        66,
+        363,
+        327
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/druid_wreath.png",
+      "sha256": "d5e26856945fe20b9f56a9a0893a9a7ccf628a56fdd4d0b444736118973f4a90",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        384,
+        384,
+        768,
+        768
+      ],
+      "content_bounds": [
+        26,
+        92,
+        357,
+        293
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/pets/forest/form_1.png",
+      "sha256": "526002ec0d2b1175fadf7e207cb4e34a63c91c376601792e733b60e475a58165",
+      "source": "releases/art-openai/builds-forest-v2/forest_pet.png",
+      "source_sha256": "8ecb98782bc7fcf9fd6020adbbabeb3b89cd4e989c747b8211da411fc0e44959",
+      "cell_bounds": [
+        0,
+        0,
+        440,
+        1024
+      ],
+      "content_bounds": [
+        70,
+        465,
+        401,
+        937
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_b32620fcaad44b6fb8b54598bdfeb22d",
+      "usage": {
+        "input_tokens": 2259,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 607
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3631
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/pets/forest/form_2.png",
+      "sha256": "e3248577042e0cdcf1a11af03dda84bd723f5e8ae5561734e71d699a54b52df2",
+      "source": "releases/art-openai/builds-forest-v2/forest_pet.png",
+      "source_sha256": "8ecb98782bc7fcf9fd6020adbbabeb3b89cd4e989c747b8211da411fc0e44959",
+      "cell_bounds": [
+        440,
+        0,
+        930,
+        1024
+      ],
+      "content_bounds": [
+        22,
+        334,
+        472,
+        939
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_b32620fcaad44b6fb8b54598bdfeb22d",
+      "usage": {
+        "input_tokens": 2259,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 607
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3631
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/pets/forest/form_3.png",
+      "sha256": "dec911bf9df7fdb852ff7f15f3a88dce8e4130f74f1e21d038606ff3e3547882",
+      "source": "releases/art-openai/builds-forest-v2/forest_pet.png",
+      "source_sha256": "8ecb98782bc7fcf9fd6020adbbabeb3b89cd4e989c747b8211da411fc0e44959",
+      "cell_bounds": [
+        930,
+        0,
+        1536,
+        1024
+      ],
+      "content_bounds": [
+        26,
+        173,
+        573,
+        943
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_b32620fcaad44b6fb8b54598bdfeb22d",
+      "usage": {
+        "input_tokens": 2259,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 607
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3631
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/magic.png",
+      "sha256": "f94dc3ba880eecf1e7d0b37851c9dc2fa885eab1b085c326c68d878481f9061a",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content_bounds": [
+        107,
+        91,
+        461,
+        502
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/summoning.png",
+      "sha256": "d68e0607900e274f7829dc6fb1f2133133a087907dac73a23bbbf944bfe788db",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "content_bounds": [
+        67,
+        99,
+        424,
+        492
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/defense_down.png",
+      "sha256": "9f76fc04000bc9576c04a9b3f29555470f54bda636b21d92767e8c9baa508fd4",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "content_bounds": [
+        47,
+        97,
+        447,
+        490
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/dot_vulnerability.png",
+      "sha256": "cb353e2fcefb0807936be3d26b99076e663f4f5634dd253199c36b6ad064eb3e",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "content_bounds": [
+        73,
+        82,
+        476,
+        469
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/magic_projectile.png",
+      "sha256": "f312281a8f579498b968135899bf70cb384b351b38b43e99bef0513091a3840b",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "content_bounds": [
+        37,
+        172,
+        460,
+        354
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/poison_needle.png",
+      "sha256": "df24478029778abb9145580bbcc2c1d25a7b951e7004b79391da6baf7557db7f",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "content_bounds": [
+        23,
+        177,
+        454,
+        388
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/battle/icons/skills/common/weakening_strike.png",
+      "sha256": "df219504e8b230ffa15a2fbc0e735bc066bda9165ee9937fe0c0486ddfb952d2",
+      "source": "releases/art-openai/builds-forest-v2/common_icons.png",
+      "source_sha256": "f531f55162cbe270b7e2b3b2b0e0c847741a807dde0ecc4ec12c65cf52453d40",
+      "cell_bounds": [
+        0,
+        1024,
+        512,
+        1536
+      ],
+      "content_bounds": [
+        76,
+        91,
+        459,
+        439
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_644be75383454d1f89f489ff581db607",
+      "usage": {
+        "input_tokens": 2170,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 518
+        },
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "image_tokens": 2511,
+          "text_tokens": 0
+        },
+        "total_tokens": 4681
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/images/items/forest/shepherd_hood.png",
+      "sha256": "a00b9e50640aedc2f6dfa292adea5dd09c6226b3110e1904f3c4d99b07c5cbf9",
+      "source": "releases/art-openai/forest-hood-v3/shepherd_hood.png",
+      "source_sha256": "8022355c8e180c8cbb8fda5cb5f6f9ffe057f491563f4b05076148fd011234f0",
+      "content_bounds": [
+        123,
+        283,
+        890,
+        710
+      ],
+      "alpha_cleanup": {
+        "floor": 200,
+        "span": 53
+      },
+      "request_id": "req_2d5ec64dd69d4607b49a2112598503f9",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/forest/bark_guard.png",
+            "sha256": "4f548d33a958350264bbe844ee6292303fba8e4e43313e75b1ad30842476472e",
+            "bytes": 112340,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 2379,
+        "input_tokens_details": {
+          "image_tokens": 2128,
+          "text_tokens": 251
+        },
+        "output_tokens": 1756,
+        "output_tokens_details": {
+          "image_tokens": 1756,
+          "text_tokens": 0
+        },
+        "total_tokens": 4135
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/rootbreaker.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "9bd57db2dfddf48e35b64530ffd9ddc2e2254404b746168b6d2fa4f43fe4b577",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "content_bounds": [
+        94,
+        23,
+        330,
+        369
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/thicket_staff.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "bac8e71a49e86d3973ccea21fc13b82a15cdd5dc1fb8a458da5b63abfd9a12cd",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        384,
+        0,
+        768,
+        384
+      ],
+      "content_bounds": [
+        117,
+        14,
+        275,
+        374
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/spore_wand.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "e3e146053d470e523fa2ca19f1b720471c9a9cbc34d79a8c358b731777b35faf",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        768,
+        0,
+        1152,
+        384
+      ],
+      "content_bounds": [
+        80,
+        37,
+        300,
+        358
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/grove_call.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "d8cb1d159b53fc083d33d9fb35062b89230b41eefcfea364b2ff8943e80ec362",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        1152,
+        0,
+        1536,
+        384
+      ],
+      "content_bounds": [
+        87,
+        43,
+        294,
+        367
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/bark_guard.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "d596095c23ae4ac0d744f22cf6d403c8897a44da9071bbdc2f631731884c3c35",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        0,
+        384,
+        384,
+        768
+      ],
+      "content_bounds": [
+        20,
+        68,
+        359,
+        322
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/druid_wreath.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "61a61f791bffbe72ddfdcc54e88f7d0dbf4f57d975b24eb8fa454ec360665146",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        384,
+        384,
+        768,
+        768
+      ],
+      "content_bounds": [
+        15,
+        86,
+        363,
+        297
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/builds-forest-v1/rejected-front-equipment/shepherd_hood.png",
+      "status": "rejected_front_facing_not_installed",
+      "sha256": "561b30301024c782a0acc099dadfc9d5cee1f93212e998a94eb35539c9e833cd",
+      "source": "releases/art-openai/builds-forest-v1/forest_equipment.png",
+      "source_sha256": "efa4af706baf925571a2618a59dd0cb1148331049b9ed4ce47012bf91b0a2415",
+      "cell_bounds": [
+        768,
+        384,
+        1152,
+        768
+      ],
+      "content_bounds": [
+        22,
+        54,
+        361,
+        344
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_8998d9a3429f4e2abc7016fb9ee0fa60",
+      "usage": {
+        "input_tokens": 2683,
+        "input_tokens_details": {
+          "image_tokens": 2026,
+          "text_tokens": 657
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 3599
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "path": "releases/art-openai/forest-hood-v3/rejected-face-covering-hood.png",
+      "sha256": "6c5e6ca18b64e9ffcb8974daa53633c135be77cab4d19aadd9ed1864561487d0",
+      "source": "releases/art-openai/builds-forest-v2/forest_equipment.png",
+      "source_sha256": "9cd7c708cbeb02db6a21f2740a630db70dc5510b3907f77d76ad52160807c0bf",
+      "cell_bounds": [
+        768,
+        384,
+        1152,
+        768
+      ],
+      "content_bounds": [
+        37,
+        56,
+        345,
+        334
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_70c745aa3af0427392741e7866dca16d",
+      "usage": {
+        "input_tokens": 3931,
+        "input_tokens_details": {
+          "image_tokens": 2954,
+          "text_tokens": 977
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "image_tokens": 916,
+          "text_tokens": 0
+        },
+        "total_tokens": 4847
+      },
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_staff.png",
+            "sha256": "716201ae114b679dcf9bffba7777a27b4fe3c2712499f663db0697a3369b7037",
+            "bytes": 13716,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/images/items/item_farmer_hat.png",
+            "sha256": "9a1974c4aaed9f9048467398c43d7f10ca17c0da1a99d1d67f5a91c54e85c4e0",
+            "bytes": 17310,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/releases/ui-review/builds-v1/panda-reference.png",
+            "sha256": "6826cf2566b26dfa17c0ee3f120096d87361f6ae31fe8788e7399f69e3e6dc51",
+            "bytes": 97223,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "status": "rejected: opaque face opening hides original panda"
+    }
+  ]
+}

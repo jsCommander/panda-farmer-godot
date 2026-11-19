@@ -1,0 +1,17 @@
+Create SEVEN simple production UI icons in the exact handmade rough-cartoon style of the first four attached original PNG references, with the fifth image (forest arena) used only for palette/line style. Do not copy their subjects.
+
+OUTPUT: transparent 1536x1536 RGBA PNG. THREE equal columns and THREE equal rows, 512x512 cells. Fill only the first SEVEN cells in row-major order; cells 8 and 9 stay entirely transparent. One isolated icon per filled cell. Keep each within its central 350x350 region, no overlaps. Bold chunky uneven near-black outlines and solid flat fills, minimal interior lines, readable at 32-48 px. No text, letters, numerals, labels, borders, frames, background discs, ground, shadows, checkerboard, 3D, gradients or glossy rendering. Whites inside symbols must be opaque.
+
+ROW ONE:
+1. MAGIC STAT: a simple crooked short wand with one bold blue four-point magical spark at its tip. Not a lightning bolt, not a sword.
+2. SUMMON STAT: one simple friendly green sprout-paw emblem, combining a rounded paw-like base with two broad leaves. No face, no collection of creatures.
+3. DEFENSE REDUCTION STATUS: one broad blue-gray shield cracked down its center with one small purple downward chevron beside it. Clear debuff, no numbers.
+
+ROW TWO:
+4. PERIODIC-DAMAGE VULNERABILITY STATUS: one large green poison drop against a simple cracked pale protective plate, with one purple downward chevron. Distinct from the defense icon and from a plain poison bottle.
+5. BASIC MAGIC PROJECTILE: one solid blue magical seed/comet with a short pale-blue trailing tail, flying RIGHT. No fire, no massive explosion.
+6. BASIC POISON NEEDLE: one slender thorn/dart flying RIGHT with one large green poison drop at its tip and a small purple detail. No hands or creature.
+
+ROW THREE:
+7. BASIC WEAKENING STRIKE: a small blunt wooden striking stick beside one broad purple downward chevron and two short contact marks. Weak hit that reduces the opponent's outgoing damage. No fist/person/pet, no summon symbol, no dramatic explosion.
+8 and 9. Completely transparent.

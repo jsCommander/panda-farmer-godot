@@ -20,7 +20,7 @@ class_name LearningDeck extends BaseGameData
 # --- Public ---
 
 func difficulty(tier: int) -> LearningDeck:
-	if tier == 0:
+	if tier == 0 or (challenge_prompts.is_empty() if tier == 1 else master_prompts.is_empty()):
 		return self
 	var result: LearningDeck = LearningDeck.new()
 	result.id = id + "_tier_%d" % tier

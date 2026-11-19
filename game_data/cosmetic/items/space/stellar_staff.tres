@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CosmeticData" format=3]
+
+[ext_resource type="Script" path="res://game_data/cosmetic/cosmetic_data.gd" id="1_3w076"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/stellar_staff.png" id="2_1kehl"]
+
+[resource]
+script = ExtResource("1_3w076")
+display_name = "Звёздный посох"
+description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+slot = 1
+price = 210
+texture = ExtResource("2_1kehl")
+offset = Vector2(-2.711, -41.217)
+item_scale = Vector2(0.62, 0.62)
+rotation_degrees = -2.315
+health_bonus = 3
+magic_bonus = 4
+id = "space_stellar_staff"

@@ -11,6 +11,10 @@ class_name StarRating extends HBoxContainer
 	set(pixels):
 		icon_size = pixels
 		_refresh()
+@export var show_unearned: bool = true:
+	set(enabled):
+		show_unearned = enabled
+		_refresh()
 
 
 # --- @onready ---
@@ -33,5 +37,6 @@ func _refresh() -> void:
 		if not is_instance_valid(star):
 			continue
 		star.custom_minimum_size = Vector2.ONE * icon_size
+		star.visible = show_unearned or index < value
 		star.modulate = Color.WHITE if index < value else Color(1, 1, 1, 0.2)
 	tooltip_text = "%d / 3" % value

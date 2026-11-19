@@ -3,6 +3,7 @@ class_name MapLevelCard extends VBoxContainer
 # --- Constants ---
 
 const TAG: PackedScene = preload("res://components/ui/topic_tag.tscn")
+const REWARD: PackedScene = preload("res://components/ui/level_card/level_reward.tscn")
 
 # --- Signals ---
 
@@ -18,6 +19,8 @@ signal play_requested(level_id: String)
 @onready var level_title: Label = %LevelTitle
 @onready var level_description: Label = %LevelDescription
 @onready var unlock_label: Label = %UnlockLabel
+@onready var rewards_section: VBoxContainer = %RewardsSection
+@onready var rewards: HBoxContainer = %Rewards
 
 # --- State ---
 
@@ -86,6 +89,8 @@ func _show_level() -> void:
 	level_description.visible = unlocked
 	_set_tags(_level.topic_tag if unlocked else "")
 	best_stars.value = PD.profile.stars.get(_level.id, 0)
+	rewards_section.visible = unlocked and not _level.rewards.is_empty()
+	_refresh_rewards()
 	play_button.disabled = not unlocked
 	unlock_label.visible = not unlocked
 	if unlocked:
@@ -101,15 +106,16 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	topic_tags.hide()
 	_set_tags("")
 	best_stars.hide()
+	rewards_section.hide()
 	play_button.hide()
 	play_button.disabled = true
 	unlock_label.show()
 	var prerequisite: ZoneData = PD.profile.incomplete_zone_before(DR.campaign.zones.find(zone), DR.campaign)
-	unlock_label.text = "Нужно %d ★, собрано %d ★." % [zone.required_stars, PD.profile.total_stars()]
+	unlock_label.text = "Пройди предыдущие зоны."
 	if prerequisite != null:
-		level_description.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
+		unlock_label.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
 			PD.profile.completed_levels(prerequisite), prerequisite.levels.size()]
-	level_description.visible = not level_description.text.is_empty()
+	level_description.hide()
 
 
 func _level_title(level: CampaignLevelData) -> String:
@@ -132,3 +138,15 @@ func _set_tags(text: String) -> void:
 		var tag: TopicTag = TAG.instantiate()
 		topic_tags.add_child(tag)
 		tag.configure(part)
+
+
+func _refresh_rewards() -> void:
+	for child: Node in rewards.get_children():
+		rewards.remove_child(child)
+		child.queue_free()
+	if not rewards_section.visible:
+		return
+	for reward: ContentRewardData in _level.rewards:
+		var icon: LevelReward = REWARD.instantiate()
+		rewards.add_child(icon)
+		icon.configure(reward, PD.profile.is_content_unlocked(reward.content, DR.campaign))

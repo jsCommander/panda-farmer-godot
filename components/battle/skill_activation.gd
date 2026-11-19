@@ -18,3 +18,5 @@ var enemy_burn_turns: Array[int] = []
 var enemy_poison_turns: Array[int] = []
 var applied_burn: Array[bool] = []
 var applied_poison: Array[bool] = []
+var pet_state: BattlePetState
+var pet_healing: int = 0

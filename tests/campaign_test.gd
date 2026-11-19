@@ -134,8 +134,6 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 			session.finish_boss_entry()
 		elif session.state == Constants.BattleState.BOSS_TRANSITION:
 			session.advance_boss_phase()
-		elif session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			session.choose_challenge(mistakes == 0 or session.choices_made == 0)
 		else:
 			_correct(session)
 			_use_ready_cards(session)
@@ -146,7 +144,7 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 func _test_content() -> void:
 	_check(DR.campaign.validate().is_empty(), "Campaign validates")
 	_check(DR.campaign.zones.size() == 5 and DR.campaign.all_levels().size() == 35, "Five zones with thirty-five locations")
-	_check(DR.loadout_skills().size() == 11 and DR.cosmetics.size() == 16, "Eleven loadout skills and sixteen equipment items")
+	_check(DR.loadout_skills().size() == 54 and DR.cosmetics.size() == 51, "Legacy content plus forty zonal and three free skills, and thirty-five new items")
 	var cyrillic: RegEx = RegEx.new()
 	cyrillic.compile("[А-Яа-яЁё]")
 	var english_word: RegEx = RegEx.new()
@@ -157,11 +155,11 @@ func _test_content() -> void:
 		var gap_lessons: int = 0
 		for level: CampaignLevelData in zone.levels:
 			decks[level.deck.id] = true
-			_check(level.deck.question_entries().size() == (10 if level.is_boss else 8), "Complete lesson deck: " + level.id)
+			_check(level.deck.question_entries().size() >= 8, "Complete lesson deck: " + level.id)
 			var battle: BattleData = level.create_encounter()
 			_check(battle.id == level.id and battle.deck == level.deck, "Each lesson gets its own encounter")
-			_check(battle.victory_target() == (3 if level.id == "forest_boss" else 9) and battle.hit_damage == 5,
-				"Forest boss has three phases; all other campaign encounters retain nine packs and five base damage: " + level.id)
+			_check(battle.victory_target() == (3 if level.is_boss else 9) and battle.hit_damage == 5,
+				"Every boss has three phases; ordinary encounters retain nine packs and five base damage: " + level.id)
 			if level.id.ends_with("_quiz"):
 				for question: LearningEntry in level.deck.question_entries():
 					_check(cyrillic.search(question.answer) == null, "Quiz answers are in English: " + question.id)
@@ -172,17 +170,13 @@ func _test_content() -> void:
 						"Russian phrase has exactly one missing word: " + question.id)
 					_check(english_word.search(question.answer) != null,
 						"Missing-word answer is one English word, not a number: " + question.id)
-			if level.id == "forest_boss":
+			if level.is_boss:
 				_check(battle.boss_phases.size() == 3 and battle.boss_phases[0].helpers.size() == 2
 					and battle.boss_phases[1].helpers.size() == 3 and battle.boss_phases[2].helpers.size() == 4,
-					"Forest has three distinct boss forms, each with its own helper group")
-			elif level.is_boss:
-				_check(battle.boss_texture != null and battle.boss_enemies.size() == 3, "Boss has a body and three part templates for the final pack")
-				_check(battle.boss_enemies[0].rig_scene == level.boss_target_rig and battle.boss_enemies[0] != level.encounter.enemies[0], "Boss never edits shared enemy content")
-				for slot: int in battle.boss_enemies.size():
-					_check(battle.boss_enemies[slot].texture == level.boss_target_textures[slot]
-						and battle.boss_enemies[slot].texture.get_width() == 170 and battle.boss_enemies[slot].tint == Color.WHITE,
-						"Boss has three distinct, untinted thematic parts: " + level.id)
+					"Every boss has three distinct forms, each with its own helper group")
+				for phase: BossPhaseData in battle.boss_phases:
+					_check(phase.boss.texture != null and phase.boss.defeated_texture != null and phase.boss.tint == Color.WHITE,
+						"Every boss form has complete untinted active and weakened artwork: " + level.id)
 		_check(gap_lessons == 1 and zone.levels[zone.levels.size() - 2].id == zone.id + "_gaps",
 			"Each zone has a missing-word lesson immediately before its boss")
 		var hit_time: float = zone.encounter.approach_duration + zone.encounter.impact_duration + zone.encounter.return_duration
@@ -191,7 +185,7 @@ func _test_content() -> void:
 		for enemy: CombatantData in zone.encounter.enemies:
 			_check(enemy.max_health == DR.enemies[enemy.id].max_health,
 				"Encounter preserves the species' authored HP: " + enemy.id)
-			_check(enemy.id.begins_with(zone.id.trim_suffix("s")),
+			_check(enemy.id.begins_with("necropolis" if zone.id == "numbers" else zone.id.trim_suffix("s")),
 				"Enemy belongs to its zone: " + enemy.id)
 	_check(decks.size() == 35, "Every location has its own deck")
 
@@ -201,6 +195,8 @@ func _test_skills() -> void:
 		_check(skill.validate().is_empty(), "Content validates: " + skill.id)
 		_check(is_equal_approx(skill.point_cost(), skill.slot.power_budget), "Exact point budget: " + skill.id)
 		var session: BattleSession = _large_session(skill)
+		if skill.effects.any(func(effect: SkillEffectData) -> bool: return effect.target == SkillEffectData.Target.PET):
+			SkillEffectResolver.apply(DR.skills["basic_summon"], session._player, session._enemies, 0, 0)
 		session.player_health = 4
 		var turn: BattleTurn
 		if skill.slot.kind == Constants.SkillKind.SUPPORT:
@@ -214,14 +210,18 @@ func _test_skills() -> void:
 		var effect: SkillActivation = action.skills[0]
 		_check(effect.healing == mini(3 if skill.slot.kind == Constants.SkillKind.SUPPORT else 1,
 			skill.effect_power(SkillEffectData.Kind.HEAL)), "Skill healing matches data: " + skill.id)
-		_check(effect.shielding == skill.effect_power(SkillEffectData.Kind.SHIELD), "Skill shield matches data: " + skill.id)
+		var shielding: int = 0
+		for entry: SkillEffectData in skill.effects:
+			if entry.kind == SkillEffectData.Kind.SHIELD:
+				shielding += SkillEffectResolver.power(entry, session._player)
+		_check(effect.shielding == shielding, "Skill shield matches data and scaling: " + skill.id)
 		var damage: int = 0
 		for amount: int in effect.enemy_damage:
 			damage += amount
 		var authored_damage: int = 0
 		for entry: SkillEffectData in skill.effects:
 			if entry.kind == SkillEffectData.Kind.DAMAGE:
-				authored_damage += entry.power * (3 if entry.target == SkillEffectData.Target.ALL_OPPONENTS else 1)
+				authored_damage += SkillEffectResolver.power(entry, session._player) * (3 if entry.target == SkillEffectData.Target.ALL_OPPONENTS else 1)
 		_check(damage == authored_damage, "Skill damage matches data: " + skill.id)
 		_check(effect.freeze_charges == skill.effect_duration(SkillEffectData.Kind.FREEZE)
 			and effect.reflect_charges == skill.effect_duration(SkillEffectData.Kind.REFLECT), "Special charges match data")
@@ -263,12 +263,14 @@ func _test_combos_and_shield() -> void:
 	_check(rescue.skills[0].skill.id == "shield" and session.player_health == saved_hp - 1 and session.shield == 2,
 		"Manual support applies after the triggering counter, ready for later errors")
 	_check(session.charges[0] == 1 and session.charges[1] == 0, "Support neither resets nor fills attack")
-	_correct(session, 6)
-	_check(session.combo == 6 and session.charges[2] == 6, "Ult becomes ready after six consecutive correct answers")
+	_correct(session, 4)
+	_check(not session.is_skill_ready(2) and session.charges[2] == 4, "Four consecutive answers cannot ready the ultimate")
+	_correct(session)
+	_check(session.combo == 5 and session.charges[2] == 5, "Ult becomes ready after exactly five consecutive correct answers")
 	_cast(session, 2)
 	var ult_count: int = session.skills_triggered
-	_correct(session, 6)
-	_check(session.combo == 12 and session.is_skill_ready(2) and session.skills_triggered == ult_count,
+	_correct(session, 5)
+	_check(session.combo == 10 and session.is_skill_ready(2) and session.skills_triggered == ult_count,
 		"Ult recharges on a continuing streak but waits for another explicit use")
 	_cast(session, 2)
 	_check(session.skills_triggered == ult_count + 1, "Recharged ultimate can be manually applied again")
@@ -289,7 +291,7 @@ func _test_combos_and_shield() -> void:
 	var both: BattleSession = _large_session()
 	_correct(both, 11)
 	var twelfth: BattleTurn = _correct(both)
-	_check(twelfth.skills.is_empty() and both.charges == [4, 0, 6], "Several cards can remain ready without automatic use")
+	_check(twelfth.skills.is_empty() and both.charges == [4, 0, 5], "Several cards can remain ready without automatic use")
 	var turns_before: int = both.turns
 	_cast(both, 2)
 	_cast(both, 0)
@@ -416,15 +418,12 @@ func _test_balance_simulation() -> void:
 				# Even the defensive loadout must win within the basic-hit-only budget.
 				var turn_budget: int = battle.config.victory_target() * 10
 				while not battle.is_finished() and battle.turns < turn_budget:
-					if battle.state == Constants.BattleState.CHOOSING_CHALLENGE:
-						battle.choose_challenge(true)
-					else:
-						_correct(battle)
-						_use_ready_cards(battle)
+					_correct(battle)
+					_use_ready_cards(battle)
 				_check(battle.state == Constants.BattleState.VICTORY and battle.turns >= 10 and battle.turns <= turn_budget,
 					"Perfect-play pacing within bounds: %s/%s/%s" % [attack.id, support.id, ultimate.id])
 				combinations += 1
-	_check(combinations == 45, "All 45 legal loadouts simulated")
+	_check(combinations == 26 * 4 * 24, "All 2496 legal charged-card combinations simulated")
 
 
 func _test_rewards() -> void:
@@ -433,7 +432,12 @@ func _test_rewards() -> void:
 	_check(perfect.reward.stars == 3 and perfect.skills_triggered > 0, "Perfect battle yields three stars and combo bonuses")
 	_check(perfect.reward.coins > zone.encounter.base_coins, "Combo increases coin reward")
 	var imperfect: BattleSession = _won_session(zone, 1)
-	_check(imperfect.reward.stars == 2, "Winning with one challenge yields two stars")
+	_check(imperfect.reward.stars == 3, "One mistake retains the third star when total accuracy is at least ninety percent")
+	imperfect.turns = 10
+	imperfect.correct_answers = 7
+	_check(BattleBalance.reward(imperfect).stars == 2, "Exactly seventy percent earns two stars without any time requirement")
+	imperfect.correct_answers = 9
+	_check(BattleBalance.reward(imperfect).stars == 3, "Exactly ninety percent earns three stars even with a mistake")
 	_check(imperfect.reward.coins > 0 and imperfect.reward.coins < perfect.reward.coins, "Mistakes lower but do not remove victory reward")
 	var weak: BattleSession = _large_session(DR.skills["heal"])
 	weak.state = Constants.BattleState.VICTORY
@@ -515,9 +519,11 @@ func _test_shop_and_loadout() -> void:
 	_check(not PD.profile.owned_skills.has("shield"), "Skill purchase checks wallet")
 	PD.profile.coins = 1000
 	SB.skill_purchase_requested.emit("ice")
-	_check(not PD.profile.owned_skills.has("ice") and PD.profile.coins == 1000, "Cannot bypass progression gate with money")
+	_check(PD.profile.owned_skills.has("ice") and PD.profile.coins == 910, "Legacy common skills retain their coin purchase without cumulative-star gates")
 	PD.profile.stars["meadow"] = 3
-	PD.profile.stars["pastures"] = 3
+	for lesson: CampaignLevelData in DR.campaign.all_levels():
+		PD.profile.stars[lesson.id] = 3
+	PD.profile.coins = 100000
 	for skill: SkillData in DR.loadout_skills():
 		SB.skill_purchase_requested.emit(skill.id)
 		SB.skill_equip_requested.emit(skill.slot.kind, skill.id)
@@ -572,12 +578,12 @@ func _test_star_gates() -> void:
 	for lesson: CampaignLevelData in forest.levels:
 		_check(profile.is_level_unlocked(lesson.id, DR.campaign), "One-star wins advance throughout a zone: " + lesson.id)
 		profile.stars[lesson.id] = 1
-	_check(profile.total_stars() == 7 and not profile.is_zone_unlocked(1, DR.campaign), "Seven one-star wins reach a zone gate, not a per-level gate")
+	_check(profile.total_stars() == 7 and profile.is_zone_unlocked(1, DR.campaign), "Seven one-star wins, including the boss, open the next zone")
 	for index: int in 2:
 		profile.stars[forest.levels[index].id] = 2
-	_check(profile.total_stars() == 9 and not profile.is_zone_unlocked(1, DR.campaign), "One star below gate stays locked")
+	_check(profile.total_stars() == 9 and profile.is_zone_unlocked(1, DR.campaign), "Two-star replays are optional, not a zone gate")
 	profile.stars[forest.levels[4].id] = 2
-	_check(profile.total_stars() == 10 and profile.is_zone_unlocked(1, DR.campaign), "Chosen two-star replays open zone at exact threshold")
+	_check(profile.total_stars() == 10 and profile.is_zone_unlocked(1, DR.campaign), "Replays preserve access without spending stars")
 	_check(profile.is_level_unlocked("pastures", DR.campaign) and not profile.is_level_unlocked("robots_adjectives", DR.campaign),
 		"New zone starts its own one-star lesson progression")
 	var restored: CampaignProfile = CampaignProfile.new()
@@ -598,8 +604,7 @@ func _test_star_gates() -> void:
 		for previous: int in zone_index:
 			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
 				profile.stars[lesson.id] = 0
-				_check(profile.total_stars() >= DR.campaign.zones[zone_index].required_stars
-					and not profile.is_zone_unlocked(zone_index, DR.campaign), "Every earlier lesson is mandatory, including bosses: " + lesson.id)
+				_check(not profile.is_zone_unlocked(zone_index, DR.campaign), "Every earlier lesson is mandatory, including bosses: " + lesson.id)
 				_check(not profile.is_level_unlocked(DR.campaign.zones[zone_index].levels[0].id, DR.campaign),
 					"No new lesson can bypass an earlier gap: " + lesson.id)
 				profile.stars[lesson.id] = 1
@@ -607,10 +612,10 @@ func _test_star_gates() -> void:
 				profile.stars[lesson.id] = 3
 	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
 	for zone_index: int in DR.campaign.zones.size():
-		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Entire campaign is reachable with two-star results")
+		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Entire campaign is reachable with one-star results")
 		for lesson: CampaignLevelData in DR.campaign.zones[zone_index].levels:
 			_check(profile.is_level_unlocked(lesson.id, DR.campaign), "No perfect results required: " + lesson.id)
-			profile.stars[lesson.id] = 2
+			profile.stars[lesson.id] = 1
 	profile.restore({"stars": {"pastures": 2}}, DR.campaign, DR.skills, DR.cosmetics)
 	_check(not profile.is_level_unlocked("pastures", DR.campaign) and profile.stars["pastures"] == 2,
 		"Legacy results are preserved but cannot bypass a locked zone")
@@ -679,17 +684,14 @@ func _test_panda_status() -> void:
 
 func _test_reward_messages() -> void:
 	_fresh_profile()
-	var dialog: BattleResultDialog = load("res://components/ui/dialog_battle_result/dialog_battle_result.tscn").instantiate()
-	add_child(dialog)
 	var forest: ZoneData = DR.campaign.zones[0]
 	for index: int in 3:
 		PD.profile.stars[forest.levels[index].id] = 2
 	PD.profile.stars[forest.levels[3].id] = 1
 	var session: BattleSession = _won_level(forest.levels[4])
 	var access: Array[bool] = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	var detail: Label = dialog.detail_label
-	_check(not detail.text.contains("Фабрика роботов") and detail.text == "Следующая локация открыта!",
+	var data: Dictionary = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(not data.detail.contains("Фабрика роботов") and data.detail == "Следующая локация открыта!",
 		"Reaching star threshold without completing every lesson does not announce a new zone")
 	_fresh_profile()
 	for index: int in 6:
@@ -697,47 +699,46 @@ func _test_reward_messages() -> void:
 	session = _won_level(forest.levels.back())
 	session.reward.stars = 1
 	access = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(detail.text.contains("Фабрика роботов"), "The last mandatory level opens and announces the zone at exact star threshold")
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(data.detail.contains("Фабрика роботов"), "The last mandatory level opens and announces the zone at exact star threshold")
 	_check(PD.profile.stars.get("forest_boss", 0) == 0, "Projected unlock never mutates saved progress")
 	PD.complete_battle(session, session.config.id)
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(detail.text.contains("Фабрика роботов") and PD.profile.total_stars() == 10,
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(data.detail.contains("Фабрика роботов") and PD.profile.total_stars() == 10,
 		"Unlock announcement does not depend on reward listener order")
 	_fresh_profile()
 	session = _won_level(forest.levels[0])
 	session.reward.stars = 1
 	access = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(detail.text == "Следующая локация открыта!", "One-star result promises ordinary advancement")
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(data.detail == "Следующая локация открыта!", "One-star result promises ordinary advancement")
 	for lesson: CampaignLevelData in forest.levels.slice(0, 6):
 		PD.profile.stars[lesson.id] = 1
 	session = _won_level(forest.levels.back())
 	session.reward.stars = 1
 	access = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(detail.text.contains("осталось 3 ★"), "Boss victory below gate does not falsely claim the next zone is open")
-	# Once every level has a star, an ordinary replay can supply the missing total.
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(data.detail.contains("Фабрика роботов"), "Boss victory after six one-star lessons opens the next zone without extra stars")
+	# Once every level has a star, an ordinary replay does not announce a second opening.
 	PD.complete_battle(session, session.config.id)
 	PD.profile.stars[forest.levels[0].id] = 2
 	PD.profile.stars[forest.levels[1].id] = 2
 	session = _won_level(forest.levels[2])
 	session.reward.stars = 2
 	access = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(detail.text.contains("Фабрика роботов"), "A replay can unlock a zone only after every earlier level is complete")
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(not data.detail.contains("Открыта зона"), "A replay cannot announce the same zone opening again")
 	PD.profile.restore({"stars": {"pastures": 1}}, DR.campaign, DR.skills, DR.cosmetics)
 	session = _won_level(DR.campaign.zones[1].levels[0])
 	access = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(not detail.text.contains("Следующая локация открыта"), "Legacy replay below zone gate does not promise a locked lesson")
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(not data.detail.contains("Следующая локация открыта"), "Legacy replay below zone gate does not promise a locked lesson")
 	PD.profile.stars["forest_boss"] = 1
 	session = _won_level(forest.levels.back())
 	access = _zone_access()
-	dialog.set_data(BattleText.result(session, DR.campaign, PD.profile, access))
-	_check(not detail.text.contains("Зона пройдена") and detail.text.contains("все предыдущие уровни"),
+	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	_check(not data.detail.contains("Зона пройдена") and data.detail.contains("все предыдущие уровни"),
 		"Legacy boss replay cannot claim the whole zone is completed while earlier lessons are missing")
-	dialog.queue_free()
 
 
 func _zone_access() -> Array[bool]:
@@ -860,7 +861,8 @@ func _test_navigation() -> void:
 	var shop: BaseDialog = map_dialogs.current_dialog
 	_check(shop != null and shop.name == "ShopDialog" and get_tree().paused,
 		"Shop is created as a modal and pauses the map")
-	_check(shop.get_node("%ItemGrid").get_child_count() == 16, "Shop displays all equipment")
+	_check(shop.get_node("%ItemGroups").get_child_count() == 6 and shop._buttons.size() == DR.cosmetics.size(),
+		"Shop registers all equipment in explicit common and location groups")
 	SB.loadout_requested.emit()
 	map.open_pause()
 	_check(map_dialogs.current_dialog == shop and map_dialogs.dialog_root.get_child_count() == 1,
@@ -873,8 +875,14 @@ func _test_navigation() -> void:
 	_check(loadout != null and loadout.name == "LoadoutDialog" and get_tree().paused,
 		"Loadout is created through the same modal manager")
 	_check(loadout.get_node("%LoadoutPanel").visible and not loadout.get_node("%Equipment").visible
-		and loadout.get_node("%LoadoutPanel").get_node("%SkillGrid").get_child_count() == 5,
-		"The skills shortcut opens the shared shop on its skills tab with five matching attack skills")
+		and loadout.get_node("%LoadoutPanel")._buttons.size() == 4
+		and loadout.get_node("%LoadoutPanel")._selected_slot == -1
+		and loadout.get_node("%LoadoutPanel").get_node("%SkillGroups").get_child_count() == 6,
+		"The skills shortcut starts at the first ordinary-attack row in the shared shop")
+	loadout.get_node("%LoadoutPanel").slots[0].pressed.emit()
+	_check(loadout.get_node("%LoadoutPanel")._buttons.size() == 26
+		and loadout.get_node("%LoadoutPanel").slots[0].slot_name.text == "Навык",
+		"The next row is Skill and still exposes all charged attack options")
 	loadout.get_node("Panel/Content/Header/CloseButton").pressed.emit()
 	_check(not map_dialogs.is_open and not get_tree().paused,
 		"Closing loadout restores the previous pause state")
@@ -886,8 +894,8 @@ func _test_navigation() -> void:
 	var panda_before: Vector2 = map.get_node("MapWorld/PandaAnchor").position
 	map._on_level_selected(DR.campaign.zones[1].levels[0].id)
 	_check(not card.get_node("Content/PlayButton").visible
-		and card.get_node("Content/LevelDescription").text.contains("5/7")
-		and card.get_node("Content/LevelDescription").text.contains("Живой лес"),
+		and card.get_node("Content/UnlockLabel").text.contains("5/7")
+		and card.get_node("Content/UnlockLabel").text.contains("Живой лес"),
 		"Card explains missing levels even when the star total is sufficient")
 	_check(map.get_node("MapWorld/PandaAnchor").position == panda_before and not map._travelling,
 		"A locked zone never starts panda travel")
@@ -903,9 +911,9 @@ func _test_navigation() -> void:
 		PD.profile.stars[lesson.id] = 1
 	SB.profile_changed.emit()
 	map._on_level_selected(DR.campaign.zones[2].levels[0].id)
-	_check(card.get_node("Content/LevelDescription").text.contains(Constants.HIDDEN_MAP_TITLE)
-		and not card.get_node("Content/LevelDescription").text.contains(DR.campaign.zones[1].display_name),
-		"A later island gate also conceals a prerequisite island that is still closed by its star gate")
+	_check(card.get_node("Content/UnlockLabel").text.contains(DR.campaign.zones[1].display_name)
+		and card.get_node("Content/UnlockLabel").text.contains("0/7"),
+		"A later island gate names the already opened but unfinished prerequisite zone")
 	PD.profile.stars[DR.campaign.zones[0].levels[0].id] = 3
 	PD.profile.stars[DR.campaign.zones[0].levels[1].id] = 2
 	SB.profile_changed.emit()
@@ -974,11 +982,15 @@ func _test_navigation() -> void:
 	var controller: BattleLevel = level
 	controller.start(quick, PD.loadout(), DR.campaign.skill_slots)
 	var safety: int = 0
-	while not controller.session.is_finished() and safety < 60:
-		if controller.session.state == Constants.BattleState.CHOOSING_CHALLENGE:
-			level.dialog_manager.close_dialog({"accepted": true})
-		else:
-			SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+	var basic_budget: int = 0
+	for pack_size: int in quick.waves.sizes:
+		basic_budget += pack_size * 5
+	while not controller.session.is_finished() and safety < basic_budget:
+		SB.answer_selected.emit(controller.session.options.find(controller.session.entry))
+		await _wait_for(func() -> bool: return controller.session.state != Constants.BattleState.RESOLVING)
+		for slot: int in controller.session.skills.size():
+			if controller.session.can_use_skill(slot):
+				SB.skill_use_requested.emit(slot)
 			await _wait_for(func() -> bool: return controller.session.state != Constants.BattleState.RESOLVING)
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")

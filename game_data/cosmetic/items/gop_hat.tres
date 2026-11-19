@@ -11,4 +11,5 @@ health_bonus = 3
 slot = 0
 price = 75
 texture = ExtResource("2")
+offset = Vector2(0, -32)
 hide_ears = true

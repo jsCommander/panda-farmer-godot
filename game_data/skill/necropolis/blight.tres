@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_wxvbs"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="2_5lui5"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/outgoing_down.tres" id="3_i3hx4"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/necropolis/blight.png" id="4_7fjbf"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_jmsnv"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="6_6dvqr"]
+
+[resource]
+script = ExtResource("5_jmsnv")
+display_name = "Порча"
+description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Ослабляет одного противника: наносимый урон."
+icon_texture = ExtResource("4_7fjbf")
+color = Color(0.58, 0.36, 0.72, 1)
+visual = 10
+slot = ExtResource("6_6dvqr")
+price = 280
+effects = Array[ExtResource("1_wxvbs")]([ExtResource("2_5lui5"), ExtResource("3_i3hx4")])
+target_rule = 3
+id = "necropolis_blight"

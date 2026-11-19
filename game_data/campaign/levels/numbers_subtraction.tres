@@ -1,28 +1,42 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cr6mdxrppbe3i"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_esjcs"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_1bntf"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_esjcs"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_sn3sa"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_1bntf"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_lu1l1"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/soul_staff.tres" id="7_fgdw2"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/soul_wave.tres" id="8_th82o"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="subtraction"]
 script = ExtResource("deck")
-title = "Башни разности"
-instruction = "Реши пример"
-prompts = PackedStringArray("52 − 18", "71 − 26", "63 − 27", "84 − 35", "90 − 47", "62 − 38", "81 − 29", "73 − 46")
-answers = PackedStringArray("34", "45", "36", "49", "43", "24", "52", "27")
-challenge_prompts = PackedStringArray("72 − 38", "91 − 46", "83 − 57", "64 − 29")
-challenge_answers = PackedStringArray("34", "45", "26", "35")
-master_prompts = PackedStringArray("92 − 38 − 17", "81 − 26 − 19", "93 − 47 − 19", "84 − 29 − 16")
-master_answers = PackedStringArray("37", "36", "27", "39")
+title = "Свет и тени"
+instruction = "Найди перевод"
+prompts = PackedStringArray("тёмная ночь", "яркая свеча", "старый ключ", "высокая башня", "тихий призрак", "длинная тень", "открытые ворота", "холодный камень")
+answers = PackedStringArray("a dark night", "a bright candle", "an old key", "a tall tower", "a quiet ghost", "a long shadow", "an open gate", "a cold stone")
+challenge_prompts = PackedStringArray()
+challenge_answers = PackedStringArray()
+master_prompts = PackedStringArray()
+master_answers = PackedStringArray()
 id = "numbers_subtraction"
+
+[sub_resource type="Resource" id="Resource_fgdw2"]
+script = ExtResource("6_lu1l1")
+content = ExtResource("7_fgdw2")
+
+[sub_resource type="Resource" id="Resource_th82o"]
+script = ExtResource("6_lu1l1")
+content = ExtResource("8_th82o")
+stars = 3
 
 [resource]
 script = ExtResource("level")
-display_name = "Башни разности"
-description = "Восстанавливаем башни: вычитаем двузначные числа с переходом через десяток."
-topic_tag = "Математика · вычитание"
+display_name = "Свет и тени"
+description = "Описываем Некрополь: тёмный, яркий, старый, тихий и холодный."
+topic_tag = "Английский · прилагательные"
 encounter = ExtResource("balance")
 deck = SubResource("subtraction")
+rewards = Array[ExtResource("6_lu1l1")]([SubResource("Resource_fgdw2"), SubResource("Resource_th82o")])
 id = "numbers_subtraction"

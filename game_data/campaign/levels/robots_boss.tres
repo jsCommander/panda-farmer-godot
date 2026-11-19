@@ -1,26 +1,19 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://fxihr2cklt5m"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="5_vwhwc"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="8_xibsy"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="5_vwhwc"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="8_xibsy"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="11_onief"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/operator_helmet.tres" id="12_41hyi"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/afterburner.tres" id="13_dea8f"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
-[ext_resource type="Texture2D" uid="uid://c8hxfe5ryspgk" path="res://assets/battle/boss_robot.svg" id="boss"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/robots/phase_1.png" id="boss"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Resource" path="res://game_data/combatant/robots_boss.tres" id="enemy"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Texture2D" uid="uid://fybrspj0a27d" path="res://assets/battle/boss_parts_robots.svg" id="parts"]
-[ext_resource type="PackedScene" path="res://components/rigs/boss_target_rig.tscn" id="target"]
-
-[sub_resource type="AtlasTexture" id="part_left"]
-atlas = ExtResource("parts")
-region = Rect2(0, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_core"]
-atlas = ExtResource("parts")
-region = Rect2(170, 0, 170, 170)
-
-[sub_resource type="AtlasTexture" id="part_right"]
-atlas = ExtResource("parts")
-region = Rect2(340, 0, 170, 170)
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/robots_phase_1.tres" id="phase1"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/robots_phase_2.tres" id="phase2"]
+[ext_resource type="Resource" path="res://game_data/battle/bosses/robots_phase_3.tres" id="phase3"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="phase_type"]
 
 [sub_resource type="Resource" id="review"]
 script = ExtResource("deck")
@@ -34,16 +27,25 @@ master_prompts = PackedStringArray("быстрый робот с тяжёлой 
 master_answers = PackedStringArray("a fast robot with a heavy box", "Open the new red door.", "Slowly pull the big box.", "Press the button by the small lamp.")
 id = "robots_review"
 
+[sub_resource type="Resource" id="Resource_onief"]
+script = ExtResource("11_onief")
+content = ExtResource("12_41hyi")
+
+[sub_resource type="Resource" id="Resource_41hyi"]
+script = ExtResource("11_onief")
+content = ExtResource("13_dea8f")
+stars = 3
+
 [resource]
 script = ExtResource("level")
 display_name = "Главный сборщик"
-description = "Огромный робот охраняет выход с фабрики. Ответь на вопросы, чтобы панда разбила его механизмы."
+description = "Главный сборщик усиливает реактор в трёх формах. В каждой форме ему помогают роботы фабрики."
 topic_tag = "Босс · повторение английского"
 encounter = ExtResource("balance")
 deck = SubResource("review")
 is_boss = true
 boss_texture = ExtResource("boss")
-boss_target_rig = ExtResource("target")
-boss_target_textures = Array[Texture2D]([SubResource("part_left"), SubResource("part_core"), SubResource("part_right")])
 boss_combatant = ExtResource("enemy")
+boss_phases = Array[ExtResource("phase_type")]([ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3")])
+rewards = Array[ExtResource("11_onief")]([SubResource("Resource_onief"), SubResource("Resource_41hyi")])
 id = "robots_boss"

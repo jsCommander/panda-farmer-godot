@@ -1,0 +1,503 @@
+{
+  "assets": [
+    {
+      "path": "assets/battle/enemies/necropolis/skeleton.png",
+      "sha256": "3f652700f712a3513ea47d5fb33ee4c1986892dfc9c5966a8dd1c3c695bccf97",
+      "source": "releases/art-openai/necropolis-v1/mobs.png",
+      "source_sha256": "6ebe1032d0ddd91d383124dc9ebbf581fe3d03712cb935f31333d462ef40e06c",
+      "cell_bounds": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_5388673f794a4057826550b8f4fc3d0a",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1962,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 310
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3334
+      }
+    },
+    {
+      "path": "assets/battle/enemies/necropolis/ghost.png",
+      "sha256": "85f4d88fc17005a594e4b45971d88db8e4aeb81b5373c0a9e919baacdec03af9",
+      "source": "releases/art-openai/necropolis-v1/mobs.png",
+      "source_sha256": "6ebe1032d0ddd91d383124dc9ebbf581fe3d03712cb935f31333d462ef40e06c",
+      "cell_bounds": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_5388673f794a4057826550b8f4fc3d0a",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1962,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 310
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3334
+      }
+    },
+    {
+      "path": "assets/battle/enemies/necropolis/ghoul.png",
+      "sha256": "3274bf50844aeeb0fc7bc6cb246431c2c7c33590a3791958ab9435944172987e",
+      "source": "releases/art-openai/necropolis-v1/mobs.png",
+      "source_sha256": "6ebe1032d0ddd91d383124dc9ebbf581fe3d03712cb935f31333d462ef40e06c",
+      "cell_bounds": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_5388673f794a4057826550b8f4fc3d0a",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1962,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 310
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3334
+      }
+    },
+    {
+      "path": "assets/battle/enemies/necropolis/bone_guard.png",
+      "sha256": "67083b54438678f2abe36b582cd2e26c6689027ba639972084c72ba710ab43b7",
+      "source": "releases/art-openai/necropolis-v1/mobs.png",
+      "source_sha256": "6ebe1032d0ddd91d383124dc9ebbf581fe3d03712cb935f31333d462ef40e06c",
+      "cell_bounds": [
+        0,
+        512,
+        466,
+        1024
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_5388673f794a4057826550b8f4fc3d0a",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1962,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 310
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3334
+      }
+    },
+    {
+      "path": "assets/battle/enemies/necropolis/bat.png",
+      "sha256": "43c7da1151732e320ba3311c565d7fcbf1f8cb0f0478315e1eee584d2ece3c14",
+      "source": "releases/art-openai/necropolis-v1/mobs.png",
+      "source_sha256": "6ebe1032d0ddd91d383124dc9ebbf581fe3d03712cb935f31333d462ef40e06c",
+      "cell_bounds": [
+        466,
+        512,
+        1030,
+        1024
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_5388673f794a4057826550b8f4fc3d0a",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1962,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 310
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3334
+      }
+    },
+    {
+      "path": "assets/battle/enemies/necropolis/apprentice.png",
+      "sha256": "35de062721ddc939c4a291b681be69c47ea84bc650529fe99d43220d5f13f6bc",
+      "source": "releases/art-openai/necropolis-v1/mobs.png",
+      "source_sha256": "6ebe1032d0ddd91d383124dc9ebbf581fe3d03712cb935f31333d462ef40e06c",
+      "cell_bounds": [
+        1030,
+        512,
+        1536,
+        1024
+      ],
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_5388673f794a4057826550b8f4fc3d0a",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1962,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 310
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3334
+      }
+    },
+    {
+      "path": "assets/battle/world_map/necropolis.png",
+      "sha256": "5356ba30990a15bcad7e16e2073833b5fd1d50d9dd3610efb1c94b32c7a9797a",
+      "source": "releases/art-openai/necropolis-v1/island.png",
+      "source_sha256": "4cc773605cb93b1446a90aa6b23abd13c1c7a86c387c956387906be98ba1aa3b",
+      "cell_bounds": null,
+      "alpha_cleanup": {
+        "floor": 48,
+        "span": 205
+      },
+      "request_id": "req_aa8674ba364348fbb7d1614821465e7f",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/world_map/numbers.png",
+            "sha256": "03acbf350682529ed58b1434ed7be886f2d0896ea1952f1b5a5f944405a76c90",
+            "bytes": 1164607,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1798,
+        "input_tokens_details": {
+          "image_tokens": 1508,
+          "text_tokens": 290
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3170
+      }
+    },
+    {
+      "path": "assets/battle/backgrounds/necropolis.png",
+      "sha256": "2c4689b3be22d7b5274d20492a995365aefe9f56a0136e86d7a3d9ee48f3c987",
+      "source": "releases/art-openai/necropolis-v2-opaque/background.png",
+      "source_sha256": "997065dfb3a97159dd5938b289f136de3db2d15e40360c49ed1fe4c94275e0b6",
+      "cell_bounds": null,
+      "alpha_cleanup": null,
+      "request_id": "req_7c59eeebf7634d4e9dea3c0132413433",
+      "sources": {
+        "images": [
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_head.png",
+            "sha256": "70675e948f67cf786fa773efa5f9e0a1a8c3c376621ae28d43e88e0fd66c49f8",
+            "bytes": 11955,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_front.png",
+            "sha256": "3b2813943527e6a700b76a327aed4eaf499854c5230f73c14b49d67b42f65696",
+            "bytes": 24016,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/dev_backend.png",
+            "sha256": "1775ea8d0c61d894bab492fe7468c8a4edd4c9484360b956c48f57b54c781e70",
+            "bytes": 29630,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/ld60 - ai slop td/assets/exports/shit_body.png",
+            "sha256": "d689e208701c38cf237185ed9ef925ae7f7f6dbd749ab6e350993b1c58424691",
+            "bytes": 10008,
+            "mime": "image/png"
+          },
+          {
+            "path": "/Users/jscom/coding/panda-farmer-godot/assets/battle/backgrounds/forest_clearing.png",
+            "sha256": "4f1812f1da4c3747e9a5bf69f9628d58f3994504d4f0480456f20c90ecaa3caa",
+            "bytes": 1159091,
+            "mime": "image/png"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 1915,
+        "input_tokens_details": {
+          "image_tokens": 1652,
+          "text_tokens": 263
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 3287
+      }
+    }
+  ]
+}

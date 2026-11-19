@@ -13,10 +13,10 @@
 [resource]
 script = ExtResource("zone")
 id = "numbers"
-required_stars = 52
-display_name = "Город чисел"
-theme_name = "Математика"
-description = "Мосты, башни и машины, которые работают благодаря счёту."
+required_stars = 0
+display_name = "Некрополь"
+theme_name = "Некромантия"
+description = "Костяные ворота, призраки и хранители душ. Последняя остановка путешествия."
 encounter = ExtResource("balance")
-color = Color(0.71, 0.51, 0.29, 1)
+color = Color(0.58, 0.36, 0.72, 1)
 levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

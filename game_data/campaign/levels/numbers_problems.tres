@@ -1,28 +1,42 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://ctb81ta2qutni"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_entry.gd" id="1_qom8d"]
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="4_qbs5v"]
+[ext_resource type="Script" path="res://game_data/learning/learning_entry.gd" id="1_qom8d"]
+[ext_resource type="Script" path="res://game_data/battle/boss_phase_data.gd" id="1_wtpem"]
+[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="4_qbs5v"]
+[ext_resource type="Script" path="res://game_data/campaign/content_reward_data.gd" id="6_1m06b"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/bone_helmet.tres" id="7_j7v8i"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/guardian_verdict.tres" id="8_j63fv"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [sub_resource type="Resource" id="problems"]
 script = ExtResource("deck")
-title = "Задачи жителей"
-instruction = "Реши задачу"
-prompts = PackedStringArray("В 3 коробках по 4 мяча. Сколько мячей?", "Было 35 монет, потратили 18. Сколько осталось?", "У 5 роботов по 2 колеса. Сколько колёс?", "24 яблока и ещё 19. Сколько всего?", "В 6 рядах по 5 деревьев. Сколько деревьев?", "Было 62 детали, взяли 28. Сколько осталось?", "У 4 пауков по 8 ног. Сколько ног?", "Было 47 книг, привезли 26. Сколько стало?")
-answers = PackedStringArray("12", "17", "10", "43", "30", "34", "32", "73")
-challenge_prompts = PackedStringArray("В 7 коробках по 8 мячей. Сколько всего?", "Было 95 монет, потратили 37. Сколько осталось?", "Привезли 48 книг и ещё 37. Сколько всего?", "В 9 рядах по 6 деревьев. Сколько всего?")
-challenge_answers = PackedStringArray("56", "58", "85", "54")
-master_prompts = PackedStringArray("В 7 коробках по 8 мячей. 19 отдали. Сколько осталось?", "Было 95 монет. Потратили 37, нашли 28. Сколько стало?", "Привезли 48 и 37 книг. 26 раздали. Сколько осталось?", "В 9 рядах по 6 деревьев. Посадили ещё 17. Сколько стало?")
-master_answers = PackedStringArray("37", "86", "59", "71")
+title = "Секреты ночи"
+instruction = "Выбери ответ на английском"
+prompts = PackedStringArray("Что освещает комнату, когда горит?", "Чем открывают замок?", "Какая часть скелета защищает мозг?", "Кто летает на крыльях и спит вниз головой?", "Что появляется за предметом, закрывшим свет?", "Что помогает видеть в темноте?", "Когда на небе лучше видны звёзды?", "Что защищает вход в крепость?")
+answers = PackedStringArray("A candle", "A key", "The skull", "A bat", "A shadow", "A lantern", "At night", "A gate")
+challenge_prompts = PackedStringArray()
+challenge_answers = PackedStringArray()
+master_prompts = PackedStringArray()
+master_answers = PackedStringArray()
 id = "numbers_problems"
+
+[sub_resource type="Resource" id="Resource_j7v8i"]
+script = ExtResource("6_1m06b")
+content = ExtResource("7_j7v8i")
+
+[sub_resource type="Resource" id="Resource_j63fv"]
+script = ExtResource("6_1m06b")
+content = ExtResource("8_j63fv")
+stars = 3
 
 [resource]
 script = ExtResource("level")
-display_name = "Задачи жителей"
-description = "Помогаем жителям города: читаем короткую задачу и выбираем действие."
-topic_tag = "Математика · текстовые задачи"
+display_name = "Секреты ночи"
+description = "Разгадываем тайны света, теней и ночных обитателей. Ответы — на английском."
+topic_tag = "Викторина · ночной мир"
 encounter = ExtResource("balance")
 deck = SubResource("problems")
+rewards = Array[ExtResource("6_1m06b")]([SubResource("Resource_j7v8i"), SubResource("Resource_j63fv")])
 id = "numbers_problems"

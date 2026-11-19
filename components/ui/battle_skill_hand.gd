@@ -3,6 +3,7 @@ class_name BattleSkillHand extends Control
 # --- Signals ---
 
 signal skill_requested(slot: int)
+signal skill_preview_requested(slot: int)
 
 # --- @onready ---
 
@@ -25,6 +26,7 @@ func _on_card_pressed(slot: int) -> void:
 
 
 func _on_card_highlighted(card: BattleSkillCard, active: bool) -> void:
+	skill_preview_requested.emit(card.slot if active else -1)
 	if active:
 		# Input order follows tree order, not z_index. Promote both together.
 		move_child(card, -1)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_0rxe2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/piercing_finisher.tres" id="2_px4pb"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/depth_pressure.png" id="3_t8wvh"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_vs1sd"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="5_axwdr"]
+
+[resource]
+script = ExtResource("4_vs1sd")
+display_name = "Давление глубин"
+description = "Наносит урон одному противнику. Частично пробивает защиту экипировки."
+icon_texture = ExtResource("3_t8wvh")
+color = Color(0.22, 0.64, 0.82, 1)
+slot = ExtResource("5_axwdr")
+price = 210
+effects = Array[ExtResource("1_0rxe2")]([ExtResource("2_px4pb")])
+target_rule = 1
+id = "ocean_depth_pressure"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_a6vyv"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="2_ii7hh"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_dot_vulnerability.tres" id="3_y4h3i"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_defense_down.tres" id="4_xd3pi"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/necropolis/great_curse.png" id="5_ktr6d"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="6_id211"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="7_lfphq"]
+
+[resource]
+script = ExtResource("6_id211")
+display_name = "Великое проклятие"
+description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Усиливает всех противников: уязвимость к яду и ожогу. Ослабляет всех противников: защита."
+icon_texture = ExtResource("5_ktr6d")
+color = Color(0.58, 0.36, 0.72, 1)
+visual = 10
+slot = ExtResource("7_lfphq")
+price = 340
+effects = Array[ExtResource("1_a6vyv")]([ExtResource("2_ii7hh"), ExtResource("3_y4h3i"), ExtResource("4_xd3pi")])
+id = "necropolis_great_curse"
