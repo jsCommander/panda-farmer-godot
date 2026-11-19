@@ -1,5 +1,2 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
-
-# Keep downloaded license notices byte-for-byte, including upstream whitespace.
-audio_review/licenses/*.txt -text -whitespace

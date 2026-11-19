@@ -1,59 +1,10 @@
 #!/usr/bin/env python3
-r"""Generate local music or covers with ACE-Step; no server or API key needed.
+"""Generate local music or covers with ACE-Step; no server or API key needed.
 
-Рабочий рецепт Down Under (одобрен пользователем на слух 2026-11-19):
-  ACE-Step Turbo, cover-nofsq, 120 секунд, 8 шагов, strength=0.6, seed=43434.
-  --audio задаёт музыкальный рисунок; CLI вырезает первые --duration секунд
-  (или фрагмент с --start), не изменяя оригинал. --reference отдельно задаёт
-  тембры/микс: в удачном запуске это первые 20 секунд того же 8-bit референса.
-  --no-fsq передаёт прямые VAE-латенты без FSQ-перекодирования. Обычный cover
-  в наших тестах терял чиптюн-тембры даже с --reference; raw со strength=0.9
-  почти копировал оригинал. 0.6 + raw + отдельный reference дали нужный баланс.
-  Это удачный конкретный рецепт, не гарантия стиля для любого исходника.
-
-Повторение из корня проекта (каждый раз выбирайте новую папку work):
-  src="$HOME/Downloads/down under.mp3"
-  work="releases/ui-review/music/down-under-next-v1"
-  mkdir -p "$work/inputs"
-  ffmpeg -nostdin -v error -n -i "$src" -t 20 -map 0:a:0 -map_metadata -1 \
-    -ac 2 -ar 48000 -c:a pcm_s16le "$work/inputs/style-20s.wav"
-  python3 scripts/music/acestep_music.py cover \
-    --audio "$src" --reference "$work/inputs/style-20s.wav" \
-    --prompt "8-bit new wave chiptune instrumental with an original catchy syncopated lead melody, different bass phrases and fresh call-and-response motifs. Bright NES/Game Boy pulse waves, triangle-wave bass, crisp short noise-channel drums and lively sequenced chip accompaniment. Keep the reference's upbeat playful energy, groove and retro sound palette, but create a new tune and arrangement rather than quoting its hook. Authentic dry sound-chip timbres throughout." \
-    --instrumental --model acestep-v15-turbo --start 0 --duration 120 \
-    --steps 8 --strength 0.6 --no-fsq --seed 43434 --timeout 600 \
-    --allow-heavy --out "$work/down-under-2min.wav" --dry-run
-  --dry-run только проверяет план; для генерации убрать его после проверки RAM.
-  BPM не переопределяли. LM отключена: caption/lyrics идут в DiT напрямую.
-  8-bit здесь означает тембры, а не разрядность WAV (выход: stereo PCM16/48kHz).
-
-Как подбирать параметры:
-  strength — привязка к исходнику, НЕ процент изменений и НЕ сила --reference.
-  В MLX ACE v0.1.8 исходник действует int(steps * strength) начальных шагов:
-  8/0.6 -> 4 шага, 16/0.6 -> 9. Turbo рекомендует 8, CLI допускает 1..20.
-  Менять по одному параметру; больше шагов само по себе не гарантирует 8-bit.
-  Seed фиксировать, но ACE случайно выбирает окна стилевого референса отдельно:
-  побитовая воспроизводимость не обещается. Качество проверяется прослушиванием,
-  не наличием слова chiptune в промпте и не chroma-метрикой.
-  В штатном API v1.5 нет найденного жёсткого chip-only ограничения: reference,
-  caption и LoRA направляют генерацию, но не запрещают другие тембры. Негативный
-  lm_negative_prompt здесь не поможет: cover пропускает LM. Квантование весов
-  модели до 8 bit тоже не делает музыку чиптюном. Источник и описание должны
-  задавать pulse/triangle/noise; новые результаты всё равно отбирать на слух.
-
-Память и результаты:
-  Один worker, без автоповторов. Он запускает ЭТОТ ЖЕ файл через Python ACE;
-  Torch/MLX импортируются только в дочернем процессе. На Mac conditioning на CPU,
-  DiT/VAE на MLX, VAE float16, decode chunk=192, cache=256 MiB; memory guideline
-  12 GiB НЕ является жёстким лимитом RAM. --allow-heavy лишь разрешает >30 с/XL.
-  В удачном 120-секундном запуске был ВНЕШНИЙ watchdog: старт при >=20 GiB
-  free+inactive+speculative, остановка при <8 GiB или росте swap >512 MiB,
-  проверка каждые 0.5 с. Этот watchdog НЕ встроен в CLI. Не запускать параллельно
-  Godot-диагностики, Gradio или другие тяжёлые GPU-задачи; чужие задачи не убивать.
-  У того запуска минимум доступной памяти был 18.107 GiB, рост swap — 0 MiB.
-  Одобренный WAV: releases/ui-review/music/down-under-ace-full-2min-v1/down-under-2min.wav
-  Рядом JSON с параметрами/хэшами и log. Готовые файлы не перезаписываются,
-  игровой звук не меняется. MP3 того же рендера сделан отдельно через FFmpeg.
+Use --dry-run to validate a request without loading the model or writing files.
+Choose an output under ignored releases/; existing audio is never overwritten.
+Generation uses one worker without automatic retries. Runs above 30 seconds or
+with XL require --allow-heavy; avoid concurrent GPU-heavy work.
 """
 
 from __future__ import annotations

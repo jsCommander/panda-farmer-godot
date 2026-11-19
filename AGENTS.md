@@ -1,8 +1,4 @@
-# Godot Game Development Rules
-
-Ported from `game-teamlead/CLAUDE.md` (the same rules are used in
-`game-sandbox` and `ld60 - ai slop td`). This is the shared source of project
-instructions for coding agents; `CLAUDE.md` is a relative symlink to this file.
+# Project Rules
 
 ## Use the Game Kit
 
@@ -10,7 +6,6 @@ instructions for coding agents; `CLAUDE.md` is a relative symlink to this file.
   the kit, never the reverse. Keep the kit game-agnostic.
 - Reuse the existing dialog, audio, data-registry and signal-bus infrastructure.
   Do not build parallel managers or add an autoload for scene-local behavior.
-- `game_kit/UPSTREAM.md` records the upstream origin of the adapted kit.
 
 ## Find Everything Through Groups
 
@@ -36,10 +31,10 @@ instructions for coding agents; `CLAUDE.md` is a relative symlink to this file.
   each other's internals. A common ancestor mediates.
 - Cross-system events go through `SB`. UI requests an action; the system owning
   the state validates and performs it. Never mutate the profile in a dialog.
-- Dev-console flow: `BaseLevel` handles tilde and emits
-  `SB.dev_console_requested`; the level opens a `BaseDialog` through its existing
-  `DialogManager`. Buttons emit `SB.execute_dev_console_command(command)`;
-  `PD` handles profile commands and reports completion through `SB`.
+- Route dev-console requests from `BaseLevel` through `SB.dev_console_requested`.
+  Open the console as a `BaseDialog` through the level's `DialogManager`.
+  Send commands through `SB.execute_dev_console_command(command)`; let `PD`
+  execute them and report completion through `SB`.
 - Keep modal pause, focus, duplicate-open and cleanup behavior in `DialogManager`.
   Do not reimplement these in a separate overlay/autoload.
 
@@ -58,24 +53,12 @@ instructions for coding agents; `CLAUDE.md` is a relative symlink to this file.
 ## Use Unique Names and Typed Cached References
 
 - Mark referenced nodes `unique_name_in_owner = true` in the scene that owns them.
-- Cache intra-scene references in explicitly typed `@onready` fields:
-
-  ```gdscript
-  # --- @onready ---
-
-  @onready var close_button: Button = %CloseButton
-  @onready var title_label: Label = %Title
-
-  # --- Lifecycle ---
-
-  func _ready() -> void:
-      close_button.pressed.connect(_on_close_pressed)
-  ```
-
+- Cache intra-scene references in explicitly typed `@onready` fields, for example
+  `@onready var close_button: Button = %CloseButton`.
 - Use those fields in methods, not repeated `%CloseButton`, `$Deep/Path`,
-  `get_node()` or `find_child()` lookups. The field is the scene-reference contract.
-- `%Name` only works inside its owning scene. Cross-scene code uses the child
-  component's typed public API or signals, never its private scene tree.
+  `get_node()` or `find_child()` lookups.
+- Use `%Name` only inside its owning scene. Access child components through
+  their typed public API or signals, never their private scene tree.
 - Give repeated dynamically instantiated UI elements a small script with typed
   cached references and a public `configure()`/update API. The parent must not
   fetch their internal labels/images with string paths.
@@ -86,16 +69,15 @@ instructions for coding agents; `CLAUDE.md` is a relative symlink to this file.
 
 ## Type Everything
 
-- Explicit types on variables, constants, arguments, return values and collections.
+- Declare explicit types on variables, constants, arguments, return values and collections.
 - Prefer `Array[SkillData]`/`Dictionary[String, SkillData]` to untyped collections.
   A heterogeneous save/JSON dictionary legitimately uses `Dictionary`/`Variant`.
 - Keep existing public APIs, save compatibility and typed component boundaries.
 
 ## Script Section Order
 
-Every GDScript follows this order. Omit empty sections; label every present
-section with the exact comment header. Keep declaration/initializer order within
-a section stable when refactoring.
+Use this section order in every GDScript. Omit empty sections and use the exact
+headers below. Preserve declaration/initializer order within each section when refactoring.
 
 ```gdscript
 # --- Enums ---
@@ -110,10 +92,10 @@ a section stable when refactoring.
 # --- Private ---
 ```
 
-Lifecycle methods are engine callbacks (`_ready`, `_input`, `_process`, etc.).
-Signal handlers use `_on_*`. Public methods have no leading underscore; other
-internal methods belong in Private. Resource property setters stay with their
-declarations.
+- Put engine callbacks (`_ready`, `_input`, `_process`, etc.) in Lifecycle.
+- Name signal handlers `_on_*` and put them in Handlers.
+- Use no leading underscore for public methods; put other internal methods in Private.
+- Keep resource property setters with their declarations.
 
 ## Logging and Physics Contracts
 
@@ -124,9 +106,11 @@ declarations.
 
 ## Project Layout and Ownership
 
+Place files according to their responsibility:
+
 ```text
 game_kit/    reusable, game-agnostic infrastructure
-autoloads/   SB events, DR content, SD saves/settings, PD profile, AM audio
+autoloads/   SB events, DR content, SD saves/settings, PD player/campaign state, AM audio
 components/  game runtime models, composed entities, UI and effects
 levels/      scene assembly and thin map/battle orchestration
 game_data/   Resource schemas and .tres content
@@ -136,7 +120,7 @@ assets/      artwork and audio
 tests/       isolated logic/UI/regression runners
 ```
 
-- Map and battle must still run independently with F6. Do not add a mandatory
+- Keep map and battle runnable independently with F6. Do not add a mandatory
   bootstrap scene or GameManager.
 - Preserve handmade art, Inter/Caveat, learning content, combat balance, authored
   islands/markers/routes, normal purchases/progression and approved UI geometry.
@@ -148,6 +132,21 @@ tests/       isolated logic/UI/regression runners
 - Dev-console entry and command execution must both reject exported debug and
   release templates. Only editor-runtime testing may enable them.
 - Do not overwrite unfamiliar user changes or copy another project's game logic.
+
+## Documentation
+
+- Describe only current behavior, architecture, data contracts and usage.
+- Do not add work diaries, change histories, test results, run reports, progress
+  entries or descriptions of past implementations.
+- Replace outdated explanations in place; do not append before/after comparisons.
+- Keep Markdown documentation in `docs/`. The only root Markdown files are
+  `README.md` and `AGENTS.md`; do not create nested READMEs or duplicate instruction files.
+- Keep `README.md` to a short project description and documentation links.
+- Put only actionable project rules in `AGENTS.md`, without origin stories or commentary.
+- Report work and verification in the task response; keep evidence under ignored
+  `releases/ui-review/`.
+- Do not commit review sites, alternate previews, generation reports or editor backups.
+  Write disposable tool output under ignored `releases/`.
 
 ## Verification and Save Safety
 
@@ -163,7 +162,7 @@ tests/       isolated logic/UI/regression runners
 - Run `python3 tests/godot_diagnostics_test.py`: normal import, map/battle startup
   and UI/navigation regressions must have zero warnings, errors or shutdown leaks.
   Fix their causes; do not mute diagnostics or add blanket allowlists. Negative
-  failure-path fixtures and documented pre-existing balance failures are checked
+  failure-path fixtures and pre-existing balance failures are checked
   separately, not treated as clean normal launches.
-- Do not weaken failing tests to hide regressions. Document pre-existing failures
-  separately and report exactly what was and was not verified.
+- Do not weaken failing tests to hide regressions. Report pre-existing failures
+  separately in the task response, including exactly what was and was not verified.

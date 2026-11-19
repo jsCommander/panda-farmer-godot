@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -51,11 +51,28 @@ def section_for(declaration: str) -> str:
 
 
 class ProjectConventionsTest(unittest.TestCase):
-    def test_instruction_symlink(self) -> None:
-        link = ROOT / "CLAUDE.md"
-        self.assertTrue(link.is_symlink(), "CLAUDE.md must be a real symlink, not an instruction to read another file")
-        self.assertEqual(link.readlink(), Path("AGENTS.md"))
-        self.assertEqual(link.read_bytes(), (ROOT / "AGENTS.md").read_bytes())
+    def test_documentation_layout(self) -> None:
+        ignored = {".git", ".godot", "releases"}
+        markdown = {
+            path.relative_to(ROOT).as_posix()
+            for path in ROOT.rglob("*.md")
+            if path.relative_to(ROOT).parts[0] not in ignored
+        }
+        self.assertEqual(markdown, {
+            "AGENTS.md", "README.md",
+            "docs/BUSINESS_ENTITIES.ru.md", "docs/RESOURCES.ru.md",
+        })
+
+    def test_no_tracked_work_artifacts(self) -> None:
+        tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+        for relative in filter(None, tracked):
+            path = Path(relative)
+            if not (ROOT / path).exists():
+                continue
+            with self.subTest(path=relative):
+                self.assertNotIn(path.parts[0], {"audio_review", "releases", ".vscode"})
+                self.assertNotEqual(path.name, ".DS_Store")
+                self.assertFalse(path.name.endswith(("~", ".bak", ".tmp", ".log")))
 
     def test_section_order(self) -> None:
         for path in scripts():
@@ -176,8 +193,10 @@ class ProjectConventionsTest(unittest.TestCase):
 
     def test_particle_art_is_png_not_svg(self) -> None:
         directory = ROOT / "assets/battle/effects/particles"
-        manifest = json.loads((ROOT / "scripts/art/data/openai_particle_assets.json").read_text())
-        expected = {name + ".png" for name in manifest["row_major_particles"]}
+        expected = {name + ".png" for name in (
+            "flame", "ember", "smoke", "impact", "poison_drop", "poison_bubble", "toxic_puff", "thorn",
+            "ice_shard", "snowflake", "frost_puff", "lightning", "heal_sparkle", "heal_leaf", "drain_mote", "speed_streak",
+        )}
         self.assertEqual({path.name for path in directory.glob("*.png")}, expected)
         self.assertEqual(list(directory.rglob("*.svg")), [], "Particle art must be generated PNG, never SVG")
         for path in directory.glob("*.png"):
@@ -189,17 +208,23 @@ class ProjectConventionsTest(unittest.TestCase):
                                 "Use generated particle textures, not substitute primitive artwork")
 
     def test_forest_boss_uses_generated_png_poses(self) -> None:
-        manifest = json.loads((ROOT / "scripts/art/data/openai_forest_boss_assets.json").read_text())
-        expected = {f"phase_{phase}{pose}.png" for phase in (1, 2, 3) for pose in ("", "_weakened")}
+        expected = {
+            "phase_1.png": "af11741a68e7027ff3f105b2434ad7e34e68d9e7e231d021a7901cfa886fa1fd",
+            "phase_1_weakened.png": "b6a89ac48924a272e81afc8db53f01ac064357559b5d22003913538374c89ddd",
+            "phase_2.png": "f0e53fadad894d59f7f6b32c61c537cd30dbae3f136f2b558943b1ca6b4dbf52",
+            "phase_2_weakened.png": "46faf2330cca57845078bae24b1bb0435b60eab56a9ffa51459b61043aacdc8d",
+            "phase_3.png": "87de8da84582b85d32d99be7ef5e50a2e52789f8e22b461aa195e42205581bed",
+            "phase_3_weakened.png": "0563bf27e9a919a20ef3740e8cdb68612b6facaa745d29ef7d00886e7255dc3b",
+        }
         directory = ROOT / "assets/battle/bosses/forest"
-        self.assertEqual({path.name for path in directory.glob("*.png")}, expected)
+        self.assertEqual({path.name for path in directory.glob("*.png")}, set(expected))
         self.assertEqual(list(directory.rglob("*.svg")), [])
-        self.assertEqual(len(manifest["assets"]), 6)
-        for asset in manifest["assets"]:
-            path = ROOT / asset["path"]
+        self.assertEqual(len(expected), 6)
+        for name, digest in expected.items():
+            path = directory / name
             with self.subTest(pose=path.name):
                 self.assertEqual(path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), asset["sha256"])
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
         effect = (ROOT / "components/effects/boss_phase_effect.gd").read_text()
         self.assertNotIn("BattleParticleArt.IMPACT", effect,
                          "Boss transformations use an organic aura, never a blown-up impact particle")

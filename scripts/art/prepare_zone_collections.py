@@ -58,7 +58,7 @@ def main() -> None:
                                 "cell_bounds": bounds, "content_bounds": box, "alpha_cleanup": {"floor": 200, "span": 53},
                                 "request_id": metadata.get("request_id"), "sources": metadata.get("sources", {}),
                                 "usage": metadata.get("response", {}).get("usage")})
-    (ROOT / "scripts/art/data/openai_zone_collections.json").write_text(json.dumps({"assets": records}, ensure_ascii=False, indent=2) + "\n")
+    (SOURCE / "prepared_assets.json").write_text(json.dumps({"assets": records}, ensure_ascii=False, indent=2) + "\n")
     print(f"Prepared {len(records)} generated location sprites; no API calls.")
 
 

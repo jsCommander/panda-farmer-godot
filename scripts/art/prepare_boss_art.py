@@ -55,7 +55,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--update-reviewed", action="store_true")
     args = parser.parse_args()
-    manifest = ROOT / "scripts/art/data/openai_boss_assets.json"
+    manifest = SOURCE / "prepared_assets.json"
     previous = {row["path"]: row["sha256"] for row in json.loads(manifest.read_text())["assets"]} if manifest.exists() else {}
     records = []
     for zone in ("robots", "ocean", "space", "necropolis"):

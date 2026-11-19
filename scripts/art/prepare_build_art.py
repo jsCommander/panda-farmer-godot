@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "releases/art-openai/builds-forest-v1"
-MANIFEST = ROOT / "scripts/art/data/openai_build_assets.json"
+MANIFEST = SOURCE / "prepared_assets.json"
 SHEETS = {
     "forest_equipment": (4, 2, 48, 205, "assets/images/items/forest", [
         "rootbreaker", "thicket_staff", "spore_wand", "grove_call",

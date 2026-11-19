@@ -63,7 +63,7 @@ def main() -> None:
         "preparation": "Crop generated raster poses, clean alpha, scale and align feet. No drawn substitutes or SVG rasterization.",
         "assets": records,
     }
-    (ROOT / "scripts/art/data/openai_forest_boss_assets.json").write_text(json.dumps(record, indent=2) + "\n")
+    (SOURCE.parent / "prepared_assets.json").write_text(json.dumps(record, indent=2) + "\n")
     print(f"Installed {len(records)} generated treant PNGs with a shared foot baseline.")
 
 
