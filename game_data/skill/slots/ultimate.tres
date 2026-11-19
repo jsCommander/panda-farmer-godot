@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ultimate.png" id="art"]
 [resource]
 script = ExtResource("1")
+id = "ultimate"
+skill_id = "meteor"
 kind = 2
 display_name = "Ульта"
 icon_texture = ExtResource("art")

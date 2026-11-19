@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_0m22o"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/meteor_hammer.png" id="2_c2b1v"]
+
+[resource]
+script = ExtResource("1_0m22o")
+display_name = "Метеоритный молот"
+description = "Сила для физического удара и приёмов, плюс постоянная защита."
+slot = 1
+price = 200
+texture = ExtResource("2_c2b1v")
+offset = Vector2(22.181, -31.388)
+item_scale = Vector2(0.6, 0.6)
+rotation_degrees = -11.311
+strength_bonus = 4
+defense_bonus = 3
+health_bonus = 3
+id = "space_meteor_hammer"

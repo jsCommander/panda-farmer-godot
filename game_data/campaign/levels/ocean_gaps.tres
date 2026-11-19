@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dja7uijq70xp5"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_rs5m2"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/pearl_crown.tres" id="7_b4w4b"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/pearl_crown.tres" id="7_b4w4b"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/ice_storm.tres" id="8_27hm3"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/black_water.tres" id="9_51qnp"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]

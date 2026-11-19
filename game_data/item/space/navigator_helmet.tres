@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_i5yyq"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/navigator_helmet.png" id="2_d4syc"]
+
+[resource]
+script = ExtResource("1_i5yyq")
+display_name = "Шлем навигатора"
+description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+price = 260
+texture = ExtResource("2_d4syc")
+offset = Vector2(15, 40)
+item_scale = Vector2(1.15, 0.8)
+hide_ears = true
+defense_bonus = 1
+health_bonus = 3
+summoning_bonus = 4
+id = "space_navigator_helmet"

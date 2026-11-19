@@ -3,7 +3,7 @@
 [ext_resource type="Resource" uid="uid://ctc3ck24rkwhe" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" uid="uid://cfsktyma3odsh" path="res://game_data/cosmetic/items/forest/grove_call.tres" id="reward_item"]
+[ext_resource type="Resource" uid="uid://cfsktyma3odsh" path="res://game_data/item/forest/grove_call.tres" id="reward_item"]
 [ext_resource type="Resource" uid="uid://b6bby6i7f8v5d" path="res://game_data/skill/forest/summon_grove.tres" id="reward_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 

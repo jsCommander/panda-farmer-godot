@@ -116,38 +116,38 @@ func _test_traits() -> void:
 
 
 func _test_codex() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(PD.profile.encountered_enemies.is_empty(), "A new book has no spoilers")
+	PD.restore({})
+	_check(PD.campaign.encountered_enemy_ids.is_empty(), "A new book has no spoilers")
 	var encounter: BattleData = DR.level_by_id("meadow").create_encounter()
 	var session: BattleSession = BattleSession.new()
 	session.start(encounter, 1, 42)
 	PD.record_encounters(session)
-	_check(PD.profile.encountered_enemies.size() == 1 and PD.profile.encountered_enemies.has(session.enemy_data(0).id),
+	_check(PD.campaign.encountered_enemy_ids.size() == 1 and PD.campaign.encountered_enemy_ids.has(session.enemy_data(0).id),
 		"Only the enemy actually present in the first pack is recorded")
-	_check(not PD.profile.encountered_enemies.has("forest_mushroom_round") and not PD.profile.encountered_enemies.has("forest_boss"),
+	_check(not PD.campaign.encountered_enemy_ids.has("forest_mushroom_round") and not PD.campaign.encountered_enemy_ids.has("forest_boss"),
 		"Later pack enemies and the boss remain undiscovered")
 	for level: CampaignLevelData in DR.campaign.zones[0].levels:
-		PD.profile.stars[level.id] = 2
+		PD.campaign.level_ratings[level.id] = 2
 	encounter = DR.level_by_id("forest_boss").create_encounter()
 	session.start(encounter, 2, 42)
 	_check(session.enemy_health[Constants.BOSS_SLOT] > 0, "The new forest boss is present from its opening summon")
 	PD.record_encounters(session)
-	_check(PD.profile.encountered_enemies.has("forest_boss"), "Boss is discovered when its actual first form appears")
-	var restored: CampaignProfile = CampaignProfile.new()
-	restored.restore(PD.profile.serialize(), DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.encountered_enemies == PD.profile.encountered_enemies, "Book survives save/restore")
-	restored.restore({"version": 3, "coins": 123, "stars": {"pastures": 2}}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.coins == 123 and restored.stars["pastures"] == 2 and restored.encountered_enemies.is_empty(),
+	_check(PD.campaign.encountered_enemy_ids.has("forest_boss"), "Boss is discovered when its actual first form appears")
+	var restored: StateFixture = StateFixture.new()
+	restored.restore(PD.serialize(), DR.campaign, DR.skills, DR.items)
+	_check(restored.campaign.encountered_enemy_ids == PD.campaign.encountered_enemy_ids, "Book survives save/restore")
+	restored.restore({"version": 5, "coins": 123, "stars": {"pastures": 2}}, DR.campaign, DR.skills, DR.items)
+	_check(restored.player.money == 123 and restored.campaign.level_ratings["pastures"] == 2 and restored.campaign.encountered_enemy_ids.is_empty(),
 		"Older profiles retain money and results, with an initially empty book")
-	_check(not restored.is_level_unlocked("pastures", DR.campaign), "Old results cannot bypass a closed island")
-	restored.restore({"version": 4, "coins": 123, "encountered_enemies": {"forest_goblin": 35}},
-		DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.coins == 123 and restored.encountered_enemies.get("forest_goblin") == 1,
+	_check(not restored.campaign.is_level_unlocked("pastures"), "Old results cannot bypass a closed island")
+	restored.restore({"version": 5, "coins": 123, "encountered_enemies": {"forest_goblin": 35}},
+		DR.campaign, DR.skills, DR.items)
+	_check(restored.player.money == 123 and restored.campaign.encountered_enemy_ids.has("forest_goblin"),
 		"Old strongest-version values retain discovery without changing a monster's stats")
-	restored.restore({"version": 4, "coins": 123, "owned_skills": ["forest_spores", "lightning"],
-		"skill_slots": ["forest_spores", "heal", "meteor"]}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.owned_skills.has("lightning") and not restored.owned_skills.has("forest_spores")
-		and restored.skill_slots[0] == "fireball" and restored.coins == 123,
+	restored.restore({"version": 5, "coins": 123, "owned_skills": ["forest_spores", "lightning"],
+		"skill_slots": ["forest_spores", "heal", "meteor"]}, DR.campaign, DR.skills, DR.items)
+	_check(restored.campaign.owned_skill_ids.has("lightning") and not restored.campaign.owned_skill_ids.has("forest_spores")
+		and restored.player.skill_slots[0].skill_id == "fireball" and restored.player.money == 123,
 		"Save restoration preserves real purchases and rejects combat-only skills in the player's loadout")
 
 

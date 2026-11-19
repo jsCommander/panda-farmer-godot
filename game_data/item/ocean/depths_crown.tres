@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_2ybwh"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/depths_crown.png" id="2_opb8d"]
+
+[resource]
+script = ExtResource("1_2ybwh")
+display_name = "Венец глубин"
+description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+price = 210
+texture = ExtResource("2_opb8d")
+offset = Vector2(45, -30)
+item_scale = Vector2(0.85, 0.85)
+hide_ears = true
+defense_bonus = 1
+health_bonus = 2
+summoning_bonus = 3
+id = "ocean_depths_crown"

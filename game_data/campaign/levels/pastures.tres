@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://gg5q1chm1egh"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_ae242"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/electro_hammer.tres" id="7_cybqe"]
+[ext_resource type="Resource" path="res://game_data/item/robots/electro_hammer.tres" id="7_cybqe"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="8_42a54"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

@@ -27,7 +27,7 @@ func _ready() -> void:
 	SB.execute_dev_console_command.connect(func(command: Constants.DevConsoleCommand) -> void: _commands.append(command))
 	SB.dev_console_command_executed.connect(func(command: Constants.DevConsoleCommand, error: Error) -> void:
 		_results.append({"command": command, "error": error}))
-	SB.profile_changed.connect(func() -> void: _profile_changes += 1)
+	SB.player_changed.connect(func() -> void: _profile_changes += 1)
 	_run.call_deferred()
 
 
@@ -38,22 +38,22 @@ func _run() -> void:
 	_check(Constants.is_dev_console_enabled() == expected_available, "Developer tools require editor runtime, never a debug/release export template")
 	_check(not ProjectSettings.has_setting("autoload/DEV") and not get_tree().root.has_node("DEV"),
 		"The dev console adds no autoload or independent overlay manager")
-	var fresh: CampaignProfile = CampaignProfile.new()
-	fresh.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	PD.profile.restore(fresh.serialize(), DR.campaign, DR.skills, DR.cosmetics)
+	var fresh: StateFixture = StateFixture.new()
+	fresh.restore({}, DR.campaign, DR.skills, DR.items)
+	PD.restore(fresh.serialize())
 	SB.dev_console_requested.emit()
 	_check(not get_tree().paused and get_tree().get_nodes_in_group("level").is_empty(), "The request does not create an orphan console without a level")
 	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await _layout()
-	var initial: Dictionary = PD.profile.serialize()
+	var initial: Dictionary = PD.serialize()
 	if not expected_available:
 		SB.dev_console_requested.emit()
 		await _key(KEY_QUOTELEFT, KEY_QUOTELEFT)
 		_check(not map.dialog_manager.is_open and not get_tree().paused, "Export rejects both the request signal and the tilde shortcut")
 		for command: Constants.DevConsoleCommand in Constants.DevConsoleCommand.values():
-			_check(_execute(command) == ERR_UNAUTHORIZED and PD.profile.serialize() == initial,
+			_check(_execute(command) == ERR_UNAUTHORIZED and PD.serialize() == initial,
 				"Export also rejects command signals, not only the UI")
 		await _cleanup()
 		return
@@ -64,7 +64,7 @@ func _run() -> void:
 	await _key(KEY_F1)
 	await _key(KEY_QUOTELEFT, KEY_QUOTELEFT, true)
 	await _key(KEY_QUOTELEFT, KEY_QUOTELEFT, false, true)
-	_check(_requests == requests_before and not map.dialog_manager.is_open and PD.profile.serialize() == initial,
+	_check(_requests == requests_before and not map.dialog_manager.is_open and PD.serialize() == initial,
 		"Other keys, Ctrl shortcuts and key echoes do not request the console or change progress")
 	map.menu_button.grab_focus()
 	await _key(KEY_QUOTELEFT, KEY_QUOTELEFT)
@@ -79,7 +79,7 @@ func _run() -> void:
 	SB.dev_console_requested.emit()
 	_check(_console() == menu and map.dialog_manager.dialog_root.get_child_count() == 1,
 		"Repeated requests cannot create a second modal")
-	_check(PD.profile.serialize() == initial and _commands.is_empty(), "Opening the console never emits a command or changes the profile")
+	_check(PD.serialize() == initial and _commands.is_empty(), "Opening the console never emits a command or changes the profile")
 	_check_menu_copy()
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(1920, 1080)]:
 		get_window().size = resolution
@@ -111,24 +111,24 @@ func _run() -> void:
 		and _profile_changes == changes_before + 1, "Activation communicates with PD through the command and completion signals")
 	_check(_console().feedback.visible and _console().feedback.text == "Готово",
 		"Success is acknowledged without an unrelated profile-statistics footer")
-	_check(PD.profile.coins == Constants.DEV_COINS and PD.profile.stars.size() == DR.campaign.all_levels().size(),
+	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.level_ratings.size() == DR.campaign.all_levels().size(),
 		"The grant gives a million coins and sets a rating for every campaign level")
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		_check(PD.profile.stars[level.id] == 3 and PD.profile.is_level_unlocked(level.id, DR.campaign),
+		_check(PD.campaign.level_ratings[level.id] == 3 and PD.campaign.is_level_unlocked(level.id),
 			"The grant unlocks every level and boss through real progression: " + level.id)
-	_check(PD.profile.owned_cosmetics == fresh.owned_cosmetics and PD.profile.owned_skills == fresh.owned_skills
-		and PD.profile.encountered_enemies.is_empty(), "Granting resources does not buy equipment, skills or codex discovery")
-	PD.profile.coins += 123
-	var rich: Dictionary = PD.profile.serialize()
+	_check(PD.campaign.owned_item_ids == fresh.campaign.owned_item_ids and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids
+		and PD.campaign.encountered_enemy_ids.is_empty(), "Granting resources does not buy equipment, skills or codex discovery")
+	PD.player.money += 123
+	var rich: Dictionary = PD.serialize()
 	await _click(_console().get_node("%ResourcesButton"))
-	_check(PD.profile.serialize() == rich, "Repeated grants are idempotent and never remove an already larger wallet")
+	_check(PD.serialize() == rich, "Repeated grants are idempotent and never remove an already larger wallet")
 	await _click(_console().get_node("%RevealCodexButton"))
-	_check(PD.profile.encountered_enemies.size() == DR.enemies.size(), "Reveal opens every species including bosses")
+	_check(PD.campaign.encountered_enemy_ids.size() == DR.enemies.size(), "Reveal opens every species including bosses")
 	for id: String in DR.enemies:
-		_check(PD.profile.encountered_enemies.get(id) == 1, "The revealed codex uses the real species id: " + id)
-	var revealed: Dictionary = PD.profile.serialize()
+		_check(PD.campaign.encountered_enemy_ids.has(id), "The revealed codex uses the real species id: " + id)
+	var revealed: Dictionary = PD.serialize()
 	await _click(_console().get_node("%RevealCodexButton"))
-	_check(PD.profile.serialize() == revealed, "Repeated codex reveal is idempotent")
+	_check(PD.serialize() == revealed, "Repeated codex reveal is idempotent")
 	await _key(KEY_QUOTELEFT)
 	await _click(map.ui.get_node("%CodexButton"))
 	var codex: BaseDialog = map.dialog_manager.current_dialog
@@ -140,7 +140,7 @@ func _run() -> void:
 	_check(_console() != null, "Shift-tilde also opens the ordinary console dialog")
 	var commands_before: int = _commands.size()
 	await _click(_console().get_node("%ResetCodexButton"))
-	_check(PD.profile.serialize() == revealed and _commands.size() == commands_before
+	_check(PD.serialize() == revealed and _commands.size() == commands_before
 		and _console().get_node("%ConfirmActions").visible, "A destructive action emits no command before explicit confirmation")
 	for resolution: Vector2i in [Vector2i(960, 540), Vector2i(1280, 720)]:
 		get_window().size = resolution
@@ -149,19 +149,19 @@ func _run() -> void:
 	_capture("02-dev-menu-confirmation")
 	await _key(KEY_ESCAPE)
 	_check(_console() != null and not _console().get_node("%ConfirmActions").visible
-		and PD.profile.serialize() == revealed and _commands.size() == commands_before,
+		and PD.serialize() == revealed and _commands.size() == commands_before,
 		"Escape cancels a pending reset before closing the dialog")
 	_check(not _console().feedback.visible and _console().feedback.text.is_empty(),
 		"Cancelling confirmation leaves no service notice or empty footer")
 	await _click(_console().get_node("%ResetCodexButton"))
 	await _click(_console().get_node("%CancelButton"))
-	_check(PD.profile.serialize() == revealed and _commands.size() == commands_before, "The Cancel button emits no command and preserves discovery")
+	_check(PD.serialize() == revealed and _commands.size() == commands_before, "The Cancel button emits no command and preserves discovery")
 	await _click(_console().get_node("%ResetCodexButton"))
 	await _click(_console().get_node("%ConfirmButton"))
 	_check(_commands.size() == commands_before + 1 and _commands.back() == Constants.DevConsoleCommand.RESET_CODEX,
 		"Confirmation emits exactly one reset command")
-	_check(PD.profile.encountered_enemies.is_empty() and PD.profile.coins == revealed.coins
-		and PD.profile.stars == revealed.stars and _console() != null, "Confirmed codex reset affects discovery only and keeps the console open")
+	_check(PD.campaign.encountered_enemy_ids.is_empty() and PD.player.money == revealed.player.money
+		and PD.campaign.level_ratings == revealed.campaign.level_ratings and _console() != null, "Confirmed codex reset affects discovery only and keeps the console open")
 	await _key(KEY_ESCAPE)
 	_check(not map.dialog_manager.is_open and not get_tree().paused, "Escape closes the console without opening the pause dialog underneath")
 	await _click(map.ui.get_node("%CodexButton"))
@@ -171,31 +171,31 @@ func _run() -> void:
 	_check(_execute(Constants.DevConsoleCommand.REVEAL_CODEX) == OK and codex.get_node("%EnemyName").text != "???",
 		"A command signal works independently of the console and refreshes the open codex")
 	_check(_execute(Constants.DevConsoleCommand.RESET_CODEX) == OK and codex.get_node("%EnemyName").text == "???",
-		"External reset commands also refresh the existing UI through profile_changed")
+		"External reset commands also refresh the existing UI through player_changed")
 	await _click(codex.get_node("%CloseButton"))
-	var before_invalid: Dictionary = PD.profile.serialize()
+	var before_invalid: Dictionary = PD.serialize()
 	var results_before_invalid: int = _results.size()
 	# Simulate an untyped external caller, not a valid member of the command enum.
 	SB.emit_signal(&"execute_dev_console_command", -1)
 	_check(_results.size() == results_before_invalid + 1 and _results.back().command == -1
-		and _results.back().error == ERR_INVALID_PARAMETER and PD.profile.serialize() == before_invalid,
+		and _results.back().error == ERR_INVALID_PARAMETER and PD.serialize() == before_invalid,
 		"Unknown command ids are rejected without mutation")
 	_seed_purchases()
 	_check(PD.select_level(DR.campaign.all_levels().back().id), "The grant permits selecting the last campaign level")
-	var bought: Dictionary = PD.profile.serialize()
+	var bought: Dictionary = PD.serialize()
 	await _key(KEY_QUOTELEFT)
 	await _click(_console().get_node("%ResetPurchasesButton"))
-	_check(PD.profile.serialize() == bought, "Resetting purchases does nothing before confirmation")
+	_check(PD.serialize() == bought, "Resetting purchases does nothing before confirmation")
 	await _click(_console().get_node("%ConfirmButton"))
 	await _layout()
 	var restored_map: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(restored_map != null and not is_instance_valid(map) and not restored_map.dialog_manager.is_open and not get_tree().paused,
 		"Purchase reset closes through DialogManager and returns to a playable map without stale modal state")
-	_check(PD.profile.owned_cosmetics.is_empty() and PD.profile.equipped_cosmetics.is_empty()
-		and PD.profile.owned_skills == fresh.owned_skills and PD.profile.skill_slots == fresh.skill_slots,
+	_check(PD.campaign.owned_item_ids.is_empty() and PD.player.equipped_items().is_empty()
+		and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids and StateFixture.skill_ids(PD.player) == StateFixture.skill_ids(fresh.player),
 		"Purchase reset removes gear and bought skills and restores a valid starter loadout")
-	_check(PD.profile.coins == bought.coins and PD.profile.stars == bought.stars
-		and PD.profile.encountered_enemies == bought.encountered_enemies and PD.profile.last_level == bought.last_level,
+	_check(PD.player.money == bought.player.money and PD.campaign.level_ratings == bought.campaign.level_ratings
+		and PD.campaign.encountered_enemy_ids == bought.campaign.encountered_enemy_ids and PD.campaign.last_level_id == bought.campaign.last_level_id,
 		"Purchase reset preserves money, stars, level progress and codex without refunds")
 	requests_before = _requests
 	await _key(KEY_QUOTELEFT)
@@ -226,14 +226,16 @@ func _run() -> void:
 	_check(battle.dialog_manager.current_dialog == pause and get_tree().paused, "The console cannot replace or stack over an existing battle pause dialog")
 	await _key(KEY_ESCAPE)
 	await _key(KEY_QUOTELEFT)
-	var before_reset: Dictionary = PD.profile.serialize()
+	var before_reset: Dictionary = PD.serialize()
 	await _click(_console().get_node("%ResetSaveButton"))
 	await _click(_console().get_node("%CancelButton"))
-	_check(PD.profile.serialize() == before_reset and get_tree().current_scene == battle, "Cancelling full reset preserves the battle and its complete profile")
+	_check(PD.serialize() == before_reset and get_tree().current_scene == battle, "Cancelling full reset preserves the battle and its complete profile")
 	await _click(_console().get_node("%ResetSaveButton"))
 	await _click(_console().get_node("%ConfirmButton"))
 	await _layout()
-	_check(PD.profile.serialize() == fresh.serialize() and PD.selected_level_id.is_empty() and PD.selected_zone_id.is_empty(),
+	var map_start: Dictionary = fresh.serialize()
+	map_start.campaign.visited_zone_ids = [DR.campaign.zones[0].id]
+	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty() and PD.selected_zone_id.is_empty(),
 		"Full reset restores the entire initial profile and clears pending campaign selection")
 	var fresh_map: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(not is_instance_valid(battle) and fresh_map != null and not fresh_map.in_battle
@@ -258,14 +260,14 @@ func _execute(command: Constants.DevConsoleCommand) -> Error:
 
 
 func _seed_purchases() -> void:
-	PD.profile.owned_cosmetics.assign(["sword", "farmer_hat"])
-	PD.profile.equipped_cosmetics[Constants.CosmeticSlot.HAND] = "sword"
-	PD.profile.equipped_cosmetics[Constants.CosmeticSlot.HEAD] = "farmer_hat"
+	PD.campaign.owned_item_ids.assign(["sword", "farmer_hat"])
+	PD.player.equipment_slot("hand").item_id = "sword"
+	PD.player.equipment_slot("head").item_id = "farmer_hat"
 	for id: String in ["lightning", "shield", "ice"]:
-		if not PD.profile.owned_skills.has(id):
-			PD.profile.owned_skills.append(id)
-	PD.profile.skill_slots.assign(["lightning", "shield", "ice"])
-	SB.profile_changed.emit()
+		if not PD.campaign.owned_skill_ids.has(id):
+			PD.campaign.owned_skill_ids.append(id)
+	StateFixture.set_skills(PD.player, ["lightning", "shield", "ice"])
+	StateFixture.refresh_live()
 
 
 func _check_menu_copy() -> void:
@@ -287,7 +289,7 @@ func _check_menu_copy() -> void:
 		var button: Button = menu.get_node("%" + node_name)
 		_check(button.text == captions[node_name], "Every activation button names its own action: " + node_name)
 	_check(menu.get_node("%ResetSaveDescription").text.contains("Звук останется")
-		and menu.resource_description.text.contains(str(Constants.DEV_COINS))
+		and menu.resource_description.text.contains(str(Constants.DEV_MONEY))
 		and menu.resource_description.text.contains("3 ★")
 		and menu.get_node("%ResetPurchasesDescription").text.contains("Без возврата монет")
 		and menu.get_node("%ResetCodexDescription").text.contains("Новые встречи"),
@@ -320,33 +322,35 @@ func _check_layout() -> void:
 		_check(panel.get_global_rect().encloses(menu.get_node("%ConfirmActions").get_global_rect()), "Confirmation buttons fit the menu too")
 
 
-func _check_persistence(fresh: CampaignProfile) -> void:
+func _check_persistence(fresh: StateFixture) -> void:
 	var directory: String = ProjectSettings.globalize_path("res://releases/ui-review/dev-menu-v2/save-fixtures")
 	DirAccess.make_dir_recursive_absolute(directory)
 	var path: String = directory.path_join("progress-%d.json" % Time.get_ticks_usec())
+	_check(not SD.enabled and not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"),
+		"Developer-command persistence selects a new isolated fixture before enabling save writes")
 	SD.save_path = path
 	SD.enabled = true
 	var old: Dictionary = fresh.serialize()
-	old.coins = 424242
-	old.encountered_enemies[DR.enemies.keys()[0]] = 1
+	old.player.money = 424242
+	old.campaign.encountered_enemy_ids.append(DR.enemies.keys()[0])
 	_check(SD.save_data(old) == OK and SD.save_data(old) == OK, "Persistence checks use only a new isolated fixture, never user saves")
 	_check(_execute(Constants.DevConsoleCommand.RESET_PROGRESS) == OK, "Full reset persists through the normal atomic writer")
 	for candidate: String in [path, path + ".bak"]:
-		var loaded: CampaignProfile = CampaignProfile.new()
-		loaded.restore(ProfileUtils.read_json(candidate), DR.campaign, DR.skills, DR.cosmetics)
+		var loaded: StateFixture = StateFixture.new()
+		loaded.restore(ProfileUtils.read_json(candidate), DR.campaign, DR.skills, DR.items)
 		_check(loaded.serialize() == fresh.serialize(), "Both main save and backup contain the reset state")
 	var broken: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	broken.store_string("broken fixture")
 	broken.close()
-	var fallback: CampaignProfile = CampaignProfile.new()
-	fallback.restore(SD.load_data(), DR.campaign, DR.skills, DR.cosmetics)
+	var fallback: StateFixture = StateFixture.new()
+	fallback.restore(SD.load_data(), DR.campaign, DR.skills, DR.items)
 	_check(fallback.serialize() == fresh.serialize(), "Backup recovery cannot resurrect old progress after a deliberate reset")
-	var before: Dictionary = PD.profile.serialize()
+	var before: Dictionary = PD.serialize()
 	SD.save_path = directory.path_join("missing-%d/progress.json" % Time.get_ticks_usec())
 	SB.dev_console_requested.emit()
 	await _layout()
 	await _click(_console().get_node("%ResourcesButton"))
-	_check(_results.back().error != OK and PD.profile.serialize() == before and _console() != null
+	_check(_results.back().error != OK and PD.serialize() == before and _console() != null
 		and get_tree().paused and _console().get_node("%Feedback").text.begins_with("Не удалось сохранить"),
 		"A failed write reports through the result signal, keeps the dialog open and does not mutate the live profile")
 	_check_layout()
@@ -369,7 +373,7 @@ func _test_detached_dialogs(map: BaseLevel) -> void:
 		_check(not rows.is_empty(), "The modal owns configured parameter components before closing")
 		dialog.close_dialog({})
 		# A global signal can arrive before queue_free runs, while the modal is detached.
-		SB.profile_changed.emit()
+		StateFixture.refresh_live()
 		_check(parameters.get_children() == rows, "A detached modal cannot rebuild unready child components: " + request)
 		_check(not map.dialog_manager.is_open and not get_tree().paused,
 			"Same-frame profile notifications cannot reopen or re-pause the closed modal")

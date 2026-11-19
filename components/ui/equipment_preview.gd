@@ -1,5 +1,9 @@
 class_name EquipmentPreview extends Control
 
+# --- Constants ---
+
+const FIT_MARGIN: float = 2.0
+
 # --- @onready ---
 
 @onready var rig: PandaRig = %PandaRig
@@ -28,4 +32,5 @@ func configure(items: Dictionary[int, String], concealed_slot: int = -1) -> void
 
 func _layout() -> void:
 	rig.position = size * Vector2(0.5, 0.52)
-	rig.scale = Vector2.ONE * minf(size.x / 600.0, size.y / 650.0)
+	var available: Vector2 = (size - Vector2.ONE * FIT_MARGIN * 2.0).max(Vector2.ZERO)
+	rig.scale = Vector2.ONE * minf(available.x / 600.0, available.y / 650.0)

@@ -3,7 +3,7 @@ class_name FighterStatus extends Node2D
 # --- Constants ---
 
 const BADGE: PackedScene = preload("res://components/fighter/status_badge.tscn")
-const MAX_HEIGHT: float = 72.0
+const MAX_HEIGHT: float = 70.0
 const STATUS_ICONS: Array[Texture2D] = [
 	preload("res://assets/battle/icons/skills/shield.png"),
 	preload("res://assets/battle/icons/skills/ice.png"),

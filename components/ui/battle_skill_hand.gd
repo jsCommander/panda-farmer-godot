@@ -45,7 +45,7 @@ func _on_card_highlighted(card: BattleSkillCard, active: bool) -> void:
 func configure(session: BattleSession) -> void:
 	for index: int in cards.size():
 		var card: BattleSkillCard = cards[index]
-		card.visible = index < session.skills.size() and index < session.slot_rules.size()
+		card.visible = index < session.skills.size() and index < session.slot_rules.size() and session.skills[index] != null
 		if card.visible:
 			card.configure(session.skills[index], session.slot_rules[index], session.charges[index],
 				session.can_use_skill(index))

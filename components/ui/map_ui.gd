@@ -29,18 +29,18 @@ func _ready() -> void:
 	shop_button.pressed.connect(shop_requested.emit)
 	codex_button.pressed.connect(codex_requested.emit)
 	panda_status.data = panda_data
-	SB.profile_changed.connect(_on_profile_changed)
+	SB.player_changed.connect(_on_player_changed)
 	SB.save_failed.connect(_on_save_failed)
 	save_error_plate.hide()
 	level_card.close_requested.connect(level_preview_closed.emit)
 	level_card.play_requested.connect(level_play_requested.emit)
-	_refresh_panda_profile()
+	_refresh_player()
 
 
 # --- Handlers ---
 
-func _on_profile_changed() -> void:
-	_refresh_panda_profile()
+func _on_player_changed() -> void:
+	_refresh_player()
 
 
 func _on_save_failed(reason: String) -> void:
@@ -66,6 +66,7 @@ func show_zone_gate(zone: ZoneData) -> void:
 
 func hide_level_preview() -> void:
 	preview_layout.hide()
+	level_card.clear()
 
 
 func contains_pointer(point: Vector2) -> bool:
@@ -76,10 +77,10 @@ func contains_pointer(point: Vector2) -> bool:
 
 # --- Private ---
 
-func _refresh_panda_profile() -> void:
-	panda_data.coins = PD.profile.coins
-	var stats: CombatantData = EquipmentUtils.player_stats(DR.player, PD.profile, DR.cosmetics)
-	panda_data.max_health = stats.max_health
+func _refresh_player() -> void:
+	panda_data.money = PD.player.money
+	var stats: PlayerStats = PD.player.stats
+	panda_data.max_health = stats.value("max_health")
 	panda_data.health = panda_data.max_health
-	panda_data.attack = stats.attack
-	panda_data.defense = stats.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics)
+	panda_data.attack = stats.value("strength")
+	panda_data.defense = stats.value("defense")

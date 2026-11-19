@@ -3,59 +3,42 @@ class_name EquipmentUtils extends RefCounted
 # --- Public ---
 
 
-static func attack(profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> int:
-	var total: int = 0
-	for id: String in profile.equipped_cosmetics.values():
-		if profile.owned_cosmetics.has(id) and catalog.has(id):
-			total += catalog[id].attack_bonus
-	return total
-
-
-static func defense(profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> int:
-	var total: int = 0
-	for id: String in profile.equipped_cosmetics.values():
-		if profile.owned_cosmetics.has(id) and catalog.has(id):
-			total += catalog[id].defense_bonus
-	return total
-
-
-static func health(profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> int:
-	var total: int = 0
-	for id: String in profile.equipped_cosmetics.values():
-		if profile.owned_cosmetics.has(id) and catalog.has(id):
-			total += catalog[id].health_bonus
-	return total
-
-
-static func magic(profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> int:
-	var total: int = 0
-	for id: String in profile.equipped_cosmetics.values():
-		if profile.owned_cosmetics.has(id) and catalog.has(id):
-			total += catalog[id].magic_bonus
-	return total
-
-
-static func summoning(profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> int:
-	var total: int = 0
-	for id: String in profile.equipped_cosmetics.values():
-		if profile.owned_cosmetics.has(id) and catalog.has(id):
-			total += catalog[id].summoning_bonus
-	return total
-
-
-static func apply(config: BattleData, profile: CampaignProfile, catalog: Dictionary[String, CosmeticData]) -> BattleData:
-	var result: BattleData = config.duplicate()
-	result.player = player_stats(config.player, profile, catalog)
-	# Equipment armor stays separate from innate defense during damage resolution.
-	result.equipment_armor = defense(profile, catalog)
+static func calculate_stats(base: Array[StatData], slots: Array[EquipmentSlotData],
+		items: Dictionary[String, ItemData]) -> Array[StatData]:
+	var result: Array[StatData] = []
+	for source: StatData in base:
+		var stat: StatData = source.duplicate()
+		for slot: EquipmentSlotData in slots:
+			var item: ItemData = items.get(slot.item_id)
+			if item != null and item.slot == slot.kind:
+				stat.value += item_bonus(item, stat.id)
+		result.append(stat)
 	return result
 
 
-static func player_stats(base: CombatantData, profile: CampaignProfile,
-		catalog: Dictionary[String, CosmeticData]) -> CombatantData:
-	var result: CombatantData = base.duplicate()
-	result.max_health += health(profile, catalog)
-	result.attack += attack(profile, catalog)
-	result.magic += magic(profile, catalog)
-	result.summoning += summoning(profile, catalog)
-	return result
+static func item_bonus(item: ItemData, stat_id: String) -> int:
+	match stat_id:
+		"max_health":
+			return item.health_bonus
+		"strength":
+			return item.strength_bonus
+		"defense":
+			return item.defense_bonus
+		"magic":
+			return item.magic_bonus
+		"summoning":
+			return item.summoning_bonus
+	return 0
+
+
+static func defense(player: PlayerData, items: Dictionary[String, ItemData]) -> int:
+	return bonus(player, items, "defense")
+
+
+static func bonus(player: PlayerData, items: Dictionary[String, ItemData], stat_id: String) -> int:
+	var total: int = 0
+	for slot: EquipmentSlotData in player.equipment_slots:
+		var item: ItemData = items.get(slot.item_id)
+		if item != null and item.slot == slot.kind:
+			total += item_bonus(item, stat_id)
+	return total

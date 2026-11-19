@@ -11,6 +11,7 @@ var save_path: String = SAVE_PATH
 var music_volume: float = 1.0
 var sfx_volume: float = 1.0
 var _settings: ConfigFile = ConfigFile.new()
+var _loaded_from_backup: bool = false
 
 # --- Lifecycle ---
 
@@ -32,10 +33,14 @@ func save_audio(music: float, sfx: float) -> void:
 		_settings.save("user://settings.cfg")
 
 func load_data() -> Dictionary:
+	_loaded_from_backup = false
 	if not enabled:
 		return {}
 	var data: Dictionary = ProfileUtils.read_json(save_path)
-	return data if not data.is_empty() else ProfileUtils.read_json(save_path + ".bak")
+	if not data.is_empty():
+		return data
+	_loaded_from_backup = true
+	return ProfileUtils.read_json(save_path + ".bak")
 
 
 func save_data(data: Dictionary) -> Error:
@@ -51,10 +56,17 @@ func save_data(data: Dictionary) -> Error:
 	file.close()
 	if write_error != OK:
 		return _failed(write_error)
-	if FileAccess.file_exists(save_path):
-		DirAccess.copy_absolute(save_path, save_path + ".bak")
+	# Until a recovered primary is successfully replaced, the backup is the only
+	# readable source. A failed migration must not expose it to the corrupt file.
+	if not _loaded_from_backup and FileAccess.file_exists(save_path):
+		var backup_error: Error = DirAccess.copy_absolute(save_path, save_path + ".bak")
+		if backup_error != OK:
+			return _failed(backup_error)
 	var error: Error = DirAccess.rename_absolute(temporary, save_path)
-	return _failed(error) if error != OK else OK
+	if error != OK:
+		return _failed(error)
+	_loaded_from_backup = false
+	return OK
 
 
 func replace_progress(data: Dictionary) -> Error:

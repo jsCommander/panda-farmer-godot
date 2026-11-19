@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/items/item_hachapuri.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = "hachapuri"
+display_name = "Походный перекус"
+description = "Придаёт сил, повышает здоровье и смягчает удары."
+slot = 1
+price = 35
+texture = ExtResource("2")
+defense_bonus = 1
+health_bonus = 2

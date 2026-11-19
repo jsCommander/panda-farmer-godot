@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dm6ef78bksm8w"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_5mrky"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/corrosion_emitter.tres" id="7_f28rh"]
+[ext_resource type="Resource" path="res://game_data/item/robots/corrosion_emitter.tres" id="7_f28rh"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/insulation_breach.tres" id="8_0qna2"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

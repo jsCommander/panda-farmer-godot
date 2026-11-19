@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://qi40ijhq6slt"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_0wj1c"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/constellation_crown.tres" id="7_m6lrq"]
+[ext_resource type="Resource" path="res://game_data/item/space/constellation_crown.tres" id="7_m6lrq"]
 [ext_resource type="Resource" path="res://game_data/skill/space/supernova.tres" id="8_5e6fb"]
 [ext_resource type="Resource" path="res://game_data/skill/space/collapse.tres" id="9_csk3b"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]

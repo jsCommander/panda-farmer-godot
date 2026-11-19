@@ -23,12 +23,12 @@ signal loadout_requested
 signal dev_console_requested
 signal execute_dev_console_command(command: Constants.DevConsoleCommand)
 signal dev_console_command_executed(command: Constants.DevConsoleCommand, error: Error)
-signal profile_changed
-signal cosmetic_purchase_requested(id: String)
-signal cosmetic_equip_requested(id: String)
-signal cosmetic_unequip_requested(slot: int)
-signal skill_equip_requested(slot: int, id: String)
-signal skill_purchase_requested(id: String)
+signal player_changed
+signal item_purchase_requested(id: String, slot_id: String)
+signal item_equip_requested(id: String, slot_id: String)
+signal item_unequip_requested(slot_id: String)
+signal skill_equip_requested(slot_id: String, id: String)
+signal skill_purchase_requested(id: String, slot_id: String)
 signal skill_presented(activation: SkillActivation)
 signal coin_pickup_presented(origin: Vector2, amount: int)
 signal player_health_presented(health: int)
@@ -68,10 +68,10 @@ func _get_debug_signals() -> Array[Signal]:
 		dev_console_requested,
 		execute_dev_console_command,
 		dev_console_command_executed,
-		profile_changed,
-		cosmetic_purchase_requested,
-		cosmetic_equip_requested,
-		cosmetic_unequip_requested,
+		player_changed,
+		item_purchase_requested,
+		item_equip_requested,
+		item_unequip_requested,
 		skill_equip_requested,
 		skill_purchase_requested,
 		skill_presented,

@@ -6,7 +6,7 @@ class_name BattleData extends BaseGameData
 @export var subtitle: String
 @export var background_texture: Texture2D
 @export var deck: LearningDeck
-@export var player: CombatantData = preload("res://game_data/player/default_player.tres")
+@export var player: CombatantData = BattlePlayerAdapter.create(preload("res://game_data/player/player.tres"))
 @export var enemies: Array[CombatantData] = []
 @export_range(1, 100) var mistake_damage: int = 1
 @export_range(0.01, 2.0) var approach_duration: float = 0.22

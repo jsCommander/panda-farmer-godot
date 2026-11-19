@@ -108,7 +108,7 @@ func set_selected(level: CampaignLevelData) -> void:
 
 
 func refresh() -> void:
-	var unlocked: bool = PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign)
+	var unlocked: bool = PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone))
 	# Only the alpha silhouette remains: no art details or enemy/level spoilers.
 	self_modulate = Color.WHITE if unlocked else Color.BLACK
 	for marker: LevelMarker in _markers:

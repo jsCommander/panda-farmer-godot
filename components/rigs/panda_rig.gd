@@ -24,13 +24,13 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	if follow_profile:
-		SB.profile_changed.connect(_on_profile_changed)
-		_on_profile_changed()
+		SB.player_changed.connect(_on_player_changed)
+		_on_player_changed()
 
 # --- Handlers ---
 
-func _on_profile_changed() -> void:
-	apply_items(PD.profile.equipped_cosmetics)
+func _on_player_changed() -> void:
+	apply_items(PD.player.equipped_items())
 
 # --- Public ---
 
@@ -46,21 +46,21 @@ func apply_items(items: Dictionary[int, String]) -> void:
 	left_ear.show()
 	right_ear.show()
 	for slot: int in items:
-		var item: CosmeticData = DR.cosmetics.get(items[slot])
+		var item: ItemData = DR.items.get(items[slot])
 		if item == null:
 			continue
-		var sprite: Sprite2D = head_item if slot == Constants.CosmeticSlot.HEAD else hand_item
+		var sprite: Sprite2D = head_item if slot == Constants.EquipmentSlotKind.HEAD else hand_item
 		sprite.texture = item.texture
 		sprite.offset = item.offset
 		sprite.scale = item.item_scale
 		sprite.rotation_degrees = item.rotation_degrees
-		if slot == Constants.CosmeticSlot.HEAD:
+		if slot == Constants.EquipmentSlotKind.HEAD:
 			left_ear.visible = not item.hide_ears
 			right_ear.visible = not item.hide_ears
 
 
 func set_concealed_slot(slot: int = -1) -> void:
-	head_item.self_modulate = Color.BLACK if slot == Constants.CosmeticSlot.HEAD else Color.WHITE
-	hand_item.self_modulate = Color.BLACK if slot == Constants.CosmeticSlot.HAND else Color.WHITE
-	head_item.material = CONCEALED if slot == Constants.CosmeticSlot.HEAD else null
-	hand_item.material = CONCEALED if slot == Constants.CosmeticSlot.HAND else null
+	head_item.self_modulate = Color.BLACK if slot == Constants.EquipmentSlotKind.HEAD else Color.WHITE
+	hand_item.self_modulate = Color.BLACK if slot == Constants.EquipmentSlotKind.HAND else Color.WHITE
+	head_item.material = CONCEALED if slot == Constants.EquipmentSlotKind.HEAD else null
+	hand_item.material = CONCEALED if slot == Constants.EquipmentSlotKind.HAND else null

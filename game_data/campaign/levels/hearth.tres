@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c4rtettqcvq3g"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_crbph"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/anchor_hammer.tres" id="7_ynl7s"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/anchor_hammer.tres" id="7_ynl7s"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/anchor_strike.tres" id="8_x73v0"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

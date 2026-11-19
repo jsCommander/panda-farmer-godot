@@ -33,7 +33,7 @@ func _ready() -> void:
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	cancel_button.pressed.connect(cancel_confirmation)
 	SB.dev_console_command_executed.connect(_on_command_executed)
-	resource_description.text = "Не меньше %d монет. Все уровни — на 3 ★." % Constants.DEV_COINS
+	resource_description.text = "Не меньше %d монет. Все уровни — на 3 ★." % Constants.DEV_MONEY
 	show_feedback("")
 	close_button.grab_focus()
 

@@ -53,18 +53,18 @@ func _ready() -> void:
 			grid.add_child(button)
 			button.pressed.connect(_on_entry_pressed.bind(enemy.id))
 			_buttons[enemy.id] = button
-			if _selected_id.is_empty() and PD.profile.encountered_enemies.has(enemy.id):
+			if _selected_id.is_empty() and PD.campaign.encountered_enemy_ids.has(enemy.id):
 				_selected_id = enemy.id
 	if _selected_id.is_empty():
 		_selected_id = _buttons.keys()[0]
-	SB.profile_changed.connect(_on_profile_changed)
+	SB.player_changed.connect(_on_player_changed)
 	_refresh()
 	close_button.grab_focus()
 
 
 # --- Handlers ---
 
-func _on_profile_changed() -> void:
+func _on_player_changed() -> void:
 	if is_inside_tree() and not _closing:
 		_refresh()
 
@@ -77,17 +77,17 @@ func _on_entry_pressed(id: String) -> void:
 func _refresh() -> void:
 	for index: int in DR.campaign.zones.size():
 		var zone: ZoneData = DR.campaign.zones[index]
-		_zone_labels[index].text = zone.display_name if PD.profile.is_zone_unlocked(index, DR.campaign) else "???"
+		_zone_labels[index].text = zone.display_name if PD.campaign.is_zone_unlocked(index) else "???"
 	for id: String in _buttons:
 		var enemy: CombatantData = DR.enemies[id]
-		_buttons[id].configure(enemy.texture, enemy.display_name, not PD.profile.encountered_enemies.has(id))
+		_buttons[id].configure(enemy.texture, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 
 
 func _show_entry(id: String) -> void:
 	_selected_id = id
 	var enemy: CombatantData = DR.enemies[id]
-	var discovered: bool = PD.profile.encountered_enemies.has(id)
+	var discovered: bool = PD.campaign.encountered_enemy_ids.has(id)
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
 	enemy_portrait.texture = enemy.texture

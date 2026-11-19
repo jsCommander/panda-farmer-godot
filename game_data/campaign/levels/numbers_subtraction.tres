@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cr6mdxrppbe3i"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_lu1l1"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/soul_staff.tres" id="7_fgdw2"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_staff.tres" id="7_fgdw2"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/soul_wave.tres" id="8_th82o"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

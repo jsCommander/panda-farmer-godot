@@ -29,6 +29,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	_test_charging()
+	_test_slot_layouts()
 	_test_manual_effects()
 	_test_pack_completion()
 	await _test_charge_overlay()
@@ -58,7 +59,7 @@ func _config() -> BattleData:
 
 func _session() -> BattleSession:
 	var session: BattleSession = BattleSession.new()
-	session.start(_config(), 1, 42, DR.player.default_skills, DR.player.skill_slots)
+	session.start(_config(), 1, 42, StateFixture.default_skills(), DR.player_template.skill_slots)
 	return session
 
 
@@ -113,6 +114,28 @@ func _test_charging() -> void:
 		"A lethal error is not secretly rescued by a newly charged support card")
 
 
+func _test_slot_layouts() -> void:
+	var session: BattleSession = BattleSession.new()
+	session.start(_config(), 1, 42)
+	_answer(session)
+	_answer(session, false)
+	_check(session.turns == 2 and session.charges.is_empty(), "A battle without charged slots safely accepts correct and wrong answers")
+	var extra: SkillSlotData = DR.player_template.skill_slot("attack").duplicate()
+	extra.id = "extra_attack"
+	var rules: Array[SkillSlotData] = [DR.player_template.skill_slot("ultimate"),
+		DR.player_template.skill_slot("attack"), DR.player_template.skill_slot("support"), extra]
+	var skills: Array[SkillData] = [DR.skills["meteor"], DR.skills["fireball"], DR.skills["heal"], null]
+	session.start(_config(), 2, 42, skills, rules)
+	_answer(session, true, 2)
+	_check(session.charges == [2, 2, 0, 0], "Charge routing follows each slot's rule, not the slot's array position")
+	_answer(session, false)
+	_check(session.charges == [0, 2, 1, 0] and not session.is_skill_ready(3)
+		and session.use_skill(3) == null, "A mistake resets only unfinished ultimates; an empty assignment remains inactive")
+	_answer(session, true, 5)
+	_answer(session, false)
+	_check(session.charges == [5, 4, 2, 0], "Reordered slots retain ready cards and the existing charge thresholds")
+
+
 func _test_manual_effects() -> void:
 	for skill: SkillData in DR.loadout_skills():
 		var session: BattleSession = _session()
@@ -157,7 +180,7 @@ func _test_manual_effects() -> void:
 func _test_pack_completion() -> void:
 	var session: BattleSession = _session()
 	var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
-	session.start(config, 1, 42, DR.player.default_skills, DR.player.skill_slots)
+	session.start(config, 1, 42, StateFixture.default_skills(), DR.player_template.skill_slots)
 	session.charges.assign([4, 0, 5])
 	session.enemy_health[0] = 1
 	var question: LearningEntry = session.entry
@@ -178,6 +201,13 @@ func _test_pack_completion() -> void:
 
 
 func _test_ui() -> void:
+	var original_state: Dictionary = PD.serialize()
+	PD.restore({})
+	PD.player.money = 1000
+	PD.campaign.owned_item_ids.append_array(["sword", "bottle"])
+	PD.player.equipment_slot("hand").item_id = "sword"
+	PD.campaign.owned_skill_ids.append("lightning")
+	StateFixture.refresh_live()
 	var level: Node = LEVEL.instantiate()
 	level.use_campaign_selection = false
 	level.use_profile_skills = false
@@ -187,7 +217,19 @@ func _test_ui() -> void:
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	var controller: BattleLevel = level
-	controller.start(level.battle, DR.player.default_skills, DR.player.skill_slots)
+	controller.start(level.battle, StateFixture.default_skills(), DR.player_template.skill_slots)
+	var saved_player: Dictionary = PD.serialize()
+	var cached_stat: StatData = PD.player.stats.values[0]
+	SB.item_equip_requested.emit("bottle", "hand")
+	SB.item_unequip_requested.emit("hand")
+	SB.item_purchase_requested.emit("farmer_hat", "head")
+	SB.skill_equip_requested.emit("", "weakening_strike")
+	SB.skill_equip_requested.emit("attack", "lightning")
+	SB.skill_purchase_requested.emit("shield", "support")
+	_check(PD.serialize() == saved_player and PD.player.stats.values[0] == cached_stat,
+		"Battle rejects equipment, ordinary-attack and skill changes without updating persistent stats")
+	PD.restore(original_state)
+	StateFixture.refresh_live()
 	var hud: BattleUI = level.ui
 	var hand: BattleSkillHand = hud.skill_hand
 	await _layout()
@@ -328,8 +370,8 @@ func _test_ui() -> void:
 func _test_charge_overlay() -> void:
 	var card: BattleSkillCard = CARD.instantiate()
 	get_tree().root.add_child(card)
-	var skill: SkillData = DR.player.default_skills[0]
-	var rule: SkillSlotData = DR.player.skill_slots[0]
+	var skill: SkillData = StateFixture.default_skills()[0]
+	var rule: SkillSlotData = DR.player_template.skill_slots[0]
 	card.configure(skill, rule, 0, false)
 	await _layout()
 	var icon_rect: Rect2 = card.skill_icon.get_rect()

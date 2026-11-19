@@ -96,8 +96,8 @@ func contains_world_point(point: Vector2) -> bool:
 
 
 func refresh() -> void:
-	_unlocked = PD.profile.is_level_unlocked(level.id, DR.campaign)
-	rating.value = PD.profile.stars.get(level.id, 0)
+	_unlocked = PD.campaign.is_level_unlocked(level.id)
+	rating.value = PD.campaign.level_ratings.get(level.id, 0)
 	star_panel.visible = _unlocked
 	queue_redraw()
 

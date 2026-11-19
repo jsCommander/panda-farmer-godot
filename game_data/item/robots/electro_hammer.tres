@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_5w1xe"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/electro_hammer.png" id="2_kd4o7"]
+
+[resource]
+script = ExtResource("1_5w1xe")
+display_name = "Электромолот"
+description = "Сила для физического удара и приёмов, плюс постоянная защита."
+slot = 1
+price = 100
+texture = ExtResource("2_kd4o7")
+offset = Vector2(9.356, -25.285)
+item_scale = Vector2(0.6, 0.6)
+rotation_degrees = -2.225
+strength_bonus = 2
+defense_bonus = 1
+health_bonus = 1
+id = "robots_electro_hammer"

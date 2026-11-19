@@ -19,7 +19,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	_original_path = SD.save_path
-	_original_profile = PD.profile.serialize()
+	_original_profile = PD.serialize()
 	_original_music = SD.music_volume
 	_original_sfx = SD.sfx_volume
 	for argument: String in OS.get_cmdline_user_args():
@@ -32,12 +32,11 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(ProfileUtils.SAVE_VERSION == 5 and ProfileUtils.MIN_SAVE_VERSION == 5,
-		"The pre-release reset has an explicit V5 compatibility boundary")
+	_check(ProfileUtils.SAVE_VERSION == 6, "All supported save formats converge on V6")
 	SD.music_volume = 0.35
 	SD.sfx_volume = 0.65
-	_test_old_profiles()
-	await _test_map_after_reset()
+	_test_v5_migration()
+	await _test_map_after_migration()
 	_test_backup_boundary()
 	_test_new_install()
 	_test_current_profile()
@@ -51,63 +50,86 @@ func _run() -> void:
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
-func _test_old_profiles() -> void:
-	for version: int in range(1, ProfileUtils.MIN_SAVE_VERSION):
-		var path: String = _fixture()
-		_write(path, _progress(version))
-		_write(path + ".bak", _progress(version))
-		PD._restore_profile()
-		_check_fresh("V%d primary and backup" % version)
-		_check_audio()
-		# The second launch must load V5, not repeatedly reset the profile.
-		var current: Dictionary = _progress(ProfileUtils.SAVE_VERSION)
-		_check(SD.save_data(current) == OK, "New progress can be saved after the one-time reset")
-		PD._restore_profile()
-		_check(PD.profile.serialize() == current, "The next launch retains all new V5 progress")
+func _test_v5_migration() -> void:
+	var path: String = _fixture()
+	var legacy: Dictionary = _progress(5)
+	_write(path, legacy)
+	_write(path + ".bak", legacy)
+	var original: String = FileAccess.get_file_as_string(path)
+	PD._restore_saved_state()
+	var expected: StateFixture = StateFixture.new()
+	expected.restore(legacy)
+	_check(PD.serialize() == expected.serialize() and PD.player.money == 424242
+		and PD.player.equipment_slot("hand").item_id == "sword"
+		and PD.player.skill_slot("attack").skill_id == "lightning"
+		and PD.player.basic_attack_id == "magic_projectile"
+		and PD.campaign.level_ratings["meadow"] == 3
+		and PD.campaign.last_level_id == "forest_math" and PD.campaign.encountered_enemy_ids.size() == 1,
+		"V5 migrates money, ratings, gear, skills, ordinary attack, location and codex without resetting")
+	_check(ProfileUtils.is_current_save(ProfileUtils.read_json(path)), "Migration immediately writes V6")
+	_check(FileAccess.get_file_as_string(path + ".bak") == original,
+		"Migration retains the exact pre-migration V5 file as a backup")
+	_check(not FileAccess.file_exists(path + ".tmp"), "Successful migration leaves no temporary file")
+	_check_audio()
+	var current: Dictionary = PD.serialize()
+	var migrated_file: String = FileAccess.get_file_as_string(path)
+	PD._restore_saved_state()
+	_check(PD.serialize() == current and FileAccess.get_file_as_string(path) == migrated_file
+		and FileAccess.get_file_as_string(path + ".bak") == original,
+		"The next launch reads V6 without repeating migration or replacing its source backup")
 
 
 func _test_backup_boundary() -> void:
 	var path: String = _fixture()
-	_write(path + ".bak", _progress(4))
-	PD._restore_profile()
-	_check_fresh("Missing primary and an old V4 backup")
+	var legacy: Dictionary = _progress(5)
+	_write(path + ".bak", legacy)
+	var original_backup: String = FileAccess.get_file_as_string(path + ".bak")
+	PD._restore_saved_state()
+	_check(PD.player.money == 424242 and PD.player.skill_slot("attack").skill_id == "lightning"
+		and ProfileUtils.is_current_save(ProfileUtils.read_json(path))
+		and FileAccess.get_file_as_string(path + ".bak") == original_backup,
+		"A legacy backup recovers and migrates a missing primary without losing its original file")
 	path = _fixture()
 	var current: Dictionary = _progress(ProfileUtils.SAVE_VERSION)
 	_write(path + ".bak", current)
-	PD._restore_profile()
-	_check(PD.profile.serialize() == current, "A compatible V5 backup still recovers a missing primary")
+	PD._restore_saved_state()
+	_check(PD.serialize() == current, "A compatible V6 backup still recovers a missing primary")
 	path = _fixture()
-	_write(path, _progress(4))
+	legacy.coins = 1717
+	_write(path, legacy)
 	_write(path + ".bak", current)
-	PD._restore_profile()
-	_check(PD.profile.serialize() == current, "A compatible backup takes priority over discarded legacy data")
+	PD._restore_saved_state()
+	_check(PD.player.money == 1717 and ProfileUtils.is_current_save(ProfileUtils.read_json(path))
+		and ProfileUtils.read_json(path + ".bak").coins == 1717,
+		"A readable legacy primary takes priority over the backup and migrates without a reset")
 
 
-func _test_map_after_reset() -> void:
+func _test_map_after_migration() -> void:
 	var path: String = _fixture()
-	_write(path, _progress(4))
-	_write(path + ".bak", _progress(4))
-	PD._restore_profile()
+	_write(path, _progress(5))
+	_write(path + ".bak", _progress(5))
+	PD._restore_saved_state()
 	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var status: PandaStatus = map.map_ui.panda_status
-	_check(status.coins_value.text == str(DR.player.starting_coins)
+	_check(status.money_value.text == "424242"
 		and not status.has_node("WalletPanel/Wallet/Stars"),
-		"The actual map wallet renders fresh coins without an accumulated-star counter")
+		"The actual map renders the migrated wallet without an accumulated-star counter")
 	var unlocked: int = 0
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		unlocked += int(PD.profile.is_level_unlocked(level.id, DR.campaign))
-	_check(unlocked == 1 and PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[0].id, DR.campaign),
-		"Only the first lesson is playable after dropping the old profile")
+		unlocked += int(PD.campaign.is_level_unlocked(level.id))
+	_check(unlocked == 2 and PD.campaign.is_level_unlocked(DR.campaign.zones[0].levels[1].id)
+		and PD.campaign.level_ratings["meadow"] == 3,
+		"The migrated first-level result still opens the next lesson")
 	_check(not map.map_ui.save_error_plate.visible and not map.dialog_manager.is_open,
-		"The deliberate reset opens the normal map, without a save error or modal")
+		"Migration opens the normal map, without a save error or reset modal")
 	if not _output.is_empty():
 		RenderingServer.force_draw(false)
-		_check(get_viewport().get_texture().get_image().save_png(_output.path_join("fresh-map-after-v4-reset.png")) == OK,
-			"Capture the real map after loading and replacing a V4 fixture")
+		_check(get_viewport().get_texture().get_image().save_png(_output.path_join("map-after-migration.png")) == OK,
+			"Capture the real map after migrating a legacy fixture")
 	map.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -115,7 +137,7 @@ func _test_map_after_reset() -> void:
 
 func _test_new_install() -> void:
 	_fixture()
-	PD._restore_profile()
+	PD._restore_saved_state()
 	_check_fresh("First install without either save file")
 
 
@@ -123,31 +145,31 @@ func _test_current_profile() -> void:
 	var path: String = _fixture()
 	var current: Dictionary = _progress(ProfileUtils.SAVE_VERSION)
 	_write(path, current)
-	_write(path + ".bak", _progress(4))
+	_write(path + ".bak", _progress(5))
 	var primary_before: String = FileAccess.get_file_as_string(path)
 	var backup_before: String = FileAccess.get_file_as_string(path + ".bak")
-	PD._restore_profile()
-	_check(PD.profile.serialize() == current, "A V5 primary retains coins, stars, purchases, slots, attack, codex and location")
+	PD._restore_saved_state()
+	_check(PD.serialize() == current, "A V6 primary retains money, ratings, purchases, slots, attack, codex and location")
 	_check(FileAccess.get_file_as_string(path) == primary_before
 		and FileAccess.get_file_as_string(path + ".bak") == backup_before,
-		"Loading an existing V5 profile does not overwrite either save file")
+		"Loading an existing V6 save does not overwrite either save file")
 	_check_audio()
 
 
 func _test_disabled_saves() -> void:
 	var path: String = _fixture()
-	_write(path, _progress(4))
-	_write(path + ".bak", _progress(4))
+	_write(path, _progress(5))
+	_write(path + ".bak", _progress(5))
 	var primary_before: String = FileAccess.get_file_as_string(path)
 	var backup_before: String = FileAccess.get_file_as_string(path + ".bak")
 	SD.enabled = false
-	PD._restore_profile()
+	PD._restore_saved_state()
 	_check(FileAccess.get_file_as_string(path) == primary_before
 		and FileAccess.get_file_as_string(path + ".bak") == backup_before,
-		"A disabled save boundary never reads, replaces or drops legacy files")
+		"A disabled save boundary never reads, migrates or replaces legacy files")
 	_fixture()
 	SD.enabled = false
-	PD._restore_profile()
+	PD._restore_saved_state()
 	_check(not FileAccess.file_exists(SD.save_path) and not FileAccess.file_exists(SD.save_path + ".bak"),
 		"Test-profile startup does not create new save files")
 
@@ -164,18 +186,25 @@ func _fixture() -> String:
 
 
 func _progress(version: int) -> Dictionary:
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	profile.coins = 424242
-	profile.stars["meadow"] = 3
-	profile.owned_cosmetics.append("sword")
-	profile.equipped_cosmetics[Constants.CosmeticSlot.HAND] = "sword"
-	profile.owned_skills.append("lightning")
-	profile.skill_slots[0] = "lightning"
-	profile.ordinary_attack = "magic_projectile"
-	profile.last_zone = "forest"
-	profile.last_level = "forest_math"
-	profile.encountered_enemies[DR.enemies.keys()[0]] = 1
+	var profile: StateFixture = StateFixture.new()
+	profile.player.money = 424242
+	profile.campaign.level_ratings["meadow"] = 3
+	profile.campaign.owned_item_ids.append("sword")
+	profile.player.equipment_slot("hand").item_id = "sword"
+	profile.campaign.owned_skill_ids.append("lightning")
+	profile.player.skill_slot("attack").skill_id = "lightning"
+	profile.player.basic_attack_id = "magic_projectile"
+	profile.campaign.last_level_id = "forest_math"
+	profile.campaign.visited_zone_ids = ["forest"]
+	profile.campaign.encountered_enemy_ids.append(DR.enemies.keys()[0])
+	profile.campaign.refresh_unlocks(DR.items, DR.skills)
+	if version == 5:
+		return {"version": version, "coins": profile.player.money,
+			"stars": profile.campaign.level_ratings.duplicate(), "owned_cosmetics": ["sword"],
+			"equipped_cosmetics": {"1": "sword"}, "owned_skills": ["lightning"],
+			"skill_slots": ["lightning", "heal", "meteor"], "ordinary_attack": "magic_projectile",
+			"last_zone": "forest", "last_level": "forest_math",
+			"encountered_enemies": {DR.enemies.keys()[0]: 1}}
 	var data: Dictionary = profile.serialize()
 	data.version = version
 	return data
@@ -191,27 +220,26 @@ func _write(path: String, data: Dictionary) -> void:
 
 
 func _check_fresh(description: String) -> void:
-	var fresh: CampaignProfile = CampaignProfile.new()
-	fresh.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(PD.profile.serialize() == fresh.serialize(), description + " starts with a completely fresh profile")
+	var fresh: StateFixture = StateFixture.new()
+	_check(PD.serialize() == fresh.serialize(), description + " starts with fresh player and campaign state")
 	# Compare disk JSON with JSON: parsed numbers/empty arrays have different
 	# Variant types from the typed runtime profile, even when the values match.
 	var expected_json: Dictionary = JSON.parse_string(JSON.stringify(fresh.serialize()))
 	for suffix: String in ["", ".bak"]:
 		_check(ProfileUtils.read_json(SD.save_path + suffix) == expected_json,
-			description + " immediately replaces both files with fresh V5 state")
-	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "The reset leaves no temporary save behind")
+			description + " immediately creates both files with fresh V6 state")
+	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "Creating fresh state leaves no temporary save behind")
 
 
 func _check_audio() -> void:
 	_check(is_equal_approx(SD.music_volume, 0.35) and is_equal_approx(SD.sfx_volume, 0.65),
-		"Progress reset does not change the separate audio settings")
+		"Progress migration does not change the separate audio settings")
 
 
 func _cleanup() -> void:
 	SD.enabled = false
 	SD.save_path = _original_path
-	PD.profile.restore(_original_profile, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore(_original_profile)
 	SD.music_volume = _original_music
 	SD.sfx_volume = _original_sfx
 	for path: String in _fixtures:

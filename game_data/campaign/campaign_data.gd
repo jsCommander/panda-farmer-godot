@@ -5,6 +5,14 @@ class_name CampaignData extends BaseGameData
 @export var title: String
 @export var zones: Array[ZoneData] = []
 
+@export var visited_zone_ids: Array[String] = []
+@export var encountered_enemy_ids: Array[String] = []
+@export var unlocked_item_ids: Array[String] = []
+@export var owned_item_ids: Array[String] = []
+@export var unlocked_skill_ids: Array[String] = []
+@export var owned_skill_ids: Array[String] = []
+@export var level_ratings: Dictionary[String, int] = {}
+@export var last_level_id: String = ""
 
 # --- Public ---
 
@@ -34,10 +42,10 @@ func validate() -> PackedStringArray:
 			if level.display_name.is_empty() or level.topic_tag.is_empty():
 				errors.append("Level needs a title and topic: %s" % level.id)
 			for content: BaseGameData in level.all_unlocks():
-				if content == null or not (content is CosmeticData or content is SkillData) or content.id.is_empty():
+				if content == null or not (content is ItemData or content is SkillData) or content.id.is_empty():
 					errors.append("Level unlocks must be items or skills with an id: " + level.id)
 					continue
-				var key: String = ("item:" if content is CosmeticData else "skill:") + content.id
+				var key: String = ("item:" if content is ItemData else "skill:") + content.id
 				if unlocks.has(key):
 					errors.append("Duplicate content unlock: " + key)
 				unlocks[key] = true
@@ -50,3 +58,118 @@ func all_levels() -> Array[CampaignLevelData]:
 	for zone: ZoneData in zones:
 		result.append_array(zone.levels)
 	return result
+
+
+func create_state() -> CampaignData:
+	var result: CampaignData = CampaignData.new()
+	result.id = id
+	result.title = title
+	result.zones = zones.duplicate()
+	result.visited_zone_ids = visited_zone_ids.duplicate()
+	result.encountered_enemy_ids = encountered_enemy_ids.duplicate()
+	result.unlocked_item_ids = unlocked_item_ids.duplicate()
+	result.owned_item_ids = owned_item_ids.duplicate()
+	result.unlocked_skill_ids = unlocked_skill_ids.duplicate()
+	result.owned_skill_ids = owned_skill_ids.duplicate()
+	result.level_ratings = level_ratings.duplicate()
+	result.last_level_id = last_level_id
+	return result
+
+
+func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],
+		player: PlayerData, enemies: Dictionary[String, CombatantData]) -> void:
+	var zone_ids: Array[String] = []
+	for zone: ZoneData in zones:
+		zone_ids.append(zone.id)
+	var skill_ids: Array[String] = []
+	for skill: SkillData in skills.values():
+		if skill.slot != null or skill.ordinary_attack:
+			skill_ids.append(skill.id)
+	visited_zone_ids = ProfileUtils.known_ids(data.get("visited_zone_ids", visited_zone_ids), zone_ids)
+	encountered_enemy_ids = ProfileUtils.known_ids(data.get("encountered_enemy_ids", encountered_enemy_ids), enemies.keys())
+	unlocked_item_ids = ProfileUtils.known_ids(data.get("unlocked_item_ids", unlocked_item_ids), items.keys())
+	owned_item_ids = ProfileUtils.known_ids(data.get("owned_item_ids", owned_item_ids), items.keys())
+	unlocked_skill_ids = ProfileUtils.known_ids(data.get("unlocked_skill_ids", unlocked_skill_ids), skill_ids)
+	owned_skill_ids = ProfileUtils.known_ids(data.get("owned_skill_ids", owned_skill_ids), skill_ids)
+	for slot: EquipmentSlotData in player.equipment_slots:
+		if items.has(slot.item_id) and items[slot.item_id].slot == slot.kind and not owned_item_ids.has(slot.item_id):
+			owned_item_ids.append(slot.item_id)
+	for slot: SkillSlotData in player.skill_slots:
+		if skill_ids.has(slot.skill_id) and skills[slot.skill_id].slot != null and skills[slot.skill_id].slot.kind == slot.kind and not owned_skill_ids.has(slot.skill_id):
+			owned_skill_ids.append(slot.skill_id)
+	for skill: SkillData in skills.values():
+		if skill.ordinary_attack and (skill.price == 0 or skill.id == player.basic_attack_id) and not owned_skill_ids.has(skill.id):
+			owned_skill_ids.append(skill.id)
+	var defaults: Dictionary[String, int] = level_ratings.duplicate()
+	var ratings: Dictionary = ProfileUtils.dictionary(data.get("level_ratings", defaults))
+	level_ratings.clear()
+	for level: CampaignLevelData in all_levels():
+		level_ratings[level.id] = ProfileUtils.safe_int(ratings.get(level.id), defaults.get(level.id, 0), 0, 3)
+	refresh_unlocks(items, skills)
+	var saved_level: Variant = data.get("last_level_id", last_level_id)
+	var level_ids: Array[String] = []
+	for level: CampaignLevelData in all_levels():
+		level_ids.append(level.id)
+	last_level_id = saved_level if saved_level is String and level_ids.has(saved_level) else ""
+	if last_level_id.is_empty() and not zones.is_empty() and not zones[0].levels.is_empty():
+		last_level_id = zones[0].levels[0].id
+
+
+func serialize() -> Dictionary:
+	return {"id": id, "visited_zone_ids": visited_zone_ids.duplicate(),
+		"encountered_enemy_ids": encountered_enemy_ids.duplicate(),
+		"unlocked_item_ids": unlocked_item_ids.duplicate(), "owned_item_ids": owned_item_ids.duplicate(),
+		"unlocked_skill_ids": unlocked_skill_ids.duplicate(), "owned_skill_ids": owned_skill_ids.duplicate(),
+		"level_ratings": level_ratings.duplicate(), "last_level_id": last_level_id}
+
+
+func refresh_unlocks(items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData]) -> void:
+	for item: ItemData in items.values():
+		var rule: Dictionary = ProgressionUtils.requirement(item, self)
+		if (rule.is_empty() or level_ratings.get(rule.level.id, 0) >= rule.stars or owned_item_ids.has(item.id)) and not unlocked_item_ids.has(item.id):
+			unlocked_item_ids.append(item.id)
+	for skill: SkillData in skills.values():
+		if skill.slot == null and not skill.ordinary_attack:
+			continue
+		var rule: Dictionary = ProgressionUtils.requirement(skill, self)
+		if (rule.is_empty() or level_ratings.get(rule.level.id, 0) >= rule.stars or owned_skill_ids.has(skill.id)) and not unlocked_skill_ids.has(skill.id):
+			unlocked_skill_ids.append(skill.id)
+
+
+func is_content_unlocked(content: BaseGameData) -> bool:
+	if content is ItemData:
+		return unlocked_item_ids.has(content.id)
+	if content is SkillData:
+		return unlocked_skill_ids.has(content.id)
+	return false
+
+
+func is_zone_unlocked(index: int) -> bool:
+	return index >= 0 and index < zones.size() and incomplete_zone_before(index) == null
+
+
+func completed_levels(zone: ZoneData) -> int:
+	var count: int = 0
+	for level: CampaignLevelData in zone.levels:
+		count += int(level_ratings.get(level.id, 0) > 0)
+	return count
+
+
+func incomplete_zone_before(index: int) -> ZoneData:
+	for previous: int in mini(index, zones.size()):
+		var zone: ZoneData = zones[previous]
+		if completed_levels(zone) < zone.levels.size():
+			return zone
+	return null
+
+
+func is_level_unlocked(id_to_find: String) -> bool:
+	for zone_index: int in zones.size():
+		var zone: ZoneData = zones[zone_index]
+		for level_index: int in zone.levels.size():
+			var level: CampaignLevelData = zone.levels[level_index]
+			if level.id == id_to_find:
+				return is_zone_unlocked(zone_index) and (level_index == 0
+					or level_ratings.get(level.id, 0) > 0
+					or level_ratings.get(zone.levels[level_index - 1].id, 0) > 0)
+	return false

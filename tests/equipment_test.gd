@@ -19,24 +19,24 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(DR.cosmetics.size() == 51, "Sixteen legacy and thirty-five zonal equipment items")
-	for item: CosmeticData in DR.cosmetics.values():
-		_check(item.validate().is_empty() and item.health_bonus + item.attack_bonus + item.defense_bonus
+	_check(DR.items.size() == 51, "Sixteen legacy and thirty-five zonal equipment items")
+	for item: ItemData in DR.items.values():
+		_check(item.validate().is_empty() and item.health_bonus + item.strength_bonus + item.defense_bonus
 			+ item.magic_bonus + item.summoning_bonus > 0, "Every item grants valid, useful combat stats: " + item.id)
 		_check(item.texture.resource_path.begins_with("res://assets/images/items/"), "Only existing drawn item artwork is used: " + item.id)
 	var base: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({"version": 3, "owned_cosmetics": ["sword", "farmer_hat"],
-		"equipped_cosmetics": {"0": "farmer_hat", "1": "sword"}}, DR.campaign, DR.skills, DR.cosmetics)
-	var geared: BattleData = EquipmentUtils.apply(base, profile, DR.cosmetics)
+	var profile: StateFixture = StateFixture.new()
+	profile.restore({"version": 5, "owned_cosmetics": ["sword", "farmer_hat"],
+		"equipped_cosmetics": {"0": "farmer_hat", "1": "sword"}}, DR.campaign, DR.skills, DR.items)
+	var geared: BattleData = BattlePlayerAdapter.apply(base, profile.player, DR.items)
 	_check(geared.hit_damage == 6 and geared.equipment_armor == 1 and geared.player.max_health == 8
 		and base.hit_damage == 5 and base.equipment_armor == 0 and base.player.max_health == 5
 		and geared.player != base.player,
 		"Legacy owned/equipped items grant stats through a disposable battle configuration")
-	var restored: CampaignProfile = CampaignProfile.new()
-	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.cosmetics)
-	_check(EquipmentUtils.attack(restored, DR.cosmetics) == 1 and EquipmentUtils.defense(restored, DR.cosmetics) == 1
-		and EquipmentUtils.health(restored, DR.cosmetics) == 3,
+	var restored: StateFixture = StateFixture.new()
+	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.items)
+	_check(EquipmentUtils.bonus(restored.player, DR.items, "strength") == 1 and EquipmentUtils.defense(restored.player, DR.items) == 1
+		and EquipmentUtils.bonus(restored.player, DR.items, "max_health") == 3,
 		"HP, attack and defense survive the existing save format without storing derived stats")
 	var session: BattleSession = BattleSession.new()
 	session.start(geared, 1, 42)
@@ -64,24 +64,24 @@ func _run() -> void:
 	for armor: int in [0, 1, 2, 7]:
 		var config: BattleData = base.duplicate()
 		config.equipment_armor = armor
-		session.start(config, 1, 42, DR.player.default_skills, DR.player.skill_slots)
+		session.start(config, 1, 42, StateFixture.default_skills(), DR.player_template.skill_slots)
 		while not session.is_finished() and session.turns < 70:
 			session.answer((session.options.find(session.entry) + 1) % 3)
 			session.finish_turn()
 		_check(session.state == Constants.BattleState.DEFEAT and session.packs_completed == 0, "Even maximum defense cannot sustain only wrong answers")
 	# Shop gates are server-side as well as labels; no money is charged on refusal.
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	PD.profile.coins = 1000
-	SB.cosmetic_purchase_requested.emit("necropolis_bone_hammer")
-	_check(PD.profile.coins == 1000 and not PD.profile.owned_cosmetics.has("necropolis_bone_hammer"), "Late zonal equipment cannot bypass its exact-level result with coins")
-	SB.cosmetic_purchase_requested.emit("bone")
-	_check(PD.profile.coins == 955 and PD.profile.equipped_cosmetics.get(Constants.CosmeticSlot.HAND) == "bone", "Affordable early item auto-equips with its listed price")
-	SB.cosmetic_purchase_requested.emit("bone")
-	_check(PD.profile.coins == 955, "Duplicate item purchase cannot charge twice")
-	SB.cosmetic_unequip_requested.emit(Constants.CosmeticSlot.HAND)
-	_check(EquipmentUtils.attack(PD.profile, DR.cosmetics) == 0 and EquipmentUtils.health(PD.profile, DR.cosmetics) == 0,
+	PD.restore({})
+	PD.player.money = 1000
+	SB.item_purchase_requested.emit("necropolis_bone_hammer", "hand")
+	_check(PD.player.money == 1000 and not PD.campaign.owned_item_ids.has("necropolis_bone_hammer"), "Late zonal equipment cannot bypass its exact-level result with coins")
+	SB.item_purchase_requested.emit("bone", "hand")
+	_check(PD.player.money == 955 and PD.player.equipment_slot("hand").item_id == "bone", "Affordable early item auto-equips with its listed price")
+	SB.item_purchase_requested.emit("bone", "hand")
+	_check(PD.player.money == 955, "Duplicate item purchase cannot charge twice")
+	SB.item_unequip_requested.emit("hand")
+	_check(EquipmentUtils.bonus(PD.player, DR.items, "strength") == 0 and EquipmentUtils.bonus(PD.player, DR.items, "max_health") == 0,
 		"Removing an item removes attack and HP bonuses")
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	# Every loadout must beat the actual roster within its basic-hit-only bound,
 	# with no purchases and both challenge policies. HP/armor are species-specific.
 	for attack: SkillData in DR.loadout_skills():
@@ -103,7 +103,7 @@ func _run() -> void:
 							for slot: int in size:
 								var enemy: CombatantData = config.enemies[slot % config.enemies.size()]
 								turn_budget += ceili(float(enemy.max_health) / maxi(1, config.hit_damage - enemy.defense))
-						session.start(config, 1, 42, [attack, support, ultimate], DR.player.skill_slots)
+						session.start(config, 1, 42, [attack, support, ultimate], DR.player_template.skill_slots)
 						while not session.is_finished() and session.turns < turn_budget:
 							if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 								session.choose_challenge(accept)

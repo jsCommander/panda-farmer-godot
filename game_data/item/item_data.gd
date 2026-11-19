@@ -1,0 +1,31 @@
+class_name ItemData extends BaseGameData
+
+# --- Exports ---
+
+@export var display_name: String
+@export_multiline var description: String
+@export var slot: Constants.EquipmentSlotKind
+@export_range(0, 10000) var price: int = 0
+@export var texture: Texture2D
+@export var offset: Vector2 = Vector2.ZERO
+@export var item_scale: Vector2 = Vector2.ONE
+@export var rotation_degrees: float = 0.0
+@export var hide_ears: bool = false
+@export_range(0, 10) var strength_bonus: int = 0
+@export_range(0, 10) var defense_bonus: int = 0
+@export_range(0, 100) var health_bonus: int = 0
+@export_range(0, 100) var magic_bonus: int = 0
+@export_range(0, 100) var summoning_bonus: int = 0
+
+
+# --- Public ---
+
+func validate() -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if id.is_empty() or texture == null or price < 0:
+		errors.append("Item requires id, texture and nonnegative price.")
+	if not Constants.EquipmentSlotKind.values().has(slot):
+		errors.append("Unknown equipment slot kind.")
+	if strength_bonus < 0 or defense_bonus < 0 or health_bonus < 0 or magic_bonus < 0 or summoning_bonus < 0:
+		errors.append("Equipment stats and requirements must be nonnegative.")
+	return errors

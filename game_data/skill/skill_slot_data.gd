@@ -2,7 +2,9 @@ class_name SkillSlotData extends Resource
 
 # --- Exports ---
 
+@export var id: String
 @export var kind: Constants.SkillKind
+@export var skill_id: String = ""
 @export var display_name: String
 @export var icon_texture: Texture2D
 @export var trigger_text: String

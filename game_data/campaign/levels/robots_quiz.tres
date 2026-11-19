@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cmwydalcmncgv"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qy6wn"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/grounded_helmet.tres" id="7_oxqew"]
+[ext_resource type="Resource" path="res://game_data/item/robots/grounded_helmet.tres" id="7_oxqew"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/core_discharge.tres" id="8_m7jc1"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

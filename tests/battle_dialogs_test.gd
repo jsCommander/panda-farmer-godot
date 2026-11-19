@@ -23,7 +23,8 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	var profile_before: Dictionary = PD.profile.serialize()
+	PD.visit_level(DR.campaign.zones[0].levels[0].id)
+	var profile_before: Dictionary = PD.serialize()
 	var level: BattleLevel = _level()
 	var manager: DialogManager = level.dialog_manager
 	var hud: BattleUI = level.ui
@@ -133,7 +134,7 @@ func _run() -> void:
 	await _click(result.continue_button)
 	_check(await _wait_for(func() -> bool: return get_tree().current_scene != null and get_tree().current_scene.name == "WorldMap"),
 		"Continue closes the managed result and returns to the map")
-	_check(not get_tree().paused and PD.profile.serialize() == profile_before,
+	_check(not get_tree().paused and PD.serialize() == profile_before,
 		"Dialogs never mutate the profile, and the next scene starts unpaused")
 	get_tree().current_scene.queue_free()
 	await _layout()
@@ -156,6 +157,7 @@ func _level() -> BattleLevel:
 	level.battle.feedback_duration = 0.01
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
+	level.start(level.battle, StateFixture.default_skills(), DR.player_template.skill_slots)
 	return level
 
 

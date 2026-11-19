@@ -58,7 +58,7 @@ func _author() -> void:
 	for zone_index: int in ZONE_IDS.size():
 		var id: String = ZONE_IDS[zone_index]
 		var data: Dictionary = blueprint[id]
-		var items: Array[CosmeticData] = _items(id, data, zone_index)
+		var items: Array[ItemData] = _items(id, data, zone_index)
 		var pet: PetData = _pet(id, data, zone_index)
 		var summon: SkillEffectData = SkillEffectData.new()
 		summon.id = "summon_" + id
@@ -108,23 +108,23 @@ func _author() -> void:
 	quit(0 if _errors == 0 else 1)
 
 
-func _items(zone: String, data: Dictionary, tier: int) -> Array[CosmeticData]:
-	var result: Array[CosmeticData] = []
+func _items(zone: String, data: Dictionary, tier: int) -> Array[ItemData]:
+	var result: Array[ItemData] = []
 	for index: int in data.equipment.size():
 		var row: Array = data.equipment[index]
-		var path: String = "res://game_data/cosmetic/items/%s/%s.tres" % [zone, row[0]]
+		var path: String = "res://game_data/item/%s/%s.tres" % [zone, row[0]]
 		if ResourceLoader.exists(path):
 			result.append(load(path))
 			continue
-		var item: CosmeticData = CosmeticData.new()
+		var item: ItemData = ItemData.new()
 		item.id = zone + "_" + str(row[0])
 		item.display_name = row[1]
-		item.slot = Constants.CosmeticSlot.HAND if index < 4 else Constants.CosmeticSlot.HEAD
+		item.slot = Constants.EquipmentSlotKind.HAND if index < 4 else Constants.EquipmentSlotKind.HEAD
 		item.price = 100 + tier * 50 + index * 10
 		item.texture = load("res://assets/images/items/%s/%s.png" % [zone, row[0]])
 		item.health_bonus = 1 + tier
 		if index in [0, 4]:
-			item.attack_bonus = 2 + tier if index == 0 else 1 + tier
+			item.strength_bonus = 2 + tier if index == 0 else 1 + tier
 			item.defense_bonus = 1 + tier
 		elif index in [1, 2, 5]:
 			item.magic_bonus = 2 + tier + int(index == 2)

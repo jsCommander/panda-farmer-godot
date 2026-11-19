@@ -40,7 +40,7 @@ func _run() -> void:
 
 
 func _actor() -> BattleCombatantState:
-	var data: CombatantData = DR.player.duplicate()
+	var data: CombatantData = BattlePlayerAdapter.create(DR.player_template)
 	data.max_health = 100
 	data.attack = 7
 	data.defense = 0
@@ -207,7 +207,7 @@ func _test_battle() -> void:
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	var skills: Array[SkillData] = [DR.skills["caustic_spores"], DR.skills["heal"], DR.skills["meteor"]]
-	level.start(level.battle, skills, DR.player.skill_slots)
+	level.start(level.battle, skills, DR.player_template.skill_slots)
 	var arena: Node = level.get_node("Arena")
 	await _answer(level, true)
 	_check_badges(arena.enemies[0].status_effects, level.session.timed_statuses(0))
@@ -278,7 +278,7 @@ func _test_wrapped_layout(level: BattleLevel, arena: Node) -> void:
 		_check(get_viewport().get_visible_rect().encloses(rect), "All eight independent icons fit the window: " + str(resolution))
 		for enemy: BattleFighter in arena.enemies:
 			var hp_rect: Rect2 = enemy.health_display.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, enemy.health_display.size)
-			_check(not hp_rect.intersects(rect), "Wrapped lower-row icons do not overlap anyone's HP: " + str(resolution))
+			_check(not hp_rect.intersects(rect), "Wrapped lower-row icons do not overlap anyone's HP: %s, %s HP=%s statuses=%s" % [resolution, enemy.name, hp_rect, rect])
 		await _capture("05-eight-instances-%dx%d" % [resolution.x, resolution.y])
 	get_window().size = Vector2i(1280, 720)
 

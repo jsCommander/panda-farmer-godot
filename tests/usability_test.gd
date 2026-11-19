@@ -25,7 +25,7 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	PD.selected_level_id = ""
 	var shared_ui: LevelUI = preload("res://components/ui/level_ui.tscn").instantiate()
 	_check(shared_ui.get_child_count() == 2 and shared_ui.has_node("Actions/MenuButton")
@@ -188,7 +188,7 @@ func _test_answers(level: Node) -> void:
 				"A pointer left over an answer cannot look like a hint")
 		_capture("03-after-correct" if correct else "04-after-mistake")
 	# Genuine hints from the purchased support skill must still work, not hover states.
-	controller.start(controller.session.config, [DR.skills["fireball"], DR.skills["renewal"], DR.skills["meteor"]], DR.player.skill_slots)
+	controller.start(controller.session.config, [DR.skills["fireball"], DR.skills["renewal"], DR.skills["meteor"]], DR.player_template.skill_slots)
 	for mistake: int in 3:
 		var wrong: int = (controller.session.options.find(controller.session.entry) + 1) % 3
 		SB.answer_selected.emit(wrong)
@@ -216,8 +216,7 @@ func _test_status_layout(ui: LevelUI, status: PandaStatus, battle_ui: BattleUI =
 	large.max_health = 19
 	large.attack = 10
 	large.defense = 7
-	large.coins = 2_000_000_000
-	large.stars = 105
+	large.money = 2_000_000_000
 	status.data = large
 	await _layout()
 	var rect: Rect2 = status.get_global_rect()
@@ -267,7 +266,7 @@ func _check_header_top(ui: LevelUI, status: PandaStatus) -> void:
 			and is_equal_approx(wallet.get_global_rect().position.y, 16.0)
 			and is_equal_approx(ui.actions.get_global_rect().position.y, 16.0),
 			"Battle wallet and pause occupy the top edge independently of the question grid")
-		_check(not stats.visible and wallet.visible, "Only coins and stars remain in the battle's upper-left corner")
+		_check(not stats.visible and wallet.visible, "Only money remains in the battle's upper-left corner")
 		return
 	var top: float = header.get_global_rect().position.y
 	_check(is_equal_approx(top, 32.0)

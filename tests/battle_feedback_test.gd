@@ -30,7 +30,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	await _test_recovery()
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	PD.selected_level_id = ""
 	var level: Node = LEVEL.instantiate()
 	level.use_campaign_selection = false

@@ -12,7 +12,7 @@ const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
 
 func configure(content: BaseGameData, rating: int, unlocked: bool, show_badge: bool = true) -> void:
 	var title: String = ""
-	if content is CosmeticData:
+	if content is ItemData:
 		texture = content.texture
 		title = content.display_name
 	elif content is SkillData:

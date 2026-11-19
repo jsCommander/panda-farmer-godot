@@ -21,6 +21,7 @@ func _ready() -> void:
 func _run() -> void:
 	_test_content()
 	_test_player_data()
+	_test_slot_ids()
 	_test_skills()
 	_test_combos_and_shield()
 	_test_special_effects()
@@ -28,6 +29,8 @@ func _run() -> void:
 	_test_balance_simulation()
 	_test_rewards()
 	_test_profile_codec()
+	_test_save_versions()
+	_test_v5_migration()
 	_test_shop_and_loadout()
 	_test_campaign_progress()
 	_test_star_gates()
@@ -35,6 +38,7 @@ func _run() -> void:
 	_test_panda_status()
 	_test_reward_messages()
 	_test_save_roundtrip()
+	_test_migration_recovery()
 	await _test_navigation()
 	AM.shutdown()
 	await get_tree().create_timer(0.1).timeout
@@ -57,7 +61,7 @@ func _wait_for(condition: Callable, timeout_seconds: float = 3.0) -> bool:
 
 
 func _fresh_profile() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	PD.selected_zone_id = ""
 	PD.selected_level_id = ""
 
@@ -76,10 +80,10 @@ func _large_session(skill: SkillData = null) -> BattleSession:
 		enemy.defense = 0
 		enemy.skills = [DR.skills["basic_attack"]]
 	var session: BattleSession = BattleSession.new()
-	var loadout: Array[SkillData] = DR.player.default_skills.duplicate()
+	var loadout: Array[SkillData] = StateFixture.default_skills()
 	if skill != null:
 		loadout[skill.slot.kind] = skill
-	session.start(config, 1, 42, loadout, DR.player.skill_slots)
+	session.start(config, 1, 42, loadout, DR.player_template.skill_slots)
 	return session
 
 
@@ -118,7 +122,7 @@ func _won_session(zone: ZoneData, mistakes: int = 0) -> BattleSession:
 
 func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 	var session: BattleSession = BattleSession.new()
-	session.start(level.create_encounter(), 1, 42, DR.player.default_skills, DR.player.skill_slots)
+	session.start(level.create_encounter(), 1, 42, StateFixture.default_skills(), DR.player_template.skill_slots)
 	for index: int in mistakes:
 		_wrong(session)
 	var safety: int = 0
@@ -145,7 +149,7 @@ func _won_level(level: CampaignLevelData, mistakes: int = 0) -> BattleSession:
 func _test_content() -> void:
 	_check(DR.campaign.validate().is_empty(), "Campaign validates")
 	_check(DR.campaign.zones.size() == 5 and DR.campaign.all_levels().size() == 35, "Five zones with thirty-five locations")
-	_check(DR.loadout_skills().size() == 54 and DR.cosmetics.size() == 51, "Legacy content plus forty zonal and three free skills, and thirty-five new items")
+	_check(DR.loadout_skills().size() == 54 and DR.items.size() == 51, "Legacy content plus forty zonal and three free skills, and thirty-five new items")
 	var cyrillic: RegEx = RegEx.new()
 	cyrillic.compile("[А-Яа-яЁё]")
 	var english_word: RegEx = RegEx.new()
@@ -193,32 +197,83 @@ func _test_content() -> void:
 
 
 func _test_player_data() -> void:
-	_check(DR.player.validate().is_empty(), "The independent player configuration validates")
-	var player: PlayerData = DR.player.duplicate()
-	player.starting_coins = 123
-	player.default_skills = DR.player.default_skills.duplicate()
-	player.default_skills[0] = DR.skills["lightning"].duplicate()
-	player.default_skills[0].price = 0
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics, player)
-	_check(profile.coins == 123 and profile.skill_slots[0] == "lightning" and profile.owned_skills.has("lightning"),
-		"Starting coins and build come from the supplied player, not the campaign")
-	profile.owned_cosmetics.append("sword")
-	profile.equipped_cosmetics[Constants.CosmeticSlot.HAND] = "sword"
-	var stats: CombatantData = EquipmentUtils.player_stats(DR.player, profile, DR.cosmetics)
+	_check(DR.player_template.validate().is_empty(), "The independent player resource validates")
+	var player: PlayerData = DR.player_template.create_state()
+	player.money = 123
+	player.skill_slot("attack").skill_id = "lightning"
+	var profile: StateFixture = StateFixture.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.items, player)
+	_check(profile.player.money == 123 and profile.player.skill_slot("attack").skill_id == "lightning"
+		and profile.campaign.owned_skill_ids.has("lightning"), "Money and initial assignments come from the supplied resource")
+	_check(profile.player != player and profile.player.skill_slots[0] != player.skill_slots[0]
+		and player.skill_slots[0] != DR.player_template.skill_slots[0]
+		and profile.player.equipment_slots[0] != player.equipment_slots[0]
+		and profile.player.base_stats[0] != player.base_stats[0], "Live slots and base stats are independently owned")
+	profile.campaign.owned_item_ids.append("sword")
+	profile.player.equipment_slot("hand").item_id = "sword"
+	profile.player.stats.update(profile.player.base_stats, profile.player.equipment_slots, DR.items)
+	var stats: PlayerStats = profile.player.stats
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		_check(level.encounter.player == DR.player, "Every encounter uses the player resource directly: " + level.id)
-		var battle: BattleData = EquipmentUtils.apply(level.create_encounter(), profile, DR.cosmetics)
-		_check(battle.player.max_health == stats.max_health and battle.hit_damage == stats.attack
-			and battle.player.magic == stats.magic and battle.player.summoning == stats.summoning
-			and battle.player.defense + battle.equipment_armor == stats.defense + EquipmentUtils.defense(profile, DR.cosmetics),
-			"Every battle agrees with the map/shop stat calculation: " + level.id)
-	_check(DR.player.starting_coins == 0 and DR.player.default_skills[0].id == "fireball"
-		and DR.player.max_health == 5 and DR.player.attack == 5,
+		var battle: BattleData = BattlePlayerAdapter.apply(level.create_encounter(), profile.player, DR.items)
+		_check(battle.player.max_health == stats.value("max_health") and battle.hit_damage == stats.value("strength")
+			and battle.player.magic == stats.value("magic") and battle.player.summoning == stats.value("summoning")
+			and battle.player.defense + battle.equipment_armor == stats.value("defense"),
+			"The legacy battle boundary agrees with cached map/shop stats: " + level.id)
+	_check(DR.player_template.money == 0 and DR.player_template.skill_slots[0].skill_id == "fireball"
+		and DR.player_template.base_value("max_health") == 5 and DR.player_template.base_value("strength") == 5,
 		"Configuring another player or applying equipment never mutates shared player data")
-	var restored: CampaignProfile = CampaignProfile.new()
-	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.cosmetics, player)
-	_check(restored.serialize() == profile.serialize(), "The player configuration refactor preserves the current save format")
+	var restored: StateFixture = StateFixture.new()
+	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.items, player)
+	_check(restored.serialize() == profile.serialize(), "Player and campaign data roundtrip through V6")
+	var cached: StatData = stats.values[0]
+	stats.value("max_health")
+	stats.value("strength")
+	_check(stats.values[0] == cached, "Reading stats does not recalculate or replace the cached records")
+	var other: CampaignData = profile.campaign.create_state()
+	other.level_ratings["meadow"] = 3
+	other.owned_item_ids.append("farmer_hat")
+	other.visited_zone_ids.append("forest")
+	_check(profile.campaign.level_ratings["meadow"] == 0 and not profile.campaign.owned_item_ids.has("farmer_hat")
+		and profile.campaign.visited_zone_ids.is_empty() and DR.campaign.owned_item_ids.is_empty(),
+		"Campaign instances own their progress collections without changing the source or another run")
+
+
+func _test_slot_ids() -> void:
+	var template: PlayerData = DR.player_template.create_state()
+	template.skill_slots.reverse()
+	var extra_skill: SkillSlotData = template.skill_slot("attack").duplicate()
+	extra_skill.id = "second_attack"
+	extra_skill.skill_id = ""
+	template.skill_slots.append(extra_skill)
+	var extra_item: EquipmentSlotData = template.equipment_slot("hand").duplicate()
+	extra_item.id = "second_hand"
+	template.equipment_slots.append(extra_item)
+	var fixture: StateFixture = StateFixture.new()
+	fixture.restore({"version": 6, "player": {
+		"skill_slots": [{"slot_id": "second_attack", "skill_id": "lightning"}, {"slot_id": "attack", "skill_id": ""}],
+		"equipment_slots": [{"slot_id": "second_hand", "item_id": "sword"}]},
+		"campaign": {"owned_item_ids": ["sword", "sword", "missing"], "owned_skill_ids": ["lightning", "lightning"]}},
+		DR.campaign, DR.skills, DR.items, template)
+	_check(fixture.player.skill_slots.size() == 4 and fixture.player.equipment_slots.size() == 3
+		and fixture.player.skill_slot("second_attack").skill_id == "lightning"
+		and fixture.player.skill_slot("attack").skill_id.is_empty()
+		and fixture.player.equipment_slot("second_hand").item_id == "sword"
+		and fixture.player.equipment_slot("hand").item_id.is_empty(),
+		"Concrete slot IDs restore independently of resource order, count and shared compatibility kinds")
+	_check(fixture.campaign.owned_item_ids == ["sword"] and fixture.campaign.owned_skill_ids.count("lightning") == 1,
+		"Unknown IDs and duplicate ownership never create extra purchases")
+	fixture.restore({"version": 5, "coins": 90, "owned_skills": ["lightning", "shield", "ice"],
+		"skill_slots": ["lightning", "shield", "ice"], "owned_cosmetics": ["sword"],
+		"equipped_cosmetics": {"1": "sword"}, "last_level": "", "last_zone": "pastures"},
+		DR.campaign, DR.skills, DR.items, template)
+	_check(fixture.player.skill_slot("attack").skill_id == "lightning"
+		and fixture.player.skill_slot("support").skill_id == "shield"
+		and fixture.player.skill_slot("ultimate").skill_id == "ice" and fixture.campaign.last_level_id == "pastures",
+		"V5 positional choices migrate by compatibility kind and retain the legacy location fallback")
+	_check(fixture.player.equipment_slot("hand").item_id == "sword"
+		and fixture.player.equipment_slot("second_hand").item_id.is_empty()
+		and fixture.player.skill_slot("second_attack").skill_id.is_empty(),
+		"Legacy single assignments do not populate additional slots of the same kind")
 
 
 func _test_skills() -> void:
@@ -448,7 +503,7 @@ func _test_balance_simulation() -> void:
 				if ultimate.slot.kind != Constants.SkillKind.ULTIMATE:
 					continue
 				var battle: BattleSession = BattleSession.new()
-				battle.start(DR.campaign.zones[0].levels[0].create_encounter(), 1, 42, [attack, support, ultimate], DR.player.skill_slots)
+				battle.start(DR.campaign.zones[0].levels[0].create_encounter(), 1, 42, [attack, support, ultimate], DR.player_template.skill_slots)
 				# Even the defensive loadout must win within the basic-hit-only budget.
 				var turn_budget: int = battle.config.victory_target() * 10
 				while not battle.is_finished() and battle.turns < turn_budget:
@@ -492,92 +547,159 @@ func _test_rewards() -> void:
 
 
 func _test_profile_codec() -> void:
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(profile.coins == 0 and profile.skill_slots == ["fireball", "heal", "meteor"], "Defaults come from campaign resource")
-	_check(profile.owned_skills.size() == 3, "Only three starter skills owned")
-	_check(profile.is_zone_unlocked(0, DR.campaign) and not profile.is_zone_unlocked(1, DR.campaign), "Only first zone starts unlocked")
-	profile.coins = 123
-	profile.stars["meadow"] = 3
-	profile.owned_cosmetics.append("sword")
-	profile.equipped_cosmetics[Constants.CosmeticSlot.HAND] = "sword"
-	profile.owned_skills.append("ice")
-	profile.skill_slots[2] = "ice"
+	var profile: StateFixture = StateFixture.new()
+	_check(profile.player.money == 0 and StateFixture.skill_ids(profile.player) == ["fireball", "heal", "meteor"], "Defaults come from the player resource")
+	_check(profile.campaign.owned_skill_ids.size() == 3 + DR.ordinary_attacks().size(), "Only starter skills and free ordinary attacks are owned")
+	_check(profile.campaign.is_zone_unlocked(0) and not profile.campaign.is_zone_unlocked(1), "Only the first zone starts unlocked")
+	profile.player.money = 123
+	profile.campaign.level_ratings["meadow"] = 3
+	profile.campaign.owned_item_ids.append("sword")
+	profile.player.equipment_slot("hand").item_id = "sword"
+	profile.campaign.owned_skill_ids.append("ice")
+	profile.player.skill_slot("ultimate").skill_id = "ice"
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(profile.serialize()))
-	var restored: CampaignProfile = CampaignProfile.new()
-	restored.restore(saved, DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.coins == 123 and restored.stars["meadow"] == 3, "Coins and stars survive JSON roundtrip")
-	_check(restored.equipped_cosmetics[Constants.CosmeticSlot.HAND] == "sword" and restored.skill_slots[2] == "ice" and restored.owned_skills.has("ice"), "Clothes, skill ownership and slots survive roundtrip")
-	restored.restore({"coins": -100, "stars": [], "owned_cosmetics": ["unknown"],
-		"equipped_cosmetics": {"0": "sword"}, "skill_slots": ["unknown", null], "last_zone": 42},
-		DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.coins == 0 and restored.owned_cosmetics.is_empty() and restored.equipped_cosmetics.is_empty(), "Malformed or unknown save values are sanitized")
-	_check(restored.skill_slots == ["fireball", "heal", "meteor"], "Invalid skill slots fall back independently")
-	_check(not restored.is_zone_unlocked(-1, DR.campaign) and not restored.is_zone_unlocked(5, DR.campaign), "Invalid zone index rejected")
-	restored.restore({"version": 1, "coins": 200, "stars": {"meadow": 3},
-		"skill_slots": ["lightning", "heal", "shield"]}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.coins == 200 and restored.stars["meadow"] == 3, "V1 migration preserves money and progress")
-	_check(restored.skill_slots == ["lightning", "shield", "meteor"] and restored.owned_skills.has("lightning"), "V1 choices are rehomed and grandfathered, not all skills unlocked")
-	restored.restore({"version": 2, "owned_skills": ["unknown"], "skill_slots": ["lightning", "meteor", "heal"]}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.skill_slots == ["fireball", "heal", "meteor"], "Unowned or wrong-type saved skills rejected")
-	restored.restore({"version": 2, "coins": 72, "stars": {"meadow": 3, "pastures": 2},
+	var restored: StateFixture = StateFixture.new()
+	restored.restore(saved)
+	_check(saved.version == 6 and saved.has("player") and saved.has("campaign") and not saved.has("coins")
+		and not saved.player.has("stats") and not saved.player.has("base_stats"), "JSON saves state by ID, not derived stats or content")
+	_check(restored.player.money == 123 and restored.campaign.level_ratings["meadow"] == 3, "Money and ratings survive JSON roundtrip")
+	_check(restored.player.equipment_slot("hand").item_id == "sword" and restored.player.skill_slot("ultimate").skill_id == "ice"
+		and restored.campaign.owned_skill_ids.has("ice"), "Equipment, ownership and slot assignments survive roundtrip")
+	restored.restore({"version": 6, "player": {"money": -100, "equipment_slots": [{"slot_id": "head", "item_id": "sword"}],
+		"skill_slots": [{"slot_id": "attack", "skill_id": "unknown"}]},
+		"campaign": {"level_ratings": [], "owned_item_ids": ["unknown"], "last_level_id": 42}})
+	_check(restored.player.money == 0 and restored.campaign.owned_item_ids.is_empty() and restored.player.equipped_items().is_empty(), "Malformed, unknown and incompatible values are sanitized")
+	_check(StateFixture.skill_ids(restored.player) == ["fireball", "heal", "meteor"], "Invalid skill assignments fall back independently")
+	_check(not restored.campaign.is_zone_unlocked(-1) and not restored.campaign.is_zone_unlocked(5), "Invalid zone indices are rejected")
+	restored.restore({"version": 5, "coins": 200, "stars": {"meadow": 3}, "owned_skills": ["lightning", "shield"],
+		"skill_slots": ["lightning", "shield", "meteor"]})
+	_check(restored.player.money == 200 and restored.campaign.level_ratings["meadow"] == 3, "V5 migration preserves money and progress")
+	_check(StateFixture.skill_ids(restored.player) == ["lightning", "shield", "meteor"]
+		and restored.campaign.owned_skill_ids.has("lightning"), "V5 retains purchased skills and typed assignments")
+	restored.restore({"version": 5, "owned_skills": ["unknown"], "skill_slots": ["lightning", "meteor", "heal"]})
+	_check(StateFixture.skill_ids(restored.player) == ["fireball", "heal", "meteor"], "Unowned or wrong-type saved skills are rejected")
+	restored.restore({"version": 5, "coins": 72, "stars": {"meadow": 3, "pastures": 2},
 		"owned_skills": ["ice"], "skill_slots": ["fireball", "heal", "ice"], "last_zone": "pastures"},
-		DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.last_zone == "robots" and restored.last_level == "pastures", "V2 last zone migrates to first lesson")
-	_check(restored.stars.get("pastures", 0) == 2 and restored.stars.get("forest_boss", 0) == 0 and restored.owned_skills.has("ice"), "V3 retains old progress and purchases without granting new lessons")
+		DR.campaign, DR.skills, DR.items)
+	_check(DR.zone_for_level(restored.campaign.last_level_id).id == "robots" and restored.campaign.last_level_id == "pastures", "Stable legacy level IDs identify the same location")
+	_check(restored.campaign.level_ratings.get("pastures", 0) == 2 and restored.campaign.level_ratings.get("forest_boss", 0) == 0
+		and restored.campaign.owned_skill_ids.has("ice"), "Migration retains purchases and ratings without granting new completions")
+	saved = restored.serialize()
+	saved.player.skill_slots = [{"slot_id": "support", "skill_id": ""}, {"slot_id": "ultimate", "skill_id": "ice"}]
+	restored.restore(saved)
+	_check(restored.player.skill_slot("support").skill_id.is_empty() and restored.player.skill_slot("ultimate").skill_id == "ice"
+		and restored.player.skill_slot("attack").skill_id == "fireball", "Slot IDs, not JSON order, restore assignments; explicit empty stays empty")
+
+
+func _test_save_versions() -> void:
+	var fixture: StateFixture = StateFixture.new()
+	var template: PlayerData = DR.player_template.create_state()
+	template.money = 53
+	template.equipment_slot("hand").item_id = "sword"
+	var content: CampaignData = DR.campaign.create_state()
+	content.level_ratings["meadow"] = 1
+	content.last_level_id = "forest_math"
+	content.visited_zone_ids = ["forest"]
+	content.owned_item_ids = ["sword"]
+	fixture.restore({"version": 5}, content, DR.skills, DR.items, template)
+	_check(fixture.player.money == 53 and fixture.player.equipment_slot("hand").item_id == "sword"
+		and fixture.campaign.owned_item_ids == ["sword"] and fixture.campaign.level_ratings["meadow"] == 1
+		and fixture.campaign.last_level_id == "forest_math" and fixture.campaign.visited_zone_ids == ["forest"],
+		"Fields absent from legacy JSON retain values from the ordinary player and campaign resources")
+	var current: Dictionary = fixture.serialize()
+	_check(ProfileUtils.migrate_save(current, DR.player_template, DR.campaign, DR.skills) == current,
+		"Migrating an already-current save is idempotent")
+	for version: Variant in [0, 1, 2, 3, 4, 5.5, 6.5, 7, "5", "6", null]:
+		var invalid: Dictionary = current.duplicate(true)
+		invalid.version = version
+		_check(not ProfileUtils.is_supported_save(invalid)
+			and ProfileUtils.migrate_save(invalid, template, content, DR.skills).is_empty(),
+			"Only V5 migration and current V6 saves are supported")
+	_check(not ProfileUtils.is_supported_save({"coins": 81, "stars": {"meadow": 2}}),
+		"Unversioned saves are not treated as V5")
+	_check(not ProfileUtils.is_supported_save({"version": 6, "player": [], "campaign": {}}),
+		"A current-version save still requires valid player/campaign sections")
+
+
+func _test_v5_migration() -> void:
+	var v5: Dictionary = {"version": 5, "coins": 123, "stars": {"meadow": 3},
+		"owned_cosmetics": ["sword"], "equipped_cosmetics": {"1": "sword"},
+		"owned_skills": ["lightning", "shield"], "skill_slots": ["lightning", "shield", "meteor"], "last_level": "pastures"}
+	var original: Dictionary = v5.duplicate(true)
+	var v6: Dictionary = ProfileUtils.migrate_v5_to_v6(v5, DR.player_template, DR.campaign, DR.skills)
+	_check(ProfileUtils.is_current_save(v6) and v5 == original
+		and v6.player.money == 123 and v6.campaign.level_ratings == v5.stars
+		and v6.campaign.owned_item_ids == ["sword"] and v6.campaign.last_level_id == "pastures"
+		and v6.player.equipment_slots == [{"slot_id": "hand", "item_id": "sword"}]
+		and v6.player.skill_slots == [{"slot_id": "attack", "skill_id": "lightning"},
+			{"slot_id": "support", "skill_id": "shield"}, {"slot_id": "ultimate", "skill_id": "meteor"}],
+		"V5 to V6 alone splits the flat profile into player/campaign and concrete slot assignments")
+	_check(ProfileUtils.migrate_save(v5, DR.player_template, DR.campaign, DR.skills) == v6 and v5 == original,
+		"The dispatcher invokes only V5 to V6 without mutating its source")
 
 
 func _test_shop_and_loadout() -> void:
 	_fresh_profile()
-	SB.cosmetic_purchase_requested.emit("farmer_hat")
-	_check(PD.profile.coins == 0 and PD.profile.owned_cosmetics.is_empty(), "Cannot buy with insufficient coins")
-	PD.profile.coins = 100
-	SB.cosmetic_purchase_requested.emit("farmer_hat")
-	_check(PD.profile.coins == 60 and PD.profile.owned_cosmetics == ["farmer_hat"], "Purchase debits exact price once")
-	SB.cosmetic_purchase_requested.emit("farmer_hat")
-	_check(PD.profile.coins == 60, "Duplicate purchase does not charge twice")
-	_check(PD.profile.equipped_cosmetics[Constants.CosmeticSlot.HEAD] == "farmer_hat", "Purchase auto-equips cosmetic")
-	SB.cosmetic_unequip_requested.emit(Constants.CosmeticSlot.HEAD)
-	_check(PD.profile.equipped_cosmetics.is_empty(), "Can remove equipped cosmetic")
-	SB.cosmetic_equip_requested.emit("sword")
-	_check(PD.profile.equipped_cosmetics.is_empty(), "Unowned cosmetic cannot be equipped")
-	SB.cosmetic_equip_requested.emit("farmer_hat")
-	_check(PD.profile.equipped_cosmetics[Constants.CosmeticSlot.HEAD] == "farmer_hat", "Owned cosmetic can be re-equipped for free")
-	SB.skill_equip_requested.emit(0, "lightning")
-	_check(PD.profile.skill_slots[0] == "fireball", "Cannot equip an unowned skill")
-	SB.skill_purchase_requested.emit("lightning")
-	_check(PD.profile.coins == 15 and PD.profile.skill_slots[0] == "lightning", "Skill purchase pays exact price and auto-equips matching slot")
-	SB.skill_purchase_requested.emit("lightning")
-	_check(PD.profile.coins == 15, "Skill purchase cannot charge twice")
-	SB.skill_purchase_requested.emit("shield")
-	_check(not PD.profile.owned_skills.has("shield"), "Skill purchase checks wallet")
-	PD.profile.coins = 1000
-	SB.skill_purchase_requested.emit("ice")
-	_check(PD.profile.owned_skills.has("ice") and PD.profile.coins == 910, "Legacy common skills retain their coin purchase without cumulative-star gates")
-	PD.profile.stars["meadow"] = 3
+	var cached: StatData = PD.player.stats.values[0]
+	SB.item_purchase_requested.emit("farmer_hat", "head")
+	_check(PD.player.money == 0 and PD.campaign.owned_item_ids.is_empty() and PD.player.stats.values[0] == cached,
+		"An unaffordable purchase changes neither ownership nor cached stats")
+	PD.player.money = 100
+	SB.item_purchase_requested.emit("farmer_hat", "hand")
+	SB.item_purchase_requested.emit("farmer_hat", "missing")
+	_check(PD.player.money == 100 and PD.campaign.owned_item_ids.is_empty(), "Unknown and incompatible slot IDs cannot charge the wallet")
+	SB.item_purchase_requested.emit("farmer_hat", "head")
+	_check(PD.player.money == 60 and PD.campaign.owned_item_ids == ["farmer_hat"], "Purchase debits exact price once")
+	_check(PD.player.stats.value("max_health") == DR.player_template.base_value("max_health") + DR.items["farmer_hat"].health_bonus
+		and PD.player.stats.value("defense") == DR.items["farmer_hat"].defense_bonus
+		and PD.player.stats.values[0] != cached, "A successful equipment purchase updates cached stats before notifying the UI")
+	SB.item_purchase_requested.emit("farmer_hat", "head")
+	_check(PD.player.money == 60, "Duplicate purchase does not charge twice")
+	_check(PD.player.equipment_slot("head").item_id == "farmer_hat", "Purchase auto-equips the item")
+	SB.item_unequip_requested.emit("head")
+	_check(PD.player.equipped_items().is_empty() and PD.campaign.owned_item_ids.has("farmer_hat")
+		and PD.player.stats.value("max_health") == 5 and PD.player.stats.value("defense") == 0,
+		"Removing equipment updates stats without removing ownership")
+	SB.item_equip_requested.emit("sword", "hand")
+	_check(PD.player.equipped_items().is_empty(), "Unowned items cannot be equipped")
+	SB.item_equip_requested.emit("farmer_hat", "head")
+	_check(PD.player.equipment_slot("head").item_id == "farmer_hat", "Owned items can be re-equipped for free")
+	SB.skill_equip_requested.emit("attack", "lightning")
+	_check(PD.player.skill_slot("attack").skill_id == "fireball", "Cannot equip an unowned skill")
+	SB.skill_purchase_requested.emit("lightning", "attack")
+	_check(PD.player.money == 15 and PD.player.skill_slot("attack").skill_id == "lightning", "Skill purchase pays the exact price and assigns its typed slot")
+	SB.skill_purchase_requested.emit("lightning", "attack")
+	_check(PD.player.money == 15, "Skill purchase cannot charge twice")
+	SB.skill_purchase_requested.emit("shield", "support")
+	_check(not PD.campaign.owned_skill_ids.has("shield"), "Skill purchase checks the wallet")
+	PD.player.money = 1000
+	SB.skill_purchase_requested.emit("ice", "ultimate")
+	_check(PD.campaign.owned_skill_ids.has("ice") and PD.player.money == 910, "Common skills retain their money purchase without cumulative-star gates")
+	PD.campaign.level_ratings["meadow"] = 3
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
-		PD.profile.stars[lesson.id] = 3
-	PD.profile.coins = 100000
+		PD.campaign.level_ratings[lesson.id] = 3
+	PD.player.money = 100000
+	StateFixture.refresh_live()
 	for skill: SkillData in DR.loadout_skills():
-		SB.skill_purchase_requested.emit(skill.id)
-		SB.skill_equip_requested.emit(skill.slot.kind, skill.id)
+		SB.skill_purchase_requested.emit(skill.id, skill.slot.id)
+		SB.skill_equip_requested.emit(skill.slot.id, skill.id)
 		_check(PD.loadout()[skill.slot.kind] == skill, "Can buy and equip eligible skill: " + skill.id)
-	var before: Array[String] = PD.profile.skill_slots.duplicate()
-	var wallet_before: int = PD.profile.coins
-	SB.skill_purchase_requested.emit("forest_spores")
-	SB.skill_equip_requested.emit(0, "forest_spores")
-	_check(PD.profile.coins == wallet_before and not PD.profile.owned_skills.has("forest_spores")
-		and PD.profile.skill_slots == before, "A combat-only skill cannot be purchased or equipped as a loadout item")
-	SB.skill_equip_requested.emit(-1, "fireball")
-	SB.skill_equip_requested.emit(3, "fireball")
-	SB.skill_equip_requested.emit(0, "missing")
-	SB.skill_equip_requested.emit(0, "heal")
-	SB.skill_equip_requested.emit(1, "meteor")
-	_check(PD.profile.skill_slots == before, "Invalid skill selection is ignored")
+	var before: Array[String] = StateFixture.skill_ids(PD.player)
+	var wallet_before: int = PD.player.money
+	SB.skill_purchase_requested.emit("forest_spores", "attack")
+	SB.skill_equip_requested.emit("attack", "forest_spores")
+	_check(PD.player.money == wallet_before and not PD.campaign.owned_skill_ids.has("forest_spores")
+		and StateFixture.skill_ids(PD.player) == before, "Combat-only skills cannot be purchased or equipped")
+	SB.skill_equip_requested.emit("", "fireball")
+	SB.skill_equip_requested.emit("missing", "fireball")
+	SB.skill_equip_requested.emit("attack", "missing")
+	SB.skill_equip_requested.emit("attack", "heal")
+	SB.skill_equip_requested.emit("support", "meteor")
+	_check(StateFixture.skill_ids(PD.player) == before, "Invalid skill selection is ignored")
 	var rig: PandaRig = load("res://components/rigs/panda_rig.tscn").instantiate()
 	add_child(rig)
-	_check(rig.head_item.texture == DR.cosmetics["farmer_hat"].texture and not rig.left_ear.visible, "Rig renders hat and hides ears")
-	_check(DR.player.attack == 5 and DR.player.max_health == 5, "Equipment never mutates shared base damage or health")
+	_check(rig.head_item.texture == DR.items["farmer_hat"].texture and not rig.left_ear.visible, "Rig renders hat and hides ears")
+	_check(DR.player_template.base_value("strength") == 5 and DR.player_template.base_value("max_health") == 5, "Equipment never mutates shared base damage or health")
 	rig.queue_free()
 
 
@@ -586,75 +708,75 @@ func _test_campaign_progress() -> void:
 	_check(not PD.select_level("pastures"), "Cannot enter locked location")
 	var imperfect: BattleSession = _won_session(DR.campaign.zones[0], 1)
 	_check(PD.complete_battle(imperfect, "meadow"), "Completed battle grants rewards")
-	_check(not PD.profile.is_zone_unlocked(1, DR.campaign), "Two stars do not unlock next zone")
-	_check(PD.profile.is_level_unlocked("forest_adjectives", DR.campaign), "Imperfect victory opens next lesson")
-	var coins: int = PD.profile.coins
-	_check(not PD.complete_battle(imperfect, "meadow") and PD.profile.coins == coins, "Same result cannot be claimed twice")
+	_check(not PD.campaign.is_zone_unlocked(1), "Two stars do not unlock next zone")
+	_check(PD.campaign.is_level_unlocked("forest_adjectives"), "Imperfect victory opens next lesson")
+	var coins: int = PD.player.money
+	_check(not PD.complete_battle(imperfect, "meadow") and PD.player.money == coins, "Same result cannot be claimed twice")
 	for lesson: CampaignLevelData in DR.campaign.all_levels():
 		_check(PD.select_level(lesson.id), "Unlocked lesson is selectable: " + lesson.id)
 		var session: BattleSession = _won_level(lesson)
 		_check(PD.complete_battle(session, lesson.id), "Lesson completion recorded: " + lesson.id)
-		_check(PD.profile.stars[lesson.id] == 3, "Best star rating recorded")
+		_check(PD.campaign.level_ratings[lesson.id] == 3, "Best star rating recorded")
 	var replay: BattleSession = _won_session(DR.campaign.zones[0], 1)
-	coins = PD.profile.coins
+	coins = PD.player.money
 	PD.complete_battle(replay, "meadow")
-	_check(PD.profile.stars["meadow"] == 3 and PD.profile.coins > coins, "Replay earns coins without lowering best stars")
-	_check(DR.cosmetics["farmer_hat"].price == 40
+	_check(PD.campaign.level_ratings["meadow"] == 3 and PD.player.money > coins, "Replay earns coins without lowering best stars")
+	_check(DR.items["farmer_hat"].price == 40
 		and DR.skills["lightning"].effect_power(SkillEffectData.Kind.DAMAGE) == 4, "Shared content resources remain unchanged")
 
 
 func _test_star_gates() -> void:
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	var profile: StateFixture = StateFixture.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.items)
 	var forest: ZoneData = DR.campaign.zones[0]
-	profile.stars[forest.levels[0].id] = 0
-	_check(not profile.is_level_unlocked(forest.levels[1].id, DR.campaign), "A loss does not open next lesson")
+	profile.campaign.level_ratings[forest.levels[0].id] = 0
+	_check(not profile.campaign.is_level_unlocked(forest.levels[1].id), "A loss does not open next lesson")
 	for lesson: CampaignLevelData in forest.levels:
-		_check(profile.is_level_unlocked(lesson.id, DR.campaign), "One-star wins advance throughout a zone: " + lesson.id)
-		profile.stars[lesson.id] = 1
-	_check(profile.completed_levels(forest) == 7 and profile.is_zone_unlocked(1, DR.campaign), "Seven one-star wins, including the boss, open the next zone")
+		_check(profile.campaign.is_level_unlocked(lesson.id), "One-star wins advance throughout a zone: " + lesson.id)
+		profile.campaign.level_ratings[lesson.id] = 1
+	_check(profile.campaign.completed_levels(forest) == 7 and profile.campaign.is_zone_unlocked(1), "Seven one-star wins, including the boss, open the next zone")
 	for index: int in 2:
-		profile.stars[forest.levels[index].id] = 2
-	_check(profile.stars[forest.levels[0].id] == 2 and profile.stars[forest.levels[1].id] == 2
-		and profile.is_zone_unlocked(1, DR.campaign), "Two-star replays are optional, not a zone gate")
-	profile.stars[forest.levels[4].id] = 2
-	_check(profile.stars[forest.levels[4].id] == 2 and profile.is_zone_unlocked(1, DR.campaign), "Replays preserve access without spending ratings")
-	_check(profile.is_level_unlocked("pastures", DR.campaign) and not profile.is_level_unlocked("robots_adjectives", DR.campaign),
+		profile.campaign.level_ratings[forest.levels[index].id] = 2
+	_check(profile.campaign.level_ratings[forest.levels[0].id] == 2 and profile.campaign.level_ratings[forest.levels[1].id] == 2
+		and profile.campaign.is_zone_unlocked(1), "Two-star replays are optional, not a zone gate")
+	profile.campaign.level_ratings[forest.levels[4].id] = 2
+	_check(profile.campaign.level_ratings[forest.levels[4].id] == 2 and profile.campaign.is_zone_unlocked(1), "Replays preserve access without spending ratings")
+	_check(profile.campaign.is_level_unlocked("pastures") and not profile.campaign.is_level_unlocked("robots_adjectives"),
 		"New zone starts its own one-star lesson progression")
-	var restored: CampaignProfile = CampaignProfile.new()
-	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.is_zone_unlocked(1, DR.campaign), "Zone gate survives save restore")
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	var restored: StateFixture = StateFixture.new()
+	restored.restore(profile.serialize(), DR.campaign, DR.skills, DR.items)
+	_check(restored.campaign.is_zone_unlocked(1), "Zone gate survives save restore")
+	profile.restore({}, DR.campaign, DR.skills, DR.items)
 	for lesson: CampaignLevelData in forest.levels.slice(0, 5):
-		profile.stars[lesson.id] = 2
-	_check(profile.completed_levels(forest) == 5 and not profile.is_zone_unlocked(1, DR.campaign),
+		profile.campaign.level_ratings[lesson.id] = 2
+	_check(profile.campaign.completed_levels(forest) == 5 and not profile.campaign.is_zone_unlocked(1),
 		"High ratings cannot skip an unfinished lesson or boss")
-	_check(not profile.is_level_unlocked("pastures", DR.campaign), "First lesson in a new zone stays locked until all earlier lessons are complete")
+	_check(not profile.campaign.is_level_unlocked("pastures"), "First lesson in a new zone stays locked until all earlier lessons are complete")
 	for zone_index: int in range(1, DR.campaign.zones.size()):
-		profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+		profile.restore({}, DR.campaign, DR.skills, DR.items)
 		for previous: int in zone_index:
 			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
-				profile.stars[lesson.id] = 3
-		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Completing every earlier level opens zone: %d" % zone_index)
+				profile.campaign.level_ratings[lesson.id] = 3
+		_check(profile.campaign.is_zone_unlocked(zone_index), "Completing every earlier level opens zone: %d" % zone_index)
 		for previous: int in zone_index:
 			for lesson: CampaignLevelData in DR.campaign.zones[previous].levels:
-				profile.stars[lesson.id] = 0
-				_check(not profile.is_zone_unlocked(zone_index, DR.campaign), "Every earlier lesson is mandatory, including bosses: " + lesson.id)
-				_check(not profile.is_level_unlocked(DR.campaign.zones[zone_index].levels[0].id, DR.campaign),
+				profile.campaign.level_ratings[lesson.id] = 0
+				_check(not profile.campaign.is_zone_unlocked(zone_index), "Every earlier lesson is mandatory, including bosses: " + lesson.id)
+				_check(not profile.campaign.is_level_unlocked(DR.campaign.zones[zone_index].levels[0].id),
 					"No new lesson can bypass an earlier gap: " + lesson.id)
-				profile.stars[lesson.id] = 1
-				_check(profile.is_zone_unlocked(zone_index, DR.campaign), "One star is enough to fill an earlier gap: " + lesson.id)
-				profile.stars[lesson.id] = 3
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+				profile.campaign.level_ratings[lesson.id] = 1
+				_check(profile.campaign.is_zone_unlocked(zone_index), "One star is enough to fill an earlier gap: " + lesson.id)
+				profile.campaign.level_ratings[lesson.id] = 3
+	profile.restore({}, DR.campaign, DR.skills, DR.items)
 	for zone_index: int in DR.campaign.zones.size():
-		_check(profile.is_zone_unlocked(zone_index, DR.campaign), "Entire campaign is reachable with one-star results")
+		_check(profile.campaign.is_zone_unlocked(zone_index), "Entire campaign is reachable with one-star results")
 		for lesson: CampaignLevelData in DR.campaign.zones[zone_index].levels:
-			_check(profile.is_level_unlocked(lesson.id, DR.campaign), "No perfect results required: " + lesson.id)
-			profile.stars[lesson.id] = 1
-	profile.restore({"stars": {"pastures": 2}}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(not profile.is_level_unlocked("pastures", DR.campaign) and profile.stars["pastures"] == 2,
+			_check(profile.campaign.is_level_unlocked(lesson.id), "No perfect results required: " + lesson.id)
+			profile.campaign.level_ratings[lesson.id] = 1
+	profile.restore({"version": 6, "player": {}, "campaign": {"level_ratings": {"pastures": 2}}}, DR.campaign, DR.skills, DR.items)
+	_check(not profile.campaign.is_level_unlocked("pastures") and profile.campaign.level_ratings["pastures"] == 2,
 		"Legacy results are preserved but cannot bypass a locked zone")
-	_check(not profile.is_level_unlocked("robots_adjectives", DR.campaign) and not profile.is_level_unlocked("unknown", DR.campaign),
+	_check(not profile.campaign.is_level_unlocked("robots_adjectives") and not profile.campaign.is_level_unlocked("unknown"),
 		"Legacy access does not bypass gate for unplayed lessons or unknown ids")
 
 
@@ -685,14 +807,14 @@ func _test_panda_status() -> void:
 	data.max_health = 12
 	data.attack = 9
 	data.defense = 3
-	data.coins = 123
+	data.money = 123
 	var view: PandaStatus = load("res://components/ui/panda_status/panda_status.tscn").instantiate()
 	view.data = data
 	add_child(view)
 	_check(view.get_node("%HealthValue").text == "7/12"
 		and view.get_node("%AttackValue").text == "9"
 		and view.get_node("%DefenseValue").text == "3"
-		and view.get_node("%CoinsValue").text == "123"
+		and view.get_node("%MoneyValue").text == "123"
 		and not view.has_node("WalletPanel/Wallet/Stars"),
 		"The reusable panda block renders only the values supplied by its resource")
 	_check(view.get_child_count() == 2 and view.get_node("StatsPanel") is Backplate
@@ -728,58 +850,58 @@ func _test_reward_messages() -> void:
 	_fresh_profile()
 	var forest: ZoneData = DR.campaign.zones[0]
 	for index: int in 3:
-		PD.profile.stars[forest.levels[index].id] = 2
-	PD.profile.stars[forest.levels[3].id] = 1
+		PD.campaign.level_ratings[forest.levels[index].id] = 2
+	PD.campaign.level_ratings[forest.levels[3].id] = 1
 	var session: BattleSession = _won_level(forest.levels[4])
 	var access: Array[bool] = _zone_access()
-	var data: Dictionary = BattleText.result(session, DR.campaign, PD.profile, access)
+	var data: Dictionary = BattleText.result(session, PD.campaign, access)
 	_check(not data.detail.contains("Фабрика роботов") and data.detail == "Следующая локация открыта!",
 		"Reaching star threshold without completing every lesson does not announce a new zone")
 	_fresh_profile()
 	for index: int in 6:
-		PD.profile.stars[forest.levels[index].id] = 2 if index < 3 else 1
+		PD.campaign.level_ratings[forest.levels[index].id] = 2 if index < 3 else 1
 	session = _won_level(forest.levels.back())
 	session.reward.stars = 1
 	access = _zone_access()
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	data = BattleText.result(session, PD.campaign, access)
 	_check(data.detail.contains("Фабрика роботов"), "The last mandatory level opens and announces the zone at exact star threshold")
-	_check(PD.profile.stars.get("forest_boss", 0) == 0, "Projected unlock never mutates saved progress")
+	_check(PD.campaign.level_ratings.get("forest_boss", 0) == 0, "Projected unlock never mutates saved progress")
 	PD.complete_battle(session, session.config.id)
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
-	_check(data.detail.contains("Фабрика роботов") and PD.profile.stars["forest_boss"] == 1
-		and PD.profile.completed_levels(forest) == forest.levels.size(),
+	data = BattleText.result(session, PD.campaign, access)
+	_check(data.detail.contains("Фабрика роботов") and PD.campaign.level_ratings["forest_boss"] == 1
+		and PD.campaign.completed_levels(forest) == forest.levels.size(),
 		"Unlock announcement does not depend on reward listener order")
 	_fresh_profile()
 	session = _won_level(forest.levels[0])
 	session.reward.stars = 1
 	access = _zone_access()
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	data = BattleText.result(session, PD.campaign, access)
 	_check(data.detail == "Следующая локация открыта!", "One-star result promises ordinary advancement")
 	for lesson: CampaignLevelData in forest.levels.slice(0, 6):
-		PD.profile.stars[lesson.id] = 1
+		PD.campaign.level_ratings[lesson.id] = 1
 	session = _won_level(forest.levels.back())
 	session.reward.stars = 1
 	access = _zone_access()
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	data = BattleText.result(session, PD.campaign, access)
 	_check(data.detail.contains("Фабрика роботов"), "Boss victory after six one-star lessons opens the next zone without extra stars")
 	# Once every level has a star, an ordinary replay does not announce a second opening.
 	PD.complete_battle(session, session.config.id)
-	PD.profile.stars[forest.levels[0].id] = 2
-	PD.profile.stars[forest.levels[1].id] = 2
+	PD.campaign.level_ratings[forest.levels[0].id] = 2
+	PD.campaign.level_ratings[forest.levels[1].id] = 2
 	session = _won_level(forest.levels[2])
 	session.reward.stars = 2
 	access = _zone_access()
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	data = BattleText.result(session, PD.campaign, access)
 	_check(not data.detail.contains("Открыта зона"), "A replay cannot announce the same zone opening again")
-	PD.profile.restore({"stars": {"pastures": 1}}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({"version": 6, "player": {}, "campaign": {"level_ratings": {"pastures": 1}}})
 	session = _won_level(DR.campaign.zones[1].levels[0])
 	access = _zone_access()
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	data = BattleText.result(session, PD.campaign, access)
 	_check(not data.detail.contains("Следующая локация открыта"), "Legacy replay below zone gate does not promise a locked lesson")
-	PD.profile.stars["forest_boss"] = 1
+	PD.campaign.level_ratings["forest_boss"] = 1
 	session = _won_level(forest.levels.back())
 	access = _zone_access()
-	data = BattleText.result(session, DR.campaign, PD.profile, access)
+	data = BattleText.result(session, PD.campaign, access)
 	_check(not data.detail.contains("Зона пройдена") and data.detail.contains("все предыдущие уровни"),
 		"Legacy boss replay cannot claim the whole zone is completed while earlier lessons are missing")
 
@@ -787,31 +909,76 @@ func _test_reward_messages() -> void:
 func _zone_access() -> Array[bool]:
 	var access: Array[bool] = []
 	for index: int in DR.campaign.zones.size():
-		access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
+		access.append(PD.campaign.is_zone_unlocked(index))
 	return access
 
 
 func _test_save_roundtrip() -> void:
 	var original_path: String = SD.save_path
-	var path: String = "user://campaign_test_%d.json" % OS.get_process_id()
+	var path: String = "user://campaign_test_%d_%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
+	_check(not SD.enabled and not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"),
+		"Persistence selects a new isolated fixture before enabling save writes")
 	SD.save_path = path
 	SD.enabled = true
-	_check(SD.save_data(PD.profile.serialize()) == OK, "Save writes atomically")
+	_check(SD.save_data(PD.serialize()) == OK, "Save writes atomically")
 	var data: Dictionary = SD.load_data()
-	_check(data.get("coins") == PD.profile.coins, "Save reloads coin balance")
+	_check(data.player.money == PD.player.money, "Save reloads the money balance")
 	_check(data.get("version") == ProfileUtils.SAVE_VERSION and not data.is_empty(), "Current save version is accepted by the file loader")
-	_check(data.get("last_level") == PD.profile.last_level, "Last location survives saving and loading from disk")
-	var restored: CampaignProfile = CampaignProfile.new()
-	restored.restore(data, DR.campaign, DR.skills, DR.cosmetics)
-	_check(restored.stars == PD.profile.stars and restored.owned_skills == PD.profile.owned_skills,
+	_check(data.campaign.last_level_id == PD.campaign.last_level_id, "Last location survives saving and loading from disk")
+	var restored: StateFixture = StateFixture.new()
+	restored.restore(data, DR.campaign, DR.skills, DR.items)
+	_check(restored.campaign.level_ratings == PD.campaign.level_ratings and restored.campaign.owned_skill_ids == PD.campaign.owned_skill_ids,
 		"Current save reloads progress and purchased skills, not a fresh profile")
-	SD.save_data(PD.profile.serialize())
+	SD.save_data(PD.serialize())
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string("corrupt")
 	file.close()
 	_check(not SD.load_data().is_empty(), "Corrupt primary recovers backup")
 	SD.enabled = false
 	SD.save_path = original_path
+	for suffix: String in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(path + suffix)
+
+
+func _test_migration_recovery() -> void:
+	var original_path: String = SD.save_path
+	var original_state: Dictionary = PD.serialize()
+	var path: String = "user://migration_recovery_%d_%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
+	var isolated: bool = not SD.enabled and not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak") \
+		and not FileAccess.file_exists(path + ".tmp") and not DirAccess.dir_exists_absolute(path + ".tmp")
+	_check(isolated,
+		"Migration recovery selects a new isolated fixture before enabling writes")
+	if not isolated:
+		return
+	SD.save_path = path
+	SD.enabled = true
+	var source: String = JSON.stringify({"version": 5, "coins": 321, "stars": {"meadow": 2},
+		"owned_cosmetics": ["sword"], "equipped_cosmetics": {"1": "sword"}})
+	var file: FileAccess = FileAccess.open(path + ".bak", FileAccess.WRITE)
+	file.store_string(source)
+	file.close()
+	file = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string("corrupt migration fixture")
+	file.close()
+	_check(DirAccess.make_dir_absolute(path + ".tmp") == OK,
+		"A fixture-only directory deliberately blocks the first migration write")
+	PD._restore_saved_state()
+	_check(PD.player.money == 321 and PD.campaign.level_ratings["meadow"] == 2
+		and PD.player.equipment_slot("hand").item_id == "sword",
+		"A failed disk write still restores the valid legacy backup into live V6 state")
+	_check(FileAccess.get_file_as_string(path) == "corrupt migration fixture"
+		and FileAccess.get_file_as_string(path + ".bak") == source,
+		"A failed migration write leaves the primary and its valid source backup untouched")
+	_check(DirAccess.remove_absolute(path + ".tmp") == OK,
+		"Only the fixture's deliberately created obstruction is removed")
+	_check(SD.save_data(PD.serialize()) == OK and ProfileUtils.is_current_save(ProfileUtils.read_json(path)),
+		"Retrying after the failure successfully writes the recovered V6 primary")
+	_check(FileAccess.get_file_as_string(path + ".bak") == source,
+		"A migration retry never replaces its valid source backup with the corrupt primary")
+	SD.enabled = false
+	SD.save_path = original_path
+	PD.restore(original_state)
 	for suffix: String in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(path + suffix):
 			DirAccess.remove_absolute(path + suffix)
@@ -866,11 +1033,11 @@ func _test_navigation() -> void:
 		"The map menu opens shared pause settings without battle-only actions")
 	pause.get_node("Panel/Content/ResumeButton").pressed.emit()
 	_check(not map_dialogs.is_open and not get_tree().paused, "Map menu resumes without leaving a modal")
-	_check(not markers[1].disabled and not PD.profile.is_level_unlocked(markers[1].level.id, DR.campaign),
+	_check(not markers[1].disabled and not PD.campaign.is_level_unlocked(markers[1].level.id),
 		"Locked points can be previewed without launching a battle")
 	for child: Node in map.get_node("MapWorld").get_children():
 		if child is MapIsland:
-			var unlocked: bool = PD.profile.is_zone_unlocked(DR.campaign.zones.find(child.zone), DR.campaign)
+			var unlocked: bool = PD.campaign.is_zone_unlocked(DR.campaign.zones.find(child.zone))
 			_check(child.get_node("ZoneName/Name").text == (child.zone.display_name if unlocked else Constants.HIDDEN_MAP_TITLE),
 				"Map labels reveal island names only after unlocking: " + child.zone.id)
 	map._on_level_selected(markers[1].level.id)
@@ -907,7 +1074,7 @@ func _test_navigation() -> void:
 	var shop: BaseDialog = map_dialogs.current_dialog
 	_check(shop != null and shop.name == "ShopDialog" and get_tree().paused,
 		"Shop is created as a modal and pauses the map")
-	_check(shop.get_node("%ItemGroups").get_child_count() == 6 and shop._buttons.size() == DR.cosmetics.size(),
+	_check(shop.get_node("%ItemGroups").get_child_count() == 6 and shop._buttons.size() == DR.items.size(),
 		"Shop registers all equipment in explicit common and location groups")
 	SB.loadout_requested.emit()
 	map.open_pause()
@@ -933,8 +1100,8 @@ func _test_navigation() -> void:
 	_check(not map_dialogs.is_open and not get_tree().paused,
 		"Closing loadout restores the previous pause state")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
-		PD.profile.stars[lesson.id] = 2
-	SB.profile_changed.emit()
+		PD.campaign.level_ratings[lesson.id] = 2
+	StateFixture.refresh_live()
 	_check(markers[0].rating.value == 2 and markers[0].star_panel.visible,
 		"Each available point shows its saved star rating directly on the map")
 	var panda_before: Vector2 = map.get_node("MapWorld/PandaAnchor").position
@@ -954,15 +1121,15 @@ func _test_navigation() -> void:
 	_check(get_tree().current_scene == map, "Play guard rejects a zone with enough stars but unfinished levels")
 	preview.close_button.pressed.emit()
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels:
-		PD.profile.stars[lesson.id] = 1
-	SB.profile_changed.emit()
+		PD.campaign.level_ratings[lesson.id] = 1
+	StateFixture.refresh_live()
 	map._on_level_selected(DR.campaign.zones[2].levels[0].id)
 	_check(card.get_node("Content/UnlockLabel").text.contains(DR.campaign.zones[1].display_name)
 		and card.get_node("Content/UnlockLabel").text.contains("0/7"),
 		"A later island gate names the already opened but unfinished prerequisite zone")
-	PD.profile.stars[DR.campaign.zones[0].levels[0].id] = 3
-	PD.profile.stars[DR.campaign.zones[0].levels[1].id] = 2
-	SB.profile_changed.emit()
+	PD.campaign.level_ratings[DR.campaign.zones[0].levels[0].id] = 3
+	PD.campaign.level_ratings[DR.campaign.zones[0].levels[1].id] = 2
+	StateFixture.refresh_live()
 	_check(map.get_node("MapWorld/Robots/ZoneName/Name").text == DR.campaign.zones[1].display_name,
 		"Unlocking an island immediately reveals its real map label")
 	preview.close_button.pressed.emit()
@@ -972,13 +1139,13 @@ func _test_navigation() -> void:
 		and card.get_node("Content/LevelDescription").text == markers[7].level.description
 		and card.get_node("Content/TopicTags").visible,
 		"Unlocked lessons reveal their authored name, description and topic tags")
-	PD.profile.stars[markers[7].level.id] = 2
-	SB.profile_changed.emit()
+	PD.campaign.level_ratings[markers[7].level.id] = 2
+	StateFixture.refresh_live()
 	_check(card.get_node("Content/BestStars").value == 2,
 		"The inline level card refreshes saved results while open")
 	preview.close_button.pressed.emit()
 	_fresh_profile()
-	SB.profile_changed.emit()
+	StateFixture.refresh_live()
 	markers[0].pressed.emit()
 	var arrived: bool = await _wait_for(func() -> bool: return map.map_ui.is_level_preview_visible() and not map._travelling)
 	_check(arrived and get_tree().current_scene == map, "Arrival opens a card instead of starting combat")
@@ -1005,7 +1172,7 @@ func _test_navigation() -> void:
 		and not level.ui.has_node("Resources"),
 		"Battle reuses the same panda block without a portrait or duplicate stats and wallet")
 	SB.player_health_presented.emit(level.battle.player.max_health - 1)
-	SB.profile_changed.emit()
+	StateFixture.refresh_live()
 	_check(level.ui.panda_data.health == level.battle.player.max_health - 1,
 		"Profile wallet updates never reset combat HP to full")
 	_check(level.menu_button.visible and not level.ui.has_node("MenuLayer")
@@ -1026,7 +1193,7 @@ func _test_navigation() -> void:
 	quick.ultimate_duration = 0.01
 	quick.status_tick_duration = 0.01
 	var controller: BattleLevel = level
-	controller.start(quick, PD.loadout(), DR.player.skill_slots)
+	controller.start(quick, PD.loadout(), DR.player_template.skill_slots)
 	var safety: int = 0
 	var basic_budget: int = 0
 	for pack_size: int in quick.waves.sizes:
@@ -1040,7 +1207,7 @@ func _test_navigation() -> void:
 			await _wait_for(func() -> bool: return controller.session.state != Constants.BattleState.RESOLVING)
 		safety += 1
 	_check(controller.session.state == Constants.BattleState.VICTORY, "Campaign battle completes through real animations and skills")
-	_check(PD.profile.coins > 0 and PD.profile.stars.get("meadow", 0) == 3, "Animated result is credited to persistent profile")
+	_check(PD.player.money > 0 and PD.campaign.level_ratings.get("meadow", 0) == 3, "Animated result is credited to persistent state")
 	level.dialog_manager.current_dialog.get_node("%PauseButton").pressed.emit()
 	_check(get_tree().paused, "On-screen menu can pause even over the result screen")
 	var manager: DialogManager = level.dialog_manager
@@ -1053,8 +1220,8 @@ func _test_navigation() -> void:
 	_check(map != null and map.name == "WorldMap", "Result returns to map")
 	if map != null and map.name == "WorldMap":
 		view = map.get_node("UI/MapCanvas")
-		_check(PD.profile.is_level_unlocked(DR.campaign.zones[0].levels[1].id, DR.campaign), "Next lesson unlocked on returned map")
-		_check(map.ui.panda_data.coins == PD.profile.coins
+		_check(PD.campaign.is_level_unlocked(DR.campaign.zones[0].levels[1].id), "Next lesson unlocked on returned map")
+		_check(map.ui.panda_data.money == PD.player.money
 			and not map.ui.panda_status.has_node("WalletPanel/Wallet/Stars"), "Returned map shows updated coins without a cumulative-star counter")
 		_check(map.menu_button.visible, "Returned map keeps the shared menu visible beside map actions")
 		map.queue_free()

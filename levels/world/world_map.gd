@@ -29,7 +29,7 @@ func _ready() -> void:
 	super._ready()
 	AM.play_map_music()
 	SB.level_requested.connect(_on_level_requested)
-	SB.profile_changed.connect(_on_profile_changed)
+	SB.player_changed.connect(_on_player_changed)
 	SB.shop_requested.connect(_on_map_dialog_requested.bind(SHOP))
 	SB.loadout_requested.connect(_on_map_dialog_requested.bind(LOADOUT))
 	map_ui.shop_requested.connect(SB.shop_requested.emit)
@@ -45,10 +45,11 @@ func _ready() -> void:
 	_points = map_canvas.points
 	if _points.is_empty():
 		return
-	var saved_index: int = _point_index(PD.profile.last_level)
-	if saved_index >= 0 and PD.profile.is_level_unlocked(PD.profile.last_level, DR.campaign):
+	var saved_index: int = _point_index(PD.campaign.last_level_id)
+	if saved_index >= 0 and PD.campaign.is_level_unlocked(PD.campaign.last_level_id):
 		_at_index = saved_index
 	panda_anchor.place(_points[_at_index].position)
+	PD.visit_level(_points[_at_index].level.id)
 	_refresh()
 	camera.snap_to_target()
 
@@ -89,7 +90,7 @@ func _on_level_play_requested(id: String) -> void:
 	SB.level_requested.emit(id)
 
 
-func _on_profile_changed() -> void:
+func _on_player_changed() -> void:
 	if is_inside_tree():
 		_refresh()
 
@@ -109,7 +110,7 @@ func _on_map_tapped(point: Vector2) -> void:
 		_on_level_selected(level.id)
 		return
 	var zone: ZoneData = map_canvas.zone_at(point)
-	if zone != null and not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+	if zone != null and not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 		_show_zone_gate(zone)
 		return
 	_clear_selection()
@@ -124,13 +125,13 @@ func _on_level_selected(id: String) -> void:
 	var destination: CampaignLevelData = _points[to].level
 	_clear_selection()
 	var zone: ZoneData = DR.zone_for_level(id)
-	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+	if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 		_show_zone_gate(zone)
 		return
 	_selected = destination
 	map_canvas.set_selected(destination)
 	# Locked lessons can explain their prerequisite, but never move the panda.
-	if not PD.profile.is_level_unlocked(id, DR.campaign):
+	if not PD.campaign.is_level_unlocked(id):
 		_show_card()
 		return
 	var path: Array[Vector2] = _path_to(to)
@@ -143,6 +144,8 @@ func _on_level_selected(id: String) -> void:
 func _on_panda_arrived() -> void:
 	_at_index = _route_indices.back()
 	_travelling = false
+	PD.visit_level(_points[_at_index].level.id)
+	PD.select_level(_points[_at_index].level.id)
 	if _selected == _points[_at_index].level:
 		_show_card()
 
@@ -200,7 +203,7 @@ func _show_card() -> void:
 	if _selected == null or _leaving or dialog_manager.is_open:
 		return
 	var zone: ZoneData = DR.zone_for_level(_selected.id)
-	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+	if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 		_show_zone_gate(zone)
 		return
 	map_ui.show_level_preview(_selected)

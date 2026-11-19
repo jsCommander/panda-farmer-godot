@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cb2hip38kg5n8"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qog7c"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/spirit_crown.tres" id="7_bi2yk"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/spirit_crown.tres" id="7_bi2yk"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/spectral_storm.tres" id="8_bqm62"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/great_curse.tres" id="9_ko616"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]

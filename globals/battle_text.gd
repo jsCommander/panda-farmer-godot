@@ -12,26 +12,26 @@ static func challenge(session: BattleSession) -> Dictionary:
 	}
 
 
-static func result(session: BattleSession, campaign: CampaignData, profile: CampaignProfile,
+static func result(session: BattleSession, campaign: CampaignData,
 		zone_access: Array[bool]) -> Dictionary:
 	var won: bool = session.state == Constants.BattleState.VICTORY
 	return {
 		"title": "Победа!" if won else "Попробуем ещё?",
-		"detail": _result_detail(session, campaign, profile, zone_access),
+		"detail": _result_detail(session, campaign, zone_access),
 		"stats": "Верно: %d из %d   ·   Ошибок: %d" % [session.correct_answers, session.turns,
 			session.turns - session.correct_answers],
 		"stars": session.reward.stars,
 		"coins": "+%d" % (session.reward.coins + session.reward.enemy_coins),
 		"coin_details": "За врагов: %d   ·   %s: %d" % [session.reward.enemy_coins,
 			"За победу" if won else "За урон", session.reward.coins],
-		"tiers": _result_tiers(session, campaign, profile),
+		"tiers": _result_tiers(session, campaign),
 	}
 
 # --- Private ---
 
-static func _result_tiers(session: BattleSession, campaign: CampaignData, profile: CampaignProfile) -> Array[BattleResultTier]:
+static func _result_tiers(session: BattleSession, campaign: CampaignData) -> Array[BattleResultTier]:
 	var tiers: Array[BattleResultTier] = []
-	var best: int = maxi(session.reward.stars, profile.stars.get(session.config.id, 0))
+	var best: int = maxi(session.reward.stars, campaign.level_ratings.get(session.config.id, 0))
 	for count: int in range(2, 4):
 		var tier: BattleResultTier = BattleResultTier.new()
 		tier.stars = count
@@ -52,7 +52,7 @@ static func _percent(ratio: float) -> String:
 	return ("%.1f" % value).trim_suffix(".0").replace(".", ",")
 
 
-static func _result_detail(session: BattleSession, campaign: CampaignData, profile: CampaignProfile,
+static func _result_detail(session: BattleSession, campaign: CampaignData,
 		zone_access: Array[bool]) -> String:
 	if session.state != Constants.BattleState.VICTORY:
 		return "Бой не выигран — звезда не получена."
@@ -66,26 +66,25 @@ static func _result_detail(session: BattleSession, campaign: CampaignData, profi
 	if level == null:
 		return "Ещё один шаг в путешествии!"
 	var zone_index: int = campaign.zones.find(zone)
-	# Formatting works before or after reward persistence, without mutating the profile.
-	var projected: CampaignProfile = CampaignProfile.new()
-	projected.stars.assign(profile.stars)
-	projected.stars[level.id] = maxi(session.reward.stars, projected.stars.get(level.id, 0))
+	# Formatting works before or after persistence, without mutating campaign state.
+	var projected: CampaignData = campaign.create_state()
+	projected.level_ratings[level.id] = maxi(session.reward.stars, projected.level_ratings.get(level.id, 0))
 	var detail: String
 	if not level.is_boss:
 		var next: CampaignLevelData = zone.levels[zone.levels.find(level) + 1]
-		if projected.is_level_unlocked(next.id, campaign):
+		if projected.is_level_unlocked(next.id):
 			detail = "Следующая локация открыта!"
-		elif projected.incomplete_zone_before(zone_index, campaign) != null:
+		elif projected.incomplete_zone_before(zone_index) != null:
 			detail = "Уровень пройден! Сначала заверши предыдущие зоны."
 		else:
 			detail = "Уровень пройден! Заверши предыдущие уровни хотя бы на 1★."
-	elif projected.incomplete_zone_before(zone_index + 1, campaign) != null:
+	elif projected.incomplete_zone_before(zone_index + 1) != null:
 		detail = "Уровень пройден! Заверши все предыдущие уровни хотя бы на 1 ★."
 	elif zone_index == campaign.zones.size() - 1:
 		detail = "Остров пройден!"
 	else:
-		detail = "Следующая зона открыта!" if projected.is_zone_unlocked(zone_index + 1, campaign) else "Заверши предыдущие уровни хотя бы на 1★."
+		detail = "Следующая зона открыта!" if projected.is_zone_unlocked(zone_index + 1) else "Заверши предыдущие уровни хотя бы на 1★."
 	for index: int in range(1, mini(zone_access.size(), campaign.zones.size())):
-		if not zone_access[index] and projected.is_zone_unlocked(index, campaign):
+		if not zone_access[index] and projected.is_zone_unlocked(index):
 			detail = "Открыта зона «%s»!" % campaign.zones[index].display_name
 	return detail

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forest/shepherd_hood.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "shepherd_hood"
+display_name = "Капюшон лесного пастуха"
+description = "Защищает призывателя и усиливает единственного питомца. Можно сочетать с любым оружием."
+slot = 0
+price = 110
+texture = ExtResource("art")
+summoning_bonus = 2
+defense_bonus = 1
+health_bonus = 1
+hide_ears = true
+item_scale = Vector2(0.9, 0.9)
+offset = Vector2(0, -20)

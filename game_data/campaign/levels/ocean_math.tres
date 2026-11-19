@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bxqgmhkcyxgrq"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_3d6vq"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/summoning_shell.tres" id="7_x6akl"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/summoning_shell.tres" id="7_x6akl"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/reef_dweller.tres" id="8_sw3m1"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

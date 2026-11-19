@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bmffgja07xija"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_tnqli"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/robots/capacitor_crown.tres" id="7_hy8q2"]
+[ext_resource type="Resource" path="res://game_data/item/robots/capacitor_crown.tres" id="7_hy8q2"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/storm_circuit.tres" id="8_pkbyn"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/system_failure.tres" id="9_d61xw"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]

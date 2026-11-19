@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_7lrlg"]
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/bone_hammer.png" id="2_bx4t5"]
+
+[resource]
+script = ExtResource("1_7lrlg")
+display_name = "Костяной молот"
+description = "Сила для физического удара и приёмов, плюс постоянная защита."
+slot = 1
+price = 250
+texture = ExtResource("2_bx4t5")
+offset = Vector2(-4.122, -21.815)
+item_scale = Vector2(0.58, 0.58)
+rotation_degrees = -10.163
+strength_bonus = 5
+defense_bonus = 4
+health_bonus = 4
+id = "necropolis_bone_hammer"

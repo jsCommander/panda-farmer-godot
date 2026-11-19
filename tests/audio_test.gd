@@ -101,9 +101,9 @@ func _test_ui_and_volume() -> void:
 
 
 func _test_map() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	PD.selected_level_id = ""
-	PD.profile.stars[DR.campaign.zones[0].levels[0].id] = 3
+	PD.campaign.level_ratings[DR.campaign.zones[0].levels[0].id] = 3
 	var map: Node = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map

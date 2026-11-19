@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c1i77fnh38n2h"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_b6ano"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/decay_wand.tres" id="7_in0ec"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/decay_wand.tres" id="7_in0ec"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/blight.tres" id="8_8tt58"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

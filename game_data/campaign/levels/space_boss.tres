@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://84enrcf6abjo"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_r62qw"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/navigator_helmet.tres" id="12_uv6ae"]
+[ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="12_uv6ae"]
 [ext_resource type="Resource" path="res://game_data/skill/space/stellar_resonance.tres" id="13_5uywi"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/space_boss.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

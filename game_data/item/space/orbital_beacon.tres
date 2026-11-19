@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_kkexi"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/orbital_beacon.png" id="2_wqj60"]
+
+[resource]
+script = ExtResource("1_kkexi")
+display_name = "Орбитальный маяк"
+description = "Призыв усиливает только единственного питомца и его временный баф."
+slot = 1
+price = 230
+texture = ExtResource("2_wqj60")
+offset = Vector2(1.98, -47.605)
+item_scale = Vector2(0.55, 0.55)
+rotation_degrees = -29.322
+health_bonus = 3
+summoning_bonus = 4
+id = "space_orbital_beacon"

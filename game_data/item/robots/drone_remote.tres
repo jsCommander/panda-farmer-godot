@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_jidkc"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/drone_remote.png" id="2_mbq2n"]
+
+[resource]
+script = ExtResource("1_jidkc")
+display_name = "Пульт дрона"
+description = "Призыв усиливает только единственного питомца и его временный баф."
+slot = 1
+price = 130
+texture = ExtResource("2_mbq2n")
+offset = Vector2(38.602, -32.283)
+item_scale = Vector2(0.52, 0.52)
+rotation_degrees = -13.842
+health_bonus = 1
+summoning_bonus = 2
+id = "robots_drone_remote"

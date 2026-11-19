@@ -66,7 +66,7 @@ func _simulate(loadout: Array[SkillData], accuracy: float, gear: Vector2i, accep
 		var config: BattleData = DR.campaign.zones[0].levels[0].create_encounter()
 		config.hit_damage += gear.x
 		config.equipment_armor = gear.y
-		session.start(config, 1, seed_value, loadout, DR.player.skill_slots)
+		session.start(config, 1, seed_value, loadout, DR.player_template.skill_slots)
 		while not session.is_finished() and session.turns < 100:
 			if session.state == Constants.BattleState.CHOOSING_CHALLENGE:
 				session.choose_challenge(accept)

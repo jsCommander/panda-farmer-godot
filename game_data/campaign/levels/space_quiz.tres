@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://82iwn1258hor"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_ydon8"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/astronaut_helmet.tres" id="7_qiedd"]
+[ext_resource type="Resource" path="res://game_data/item/space/astronaut_helmet.tres" id="7_qiedd"]
 [ext_resource type="Resource" path="res://game_data/skill/space/comet_fall.tres" id="8_pi62a"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

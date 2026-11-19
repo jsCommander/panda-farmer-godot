@@ -24,7 +24,7 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	PD.selected_level_id = ""
 	PD.selected_zone_id = ""
 	var map: Node = load(Constants.MAP_SCENE).instantiate()
@@ -38,7 +38,7 @@ func _run() -> void:
 	await _frames()
 	_test_map_points(map)
 	_test_travel_timing()
-	var fresh: Dictionary = PD.profile.serialize()
+	var fresh: Dictionary = PD.serialize()
 	var panda_before: Vector2 = panda.position
 	var origin: Vector2 = camera.position
 	_capture("00-map-start")
@@ -47,7 +47,7 @@ func _run() -> void:
 	_check(_taps == 0 and not manager.is_open and panda.position == panda_before,
 		"Releasing a drag over map content never selects a point or moves the panda")
 	var manual: Vector2 = camera.position
-	SB.profile_changed.emit()
+	StateFixture.refresh_live()
 	await _frames(12)
 	_check(camera.position.is_equal_approx(manual), "Manual browsing survives following frames and profile refreshes without snapping back")
 	_capture("01-free-pan")
@@ -55,7 +55,7 @@ func _run() -> void:
 	await _test_touch_drag(camera)
 	await _test_zoomed_drag(camera)
 	await _test_ui_and_modal(map, camera, ui, manager)
-	_check(PD.profile.serialize() == fresh and panda.position == panda_before,
+	_check(PD.serialize() == fresh and panda.position == panda_before,
 		"Browsing does not spend currency, unlock content, change saved selection or move the panda")
 	for corner: Vector2 in [Vector2(-10000, -10000), Vector2(10000, -10000), Vector2(10000, 10000), Vector2(-10000, 10000)]:
 		await _pan_to(camera, corner)
@@ -68,7 +68,7 @@ func _run() -> void:
 	_check(ui.is_level_preview_visible() and ui.level_card.level_title.text == Constants.HIDDEN_MAP_TITLE
 		and not ui.level_card.play_button.visible and not manager.is_open and not get_tree().paused,
 		"A distant locked island remains a concealed gate even when freely browsed")
-	_check(panda.position == panda_before and not map._travelling and PD.profile.serialize() == fresh,
+	_check(panda.position == panda_before and not map._travelling and PD.serialize() == fresh,
 		"Panning to and tapping a locked island never bypasses progression or starts travel")
 	_capture("02-locked-island")
 	ui.level_card.close_button.pressed.emit()
@@ -76,8 +76,8 @@ func _run() -> void:
 	_check(camera.position.is_equal_approx(manual), "Dismissing a remote gate preserves the browsed view")
 	# Fixture-only progression: all levels are legitimately unlocked, without disk writes.
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		PD.profile.stars[level.id] = 3
-	SB.profile_changed.emit()
+		PD.campaign.level_ratings[level.id] = 3
+	StateFixture.refresh_live()
 	await _frames()
 	_check(camera.position.is_equal_approx(manual), "Unlocking content does not steal the manually positioned camera")
 	_test_route_reselection(map, panda, ui)
@@ -110,9 +110,9 @@ func _run() -> void:
 		"Kit camera smoothly arrives at the selected level with its fixed offset")
 	_capture("04-distant-level-card")
 	_check_composition(panda, ui)
-	var profile_before: Dictionary = PD.profile.serialize()
+	var profile_before: Dictionary = PD.serialize()
 	await _click_at(ui.level_card.level_description.get_global_rect().get_center())
-	_check(ui.is_level_preview_visible() and PD.profile.serialize() == profile_before and not map._travelling,
+	_check(ui.is_level_preview_visible() and PD.serialize() == profile_before and not map._travelling,
 		"Preview text consumes its own taps without moving the panda or starting a battle")
 	await _wheel(ui.level_card.get_global_rect().get_center(), MOUSE_BUTTON_WHEEL_DOWN)
 	_check(ui.is_level_preview_visible(), "Scrolling over the preview does not scroll or dismiss the map behind it")

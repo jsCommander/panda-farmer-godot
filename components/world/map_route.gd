@@ -16,7 +16,7 @@ var _points: Array[MapPointData] = []
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
-		SB.profile_changed.connect(queue_redraw)
+		SB.player_changed.connect(queue_redraw)
 	queue_redraw()
 
 
@@ -26,11 +26,11 @@ func _draw() -> void:
 		var next: MapPointData = _points[index + 1]
 		if not Engine.is_editor_hint():
 			var zone: ZoneData = DR.zone_for_level(next.level.id)
-			if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+			if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 				continue
 		var start: Vector2 = first.position
 		var end: Vector2 = next.position
-		var unlocked: bool = Engine.is_editor_hint() or PD.profile.is_level_unlocked(next.level.id, DR.campaign)
+		var unlocked: bool = Engine.is_editor_hint() or PD.campaign.is_level_unlocked(next.level.id)
 		# Stop outside both illustrated rims; no dots show through their padding.
 		var start_clearance: float = LevelMarker.artwork_radius(first.level) + DOT_RADIUS + MARKER_GAP
 		var end_clearance: float = LevelMarker.artwork_radius(next.level) + DOT_RADIUS + MARKER_GAP

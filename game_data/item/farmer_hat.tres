@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/items/item_farmer_hat.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = "farmer_hat"
+display_name = "Соломенная шляпа"
+description = "Лёгкая защита для первых путешествий."
+defense_bonus = 1
+health_bonus = 2
+slot = 0
+price = 40
+texture = ExtResource("2")
+offset = Vector2(0, -22)
+hide_ears = true

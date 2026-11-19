@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://b5t8qbykp6acl"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_ka5nb"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/tide_wand.tres" id="7_wb4cx"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/tide_wand.tres" id="7_wb4cx"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/tide.tres" id="8_d3byo"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

@@ -28,12 +28,13 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	var profile_before: Dictionary = PD.profile.serialize()
+	PD.visit_level(DR.campaign.zones[0].levels[0].id)
+	var profile_before: Dictionary = PD.serialize()
 	_test_tiers()
 	_test_previous_rewards()
 	_test_star_icons()
 	await _test_layouts()
-	_check(PD.profile.serialize() == profile_before, "Formatting and displaying results cannot mutate the live profile")
+	_check(PD.serialize() == profile_before, "Formatting and displaying results cannot mutate the live profile")
 	AM.shutdown()
 	await get_tree().create_timer(0.15, true, false, true).timeout
 	print("Battle result: %d checks, %d failures" % [_checks, _failures])
@@ -51,12 +52,12 @@ func _session(level: CampaignLevelData, correct: int, total: int, won: bool = tr
 	return session
 
 
-func _data(session: BattleSession, profile: CampaignProfile = null) -> Dictionary:
-	var current: CampaignProfile = profile if profile != null else CampaignProfile.new()
+func _data(session: BattleSession, profile: StateFixture = null) -> Dictionary:
+	var current: StateFixture = profile if profile != null else StateFixture.new()
 	var access: Array[bool] = []
 	for index: int in DR.campaign.zones.size():
-		access.append(current.is_zone_unlocked(index, DR.campaign))
-	return BattleText.result(session, DR.campaign, current, access)
+		access.append(current.campaign.is_zone_unlocked(index))
+	return BattleText.result(session, current.campaign, access)
 
 
 func _test_tiers() -> void:
@@ -130,18 +131,18 @@ func _test_tiers() -> void:
 
 func _test_previous_rewards() -> void:
 	var level: CampaignLevelData = DR.campaign.zones[0].levels[0]
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.stars[level.id] = 3
+	var profile: StateFixture = StateFixture.new()
+	profile.campaign.level_ratings[level.id] = 3
 	var before: Dictionary = profile.serialize()
 	var data: Dictionary = _data(_session(level, 6, 10), profile)
 	_check(data.stars == 1 and data.tiers[0].unlocked and data.tiers[1].unlocked,
 		"A weaker replay distinguishes this attempt from already unlocked content")
 	_check(profile.serialize() == before, "Projecting current unlocks preserves saved records and ownership")
-	profile.owned_cosmetics.append(level.two_star_unlocks[0].id)
+	profile.campaign.owned_item_ids.append(level.two_star_unlocks[0].id)
 	data = _data(_session(level, 7, 10), profile)
 	_check(data.tiers[0].unlocked and data.tiers[1].unlocked
-		and profile.owned_cosmetics.has(level.two_star_unlocks[0].id)
-		and not profile.owned_skills.has(level.three_star_unlocks[0].id),
+		and profile.campaign.owned_item_ids.has(level.two_star_unlocks[0].id)
+		and not profile.campaign.owned_skill_ids.has(level.three_star_unlocks[0].id),
 		"Displaying unlocked content never implies that the item or skill was purchased")
 
 
@@ -180,12 +181,12 @@ func _test_layouts() -> void:
 		{"id": "two-skills-locked", "session": _session(gap, 6, 10)},
 		{"id": "below-90", "session": _session(level, 8999, 10000)},
 	]
-	var replay_profile: CampaignProfile = CampaignProfile.new()
-	replay_profile.stars[level.id] = 3
+	var replay_profile: StateFixture = StateFixture.new()
+	replay_profile.campaign.level_ratings[level.id] = 3
 	cases.append({"id": "replay", "session": _session(level, 6, 10), "profile": replay_profile})
-	var zone_profile: CampaignProfile = CampaignProfile.new()
+	var zone_profile: StateFixture = StateFixture.new()
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 6):
-		zone_profile.stars[lesson.id] = 1
+		zone_profile.campaign.level_ratings[lesson.id] = 1
 	cases.append({"id": "zone-unlocked", "session": _session(DR.campaign.zones[0].levels[6], 9, 10), "profile": zone_profile})
 	cases.append({"id": "legacy-boss", "session": _session(DR.campaign.zones[0].levels[6], 9, 10)})
 	cases.append({"id": "space-two-skills", "session": _session(DR.campaign.zones[3].levels[5], 9, 10)})
@@ -207,7 +208,7 @@ func _test_layouts() -> void:
 				total += tier.rewards.size()
 			_check(dialog.reward_rows.size() == total, "Each reward has its own table row, including both three-star skills")
 			for row: BattleResultRow in dialog.reward_rows:
-				var content_name: String = (row.content as CosmeticData).display_name if row.content is CosmeticData else (row.content as SkillData).display_name
+				var content_name: String = (row.content as ItemData).display_name if row.content is ItemData else (row.content as SkillData).display_name
 				_check(row.data.rewards.has(row.content) and _star_count(row.stars) == row.data.stars,
 					"Each table row has the exact reward and two or three real star icons")
 				_check(row.reward_icon.artwork.material == (null if row.data.unlocked else LevelReward.CONCEALED)

@@ -42,7 +42,7 @@ func _config() -> BattleData:
 
 func _session() -> BattleSession:
 	var session: BattleSession = BattleSession.new()
-	session.start(_config(), 1, 42, [DR.skills["fireball"], DR.skills["heal"], DR.skills["meteor"]], DR.player.skill_slots)
+	session.start(_config(), 1, 42, [DR.skills["fireball"], DR.skills["heal"], DR.skills["meteor"]], DR.player_template.skill_slots)
 	session.finish_boss_entry()
 	return session
 
@@ -165,7 +165,7 @@ func _test_presentation() -> void:
 		and silhouette.size.y * standing_art.scale.y > 520.0,
 		"Raising the boss preserves its enlarged two-row size without rescaling the rig or fighter")
 	# Actually knock down the boss with an area card while its guards survive.
-	level.start(_config(), [DR.skills["fireball"], DR.skills["heal"], DR.skills["meteor"]], DR.player.skill_slots)
+	level.start(_config(), [DR.skills["fireball"], DR.skills["heal"], DR.skills["meteor"]], DR.player_template.skill_slots)
 	await _wait_for(func() -> bool: return level.session.state == Constants.BattleState.AWAITING_ANSWER)
 	level.session.enemy_health[BOSS] = 1
 	level.session.charges[2] = level.session.slot_rules[2].threshold
@@ -224,7 +224,7 @@ func _test_presentation() -> void:
 	_check(not replayed[0] and level.session.player_health < poisoned_health,
 		"Nature poison still damages the player without repeating leaf particles")
 	# Restart a fresh perfect run to review phase three and final defeat safely.
-	level.start(_config(), DR.player.default_skills, DR.player.skill_slots)
+	level.start(_config(), StateFixture.default_skills(), DR.player_template.skill_slots)
 	var captured_three: bool = false
 	var safety: int = 0
 	while not level.session.is_finished() and safety < 100:

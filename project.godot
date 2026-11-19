@@ -28,7 +28,7 @@ buses/default_bus_layout="res://game_kit/resources/default_audio_bus_layout.tres
 SB="*res://autoloads/signal_bus.gd"
 DR="*res://autoloads/data_registry.gd"
 SD="*res://autoloads/save_data.gd"
-PD="*res://autoloads/player_data.gd"
+PD="*res://autoloads/player_state.gd"
 AM="*res://autoloads/audio_manager.gd"
 
 [debug]

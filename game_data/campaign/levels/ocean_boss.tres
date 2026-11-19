@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://b6x7tad78e081"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_qmjup"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/ocean/depths_crown.tres" id="12_s8tkt"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/depths_crown.tres" id="12_s8tkt"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/ocean_call.tres" id="13_f7kbv"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/ocean_boss.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

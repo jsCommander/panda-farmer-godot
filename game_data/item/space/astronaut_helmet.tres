@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_1o5hd"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/astronaut_helmet.png" id="2_ause7"]
+
+[resource]
+script = ExtResource("1_1o5hd")
+display_name = "Шлем астронавта"
+description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+price = 240
+texture = ExtResource("2_ause7")
+offset = Vector2(5, 75)
+item_scale = Vector2(1.1, 0.95)
+hide_ears = true
+strength_bonus = 3
+defense_bonus = 3
+health_bonus = 3
+id = "space_astronaut_helmet"

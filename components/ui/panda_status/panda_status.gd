@@ -28,8 +28,8 @@ class_name PandaStatus extends HBoxContainer
 
 # --- @onready ---
 
-@onready var coins_icon: TextureRect = %CoinsIcon
-@onready var coins_value: Label = %CoinsValue
+@onready var money_icon: TextureRect = %MoneyIcon
+@onready var money_value: Label = %MoneyValue
 @onready var health_row: HBoxContainer = %Health
 @onready var health_value: Label = %HealthValue
 @onready var attack_value: Label = %AttackValue
@@ -55,20 +55,20 @@ func _on_data_changed() -> void:
 # --- Public ---
 
 func coin_target() -> Vector2:
-	return coins_icon.get_global_rect().get_center()
+	return money_icon.get_global_rect().get_center()
 
 
 func reset_coin_flash() -> void:
 	if _coin_flash != null:
 		_coin_flash.kill()
-	coins_value.modulate = Color.WHITE
+	money_value.modulate = Color.WHITE
 
 
 func flash_coins() -> void:
 	reset_coin_flash()
-	coins_value.modulate = Color("e4a42e")
+	money_value.modulate = Color("e4a42e")
 	_coin_flash = create_tween()
-	_coin_flash.tween_property(coins_value, "modulate", Color.WHITE, 0.2)
+	_coin_flash.tween_property(money_value, "modulate", Color.WHITE, 0.2)
 
 # --- Private ---
 
@@ -81,4 +81,4 @@ func _render() -> void:
 		health_value.text = "%d/%d" % [data.health, data.max_health] if show_current_health else str(data.max_health)
 	attack_value.text = str(data.attack) if data != null else "—"
 	defense_value.text = str(data.defense) if data != null else "—"
-	coins_value.text = str(data.coins) if data != null else "—"
+	money_value.text = str(data.money) if data != null else "—"

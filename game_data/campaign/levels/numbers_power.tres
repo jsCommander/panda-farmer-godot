@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cs6yf0ogb1npa"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_noych"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/necromancer_lantern.tres" id="7_0ewdm"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/necromancer_lantern.tres" id="7_0ewdm"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_helper.tres" id="8_xuljd"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

@@ -19,7 +19,7 @@ func _ready() -> void:
 func _run() -> void:
 	var battle: bool = "--battle" in OS.get_cmdline_user_args()
 	var window_close: bool = "--window-close" in OS.get_cmdline_user_args()
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	PD.selected_level_id = ""
 	var level: BaseLevel = load(Constants.BATTLE_SCENE if battle else Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(level)

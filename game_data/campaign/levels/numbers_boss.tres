@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://de78lalpxassh"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_o8mmo"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/soul_keeper_hood.tres" id="12_si0n2"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_keeper_hood.tres" id="12_si0n2"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="13_juoc5"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers_boss.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

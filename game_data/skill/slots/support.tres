@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/heal.png" id="art"]
 [resource]
 script = ExtResource("1")
+id = "support"
+skill_id = "heal"
 kind = 1
 display_name = "Поддержка"
 icon_texture = ExtResource("art")

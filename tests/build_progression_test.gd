@@ -44,37 +44,40 @@ func _run() -> void:
 
 
 func _test_unlocks() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	PD.profile.coins = 10000
+	PD.restore({})
+	PD.player.money = 10000
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		PD.profile.stars[level.id] = 3 if level.id != "meadow" else 0
-	var before: Dictionary = PD.profile.serialize()
-	SB.cosmetic_purchase_requested.emit("rootbreaker")
-	SB.skill_purchase_requested.emit("heavy_root")
-	_check(PD.profile.serialize() == before, "Perfect ratings on other levels cannot replace this level's result")
-	PD.profile.stars["meadow"] = 2
-	SB.cosmetic_purchase_requested.emit("rootbreaker")
-	_check(PD.profile.owned_cosmetics.has("rootbreaker") and PD.profile.coins == 9940,
+		PD.campaign.level_ratings[level.id] = 3 if level.id != "meadow" else 0
+	StateFixture.refresh_live()
+	var before: Dictionary = PD.serialize()
+	SB.item_purchase_requested.emit("rootbreaker", "hand")
+	SB.skill_purchase_requested.emit("heavy_root", "attack")
+	_check(PD.serialize() == before, "Perfect ratings on other levels cannot replace this level's result")
+	PD.campaign.level_ratings["meadow"] = 2
+	StateFixture.refresh_live()
+	SB.item_purchase_requested.emit("rootbreaker", "hand")
+	_check(PD.campaign.owned_item_ids.has("rootbreaker") and PD.player.money == 9940,
 		"Two stars unlock the item, but buying still spends its coin price")
-	before = PD.profile.serialize()
-	SB.skill_purchase_requested.emit("heavy_root")
-	_check(PD.profile.serialize() == before, "Two stars do not unlock the three-star skill")
-	PD.profile.stars["meadow"] = 3
-	SB.skill_purchase_requested.emit("heavy_root")
-	_check(PD.profile.owned_skills.has("heavy_root") and PD.profile.coins == 9870
-		and PD.profile.skill_slots[0] == "heavy_root", "Three stars unlock the skill for an explicit coin purchase and assignment")
-	_check(PD.profile.stars["meadow"] == 3, "Purchases never spend stars")
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	before = PD.serialize()
+	SB.skill_purchase_requested.emit("heavy_root", "attack")
+	_check(PD.serialize() == before, "Two stars do not unlock the three-star skill")
+	PD.campaign.level_ratings["meadow"] = 3
+	StateFixture.refresh_live()
+	SB.skill_purchase_requested.emit("heavy_root", "attack")
+	_check(PD.campaign.owned_skill_ids.has("heavy_root") and PD.player.money == 9870
+		and PD.player.skill_slots[0].skill_id == "heavy_root", "Three stars unlock the skill for an explicit coin purchase and assignment")
+	_check(PD.campaign.level_ratings["meadow"] == 3, "Purchases never spend stars")
+	PD.restore({})
 	for level: CampaignLevelData in DR.campaign.zones[0].levels:
-		PD.profile.stars[level.id] = 1
-	_check(PD.profile.completed_levels(DR.campaign.zones[0]) == 7 and PD.profile.is_zone_unlocked(1, DR.campaign),
+		PD.campaign.level_ratings[level.id] = 1
+	_check(PD.campaign.completed_levels(DR.campaign.zones[0]) == 7 and PD.campaign.is_zone_unlocked(1),
 		"Seven one-star wins, including the boss, open zone two without a cumulative gate")
-	PD.profile.stars["forest_boss"] = 0
-	_check(not PD.profile.is_zone_unlocked(1, DR.campaign), "The previous boss remains a required one-star completion")
+	PD.campaign.level_ratings["forest_boss"] = 0
+	_check(not PD.campaign.is_zone_unlocked(1), "The previous boss remains a required one-star completion")
 	_check(DR.ordinary_attacks().size() == 4, "Four ordinary attacks are available independently of charged slots")
 	for skill: SkillData in DR.ordinary_attacks():
-		SB.skill_equip_requested.emit(-1, skill.id)
-		_check(PD.profile.ordinary_attack == skill.id and PD.profile.skill_slots.size() == 3,
+		SB.skill_equip_requested.emit("", skill.id)
+		_check(PD.player.basic_attack_id == skill.id and PD.player.skill_slots.size() == 3,
 			"A free ordinary attack occupies no fourth charged slot: " + skill.id)
 	for level: CampaignLevelData in DR.campaign.zones[0].levels:
 		_check(level.all_unlocks().size() == (3 if level.id == "forest_gaps" else 2), "Every forest level directly references its exact unlocks: " + level.id)
@@ -177,7 +180,7 @@ func _test_pet_views() -> void:
 
 
 func _test_shop() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
@@ -187,7 +190,7 @@ func _test_shop() -> void:
 	var shop: BaseDialog = map.dialog_manager.current_dialog
 	shop.select_item("grove_call")
 	await _layout()
-	_check(shop.item_name.text == DR.cosmetics["grove_call"].display_name and shop.item_icon.material == CatalogTile.CONCEALED,
+	_check(shop.item_name.text == DR.items["grove_call"].display_name and shop.item_icon.material == CatalogTile.CONCEALED,
 		"A locked item keeps its actual name above a black silhouette")
 	_check(shop.item_description.text.contains("Лесные запасы") and shop.item_description.text.contains("2★"),
 		"A locked item puts its exact source/result in the description")
@@ -195,14 +198,19 @@ func _test_shop() -> void:
 		"Closed summoning stats are questions; there is no redundant unavailable action")
 	await _capture("shop-locked-summoner-item")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels:
-		PD.profile.stars[lesson.id] = 3
+		PD.campaign.level_ratings[lesson.id] = 3
+	StateFixture.refresh_live()
 	for id: String in FOREST_ITEMS:
 		shop.select_item(id)
 		await _layout()
 		_check(shop.panda_preview.rig.head_item.material == null and shop.panda_preview.rig.hand_item.material == null,
 			"Unowned preview uses the actual art without concealment: " + id)
 		await _capture("equipment-fit-" + id)
-	PD.profile.stars.clear()
+	for lesson: CampaignLevelData in DR.campaign.all_levels():
+		PD.campaign.level_ratings[lesson.id] = 0
+	PD.campaign.unlocked_item_ids.clear()
+	PD.campaign.unlocked_skill_ids.clear()
+	StateFixture.refresh_live()
 	shop.select_tab(1)
 	var loadout: SkillLoadout = shop.get_node("%LoadoutPanel")
 	_check(loadout._selected_slot == -1 and loadout.ordinary_button.get_index() == 0
@@ -212,7 +220,7 @@ func _test_shop() -> void:
 	_check(loadout._buttons.size() == 4, "Ordinary-attack selector shows exactly the four free options")
 	loadout.select_skill("weakening_strike")
 	loadout.skill_action.pressed.emit()
-	_check(PD.profile.ordinary_attack == "weakening_strike", "The selector assigns the ordinary attack through the profile system")
+	_check(PD.player.basic_attack_id == "weakening_strike", "The selector assigns the ordinary attack through the player state system")
 	await _capture("shop-ordinary-attacks")
 	loadout.select_slot(0)
 	loadout.select_skill("summon_grove")
@@ -226,15 +234,16 @@ func _test_shop() -> void:
 
 
 func _test_pet_battle() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
-	PD.profile.coins = 10000
+	PD.restore({})
+	PD.player.money = 10000
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		PD.profile.stars[level.id] = 3
-	SB.cosmetic_purchase_requested.emit("grove_call")
-	SB.cosmetic_purchase_requested.emit("shepherd_hood")
-	SB.skill_purchase_requested.emit("summon_grove")
-	SB.skill_purchase_requested.emit("wild_growth")
-	SB.skill_equip_requested.emit(-1, "weakening_strike")
+		PD.campaign.level_ratings[level.id] = 3
+	StateFixture.refresh_live()
+	SB.item_purchase_requested.emit("grove_call", "hand")
+	SB.item_purchase_requested.emit("shepherd_hood", "head")
+	SB.skill_purchase_requested.emit("summon_grove", "attack")
+	SB.skill_purchase_requested.emit("wild_growth", "ultimate")
+	SB.skill_equip_requested.emit("", "weakening_strike")
 	var level: BattleLevel = load(Constants.BATTLE_SCENE).instantiate()
 	level.use_campaign_selection = false
 	level.record_rewards = false

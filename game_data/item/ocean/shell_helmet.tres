@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_so76n"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/shell_helmet.png" id="2_liuke"]
+
+[resource]
+script = ExtResource("1_so76n")
+display_name = "Панцирный шлем"
+description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+price = 190
+texture = ExtResource("2_liuke")
+offset = Vector2(45, -5)
+item_scale = Vector2(1.0, 0.65)
+hide_ears = true
+strength_bonus = 2
+defense_bonus = 2
+health_bonus = 2
+id = "ocean_shell_helmet"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_68itw"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/corrosion_emitter.png" id="2_78wb2"]
+
+[resource]
+script = ExtResource("1_68itw")
+display_name = "Коррозионный излучатель"
+description = "Магия для периодического урона и заклинаний; без классовых ограничений."
+slot = 1
+price = 120
+texture = ExtResource("2_78wb2")
+offset = Vector2(6.029, -36.228)
+item_scale = Vector2(0.62, 0.62)
+rotation_degrees = 1.449
+health_bonus = 1
+magic_bonus = 3
+id = "robots_corrosion_emitter"

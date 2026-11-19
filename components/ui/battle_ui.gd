@@ -29,7 +29,7 @@ var _battle_config: BattleData
 func _ready() -> void:
 	super._ready()
 	panda_status.data = panda_data
-	SB.profile_changed.connect(_on_profile_changed)
+	SB.player_changed.connect(_on_player_changed)
 	SB.battle_started.connect(_on_battle_started)
 	SB.question_changed.connect(_on_question_changed)
 	SB.battle_changed.connect(_on_battle_changed)
@@ -46,7 +46,7 @@ func _ready() -> void:
 
 # --- Handlers ---
 
-func _on_profile_changed() -> void:
+func _on_player_changed() -> void:
 	# A purchase/reward notification must not overwrite live combat stats.
 	_refresh_wallet()
 
@@ -121,7 +121,7 @@ func _on_skill_presented(activation: SkillActivation) -> void:
 # --- Private ---
 
 func _refresh_wallet() -> void:
-	panda_data.coins = PD.profile.coins
+	panda_data.money = PD.player.money
 
 
 func _show_player_defense(armor: int) -> void:

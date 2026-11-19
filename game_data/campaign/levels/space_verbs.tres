@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c2rwo710bdav4"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_fmxio"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/eclipse_wand.tres" id="7_iae0s"]
+[ext_resource type="Resource" path="res://game_data/item/space/eclipse_wand.tres" id="7_iae0s"]
 [ext_resource type="Resource" path="res://game_data/skill/space/cosmic_erosion.tres" id="8_61lpi"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

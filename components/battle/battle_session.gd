@@ -124,7 +124,8 @@ func start(data: BattleData, run_id: int, random_seed: int = -1,
 	offensive_skills_triggered = 0
 	skills = loadout.duplicate()
 	slot_rules = slots.duplicate()
-	charges.assign([0, 0, 0])
+	charges.resize(slot_rules.size())
+	charges.fill(0)
 	hint_visible = false
 	defeated_count = 0
 	kill_coins_earned = 0
@@ -191,13 +192,18 @@ func answer(slot: int) -> BattleTurn:
 			result.pet_target_slot = pet_target
 			result.pet_damage = pet_hit.damage[pet_target]
 	result.pet_enemy_health = enemy_health.duplicate()
-	if _last_correct:
-		_charge_slot(Constants.SkillKind.ATTACK)
-		_charge_slot(Constants.SkillKind.ULTIMATE)
-	else:
-		if not is_skill_ready(Constants.SkillKind.ULTIMATE):
-			charges[Constants.SkillKind.ULTIMATE] = 0
-		_charge_slot(Constants.SkillKind.SUPPORT)
+	for index: int in slot_rules.size():
+		var rule: SkillSlotData = slot_rules[index]
+		if rule == null:
+			continue
+		if _last_correct and rule.kind in [Constants.SkillKind.ATTACK, Constants.SkillKind.ULTIMATE]:
+			_charge_slot(index)
+		elif not _last_correct:
+			if rule.kind == Constants.SkillKind.ULTIMATE and not is_skill_ready(index):
+				charges[index] = 0
+			elif rule.kind == Constants.SkillKind.SUPPORT:
+				_charge_slot(index)
+	if not _last_correct:
 		result.counter_targets_pet = pet != null and pet.actor.health > 0
 		var victim: BattleCombatantState = pet.actor if result.counter_targets_pet else _player
 		var opponents: Array[BattleCombatantState] = [victim]
@@ -376,6 +382,8 @@ func skill_targets(slot: int) -> Array[int]:
 	if slot < 0 or slot >= skills.size() or state != Constants.BattleState.AWAITING_ANSWER:
 		return result
 	var skill: SkillData = skills[slot]
+	if skill == null:
+		return result
 	var target: int = SkillEffectResolver.select_target(skill, _enemies, target_slot())
 	for effect: SkillEffectData in skill.effects:
 		if effect.target in [SkillEffectData.Target.SELF, SkillEffectData.Target.PET]:
@@ -485,7 +493,7 @@ func _charge_slot(index: int) -> void:
 		return
 	var skill: SkillData = skills[index]
 	var rule: SkillSlotData = slot_rules[index]
-	if skill == null or rule == null or skill.slot == null or skill.slot.kind != rule.kind or rule.kind != index or rule.threshold <= 0:
+	if skill == null or rule == null or skill.slot == null or skill.slot.kind != rule.kind or rule.threshold <= 0:
 		return
 	charges[index] = mini(charges[index] + 1, rule.threshold)
 

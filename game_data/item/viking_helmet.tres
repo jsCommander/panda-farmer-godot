@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/items/item_viking_helmet.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = "viking_helmet"
+display_name = "Шлем викинга"
+description = "Крепкий шлем постоянно снижает урон и повышает запас здоровья."
+defense_bonus = 2
+health_bonus = 4
+slot = 0
+price = 100
+texture = ExtResource("2")
+offset = Vector2(-15, -60)
+hide_ears = true

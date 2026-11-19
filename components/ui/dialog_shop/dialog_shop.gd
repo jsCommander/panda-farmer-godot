@@ -16,7 +16,7 @@ const GROUP: PackedScene = preload("res://components/ui/catalog_group.tscn")
 @onready var item_action: Button = %ItemAction
 @onready var item_groups: VBoxContainer = %ItemGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
-@onready var shop_coins: Label = %ShopCoins
+@onready var shop_money: Label = %ShopMoney
 @onready var item_name: Label = %ItemName
 @onready var item_icon: TextureRect = %ItemIcon
 @onready var item_description: Label = %ItemDescription
@@ -55,10 +55,10 @@ func _ready() -> void:
 	_add_group("", "Общее")
 	for zone: ZoneData in DR.campaign.zones:
 		_add_group(zone.id, zone.display_name)
-	var items: Array[CosmeticData] = []
-	items.assign(DR.cosmetics.values())
-	items.sort_custom(func(a: CosmeticData, b: CosmeticData) -> bool: return a.price < b.price)
-	for item: CosmeticData in items:
+	var items: Array[ItemData] = []
+	items.assign(DR.items.values())
+	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
+	for item: ItemData in items:
 		var tile: CatalogTile = TILE.instantiate()
 		tile.custom_minimum_size = Vector2(112, 112)
 		tile.show_ownership = true
@@ -67,16 +67,18 @@ func _ready() -> void:
 		tile.pressed.connect(select_item.bind(item.id))
 		_buttons[item.id] = tile
 	_selected_id = items[0].id
-	for item: CosmeticData in items:
-		if PD.profile.owned_cosmetics.has(item.id):
+	for item: ItemData in items:
+		if PD.campaign.owned_item_ids.has(item.id):
 			_selected_id = item.id
 			break
-	for slot: int in [Constants.CosmeticSlot.HAND, Constants.CosmeticSlot.HEAD]:
-		var equipped_id: String = PD.profile.equipped_cosmetics.get(slot, "")
+	# Prefer the hand item, preserving the catalog's initial selection.
+	for kind: int in [Constants.EquipmentSlotKind.HAND, Constants.EquipmentSlotKind.HEAD]:
+		var slot: EquipmentSlotData = PD.player.equipment_slot_for_kind(kind)
+		var equipped_id: String = slot.item_id if slot != null else ""
 		if _buttons.has(equipped_id):
 			_selected_id = equipped_id
 			break
-	SB.profile_changed.connect(_on_profile_changed)
+	SB.player_changed.connect(_on_player_changed)
 	select_tab(initial_tab)
 	_refresh()
 	close_button.grab_focus()
@@ -85,19 +87,22 @@ func _ready() -> void:
 
 # --- Handlers ---
 
-func _on_profile_changed() -> void:
+func _on_player_changed() -> void:
 	if is_inside_tree() and not _closing:
 		_refresh()
 
 
 func _on_item_action_pressed() -> void:
-	var item: CosmeticData = DR.cosmetics[_selected_id]
-	if not PD.profile.owned_cosmetics.has(item.id):
-		SB.cosmetic_purchase_requested.emit(item.id)
-	elif PD.profile.equipped_cosmetics.get(item.slot) == item.id:
-		SB.cosmetic_unequip_requested.emit(item.slot)
+	var item: ItemData = DR.items[_selected_id]
+	var slot: EquipmentSlotData = PD.player.equipment_slot_for_kind(item.slot)
+	if slot == null:
+		return
+	if not PD.campaign.owned_item_ids.has(item.id):
+		SB.item_purchase_requested.emit(item.id, slot.id)
+	elif slot.item_id == item.id:
+		SB.item_unequip_requested.emit(slot.id)
 	else:
-		SB.cosmetic_equip_requested.emit(item.id)
+		SB.item_equip_requested.emit(item.id, slot.id)
 
 # --- Public ---
 
@@ -127,51 +132,51 @@ func _scroll_to_selection() -> void:
 		await get_tree().process_frame
 	if not is_inside_tree():
 		return
-	catalog_scroll.ensure_control_visible(_groups[ProgressionUtils.zone_id(DR.cosmetics[_selected_id], DR.campaign)].heading)
+	catalog_scroll.ensure_control_visible(_groups[ProgressionUtils.zone_id(DR.items[_selected_id], PD.campaign)].heading)
 	catalog_scroll.ensure_control_visible(_buttons[_selected_id])
 
 
 func _refresh() -> void:
-	shop_coins.text = str(PD.profile.coins)
+	shop_money.text = str(PD.player.money)
 	for id: String in _buttons:
-		var item: CosmeticData = DR.cosmetics[id]
-		var item_owned: bool = PD.profile.owned_cosmetics.has(id)
-		var item_known: bool = item_owned or PD.profile.is_content_unlocked(item, DR.campaign)
+		var item: ItemData = DR.items[id]
+		var item_owned: bool = PD.campaign.owned_item_ids.has(id)
+		var item_known: bool = item_owned or PD.campaign.is_content_unlocked(item)
 		_buttons[id].configure(item.texture, item.display_name, not item_known,
-			PD.profile.equipped_cosmetics.get(item.slot) == id, item_owned, true)
+			PD.player.is_item_equipped(id), item_owned, true)
 		_buttons[id].set_pressed_no_signal(id == _selected_id)
-	var selected: CosmeticData = DR.cosmetics[_selected_id]
-	var owned: bool = PD.profile.owned_cosmetics.has(_selected_id)
-	var equipped: bool = PD.profile.equipped_cosmetics.get(selected.slot) == _selected_id
-	var unlocked: bool = owned or PD.profile.is_content_unlocked(selected, DR.campaign)
+	var selected: ItemData = DR.items[_selected_id]
+	var owned: bool = PD.campaign.owned_item_ids.has(_selected_id)
+	var equipped: bool = PD.player.is_item_equipped(_selected_id)
+	var unlocked: bool = owned or PD.campaign.is_content_unlocked(selected)
 	item_name.text = selected.display_name
 	item_icon.texture = selected.texture
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
 	item_description.text = "" if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
 	item_description.visible = not item_description.text.is_empty()
 	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")
-	_show_bonus(item_attack_stat, item_attack, selected.attack_bonus, unlocked, "Сила")
+	_show_bonus(item_attack_stat, item_attack, selected.strength_bonus, unlocked, "Сила")
 	_show_bonus(item_defense_stat, item_defense, selected.defense_bonus, unlocked, "Защита")
 	_show_secondary_bonus(item_magic, Constants.CombatStat.MAGIC, selected.magic_bonus, unlocked)
 	_show_secondary_bonus(item_summoning, Constants.CombatStat.SUMMONING, selected.summoning_bonus, unlocked)
 	item_action.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % selected.price
 	item_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
 	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % selected.price
-	var missing_coins: int = maxi(0, selected.price - PD.profile.coins)
+	var missing_money: int = maxi(0, selected.price - PD.player.money)
 	item_action.visible = unlocked
-	item_action.tooltip_text = "Не хватает %d монет" % missing_coins if not owned and missing_coins > 0 else ""
-	item_action.disabled = not owned and (missing_coins > 0 or not unlocked)
-	var preview_items: Dictionary[int, String] = PD.profile.equipped_cosmetics.duplicate()
+	item_action.tooltip_text = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
+	var target: EquipmentSlotData = PD.player.equipment_slot_for_kind(selected.slot)
+	item_action.disabled = target == null or (not owned and (missing_money > 0 or not unlocked))
+	var preview_items: Dictionary[int, String] = PD.player.equipped_items()
 	preview_items[selected.slot] = _selected_id
 	panda_preview.configure(preview_items, -1 if unlocked else selected.slot)
-	var stats: CombatantData = EquipmentUtils.player_stats(DR.player, PD.profile, DR.cosmetics)
-	var current: Vector3i = Vector3i(stats.max_health, stats.attack,
-		stats.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics))
-	var previous: CosmeticData = DR.cosmetics.get(PD.profile.equipped_cosmetics.get(selected.slot, ""))
+	var stats: PlayerStats = PD.player.stats
+	var current: Vector3i = Vector3i(stats.value("max_health"), stats.value("strength"), stats.value("defense"))
+	var previous: ItemData = DR.items.get(target.item_id) if target != null else null
 	var delta: Vector3i = Vector3i.ZERO
-	delta = Vector3i(selected.health_bonus, selected.attack_bonus, selected.defense_bonus)
+	delta = Vector3i(selected.health_bonus, selected.strength_bonus, selected.defense_bonus)
 	if previous != null:
-		delta -= Vector3i(previous.health_bonus, previous.attack_bonus, previous.defense_bonus)
+		delta -= Vector3i(previous.health_bonus, previous.strength_bonus, previous.defense_bonus)
 	equipment_health_stat.configure("Здоровье", preload("res://assets/battle/icons/rough/heart.png"),
 		current.x, delta.x, unlocked)
 	equipment_attack_stat.configure("Сила", SkillText.stat_icon(Constants.CombatStat.STRENGTH),
@@ -179,10 +184,10 @@ func _refresh() -> void:
 	equipment_defense_stat.configure("Защита", preload("res://assets/battle/icons/rough/defense.png"),
 		current.z, delta.z, unlocked)
 	equipment_magic.configure("Магия", SkillText.stat_icon(Constants.CombatStat.MAGIC),
-		stats.magic,
+		stats.value("magic"),
 		selected.magic_bonus - (previous.magic_bonus if previous != null else 0), unlocked)
 	equipment_summoning.configure("Призыв", SkillText.stat_icon(Constants.CombatStat.SUMMONING),
-		stats.summoning,
+		stats.value("summoning"),
 		selected.summoning_bonus - (previous.summoning_bonus if previous != null else 0), unlocked)
 
 

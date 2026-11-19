@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3]
+
+[ext_resource type="Script" path="res://game_data/player/player_data.gd" id="player"]
+[ext_resource type="Script" path="res://game_data/stat/stat_data.gd" id="stat"]
+[ext_resource type="Script" path="res://game_data/player/equipment_slot_data.gd" id="equipment"]
+[ext_resource type="Script" path="res://game_data/skill/skill_slot_data.gd" id="slot_type"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="attack"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="support"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="ultimate"]
+
+[sub_resource type="Resource" id="health"]
+script = ExtResource("stat")
+id = "max_health"
+display_name = "Здоровье"
+value = 5
+
+[sub_resource type="Resource" id="strength"]
+script = ExtResource("stat")
+id = "strength"
+display_name = "Сила"
+value = 5
+
+[sub_resource type="Resource" id="defense"]
+script = ExtResource("stat")
+id = "defense"
+display_name = "Защита"
+value = 0
+
+[sub_resource type="Resource" id="magic"]
+script = ExtResource("stat")
+id = "magic"
+display_name = "Магия"
+value = 1
+
+[sub_resource type="Resource" id="summoning"]
+script = ExtResource("stat")
+id = "summoning"
+display_name = "Призыв"
+value = 1
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("equipment")
+id = "head"
+kind = 0
+
+[sub_resource type="Resource" id="hand"]
+script = ExtResource("equipment")
+id = "hand"
+kind = 1
+
+[resource]
+script = ExtResource("player")
+base_stats = Array[ExtResource("stat")]([SubResource("health"), SubResource("strength"), SubResource("defense"), SubResource("magic"), SubResource("summoning")])
+equipment_slots = Array[ExtResource("equipment")]([SubResource("head"), SubResource("hand")])
+skill_slots = Array[ExtResource("slot_type")]([ExtResource("attack"), ExtResource("support"), ExtResource("ultimate")])

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dhst6i5ieai8w"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_n7ric"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/bone_hammer.tres" id="7_e5wm5"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_hammer.tres" id="7_e5wm5"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/bonebreaker.tres" id="8_fwbfb"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

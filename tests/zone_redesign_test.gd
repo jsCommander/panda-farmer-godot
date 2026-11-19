@@ -35,8 +35,8 @@ func _run() -> void:
 
 
 func _test_content_and_math() -> void:
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	var profile: StateFixture = StateFixture.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.items)
 	for zone_index: int in DR.campaign.zones.size():
 		var zone: ZoneData = DR.campaign.zones[zone_index]
 		var items: int = 0
@@ -63,21 +63,23 @@ func _test_content_and_math() -> void:
 							"Addition/subtraction operands and results stay through forty")
 			_check(level.all_unlocks().size() == (3 if zone.levels.find(level) == 5 else 2), "Each lesson directly exposes its exact unlocks: " + level.id)
 			for content: BaseGameData in level.all_unlocks():
-				items += int(content is CosmeticData)
+				items += int(content is ItemData)
 				skills += int(content is SkillData)
 				var rating: int = level.unlock_rating(content)
-				_check(rating == (2 if content is CosmeticData else 3), "Equipment is a two-star unlock; skills need three stars")
-				_check(not profile.is_content_unlocked(content, DR.campaign), "Content cannot unlock from another lesson's stars")
-				profile.stars[level.id] = rating - 1
-				_check(not profile.is_content_unlocked(content, DR.campaign), "A lower rating cannot unlock this Resource: " + content.id)
-				profile.stars[level.id] = rating
-				_check(profile.is_content_unlocked(content, DR.campaign), "Its own exact result unlocks the Resource: " + content.id)
-				profile.stars[level.id] = 0
+				_check(rating == (2 if content is ItemData else 3), "Equipment is a two-star unlock; skills need three stars")
+				_check(not profile.campaign.is_content_unlocked(content), "Content cannot unlock from another lesson's stars")
+				profile.campaign.level_ratings[level.id] = rating - 1
+				profile.campaign.refresh_unlocks(DR.items, DR.skills)
+				_check(not profile.campaign.is_content_unlocked(content), "A lower rating cannot unlock this Resource: " + content.id)
+				profile.campaign.level_ratings[level.id] = rating
+				profile.campaign.refresh_unlocks(DR.items, DR.skills)
+				_check(profile.campaign.is_content_unlocked(content), "Its own exact result unlocks the Resource: " + content.id)
+				profile.restore({})
 		_check(items == 7 and skills == 8 and math_levels == 1, "Each zone has seven items, eight charged skills and exactly one math lesson: " + zone.id)
 		_check(DR.zone_enemies(zone).size() == 7, "Six species and one boss remain grouped in the codex: " + zone.id)
 	_check(DR.campaign.zones[4].display_name == "Некрополь" and not DR.campaign.zones[4].levels[6].topic_tag.contains("математ"),
 		"The final island and its verbal boss are Necropolis")
-	_check(DR.skills["basic_summon"].price == 0 and profile.is_content_unlocked(DR.skills["basic_summon"], DR.campaign)
+	_check(DR.skills["basic_summon"].price == 0 and profile.campaign.is_content_unlocked(DR.skills["basic_summon"])
 		and DR.skills["basic_pet_power"].price == 0, "The summoner's basic gameplay never requires a three-star achievement")
 
 
@@ -87,7 +89,7 @@ func _test_bosses() -> void:
 		var config: BattleData = level.create_encounter()
 		_check(config.boss_phases.size() == 3 and config.waves == null and config.validate().is_empty(), "Each boss has three valid consecutive groups: " + zone.id)
 		var session: BattleSession = BattleSession.new()
-		session.start(config, 1, 42, DR.player.default_skills, DR.player.skill_slots)
+		session.start(config, 1, 42, StateFixture.default_skills(), DR.player_template.skill_slots)
 		for phase_index: int in 3:
 			_check(session.finish_boss_entry(), "The phase summons its helpers before answers become available")
 			var phase: BossPhaseData = config.boss_phases[phase_index]
@@ -112,9 +114,9 @@ func _test_bosses() -> void:
 
 
 func _test_catalogs() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	for id: String in DR.enemies:
-		PD.profile.encountered_enemies[id] = 1
+		PD.campaign.encountered_enemy_ids.append(id)
 	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
@@ -125,7 +127,7 @@ func _test_catalogs() -> void:
 	_check(shop.item_groups.get_child_count() == 6 and shop.find_children("*", "OptionButton", true, false).is_empty(),
 		"The shop lists common content and five location groups directly, without zone selectors")
 	for zone: ZoneData in DR.campaign.zones:
-		var item: CosmeticData = zone.levels[3].two_star_unlocks[0] as CosmeticData
+		var item: ItemData = zone.levels[3].two_star_unlocks[0] as ItemData
 		shop.select_item(item.id)
 		await _layout()
 		var group: CatalogGroup = shop._groups[zone.id]
@@ -138,8 +140,8 @@ func _test_catalogs() -> void:
 			"The catalog scrolls to the selected item's actual location group")
 		await _capture("shop-" + zone.id)
 		for lesson: CampaignLevelData in zone.levels:
-			var equipment: CosmeticData = lesson.two_star_unlocks[0] as CosmeticData
-			PD.profile.owned_cosmetics.append(equipment.id)
+			var equipment: ItemData = lesson.two_star_unlocks[0] as ItemData
+			PD.campaign.owned_item_ids.append(equipment.id)
 			shop.select_item(equipment.id)
 			await _layout()
 			_check(shop.panda_preview.rig.head_item.material == null and shop.panda_preview.rig.hand_item.material == null,
@@ -182,16 +184,17 @@ func _test_catalogs() -> void:
 
 
 func _test_battle_views() -> void:
-	PD.profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	PD.restore({})
 	for zone: ZoneData in DR.campaign.zones:
 		var summon: SkillData = zone.levels[3].three_star_unlocks[0] as SkillData
 		var ultimate: SkillData = zone.levels[6].three_star_unlocks[0] as SkillData
-		PD.profile.owned_skills.append_array([summon.id, ultimate.id])
-		PD.profile.skill_slots.assign([summon.id, "heal", ultimate.id])
+		PD.campaign.owned_skill_ids.append_array([summon.id, ultimate.id])
+		StateFixture.set_skills(PD.player, [summon.id, "heal", ultimate.id])
 		for index: int in [3, 6]:
-			var item: CosmeticData = zone.levels[index].two_star_unlocks[0] as CosmeticData
-			PD.profile.owned_cosmetics.append(item.id)
-			PD.profile.equipped_cosmetics[item.slot] = item.id
+			var item: ItemData = zone.levels[index].two_star_unlocks[0] as ItemData
+			PD.campaign.owned_item_ids.append(item.id)
+			PD.player.equipment_slot_for_kind(item.slot).item_id = item.id
+		StateFixture.refresh_live()
 		var ordinary: BattleLevel = _level(zone.levels[0].create_encounter())
 		await _layout()
 		_check(ordinary.session != null, "The ordinary arena starts independently: " + zone.id)

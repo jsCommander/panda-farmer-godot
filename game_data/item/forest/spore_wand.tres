@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dy4bf70wlaarb"]
+
+[ext_resource type="Texture2D" uid="uid://d2xkwi74y8uvk" path="res://assets/images/items/forest/spore_wand.png" id="art"]
+[ext_resource type="Script" uid="uid://bdaaq3bwfslwd" path="res://game_data/item/item_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+display_name = "Споровый жезл"
+description = "Магия спор усиливает яд. Совместим с ядовитой иглой, ослаблением и любыми другими навыками."
+slot = 1
+price = 70
+texture = ExtResource("art")
+offset = Vector2(36.14, -45.748)
+item_scale = Vector2(0.6, 0.6)
+rotation_degrees = -16.165
+magic_bonus = 3
+id = "spore_wand"

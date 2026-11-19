@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bj4v2yq0py763"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_a7q6p"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/stellar_staff.tres" id="7_e7iap"]
+[ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="7_e7iap"]
 [ext_resource type="Resource" path="res://game_data/skill/space/star_rain.tres" id="8_dbf81"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

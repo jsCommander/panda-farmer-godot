@@ -24,8 +24,8 @@ class_name PandaStatusData extends Resource
 		if defense != value:
 			defense = value
 			emit_changed()
-@export var coins: int = 0:
+@export var money: int = 0:
 	set(value):
-		if coins != value:
-			coins = value
+		if money != value:
+			money = value
 			emit_changed()

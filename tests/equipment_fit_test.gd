@@ -38,55 +38,55 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	var before: Dictionary = PD.profile.serialize().duplicate(true)
+	var before: Dictionary = PD.serialize().duplicate(true)
 	var grips: Variant = JSON.parse_string(FileAccess.get_file_as_string(HAND_GRIPS))
 	_check(grips is Dictionary, "Hand grip annotations are valid JSON")
 	if grips is Dictionary:
 		_hand_grips.assign(grips)
 	_check(_hand_grips.size() == 20, "All twenty generated hand items have anatomical grip annotations")
-	rig.apply_items({Constants.CosmeticSlot.HAND: "sword"})
+	rig.apply_items({Constants.EquipmentSlotKind.HAND: "sword"})
 	_grip_reference = rig.to_local(_texture_point(rig.hand_item, AUTHORED_SWORD_GRIP))
 	_test_rejects_shoulder_pose()
 	var eyes: AnimatedSprite2D = rig.get_node("Eyes")
 	eyes.stop()
 	eyes.frame = 0
-	var items: Array[CosmeticData] = []
-	items.assign(DR.cosmetics.values())
-	items.sort_custom(func(a: CosmeticData, b: CosmeticData) -> bool: return a.id < b.id)
-	var heads: Array[CosmeticData] = []
-	var hands: Array[CosmeticData] = []
+	var items: Array[ItemData] = []
+	items.assign(DR.items.values())
+	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.id < b.id)
+	var heads: Array[ItemData] = []
+	var hands: Array[ItemData] = []
 	await _capture("bare", {}, "Без экипировки")
-	for item: CosmeticData in items:
+	for item: ItemData in items:
 		var image: Image = item.texture.get_image()
 		_art_bounds[item.texture] = Rect2(image.get_used_rect())
 		_art_bounds[item.texture].position -= Vector2(item.texture.get_size()) * 0.5
 		_art_edges[item.texture] = _edge_points(image)
-	for item: CosmeticData in items:
+	for item: ItemData in items:
 		var equipment: Dictionary[int, String] = {item.slot: item.id}
 		await _capture(item.id, equipment, item.display_name)
-		if item.slot == Constants.CosmeticSlot.HEAD:
+		if item.slot == Constants.EquipmentSlotKind.HEAD:
 			heads.append(item)
 		else:
 			hands.append(item)
 	# Inspect every combination geometrically; capture each hand with a themed head.
-	for head: CosmeticData in heads:
-		for hand: CosmeticData in hands:
-			rig.apply_items({Constants.CosmeticSlot.HEAD: head.id, Constants.CosmeticSlot.HAND: hand.id})
+	for head: ItemData in heads:
+		for hand: ItemData in hands:
+			rig.apply_items({Constants.EquipmentSlotKind.HEAD: head.id, Constants.EquipmentSlotKind.HAND: hand.id})
 			_check(rig.head_item.texture == head.texture and rig.hand_item.texture == hand.texture,
 				"Both slots stay independent: " + head.id + "/" + hand.id)
 			_check_bounds(head.id + "/" + hand.id)
 	for index: int in hands.size():
-		var hand: CosmeticData = hands[index]
+		var hand: ItemData = hands[index]
 		var zone_id: String = ProgressionUtils.zone_id(hand, DR.campaign)
-		var themed: Array[CosmeticData] = heads.filter(func(head: CosmeticData) -> bool:
+		var themed: Array[ItemData] = heads.filter(func(head: ItemData) -> bool:
 			return ProgressionUtils.zone_id(head, DR.campaign) == zone_id)
-		var head: CosmeticData = themed[index % themed.size()]
-		await _capture("pair-" + hand.id, {Constants.CosmeticSlot.HEAD: head.id,
-			Constants.CosmeticSlot.HAND: hand.id}, head.display_name + " + " + hand.display_name)
+		var head: ItemData = themed[index % themed.size()]
+		await _capture("pair-" + hand.id, {Constants.EquipmentSlotKind.HEAD: head.id,
+			Constants.EquipmentSlotKind.HAND: hand.id}, head.display_name + " + " + hand.display_name)
 	await _test_shop(items)
 	await _test_battle(items)
 	_check(items.size() == 51, "Every legacy and zonal equipment item was fitted")
-	_check(PD.profile.serialize() == before, "Fitting never purchases, equips or changes the saved profile")
+	_check(PD.serialize() == before, "Fitting never purchases, equips or changes saved state")
 	if not _output.is_empty():
 		var manifest: FileAccess = FileAccess.open(_output.path_join("manifest.json"), FileAccess.WRITE)
 		_check(manifest != null, "The visual review manifest can be written")
@@ -103,14 +103,14 @@ func _capture(id: String, items: Dictionary[int, String], title: String) -> void
 	rig.apply_items(items)
 	_check_bounds(id)
 	for slot: int in items:
-		var sprite: Sprite2D = rig.head_item if slot == Constants.CosmeticSlot.HEAD else rig.hand_item
-		var item: CosmeticData = DR.cosmetics[items[slot]]
+		var sprite: Sprite2D = rig.head_item if slot == Constants.EquipmentSlotKind.HEAD else rig.hand_item
+		var item: ItemData = DR.items[items[slot]]
 		_check(sprite.texture == item.texture and sprite.offset == item.offset
 			and sprite.scale == item.item_scale and is_equal_approx(sprite.rotation_degrees, item.rotation_degrees),
 			"The real rig applies the Resource fitting: " + item.id)
 		if item.id not in ["glasses", "red_visor"]:
 			_check_eye_clearance(sprite, item.id)
-		if slot == Constants.CosmeticSlot.HAND:
+		if slot == Constants.EquipmentSlotKind.HAND:
 			_check_grip(sprite, item.id)
 			if not ProgressionUtils.zone_id(item, DR.campaign).is_empty():
 				_check_hand_grip(sprite, item.id)
@@ -194,7 +194,7 @@ func _check_hand_grip(sprite: Sprite2D, id: String) -> void:
 
 func _test_rejects_shoulder_pose() -> void:
 	# This old pose passed paw overlap despite pointing the club back up along the forearm.
-	rig.apply_items({Constants.CosmeticSlot.HAND: "rootbreaker"})
+	rig.apply_items({Constants.EquipmentSlotKind.HAND: "rootbreaker"})
 	var rule: Dictionary = _hand_grips["rootbreaker"]
 	var point: Vector2 = Vector2(rule.grip[0], rule.grip[1])
 	_check(rig.to_local(_texture_point(rig.hand_item, point)).distance_to(_grip_reference) <= 6.0,
@@ -214,12 +214,13 @@ func _texture_point(sprite: Sprite2D, pixel: Vector2) -> Vector2:
 	return sprite.to_global(pixel - sprite.texture.get_size() * 0.5 + sprite.offset)
 
 
-func _test_shop(items: Array[CosmeticData]) -> void:
-	var before: Dictionary = PD.profile.serialize().duplicate(true)
+func _test_shop(items: Array[ItemData]) -> void:
+	var before: Dictionary = PD.serialize().duplicate(true)
 	if not _output.is_empty() and DisplayServer.get_name() != "headless":
 		# Unlock appearance for visual review without buying/equipping or enabling save writes.
 		for lesson: CampaignLevelData in DR.campaign.all_levels():
-			PD.profile.stars[lesson.id] = 3
+			PD.campaign.level_ratings[lesson.id] = 3
+	StateFixture.refresh_live()
 	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
@@ -231,8 +232,10 @@ func _test_shop(items: Array[CosmeticData]) -> void:
 		get_window().size = resolution
 		for frame: int in 4:
 			await get_tree().process_frame
-		for item: CosmeticData in items:
+		for item: ItemData in items:
 			shop.select_item(item.id)
+			for frame: int in 4:
+				await get_tree().process_frame
 			if resolution == Vector2i(1280, 720) and _hand_grips.has(item.id) and not _output.is_empty() and DisplayServer.get_name() != "headless":
 				for frame: int in 4:
 					await get_tree().process_frame
@@ -242,16 +245,16 @@ func _test_shop(items: Array[CosmeticData]) -> void:
 				_check(get_viewport().get_texture().get_image().save_png(_output.path_join("shop-" + item.id + ".png")) == OK,
 					"Shop grip capture " + item.id)
 			var preview: EquipmentPreview = shop.get_node("%PandaPreview")
-			var sprite: Sprite2D = preview.rig.head_item if item.slot == Constants.CosmeticSlot.HEAD else preview.rig.hand_item
+			var sprite: Sprite2D = preview.rig.head_item if item.slot == Constants.EquipmentSlotKind.HEAD else preview.rig.hand_item
 			var bounds: Rect2 = _visible_bounds(sprite)
 			_check((shop.get_node("%PreviewSection") as Control).get_global_rect().encloses(bounds),
-				"The fitted item remains entirely inside the real shop preview at " + str(resolution) + ": " + item.id)
+				"The fitted item remains entirely inside the real shop preview at %s: %s, preview=%s art=%s" % [resolution, item.id, (shop.get_node("%PreviewSection") as Control).get_global_rect(), bounds])
 	shop.close_dialog({})
 	map.queue_free()
 	for frame: int in 4:
 		await get_tree().process_frame
-	PD.profile.restore(before, DR.campaign, DR.skills, DR.cosmetics)
-	_check(PD.profile.serialize() == before, "The unlocked shop screenshot fixture restores the isolated profile exactly")
+	PD.restore(before)
+	_check(PD.serialize() == before, "The unlocked shop screenshot fixture restores isolated state exactly")
 
 
 func _edge_points(image: Image) -> PackedVector2Array:
@@ -273,7 +276,7 @@ func _edge_points(image: Image) -> PackedVector2Array:
 	return points
 
 
-func _test_battle(items: Array[CosmeticData]) -> void:
+func _test_battle(items: Array[ItemData]) -> void:
 	var level: BattleLevel = load(Constants.BATTLE_SCENE).instantiate()
 	level.use_campaign_selection = false
 	level.use_profile_equipment = false
@@ -287,9 +290,9 @@ func _test_battle(items: Array[CosmeticData]) -> void:
 	var battle_rig: PandaRig = player.visual.get_child(0) as PandaRig
 	var hud: BattleUI = level.ui as BattleUI
 	var protected: Array[Control] = [hud.question_panel, hud.answers, hud.battle_progress, hud.skill_hand]
-	for item: CosmeticData in items:
+	for item: ItemData in items:
 		battle_rig.apply_items({item.slot: item.id})
-		var sprite: Sprite2D = battle_rig.head_item if item.slot == Constants.CosmeticSlot.HEAD else battle_rig.hand_item
+		var sprite: Sprite2D = battle_rig.head_item if item.slot == Constants.EquipmentSlotKind.HEAD else battle_rig.hand_item
 		for control: Control in protected:
 			_check(not _overlaps_control(sprite, control), "Equipped art never goes behind or over battle HUD " + control.name + ": " + item.id)
 		for frame: int in 2:

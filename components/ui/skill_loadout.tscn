@@ -16,28 +16,11 @@ layout_mode = 2
 theme_type_variation = &"CatalogSection"
 
 [node name="Slots" type="VBoxContainer" parent="SlotsSection"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="OrdinaryButton" parent="SlotsSection/Slots" instance=ExtResource("slot")]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CatalogSlot"
-custom_minimum_size = Vector2(0, 144)
-
-[node name="Slot1Button" parent="SlotsSection/Slots" instance=ExtResource("slot")]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CatalogSlot"
-custom_minimum_size = Vector2(0, 144)
-
-[node name="Slot3Button" parent="SlotsSection/Slots" instance=ExtResource("slot")]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CatalogSlot"
-custom_minimum_size = Vector2(0, 144)
-
-[node name="Slot2Button" parent="SlotsSection/Slots" instance=ExtResource("slot")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CatalogSlot"

@@ -35,22 +35,22 @@ func _run() -> void:
 		and DR.skill_effects.size() == 46 and DR.skill_effects.has("burn"),
 		"All charged skills, monster skills and shared effects survive export")
 	_check(DR.ordinary_attacks().size() == 4, "All four separately selected ordinary attacks survive export")
-	_check(DR.cosmetics.size() == 51, "All common and five-zone equipment resources survive export")
+	_check(DR.items.size() == 51, "All common and five-zone equipment resources survive export")
 	_check(DR.campaign != null and DR.campaign.validate().is_empty(), "Exported campaign validates")
 	if DR.campaign == null:
 		_finish()
 		return
 	var levels: Array[CampaignLevelData] = DR.campaign.all_levels()
 	_check(levels.size() == 35, "All campaign locations survive export")
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({}, DR.campaign, DR.skills, DR.cosmetics)
+	var profile: StateFixture = StateFixture.new()
+	profile.restore({}, DR.campaign, DR.skills, DR.items)
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(0, 5):
-		profile.stars[lesson.id] = 2
-	_check(profile.completed_levels(DR.campaign.zones[0]) == 5 and not profile.is_level_unlocked("pastures", DR.campaign),
+		profile.campaign.level_ratings[lesson.id] = 2
+	_check(profile.campaign.completed_levels(DR.campaign.zones[0]) == 5 and not profile.campaign.is_level_unlocked("pastures"),
 		"Export cannot unlock a new zone from high ratings while earlier lessons are unfinished")
 	for lesson: CampaignLevelData in DR.campaign.zones[0].levels.slice(5):
-		profile.stars[lesson.id] = 1
-	_check(profile.is_level_unlocked("pastures", DR.campaign), "Export opens a zone once every earlier lesson and boss has a star")
+		profile.campaign.level_ratings[lesson.id] = 1
+	_check(profile.campaign.is_level_unlocked("pastures"), "Export opens a zone once every earlier lesson and boss has a star")
 	var scene: PackedScene = load(Constants.BATTLE_SCENE)
 	for index: int in levels.size():
 		var lesson: CampaignLevelData = levels[index]

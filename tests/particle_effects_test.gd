@@ -162,7 +162,7 @@ func _test_timed_applications(effect: AilmentEffect) -> void:
 		effect.clear()
 		var actor: BattleCombatantState = BattleCombatantState.new()
 		var health: Array[int] = [100]
-		actor.configure(DR.player, health, 0, 10)
+		actor.configure(BattlePlayerAdapter.create(DR.player_template), health, 0, 10)
 		var data: SkillEffectData = DR.skill_effects[id]
 		actor.apply_status(data, 0)
 		var snapshot: Array[BattleStatusEffect] = actor.timed_statuses()
@@ -194,13 +194,13 @@ func _test_timed_applications(effect: AilmentEffect) -> void:
 
 func _test_real_casts(level: BattleLevel, arena: Node) -> void:
 	var skills: Array[SkillData] = [DR.skills["fireball"], DR.skills["heal"], DR.skills["ice"]]
-	level.start(level.battle, skills, DR.player.skill_slots)
+	level.start(level.battle, skills, DR.player_template.skill_slots)
 	var slots: Array[int] = [0, 0, 2]
 	for index: int in 3:
 		var slot: int = slots[index]
 		if index == 1:
 			skills[0] = DR.skills["poison"]
-			level.start(level.battle, skills, DR.player.skill_slots)
+			level.start(level.battle, skills, DR.player_template.skill_slots)
 		level.session.charges[slot] = level.session.slot_rules[slot].threshold
 		var turns: int = level.session.turns
 		var entry: LearningEntry = level.session.entry

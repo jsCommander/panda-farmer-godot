@@ -40,17 +40,18 @@ func _ready() -> void:
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.battle_changed.connect(_on_battle_changed)
 	var selected: CampaignLevelData = PD.selected_level() if use_campaign_selection else null
-	if selected != null and not PD.profile.is_level_unlocked(selected.id, DR.campaign):
+	if selected != null and not PD.campaign.is_level_unlocked(selected.id):
 		_on_map_requested()
 		return
 	if selected != null:
 		battle = selected.create_encounter()
+		PD.visit_level(selected.id)
 	if use_profile_equipment and battle != null:
-		battle = EquipmentUtils.apply(battle, PD.profile, DR.cosmetics)
+		battle = BattlePlayerAdapter.apply(battle, PD.player, DR.items)
 	if use_profile_skills and battle != null:
 		battle = battle.duplicate()
 		battle.player = battle.player.duplicate()
-		battle.player.skills = [DR.skills[PD.profile.ordinary_attack]]
+		battle.player.skills = [DR.skills[PD.player.basic_attack_id]]
 	if battle != null and battle.background_texture != null:
 		# Keep the scene's authored coverage, regardless of the source image size.
 		var authored_size: Vector2 = background.texture.get_size() * background.scale
@@ -60,7 +61,7 @@ func _ready() -> void:
 	var slots: Array[SkillSlotData] = []
 	if use_profile_skills:
 		skills = PD.loadout()
-		slots = DR.player.skill_slots
+		slots = PD.player.skill_slots
 	start(battle, skills, slots)
 
 
@@ -149,12 +150,14 @@ func start(config: BattleData, skills: Array[SkillData] = [], slots: Array[Skill
 	if skills.size() != slots.size():
 		errors.append("Each skill requires a slot rule.")
 	for index: int in mini(skills.size(), slots.size()):
-		if skills[index] == null or slots[index] == null or skills[index].slot == null:
-			errors.append("Missing skill or slot.")
+		if slots[index] == null:
+			errors.append("Missing slot rule.")
+			continue
+		errors.append_array(slots[index].validate())
+		if skills[index] == null:
 			continue
 		errors.append_array(skills[index].validate())
-		errors.append_array(slots[index].validate())
-		if skills[index].slot.kind != slots[index].kind or slots[index].kind != index:
+		if skills[index].slot == null or skills[index].slot.kind != slots[index].kind:
 			errors.append("Skill does not fit this slot.")
 	if not errors.is_empty():
 		Log.log_error(name, "Invalid battle: %s" % "; ".join(errors))
@@ -168,8 +171,8 @@ func start(config: BattleData, skills: Array[SkillData] = [], slots: Array[Skill
 	dialog_manager.close_dialog()
 	_dialog_session = null
 	_zone_access.clear()
-	for index: int in DR.campaign.zones.size():
-		_zone_access.append(PD.profile.is_zone_unlocked(index, DR.campaign))
+	for index: int in PD.campaign.zones.size():
+		_zone_access.append(PD.campaign.is_zone_unlocked(index))
 	session.start(config, _battle_id, -1, _skills, _slots)
 	Log.log_info(name, "Starting battle: %s" % config.id)
 	SB.battle_started.emit(config)
@@ -190,7 +193,7 @@ func _show_battle_dialog() -> void:
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
-		var data: Dictionary = BattleText.result(current, DR.campaign, PD.profile, _zone_access)
+		var data: Dictionary = BattleText.result(current, PD.campaign, _zone_access)
 		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
 		if current != session or _leaving or _quitting:
 			return

@@ -33,20 +33,25 @@ var _zone: ZoneData
 func _ready() -> void:
 	close_button.pressed.connect(close_requested.emit)
 	play_button.pressed.connect(_on_play_pressed)
-	SB.profile_changed.connect(_on_profile_changed)
+	SB.player_changed.connect(_on_player_changed)
 
 # --- Handlers ---
 
-func _on_profile_changed() -> void:
+func _on_player_changed() -> void:
 	if is_inside_tree():
 		_refresh()
 
 
 func _on_play_pressed() -> void:
-	if _level != null and PD.profile.is_level_unlocked(_level.id, DR.campaign):
+	if _level != null and PD.campaign.is_level_unlocked(_level.id):
 		play_requested.emit(_level.id)
 
 # --- Public ---
+
+func clear() -> void:
+	_level = null
+	_zone = null
+
 
 func show_level(level: CampaignLevelData) -> void:
 	_level = level
@@ -68,19 +73,19 @@ func _refresh() -> void:
 		return
 	if _level != null:
 		var zone: ZoneData = DR.zone_for_level(_level.id)
-		if PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+		if PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 			_show_level()
 		else:
 			_show_zone_gate(zone)
 	elif _zone != null:
-		if PD.profile.is_zone_unlocked(DR.campaign.zones.find(_zone), DR.campaign):
+		if PD.campaign.is_zone_unlocked(PD.campaign.zones.find(_zone)):
 			close_requested.emit()
 			return
 		_show_zone_gate(_zone)
 
 
 func _show_level() -> void:
-	var unlocked: bool = PD.profile.is_level_unlocked(_level.id, DR.campaign)
+	var unlocked: bool = PD.campaign.is_level_unlocked(_level.id)
 	topic_tags.visible = unlocked
 	best_stars.visible = unlocked
 	play_button.show()
@@ -88,7 +93,7 @@ func _show_level() -> void:
 	level_description.text = _level.description if unlocked else ""
 	level_description.visible = unlocked
 	_set_tags(_level.topic_tag if unlocked else "")
-	best_stars.value = PD.profile.stars.get(_level.id, 0)
+	best_stars.value = PD.campaign.level_ratings.get(_level.id, 0)
 	rewards_section.visible = unlocked and not _level.all_unlocks().is_empty()
 	_refresh_rewards()
 	play_button.disabled = not unlocked
@@ -110,22 +115,22 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	play_button.hide()
 	play_button.disabled = true
 	unlock_label.show()
-	var prerequisite: ZoneData = PD.profile.incomplete_zone_before(DR.campaign.zones.find(zone), DR.campaign)
+	var prerequisite: ZoneData = PD.campaign.incomplete_zone_before(PD.campaign.zones.find(zone))
 	unlock_label.text = "Пройди предыдущие зоны."
 	if prerequisite != null:
 		unlock_label.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
-			PD.profile.completed_levels(prerequisite), prerequisite.levels.size()]
+			PD.campaign.completed_levels(prerequisite), prerequisite.levels.size()]
 	level_description.hide()
 
 
 func _level_title(level: CampaignLevelData) -> String:
-	if not PD.profile.is_level_unlocked(level.id, DR.campaign):
+	if not PD.campaign.is_level_unlocked(level.id):
 		return Constants.HIDDEN_MAP_TITLE
 	return level.display_name
 
 
 func _zone_title(zone: ZoneData) -> String:
-	if not PD.profile.is_zone_unlocked(DR.campaign.zones.find(zone), DR.campaign):
+	if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 		return Constants.HIDDEN_MAP_TITLE
 	return zone.display_name
 
@@ -150,4 +155,4 @@ func _refresh_rewards() -> void:
 		for content: BaseGameData in _level.unlocks_for_rating(rating):
 			var icon: LevelReward = REWARD.instantiate()
 			rewards.add_child(icon)
-			icon.configure(content, rating, PD.profile.is_content_unlocked(content, DR.campaign))
+			icon.configure(content, rating, PD.campaign.is_content_unlocked(content))

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c67u4n3qygx63"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_now5c"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/space/meteor_hammer.tres" id="7_mbbao"]
+[ext_resource type="Resource" path="res://game_data/item/space/meteor_hammer.tres" id="7_mbbao"]
 [ext_resource type="Resource" path="res://game_data/skill/space/orbital_strike.tres" id="8_fvcva"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

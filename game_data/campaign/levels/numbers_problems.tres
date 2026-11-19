@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://ctb81ta2qutni"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_1m06b"]
-[ext_resource type="Resource" path="res://game_data/cosmetic/items/necropolis/bone_helmet.tres" id="7_j7v8i"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_helmet.tres" id="7_j7v8i"]
 [ext_resource type="Resource" path="res://game_data/skill/necropolis/guardian_verdict.tres" id="8_j63fv"]
 [ext_resource type="Resource" path="res://game_data/battle/encounters/numbers.tres" id="balance"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]

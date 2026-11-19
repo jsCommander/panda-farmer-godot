@@ -33,7 +33,7 @@ func _run() -> void:
 
 
 func _actor(attack: int = 4, defense: int = 0, magic: int = 3, summoning: int = 2) -> BattleCombatantState:
-	var data: CombatantData = DR.player.duplicate()
+	var data: CombatantData = BattlePlayerAdapter.create(DR.player_template)
 	data.max_health = 100
 	data.attack = attack
 	data.defense = defense
@@ -193,16 +193,16 @@ func _test_session() -> void:
 	summon.target = SkillEffectData.Target.SELF
 	summon.pet = _pet_data()
 	var attack: SkillData = _skill([summon])
-	attack.slot = DR.player.skill_slots[0]
+	attack.slot = DR.player_template.skill_slots[0]
 	var buff: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 2, 3)
 	buff.target = SkillEffectData.Target.PET
 	buff.modified_stat = Constants.CombatStat.STRENGTH
 	buff.modifier_sign = 1
 	var ultimate: SkillData = _skill([buff])
-	ultimate.slot = DR.player.skill_slots[2]
-	var loadout: Array[SkillData] = [attack, DR.player.default_skills[1], ultimate]
+	ultimate.slot = DR.player_template.skill_slots[2]
+	var loadout: Array[SkillData] = [attack, StateFixture.default_skills()[1], ultimate]
 	var session: BattleSession = BattleSession.new()
-	session.start(config, 1, 42, loadout, DR.player.skill_slots)
+	session.start(config, 1, 42, loadout, DR.player_template.skill_slots)
 	session.charges[2] = session.slot_rules[2].threshold
 	_check(session.use_skill(2) == null and session.is_skill_ready(2), "Pet ultimate cannot spend its stored charge without a pet")
 	session.charges[0] = session.slot_rules[0].threshold
@@ -218,17 +218,17 @@ func _test_session() -> void:
 	_check(turn.counter_targets_pet and turn.pet_damage_taken == 3 and turn.player_damage == 0
 		and session.pet == null, "A lethal enemy attack kills the pet instead of damaging the panda")
 	session.finish_turn()
-	session.start(config, 2, 42, loadout, DR.player.skill_slots)
+	session.start(config, 2, 42, loadout, DR.player_template.skill_slots)
 	_check(session.pet == null, "Restart clears pet health, form and ultimate buffs")
 
 
 func _test_profile() -> void:
-	var profile: CampaignProfile = CampaignProfile.new()
-	profile.restore({"ordinary_attack": "not_a_skill"}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(profile.ordinary_attack == "basic_attack", "Invalid saved ordinary attack safely falls back")
-	profile.restore({"ordinary_attack": "meteor"}, DR.campaign, DR.skills, DR.cosmetics)
-	_check(profile.ordinary_attack == "basic_attack", "A charged skill cannot be restored as an ordinary attack")
-	_check(profile.serialize().ordinary_attack == "basic_attack" and profile.skill_slots.size() == 3,
+	var profile: StateFixture = StateFixture.new()
+	profile.restore({"version": 6, "player": {"basic_attack_id": "not_a_skill"}, "campaign": {}}, DR.campaign, DR.skills, DR.items)
+	_check(profile.player.basic_attack_id == "basic_attack", "Invalid saved ordinary attack safely falls back")
+	profile.restore({"version": 6, "player": {"basic_attack_id": "meteor"}, "campaign": {}}, DR.campaign, DR.skills, DR.items)
+	_check(profile.player.basic_attack_id == "basic_attack", "A charged skill cannot be restored as an ordinary attack")
+	_check(profile.serialize().player.basic_attack_id == "basic_attack" and profile.player.skill_slots.size() == 3,
 		"Ordinary attack saves independently without introducing a fourth charged slot")
 
 
@@ -243,7 +243,7 @@ func _pet_session(enemy_skills: Array[SkillData], enemy_attack: int = 1) -> Batt
 	config.enemies[0].skills = enemy_skills
 	var session: BattleSession = BattleSession.new()
 	var loadout: Array[SkillData] = [DR.skills["basic_summon"], DR.skills["heal"], DR.skills["basic_pet_power"]]
-	session.start(config, 1, 42, loadout, DR.player.skill_slots)
+	session.start(config, 1, 42, loadout, DR.player_template.skill_slots)
 	session.charges[0] = 4
 	session.use_skill(0)
 	session.finish_turn()
@@ -374,7 +374,7 @@ func _test_phase_persistence() -> void:
 		var config: BattleData = DR.campaign.zones[0].levels[6 if boss else 0].create_encounter()
 		var session: BattleSession = BattleSession.new()
 		var loadout: Array[SkillData] = [DR.skills["basic_summon"], DR.skills["heal"], DR.skills["basic_pet_power"]]
-		session.start(config, 1, 42, loadout, DR.player.skill_slots)
+		session.start(config, 1, 42, loadout, DR.player_template.skill_slots)
 		if boss:
 			session.finish_boss_entry()
 		for cast_index: int in 3:

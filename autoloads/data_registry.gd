@@ -4,9 +4,9 @@ extends BaseDataRegistry
 
 var skills: Dictionary[String, SkillData] = {}
 var skill_effects: Dictionary[String, SkillEffectData] = {}
-var cosmetics: Dictionary[String, CosmeticData] = {}
+var items: Dictionary[String, ItemData] = {}
 var campaign: CampaignData
-var player: PlayerData = preload("res://game_data/player/default_player.tres")
+var player_template: PlayerData = preload("res://game_data/player/player.tres")
 var enemies: Dictionary[String, CombatantData] = {}
 
 # --- Lifecycle ---
@@ -22,13 +22,13 @@ func _ready() -> void:
 			skills[entry.id] = entry
 			for error: String in (entry as SkillData).validate():
 				Log.log_error(name, error)
-	for entry: BaseGameData in _find_game_data_in_path("res://game_data/cosmetic/items").values():
-		if entry is CosmeticData:
-			cosmetics[entry.id] = entry
-			for error: String in (entry as CosmeticData).validate():
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/item").values():
+		if entry is ItemData:
+			items[entry.id] = entry
+			for error: String in (entry as ItemData).validate():
 				Log.log_error(name, error)
 	campaign = load("res://game_data/campaign/main_campaign.tres")
-	for error: String in player.validate():
+	for error: String in player_template.validate():
 		Log.log_error(name, error)
 	for error: String in campaign.validate():
 		Log.log_error(name, error)
