@@ -2,7 +2,9 @@ class_name ProfileUtils extends RefCounted
 
 # --- Constants ---
 
-const SAVE_VERSION: int = 4
+const SAVE_VERSION: int = 5
+# One pre-release reset; compatible future versions keep this floor at V5.
+const MIN_SAVE_VERSION: int = 5
 
 
 # --- Public ---
@@ -30,5 +32,8 @@ static func read_json(path: String) -> Dictionary:
 	var version: Variant = result.get("version")
 	if not (version is int or version is float) or version < 1 or version > SAVE_VERSION or version != int(version):
 		Log.log_warn("SaveData", "Unsupported save version: %s" % path)
+		return {}
+	if version < MIN_SAVE_VERSION:
+		Log.log_info("SaveData", "Discarding pre-release V%d progress: %s" % [int(version), path])
 		return {}
 	return result

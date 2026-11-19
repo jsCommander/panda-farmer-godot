@@ -9,7 +9,7 @@ var selected_level_id: String = ""
 # --- Lifecycle ---
 
 func _ready() -> void:
-	profile.restore(SD.load_data(), DR.campaign, DR.skills, DR.cosmetics)
+	_restore_profile()
 	SB.cosmetic_purchase_requested.connect(_on_purchase_requested)
 	SB.cosmetic_equip_requested.connect(_on_equip_requested)
 	SB.cosmetic_unequip_requested.connect(_on_unequip_requested)
@@ -199,6 +199,15 @@ func claim_enemy_coins(session: BattleSession, level_id: String) -> int:
 	return amount
 
 # --- Private ---
+
+func _restore_profile() -> void:
+	var data: Dictionary = SD.load_data()
+	profile.restore(data, DR.campaign, DR.skills, DR.cosmetics)
+	if data.is_empty() and SD.enabled:
+		# Replace both files now: a backup must never resurrect pre-reset progress.
+		if SD.replace_progress(profile.serialize()) == OK:
+			Log.log_info(name, "Started a fresh V%d campaign profile" % ProfileUtils.SAVE_VERSION)
+
 
 func _commit() -> void:
 	SD.save_data(profile.serialize())
