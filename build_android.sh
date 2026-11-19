@@ -54,7 +54,7 @@ for CACHE_INDEX in "${PROJECT_DIR}/.godot/exported/"*/file_cache; do
 done
 
 echo "Building debug APK for Android (ARM64)..."
-"${GODOT}" --headless --path "${PROJECT_DIR}" --export-debug "Android" "${BUILD_DIR}/Panda.apk"
+"${GODOT}" --headless --path "${PROJECT_DIR}" --export-debug "Android" "${BUILD_DIR}/Panda.apk" -- --test-profile
 
 if [[ ! -s "${BUILD_DIR}/Panda.apk" ]]; then
     echo "Error: Godot did not produce an APK." >&2
@@ -73,4 +73,7 @@ echo "Checking map touch targets, level cards and answer highlights from the APK
     res://tests/usability_test.tscn -- --test-profile
 
 mv -f "${BUILD_DIR}/Panda.apk" "${EXPORT_PATH}"
+if [[ -f "${BUILD_DIR}/Panda.apk.idsig" ]]; then
+    mv -f "${BUILD_DIR}/Panda.apk.idsig" "${EXPORT_PATH}.idsig"
+fi
 echo "Android APK is ready: ${EXPORT_PATH}"

@@ -55,6 +55,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
         cases = [
             ("import", ["--editor", "--import", "--quit"], [], None),
             ("logger", ["res://tests/logger_test.tscn"], [], r"Logger: \d+ checks, 0 failures"),
+            ("export-smoke", ["res://tests/export_test.tscn"], [], r"Export smoke tests: \d+ checks, 0 failures"),
             ("map-menu-exit", ["res://tests/shutdown_test.tscn"], [], r"Shutdown: \d+ checks, 0 failures"),
             ("map-window-exit", ["res://tests/shutdown_test.tscn"], ["--window-close"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: \d+ checks, 0 failures"),

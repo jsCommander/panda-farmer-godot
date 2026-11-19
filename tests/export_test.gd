@@ -1,5 +1,11 @@
 extends Node
 
+# --- Constants ---
+
+const MATH_QUESTION_COUNTS: Dictionary[String, int] = {
+	"forest_math": 8, "robots_math": 10, "ocean_math": 10, "space_math": 10, "numbers_power": 12,
+}
+
 # --- State ---
 
 var _checks: int = 0
@@ -25,9 +31,11 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(DR.loadout_skills().size() == 11 and DR.skills.has("forest_spores")
-		and DR.skill_effects.has("burn"), "Player skills, monster skills and shared effects survive export")
-	_check(DR.cosmetics.size() == 16, "All equipment resources survive export")
+	_check(DR.loadout_skills().size() == 54 and DR.skills.size() == 89 and DR.skills.has("forest_spores")
+		and DR.skill_effects.size() == 46 and DR.skill_effects.has("burn"),
+		"All charged skills, monster skills and shared effects survive export")
+	_check(DR.ordinary_attacks().size() == 4, "All four separately selected ordinary attacks survive export")
+	_check(DR.cosmetics.size() == 51, "All common and five-zone equipment resources survive export")
 	_check(DR.campaign != null and DR.campaign.validate().is_empty(), "Exported campaign validates")
 	if DR.campaign == null:
 		_finish()
@@ -48,7 +56,8 @@ func _run() -> void:
 		var lesson: CampaignLevelData = levels[index]
 		var config: BattleData = lesson.create_encounter()
 		_check(config != null and config.validate().is_empty(), "Valid exported encounter: " + lesson.id)
-		_check(lesson.deck.question_entries().size() == (10 if lesson.is_boss else 8), "Questions survive binary resource conversion: " + lesson.id)
+		var expected_questions: int = MATH_QUESTION_COUNTS.get(lesson.id, 10 if lesson.is_boss else 8)
+		_check(lesson.deck.question_entries().size() == expected_questions, "Questions survive binary resource conversion: " + lesson.id)
 		if config == null or not config.validate().is_empty():
 			continue
 		var level: Node = scene.instantiate()
@@ -59,17 +68,21 @@ func _run() -> void:
 		var controller: BattleLevel = level
 		_check(controller.session != null, "Battle actually starts: " + lesson.id)
 		if controller.session != null:
-			_check_fighters(level, config)
+			await _wait_for_answer(controller)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			_check_fighters(level, controller.session)
 			var menu: Button = level.menu_button
 			_check(menu.is_visible_in_tree() and not menu.disabled and menu.size.y >= 88,
 				"Touch-sized menu button is available: " + lesson.id)
 			var prompt: Label = level.ui.prompt_label
 			_check(prompt.text == controller.session.entry.prompt, "HUD receives the real question: " + lesson.id)
 			var progress: BattleProgress = level.ui.battle_progress
-			_check(progress.total == 9 and progress.completed == 0 and progress.choices_after == PackedInt32Array([3, 6]),
-				"Nine pack points and both choice stages survive export: " + lesson.id)
-			var question: Control = prompt.get_parent()
-			_check(progress.position.y <= 32 and progress.position.y + progress.size.y < question.position.y,
+			_check(progress.total == (3 if lesson.is_boss else 9) and progress.completed == 0
+				and progress.choices_after.is_empty() and not progress.choosing_challenge,
+				"Nine packs or three boss forms survive export, without inter-wave choices: " + lesson.id)
+			var progress_rect: Rect2 = progress.get_global_rect()
+			_check(progress_rect.position.y <= 32 and progress_rect.end.y < level.ui.question_panel.get_global_rect().position.y,
 				"Progress stays at the top, entirely above the question: " + lesson.id)
 			for slot: int in controller.session.options.size():
 				var button: Button = level.ui.answers.buttons[slot]
@@ -78,7 +91,7 @@ func _run() -> void:
 					and button.get_theme_stylebox("hover") == button.get_theme_stylebox("normal"),
 					"Answer is touch-sized, clickable and has no misleading hover highlight: " + lesson.id)
 			if not _output.is_empty() and (index == 0 or lesson.is_boss or lesson.id.ends_with("_gaps")):
-				await RenderingServer.frame_post_draw
+				RenderingServer.force_draw(false)
 				var screenshot: String = _output.path_join(lesson.id + ".png")
 				_check(get_viewport().get_texture().get_image().save_png(screenshot) == OK, "Capture exported battle: " + lesson.id)
 			if index == 0:
@@ -93,7 +106,8 @@ func _run() -> void:
 	_finish()
 
 
-func _check_fighters(level: Node, config: BattleData) -> void:
+func _check_fighters(level: Node, session: BattleSession) -> void:
+	var config: BattleData = session.config
 	var player: BattleFighter = level.get_node("Arena/Player")
 	_check(player.visual.get_child_count() == 1, "Panda rig is instantiated: " + config.id)
 	_check_textures(player.visual, config.id + " panda")
@@ -102,11 +116,19 @@ func _check_fighters(level: Node, config: BattleData) -> void:
 		_check(not enemy.clickable.input_pickable and not enemy.answer_button.visible, "Enemies cannot be selected: " + config.id)
 		_check(enemy.visual.get_child_count() == 1, "Enemy rig is instantiated: " + config.id)
 		_check_textures(enemy.visual, config.id + " enemy")
-		var data: CombatantData = config.enemies[slot % config.enemies.size()]
+		var data: CombatantData = session.enemy_data(slot)
 		if data.texture != null:
 			var artwork: Sprite2D = enemy.visual.get_child(0).get_node("Artwork")
-			_check(artwork.texture == data.texture, "Themed enemy artwork survives export: " + config.id)
-	if config.boss_texture != null:
+			var expected: Texture2D = data.defeated_texture if session.enemy_health[slot] == 0 and data.defeated_texture != null else data.texture
+			_check(artwork.texture == expected, "Themed enemy artwork survives export: " + config.id)
+		_check(enemy.visible == (session.enemy_health[slot] > 0), "Only living enemies and summoned helpers are visible: " + config.id)
+	if not config.boss_phases.is_empty():
+		_check(config.boss_phases.size() == 3 and config.waves == null, "A boss exports exactly three forms instead of ordinary packs: " + config.id)
+		for phase: BossPhaseData in config.boss_phases:
+			_check(not phase.helpers.is_empty() and phase.boss.texture != null and phase.boss.texture.get_width() > 0
+				and phase.boss.defeated_texture != null and phase.boss.defeated_texture.get_width() > 0,
+				"Each boss form exports helpers, normal artwork and its weakened pose: " + phase.boss.id)
+	elif config.boss_texture != null:
 		var boss: Sprite2D = level.get_node("Arena/BossBody")
 		_check(not boss.visible and boss.texture != null and boss.texture.get_width() > 0, "Boss art loads but appears only in the final pack: " + config.id)
 
@@ -144,13 +166,17 @@ func _answer(controller: BattleLevel, slot: int) -> void:
 	var previous: int = controller.session.turns
 	SB.answer_selected.emit(slot)
 	_check(controller.session.turns == previous + 1, "Exported battle accepts an answer")
-	var deadline: int = Time.get_ticks_msec() + 5000
-	while controller.session.state == Constants.BattleState.RESOLVING and Time.get_ticks_msec() < deadline:
-		await get_tree().process_frame
-	_check(controller.session.state == Constants.BattleState.AWAITING_ANSWER, "Combat presentation finishes and unlocks input")
+	await _wait_for_answer(controller)
 	for button: Button in controller.ui.answers.buttons:
 		_check(button.modulate == Color.WHITE and not button.has_focus(),
 			"New question clears feedback from the previous answer")
+
+
+func _wait_for_answer(controller: BattleLevel) -> void:
+	var deadline: int = Time.get_ticks_msec() + 5000
+	while controller.session.state != Constants.BattleState.AWAITING_ANSWER and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	_check(controller.session.state == Constants.BattleState.AWAITING_ANSWER, "Combat presentation finishes and unlocks input")
 
 
 func _check(condition: bool, description: String) -> void:
