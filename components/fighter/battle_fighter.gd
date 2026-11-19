@@ -32,7 +32,6 @@ var _attack: Tween
 var _feedback: Tween
 var _health: int = 0
 var _spawn: Tween
-var _frozen: bool = false
 var _illustrated_rig: IllustratedRig
 
 # --- Lifecycle ---
@@ -66,7 +65,7 @@ func configure(data: CombatantData, slot: int) -> void:
 	visual.modulate = data.tint
 	overhead.position = data.overhead_offset
 	ailment_effect.position = data.impact_offset
-	_frozen = false
+	shield.position = data.impact_offset
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
@@ -77,7 +76,7 @@ func configure(data: CombatantData, slot: int) -> void:
 	if _illustrated_rig != null:
 		_illustrated_rig.configure(data.texture)
 	shield.hide()
-	status_effects.display_modifiers([])
+	status_effects.clear()
 	show_statuses()
 	floating_feedback.hide()
 	name_label.text = data.display_name if slot < 0 else ""
@@ -149,13 +148,6 @@ func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
 		poison_particle: Texture2D = null) -> void:
 	status_effects.display(shield_amount, freeze_amount, reflect_amount, hint_amount, burn_turns, poison_turns)
 	ailment_effect.display(burn_turns, poison_turns, freeze_amount, poison_particle)
-	if _frozen != (freeze_amount > 0):
-		_frozen = freeze_amount > 0
-		if _idle != null and _idle.is_valid():
-			if _frozen:
-				_idle.pause()
-			else:
-				_idle.play()
 	if _health <= 0:
 		status_effects.hide()
 		ailment_effect.clear()
@@ -166,10 +158,16 @@ func effect_position() -> Vector2:
 
 
 func show_stat_statuses(effects: Array[BattleStatusEffect]) -> void:
+	show_timed_statuses(effects)
+
+
+func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
 	if _health > 0:
-		status_effects.display_modifiers(effects)
+		status_effects.display_timed(effects)
+		ailment_effect.display_timed(effects)
 	else:
-		status_effects.display_modifiers([])
+		status_effects.clear()
+		ailment_effect.clear()
 
 
 func home_effect_position() -> Vector2:

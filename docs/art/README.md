@@ -103,9 +103,11 @@ All sixteen PNGs passed RGBA/size/transparent-padding/opaque-interior checks.
 
 Following approval to connect the set, the prepared PNGs were copied byte-for-byte
 to live assets without another paid request. `SkillEffect` uses them for all eleven
-existing skill visuals; `AilmentEffect` renders looping fire/embers, poison bubbles/
-clouds and ice/snow on affected fighters. `CombatEffect` uses generated hit sparks,
-speed streaks and the correct flame/poison/skill particle at impacts and ticks.
+existing skill visuals; `AilmentEffect` briefly renders fire/embers, poison bubbles/
+clouds, ice/snow and stat-change sparkles only when a status is applied. These
+one-shot visuals fade after 0.45 s; existing status badges remain, without looping
+body particles or a persistent pet-buff aura. `CombatEffect` uses generated hit
+sparks, speed streaks and skill particles at impacts, not on periodic status ticks.
 The existing generated shield icon remains the center of the shield cast.
 Procedural circle/arc/line/polygon artwork was removed from these three effect
 renderers; motion and fading still follow their existing local visual clocks.
@@ -115,10 +117,11 @@ autoload or particle-node lifetime system.
 Game rules, damage/status durations, manual card activation, learning content,
 progression, approved geometry, original artwork and hit-stop remain unchanged.
 Pause stops particle motion; restart cancels old spell/impact state, and clearing
-statuses stops idle processing. New artwork must be PNG; do not introduce more
-SVG assets. Original user-authored artwork is retained.
+statuses or ending an application stops idle processing. New artwork must be PNG;
+do not introduce more SVG assets. Original user-authored artwork is retained.
 
-Verification with `-- --test-profile`: all ten project-convention tests, headless
+Earlier verification, before the one-shot status change (not rerun for that change),
+with `-- --test-profile`: all ten project-convention tests, headless
 import and the normal `godot_diagnostics_test.py` suite pass without warnings,
 errors or shutdown leaks. The focused particle runner checks RGBA imports,
 all eleven cast variants, overlapping lifetimes, pause/resume, clearing/restart,

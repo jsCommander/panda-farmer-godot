@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_pet.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="aura"]
+[ext_resource type="Script" path="res://components/effects/ailment_effect.gd" id="ailment"]
 [ext_resource type="PackedScene" path="res://components/effects/ground_shadow.tscn" id="shadow"]
 [ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="health"]
+[ext_resource type="PackedScene" path="res://components/fighter/fighter_status.tscn" id="statuses"]
 
 [node name="BattlePet" type="Node2D"]
 visible = false
@@ -17,13 +18,11 @@ unique_name_in_owner = true
 scale = Vector2(0.55, 0.14)
 color = Color(0.08, 0.1, 0.08, 0.28)
 
-[node name="Aura" type="Sprite2D" parent="Visual"]
+[node name="AilmentEffect" type="Node2D" parent="Visual"]
 unique_name_in_owner = true
 visible = false
-position = Vector2(0, -100)
-texture = ExtResource("aura")
-modulate = Color(0.62, 0.96, 0.5, 0.8)
-scale = Vector2(2.4, 2.4)
+position = Vector2(0, -80)
+script = ExtResource("ailment")
 
 [node name="Artwork" type="Sprite2D" parent="Visual"]
 unique_name_in_owner = true
@@ -36,3 +35,7 @@ scale = Vector2(0.8, 0.8)
 
 [node name="HealthDisplay" parent="Visual/HealthAnchor" instance=ExtResource("health")]
 unique_name_in_owner = true
+
+[node name="StatusEffects" parent="Visual" instance=ExtResource("statuses")]
+unique_name_in_owner = true
+position = Vector2(0, -260)

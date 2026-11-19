@@ -59,7 +59,7 @@ func _test_content_and_logic() -> void:
 			and phase.boss.texture != phase.boss.defeated_texture, "Each phase has distinct generated standing and weakened PNGs")
 		_check(phase.attack_particle in [BattleParticleArt.HEAL_LEAF, BattleParticleArt.THORN]
 			and phase.poison_particle == BattleParticleArt.HEAL_LEAF,
-			"Every form attacks with nature artwork and uses leaves for lingering poison")
+			"Every form attacks with nature artwork and uses leaves when applying poison")
 		if index > 0:
 			_check(phase.boss.attack > config.boss_phases[index - 1].boss.attack
 				and phase.boss.max_health > config.boss_phases[index - 1].boss.max_health, "Authored forms grow stronger")
@@ -205,15 +205,24 @@ func _test_presentation() -> void:
 	await _capture("05-phase-two-attack")
 	_check(await _wait_for(func() -> bool: return _has_burst(arena.combat_effect, BattleParticleArt.HEAL_LEAF)),
 		"The boss's contact hit also bursts into nature particles")
-	await _wait_for(func() -> bool: return level.session.state == Constants.BattleState.AWAITING_ANSWER)
 	_check(arena.player.ailment_effect._poisoned and arena.player.ailment_effect._poison_particle == BattleParticleArt.HEAL_LEAF
 		and arena.player.ailment_effect._poison_ambient == BattleParticleArt.HEAL_LEAF,
-		"Poison inflicted by the treant persists as leaves without bubbles or toxic clouds")
-	await _capture("05b-nature-poison")
-	SB.answer_selected.emit(level.session.options.find(level.session.entry))
-	_check(await _wait_for(func() -> bool: return _has_burst(arena.combat_effect, BattleParticleArt.HEAL_LEAF)),
-		"The treant's periodic poison damage uses the same natural leaf particles")
+		"The treant briefly applies poison with leaves, not bubbles or toxic clouds")
+	await _capture("05b-nature-poison-application")
 	await _wait_for(func() -> bool: return level.session.state == Constants.BattleState.AWAITING_ANSWER)
+	_check(await _wait_for(func() -> bool: return not arena.player.ailment_effect.visible)
+		and level.session.player_poison_turns > 0 and not arena.player.status_effects._timed_badges.is_empty(),
+		"The nature application ends; poison remains represented by its debuff badge")
+	var poisoned_health: int = level.session.player_health
+	var replayed: Array[bool] = [false]
+	SB.answer_selected.emit(level.session.options.find(level.session.entry))
+	_check(await _wait_for(func() -> bool:
+		replayed[0] = replayed[0] or arena.player.ailment_effect._poisoned \
+			or _has_burst(arena.combat_effect, BattleParticleArt.HEAL_LEAF)
+		return level.session.state == Constants.BattleState.AWAITING_ANSWER),
+		"The next answer finishes with the treant's ordinary periodic poison damage")
+	_check(not replayed[0] and level.session.player_health < poisoned_health,
+		"Nature poison still damages the player without repeating leaf particles")
 	# Restart a fresh perfect run to review phase three and final defeat safely.
 	level.start(_config(), DR.campaign.default_skills, DR.campaign.skill_slots)
 	var captured_three: bool = false

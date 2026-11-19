@@ -2,16 +2,18 @@ class_name BattlePet extends Node2D
 
 # --- Constants ---
 
-const AURA_HEIGHTS: Array[float] = [80.0, 115.0, 150.0]
+const EFFECT_HEIGHTS: Array[float] = [80.0, 115.0, 150.0]
 const SHADOW_SCALES: Array[Vector2] = [Vector2(0.55, 0.14), Vector2(0.8, 0.18), Vector2(1.0, 0.22)]
+const STATUS_HEIGHTS: Array[float] = [260.0, 330.0, 400.0]
 
 # --- @onready ---
 
 @onready var artwork: Sprite2D = %Artwork
 @onready var visual: Node2D = %Visual
 @onready var shadow: Polygon2D = %Shadow
-@onready var aura: Sprite2D = %Aura
+@onready var ailment_effect: AilmentEffect = %AilmentEffect
 @onready var health_display: HealthDisplay = %HealthDisplay
+@onready var status_effects: FighterStatus = %StatusEffects
 
 # --- State ---
 
@@ -20,30 +22,34 @@ var _flash: Tween
 var _maximum_health: int = 0
 var _effect_height: float = 80.0
 
-# --- Lifecycle ---
-
-func _process(delta: float) -> void:
-	if aura.visible:
-		aura.rotation += delta * 0.9
-
 # --- Public ---
 
 func display(state: BattlePetState) -> void:
 	visible = state != null and state.actor.health > 0
 	if not visible:
+		status_effects.clear()
+		ailment_effect.clear()
 		return
 	_maximum_health = state.actor.data.max_health
-	_effect_height = AURA_HEIGHTS[state.form]
+	_effect_height = EFFECT_HEIGHTS[state.form]
 	show_health(state.actor.health)
 	artwork.texture = state.data.forms[state.form].texture
 	shadow.scale = SHADOW_SCALES[state.form]
-	var boosted: bool = state.actor.stat_modifier(Constants.CombatStat.STRENGTH) > 0
-	aura.visible = boosted
-	aura.position.y = -AURA_HEIGHTS[state.form]
+	ailment_effect.position.y = -EFFECT_HEIGHTS[state.form]
+	status_effects.position.y = -STATUS_HEIGHTS[state.form]
+	show_timed_statuses(state.actor.timed_statuses())
 
 
 func show_health(current: int) -> void:
 	health_display.display(current, _maximum_health)
+	if current <= 0:
+		status_effects.clear()
+		ailment_effect.clear()
+
+
+func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
+	status_effects.display_timed(effects)
+	ailment_effect.display_timed(effects)
 
 
 func effect_position() -> Vector2:
@@ -74,5 +80,6 @@ func reset() -> void:
 		_flash.kill()
 	artwork.modulate = Color.WHITE
 	visual.position.x = 0.0
-	aura.hide()
+	ailment_effect.clear()
+	status_effects.clear()
 	hide()

@@ -11,6 +11,7 @@ var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattlePetState
 var _health: Array[int] = [0]
 var _slot: int = 0
+var _next_status_id: int = 0
 
 var health: int:
 	get:
@@ -60,42 +61,83 @@ func stat_modifier(stat: Constants.CombatStat) -> int:
 
 
 func debuff_count() -> int:
-	var count: int = 0
+	# Keep the existing bonus per debuff family, not per independent poison copy.
+	var kinds: Dictionary[int, bool] = {}
 	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and (status.data.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.WEAKEN]
-				or (status.data.kind == SkillEffectData.Kind.MODIFY_STAT and
-				((status.data.modifier_sign < 0 and status.data.modified_stat != Constants.CombatStat.DOT_VULNERABILITY)
-				or (status.data.modifier_sign > 0 and status.data.modified_stat == Constants.CombatStat.DOT_VULNERABILITY)))):
-			count += 1
-	return count
+		if status.remaining > 0 and status.data.is_debuff():
+			kinds[status.data.status_key()] = true
+	return kinds.size()
 
 
 func status_power(kind: SkillEffectData.Kind) -> int:
-	return statuses[kind].power if status_turns(kind) > 0 else 0
+	var total: int = 0
+	for status: BattleStatusEffect in statuses.values():
+		if status.remaining > 0 and status.data.kind == kind:
+			total += status.power
+	return total
 
 
 func status_turns(kind: SkillEffectData.Kind) -> int:
-	return statuses[kind].remaining if statuses.has(kind) else 0
+	var remaining: int = 0
+	for status: BattleStatusEffect in statuses.values():
+		if status.data.kind == kind:
+			remaining = maxi(remaining, status.remaining)
+	return remaining
+
+
+func first_status(kind: SkillEffectData.Kind) -> BattleStatusEffect:
+	for status: BattleStatusEffect in statuses.values():
+		if status.remaining > 0 and status.data.kind == kind:
+			return status
+	return null
+
+
+func timed_statuses() -> Array[BattleStatusEffect]:
+	var result: Array[BattleStatusEffect] = []
+	if health <= 0:
+		return result
+	for status: BattleStatusEffect in statuses.values():
+		if status.remaining > 0 and status.data.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN,
+				SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.MODIFY_STAT]:
+			result.append(status.snapshot())
+	return result
 
 
 func apply_status(effect: SkillEffectData, turn: int, resolved_power: int = -1) -> void:
-	var key: int = effect.status_key()
-	var status: BattleStatusEffect = statuses.get(key)
-	if status == null or status.remaining <= 0:
+	var status: BattleStatusEffect
+	# Harmful applications never refresh another instance. Helpful charge effects
+	# and pet buffs retain their original strongest/refresh behavior.
+	if not effect.is_debuff():
+		for existing: BattleStatusEffect in statuses.values():
+			if existing.remaining > 0 and existing.data.status_key() == effect.status_key():
+				status = existing
+				break
+	if status == null:
 		status = BattleStatusEffect.new()
-		statuses[key] = status
+		_next_status_id += 1
+		status.instance_id = _next_status_id
+		statuses[status.instance_id] = status
 	status.data = effect
 	status.power = maxi(status.power, resolved_power if resolved_power >= 0 else effect.power)
 	status.remaining = maxi(status.remaining, effect.duration)
+	status.total_duration = maxi(status.total_duration, status.remaining)
 	status.refreshed_turn = turn
+	status.application_revision += 1
 
 
 func consume_status(kind: int) -> void:
-	if not statuses.has(kind):
+	for status: BattleStatusEffect in statuses.values():
+		if status.remaining > 0 and status.data.kind == kind:
+			consume_status_instance(status.instance_id)
+			return
+
+
+func consume_status_instance(instance_id: int) -> void:
+	if not statuses.has(instance_id):
 		return
-	statuses[kind].remaining -= 1
-	if statuses[kind].remaining <= 0:
-		statuses.erase(kind)
+	statuses[instance_id].remaining -= 1
+	if statuses[instance_id].remaining <= 0:
+		statuses.erase(instance_id)
 
 
 func snapshot_statuses() -> Dictionary[int, BattleStatusEffect]:

@@ -364,7 +364,10 @@ func _test_ailments() -> void:
 	refreshed.options[correct_slot] = swap
 	_correct(refreshed)
 	_cast(refreshed, 0)
-	_check(refreshed.enemy_burn_turns[burning_slot] == 2, "Reapplication refreshes burning instead of stacking turns")
+	var burns: Array[BattleStatusEffect] = refreshed.timed_statuses(burning_slot)
+	_check(refreshed.enemy_burn_turns[burning_slot] == 2 and burns.size() == 2
+		and burns[0].remaining == 1 and burns[1].remaining == 2,
+		"Reapplication adds an independent burn, without extending the first instance")
 	var combined: SkillData = DR.skills["fireball"].duplicate()
 	var burn: SkillEffectData = DR.skill_effects["burn"].duplicate()
 	burn.duration = 1
@@ -669,6 +672,14 @@ func _test_panda_status() -> void:
 	data.health = 0
 	_check(view.get_node("%HealthValue").text == "0/12",
 		"The numeric HP fraction reacts to resource changes, including defeat")
+	view.show_current_health = false
+	_check(view.health_value.text == "12" and view.health_row.tooltip_text == "Максимальное здоровье",
+		"Map-style health shows only the maximum, even when the supplied current HP is zero")
+	data.max_health = 14
+	_check(view.health_value.text == "14", "Maximum-only health reacts to changes in the supplied HP capacity")
+	data.max_health = 12
+	view.show_current_health = true
+	_check(view.health_value.text == "0/12", "The current/max display remains available without changing battle data")
 	var replacement: PandaStatusData = data.duplicate()
 	replacement.health = 5
 	view.data = replacement
@@ -803,6 +814,9 @@ func _test_navigation() -> void:
 	_check(map.ui.panda_status.scene_file_path == "res://components/ui/panda_status/panda_status.tscn"
 		and map.ui.panda_status.data == map.ui.panda_data and not view.has_node("WalletPanel"),
 		"The map uses the common resource-driven panda block, not a second wallet")
+	_check(not map.ui.panda_status.show_current_health
+		and map.ui.panda_status.health_value.text == str(map.ui.panda_data.max_health),
+		"The actual map header displays maximum panda HP as one number, not a current/max fraction")
 	_check(markers.size() == 35 and not map.map_ui.is_level_preview_visible() and not map_dialogs.is_open,
 		"One map renders thirty-five anonymous points, with no card initially")
 	_check(map.menu_button.visible and not map.ui.has_node("MenuLayer")

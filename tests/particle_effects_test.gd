@@ -48,6 +48,7 @@ func _run() -> void:
 	await _test_skill_sprites(arena)
 	_test_combat_lifetimes(arena.combat_effect)
 	await _test_ailments_and_pause(level, arena)
+	_test_timed_applications(arena.enemies[0].ailment_effect)
 	await _test_real_casts(level, arena)
 	level.queue_free()
 	await _layout()
@@ -108,14 +109,17 @@ func _test_combat_lifetimes(effect: CombatEffect) -> void:
 
 
 func _test_ailments_and_pause(level: BattleLevel, arena: Node) -> void:
+	# Exercise the charge-total API separately from timed-instance rendering below.
+	for enemy: BattleFighter in arena.enemies:
+		enemy.status_effects.clear()
 	arena.enemies[0].show_statuses(0, 0, 0, 0, 3, 0)
 	arena.enemies[1].show_statuses(0, 0, 0, 0, 0, 3)
 	arena.enemies[2].show_statuses(0, 3)
 	await get_tree().create_timer(0.2).timeout
-	await _capture("persistent-fire-poison-freeze")
+	await _capture("application-fire-poison-freeze")
 	for index: int in 3:
 		_check(arena.enemies[index].ailment_effect.visible and arena.enemies[index].ailment_effect.is_processing(),
-			"Each active status renders its own PNG particles")
+			"Applying a status briefly renders its own PNG particles")
 	var effect: SkillEffect = arena.skill_effect
 	var combat: CombatEffect = arena.combat_effect
 	var ailment: AilmentEffect = arena.enemies[0].ailment_effect
@@ -128,10 +132,22 @@ func _test_ailments_and_pause(level: BattleLevel, arena: Node) -> void:
 	var burst_clock: float = combat._bursts[0].time
 	await get_tree().create_timer(0.15, true, false, true).timeout
 	_check(effect._elapsed == clock and ailment._time == status_clock and combat._bursts[0].time == burst_clock,
-		"Existing modal pause freezes spell, persistent status and combat particle motion together")
+		"Existing modal pause freezes spell, status application and combat particle motion together")
 	level.dialog_manager.close_dialog()
 	await _layout()
 	_check(effect._elapsed > clock and ailment._time > status_clock, "Resuming uses the same effect clocks")
+	await get_tree().create_timer(AilmentEffect.APPLICATION_DURATION).timeout
+	for index: int in 3:
+		var enemy: BattleFighter = arena.enemies[index]
+		_check(not enemy.ailment_effect.visible and not enemy.ailment_effect.is_processing()
+			and enemy.status_effects.visible,
+			"The application expires while the status remains visible through its badge")
+	arena.enemies[0].show_statuses(0, 0, 0, 0, 3, 0)
+	arena.enemies[1].show_statuses(0, 0, 0, 0, 0, 2)
+	arena.enemies[2].show_statuses(0, 2)
+	for index: int in 3:
+		_check(not arena.enemies[index].ailment_effect.visible,
+			"Refreshing the UI or consuming a charge never replays the application")
 	for enemy: BattleFighter in arena.enemies:
 		enemy.show_statuses()
 		_check(not enemy.ailment_effect.visible and not enemy.ailment_effect.is_processing(),
@@ -139,6 +155,41 @@ func _test_ailments_and_pause(level: BattleLevel, arena: Node) -> void:
 	SB.restart_requested.emit()
 	_check(not effect.visible and combat._bursts.is_empty() and combat._trails.is_empty(),
 		"Restart cancels all spell and combat particles through the existing presenter")
+
+
+func _test_timed_applications(effect: AilmentEffect) -> void:
+	for id: String in ["burn", "poison", "weakness", "pet_empowerment", "defense_down"]:
+		effect.clear()
+		var actor: BattleCombatantState = BattleCombatantState.new()
+		var health: Array[int] = [100]
+		actor.configure(DR.campaign.zones[0].encounter.player, health, 0, 10)
+		var data: SkillEffectData = DR.skill_effects[id]
+		actor.apply_status(data, 0)
+		var snapshot: Array[BattleStatusEffect] = actor.timed_statuses()
+		effect.display_timed(snapshot)
+		_check(effect.visible and effect.is_processing() and snapshot[0].application_revision == 1,
+			"A new timed status starts one application pulse: " + id)
+		effect._process(0.1)
+		effect.display_timed(actor.timed_statuses())
+		_check(is_equal_approx(effect._time, 0.1), "UI refresh does not extend an active application: " + id)
+		effect._process(AilmentEffect.APPLICATION_DURATION)
+		effect.display_timed(actor.timed_statuses())
+		_check(not effect.visible and not effect.is_processing() and actor.timed_statuses()[0].remaining == data.duration,
+			"The pulse ends without consuming or replaying the timed status: " + id)
+		# A second manual application can happen during the same unanswered question.
+		actor.apply_status(data, 0)
+		effect.display_timed(actor.timed_statuses())
+		_check(effect.visible and effect.is_processing() and snapshot[0].application_revision == 1,
+			"A genuine new application plays again, even at unchanged duration/turn; old snapshots stay immutable: " + id)
+		effect._process(AilmentEffect.APPLICATION_DURATION)
+		var previous: Dictionary[int, BattleStatusEffect] = actor.snapshot_statuses()
+		if data.kind == SkillEffectData.Kind.MODIFY_STAT:
+			SkillEffectResolver.tick_modifiers(actor, previous, 1)
+		else:
+			SkillEffectResolver.tick(actor, data.kind, previous, 1)
+		effect.display_timed(actor.timed_statuses())
+		_check(not effect.visible and not effect.is_processing(), "Answer-based ticks never replay status particles: " + id)
+	effect.clear()
 
 
 func _test_real_casts(level: BattleLevel, arena: Node) -> void:
@@ -155,24 +206,38 @@ func _test_real_casts(level: BattleLevel, arena: Node) -> void:
 		var entry: LearningEntry = level.session.entry
 		SB.skill_use_requested.emit(slot)
 		_check(await _wait_for(func() -> bool: return arena.skill_effect.visible), "A real manual cast starts the textured skill effect")
+		var ailment: AilmentEffect = arena.enemies[0].ailment_effect
+		if index == 0:
+			_check(await _wait_for(func() -> bool: return ailment._burning), "Real fireball briefly shows burning at application")
+			await _capture("live-fireball-application")
+		elif index == 1:
+			_check(await _wait_for(func() -> bool: return ailment._poisoned), "Real poison briefly shows bubbles at application")
+		else:
+			_check(await _wait_for(func() -> bool: return ailment._frozen), "Real freeze briefly shows ice at application")
+			await _capture("live-freeze-application")
 		_check(await _wait_for(func() -> bool: return level.session.state == Constants.BattleState.AWAITING_ANSWER),
 			"Textured cast completes through the unchanged presentation pipeline")
 		_check(level.session.turns == turns and level.session.entry == entry,
 			"New particle art cannot answer or advance the current question")
-		if index == 0:
-			_check(arena.enemies[0].ailment_effect._burning, "Real fireball activates the generated burning body visuals")
-			await _capture("live-fireball-burn")
-		elif index == 1:
-			_check(arena.enemies[0].ailment_effect._poisoned, "Real poison activates the generated poison body visuals")
-		else:
-			_check(arena.enemies[0].ailment_effect._frozen, "Real freeze activates the generated ice/snow particles")
-			await _capture("live-manual-poison-and-freeze")
-	# Keep periodic damage semantics and art selection separate from direct hits.
+		_check(await _wait_for(func() -> bool: return not ailment.visible), "Manual-cast application particles expire")
+		SB.battle_changed.emit(level.session)
+		_check(not ailment.visible and not ailment.is_processing() and arena.enemies[0].status_effects.visible,
+			"Unchanged battle refresh keeps status badges without replaying body particles")
+	# Periodic damage is still presented, but never repeats the poison application.
+	var presented: Array[BattleTurn] = []
+	var on_turn: Callable = func(turn: BattleTurn) -> void: presented.append(turn)
+	SB.turn_started.connect(on_turn)
 	SB.answer_selected.emit(level.session.options.find(level.session.entry))
-	_check(await _wait_for(func() -> bool: return _poison_burst_present(arena.combat_effect)),
-		"A real periodic poison tick uses the poison PNG, not a generic colored burst")
-	_check(await _wait_for(func() -> bool: return level.session.state == Constants.BattleState.AWAITING_ANSWER),
-		"Periodic effects complete normally with textured particles")
+	SB.turn_started.disconnect(on_turn)
+	_check(presented.size() == 1 and presented[0].poison_damage.any(func(amount: int) -> bool: return amount > 0),
+		"The real answer still applies periodic poison damage")
+	var replayed: Array[bool] = [false]
+	_check(await _wait_for(func() -> bool:
+		replayed[0] = replayed[0] or _poison_burst_present(arena.combat_effect) \
+			or arena.enemies.any(func(enemy: BattleFighter) -> bool: return enemy.ailment_effect._poisoned)
+		return level.session.state == Constants.BattleState.AWAITING_ANSWER),
+		"Periodic damage completes through the normal presentation pipeline")
+	_check(not replayed[0], "Periodic poison damage never restarts its application particles")
 
 
 func _poison_burst_present(effect: CombatEffect) -> bool:

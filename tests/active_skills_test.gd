@@ -204,6 +204,8 @@ func _test_ui() -> void:
 			"Monster slots fill each vertical column top-to-bottom, then the next column: " + str(index))
 	for index: int in hand.cards.size():
 		var card: BattleSkillCard = hand.cards[index]
+		_check(card.slot == index and card.skill_icon.texture == controller.session.skills[index].icon_texture,
+			"Visual reordering preserves each card's actual skill slot and icon: " + str(index))
 		_check(card.disabled and is_zero_approx(float(card.card_material.get_shader_parameter("progress"))),
 			"An empty card starts covered by its translucent curtain: " + str(index))
 		_check(card.get_node("Artwork").get_child_count() == 3 and card.tooltip_text.is_empty(),
@@ -213,8 +215,11 @@ func _test_ui() -> void:
 		_check(card.charge_overlay.mouse_filter == Control.MOUSE_FILTER_IGNORE
 			and card.charge_overlay.texture == card.frame.texture and card.charge_overlay.get_index() > card.skill_icon.get_index(),
 			"One non-interactive PNG-masked curtain is drawn over both the icon and the card")
-	_check(hand.cards[0].rotation < 0.0 and hand.cards[2].rotation > 0.0 and hand.cards[1].rotation == 0.0,
-		"Three small cards rest as a fan")
+	_check(hand.cards[0].rotation < 0.0 and hand.cards[1].rotation > 0.0 and hand.cards[2].rotation == 0.0,
+		"Three small cards rest as a fan with support last")
+	_check(hand.cards[0].position.x < hand.cards[2].position.x and hand.cards[2].position.x < hand.cards[1].position.x
+		and hand.cards[0].z_index < hand.cards[2].z_index and hand.cards[2].z_index < hand.cards[1].z_index,
+		"Cards and their resting layers follow Skill, Ultimate, Support from left to right")
 	_check(hand.cards[0].card_material != hand.cards[1].card_material
 		and hand.cards[1].card_material != hand.cards[2].card_material,
 		"Each card owns its curtain material, so charging cannot change a neighbor")

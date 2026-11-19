@@ -92,7 +92,7 @@ func select_skill(id: String) -> void:
 func _add_group(id: String, title: String) -> void:
 	var group: CatalogGroup = GROUP.instantiate()
 	skill_groups.add_child(group)
-	group.configure(title, 6)
+	group.configure(title, 4)
 	_groups[id] = group
 
 

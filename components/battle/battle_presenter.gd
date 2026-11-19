@@ -84,7 +84,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 	player.show_statuses(session.shield, 0, session.reflect_charges,
 		session.hint_charges + int(session.hint_visible), session.player_burn_turns, session.player_poison_turns,
 		_player_poison_particle())
-	player.show_stat_statuses(session.stat_statuses())
+	player.show_timed_statuses(session.timed_statuses())
 	for slot: int in session.enemy_health.size():
 		if _generations[slot] != session.enemy_generations[slot]:
 			_generations[slot] = session.enemy_generations[slot]
@@ -105,7 +105,7 @@ func _on_battle_changed(session: BattleSession) -> void:
 		enemies[slot].show_health(session.enemy_health[slot])
 		enemies[slot].show_statuses(0, session.freeze_charges, 0, 0,
 			session.enemy_burn_turns[slot], session.enemy_poison_turns[slot])
-		enemies[slot].show_stat_statuses(session.stat_statuses(slot))
+		enemies[slot].show_timed_statuses(session.timed_statuses(slot))
 	if phased and session.state in [Constants.BattleState.BOSS_TRANSITION, Constants.BattleState.BOSS_SUMMONING]:
 		var key: Vector2i = Vector2i(session.pack_index, session.state)
 		if key != _phase_animation_key:
@@ -182,6 +182,7 @@ func _on_turn_started(turn: BattleTurn) -> void:
 	if turn.pet_poison_damage > 0:
 		_sequence.tween_callback(_present_pet_ailment.bind(turn, false))
 		_sequence.tween_interval(_config.status_tick_duration)
+	_sequence.tween_callback(_show_status_snapshot.bind(turn.final_statuses))
 	_sequence.tween_interval(_config.feedback_duration)
 	_sequence.tween_callback(func() -> void: SB.turn_presented.emit(turn.battle_id, turn.action_id))
 
@@ -276,6 +277,7 @@ func _player_impact(turn: BattleTurn) -> void:
 		combat_effect.burst(target.effect_position(), _config.feedback.hit_color, _config.impact_effect_duration)
 		shake(_config.shake_strength)
 		_drop_bounty(turn.target_slot, turn.base_enemy_health[turn.target_slot])
+		_show_status_snapshot(turn.base_statuses)
 	else:
 		target.impact("0", _config.feedback.block_color, _config.impact_duration, true, SHIELD_ICON)
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
@@ -284,9 +286,7 @@ func _player_impact(turn: BattleTurn) -> void:
 
 func _counter_impact(turn: BattleTurn) -> void:
 	SB.player_stats_presented.emit(turn.armor)
-	player.show_statuses(turn.shield, 0, turn.reflect_charges, turn.hint_charges,
-		turn.player_burn_turns, turn.player_poison_turns, _player_poison_particle())
-	_show_enemy_ailments(turn.action_burn_turns, turn.action_poison_turns, turn.freeze_charges)
+	_show_status_snapshot(turn.action_statuses)
 	if turn.counter_frozen:
 		enemies[turn.counter_slot].impact("0", Color.SKY_BLUE, _config.impact_effect_duration, true, ICE_ICON)
 		AM.play_battle_sfx(Constants.Sfx.FREEZE)
@@ -327,19 +327,20 @@ func _present_player_ailment(turn: BattleTurn, burning: bool) -> void:
 	player.show_health(health)
 	SB.player_health_presented.emit(health)
 	player.impact("−%d" % damage, color, _config.status_tick_duration)
-	var poison_particle: Texture2D = _player_poison_particle()
-	combat_effect.burst(player.effect_position(), color, _config.status_tick_duration, 0.65,
-		BattleParticleArt.FLAME if burning else (poison_particle if poison_particle != null else BattleParticleArt.POISON_BUBBLE))
 	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
+	var snapshot: BattleStatusSnapshot = turn.after_player_burn_statuses if burning else turn.final_statuses
+	if snapshot != null:
+		_show_player_statuses(snapshot)
 
 
 func _present_pet_ailment(turn: BattleTurn, burning: bool) -> void:
 	var color: Color = Color("ef792c") if burning else Color("72a943")
 	pet.show_health(turn.after_pet_burn_health if burning else turn.pet_health)
 	pet.impact(color, _config.status_tick_duration)
-	combat_effect.burst(pet.effect_position(), color, _config.status_tick_duration, 0.65,
-		BattleParticleArt.FLAME if burning else BattleParticleArt.POISON_BUBBLE)
 	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
+	var snapshot: BattleStatusSnapshot = turn.after_pet_burn_statuses if burning else turn.final_statuses
+	if snapshot != null:
+		pet.show_timed_statuses(snapshot.pet)
 
 
 func _player_poison_particle() -> Texture2D:
@@ -376,9 +377,6 @@ func _skill_impact(activation: SkillActivation) -> void:
 	var damaging: bool = activation.enemy_damage.any(func(amount: int) -> bool: return amount > 0)
 	if damaging:
 		hit_stop.play()
-	player.show_statuses(activation.shield, 0, activation.reflect_charges, activation.hint_charges,
-		0, 0, _player_poison_particle())
-	_show_enemy_ailments(activation.enemy_burn_turns, activation.enemy_poison_turns, activation.freeze_charges)
 	for slot: int in activation.enemy_damage.size():
 		if activation.enemy_damage[slot] > 0:
 			enemies[slot].show_health(activation.enemy_health[slot])
@@ -408,15 +406,11 @@ func _skill_impact(activation: SkillActivation) -> void:
 		if activation.pet_healing > 0:
 			pet.impact(Color.GREEN, _config.impact_effect_duration)
 			combat_effect.burst(pet.effect_position(), Color.GREEN, _config.impact_effect_duration, 0.8, BattleParticleArt.HEAL_LEAF)
+	_show_status_snapshot(activation.statuses)
 	if activation.skill.slot.kind != Constants.SkillKind.SUPPORT:
 		shake(_config.shake_strength * (1.5 if activation.skill.slot.kind == Constants.SkillKind.ULTIMATE else 1.0))
 	if damaging:
 		AM.play_battle_sfx(Constants.Sfx.HIT)
-
-
-func _show_enemy_ailments(burn_turns: Array[int], poison_turns: Array[int], freeze: int) -> void:
-	for slot: int in burn_turns.size():
-		enemies[slot].show_statuses(0, freeze, 0, 0, burn_turns[slot], poison_turns[slot])
 
 
 func _present_ailment_tick(turn: BattleTurn, burning: bool) -> void:
@@ -428,14 +422,36 @@ func _present_ailment_tick(turn: BattleTurn, burning: bool) -> void:
 			continue
 		enemies[slot].show_health(health[slot])
 		enemies[slot].impact("−%d" % amounts[slot], color, _config.impact_duration)
-		combat_effect.burst(enemies[slot].effect_position(), color, _config.status_tick_duration, 0.65,
-			BattleParticleArt.FLAME if burning else BattleParticleArt.POISON_BUBBLE)
 		_drop_bounty(slot, health[slot])
-	if burning:
-		_show_enemy_ailments(turn.after_burn_turns, turn.action_poison_turns, turn.freeze_charges)
-	else:
-		_show_enemy_ailments(turn.enemy_burn_turns, turn.enemy_poison_turns, turn.freeze_charges)
+	var snapshot: BattleStatusSnapshot = turn.after_burn_statuses if burning else turn.after_enemy_statuses
+	if snapshot != null:
+		_show_enemy_statuses(snapshot)
 	AM.play_battle_sfx(Constants.Sfx.BURN if burning else Constants.Sfx.POISON)
+
+
+func _show_status_snapshot(snapshot: BattleStatusSnapshot) -> void:
+	if snapshot == null:
+		return
+	_show_player_statuses(snapshot)
+	pet.show_timed_statuses(snapshot.pet)
+	_show_enemy_statuses(snapshot)
+
+
+func _show_player_statuses(snapshot: BattleStatusSnapshot) -> void:
+	player.show_statuses(snapshot.shield, 0, snapshot.reflect_charges,
+		snapshot.hint_charges + int(snapshot.hint_visible),
+		BattleStatusSnapshot.remaining(snapshot.player, SkillEffectData.Kind.BURN),
+		BattleStatusSnapshot.remaining(snapshot.player, SkillEffectData.Kind.POISON), _player_poison_particle())
+	player.show_timed_statuses(snapshot.player)
+
+
+func _show_enemy_statuses(snapshot: BattleStatusSnapshot) -> void:
+	for slot: int in enemies.size():
+		var effects: Array[BattleStatusEffect] = snapshot.enemy_effects(slot)
+		enemies[slot].show_statuses(0, snapshot.freeze_charges, 0, 0,
+			BattleStatusSnapshot.remaining(effects, SkillEffectData.Kind.BURN),
+			BattleStatusSnapshot.remaining(effects, SkillEffectData.Kind.POISON))
+		enemies[slot].show_timed_statuses(effects)
 
 
 func _drop_bounty(slot: int, health: int) -> void:

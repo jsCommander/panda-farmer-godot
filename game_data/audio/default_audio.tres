@@ -1,17 +1,19 @@
-[gd_resource type="Resource" script_class="AudioProfile" load_steps=14 format=3]
-[ext_resource type="Script" path="res://game_data/audio/audio_profile.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/audio/map_calm.mp3" id="map"]
-[ext_resource type="AudioStream" path="res://assets/audio/battle_bass.mp3" id="battle"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.wav" id="click"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_hover.wav" id="hover"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_confirm.wav" id="confirm"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_open.wav" id="open"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_back.wav" id="close"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/reward.wav" id="coin"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/whoosh.wav" id="dash"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic.wav" id="magic"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/landing.wav" id="landing"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep.wav" id="footstep"]
+[gd_resource type="Resource" script_class="AudioProfile" format=3 uid="uid://bx54cddctiqrp"]
+
+[ext_resource type="Script" uid="uid://bd0gs0glq3277" path="res://game_data/audio/audio_profile.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://bbut6q1mf1i7p" path="res://assets/audio/battle_music_v1.mp3" id="battle"]
+[ext_resource type="AudioStream" uid="uid://bslcdqn7ndabh" path="res://assets/audio/sfx/ui_click.wav" id="click"]
+[ext_resource type="AudioStream" uid="uid://dc6t3ca3hshjl" path="res://assets/audio/sfx/ui_back.wav" id="close"]
+[ext_resource type="AudioStream" uid="uid://b7f0rq2f3ickg" path="res://assets/audio/sfx/reward.wav" id="coin"]
+[ext_resource type="AudioStream" uid="uid://c5pn41x0gsrgx" path="res://assets/audio/sfx/ui_confirm.wav" id="confirm"]
+[ext_resource type="AudioStream" uid="uid://bhv3xggffq8qc" path="res://assets/audio/sfx/whoosh.wav" id="dash"]
+[ext_resource type="AudioStream" uid="uid://bqk1tbyytljdd" path="res://assets/audio/sfx/footstep.wav" id="footstep"]
+[ext_resource type="AudioStream" uid="uid://cpetror1lteem" path="res://assets/audio/sfx/ui_hover.wav" id="hover"]
+[ext_resource type="AudioStream" uid="uid://c6pecxtioued1" path="res://assets/audio/sfx/landing.wav" id="landing"]
+[ext_resource type="AudioStream" uid="uid://j61h6q4omd3p" path="res://assets/audio/sfx/magic.wav" id="magic"]
+[ext_resource type="AudioStream" uid="uid://bve073x2cd3wa" path="res://assets/audio/map_calm.mp3" id="map"]
+[ext_resource type="AudioStream" uid="uid://b5ss0dokhyiy0" path="res://assets/audio/sfx/ui_open.wav" id="open"]
+
 [resource]
 script = ExtResource("1")
 map_music = ExtResource("map")
@@ -26,9 +28,3 @@ dash = ExtResource("dash")
 magic = ExtResource("magic")
 landing = ExtResource("landing")
 footstep = ExtResource("footstep")
-music_gain = 0.28
-ui_gain = 0.35
-movement_gain = 0.22
-answer_gain = 0.6
-status_gain = 0.3
-crossfade_seconds = 0.45

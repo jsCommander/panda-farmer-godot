@@ -41,6 +41,13 @@ func deals_damage() -> bool:
 	return kind in [Kind.DAMAGE, Kind.POISON, Kind.BURN, Kind.REFLECT]
 
 
+func is_debuff() -> bool:
+	if kind in [Kind.POISON, Kind.BURN, Kind.WEAKEN]:
+		return true
+	return kind == Kind.MODIFY_STAT and ((modifier_sign < 0 and modified_stat != Constants.CombatStat.DOT_VULNERABILITY)
+		or (modifier_sign > 0 and modified_stat == Constants.CombatStat.DOT_VULNERABILITY))
+
+
 func status_key() -> int:
 	if kind == Kind.MODIFY_STAT:
 		return 100 + int(modified_stat) * 2 + (1 if modifier_sign > 0 else 0)

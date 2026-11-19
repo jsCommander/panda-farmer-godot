@@ -61,3 +61,10 @@ var pet_burn_damage: int = 0
 var after_pet_burn_health: int = 0
 var pet_poison_damage: int = 0
 var pet_health: int = 0
+var base_statuses: BattleStatusSnapshot
+var action_statuses: BattleStatusSnapshot
+var after_burn_statuses: BattleStatusSnapshot
+var after_enemy_statuses: BattleStatusSnapshot
+var after_player_burn_statuses: BattleStatusSnapshot
+var after_pet_burn_statuses: BattleStatusSnapshot
+var final_statuses: BattleStatusSnapshot

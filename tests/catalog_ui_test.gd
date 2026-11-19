@@ -161,6 +161,9 @@ func _run() -> void:
 	_check(not manager.is_open and not get_tree().paused, "Codex closes and restores pause state")
 	await _click(map.ui.get_node("%ShopButton"))
 	var shop: BaseDialog = manager.current_dialog
+	var panda_health_row: EquipmentStatRow = shop.get_node("%EquipmentHealthStat")
+	var panda_attack_row: EquipmentStatRow = shop.get_node("%EquipmentAttackStat")
+	var panda_defense_row: EquipmentStatRow = shop.get_node("%EquipmentDefenseStat")
 	_check(shop.get_node("%Equipment").visible and not shop.get_node("%LoadoutPanel").visible,
 		"Shop shortcut opens the equipment tab")
 	_check(shop.get_node("%Tabs") is TabContainer and shop.get_node("%Tabs").get_tab_count() == 2,
@@ -171,15 +174,17 @@ func _run() -> void:
 	var before: Dictionary = PD.profile.serialize().duplicate(true)
 	await _click(shop._buttons["sword"])
 	_check(PD.profile.serialize() == before, "Selecting an item neither spends money nor equips it")
-	_check(shop.get_node("%ItemAttack").text == "+1" and shop.get_node("%AttackDelta").text == "+1"
+	_check(shop.get_node("%ItemAttack").text == "+1" and panda_attack_row.change_label.text == "+1"
+		and panda_attack_row.value_label.text == str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics))
 		and shop.get_node("%PandaPreview").rig.hand_item.self_modulate == Color.WHITE,
-		"Unowned bonuses and the equipped comparison are revealed before purchase")
+		"Unowned bonuses reveal only the difference while the main value stays at the currently equipped stat")
 	_check(shop.get_node("%ItemName").text == DR.cosmetics["sword"].display_name
 		and shop.get_node("%ItemDescription").text.is_empty(),
 		"An unlocked item shows its name and stats without redundant prose")
 	_check(shop.get_node("%ItemAttack").accessibility_name == "Сила: +1"
-		and shop.get_node("%EquipmentAttack").accessibility_name.contains("после замены"),
-		"Icon-only stats retain their real accessible meanings")
+		and panda_attack_row.value_label.accessibility_name.contains("сейчас")
+		and panda_attack_row.stat_name_label.text == "Сила",
+		"Item bonuses keep accessible meanings while the panda list explicitly names every stat")
 	_check(shop._buttons["sword"].tooltip_text == DR.cosmetics["sword"].display_name
 		and shop._buttons["sword"].accessibility_name == DR.cosmetics["sword"].display_name
 		and not shop._buttons["sword"].equipped_badge.visible,
@@ -192,8 +197,8 @@ func _run() -> void:
 	await _click(shop.get_node("%ItemAction"))
 	_check(PD.profile.serialize() == before, "A disabled shortage button cannot spend money or equip an item")
 	_capture("12-item-missing-coins")
-	_check_visible_labels(shop, ["Title", "ShopCoins", "ShopStars", "EquipmentHealth", "EquipmentAttack", "EquipmentDefense",
-		"HealthDelta", "AttackDelta", "DefenseDelta", "ItemName", "ItemDescription", "ItemHealth", "ItemAttack", "ItemDefense", "Marker", "ParameterValue", "GroupHeading"],
+	_check_visible_labels(shop, ["Title", "ShopCoins", "ShopStars", "StatName", "StatValue", "StatChange",
+		"ItemName", "ItemDescription", "ItemHealth", "ItemAttack", "ItemDefense", "Marker", "ParameterValue", "GroupHeading"],
 		"Equipment")
 	PD.profile.coins = 1000
 	SB.profile_changed.emit()
@@ -209,9 +214,10 @@ func _run() -> void:
 		and shop.get_node("%ItemDescription").text.is_empty(),
 		"Buying retains the actual name without adding filler text")
 	_check_equipped_markers(shop)
-	_check(not shop.get_node("%AttackDelta").visible and not shop.get_node("%HealthDelta").visible
-		and not shop.get_node("%DefenseDelta").visible,
-		"Zero equipment changes are not shown as extra numbers")
+	_check(not panda_attack_row.change_label.visible and not panda_health_row.change_label.visible
+		and not panda_defense_row.change_label.visible
+		and panda_attack_row.value_label.text == str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics)),
+		"Only actually equipping the item updates the main stat; the zero difference is hidden")
 	await _click(shop._buttons["farmer_hat"])
 	await _click(shop.get_node("%ItemAction"))
 	await _click(shop._buttons["bottle"])
@@ -221,12 +227,12 @@ func _run() -> void:
 	before = PD.profile.serialize().duplicate(true)
 	await _click(shop._buttons["bottle"])
 	_check(PD.profile.serialize() == before, "Owned try-on does not replace saved equipment")
-	_check(shop.get_node("%EquipmentHealth").text == "10" and shop.get_node("%HealthDelta").text == "+2"
-		and shop.get_node("%EquipmentAttack").text == "5" and shop.get_node("%AttackDelta").text == "-1"
-		and shop.get_node("%EquipmentDefense").text == "3" and shop.get_node("%DefenseDelta").text == "+2",
-		"Comparison subtracts the current sword before adding bottle bonuses, including negative attack")
-	_check(shop.get_node("%AttackDelta").get_theme_color("font_color").r > 0.6
-		and shop.get_node("%HealthDelta").get_theme_color("font_color").g > 0.4,
+	_check(panda_health_row.value_label.text == "8" and panda_health_row.change_label.text == "+2"
+		and panda_attack_row.value_label.text == "6" and panda_attack_row.change_label.text == "-1"
+		and panda_defense_row.value_label.text == "1" and panda_defense_row.change_label.text == "+2",
+		"Try-on preserves the current equipped stats and shows the bottle-minus-sword difference only in the change column")
+	_check(panda_attack_row.change_label.get_theme_color("font_color").r > 0.6
+		and panda_health_row.change_label.get_theme_color("font_color").g > 0.4,
 		"Losses are red and gains are green, without multiplying the inherited text color")
 	_check(shop.get_node("%PandaPreview").rig.hand_item.texture == DR.cosmetics["bottle"].texture,
 		"The panda wears the selected preview, not the saved equipment")
@@ -267,6 +273,9 @@ func _run() -> void:
 		and shop.get_node("%ItemDescription").text.contains("Лесная тропинка")
 		and shop.get_node("%ItemAttack").text == "?" and shop.get_node("%ItemIcon").material == CatalogTile.CONCEALED,
 		"A locked item keeps its name and description-based source while concealing artwork and stats")
+	_check(panda_attack_row.change_label.text == "?" and panda_attack_row.change_label.visible
+		and panda_attack_row.value_label.text == str(DR.campaign.zones[0].encounter.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics)),
+		"A locked comparison keeps the panda's real current stat and conceals the unknown change")
 	_capture("04-equipment-unknown")
 	var wallet: int = PD.profile.coins
 	PD.profile.coins = 0
@@ -719,48 +728,61 @@ func _check_parameter_widgets(stats: HFlowContainer, skill: SkillData, caster_at
 
 
 func _check_equipment_layout(shop: BaseDialog, resolution: Vector2i) -> void:
+	var equipment: HBoxContainer = shop.get_node("%Equipment")
 	var panda: PanelContainer = shop.get_node("%PandaSection")
 	var stats: Control = shop.get_node("%StatsSection")
+	var stat_list: VBoxContainer = shop.get_node("%EquipmentStats")
 	var preview: Control = shop.get_node("%PreviewSection")
 	var item: PanelContainer = shop.get_node("%ItemSection")
-	var columns: HBoxContainer = shop.get_node("%ItemColumns")
+	var content: VBoxContainer = shop.get_node("%ItemContent")
 	var catalog: Control = shop.get_node("%CatalogSection")
 	var art_section: Control = shop.get_node("%ItemArtSection")
 	var stats_section: Control = shop.get_node("%ItemStatsSection")
 	var visuals: MarginContainer = shop.get_node("%ItemVisuals")
 	var details_section: MarginContainer = shop.get_node("%ItemDetailsSection")
 	var details: VBoxContainer = shop.get_node("%ItemDetails")
-	var name_label: Control = shop.get_node("%ItemName")
+	var name_label: Label = shop.get_node("%ItemName")
 	var bonuses: Control = shop.get_node("%ItemStats")
 	var icon: Control = shop.get_node("%ItemIcon")
 	var action: Control = shop.get_node("%ItemAction")
 	var action_center: Control = shop.get_node("%ItemActionCenter")
 	var description: Control = shop.get_node("%ItemDescription").get_parent()
-	_check_merged_sections(item, columns, visuals, art_section, stats_section, details_section, "Equipment at " + str(resolution))
+	_check_stacked_sections(item, content, visuals, art_section, stats_section, details_section, name_label,
+		"Equipment at " + str(resolution))
 	_check_visual_card(panda, preview, stats, "Panda at " + str(resolution))
-	_check(stats.is_ancestor_of(shop.get_node("%EquipmentHealth")) and not preview.is_ancestor_of(stats)
+	_check(stats.is_ancestor_of(stat_list) and not preview.is_ancestor_of(stats)
 		and preview.get_global_rect().end.y < stats.get_global_rect().position.y,
-		"Panda preview is above its inline stats on the same backplate at " + str(resolution))
+		"Panda preview is above its named stat list on the same backplate at " + str(resolution))
 	_check(shop.get_viewport_rect().encloses(panda.get_global_rect())
 		and panda.get_theme_stylebox("panel") == item.get_theme_stylebox("panel"),
 		"Panda and equipment use the same card style and fit the screen at " + str(resolution))
-	_check(absf(item.size.y - catalog.size.y) <= 1.0 and item.get_global_rect().end.y < catalog.get_global_rect().position.y,
-		"Selected item and full catalog each occupy half the right column at " + str(resolution))
+	_check(equipment.get_child_count() == 3 and equipment.get_child(0) == panda
+		and equipment.get_child(1) == catalog and equipment.get_child(2).is_ancestor_of(item)
+		and panda.get_global_rect().end.x < catalog.get_global_rect().position.x
+		and catalog.get_global_rect().end.x < item.get_global_rect().position.x,
+		"Equipment uses three columns like skills: panda, item list, selected item at " + str(resolution))
+	for column: Control in [panda, catalog, item]:
+		_check(equipment.get_global_rect().encloses(column.get_global_rect())
+			and shop.get_viewport_rect().encloses(column.get_global_rect())
+			and absf(column.get_global_rect().position.y - panda.get_global_rect().position.y) <= 1.0
+			and absf(column.get_global_rect().end.y - panda.get_global_rect().end.y) <= 1.0,
+			"Each equipment-shop column spans both rows and remains on-screen at " + str(resolution))
+	for group: CatalogGroup in shop._groups.values():
+		_check(group.entries.columns == 4, "The central equipment list uses four tiles per row like skills")
 	_check(art_section.is_ancestor_of(icon) and stats_section.is_ancestor_of(bonuses)
-		and details_section.is_ancestor_of(details) and details.get_child(0) == name_label
-		and details.get_child(1) == description and details.get_child(2) == action_center,
-		"The left item column has only art and bonuses; the right starts with title and description at " + str(resolution))
-	_check(icon.get_global_rect().end.x < name_label.get_global_rect().position.x
-		and is_equal_approx(icon.get_global_rect().position.y, name_label.get_global_rect().position.y)
-		and name_label.get_global_rect().end.y < description.get_global_rect().position.y
+		and details_section.is_ancestor_of(details) and details.get_child_count() == 2
+		and details.get_child(0) == description and details.get_child(1) == action_center,
+		"The top item block holds the name, icon and bonuses; the lower block holds description and action at " + str(resolution))
+	_check(name_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
+		and name_label.get_global_rect().end.y < icon.get_global_rect().position.y
 		and icon.size.x >= 340 and icon.size.y >= 140 and art_section.get_global_rect().encloses(icon.get_global_rect()),
-		"The title is at the top of the right column, above the description and beside large art at " + str(resolution))
+		"The item title is centered above the large icon, matching the selected skill at " + str(resolution))
 	_check(icon.get_global_rect().end.y < bonuses.get_global_rect().position.y
 		and description.get_global_rect().end.y < action_center.get_global_rect().position.y
 		and absf(bonuses.get_global_rect().get_center().x - icon.get_global_rect().get_center().x) <= 1.0
-		and absf(bonuses.get_global_rect().get_center().y - action_center.get_global_rect().get_center().y) <= 1.0
+		and bonuses.get_global_rect().end.y < description.get_global_rect().position.y
 		and stats_section.get_global_rect().encloses(bonuses.get_global_rect()),
-		"Bonuses sit under the icon, alongside the action beneath the description at " + str(resolution))
+		"Bonuses are centered under the icon, above the description and its compact action at " + str(resolution))
 	_check(details_section.get_global_rect().encloses(action_center.get_global_rect()),
 		"The action block stays inside the detail card even when the locked action is absent")
 	if action.visible:
@@ -771,18 +793,64 @@ func _check_equipment_layout(shop: BaseDialog, resolution: Vector2i) -> void:
 		and action.get_global_rect().get_center().distance_to(action_center.get_global_rect().get_center()) <= 1.0,
 			"The action stays at compact natural size in the center of its block at " + str(resolution))
 	_check(shop.get_node_or_null("%ItemRequirement") == null, "There is no separate shortage label beside the purchase button")
-	var values: Array[String] = ["EquipmentHealth", "EquipmentAttack", "EquipmentDefense"]
-	var changes: Array[String] = ["HealthDelta", "AttackDelta", "DefenseDelta"]
-	for index: int in values.size():
-		var value: Control = shop.get_node("%" + values[index])
-		var change: Control = shop.get_node("%" + changes[index])
-		_check(stats.get_global_rect().encloses(value.get_parent().get_global_rect()),
-			"The inline panda stat fits its own card: " + values[index] + " at " + str(resolution))
-		if change.visible:
-			_check(change.get_parent() == value.get_parent()
-				and change.get_global_rect().position.x >= value.get_global_rect().end.x
-				and absf(change.get_global_rect().get_center().y - value.get_global_rect().get_center().y) <= 1.0,
-				"Stat differences are right of the value on the same line: " + changes[index] + " at " + str(resolution))
+	var row_names: Array[String] = ["EquipmentHealthStat", "EquipmentAttackStat", "EquipmentDefenseStat", "EquipmentMagic", "EquipmentSummoning"]
+	var stat_names: Array[String] = ["Здоровье", "Сила", "Защита", "Магия", "Призыв"]
+	var base: BattleData = DR.campaign.zones[0].encounter
+	var current_stats: Array[int] = [
+		base.player.max_health + EquipmentUtils.health(PD.profile, DR.cosmetics),
+		base.hit_damage + EquipmentUtils.attack(PD.profile, DR.cosmetics),
+		base.player.defense + EquipmentUtils.defense(PD.profile, DR.cosmetics),
+		base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
+		base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics),
+	]
+	_check(stat_list.get_child_count() == row_names.size(), "All five panda stats have their own named list row")
+	var value_column_offset: float = 0.0
+	var change_column_offset: float = 0.0
+	for index: int in row_names.size():
+		var row: EquipmentStatRow = shop.get_node("%" + row_names[index])
+		var change_column: MarginContainer = row.get_node("%ChangeColumn")
+		_check(row.value_label.text == str(current_stats[index]),
+			"Selecting any item keeps the main stat at its current equipped value: " + stat_names[index])
+		_check(row.scene_file_path == "res://components/ui/equipment_stat_row.tscn"
+			and stat_list.get_child(index) == row and row.stat_name_label.text == stat_names[index]
+			and row.icon.texture != null and row.get_child_count() == 4
+			and row.get_child(2) == row.value_label and row.get_child(3) == change_column,
+			"Every panda stat uses the same icon/name/comparison component: " + stat_names[index])
+		_check(stats.get_global_rect().encloses(row.get_global_rect())
+			and row.get_global_rect().encloses(row.icon.get_global_rect())
+			and row.get_global_rect().encloses(row.stat_name_label.get_global_rect())
+			and row.get_global_rect().encloses(row.value_label.get_global_rect())
+			and row.icon.get_global_rect().end.x < row.stat_name_label.get_global_rect().position.x
+			and row.stat_name_label.get_global_rect().end.x < row.value_label.get_global_rect().position.x
+			and absf(row.icon.get_global_rect().get_center().y - row.stat_name_label.get_global_rect().get_center().y) <= 1.0
+			and absf(row.stat_name_label.get_global_rect().get_center().y - row.value_label.get_global_rect().get_center().y) <= 1.0,
+			"The icon, visible name and result stay on one readable line: " + stat_names[index] + " at " + str(resolution))
+		_check(is_equal_approx(row.value_label.position.x - row.stat_name_label.get_rect().end.x,
+			float(row.get_theme_constant("separation")))
+			and is_equal_approx(change_column.get_rect().end.x, row.size.x)
+			and change_column.size.x >= 80.0
+			and row.value_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT
+			and row.change_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT
+			and (row.stat_name_label.size_flags_horizontal & Control.SIZE_EXPAND) != 0,
+			"The name fills spare space while values and changes use separate right-aligned columns")
+		if index == 0:
+			value_column_offset = row.value_label.position.x
+			change_column_offset = change_column.position.x
+		_check(is_equal_approx(row.value_label.position.x, value_column_offset)
+			and is_equal_approx(change_column.position.x, change_column_offset),
+			"Values and changes form aligned columns, including rows with hidden zero changes")
+		if index > 0:
+			var previous: Control = stat_list.get_child(index - 1)
+			_check(previous.get_global_rect().end.y < row.get_global_rect().position.y,
+				"Panda stat rows form a vertical list without overlap at " + str(resolution))
+		if row.change_label.visible:
+			_check(row.change_label.get_parent() == change_column
+				and row.get_global_rect().encloses(row.change_label.get_global_rect())
+				and row.change_label.get_global_rect().position.x > row.value_label.get_global_rect().end.x
+				and absf(row.change_label.get_global_rect().get_center().y - row.value_label.get_global_rect().get_center().y) <= 1.0
+				and row.change_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT
+				and not row.change_label.text.contains("(") and not row.change_label.text.contains(")"),
+				"Stat differences use the far-right column without parentheses: " + stat_names[index] + " at " + str(resolution))
 
 
 func _check_equipped_markers(shop: BaseDialog) -> void:
@@ -793,8 +861,9 @@ func _check_equipped_markers(shop: BaseDialog) -> void:
 
 
 func _check_skill_layout(loadout: SkillLoadout, resolution: Vector2i) -> void:
+	var slots_section: PanelContainer = loadout.get_node("%SlotsSection")
 	var section: PanelContainer = loadout.get_node("%SkillSection")
-	var columns: HBoxContainer = loadout.get_node("%SkillColumns")
+	var content: VBoxContainer = loadout.get_node("%SkillContent")
 	var catalog: Control = loadout.get_node("%CatalogSection")
 	var art_section: Control = loadout.get_node("%SkillArtSection")
 	var stats_section: Control = loadout.get_node("%SkillStatsSection")
@@ -813,22 +882,52 @@ func _check_skill_layout(loadout: SkillLoadout, resolution: Vector2i) -> void:
 			"Slot tooltips use the same plain-language description without numeric stats")
 	_check(loadout.ordinary_button.get_global_rect().end.y < loadout.slots[0].get_global_rect().position.y
 		and loadout.slots[0].slot_name.text == "Навык"
-		and loadout.slots[0].get_global_rect().end.y < loadout.slots[1].get_global_rect().position.y
-		and loadout.slots[1].get_global_rect().end.y < loadout.slots[2].get_global_rect().position.y,
-		"Rows stay ordered Ordinary attack, Skill, Support, Ultimate at " + str(resolution))
-	_check_merged_sections(section, columns, visuals, art_section, stats_section, details_section, "Skills at " + str(resolution))
-	_check(absf(section.size.y - catalog.size.y) <= 1.0 and section.get_global_rect().end.y < catalog.get_global_rect().position.y,
-		"The selected skill and skill catalog share equal halves, like equipment at " + str(resolution))
-	_check(icon.get_global_rect().end.x < details.get_global_rect().position.x
-		and absf(icon.get_global_rect().position.y - title.get_global_rect().position.y) <= 1.0
-		and art_section.is_ancestor_of(icon) and details_section.is_ancestor_of(details)
-		and details.get_child(0) == title and details.get_child(1) == facts and details.get_child(2) == action_center,
-		"Skills mirror the item layout: art left, title/facts/action right at " + str(resolution))
+		and loadout.slots[0].get_global_rect().end.y < loadout.slots[2].get_global_rect().position.y
+		and loadout.slots[2].get_global_rect().end.y < loadout.slots[1].get_global_rect().position.y,
+		"Rows stay ordered Ordinary attack, Skill, Ultimate, Support at " + str(resolution))
+	_check(loadout.get_child_count() == 3 and loadout.get_child(0) == slots_section
+		and loadout.get_child(1) == catalog and loadout.get_child(2).is_ancestor_of(section)
+		and slots_section.get_global_rect().end.x < catalog.get_global_rect().position.x
+		and catalog.get_global_rect().end.x < section.get_global_rect().position.x,
+		"Skills use three columns: current slots, skill list, selected skill at " + str(resolution))
+	for column: Control in [slots_section, catalog, section]:
+		_check(loadout.get_global_rect().encloses(column.get_global_rect())
+			and loadout.get_viewport_rect().encloses(column.get_global_rect())
+			and absf(column.get_global_rect().position.y - slots_section.get_global_rect().position.y) <= 1.0
+			and absf(column.get_global_rect().end.y - slots_section.get_global_rect().end.y) <= 1.0,
+			"Each skill-shop column spans both rows and remains on-screen at " + str(resolution))
+	for group: CatalogGroup in loadout._groups.values():
+		_check(group.entries.columns == 4, "The central skill list uses four tiles per row without horizontal scrolling")
+	_check(section.get_child_count() == 1 and section.get_child(0) == content
+		and content.get_child_count() == 2 and content.get_child(0) == visuals and content.get_child(1) == details_section
+		and visuals.theme_type_variation.is_empty() and details_section.theme_type_variation.is_empty(),
+		"The right column keeps one shared backing, with art/stats above the description")
+	for panel: Node in section.find_children("*", "PanelContainer", true, false):
+		_check(panel.name == "_focus" and panel.get_parent() is ScrollContainer,
+			"The selected skill adds no nested backplates around the icon, stats or description")
+	var style: StyleBoxFlat = section.get_theme_stylebox("panel") as StyleBoxFlat
+	_check(section.theme_type_variation == &"CatalogSection" and style != null and style.shadow_size == 0,
+		"The selected skill keeps the existing shared flat border and padding")
+	var visual_content: VBoxContainer = visuals.get_child(0) as VBoxContainer
+	_check(visual_content != null and visual_content.get_child_count() == 3
+		and visual_content.get_child(0) == title and visual_content.get_child(1) == art_section
+		and visual_content.get_child(2) == stats_section
+		and title.get_global_rect().end.y < art_section.get_global_rect().position.y
+		and art_section.get_global_rect().end.y < stats_section.get_global_rect().position.y
+		and visuals.get_global_rect().end.y < details_section.get_global_rect().position.y
+		and absf(visuals.size.x - details_section.size.x) <= 1.0,
+		"The selected skill stacks its name, picture and stats in the top row, then description below at " + str(resolution))
 	_check(icon.size.x >= 340 and icon.size.y >= 140 and art_section.get_global_rect().encloses(icon.get_global_rect())
+		and section.get_global_rect().encloses(content.get_global_rect())
+		and content.get_global_rect().encloses(visuals.get_global_rect())
+		and content.get_global_rect().encloses(details_section.get_global_rect())
+		and visuals.get_global_rect().encloses(title.get_global_rect())
+		and visuals.get_global_rect().encloses(art_section.get_global_rect())
+		and visuals.get_global_rect().encloses(stats_section.get_global_rect())
 		and details_section.get_global_rect().encloses(details.get_global_rect())
-		and title.get_global_rect().end.y < facts.get_global_rect().position.y
+		and details.get_child_count() == 2 and details.get_child(0) == facts and details.get_child(1) == action_center
 		and facts.get_global_rect().end.y < action_center.get_global_rect().position.y,
-		"Skill art is large and all right-column fields stay in order at " + str(resolution))
+		"The large skill picture, stats, description and compact action stay inside their right-column blocks at " + str(resolution))
 	var selected: SkillData = DR.skills[loadout._selected_id]
 	var known: bool = selected.ordinary_attack or PD.profile.owned_skills.has(selected.id) or PD.profile.is_content_unlocked(selected, DR.campaign)
 	_check(behavior.text == (SkillText.behavior(selected) if known else ProgressionUtils.unlock_text(selected, DR.campaign))
@@ -867,33 +966,36 @@ func _check_skill_layout(loadout: SkillLoadout, resolution: Vector2i) -> void:
 			"The skill button is compact and centered below its effects at " + str(resolution))
 
 
-func _check_merged_sections(card: PanelContainer, columns: HBoxContainer, visuals: MarginContainer,
-		art: Control, stats: Control, details: MarginContainer, context: String) -> void:
-	_check(card.get_child_count() == 1 and card.get_child(0) == columns
-		and columns.get_child_count() == 2 and columns.get_child(0) == visuals and columns.get_child(1) == details,
-		context + ": art, stats, description and action share one backplate with two transparent columns")
+func _check_stacked_sections(card: PanelContainer, content: VBoxContainer, visuals: MarginContainer,
+		art: Control, stats: Control, details: MarginContainer, title: Label, context: String) -> void:
+	_check(card.get_child_count() == 1 and card.get_child(0) == content
+		and content.get_child_count() == 2 and content.get_child(0) == visuals and content.get_child(1) == details,
+		context + ": art, stats, description and action share one backplate with two transparent rows")
 	var nested_panels: Array[Node] = card.find_children("*", "PanelContainer", true, false)
 	for panel: Node in nested_panels:
 		_check(panel.name == "_focus" and panel.get_parent() is ScrollContainer,
 			context + ": no authored nested backplates, only the engine's scroll focus overlay")
 	_check(visuals.theme_type_variation.is_empty() and details.theme_type_variation.is_empty(),
-		context + ": neither inner column paints its former separate backplate")
-	var content: VBoxContainer = visuals.get_child(0) as VBoxContainer
-	_check(content != null and content.get_child_count() == 2
-		and content.get_child(0) == art and content.get_child(1) == stats,
-		context + ": the picture remains above its stats in the left column")
-	_check(card.get_global_rect().encloses(columns.get_global_rect())
-		and columns.get_global_rect().encloses(visuals.get_global_rect())
-		and columns.get_global_rect().encloses(details.get_global_rect())
+		context + ": neither inner row paints a separate backplate")
+	var visual_content: VBoxContainer = visuals.get_child(0) as VBoxContainer
+	_check(visual_content != null and visual_content.get_child_count() == 3
+		and visual_content.get_child(0) == title and visual_content.get_child(1) == art
+		and visual_content.get_child(2) == stats,
+		context + ": the name and picture remain above their stats in the upper row")
+	_check(card.get_global_rect().encloses(content.get_global_rect())
+		and content.get_global_rect().encloses(visuals.get_global_rect())
+		and content.get_global_rect().encloses(details.get_global_rect())
+		and visuals.get_global_rect().encloses(title.get_global_rect())
 		and visuals.get_global_rect().encloses(art.get_global_rect())
 		and visuals.get_global_rect().encloses(stats.get_global_rect())
+		and title.get_global_rect().end.y < art.get_global_rect().position.y
 		and art.get_global_rect().end.y < stats.get_global_rect().position.y
 		and absf(art.size.x - stats.size.x) <= 1.0,
-		context + ": both columns and the art/stat stack fit inside the common card")
-	_check(details.get_global_rect().position.x - visuals.get_global_rect().end.x >= 18.0
-		and absf(visuals.get_global_rect().position.y - details.get_global_rect().position.y) <= 1.0
-		and absf(visuals.get_global_rect().end.y - details.get_global_rect().end.y) <= 1.0,
-		context + ": title and picture keep aligned edges and readable spacing without a panel divider")
+		context + ": both rows and the title/art/stat stack fit inside the common card")
+	_check(details.get_global_rect().position.y - visuals.get_global_rect().end.y >= 18.0
+		and absf(visuals.get_global_rect().position.x - details.get_global_rect().position.x) <= 1.0
+		and absf(visuals.get_global_rect().end.x - details.get_global_rect().end.x) <= 1.0,
+		context + ": the description stays below the artwork and stats with aligned edges and a readable gap")
 	var style: StyleBoxFlat = card.get_theme_stylebox("panel") as StyleBoxFlat
 	_check(card.theme_type_variation == &"CatalogSection" and style != null and style.shadow_size == 0,
 		context + ": the one common backplate keeps the existing flat border and padding")

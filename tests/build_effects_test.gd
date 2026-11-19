@@ -79,9 +79,9 @@ func _test_stat_modifiers() -> void:
 	_check(result.damage == [3], "Reduced defense participates in normal damage resolution")
 	var before: Dictionary[int, BattleStatusEffect] = target.snapshot_statuses()
 	SkillEffectResolver.tick_modifiers(target, before, 1)
-	_check(target.statuses[weaken.status_key()].remaining == 3, "New modifiers do not lose a turn on application")
+	_check(target.first_status(SkillEffectData.Kind.MODIFY_STAT).remaining == 3, "New modifiers do not lose a turn on application")
 	SkillEffectResolver.tick_modifiers(target, before, 2)
-	_check(target.statuses[weaken.status_key()].remaining == 2, "Modifiers expire on answers, not card clicks")
+	_check(target.first_status(SkillEffectData.Kind.MODIFY_STAT).remaining == 2, "Modifiers expire on answers, not card clicks")
 	var positive: SkillEffectData = weaken.duplicate()
 	positive.modifier_sign = 1
 	positive.power = 3
@@ -114,7 +114,7 @@ func _test_targeting() -> void:
 	var skill: SkillData = _skill([hit, poison])
 	skill.ordinary_attack = true
 	var result: SkillEffectResult = SkillEffectResolver.apply(skill, caster, opponents, 2, 1)
-	_check(result.damage == [1, 0, 0] and not opponents[1].statuses.has(SkillEffectData.Kind.POISON),
+	_check(result.damage == [1, 0, 0] and opponents[1].status_turns(SkillEffectData.Kind.POISON) == 0,
 		"Ordinary strike always hits the first living target; its debuff never jumps after a kill")
 	skill.target_rule = Constants.TargetRule.HIGHEST_HEALTH
 	_check(SkillEffectResolver.select_target(skill, opponents) == 1, "Heavy skill selects highest current HP")

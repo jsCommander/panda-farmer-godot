@@ -182,6 +182,7 @@ func answer(slot: int) -> BattleTurn:
 		combo = 0
 	result.base_enemy_health = enemy_health.duplicate()
 	result.base_player_health = player_health
+	result.base_statuses = _capture_statuses()
 	if _last_correct and pet != null and pet.actor.health > 0 and player_health > 0:
 		var pet_target: int = target_slot()
 		if pet_target >= 0:
@@ -223,15 +224,18 @@ func answer(slot: int) -> BattleTurn:
 	result.action_enemy_health = enemy_health.duplicate()
 	result.action_burn_turns = enemy_burn_turns.duplicate()
 	result.action_poison_turns = enemy_poison_turns.duplicate()
+	result.action_statuses = _capture_statuses()
 	_tick_effects(result, previous_statuses)
 	result.player_burn_damage = SkillEffectResolver.tick(_player, SkillEffectData.Kind.BURN, previous_player_statuses, turns)
 	result.after_player_burn_health = player_health
+	result.after_player_burn_statuses = _capture_statuses()
 	result.player_poison_damage = SkillEffectResolver.tick(_player, SkillEffectData.Kind.POISON, previous_player_statuses, turns)
 	SkillEffectResolver.tick(_player, SkillEffectData.Kind.WEAKEN, previous_player_statuses, turns)
 	SkillEffectResolver.tick_modifiers(_player, previous_player_statuses, turns)
 	if pet != null:
 		result.pet_burn_damage = SkillEffectResolver.tick(pet.actor, SkillEffectData.Kind.BURN, previous_pet_statuses, turns)
 		result.after_pet_burn_health = pet.actor.health
+		result.after_pet_burn_statuses = _capture_statuses()
 		result.pet_poison_damage = SkillEffectResolver.tick(pet.actor, SkillEffectData.Kind.POISON, previous_pet_statuses, turns)
 		pet.finish_answer(turns, previous_pet_statuses)
 	_snapshot_action(result, previous_health)
@@ -362,6 +366,11 @@ func stat_statuses(slot: int = -1) -> Array[BattleStatusEffect]:
 	return result
 
 
+func timed_statuses(slot: int = -1) -> Array[BattleStatusEffect]:
+	var actor: BattleCombatantState = _player if slot < 0 else _enemies[slot]
+	return actor.timed_statuses()
+
+
 func skill_targets(slot: int) -> Array[int]:
 	var result: Array[int] = []
 	if slot < 0 or slot >= skills.size() or state != Constants.BattleState.AWAITING_ANSWER:
@@ -439,6 +448,7 @@ func _snapshot_action(result: BattleTurn, previous_health: Array[int]) -> void:
 	result.player_burn_turns = player_burn_turns
 	result.player_poison_turns = player_poison_turns
 	result.player_weakness_turns = player_weakness_turns
+	result.final_statuses = _capture_statuses()
 
 
 func _spawn_pack() -> void:
@@ -504,6 +514,7 @@ func _activate_skill(skill: SkillData, skill_index: int, target: int) -> SkillAc
 	effect.hint_charges = hint_charges
 	effect.enemy_burn_turns = enemy_burn_turns.duplicate()
 	effect.enemy_poison_turns = enemy_poison_turns.duplicate()
+	effect.statuses = _capture_statuses()
 	return effect
 
 
@@ -512,12 +523,21 @@ func _tick_effects(turn: BattleTurn, previous: Array[Dictionary]) -> void:
 		turn.burn_damage.append(SkillEffectResolver.tick(_enemies[slot], SkillEffectData.Kind.BURN, previous[slot], turns))
 	turn.after_burn_health = enemy_health.duplicate()
 	turn.after_burn_turns = enemy_burn_turns.duplicate()
+	turn.after_burn_statuses = _capture_statuses()
 	for slot: int in _enemies.size():
 		turn.poison_damage.append(SkillEffectResolver.tick(_enemies[slot], SkillEffectData.Kind.POISON, previous[slot], turns))
 		SkillEffectResolver.tick(_enemies[slot], SkillEffectData.Kind.WEAKEN, previous[slot], turns)
 		SkillEffectResolver.tick_modifiers(_enemies[slot], previous[slot], turns)
 		if _enemies[slot].health <= 0:
 			_enemies[slot].statuses.clear()
+	turn.after_enemy_statuses = _capture_statuses()
+
+
+func _capture_statuses() -> BattleStatusSnapshot:
+	var snapshot: BattleStatusSnapshot = BattleStatusSnapshot.new()
+	snapshot.capture(_player, _enemies)
+	snapshot.hint_visible = hint_visible
+	return snapshot
 
 
 func _reset_enemy(slot: int) -> void:

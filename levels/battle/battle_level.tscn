@@ -38,7 +38,8 @@ scale = Vector2(0.75, 0.75)
 
 [node name="Player" parent="Arena" index="1" unique_id=1779700222 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(345, 680)
+position = Vector2(345, 720)
+scale = Vector2(0.68, 0.68)
 
 [node name="Enemy1" parent="Arena" index="2" unique_id=808748217 instance=ExtResource("fighter")]
 unique_name_in_owner = true

@@ -94,24 +94,22 @@ static func power(effect: SkillEffectData, caster: BattleCombatantState) -> int:
 
 static func tick(actor: BattleCombatantState, kind: SkillEffectData.Kind,
 		previous: Dictionary[int, BattleStatusEffect], turn: int) -> int:
-	if not previous.has(kind) or previous[kind].remaining <= 0:
-		return 0
-	var status: BattleStatusEffect = previous[kind]
 	var damage: int = 0
-	if actor.health > 0 and kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
-		damage = _take_damage(actor, status.power, status.data).x
-	# New applications wait until the next answer. A refresh keeps its new
-	# duration, but the previous application still ticks with its previous power.
-	if actor.statuses.has(kind) and actor.statuses[kind].refreshed_turn != turn:
-		actor.consume_status(kind)
+	for status: BattleStatusEffect in previous.values():
+		if status.data.kind != kind or status.remaining <= 0 or status.refreshed_turn == turn \
+				or not actor.statuses.has(status.instance_id):
+			continue
+		if actor.health > 0 and kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
+			damage += _take_damage(actor, status.power, status.data).x
+		actor.consume_status_instance(status.instance_id)
 	return damage
 
 
 static func tick_modifiers(actor: BattleCombatantState, previous: Dictionary[int, BattleStatusEffect], turn: int) -> void:
 	for key: int in previous:
-		if previous[key].data.kind == SkillEffectData.Kind.MODIFY_STAT and actor.statuses.has(key) \
+		if previous[key].data.kind == SkillEffectData.Kind.MODIFY_STAT and previous[key].refreshed_turn != turn and actor.statuses.has(key) \
 				and actor.statuses[key].refreshed_turn != turn:
-			actor.consume_status(key)
+			actor.consume_status_instance(key)
 
 
 # --- Private ---
@@ -152,7 +150,7 @@ static func _hit(effect: SkillEffectData, caster: BattleCombatantState,
 		result.damage[index] += dealt.x
 	result.absorbed += dealt.y
 	if target.status_turns(SkillEffectData.Kind.REFLECT) > 0:
-		var reflection: BattleStatusEffect = target.statuses[SkillEffectData.Kind.REFLECT]
+		var reflection: BattleStatusEffect = target.first_status(SkillEffectData.Kind.REFLECT)
 		result.reflected += _take_damage(caster, reflection.power, reflection.data).x
 		target.consume_status(SkillEffectData.Kind.REFLECT)
 

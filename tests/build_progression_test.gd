@@ -168,7 +168,7 @@ func _test_pet_views() -> void:
 		and (pet.shadow.global_position - pet.artwork.global_position).is_equal_approx(separation),
 		"The shadow follows the pet during an actual attack lunge")
 	pet.reset()
-	_check(not pet.is_visible_in_tree() and pet.visual.position == Vector2.ZERO and not pet.aura.visible,
+	_check(not pet.is_visible_in_tree() and pet.visual.position == Vector2.ZERO and not pet.ailment_effect.visible,
 		"Reset cancels the lunge and hides the complete pet presentation")
 	pet.display(null)
 	_check(not pet.shadow.is_visible_in_tree(), "No shadow remains without a summoned pet")
@@ -287,9 +287,16 @@ func _test_pet_battle() -> void:
 		await _layout()
 		if form == 0:
 			SB.skill_use_requested.emit(2)
+			_check(await _wait_for(func() -> bool: return pet.ailment_effect._boosted),
+				"The pet's ultimate briefly shows an empowerment application")
 			_check(await _wait_for(func() -> bool: return session.state == Constants.BattleState.AWAITING_ANSWER), "First-form pet can receive the real ultimate")
 			_check(session.pet.form == 0 and session.pet.actor.stat_modifier(Constants.CombatStat.STRENGTH) > 0,
 				"Ultimate strongly buffs the existing first form without evolving it")
+			_check(await _wait_for(func() -> bool: return not pet.ailment_effect.visible)
+				and not pet.ailment_effect.is_processing() and not pet.status_effects._timed_badges.is_empty(),
+				"The pet keeps its buff badge, not a persistent aura")
+			SB.battle_changed.emit(session)
+			_check(not pet.ailment_effect.visible, "Refreshing the pet never replays an unchanged empowerment")
 			await _capture("forest-pet-first-form-ultimate")
 	for answer: int in 4:
 		SB.answer_selected.emit(session.options.find(session.entry))

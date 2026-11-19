@@ -54,6 +54,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
+show_current_health = false
 
 [node name="MapCanvas" type="Control" parent="." index="3"]
 unique_name_in_owner = true

@@ -25,22 +25,16 @@ const GROUP: PackedScene = preload("res://components/ui/catalog_group.tscn")
 @onready var item_attack: Label = %ItemAttack
 @onready var item_defense: Label = %ItemDefense
 @onready var panda_preview: EquipmentPreview = %PandaPreview
-@onready var equipment_health: Label = %EquipmentHealth
-@onready var equipment_attack: Label = %EquipmentAttack
-@onready var equipment_defense: Label = %EquipmentDefense
-@onready var health_delta: Label = %HealthDelta
-@onready var attack_delta: Label = %AttackDelta
-@onready var defense_delta: Label = %DefenseDelta
 @onready var item_health_stat: HBoxContainer = %ItemHealthStat
 @onready var item_attack_stat: HBoxContainer = %ItemAttackStat
 @onready var item_defense_stat: HBoxContainer = %ItemDefenseStat
-@onready var equipment_health_stat: VBoxContainer = %EquipmentHealthStat
-@onready var equipment_attack_stat: VBoxContainer = %EquipmentAttackStat
-@onready var equipment_defense_stat: VBoxContainer = %EquipmentDefenseStat
+@onready var equipment_health_stat: EquipmentStatRow = %EquipmentHealthStat
+@onready var equipment_attack_stat: EquipmentStatRow = %EquipmentAttackStat
+@onready var equipment_defense_stat: EquipmentStatRow = %EquipmentDefenseStat
 @onready var item_magic: SkillParameter = %ItemMagic
 @onready var item_summoning: SkillParameter = %ItemSummoning
-@onready var equipment_magic: SkillParameter = %EquipmentMagic
-@onready var equipment_summoning: SkillParameter = %EquipmentSummoning
+@onready var equipment_magic: EquipmentStatRow = %EquipmentMagic
+@onready var equipment_summoning: EquipmentStatRow = %EquipmentSummoning
 
 # --- State ---
 
@@ -123,7 +117,7 @@ func select_item(id: String) -> void:
 func _add_group(id: String, title: String) -> void:
 	var group: CatalogGroup = GROUP.instantiate()
 	item_groups.add_child(group)
-	group.configure(title, 8)
+	group.configure(title, 4)
 	_groups[id] = group
 
 
@@ -160,8 +154,8 @@ func _refresh() -> void:
 	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")
 	_show_bonus(item_attack_stat, item_attack, selected.attack_bonus, unlocked, "Сила")
 	_show_bonus(item_defense_stat, item_defense, selected.defense_bonus, unlocked, "Защита")
-	_show_secondary_stat(item_magic, Constants.CombatStat.MAGIC, selected.magic_bonus, 0, true, unlocked)
-	_show_secondary_stat(item_summoning, Constants.CombatStat.SUMMONING, selected.summoning_bonus, 0, true, unlocked)
+	_show_secondary_bonus(item_magic, Constants.CombatStat.MAGIC, selected.magic_bonus, unlocked)
+	_show_secondary_bonus(item_summoning, Constants.CombatStat.SUMMONING, selected.summoning_bonus, unlocked)
 	item_action.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % selected.price
 	item_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
 	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % selected.price
@@ -179,26 +173,25 @@ func _refresh() -> void:
 	delta = Vector3i(selected.health_bonus, selected.attack_bonus, selected.defense_bonus)
 	if previous != null:
 		delta -= Vector3i(previous.health_bonus, previous.attack_bonus, previous.defense_bonus)
-	_show_stat(equipment_health_stat, equipment_health, health_delta, current.x, delta.x, unlocked, "Здоровье")
-	_show_stat(equipment_attack_stat, equipment_attack, attack_delta, current.y, delta.y, unlocked, "Сила")
-	_show_stat(equipment_defense_stat, equipment_defense, defense_delta, current.z, delta.z, unlocked, "Защита")
-	_show_secondary_stat(equipment_magic, Constants.CombatStat.MAGIC,
+	equipment_health_stat.configure("Здоровье", preload("res://assets/battle/icons/rough/heart.png"),
+		current.x, delta.x, unlocked)
+	equipment_attack_stat.configure("Сила", SkillText.stat_icon(Constants.CombatStat.STRENGTH),
+		current.y, delta.y, unlocked)
+	equipment_defense_stat.configure("Защита", preload("res://assets/battle/icons/rough/defense.png"),
+		current.z, delta.z, unlocked)
+	equipment_magic.configure("Магия", SkillText.stat_icon(Constants.CombatStat.MAGIC),
 		base.player.magic + EquipmentUtils.magic(PD.profile, DR.cosmetics),
-		selected.magic_bonus - (previous.magic_bonus if previous != null else 0), false, unlocked)
-	_show_secondary_stat(equipment_summoning, Constants.CombatStat.SUMMONING,
+		selected.magic_bonus - (previous.magic_bonus if previous != null else 0), unlocked)
+	equipment_summoning.configure("Призыв", SkillText.stat_icon(Constants.CombatStat.SUMMONING),
 		base.player.summoning + EquipmentUtils.summoning(PD.profile, DR.cosmetics),
-		selected.summoning_bonus - (previous.summoning_bonus if previous != null else 0), false, unlocked)
+		selected.summoning_bonus - (previous.summoning_bonus if previous != null else 0), unlocked)
 
 
-func _show_secondary_stat(row: SkillParameter, stat: Constants.CombatStat, current: int, delta: int, bonus_only: bool = false, known: bool = true) -> void:
-	var value: String = ("%+d" % current) if bonus_only else str(current + delta)
-	if not known:
-		value = "?" if bonus_only else str(current) + " (?)"
-	elif not bonus_only and delta != 0:
-		value += " (%+d)" % delta
+func _show_secondary_bonus(row: SkillParameter, stat: Constants.CombatStat, bonus: int, known: bool = true) -> void:
+	var value: String = "%+d" % bonus if known else "?"
 	row.configure({"icon": SkillText.stat_icon(stat), "value": value,
 		"meaning": SkillText.stat_name(stat) + ": " + value, "effect_id": "", "metric": "stat"})
-	row.visible = not known or not bonus_only or current != 0
+	row.visible = not known or bonus != 0
 
 
 func _show_bonus(row: Control, value: Label, bonus: int, known: bool, stat_name: String) -> void:
@@ -206,16 +199,3 @@ func _show_bonus(row: Control, value: Label, bonus: int, known: bool, stat_name:
 	row.visible = not known or bonus != 0
 	row.tooltip_text = "%s: %s" % [stat_name, value.text]
 	value.accessibility_name = row.tooltip_text
-
-
-func _show_stat(row: Control, value: Label, change: Label, current: int, delta: int, known: bool, stat_name: String) -> void:
-	value.text = str(current + delta) if known else str(current)
-	change.text = ("+%d" % delta if delta > 0 else str(delta)) if known else "?"
-	change.visible = not known or delta != 0
-	value.accessibility_name = "%s после замены: %s" % [stat_name, value.text] if known else "%s сейчас: %s · бонус неизвестен" % [stat_name, value.text]
-	change.accessibility_name = "%s: изменение %s" % [stat_name, change.text]
-	row.tooltip_text = value.accessibility_name
-	var color: Color = Color(0.4, 0.49, 0.4)
-	if known and delta != 0:
-		color = Color(0.2, 0.48, 0.27) if delta > 0 else Color(0.7, 0.24, 0.2)
-	change.add_theme_color_override("font_color", color)

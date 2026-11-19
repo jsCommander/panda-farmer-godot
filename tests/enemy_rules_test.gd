@@ -198,15 +198,19 @@ func _test_shared_effects() -> void:
 			_check(SkillEffectResolver.tick(left[1], kind, snapshot, 2)
 				== SkillEffectResolver.tick(right[0], kind, mirrored_snapshot, 2), "Identical status ticks on both sides")
 		_check(skill.effects[0].power == original_power, "Runtime never edits effect content: " + skill_id)
-	# Repeated applications refresh; duration and power are runtime state only.
+	# Repeated harmful applications coexist; shared content remains immutable.
 	var pair: Array[BattleCombatantState] = _mirrored_actors()
 	var burn: SkillEffectData = DR.skill_effects["burn"]
 	pair[1].apply_status(burn, 1)
 	var before: Dictionary[int, BattleStatusEffect] = pair[1].snapshot_statuses()
 	pair[1].apply_status(burn, 2)
 	_check(SkillEffectResolver.tick(pair[1], SkillEffectData.Kind.BURN, before, 2) == 1
-		and pair[1].status_turns(SkillEffectData.Kind.BURN) == 2 and burn.duration == 2,
-		"Refresh ticks the previous application and preserves the new duration without mutating GameData")
+		and pair[1].status_turns(SkillEffectData.Kind.BURN) == 2 and burn.duration == 2
+		and pair[1].timed_statuses().size() == 2 and pair[1].timed_statuses()[0].remaining == 1,
+		"The old burn ticks independently while the new instance keeps its own complete duration")
+	_check(SkillEffectResolver.tick(pair[1], SkillEffectData.Kind.BURN, pair[1].snapshot_statuses(), 3) == 2
+		and pair[1].timed_statuses().size() == 1 and pair[1].status_turns(SkillEffectData.Kind.BURN) == 1,
+		"Both burns tick next time; only the first expires")
 	var reflected: BattleSession = _session("living_bark")
 	reflected.enemy_health[0] = 1
 	reflected._activate_skill(DR.skills["thorns"], 2, 0)

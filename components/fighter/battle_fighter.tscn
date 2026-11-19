@@ -40,7 +40,7 @@ visible = false
 [node name="Shield" type="Polygon2D" parent="."]
 unique_name_in_owner = true
 visible = false
-position = Vector2(-65, -115)
+position = Vector2(0, -120)
 polygon = PackedVector2Array(-74, -84, 74, -84, 68, 15, 0, 85, -68, 15)
 color = Color(0.49, 0.58, 0.84, 0.7)
 

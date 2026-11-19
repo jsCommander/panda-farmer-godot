@@ -9,6 +9,12 @@ class_name PandaStatus extends HBoxContainer
 		if is_node_ready():
 			stats_panel.visible = value
 
+@export var show_current_health: bool = true:
+	set(value):
+		show_current_health = value
+		if is_node_ready():
+			_render()
+
 ## Only renders the supplied resource; no profile, equipment or combat lookups.
 @export var data: PandaStatusData:
 	set(value):
@@ -24,6 +30,7 @@ class_name PandaStatus extends HBoxContainer
 
 @onready var coins_icon: TextureRect = %CoinsIcon
 @onready var coins_value: Label = %CoinsValue
+@onready var health_row: HBoxContainer = %Health
 @onready var health_value: Label = %HealthValue
 @onready var attack_value: Label = %AttackValue
 @onready var defense_value: Label = %DefenseValue
@@ -69,7 +76,10 @@ func flash_coins() -> void:
 func _render() -> void:
 	if not is_instance_valid(health_value):
 		return
-	health_value.text = "%d/%d" % [data.health, data.max_health] if data != null else "—"
+	health_row.tooltip_text = "Здоровье: текущее / максимальное" if show_current_health else "Максимальное здоровье"
+	health_value.text = "—"
+	if data != null:
+		health_value.text = "%d/%d" % [data.health, data.max_health] if show_current_health else str(data.max_health)
 	attack_value.text = str(data.attack) if data != null else "—"
 	defense_value.text = str(data.defense) if data != null else "—"
 	coins_value.text = str(data.coins) if data != null else "—"

@@ -144,22 +144,21 @@ func _test_health_and_statuses(arena: Node) -> void:
 		if resolution == Vector2i(960, 540):
 			await _capture("00-enemy-hp-960x540")
 	get_window().size = Vector2i(1280, 720)
+	target.status_effects.clear()
 	target.show_statuses(0, 2, 0, 0, 3, 4)
 	await _layout()
 	var visible_badges: int = 0
 	for badge: StatusBadge in target.status_effects._badges:
 		if badge.visible:
 			visible_badges += 1
-			_check_white_plate(badge, "Status")
-			var content: HBoxContainer = badge.get_node("Content")
-			_check(is_equal_approx(content.position.x, 12.0)
-				and is_equal_approx(badge.size.x - content.position.x - content.size.x, 12.0),
-				"Buff and debuff backings keep 12 px of horizontal padding on both sides")
-			_check(badge.content_padding.y == 4.0,
-				"Wider status backings preserve their existing vertical padding")
+			_check(badge.get_class() == "Control" and badge.background.material == badge.duration_material,
+				"Each status uses only its own radial circle, not the shared rectangular backing")
+			_check(badge.background.size.is_equal_approx(Vector2(64, 64))
+				and badge.find_children("*", "Label", true, false).is_empty(),
+				"Buffs and debuffs share a square circular surface without visible counters or captions")
 			var rect: Rect2 = badge.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, badge.size)
 			_check(rect.end.y < target.get_global_transform_with_canvas().origin.y,
-				"Active status icons and counts stay above the enemy, separate from bottom HP")
+				"Active circular status icons stay above the enemy, separate from bottom HP")
 	_check(target.status_effects.visible and visible_badges == 3, "Only active freeze/burn/poison badges appear, each on white")
 	var status_rect: Rect2 = target.status_effects.statuses.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, target.status_effects.statuses.size)
 	for enemy: BattleFighter in arena.enemies:

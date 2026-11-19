@@ -69,6 +69,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             ("battle-result", ["res://tests/battle_result_test.tscn"], [], r"Battle result: \d+ checks, 0 failures"),
             ("active-skills", ["res://tests/active_skills_test.tscn"], [], r"Active skills: \d+ checks, 0 failures"),
             ("build-effects", ["res://tests/build_effects_test.tscn"], [], r"Build effects: \d+ checks, 0 failures"),
+            ("debuff-instances", ["res://tests/debuff_instances_test.tscn"], [], r"Debuff instances: \d+ checks, 0 failures"),
             ("build-progression", ["res://tests/build_progression_test.tscn"], [], r"Build progression: \d+ checks, 0 failures"),
             ("zone-redesign", ["res://tests/zone_redesign_test.tscn"], [], r"Zone redesign: \d+ checks, 0 failures"),
             ("equipment-fit", ["res://tests/equipment_fit_test.tscn"], [], r"Equipment fit: 51 items, 630 combinations, \d+ checks, 0 failures"),
