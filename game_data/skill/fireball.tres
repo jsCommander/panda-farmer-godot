@@ -13,6 +13,6 @@ description = "2 урона цели и поджог: ещё по 1 урону �
 icon = "✹"
 icon_texture = ExtResource("art")
 color = Color(0.94, 0.4, 0.18, 1)
-visual = 1
+effect_type = 1
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("burn")])

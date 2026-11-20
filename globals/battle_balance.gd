@@ -12,27 +12,29 @@ const MAX_SKILL_MULTIPLIER: float = 1.6
 # --- Public ---
 
 
-static func reward(session: BattleSession) -> BattleReward:
+static func reward(outcome: Constants.BattleOutcome, answers: int, correct_answers: int,
+		base_money: int, enemy_money: int, offensive_skills: int, damage_dealt: int,
+		enemy_health: int) -> BattleReward:
 	var result: BattleReward = BattleReward.new()
-	if not session.is_finished():
+	if outcome == Constants.BattleOutcome.ACTIVE:
 		return result
-	var mistakes: int = session.turns - session.correct_answers
-	var accuracy: float = float(session.correct_answers) / maxi(1, session.turns)
-	result.base_money = session.reward_money
-	result.enemy_money = session.enemy_money_earned
+	var mistakes: int = answers - correct_answers
+	var accuracy: float = float(correct_answers) / maxi(1, answers)
+	result.base_money = base_money
+	result.enemy_money = enemy_money
 	# Mistakes must not be a way to farm money through support activations.
 	result.combo_multiplier = minf(MAX_SKILL_MULTIPLIER,
-		1.0 + session.offensive_skills_triggered * COMBO_BONUS)
+		1.0 + offensive_skills * COMBO_BONUS)
 	result.accuracy_multiplier = 1.0 / (1.0 + mistakes * MISTAKE_PENALTY)
-	if session.state == Constants.BattleState.VICTORY:
+	if outcome == Constants.BattleOutcome.VICTORY:
 		result.stars = 1
-		if session.turns > 0 and accuracy >= TWO_STAR_ACCURACY:
+		if answers > 0 and accuracy >= TWO_STAR_ACCURACY:
 			result.stars = 2
 			if accuracy >= THREE_STAR_ACCURACY:
 				result.stars = 3
 		result.money = roundi(result.base_money * result.combo_multiplier * result.accuracy_multiplier)
 	else:
-		var fraction: float = minf(1.0, float(session.total_damage_dealt) / maxi(1, session.total_enemy_health()))
+		var fraction: float = minf(1.0, float(damage_dealt) / maxi(1, enemy_health))
 		result.money = roundi(result.base_money * DEFEAT_FACTOR * fraction)
 	return result
 
@@ -171,7 +173,7 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 			_apply_to(effect, skill, caster, caster, -1, turn, result)
 		elif effect.target == SkillEffectData.Target.PET:
 			if caster.pet != null:
-				_apply_to(effect, skill, caster, caster.pet.actor, -1, turn, result)
+				_apply_to(effect, skill, caster, caster.pet, -1, turn, result)
 		elif effect.target in [SkillEffectData.Target.DISTRIBUTED_OPPONENTS, SkillEffectData.Target.WEAKEST_OPPONENTS]:
 			var budget: int = maxi(1, power(effect, caster) + caster.stat_modifier(Constants.CombatStat.OUTGOING_DAMAGE))
 			for point: int in budget:
@@ -213,8 +215,8 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 		SkillEffectData.Kind.SHIELD:
 			result.shielding += target.gain_shield(effect, power(effect, caster), turn)
 		SkillEffectData.Kind.SUMMON:
-			if caster.pet == null or caster.pet.actor.health <= 0:
-				caster.pet = BattlePetState.new()
+			if caster.pet == null or caster.pet.health <= 0:
+				caster.pet = BattleCombatantState.new()
 			caster.pet.summon(skill.pet, caster.stat_value(Constants.CombatStat.SUMMONING))
 		_:
 			target.apply_status(effect, turn, power(effect, caster))

@@ -11,6 +11,6 @@ display_name = "Сила помощника"
 description = "Бесплатная ульта призывателя: усиливает текущего питомца на четыре ответа. Не призывает и не меняет форму."
 icon_texture = ExtResource("art")
 color = Color(0.46, 0.65, 0.24, 1)
-visual = 7
+effect_type = 7
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("buff")])

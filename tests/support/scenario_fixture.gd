@@ -1,5 +1,9 @@
 class_name ScenarioFixture extends Node
 
+# --- Constants ---
+
+const FAST_TIME_SCALE: float = 40.0
+
 # --- State ---
 
 var safe: bool = false
@@ -11,10 +15,14 @@ var map_canvas: MapCanvas
 var battle: BattleLevel
 var battle_ui: BattleUI
 var shop: BaseDialog
-var last_turn: BattleTurn
+var last_result: BattleSimulationResult
+var skill_activations: int = 0
 var _output: String = ""
 var _save_fixture: String = ""
 var _finishing: bool = false
+var _case: String = ""
+var _original_time_scale: float = 1.0
+var _test_time_scale: float = FAST_TIME_SCALE
 
 # --- Lifecycle ---
 
@@ -24,26 +32,34 @@ func _ready() -> void:
 		printerr("Scenario requires -- --test-profile; refusing to touch real progress.")
 		get_tree().quit(2)
 		return
+	_original_time_scale = Engine.time_scale
+	_test_time_scale = 1.0 if OS.get_cmdline_user_args().has("--normal-speed") else FAST_TIME_SCALE
+	Engine.time_scale = _test_time_scale
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--output="):
 			_output = argument.trim_prefix("--output=")
 	PD.restore({})
 	PD.selected_level_id = ""
 	PD.selected_zone_id = ""
-	SB.turn_started.connect(_on_turn_started)
-	get_tree().create_timer(120.0, true, false, true).timeout.connect(_on_timeout)
+	SB.combat_started.connect(_on_combat_started)
+	get_tree().create_timer(300.0 if _test_time_scale == 1.0 else 45.0, true, false, true).timeout.connect(_on_timeout)
 	print("SCENARIO " + get_parent().name)
 
 # --- Handlers ---
 
-func _on_turn_started(turn: BattleTurn) -> void:
-	last_turn = turn
+func _on_combat_started(result: BattleSimulationResult) -> void:
+	last_result = result
+	for event: BattleSimulationResult.Event in result.events:
+		if event is BattleSimulationResult.SkillUsed:
+			var used: BattleSimulationResult.SkillUsed = event as BattleSimulationResult.SkillUsed
+			if used.source_slot == Constants.BATTLE_PLAYER_SLOT and not used.skill.ordinary_attack:
+				skill_activations += 1
 
 
 func _on_timeout() -> void:
 	if _finishing:
 		return
-	check(false, "Scenario exceeded its 120-second deadline")
+	check(false, "Scenario exceeded its real-time deadline")
 	finish()
 
 # --- Public ---
@@ -52,7 +68,7 @@ func check(condition: bool, description: String) -> bool:
 	checks += 1
 	if not condition:
 		failures += 1
-		push_error("FAIL: " + description)
+		push_error("FAIL [%s]: %s" % [_case, description])
 	return condition
 
 
@@ -63,28 +79,38 @@ func until(condition: Callable, description: String, seconds: float = 8.0) -> bo
 	return check(condition.call(), description)
 
 
-func frames(count: int = 3) -> void:
+func frames(count: int = 2) -> void:
 	for frame: int in count:
 		await get_tree().process_frame
 
 
 func click(control: Control) -> void:
+	press(control)
+	await frames()
+
+
+func press(control: Control) -> void:
 	if not check(control.is_visible_in_tree(), "Control is visible: " + str(control.name)):
 		return
-	await click_at(control.get_global_transform_with_canvas() * (control.size * 0.5))
+	_press_at(control.get_global_transform_with_canvas() * (control.size * 0.5))
 
 
 func click_at(point: Vector2) -> void:
-	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
-	motion.position = point
-	get_viewport().push_input(motion, true)
-	for pressed: bool in [true, false]:
-		var event: InputEventMouseButton = InputEventMouseButton.new()
-		event.position = point
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = pressed
-		get_viewport().push_input(event, true)
+	_press_at(point)
 	await frames()
+
+
+func reset_case(label: String) -> void:
+	await _clear_level()
+	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale),
+		"Previous case releases its pause and hit-stop")
+	_case = label
+	PD.restore({})
+	PD.selected_level_id = ""
+	PD.selected_zone_id = ""
+	last_result = null
+	skill_activations = 0
+	print("CASE " + label)
 
 
 func refresh_player() -> void:
@@ -181,35 +207,39 @@ func start_battle(data: CampaignLevelData) -> void:
 
 func battle_idle() -> bool:
 	var idle: bool = await until(func() -> bool:
-		return battle.session != null and battle.session.state in [Constants.BattleState.AWAITING_ANSWER,
+		return battle != null and battle.state in [Constants.BattleState.AWAITING_ANSWER,
 			Constants.BattleState.VICTORY, Constants.BattleState.DEFEAT], "Actual battle presentation finishes")
 	await frames()
 	return idle
 
 
 func answer(correct: bool = true) -> void:
-	if not check(battle.session.state == Constants.BattleState.AWAITING_ANSWER, "Battle is accepting an answer"):
+	if not check(battle.state == Constants.BattleState.AWAITING_ANSWER, "Battle is accepting an answer"):
 		return
-	var slot: int = battle.session.options.find(battle.session.entry)
+	var slot: int = battle.options.find(battle.entry)
 	if not correct:
-		slot = (slot + 1) % battle.session.options.size()
-	var turns: int = battle.session.turns
-	await click(battle_ui.answers.buttons[slot])
-	if not check(battle.session.turns == turns + 1, "Answer button submits exactly one answer"):
+		slot = (slot + 1) % battle.options.size()
+	var turns: int = battle.turns
+	var combat_turns: int = battle.simulation.snapshot().turn_number
+	press(battle_ui.answers.buttons[slot])
+	if not check(battle.turns == turns + 1, "Answer button submits exactly one answer"):
 		return
+	check(last_result != null and last_result.state.turn_number == combat_turns + 1
+		and battle.simulation.snapshot().turn_number == combat_turns + 1,
+		"The real answer executes exactly one complete simulation turn before playback finishes")
 	await battle_idle()
 
 
 func skill_card(slot_id: String) -> BattleSkillCard:
 	for card: BattleSkillCard in battle_ui.skill_hand.cards:
-		if battle.session.skill_slots[card.slot].id == slot_id:
+		if battle.skill_slots[card.slot].id == slot_id:
 			return card
 	return null
 
 
 func enemy_slot(id: String) -> int:
-	for slot: int in battle.session.enemy_health.size():
-		var enemy: EnemyData = battle.session.enemy_data(slot)
+	for slot: int in battle.enemy_health.size():
+		var enemy: EnemyData = battle.enemy_data(slot)
 		if enemy != null and enemy.id == id:
 			return slot
 	return -1
@@ -219,22 +249,26 @@ func use_skill(slot_id: String) -> void:
 	var card: BattleSkillCard = skill_card(slot_id)
 	if not check(card != null and not card.disabled, "Chosen skill card is ready: " + slot_id):
 		return
-	var used: int = battle.session.skills_triggered
-	await click(card)
-	check(battle.session.skills_triggered == used + 1, "Skill card applies exactly one activation")
+	var used: int = skill_activations
+	var combat_turns: int = battle.simulation.snapshot().turn_number
+	press(card)
+	check(skill_activations == used + 1, "Skill card applies exactly one activation")
+	check(last_result != null and last_result.state.turn_number == combat_turns + 1
+		and battle.simulation.snapshot().turn_number == combat_turns + 1,
+		"The real skill control executes one complete simulation turn, including status ticks")
 	await battle_idle()
 
 
 func win_battle(use_attack: bool = false) -> void:
 	var actions: int = 0
-	while battle.session.state == Constants.BattleState.AWAITING_ANSWER and actions < 150:
+	while battle.state == Constants.BattleState.AWAITING_ANSWER and actions < 150:
 		var card: BattleSkillCard = skill_card("attack")
 		if use_attack and card != null and not card.disabled:
 			await use_skill("attack")
 		else:
 			await answer()
 		actions += 1
-	check(battle.session.state == Constants.BattleState.VICTORY, "Player reaches victory by answering, without changing battle state")
+	check(battle.state == Constants.BattleState.VICTORY, "Player reaches victory by answering, without changing battle state")
 
 
 func result_dialog() -> BattleResultDialog:
@@ -296,12 +330,39 @@ func finish() -> void:
 		for suffix: String in ["", ".bak", ".tmp"]:
 			if FileAccess.file_exists(_save_fixture + suffix):
 				check(DirAccess.remove_absolute(_save_fixture + suffix) == OK, "Remove only this story's persistence fixture")
-	var current: Node = get_tree().current_scene
-	if current != get_parent() and is_instance_valid(current):
-		current.queue_free()
-	await frames()
-	check(not get_tree().paused and is_equal_approx(Engine.time_scale, 1.0), "Cleanup leaves no modal pause or hit-stop")
+	await _clear_level()
+	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale), "Cleanup leaves no modal pause or hit-stop")
+	Engine.time_scale = _original_time_scale
 	AM.shutdown()
 	await get_tree().create_timer(0.15, true, false, true).timeout
 	print("%s %s: %d checks, %d failures" % ["PASS" if failures == 0 else "FAIL", get_parent().name, checks, failures])
 	get_tree().quit(0 if failures == 0 else 1)
+
+# --- Private ---
+
+func _press_at(point: Vector2) -> void:
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = point
+	get_viewport().push_input(motion, true)
+	for pressed: bool in [true, false]:
+		var event: InputEventMouseButton = InputEventMouseButton.new()
+		event.position = point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		get_viewport().push_input(event, true)
+
+
+func _clear_level() -> void:
+	last_result = null
+	var current: Node = get_tree().current_scene
+	get_tree().current_scene = get_parent()
+	if current != get_parent() and is_instance_valid(current):
+		current.queue_free()
+	await frames()
+	map = null
+	map_ui = null
+	map_canvas = null
+	battle = null
+	battle_ui = null
+	shop = null
+	AM.stop_battle_sfx()

@@ -15,5 +15,5 @@ price = 60
 icon = "♥"
 icon_texture = ExtResource("art")
 color = Color(0.67, 0.35, 0.64, 1)
-visual = 5
+effect_type = 5
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("heal")])

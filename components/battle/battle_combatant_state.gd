@@ -5,7 +5,9 @@ class_name BattleCombatantState extends RefCounted
 var data: CharacterData
 var base_strength: int = 1
 var statuses: Dictionary[int, BattleStatusEffect] = {}
-var pet: BattlePetState
+var pet: BattleCombatantState
+var summon_data: PetData
+var form: int = 0
 var _health: Array[int] = [0]
 var _slot: int = 0
 var _next_status_id: int = 0
@@ -26,6 +28,27 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 	_slot = slot
 	statuses.clear()
 	pet = null
+	summon_data = null
+	form = 0
+
+
+func summon(content: PetData, owner_summoning: int) -> void:
+	if summon_data == null:
+		configure(content.forms[0], [content.forms[0].max_health], 0)
+		summon_data = content
+	elif form < summon_data.forms.size() - 1:
+		form += 1
+		data = summon_data.forms[form]
+	else:
+		health = data.max_health
+		return
+	health = data.max_health
+	refresh_summoning(owner_summoning)
+
+
+func refresh_summoning(owner_summoning: int) -> void:
+	if summon_data != null:
+		base_strength = data.strength + floori(owner_summoning * summon_data.summoning_scaling)
 
 
 func attack_power() -> int:
@@ -178,6 +201,8 @@ func apply_snapshot(source: BattleCombatantState) -> void:
 	health = source.health
 	statuses = source.snapshot_statuses()
 	_next_status_id = source._next_status_id
+	summon_data = source.summon_data
+	form = source.form
 	if source.pet == null:
 		pet = null
 	elif pet == null:

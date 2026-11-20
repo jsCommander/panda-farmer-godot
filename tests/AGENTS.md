@@ -1,14 +1,19 @@
 # Test Rules
 
 - Organize executable scenarios in `campaign/`, `battle/`, `utils/` and `journey/`.
-  One `.tscn` runs one named story and can be launched directly with Godot.
+  Group related checks in one directly runnable `.tscn`; recreate levels and
+  reset fixture state between independent cases, not the Godot process.
   Keep related save/JSON/migration utility checks together in `utils/save_utils.gd`,
   not a separate script and scene for every invalid field or format.
 - Name a test after observable behavior, not an implementation class. State the
   starting situation, perform the action, and assert its specific outcome.
-- Campaign and journey tests use real map/shop/dialog controls. Battle scenarios
-  use real answer and skill controls and wait for the actual presenter to finish.
+- Campaign and journey tests use real map/shop/dialog controls. Battle UI scenarios
+  use real answer and skill controls and wait for the level's event playback to finish.
   Do not call private handlers or fabricate presentation-completion signals.
+- Simulation-only battle scenarios use explicit combat resources and public
+  `execute_turn()` calls without a level, learning questions, UI or animations.
+  Assert independently specified state and playback events; never mutate live
+  combat state to prepare the action being tested.
 - Fixtures may prepare money, ownership, progression and small battle resources
   before the story begins. Do not edit health, charges or victory state to skip
   the actions that the story is supposed to prove.
@@ -21,6 +26,9 @@
   test discovery framework, suite registry or mandatory Python game-test runner.
 - Run the affected scenario first. Broader diagnostics are an explicit final
   verification, not a prerequisite for launching an individual test.
+- Run automated stories at the fixture's accelerated speed by default. Keep
+  real input, event playback and assertions intact; do not skip mechanics to
+  shorten a run. `--normal-speed` is an optional debugging aid.
 - Every automated Godot launch includes `-- --test-profile`. Refuse to run a
   scenario without it; never read or modify the real player's save.
 - Persistence scenarios choose a new isolated fixture path before enabling
@@ -30,6 +38,6 @@
   well as exit codes; normal runs must have no warnings, errors or shutdown leaks.
 - Keep screenshots and logs under ignored `releases/ui-review/`. Run graphical
   checks for UI stories; headless success alone does not verify appearance.
-- Keep static repository/audio checks separate from game stories. Update their
+- Keep audio asset checks separate from game stories. Update their
   structural expectations when intentionally changing test layout, not to hide
   gameplay failures.

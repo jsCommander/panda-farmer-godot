@@ -12,6 +12,7 @@ class_name EnemyData extends CharacterData
 @export var tint: Color = Color.WHITE
 @export var overhead_offset: Vector2 = Vector2(0, -385)
 @export var impact_offset: Vector2 = Vector2(0, -120)
+@export var shadow_scale: Vector2 = Vector2(1, 0.25)
 @export var skills: Array[SkillData] = []
 @export_range(0, 10000) var money_reward: int = 3
 ## Construct self-typed arrays per instance, not in the script's default-value cache.

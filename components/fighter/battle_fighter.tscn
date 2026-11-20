@@ -1,10 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://components/traits/clickable_trait.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://components/fighter/fighter_status.tscn" id="status"]
-[ext_resource type="Script" path="res://components/effects/ailment_effect.gd" id="ailment"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_flash.tscn" id="flash"]
 [ext_resource type="PackedScene" path="res://components/effects/ground_shadow.tscn" id="shadow"]
 
@@ -22,11 +21,6 @@ unique_name_in_owner = true
 
 [node name="Visual" parent="." instance=ExtResource("flash")]
 unique_name_in_owner = true
-
-[node name="AilmentEffect" type="Node2D" parent="."]
-unique_name_in_owner = true
-position = Vector2(0, -120)
-script = ExtResource("ailment")
 
 [node name="Overhead" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -72,9 +66,12 @@ theme_type_variation = &"OverlayText"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
-[node name="HealthDisplay" parent="." instance=ExtResource("2")]
+[node name="HealthAnchor" type="Node2D" parent="."]
 unique_name_in_owner = true
-offset_top = 22.0
+position = Vector2(0, 22)
+
+[node name="HealthDisplay" parent="HealthAnchor" instance=ExtResource("2")]
+unique_name_in_owner = true
 
 [node name="FloatingFeedback" type="HBoxContainer" parent="."]
 unique_name_in_owner = true

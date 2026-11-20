@@ -11,6 +11,6 @@ display_name = "Магический щит"
 description = "Бесплатная поддержка мага: расходуемый щит усиливается магией. Постоянную защиту не меняет."
 icon_texture = ExtResource("art")
 color = Color(0.36, 0.57, 0.85, 1)
-visual = 2
+effect_type = 2
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("shield")])

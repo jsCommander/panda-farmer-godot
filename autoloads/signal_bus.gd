@@ -7,12 +7,11 @@ signal skill_use_requested(slot: int)
 signal skill_preview_requested(slot: int)
 signal restart_requested
 signal battle_started
-signal battle_changed(session: BattleSession)
-signal question_changed(session: BattleSession)
-signal turn_started(turn: BattleTurn)
-signal turn_presented(battle_id: int, action_id: int)
-signal battle_transition_presented(battle_id: int, transition_id: int, presentation_state: Constants.BattleState)
-signal battle_finished(session: BattleSession)
+signal battle_changed(battle: BattleLevel)
+signal question_changed(battle: BattleLevel)
+signal answer_submitted(slot: int, correct: bool)
+signal combat_started(result: BattleSimulationResult)
+signal battle_finished(battle: BattleLevel)
 signal audio_toggle_requested
 signal audio_mute_changed(muted: bool)
 signal map_requested
@@ -28,7 +27,7 @@ signal item_equip_requested(id: String, slot_id: String)
 signal item_unequip_requested(slot_id: String)
 signal skill_equip_requested(slot_id: String, id: String)
 signal skill_purchase_requested(id: String, slot_id: String)
-signal skill_presented(activation: SkillActivation)
+signal skill_presented(slot: int)
 signal coin_pickup_presented(origin: Vector2, amount: int)
 signal player_health_presented(health: int)
 signal player_stats_presented(defense: int)
@@ -53,9 +52,8 @@ func _get_debug_signals() -> Array[Signal]:
 		battle_started,
 		battle_changed,
 		question_changed,
-		turn_started,
-		turn_presented,
-		battle_transition_presented,
+		answer_submitted,
+		combat_started,
 		battle_finished,
 		audio_toggle_requested,
 		audio_mute_changed,

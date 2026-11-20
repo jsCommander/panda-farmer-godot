@@ -4,11 +4,18 @@ class_name BattleFighter extends Node2D
 
 signal selected(slot: int)
 
+# --- Exports ---
+
+@export var health_scale: float = 1.0
+@export var idle_height: float = 5.0
+@export var attack_distance: float = 0.0
+
 # --- @onready ---
 
 @onready var visual: HitFlash = %Visual
 @onready var answer_button: Button = %AnswerButton
 @onready var health_display: HealthDisplay = %HealthDisplay
+@onready var health_anchor: Node2D = %HealthAnchor
 @onready var name_label: Label = %NameLabel
 @onready var floating_feedback: HBoxContainer = %FloatingFeedback
 @onready var floating_icon: TextureRect = %FloatingIcon
@@ -17,7 +24,6 @@ signal selected(slot: int)
 @onready var clickable: ClickableTrait = %ClickableTrait
 @onready var overhead: Node2D = %Overhead
 @onready var status_effects: FighterStatus = %StatusEffects
-@onready var ailment_effect: AilmentEffect = %AilmentEffect
 @onready var shadow: Polygon2D = %Shadow
 
 # --- State ---
@@ -41,6 +47,7 @@ var _illustrated_rig: IllustratedRig
 
 func _ready() -> void:
 	home_position = position
+	health_anchor.scale = Vector2.ONE * health_scale
 	# Keep keyboard input, but never show Godot's automatic shortcut tooltip.
 	answer_button.shortcut_in_tooltip = false
 	answer_button.tooltip_text = ""
@@ -62,7 +69,8 @@ func configure(data: EnemyData, slot: int) -> void:
 	_impact_offset = data.impact_offset
 	_tint = data.tint
 	_slot = slot
-	shadow.color = Color(0.08, 0.1, 0.08, 0.4) if slot >= 0 else Color(0.24, 0.35, 0.2, 0.13)
+	shadow.color = Color(0.24, 0.35, 0.2, 0.13) if slot == Constants.BATTLE_PLAYER_SLOT else Color(0.08, 0.1, 0.08, 0.4)
+	shadow.scale = data.shadow_scale
 	position = home_position
 	modulate = Color.WHITE
 	visual.position = Vector2.ZERO
@@ -70,7 +78,6 @@ func configure(data: EnemyData, slot: int) -> void:
 	visual.scale = Vector2.ONE
 	visual.modulate = data.tint
 	overhead.position = data.overhead_offset
-	ailment_effect.position = data.impact_offset
 	shield.position = data.impact_offset
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
@@ -93,10 +100,11 @@ func configure(data: EnemyData, slot: int) -> void:
 		answer_button.shortcut = LearningUtils.number_shortcut(slot)
 	set_selectable(false)
 	show_health(data.max_health)
-	_idle = create_tween().set_loops()
-	_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_idle.tween_property(visual, "position:y", -5.0, 1.0 + slot * 0.1)
-	_idle.tween_property(visual, "position:y", 0.0, 1.0 + slot * 0.1)
+	if idle_height > 0.0:
+		_idle = create_tween().set_loops()
+		_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_idle.tween_property(visual, "position:y", -idle_height, 1.0 + slot * 0.1)
+		_idle.tween_property(visual, "position:y", 0.0, 1.0 + slot * 0.1)
 
 
 func configure_player(stats: CharacterData) -> void:
@@ -113,8 +121,8 @@ func configure_player(stats: CharacterData) -> void:
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
 	shadow.color = Color(0.24, 0.35, 0.2, 0.13)
+	shadow.scale = Vector2(1, 0.25)
 	overhead.position = Vector2(0, -385)
-	ailment_effect.position = Vector2(0, -120)
 	shield.position = Vector2(0, -120)
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
@@ -180,7 +188,6 @@ func show_health(current: int) -> void:
 		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture)
 	if current == 0:
 		status_effects.hide()
-		ailment_effect.clear()
 		set_selectable(false)
 		answer_button.hide()
 		if _data != null and _data.defeated_texture != null and _idle != null:
@@ -189,13 +196,10 @@ func show_health(current: int) -> void:
 
 
 func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
-		reflect_amount: int = 0, hint_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0,
-		poison_particle: Texture2D = null) -> void:
+		reflect_amount: int = 0, hint_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0) -> void:
 	status_effects.display(shield_amount, freeze_amount, reflect_amount, hint_amount, burn_turns, poison_turns)
-	ailment_effect.display(burn_turns, poison_turns, freeze_amount, poison_particle)
 	if _health <= 0:
 		status_effects.hide()
-		ailment_effect.clear()
 
 
 func effect_position() -> Vector2:
@@ -209,10 +213,8 @@ func show_stat_statuses(effects: Array[BattleStatusEffect]) -> void:
 func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
 	if _health > 0:
 		status_effects.display_timed(effects)
-		ailment_effect.display_timed(effects)
 	else:
 		status_effects.clear()
-		ailment_effect.clear()
 
 
 func home_effect_position() -> Vector2:
@@ -228,8 +230,13 @@ func punch(duration: float) -> void:
 		_attack.kill()
 	shield.hide()
 	_attack = create_tween()
-	_attack.tween_property(visual, "rotation", 0.16, duration * 0.3)
-	_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
+	if not is_zero_approx(attack_distance):
+		visual.position.x = 0.0
+		_attack.tween_property(visual, "position:x", attack_distance, duration * 0.4).set_trans(Tween.TRANS_QUAD)
+		_attack.tween_property(visual, "position:x", 0.0, duration * 0.6).set_trans(Tween.TRANS_QUAD)
+	else:
+		_attack.tween_property(visual, "rotation", 0.16, duration * 0.3)
+		_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
 
 
 func flash_visual() -> void:
@@ -314,7 +321,6 @@ func _cancel_effects() -> void:
 	floating_feedback.hide()
 	shield.hide()
 	status_effects.hide()
-	ailment_effect.clear()
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE

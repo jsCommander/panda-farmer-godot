@@ -213,12 +213,12 @@ func _run() -> void:
 	var battle: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(battle != null and battle.in_battle, "The inherited BaseLevel shortcut is tested in a real battle too")
 	var controller: BattleLevel = battle
-	var turns: int = controller.session.turns
+	var turns: int = controller.turns
 	await _check_pause_menu(battle)
-	_check(controller.session.turns == turns, "Opening and resuming the battle menu never advances a turn")
+	_check(controller.turns == turns, "Opening and resuming the battle menu never advances a turn")
 	await _key(KEY_QUOTELEFT)
 	SB.answer_selected.emit(0)
-	_check(_console() != null and get_tree().paused and controller.session.turns == turns, "The shared modal contract pauses battle and blocks answers")
+	_check(_console() != null and get_tree().paused and controller.turns == turns, "The shared modal contract pauses battle and blocks answers")
 	_capture("03-dev-menu-over-battle")
 	await _key(KEY_QUOTELEFT)
 	_check(not get_tree().paused and not battle.dialog_manager.is_open, "Closing the console resumes a previously running battle")

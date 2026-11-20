@@ -2,26 +2,26 @@ class_name BattleText extends RefCounted
 
 # --- Public ---
 
-static func result(session: BattleSession, campaign: CampaignData,
+static func result(battle: BattleLevel, campaign: CampaignData,
 		zone_access: Array[bool], level_id: String) -> Dictionary:
-	var won: bool = session.state == Constants.BattleState.VICTORY
+	var won: bool = battle.state == Constants.BattleState.VICTORY
 	return {
 		"title": "Победа!" if won else "Попробуем ещё?",
-		"detail": _result_detail(session, campaign, zone_access, level_id),
-		"stats": "Верно: %d из %d   ·   Ошибок: %d" % [session.correct_answers, session.turns,
-			session.turns - session.correct_answers],
-		"stars": session.reward.stars,
-		"coins": "+%d" % (session.reward.money + session.reward.enemy_money),
-		"coin_details": "За врагов: %d   ·   %s: %d" % [session.reward.enemy_money,
-			"За победу" if won else "За урон", session.reward.money],
-		"tiers": _result_tiers(session, campaign, level_id),
+		"detail": _result_detail(battle, campaign, zone_access, level_id),
+		"stats": "Верно: %d из %d   ·   Ошибок: %d" % [battle.correct_answers, battle.turns,
+			battle.turns - battle.correct_answers],
+		"stars": battle.reward.stars,
+		"coins": "+%d" % (battle.reward.money + battle.reward.enemy_money),
+		"coin_details": "За врагов: %d   ·   %s: %d" % [battle.reward.enemy_money,
+			"За победу" if won else "За урон", battle.reward.money],
+		"tiers": _result_tiers(battle, campaign, level_id),
 	}
 
 # --- Private ---
 
-static func _result_tiers(session: BattleSession, campaign: CampaignData, level_id: String) -> Array[BattleResultTier]:
+static func _result_tiers(battle: BattleLevel, campaign: CampaignData, level_id: String) -> Array[BattleResultTier]:
 	var tiers: Array[BattleResultTier] = []
-	var best: int = maxi(session.reward.stars, campaign.level_ratings.get(level_id, 0))
+	var best: int = maxi(battle.reward.stars, campaign.level_ratings.get(level_id, 0))
 	for count: int in range(2, 4):
 		var tier: BattleResultTier = BattleResultTier.new()
 		tier.stars = count
@@ -42,9 +42,9 @@ static func _percent(ratio: float) -> String:
 	return ("%.1f" % value).trim_suffix(".0").replace(".", ",")
 
 
-static func _result_detail(session: BattleSession, campaign: CampaignData,
+static func _result_detail(battle: BattleLevel, campaign: CampaignData,
 		zone_access: Array[bool], level_id: String) -> String:
-	if session.state != Constants.BattleState.VICTORY:
+	if battle.state != Constants.BattleState.VICTORY:
 		return "Бой не выигран — звезда не получена."
 	var level: CampaignLevelData
 	var zone: ZoneData
@@ -58,7 +58,7 @@ static func _result_detail(session: BattleSession, campaign: CampaignData,
 	var zone_index: int = campaign.zones.find(zone)
 	# Formatting works before or after persistence, without mutating campaign state.
 	var projected: CampaignData = campaign.create_state()
-	projected.level_ratings[level.id] = maxi(session.reward.stars, projected.level_ratings.get(level.id, 0))
+	projected.level_ratings[level.id] = maxi(battle.reward.stars, projected.level_ratings.get(level.id, 0))
 	var detail: String
 	if not level.is_boss:
 		var next: CampaignLevelData = zone.levels[zone.levels.find(level) + 1]

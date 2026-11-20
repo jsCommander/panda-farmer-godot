@@ -42,18 +42,18 @@ func _on_card_highlighted(card: BattleSkillCard, active: bool) -> void:
 
 # --- Public ---
 
-func configure(session: BattleSession) -> void:
+func configure(battle: BattleLevel) -> void:
 	var active: Array[int] = []
-	for index: int in session.skill_slots.size():
-		if session.skill_slots[index].trigger != Constants.SkillTrigger.CORRECT_ANSWER:
+	for index: int in battle.skill_slots.size():
+		if battle.skill_slots[index].trigger != Constants.SkillTrigger.CORRECT_ANSWER:
 			active.append(index)
 	for index: int in cards.size():
 		var card: BattleSkillCard = cards[index]
-		card.visible = index < active.size() and session.skill_slots[active[index]].skill != null
+		card.visible = index < active.size() and battle.skill_slots[active[index]].skill != null
 		if card.visible:
 			card.slot = active[index]
-			var rule: SkillSlotData = session.skill_slots[card.slot]
-			card.configure(rule.skill, rule, session.charges[card.slot], session.can_use_skill(card.slot))
+			var rule: SkillSlotData = battle.skill_slots[card.slot]
+			card.configure(rule.skill, rule, battle.charges[card.slot], battle.can_use_skill(card.slot))
 
 
 func lock(charges: Array[int]) -> void:

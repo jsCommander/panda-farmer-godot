@@ -1,9 +1,0 @@
-[gd_scene load_steps=3 format=3]
-[ext_resource type="Script" path="res://tests/battle/next_wave_keeps_health.gd" id="story"]
-[ext_resource type="Script" path="res://tests/support/scenario_fixture.gd" id="fixture"]
-[node name="next_wave_keeps_health" type="Node"]
-process_mode = 3
-script = ExtResource("story")
-[node name="Fixture" type="Node" parent="."]
-unique_name_in_owner = true
-script = ExtResource("fixture")

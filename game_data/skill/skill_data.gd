@@ -7,7 +7,8 @@ class_name SkillData extends BaseGameData
 @export var icon: String
 @export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
-@export var visual: Constants.SkillVisual
+## Тип проигрываемого эффекта навыка.
+@export var effect_type: Constants.SkillEffectType
 @export var particle_texture: Texture2D
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
@@ -17,6 +18,7 @@ class_name SkillData extends BaseGameData
 @export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
 @export var preferred_unafflicted: SkillEffectData.Kind = SkillEffectData.Kind.POISON
 @export var ordinary_attack: bool = false
+## Формы призываемого питомца; вложенный ресурс навыка своей зоны.
 @export var pet: PetData
 
 

@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_b6ens"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/robots/summon.tres" id="2_mrqqt"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_ufp8k"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/robots/launch_drone.png" id="10_it8sx"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_1yxwm"]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="pet_actor"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="pet_skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="pet_attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/robots/form_1.png" id="pet_art_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/robots/form_2.png" id="pet_art_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/robots/form_3.png" id="pet_art_3"]
+[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="pet_data"]
+
+[sub_resource type="Resource" id="pet_form_1"]
+script = ExtResource("pet_actor")
+display_name = "Искра"
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_1")
+impact_offset = Vector2(0, -80)
+overhead_offset = Vector2(0, -260)
+shadow_scale = Vector2(0.55, 0.14)
+skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
+id = "robots_pet_form_1"
+max_health = 3
+
+[sub_resource type="Resource" id="pet_form_2"]
+script = ExtResource("pet_actor")
+display_name = "Разряд"
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_2")
+impact_offset = Vector2(0, -115)
+overhead_offset = Vector2(0, -330)
+shadow_scale = Vector2(0.8, 0.18)
+strength = 2
+skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
+id = "robots_pet_form_2"
+max_health = 4
+
+[sub_resource type="Resource" id="pet_form_3"]
+script = ExtResource("pet_actor")
+display_name = "Громовой дрон"
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_3")
+impact_offset = Vector2(0, -150)
+overhead_offset = Vector2(0, -400)
+shadow_scale = Vector2(1, 0.22)
+strength = 3
+skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
+id = "robots_pet_form_3"
+max_health = 5
+
+[sub_resource type="Resource" id="pet"]
+script = ExtResource("pet_data")
+display_name = "Искра"
+forms = Array[ExtResource("pet_actor")]([SubResource("pet_form_1"), SubResource("pet_form_2"), SubResource("pet_form_3")])
+id = "robots_pet"
+
+[resource]
+script = ExtResource("4_ufp8k")
+pet = SubResource("pet")
+display_name = "Искра"
+description = "Один питомец: Искра → Разряд → Громовой дрон. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
+icon_texture = ExtResource("10_it8sx")
+color = Color(0.32, 0.65, 0.88, 1)
+effect_type = 7
+slot = ExtResource("11_1yxwm")
+price = 145
+effects = Array[ExtResource("1_b6ens")]([ExtResource("2_mrqqt")])
+id = "robots_launch_drone"

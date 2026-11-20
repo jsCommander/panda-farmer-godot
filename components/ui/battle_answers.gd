@@ -22,32 +22,34 @@ func _ready() -> void:
 		add_child(button)
 		buttons.append(button)
 	SB.question_changed.connect(_on_question_changed)
-	SB.turn_started.connect(_on_turn_started)
+	SB.combat_started.connect(_on_combat_started)
+	SB.answer_submitted.connect(_on_answer_submitted)
 	SB.battle_changed.connect(_on_battle_changed)
 
 
 # --- Handlers ---
 
-func _on_question_changed(session: BattleSession) -> void:
+func _on_question_changed(battle: BattleLevel) -> void:
 	for slot: int in buttons.size():
 		var button: Button = buttons[slot]
-		button.text = session.options[slot].answer
+		button.text = battle.options[slot].answer
 		button.modulate = Color.WHITE
-		button.disabled = session.state != Constants.BattleState.AWAITING_ANSWER
+		button.disabled = battle.state != Constants.BattleState.AWAITING_ANSWER
 		var font_size: int = 22 if button.text.length() > 48 else (24 if button.text.length() > 32 else (28 if button.text.length() > 18 else 36))
 		button.add_theme_font_size_override("font_size", font_size)
-	if session.hint_visible:
-		buttons[session.options.find(session.entry)].modulate = preload("res://game_data/battle/default_feedback.tres").hit_color.lightened(0.35)
+	if battle.hint_visible:
+		buttons[battle.options.find(battle.entry)].modulate = preload("res://game_data/battle/default_feedback.tres").hit_color.lightened(0.35)
 
 
-func _on_turn_started(turn: BattleTurn) -> void:
+func _on_combat_started(_result: BattleSimulationResult) -> void:
 	for button: Button in buttons:
 		button.disabled = true
-	if turn.is_skill_action:
-		return
-	buttons[turn.selected_slot].modulate = Color("a9d58c") if turn.is_correct else Color("edb5ae")
 
 
-func _on_battle_changed(session: BattleSession) -> void:
+func _on_answer_submitted(slot: int, correct: bool) -> void:
+	buttons[slot].modulate = Color("a9d58c") if correct else Color("edb5ae")
+
+
+func _on_battle_changed(battle: BattleLevel) -> void:
 	for button: Button in buttons:
-		button.disabled = session.state != Constants.BattleState.AWAITING_ANSWER
+		button.disabled = battle.state != Constants.BattleState.AWAITING_ANSWER

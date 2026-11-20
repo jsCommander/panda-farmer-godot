@@ -10,7 +10,11 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 @export var display_name: String
 @export_multiline var description: String
 @export var icon_texture: Texture2D
+## Shared one-shot particle pattern for application feedback; null means no particles.
+@export var particle_scene: PackedScene
 @export var particle_texture: Texture2D
+## Present the application on living opponents rather than the status recipient.
+@export var particles_on_opponents: bool = false
 @export var kind: Kind = Kind.DAMAGE
 ## Кому применяется эффект: цели, всем противникам или владельцу навыка.
 @export var target: Target = Target.OPPONENT

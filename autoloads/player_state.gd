@@ -173,14 +173,14 @@ func selected_zone() -> ZoneData:
 	return DR.zone_by_id(selected_zone_id)
 
 
-func record_encounters(session: BattleSession, level_id: String) -> void:
-	if not _matches_level(session, level_id) or session.state == Constants.BattleState.RESOLVING:
+func record_encounters(battle: BattleLevel, level_id: String) -> void:
+	if not _matches_level(battle, level_id) or battle.state == Constants.BattleState.RESOLVING:
 		return
 	var changed: bool = false
-	for slot: int in session.enemy_health.size():
-		if session.enemy_health[slot] <= 0:
+	for slot: int in battle.enemy_health.size():
+		if battle.enemy_health[slot] <= 0:
 			continue
-		var id: String = session.enemy_data(slot).id
+		var id: String = battle.enemy_data(slot).id
 		if DR.enemies.has(id) and not campaign.encountered_enemy_ids.has(id):
 			campaign.encountered_enemy_ids.append(id)
 			changed = true
@@ -188,42 +188,42 @@ func record_encounters(session: BattleSession, level_id: String) -> void:
 		_commit()
 
 
-func complete_battle(session: BattleSession, level_id: String) -> bool:
+func complete_battle(battle: BattleLevel, level_id: String) -> bool:
 	var level: CampaignLevelData = DR.level_by_id(level_id)
-	if level == null or session.reward == null or session.reward.claimed or not session.is_finished():
+	if level == null or battle.reward == null or battle.reward.claimed or not battle.is_finished():
 		return false
-	if not _matches_level(session, level_id):
+	if not _matches_level(battle, level_id):
 		return false
-	claim_enemy_money(session, level_id)
-	session.reward.claimed = true
-	player.money = CampaignBalance.money_after_reward(player.money, session.reward.money)
-	campaign.level_ratings[level_id] = CampaignBalance.best_rating(campaign.level_ratings.get(level_id, 0), session.reward.stars)
+	claim_enemy_money(battle, level_id)
+	battle.reward.claimed = true
+	player.money = CampaignBalance.money_after_reward(player.money, battle.reward.money)
+	campaign.level_ratings[level_id] = CampaignBalance.best_rating(campaign.level_ratings.get(level_id, 0), battle.reward.stars)
 	campaign.last_level_id = level_id
 	campaign.refresh_unlocks(DR.items, DR.skills)
 	_commit()
 	return true
 
 
-func claim_enemy_money(session: BattleSession, level_id: String) -> int:
+func claim_enemy_money(battle: BattleLevel, level_id: String) -> int:
 	var level: CampaignLevelData = DR.level_by_id(level_id)
-	if level == null or not _matches_level(session, level_id) or session.state == Constants.BattleState.RESOLVING:
+	if level == null or not _matches_level(battle, level_id) or battle.state == Constants.BattleState.RESOLVING:
 		return 0
-	var amount: int = session.enemy_money_earned - session.enemy_money_claimed
+	var amount: int = battle.enemy_money_earned - battle.enemy_money_claimed
 	if amount <= 0:
 		return 0
-	session.enemy_money_claimed = session.enemy_money_earned
+	battle.enemy_money_claimed = battle.enemy_money_earned
 	player.money = CampaignBalance.money_after_reward(player.money, amount)
 	_commit()
 	return amount
 
 # --- Private ---
 
-func _matches_level(session: BattleSession, level_id: String) -> bool:
+func _matches_level(battle: BattleLevel, level_id: String) -> bool:
 	var level: CampaignLevelData = DR.level_by_id(level_id)
-	return session != null and level != null and campaign.is_level_unlocked(level_id) \
-		and is_same(session.waves, level.waves) and session.question_deck == level.deck \
-		and session.reward_money == level.reward_money and session.player_stats == effective_stats \
-		and is_same(session.skill_slots, player.skill_slots)
+	return battle != null and level != null and campaign.is_level_unlocked(level_id) \
+		and is_same(battle.waves, level.waves) and battle.question_deck == level.deck \
+		and battle.reward_money == level.reward_money and battle.player_stats == effective_stats \
+		and is_same(battle.skill_slots, player.skill_slots)
 
 
 func _loadout_locked() -> bool:

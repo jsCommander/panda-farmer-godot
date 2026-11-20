@@ -157,8 +157,8 @@ tests/       isolated logic/UI/regression runners
   fixtures.
 - Keep screenshots/logs under ignored `releases/ui-review/`; do not modify the
   existing running editor/game, release APKs or export settings for a UI refactor.
-- Run `python3 tests/project_conventions_test.py`, headless import, relevant test scenes and
-  graphical UI checks. Check the actual logs, not only process exit codes.
+- Run headless import, relevant test scenes and graphical UI checks.
+  Check the actual logs, not only process exit codes.
 - Run `python3 tests/godot_diagnostics_test.py`: normal import, map/battle startup
   and UI/navigation regressions must have zero warnings, errors or shutdown leaks.
   Fix their causes; do not mute diagnostics or add blanket allowlists. Negative

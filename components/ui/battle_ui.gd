@@ -32,7 +32,7 @@ func _ready() -> void:
 	SB.battle_started.connect(_on_battle_started)
 	SB.question_changed.connect(_on_question_changed)
 	SB.battle_changed.connect(_on_battle_changed)
-	SB.turn_started.connect(_on_turn_started)
+	SB.combat_started.connect(_on_combat_started)
 	SB.skill_presented.connect(_on_skill_presented)
 	SB.player_health_presented.connect(_on_player_health_presented)
 	SB.player_stats_presented.connect(_on_player_stats_presented)
@@ -79,36 +79,36 @@ func _on_battle_started() -> void:
 	panda_status.reset_coin_flash()
 
 
-func _on_question_changed(session: BattleSession) -> void:
-	prompt_label.text = session.entry.prompt
-	var length: int = session.entry.prompt.length()
+func _on_question_changed(battle: BattleLevel) -> void:
+	prompt_label.text = battle.entry.prompt
+	var length: int = battle.entry.prompt.length()
 	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
 
 
-func _on_battle_changed(session: BattleSession) -> void:
-	if battle_progress.total != session.waves.size():
-		battle_progress.configure(session.waves.size(), false)
-	panda_data.max_health = session.player_stats.max_health
-	panda_data.health = session.player_health
-	panda_data.attack = session.hit_damage()
-	panda_data.defense = session.defense
-	skill_hand.configure(session)
-	battle_progress.set_progress(session.waves_completed)
-	poison_status.visible = session.player_poison_turns > 0
-	burn_status.visible = session.player_burn_turns > 0
-	weak_status.visible = session.player_weakness_turns > 0
-	poison_count.text = str(session.player_poison_turns)
-	burn_count.text = str(session.player_burn_turns)
-	weak_count.text = str(session.player_weakness_turns)
-	ailments_panel.visible = session.player_poison_turns + session.player_burn_turns + session.player_weakness_turns > 0
+func _on_battle_changed(battle: BattleLevel) -> void:
+	if battle_progress.total != battle.waves.size():
+		battle_progress.configure(battle.waves.size(), false)
+	panda_data.max_health = battle.player_stats.max_health
+	panda_data.health = battle.player_health
+	panda_data.attack = battle.hit_damage()
+	panda_data.defense = battle.defense
+	skill_hand.configure(battle)
+	battle_progress.set_progress(battle.waves_completed)
+	poison_status.visible = battle.player_poison_turns > 0
+	burn_status.visible = battle.player_burn_turns > 0
+	weak_status.visible = battle.player_weakness_turns > 0
+	poison_count.text = str(battle.player_poison_turns)
+	burn_count.text = str(battle.player_burn_turns)
+	weak_count.text = str(battle.player_weakness_turns)
+	ailments_panel.visible = battle.player_poison_turns + battle.player_burn_turns + battle.player_weakness_turns > 0
 
 
-func _on_turn_started(turn: BattleTurn) -> void:
-	skill_hand.lock(turn.charges)
+func _on_combat_started(result: BattleSimulationResult) -> void:
+	skill_hand.lock(result.state.charges)
 
 
-func _on_skill_presented(activation: SkillActivation) -> void:
-	skill_hand.flash(activation.slot)
+func _on_skill_presented(slot: int) -> void:
+	skill_hand.flash(slot)
 
 
 # --- Private ---

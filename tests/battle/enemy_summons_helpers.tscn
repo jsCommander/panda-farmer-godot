@@ -1,9 +1,0 @@
-[gd_scene load_steps=3 format=3]
-[ext_resource type="Script" path="res://tests/battle/enemy_summons_helpers.gd" id="story"]
-[ext_resource type="Script" path="res://tests/support/scenario_fixture.gd" id="fixture"]
-[node name="enemy_summons_helpers" type="Node"]
-process_mode = 3
-script = ExtResource("story")
-[node name="Fixture" type="Node" parent="."]
-unique_name_in_owner = true
-script = ExtResource("fixture")

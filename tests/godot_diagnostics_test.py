@@ -1,8 +1,8 @@
-"""Optional clean-log audit; individual stories run directly as Godot scenes.
+"""Complete accelerated game check with clean engine logs.
 
-Default: import, map/battle shutdown and a small navigation/shop smoke check.
---scene tests/battle/summon_pet.tscn audits only that story; --all explicitly
-audits all stories and the separate persistence/dev-console safety checks.
+Default (also --all): import, grouped stories and persistence/dev-console/exit
+safety checks. --scene tests/battle/play_combat.tscn checks only that scene.
+Scenes remain directly runnable with Godot, without this optional log checker.
 """
 
 from __future__ import annotations
@@ -14,13 +14,14 @@ import shutil
 import subprocess
 import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
+from time import monotonic
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTED_SCENES: list[str] = []
-ALL_SCENARIOS = False
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 DIAGNOSTIC = re.compile(
     r"^\s*(?:(?:SCRIPT|USER|SHADER)\s+)?(?:WARNING|ERROR):"
@@ -84,26 +85,31 @@ class GodotDiagnosticsTest(unittest.TestCase):
         output_dir = ROOT / "releases/ui-review/diagnostics" / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
         output_dir.mkdir(parents=True)
         print(f"Godot diagnostics logs: {output_dir.relative_to(ROOT)}", flush=True)
-        cases = [
-            ("import", ["--editor", "--import", "--quit"], [], None),
-            ("map-menu-exit", ["res://tests/shutdown_test.tscn"], [], r"Shutdown: \d+ checks, 0 failures"),
-            ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: \d+ checks, 0 failures"),
-        ]
-        stories = ["tests/campaign/select_level.tscn", "tests/campaign/open_shop.tscn",
-                   "tests/battle/start_selected_level.tscn"]
+        cases = []
         if SELECTED_SCENES:
-            cases = []
             stories = SELECTED_SCENES
-        elif ALL_SCENARIOS:
+        else:
+            # Finish import before concurrent read-only game processes load resources.
+            command = [executable, "--headless", "--path", str(ROOT), "--editor", "--import", "--quit",
+                       "--", "--test-profile"]
+            started = monotonic()
+            imported = launch(command, timeout=150)
+            log = output_dir / "import.log"
+            log.write_text(imported.stdout, encoding="utf-8")
+            self.assertEqual(imported.returncode, 0, f"Import failed; see {log}")
+            self.assertEqual(diagnostics(imported.stdout), [], f"Import produced diagnostics; see {log}")
+            print(f"  import: {monotonic() - started:.2f}s", flush=True)
             stories = [path.relative_to(ROOT).as_posix()
                        for directory in ("campaign", "battle", "utils", "journey")
                        for path in sorted((ROOT / "tests" / directory).glob("*.tscn"))]
             cases.extend([
-                ("logger", ["res://tests/logger_test.tscn"], [], r"Logger: \d+ checks, 0 failures"),
-                ("save-reset", ["res://tests/save_reset_test.tscn"], [], r"Save reset: \d+ checks, 0 failures"),
-                ("dev-console", ["res://tests/dev_menu_test.tscn"], [], r"Dev menu: \d+ checks, 0 failures"),
-                ("map-window-exit", ["res://tests/shutdown_test.tscn"], ["--window-close"], r"Shutdown: \d+ checks, 0 failures"),
-                ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: \d+ checks, 0 failures"),
+                ("map-menu-exit", ["res://tests/shutdown_test.tscn"], [], r"Shutdown: [1-9]\d* checks, 0 failures"),
+                ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: [1-9]\d* checks, 0 failures"),
+                ("logger", ["res://tests/logger_test.tscn"], [], r"Logger: [1-9]\d* checks, 0 failures"),
+                ("save-reset", ["res://tests/save_reset_test.tscn"], [], r"Save reset: [1-9]\d* checks, 0 failures"),
+                ("dev-console", ["res://tests/dev_menu_test.tscn"], [], r"Dev menu: [1-9]\d* checks, 0 failures"),
+                ("map-window-exit", ["res://tests/shutdown_test.tscn"], ["--window-close"], r"Shutdown: [1-9]\d* checks, 0 failures"),
+                ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: [1-9]\d* checks, 0 failures"),
             ])
         for relative in stories:
             path = ROOT / relative.removeprefix("res://")
@@ -111,33 +117,41 @@ class GodotDiagnosticsTest(unittest.TestCase):
             name = path.parent.name + "-" + path.stem
             cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], [],
                           rf"PASS {re.escape(path.stem)}: [1-9]\d* checks, 0 failures"))
-        for name, arguments, user_arguments, summary in cases:
-            with self.subTest(launch=name):
-                command = [executable, "--headless", "--path", str(ROOT), *arguments, "--", "--test-profile", *user_arguments]
-                try:
-                    result = launch(command, timeout=150)
-                except subprocess.TimeoutExpired as error:
-                    captured = error.stdout or b""
-                    output = captured.decode("utf-8", errors="replace") if isinstance(captured, bytes) else captured
-                    (output_dir / f"{name}.log").write_text(output + "\nPROCESS TIMEOUT\n", encoding="utf-8")
-                    self.fail(f"{name} timed out; see {output_dir / (name + '.log')}")
-                log = output_dir / f"{name}.log"
-                log.write_text(result.stdout, encoding="utf-8")
-                self.assertEqual(result.returncode, 0, f"{name} exited with {result.returncode}; see {log}")
-                self.assertEqual(diagnostics(result.stdout), [], f"{name} produced diagnostics; see {log}")
-                if summary is not None:
+        def run_case(arguments: list[str], user_arguments: list[str]) -> tuple[subprocess.CompletedProcess[str], float]:
+            started = monotonic()
+            command = [executable, "--headless", "--path", str(ROOT), *arguments, "--", "--test-profile", *user_arguments]
+            return launch(command, timeout=60), monotonic() - started
+
+        # Fixtures use process-local profiles and unique save files, never shared progress.
+        with ThreadPoolExecutor(max_workers=4) as workers:
+            pending = {workers.submit(run_case, arguments, user_arguments): (name, summary)
+                       for name, arguments, user_arguments, summary in cases}
+            for future in as_completed(pending):
+                name, summary = pending[future]
+                with self.subTest(launch=name):
+                    try:
+                        result, elapsed = future.result()
+                    except subprocess.TimeoutExpired as error:
+                        captured = error.stdout or b""
+                        output = captured.decode("utf-8", errors="replace") if isinstance(captured, bytes) else captured
+                        (output_dir / f"{name}.log").write_text(output + "\nPROCESS TIMEOUT\n", encoding="utf-8")
+                        self.fail(f"{name} timed out; see {output_dir / (name + '.log')}")
+                    log = output_dir / f"{name}.log"
+                    log.write_text(result.stdout, encoding="utf-8")
+                    print(f"  {name}: {elapsed:.2f}s", flush=True)
+                    self.assertEqual(result.returncode, 0, f"{name} exited with {result.returncode}; see {log}")
+                    self.assertEqual(diagnostics(result.stdout), [], f"{name} produced diagnostics; see {log}")
                     self.assertRegex(result.stdout, summary, f"{name} did not finish its checks; see {log}")
-                if name == "logger":
-                    self.assertIn("debug-enabled-marker", result.stdout)
-                    self.assertNotIn("debug-disabled-marker", result.stdout)
+                    if name == "logger":
+                        self.assertIn("debug-enabled-marker", result.stdout)
+                        self.assertNotIn("debug-disabled-marker", result.stdout)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--scene", action="append", default=[], help="Audit only this Godot scenario (repeatable)")
-    selection.add_argument("--all", action="store_true", help="Explicitly audit every scenario and safety check")
+    selection.add_argument("--all", action="store_true", help="Check every grouped scenario and safety check (the default)")
     options = parser.parse_args()
     SELECTED_SCENES = options.scene
-    ALL_SCENARIOS = options.all
     unittest.main(argv=[__file__])

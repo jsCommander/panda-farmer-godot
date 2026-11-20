@@ -14,6 +14,6 @@ description = "1 урон всем врагам и ещё 1 от огня пос
 icon = "☄"
 icon_texture = ExtResource("art")
 color = Color(0.82, 0.48, 0.26, 1)
-visual = 6
+effect_type = 6
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("burn"), ExtResource("shield")])

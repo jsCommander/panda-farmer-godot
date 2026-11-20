@@ -12,6 +12,6 @@ description = "Восстанавливает владельцу 2 ед. здо�
 icon = "+"
 icon_texture = ExtResource("art")
 color = Color(0.3, 0.7, 0.44, 1)
-visual = 3
+effect_type = 3
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("heal")])

@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://b6bby6i7f8v5d"]
+
+[ext_resource type="Texture2D" uid="uid://cp2iuqpj1wjpj" path="res://assets/battle/icons/skills/forest/summon_grove.png" id="art"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/forest/summon_grove.tres" id="summon"]
+
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/enemy/enemy_data.gd" id="pet_actor"]
+[ext_resource type="Texture2D" uid="uid://dqn6y61tnfjhu" path="res://assets/battle/pets/forest/form_1.png" id="pet_art_1"]
+[ext_resource type="Texture2D" uid="uid://b6m6ohcvypg1o" path="res://assets/battle/pets/forest/form_2.png" id="pet_art_2"]
+[ext_resource type="Texture2D" uid="uid://7xyjqtbfgbk2" path="res://assets/battle/pets/forest/form_3.png" id="pet_art_3"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="pet_attack"]
+[ext_resource type="Script" uid="uid://div00jxu3nlj" path="res://game_data/skill/pet_data.gd" id="pet_data"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="pet_skill_type"]
+
+[sub_resource type="Resource" id="pet_form_1"]
+script = ExtResource("pet_actor")
+display_name = "Росток"
+max_health = 3
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_1")
+impact_offset = Vector2(0, -80)
+overhead_offset = Vector2(0, -260)
+shadow_scale = Vector2(0.55, 0.14)
+skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
+id = "grove_sprout"
+
+[sub_resource type="Resource" id="pet_form_2"]
+script = ExtResource("pet_actor")
+display_name = "Шиповик"
+max_health = 4
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_2")
+impact_offset = Vector2(0, -115)
+overhead_offset = Vector2(0, -330)
+shadow_scale = Vector2(0.8, 0.18)
+strength = 2
+skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
+id = "grove_thorn"
+
+[sub_resource type="Resource" id="pet_form_3"]
+script = ExtResource("pet_actor")
+display_name = "Страж чащи"
+max_health = 5
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_3")
+impact_offset = Vector2(0, -150)
+overhead_offset = Vector2(0, -400)
+shadow_scale = Vector2(1, 0.22)
+strength = 3
+skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
+id = "grove_guardian"
+
+[sub_resource type="Resource" id="pet"]
+script = ExtResource("pet_data")
+display_name = "Помощник чащи"
+forms = Array[ExtResource("pet_actor")]([SubResource("pet_form_1"), SubResource("pet_form_2"), SubResource("pet_form_3")])
+id = "grove_pet"
+
+[resource]
+script = ExtResource("data")
+pet = SubResource("pet")
+display_name = "Помощник чащи"
+description = "Вызывает Ростка; повторно развивает до Шиповика и Стража чащи с полным восстановлением здоровья. На третьей форме только лечит. Враги сначала атакуют питомца."
+icon_texture = ExtResource("art")
+color = Color(0.46, 0.65, 0.24, 1)
+effect_type = 7
+slot = ExtResource("slot")
+price = 90
+effects = Array[ExtResource("effect_type")]([ExtResource("summon")])
+id = "summon_grove"

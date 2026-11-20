@@ -8,10 +8,8 @@
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_stop.tscn" id="hit_stop"]
 [ext_resource type="Script" uid="uid://b7xl3so8vvohk" path="res://levels/battle/battle_level.gd" id="level"]
-[ext_resource type="Script" uid="uid://bja3mxq8r55gn" path="res://components/battle/battle_presenter.gd" id="presenter"]
 [ext_resource type="PackedScene" uid="uid://1x8kbvm6v6y4" path="res://components/ui/battle_ui.tscn" id="ui"]
 [ext_resource type="PackedScene" path="res://components/effects/boss_phase_effect.tscn" id="boss_effect"]
-[ext_resource type="PackedScene" path="res://components/fighter/battle_pet.tscn" id="pet"]
 
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
@@ -26,7 +24,7 @@ texture = ExtResource("background")
 centered = false
 
 [node name="Arena" type="Node2D" parent="." index="1" unique_id=739176116]
-script = ExtResource("presenter")
+unique_name_in_owner = true
 
 [node name="BossBody" type="Sprite2D" parent="Arena" index="0" unique_id=866094621]
 unique_name_in_owner = true
@@ -81,10 +79,14 @@ unique_name_in_owner = true
 [node name="BossPhaseEffect" parent="Arena" instance=ExtResource("boss_effect")]
 unique_name_in_owner = true
 
-[node name="Pet" parent="Arena" instance=ExtResource("pet")]
+[node name="Pet" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
+visible = false
 position = Vector2(620, 810)
 scale = Vector2(0.75, 0.75)
+health_scale = 0.8
+idle_height = 0.0
+attack_distance = 52.0
 
 [node name="UI" parent="." index="2" unique_id=414971498 instance=ExtResource("ui")]
 unique_name_in_owner = true
