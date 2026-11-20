@@ -85,12 +85,12 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 	for skill: SkillData in skills.values():
 		if skill.slot != null or skill.ordinary_attack:
 			skill_ids.append(skill.id)
-	visited_zone_ids = ProfileUtils.known_ids(data.get("visited_zone_ids", visited_zone_ids), zone_ids)
-	encountered_enemy_ids = ProfileUtils.known_ids(data.get("encountered_enemy_ids", encountered_enemy_ids), enemies.keys())
-	unlocked_item_ids = ProfileUtils.known_ids(data.get("unlocked_item_ids", unlocked_item_ids), items.keys())
-	owned_item_ids = ProfileUtils.known_ids(data.get("owned_item_ids", owned_item_ids), items.keys())
-	unlocked_skill_ids = ProfileUtils.known_ids(data.get("unlocked_skill_ids", unlocked_skill_ids), skill_ids)
-	owned_skill_ids = ProfileUtils.known_ids(data.get("owned_skill_ids", owned_skill_ids), skill_ids)
+	visited_zone_ids = SaveUtils.known_ids(data.get("visited_zone_ids", visited_zone_ids), zone_ids)
+	encountered_enemy_ids = SaveUtils.known_ids(data.get("encountered_enemy_ids", encountered_enemy_ids), enemies.keys())
+	unlocked_item_ids = SaveUtils.known_ids(data.get("unlocked_item_ids", unlocked_item_ids), items.keys())
+	owned_item_ids = SaveUtils.known_ids(data.get("owned_item_ids", owned_item_ids), items.keys())
+	unlocked_skill_ids = SaveUtils.known_ids(data.get("unlocked_skill_ids", unlocked_skill_ids), skill_ids)
+	owned_skill_ids = SaveUtils.known_ids(data.get("owned_skill_ids", owned_skill_ids), skill_ids)
 	for slot: EquipmentSlotData in player.equipment_slots:
 		if items.has(slot.item_id) and items[slot.item_id].slot == slot.kind and not owned_item_ids.has(slot.item_id):
 			owned_item_ids.append(slot.item_id)
@@ -101,10 +101,10 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 		if skill.ordinary_attack and skill.price == 0 and not owned_skill_ids.has(skill.id):
 			owned_skill_ids.append(skill.id)
 	var defaults: Dictionary[String, int] = level_ratings.duplicate()
-	var ratings: Dictionary = ProfileUtils.dictionary(data.get("level_ratings", defaults))
+	var ratings: Dictionary = SaveUtils.dictionary(data.get("level_ratings", defaults))
 	level_ratings.clear()
 	for level: CampaignLevelData in all_levels():
-		level_ratings[level.id] = ProfileUtils.safe_int(ratings.get(level.id), defaults.get(level.id, 0), 0, 3)
+		level_ratings[level.id] = SaveUtils.safe_int(ratings.get(level.id), defaults.get(level.id, 0), 0, 3)
 	refresh_unlocks(items, skills)
 	var saved_level: Variant = data.get("last_level_id", last_level_id)
 	var level_ids: Array[String] = []

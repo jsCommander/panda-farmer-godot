@@ -21,14 +21,14 @@ func restore(data: Dictionary, content: CampaignData = null, skills: Dictionary[
 	var item_catalog: Dictionary[String, ItemData] = items if not items.is_empty() else DR.items
 	player = template.create_state()
 	campaign = source.create_state()
-	var saved: Dictionary = ProfileUtils.migrate_save(data, player, campaign, skill_catalog)
-	campaign.restore(ProfileUtils.dictionary(saved.get("campaign")), item_catalog, skill_catalog, player, DR.enemies)
-	player.restore(ProfileUtils.dictionary(saved.get("player")), campaign, item_catalog, skill_catalog)
+	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, skill_catalog)
+	campaign.restore(SaveUtils.dictionary(saved.get("campaign")), item_catalog, skill_catalog, player, DR.enemies)
+	player.restore(SaveUtils.dictionary(saved.get("player")), campaign, item_catalog, skill_catalog)
 	effective_stats = CampaignBalance.effective_stats(player, item_catalog)
 
 
 func serialize() -> Dictionary:
-	return {"version": ProfileUtils.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
+	return {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
 
 
 static func skill_ids(data: PlayerData) -> Array[String]:

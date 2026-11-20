@@ -2,6 +2,8 @@
 
 - Organize executable scenarios in `campaign/`, `battle/`, `utils/` and `journey/`.
   One `.tscn` runs one named story and can be launched directly with Godot.
+  Keep related save/JSON/migration utility checks together in `utils/save_utils.gd`,
+  not a separate script and scene for every invalid field or format.
 - Name a test after observable behavior, not an implementation class. State the
   starting situation, perform the action, and assert its specific outcome.
 - Campaign and journey tests use real map/shop/dialog controls. Battle scenarios

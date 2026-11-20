@@ -72,6 +72,14 @@ echo "Checking the shop-to-victory player journey from the APK..."
 "${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
     res://tests/journey/shop_to_victory.tscn -- --test-profile
 
+echo "Checking save JSON and migrations from the APK..."
+"${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
+    res://tests/utils/save_utils.tscn -- --test-profile
+
+echo "Checking save import/export controls from the APK..."
+"${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
+    res://tests/campaign/save_transfer.tscn -- --test-profile
+
 mv -f "${BUILD_DIR}/Panda.apk" "${EXPORT_PATH}"
 if [[ -f "${BUILD_DIR}/Panda.apk.idsig" ]]; then
     mv -f "${BUILD_DIR}/Panda.apk.idsig" "${EXPORT_PATH}.idsig"

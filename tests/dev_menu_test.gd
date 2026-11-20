@@ -337,7 +337,7 @@ func _check_persistence(fresh: StateFixture) -> void:
 	_check(_execute(Constants.DevConsoleCommand.RESET_PROGRESS) == OK, "Full reset persists through the normal atomic writer")
 	for candidate: String in [path, path + ".bak"]:
 		var loaded: StateFixture = StateFixture.new()
-		loaded.restore(ProfileUtils.read_json(candidate), DR.campaign, DR.skills, DR.items)
+		loaded.restore(SD.read_progress_file(candidate), DR.campaign, DR.skills, DR.items)
 		_check(loaded.serialize() == fresh.serialize(), "Both main save and backup contain the reset state")
 	if OS.get_cmdline_user_args().has("--failure-paths"):
 		await _check_persistence_failure_paths(path, directory, fresh)

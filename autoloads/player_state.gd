@@ -18,6 +18,9 @@ func _ready() -> void:
 	SB.skill_equip_requested.connect(_on_skill_equip_requested)
 	SB.skill_purchase_requested.connect(_on_skill_purchase_requested)
 	SB.execute_dev_console_command.connect(_on_execute_dev_console_command)
+	SB.save_export_requested.connect(_on_save_export_requested)
+	SB.save_import_preview_requested.connect(_on_save_import_preview_requested)
+	SB.save_import_requested.connect(_on_save_import_requested)
 
 # --- Handlers ---
 
@@ -125,18 +128,53 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 		SB.player_changed.emit()
 	SB.dev_console_command_executed.emit(command, error)
 
+
+func _on_save_export_requested(path: String) -> void:
+	var error: Error = SD.export_data(path, serialize())
+	SB.save_export_completed.emit("" if error == OK else "Не удалось экспортировать: %s." % error_string(error))
+
+
+func _on_save_import_preview_requested(path: String) -> void:
+	var result: Dictionary = SD.read_import(path)
+	if result.error.is_empty():
+		result = SaveUtils.prepare_import(result.data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
+	if _loadout_locked():
+		result.data = {}
+		result.error = "Импорт доступен только на карте. Сначала завершите бой или вернитесь на карту."
+	SB.save_import_previewed.emit(result)
+
+
+func _on_save_import_requested(data: Dictionary) -> void:
+	if _loadout_locked():
+		SB.save_import_completed.emit("Импорт недоступен во время боя.")
+		return
+	var result: Dictionary = SaveUtils.prepare_import(data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
+	if not result.error.is_empty():
+		SB.save_import_completed.emit(result.error)
+		return
+	# Persist first: a failed write must leave the live profile untouched.
+	var error: Error = SD.save_data(result.data)
+	if error != OK:
+		SB.save_import_completed.emit("Не удалось сохранить импорт: %s." % error_string(error))
+		return
+	restore(result.data)
+	selected_level_id = ""
+	selected_zone_id = ""
+	SB.player_changed.emit()
+	SB.save_import_completed.emit("")
+
 # --- Public ---
 
 func serialize() -> Dictionary:
-	return {"version": ProfileUtils.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
+	return {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
 
 
 func restore(data: Dictionary) -> void:
 	player = DR.player_template.create_state()
 	campaign = DR.campaign.create_state()
-	var saved: Dictionary = ProfileUtils.migrate_save(data, player, campaign, DR.skills)
-	var campaign_data: Dictionary = ProfileUtils.dictionary(saved.get("campaign"))
-	var player_data: Dictionary = ProfileUtils.dictionary(saved.get("player"))
+	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, DR.skills)
+	var campaign_data: Dictionary = SaveUtils.dictionary(saved.get("campaign"))
+	var player_data: Dictionary = SaveUtils.dictionary(saved.get("player"))
 	if campaign_data.get("id", campaign.id) != campaign.id:
 		Log.log_warn(name, "Saved campaign id does not match the loaded campaign.")
 		campaign_data = {}
@@ -236,7 +274,7 @@ func _fresh_save() -> Dictionary:
 	var initial_campaign: CampaignData = DR.campaign.create_state()
 	initial_campaign.restore({}, DR.items, DR.skills, initial, DR.enemies)
 	initial.restore({}, initial_campaign, DR.items, DR.skills)
-	return {"version": ProfileUtils.SAVE_VERSION, "player": initial.serialize(), "campaign": initial_campaign.serialize()}
+	return {"version": SaveMigration.SAVE_VERSION, "player": initial.serialize(), "campaign": initial_campaign.serialize()}
 
 
 func _restore_saved_state() -> void:
@@ -246,10 +284,10 @@ func _restore_saved_state() -> void:
 		return
 	if data.is_empty():
 		if SD.replace_progress(serialize()) == OK:
-			Log.log_info(name, "Created player and campaign save V%d" % ProfileUtils.SAVE_VERSION)
-	elif not ProfileUtils.is_current_save(data):
+			Log.log_info(name, "Created player and campaign save V%d" % SaveMigration.SAVE_VERSION)
+	elif not SaveMigration.is_current_save(data):
 		if SD.save_data(serialize()) == OK:
-			Log.log_info(name, "Migrated save V%d to V%d" % [int(data.get("version", 1)), ProfileUtils.SAVE_VERSION])
+			Log.log_info(name, "Migrated save V%d to V%d" % [int(data.get("version", 1)), SaveMigration.SAVE_VERSION])
 
 
 func _commit(update_stats: bool = false) -> void:

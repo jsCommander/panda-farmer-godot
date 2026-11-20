@@ -1,4 +1,4 @@
-class_name ProfileUtils extends RefCounted
+class_name SaveMigration extends RefCounted
 
 # --- Constants ---
 
@@ -14,36 +14,6 @@ const LEGACY_LEVEL_IDS: Dictionary[String, String] = {
 
 
 # --- Public ---
-
-static func safe_int(value: Variant, fallback: int, minimum: int, maximum: int) -> int:
-	if value is int:
-		return clampi(value, minimum, maximum)
-	if value is float and is_finite(value):
-		return int(clampf(value, minimum, maximum))
-	return fallback
-
-
-static func known_ids(value: Variant, valid_ids: Array) -> Array[String]:
-	var result: Array[String] = []
-	if value is Array:
-		for id: Variant in value:
-			if id is String and valid_ids.has(id) and not result.has(id):
-				result.append(id)
-	return result
-
-
-static func slot_assignments(value: Variant, key: String) -> Dictionary[String, String]:
-	var result: Dictionary[String, String] = {}
-	if value is Array:
-		for entry: Variant in value:
-			if entry is Dictionary and entry.get("slot_id") is String and entry.get(key) is String:
-				result[entry.slot_id] = entry[key]
-	return result
-
-
-static func dictionary(value: Variant) -> Dictionary:
-	return value if value is Dictionary else {}
-
 
 static func is_current_save(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
@@ -63,9 +33,9 @@ static func migrate_save(data: Dictionary, player: PlayerData, campaign: Campaig
 	if data.is_empty() or not is_supported_save(data):
 		return {}
 	if is_current_save(data):
-		return data
+		return data.duplicate(true)
 	var migrated: Dictionary = migrate_v5_to_v6(data, player, campaign, skills) if data.get("version") == 5 else data.duplicate(true)
-	return _migrate_v6_to_v7(migrated, player)
+	return migrate_v6_to_v7(migrated, player)
 
 
 static func migrate_v5_to_v6(data: Dictionary, player: PlayerData, campaign: CampaignData,
@@ -73,26 +43,26 @@ static func migrate_v5_to_v6(data: Dictionary, player: PlayerData, campaign: Cam
 	if data.get("version") != 5:
 		return {}
 	var equipment: Array[Dictionary] = []
-	var equipped: Dictionary = dictionary(data.get("equipped_cosmetics"))
+	var equipped: Dictionary = SaveUtils.dictionary(data.get("equipped_cosmetics"))
 	var assigned_kinds: Dictionary[int, bool] = {}
 	for slot: EquipmentSlotData in player.equipment_slots:
 		if equipped.has(str(slot.kind)) and not assigned_kinds.has(slot.kind):
 			equipment.append({"slot_id": slot.id, "item_id": equipped[str(slot.kind)]})
 			assigned_kinds[slot.kind] = true
-	var owned: Array[String] = known_ids(data.get("owned_skills", campaign.owned_skill_ids), skills.keys())
+	var owned: Array[String] = SaveUtils.known_ids(data.get("owned_skills", campaign.owned_skill_ids), skills.keys())
 	var assignments: Array[Dictionary] = _v5_skill_assignments(data.get("skill_slots"), player)
 	var encountered: Array[String] = []
 	if not data.has("encountered_enemies"):
 		encountered = campaign.encountered_enemy_ids.duplicate()
-	for enemy_id: Variant in dictionary(data.get("encountered_enemies")):
+	for enemy_id: Variant in SaveUtils.dictionary(data.get("encountered_enemies")):
 		if enemy_id is String:
 			encountered.append(enemy_id)
 	var last_level: String = _v5_last_level(data, campaign)
-	var ratings: Dictionary = _level_ratings(dictionary(data.get("stars", campaign.level_ratings)))
+	var ratings: Dictionary = _level_ratings(SaveUtils.dictionary(data.get("stars", campaign.level_ratings)))
 	var visited: Array[String] = campaign.visited_zone_ids.duplicate()
 	for zone: ZoneData in campaign.zones:
 		for level: CampaignLevelData in zone.levels:
-			if (safe_int(ratings.get(level.id), 0, 0, 3) > 0 or level.id == last_level) and not visited.has(zone.id):
+			if (SaveUtils.safe_int(ratings.get(level.id), 0, 0, 3) > 0 or level.id == last_level) and not visited.has(zone.id):
 				visited.append(zone.id)
 	var migrated_campaign: Dictionary = campaign.serialize()
 	migrated_campaign.visited_zone_ids = visited
@@ -101,38 +71,23 @@ static func migrate_v5_to_v6(data: Dictionary, player: PlayerData, campaign: Cam
 	migrated_campaign.owned_skill_ids = owned
 	migrated_campaign.level_ratings = ratings
 	migrated_campaign.last_level_id = last_level
+	var basic_attack: Variant = ""
 	for slot: SkillSlotData in player.skill_slots:
 		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			assignments.append({"slot_id": slot.id, "skill_id": data.get("ordinary_attack",
-				slot.skill.id if slot.skill != null else "")})
+			basic_attack = data.get("ordinary_attack", slot.skill.id if slot.skill != null else "")
 	return {"version": 6,
-		"player": {"money": data.get("coins", player.money), "equipment_slots": equipment, "skill_slots": assignments,
+		"player": {"money": data.get("coins", player.money), "equipment_slots": equipment,
+			"skill_slots": assignments, "basic_attack_id": basic_attack,
 		},
-		"campaign": migrated_campaign}
+		"campaign": migrated_campaign}.duplicate(true)
 
 
-static func read_json(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
+static func migrate_v6_to_v7(source: Dictionary, player: PlayerData) -> Dictionary:
+	if source.get("version") != 6:
 		return {}
-	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return {}
-	var parser: JSON = JSON.new()
-	var error: Error = parser.parse(file.get_as_text())
-	var result: Variant = parser.data
-	if error != OK or not result is Dictionary:
-		Log.log_warn("SaveData", "Invalid save file: %s" % path)
-		return {}
-	if not is_supported_save(result):
-		Log.log_warn("SaveData", "Unsupported save version or invalid sections: %s" % path)
-		return {}
-	return result
-
-# --- Private ---
-
-static func _migrate_v6_to_v7(data: Dictionary, player: PlayerData) -> Dictionary:
-	var saved_player: Dictionary = dictionary(data.get("player"))
-	var assignments: Dictionary[String, String] = slot_assignments(saved_player.get("skill_slots"), "skill_id")
+	var data: Dictionary = source.duplicate(true)
+	var saved_player: Dictionary = SaveUtils.dictionary(data.get("player"))
+	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(saved_player.get("skill_slots"), "skill_id")
 	for slot: SkillSlotData in player.skill_slots:
 		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER and not assignments.has(slot.id):
 			var legacy: Variant = saved_player.get("basic_attack_id", slot.skill.id if slot.skill != null else "")
@@ -143,8 +98,8 @@ static func _migrate_v6_to_v7(data: Dictionary, player: PlayerData) -> Dictionar
 		slots.append({"slot_id": id, "skill_id": assignments[id]})
 	saved_player.skill_slots = slots
 	saved_player.erase("basic_attack_id")
-	var saved_campaign: Dictionary = dictionary(data.get("campaign"))
-	saved_campaign.level_ratings = _level_ratings(dictionary(saved_campaign.get("level_ratings")))
+	var saved_campaign: Dictionary = SaveUtils.dictionary(data.get("campaign"))
+	saved_campaign.level_ratings = _level_ratings(SaveUtils.dictionary(saved_campaign.get("level_ratings")))
 	var last: Variant = saved_campaign.get("last_level_id", "")
 	saved_campaign.last_level_id = LEGACY_LEVEL_IDS.get(last, last) if last is String else ""
 	for field: String in ["visited_zone_ids", "encountered_enemy_ids"]:
@@ -160,13 +115,14 @@ static func _migrate_v6_to_v7(data: Dictionary, player: PlayerData) -> Dictionar
 	data.campaign = saved_campaign
 	return data
 
+# --- Private ---
 
 static func _level_ratings(value: Dictionary) -> Dictionary:
 	var result: Dictionary = {}
 	for id: Variant in value:
 		if id is String:
 			var current: String = LEGACY_LEVEL_IDS.get(id, id)
-			result[current] = maxi(safe_int(result.get(current), 0, 0, 3), safe_int(value[id], 0, 0, 3))
+			result[current] = maxi(SaveUtils.safe_int(result.get(current), 0, 0, 3), SaveUtils.safe_int(value[id], 0, 0, 3))
 	return result
 
 static func _v5_skill_assignments(value: Variant, player: PlayerData) -> Array[Dictionary]:

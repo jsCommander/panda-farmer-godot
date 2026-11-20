@@ -98,12 +98,12 @@ func serialize() -> Dictionary:
 
 func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String, ItemData],
 		skills: Dictionary[String, SkillData]) -> void:
-	money = ProfileUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
-	var assignments: Dictionary[String, String] = ProfileUtils.slot_assignments(data.get("equipment_slots"), "item_id")
+	money = SaveUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
+	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(data.get("equipment_slots"), "item_id")
 	for slot: EquipmentSlotData in equipment_slots:
 		var id: String = assignments.get(slot.id, slot.item_id)
 		slot.item_id = id if items.has(id) and campaign.owned_item_ids.has(id) and items[id].slot == slot.kind else ""
-	assignments = ProfileUtils.slot_assignments(data.get("skill_slots"), "skill_id")
+	assignments = SaveUtils.slot_assignments(data.get("skill_slots"), "skill_id")
 	for slot: SkillSlotData in skill_slots:
 		var fallback: String = slot.skill.id if slot.skill != null else ""
 		var id: String = assignments.get(slot.id, fallback)

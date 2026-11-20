@@ -33,6 +33,12 @@ signal coin_pickup_presented(origin: Vector2, amount: int)
 signal player_health_presented(health: int)
 signal player_stats_presented(defense: int)
 signal save_failed(reason: String)
+signal save_export_requested(path: String)
+signal save_export_completed(error: String)
+signal save_import_preview_requested(path: String)
+signal save_import_previewed(result: Dictionary)
+signal save_import_requested(data: Dictionary)
+signal save_import_completed(error: String)
 
 # --- Lifecycle ---
 
@@ -77,4 +83,10 @@ func _get_debug_signals() -> Array[Signal]:
 		player_health_presented,
 		player_stats_presented,
 		save_failed,
+		save_export_requested,
+		save_export_completed,
+		save_import_preview_requested,
+		save_import_previewed,
+		save_import_requested,
+		save_import_completed,
 	]

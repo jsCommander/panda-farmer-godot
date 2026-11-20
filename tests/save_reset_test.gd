@@ -32,7 +32,7 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(ProfileUtils.SAVE_VERSION == 7, "All supported save formats converge on V7")
+	_check(SaveMigration.SAVE_VERSION == 7, "All supported save formats converge on V7")
 	SD.music_volume = 0.35
 	SD.sfx_volume = 0.65
 	_test_v5_migration()
@@ -66,7 +66,7 @@ func _test_v5_migration() -> void:
 		and PD.campaign.level_ratings["forest_nouns"] == 3
 		and PD.campaign.last_level_id == "forest_math" and PD.campaign.encountered_enemy_ids.size() == 1,
 		"V5 migrates money, ratings, gear, skills, ordinary attack, location and codex without resetting")
-	_check(ProfileUtils.is_current_save(ProfileUtils.read_json(path)), "Migration immediately writes V7")
+	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes V7")
 	_check(FileAccess.get_file_as_string(path + ".bak") == original,
 		"Migration retains the exact pre-migration V5 file as a backup")
 	_check(not FileAccess.file_exists(path + ".tmp"), "Successful migration leaves no temporary file")
@@ -86,11 +86,11 @@ func _test_backup_boundary() -> void:
 	var original_backup: String = FileAccess.get_file_as_string(path + ".bak")
 	PD._restore_saved_state()
 	_check(PD.player.money == 424242 and PD.player.skill_slot("attack").skill.id == "lightning"
-		and ProfileUtils.is_current_save(ProfileUtils.read_json(path))
+		and SaveMigration.is_current_save(SD.read_progress_file(path))
 		and FileAccess.get_file_as_string(path + ".bak") == original_backup,
 		"A legacy backup recovers and migrates a missing primary without losing its original file")
 	path = _fixture()
-	var current: Dictionary = _progress(ProfileUtils.SAVE_VERSION)
+	var current: Dictionary = _progress(SaveMigration.SAVE_VERSION)
 	_write(path + ".bak", current)
 	PD._restore_saved_state()
 	_check(PD.serialize() == current, "A compatible V7 backup still recovers a missing primary")
@@ -99,8 +99,8 @@ func _test_backup_boundary() -> void:
 	_write(path, legacy)
 	_write(path + ".bak", current)
 	PD._restore_saved_state()
-	_check(PD.player.money == 1717 and ProfileUtils.is_current_save(ProfileUtils.read_json(path))
-		and ProfileUtils.read_json(path + ".bak").coins == 1717,
+	_check(PD.player.money == 1717 and SaveMigration.is_current_save(SD.read_progress_file(path))
+		and SD.read_progress_file(path + ".bak").coins == 1717,
 		"A readable legacy primary takes priority over the backup and migrates without a reset")
 
 
@@ -143,7 +143,7 @@ func _test_new_install() -> void:
 
 func _test_current_profile() -> void:
 	var path: String = _fixture()
-	var current: Dictionary = _progress(ProfileUtils.SAVE_VERSION)
+	var current: Dictionary = _progress(SaveMigration.SAVE_VERSION)
 	_write(path, current)
 	_write(path + ".bak", _progress(5))
 	var primary_before: String = FileAccess.get_file_as_string(path)
@@ -226,7 +226,7 @@ func _check_fresh(description: String) -> void:
 	# Variant types from the typed runtime profile, even when the values match.
 	var expected_json: Dictionary = JSON.parse_string(JSON.stringify(fresh.serialize()))
 	for suffix: String in ["", ".bak"]:
-		_check(ProfileUtils.read_json(SD.save_path + suffix) == expected_json,
+		_check(SD.read_progress_file(SD.save_path + suffix) == expected_json,
 			description + " immediately creates both files with fresh V7 state")
 	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "Creating fresh state leaves no temporary save behind")
 
