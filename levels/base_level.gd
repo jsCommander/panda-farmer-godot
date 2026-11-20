@@ -4,7 +4,7 @@ class_name BaseLevel extends Node2D
 
 const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/dialog_pause.tscn")
 const DEV_CONSOLE: PackedScene = preload("res://components/ui/dialog_dev_console/dialog_dev_console.tscn")
-const SAVE_TRANSFER: PackedScene = preload("res://components/ui/dialog_save_transfer/dialog_save_transfer.tscn")
+
 # --- Exports ---
 
 @export var in_battle: bool = false
@@ -72,12 +72,6 @@ func open_pause() -> void:
 		SB.map_requested.emit()
 	elif result.get("exit"):
 		quit_game()
-	elif result.get("saves"):
-		var transfer: Dictionary = await open_modal(SAVE_TRANSFER, {"in_battle": in_battle})
-		if transfer.get("imported"):
-			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
-		elif transfer.get("back"):
-			open_pause.call_deferred()
 
 
 func quit_game() -> void:

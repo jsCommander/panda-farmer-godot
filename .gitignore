@@ -20,5 +20,5 @@ releases
 # Python project-convention checks.
 __pycache__/
 
-# Personal progress exported through the save-transfer menu.
+# Personal progress JSON files.
 /panda-save-*.json

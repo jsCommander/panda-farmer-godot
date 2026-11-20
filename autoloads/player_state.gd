@@ -18,9 +18,6 @@ func _ready() -> void:
 	SB.skill_equip_requested.connect(_on_skill_equip_requested)
 	SB.skill_purchase_requested.connect(_on_skill_purchase_requested)
 	SB.execute_dev_console_command.connect(_on_execute_dev_console_command)
-	SB.save_export_requested.connect(_on_save_export_requested)
-	SB.save_import_preview_requested.connect(_on_save_import_preview_requested)
-	SB.save_import_requested.connect(_on_save_import_requested)
 
 # --- Handlers ---
 
@@ -127,41 +124,6 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 			selected_level_id = ""
 		SB.player_changed.emit()
 	SB.dev_console_command_executed.emit(command, error)
-
-
-func _on_save_export_requested(path: String) -> void:
-	var error: Error = SD.export_data(path, serialize())
-	SB.save_export_completed.emit("" if error == OK else "Не удалось экспортировать: %s." % error_string(error))
-
-
-func _on_save_import_preview_requested(path: String) -> void:
-	var result: Dictionary = SD.read_import(path)
-	if result.error.is_empty():
-		result = SaveUtils.prepare_import(result.data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
-	if _loadout_locked():
-		result.data = {}
-		result.error = "Импорт доступен только на карте. Сначала завершите бой или вернитесь на карту."
-	SB.save_import_previewed.emit(result)
-
-
-func _on_save_import_requested(data: Dictionary) -> void:
-	if _loadout_locked():
-		SB.save_import_completed.emit("Импорт недоступен во время боя.")
-		return
-	var result: Dictionary = SaveUtils.prepare_import(data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
-	if not result.error.is_empty():
-		SB.save_import_completed.emit(result.error)
-		return
-	# Persist first: a failed write must leave the live profile untouched.
-	var error: Error = SD.save_data(result.data)
-	if error != OK:
-		SB.save_import_completed.emit("Не удалось сохранить импорт: %s." % error_string(error))
-		return
-	restore(result.data)
-	selected_level_id = ""
-	selected_zone_id = ""
-	SB.player_changed.emit()
-	SB.save_import_completed.emit("")
 
 # --- Public ---
 

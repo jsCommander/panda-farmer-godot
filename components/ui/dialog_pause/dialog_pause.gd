@@ -17,7 +17,6 @@ const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.
 @onready var restart_button: Button = %RestartButton
 @onready var map_button: Button = %MapButton
 @onready var exit_button: Button = %ExitButton
-@onready var saves_button: Button = %SavesButton
 
 # --- Lifecycle ---
 
@@ -34,7 +33,6 @@ func _ready() -> void:
 	restart_button.pressed.connect(func() -> void: close_dialog({"restart": true}))
 	map_button.pressed.connect(func() -> void: close_dialog({"map": true}))
 	exit_button.pressed.connect(func() -> void: close_dialog({"exit": true}))
-	saves_button.pressed.connect(func() -> void: close_dialog({"saves": true}))
 	resume_button.grab_focus()
 
 

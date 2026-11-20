@@ -41,6 +41,8 @@ func _run() -> void:
 	_test_new_install()
 	_test_current_profile()
 	_test_disabled_saves()
+	if OS.get_cmdline_user_args().has("--failure-paths"):
+		_test_invalid_saves()
 	_cleanup()
 	_check(not SD.enabled and SD.save_path == _original_path,
 		"Persistence checks restore the disabled real-save boundary")
@@ -172,6 +174,27 @@ func _test_disabled_saves() -> void:
 	PD._restore_saved_state()
 	_check(not FileAccess.file_exists(SD.save_path) and not FileAccess.file_exists(SD.save_path + ".bak"),
 		"Test-profile startup does not create new save files")
+
+
+func _test_invalid_saves() -> void:
+	var invalid: Array[String] = ["{\n\"version\": 7,\n\"player\":", "[]", "{}", "{\"version\":8}",
+		"{\"version\":7,\"player\":[],\"campaign\":{}}", " ".repeat(SD.MAX_SAVE_BYTES + 1)]
+	for text: String in invalid:
+		var path: String = _fixture()
+		_write(path + ".bak", _progress(SaveMigration.SAVE_VERSION))
+		var backup: String = FileAccess.get_file_as_string(path + ".bak")
+		var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+		_check(file != null, "An invalid save uses only its isolated primary fixture")
+		if file == null:
+			continue
+		file.store_string(text)
+		file.close()
+		var loaded: Dictionary = SD.load_data()
+		_check(SaveMigration.is_current_save(loaded) and loaded.player.money == 424242
+			and loaded.campaign.owned_item_ids.has("sword"),
+			"Invalid JSON, sections, versions and oversized files recover the compatible backup")
+		_check(FileAccess.get_file_as_string(path) == text and FileAccess.get_file_as_string(path + ".bak") == backup,
+			"Rejecting an invalid primary does not rewrite either save file")
 
 
 func _fixture() -> String:

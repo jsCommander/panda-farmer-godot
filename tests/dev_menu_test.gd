@@ -48,6 +48,7 @@ func _run() -> void:
 	get_tree().current_scene = map
 	await _layout()
 	var initial: Dictionary = PD.serialize()
+	await _check_pause_menu(map)
 	if not expected_available:
 		SB.dev_console_requested.emit()
 		await _key(KEY_QUOTELEFT, KEY_QUOTELEFT)
@@ -213,6 +214,8 @@ func _run() -> void:
 	_check(battle != null and battle.in_battle, "The inherited BaseLevel shortcut is tested in a real battle too")
 	var controller: BattleLevel = battle
 	var turns: int = controller.session.turns
+	await _check_pause_menu(battle)
+	_check(controller.session.turns == turns, "Opening and resuming the battle menu never advances a turn")
 	await _key(KEY_QUOTELEFT)
 	SB.answer_selected.emit(0)
 	_check(_console() != null and get_tree().paused and controller.session.turns == turns, "The shared modal contract pauses battle and blocks answers")
@@ -245,6 +248,30 @@ func _run() -> void:
 	await _check_persistence(fresh)
 	_check(not SD.enabled and SD.save_path == SD.SAVE_PATH, "All tests restore the disabled real-save boundary")
 	await _cleanup()
+
+
+func _check_pause_menu(level: BaseLevel) -> void:
+	level.menu_button.grab_focus()
+	await _click(level.menu_button)
+	var pause: BaseDialog = level.dialog_manager.current_dialog
+	_check(pause != null and get_tree().paused, "The menu button opens the ordinary pause dialog")
+	if pause == null:
+		return
+	var buttons: Array[Node] = pause.find_children("*", "Button", true, false)
+	var captions: Array[String] = []
+	for button: Button in buttons:
+		if button.is_visible_in_tree():
+			captions.append(button.text)
+	var expected: Array[String] = ["Продолжить", "Выйти из игры"]
+	if level.in_battle:
+		expected = ["Продолжить", "Начать заново", "На карту", "Выйти из игры"]
+	_check(buttons.size() == 4 and captions == expected, "The pause menu contains only resume, battle navigation and exit actions")
+	_check(get_viewport().get_visible_rect().encloses((pause.get_node("Panel") as Control).get_global_rect()),
+		"All pause controls fit the viewport")
+	_capture("pause-battle" if level.in_battle else "pause-map")
+	await _click(pause.get_node("%ResumeButton") as Button)
+	_check(not level.dialog_manager.is_open and not get_tree().paused and level.menu_button.has_focus(),
+		"Resume restores the running level and focus to its menu button")
 
 
 func _console() -> DevConsoleDialog:

@@ -47,15 +47,11 @@ godot --path . res://tests/campaign/buy_item.tscn -- --test-profile --output=res
 | `complete_level` | Победа даёт результат, награду и следующий уровень |
 | `unlock_reward` | Звёзды открывают контент для обычной платной покупки |
 | `restore_progress` | Покупки, экипировка и прогресс загружаются в новом процессе |
-| `save_transfer` | Меню → экспорт JSON → проверка старого файла → отмена → импорт с миграцией и возврат на карту |
 
 Проверка сохранения создаёт уникальный файл под
 `releases/ui-review/save-fixtures/`, выбирает его до включения записи и передаёт
 его отдельному процессу Godot. Перед очисткой запись снова выключается;
 удаляются только файлы этой фикстуры.
-Для запуска проверки переноса из экспортированного пакета `build_android.sh`
-передаёт абсолютный `--fixture-root` под `releases/ui-review/save-fixtures/`;
-виртуальный `res://` пакета не используется как каталог записи.
 
 ## Бой — `tests/battle/`
 
@@ -85,8 +81,8 @@ godot --path . res://tests/campaign/buy_item.tscn -- --test-profile --output=res
 - `defense_reduces_damage`: удар 8 против защиты 3 отнимает 5 HP.
 - `shield_after_defense`: тот же удар против щита 2 отнимает 3 HP.
 - `keep_best_rating`: слабое повторное прохождение не ухудшает лучший результат.
-- `save_utils`: один файл с проверками JSON, структуры сохранения, отказа для
-  неизвестных версий и миграций V5 → V6 → V7. Проверяются деньги, покупки,
+- `save_utils`: один файл с проверками восстановления полей сохранения,
+  отказа для неизвестных версий и миграций V5 → V6 → V7. Проверяются деньги, покупки,
   назначения, переименования уровней и неизменность исходных данных.
 
 Ожидаемые числа заданы явно; тест не вычисляет их проверяемой формулой.
@@ -125,14 +121,8 @@ python3 tests/godot_diagnostics_test.py --all
 
 ```sh
 godot --headless --path . res://tests/dev_menu_test.tscn -- --test-profile --failure-paths
-godot --headless --path . res://tests/campaign/save_transfer.tscn -- --test-profile --failure-paths
+godot --headless --path . res://tests/save_reset_test.tscn -- --test-profile --failure-paths
 ```
 
 Этот запуск ожидаемо сообщает о повреждённом файле и невозможности записи.
 Он не входит в аудит чистых нормальных запусков; предупреждения не подавляются.
-
-Ограничение импорта в бою проверяется той же сценой, без отдельного файла:
-
-```sh
-godot --headless --path . res://tests/campaign/save_transfer.tscn -- --test-profile --battle
-```

@@ -13,27 +13,39 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check_json_round_trip()
-	_check_import_preparation()
+	_check_fields()
+	_check_current_save()
 	_check_v5_migration()
 	_check_v6_migration()
-	_check_invalid_imports()
+	_check_versions()
 	await story.finish()
 
 
-func _check_json_round_trip() -> void:
+func _check_fields() -> void:
+	story.check(SaveUtils.safe_int(-1, 2, 0, 3) == 0 and SaveUtils.safe_int(10, 2, 0, 3) == 3,
+		"Saved integer values stay within their allowed range")
+	story.check(SaveUtils.safe_int(1.9, 2, 0, 3) == 1, "JSON numbers restore as whole values")
+	story.check(SaveUtils.safe_int("3", 2, 0, 3) == 2 and SaveUtils.safe_int(INF, 2, 0, 3) == 2
+		and SaveUtils.safe_int(NAN, 2, 0, 3) == 2, "Invalid saved numbers retain their resource default")
+	var ids: Array = ["sword", "unknown", "sword", 42, "farmer_hat"]
+	story.check(SaveUtils.known_ids(ids, ["sword", "farmer_hat"]) == ["sword", "farmer_hat"]
+		and ids.size() == 5, "Saved IDs are filtered and deduplicated without modifying their source")
+	story.check(SaveUtils.known_ids(null, ["sword"]).is_empty(), "A missing ID list restores as empty")
+	var slots: Array = [{"slot_id": "hand", "item_id": "sword"}, {"slot_id": "head", "item_id": ""},
+		{"slot_id": "body", "item_id": 42}, "invalid"]
+	story.check(SaveUtils.slot_assignments(slots, "item_id") == {"hand": "sword", "head": ""},
+		"Slot restoration retains explicit empty assignments and ignores malformed entries")
+	story.check(SaveUtils.slot_assignments(null, "skill_id").is_empty(), "Missing slot assignments restore as empty")
+	story.check(SaveUtils.dictionary({"money": 123}) == {"money": 123}
+		and SaveUtils.dictionary([]).is_empty() and SaveUtils.dictionary(null).is_empty(),
+		"Only saved objects can supply dictionary fields")
+
+
+func _check_current_save() -> void:
 	var saved: Dictionary = {"version": 7, "player": {"money": 123, "equipment_slots": [
 		{"slot_id": "hand", "item_id": "sword"}], "skill_slots": [{"slot_id": "attack", "skill_id": "lightning"}]},
 		"campaign": {"id": "учёба", "owned_item_ids": ["sword"], "level_ratings": {"forest_nouns": 3}}}
 	var original: Dictionary = saved.duplicate(true)
-	var text: String = SaveUtils.export_json(saved)
-	var parsed: Dictionary = SaveUtils.parse_json(text)
-	story.check(parsed.error.is_empty() and parsed.data.player.money == 123
-		and parsed.data.campaign.id == "учёба" and parsed.data.campaign.level_ratings.forest_nouns == 3
-		and parsed.data.player.equipment_slots == [{"slot_id": "hand", "item_id": "sword"}]
-		and parsed.data.player.skill_slots == [{"slot_id": "attack", "skill_id": "lightning"}]
-		and parsed.data.campaign.owned_item_ids == ["sword"], "JSON round trip preserves the explicit wallet, slots, purchases, ratings and Unicode")
-	story.check(text.contains("\n\t") and text.ends_with("\n"), "Export is readable indented JSON")
 	var migrated: Dictionary = SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {})
 	story.check(migrated == original, "Current save does not need migration")
 	migrated.player.money = 0
@@ -81,45 +93,13 @@ func _check_v6_migration() -> void:
 	story.check(saved == before, "V6 migration does not mutate its input")
 
 
-func _check_invalid_imports() -> void:
-	var broken: Dictionary = SaveUtils.parse_json("{\n\"version\": 7,\n\"player\":")
-	story.check(not broken.error.is_empty() and broken.data.is_empty() and broken.error.contains("строка"), "Truncated JSON reports the broken line and cannot become an importable profile")
-	var array: Dictionary = SaveUtils.parse_json("[]")
-	story.check(not array.error.is_empty(), "A JSON array is not a save object")
-	var saved: Dictionary = {"version": 7, "player": {"money": 123, "equipment_slots": [],
-		"skill_slots": [{"slot_id": "attack", "skill_id": 42}]}, "campaign": {"id": "test"}}
-	var before: Dictionary = saved.duplicate(true)
-	var result: Dictionary = SaveUtils.prepare_import(saved, PlayerData.new(), CampaignData.new(), {}, {}, {})
-	story.check(not result.error.is_empty() and result.data.is_empty() and saved == before, "Malformed slot data is rejected without changing the source")
-	var future: Dictionary = SaveUtils.prepare_import({"version": 8}, PlayerData.new(), CampaignData.new(), {}, {}, {})
-	story.check(future.error.contains("Неизвестная версия") and future.data.is_empty(), "Future save versions are rejected instead of migrated or reset")
-	var oversized: Dictionary = SaveUtils.parse_json(" ".repeat(SaveUtils.MAX_FILE_BYTES + 1))
-	story.check(oversized.error.contains("слишком большой"), "Oversized input is rejected before JSON parsing")
-
-
-func _check_import_preparation() -> void:
-	var player: PlayerData = PlayerData.new()
-	var campaign: CampaignData = CampaignData.new()
-	campaign.id = "test"
-	var saved: Dictionary = {"version": 7, "player": player.serialize(), "campaign": campaign.serialize()}
-	saved.player.money = 321
-	var before: Dictionary = saved.duplicate(true)
-	var result: Dictionary = SaveUtils.prepare_import(saved, player, campaign, {}, {}, {})
-	story.check(result.error.is_empty() and result.source_version == 7 and result.data == before,
-		"Current import produces the explicitly expected profile without migration")
-	result.data.player.money = 0
-	story.check(saved == before and player.money == 0, "Import preparation changes neither input nor resource templates")
-	saved.version = 6
-	result = SaveUtils.prepare_import(saved, player, campaign, {}, {}, {})
-	story.check(result.error.is_empty() and result.source_version == 6 and result.data.version == 7 and result.data.player.money == 321,
-		"V6 import migrates once to V7 and preserves its wallet")
-	saved.campaign.id = "other"
-	result = SaveUtils.prepare_import(saved, player, campaign, {}, {}, {})
-	story.check(result.error.contains("другой кампании") and result.data.is_empty(), "A save from a different campaign cannot replace this profile")
-	saved.campaign.id = "test"
-	saved.player.money = -1
-	result = SaveUtils.prepare_import(saved, player, campaign, {}, {}, {})
-	story.check(not result.error.is_empty(), "Negative imported money is rejected, not silently reset")
-	saved.player.money = 1.5
-	result = SaveUtils.prepare_import(saved, player, campaign, {}, {}, {})
-	story.check(not result.error.is_empty(), "Fractional imported money is rejected, not silently truncated")
+func _check_versions() -> void:
+	story.check(SaveMigration.is_supported_save({"version": 5})
+		and SaveMigration.is_supported_save({"version": 6.0, "player": {}, "campaign": {}})
+		and SaveMigration.is_current_save({"version": 7.0, "player": {}, "campaign": {}}),
+		"V5, V6 and V7 remain readable, including version numbers parsed from JSON")
+	for saved: Dictionary in [{}, {"version": 8}, {"version": "7"}, {"version": 6.5},
+		{"version": INF}, {"version": 6, "player": []}, {"version": 7, "player": {}, "campaign": []}]:
+		story.check(not SaveMigration.is_supported_save(saved)
+			and SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {}).is_empty(),
+			"Unsupported versions and malformed sections cannot be migrated: " + str(saved))

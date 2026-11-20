@@ -3,6 +3,7 @@ extends Node
 # --- Constants ---
 
 const SAVE_PATH: String = "user://campaign_progress.json"
+const MAX_SAVE_BYTES: int = 4 * 1024 * 1024
 
 # --- State ---
 
@@ -46,8 +47,22 @@ func load_data() -> Dictionary:
 func read_progress_file(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
-	var parsed: Dictionary = read_import(path)
-	if not parsed.error.is_empty():
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		Log.log_warn(name, "Cannot open save file: %s" % path)
+		return {}
+	if file.get_length() > MAX_SAVE_BYTES:
+		file.close()
+		Log.log_warn(name, "Save file is too large: %s" % path)
+		return {}
+	var text: String = file.get_as_text()
+	var error: Error = file.get_error()
+	file.close()
+	if error != OK and error != ERR_FILE_EOF:
+		Log.log_warn(name, "Cannot read save file: %s" % path)
+		return {}
+	var parsed: JSON = JSON.new()
+	if parsed.parse(text) != OK or not parsed.data is Dictionary:
 		Log.log_warn(name, "Invalid save file: %s" % path)
 		return {}
 	if not SaveMigration.is_supported_save(parsed.data):
@@ -63,7 +78,7 @@ func save_data(data: Dictionary) -> Error:
 	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
 		return _failed(FileAccess.get_open_error())
-	file.store_string(SaveUtils.export_json(data))
+	file.store_string(JSON.stringify(data, "\t", true, true) + "\n")
 	file.flush()
 	var write_error: Error = file.get_error()
 	file.close()
@@ -89,62 +104,6 @@ func replace_progress(data: Dictionary) -> Error:
 		return error
 	error = DirAccess.copy_absolute(save_path, save_path + ".bak")
 	return _failed(error) if error != OK else OK
-
-
-func read_import(path: String) -> Dictionary:
-	var result: Dictionary = {"data": {}, "error": "", "source_version": 0}
-	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		result.error = "Не удалось открыть файл: %s." % error_string(FileAccess.get_open_error())
-		return result
-	if file.get_length() > SaveUtils.MAX_FILE_BYTES:
-		file.close()
-		result.error = "Файл слишком большой. Максимум — 4 МБ."
-		return result
-	var text: String = file.get_as_text()
-	var error: Error = file.get_error()
-	file.close()
-	if error != OK and error != ERR_FILE_EOF:
-		result.error = "Не удалось прочитать файл: %s." % error_string(error)
-		return result
-	return SaveUtils.parse_json(text)
-
-
-func export_data(path: String, data: Dictionary) -> Error:
-	# Android's system picker grants access to one document URI, not its folder.
-	# Appending a temporary filename or renaming that URI is not permitted by SAF.
-	if path.begins_with("content://"):
-		var document: FileAccess = FileAccess.open(path, FileAccess.WRITE)
-		if document == null:
-			return FileAccess.get_open_error()
-		var stored: bool = document.store_string(SaveUtils.export_json(data))
-		document.flush()
-		var document_error: Error = document.get_error()
-		document.close()
-		return document_error if stored else ERR_FILE_CANT_WRITE
-	if path.get_extension().to_lower() != "json":
-		return ERR_FILE_BAD_PATH
-	var destination: String = ProjectSettings.globalize_path(path).simplify_path()
-	var primary: String = ProjectSettings.globalize_path(save_path).simplify_path()
-	if destination == primary or destination == primary + ".bak" or destination == primary + ".tmp":
-		return ERR_INVALID_PARAMETER
-	var temporary: String = path + ".%d.tmp" % Time.get_ticks_usec()
-	if FileAccess.file_exists(temporary):
-		return ERR_ALREADY_EXISTS
-	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
-	if file == null:
-		return FileAccess.get_open_error()
-	var stored: bool = file.store_string(SaveUtils.export_json(data))
-	file.flush()
-	var error: Error = file.get_error()
-	file.close()
-	if not stored:
-		error = ERR_FILE_CANT_WRITE
-	if error == OK:
-		error = DirAccess.rename_absolute(temporary, path)
-	if error != OK:
-		DirAccess.remove_absolute(temporary)
-	return error
 
 # --- Private ---
 
