@@ -53,6 +53,9 @@ godot --path . res://tests/campaign/buy_item.tscn -- --test-profile --output=res
 `releases/ui-review/save-fixtures/`, выбирает его до включения записи и передаёт
 его отдельному процессу Godot. Перед очисткой запись снова выключается;
 удаляются только файлы этой фикстуры.
+Для запуска проверки переноса из экспортированного пакета `build_android.sh`
+передаёт абсолютный `--fixture-root` под `releases/ui-review/save-fixtures/`;
+виртуальный `res://` пакета не используется как каталог записи.
 
 ## Бой — `tests/battle/`
 

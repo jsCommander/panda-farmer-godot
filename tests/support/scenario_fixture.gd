@@ -258,6 +258,13 @@ func return_to_map() -> void:
 
 func save_fixture() -> String:
 	var directory: String = ProjectSettings.globalize_path("res://releases/ui-review/save-fixtures")
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--fixture-root="):
+			directory = argument.trim_prefix("--fixture-root=")
+	if not check(directory.is_absolute_path() and not directory.begins_with("res://")
+		and directory.simplify_path() == directory and directory.ends_with("/releases/ui-review/save-fixtures"),
+		"Persistence fixture uses an absolute isolated review directory, including packaged launches"):
+		return ""
 	DirAccess.make_dir_recursive_absolute(directory)
 	_save_fixture = directory.path_join("story_%d_%d.json" % [OS.get_process_id(), Time.get_ticks_usec()])
 	if not check(not SD.enabled and not FileAccess.file_exists(_save_fixture)

@@ -25,6 +25,9 @@ func _run() -> void:
 	PD.campaign.encountered_enemy_ids.append("forest_acorn")
 	story.refresh_player()
 	var path: String = story.save_fixture()
+	if path.is_empty():
+		await story.finish()
+		return
 	await story.open_map()
 	SD.save_data(PD.serialize())
 	var before: Dictionary = PD.serialize()
@@ -102,6 +105,8 @@ func _open_section() -> SaveTransferDialog:
 
 func _select_file(dialog: SaveTransferDialog, path: String, exporting: bool) -> void:
 	dialog.file_dialog.current_dir = path.get_base_dir()
+	if not story.check(dialog.file_dialog.current_dir == path.get_base_dir(), "The picker is confined to this story's existing fixture directory"):
+		return
 	await story.click(dialog.export_button if exporting else dialog.import_button)
 	var picker: FileDialog = dialog.file_dialog
 	if not story.check(picker.visible, "The real file picker opens"):
