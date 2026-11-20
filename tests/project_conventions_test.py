@@ -63,6 +63,7 @@ class ProjectConventionsTest(unittest.TestCase):
             "docs/BUSINESS_ENTITIES.ru.md", "docs/RESOURCES.ru.md",
             "docs/TESTING.ru.md",
             "tests/AGENTS.md",
+            "docs/FDROID_PUBLISHING.ru.md",
         })
 
     def test_no_tracked_work_artifacts(self) -> None:

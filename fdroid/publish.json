@@ -1,0 +1,8 @@
+{
+  "repository": "jsCommander/fdroid-repo",
+  "branch": "main",
+  "repo_name": "jscommander Android",
+  "repo_description": "Android apps by jscommander",
+  "application_id": "io.github.jscommander.panda",
+  "keep_versions": 2
+}

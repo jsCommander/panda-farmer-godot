@@ -11,6 +11,12 @@ releases
 .env
 .env.*
 
+# Android/F-Droid private signing material must never enter source control.
+*.keystore
+*.jks
+*.p12
+*.pfx
+
 # Python project-convention checks.
 __pycache__/
 

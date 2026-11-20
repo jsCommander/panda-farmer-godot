@@ -34,8 +34,12 @@ func _initialize() -> void:
 	if not FileAccess.file_exists(sdk_home.path_join("platform-tools/adb")):
 		_fail("Android SDK not found. Install platform-tools/build-tools and set ANDROID_HOME.")
 		return
-	var keystore: String = _setting("export/android/debug_keystore", config_dir.path_join("keystores/debug.keystore"))
-	if not FileAccess.file_exists(keystore):
+	var environment_keystore: String = OS.get_environment("GODOT_ANDROID_KEYSTORE_DEBUG_PATH")
+	var keystore: String = environment_keystore if not environment_keystore.is_empty() else _setting("export/android/debug_keystore", config_dir.path_join("keystores/debug.keystore"))
+	if not environment_keystore.is_empty() and (not FileAccess.file_exists(keystore) or OS.get_environment("GODOT_ANDROID_KEYSTORE_DEBUG_USER").is_empty() or OS.get_environment("GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD").is_empty()):
+		_fail("Set the existing debug-keystore path, user and password in GODOT_ANDROID_KEYSTORE_DEBUG_* environment variables.")
+		return
+	if environment_keystore.is_empty() and not FileAccess.file_exists(keystore):
 		DirAccess.make_dir_recursive_absolute(keystore.get_base_dir())
 		var output: Array = []
 		var result: int = OS.execute(java_home.path_join("bin/keytool"), [
@@ -49,7 +53,8 @@ func _initialize() -> void:
 			return
 		_set_setting("export/android/debug_keystore_user", "androiddebugkey")
 		_set_setting("export/android/debug_keystore_pass", "android")
-	_set_setting("export/android/debug_keystore", keystore)
+	if environment_keystore.is_empty():
+		_set_setting("export/android/debug_keystore", keystore)
 	DirAccess.make_dir_recursive_absolute(settings_path.get_base_dir())
 	var temporary: String = settings_path + ".android-build.tmp"
 	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
