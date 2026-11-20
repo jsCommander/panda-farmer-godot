@@ -9,5 +9,4 @@ target = 1
 power = 1
 duration = 1
 bypass_defense = true
-bypass_armor = true
 requires_wound = true

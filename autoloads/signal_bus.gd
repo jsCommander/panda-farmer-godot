@@ -5,14 +5,13 @@ extends BaseSignalBus
 signal answer_selected(slot: int)
 signal skill_use_requested(slot: int)
 signal skill_preview_requested(slot: int)
-signal challenge_selected(accepted: bool)
 signal restart_requested
-signal battle_started(config: BattleData)
+signal battle_started
 signal battle_changed(session: BattleSession)
 signal question_changed(session: BattleSession)
 signal turn_started(turn: BattleTurn)
 signal turn_presented(battle_id: int, action_id: int)
-signal boss_phase_presented(battle_id: int, phase_index: int, presentation_state: Constants.BattleState)
+signal battle_transition_presented(battle_id: int, transition_id: int, presentation_state: Constants.BattleState)
 signal battle_finished(session: BattleSession)
 signal audio_toggle_requested
 signal audio_mute_changed(muted: bool)
@@ -32,7 +31,7 @@ signal skill_purchase_requested(id: String, slot_id: String)
 signal skill_presented(activation: SkillActivation)
 signal coin_pickup_presented(origin: Vector2, amount: int)
 signal player_health_presented(health: int)
-signal player_stats_presented(armor: int)
+signal player_stats_presented(defense: int)
 signal save_failed(reason: String)
 
 # --- Lifecycle ---
@@ -50,14 +49,13 @@ func _get_debug_signals() -> Array[Signal]:
 		answer_selected,
 		skill_use_requested,
 		skill_preview_requested,
-		challenge_selected,
 		restart_requested,
 		battle_started,
 		battle_changed,
 		question_changed,
 		turn_started,
 		turn_presented,
-		boss_phase_presented,
+		battle_transition_presented,
 		battle_finished,
 		audio_toggle_requested,
 		audio_mute_changed,

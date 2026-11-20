@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/robots/launch_drone.png" id="10_it8sx"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_1yxwm"]
 
+[ext_resource type="Resource" path="res://game_data/pet/robots/pet.tres" id="pet"]
 [resource]
 script = ExtResource("4_ufp8k")
+pet = ExtResource("pet")
 display_name = "Запуск дрона"
 description = "Один питомец: Искра → Разряд → Громовой дрон. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
 icon_texture = ExtResource("10_it8sx")

@@ -6,11 +6,9 @@ const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_re
 
 # --- Exports ---
 
-@export var battle: BattleData
+@export var level_data: CampaignLevelData
 @export var use_campaign_selection: bool = true
-@export var use_profile_skills: bool = true
 @export var record_rewards: bool = true
-@export var use_profile_equipment: bool = true
 
 # --- @onready ---
 
@@ -19,9 +17,9 @@ const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_re
 # --- State ---
 
 var session: BattleSession
-var _config: BattleData
+var level_id: String = ""
+var _stats: CharacterData
 var _battle_id: int = 0
-var _skills: Array[SkillData] = []
 var _slots: Array[SkillSlotData] = []
 var _zone_access: Array[bool] = []
 var _dialog_session: BattleSession
@@ -35,7 +33,7 @@ func _ready() -> void:
 	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.turn_presented.connect(_on_turn_presented)
-	SB.boss_phase_presented.connect(_on_boss_phase_presented)
+	SB.battle_transition_presented.connect(_on_battle_transition_presented)
 	SB.map_requested.connect(_on_map_requested)
 	SB.battle_finished.connect(_on_battle_finished)
 	SB.battle_changed.connect(_on_battle_changed)
@@ -44,25 +42,14 @@ func _ready() -> void:
 		_on_map_requested()
 		return
 	if selected != null:
-		battle = selected.create_encounter()
+		level_data = selected
 		PD.visit_level(selected.id)
-	if use_profile_equipment and battle != null:
-		battle = BattlePlayerAdapter.apply(battle, PD.player, DR.items)
-	if use_profile_skills and battle != null:
-		battle = battle.duplicate()
-		battle.player = battle.player.duplicate()
-		battle.player.skills = [DR.skills[PD.player.basic_attack_id]]
-	if battle != null and battle.background_texture != null:
+	if level_data != null and level_data.background_texture != null:
 		# Keep the scene's authored coverage, regardless of the source image size.
 		var authored_size: Vector2 = background.texture.get_size() * background.scale
-		background.texture = battle.background_texture
+		background.texture = level_data.background_texture
 		background.scale = authored_size / background.texture.get_size()
-	var skills: Array[SkillData] = []
-	var slots: Array[SkillSlotData] = []
-	if use_profile_skills:
-		skills = PD.loadout()
-		slots = PD.player.skill_slots
-	start(battle, skills, slots)
+	start(level_data, PD.effective_stats, PD.player.skill_slots)
 
 
 # --- Handlers ---
@@ -78,7 +65,7 @@ func _on_battle_finished(current: BattleSession) -> void:
 	if current != session:
 		return
 	if record_rewards:
-		PD.complete_battle(session, session.config.id)
+		PD.complete_battle(session, level_id)
 	_show_battle_dialog()
 
 
@@ -86,8 +73,8 @@ func _on_battle_changed(current: BattleSession) -> void:
 	if current != session:
 		return
 	if record_rewards:
-		PD.record_encounters(session)
-		PD.claim_enemy_coins(session, session.config.id)
+		PD.record_encounters(session, level_id)
+		PD.claim_enemy_money(session, level_id)
 
 
 func _on_answer_selected(slot: int) -> void:
@@ -111,8 +98,8 @@ func _on_skill_use_requested(slot: int) -> void:
 
 
 func _on_restart_requested() -> void:
-	if _config != null and not _leaving:
-		start(_config, _skills, _slots)
+	if level_data != null and not _leaving:
+		start(level_data, _stats, _slots)
 
 
 func _on_turn_presented(battle_id: int, action_id: int) -> void:
@@ -129,12 +116,12 @@ func _on_turn_presented(battle_id: int, action_id: int) -> void:
 		SB.question_changed.emit(session)
 
 
-func _on_boss_phase_presented(battle_id: int, phase_index: int, presentation_state: Constants.BattleState) -> void:
-	if session == null or session.battle_id != battle_id or session.pack_index != phase_index or _leaving:
+func _on_battle_transition_presented(battle_id: int, transition_id: int, presentation_state: Constants.BattleState) -> void:
+	if session == null or session.battle_id != battle_id or session.transition_id != transition_id or _leaving:
 		return
 	if session.state != presentation_state:
 		return
-	var advanced: bool = session.finish_boss_entry() if session.state == Constants.BattleState.BOSS_SUMMONING else session.advance_boss_phase()
+	var advanced: bool = session.finish_presentation()
 	if not advanced:
 		return
 	SB.battle_changed.emit(session)
@@ -142,29 +129,38 @@ func _on_boss_phase_presented(battle_id: int, phase_index: int, presentation_sta
 
 # --- Public ---
 
-func start(config: BattleData, skills: Array[SkillData] = [], slots: Array[SkillSlotData] = []) -> void:
-	if config == null:
-		Log.log_error(name, "Assign a BattleData .tres to this level.")
+func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData]) -> void:
+	if data == null or stats == null:
+		Log.log_error(name, "Assign level data and prepared player stats.")
 		return
-	var errors: PackedStringArray = config.validate()
-	if skills.size() != slots.size():
-		errors.append("Each skill requires a slot rule.")
-	for index: int in mini(skills.size(), slots.size()):
-		if slots[index] == null:
+	var errors: PackedStringArray = data.validate()
+	errors.append_array(stats.validate())
+	var ordinary_slots: int = 0
+	var slot_ids: Dictionary[String, bool] = {}
+	for slot: SkillSlotData in slots:
+		if slot == null:
 			errors.append("Missing slot rule.")
 			continue
-		errors.append_array(slots[index].validate())
-		if skills[index] == null:
+		errors.append_array(slot.validate())
+		if slot_ids.has(slot.id):
+			errors.append("Duplicate skill slot id: " + slot.id)
+		slot_ids[slot.id] = true
+		if slot.skill == null:
 			continue
-		errors.append_array(skills[index].validate())
-		if skills[index].slot == null or skills[index].slot.kind != slots[index].kind:
+		errors.append_array(slot.skill.validate())
+		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
+			ordinary_slots += 1
+		if not slot.accepts(slot.skill):
 			errors.append("Skill does not fit this slot.")
+	if ordinary_slots != 1:
+		errors.append("Battle requires one assigned correct-answer attack slot.")
 	if not errors.is_empty():
 		Log.log_error(name, "Invalid battle: %s" % "; ".join(errors))
 		return
-	_config = config
-	_skills = skills.duplicate()
-	_slots = slots.duplicate()
+	level_data = data
+	level_id = data.id
+	_stats = stats
+	_slots = slots
 	_battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
 	session = BattleSession.new()
@@ -173,9 +169,9 @@ func start(config: BattleData, skills: Array[SkillData] = [], slots: Array[Skill
 	_zone_access.clear()
 	for index: int in PD.campaign.zones.size():
 		_zone_access.append(PD.campaign.is_zone_unlocked(index))
-	session.start(config, _battle_id, -1, _skills, _slots)
-	Log.log_info(name, "Starting battle: %s" % config.id)
-	SB.battle_started.emit(config)
+	session.start(stats, slots, data.waves, data.deck, data.reward_money, _battle_id)
+	Log.log_info(name, "Starting battle: %s" % level_id)
+	SB.battle_started.emit()
 	SB.battle_changed.emit(session)
 	SB.question_changed.emit(session)
 
@@ -193,7 +189,7 @@ func _show_battle_dialog() -> void:
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
-		var data: Dictionary = BattleText.result(current, PD.campaign, _zone_access)
+		var data: Dictionary = BattleText.result(current, PD.campaign, _zone_access, level_id)
 		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
 		if current != session or _leaving or _quitting:
 			return

@@ -21,7 +21,6 @@ class_name BattleUI extends LevelUI
 # --- State ---
 
 var panda_data: PandaStatusData = PandaStatusData.new()
-var _battle_config: BattleData
 
 
 # --- Lifecycle ---
@@ -55,8 +54,8 @@ func _on_player_health_presented(current: int) -> void:
 	panda_data.health = current
 
 
-func _on_player_stats_presented(armor: int) -> void:
-	_show_player_defense(armor)
+func _on_player_stats_presented(defense: int) -> void:
+	panda_data.defense = defense
 
 
 func _on_coin_pickup(origin: Vector2, amount: int) -> void:
@@ -75,16 +74,9 @@ func _on_skill_preview_requested(slot: int) -> void:
 	SB.skill_preview_requested.emit(slot)
 
 
-func _on_battle_started(config: BattleData) -> void:
-	_battle_config = config
-	panda_data.max_health = config.player.max_health
-	panda_data.health = config.player.max_health
-	panda_data.attack = config.hit_damage
-	_show_player_defense(config.equipment_armor)
+func _on_battle_started() -> void:
 	coin_flight.cancel()
 	panda_status.reset_coin_flash()
-	battle_progress.configure(config.victory_target(), config.boss_texture != null, config.waves != null,
-		config.waves.choices_after if config.waves != null else PackedInt32Array())
 
 
 func _on_question_changed(session: BattleSession) -> void:
@@ -94,13 +86,14 @@ func _on_question_changed(session: BattleSession) -> void:
 
 
 func _on_battle_changed(session: BattleSession) -> void:
-	panda_data.max_health = session.config.player.max_health
+	if battle_progress.total != session.waves.size():
+		battle_progress.configure(session.waves.size(), false)
+	panda_data.max_health = session.player_stats.max_health
 	panda_data.health = session.player_health
 	panda_data.attack = session.hit_damage()
-	_show_player_defense(session.armor)
+	panda_data.defense = session.defense
 	skill_hand.configure(session)
-	battle_progress.set_progress(session.packs_completed if session.config.waves != null or not session.config.boss_phases.is_empty() else session.defeated_count,
-		session.choices_made, session.state == Constants.BattleState.CHOOSING_CHALLENGE)
+	battle_progress.set_progress(session.waves_completed)
 	poison_status.visible = session.player_poison_turns > 0
 	burn_status.visible = session.player_burn_turns > 0
 	weak_status.visible = session.player_weakness_turns > 0
@@ -122,8 +115,3 @@ func _on_skill_presented(activation: SkillActivation) -> void:
 
 func _refresh_wallet() -> void:
 	panda_data.money = PD.player.money
-
-
-func _show_player_defense(armor: int) -> void:
-	if _battle_config != null:
-		panda_data.defense = _battle_config.player.defense + armor

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PetData" format=3 uid="uid://lw7m5ye1g0ch"]
 
-[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/combatant/combatant_data.gd" id="actor"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/enemy/enemy_data.gd" id="actor"]
 [ext_resource type="Texture2D" uid="uid://dqn6y61tnfjhu" path="res://assets/battle/pets/forest/form_1.png" id="art1"]
 [ext_resource type="Texture2D" uid="uid://b6m6ohcvypg1o" path="res://assets/battle/pets/forest/form_2.png" id="art2"]
 [ext_resource type="Texture2D" uid="uid://7xyjqtbfgbk2" path="res://assets/battle/pets/forest/form_3.png" id="art3"]
@@ -24,7 +24,7 @@ display_name = "Шиповик"
 max_health = 4
 rig_scene = ExtResource("rig")
 texture = ExtResource("art2")
-attack = 2
+strength = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 id = "grove_thorn"
 
@@ -34,7 +34,7 @@ display_name = "Страж чащи"
 max_health = 5
 rig_scene = ExtResource("rig")
 texture = ExtResource("art3")
-attack = 3
+strength = 3
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 id = "grove_guardian"
 

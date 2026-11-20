@@ -4,7 +4,14 @@
 [ext_resource type="Resource" path="res://game_data/item/space/constellation_crown.tres" id="7_m6lrq"]
 [ext_resource type="Resource" path="res://game_data/skill/space/supernova.tres" id="8_5e6fb"]
 [ext_resource type="Resource" path="res://game_data/skill/space/collapse.tres" id="9_csk3b"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
@@ -25,7 +32,9 @@ script = ExtResource("level")
 display_name = "Космический сигнал"
 description = "В сигнале экспедиции потерялись слова. Прочитай русскую фразу и выбери английское слово для пропуска."
 topic_tag = "Английский · слово в контексте"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 60
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 deck = SubResource("gaps")
 two_star_unlocks = Array[ExtResource("6_0wj1c")]([ExtResource("7_m6lrq")])
 three_star_unlocks = Array[ExtResource("6_0wj1c")]([ExtResource("8_5e6fb"), ExtResource("9_csk3b")])

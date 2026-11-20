@@ -15,6 +15,8 @@ var _weakened: bool = false
 var _time: float = 0.0
 var _poison_particle: Texture2D = BattleParticleArt.POISON_BUBBLE
 var _poison_ambient: Texture2D = BattleParticleArt.TOXIC_PUFF
+var _burn_particle: Texture2D = BattleParticleArt.FLAME
+var _modifier_particle: Texture2D
 var _last_amounts: Array[int] = [0, 0, 0]
 var _known_applications: Dictionary[int, int] = {}
 
@@ -60,7 +62,7 @@ func _draw() -> void:
 		for index: int in 5:
 			var base: Vector2 = Vector2((index - 2) * 33 + sin(_time * 7 + index) * 5, 72)
 			var height: float = 48 + sin(_time * 9 + index * 2) * 18
-			BattleParticleArt.draw(self, BattleParticleArt.FLAME, base - Vector2(0, height * 0.5),
+			BattleParticleArt.draw(self, _burn_particle, base - Vector2(0, height * 0.5),
 				Vector2(46, height * 1.5), 0.9, sin(_time * 3 + index) * 0.1)
 		for index: int in 4:
 			var phase: float = fmod(_time * 0.8 + index * 0.25, 1.0)
@@ -68,6 +70,8 @@ func _draw() -> void:
 				Vector2(16, 26), sin(phase * PI), sin(index + _time) * 0.5)
 	if _boosted or _weakened:
 		var texture: Texture2D = BattleParticleArt.HEAL_SPARKLE if _boosted else BattleParticleArt.DRAIN_MOTE
+		if _modifier_particle != null:
+			texture = _modifier_particle
 		for index: int in 8:
 			var direction: Vector2 = Vector2.from_angle(index * TAU / 8 + _time)
 			var point: Vector2 = direction * Vector2(70, 85) * (0.6 + _time / APPLICATION_DURATION)
@@ -103,11 +107,16 @@ func display_timed(effects: Array[BattleStatusEffect]) -> void:
 		match effect.data.kind:
 			SkillEffectData.Kind.BURN:
 				burning = true
+				_burn_particle = effect.data.particle_texture if effect.data.particle_texture != null else BattleParticleArt.FLAME
 			SkillEffectData.Kind.POISON:
 				poisoned = true
+				_poison_particle = effect.data.particle_texture if effect.data.particle_texture != null else BattleParticleArt.POISON_BUBBLE
+				_poison_ambient = effect.data.particle_texture if effect.data.particle_texture != null else BattleParticleArt.TOXIC_PUFF
 			SkillEffectData.Kind.WEAKEN:
 				weakened = true
+				_modifier_particle = effect.data.particle_texture
 			SkillEffectData.Kind.MODIFY_STAT:
+				_modifier_particle = effect.data.particle_texture
 				boosted = boosted or effect.data.modifier_sign > 0
 				weakened = weakened or effect.data.modifier_sign < 0
 	_known_applications = current
@@ -123,6 +132,8 @@ func clear() -> void:
 	_known_applications.clear()
 	_poison_particle = BattleParticleArt.POISON_BUBBLE
 	_poison_ambient = BattleParticleArt.TOXIC_PUFF
+	_burn_particle = BattleParticleArt.FLAME
+	_modifier_particle = null
 	_stop()
 
 # --- Private ---

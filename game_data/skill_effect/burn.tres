@@ -8,5 +8,4 @@ kind = 4
 power = 1
 duration = 2
 bypass_defense = true
-bypass_armor = true
 requires_wound = true

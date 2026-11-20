@@ -5,39 +5,33 @@ class_name CampaignLevelData extends BaseGameData
 @export var display_name: String
 @export_multiline var description: String
 @export var topic_tag: String
-@export var encounter: BattleData
 @export var deck: LearningDeck
+@export var background_texture: Texture2D
+@export var waves: Array[BattleWaveData] = []
+@export_range(0, 10000) var reward_money: int = 0
+@export var is_boss: bool = false
 ## Availability only: unlocked content still requires its normal coin purchase.
 @export var two_star_unlocks: Array[BaseGameData] = []
 @export var three_star_unlocks: Array[BaseGameData] = []
 
-# --- State ---
-
-var is_boss: bool:
-	get:
-		return encounter != null and encounter.is_boss()
-
-
 # --- Public ---
 
-func create_encounter() -> BattleData:
-	if encounter == null:
-		return null
-	# Only lesson identity and learning content vary; combat is authored in the encounter.
-	var result: BattleData = encounter.duplicate()
-	result.id = id
-	result.title = display_name
-	result.subtitle = topic_tag
-	result.deck = deck
-	# Preserve a disposable roster for callers that explicitly customize a battle copy.
-	result.enemies = []
-	for enemy: CombatantData in encounter.enemies:
-		result.enemies.append(enemy.duplicate())
-	return result
-
-
-func boss_entry() -> CombatantData:
-	return encounter.boss_entry() if encounter != null else null
+func validate() -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if id.is_empty() or display_name.is_empty() or topic_tag.is_empty() or background_texture == null:
+		errors.append("Level requires identity, topic and a background.")
+	if reward_money < 0 or waves.is_empty():
+		errors.append("Level requires waves and a nonnegative money reward.")
+	for wave: BattleWaveData in waves:
+		if wave == null:
+			errors.append("Level contains a missing wave.")
+		else:
+			errors.append_array(wave.validate())
+	if deck == null:
+		errors.append("Level requires a learning deck.")
+	else:
+		errors.append_array(deck.validate(3))
+	return errors
 
 
 func unlocks_for_rating(rating: int) -> Array[BaseGameData]:

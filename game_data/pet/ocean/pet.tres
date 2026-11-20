@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PetData" format=3]
 
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="1_rdnaw"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="1_rdnaw"]
 [ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="2_dq8w2"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="3_4q7my"]
 [ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="4_fjwgg"]
@@ -14,7 +14,7 @@ script = ExtResource("1_rdnaw")
 display_name = "Крабик"
 rig_scene = ExtResource("2_dq8w2")
 texture = ExtResource("5_2h5y2")
-attack = 2
+strength = 2
 skills = Array[ExtResource("3_4q7my")]([ExtResource("4_fjwgg")])
 id = "ocean_pet_form_1"
 max_health = 3
@@ -24,7 +24,7 @@ script = ExtResource("1_rdnaw")
 display_name = "Коралловый краб"
 rig_scene = ExtResource("2_dq8w2")
 texture = ExtResource("6_dr82l")
-attack = 3
+strength = 3
 skills = Array[ExtResource("3_4q7my")]([ExtResource("4_fjwgg")])
 id = "ocean_pet_form_2"
 max_health = 4
@@ -34,7 +34,7 @@ script = ExtResource("1_rdnaw")
 display_name = "Панцирный титан"
 rig_scene = ExtResource("2_dq8w2")
 texture = ExtResource("7_whn4o")
-attack = 4
+strength = 4
 skills = Array[ExtResource("3_4q7my")]([ExtResource("4_fjwgg")])
 id = "ocean_pet_form_3"
 max_health = 5

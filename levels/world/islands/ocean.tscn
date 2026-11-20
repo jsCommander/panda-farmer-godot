@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/ocean.png" id="art"]
 [ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/world_backplate.tscn" id="label"]
-[ext_resource type="Resource" path="res://game_data/campaign/levels/hearth.tres" id="hearth"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_nouns.tres" id="nouns"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_adjectives.tres" id="adjectives"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_verbs.tres" id="verbs"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_math.tres" id="math"]
@@ -15,7 +15,7 @@
 [sub_resource type="Resource" id="Point_Hearth"]
 script = ExtResource("point")
 position = Vector2(130, 550)
-level = ExtResource("hearth")
+level = ExtResource("nouns")
 
 [sub_resource type="Resource" id="Point_OceanAdjectives"]
 script = ExtResource("point")

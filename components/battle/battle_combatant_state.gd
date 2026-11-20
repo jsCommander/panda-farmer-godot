@@ -2,11 +2,8 @@ class_name BattleCombatantState extends RefCounted
 
 # --- State ---
 
-var data: CombatantData
-var base_attack: int = 1
-var armor: int = 0 # Permanent equipment defense; never a consumable shield.
-var shield: int = 0
-var max_shield: int = 5
+var data: CharacterData
+var base_strength: int = 1
 var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattlePetState
 var _health: Array[int] = [0]
@@ -22,14 +19,11 @@ var health: int:
 
 # --- Public ---
 
-func configure(combatant: CombatantData, health_pool: Array[int], slot: int, shield_limit: int) -> void:
-	data = combatant
-	base_attack = data.attack
+func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void:
+	data = stats
+	base_strength = data.strength if data != null else 0
 	_health = health_pool
 	_slot = slot
-	max_shield = shield_limit
-	armor = 0
-	shield = 0
 	statuses.clear()
 	pet = null
 
@@ -39,17 +33,39 @@ func attack_power() -> int:
 
 
 func stat_value(stat: Constants.CombatStat) -> int:
-	var base: int = 0
-	match stat:
-		Constants.CombatStat.STRENGTH:
-			base = base_attack
-		Constants.CombatStat.MAGIC:
-			base = data.magic
-		Constants.CombatStat.SUMMONING:
-			base = data.summoning
-		Constants.CombatStat.DEFENSE:
-			base = data.defense + armor
+	var base: int = base_strength if stat == Constants.CombatStat.STRENGTH else BattleBalance.stat_value(data, stat)
 	return maxi(0, base + stat_modifier(stat))
+
+
+func shield_amount() -> int:
+	return status_power(SkillEffectData.Kind.SHIELD)
+
+
+func gain_shield(effect: SkillEffectData, power: int, turn: int) -> int:
+	var gained: int = clampi(power, 0, Constants.MAX_SHIELD - shield_amount())
+	if gained == 0:
+		return 0
+	var status: BattleStatusEffect = first_status(SkillEffectData.Kind.SHIELD)
+	if status == null:
+		apply_status(effect, turn, 0)
+		status = first_status(SkillEffectData.Kind.SHIELD)
+	status.power += gained
+	return gained
+
+
+func absorb_damage(amount: int) -> int:
+	var absorbed: int = 0
+	for status: BattleStatusEffect in statuses.values():
+		if status.data.kind != SkillEffectData.Kind.SHIELD:
+			continue
+		var used: int = mini(status.power, amount - absorbed)
+		status.power -= used
+		absorbed += used
+		if status.power == 0:
+			statuses.erase(status.instance_id)
+		if absorbed == amount:
+			break
+	return absorbed
 
 
 func stat_modifier(stat: Constants.CombatStat) -> int:
@@ -120,6 +136,8 @@ func apply_status(effect: SkillEffectData, turn: int, resolved_power: int = -1) 
 	status.data = effect
 	status.power = maxi(status.power, resolved_power if resolved_power >= 0 else effect.power)
 	status.remaining = maxi(status.remaining, effect.duration)
+	if effect.kind == SkillEffectData.Kind.SHIELD:
+		status.remaining = 1
 	status.total_duration = maxi(status.total_duration, status.remaining)
 	status.refreshed_turn = turn
 	status.application_revision += 1
@@ -145,3 +163,24 @@ func snapshot_statuses() -> Dictionary[int, BattleStatusEffect]:
 	for kind: int in statuses:
 		result[kind] = statuses[kind].snapshot()
 	return result
+
+
+func snapshot() -> BattleCombatantState:
+	var result: BattleCombatantState = BattleCombatantState.new()
+	result.configure(data, [health], 0)
+	result.apply_snapshot(self)
+	return result
+
+
+func apply_snapshot(source: BattleCombatantState) -> void:
+	data = source.data
+	base_strength = source.base_strength
+	health = source.health
+	statuses = source.snapshot_statuses()
+	_next_status_id = source._next_status_id
+	if source.pet == null:
+		pet = null
+	elif pet == null:
+		pet = source.pet.snapshot()
+	else:
+		pet.apply_snapshot(source.pet)

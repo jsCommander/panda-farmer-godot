@@ -2,12 +2,13 @@ class_name Constants extends RefCounted
 
 # --- Enums ---
 
-enum BattleState { AWAITING_ANSWER, RESOLVING, VICTORY, DEFEAT, CHOOSING_CHALLENGE, BOSS_TRANSITION, BOSS_SUMMONING }
+enum BattleState { AWAITING_ANSWER, RESOLVING, VICTORY, DEFEAT, FORM_TRANSITION, SUMMONING }
 enum Sfx { HIT, BLOCK, COUNTER, WIN, LOSE, COIN, CLICK, HOVER, PURCHASE, EQUIP, MENU_OPEN, MENU_CLOSE, DASH, SPAWN, SKILL_ATTACK, SKILL_SUPPORT, ULTIMATE, BURN, POISON, FREEZE, CORRECT, FOOTSTEP, LANDING }
 enum Music { MAP, BATTLE }
 enum EquipmentSlotKind { HEAD, HAND }
 enum SkillVisual { LIGHTNING, FIREBALL, SHIELD, HEAL, ICE, DRAIN, METEOR, RENEWAL, THORNS, CHAIN, POISON }
 enum SkillKind { ATTACK, SUPPORT, ULTIMATE }
+enum SkillTrigger { CORRECT_ANSWER, CORRECT_CHARGE, MISTAKE_CHARGE, COMBO_CHARGE }
 enum CombatStat { NONE, STRENGTH, MAGIC, SUMMONING, DEFENSE, OUTGOING_DAMAGE, DOT_VULNERABILITY }
 enum TargetRule { FIRST_ALIVE, HIGHEST_HEALTH, LOWEST_HEALTH, UNAFFLICTED }
 enum DevConsoleCommand { RESET_PROGRESS, GRANT_RESOURCES, RESET_PURCHASES, REVEAL_CODEX, RESET_CODEX }
@@ -16,10 +17,24 @@ enum DevConsoleCommand { RESET_PROGRESS, GRANT_RESOURCES, RESET_PURCHASES, REVEA
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"
-const BOSS_SLOT: int = 4
+const MAX_ENEMIES: int = 6
+const FORM_ACTOR_SLOT: int = 4
+const MAX_SHIELD: int = 5
+const MISTAKE_DAMAGE: int = 1
+const MAX_MONEY: int = 2_000_000_000
+const APPROACH_DURATION: float = 0.22
+const IMPACT_DURATION: float = 0.12
+const RETURN_DURATION: float = 0.20
+const FEEDBACK_DURATION: float = 0.10
+const SKILL_DURATION: float = 0.55
+const ULTIMATE_DURATION: float = 0.85
+const IMPACT_EFFECT_DURATION: float = 0.40
+const STATUS_TICK_DURATION: float = 0.30
+const SHAKE_STRENGTH: float = 4.0
 const HIDDEN_MAP_TITLE: String = "???"
 const DEV_MONEY: int = 1_000_000
 const STAT_IDS: Array[String] = ["max_health", "strength", "defense", "magic", "summoning"]
+const STAT_NAMES: Array[String] = ["Здоровье", "Сила", "Защита", "Магия", "Призыв"]
 
 
 # --- Public ---

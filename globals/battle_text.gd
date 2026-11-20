@@ -2,42 +2,32 @@ class_name BattleText extends RefCounted
 
 # --- Public ---
 
-static func challenge(session: BattleSession) -> Dictionary:
-	var next: int = session.challenges_taken + 1
-	var shield_gain: int = mini(session.config.waves.challenge_shield, session.config.max_shield - session.shield)
-	return {
-		"attack": "%d → %d" % [session.hit_damage(), session.config.hit_damage + session.config.waves.damage_bonuses[next]],
-		"shield": "%d → %d" % [session.shield, session.shield + shield_gain],
-		"stars": "%d → %d" % [1 + session.challenges_taken, 1 + next],
-	}
-
-
 static func result(session: BattleSession, campaign: CampaignData,
-		zone_access: Array[bool]) -> Dictionary:
+		zone_access: Array[bool], level_id: String) -> Dictionary:
 	var won: bool = session.state == Constants.BattleState.VICTORY
 	return {
 		"title": "Победа!" if won else "Попробуем ещё?",
-		"detail": _result_detail(session, campaign, zone_access),
+		"detail": _result_detail(session, campaign, zone_access, level_id),
 		"stats": "Верно: %d из %d   ·   Ошибок: %d" % [session.correct_answers, session.turns,
 			session.turns - session.correct_answers],
 		"stars": session.reward.stars,
-		"coins": "+%d" % (session.reward.coins + session.reward.enemy_coins),
-		"coin_details": "За врагов: %d   ·   %s: %d" % [session.reward.enemy_coins,
-			"За победу" if won else "За урон", session.reward.coins],
-		"tiers": _result_tiers(session, campaign),
+		"coins": "+%d" % (session.reward.money + session.reward.enemy_money),
+		"coin_details": "За врагов: %d   ·   %s: %d" % [session.reward.enemy_money,
+			"За победу" if won else "За урон", session.reward.money],
+		"tiers": _result_tiers(session, campaign, level_id),
 	}
 
 # --- Private ---
 
-static func _result_tiers(session: BattleSession, campaign: CampaignData) -> Array[BattleResultTier]:
+static func _result_tiers(session: BattleSession, campaign: CampaignData, level_id: String) -> Array[BattleResultTier]:
 	var tiers: Array[BattleResultTier] = []
-	var best: int = maxi(session.reward.stars, campaign.level_ratings.get(session.config.id, 0))
+	var best: int = maxi(session.reward.stars, campaign.level_ratings.get(level_id, 0))
 	for count: int in range(2, 4):
 		var tier: BattleResultTier = BattleResultTier.new()
 		tier.stars = count
 		tier.unlocked = best >= count
 		for level: CampaignLevelData in campaign.all_levels():
-			if level.id != session.config.id:
+			if level.id != level_id:
 				continue
 			tier.rewards.assign(level.unlocks_for_rating(count))
 		tiers.append(tier)
@@ -53,14 +43,14 @@ static func _percent(ratio: float) -> String:
 
 
 static func _result_detail(session: BattleSession, campaign: CampaignData,
-		zone_access: Array[bool]) -> String:
+		zone_access: Array[bool], level_id: String) -> String:
 	if session.state != Constants.BattleState.VICTORY:
 		return "Бой не выигран — звезда не получена."
 	var level: CampaignLevelData
 	var zone: ZoneData
 	for candidate: ZoneData in campaign.zones:
 		for lesson: CampaignLevelData in candidate.levels:
-			if lesson.id == session.config.id:
+			if lesson.id == level_id:
 				level = lesson
 				zone = candidate
 	if level == null:

@@ -7,7 +7,9 @@ var skill_effects: Dictionary[String, SkillEffectData] = {}
 var items: Dictionary[String, ItemData] = {}
 var campaign: CampaignData
 var player_template: PlayerData = preload("res://game_data/player/player.tres")
-var enemies: Dictionary[String, CombatantData] = {}
+var enemies: Dictionary[String, EnemyData] = {}
+var zones: Dictionary[String, ZoneData] = {}
+var levels: Dictionary[String, CampaignLevelData] = {}
 
 # --- Lifecycle ---
 
@@ -27,17 +29,22 @@ func _ready() -> void:
 			items[entry.id] = entry
 			for error: String in (entry as ItemData).validate():
 				Log.log_error(name, error)
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/enemy").values():
+		if entry is EnemyData:
+			enemies[entry.id] = entry
+			for error: String in (entry as EnemyData).validate():
+				Log.log_error(name, error)
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/campaign/levels").values():
+		if entry is CampaignLevelData:
+			levels[entry.id] = entry
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/campaign/zones").values():
+		if entry is ZoneData:
+			zones[entry.id] = entry
 	campaign = load("res://game_data/campaign/main_campaign.tres")
 	for error: String in player_template.validate():
 		Log.log_error(name, error)
 	for error: String in campaign.validate():
 		Log.log_error(name, error)
-	for zone: ZoneData in campaign.zones:
-		for level: CampaignLevelData in zone.levels:
-			for enemy: CombatantData in level.encounter.enemies:
-				enemies[enemy.id] = enemy
-			if level.is_boss:
-				enemies[level.id] = level.boss_entry()
 
 # --- Public ---
 
@@ -49,17 +56,11 @@ func ordinary_attacks() -> Array[SkillData]:
 	return result
 
 
-func zone_enemies(zone: ZoneData) -> Array[CombatantData]:
-	var result: Array[CombatantData] = []
-	var seen: Dictionary[String, bool] = {}
-	for level: CampaignLevelData in zone.levels:
-		for enemy: CombatantData in level.encounter.enemies:
-			if not seen.has(enemy.id):
-				seen[enemy.id] = true
-				result.append(enemies[enemy.id])
-		if level.is_boss and not seen.has(level.boss_entry().id):
-			seen[level.boss_entry().id] = true
-			result.append(level.boss_entry())
+func zone_enemies(zone: ZoneData) -> Array[EnemyData]:
+	var result: Array[EnemyData] = []
+	for enemy: EnemyData in enemies.values():
+		if enemy.zone_id == zone.id:
+			result.append(enemy)
 	return result
 
 func loadout_skills() -> Array[SkillData]:
@@ -71,17 +72,11 @@ func loadout_skills() -> Array[SkillData]:
 
 
 func zone_by_id(id: String) -> ZoneData:
-	for zone: ZoneData in campaign.zones:
-		if zone.id == id:
-			return zone
-	return null
+	return zones.get(id)
 
 
 func level_by_id(id: String) -> CampaignLevelData:
-	for level: CampaignLevelData in campaign.all_levels():
-		if level.id == id:
-			return level
-	return null
+	return levels.get(id)
 
 
 func zone_for_level(id: String) -> ZoneData:

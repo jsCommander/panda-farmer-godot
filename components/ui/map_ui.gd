@@ -79,7 +79,7 @@ func contains_pointer(point: Vector2) -> bool:
 
 func _refresh_player() -> void:
 	panda_data.money = PD.player.money
-	var stats: PlayerStats = PD.player.stats
+	var stats: CharacterData = PD.effective_stats
 	panda_data.max_health = stats.value("max_health")
 	panda_data.health = panda_data.max_health
 	panda_data.attack = stats.value("strength")

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PetData" format=3]
 
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="1_6sxfe"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="1_6sxfe"]
 [ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="2_3qblj"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="3_yyicq"]
 [ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="4_w837u"]
@@ -23,7 +23,7 @@ script = ExtResource("1_6sxfe")
 display_name = "Разряд"
 rig_scene = ExtResource("2_3qblj")
 texture = ExtResource("6_yuv1g")
-attack = 2
+strength = 2
 skills = Array[ExtResource("3_yyicq")]([ExtResource("4_w837u")])
 id = "robots_pet_form_2"
 max_health = 4
@@ -33,7 +33,7 @@ script = ExtResource("1_6sxfe")
 display_name = "Громовой дрон"
 rig_scene = ExtResource("2_3qblj")
 texture = ExtResource("7_hac0s")
-attack = 3
+strength = 3
 skills = Array[ExtResource("3_yyicq")]([ExtResource("4_w837u")])
 id = "robots_pet_form_3"
 max_health = 5

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_nouns.tres" id="l1"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_adjectives.tres" id="l2"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_verbs.tres" id="l3"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_math.tres" id="l4"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_quiz.tres" id="l5"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_gaps.tres" id="l_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_boss.tres" id="l6"]
+
+[resource]
+script = ExtResource("zone")
+id = "necropolis"
+display_name = "Некрополь"
+color = Color(0.58, 0.36, 0.72, 1)
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])

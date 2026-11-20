@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = "attack"
-skill_id = "fireball"
+trigger = 1
 display_name = "Навык"
 icon_texture = ExtResource("art")
 trigger_text = "верных"

@@ -170,7 +170,7 @@ func _refresh() -> void:
 	var preview_items: Dictionary[int, String] = PD.player.equipped_items()
 	preview_items[selected.slot] = _selected_id
 	panda_preview.configure(preview_items, -1 if unlocked else selected.slot)
-	var stats: PlayerStats = PD.player.stats
+	var stats: CharacterData = PD.effective_stats
 	var current: Vector3i = Vector3i(stats.value("max_health"), stats.value("strength"), stats.value("defense"))
 	var previous: ItemData = DR.items.get(target.item_id) if target != null else null
 	var delta: Vector3i = Vector3i.ZERO

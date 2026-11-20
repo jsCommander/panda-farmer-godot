@@ -3,7 +3,14 @@
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_fmxio"]
 [ext_resource type="Resource" path="res://game_data/item/space/eclipse_wand.tres" id="7_iae0s"]
 [ext_resource type="Resource" path="res://game_data/skill/space/cosmic_erosion.tres" id="8_61lpi"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/highlands.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
@@ -24,7 +31,9 @@ script = ExtResource("level")
 display_name = "Полёт"
 description = "Летим и исследуем: используем глаголы и короткие фразы в новом мире."
 topic_tag = "Английский · глаголы и фразы"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 60
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 deck = SubResource("verbs")
 two_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("7_iae0s")])
 three_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("8_61lpi")])

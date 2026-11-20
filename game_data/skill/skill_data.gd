@@ -8,6 +8,7 @@ class_name SkillData extends BaseGameData
 @export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
 @export var visual: Constants.SkillVisual
+@export var particle_texture: Texture2D
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
 @export_range(0, 10000) var price: int = 0
@@ -16,6 +17,7 @@ class_name SkillData extends BaseGameData
 @export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
 @export var preferred_unafflicted: SkillEffectData.Kind = SkillEffectData.Kind.POISON
 @export var ordinary_attack: bool = false
+@export var pet: PetData
 
 
 # --- Public ---
@@ -55,6 +57,11 @@ func validate() -> PackedStringArray:
 		errors.append("Skill needs a description, icon and effects: " + id)
 	if price < 0:
 		errors.append("Skill prices cannot be negative.")
+	if has_effect(SkillEffectData.Kind.SUMMON):
+		if pet == null:
+			errors.append("Summoning skill requires pet data: " + id)
+		else:
+			errors.append_array(pet.validate())
 	var damage: bool = false
 	for effect: SkillEffectData in effects:
 		if effect == null:

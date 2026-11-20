@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/space/satellite.png" id="10_ym0sf"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_7jj6y"]
 
+[ext_resource type="Resource" path="res://game_data/pet/space/pet.tres" id="pet"]
 [resource]
 script = ExtResource("4_4avs2")
+pet = ExtResource("pet")
 display_name = "Спутник"
 description = "Один питомец: Искорка → Комета → Пульсар. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
 icon_texture = ExtResource("10_ym0sf")

@@ -9,4 +9,3 @@ target = 2
 power = 2
 duration = 4
 bypass_defense = true
-bypass_armor = true

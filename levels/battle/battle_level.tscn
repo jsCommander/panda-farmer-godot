@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://fvlt8a4nn4ex" path="res://assets/battle/arena.svg" id="background"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://components/effects/combat_effect.tscn" id="combat_effect"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/meadow.tres" id="data"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_nouns.tres" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/skill_effect.tscn" id="effect"]
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_stop.tscn" id="hit_stop"]
@@ -15,11 +15,9 @@
 
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
-battle = ExtResource("data")
+level_data = ExtResource("data")
 use_campaign_selection = true
-use_profile_skills = true
 record_rewards = true
-use_profile_equipment = true
 in_battle = true
 
 [node name="Background" type="Sprite2D" parent="." index="0" unique_id=805931442]

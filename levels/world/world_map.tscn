@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://levels/world/islands/robots.tscn" id="robots"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/ocean.tscn" id="ocean"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/space.tscn" id="space"]
-[ext_resource type="PackedScene" path="res://levels/world/islands/numbers.tscn" id="numbers"]
+[ext_resource type="PackedScene" path="res://levels/world/islands/necropolis.tscn" id="necropolis"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/sea.png" id="sea"]
 [ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
 [ext_resource type="Script" path="res://components/world/map_canvas.gd" id="canvas"]
@@ -59,7 +59,7 @@ offset_top = 1450.0
 offset_right = 3950.0
 offset_bottom = 2270.0
 
-[node name="Numbers" parent="MapWorld" instance=ExtResource("numbers")]
+[node name="Necropolis" parent="MapWorld" instance=ExtResource("necropolis")]
 offset_left = 700.0
 offset_top = 1450.0
 offset_right = 2340.0

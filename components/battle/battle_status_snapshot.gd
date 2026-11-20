@@ -15,7 +15,7 @@ var hint_visible: bool = false
 
 func capture(owner: BattleCombatantState, opponents: Array[BattleCombatantState]) -> void:
 	player = owner.timed_statuses()
-	shield = owner.shield
+	shield = owner.shield_amount()
 	freeze_charges = owner.status_turns(SkillEffectData.Kind.FREEZE)
 	reflect_charges = owner.status_turns(SkillEffectData.Kind.REFLECT)
 	hint_charges = owner.status_turns(SkillEffectData.Kind.HINT)

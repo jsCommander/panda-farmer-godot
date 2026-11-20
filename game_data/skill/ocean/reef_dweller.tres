@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/reef_dweller.png" id="10_6llgu"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_safkx"]
 
+[ext_resource type="Resource" path="res://game_data/pet/ocean/pet.tres" id="pet"]
 [resource]
 script = ExtResource("4_8afjp")
+pet = ExtResource("pet")
 display_name = "Обитатель рифа"
 description = "Один питомец: Крабик → Коралловый краб → Панцирный титан. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
 icon_texture = ExtResource("10_6llgu")

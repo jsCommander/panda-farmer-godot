@@ -46,7 +46,7 @@ func _ready() -> void:
 		grid.columns = 7
 		grid.add_theme_constant_override("h_separation", 8)
 		group.add_child(grid)
-		for enemy: CombatantData in DR.zone_enemies(zone):
+		for enemy: EnemyData in DR.zone_enemies(zone):
 			var button: CatalogTile = TILE.instantiate()
 			button.custom_minimum_size = Vector2(82, 82)
 			button.button_group = _selection
@@ -79,21 +79,21 @@ func _refresh() -> void:
 		var zone: ZoneData = DR.campaign.zones[index]
 		_zone_labels[index].text = zone.display_name if PD.campaign.is_zone_unlocked(index) else "???"
 	for id: String in _buttons:
-		var enemy: CombatantData = DR.enemies[id]
+		var enemy: EnemyData = DR.enemies[id]
 		_buttons[id].configure(enemy.texture, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 
 
 func _show_entry(id: String) -> void:
 	_selected_id = id
-	var enemy: CombatantData = DR.enemies[id]
+	var enemy: EnemyData = DR.enemies[id]
 	var discovered: bool = PD.campaign.encountered_enemy_ids.has(id)
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
 	enemy_portrait.texture = enemy.texture
 	enemy_portrait.self_modulate = Color.WHITE if discovered else Color.BLACK
 	health.text = str(enemy.max_health) if discovered else "???"
-	attack.text = str(enemy.attack) if discovered else "???"
+	attack.text = str(enemy.strength) if discovered else "???"
 	defense.text = str(enemy.defense) if discovered else "???"
 	health.accessibility_name = "Здоровье: " + health.text
 	attack.accessibility_name = "Атака: " + attack.text
@@ -111,4 +111,4 @@ func _show_entry(id: String) -> void:
 		for skill: SkillData in enemy.skills:
 			var row: SkillDescription = SKILL_DESCRIPTION.instantiate()
 			skills.add_child(row)
-			row.configure(skill, enemy.attack)
+			row.configure(skill, enemy.strength)

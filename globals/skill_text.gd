@@ -104,9 +104,9 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 			result.append({"icon": CHARGES, "value": str(effect.duration),
 				"meaning": "Отражение · срабатывания: %d" % effect.duration,
 				"effect_id": effect.id, "metric": "charges"})
-		if not effect.bypass_armor and effect.armor_piercing > 0:
-			result.append({"icon": PIERCING, "value": str(effect.armor_piercing),
-				"meaning": "Пробитие защиты экипировки: %d" % effect.armor_piercing,
+		if not effect.bypass_defense and effect.defense_piercing > 0:
+			result.append({"icon": PIERCING, "value": str(effect.defense_piercing),
+				"meaning": "Пробитие защиты: %d" % effect.defense_piercing,
 				"effect_id": effect.id, "metric": "piercing"})
 	return result
 
@@ -247,7 +247,7 @@ static func _details(effect: SkillEffectData) -> PackedStringArray:
 		SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN:
 			var status: String = "Яд" if effect.kind == SkillEffectData.Kind.POISON else "Ожог"
 			var sentence: String = status + " отнимает здоровье после каждого ответа"
-			if effect.bypass_defense and effect.bypass_armor:
+			if effect.bypass_defense:
 				return [sentence + ", несмотря на защиту."]
 			sentences.append(sentence + ".")
 			damage_subject = "Урон от яда" if effect.kind == SkillEffectData.Kind.POISON else "Урон от ожога"
@@ -256,14 +256,10 @@ static func _details(effect: SkillEffectData) -> PackedStringArray:
 		SkillEffectData.Kind.REFLECT:
 			damage_subject = "Ответный урон"
 	if effect.deals_damage():
-		if effect.bypass_defense and effect.bypass_armor:
+		if effect.bypass_defense:
 			sentences.append(damage_subject + " не уменьшается защитой.")
-		elif effect.bypass_defense:
-			sentences.append(damage_subject + " не уменьшается врождённой защитой.")
-		elif effect.bypass_armor:
-			sentences.append(damage_subject + " не уменьшается защитой экипировки.")
-		if not effect.bypass_armor and effect.armor_piercing > 0:
-			sentences.append("Частично пробивает защиту экипировки.")
+		if not effect.bypass_defense and effect.defense_piercing > 0:
+			sentences.append("Частично пробивает защиту.")
 	return sentences
 
 
@@ -288,14 +284,10 @@ static func _rules(effect: SkillEffectData, include_numbers: bool = true) -> Pac
 			rules.append("добивает слабых по очереди")
 		SkillEffectData.Target.OPPONENT:
 			rules.append("одной цели")
-	if effect.bypass_defense and effect.bypass_armor:
+	if effect.bypass_defense:
 		rules.append("игнорирует защиту")
-	elif effect.bypass_defense:
-		rules.append("без врождённой защиты")
-	elif effect.bypass_armor:
-		rules.append("без защиты экипировки")
-	if not effect.bypass_armor and effect.armor_piercing > 0:
-		rules.append("пробитие %d защиты" % effect.armor_piercing if include_numbers else "частично пробивает защиту экипировки")
+	if not effect.bypass_defense and effect.defense_piercing > 0:
+		rules.append("пробитие %d защиты" % effect.defense_piercing if include_numbers else "частично пробивает защиту")
 	if effect.requires_wound:
 		rules.append("только после ранения")
 	if effect.damage_per_debuff > 0:

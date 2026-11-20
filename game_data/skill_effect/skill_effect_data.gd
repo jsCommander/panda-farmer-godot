@@ -10,6 +10,7 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 @export var display_name: String
 @export_multiline var description: String
 @export var icon_texture: Texture2D
+@export var particle_texture: Texture2D
 @export var kind: Kind = Kind.DAMAGE
 ## Кому применяется эффект: цели, всем противникам или владельцу навыка.
 @export var target: Target = Target.OPPONENT
@@ -19,10 +20,9 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 @export_range(0, 100) var duration: int = 0
 ## Вместо фиксированной силы удар использует атаку своего владельца.
 @export var use_attack: bool = false
-## Сколько единиц постоянной защиты экипировки игнорирует удар; щит не пробивает.
-@export_range(0, 100) var armor_piercing: int = 0
+## Сколько единиц защиты игнорирует удар; запас эффекта щита расходуется отдельно.
+@export_range(0, 100) var defense_piercing: int = 0
 @export var bypass_defense: bool = false
-@export var bypass_armor: bool = false
 ## Накладывать статус, только если предыдущий удар этого навыка отнял здоровье.
 @export var requires_wound: bool = false
 ## Scaling is evaluated once on application. Shared effect Resources stay immutable.
@@ -30,7 +30,6 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 @export_range(0.0, 10.0) var scaling: float = 0.0
 @export var modified_stat: Constants.CombatStat = Constants.CombatStat.NONE
 @export_enum("Decrease:-1", "Increase:1") var modifier_sign: int = -1
-@export var pet: PetData
 ## Bonus damage per existing harmful status, without consuming those statuses.
 @export_range(0, 20) var damage_per_debuff: int = 0
 
@@ -60,7 +59,7 @@ func validate() -> PackedStringArray:
 		errors.append("Effect requires an id and name.")
 	if not Kind.values().has(kind) or not Target.values().has(target):
 		errors.append("Invalid effect kind or target: " + id)
-	if power <= 0 or duration < 0 or armor_piercing < 0:
+	if power <= 0 or duration < 0 or defense_piercing < 0:
 		errors.append("Invalid effect power or duration: " + id)
 	if kind in [Kind.POISON, Kind.BURN, Kind.WEAKEN, Kind.FREEZE, Kind.REFLECT, Kind.HINT, Kind.MODIFY_STAT] and duration <= 0:
 		errors.append("Lasting effects need a duration: " + id)
@@ -82,10 +81,8 @@ func validate() -> PackedStringArray:
 			or not Constants.CombatStat.values().has(modified_stat) or modifier_sign not in [-1, 1]):
 		errors.append("Stat modifier needs a stat and sign: " + id)
 	if kind == Kind.SUMMON:
-		if target != Target.SELF or pet == null:
-			errors.append("Summon requires pet data and self target: " + id)
-		else:
-			errors.append_array(pet.validate())
+		if target != Target.SELF:
+			errors.append("Summon requires self target: " + id)
 	if damage_per_debuff < 0 or (damage_per_debuff > 0 and kind != Kind.DAMAGE):
 		errors.append("Debuff bonus belongs to direct damage: " + id)
 	return errors

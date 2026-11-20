@@ -5,4 +5,4 @@ script = ExtResource("data")
 id = "piercing_attack"
 display_name = "Пробивающий удар"
 use_attack = true
-armor_piercing = 1
+defense_piercing = 1

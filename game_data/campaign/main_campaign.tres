@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://game_data/campaign/zones/robots.tres" id="5"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/ocean.tres" id="6"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/space.tres" id="7"]
-[ext_resource type="Resource" path="res://game_data/campaign/zones/numbers.tres" id="15"]
+[ext_resource type="Resource" path="res://game_data/campaign/zones/necropolis.tres" id="15"]
 [resource]
 script = ExtResource("1")
 id = "word_island"

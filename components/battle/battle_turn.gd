@@ -11,8 +11,10 @@ var selected_slot: int = -1
 var correct_slot: int
 var target_slot: int
 var counter_slot: int = -1
+var counter_skill: SkillData
+var hit_skill: SkillData
 var hit_damage: int
-var armor: int = 0
+var defense: int = 0
 var is_correct: bool
 var prompt: String
 var expected_answer: String

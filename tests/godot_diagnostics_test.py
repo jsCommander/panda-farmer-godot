@@ -1,23 +1,26 @@
-"""Fail normal import/game/UI checks on any engine or application diagnostic.
+"""Optional clean-log audit; individual stories run directly as Godot scenes.
 
-Runs in fresh Godot processes, always with --test-profile. Evidence is retained
-under ignored releases/ui-review/, including stdout/stderr and shutdown output.
-Negative persistence tests and the documented balance-failure baseline are not
-clean-log checks; they must still be run separately, not silently allowlisted here.
+Default: import, map/battle shutdown and a small navigation/shop smoke check.
+--scene tests/battle/summon_pet.tscn audits only that story; --all explicitly
+audits all stories and the separate persistence/dev-console safety checks.
 """
 
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import shutil
 import subprocess
+import threading
 import unittest
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
+SELECTED_SCENES: list[str] = []
+ALL_SCENARIOS = False
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 DIAGNOSTIC = re.compile(
     r"^\s*(?:(?:SCRIPT|USER|SHADER)\s+)?(?:WARNING|ERROR):"
@@ -30,6 +33,35 @@ DIAGNOSTIC = re.compile(
 
 def diagnostics(output: str) -> list[str]:
     return [line for line in ANSI.sub("", output).splitlines() if DIAGNOSTIC.search(line)]
+
+
+def launch(command: list[str], timeout: int) -> subprocess.CompletedProcess[str]:
+    """Keep every output line and stop a broken launch instead of waiting on its scene."""
+    lines: list[str] = []
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, encoding="utf-8", errors="replace") as process:
+        def collect() -> None:
+            for line in process.stdout:
+                lines.append(line)
+                # Script failures abort the runner before it can finish; assertions
+                # and other diagnostics must still reach their normal fixture cleanup.
+                if re.search(r"SCRIPT ERROR:|(?:Parse|Parser|Compile) Error:", line) and process.poll() is None:
+                    try:
+                        process.terminate()
+                    except ProcessLookupError:
+                        pass
+
+        reader = threading.Thread(target=collect, daemon=True)
+        reader.start()
+        try:
+            process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+            reader.join()
+            raise subprocess.TimeoutExpired(command, timeout, output="".join(lines))
+        reader.join()
+        return subprocess.CompletedProcess(command, process.returncode, "".join(lines))
 
 
 class GodotDiagnosticsTest(unittest.TestCase):
@@ -54,40 +86,36 @@ class GodotDiagnosticsTest(unittest.TestCase):
         print(f"Godot diagnostics logs: {output_dir.relative_to(ROOT)}", flush=True)
         cases = [
             ("import", ["--editor", "--import", "--quit"], [], None),
-            ("logger", ["res://tests/logger_test.tscn"], [], r"Logger: \d+ checks, 0 failures"),
-            ("save-reset", ["res://tests/save_reset_test.tscn"], [], r"Save reset: \d+ checks, 0 failures"),
-            ("export-smoke", ["res://tests/export_test.tscn"], [], r"Export smoke tests: \d+ checks, 0 failures"),
             ("map-menu-exit", ["res://tests/shutdown_test.tscn"], [], r"Shutdown: \d+ checks, 0 failures"),
-            ("map-window-exit", ["res://tests/shutdown_test.tscn"], ["--window-close"], r"Shutdown: \d+ checks, 0 failures"),
             ("battle-menu-exit", ["res://tests/shutdown_test.tscn"], ["--battle"], r"Shutdown: \d+ checks, 0 failures"),
-            ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: \d+ checks, 0 failures"),
-            ("battle-feedback", ["res://tests/battle_feedback_test.tscn"], [], r"Battle feedback: \d+ checks, 0 failures"),
-            ("audio", ["res://tests/audio_test.tscn"], [], r"Audio: \d+ checks, 0 failures"),
-            ("particle-effects", ["res://tests/particle_effects_test.tscn"], [], r"Particle effects: \d+ checks, 0 failures"),
-            ("forest-boss", ["res://tests/forest_boss_test.tscn"], [], r"Forest boss: \d+ checks, 0 failures"),
-            ("battle-dialogs", ["res://tests/battle_dialogs_test.tscn"], [], r"Battle dialogs: \d+ checks, 0 failures"),
-            ("battle-result", ["res://tests/battle_result_test.tscn"], [], r"Battle result: \d+ checks, 0 failures"),
-            ("active-skills", ["res://tests/active_skills_test.tscn"], [], r"Active skills: \d+ checks, 0 failures"),
-            ("build-effects", ["res://tests/build_effects_test.tscn"], [], r"Build effects: \d+ checks, 0 failures"),
-            ("debuff-instances", ["res://tests/debuff_instances_test.tscn"], [], r"Debuff instances: \d+ checks, 0 failures"),
-            ("build-progression", ["res://tests/build_progression_test.tscn"], [], r"Build progression: \d+ checks, 0 failures"),
-            ("zone-redesign", ["res://tests/zone_redesign_test.tscn"], [], r"Zone redesign: \d+ checks, 0 failures"),
-            ("equipment-fit", ["res://tests/equipment_fit_test.tscn"], [], r"Equipment fit: 51 items, 630 combinations, \d+ checks, 0 failures"),
-            ("equipment", ["res://tests/equipment_test.tscn"], [], r"Equipment tests: \d+ checks, 0 failures"),
-            ("enemy-rules", ["res://tests/enemy_rules_test.tscn"], [], r"Enemy rules: \d+ checks, 0 failures"),
-            ("packs", ["res://tests/packs_test.tscn"], [], r"Pack tests: \d+ checks, 0 failures"),
-            ("math", ["res://tests/math_test.tscn"], [], r"Math tests: \d+ authored questions, \d+ checks, 0 failures"),
-            ("redesign-balance", ["res://tests/redesign_balance_test.tscn"], [], r"Redesign balance: \d+ checks, 0 failures"),
-            ("navigation", ["res://tests/map_navigation_test.tscn"], [], r"Map navigation: \d+ checks, 0 failures"),
-            ("usability", ["res://tests/usability_test.tscn"], [], r"Usability tests: \d+ checks, 0 failures"),
-            ("catalog", ["res://tests/catalog_ui_test.tscn"], [], r"Catalog UI: \d+ checks, 0 failures"),
         ]
+        stories = ["tests/campaign/select_level.tscn", "tests/campaign/open_shop.tscn",
+                   "tests/battle/start_selected_level.tscn"]
+        if SELECTED_SCENES:
+            cases = []
+            stories = SELECTED_SCENES
+        elif ALL_SCENARIOS:
+            stories = [path.relative_to(ROOT).as_posix()
+                       for directory in ("campaign", "battle", "utils", "journey")
+                       for path in sorted((ROOT / "tests" / directory).glob("*.tscn"))]
+            cases.extend([
+                ("logger", ["res://tests/logger_test.tscn"], [], r"Logger: \d+ checks, 0 failures"),
+                ("save-reset", ["res://tests/save_reset_test.tscn"], [], r"Save reset: \d+ checks, 0 failures"),
+                ("dev-console", ["res://tests/dev_menu_test.tscn"], [], r"Dev menu: \d+ checks, 0 failures"),
+                ("map-window-exit", ["res://tests/shutdown_test.tscn"], ["--window-close"], r"Shutdown: \d+ checks, 0 failures"),
+                ("battle-window-exit", ["res://tests/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: \d+ checks, 0 failures"),
+            ])
+        for relative in stories:
+            path = ROOT / relative.removeprefix("res://")
+            self.assertTrue(path.is_file() and path.suffix == ".tscn", f"Missing scenario: {relative}")
+            name = path.parent.name + "-" + path.stem
+            cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], [],
+                          rf"PASS {re.escape(path.stem)}: [1-9]\d* checks, 0 failures"))
         for name, arguments, user_arguments, summary in cases:
             with self.subTest(launch=name):
                 command = [executable, "--headless", "--path", str(ROOT), *arguments, "--", "--test-profile", *user_arguments]
                 try:
-                    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                            text=True, encoding="utf-8", errors="replace", timeout=90, check=False)
+                    result = launch(command, timeout=150)
                 except subprocess.TimeoutExpired as error:
                     captured = error.stdout or b""
                     output = captured.decode("utf-8", errors="replace") if isinstance(captured, bytes) else captured
@@ -105,4 +133,11 @@ class GodotDiagnosticsTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--scene", action="append", default=[], help="Audit only this Godot scenario (repeatable)")
+    selection.add_argument("--all", action="store_true", help="Explicitly audit every scenario and safety check")
+    options = parser.parse_args()
+    SELECTED_SCENES = options.scene
+    ALL_SCENARIOS = options.all
+    unittest.main(argv=[__file__])

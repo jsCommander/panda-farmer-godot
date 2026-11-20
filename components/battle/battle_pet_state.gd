@@ -12,7 +12,7 @@ func summon(content: PetData, owner_summoning: int) -> void:
 	if data == null:
 		data = content
 		var pool: Array[int] = [data.forms[0].max_health]
-		actor.configure(data.forms[0], pool, 0, 0)
+		actor.configure(data.forms[0], pool, 0)
 	elif form < data.forms.size() - 1:
 		form += 1
 		actor.data = data.forms[form]
@@ -24,9 +24,23 @@ func summon(content: PetData, owner_summoning: int) -> void:
 
 
 func refresh(owner_summoning: int) -> void:
-	actor.base_attack = data.forms[form].attack + floori(owner_summoning * data.summoning_scaling)
+	actor.base_strength = data.forms[form].strength + floori(owner_summoning * data.summoning_scaling)
 
 
 func finish_answer(turn: int, previous: Dictionary[int, BattleStatusEffect]) -> void:
-	SkillEffectResolver.tick(actor, SkillEffectData.Kind.WEAKEN, previous, turn)
-	SkillEffectResolver.tick_modifiers(actor, previous, turn)
+	actor.apply_snapshot(BattleBalance.tick(actor, SkillEffectData.Kind.WEAKEN, previous, turn).caster)
+	actor.apply_snapshot(BattleBalance.tick_modifiers(actor, previous, turn))
+
+
+func snapshot() -> BattlePetState:
+	var result: BattlePetState = BattlePetState.new()
+	result.data = data
+	result.form = form
+	result.actor = actor.snapshot()
+	return result
+
+
+func apply_snapshot(source: BattlePetState) -> void:
+	data = source.data
+	form = source.form
+	actor.apply_snapshot(source.actor)

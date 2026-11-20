@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://ctb81ta2qutni"]
+
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_1m06b"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_helmet.tres" id="7_j7v8i"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/guardian_verdict.tres" id="8_j63fv"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_6.tres" id="w6"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+
+[sub_resource type="Resource" id="problems"]
+script = ExtResource("deck")
+title = "Секреты ночи"
+instruction = "Выбери ответ на английском"
+prompts = PackedStringArray("Что освещает комнату, когда горит?", "Чем открывают замок?", "Какая часть скелета защищает мозг?", "Кто летает на крыльях и спит вниз головой?", "Что появляется за предметом, закрывшим свет?", "Что помогает видеть в темноте?", "Когда на небе лучше видны звёзды?", "Что защищает вход в крепость?")
+answers = PackedStringArray("A candle", "A key", "The skull", "A bat", "A shadow", "A lantern", "At night", "A gate")
+challenge_prompts = PackedStringArray()
+challenge_answers = PackedStringArray()
+master_prompts = PackedStringArray()
+master_answers = PackedStringArray()
+id = "necropolis_quiz"
+
+[resource]
+script = ExtResource("level")
+display_name = "Секреты ночи"
+description = "Разгадываем тайны света, теней и ночных обитателей. Ответы — на английском."
+topic_tag = "Викторина · ночной мир"
+background_texture = ExtResource("background")
+reward_money = 60
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+deck = SubResource("problems")
+two_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("7_j7v8i")])
+three_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("8_j63fv")])
+id = "necropolis_quiz"

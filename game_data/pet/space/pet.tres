@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PetData" format=3]
 
-[ext_resource type="Script" path="res://game_data/combatant/combatant_data.gd" id="1_hapka"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="1_hapka"]
 [ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="2_curlf"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="3_snqm3"]
 [ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="4_apx2k"]
@@ -14,7 +14,7 @@ script = ExtResource("1_hapka")
 display_name = "Искорка"
 rig_scene = ExtResource("2_curlf")
 texture = ExtResource("5_j6ldh")
-attack = 3
+strength = 3
 skills = Array[ExtResource("3_snqm3")]([ExtResource("4_apx2k")])
 id = "space_pet_form_1"
 max_health = 3
@@ -24,7 +24,7 @@ script = ExtResource("1_hapka")
 display_name = "Комета"
 rig_scene = ExtResource("2_curlf")
 texture = ExtResource("6_0rdx7")
-attack = 4
+strength = 4
 skills = Array[ExtResource("3_snqm3")]([ExtResource("4_apx2k")])
 id = "space_pet_form_2"
 max_health = 4
@@ -34,7 +34,7 @@ script = ExtResource("1_hapka")
 display_name = "Пульсар"
 rig_scene = ExtResource("2_curlf")
 texture = ExtResource("7_fgm7p")
-attack = 5
+strength = 5
 skills = Array[ExtResource("3_snqm3")]([ExtResource("4_apx2k")])
 id = "space_pet_form_3"
 max_health = 5

@@ -3,6 +3,7 @@ extends Node
 # --- State ---
 
 var player: PlayerData
+var effective_stats: CharacterData
 var campaign: CampaignData
 var selected_zone_id: String = ""
 var selected_level_id: String = ""
@@ -22,12 +23,14 @@ func _ready() -> void:
 
 func _on_item_purchase_requested(id: String, slot_id: String) -> void:
 	var item: ItemData = DR.items.get(id)
-	if _loadout_locked() or item == null or campaign.owned_item_ids.has(id) or player.money < item.price:
+	if _loadout_locked() or item == null:
+		return
+	if not CampaignBalance.can_purchase(player.money, item.price, campaign.is_content_unlocked(item), campaign.owned_item_ids.has(id)):
 		return
 	var slot: EquipmentSlotData = player.equipment_slot(slot_id)
 	if slot == null or slot.kind != item.slot or not campaign.is_content_unlocked(item):
 		return
-	player.money -= item.price
+	player.money = CampaignBalance.money_after_purchase(player.money, item.price)
 	campaign.owned_item_ids.append(id)
 	slot.item_id = id
 	AM.play_ui_sfx(Constants.Sfx.PURCHASE)
@@ -59,31 +62,26 @@ func _on_skill_equip_requested(slot_id: String, id: String) -> void:
 	var skill: SkillData = DR.skills.get(id)
 	if _loadout_locked() or skill == null or not campaign.owned_skill_ids.has(id):
 		return
-	if slot_id.is_empty():
-		if not skill.ordinary_attack:
-			return
-		player.basic_attack_id = id
-	else:
-		var slot: SkillSlotData = player.skill_slot(slot_id)
-		if slot == null or skill.slot == null or slot.kind != skill.slot.kind:
-			return
-		slot.skill_id = id
+	var slot: SkillSlotData = player.skill_slot(slot_id)
+	if slot == null or not slot.accepts(skill):
+		return
+	slot.skill = skill
 	AM.play_ui_sfx(Constants.Sfx.EQUIP)
 	_commit()
 
 
 func _on_skill_purchase_requested(id: String, slot_id: String) -> void:
 	var skill: SkillData = DR.skills.get(id)
-	if _loadout_locked() or skill == null or skill.slot == null or campaign.owned_skill_ids.has(id) or player.money < skill.price:
+	if _loadout_locked() or skill == null:
 		return
-	if not campaign.is_content_unlocked(skill):
+	if not CampaignBalance.can_purchase(player.money, skill.price, campaign.is_content_unlocked(skill), campaign.owned_skill_ids.has(id)):
 		return
 	var slot: SkillSlotData = player.skill_slot(slot_id)
-	if slot == null or slot.kind != skill.slot.kind:
+	if slot == null or not slot.accepts(skill):
 		return
-	player.money -= skill.price
+	player.money = CampaignBalance.money_after_purchase(player.money, skill.price)
 	campaign.owned_skill_ids.append(id)
-	slot.skill_id = id
+	slot.skill = skill
 	AM.play_ui_sfx(Constants.Sfx.PURCHASE)
 	_commit(true)
 
@@ -109,7 +107,6 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 			data.campaign.owned_skill_ids = fresh.campaign.owned_skill_ids
 			data.player.equipment_slots = fresh.player.equipment_slots
 			data.player.skill_slots = fresh.player.skill_slots
-			data.player.basic_attack_id = fresh.player.basic_attack_id
 		Constants.DevConsoleCommand.REVEAL_CODEX:
 			data.campaign.encountered_enemy_ids = DR.enemies.keys()
 		Constants.DevConsoleCommand.RESET_CODEX:
@@ -146,13 +143,7 @@ func restore(data: Dictionary) -> void:
 		player_data = {}
 	campaign.restore(campaign_data, DR.items, DR.skills, player, DR.enemies)
 	player.restore(player_data, campaign, DR.items, DR.skills)
-
-
-func loadout() -> Array[SkillData]:
-	var result: Array[SkillData] = []
-	for slot: SkillSlotData in player.skill_slots:
-		result.append(DR.skills.get(slot.skill_id))
-	return result
+	effective_stats = CampaignBalance.effective_stats(player, DR.items)
 
 
 func select_level(id: String) -> bool:
@@ -182,8 +173,8 @@ func selected_zone() -> ZoneData:
 	return DR.zone_by_id(selected_zone_id)
 
 
-func record_encounters(session: BattleSession) -> void:
-	if session.state == Constants.BattleState.RESOLVING or not campaign.is_level_unlocked(session.config.id):
+func record_encounters(session: BattleSession, level_id: String) -> void:
+	if not _matches_level(session, level_id) or session.state == Constants.BattleState.RESOLVING:
 		return
 	var changed: bool = false
 	for slot: int in session.enemy_health.size():
@@ -201,34 +192,39 @@ func complete_battle(session: BattleSession, level_id: String) -> bool:
 	var level: CampaignLevelData = DR.level_by_id(level_id)
 	if level == null or session.reward == null or session.reward.claimed or not session.is_finished():
 		return false
-	if level.id != session.config.id or not campaign.is_level_unlocked(level_id):
+	if not _matches_level(session, level_id):
 		return false
-	claim_enemy_coins(session, level_id)
+	claim_enemy_money(session, level_id)
 	session.reward.claimed = true
-	player.money = mini(2_000_000_000, player.money + session.reward.coins)
-	campaign.level_ratings[level_id] = maxi(campaign.level_ratings.get(level_id, 0), session.reward.stars)
+	player.money = CampaignBalance.money_after_reward(player.money, session.reward.money)
+	campaign.level_ratings[level_id] = CampaignBalance.best_rating(campaign.level_ratings.get(level_id, 0), session.reward.stars)
 	campaign.last_level_id = level_id
 	campaign.refresh_unlocks(DR.items, DR.skills)
 	_commit()
 	return true
 
 
-func claim_enemy_coins(session: BattleSession, level_id: String) -> int:
-	# The existing battle still reports coin amounts; the persistent balance is money.
+func claim_enemy_money(session: BattleSession, level_id: String) -> int:
 	var level: CampaignLevelData = DR.level_by_id(level_id)
-	if level == null or session.config.id != level.id or session.state == Constants.BattleState.RESOLVING:
+	if level == null or not _matches_level(session, level_id) or session.state == Constants.BattleState.RESOLVING:
 		return 0
-	if not campaign.is_level_unlocked(level_id):
-		return 0
-	var amount: int = session.kill_coins_earned - session.kill_coins_claimed
+	var amount: int = session.enemy_money_earned - session.enemy_money_claimed
 	if amount <= 0:
 		return 0
-	session.kill_coins_claimed = session.kill_coins_earned
-	player.money = mini(2_000_000_000, player.money + amount)
+	session.enemy_money_claimed = session.enemy_money_earned
+	player.money = CampaignBalance.money_after_reward(player.money, amount)
 	_commit()
 	return amount
 
 # --- Private ---
+
+func _matches_level(session: BattleSession, level_id: String) -> bool:
+	var level: CampaignLevelData = DR.level_by_id(level_id)
+	return session != null and level != null and campaign.is_level_unlocked(level_id) \
+		and is_same(session.waves, level.waves) and session.question_deck == level.deck \
+		and session.reward_money == level.reward_money and session.player_stats == effective_stats \
+		and is_same(session.skill_slots, player.skill_slots)
+
 
 func _loadout_locked() -> bool:
 	var level: BaseLevel = get_tree().get_first_node_in_group("level") as BaseLevel
@@ -258,6 +254,6 @@ func _restore_saved_state() -> void:
 
 func _commit(update_stats: bool = false) -> void:
 	if update_stats:
-		player.stats.update(player.base_stats, player.equipment_slots, DR.items)
+		effective_stats = CampaignBalance.effective_stats(player, DR.items)
 	SD.save_data(serialize())
 	SB.player_changed.emit()

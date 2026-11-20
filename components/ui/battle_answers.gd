@@ -37,7 +37,7 @@ func _on_question_changed(session: BattleSession) -> void:
 		var font_size: int = 22 if button.text.length() > 48 else (24 if button.text.length() > 32 else (28 if button.text.length() > 18 else 36))
 		button.add_theme_font_size_override("font_size", font_size)
 	if session.hint_visible:
-		buttons[session.options.find(session.entry)].modulate = session.config.feedback.hit_color.lightened(0.35)
+		buttons[session.options.find(session.entry)].modulate = preload("res://game_data/battle/default_feedback.tres").hit_color.lightened(0.35)
 
 
 func _on_turn_started(turn: BattleTurn) -> void:

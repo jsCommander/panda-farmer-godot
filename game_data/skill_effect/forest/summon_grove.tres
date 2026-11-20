@@ -1,10 +1,8 @@
 [gd_resource type="Resource" script_class="SkillEffectData" format=3]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/pet/forest/grove.tres" id="pet"]
 [resource]
 script = ExtResource("data")
 id = "summon_grove"
 display_name = "Призыв чащи"
 kind = 10
 target = 2
-pet = ExtResource("pet")

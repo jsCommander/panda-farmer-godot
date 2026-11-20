@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cb2hip38kg5n8"]
+
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qog7c"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/spirit_crown.tres" id="7_bi2yk"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/spectral_storm.tres" id="8_bqm62"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/great_curse.tres" id="9_ko616"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_6.tres" id="w6"]
+[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+
+[sub_resource type="Resource" id="gaps"]
+script = ExtResource("deck")
+title = "Пропавшие заклинания"
+instruction = "Заполни пропуск английским словом"
+prompts = PackedStringArray("Свеча горит и даёт ___ комнате.", "Замок открывает маленький ___.", "После заката наступает тёмная ___.", "Скелет состоит из крепких ___.", "За камнем от солнца прячется его ___.", "Высоко над воротами стоит каменная ___.", "Над башней летает летучая ___.", "Тихий прозрачный дух — это ___.")
+answers = PackedStringArray("light", "key", "night", "bones", "shadow", "tower", "bat", "ghost")
+challenge_prompts = PackedStringArray()
+challenge_answers = PackedStringArray()
+master_prompts = PackedStringArray()
+master_answers = PackedStringArray()
+id = "necropolis_gaps"
+
+[resource]
+script = ExtResource("level")
+display_name = "Пропавшие заклинания"
+description = "Верни английские слова в фразы о свечах, ключах, костях и тенях."
+topic_tag = "Английский · слова в контексте"
+background_texture = ExtResource("background")
+reward_money = 60
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+deck = SubResource("gaps")
+two_star_unlocks = Array[ExtResource("6_qog7c")]([ExtResource("7_bi2yk")])
+three_star_unlocks = Array[ExtResource("6_qog7c")]([ExtResource("8_bqm62"), ExtResource("9_ko616")])
+id = "necropolis_gaps"

@@ -3,7 +3,14 @@
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_ka5nb"]
 [ext_resource type="Resource" path="res://game_data/item/ocean/tide_wand.tres" id="7_wb4cx"]
 [ext_resource type="Resource" path="res://game_data/skill/ocean/tide.tres" id="8_d3byo"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/hearth.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
@@ -24,7 +31,9 @@ script = ExtResource("level")
 display_name = "В глубине"
 description = "Описываем океан: глубину, цвет и размеры его обитателей."
 topic_tag = "Английский · прилагательные"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 50
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 deck = SubResource("adjectives")
 two_star_unlocks = Array[ExtResource("6_ka5nb")]([ExtResource("7_wb4cx")])
 three_star_unlocks = Array[ExtResource("6_ka5nb")]([ExtResource("8_d3byo")])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/rough_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/numbers_plus.png" id="art"]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/rising_temperature.tres" id="skill"]
+[resource]
+script = ExtResource("data")
+id = "numbers_plus"
+display_name = "Плюс-задира"
+description = "Всегда готов добавить хлопот. Считает, что любая компания станет лучше, если прибавить к ней ещё одного плюса."
+max_health = 22
+strength = 3
+defense = 4
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+overhead_offset = Vector2(0, -280)

@@ -3,7 +3,14 @@
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_kwj0d"]
 [ext_resource type="Resource" path="res://game_data/item/robots/tesla_coil.tres" id="7_elctg"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/chain_lightning.tres" id="8_vj0bp"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
@@ -24,7 +31,9 @@ script = ExtResource("level")
 display_name = "Испытательный цех"
 description = "Сравниваем роботов и детали: быстрые, тяжёлые, горячие и холодные."
 topic_tag = "Английский · прилагательные"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 40
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 deck = SubResource("adjectives")
 two_star_unlocks = Array[ExtResource("6_kwj0d")]([ExtResource("7_elctg")])
 three_star_unlocks = Array[ExtResource("6_kwj0d")]([ExtResource("8_vj0bp")])

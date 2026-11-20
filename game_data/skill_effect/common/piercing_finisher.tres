@@ -7,4 +7,4 @@ display_name = "Мощный пробивающий удар"
 power = 4
 scaling_stat = 1
 scaling = 4.0
-armor_piercing = 3
+defense_piercing = 3

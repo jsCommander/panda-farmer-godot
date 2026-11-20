@@ -47,11 +47,10 @@ func _exit_tree() -> void:
 
 # --- Handlers ---
 
-func _on_battle_started(config: BattleData) -> void:
+func _on_battle_started() -> void:
 	stop_battle_sfx()
 	if _current_music_id != Constants.Music.BATTLE:
 		play_playlist([Constants.Music.BATTLE])
-	_register_battle_feedback(config.feedback)
 
 
 func _on_audio_toggle_requested() -> void:

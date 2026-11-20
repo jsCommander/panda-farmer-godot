@@ -3,7 +3,9 @@
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_r62qw"]
 [ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="12_uv6ae"]
 [ext_resource type="Resource" path="res://game_data/skill/space/stellar_resonance.tres" id="13_5uywi"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/space_boss.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_boss.tres" id="wave"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
@@ -24,7 +26,10 @@ script = ExtResource("level")
 display_name = "Орбитальный страж"
 description = "Орбитальный страж закрывает путь домой. Пройди три формы и их помощников, повторяя слова экспедиции."
 topic_tag = "Босс · повторение английского"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 60
+waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
+is_boss = true
 deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("12_uv6ae")])
 three_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("13_5uywi")])

@@ -32,26 +32,33 @@ var slots: Array[SkillSlotButton] = []
 
 func _ready() -> void:
 	_build_slots()
-	ordinary_button.pressed.connect(select_slot.bind(-1))
+	ordinary_button.pressed.connect(_on_ordinary_pressed)
 	skill_action.pressed.connect(_on_action_pressed)
 	SB.player_changed.connect(_on_player_changed)
-	select_slot(-1)
+	select_slot(0)
 
 
 # --- Handlers ---
+
+func _on_ordinary_pressed() -> void:
+	for index: int in PD.player.skill_slots.size():
+		if PD.player.skill_slots[index].trigger == Constants.SkillTrigger.CORRECT_ANSWER:
+			select_slot(index)
+			return
+
 
 func _on_player_changed() -> void:
 	if is_inside_tree():
 		if slots.size() != PD.player.skill_slots.size():
 			_build_slots()
-			select_slot(-1)
+			select_slot(0)
 			return
 		_refresh()
 
 
 func _on_action_pressed() -> void:
-	var slot_id: String = "" if _selected_slot == -1 else PD.player.skill_slots[_selected_slot].id
-	if _selected_slot == -1 or PD.campaign.owned_skill_ids.has(_selected_id):
+	var slot_id: String = PD.player.skill_slots[_selected_slot].id
+	if PD.campaign.owned_skill_ids.has(_selected_id):
 		SB.skill_equip_requested.emit(slot_id, _selected_id)
 	else:
 		SB.skill_purchase_requested.emit(_selected_id, slot_id)
@@ -59,10 +66,11 @@ func _on_action_pressed() -> void:
 # --- Public ---
 
 func select_slot(index: int) -> void:
-	if index < -1 or index >= PD.player.skill_slots.size():
+	if index < 0 or index >= PD.player.skill_slots.size():
 		return
 	_selected_slot = index
-	_selected_id = PD.player.basic_attack_id if index == -1 else PD.player.skill_slots[index].skill_id
+	var rule: SkillSlotData = PD.player.skill_slots[index]
+	_selected_id = rule.skill.id if rule.skill != null else ""
 	for child: Node in skill_groups.get_children():
 		skill_groups.remove_child(child)
 		child.queue_free()
@@ -71,10 +79,10 @@ func select_slot(index: int) -> void:
 	_add_group("", "Общее")
 	for zone: ZoneData in DR.campaign.zones:
 		_add_group(zone.id, zone.display_name)
-	var skills: Array[SkillData] = DR.ordinary_attacks() if index == -1 else DR.loadout_skills()
+	var skills: Array[SkillData] = DR.ordinary_attacks() if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else DR.loadout_skills()
 	skills.sort_custom(func(a: SkillData, b: SkillData) -> bool: return a.price < b.price)
 	for skill: SkillData in skills:
-		if index != -1 and skill.slot.kind != PD.player.skill_slots[index].kind:
+		if not rule.accepts(skill):
 			continue
 		var tile: CatalogTile = TILE.instantiate()
 		tile.custom_minimum_size = Vector2(112, 112)
@@ -101,10 +109,15 @@ func select_skill(id: String) -> void:
 
 func _build_slots() -> void:
 	for button: SkillSlotButton in slots:
+		if button == ordinary_button:
+			continue
 		slot_list.remove_child(button)
 		button.queue_free()
 	slots.clear()
 	for index: int in PD.player.skill_slots.size():
+		if PD.player.skill_slots[index].trigger == Constants.SkillTrigger.CORRECT_ANSWER:
+			slots.append(ordinary_button)
+			continue
 		var button: SkillSlotButton = SLOT_BUTTON.instantiate()
 		button.theme_type_variation = &"CatalogSlot"
 		button.custom_minimum_size = Vector2(0, 144)
@@ -138,10 +151,8 @@ func _scroll_to_selection() -> void:
 func _refresh() -> void:
 	for index: int in slots.size():
 		var rule: SkillSlotData = PD.player.skill_slots[index]
-		slots[index].configure(DR.skills.get(rule.skill_id), rule)
+		slots[index].configure(rule.skill, null if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else rule)
 		slots[index].set_pressed_no_signal(index == _selected_slot)
-	ordinary_button.configure(DR.skills.get(PD.player.basic_attack_id), null)
-	ordinary_button.set_pressed_no_signal(_selected_slot == -1)
 	for id: String in _buttons:
 		var skill: SkillData = DR.skills[id]
 		var skill_owned: bool = PD.campaign.owned_skill_ids.has(id)
@@ -162,14 +173,15 @@ func _refresh() -> void:
 	skill_name.text = selected.display_name
 	skill_icon.texture = selected.icon_texture
 	skill_icon.material = null if unlocked else CatalogTile.CONCEALED
-	var player: PlayerStats = PD.player.stats
+	var player: CharacterData = PD.effective_stats
 	skill_behavior.text = SkillText.behavior(selected) if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
 	var attack: int = player.value("strength")
 	var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: attack,
 		Constants.CombatStat.MAGIC: player.value("magic"),
 		Constants.CombatStat.SUMMONING: player.value("summoning")}
 	skill_stats.configure(selected, attack, stats, unlocked)
-	var equipped: bool = PD.player.basic_attack_id == _selected_id if _selected_slot == -1 else PD.player.skill_slots[_selected_slot].skill_id == _selected_id
+	var assigned: SkillData = PD.player.skill_slots[_selected_slot].skill
+	var equipped: bool = assigned != null and assigned.id == _selected_id
 	skill_action.text = "Назначить" if owned else ("Взять" if selected.price == 0 else "Купить за %d" % selected.price)
 	skill_action.visible = unlocked and not equipped
 	skill_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")

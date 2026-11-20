@@ -6,8 +6,10 @@
 [ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forest/summon_grove.tres" id="summon"]
 
+[ext_resource type="Resource" path="res://game_data/pet/forest/grove.tres" id="pet"]
 [resource]
 script = ExtResource("data")
+pet = ExtResource("pet")
 display_name = "Призыв чащи"
 description = "Вызывает Ростка; повторно развивает до Шиповика и Стража чащи с полным восстановлением здоровья. На третьей форме только лечит. Враги сначала атакуют питомца."
 icon_texture = ExtResource("art")

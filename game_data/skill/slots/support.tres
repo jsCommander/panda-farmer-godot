@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = "support"
-skill_id = "heal"
+trigger = 2
 kind = 1
 display_name = "Поддержка"
 icon_texture = ExtResource("art")

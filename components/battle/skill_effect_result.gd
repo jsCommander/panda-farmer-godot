@@ -2,6 +2,9 @@ class_name SkillEffectResult extends RefCounted
 
 # --- State ---
 
+var caster: BattleCombatantState
+var opponents: Array[BattleCombatantState] = []
+
 var damage: Array[int] = []
 var applied: Array[Dictionary] = []
 var healing: int = 0

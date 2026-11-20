@@ -1,6 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dil72sc7w42a7"]
 
-[ext_resource type="Resource" uid="uid://ctc3ck24rkwhe" path="res://game_data/battle/encounters/meadow.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_1.tres" id="wave1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_2.tres" id="wave2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_3.tres" id="wave3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" uid="uid://dy4bf70wlaarb" path="res://game_data/item/forest/spore_wand.tres" id="reward_item"]
@@ -24,7 +31,9 @@ script = ExtResource("level")
 display_name = "Кто что делает"
 description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
 topic_tag = "Английский · глаголы"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 30
+waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
 deck = SubResource("verbs")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])

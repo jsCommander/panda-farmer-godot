@@ -7,4 +7,3 @@ display_name = "Рикошет"
 target = 4
 power = 3
 bypass_defense = true
-bypass_armor = true

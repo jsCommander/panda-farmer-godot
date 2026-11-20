@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dprthi3l5v1vp"]
 
-[ext_resource type="Resource" path="res://game_data/battle/encounters/forest_boss.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_boss.tres" id="wave"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/item/forest/shepherd_hood.tres" id="reward_item"]
@@ -24,7 +26,10 @@ script = ExtResource("level")
 display_name = "Злой древень"
 description = "Три формы разгневанного древня и его лесные помощники. Повторяй знакомые английские слова."
 topic_tag = "Босс · повторение английского"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 30
+waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
+is_boss = true
 deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])

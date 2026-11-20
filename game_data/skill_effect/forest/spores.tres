@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="particle"]
+[resource]
+script = ExtResource("data")
+id = "forest_spores"
+display_name = "Лесные споры"
+kind = 3
+power = 1
+duration = 2
+bypass_defense = true
+requires_wound = true
+particle_texture = ExtResource("particle")

@@ -3,7 +3,14 @@
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_6f3ay"]
 [ext_resource type="Resource" path="res://game_data/item/robots/drone_remote.tres" id="7_th35k"]
 [ext_resource type="Resource" path="res://game_data/skill/robots/launch_drone.tres" id="8_e8ssj"]
-[ext_resource type="Resource" path="res://game_data/battle/encounters/pastures.tres" id="balance"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/robots_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
@@ -24,7 +31,9 @@ script = ExtResource("level")
 display_name = "Конвейер чисел"
 description = "Считаем детали до двадцати и группы по 2, 5 и 10. В каждом примере одно действие."
 topic_tag = "Математика · до 20 и ×2, ×5, ×10"
-encounter = ExtResource("balance")
+background_texture = ExtResource("background")
+reward_money = 40
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 deck = SubResource("math")
 two_star_unlocks = Array[ExtResource("6_6f3ay")]([ExtResource("7_th35k")])
 three_star_unlocks = Array[ExtResource("6_6f3ay")]([ExtResource("8_e8ssj")])

@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/common/summoning.png" id="art"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forest/summon_grove.tres" id="summon"]
+[ext_resource type="Resource" path="res://game_data/pet/forest/grove.tres" id="pet"]
 [resource]
 script = ExtResource("data")
+pet = ExtResource("pet")
 id = "basic_summon"
 display_name = "Первый помощник"
 description = "Бесплатный старт призывателя: Росток → Шиповик → Страж чащи. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."

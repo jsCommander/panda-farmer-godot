@@ -11,4 +11,3 @@ scaling_stat = 2
 scaling = 0.25
 requires_wound = true
 bypass_defense = true
-bypass_armor = true

@@ -61,16 +61,16 @@ if [[ ! -s "${BUILD_DIR}/Panda.apk" ]]; then
     exit 1
 fi
 
-echo "Checking startup, questions and characters from the actual APK..."
+echo "Checking the selected level starts from the actual APK..."
 "${GODOT}" --headless --path "${PROJECT_DIR}" \
     --script res://scripts/build/extract_apk_pack.gd -- \
     "${BUILD_DIR}/Panda.apk" "${BUILD_DIR}/exported-assets.zip" --test-profile
 "${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
-    res://tests/export_test.tscn -- --test-profile
+    res://tests/battle/start_selected_level.tscn -- --test-profile
 
-echo "Checking map touch targets, level cards and answer highlights from the APK..."
+echo "Checking the shop-to-victory player journey from the APK..."
 "${GODOT}" --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
-    res://tests/usability_test.tscn -- --test-profile
+    res://tests/journey/shop_to_victory.tscn -- --test-profile
 
 mv -f "${BUILD_DIR}/Panda.apk" "${EXPORT_PATH}"
 if [[ -f "${BUILD_DIR}/Panda.apk.idsig" ]]; then

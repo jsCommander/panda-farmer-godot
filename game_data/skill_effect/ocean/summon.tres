@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="SkillEffectData" format=3]
 
-[ext_resource type="Resource" path="res://game_data/pet/ocean/pet.tres" id="1_0t626"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="9_jdo7c"]
 
 [resource]
@@ -8,5 +7,4 @@ script = ExtResource("9_jdo7c")
 display_name = "Призыв и развитие питомца"
 kind = 10
 target = 2
-pet = ExtResource("1_0t626")
 id = "summon_ocean"

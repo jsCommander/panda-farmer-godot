@@ -65,13 +65,9 @@ func _author() -> void:
 		summon.display_name = "Призыв и развитие питомца"
 		summon.kind = SkillEffectData.Kind.SUMMON
 		summon.target = SkillEffectData.Target.SELF
-		summon.pet = pet
 		var summon_path: String = "res://game_data/skill_effect/%s/summon.tres" % id
 		if ResourceLoader.exists(summon_path):
 			summon = load(summon_path)
-			if OS.get_cmdline_user_args().has("--normalize-references"):
-				summon.pet = pet
-				_save(summon, summon_path)
 		else:
 			_save_new(summon, summon_path)
 		var effects: Array[Array] = [[heavy], [chain if zone_index == 0 else wave],
@@ -87,7 +83,7 @@ func _author() -> void:
 			effects[0] = [hit, defense]
 			effects[4] = [exploiting]
 			effects[6] = [poison, mass_vulnerability, mass_defense]
-		var skills: Array[SkillData] = _skills(id, data, effects)
+		var skills: Array[SkillData] = _skills(id, data, effects, pet)
 		var zone: ZoneData = campaign.zones[zone_index + 1]
 		for index: int in zone.levels.size():
 			var level: CampaignLevelData = zone.levels[index]
@@ -149,12 +145,12 @@ func _pet(zone: String, data: Dictionary, tier: int) -> PetData:
 	pet.id = zone + "_pet"
 	pet.display_name = data.pet[0]
 	for index: int in 3:
-		var actor: CombatantData = CombatantData.new()
+		var actor: EnemyData = EnemyData.new()
 		actor.id = "%s_pet_form_%d" % [zone, index + 1]
 		actor.display_name = data.pet[index]
 		actor.texture = load("res://assets/battle/pets/%s/form_%d.png" % [zone, index + 1])
 		actor.rig_scene = load("res://components/rigs/illustrated_rig.tscn")
-		actor.attack = index + 1 + tier
+		actor.strength = index + 1 + tier
 		actor.max_health = index + 3
 		actor.skills = [load("res://game_data/skill/basic_attack.tres")]
 		pet.forms.append(actor)
@@ -162,7 +158,7 @@ func _pet(zone: String, data: Dictionary, tier: int) -> PetData:
 	return pet
 
 
-func _skills(zone: String, data: Dictionary, effects: Array[Array]) -> Array[SkillData]:
+func _skills(zone: String, data: Dictionary, effects: Array[Array], pet: PetData) -> Array[SkillData]:
 	var result: Array[SkillData] = []
 	for index: int in data.skills.size():
 		var row: Array = data.skills[index]
@@ -171,6 +167,8 @@ func _skills(zone: String, data: Dictionary, effects: Array[Array]) -> Array[Ski
 			var existing: SkillData = load(path)
 			if OS.get_cmdline_user_args().has("--normalize-references"):
 				existing.effects.assign(effects[index])
+				if index == 3:
+					existing.pet = pet
 				_save(existing, path)
 			result.append(existing)
 			continue
@@ -189,6 +187,7 @@ func _skills(zone: String, data: Dictionary, effects: Array[Array]) -> Array[Ski
 		if index == 2:
 			skill.target_rule = Constants.TargetRule.UNAFFLICTED
 		if index == 3:
+			skill.pet = pet
 			skill.description = "Один питомец: %s → %s → %s. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца." % [data.pet[0], data.pet[1], data.pet[2]]
 		elif index == 7:
 			skill.description = "На четыре ответа усиливает текущего питомца от призыва. Не вызывает нового и не меняет форму."

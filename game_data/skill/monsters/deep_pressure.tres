@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/drain.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/weakness.tres" id="status"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="particle"]
 [resource]
 script = ExtResource("data")
+particle_texture = ExtResource("particle")
 id = "deep_pressure"
 display_name = "Давление глубин"
 description = "При ранении снижает атаку цели на 1 на следующие 2 ответа."

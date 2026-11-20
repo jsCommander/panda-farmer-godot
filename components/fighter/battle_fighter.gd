@@ -23,7 +23,10 @@ signal selected(slot: int)
 # --- State ---
 
 var home_position: Vector2
-var _data: CombatantData
+var _data: EnemyData
+var _maximum_health: int = 1
+var _impact_offset: Vector2 = Vector2(0, -120)
+var _tint: Color = Color.WHITE
 var _slot: int = -1
 var _selectable: bool = false
 var _idle: Tween
@@ -52,9 +55,12 @@ func _on_selected() -> void:
 
 # --- Public ---
 
-func configure(data: CombatantData, slot: int) -> void:
+func configure(data: EnemyData, slot: int) -> void:
 	_cancel_effects()
 	_data = data
+	_maximum_health = data.max_health
+	_impact_offset = data.impact_offset
+	_tint = data.tint
 	_slot = slot
 	shadow.color = Color(0.08, 0.1, 0.08, 0.4) if slot >= 0 else Color(0.24, 0.35, 0.2, 0.13)
 	position = home_position
@@ -93,6 +99,45 @@ func configure(data: CombatantData, slot: int) -> void:
 	_idle.tween_property(visual, "position:y", 0.0, 1.0 + slot * 0.1)
 
 
+func configure_player(stats: CharacterData) -> void:
+	_cancel_effects()
+	_data = null
+	_maximum_health = stats.max_health
+	_impact_offset = Vector2(0, -120)
+	_tint = Color.WHITE
+	_slot = -1
+	position = home_position
+	modulate = Color.WHITE
+	visual.modulate = Color.WHITE
+	visual.position = Vector2.ZERO
+	visual.rotation = 0.0
+	visual.scale = Vector2.ONE
+	shadow.color = Color(0.24, 0.35, 0.2, 0.13)
+	overhead.position = Vector2(0, -385)
+	ailment_effect.position = Vector2(0, -120)
+	shield.position = Vector2(0, -120)
+	for child: Node in visual.get_children():
+		visual.remove_child(child)
+		child.queue_free()
+	var rig: Node2D = preload("res://components/rigs/panda_rig.tscn").instantiate()
+	visual.add_child(rig)
+	visual.prepare(rig)
+	_illustrated_rig = null
+	status_effects.clear()
+	show_statuses()
+	floating_feedback.hide()
+	shield.hide()
+	name_label.hide()
+	answer_button.hide()
+	health_display.show()
+	set_selectable(false)
+	show_health(stats.max_health)
+	_idle = create_tween().set_loops()
+	_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_idle.tween_property(visual, "position:y", -5.0, 0.9)
+	_idle.tween_property(visual, "position:y", 0.0, 0.9)
+
+
 func set_option(entry: LearningEntry, enabled: bool) -> void:
 	answer_button.modulate = Color.WHITE
 	if entry != null:
@@ -129,7 +174,7 @@ func highlight_target(active: bool) -> void:
 
 func show_health(current: int) -> void:
 	_health = current
-	health_display.display(current, _data.max_health)
+	health_display.display(current, _maximum_health)
 	visual.modulate.a = _rest_alpha()
 	if _illustrated_rig != null:
 		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture)
@@ -138,7 +183,7 @@ func show_health(current: int) -> void:
 		ailment_effect.clear()
 		set_selectable(false)
 		answer_button.hide()
-		if _data.defeated_texture != null and _idle != null:
+		if _data != null and _data.defeated_texture != null and _idle != null:
 			_idle.kill()
 			visual.position = Vector2.ZERO
 
@@ -154,7 +199,7 @@ func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
 
 
 func effect_position() -> Vector2:
-	return position + _data.impact_offset * scale
+	return position + _impact_offset * scale
 
 
 func show_stat_statuses(effects: Array[BattleStatusEffect]) -> void:
@@ -171,7 +216,7 @@ func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
 
 
 func home_effect_position() -> Vector2:
-	return home_position + _data.impact_offset * scale
+	return home_position + _impact_offset * scale
 
 
 func home_status_position() -> Vector2:
@@ -210,7 +255,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	floating_label.add_theme_color_override("font_color", color.darkened(0.25))
 	floating_feedback.position.y = -190.0
 	floating_feedback.show()
-	visual.modulate = _data.tint if hit else color.lightened(0.5)
+	visual.modulate = _tint if hit else color.lightened(0.5)
 	if hit:
 		visual.play()
 	duration = maxf(duration, 0.12)
@@ -220,7 +265,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	_effect.tween_property(visual, "position:x", 12.0, duration * 0.2)
 	_effect.tween_property(visual, "position:x", -8.0, duration * 0.2).set_delay(duration * 0.2)
 	_effect.tween_property(visual, "position:x", 0.0, duration * 0.2).set_delay(duration * 0.4)
-	_effect.tween_property(visual, "modulate", Color(_data.tint, _rest_alpha()), duration)
+	_effect.tween_property(visual, "modulate", Color(_tint, _rest_alpha()), duration)
 	# Counterattacks must not cancel the preceding block text's cleanup.
 	var text_duration: float = maxf(duration * 2.0, 0.45)
 	_feedback = create_tween().set_parallel(true)
@@ -251,7 +296,7 @@ func arrive(duration: float = 0.22) -> void:
 # --- Private ---
 
 func _rest_alpha() -> float:
-	return 0.2 if _health == 0 and _data.defeated_texture == null else 1.0
+	return 0.2 if _health == 0 and (_data == null or _data.defeated_texture == null) else 1.0
 
 
 func _cancel_effects() -> void:
@@ -273,5 +318,4 @@ func _cancel_effects() -> void:
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
-	if _data != null:
-		visual.modulate = Color(_data.tint, _rest_alpha())
+	visual.modulate = Color(_tint, _rest_alpha())

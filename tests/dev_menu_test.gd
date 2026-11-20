@@ -325,7 +325,7 @@ func _check_layout() -> void:
 func _check_persistence(fresh: StateFixture) -> void:
 	var directory: String = ProjectSettings.globalize_path("res://releases/ui-review/dev-menu-v2/save-fixtures")
 	DirAccess.make_dir_recursive_absolute(directory)
-	var path: String = directory.path_join("progress-%d.json" % Time.get_ticks_usec())
+	var path: String = directory.path_join("progress-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()])
 	_check(not SD.enabled and not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"),
 		"Developer-command persistence selects a new isolated fixture before enabling save writes")
 	SD.save_path = path
@@ -339,6 +339,16 @@ func _check_persistence(fresh: StateFixture) -> void:
 		var loaded: StateFixture = StateFixture.new()
 		loaded.restore(ProfileUtils.read_json(candidate), DR.campaign, DR.skills, DR.items)
 		_check(loaded.serialize() == fresh.serialize(), "Both main save and backup contain the reset state")
+	if OS.get_cmdline_user_args().has("--failure-paths"):
+		await _check_persistence_failure_paths(path, directory, fresh)
+	SD.enabled = false
+	SD.save_path = SD.SAVE_PATH
+	for candidate: String in [path, path + ".bak", path + ".tmp"]:
+		if FileAccess.file_exists(candidate):
+			DirAccess.remove_absolute(candidate)
+
+
+func _check_persistence_failure_paths(path: String, directory: String, fresh: StateFixture) -> void:
 	var broken: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	broken.store_string("broken fixture")
 	broken.close()
@@ -356,11 +366,6 @@ func _check_persistence(fresh: StateFixture) -> void:
 	_check_layout()
 	_capture("04-dev-menu-save-error")
 	await _key(KEY_ESCAPE)
-	SD.enabled = false
-	SD.save_path = SD.SAVE_PATH
-	for candidate: String in [path, path + ".bak", path + ".tmp"]:
-		if FileAccess.file_exists(candidate):
-			DirAccess.remove_absolute(candidate)
 
 
 func _test_detached_dialogs(map: BaseLevel) -> void:
