@@ -7,6 +7,11 @@ const FEEDBACK: BattleFeedback = preload("res://game_data/battle/default_feedbac
 const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
 const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+const IMPACT_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/impact.png")
+const HEAL_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/heal_leaf.png")
+const FLAME_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/flame.png")
+const POISON_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/poison_bubble.png")
+const THORN_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/thorn.png")
 const FORM_FORMATION: Array[Vector2] = [Vector2(950, 642), Vector2(950, 932),
 	Vector2(1200, 642), Vector2(1200, 932), Vector2(1600, 890), Vector2(1600, 890)]
 
@@ -15,6 +20,10 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(950, 642), Vector2(950, 932),
 @export var level_data: CampaignLevelData
 @export var use_campaign_selection: bool = true
 @export var record_rewards: bool = true
+@export_group("Shared particle motions")
+@export var radial_particles: PackedScene
+@export var rising_particles: PackedScene
+@export var projectile_particles: PackedScene
 
 # --- @onready ---
 
@@ -22,10 +31,7 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(950, 642), Vector2(950, 932),
 @onready var arena: Node2D = %Arena
 @onready var player: BattleFighter = %Player
 @onready var enemies: Array[BattleFighter] = [%Enemy1, %Enemy2, %Enemy3, %Enemy4, %Enemy5, %Enemy6]
-@onready var skill_effect: SkillEffect = %SkillEffect
-@onready var combat_effect: CombatEffect = %CombatEffect
 @onready var hit_stop: HitStop = %HitStop
-@onready var boss_phase_effect: BossPhaseEffect = %BossPhaseEffect
 @onready var pet_visual: BattleFighter = %Pet
 
 # --- State ---
@@ -63,7 +69,7 @@ var _shake: Tween
 var _home_positions: Array[Vector2] = []
 var _home_scales: Array[Vector2] = []
 var _view: BattleSimulationState
-var _active_skill: SkillData
+var _active_action: BattleSimulationResult.SkillUsed
 var _phased: bool = false
 var _particle_effects: Array[ParticleEffect] = []
 
@@ -355,7 +361,7 @@ func _reset_attempt() -> void:
 	reward = null
 	_skill_slot = -1
 	_action_type = Constants.BattleTurnType.PLAYER_ATTACK
-	_active_skill = null
+	_active_action = null
 	_phased = false
 	hit_stop.cancel()
 	if _sequence != null:
@@ -367,9 +373,6 @@ func _reset_attempt() -> void:
 			particles.queue_free()
 	_particle_effects.clear()
 	arena.position = Vector2.ZERO
-	skill_effect.cancel()
-	combat_effect.cancel()
-	boss_phase_effect.cancel()
 	pet_visual.reset_effects()
 	pet_visual.hide()
 	player.configure_player(player_stats)
@@ -463,13 +466,14 @@ func _present_result(result: BattleSimulationResult) -> void:
 			var used: BattleSimulationResult.SkillUsed = event as BattleSimulationResult.SkillUsed
 			var target: int = used.target_slots[0] if not used.target_slots.is_empty() else used.source_slot
 			var melee: bool = (used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type != Constants.BattleTurnType.PLAYER_SKILL \
-				or used.source_slot >= 0 and target < 0) and used.skill.particle_texture == null
+				or used.source_slot >= 0 and target < 0) and not used.skill.ranged
 			_sequence.tween_callback(_start_skill.bind(used))
 			var duration: float = _skill_duration(used)
 			if melee:
 				_sequence.tween_method(_move_attack.bind(used.source_slot, target, false), 0.0, 1.0, Constants.APPROACH_DURATION)
 			else:
 				_sequence.tween_interval(duration * 0.45)
+			_sequence.tween_callback(_present_skill_particles.bind(used, true))
 			index += 1
 			while index < result.events.size() and _is_consequence(result.events[index]):
 				_sequence.tween_callback(_present_event.bind(result.events[index]))
@@ -508,18 +512,9 @@ func _skill_duration(used: BattleSimulationResult.SkillUsed) -> float:
 
 
 func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
-	_active_skill = used.skill
+	_active_action = used
+	_present_skill_particles(used, false)
 	if used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type == Constants.BattleTurnType.PLAYER_SKILL:
-		var targets: Array[Vector2] = []
-		for slot: int in used.target_slots:
-			targets.append(_effect_position(slot))
-		if used.skill.has_effect(SkillEffectData.Kind.FREEZE):
-			for enemy: BattleFighter in enemies:
-				if enemy.visible:
-					targets.append(enemy.home_status_position())
-		var origin: Vector2 = player.home_status_position() if used.skill.effect_type in [
-			Constants.SkillEffectType.SHIELD, Constants.SkillEffectType.THORNS] else player.home_effect_position()
-		skill_effect.play(used.skill, origin, targets, _skill_duration(used))
 		var sound: Constants.Sfx = [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT,
 			Constants.Sfx.ULTIMATE][used.skill.slot.kind]
 		if used.skill.effect_type == Constants.SkillEffectType.POISON:
@@ -531,14 +526,60 @@ func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
 	else:
 		var fighter: BattleFighter = _fighter(used.source_slot)
 		fighter.punch(_skill_duration(used) if used.source_slot == Constants.BATTLE_PET_SLOT else Constants.IMPACT_DURATION)
-		if used.skill.particle_texture != null and not used.target_slots.is_empty():
-			boss_phase_effect.attack(fighter.home_effect_position(), _effect_position(used.target_slots[0]),
-				used.skill.particle_texture, _skill_duration(used), 1)
-		else:
+		if not used.skill.ranged:
 			AM.play_battle_sfx(Constants.Sfx.DASH)
-			if not used.target_slots.is_empty():
-				combat_effect.dash(fighter.home_effect_position(), _effect_position(used.target_slots[0]),
-					Constants.APPROACH_DURATION, FEEDBACK.hit_color if used.source_slot < 0 else FEEDBACK.hurt_color)
+
+
+func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bool) -> void:
+	var skill: SkillData = used.skill
+	var source: Vector2 = _fighter(used.source_slot).effect_position()
+	for slot: int in _skill_particle_targets(used):
+		var target: Vector2 = _fighter(slot).effect_position()
+		if not impact:
+			_emit_particles(skill.cast_scene, skill.cast_texture, source, target)
+		else:
+			var outward: Vector2 = target + (target - source)
+			_emit_particles(skill.hit_scene, skill.hit_texture, target, outward)
+			_emit_particles(skill.after_hit_scene, skill.after_hit_texture, target, outward)
+
+
+func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[int]:
+	for effect: SkillEffectData in used.skill.effects:
+		if effect.particles_on_opponents:
+			var opponents: Array[int] = []
+			if used.source_slot < 0:
+				for slot: int in _view.enemies.size():
+					if _view.enemies[slot].health > 0:
+						opponents.append(slot)
+			else:
+				opponents.append(Constants.BATTLE_PLAYER_SLOT)
+				if _view.player.pet != null:
+					opponents.append(Constants.BATTLE_PET_SLOT)
+			return opponents
+	return used.target_slots
+
+
+func _emit_particles(scene: PackedScene, texture: Texture2D, origin: Vector2,
+		target: Vector2 = Vector2.ZERO) -> ParticleEffect:
+	if scene == null:
+		return null
+	var level: Node2D = get_tree().get_first_node_in_group("level") as Node2D
+	if level == null:
+		return null
+	var instance: Node = scene.instantiate()
+	var particles: ParticleEffect = instance as ParticleEffect
+	if particles == null:
+		Log.log_error(name, "Particle scene must have a ParticleEffect root: " + scene.resource_path)
+		instance.free()
+		return null
+	if texture != null:
+		particles.texture = texture
+	particles.transform = level.global_transform.affine_inverse() * arena.global_transform * particles.transform
+	particles.place(origin, target)
+	_particle_effects.append(particles)
+	particles.tree_exited.connect(_on_particle_effect_exited.bind(particles))
+	level.add_child(particles)
+	return particles
 
 
 func _move_attack(progress: float, source: int, target: int, returning: bool) -> void:
@@ -567,8 +608,8 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 				_present_status_particles(changed.status.data, changed.slot)
 			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.slot == Constants.BATTLE_PLAYER_SLOT:
 				var amount: int = changed.status.power if changed.status.data.kind == SkillEffectData.Kind.SHIELD else changed.status.remaining
-				player.impact("+%d" % amount, _active_skill.color if _active_skill != null else Color.GREEN,
-					Constants.IMPACT_DURATION, false, _active_skill.icon_texture if _active_skill != null else null)
+				player.impact("+%d" % amount, _active_action.skill.color if _active_action != null else Color.GREEN,
+					Constants.IMPACT_DURATION, false, _active_action.skill.icon_texture if _active_action != null else null)
 			_show_statuses()
 	elif event is BattleSimulationResult.DamageAbsorbed:
 		var absorbed: BattleSimulationResult.DamageAbsorbed = event as BattleSimulationResult.DamageAbsorbed
@@ -576,7 +617,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 			Constants.IMPACT_DURATION, true, SHIELD_ICON)
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 	elif event is BattleSimulationResult.EffectTicked:
-		_active_skill = null
+		_active_action = null
 		var tick: BattleSimulationResult.EffectTicked = event as BattleSimulationResult.EffectTicked
 		if tick.effect_kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
 			AM.play_battle_sfx(Constants.Sfx.BURN if tick.effect_kind == SkillEffectData.Kind.BURN else Constants.Sfx.POISON)
@@ -608,8 +649,8 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 		color = Color("72a943")
 	elif change.cause == SkillEffectData.Kind.REFLECT:
 		color = Color.YELLOW_GREEN
-	elif _active_skill != null and change.slot >= 0:
-		color = _active_skill.color
+	elif _active_action != null and change.slot >= 0:
+		color = _active_action.skill.color
 	var fighter: BattleFighter = _fighter(change.slot)
 	fighter.show_health(change.health)
 	fighter.impact(("+%d" if delta > 0 else "−%d") % absi(delta), color,
@@ -617,11 +658,16 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 	if change.slot == Constants.BATTLE_PLAYER_SLOT:
 		SB.player_health_presented.emit(change.health)
 	if delta < 0:
-		var particle: Texture2D = BattleParticleArt.IMPACT
-		if _active_skill != null:
-			particle = _active_skill.particle_texture if _active_skill.particle_texture != null \
-				else BattleParticleArt.for_effect_type(_active_skill.effect_type)
-		combat_effect.burst(_effect_position(change.slot), color, Constants.IMPACT_EFFECT_DURATION, 1.0, particle)
+		if _active_action == null or change.cause != SkillEffectData.Kind.DAMAGE:
+			var texture: Texture2D = IMPACT_PARTICLE
+			match change.cause:
+				SkillEffectData.Kind.BURN:
+					texture = FLAME_PARTICLE
+				SkillEffectData.Kind.POISON:
+					texture = POISON_PARTICLE
+				SkillEffectData.Kind.REFLECT:
+					texture = THORN_PARTICLE
+			_emit_particles(radial_particles, texture, _effect_position(change.slot))
 		if change.cause not in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
 			AM.play_battle_sfx(Constants.Sfx.HIT if change.slot >= 0 else Constants.Sfx.COUNTER)
 			hit_stop.play()
@@ -642,24 +688,11 @@ func _present_status_particles(effect: SkillEffectData, recipient: int) -> void:
 		slots.append(Constants.BATTLE_PLAYER_SLOT)
 		if _view.player.pet != null:
 			slots.append(Constants.BATTLE_PET_SLOT)
-	var level: Node2D = get_tree().get_first_node_in_group("level") as Node2D
-	if level == null:
-		return
 	for slot: int in slots:
 		var actor: BattleCombatantState = _view.actor(slot)
 		if actor == null or actor.health <= 0:
 			continue
-		var instance: Node = effect.particle_scene.instantiate()
-		var particles: ParticleEffect = instance as ParticleEffect
-		if particles == null:
-			Log.log_error(name, "Effect particle scene must have a ParticleEffect root: " + effect.id)
-			instance.free()
-			continue
-		particles.configure(effect.particle_texture)
-		particles.position = level.to_local(arena.to_global(_effect_position(slot)))
-		particles.tree_exited.connect(_on_particle_effect_exited.bind(particles))
-		_particle_effects.append(particles)
-		level.add_child(particles)
+		_emit_particles(effect.particle_scene, effect.particle_texture, _effect_position(slot))
 
 
 func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
@@ -674,7 +707,6 @@ func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
 		_sequence.tween_interval(duration * 0.65)
 		_sequence.tween_callback(_show_actor.bind(change))
 		_sequence.tween_interval(duration * 0.35)
-		_sequence.tween_callback(boss_phase_effect.cancel)
 	else:
 		_sequence.tween_callback(_show_actor.bind(change))
 		_sequence.tween_interval(Constants.APPROACH_DURATION)
@@ -682,8 +714,8 @@ func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
 
 func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 	var outgoing: EnemyData = change.previous_actor.data as EnemyData
-	boss_phase_effect.transform_form(enemies[change.slot].home_effect_position(),
-		outgoing.phase_transition_duration, outgoing.phase_transition_particle)
+	_emit_particles(rising_particles, outgoing.phase_transition_particle,
+		enemies[change.slot].home_effect_position())
 	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
 
 
@@ -707,14 +739,15 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:
 		if change.source_slot >= 0:
 			var source: EnemyData = _view.enemies[change.source_slot].data as EnemyData
-			boss_phase_effect.summon(enemies[change.source_slot].home_effect_position(),
-				[fighter.home_effect_position()], 0.7, source.phase_transition_particle)
+			var origin: Vector2 = enemies[change.source_slot].home_effect_position()
+			var target: Vector2 = fighter.home_effect_position()
+			_emit_particles(projectile_particles, source.phase_transition_particle, origin, target)
 			enemies[change.source_slot].punch(0.35)
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.SPAWN)
 	if change.slot < 0:
-		combat_effect.burst(fighter.effect_position(), Color.GREEN, Constants.IMPACT_EFFECT_DURATION, 0.8, BattleParticleArt.HEAL_LEAF)
+		_emit_particles(rising_particles, HEAL_PARTICLE, fighter.effect_position())
 	_show_statuses()
 
 
@@ -727,7 +760,7 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 	if defeated.enemy_source != null:
 		if defeated.form + 1 < defeated.enemy_source.phases.size():
 			return
-		combat_effect.burst(fighter.effect_position(), Color.GOLD, Constants.IMPACT_EFFECT_DURATION)
+		_emit_particles(radial_particles, IMPACT_PARTICLE, fighter.effect_position())
 		if defeated.enemy_source.money_reward > 0:
 			SB.coin_pickup_presented.emit(arena.to_global(fighter.effect_position()), defeated.enemy_source.money_reward)
 			AM.play_battle_sfx(Constants.Sfx.COIN)

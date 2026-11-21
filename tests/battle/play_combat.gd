@@ -1,5 +1,17 @@
 extends Node
 
+# --- Constants ---
+
+const IMPACT: Texture2D = preload("res://assets/battle/effects/particles/impact.png")
+const SPEED_STREAK: Texture2D = preload("res://assets/battle/effects/particles/speed_streak.png")
+const FLAME: Texture2D = preload("res://assets/battle/effects/particles/flame.png")
+const LIGHTNING: Texture2D = preload("res://assets/battle/effects/particles/lightning.png")
+const POISON_BUBBLE: Texture2D = preload("res://assets/battle/effects/particles/poison_bubble.png")
+const HEAL_LEAF: Texture2D = preload("res://assets/battle/effects/particles/heal_leaf.png")
+const HEAL_SPARKLE: Texture2D = preload("res://assets/battle/effects/particles/heal_sparkle.png")
+const THORN: Texture2D = preload("res://assets/battle/effects/particles/thorn.png")
+const ICE_SHARD: Texture2D = preload("res://assets/battle/effects/particles/ice_shard.png")
+
 # --- @onready ---
 
 @onready var story: ScenarioFixture = %Fixture
@@ -7,7 +19,6 @@ extends Node
 # --- State ---
 
 var _particle_spawns: Array[Dictionary] = []
-var _trajectory_spawns: Array[Dictionary] = []
 
 # --- Lifecycle ---
 
@@ -23,15 +34,44 @@ func _on_particle_spawned(child: Node) -> void:
 		var spawn: Dictionary = {"scene": particles.scene_file_path, "texture": particles.texture,
 			"parent": particles.get_parent(), "position": particles.position, "instance": weakref(particles),
 			"gpu": particles is GPUParticles2D, "material": particles.process_material,
-			"count": particles.amount, "duration": particles.lifetime, "one_shot": particles.one_shot}
-		if particles.scene_file_path == BattleParticleArt.TRAJECTORY_SCENE:
-			_trajectory_spawns.append(spawn)
-		else:
-			_particle_spawns.append(spawn)
+			"count": particles.amount, "duration": particles.lifetime, "one_shot": particles.one_shot,
+			"rotation": particles.rotation, "local_coords": particles.local_coords,
+			"presented_enemy_health": int(story.battle.enemies[0].health_display.value_label.text),
+			"player_impact": story.battle.player.effect_position(),
+			"enemy_impact": story.battle.enemies[0].effect_position(),
+			"player_level_impact": story.battle.to_local(story.battle.arena.to_global(story.battle.player.effect_position())),
+			"enemy_level_impact": story.battle.to_local(story.battle.arena.to_global(story.battle.enemies[0].effect_position()))}
+		_particle_spawns.append(spawn)
 
 # --- Private ---
 
 func _run() -> void:
+	if OS.get_cmdline_user_args().has("--particles-only"):
+		await story.reset_case("status_uses_authored_particles")
+		await _check_status_uses_authored_particles()
+		await story.reset_case("particle_refresh_and_restart")
+		await _check_particle_refresh_and_restart()
+		await story.reset_case("gpu_attack_and_form_effects")
+		await _check_gpu_attack_and_form_effects()
+		await story.reset_case("authored_form_and_summon_particles")
+		await _check_phase_particle_scenes()
+		await story.reset_case("skill_particle_stages")
+		await _check_skill_particle_stages()
+		await story.reset_case("lightning_particle_path")
+		await _check_lightning_particle_path()
+		await story.reset_case("freeze_particle_targets")
+		await _check_freeze_particle_targets()
+		await story.reset_case("independent_particle_settings")
+		await _check_independent_particle_settings()
+		await story.reset_case("disabled_particle_stages")
+		await _check_disabled_particle_stages()
+		await story.reset_case("residual_outlives_action")
+		await _check_residual_outlives_action()
+		await story.reset_case("enemy_poison")
+		await _check_enemy_poison()
+		_particle_spawns.clear()
+		await story.finish()
+		return
 	await story.reset_case("correct_answer")
 	await _check_correct_answer()
 	await story.reset_case("wrong_answer")
@@ -54,6 +94,20 @@ func _run() -> void:
 	await _check_particle_refresh_and_restart()
 	await story.reset_case("gpu_attack_and_form_effects")
 	await _check_gpu_attack_and_form_effects()
+	await story.reset_case("authored_form_and_summon_particles")
+	await _check_phase_particle_scenes()
+	await story.reset_case("skill_particle_stages")
+	await _check_skill_particle_stages()
+	await story.reset_case("lightning_particle_path")
+	await _check_lightning_particle_path()
+	await story.reset_case("freeze_particle_targets")
+	await _check_freeze_particle_targets()
+	await story.reset_case("independent_particle_settings")
+	await _check_independent_particle_settings()
+	await story.reset_case("disabled_particle_stages")
+	await _check_disabled_particle_stages()
+	await story.reset_case("residual_outlives_action")
+	await _check_residual_outlives_action()
 	await story.reset_case("shield_absorbs_hit")
 	await _check_shield_absorbs_hit()
 	await story.reset_case("freeze_stops_enemy")
@@ -71,7 +125,6 @@ func _run() -> void:
 	await story.reset_case("restart_during_action")
 	await _check_restart_during_action()
 	_particle_spawns.clear()
-	_trajectory_spawns.clear()
 	await story.finish()
 
 
@@ -129,8 +182,8 @@ func _check_use_charged_skill() -> void:
 	var card: BattleSkillCard = story.skill_card("attack")
 	var skill: SkillData = story.battle.skill_slots[card.slot].skill
 	story.check(skill.effect_type == Constants.SkillEffectType.FIREBALL
-		and BattleParticleArt.for_effect_type(skill.effect_type) == BattleParticleArt.FLAME,
-		"The assigned fireball retains its effect type and flame particles from the Resource")
+		and skill.cast_texture == FLAME,
+		"The assigned fireball retains its audio category and resource-selected flame particles")
 	story.check(card.disabled, "A fresh attack card cannot be used before charging")
 	await story.click(card)
 	story.check(story.skill_activations == 0, "Clicking an uncharged skill does nothing")
@@ -159,10 +212,15 @@ func _check_summon_pet() -> void:
 	var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 	story.check(visual.visible, "Summoned pet is actually displayed on the battlefield")
 	await story.capture("summoned-pet")
+	_observe_particles()
 	await story.answer()
 	var pet_hit: BattleSimulationResult.HealthChanged = story.last_result.events[3] as BattleSimulationResult.HealthChanged
 	story.check(pet_hit != null and pet_hit.previous_health - pet_hit.health == 2 and story.battle.enemy_health[0] == 23,
 		"Next correct answer deals five player damage plus two pet damage")
+	if story.check(_particle_spawns.size() == 6, "The player and pet each present their own contact flash and fragments"):
+		story.check(_particle_spawns[4]["texture"] == IMPACT
+			and cos(_particle_spawns[5]["rotation"]) > 0.0,
+			"The pet's ordinary attack also ejects fragments away from its source without lightning")
 
 
 func _check_pet_takes_hit() -> void:
@@ -243,15 +301,26 @@ func _check_enemy_poison() -> void:
 	var enemy: EnemyData = StoryBattle.enemy()
 	enemy.skills = [DR.skills["poison_lead"]]
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
+	_observe_particles()
 	await story.answer(false)
 	story.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 2, "Enemy's skill wounds the player and applies two turns of poison")
 	story.check(story.battle_ui.poison_status.is_visible_in_tree() and story.battle_ui.poison_count.text == "2", "HUD shows the actual poison")
+	story.check(_particle_spawns.size() == 3
+		and _particle_spawns[0]["scene"] == "res://components/effects/particles/projectile_particles.tscn"
+		and _particle_spawns[1]["scene"] == "res://components/effects/particles/radial_particles.tscn"
+		and _particle_spawns[2]["scene"] == "res://components/effects/particles/rising_particles.tscn"
+		and _spawns_with_texture(POISON_BUBBLE).size() == 3,
+		"Enemy poison reuses flight, radial hit and rising status motions with the same PNG")
 	await story.capture("enemy-poison")
 	await story.answer()
 	story.check(story.battle.player_health == 3 and story.battle.player_poison_turns == 1, "Poison deals one damage on the following answer")
 	await story.answer()
 	story.check(story.battle.player_health == 2 and story.battle.player_poison_turns == 0
 		and not story.battle_ui.poison_status.visible, "Second poison tick expires the effect and clears its HUD")
+	if story.check(_particle_spawns.size() == 11, "Two answers each present one direct hit and one separate poison tick"):
+		story.check(_particle_spawns[10]["scene"] == "res://components/effects/particles/radial_particles.tscn"
+			and _particle_spawns[10]["texture"] == POISON_BUBBLE,
+			"Periodic poison damage is not mistaken for another incoming strike")
 
 
 func _check_status_uses_authored_particles() -> void:
@@ -260,38 +329,42 @@ func _check_status_uses_authored_particles() -> void:
 	var poison: SkillEffectData = original.duplicate() as SkillEffectData
 	var radial: PackedScene = load("res://components/effects/particles/radial_particles.tscn") as PackedScene
 	poison.particle_scene = radial
-	poison.particle_texture = BattleParticleArt.HEAL_LEAF
+	poison.particle_texture = HEAL_LEAF
 	skill.effects = [skill.effects[0], poison]
 	var enemy: EnemyData = StoryBattle.enemy()
 	enemy.skills = [skill]
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 	_observe_particles()
 	await story.answer(false)
-	if not story.check(_particle_spawns.size() == 1, "A status application creates exactly one particle scene"):
+	var applications: Array[Dictionary] = _spawns_with_texture(HEAL_LEAF)
+	if not story.check(applications.size() == 1, "A status application creates exactly one particle scene"):
 		return
-	story.check(_particle_spawns[0]["scene"] == radial.resource_path
-		and _particle_spawns[0]["texture"] == BattleParticleArt.HEAL_LEAF
-		and _particle_spawns[0]["gpu"] and _particle_spawns[0]["one_shot"]
-		and (_particle_spawns[0]["material"] as ShaderMaterial).get_shader_parameter("pattern") == Constants.ParticlePattern.RADIAL,
+	story.check(applications[0]["scene"] == radial.resource_path
+		and applications[0]["texture"] == HEAL_LEAF
+		and applications[0]["gpu"] and applications[0]["one_shot"]
+		and applications[0]["material"] is ParticleProcessMaterial
+		and (applications[0]["material"] as ParticleProcessMaterial).spread == 180.0,
 		"Poison uses its authored GPU radial scene and replacement texture, not a kind-based visual")
-	story.check(_particle_spawns[0]["parent"] == story.battle
-		and (_particle_spawns[0]["position"] as Vector2).is_equal_approx(story.battle.player.home_effect_position()),
+	story.check(applications[0]["parent"] == story.battle
+		and (applications[0]["position"] as Vector2).is_equal_approx(story.battle.player.home_effect_position()),
 		"Independent particles belong to the level and appear at the recipient")
 	await story.until(_particles_freed, "A one-shot particle scene frees itself after emitting")
 	await story.answer(false)
-	story.check(_particle_spawns.size() == 2, "Another poison application plays again even when its maximum duration stays the same")
+	story.check(_spawns_with_texture(HEAL_LEAF).size() == 2, "Another poison application plays again even when its maximum duration stays the same")
 	await story.answer()
-	story.check(_particle_spawns.size() == 2, "Damage ticks, status expiration and HUD refresh do not replay application particles")
+	story.check(_spawns_with_texture(HEAL_LEAF).size() == 2, "Damage ticks, status expiration and HUD refresh do not replay application particles")
 	var untouched: ParticleEffect = radial.instantiate() as ParticleEffect
-	story.check(original.particle_texture == BattleParticleArt.POISON_BUBBLE
-		and original.particle_scene != radial and untouched.texture == BattleParticleArt.HEAL_SPARKLE
-		and untouched.process_material != _particle_spawns[0]["material"],
-		"Texture and GPU parameter replacement changes neither the shared effect nor the shared scene material")
+	story.check(original.particle_texture == POISON_BUBBLE
+		and original.particle_scene != radial and untouched.texture == HEAL_SPARKLE
+		and untouched.process_material != applications[0]["material"]
+		and (untouched.process_material as ParticleProcessMaterial).spread == 180.0
+		and untouched.amount == 10 and is_equal_approx(untouched.lifetime, 0.4),
+		"Replacing only the texture preserves the scene; Godot isolates its Local to Scene material")
 	untouched.free()
 
 
 func _check_particle_refresh_and_restart() -> void:
-	var template: ParticleEffect = load("res://components/effects/particles/directional_particles.tscn").instantiate() as ParticleEffect
+	var template: ParticleEffect = load("res://components/effects/particles/rising_particles.tscn").instantiate() as ParticleEffect
 	template.lifetime = 60.0
 	var long_particles: PackedScene = PackedScene.new()
 	story.check(long_particles.pack(template) == OK, "A local long-lived particle fixture packs without changing shared scenes")
@@ -301,7 +374,7 @@ func _check_particle_refresh_and_restart() -> void:
 	buff.modified_stat = Constants.CombatStat.DEFENSE
 	buff.scaling = 0.0
 	buff.particle_scene = long_particles
-	buff.particle_texture = BattleParticleArt.THORN
+	buff.particle_texture = THORN
 	var skill: SkillData = DR.skills["poison_lead"].duplicate() as SkillData
 	skill.effects = [skill.effects[0], buff]
 	var enemy: EnemyData = StoryBattle.enemy()
@@ -310,9 +383,10 @@ func _check_particle_refresh_and_restart() -> void:
 	_observe_particles()
 	await story.answer(false)
 	await story.answer(false)
-	story.check(_particle_spawns.size() == 2
-		and (_particle_spawns[0]["instance"] as WeakRef).get_ref() != null
-		and (_particle_spawns[1]["instance"] as WeakRef).get_ref() != null,
+	var particles: Array[Dictionary] = _spawns_with_texture(THORN)
+	story.check(particles.size() == 2
+		and (particles[0]["instance"] as WeakRef).get_ref() != null
+		and (particles[1]["instance"] as WeakRef).get_ref() != null,
 		"Refreshing the same helpful status plays its configured particles again without replacing the earlier scene")
 	var applications: int = 0
 	for event: BattleSimulationResult.Event in story.last_result.events:
@@ -327,85 +401,341 @@ func _check_particle_refresh_and_restart() -> void:
 		return
 	await story.click(pause.get_node("%RestartButton") as Button)
 	await story.battle_idle()
-	story.check(_particles_freed() and _particle_spawns.size() == 2
+	story.check(_particles_freed() and _spawns_with_texture(THORN).size() == 2
 		and story.battle.simulation.snapshot().turn_number == 0,
 		"Restart removes every old particle scene and does not replay discarded statuses")
 
 
 func _observe_particles() -> void:
 	_particle_spawns.clear()
-	_trajectory_spawns.clear()
 	story.battle.child_entered_tree.connect(_on_particle_spawned)
+
+
+func _spawns_with_texture(texture: Texture2D) -> Array[Dictionary]:
+	var matches: Array[Dictionary] = []
+	for spawn: Dictionary in _particle_spawns:
+		if spawn["texture"] == texture:
+			matches.append(spawn)
+	return matches
 
 
 func _check_gpu_attack_and_form_effects() -> void:
 	await story.start_battle(StoryBattle.training())
 	_observe_particles()
 	await story.answer()
-	story.check(_trajectory_spawns.size() == 2 and _particle_spawns.is_empty(),
-		"An ordinary hit uses GPU emitters for both its dash streaks and impact burst")
-	var dash: ShaderMaterial = _trajectory_spawns[0]["material"] as ShaderMaterial
-	var impact: ShaderMaterial = _trajectory_spawns[1]["material"] as ShaderMaterial
-	story.check(_trajectory_spawns[0]["count"] == 4 and _trajectory_spawns[1]["count"] == 9
-		and dash != impact and dash.get_shader_parameter("pattern") == Constants.ParticlePattern.DASH
-		and impact.get_shader_parameter("pattern") == Constants.ParticlePattern.IMPACT,
-		"Dash and impact share a GPU shader but retain independent material parameters and particle counts")
-	var origin: Vector2 = story.battle.player.home_effect_position()
-	var target: Vector2 = story.battle.enemies[0].home_effect_position()
-	var effect: SkillData = DR.skills["fireball"].duplicate() as SkillData
-	story.battle.skill_effect.play(effect, origin, [target], 0.5)
-	story.check(_trajectory_spawns.size() == 6, "Fireball starts GPU ember, flame, scatter and smoke emitters")
-	var ember: ShaderMaterial = _trajectory_spawns[2]["material"] as ShaderMaterial
-	var scatter: ShaderMaterial = _trajectory_spawns[4]["material"] as ShaderMaterial
-	story.check(ember.get_shader_parameter("pattern") == Constants.ParticlePattern.PROJECTILE
-		and ember.get_shader_parameter("trail_spacing") == 18.0
-		and scatter.get_shader_parameter("start_fraction") == 0.45
-		and _trajectory_spawns[2]["texture"] == BattleParticleArt.EMBER,
-		"GPU projectiles preserve fireball's authored trail texture and delayed impact timing")
-	var source: ParticleEffect = load(BattleParticleArt.TRAJECTORY_SCENE).instantiate() as ParticleEffect
-	story.check(source.process_material != ember and source.process_material != scatter
-		and (source.process_material as ShaderMaterial).get_shader_parameter("origin") == Vector2.ZERO,
-		"Configuring an emitter never writes trajectory parameters into the shared scene material")
+	if not story.check(_particle_spawns.size() == 3,
+		"An ordinary hit uses the shared directional, radial and directional GPU motions"):
+		return
+	var fragments: ParticleProcessMaterial = _particle_spawns[2]["material"] as ParticleProcessMaterial
+	story.check(_particle_spawns[0]["scene"] == _particle_spawns[2]["scene"]
+		and _particle_spawns[1]["scene"] == "res://components/effects/particles/radial_particles.tscn"
+		and _particle_spawns[0]["count"] == 10 and _particle_spawns[1]["count"] == 10
+		and _particle_spawns[2]["count"] == 10 and fragments != null,
+		"Approach and fragments reuse one saved cone scene; the hit reuses the radial scene")
+	story.check(DR.skills["basic_attack"].effect_type == Constants.SkillEffectType.IMPACT
+		and _particle_spawns[1]["texture"] == IMPACT
+		and _particle_spawns[2]["texture"] == SPEED_STREAK,
+		"A plain hit uses an impact flash and streak fragments, never the default lightning texture")
+	story.check(DR.skills["lightning"].effect_type == Constants.SkillEffectType.LIGHTNING
+		and DR.skills["lightning"].cast_texture == LIGHTNING,
+		"Explicit lightning keeps its serialized effect type and lightning artwork")
+	var player_contact: Vector2 = _particle_spawns[2]["player_impact"]
+	var enemy_contact: Vector2 = _particle_spawns[2]["enemy_impact"]
+	var heading: float = _particle_spawns[2]["rotation"]
+	story.check((_particle_spawns[1]["position"] as Vector2).is_equal_approx(_particle_spawns[1]["enemy_level_impact"])
+		and (_particle_spawns[2]["position"] as Vector2).is_equal_approx(_particle_spawns[2]["enemy_level_impact"])
+		and player_contact.x > story.battle.player.home_effect_position().x,
+		"The flash and fragments start at the victim only after the attacker reaches contact")
+	var ordinary: SkillData = DR.skills["basic_attack"]
+	var authored_fragments: ParticleEffect = ordinary.after_hit_scene.instantiate() as ParticleEffect
+	story.check(fragments != authored_fragments.process_material
+		and authored_fragments.amount == 10
+		and fragments.direction == Vector3.RIGHT and not _particle_spawns[2]["local_coords"],
+		"The saved emitter owns its count and native settings; world-space gravity stays downward")
+	authored_fragments.free()
+	story.check(is_zero_approx(angle_difference(heading, (enemy_contact - player_contact).angle())) and cos(heading) > 0.0
+		and fragments.spread < 90.0 and fragments.particle_flag_align_y
+		and fragments.initial_velocity_min == 340.0 and fragments.initial_velocity_max == 700.0
+		and fragments.color_ramp.gradient.get_color(0).a == 1.0,
+		"Fragments immediately fly away from the attacker in a forward-facing cone")
+	await story.answer(false)
+	if not story.check(_particle_spawns.size() == 6, "An enemy melee counter also creates an approach, flash and fragment cone"):
+		return
+	player_contact = _particle_spawns[5]["player_impact"]
+	enemy_contact = _particle_spawns[5]["enemy_impact"]
+	heading = _particle_spawns[5]["rotation"]
+	story.check((_particle_spawns[5]["position"] as Vector2).is_equal_approx(_particle_spawns[5]["player_level_impact"])
+		and is_zero_approx(angle_difference(heading, (player_contact - enemy_contact).angle())) and cos(heading) < 0.0
+		and _particle_spawns[4]["texture"] == IMPACT,
+		"Counterattack fragments originate at the player and reverse with the incoming strike")
+	var source: ParticleEffect = ordinary.hit_scene.instantiate() as ParticleEffect
+	story.check(source.process_material != _particle_spawns[1]["material"]
+		and (source.process_material as ParticleProcessMaterial).direction == Vector3.RIGHT,
+		"Placing emitters leaves their scene's authored native motion unchanged")
 	source.free()
-	story.battle.skill_effect.cancel()
-	story.battle.boss_phase_effect.transform_form(target, 0.5)
-	story.battle.boss_phase_effect.summon(target, [origin], 0.5)
-	story.battle.boss_phase_effect.attack(target, origin, BattleParticleArt.THORN, 0.5, 2.0)
-	story.check(_trajectory_spawns.size() == 12, "Form change, summon arcs and boss projectiles all create GPU emitters")
-	for spawn: Dictionary in _trajectory_spawns:
+	for spawn: Dictionary in _particle_spawns:
 		story.check(spawn["gpu"] and spawn["one_shot"] and spawn["parent"] == story.battle
-			and spawn["material"] is ShaderMaterial,
+			and (spawn["material"] is ShaderMaterial or spawn["material"] is ParticleProcessMaterial),
 			"Every attack or form particle uses an independent one-shot GPU scene under the level")
 	if DisplayServer.get_name() != "headless":
+		# Fast playback can finish in the frame that starts a real-time hit-stop.
+		# Compensate the stable story speed, not its temporary slowed value.
+		await story.until(func() -> bool: return not story.battle.hit_stop.active,
+			"Hit-stop recovers before isolated GPU sampling")
 		var viewport: SubViewport = SubViewport.new()
 		viewport.size = Vector2i(512, 512)
 		viewport.transparent_bg = true
+		viewport.world_2d = World2D.new()
 		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-		story.battle.add_child(viewport)
-		var rendered: ParticleEffect = load(BattleParticleArt.TRAJECTORY_SCENE).instantiate() as ParticleEffect
-		rendered.configure(BattleParticleArt.IMPACT, 1.0, 8, {&"pattern": Constants.ParticlePattern.RING,
-			&"origin": Vector2(256, 256), &"dimensions": Vector2.ONE * 48,
-			&"radius": Vector2.ONE * 20, &"radius_growth": Vector2.ONE * 500})
+		add_child(viewport)
+		var rendered: ParticleEffect = load("res://components/effects/particles/radial_particles.tscn").instantiate() as ParticleEffect
+		rendered.texture = IMPACT
+		rendered.place(Vector2(256, 256))
 		rendered.speed_scale = 1.0 / Engine.time_scale
 		viewport.add_child(rendered)
 		await story.frames(3)
-		RenderingServer.force_draw(false)
+		# An occluded macOS window may stop the automatic render loop. Supply a GPU
+		# frame step explicitly instead of drawing a zero-time particle frame.
+		RenderingServer.force_draw(false, 0.06)
+		await story.until(func() -> bool: return viewport.get_texture().get_image().get_used_rect().has_area(),
+			"The isolated GPU viewport finishes its first visible emission", 1.0)
 		var initial: Rect2i = viewport.get_texture().get_image().get_used_rect()
-		await story.frames(3)
-		RenderingServer.force_draw(false)
+		await get_tree().create_timer(0.12, true, false, true).timeout
+		RenderingServer.force_draw(false, 0.12)
 		var expanded: Rect2i = viewport.get_texture().get_image().get_used_rect()
 		story.check(initial.has_area() and expanded.has_area() and Vector2(expanded.size).length() > Vector2(initial.size).length(),
-			"Rendered pixels confirm the GPU shader moves and expands particles without a CPU animation loop")
+			"Rendered pixels confirm GPU expansion: %s -> %s" % [initial, expanded])
 		viewport.queue_free()
-	await story.until(_trajectories_freed, "GPU emitters clean up after completion or cancellation")
-	story.check(_particle_spawns.is_empty(), "Attack presentation creates no fabricated status application")
+		await _check_rendered_hit_directions()
+	await story.until(_particles_freed, "GPU emitters clean up after completion or cancellation")
+	story.check(_particle_spawns.size() == 6, "Attack presentation creates no fabricated status application")
 
 
-func _trajectories_freed() -> bool:
-	for spawn: Dictionary in _trajectory_spawns:
-		if (spawn["instance"] as WeakRef).get_ref() != null:
-			return false
-	return true
+func _check_phase_particle_scenes() -> void:
+	var boss: EnemyData = StoryBattle.enemy(5)
+	var next_form: EnemyData = StoryBattle.enemy(20)
+	var helper: EnemyData = StoryBattle.enemy(10)
+	boss.skills = [DR.skills["basic_attack"]]
+	boss.defense = 0
+	boss.summons = []
+	boss.phase_transition_particle = HEAL_LEAF
+	next_form.skills = [DR.skills["basic_attack"]]
+	next_form.summons = [helper]
+	next_form.phase_transition_particle = HEAL_SPARKLE
+	boss.phases = [next_form]
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([boss])]))
+	_observe_particles()
+	await story.answer()
+	var form_count: int = 0
+	var summon_count: int = 0
+	for spawn: Dictionary in _particle_spawns:
+		var path: String = spawn["scene"]
+		if path == "res://components/effects/particles/rising_particles.tscn":
+			form_count += 1
+			story.check(spawn["texture"] == HEAL_LEAF and is_equal_approx(spawn["duration"], 0.6)
+				and spawn["gpu"] and spawn["one_shot"] and spawn["parent"] == story.battle,
+				"A real form change uses a saved GPU emitter and the outgoing form's texture")
+		elif path == "res://components/effects/particles/projectile_particles.tscn":
+			summon_count += 1
+			story.check(spawn["texture"] == HEAL_SPARKLE and is_equal_approx(spawn["duration"], 0.55)
+				and spawn["gpu"] and spawn["one_shot"] and spawn["parent"] == story.battle,
+				"A real summon reuses the shared flight scene with the summoner's texture")
+	story.check(form_count == 1 and summon_count == 1 and story.battle.alive_count() == 2,
+		"Form changes and summons reuse two basic motions without extra layers or boss-specific scenes")
+	await story.until(_particles_freed, "Form and summon emitters release every layer after playback")
+	story.check(story.battle.state == Constants.BattleState.AWAITING_ANSWER,
+		"Form and summon particles leave battle input available after event playback")
+
+
+func _check_skill_particle_stages() -> void:
+	var skill: SkillData = DR.skills["fireball"]
+	await _prepare_particle_skill(skill)
+	await story.use_skill("attack")
+	if not story.check(_particle_spawns.size() == 4, "Fireball presents three skill stages and one actual burn application"):
+		return
+	var cast: ShaderMaterial = _particle_spawns[0]["material"] as ShaderMaterial
+	story.check(_particle_spawns[0]["scene"] == skill.cast_scene.resource_path
+		and _particle_spawns[1]["scene"] == skill.hit_scene.resource_path
+		and _particle_spawns[2]["scene"] == skill.after_hit_scene.resource_path
+		and _particle_spawns[0]["texture"] == FLAME and _particle_spawns[0]["count"] == 7
+		and cast.get_shader_parameter("lightning") == false
+		and cast.get_shader_parameter("trail_spacing") == 18.0,
+		"Fireball reuses the shared GPU flight scene with trailing flame PNGs")
+	story.check(_particle_spawns[1]["texture"] == skill.hit_texture
+		and _particle_spawns[2]["texture"] == skill.after_hit_texture
+		and _particle_spawns[1]["material"] is ParticleProcessMaterial
+		and _particle_spawns[2]["material"] is ParticleProcessMaterial
+		and _particle_spawns[3]["scene"] == "res://components/effects/particles/rising_particles.tscn"
+		and _particle_spawns[3]["texture"] == FLAME
+		and _particle_spawns[0]["presented_enemy_health"] == 45 and _particle_spawns[1]["presented_enemy_health"] == 45
+		and story.battle.enemy_health[0] == 43,
+		"Contact and residual particles start at the real impact event, before its health update")
+	story.check((cast.get_shader_parameter("origin") as Vector2).is_equal_approx(story.battle.player.home_effect_position())
+		and (cast.get_shader_parameter("target") as Vector2).is_equal_approx(story.battle.enemies[0].home_effect_position())
+		and (_particle_spawns[1]["position"] as Vector2).is_equal_approx(_particle_spawns[1]["enemy_level_impact"]),
+		"Flight receives source and target; hit particles are placed on the recipient")
+	await story.until(_particles_freed, "All three skill stages release their independent GPU emitters")
+
+
+func _check_independent_particle_settings() -> void:
+	var skill: SkillData = DR.skills["fireball"].duplicate() as SkillData
+	var scene: PackedScene = load("res://components/effects/particles/radial_particles.tscn") as PackedScene
+	var template: ParticleEffect = scene.instantiate() as ParticleEffect
+	var material: ParticleProcessMaterial = template.process_material as ParticleProcessMaterial
+	skill.cast_scene = scene
+	skill.hit_scene = scene
+	skill.after_hit_scene = scene
+	skill.cast_texture = HEAL_SPARKLE
+	skill.hit_texture = ICE_SHARD
+	skill.after_hit_texture = THORN
+	await _prepare_particle_skill(skill)
+	await story.use_skill("attack")
+	if not story.check(_particle_spawns.size() == 4, "All three stages reuse one saved scene; burn retains its separate application"):
+		template.free()
+		return
+	var textures: Array[Texture2D] = [HEAL_SPARKLE, ICE_SHARD, THORN]
+	for index: int in 3:
+		var spawn: Dictionary = _particle_spawns[index]
+		story.check(spawn["texture"] == textures[index] and spawn["count"] == template.amount
+			and is_equal_approx(spawn["duration"], template.lifetime)
+			and spawn["material"] != material
+			and (spawn["material"] as ParticleProcessMaterial).direction == material.direction,
+			"Stage %d changes only its texture and retains the scene's authored emission settings" % index)
+	story.check(_particle_spawns[1]["instance"] != _particle_spawns[2]["instance"]
+		and template.texture != THORN and template.texture != ICE_SHARD
+		and material.direction == Vector3.RIGHT,
+		"Overlapping hit and after-hit emissions are independent nodes without mutating their shared scene")
+	template.free()
+	await story.until(_particles_freed, "Reused native stages clean up after playback")
+
+
+func _check_disabled_particle_stages() -> void:
+	var skill: SkillData = DR.skills["fireball"].duplicate() as SkillData
+	skill.cast_scene = null
+	skill.after_hit_scene = null
+	var template: ParticleEffect = skill.hit_scene.instantiate() as ParticleEffect
+	var default_texture: Texture2D = template.texture
+	template.free()
+	skill.hit_texture = null
+	await _prepare_particle_skill(skill)
+	await story.use_skill("attack")
+	story.check(_particle_spawns.size() == 2 and _particle_spawns[0]["texture"] == default_texture
+		and _particle_spawns[1]["scene"] == "res://components/effects/particles/rising_particles.tscn"
+		and _particle_spawns[1]["texture"] == FLAME,
+		"Empty scenes disable stages; an empty texture keeps the selected scene's authored PNG")
+	story.check(story.battle.enemy_health[0] == 43 and story.battle.enemy_burn_turns[0] == 2,
+		"Disabling particle stages leaves skill damage and statuses unchanged")
+
+
+func _check_residual_outlives_action() -> void:
+	var skill: SkillData = DR.skills["fireball"].duplicate() as SkillData
+	var template: ParticleEffect = load("res://components/effects/particles/rising_particles.tscn").instantiate() as ParticleEffect
+	# Leave a clear margin for the fixture's accelerated frames after playback.
+	# This is authored once into a local scene before the action, not at launch.
+	template.lifetime = 4.0
+	var residual: PackedScene = PackedScene.new()
+	story.check(residual.pack(template) == OK, "A local residual scene packs without editing shared effect settings")
+	template.free()
+	skill.after_hit_scene = residual
+	skill.after_hit_texture = HEAL_SPARKLE
+	await _prepare_particle_skill(skill)
+	await story.use_skill("attack")
+	if not story.check(_particle_spawns.size() == 4, "A skill can select a longer residual fixture without changing burn application"):
+		return
+	story.check(is_equal_approx(_particle_spawns[2]["duration"], 4.0)
+		and (_particle_spawns[2]["instance"] as WeakRef).get_ref() != null
+		and story.battle.state == Constants.BattleState.AWAITING_ANSWER
+		and not story.battle_ui.answers.buttons[0].disabled,
+		"Battle input unlocks while the residual emitter is still alive; its lifetime adds no action pause")
+	await story.until(_particles_freed, "The longer residual emitter finishes independently of action playback")
+
+
+func _check_lightning_particle_path() -> void:
+	var skill: SkillData = DR.skills["lightning"]
+	var template: ParticleEffect = skill.cast_scene.instantiate() as ParticleEffect
+	var authored_material: ShaderMaterial = template.process_material as ShaderMaterial
+	var authored_target: Variant = authored_material.get_shader_parameter("target")
+	await _prepare_particle_skill(skill)
+	await story.use_skill("attack")
+	if not story.check(_particle_spawns.size() == 2, "Lightning uses the common cast and hit emitter with no residual stage"):
+		template.free()
+		return
+	var motion: ShaderMaterial = _particle_spawns[0]["material"] as ShaderMaterial
+	var target: Vector2 = story.battle.enemies[0].home_effect_position()
+	var start: Vector2 = Vector2(target.x - 65, 270)
+	story.check(motion.get_shader_parameter("lightning") == true
+		and motion.get_shader_parameter("source_offset") == Vector2(-65, 0)
+		and motion.get_shader_parameter("source_y") == 270.0
+		and _particle_spawns[0]["count"] == template.amount
+		and motion.get_shader_parameter("particle_count") == template.amount
+		and template.amount >= maxi(2, ceili(start.distance_to(target) / 60.0))
+		and _particle_spawns[0]["texture"] == LIGHTNING,
+		"Lightning keeps saved GPU capacity while its shader fills the overhead path at the authored spacing")
+	story.check(motion != authored_material and authored_material.get_shader_parameter("target") == authored_target,
+		"Placing lightning never writes actor positions back into the authored material")
+	template.free()
+
+
+func _check_freeze_particle_targets() -> void:
+	var skill: SkillData = DR.skills["ice"]
+	await _prepare_particle_skill(skill, "ultimate")
+	await story.use_skill("ultimate")
+	if not story.check(_particle_spawns.size() == 4, "Freeze presents three skill stages and its status through shared motions"):
+		return
+	story.check(_particle_spawns[1]["texture"] == ICE_SHARD
+		and (_particle_spawns[1]["position"] as Vector2).is_equal_approx(_particle_spawns[1]["enemy_level_impact"])
+		and _particle_spawns[3]["texture"] == ICE_SHARD
+		and (_particle_spawns[3]["position"] as Vector2).is_equal_approx(_particle_spawns[3]["enemy_level_impact"])
+		and story.battle.freeze_charges == 4,
+		"A self-protecting freeze keeps its mechanics while placing ice on opponents, not the caster")
+
+
+func _prepare_particle_skill(skill: SkillData, slot_id: String = "attack") -> void:
+	var original: SkillSlotData = PD.player.skill_slot(slot_id)
+	var slot: SkillSlotData = original.duplicate() as SkillSlotData
+	slot.skill = skill
+	slot.threshold = 1
+	PD.player.skill_slots[PD.player.skill_slots.find(original)] = slot
+	await story.start_battle(StoryBattle.training())
+	_observe_particles()
+	await story.answer()
+	_particle_spawns.clear()
+
+
+func _check_rendered_hit_directions() -> void:
+	var views: Array[SubViewport] = []
+	for heading: float in [0.0, PI]:
+		var viewport: SubViewport = SubViewport.new()
+		viewport.size = Vector2i(768, 512)
+		viewport.transparent_bg = true
+		viewport.world_2d = World2D.new()
+		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(viewport)
+		views.append(viewport)
+		var particles: ParticleEffect = DR.skills["basic_attack"].after_hit_scene.instantiate() as ParticleEffect
+		particles.texture = SPEED_STREAK
+		particles.place(Vector2(384, 256), Vector2(384, 256) + Vector2.from_angle(heading) * 100)
+		particles.speed_scale = 1.0 / Engine.time_scale
+		viewport.add_child(particles)
+	await story.frames(3)
+	RenderingServer.force_draw(false, 0.06)
+	await story.until(func() -> bool: return (views[0].get_texture().get_image().get_used_rect().has_area()
+		and views[1].get_texture().get_image().get_used_rect().has_area()),
+		"Both isolated GPU cones finish their first visible emission", 1.0)
+	var right_start: Rect2i = views[0].get_texture().get_image().get_used_rect()
+	var left_start: Rect2i = views[1].get_texture().get_image().get_used_rect()
+	await get_tree().create_timer(0.12, true, false, true).timeout
+	RenderingServer.force_draw(false, 0.12)
+	var right_end: Rect2i = views[0].get_texture().get_image().get_used_rect()
+	var left_end: Rect2i = views[1].get_texture().get_image().get_used_rect()
+	story.check(right_start.has_area() and right_end.has_area()
+		and right_end.position.x > right_start.position.x and right_end.get_center().x > 384,
+		"Rendered fragments move forwards past the victim: %s -> %s" % [right_start, right_end])
+	story.check(left_start.has_area() and left_end.has_area()
+		and left_end.end.x < left_start.end.x and left_end.get_center().x < 384,
+		"Rendered fragments reverse for an incoming hit: %s -> %s" % [left_start, left_end])
+	for viewport: SubViewport in views:
+		viewport.queue_free()
 
 
 func _particles_freed() -> bool:
@@ -431,22 +761,24 @@ func _check_shield_absorbs_hit() -> void:
 	var absorbed: BattleSimulationResult.DamageAbsorbed = story.last_result.events[1] as BattleSimulationResult.DamageAbsorbed
 	story.check(absorbed != null and absorbed.slot == Constants.BATTLE_PLAYER_SLOT and absorbed.amount == 1,
 		"The level receives the simulation's absorbed-hit event")
-	story.check(_particle_spawns.is_empty(), "An effect without a particle scene adds no implicit fallback particles")
+	story.check(_particle_spawns.size() == 14, "Shield and enemy actions add only their authored stages, without implicit status particles")
 
 
 func _check_freeze_stops_enemy() -> void:
 	PD.player.skill_slot("ultimate").skill = DR.skills["ice"]
-	story.check(DR.skills["ice"].effect_type == Constants.SkillEffectType.ICE
-		and BattleParticleArt.for_effect_type(DR.skills["ice"].effect_type) == BattleParticleArt.ICE_SHARD,
-		"The ice Resource selects the ice effect type and its particles")
 	await story.start_battle(StoryBattle.training())
+	story.check(DR.skills["ice"].effect_type == Constants.SkillEffectType.ICE
+		and DR.skills["ice"].hit_texture == ICE_SHARD,
+		"The ice Resource selects the ice effect type and its particles")
 	_observe_particles()
 	for answer: int in 5:
 		await story.answer()
 	await story.use_skill("ultimate")
 	story.check(story.battle.freeze_charges == 4, "Ultimate prepares four cancelled enemy actions")
-	story.check(_particle_spawns.size() == 1 and _particle_spawns[0]["texture"] == BattleParticleArt.ICE_SHARD
-		and (_particle_spawns[0]["position"] as Vector2).is_equal_approx(story.battle.enemies[0].home_effect_position()),
+	var ice: Array[Dictionary] = _spawns_with_texture(ICE_SHARD)
+	story.check(ice.size() == 2
+		and (ice[0]["position"] as Vector2).is_equal_approx(ice[0]["enemy_level_impact"])
+		and (ice[1]["position"] as Vector2).is_equal_approx(ice[1]["enemy_level_impact"]),
 		"The freeze Resource places its shared particles on opponents rather than its protected recipient")
 	await story.answer(false)
 	story.check(story.battle.player_health == 5 and story.battle.freeze_charges == 3, "Freeze cancels the next counterattack and spends one charge")

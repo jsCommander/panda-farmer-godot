@@ -7,8 +7,21 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_cvprq"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="6_qo0p2"]
 
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="vfx_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/toxic_puff.png" id="vfx_after_hit_texture"]
+
 [resource]
 script = ExtResource("5_cvprq")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+after_hit_scene = ExtResource("vfx_after_hit_scene")
+after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Космическая эрозия"
 description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Ослабляет одного противника: защита."
 icon_texture = ExtResource("4_rlc10")

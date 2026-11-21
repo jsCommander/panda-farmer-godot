@@ -7,9 +7,10 @@ class_name SkillData extends BaseGameData
 @export var icon: String
 @export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
-## Тип проигрываемого эффекта навыка.
-@export var effect_type: Constants.SkillEffectType
-@export var particle_texture: Texture2D
+## Audio category; particle appearance is configured independently below.
+@export var effect_type: Constants.SkillEffectType = Constants.SkillEffectType.IMPACT
+## Ranged actions keep the actor at home instead of approaching the recipient.
+@export var ranged: bool = false
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
 @export_range(0, 10000) var price: int = 0
@@ -21,6 +22,17 @@ class_name SkillData extends BaseGameData
 ## Формы призываемого питомца; вложенный ресурс навыка своей зоны.
 @export var pet: PetData
 
+@export_group("Cast particles", "cast_")
+@export var cast_scene: PackedScene
+@export var cast_texture: Texture2D
+
+@export_group("Hit particles", "hit_")
+@export var hit_scene: PackedScene
+@export var hit_texture: Texture2D
+
+@export_group("After-hit particles", "after_hit_")
+@export var after_hit_scene: PackedScene
+@export var after_hit_texture: Texture2D
 
 # --- Public ---
 

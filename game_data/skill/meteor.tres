@@ -6,8 +6,21 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/shockwave.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/scorch.tres" id="burn"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/guard.tres" id="shield"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="vfx_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="vfx_after_hit_texture"]
+
 [resource]
 script = ExtResource("1")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+after_hit_scene = ExtResource("vfx_after_hit_scene")
+after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "meteor"
 display_name = "Метеоритный дождь"
 description = "1 урон всем врагам и ещё 1 от огня после следующего ответа. Даёт 1 щита."

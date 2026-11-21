@@ -15,6 +15,11 @@
 [ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_3.png" id="pet_art_3"]
 [ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="pet_data"]
 
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+
 [sub_resource type="Resource" id="pet_form_1"]
 script = ExtResource("pet_actor")
 display_name = "Скелетик"
@@ -62,6 +67,10 @@ id = "necropolis_pet"
 
 [resource]
 script = ExtResource("4_tam0i")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
 pet = SubResource("pet")
 display_name = "Скелетик"
 description = "Один питомец: Скелетик → Костяной страж → Костяной рыцарь. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."

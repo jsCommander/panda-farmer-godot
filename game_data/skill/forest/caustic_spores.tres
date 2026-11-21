@@ -5,8 +5,21 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="poison"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/common/defense_down.tres" id="weakness"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="vfx_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/toxic_puff.png" id="vfx_after_hit_texture"]
+
 [resource]
 script = ExtResource("data")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+after_hit_scene = ExtResource("vfx_after_hit_scene")
+after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "caustic_spores"
 display_name = "Едкие споры"
 description = "Заражает здорового незаражённого врага и снижает его защиту. Яд усиливается магией."

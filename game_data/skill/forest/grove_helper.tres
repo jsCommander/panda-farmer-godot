@@ -15,6 +15,11 @@
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="pet_skill_type"]
 
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+
 [sub_resource type="Resource" id="pet_form_1"]
 script = ExtResource("pet_actor")
 display_name = "Росток"
@@ -61,6 +66,10 @@ id = "grove_pet"
 
 [resource]
 script = ExtResource("data")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
 pet = SubResource("pet")
 display_name = "Помощник чащи"
 description = "Вызывает Ростка; повторно развивает до Шиповика и Стража чащи с полным восстановлением здоровья. На третьей форме только лечит. Враги сначала атакуют питомца."

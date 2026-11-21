@@ -4,8 +4,21 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/poison.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/poison.tres" id="status"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="vfx_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_after_hit_texture"]
+
 [resource]
 script = ExtResource("data")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+after_hit_scene = ExtResource("vfx_after_hit_scene")
+after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "forest_spores"
 display_name = "Ядовитые споры"
 description = "При ранении отравляет: по 1 урону после следующих 2 ответов."

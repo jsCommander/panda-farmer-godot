@@ -10,7 +10,7 @@ enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPO
 @export var display_name: String
 @export_multiline var description: String
 @export var icon_texture: Texture2D
-## Shared one-shot particle pattern for application feedback; null means no particles.
+## Fully authored one-shot GPU effect; null disables application particles.
 @export var particle_scene: PackedScene
 @export var particle_texture: Texture2D
 ## Present the application on living opponents rather than the status recipient.

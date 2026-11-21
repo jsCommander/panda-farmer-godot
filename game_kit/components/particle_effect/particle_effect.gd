@@ -1,5 +1,10 @@
 class_name ParticleEffect extends GPUParticles2D
 
+# --- Exports ---
+
+## Orient the emitter, not its material. World-space particles keep world gravity.
+@export var directed: bool = false
+
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -23,19 +28,14 @@ func _on_finished() -> void:
 
 # --- Public ---
 
-func configure(particle_texture: Texture2D, duration: float = 0.0, count: int = 0,
-		parameters: Dictionary[StringName, Variant] = {}) -> void:
-	if particle_texture != null:
-		texture = particle_texture
-	if duration > 0.0:
-		lifetime = duration
-	if count > 0:
-		amount = count
-	if not process_material is ShaderMaterial:
+func place(origin: Vector2, target: Vector2 = Vector2.ZERO) -> void:
+	var motion: ShaderMaterial = process_material as ShaderMaterial
+	if motion != null:
+		# Scene-local trajectory materials expose only this launch geometry contract.
+		motion.set_shader_parameter(&"origin", origin)
+		motion.set_shader_parameter(&"target", target)
 		return
-	var motion: ShaderMaterial = process_material.duplicate() as ShaderMaterial
-	process_material = motion
-	motion.set_shader_parameter("texture_size", texture.get_size() if texture != null else Vector2.ONE)
-	motion.set_shader_parameter("particle_count", amount)
-	for parameter: StringName in parameters:
-		motion.set_shader_parameter(parameter, parameters[parameter])
+	var direction: Vector2 = transform.basis_xform(target - origin)
+	transform.origin = transform * origin
+	if directed and not direction.is_zero_approx():
+		rotation = direction.angle()

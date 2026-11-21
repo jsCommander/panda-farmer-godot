@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game_kit/components/particle_effect/particle_effect.gd" id="script"]
+[ext_resource type="ShaderMaterial" path="res://resources/particles/projectile.tres" id="motion"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="texture"]
+
+[node name="ProjectileParticles" type="GPUParticles2D"]
+z_index = 10
+emitting = false
+amount = 7
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+fixed_fps = 0
+visibility_rect = Rect2(-500, -500, 3000, 2000)
+texture = ExtResource("texture")
+process_material = ExtResource("motion")
+script = ExtResource("script")

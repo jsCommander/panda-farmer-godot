@@ -5,8 +5,17 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/mend.tres" id="heal"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/hint.tres" id="hint"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+
 [resource]
 script = ExtResource("1")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
 id = "renewal"
 display_name = "Добрый совет"
 description = "Восстанавливает 1 ед. здоровья и показывает верный ответ на следующие 2 хода."

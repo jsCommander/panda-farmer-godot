@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game_kit/components/particle_effect/particle_effect.gd" id="script"]
+[ext_resource type="ParticleProcessMaterial" path="res://resources/particles/rising.tres" id="motion"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="texture"]
+
+[node name="RisingParticles" type="GPUParticles2D"]
+z_index = 10
+emitting = false
+amount = 12
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+fixed_fps = 0
+visibility_rect = Rect2(-250, -350, 500, 500)
+texture = ExtResource("texture")
+process_material = ExtResource("motion")
+script = ExtResource("script")

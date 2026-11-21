@@ -2,20 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://fvlt8a4nn4ex" path="res://assets/battle/arena.svg" id="background"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
-[ext_resource type="PackedScene" path="res://components/effects/combat_effect.tscn" id="combat_effect"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_nouns.tres" id="data"]
-[ext_resource type="PackedScene" path="res://components/effects/skill_effect.tscn" id="effect"]
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_stop.tscn" id="hit_stop"]
 [ext_resource type="Script" uid="uid://b7xl3so8vvohk" path="res://levels/battle/battle_level.gd" id="level"]
 [ext_resource type="PackedScene" uid="uid://1x8kbvm6v6y4" path="res://components/ui/battle_ui.tscn" id="ui"]
-[ext_resource type="PackedScene" path="res://components/effects/boss_phase_effect.tscn" id="boss_effect"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="radial_particles"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="rising_particles"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="projectile_particles"]
 
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
 level_data = ExtResource("data")
 use_campaign_selection = true
 record_rewards = true
+radial_particles = ExtResource("radial_particles")
+rising_particles = ExtResource("rising_particles")
+projectile_particles = ExtResource("projectile_particles")
 in_battle = true
 
 [node name="Background" type="Sprite2D" parent="." index="0" unique_id=805931442]
@@ -67,16 +70,7 @@ unique_name_in_owner = true
 position = Vector2(1650, 932)
 scale = Vector2(0.68, 0.68)
 
-[node name="SkillEffect" parent="Arena" index="8" unique_id=1278128183 instance=ExtResource("effect")]
-unique_name_in_owner = true
-
-[node name="CombatEffect" parent="Arena" index="9" unique_id=910502789 instance=ExtResource("combat_effect")]
-unique_name_in_owner = true
-
-[node name="HitStop" parent="Arena" index="10" instance=ExtResource("hit_stop")]
-unique_name_in_owner = true
-
-[node name="BossPhaseEffect" parent="Arena" instance=ExtResource("boss_effect")]
+[node name="HitStop" parent="Arena" index="8" instance=ExtResource("hit_stop")]
 unique_name_in_owner = true
 
 [node name="Pet" parent="Arena" instance=ExtResource("fighter")]

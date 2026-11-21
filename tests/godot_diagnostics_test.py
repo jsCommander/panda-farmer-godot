@@ -2,6 +2,7 @@
 
 Default (also --all): import, grouped stories and persistence/dev-console/exit
 safety checks. --scene tests/battle/play_combat.tscn checks only that scene.
+Use --scene with --user-arg=--particles-only for a scene's targeted particle mode.
 Scenes remain directly runnable with Godot, without this optional log checker.
 """
 
@@ -22,6 +23,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTED_SCENES: list[str] = []
+SCENE_ARGUMENTS: list[str] = []
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 DIAGNOSTIC = re.compile(
     r"^\s*(?:(?:SCRIPT|USER|SHADER)\s+)?(?:WARNING|ERROR):"
@@ -115,7 +117,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             path = ROOT / relative.removeprefix("res://")
             self.assertTrue(path.is_file() and path.suffix == ".tscn", f"Missing scenario: {relative}")
             name = path.parent.name + "-" + path.stem
-            cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], [],
+            cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], SCENE_ARGUMENTS,
                           rf"PASS {re.escape(path.stem)}: [1-9]\d* checks, 0 failures"))
         def run_case(arguments: list[str], user_arguments: list[str]) -> tuple[subprocess.CompletedProcess[str], float]:
             started = monotonic()
@@ -152,6 +154,10 @@ if __name__ == "__main__":
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--scene", action="append", default=[], help="Audit only this Godot scenario (repeatable)")
     selection.add_argument("--all", action="store_true", help="Check every grouped scenario and safety check (the default)")
+    parser.add_argument("--user-arg", action="append", default=[], help="Extra scene argument; requires --scene (use --user-arg=--flag)")
     options = parser.parse_args()
+    if options.user_arg and not options.scene:
+        parser.error("--user-arg requires an explicit --scene")
     SELECTED_SCENES = options.scene
+    SCENE_ARGUMENTS = options.user_arg
     unittest.main(argv=[__file__])
