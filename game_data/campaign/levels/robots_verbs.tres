@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-title = "Сборочный цех"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("строить", "двигаться", "открыть дверь", "закрыть дверь", "толкать", "тянуть", "нажать кнопку", "остановиться")
-answers = PackedStringArray("build", "move", "open the door", "close the door", "push", "pull", "press the button", "stop")
-challenge_prompts = PackedStringArray("Робот толкает коробку.", "Открой дверь ключом.", "Нажми зелёную кнопку.", "Останови тележку.")
-challenge_answers = PackedStringArray("The robot pushes a box.", "Open the door with the key.", "Press the green button.", "Stop the cart.")
-master_prompts = PackedStringArray("Открой большую красную дверь.", "Медленно толкай тяжёлую коробку.", "Нажми маленькую зелёную кнопку.", "Построй новую дверь для робота.")
-master_answers = PackedStringArray("Open the big red door.", "Slowly push the heavy box.", "Press the small green button.", "Build a new door for the robot.")
-id = "robots_verbs"
+[ext_resource type="Resource" path="res://game_data/learning/topics/robots_verbs.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Сборочный цех"
 description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
-topic_tag = "Английский · глаголы"
 background_texture = ExtResource("background")
 reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("verbs")
 two_star_unlocks = Array[ExtResource("6_5mrky")]([ExtResource("7_f28rh")])
 three_star_unlocks = Array[ExtResource("6_5mrky")]([ExtResource("8_0qna2")])
 id = "robots_verbs"

@@ -53,6 +53,9 @@ func _get_configuration_warnings() -> PackedStringArray:
 func _on_points_changed() -> void:
 	if not is_instance_valid(zone_label):
 		return
+	if not Engine.is_editor_hint():
+		var errors: PackedStringArray = validate_points()
+		assert(errors.is_empty(), "Map island %s: %s" % [get_path(), "; ".join(errors)])
 	for marker: LevelMarker in _markers:
 		marker.free()
 	_markers.clear()

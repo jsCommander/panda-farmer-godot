@@ -18,8 +18,14 @@ func _ready() -> void:
 	SB.skill_equip_requested.connect(_on_skill_equip_requested)
 	SB.skill_purchase_requested.connect(_on_skill_purchase_requested)
 	SB.execute_dev_console_command.connect(_on_execute_dev_console_command)
+	SB.learning_progress_completed.connect(_on_learning_progress_completed)
 
 # --- Handlers ---
+
+func _on_learning_progress_completed(progress: Dictionary) -> void:
+	player.set_learning_progress(progress)
+	_commit()
+
 
 func _on_item_purchase_requested(id: String, slot_id: String) -> void:
 	var item: ItemData = DR.items.get(id)
@@ -153,16 +159,19 @@ func select_level(id: String) -> bool:
 	selected_level_id = id
 	selected_zone_id = zone.id
 	campaign.last_level_id = id
+	_enter_zone(zone)
 	_commit()
 	return true
 
 
 func visit_level(id: String) -> void:
 	var zone: ZoneData = DR.zone_for_level(id)
-	if zone == null or not campaign.is_level_unlocked(id) or campaign.visited_zone_ids.has(zone.id):
+	if zone == null or not campaign.is_level_unlocked(id):
 		return
-	campaign.visited_zone_ids.append(zone.id)
-	_commit()
+	var moved: bool = campaign.last_level_id != id
+	campaign.last_level_id = id
+	if _enter_zone(zone) or moved:
+		_commit()
 
 
 func selected_level() -> CampaignLevelData:
@@ -218,10 +227,19 @@ func claim_enemy_money(battle: BattleLevel, level_id: String) -> int:
 
 # --- Private ---
 
+func _enter_zone(zone: ZoneData) -> bool:
+	var changed: bool = false
+	if not campaign.visited_zone_ids.has(zone.id):
+		campaign.visited_zone_ids.append(zone.id)
+		changed = true
+	return changed
+
+
 func _matches_level(battle: BattleLevel, level_id: String) -> bool:
 	var level: CampaignLevelData = DR.level_by_id(level_id)
 	return battle != null and level != null and campaign.is_level_unlocked(level_id) \
-		and is_same(battle.waves, level.waves) and battle.question_deck == level.deck \
+		and battle.question_pool == campaign.learning_questions(level) \
+		and battle.level_id == level.id and is_same(battle.waves, level.waves) \
 		and battle.reward_money == level.reward_money and battle.player_stats == effective_stats \
 		and is_same(battle.skill_slots, player.skill_slots)
 

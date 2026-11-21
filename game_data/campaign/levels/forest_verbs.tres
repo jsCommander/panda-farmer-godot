@@ -8,33 +8,21 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" uid="uid://dy4bf70wlaarb" path="res://game_data/item/forest/spore_wand.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/caustic_spores.tres" id="reward_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-title = "Кто что делает"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("бегать", "прыгать", "есть", "пить", "спать", "расти", "смотреть", "играть")
-answers = PackedStringArray("run", "jump", "eat", "drink", "sleep", "grow", "look", "play")
-challenge_prompts = PackedStringArray("быстро бегать", "высоко прыгать", "есть яблоко", "пить воду")
-challenge_answers = PackedStringArray("run fast", "jump high", "eat an apple", "drink water")
-master_prompts = PackedStringArray("бегать по траве", "прыгать под деревом", "есть красное яблоко", "пить холодную воду")
-master_answers = PackedStringArray("run on the grass", "jump under a tree", "eat a red apple", "drink cold water")
-id = "forest_verbs"
+[ext_resource type="Resource" path="res://game_data/learning/topics/forest_verbs.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Кто что делает"
 description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
-topic_tag = "Английский · глаголы"
 background_texture = ExtResource("background")
 reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
-deck = SubResource("verbs")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_verbs"

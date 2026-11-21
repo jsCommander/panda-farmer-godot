@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_15dc2200a6312d5a9fe5"
+text = "Что безопаснее сделать перед ремонтом лампы?"
+correct_answer = "Turn off the power"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_96d83ba158ae4be44d67"
+text = "Почему тележку с колёсами легче перемещать?"
+correct_answer = "Wheels help it roll"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_d7b6c161bee979f64ede"
+text = "Что нужно заменить, если батарейка разрядилась?"
+correct_answer = "The battery"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_d9f6f98e715a67310eb6"
+text = "Чем роботу измерить расстояние до препятствия?"
+correct_answer = "A distance sensor"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_c485a987a9dad3cfc799"
+text = "Чем собрать рассыпанные железные скрепки?"
+correct_answer = "A magnet"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_5877692c2fbf1f9c76e4"
+text = "Что нужно лампе вместо разрядившегося источника питания?"
+correct_answer = "A battery"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_77e1f6f6a403e001f45b"
+text = "Какой прибор поможет проверить длину новой детали?"
+correct_answer = "A ruler"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_97ceadcc0a40219b5033"
+text = "Какие детали передают вращение, цепляясь зубцами?"
+correct_answer = "Gears"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_8fe82a389816a55246c4"
+text = "Что притягивает железные скрепки?"
+correct_answer = "A magnet"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_6da63ada5c64bea7ee02"
+text = "Что помогает тележке катиться?"
+correct_answer = "Wheels"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_ba9b883f3cb0c697f17b"
+text = "Что даёт лампе электрическую энергию?"
+correct_answer = "A battery"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_fa877f3342eee0ee9541"
+text = "Что передают сцепленные шестерёнки?"
+correct_answer = "Rotation"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_8d1eb6d2a018ef027af7"
+text = "Чем измеряют длину детали?"
+correct_answer = "A ruler"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_ef32903185d83391b117"
+text = "Как называется путь электрического тока?"
+correct_answer = "An electric circuit"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_1e610a47ceef2355bf77"
+text = "Для чего роботу нужен датчик света?"
+correct_answer = "To measure light"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_2895aab9ef0e5c14007b"
+text = "Что нужно сделать перед ремонтом прибора?"
+correct_answer = "Turn off the power"
+
+[resource]
+script = ExtResource("topic_type")
+id = "robots_quiz_master"
+title = "Как это работает · повышенная сложность"
+tags = Array[int]([7, 8])
+description = "Разбирайся в безопасном ремонте, работе колёс, батареек и датчиков. Отвечай на вопросы, выбирая английский вариант."
+instruction = "Выбери ответ на английском"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_bdfc260e1ec66d7fd985"
+text = "большой кит"
+correct_answer = "a big whale"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_5d635f6cff407ea3e890"
+text = "маленькая лодка"
+correct_answer = "a small boat"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_b81f264c2c29d5412e09"
+text = "морская ракушка"
+correct_answer = "a sea shell"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_fb0041b67e0ef6426c36"
+text = "жёлтый песок"
+correct_answer = "yellow sand"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_ddcc7e33ebe9e3d01e2f"
+text = "быстрый дельфин"
+correct_answer = "a fast dolphin"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_e0042435d104e7b3aec9"
+text = "серая акула"
+correct_answer = "a grey shark"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_5b2c4b03cfcbf42243fb"
+text = "морская черепаха"
+correct_answer = "a sea turtle"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_3b31ff3f91894e50d712"
+text = "прозрачная медуза"
+correct_answer = "a transparent jellyfish"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_1a1aaeab10b89569a1c8"
+text = "красный коралл"
+correct_answer = "a red coral"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_6f2b24bc0161cfa37d78"
+text = "большая волна"
+correct_answer = "a big wave"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_7550fd131e5b6f31a432"
+text = "маленький остров"
+correct_answer = "a small island"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_76c05b682d1622e74e26"
+text = "песчаный пляж"
+correct_answer = "a sandy beach"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_fbbb8adadedc77373f33"
+text = "У берега плывёт дельфин."
+correct_answer = "A dolphin swims near the shore."
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_dbf328b50d739090a7f9"
+text = "В море живёт акула."
+correct_answer = "A shark lives in the sea."
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_bce1e7675d92d696245c"
+text = "На пляже лежит черепаха."
+correct_answer = "A turtle lies on the beach."
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_a572f15e48aa6b71b28f"
+text = "Лодка плывёт к острову."
+correct_answer = "The boat sails to the island."
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_nouns_challenge"
+title = "Коралловый риф · сложнее"
+tags = Array[int]([0, 1, 2])
+description = "Переводи на английский морские слова с описанием: большой кит, маленькая лодка, морская ракушка, жёлтый песок."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

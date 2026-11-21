@@ -20,6 +20,7 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(950, 642), Vector2(950, 932),
 @export var level_data: CampaignLevelData
 @export var use_campaign_selection: bool = true
 @export var record_rewards: bool = true
+@export var record_learning: bool = true
 @export_group("Shared particle motions")
 @export var radial_particles: PackedScene
 @export var rising_particles: PackedScene
@@ -41,12 +42,10 @@ var level_id: String = ""
 var player_stats: CharacterData
 var skill_slots: Array[SkillSlotData] = []
 var waves: Array[BattleWaveData] = []
-var question_deck: LearningDeck
+var question_pool: Dictionary[LearningQuestion, LearningTopic] = {}
 var reward_money: int = 0
 var battle_id: int = 0
 var state: Constants.BattleState = Constants.BattleState.RESOLVING
-var entry: LearningEntry
-var options: Array[LearningEntry] = []
 var turns: int = 0
 var action_id: int = 0
 var correct_answers: int = 0
@@ -57,7 +56,8 @@ var total_damage_dealt: int = 0
 var hint_visible: bool = false
 var reward: BattleReward
 var _combat: BattleSimulationState
-var _sampler: QuestionSampler
+var _question_picker: QuestionPicker
+var _current_question: QuestionPicker.Result
 var _action_type: Constants.BattleTurnType = Constants.BattleTurnType.PLAYER_ATTACK
 var _skill_slot: int = -1
 var _opening: bool = false
@@ -73,6 +73,18 @@ var _active_action: BattleSimulationResult.SkillUsed
 var _phased: bool = false
 var _particle_effects: Array[ParticleEffect] = []
 
+var question: LearningQuestion:
+	get:
+		return _current_question.question
+var options: Array[String]:
+	get:
+		return _current_question.options
+var correct_slot: int:
+	get:
+		return _current_question.correct_slot
+var answer_revealed: bool:
+	get:
+		return hint_visible
 var player_health: int:
 	get:
 		return _combat.player.health
@@ -134,7 +146,8 @@ func _ready() -> void:
 		return
 	if selected != null:
 		level_data = selected
-		PD.visit_level(selected.id)
+	if use_campaign_selection and level_data != null:
+		PD.visit_level(level_data.id)
 	if level_data != null and level_data.background_texture != null:
 		# Keep the scene's authored coverage, regardless of the source image size.
 		var authored_size: Vector2 = background.texture.get_size() * background.scale
@@ -157,14 +170,15 @@ func _on_answer_selected(slot: int) -> void:
 		return
 	if state != Constants.BattleState.AWAITING_ANSWER or slot < 0 or slot >= options.size():
 		return
-	var correct: bool = options[slot] == entry
+	var correct: bool = slot == correct_slot
 	_action_type = Constants.BattleTurnType.PLAYER_ATTACK if correct else Constants.BattleTurnType.ENEMY_ATTACK
 	_opening = false
 	_skill_slot = -1
 	var result: BattleSimulationResult = simulation.execute_turn(_action_type)
 	_begin_result(result)
-	Log.log_info(name, "Answer %d: %s → %s (%s)" % [turns, entry.prompt,
-		options[slot].answer, "hit" if correct else "blocked"])
+	_question_picker.record_answer(correct, answer_revealed)
+	Log.log_info(name, "Answer %d: %s → %s (%s)" % [turns, question.text,
+		options[slot], "hit" if correct else "blocked"])
 	SB.answer_submitted.emit(slot, correct)
 	SB.combat_started.emit(result)
 	_present_result(result)
@@ -196,6 +210,8 @@ func _on_turn_presented(run_id: int, token: int) -> void:
 	if state != Constants.BattleState.RESOLVING:
 		return
 	_finish_playback()
+	if is_finished() and record_learning:
+		SB.learning_progress_completed.emit(get_learning_progress())
 	_publish_state()
 	if is_finished():
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
@@ -223,42 +239,21 @@ func _on_skill_preview_requested(slot: int) -> void:
 # --- Public ---
 
 func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData]) -> void:
-	if data == null or stats == null:
-		Log.log_error(name, "Assign level data and prepared player stats.")
-		return
-	var errors: PackedStringArray = data.validate()
-	errors.append_array(stats.validate())
-	var ordinary_slots: int = 0
+	assert(data != null, "BattleLevel: assign campaign level data before starting a battle.")
+	var combat: BattleSimulation = BattleSimulation.create(stats, slots, data.waves)
 	var slot_ids: Dictionary[String, bool] = {}
 	for slot: SkillSlotData in slots:
-		if slot == null:
-			errors.append("Missing slot rule.")
-			continue
-		errors.append_array(slot.validate())
-		if slot_ids.has(slot.id):
-			errors.append("Duplicate skill slot id: " + slot.id)
+		assert(not slot_ids.has(slot.id), "BattleLevel %s: duplicate skill slot id: %s" % [data.id, slot.id])
 		slot_ids[slot.id] = true
-		if slot.skill == null:
-			continue
-		errors.append_array(slot.skill.validate())
-		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			ordinary_slots += 1
-		if not slot.accepts(slot.skill):
-			errors.append("Skill does not fit this slot.")
-	if ordinary_slots != 1:
-		errors.append("Battle requires one assigned correct-answer attack slot.")
-	if not errors.is_empty():
-		Log.log_error(name, "Invalid battle: %s" % "; ".join(errors))
-		return
-	var combat: BattleSimulation = BattleSimulation.create(stats, slots, data.waves)
-	if combat == null:
-		return
+		assert(slot.accepts(slot.skill), "BattleLevel %s: assigned skill does not fit slot %s." % [data.id, slot.id])
+	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(data)
+	assert(not pool.is_empty(), "BattleLevel %s: learning question pool is empty." % data.id)
+	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), data.is_boss)
 	level_data = data
 	level_id = data.id
 	player_stats = stats
 	skill_slots = slots
 	waves = data.waves
-	question_deck = data.deck
 	reward_money = data.reward_money
 	battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
@@ -270,11 +265,9 @@ func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlot
 		_zone_access.append(PD.campaign.is_zone_unlocked(index))
 	_reset_attempt()
 	_combat = simulation.snapshot()
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.randomize()
-	_sampler = QuestionSampler.new(question_deck, rng)
-	entry = _sampler.next_entry()
-	options = _sampler.answer_options(entry)
+	_question_picker = picker
+	question_pool = pool
+	_current_question = _question_picker.get_next_question()
 	_opening = true
 	var opening: BattleSimulationResult = simulation.opening_result()
 	_begin_result(opening)
@@ -318,6 +311,15 @@ func alive_count() -> int:
 
 func is_finished() -> bool:
 	return state in [Constants.BattleState.VICTORY, Constants.BattleState.DEFEAT]
+
+
+func question_topic() -> LearningTopic:
+	return _current_question.topic
+
+
+func get_learning_progress() -> Dictionary:
+	return _question_picker.get_progress()
+
 
 # --- Private ---
 
@@ -420,8 +422,7 @@ func _finish_playback() -> void:
 	else:
 		if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
 			if _action_type == Constants.BattleTurnType.PLAYER_ATTACK:
-				entry = _sampler.next_entry()
-			options = _sampler.answer_options(entry)
+				_current_question = _question_picker.get_next_question()
 			hint_visible = simulation.consume_hint()
 		elif not hint_visible:
 			hint_visible = simulation.consume_hint()
@@ -568,10 +569,7 @@ func _emit_particles(scene: PackedScene, texture: Texture2D, origin: Vector2,
 		return null
 	var instance: Node = scene.instantiate()
 	var particles: ParticleEffect = instance as ParticleEffect
-	if particles == null:
-		Log.log_error(name, "Particle scene must have a ParticleEffect root: " + scene.resource_path)
-		instance.free()
-		return null
+	assert(particles != null, "Particle scene must have a ParticleEffect root: " + scene.resource_path)
 	if texture != null:
 		particles.texture = texture
 	particles.transform = level.global_transform.affine_inverse() * arena.global_transform * particles.transform
@@ -733,7 +731,6 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 		fighter.set_formation(FORM_FORMATION[change.slot] if _phased else _home_positions[change.slot],
 			(Vector2.ONE if phased_actor else Vector2.ONE * 0.68) if _phased else _home_scales[change.slot])
 	fighter.configure(data, change.slot)
-	fighter.set_option(null, false)
 	fighter.show_health(change.actor.health)
 	fighter.show()
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:

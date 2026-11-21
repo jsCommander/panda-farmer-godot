@@ -10,30 +10,16 @@ var _opening: BattleSimulationResult
 # --- Public ---
 
 static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Array[BattleWaveData]) -> BattleSimulation:
-	if stats == null:
-		Log.log_error("BattleSimulation", "Cannot create battle: player stats are missing.")
-		return null
-	if slots.is_empty() or slots.has(null):
-		Log.log_error("BattleSimulation", "Cannot create battle: skill slots are missing.")
-		return null
+	assert(stats != null, "BattleSimulation: player stats are missing.")
+	var stat_errors: PackedStringArray = stats.validate()
+	assert(stat_errors.is_empty(), "BattleSimulation: invalid prepared player stats: %s" % "; ".join(stat_errors))
+	assert(not slots.is_empty() and not slots.has(null), "BattleSimulation: skill slots are missing.")
 	var basic_attacks: int = 0
 	for slot: SkillSlotData in slots:
 		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER and slot.skill != null:
 			basic_attacks += 1
-	if basic_attacks != 1:
-		Log.log_error("BattleSimulation", "Cannot create battle: assign exactly one basic attack.")
-		return null
-	if waves.is_empty():
-		Log.log_error("BattleSimulation", "Cannot create battle: waves are missing.")
-		return null
-	for index: int in waves.size():
-		var wave: BattleWaveData = waves[index]
-		if wave == null or wave.enemies.is_empty() or wave.enemies.has(null):
-			Log.log_error("BattleSimulation", "Cannot create battle: wave %d is missing enemies." % index)
-			return null
-		if wave.capacity() > Constants.MAX_ENEMIES:
-			Log.log_error("BattleSimulation", "Cannot create battle: wave %d exceeds %d enemy slots." % [index, Constants.MAX_ENEMIES])
-			return null
+	assert(basic_attacks == 1, "BattleSimulation: assign exactly one basic attack.")
+	assert(not waves.is_empty(), "BattleSimulation: waves are missing.")
 	var simulation: BattleSimulation = BattleSimulation.new()
 	simulation._state.player.configure(stats, [stats.max_health], 0)
 	simulation._state.skill_slots = slots.duplicate()
@@ -48,8 +34,7 @@ static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Arr
 		simulation._state.enemy_forms.append(-1)
 		simulation._defeated.append(false)
 	var opening: BattleSimulationResult = BattleSimulationResult.new()
-	if not simulation._spawn_wave(opening):
-		return null
+	simulation._spawn_wave(opening)
 	opening.state = simulation.snapshot()
 	simulation._opening = opening
 	return simulation
@@ -359,8 +344,7 @@ func _resolve_transitions(result: BattleSimulationResult) -> void:
 			result.events.append(BattleSimulationResult.ActorChanged.new(Constants.BattleEventType.ACTOR_FORM_CHANGED,
 				slot, _state.enemies[slot], _state.enemy_forms[slot], Constants.BATTLE_NO_SLOT, previous))
 		for slot: int in forms:
-			if not _spawn_summons(slot, result):
-				return
+			_spawn_summons(slot, result)
 		return
 	if _state.wave_index + 1 == _waves.size():
 		_finish(Constants.BattleOutcome.VICTORY, result)
@@ -374,7 +358,7 @@ func _finish(outcome: Constants.BattleOutcome, result: BattleSimulationResult) -
 	result.events.append(BattleSimulationResult.BattleFinished.new(outcome))
 
 
-func _spawn_wave(result: BattleSimulationResult) -> bool:
+func _spawn_wave(result: BattleSimulationResult) -> void:
 	for slot: int in _state.enemies.size():
 		_state.enemies[slot].configure(null, [0], 0)
 		_state.enemy_sources[slot] = null
@@ -398,13 +382,12 @@ func _spawn_wave(result: BattleSimulationResult) -> bool:
 		roots.append(slot)
 	# Reserve every authored root before filling remaining slots with helpers.
 	for slot: int in roots:
-		if not _spawn_summons(slot, result):
-			return false
-	return true
+		_spawn_summons(slot, result)
 
 
 func _spawn_enemy(enemy: EnemyData, slot: int, result: BattleSimulationResult,
 		source_slot: int = Constants.BATTLE_NO_SLOT) -> void:
+	assert(slot >= 0, "BattleSimulation: no free enemy slot for %s in wave %d (source slot %d)." % [enemy.id, _state.wave_index, source_slot])
 	_state.enemy_sources[slot] = enemy
 	_state.enemy_forms[slot] = -1
 	_set_form(slot)
@@ -419,17 +402,12 @@ func _set_form(slot: int) -> void:
 	_defeated[slot] = false
 
 
-func _spawn_summons(source_slot: int, result: BattleSimulationResult) -> bool:
+func _spawn_summons(source_slot: int, result: BattleSimulationResult) -> void:
 	var source: EnemyData = _state.enemies[source_slot].data as EnemyData
 	for helper: EnemyData in source.summons:
 		var slot: int = _free_slot()
-		if slot < 0:
-			Log.log_error("BattleSimulation", "No free enemy slot for a summon from slot %d." % source_slot)
-			return false
 		_spawn_enemy(helper, slot, result, source_slot)
-		if not _spawn_summons(slot, result):
-			return false
-	return true
+		_spawn_summons(slot, result)
 
 
 func _has_next_form(slot: int) -> bool:

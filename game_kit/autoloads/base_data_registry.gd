@@ -12,9 +12,7 @@ func _find_game_data_in_path(path: String) -> Dictionary[String, BaseGameData]:
 
 func _scan_directory(path: String, result: Dictionary[String, BaseGameData]) -> void:
 	var dir: DirAccess = DirAccess.open(path)
-	if not dir:
-		Log.log_warn(name, "Cannot open directory: %s" % path)
-		return
+	assert(dir != null, "Data registry cannot open content directory: %s" % path)
 	Log.log_debug(name, "Scanning: %s" % path)
 	dir.list_dir_begin()
 	var file_name: String = dir.get_next()
@@ -32,12 +30,10 @@ func _scan_directory(path: String, result: Dictionary[String, BaseGameData]) -> 
 				file_name = dir.get_next()
 				continue
 			var res: Resource = load(load_path)
+			assert(res != null, "Data registry cannot load content resource: %s" % load_path)
 			if res is BaseGameData:
 				var id: String = res.id
-				if id.is_empty():
-					Log.log_warn(name, "Empty id in %s" % load_path)
-				elif id in result:
-					Log.log_warn(name, "Duplicate id '%s' in %s" % [id, load_path])
-				else:
-					result[id] = res
+				assert(not id.is_empty(), "Empty content id in %s" % load_path)
+				assert(not result.has(id), "Duplicate content id '%s' in %s" % [id, load_path])
+				result[id] = res
 		file_name = dir.get_next()

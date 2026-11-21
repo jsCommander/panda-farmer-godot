@@ -32,7 +32,7 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(SaveMigration.SAVE_VERSION == 7, "All supported save formats converge on V7")
+	_check(SaveMigration.SAVE_VERSION == 8, "All supported save formats converge on V8")
 	SD.music_volume = 0.35
 	SD.sfx_volume = 0.65
 	_test_v5_migration()
@@ -68,7 +68,7 @@ func _test_v5_migration() -> void:
 		and PD.campaign.level_ratings["forest_nouns"] == 3
 		and PD.campaign.last_level_id == "forest_math" and PD.campaign.encountered_enemy_ids.size() == 1,
 		"V5 migrates money, ratings, gear, skills, ordinary attack, location and codex without resetting")
-	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes V7")
+	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes V8")
 	_check(FileAccess.get_file_as_string(path + ".bak") == original,
 		"Migration retains the exact pre-migration V5 file as a backup")
 	_check(not FileAccess.file_exists(path + ".tmp"), "Successful migration leaves no temporary file")
@@ -78,7 +78,7 @@ func _test_v5_migration() -> void:
 	PD._restore_saved_state()
 	_check(PD.serialize() == current and FileAccess.get_file_as_string(path) == migrated_file
 		and FileAccess.get_file_as_string(path + ".bak") == original,
-		"The next launch reads V7 without repeating migration or replacing its source backup")
+		"The next launch reads V8 without repeating migration or replacing its source backup")
 
 
 func _test_backup_boundary() -> void:
@@ -95,7 +95,7 @@ func _test_backup_boundary() -> void:
 	var current: Dictionary = _progress(SaveMigration.SAVE_VERSION)
 	_write(path + ".bak", current)
 	PD._restore_saved_state()
-	_check(PD.serialize() == current, "A compatible V7 backup still recovers a missing primary")
+	_check(PD.serialize() == current, "A compatible V8 backup still recovers a missing primary")
 	path = _fixture()
 	legacy.coins = 1717
 	_write(path, legacy)
@@ -151,10 +151,10 @@ func _test_current_profile() -> void:
 	var primary_before: String = FileAccess.get_file_as_string(path)
 	var backup_before: String = FileAccess.get_file_as_string(path + ".bak")
 	PD._restore_saved_state()
-	_check(PD.serialize() == current, "A V7 primary retains money, ratings, purchases, slots, attack, codex and location")
+	_check(PD.serialize() == current, "A V8 primary retains money, ratings, purchases, slots, attack, codex and location")
 	_check(FileAccess.get_file_as_string(path) == primary_before
 		and FileAccess.get_file_as_string(path + ".bak") == backup_before,
-		"Loading an existing V7 save does not overwrite either save file")
+		"Loading an existing V8 save does not overwrite either save file")
 	_check_audio()
 
 
@@ -250,7 +250,7 @@ func _check_fresh(description: String) -> void:
 	var expected_json: Dictionary = JSON.parse_string(JSON.stringify(fresh.serialize()))
 	for suffix: String in ["", ".bak"]:
 		_check(SD.read_progress_file(SD.save_path + suffix) == expected_json,
-			description + " immediately creates both files with fresh V7 state")
+			description + " immediately creates both files with fresh V8 state")
 	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "Creating fresh state leaves no temporary save behind")
 
 

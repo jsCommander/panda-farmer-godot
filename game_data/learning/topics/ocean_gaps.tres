@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_e49b552dfcc7acddc1bd"
+text = "Жабрами под водой дышит ___."
+correct_answer = "fish"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_67305f6b0274ba50180a"
+text = "Боком по дну ходит ___ с клешнями."
+correct_answer = "crab"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_af139f667def3457bbfa"
+text = "На берегу лежит пустая морская ___."
+correct_answer = "shell"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_77aca49b3e501ee647f4"
+text = "Фонтан брызг выпускает огромный ___."
+correct_answer = "whale"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_42420e71cff53c79b492"
+text = "По воде на вёслах плывёт ___."
+correct_answer = "boat"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_1718360338555fbc427c"
+text = "За пляжем до горизонта тянется синее ___."
+correct_answer = "sea"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_1df943a29235b7822332"
+text = "Под ногами на пляже шуршит ___."
+correct_answer = "sand"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_8e1c91117d384fdf6bd0"
+text = "Восемь щупалец есть у ___."
+correct_answer = "octopus"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_423f35ca2245f6bd2619"
+text = "Умный морской зверь, похожий на рыбу, — это ___."
+correct_answer = "dolphin"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_379083293ee97c64f15e"
+text = "В море охотится хищная рыба с острыми зубами — ___."
+correct_answer = "shark"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_cbd4d9876af65e4484c4"
+text = "Панцирь на спине носит морская ___."
+correct_answer = "turtle"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_a75a4ca03fa2b1274e93"
+text = "Прозрачный зонтик со щупальцами — это ___."
+correct_answer = "jellyfish"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_5fab37d386270b01dc23"
+text = "В тёплом море риф строит ___."
+correct_answer = "coral"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_2823d7887e369b6bce42"
+text = "К берегу с белой пеной катится ___."
+correct_answer = "wave"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_38904bb0e63257f56f26"
+text = "Участок суши, окружённый водой, — это ___."
+correct_answer = "island"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_2f031a45d933dea466aa"
+text = "На берегу люди загорают и купаются: это ___."
+correct_answer = "beach"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_gaps"
+title = "Послание с глубины"
+tags = Array[int]([0, 4])
+description = "Узнавай морских обитателей и предметы по описанию в предложении. Заполняй пропуск подходящим английским названием."
+instruction = "Заполни пропуск английским словом"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

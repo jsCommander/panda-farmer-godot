@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_6151060120f9c3259f45"
+text = "Свеча горит и даёт ___ комнате."
+correct_answer = "light"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_4c2beb26329aee5f60f8"
+text = "Замок открывает маленький ___."
+correct_answer = "key"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_77b67f2036663173136c"
+text = "После заката наступает тёмная ___."
+correct_answer = "night"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_e886d482995843a3af50"
+text = "Скелет состоит из крепких ___."
+correct_answer = "bones"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_0c2b353d697b13ab145a"
+text = "За камнем от солнца прячется его ___."
+correct_answer = "shadow"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_c3e81603cd93dff5475e"
+text = "Высоко над воротами стоит каменная ___."
+correct_answer = "tower"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_c88dd6128a2823198181"
+text = "Над башней летает летучая ___."
+correct_answer = "bat"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_06c400b545a6ae275ff4"
+text = "Тихий прозрачный дух — это ___."
+correct_answer = "ghost"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_2b04339e6f76ba21795e"
+text = "Чтобы осветить дорогу, хранитель несёт ___."
+correct_answer = "lantern"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_b059e177e3a8ef830715"
+text = "Крепость с башнями и воротами — это ___."
+correct_answer = "castle"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_5d41ee7d6fddd629b791"
+text = "Подняться на верхний этаж помогает ___."
+correct_answer = "stairs"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_82df7721c7e382754f20"
+text = "Через ров к воротам ведёт ___."
+correct_answer = "bridge"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_2a0f531e6a58f8f3b571"
+text = "На башне громко звонит ___."
+correct_answer = "bell"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_412dcf082ac128e61bcf"
+text = "Ночью над замком светит круглая ___."
+correct_answer = "moon"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_7b4d8b60aba713a2d751"
+text = "Чтобы закрыть вход, опускают тяжёлые ___."
+correct_answer = "gate"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_a05275cec33491714242"
+text = "Твёрдая часть скелета — это ___."
+correct_answer = "bone"
+
+[resource]
+script = ExtResource("topic_type")
+id = "necropolis_gaps"
+title = "Пропавшие заклинания"
+tags = Array[int]([0, 4])
+description = "Узнавай предметы и обитателей ночного замка по смыслу предложения. Заполняй пропуск подходящим английским названием."
+instruction = "Заполни пропуск английским словом"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

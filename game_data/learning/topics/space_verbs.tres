@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_f74e37310d8b56a34c61"
+text = "летать"
+correct_answer = "fly"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_aec5de62207c80798de9"
+text = "приземляться"
+correct_answer = "land"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_08f6b54d25dbc84eaf36"
+text = "смотреть"
+correct_answer = "look"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_a2695562855abf67840a"
+text = "поворачивать"
+correct_answer = "turn"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_ae31d6e3561750066167"
+text = "исследовать"
+correct_answer = "explore"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_72c23bfcf7c6e3ac31cb"
+text = "открой дверь"
+correct_answer = "open the door"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_ddeb3edef1b19f640caf"
+text = "посмотри на звёзды"
+correct_answer = "look at the stars"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_08c8db6fcf74aadf2554"
+text = "ракета летит"
+correct_answer = "the rocket flies"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_48936c29ca4b26262ee2"
+text = "считать звёзды"
+correct_answer = "count stars"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_476669620ba0d8e32722"
+text = "наблюдать за Луной"
+correct_answer = "watch the Moon"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_1bacdc7f22205dd9edec"
+text = "надеть скафандр"
+correct_answer = "put on a spacesuit"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_92fe11796d4027b6c208"
+text = "закрыть дверь"
+correct_answer = "close the door"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_971c93666da0ae844244"
+text = "запустить ракету"
+correct_answer = "launch a rocket"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_5f85f96bef65a28f234e"
+text = "вернуться на Землю"
+correct_answer = "return to Earth"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_c786214fef330dbdd674"
+text = "искать планету"
+correct_answer = "look for a planet"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_a09c922b43f7350c7af5"
+text = "сфотографировать Луну"
+correct_answer = "take a photo of the Moon"
+
+[resource]
+script = ExtResource("topic_type")
+id = "space_verbs"
+title = "Полёт"
+tags = Array[int]([0, 3])
+description = "Учи английские действия и команды в космосе: летать, приземляться, исследовать, посмотри на звёзды. Переводи с русского."
+instruction = "Найди перевод действия"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

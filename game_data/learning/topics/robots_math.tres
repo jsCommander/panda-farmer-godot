@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_24e17ee5e2e95a3a15ab"
+text = "8 + 7"
+correct_answer = "15"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_8e52d5a145ef2d9c2f37"
+text = "20 − 8"
+correct_answer = "12"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_b4771673aea11eed7365"
+text = "9 + 9"
+correct_answer = "18"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_4c4bbba40a07a2c77e1b"
+text = "18 − 11"
+correct_answer = "7"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_5ab6b8e2f5fbc473cea5"
+text = "1 + 2"
+correct_answer = "3"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_49ca46cf659213a70f14"
+text = "2 + 4"
+correct_answer = "6"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_56c84e74a38a7fb56517"
+text = "3 + 4"
+correct_answer = "7"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_11ac30b9818c0a01394d"
+text = "4 + 4"
+correct_answer = "8"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_65313fcafd2d092947b7"
+text = "5 + 4"
+correct_answer = "9"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_330672c50351adfbb3e5"
+text = "6 + 4"
+correct_answer = "10"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_09456455c179f7f4df42"
+text = "10 + 1"
+correct_answer = "11"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_a66fbf32e304c0c4368d"
+text = "10 + 3"
+correct_answer = "13"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_cd2d4931ddf64bcbb2f0"
+text = "10 + 4"
+correct_answer = "14"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_f75a58e4fbfc9a59b05f"
+text = "10 + 6"
+correct_answer = "16"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_e1836bb421e198c71f2d"
+text = "10 + 7"
+correct_answer = "17"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_50831f9a31258fd4aa19"
+text = "10 + 9"
+correct_answer = "19"
+
+[resource]
+script = ExtResource("topic_type")
+id = "robots_math"
+title = "Конвейер чисел"
+tags = Array[int]([5, 6])
+description = "Тренируй сложение и вычитание в пределах 20. В каждом примере одно действие; умножения пока нет."
+instruction = "Реши пример"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

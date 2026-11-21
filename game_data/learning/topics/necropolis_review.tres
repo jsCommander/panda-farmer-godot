@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_2c7adc7a3138a1b9e88e"
+text = "кость"
+correct_answer = "bone"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_9e6513059e517214d8e6"
+text = "призрак"
+correct_answer = "ghost"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_824f84b15493ec74023a"
+text = "свеча"
+correct_answer = "candle"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_f1d1a8b856d3b9c5fc09"
+text = "старый ключ"
+correct_answer = "an old key"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_5af30066f524e600b4b2"
+text = "тёмная ночь"
+correct_answer = "a dark night"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_a4f650c22a106ed13ad7"
+text = "яркий свет"
+correct_answer = "a bright light"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_76bec62281f2ab10bc92"
+text = "охранять"
+correct_answer = "guard"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_47000d822efa359ccd66"
+text = "прятаться"
+correct_answer = "hide"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_3cced01d90de03ba1231"
+text = "открытые ворота"
+correct_answer = "an open gate"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_8c1ebdb4118a312c1052"
+text = "высокая башня"
+correct_answer = "a tall tower"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_fd9a409e391c7622b215"
+text = "ворота"
+correct_answer = "gate"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "key"
+text = "ключ"
+correct_answer = "key"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_8857b6aaa837c88b6da8"
+text = "ночь"
+correct_answer = "night"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_4f8a5e2c5427beaf7ca6"
+text = "башня"
+correct_answer = "tower"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_a9bb16789ed44a8f260d"
+text = "тень"
+correct_answer = "shadow"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_cd8e40b4b363e810a3d2"
+text = "фонарь"
+correct_answer = "lantern"
+
+[resource]
+script = ExtResource("topic_type")
+id = "necropolis_review"
+title = "Владыка Некрополя"
+tags = Array[int]([0, 9])
+description = "Повтори английские названия предметов ночного замка, их признаки и действия хранителей. Переводи слова и фразы с русского."
+instruction = "Вспомни английские слова"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

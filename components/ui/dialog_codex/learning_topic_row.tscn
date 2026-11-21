@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialog_codex/learning_topic_row.gd" id="script"]
+
+[node name="LearningTopicRow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 96)
+size_flags_horizontal = 3
+theme_type_variation = &"CatalogSection"
+script = ExtResource("script")
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="TopicTitle" type="Label" parent="Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Questions" type="Label" parent="Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Answers" type="Label" parent="Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusColumn" type="HBoxContainer" parent="Columns"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Columns/StatusColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CatalogStatusLocked"
+horizontal_alignment = 1
+vertical_alignment = 1

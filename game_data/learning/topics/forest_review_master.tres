@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_3db6984df7bc5639e0d6"
+text = "маленькая белая птица"
+correct_answer = "a small white bird"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_563a52bcd8df325277fe"
+text = "прыгать по зелёной траве"
+correct_answer = "jump on green grass"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_53ec1a5fb751ef62f54f"
+text = "маленький зелёный лист"
+correct_answer = "a small green leaf"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_1cc0362dddb0ee156d85"
+text = "есть большое красное яблоко"
+correct_answer = "eat a big red apple"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "tree"
+text = "дерево"
+correct_answer = "tree"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "bird"
+text = "птица"
+correct_answer = "bird"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "flower"
+text = "цветок"
+correct_answer = "flower"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_c3ada7f4eb1f1705e153"
+text = "маленький кролик"
+correct_answer = "a small rabbit"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_be4c43d7149eed36a827"
+text = "зелёный лист"
+correct_answer = "a green leaf"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_cd2e70fb52e0fe444c4b"
+text = "красное яблоко"
+correct_answer = "a red apple"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_b8927c64884666725765"
+text = "прыгать"
+correct_answer = "jump"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_bcd1dbfb259d7fd4bd15"
+text = "пить"
+correct_answer = "drink"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_60b7b734c7dfe7b8b30d"
+text = "спать"
+correct_answer = "sleep"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_4ddfea8755e52236c3d0"
+text = "расти"
+correct_answer = "grow"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_cc3e471ad553eaca8d9b"
+text = "большое зелёное дерево"
+correct_answer = "a big green tree"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_2af93ab2184cc3586c15"
+text = "большое красное яблоко"
+correct_answer = "a big red apple"
+
+[resource]
+script = ExtResource("topic_type")
+id = "forest_review_master"
+title = "Злой древень · повышенная сложность"
+tags = Array[int]([0, 9])
+description = "Повтори английские фразы с несколькими уточнениями: маленькая белая птица, прыгать по зелёной траве. Переводи с русского."
+instruction = "Вспомни английские слова"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

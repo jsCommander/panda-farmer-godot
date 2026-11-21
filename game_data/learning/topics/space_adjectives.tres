@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_c4d59ae887b87f4caf59"
+text = "яркая звезда"
+correct_answer = "a bright star"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_5e4134371dd563e058c8"
+text = "тёмное небо"
+correct_answer = "a dark sky"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_4bfa992be22f2628a9ae"
+text = "близкая планета"
+correct_answer = "a near planet"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_2df4c716586389be73b5"
+text = "далёкая планета"
+correct_answer = "a far planet"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_58af6d87c579e5d2017e"
+text = "горячее Солнце"
+correct_answer = "the hot Sun"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_599348832b3f2fa3c5d6"
+text = "холодная луна"
+correct_answer = "a cold moon"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_7ebbc28c25c71e5bb2df"
+text = "большая ракета"
+correct_answer = "a big rocket"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_858419f89aa20ddfe189"
+text = "маленькая звезда"
+correct_answer = "a small star"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_0030ac62ff8b40d09855"
+text = "быстрая ракета"
+correct_answer = "a fast rocket"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_d4b0d69cd60cf1d5460d"
+text = "медленный спутник"
+correct_answer = "a slow satellite"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_92b2cbf779cb07b6d749"
+text = "круглая планета"
+correct_answer = "a round planet"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_f64c56d781f0131fc027"
+text = "красная планета"
+correct_answer = "a red planet"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_09955c195e1d1cc7b53a"
+text = "белый скафандр"
+correct_answer = "a white spacesuit"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_0a3398c3b278ee87170f"
+text = "тяжёлый метеорит"
+correct_answer = "a heavy meteorite"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_62601ea579adfd715597"
+text = "глубокий кратер"
+correct_answer = "a deep crater"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_6b9233bae253dbbdb567"
+text = "длинный хвост кометы"
+correct_answer = "a long comet tail"
+
+[resource]
+script = ExtResource("topic_type")
+id = "space_adjectives"
+title = "Далёкие миры"
+tags = Array[int]([0, 2])
+description = "Учи английские описания света, расстояния, размера и температуры: яркая звезда, далёкая планета, холодная луна. Переводи с русского."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

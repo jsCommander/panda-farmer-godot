@@ -36,6 +36,11 @@
 - Every scenario has a bounded wait, a clear PASS/FAIL result and a nonzero exit
   code on failure. Zero assertions is not a passing test. Inspect engine logs as
   well as exit codes; normal runs must have no warnings, errors or shutdown leaks.
+- Treat assertions from content loading or internal contracts as test failures;
+  never mute them or replace them with log-only checks to keep a scenario running.
+- Run intentional assertion-failure fixtures in separate processes and check the
+  specific assertion and failed scenario. Do not mix expected crashes into clean
+  gameplay runs or duplicate `DR` content validation in runtime test helpers.
 - Keep screenshots and logs under ignored `releases/ui-review/`. Run graphical
   checks for UI stories; headless success alone does not verify appearance.
 - Keep audio asset checks separate from game stories. Update their

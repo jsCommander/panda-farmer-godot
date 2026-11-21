@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_145f01f9dedd20b0980e"
+text = "быстрый маленький робот"
+correct_answer = "a fast small robot"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_e57e157f07079d353f39"
+text = "тяжёлая металлическая коробка"
+correct_answer = "a heavy metal box"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_6f3897dd7c99f2ec0df6"
+text = "новая красная дверь"
+correct_answer = "a new red door"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_07eb9bd52f8638b6f4aa"
+text = "холодная чистая вода"
+correct_answer = "cold clean water"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_2bdda296f0c817198625"
+text = "медленный большой робот"
+correct_answer = "a slow big robot"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_1d68ceebe4a39d2e43dd"
+text = "маленький синий робот"
+correct_answer = "a small blue robot"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_72c273e1a1612fd8fdbe"
+text = "большая квадратная коробка"
+correct_answer = "a big square box"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_bba12eab0554bb6b8a62"
+text = "лёгкая пустая коробка"
+correct_answer = "a light empty box"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_18ce00e23203e936067d"
+text = "яркая зелёная лампа"
+correct_answer = "a bright green lamp"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_cb96235dc8c9e0848834"
+text = "маленькая круглая кнопка"
+correct_answer = "a small round button"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_10473efd7c20c08c8302"
+text = "длинный чёрный провод"
+correct_answer = "a long black wire"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_f73a1cc881c9a6ae634e"
+text = "короткий металлический винт"
+correct_answer = "a short metal screw"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_41080809262c3b05b1b7"
+text = "старый тяжёлый мотор"
+correct_answer = "a heavy old motor"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_c2c37c0ab290e42ad67a"
+text = "новая маленькая батарейка"
+correct_answer = "a small new battery"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_97fc2d64d2a9d4767f77"
+text = "горячая чистая вода"
+correct_answer = "hot clean water"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_67a0f45fca491704c53d"
+text = "большая грязная тележка"
+correct_answer = "a big dirty cart"
+
+[resource]
+script = ExtResource("topic_type")
+id = "robots_adjectives_challenge"
+title = "Испытательный цех · сложнее"
+tags = Array[int]([0, 2])
+description = "Переводи на английский описания с несколькими признаками: быстрый маленький робот, тяжёлая металлическая коробка."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

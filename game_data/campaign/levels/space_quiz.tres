@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-title = "Тайны космоса"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Вокруг чего вращается Земля?", "Что такое Луна?", "Какая звезда ближе всего к Земле?", "Почему на Земле сменяются день и ночь?", "Как называют человека, летящего в космос?", "Какая планета известна большими кольцами?", "Что удерживает нас на поверхности Земли?", "Что защищает космонавта снаружи корабля?")
-answers = PackedStringArray("Around the Sun", "Earth\'s natural satellite", "The Sun", "Earth rotates", "An astronaut", "Saturn", "Gravity", "A spacesuit")
-challenge_prompts = PackedStringArray("Почему Луна видна ночью?", "Сколько длится один оборот Земли вокруг Солнца?", "Почему на Луне нельзя дышать без скафандра?", "Какая сила удерживает Луну возле Земли?")
-challenge_answers = PackedStringArray("It reflects sunlight", "One year", "There is no breathable air", "Gravity")
-master_prompts = PackedStringArray("Почему на Земле бывают времена года?", "Что находится между Марсом и Юпитером?", "Почему Солнце кажется больше других звёзд?", "Как называют путь планеты вокруг звезды?")
-master_answers = PackedStringArray("Earth\'s axis is tilted", "The asteroid belt", "It is much closer", "An orbit")
-id = "space_quiz"
+[ext_resource type="Resource" path="res://game_data/learning/topics/space_quiz.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Тайны космоса"
 description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
-topic_tag = "Окружающий мир · космос"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("quiz")
 two_star_unlocks = Array[ExtResource("6_ydon8")]([ExtResource("7_qiedd")])
 three_star_unlocks = Array[ExtResource("6_ydon8")]([ExtResource("8_pi62a")])
 id = "space_quiz"

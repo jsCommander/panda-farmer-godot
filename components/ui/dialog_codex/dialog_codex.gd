@@ -4,10 +4,13 @@ extends BaseDialog
 
 const TILE: PackedScene = preload("res://components/ui/catalog_tile.tscn")
 const SKILL_DESCRIPTION: PackedScene = preload("res://components/ui/skill_description.tscn")
+const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/learning_topic_row.tscn")
 
 # --- @onready ---
 
 @onready var close_button: Button = %CloseButton
+@onready var tabs: TabContainer = %Tabs
+@onready var topic_entries: VBoxContainer = %TopicEntries
 @onready var entries: VBoxContainer = %Entries
 @onready var enemy_name: Label = %EnemyName
 @onready var enemy_portrait: TextureRect = %EnemyPortrait
@@ -26,12 +29,15 @@ var _buttons: Dictionary[String, CatalogTile] = {}
 var _zone_labels: Array[Label] = []
 var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
+var _topic_rows: Dictionary[String, LearningTopicRow] = {}
 
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	close_button.pressed.connect(func() -> void: close_dialog({}))
+	tabs.set_tab_title(0, "Противники")
+	tabs.set_tab_title(1, "Темы")
 	for zone: ZoneData in DR.campaign.zones:
 		var group: VBoxContainer = VBoxContainer.new()
 		group.add_theme_constant_override("separation", 6)
@@ -57,6 +63,12 @@ func _ready() -> void:
 				_selected_id = enemy.id
 	if _selected_id.is_empty():
 		_selected_id = _buttons.keys()[0]
+	for level: CampaignLevelData in PD.campaign.all_levels():
+		if level.topic == null or _topic_rows.has(level.topic.id):
+			continue
+		var row: LearningTopicRow = TOPIC_ROW.instantiate()
+		topic_entries.add_child(row)
+		_topic_rows[level.topic.id] = row
 	SB.player_changed.connect(_on_player_changed)
 	_refresh()
 	close_button.grab_focus()
@@ -82,6 +94,16 @@ func _refresh() -> void:
 		var enemy: EnemyData = DR.enemies[id]
 		_buttons[id].configure(enemy.texture, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
+	_refresh_topics()
+
+
+func _refresh_topics() -> void:
+	var available: Dictionary[String, bool] = {}
+	for level: CampaignLevelData in PD.campaign.all_levels():
+		if level.topic != null and PD.campaign.is_level_unlocked(level.id):
+			available[level.topic.id] = true
+	for id: String in _topic_rows:
+		_topic_rows[id].configure(DR.learning_topics[id], PD.player.question_progress, available.has(id))
 
 
 func _show_entry(id: String) -> void:

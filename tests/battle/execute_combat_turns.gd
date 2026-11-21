@@ -13,10 +13,6 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	if OS.get_cmdline_user_args().has("--failure-paths"):
-		_check_missing_combat_data()
-		await story.finish()
-		return
 	_check_command_sequence()
 	_check_skill_availability()
 	_check_ready_combo_charge()
@@ -502,31 +498,6 @@ func _check_terminal_turns() -> void:
 		"A lethal enemy turn returns defeat without any follow-up completion call")
 	story.check(defeat.state.is_finished() and defeat.state.enemies[0].health == 10 and defeat.state.turn_number == 1,
 		"Defeat gives the caller a final state rather than another turn to execute")
-
-
-func _check_missing_combat_data() -> void:
-	var stats: CharacterData = _stats()
-	var slots: Array[SkillSlotData] = [_basic_slot()]
-	var waves: Array[BattleWaveData] = [StoryBattle.wave([StoryBattle.enemy()])]
-	story.check(BattleSimulation.create(null, slots, waves) == null
-		and BattleSimulation.create(stats, [], waves) == null and BattleSimulation.create(stats, slots, []) == null,
-		"Missing player, skill slots or waves log an error and cannot create a battle")
-	var empty: BattleWaveData = BattleWaveData.new()
-	story.check(BattleSimulation.create(stats, slots, [empty]) == null,
-		"A wave without enemies logs an error and cannot create a battle")
-	var unassigned: SkillSlotData = SkillSlotData.new()
-	story.check(BattleSimulation.create(stats, [unassigned], waves) == null,
-		"A missing basic attack logs an error and cannot create a battle")
-	var too_many: Array[EnemyData] = []
-	for index: int in Constants.MAX_ENEMIES + 1:
-		too_many.append(StoryBattle.enemy())
-	story.check(BattleSimulation.create(stats, slots, [StoryBattle.wave(too_many)]) == null,
-		"A setup exceeding the available slots cannot start")
-	var cycle: EnemyData = StoryBattle.enemy()
-	cycle.summons = [cycle]
-	story.check(BattleSimulation.create(stats, slots, [StoryBattle.wave([cycle])]) == null,
-		"An invalid summon chain logs a slot exhaustion error rather than recursing indefinitely")
-	cycle.summons.clear()
 
 
 func _check_minimal_combat_data() -> void:

@@ -3,34 +3,19 @@
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_boss.tres" id="wave"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/item/forest/shepherd_hood.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/wild_growth.tres" id="reward_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-title = "Злой древень"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("дерево", "птица", "цветок", "маленький кролик", "зелёный лист", "красное яблоко", "прыгать", "пить", "спать", "расти")
-answers = PackedStringArray("tree", "bird", "flower", "a small rabbit", "a green leaf", "a red apple", "jump", "drink", "sleep", "grow")
-challenge_prompts = PackedStringArray("маленькая птица", "прыгать по траве", "зелёный лист", "есть яблоко")
-challenge_answers = PackedStringArray("a small bird", "jump on the grass", "a green leaf", "eat an apple")
-master_prompts = PackedStringArray("маленькая белая птица", "прыгать по зелёной траве", "маленький зелёный лист", "есть большое красное яблоко")
-master_answers = PackedStringArray("a small white bird", "jump on green grass", "a small green leaf", "eat a big red apple")
-id = "forest_review"
-
 [resource]
 script = ExtResource("level")
 display_name = "Злой древень"
 description = "Три формы разгневанного древня и его лесные помощники. Повторяй знакомые английские слова."
-topic_tag = "Босс · повторение английского"
 background_texture = ExtResource("background")
 reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
 is_boss = true
-deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_boss"

@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="subtraction"]
-script = ExtResource("deck")
-title = "Свет и тени"
-instruction = "Найди перевод"
-prompts = PackedStringArray("тёмная ночь", "яркая свеча", "старый ключ", "высокая башня", "тихий призрак", "длинная тень", "открытые ворота", "холодный камень")
-answers = PackedStringArray("a dark night", "a bright candle", "an old key", "a tall tower", "a quiet ghost", "a long shadow", "an open gate", "a cold stone")
-challenge_prompts = PackedStringArray()
-challenge_answers = PackedStringArray()
-master_prompts = PackedStringArray()
-master_answers = PackedStringArray()
-id = "necropolis_adjectives"
+[ext_resource type="Resource" path="res://game_data/learning/topics/necropolis_adjectives.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Свет и тени"
 description = "Описываем Некрополь: тёмный, яркий, старый, тихий и холодный."
-topic_tag = "Английский · прилагательные"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("subtraction")
 two_star_unlocks = Array[ExtResource("6_lu1l1")]([ExtResource("7_fgdw2")])
 three_star_unlocks = Array[ExtResource("6_lu1l1")]([ExtResource("8_th82o")])
 id = "necropolis_adjectives"

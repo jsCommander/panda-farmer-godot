@@ -207,7 +207,7 @@ func _check_start_selected_level() -> void:
 	await story.select_level("forest_adjectives")
 	await story.play_selected()
 	story.check(story.battle.level_id == "forest_adjectives", "Play starts the selected lesson rather than the default lesson")
-	story.check(story.battle_ui.prompt_label.text == story.battle.entry.prompt
+	story.check(story.battle_ui.prompt_label.text == story.battle.question.text
 		and not story.battle_ui.prompt_label.text.is_empty(), "Battle presents its actual learning question")
 	story.check(story.battle.player_health == 5 and story.battle.hit_damage() == 5, "Battle starts with the prepared player's stats")
 	story.check(story.battle_ui.answers.buttons.size() == 3 and not story.battle_ui.answers.buttons[0].disabled, "Player can answer using the three visible controls")

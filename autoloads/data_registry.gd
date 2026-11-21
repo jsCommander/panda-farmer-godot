@@ -10,6 +10,7 @@ var player_template: PlayerData = preload("res://game_data/player/player.tres")
 var enemies: Dictionary[String, EnemyData] = {}
 var zones: Dictionary[String, ZoneData] = {}
 var levels: Dictionary[String, CampaignLevelData] = {}
+var learning_topics: Dictionary[String, LearningTopic] = {}
 
 # --- Lifecycle ---
 
@@ -17,23 +18,23 @@ func _ready() -> void:
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/skill_effect").values():
 		if entry is SkillEffectData:
 			skill_effects[entry.id] = entry
-			for error: String in (entry as SkillEffectData).validate():
-				Log.log_error(name, error)
+			var errors: PackedStringArray = (entry as SkillEffectData).validate()
+			assert(errors.is_empty(), "Invalid skill effect %s: %s" % [entry.id, "; ".join(errors)])
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/skill").values():
 		if entry is SkillData:
 			skills[entry.id] = entry
-			for error: String in (entry as SkillData).validate():
-				Log.log_error(name, error)
+			var errors: PackedStringArray = (entry as SkillData).validate()
+			assert(errors.is_empty(), "Invalid skill %s: %s" % [entry.id, "; ".join(errors)])
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/item").values():
 		if entry is ItemData:
 			items[entry.id] = entry
-			for error: String in (entry as ItemData).validate():
-				Log.log_error(name, error)
+			var errors: PackedStringArray = (entry as ItemData).validate()
+			assert(errors.is_empty(), "Invalid item %s: %s" % [entry.id, "; ".join(errors)])
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/enemy").values():
 		if entry is EnemyData:
 			enemies[entry.id] = entry
-			for error: String in (entry as EnemyData).validate():
-				Log.log_error(name, error)
+			var errors: PackedStringArray = (entry as EnemyData).validate()
+			assert(errors.is_empty(), "Invalid enemy %s: %s" % [entry.id, "; ".join(errors)])
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/campaign/levels").values():
 		if entry is CampaignLevelData:
 			levels[entry.id] = entry
@@ -41,10 +42,15 @@ func _ready() -> void:
 		if entry is ZoneData:
 			zones[entry.id] = entry
 	campaign = load("res://game_data/campaign/main_campaign.tres")
-	for error: String in player_template.validate():
-		Log.log_error(name, error)
-	for error: String in campaign.validate():
-		Log.log_error(name, error)
+	var player_errors: PackedStringArray = player_template.validate()
+	assert(player_errors.is_empty(), "Invalid player template %s: %s" % [player_template.id, "; ".join(player_errors)])
+	var campaign_errors: PackedStringArray = campaign.validate()
+	assert(campaign_errors.is_empty(), "Invalid campaign %s: %s" % [campaign.id, "; ".join(campaign_errors)])
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/learning/topics").values():
+		if entry is LearningTopic:
+			learning_topics[entry.id] = entry
+			var errors: PackedStringArray = (entry as LearningTopic).validate()
+			assert(errors.is_empty(), "Invalid learning topic %s: %s" % [entry.id, "; ".join(errors)])
 
 # --- Public ---
 

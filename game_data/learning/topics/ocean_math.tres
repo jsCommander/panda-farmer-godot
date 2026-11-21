@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_031ae0eace7097f277ac"
+text = "10 + 2"
+correct_answer = "12"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_adf2a9d2e92648b416e9"
+text = "10 + 5"
+correct_answer = "15"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_c8e1b64238cedcc85c7b"
+text = "10 + 8"
+correct_answer = "18"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_447e8d4e003844cb857d"
+text = "10 + 10"
+correct_answer = "20"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_e7984764a81ec6077c89"
+text = "11 + 2"
+correct_answer = "13"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_0bb9c4d3635f0e611317"
+text = "12 + 2"
+correct_answer = "14"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_ab271117fdf222c336ca"
+text = "13 + 3"
+correct_answer = "16"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_d33e99340bce8295793c"
+text = "14 + 3"
+correct_answer = "17"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_d886ac442c7af888fc8a"
+text = "15 + 4"
+correct_answer = "19"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_04f9b4b24b675e3b2296"
+text = "20 − 10"
+correct_answer = "10"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_f0faceeffce0c0520bee"
+text = "19 − 10"
+correct_answer = "9"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_feb59d9118c420c3cabc"
+text = "18 − 10"
+correct_answer = "8"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_7cc86ea8b5b3690233e2"
+text = "17 − 10"
+correct_answer = "7"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_b320db0fedf5f11e07af"
+text = "16 − 10"
+correct_answer = "6"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_86d3ee881e82740c1cc6"
+text = "15 − 10"
+correct_answer = "5"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_1635589319e08804dbcb"
+text = "14 − 10"
+correct_answer = "4"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_math"
+title = "Сундуки сокровищ"
+tags = Array[int]([5, 6])
+description = "Закрепляй сложение и вычитание в пределах 20. Решай простые примеры в одно действие, без умножения и деления."
+instruction = "Реши пример"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

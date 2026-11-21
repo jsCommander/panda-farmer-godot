@@ -8,34 +8,22 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/item/forest/druid_wreath.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/forest_awakening.tres" id="reward_skill"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/contagion.tres" id="reward_skill2"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-title = "Пропавшие слова"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Дуб — это большое ___.", "На ветке дерева растёт зелёный ___.", "На яблоне созрело красное ___.", "Чтобы напиться, панда пьёт ___.", "На ветке сидит и чирикает ___.", "Морковку грызёт ушастый ___.", "На клумбе распустился красивый ___.", "На поляне под ногами растёт зелёная ___.")
-answers = PackedStringArray("tree", "leaf", "apple", "water", "bird", "rabbit", "flower", "grass")
-challenge_prompts = PackedStringArray("Среди берёз выросло высокое ___ с желудями.", "Осенью зелёный ___ желтеет и падает.", "После дождя корни впитывают ___ из почвы.", "Из бутона распускается яркий ___.")
-challenge_answers = PackedStringArray("tree", "leaf", "water", "flower")
-master_prompts = PackedStringArray("Кролик вышел на поляну и ест зелёную ___ под ногами.", "У дуба есть корни и высокий ствол: дуб — это ___.", "В ручье журчит чистая ___, которую пьёт птица.", "Из ствола в сторону растёт деревянная ___ с листьями.")
-master_answers = PackedStringArray("grass", "tree", "water", "branch")
-id = "forest_gaps"
+[ext_resource type="Resource" path="res://game_data/learning/topics/forest_gaps.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Пропавшие слова"
 description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
-topic_tag = "Английский · слово в контексте"
 background_texture = ExtResource("background")
 reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
-deck = SubResource("gaps")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill"), ExtResource("reward_skill2")])
 id = "forest_gaps"

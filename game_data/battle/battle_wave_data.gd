@@ -32,7 +32,6 @@ func _validate_enemy(enemy: EnemyData, ancestors: Array[EnemyData], errors: Pack
 	if ancestors.has(enemy):
 		errors.append("Enemy forms and summons contain a cycle: " + enemy.id)
 		return
-	errors.append_array(enemy.validate())
 	var path: Array[EnemyData] = ancestors.duplicate()
 	path.append(enemy)
 	for phase: EnemyData in enemy.phases:

@@ -191,11 +191,11 @@ func _check_use_charged_skill() -> void:
 		await story.answer()
 	story.check(not card.disabled and story.skill_activations == 0, "Four correct answers ready the skill without automatically casting it")
 	await story.capture("charged-fireball")
-	var question: LearningEntry = story.battle.entry
+	var question: LearningQuestion = story.battle.question
 	await story.use_skill("attack")
 	story.check(story.battle.enemy_health[0] == 28 and story.battle.enemy_burn_turns[0] == 2, "Fireball deals two damage and applies its burn")
 	story.check(card.disabled and story.battle.charges[card.slot] == 0, "Using the skill spends its charge")
-	story.check(story.battle.turns == 4 and story.battle.entry == question, "Skill use does not answer or replace the current question")
+	story.check(story.battle.turns == 4 and story.battle.question == question, "Skill use does not answer or replace the current question")
 
 
 func _check_summon_pet() -> void:
@@ -885,7 +885,7 @@ func _check_skill_ticks_statuses() -> void:
 	enemy.skills = [DR.skills["poison_lead"]]
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 	await story.answer(false)
-	var question: LearningEntry = story.battle.entry
+	var question: LearningQuestion = story.battle.question
 	var card: BattleSkillCard = story.skill_card("support")
 	story.check(not card.disabled and story.battle.player_health == 4 and story.battle.player_poison_turns == 2,
 		"The enemy poisons the player and readies the prepared support card")
@@ -908,7 +908,7 @@ func _check_skill_ticks_statuses() -> void:
 	await story.capture("skill-healing-playback")
 	await story.battle_idle()
 	story.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 1
-		and story.battle.turns == 1 and story.battle.entry == question,
+		and story.battle.turns == 1 and story.battle.question == question,
 		"A support skill ticks poison without answering or replacing the question")
 	story.check(story.battle_ui.panda_data.health == 4 and story.battle_ui.poison_count.text == "1",
 		"The HUD agrees with the simulation after both health events")
@@ -928,7 +928,7 @@ func _check_skill_ticks_statuses() -> void:
 func _check_restart_during_action() -> void:
 	await story.start_battle(StoryBattle.training())
 	var attempt: BattleSimulation = story.battle.simulation
-	var correct: int = story.battle.options.find(story.battle.entry)
+	var correct: int = story.battle.correct_slot
 	story.press(story.battle_ui.answers.buttons[correct])
 	story.check(story.battle.state == Constants.BattleState.RESOLVING
 		and attempt.snapshot().enemies[0].health == 45,

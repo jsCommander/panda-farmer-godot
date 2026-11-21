@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-title = "Подводная экспедиция"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("плавать", "нырять", "найти ракушку", "прятаться", "помогать", "рыба плывёт", "посмотри на кита", "открой коробку")
-answers = PackedStringArray("swim", "dive", "find a shell", "hide", "help", "the fish swims", "look at the whale", "open the box")
-challenge_prompts = PackedStringArray("Рыба прячется под лодкой.", "Кит ныряет глубоко.", "Помоги найти ракушку.", "Посмотри на плывущую рыбу.")
-challenge_answers = PackedStringArray("The fish hides under the boat.", "The whale dives deep.", "Help find a shell.", "Look at the swimming fish.")
-master_prompts = PackedStringArray("Рыба уплыла, чтобы спрятаться.", "Кит вынырнул, чтобы вдохнуть.", "Мы нашли ракушку под лодкой.", "Помоги крабу вернуться в море.")
-master_answers = PackedStringArray("The fish swam away to hide.", "The whale surfaced to breathe.", "We found a shell under the boat.", "Help the crab return to the sea.")
-id = "ocean_verbs"
+[ext_resource type="Resource" path="res://game_data/learning/topics/ocean_verbs.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Подводная экспедиция"
 description = "Ныряем, ищем ракушки и соединяем знакомые слова в короткие фразы."
-topic_tag = "Английский · глаголы и фразы"
 background_texture = ExtResource("background")
 reward_money = 50
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("verbs")
 two_star_unlocks = Array[ExtResource("6_qdcrb")]([ExtResource("7_tmo4l")])
 three_star_unlocks = Array[ExtResource("6_qdcrb")]([ExtResource("8_yyxig")])
 id = "ocean_verbs"

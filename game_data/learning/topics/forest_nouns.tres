@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "tree"
+text = "дерево"
+correct_answer = "tree"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_084d64b22fbd8148b889"
+text = "лист"
+correct_answer = "leaf"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "apple"
+text = "яблоко"
+correct_answer = "apple"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "water"
+text = "вода"
+correct_answer = "water"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "bird"
+text = "птица"
+correct_answer = "bird"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "rabbit"
+text = "кролик"
+correct_answer = "rabbit"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "flower"
+text = "цветок"
+correct_answer = "flower"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_4f6c7f7cdf84b2d41f4b"
+text = "трава"
+correct_answer = "grass"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_963e1766f75c19a2d2c5"
+text = "ветка"
+correct_answer = "branch"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_cf4381a7b3ea2cf5bc04"
+text = "камень"
+correct_answer = "stone"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_d8359c994d977fdb353f"
+text = "гриб"
+correct_answer = "mushroom"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_81bd4db0e7c4f0b839da"
+text = "куст"
+correct_answer = "bush"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_c63f8a1b9665ca4d9409"
+text = "семя"
+correct_answer = "seed"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_7b481835efe54d17462a"
+text = "корень"
+correct_answer = "root"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_aea3c21ee8083040cfc2"
+text = "белка"
+correct_answer = "squirrel"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_fd101115e0aa96eda54d"
+text = "ёж"
+correct_answer = "hedgehog"
+
+[resource]
+script = ExtResource("topic_type")
+id = "forest_nouns"
+title = "Лесная тропинка"
+tags = Array[int]([0, 1])
+description = "Учи английские названия лесных растений и животных: дерево, лист, птица, кролик. Переводи с русского на английский."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

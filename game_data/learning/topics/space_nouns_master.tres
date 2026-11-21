@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_ef457bc58ed43520a6d4"
+text = "Космонавт смотрит на Землю."
+correct_answer = "The astronaut looks at Earth."
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_1735292d9ced5e332309"
+text = "Ракета летит к Луне."
+correct_answer = "The rocket flies to the Moon."
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_58925e18d86cf8548f25"
+text = "Планета вращается вокруг звезды."
+correct_answer = "The planet orbits a star."
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_1fccc9b59e8adb4f3957"
+text = "Солнце освещает Землю."
+correct_answer = "The Sun lights Earth."
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_381a6d6a0b1355851114"
+text = "яркая комета"
+correct_answer = "a bright comet"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_f240e9d873820b2c5974"
+text = "маленький спутник"
+correct_answer = "a small satellite"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_ac85a19aec3f15381a82"
+text = "большой телескоп"
+correct_answer = "a big telescope"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_09955c195e1d1cc7b53a"
+text = "белый скафандр"
+correct_answer = "a white spacesuit"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_62601ea579adfd715597"
+text = "глубокий кратер"
+correct_answer = "a deep crater"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_6701d9337b5327bcd07a"
+text = "далёкая орбита"
+correct_answer = "a distant orbit"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_0a3398c3b278ee87170f"
+text = "тяжёлый метеорит"
+correct_answer = "a heavy meteorite"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_d0c146455ec72bb5e58a"
+text = "новый космический корабль"
+correct_answer = "a new spaceship"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_e2fa79763feb8d126d52"
+text = "Комета летит вокруг Солнца."
+correct_answer = "The comet travels around the Sun."
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_52031aa1a9af80f09926"
+text = "Спутник летит над Землёй."
+correct_answer = "The satellite flies above Earth."
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_839f1c2afeb3742c1060"
+text = "Космонавт надевает скафандр."
+correct_answer = "The astronaut puts on a spacesuit."
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_227e2674e9ea87d243b8"
+text = "На Луне много кратеров."
+correct_answer = "There are many craters on the Moon."
+
+[resource]
+script = ExtResource("topic_type")
+id = "space_nouns_master"
+title = "Космодром · повышенная сложность"
+tags = Array[int]([0, 1, 3])
+description = "Используй космические названия в английских предложениях: ракета летит к Луне, Солнце освещает Землю. Переводи с русского."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

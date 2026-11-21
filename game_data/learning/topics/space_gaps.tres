@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_feb09709639f52f72ef6"
+text = "Со стартовой площадки взлетает ___."
+correct_answer = "rocket"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_a1d80929f32b5e3c865d"
+text = "Ночью на небе мерцает далёкая ___."
+correct_answer = "star"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_29b3cece9f86d1f0b020"
+text = "Ближайший спутник Земли — ___."
+correct_answer = "moon"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_9e3bb1e4fa6683d01ef7"
+text = "Марс — это ___, а не звезда."
+correct_answer = "planet"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_df90e8fa5e36aafe1b7f"
+text = "В скафандре за борт выходит ___."
+correct_answer = "astronaut"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_c11870a7768ad0b21d27"
+text = "Днём Землю освещает ___."
+correct_answer = "Sun"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_af595726b10bed32c3a4"
+text = "Планета, на которой мы живём, — ___."
+correct_answer = "Earth"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_be495fddad16cfc6af8b"
+text = "За пределами земной атмосферы начинается ___."
+correct_answer = "space"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_1cc15f822060da1c3cdb"
+text = "Вокруг Солнца летит ледяная ___ с хвостом."
+correct_answer = "comet"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_05b756d02807e74de53c"
+text = "Искусственный ___ передаёт сигналы с орбиты."
+correct_answer = "satellite"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_209026cb784432aa0e29"
+text = "Рассмотреть далёкие звёзды помогает ___."
+correct_answer = "telescope"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_137bba5bba5b42315a6e"
+text = "Для выхода из корабля космонавт надевает ___."
+correct_answer = "spacesuit"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_b2d5a615f2bb82bf11ae"
+text = "Круглая впадина на Луне — это ___."
+correct_answer = "crater"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_90e1240029576e0d41ed"
+text = "Путь планеты вокруг звезды называется ___."
+correct_answer = "orbit"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_ab2b5bb81229d97ad934"
+text = "Камень из космоса, упавший на Землю, — это ___."
+correct_answer = "meteorite"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_65858c72fda026cc4f2f"
+text = "Космонавты живут и работают на борту: это космический ___."
+correct_answer = "spaceship"
+
+[resource]
+script = ExtResource("topic_type")
+id = "space_gaps"
+title = "Космический сигнал"
+tags = Array[int]([0, 4])
+description = "Узнавай космические объекты и участников полёта по смыслу предложения. Заполняй пропуск английским названием."
+instruction = "Заполни пропуск английским словом"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -73,6 +73,7 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.67, 0.76, 0.63, 1)
+corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
@@ -151,6 +152,54 @@ border_color = Color(0.29, 0.48, 0.33, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 
+[sub_resource type="StyleBoxFlat" id="status_learning"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.99, 0.95, 0.79, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.79, 0.45, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="status_learned"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.87, 0.95, 0.85, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.66, 0.82, 0.61, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="status_locked"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.93, 0.94, 0.92, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.81, 0.84, 0.79, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
 [resource]
 CatalogAction/base_type = &"Button"
 CatalogAction/colors/font_color = Color(1, 1, 1, 1)
@@ -176,6 +225,18 @@ CatalogSlot/styles/hover = SubResource("tile_hover")
 CatalogSlot/styles/hover_pressed = SubResource("tile_selected")
 CatalogSlot/styles/normal = SubResource("tile")
 CatalogSlot/styles/pressed = SubResource("tile_selected")
+CatalogStatus/base_type = &"Label"
+CatalogStatus/font_sizes/font_size = 24
+CatalogStatus/fonts/font = ExtResource("semibold")
+CatalogStatusLearned/base_type = &"CatalogStatus"
+CatalogStatusLearned/colors/font_color = Color(0.18, 0.38, 0.21, 1)
+CatalogStatusLearned/styles/normal = SubResource("status_learned")
+CatalogStatusLearning/base_type = &"CatalogStatus"
+CatalogStatusLearning/colors/font_color = Color(0.46, 0.34, 0.1, 1)
+CatalogStatusLearning/styles/normal = SubResource("status_learning")
+CatalogStatusLocked/base_type = &"CatalogStatus"
+CatalogStatusLocked/colors/font_color = Color(0.45, 0.49, 0.44, 1)
+CatalogStatusLocked/styles/normal = SubResource("status_locked")
 CatalogTile/base_type = &"Button"
 CatalogTile/styles/hover = SubResource("tile_hover")
 CatalogTile/styles/hover_pressed = SubResource("tile_selected")

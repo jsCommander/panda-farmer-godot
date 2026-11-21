@@ -104,6 +104,24 @@ headers below. Preserve declaration/initializer order within each section when r
 - Physics layers/masks and capability components define interactions. Do not
   branch on every concrete entity type to grant an ability.
 
+## Validation and Assertions
+
+- Validate only a concrete data contract or invariant. Do not add speculative
+  checks, validation-only factories or fallback paths for impossible internal states.
+- Invalid authored content and broken internal contracts must fail with `assert`
+  and an actionable resource ID/path or condition. Logging and then continuing,
+  silently returning or substituting defaults is not error handling for these bugs.
+- Check each contract at its owning boundary. `DR` validates authored Resources
+  during loading; battles, pickers and UI must not revalidate the same content.
+- A `validate()` result must be asserted by its owner or explicitly checked by
+  a test; do not collect errors that have no failing consumer.
+- Keep required initialization and state changes outside `assert` expressions:
+  Godot removes assertions in release builds. Check content in development/tests
+  before shipping; do not rely on release assertions to enforce gameplay rules.
+- Corrupt saves, filesystem failures and ordinary rejected player actions are
+  recoverable boundary conditions, not internal invariants. Handle them explicitly
+  at their owner; do not turn them into assertions or duplicate their checks elsewhere.
+
 ## Project Layout and Ownership
 
 Place files according to their responsibility:

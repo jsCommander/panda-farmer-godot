@@ -6,31 +6,16 @@
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss.tres" id="wave"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-title = "Кракен глубин"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("рыба", "ракушка", "осьминог", "длинный хвост", "глубокое море", "маленькая рыба", "плавать", "нырять", "найти ракушку", "рыба плывёт")
-answers = PackedStringArray("fish", "shell", "octopus", "a long tail", "a deep sea", "a small fish", "swim", "dive", "find a shell", "the fish swims")
-challenge_prompts = PackedStringArray("Маленькая рыба плывёт под лодкой.", "У кита длинный хвост.", "Осьминог прячется в глубоком море.", "Найди ракушку в песке.")
-challenge_answers = PackedStringArray("The small fish swims under the boat.", "The whale has a long tail.", "The octopus hides in the deep sea.", "Find a shell in the sand.")
-master_prompts = PackedStringArray("Кит больше рыбы, но дышит воздухом.", "Осьминог сменил цвет, чтобы спрятаться.", "Помоги рыбе вернуться в глубокую воду.", "Мы нашли ракушку там, где был краб.")
-master_answers = PackedStringArray("The whale is bigger than the fish, but breathes air.", "The octopus changed colour to hide.", "Help the fish return to deep water.", "We found a shell where the crab was.")
-id = "ocean_review"
 
 [resource]
 script = ExtResource("level")
 display_name = "Кракен глубин"
 description = "Победи кракена, повторяя слова о подводном мире."
-topic_tag = "Босс · повторение английского"
 background_texture = ExtResource("background")
 reward_money = 50
 waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
 is_boss = true
-deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("11_qmjup")]([ExtResource("12_s8tkt")])
 three_star_unlocks = Array[ExtResource("11_qmjup")]([ExtResource("13_f7kbv")])
 id = "ocean_boss"

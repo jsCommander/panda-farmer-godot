@@ -8,33 +8,21 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/item/forest/bark_guard.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/oak_wrath.tres" id="reward_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-title = "Секреты леса"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Что впитывает воду из почвы?", "Во что превращается гусеница?", "Что нужно растению для питья?", "Кто вьёт гнездо?", "Где белка может устроить дом?", "Что вырастает из жёлудя?", "Кто опыляет цветы?", "Что помогает рыбе дышать?")
-answers = PackedStringArray("Roots", "A butterfly", "Water", "A bird", "In a tree hollow", "An oak tree", "A bee", "Gills")
-challenge_prompts = PackedStringArray("Почему растение вянет без полива?", "Как корни помогают дереву во время ветра?", "Зачем пчела летит к цветку?", "Откуда появляется молодое растение?")
-challenge_answers = PackedStringArray("It needs water", "They hold it in the soil", "To collect nectar", "From a seed")
-master_prompts = PackedStringArray("Какая часть дерева держит его в земле и впитывает воду?", "Кем станет гусеница после превращения?", "Кто опыляет цветы, когда собирает нектар?", "Что помогает рыбе получать воздух из воды?")
-master_answers = PackedStringArray("Roots", "A butterfly", "A bee", "Gills")
-id = "forest_quiz"
+[ext_resource type="Resource" path="res://game_data/learning/topics/forest_quiz.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Секреты леса"
 description = "Узнай, как живут растения и животные и что помогает им расти."
-topic_tag = "Окружающий мир · природа"
 background_texture = ExtResource("background")
 reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
-deck = SubResource("quiz")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_quiz"

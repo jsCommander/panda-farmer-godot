@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="power"]
-script = ExtResource("deck")
-title = "Счёт хранителя"
-instruction = "Реши пример"
-prompts = PackedStringArray("18 + 19", "40 − 17", "6 × 8", "7 × 9", "8 × 9", "9 × 9", "28 + 9 − 13", "40 − 18 + 7", "3 × 4 + 8", "6 × 5 − 11", "10 × 9", "1 × 7")
-answers = PackedStringArray("37", "23", "48", "63", "72", "81", "24", "29", "20", "19", "90", "7")
-challenge_prompts = PackedStringArray()
-challenge_answers = PackedStringArray()
-master_prompts = PackedStringArray()
-master_answers = PackedStringArray()
-id = "necropolis_math"
+[ext_resource type="Resource" path="res://game_data/learning/topics/necropolis_math.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Счёт хранителя"
-description = "Закрепляем счёт до сорока и таблицу умножения. Впервые решаем примеры с двумя действиями."
-topic_tag = "Математика · до 40, таблица и цепочки"
+description = "Повторяем счёт в пределах двадцати и лёгкое умножение на два и пять. Без деления и цепочек действий."
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("power")
 two_star_unlocks = Array[ExtResource("6_noych")]([ExtResource("7_0ewdm")])
 three_star_unlocks = Array[ExtResource("6_noych")]([ExtResource("8_xuljd")])
 id = "necropolis_math"

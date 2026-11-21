@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "cat"
+text = "кот"
+correct_answer = "cat"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "dog"
+text = "собака"
+correct_answer = "dog"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "sheep"
+text = "овца"
+correct_answer = "sheep"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "panda"
+text = "панда"
+correct_answer = "panda"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "bird"
+text = "птица"
+correct_answer = "bird"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "fox"
+text = "лиса"
+correct_answer = "fox"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "horse"
+text = "лошадь"
+correct_answer = "horse"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "rabbit"
+text = "кролик"
+correct_answer = "rabbit"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_de33f25031e8638a4741"
+text = "корова"
+correct_answer = "cow"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_4cff71fa76fe31c5c51f"
+text = "свинья"
+correct_answer = "pig"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_ba6f9b0d768f914f9eb3"
+text = "коза"
+correct_answer = "goat"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_3f13744cb7780ee996a9"
+text = "утка"
+correct_answer = "duck"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_b2407f096576df53f004"
+text = "курица"
+correct_answer = "hen"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_83e5bbd871f22eb032d4"
+text = "мышь"
+correct_answer = "mouse"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_d717b432ec46ae864936"
+text = "медведь"
+correct_answer = "bear"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_189af9b3ab777dbb884a"
+text = "волк"
+correct_answer = "wolf"
+
+[resource]
+script = ExtResource("topic_type")
+id = "animals"
+title = "English · животные"
+tags = Array[int]([0, 1])
+description = "Учи английские названия животных: кот, собака, овца, лиса и другие. Переводи с русского на английский."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

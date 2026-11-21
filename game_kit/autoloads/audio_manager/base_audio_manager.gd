@@ -89,9 +89,7 @@ func stop_music() -> void:
 
 
 func play_sfx(id: int, pitch_variance: float = 0.0, volume: float = 1.0) -> void:
-	if not _sfx_registry.has(id):
-		Log.log_warn(name, "SFX id not registered: %d" % id)
-		return
+	assert(_sfx_registry.has(id), "SFX id not registered: %d" % id)
 	var stream: AudioStream = _sfx_registry[id]
 	var pitch: float = maxf(0.01, randf_range(1.0 - pitch_variance, 1.0 + pitch_variance))
 	var vol_db: float = linear_to_db(volume)
@@ -143,10 +141,8 @@ func _create_sfx_pool() -> void:
 
 
 func _play_music_internal(id: int, crossfade: bool = true) -> void:
+	assert(_music_registry.has(id), "Music id not registered: %d" % id)
 	if id == _current_music_id:
-		return
-	if not _music_registry.has(id):
-		Log.log_warn(name, "Music id not registered: %d" % id)
 		return
 	var stream: AudioStream = _music_registry[id]
 	if _crossfade_tween:

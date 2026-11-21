@@ -17,6 +17,8 @@ func _run() -> void:
 	_check_current_save()
 	_check_v5_migration()
 	_check_v6_migration()
+	_check_v7_migration()
+	_check_learning_history()
 	_check_versions()
 	await story.finish()
 
@@ -42,7 +44,7 @@ func _check_fields() -> void:
 
 
 func _check_current_save() -> void:
-	var saved: Dictionary = {"version": 7, "player": {"money": 123, "equipment_slots": [
+	var saved: Dictionary = {"version": 8, "player": {"money": 123, "equipment_slots": [
 		{"slot_id": "hand", "item_id": "sword"}], "skill_slots": [{"slot_id": "attack", "skill_id": "lightning"}]},
 		"campaign": {"id": "учёба", "owned_item_ids": ["sword"], "level_ratings": {"forest_nouns": 3}}}
 	var original: Dictionary = saved.duplicate(true)
@@ -65,7 +67,7 @@ func _check_v5_migration() -> void:
 	story.check(v6.version == 6 and v6.player.money == 123 and v6.player.basic_attack_id == "basic_attack"
 		and v6.campaign.owned_item_ids == ["sword"], "The explicit V5 to V6 step separates the wallet and campaign purchases")
 	var migrated: Dictionary = SaveMigration.migrate_save(saved, player, campaign, {"lightning": lightning})
-	story.check(migrated.version == 7 and migrated.player.money == 123, "Old save keeps its wallet in the current format")
+	story.check(migrated.version == 8 and migrated.player.money == 123, "Old save keeps its wallet in the current format")
 	story.check(migrated.campaign.owned_item_ids == ["sword"] and migrated.campaign.owned_skill_ids == ["lightning"], "Migration keeps paid item and skill ownership")
 	story.check(migrated.player.equipment_slots == [{"slot_id": "hand", "item_id": "sword"}]
 		and SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id").get("attack") == "lightning", "Migration keeps concrete equipment and skill assignments")
@@ -93,12 +95,58 @@ func _check_v6_migration() -> void:
 	story.check(saved == before, "V6 migration does not mutate its input")
 
 
+func _check_v7_migration() -> void:
+	var saved: Dictionary = {"version": 7, "player": {"money": 321, "equipment_slots": [
+		{"slot_id": "hand", "item_id": "sword"}], "skill_slots": [{"slot_id": "attack", "skill_id": "lightning"}]},
+		"campaign": {"owned_item_ids": ["sword"], "level_ratings": {"forest_nouns": 3}, "last_level_id": "forest_math"}}
+	var before: Dictionary = saved.duplicate(true)
+	var migrated: Dictionary = SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {})
+	story.check(migrated.version == 8 and migrated.player.money == 321 and migrated.campaign == saved.campaign,
+		"V7 keeps the wallet, campaign, purchases and location in V8")
+	story.check(migrated.player.equipment_slots == saved.player.equipment_slots
+		and migrated.player.skill_slots == saved.player.skill_slots
+		and migrated.player.question_progress == {} and migrated.player.topic_last_practiced_at == {},
+		"V7 keeps equipment and skills and starts learning without invented answers")
+	story.check(saved == before, "V7 migration does not change its source")
+
+
+func _check_learning_history() -> void:
+	var history: QuestionProgress = QuestionProgress.new()
+	history.restore({"shown_count": 10, "correct_count": 8, "last_checked_at": 123})
+	var player: PlayerData = PlayerData.new()
+	player.question_progress["en.apple"] = history
+	player.topic_last_practiced_at["fruit"] = 123
+	var saved: Dictionary = player.serialize()
+	var restored: PlayerData = PlayerData.new()
+	restored.restore(saved, CampaignData.new(), {}, {})
+	story.check(restored.question_progress["en.apple"].serialize() == {
+		"shown_count": 10, "correct_count": 8, "last_checked_at": 123}
+		and restored.topic_last_practiced_at == {"fruit": 123}, "Learning counters and practice times survive a save round trip")
+	var independent: PlayerData = player.create_state()
+	independent.question_progress["en.apple"].record(false, 456)
+	independent.topic_last_practiced_at["fruit"] = 456
+	story.check(player.question_progress["en.apple"].shown_count == 10 and player.topic_last_practiced_at["fruit"] == 123,
+		"A live player copy owns independent learning counters and dates")
+	restored.restore({"question_progress": {"broken": "not an object", "negative": {
+		"shown_count": -10, "correct_count": 20, "last_checked_at": -1}, "too_many_correct": {
+		"shown_count": 3, "correct_count": 100, "last_checked_at": 17}, "wrong_types": {
+		"shown_count": "10", "correct_count": INF, "last_checked_at": NAN}, 42: {}},
+		"topic_last_practiced_at": {"fruit": -2, "invalid": "yesterday", 42: 7}}, CampaignData.new(), {}, {})
+	story.check(not restored.question_progress.has("broken") and not restored.question_progress.has("42")
+		and restored.question_progress["negative"].serialize() == {"shown_count": 0, "correct_count": 0, "last_checked_at": 0},
+		"Malformed history is ignored and negative counts cannot create fictitious answers")
+	story.check(restored.question_progress["too_many_correct"].correct_count == 3
+		and restored.question_progress["wrong_types"].shown_count == 0
+		and restored.topic_last_practiced_at == {"fruit": 0, "invalid": 0}, "Restoration clamps correct counts and validates timestamps")
+
+
 func _check_versions() -> void:
 	story.check(SaveMigration.is_supported_save({"version": 5})
 		and SaveMigration.is_supported_save({"version": 6.0, "player": {}, "campaign": {}})
-		and SaveMigration.is_current_save({"version": 7.0, "player": {}, "campaign": {}}),
-		"V5, V6 and V7 remain readable, including version numbers parsed from JSON")
-	for saved: Dictionary in [{}, {"version": 8}, {"version": "7"}, {"version": 6.5},
+		and SaveMigration.is_supported_save({"version": 7.0, "player": {}, "campaign": {}})
+		and SaveMigration.is_current_save({"version": 8.0, "player": {}, "campaign": {}}),
+		"V5 through V8 remain readable, including version numbers parsed from JSON")
+	for saved: Dictionary in [{}, {"version": 9}, {"version": "8"}, {"version": 6.5},
 		{"version": INF}, {"version": 6, "player": []}, {"version": 7, "player": {}, "campaign": []}]:
 		story.check(not SaveMigration.is_supported_save(saved)
 			and SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {}).is_empty(),

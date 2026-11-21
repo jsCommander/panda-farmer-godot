@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-title = "Далёкие миры"
-instruction = "Найди перевод"
-prompts = PackedStringArray("яркая звезда", "тёмное небо", "близкая планета", "далёкая планета", "горячее Солнце", "холодная луна", "большая ракета", "маленькая звезда")
-answers = PackedStringArray("a bright star", "a dark sky", "a near planet", "a far planet", "the hot Sun", "a cold moon", "a big rocket", "a small star")
-challenge_prompts = PackedStringArray("маленькая яркая звезда", "большая далёкая планета", "холодная тёмная луна", "большая быстрая ракета")
-challenge_answers = PackedStringArray("a small bright star", "a big distant planet", "a cold dark moon", "a big fast rocket")
-master_prompts = PackedStringArray("Эта звезда ярче той.", "Эта планета дальше той.", "Эта луна холоднее той.", "Эта ракета больше той.")
-master_answers = PackedStringArray("This star is brighter than that one.", "This planet is farther away than that one.", "This moon is colder than that one.", "This rocket is bigger than that one.")
-id = "space_adjectives"
+[ext_resource type="Resource" path="res://game_data/learning/topics/space_adjectives.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Далёкие миры"
 description = "Учимся описывать звёзды и планеты: яркие, далёкие, горячие и холодные."
-topic_tag = "Английский · прилагательные"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("adjectives")
 two_star_unlocks = Array[ExtResource("6_a7q6p")]([ExtResource("7_e7iap")])
 three_star_unlocks = Array[ExtResource("6_a7q6p")]([ExtResource("8_dbf81")])
 id = "space_adjectives"

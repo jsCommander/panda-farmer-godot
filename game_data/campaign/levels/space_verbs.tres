@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="verbs"]
-script = ExtResource("deck")
-title = "Полёт"
-instruction = "Найди перевод действия"
-prompts = PackedStringArray("летать", "приземляться", "смотреть", "поворачивать", "исследовать", "открой дверь", "посмотри на звёзды", "ракета летит")
-answers = PackedStringArray("fly", "land", "look", "turn", "explore", "open the door", "look at the stars", "the rocket flies")
-challenge_prompts = PackedStringArray("Космонавт исследует Луну.", "Ракета приземляется на планету.", "Поверни к яркой звезде.", "Открой дверь корабля.")
-challenge_answers = PackedStringArray("The astronaut explores the Moon.", "The rocket lands on the planet.", "Turn towards the bright star.", "Open the spaceship door.")
-master_prompts = PackedStringArray("Ракета повернула, прежде чем приземлиться.", "Космонавт вышел, чтобы исследовать Луну.", "Посмотри на звёзды перед полётом.", "Закрой дверь, прежде чем корабль полетит.")
-master_answers = PackedStringArray("The rocket turned before landing.", "The astronaut went out to explore the Moon.", "Look at the stars before the flight.", "Close the door before the spaceship flies.")
-id = "space_verbs"
+[ext_resource type="Resource" path="res://game_data/learning/topics/space_verbs.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Полёт"
 description = "Летим и исследуем: используем глаголы и короткие фразы в новом мире."
-topic_tag = "Английский · глаголы и фразы"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("verbs")
 two_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("7_iae0s")])
 three_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("8_61lpi")])
 id = "space_verbs"

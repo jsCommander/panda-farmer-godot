@@ -6,6 +6,10 @@ class_name PlayerData extends CharacterData
 @export var equipment_slots: Array[EquipmentSlotData] = []
 @export var skill_slots: Array[SkillSlotData] = []
 
+# --- State ---
+
+var question_progress: Dictionary[String, QuestionProgress] = {}
+var topic_last_practiced_at: Dictionary[String, int] = {}
 
 # --- Public ---
 
@@ -35,6 +39,7 @@ func create_state() -> PlayerData:
 	var result: PlayerData = duplicate()
 	result.equipment_slots = []
 	result.skill_slots = []
+	result.set_learning_progress(learning_snapshot())
 	for slot: EquipmentSlotData in equipment_slots:
 		result.equipment_slots.append(slot.duplicate())
 	for slot: SkillSlotData in skill_slots:
@@ -93,12 +98,36 @@ func serialize() -> Dictionary:
 	var skills: Array[Dictionary] = []
 	for slot: SkillSlotData in skill_slots:
 		skills.append({"slot_id": slot.id, "skill_id": slot.skill.id if slot.skill != null else ""})
-	return {"money": money, "equipment_slots": equipment, "skill_slots": skills}
+	var saved_questions: Dictionary = {}
+	for question_id: String in question_progress:
+		saved_questions[question_id] = question_progress[question_id].serialize()
+	return {"money": money, "equipment_slots": equipment, "skill_slots": skills,
+		"question_progress": saved_questions, "topic_last_practiced_at": topic_last_practiced_at.duplicate()}
+
+
+func learning_snapshot() -> Dictionary:
+	var result: Dictionary[String, QuestionProgress] = {}
+	for question_id: String in question_progress:
+		result[question_id] = question_progress[question_id].copy()
+	return {"question_progress": result, "topic_last_practiced_at": topic_last_practiced_at.duplicate()}
+
+
+func set_learning_progress(progress: Dictionary) -> void:
+	var questions: Dictionary[String, QuestionProgress] = {}
+	questions.assign(progress.get("question_progress", {}))
+	var updated: Dictionary[String, QuestionProgress] = {}
+	for question_id: String in questions:
+		updated[question_id] = questions[question_id].copy()
+	question_progress = updated
+	var practiced_at: Dictionary[String, int] = {}
+	practiced_at.assign(progress.get("topic_last_practiced_at", {}))
+	topic_last_practiced_at = practiced_at
 
 
 func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String, ItemData],
 		skills: Dictionary[String, SkillData]) -> void:
 	money = SaveUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
+	_restore_learning(data)
 	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(data.get("equipment_slots"), "item_id")
 	for slot: EquipmentSlotData in equipment_slots:
 		var id: String = assignments.get(slot.id, slot.item_id)
@@ -113,3 +142,22 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String,
 			slot.skill = skills[id]
 		elif slot.skill == null or not campaign.owned_skill_ids.has(slot.skill.id) or not slot.accepts(slot.skill):
 			slot.skill = null
+
+# --- Private ---
+
+func _restore_learning(data: Dictionary) -> void:
+	question_progress.clear()
+	topic_last_practiced_at.clear()
+	var saved_questions: Dictionary = SaveUtils.dictionary(data.get("question_progress"))
+	for question_id: Variant in saved_questions:
+		if question_id is not String or question_id.is_empty() or question_id.length() > 100:
+			continue
+		if saved_questions[question_id] is not Dictionary:
+			continue
+		var progress: QuestionProgress = QuestionProgress.new()
+		progress.restore(saved_questions[question_id])
+		question_progress[question_id] = progress
+	var saved_topics: Dictionary = SaveUtils.dictionary(data.get("topic_last_practiced_at"))
+	for topic_id: Variant in saved_topics:
+		if topic_id is String and not topic_id.is_empty() and topic_id.length() <= 100:
+			topic_last_practiced_at[topic_id] = SaveUtils.safe_int(saved_topics[topic_id], 0, 0, QuestionProgress.MAX_TIMESTAMP)

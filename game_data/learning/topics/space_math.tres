@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_cd2d4931ddf64bcbb2f0"
+text = "10 + 4"
+correct_answer = "14"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_966f5564c551b98057c9"
+text = "12 + 3"
+correct_answer = "15"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_a7853e9ca8f2f4569615"
+text = "11 + 5"
+correct_answer = "16"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_04f9b4b24b675e3b2296"
+text = "20 − 10"
+correct_answer = "10"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_8a6ee519e3e13deefcdd"
+text = "18 − 1"
+correct_answer = "17"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_fc2527080b2180e26fd4"
+text = "17 − 4"
+correct_answer = "13"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_47ec8f5de768dd845df8"
+text = "16 − 5"
+correct_answer = "11"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_7988679d7c0a8c589185"
+text = "15 − 6"
+correct_answer = "9"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_fb466369f98da7833c22"
+text = "2 × 1"
+correct_answer = "2"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_ed99106bfff6f37264c9"
+text = "2 × 2"
+correct_answer = "4"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_8fbff1fd9e3830cd915d"
+text = "2 × 3"
+correct_answer = "6"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_dfd93259117115cd5ea7"
+text = "2 × 4"
+correct_answer = "8"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_9aae1f269c1e5909b5cb"
+text = "2 × 5"
+correct_answer = "10"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_9fc8cb435c1589e47339"
+text = "2 × 6"
+correct_answer = "12"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_1c5b2840e4335f6409e8"
+text = "2 × 7"
+correct_answer = "14"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_4e7b32ed77d349fb21a2"
+text = "2 × 8"
+correct_answer = "16"
+
+[resource]
+script = ExtResource("topic_type")
+id = "space_math"
+title = "Грузовые ракеты"
+tags = Array[int]([5, 6])
+description = "Повторяй сложение и вычитание в пределах 20. Знакомься с умножением на 2 на простых примерах; в каждом примере одно действие."
+instruction = "Реши пример"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

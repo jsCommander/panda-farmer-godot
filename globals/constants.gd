@@ -15,8 +15,16 @@ enum SkillTrigger { CORRECT_ANSWER, CORRECT_CHARGE, MISTAKE_CHARGE, COMBO_CHARGE
 enum CombatStat { NONE, STRENGTH, MAGIC, SUMMONING, DEFENSE, OUTGOING_DAMAGE, DOT_VULNERABILITY }
 enum TargetRule { FIRST_ALIVE, HIGHEST_HEALTH, LOWEST_HEALTH, UNAFFLICTED }
 enum DevConsoleCommand { RESET_PROGRESS, GRANT_RESOURCES, RESET_PURCHASES, REVEAL_CODEX, RESET_CODEX }
+enum LearningTag {
+	ENGLISH = 0, NOUNS = 1, ADJECTIVES = 2, VERBS = 3, WORDS_IN_CONTEXT = 4,
+	MATH = 5, COUNTING = 6, WORLD = 7, QUIZ = 8, REVIEW = 9,
+}
 
 # --- Constants ---
+
+const SECONDS_PER_DAY: int = 86_400
+const LEARNING_CONFIDENT_MIN_ANSWERS: int = 3
+const LEARNING_CONFIDENT_ACCURACY: float = 80.0
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"

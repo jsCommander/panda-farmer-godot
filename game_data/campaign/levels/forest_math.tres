@@ -8,33 +8,21 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" uid="uid://cfsktyma3odsh" path="res://game_data/item/forest/grove_call.tres" id="reward_item"]
 [ext_resource type="Resource" uid="uid://b6bby6i7f8v5d" path="res://game_data/skill/forest/grove_helper.tres" id="reward_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
-[sub_resource type="Resource" id="math"]
-script = ExtResource("deck")
-title = "Лесные запасы"
-instruction = "Реши пример"
-prompts = PackedStringArray("2 + 3", "7 − 3", "6 + 2", "9 − 3", "8 + 2", "10 − 3", "9 − 6", "8 − 6")
-answers = PackedStringArray("5", "4", "8", "6", "10", "7", "3", "2")
-challenge_prompts = null
-challenge_answers = null
-master_prompts = null
-master_answers = null
-id = "forest_math"
+[ext_resource type="Resource" path="res://game_data/learning/topics/forest_math.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Лесные запасы"
 description = "Помоги собрать запасы: складываем и вычитаем в пределах десяти."
-topic_tag = "Математика · счёт до 10"
 background_texture = ExtResource("background")
 reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
-deck = SubResource("math")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_math"

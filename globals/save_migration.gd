@@ -2,7 +2,7 @@ class_name SaveMigration extends RefCounted
 
 # --- Constants ---
 
-const SAVE_VERSION: int = 7
+const SAVE_VERSION: int = 8
 const LEGACY_LEVEL_IDS: Dictionary[String, String] = {
 	"meadow": "forest_nouns", "pastures": "robots_nouns",
 	"hearth": "ocean_nouns", "highlands": "space_nouns",
@@ -25,7 +25,8 @@ static func is_supported_save(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
 	if not (version is int or version is float) or not is_finite(float(version)):
 		return false
-	return version == 5 or (version == 6 and data.get("player") is Dictionary and data.get("campaign") is Dictionary) or is_current_save(data)
+	return version == 5 or ((version == 6 or version == 7) and data.get("player") is Dictionary \
+		and data.get("campaign") is Dictionary) or is_current_save(data)
 
 
 static func migrate_save(data: Dictionary, player: PlayerData, campaign: CampaignData,
@@ -35,7 +36,9 @@ static func migrate_save(data: Dictionary, player: PlayerData, campaign: Campaig
 	if is_current_save(data):
 		return data.duplicate(true)
 	var migrated: Dictionary = migrate_v5_to_v6(data, player, campaign, skills) if data.get("version") == 5 else data.duplicate(true)
-	return migrate_v6_to_v7(migrated, player)
+	if migrated.get("version") == 6:
+		migrated = migrate_v6_to_v7(migrated, player)
+	return migrate_v7_to_v8(migrated)
 
 
 static func migrate_v5_to_v6(data: Dictionary, player: PlayerData, campaign: CampaignData,
@@ -110,9 +113,21 @@ static func migrate_v6_to_v7(source: Dictionary, player: PlayerData) -> Dictiona
 					values[index] = "necropolis"
 				elif values[index] == "numbers_boss":
 					values[index] = "necropolis_boss"
-	data.version = SAVE_VERSION
+	data.version = 7
 	data.player = saved_player
 	data.campaign = saved_campaign
+	return data
+
+
+static func migrate_v7_to_v8(source: Dictionary) -> Dictionary:
+	if source.get("version") != 7:
+		return {}
+	var data: Dictionary = source.duplicate(true)
+	var saved_player: Dictionary = SaveUtils.dictionary(data.get("player"))
+	saved_player.question_progress = SaveUtils.dictionary(saved_player.get("question_progress"))
+	saved_player.topic_last_practiced_at = SaveUtils.dictionary(saved_player.get("topic_last_practiced_at"))
+	data.player = saved_player
+	data.version = SAVE_VERSION
 	return data
 
 # --- Private ---

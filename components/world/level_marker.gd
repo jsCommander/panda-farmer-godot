@@ -40,9 +40,7 @@ var _selected: bool = false
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	if level == null:
-		Log.log_error(name, "Map marker needs a CampaignLevelData resource.")
-		return
+	assert(level != null, "Map marker %s: assign a CampaignLevelData resource." % get_path())
 	pressed.connect(func() -> void: level_selected.emit(level.id))
 	mouse_entered.connect(queue_redraw)
 	mouse_exited.connect(queue_redraw)

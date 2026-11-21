@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="nouns"]
-script = ExtResource("deck")
-title = "Коралловый риф"
-instruction = "Найди перевод"
-prompts = PackedStringArray("рыба", "краб", "ракушка", "кит", "лодка", "море", "песок", "осьминог")
-answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
-challenge_prompts = PackedStringArray("большой кит", "маленькая лодка", "морская ракушка", "жёлтый песок")
-challenge_answers = PackedStringArray("a big whale", "a small boat", "a sea shell", "yellow sand")
-master_prompts = PackedStringArray("Краб прячется в песке.", "Кит плывёт под лодкой.", "Рыба живёт в море.", "Осьминог нашёл ракушку.")
-master_answers = PackedStringArray("The crab hides in the sand.", "The whale swims under the boat.", "The fish lives in the sea.", "The octopus found a shell.")
-id = "ocean_nouns"
+[ext_resource type="Resource" path="res://game_data/learning/topics/ocean_nouns.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Коралловый риф"
 description = "Встречаем морских обитателей и запоминаем их английские названия."
-topic_tag = "Английский · существительные"
 background_texture = ExtResource("background")
 reward_money = 50
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("nouns")
 two_star_unlocks = Array[ExtResource("6_crbph")]([ExtResource("7_ynl7s")])
 three_star_unlocks = Array[ExtResource("6_crbph")]([ExtResource("8_x73v0")])
 id = "ocean_nouns"

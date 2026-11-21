@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_6c1595c32e8ad91a070d"
+text = "Робот видит препятствие и закрытую ___."
+correct_answer = "door"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_df66cf9ee61cb3410318"
+text = "Для начала работы нажми зелёную ___."
+correct_answer = "button"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_8e5b15a693f362c81a84"
+text = "Вращаясь на оси, ___ помогает тележке ехать."
+correct_answer = "wheel"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_eeb90c44e502384211e9"
+text = "Механическая ___ поднимает деталь."
+correct_answer = "arm"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_9a11973655feb8185062"
+text = "Чтобы держать инструмент, робот использует механическую ___."
+correct_answer = "arm"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_54cfdfb6b2b9a40a1a76"
+text = "Вращаясь вокруг оси, круглое ___ везёт тележку."
+correct_answer = "wheel"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_ffd8eb787cd552732e0f"
+text = "Для запуска машины нужно нажать зелёную ___."
+correct_answer = "button"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_fa8ccd9b608341202754"
+text = "Чтобы отпереть замок, поверни в нём подходящий ___."
+correct_answer = "key"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_f087ec542dacd8c5d6a5"
+text = "Вместо человека детали собирает ___."
+correct_answer = "robot"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_963443b6db0a3816f546"
+text = "Чтобы тележка ехала, ей нужно круглое ___."
+correct_answer = "wheel"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_7b64ca5c1e5873979c98"
+text = "В комнату входят через ___."
+correct_answer = "door"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_2ea958d382ccbabcff16"
+text = "Для запуска нажми красную ___."
+correct_answer = "button"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_61d0928e2a63e542eeb1"
+text = "Детали хранятся в картонной ___."
+correct_answer = "box"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_1c62f275b7f477eba18b"
+text = "Детали хватает механическая ___."
+correct_answer = "arm"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_d6e89cab0aa99840b8db"
+text = "В тёмном цехе светит ___."
+correct_answer = "lamp"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_64e07736c4841df0f081"
+text = "Замок открывает подходящий ___."
+correct_answer = "key"
+
+[resource]
+script = ExtResource("topic_type")
+id = "robots_gaps_challenge"
+title = "Пробел в инструкции · сложнее"
+tags = Array[int]([0, 4])
+description = "Узнавай детали по их действию: колесо везёт тележку, рука поднимает деталь. Заполняй пропуск английским названием."
+instruction = "Заполни пропуск английским словом"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

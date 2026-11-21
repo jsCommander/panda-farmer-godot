@@ -3,6 +3,7 @@ class_name BattleAnswers extends HBoxContainer
 # --- State ---
 
 var buttons: Array[Button] = []
+var _correct_slot: int = -1
 
 
 # --- Lifecycle ---
@@ -30,15 +31,16 @@ func _ready() -> void:
 # --- Handlers ---
 
 func _on_question_changed(battle: BattleLevel) -> void:
+	_correct_slot = battle.correct_slot
 	for slot: int in buttons.size():
 		var button: Button = buttons[slot]
-		button.text = battle.options[slot].answer
+		button.text = battle.options[slot]
 		button.modulate = Color.WHITE
 		button.disabled = battle.state != Constants.BattleState.AWAITING_ANSWER
 		var font_size: int = 22 if button.text.length() > 48 else (24 if button.text.length() > 32 else (28 if button.text.length() > 18 else 36))
 		button.add_theme_font_size_override("font_size", font_size)
-	if battle.hint_visible:
-		buttons[battle.options.find(battle.entry)].modulate = preload("res://game_data/battle/default_feedback.tres").hit_color.lightened(0.35)
+	if battle.answer_revealed:
+		buttons[_correct_slot].modulate = preload("res://game_data/battle/default_feedback.tres").hit_color.lightened(0.35)
 
 
 func _on_combat_started(_result: BattleSimulationResult) -> void:

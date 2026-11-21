@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_e4b7e8b138758864d872"
+text = "высокое дерево"
+correct_answer = "a tall tree"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_be4c43d7149eed36a827"
+text = "зелёный лист"
+correct_answer = "a green leaf"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_cd2e70fb52e0fe444c4b"
+text = "красное яблоко"
+correct_answer = "a red apple"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_5b4a6334529bcf3d621a"
+text = "чистая вода"
+correct_answer = "clean water"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_74857b8a4507cc2965e6"
+text = "тонкая ветка"
+correct_answer = "a thin branch"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_5c910ab530ec97165c98"
+text = "серый камень"
+correct_answer = "a grey stone"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_a6164a45877499fe7763"
+text = "маленький гриб"
+correct_answer = "a small mushroom"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_9a3f9f66f9a1e6e42428"
+text = "зелёный куст"
+correct_answer = "a green bush"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_304bdea01ed5f559337b"
+text = "маленькое семя"
+correct_answer = "a small seed"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_55c0c0e330f837b38059"
+text = "длинный корень"
+correct_answer = "a long root"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_0d0db31b5d67b7e8ca5b"
+text = "рыжая белка"
+correct_answer = "a red squirrel"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_24b217f2ea36d62d7476"
+text = "колючий ёж"
+correct_answer = "a prickly hedgehog"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_df3cff97c59c0f55f4ed"
+text = "жёлтый цветок"
+correct_answer = "a yellow flower"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_7e45e6c931efb5e224d8"
+text = "маленькая коричневая птица"
+correct_answer = "a small brown bird"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_9e7f0ef2a2ab6729d86e"
+text = "длинная мокрая трава"
+correct_answer = "long wet grass"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_1a2916657e17dbdadce0"
+text = "молодое зелёное дерево"
+correct_answer = "a young green tree"
+
+[resource]
+script = ExtResource("topic_type")
+id = "forest_nouns_challenge"
+title = "Лесная тропинка · сложнее"
+tags = Array[int]([0, 1, 2])
+description = "Переводи на английский лесные слова с описанием: высокое дерево, зелёный лист, красное яблоко, чистая вода."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -71,6 +71,8 @@ func validate() -> PackedStringArray:
 		errors.append("Skill needs a description, icon and effects: " + id)
 	if price < 0:
 		errors.append("Skill prices cannot be negative.")
+	if not Constants.TargetRule.values().has(target_rule):
+		errors.append("Unknown target selection rule: " + id)
 	if has_effect(SkillEffectData.Kind.SUMMON):
 		if pet == null:
 			errors.append("Summoning skill requires pet data: " + id)
@@ -81,7 +83,6 @@ func validate() -> PackedStringArray:
 		if effect == null:
 			errors.append("Skill contains a null effect: " + id)
 			continue
-		errors.append_array(effect.validate())
 		damage = damage or effect.deals_damage()
 	# A slot is a player loadout rule, not a requirement of a combat skill.
 	if slot == null:
@@ -95,6 +96,4 @@ func validate() -> PackedStringArray:
 		errors.append("Attack requires damage or a summon.")
 	if ordinary_attack:
 		errors.append("Ordinary attacks cannot occupy a charged slot: " + id)
-	if not Constants.TargetRule.values().has(target_rule):
-		errors.append("Unknown target selection rule: " + id)
 	return errors

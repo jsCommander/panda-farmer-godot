@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="math"]
-script = ExtResource("deck")
-title = "Грузовые ракеты"
-instruction = "Реши пример"
-prompts = PackedStringArray("18 + 17", "40 − 16", "27 + 9", "38 − 19", "6 × 8", "7 × 8", "8 × 9", "9 × 9", "6 × 7", "7 × 9")
-answers = PackedStringArray("35", "24", "36", "19", "48", "56", "72", "81", "42", "63")
-challenge_prompts = PackedStringArray()
-challenge_answers = PackedStringArray()
-master_prompts = PackedStringArray()
-master_answers = PackedStringArray()
-id = "space_math"
+[ext_resource type="Resource" path="res://game_data/learning/topics/space_math.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Грузовые ракеты"
-description = "Считаем груз до сорока и закрепляем умножение на 6, 7, 8 и 9. Только одно действие."
-topic_tag = "Математика · до 40 и ×6–×9"
+description = "Считаем груз в пределах двадцати и знакомимся с умножением на два. В каждом примере одно действие."
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("math")
 two_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("7_ndlea")])
 three_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("8_bac1p")])
 id = "space_math"

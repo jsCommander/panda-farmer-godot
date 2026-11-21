@@ -46,6 +46,12 @@ icon = ExtResource("close")
 expand_icon = false
 theme_override_constants/icon_max_width = 40
 
+[node name="LearningTitle" type="Label" parent="LevelCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
 [node name="TopicTags" type="HFlowContainer" parent="LevelCard/Content"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -53,10 +59,10 @@ mouse_filter = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 8
 
-[node name="LevelDescription" type="Label" parent="LevelCard/Content"]
+[node name="LearningSummary" type="Label" parent="LevelCard/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 26
 autowrap_mode = 3
 
 [node name="UnlockLabel" type="Label" parent="LevelCard/Content"]

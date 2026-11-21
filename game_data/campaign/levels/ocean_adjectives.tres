@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-title = "В глубине"
-instruction = "Найди перевод"
-prompts = PackedStringArray("длинный хвост", "короткий хвост", "глубокое море", "мелкая вода", "синее море", "маленькая рыба", "большой кит", "холодная вода")
-answers = PackedStringArray("a long tail", "a short tail", "a deep sea", "shallow water", "a blue sea", "a small fish", "a big whale", "cold water")
-challenge_prompts = PackedStringArray("длинный синий хвост", "маленькая быстрая рыба", "глубокое холодное море", "большой серый кит")
-challenge_answers = PackedStringArray("a long blue tail", "a small fast fish", "a deep cold sea", "a big grey whale")
-master_prompts = PackedStringArray("Это море глубже той реки.", "Этот хвост длиннее того.", "Этот кит больше той рыбы.", "Эта вода холоднее той.")
-master_answers = PackedStringArray("This sea is deeper than that river.", "This tail is longer than that one.", "This whale is bigger than that fish.", "This water is colder than that water.")
-id = "ocean_adjectives"
+[ext_resource type="Resource" path="res://game_data/learning/topics/ocean_adjectives.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "В глубине"
 description = "Описываем океан: глубину, цвет и размеры его обитателей."
-topic_tag = "Английский · прилагательные"
 background_texture = ExtResource("background")
 reward_money = 50
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("adjectives")
 two_star_unlocks = Array[ExtResource("6_ka5nb")]([ExtResource("7_wb4cx")])
 three_star_unlocks = Array[ExtResource("6_ka5nb")]([ExtResource("8_d3byo")])
 id = "ocean_adjectives"

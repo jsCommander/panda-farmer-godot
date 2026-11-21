@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_2764dfdb2e95f3bdf7b8"
+text = "быстрый робот с тяжёлой коробкой"
+correct_answer = "a fast robot with a heavy box"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_4d0142b20d8f5a8a5e2a"
+text = "Открой новую красную дверь."
+correct_answer = "Open the new red door."
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_02217a7636782f715795"
+text = "Медленно тяни большую коробку."
+correct_answer = "Slowly pull the big box."
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_a6202da44e6b1a2372e7"
+text = "Нажми кнопку у маленькой лампы."
+correct_answer = "Press the button by the small lamp."
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_612acff0bfad69a39aa4"
+text = "робот"
+correct_answer = "robot"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_4855650d9f57bb4618e8"
+text = "колесо"
+correct_answer = "wheel"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_cbb7b8d39d682c2682b3"
+text = "кнопка"
+correct_answer = "button"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_e8382008c3f29b3ca036"
+text = "быстрый робот"
+correct_answer = "a fast robot"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_73ed2a96e4856b93a95b"
+text = "тяжёлая коробка"
+correct_answer = "a heavy box"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_dbd00ce47b858038e732"
+text = "холодная вода"
+correct_answer = "cold water"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_519bafeff29da43dfa9c"
+text = "строить"
+correct_answer = "build"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_1df4588d9e017f1e4025"
+text = "открыть дверь"
+correct_answer = "open the door"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_682b034a2d32710c2dfa"
+text = "тянуть"
+correct_answer = "pull"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_450e6332eb1105277175"
+text = "нажать кнопку"
+correct_answer = "press the button"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_4bd18a9c4e9dd059e2d1"
+text = "большое круглое колесо"
+correct_answer = "a big round wheel"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_c16214c9fc739d1e091e"
+text = "маленькая красная кнопка"
+correct_answer = "a small red button"
+
+[resource]
+script = ExtResource("topic_type")
+id = "robots_review_master"
+title = "Главный сборщик · повышенная сложность"
+tags = Array[int]([0, 9])
+description = "Повтори английские описания и команды с уточнениями: медленно тяни большую коробку, нажми кнопку у маленькой лампы."
+instruction = "Вспомни английские слова"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

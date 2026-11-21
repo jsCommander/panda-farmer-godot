@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="quiz"]
-script = ExtResource("deck")
-title = "Как это работает"
-instruction = "Выбери ответ на английском"
-prompts = PackedStringArray("Что притягивает железные скрепки?", "Что помогает тележке катиться?", "Что даёт лампе электрическую энергию?", "Что передают сцепленные шестерёнки?", "Чем измеряют длину детали?", "Как называется путь электрического тока?", "Для чего роботу нужен датчик света?", "Что нужно сделать перед ремонтом прибора?")
-answers = PackedStringArray("A magnet", "Wheels", "A battery", "Rotation", "A ruler", "An electric circuit", "To measure light", "Turn off the power")
-challenge_prompts = PackedStringArray("Чем собрать рассыпанные железные скрепки?", "Что нужно лампе вместо разрядившегося источника питания?", "Какой прибор поможет проверить длину новой детали?", "Какие детали передают вращение, цепляясь зубцами?")
-challenge_answers = PackedStringArray("A magnet", "A battery", "A ruler", "Gears")
-master_prompts = PackedStringArray("Что безопаснее сделать перед ремонтом лампы?", "Почему тележку с колёсами легче перемещать?", "Что нужно заменить, если батарейка разрядилась?", "Чем роботу измерить расстояние до препятствия?")
-master_answers = PackedStringArray("Turn off the power", "Wheels help it roll", "The battery", "A distance sensor")
-id = "robots_quiz"
+[ext_resource type="Resource" path="res://game_data/learning/topics/robots_quiz.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Как это работает"
 description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
-topic_tag = "Окружающий мир · механизмы"
 background_texture = ExtResource("background")
 reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("quiz")
 two_star_unlocks = Array[ExtResource("6_qy6wn")]([ExtResource("7_oxqew")])
 three_star_unlocks = Array[ExtResource("6_qy6wn")]([ExtResource("8_m7jc1")])
 id = "robots_quiz"

@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_04652a2ef090f3ffe985"
+text = "Чем дышит дельфин?"
+correct_answer = "With lungs"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_34ed6235ba91094e8031"
+text = "Кто из этих животных — млекопитающее?"
+correct_answer = "A whale"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_0a886919ebafa84c5563"
+text = "Зачем осьминог меняет окраску?"
+correct_answer = "To hide"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_9b11ea0292b42de89998"
+text = "Что защищает тело краба?"
+correct_answer = "A shell"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_bb7400db64ff0ef7b9dc"
+text = "Какая вода в океане?"
+correct_answer = "Salty"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_6709529a1b93e14355f7"
+text = "Кто строит коралловые рифы?"
+correct_answer = "Coral polyps"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_04ddbf2336b8ba2dbee3"
+text = "Чем рыба отталкивается от воды?"
+correct_answer = "With fins"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_dd5a7f4938a16c2e1230"
+text = "Где морская черепаха откладывает яйца?"
+correct_answer = "On the beach"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_90811460bbd072221893"
+text = "У кого восемь щупалец?"
+correct_answer = "An octopus"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_fc14f647e1baaedf6688"
+text = "Кто ходит боком и имеет клешни?"
+correct_answer = "A crab"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_2d792e4b4332fd73f8ac"
+text = "Кто носит панцирь на спине и плавает ластами?"
+correct_answer = "A sea turtle"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_64197f9fac73a120a2e8"
+text = "Что катится к берегу и пенится?"
+correct_answer = "A wave"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_748fdb15cbc302592fdb"
+text = "Как называют сушу, со всех сторон окружённую водой?"
+correct_answer = "An island"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_a1462f0d733b4205e2a2"
+text = "Что помогает лодке двигаться без мотора и паруса?"
+correct_answer = "Oars"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_4f6ff37fbba909edd85d"
+text = "Что надевают для безопасности в лодке?"
+correct_answer = "A life jacket"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_57bc78a2d439996fccc7"
+text = "Чем дельфин кормит детёныша?"
+correct_answer = "With milk"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_quiz"
+title = "Кто живёт в океане"
+tags = Array[int]([7, 8])
+description = "Узнавай о дыхании, защите и жизни морских животных, солёной воде и кораллах. Выбирай ответ на английском."
+instruction = "Выбери ответ на английском"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -33,8 +33,6 @@ func validate() -> PackedStringArray:
 	for skill: SkillData in skills:
 		if skill == null:
 			errors.append("Enemy contains a null skill: " + id)
-		else:
-			errors.append_array(skill.validate())
 	return errors
 
 # --- Private ---

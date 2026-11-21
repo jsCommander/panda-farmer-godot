@@ -17,7 +17,8 @@ signal play_requested(level_id: String)
 @onready var topic_tags: HFlowContainer = %TopicTags
 @onready var best_stars: StarRating = %BestStars
 @onready var level_title: Label = %LevelTitle
-@onready var level_description: Label = %LevelDescription
+@onready var learning_title: Label = %LearningTitle
+@onready var learning_summary: Label = %LearningSummary
 @onready var unlock_label: Label = %UnlockLabel
 @onready var rewards_section: VBoxContainer = %RewardsSection
 @onready var rewards: HBoxContainer = %Rewards
@@ -90,9 +91,21 @@ func _show_level() -> void:
 	best_stars.visible = unlocked
 	play_button.show()
 	level_title.text = _level_title(_level)
-	level_description.text = _level.description if unlocked else ""
-	level_description.visible = unlocked
-	_set_tags(_level.topic_tag if unlocked else "")
+	learning_title.visible = unlocked
+	learning_title.text = ""
+	learning_summary.visible = unlocked
+	learning_summary.text = ""
+	var topic: LearningTopic = _level.topic
+	var tags: Array[Constants.LearningTag] = []
+	if unlocked and topic != null:
+		learning_title.text = "Тема: " + topic.title
+		learning_summary.text = topic.description
+		tags = topic.tags
+	elif unlocked and _level.is_boss:
+		learning_title.text = "Повторение тем зоны"
+		learning_summary.text = "Случайные вопросы из всех тем этой зоны: вспоминай слова, решай примеры и отвечай на вопросы."
+		tags = [Constants.LearningTag.REVIEW]
+	_set_tags(tags)
 	best_stars.value = PD.campaign.level_ratings.get(_level.id, 0)
 	rewards_section.visible = unlocked and not _level.all_unlocks().is_empty()
 	_refresh_rewards()
@@ -107,9 +120,12 @@ func _show_level() -> void:
 
 func _show_zone_gate(zone: ZoneData) -> void:
 	level_title.text = _zone_title(zone)
-	level_description.text = ""
+	learning_title.text = ""
+	learning_title.hide()
+	learning_summary.text = ""
+	learning_summary.hide()
 	topic_tags.hide()
-	_set_tags("")
+	_set_tags([])
 	best_stars.hide()
 	rewards_section.hide()
 	play_button.hide()
@@ -120,7 +136,6 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	if prerequisite != null:
 		unlock_label.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
 			PD.campaign.completed_levels(prerequisite), prerequisite.levels.size()]
-	level_description.hide()
 
 
 func _level_title(level: CampaignLevelData) -> String:
@@ -135,14 +150,14 @@ func _zone_title(zone: ZoneData) -> String:
 	return zone.display_name
 
 
-func _set_tags(text: String) -> void:
+func _set_tags(tags: Array[Constants.LearningTag]) -> void:
 	for child: Node in topic_tags.get_children():
 		topic_tags.remove_child(child)
 		child.queue_free()
-	for part: String in text.split(" · ", false):
+	for value: Constants.LearningTag in tags:
 		var tag: TopicTag = TAG.instantiate()
 		topic_tags.add_child(tag)
-		tag.configure(part)
+		tag.configure(value)
 
 
 func _refresh_rewards() -> void:

@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_e48f122e6cca19f2f49c"
+text = "Открой большую красную дверь."
+correct_answer = "Open the big red door."
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_59e0318c8beeb0baa972"
+text = "Медленно толкай тяжёлую коробку."
+correct_answer = "Slowly push the heavy box."
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_0ad037ec47882122b96e"
+text = "Нажми маленькую зелёную кнопку."
+correct_answer = "Press the small green button."
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_1e9a538424170d0ab7e7"
+text = "Построй новую дверь для робота."
+correct_answer = "Build a new door for the robot."
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_fcedccb4b99ab44186e4"
+text = "Подними маленькую коробку."
+correct_answer = "Lift the small box."
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_d6dfb80121c1dae09a1d"
+text = "Неси инструмент к роботу."
+correct_answer = "Carry the tool to the robot."
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_2a171280b0e2019319bb"
+text = "Выключи красную лампу."
+correct_answer = "Turn off the red lamp."
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_484d0d7bf6a0e04be5be"
+text = "Включи зелёную лампу."
+correct_answer = "Turn on the green lamp."
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_bdbb15db7ab535491075"
+text = "Поверни маленький ключ."
+correct_answer = "Turn the small key."
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_4df280d4ff77316dd46b"
+text = "Почини колесо тележки."
+correct_answer = "Fix the cart wheel."
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_624ebfae619fe57f5360"
+text = "Закрой дверь за роботом."
+correct_answer = "Close the door behind the robot."
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_d9d66cdd97e148b3810b"
+text = "Робот несёт новую батарейку."
+correct_answer = "The robot carries a new battery."
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_aa057bed9d38a7c33da3"
+text = "Поставь коробку на пол."
+correct_answer = "Put the box on the floor."
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_e9616e8fe6a7ed9e9ebd"
+text = "Найди длинный провод."
+correct_answer = "Find the long wire."
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_ae72f68fd6d069501a55"
+text = "Потяни тележку к двери."
+correct_answer = "Pull the cart to the door."
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_6da5ff40ffbf489b966d"
+text = "Собери маленького робота."
+correct_answer = "Assemble a small robot."
+
+[resource]
+script = ExtResource("topic_type")
+id = "robots_verbs_master"
+title = "Сборочный цех · повышенная сложность"
+tags = Array[int]([0, 3])
+description = "Переводи на английский подробные команды: медленно толкай тяжёлую коробку, нажми маленькую зелёную кнопку."
+instruction = "Найди перевод действия"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

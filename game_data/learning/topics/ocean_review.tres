@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "fish"
+text = "рыба"
+correct_answer = "fish"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_3e237a2f1f401dc2df4e"
+text = "ракушка"
+correct_answer = "shell"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_7335a8cf1b81fbc1a545"
+text = "осьминог"
+correct_answer = "octopus"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_9e2edc8e7dd31778a084"
+text = "длинный хвост"
+correct_answer = "a long tail"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_968620c1e62343056d80"
+text = "глубокое море"
+correct_answer = "a deep sea"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_942d383ba64d01b51f13"
+text = "маленькая рыба"
+correct_answer = "a small fish"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_30bbd42def473a5130d3"
+text = "плавать"
+correct_answer = "swim"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_4dcbdeafa77842c0b0e9"
+text = "нырять"
+correct_answer = "dive"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_537916cd8ccf89fa2b0f"
+text = "найти ракушку"
+correct_answer = "find a shell"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_3966aa2545fe2fdb40f4"
+text = "рыба плывёт"
+correct_answer = "the fish swims"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_3860ac6b7306f5d9e8cc"
+text = "краб"
+correct_answer = "crab"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_9821d5e988681696a440"
+text = "кит"
+correct_answer = "whale"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_a2e5bf31609d024fcfd8"
+text = "лодка"
+correct_answer = "boat"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_86728e33e4ae864acc55"
+text = "море"
+correct_answer = "sea"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_b96aadc48ff60a70c094"
+text = "песок"
+correct_answer = "sand"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_52537cace21451fe87c9"
+text = "дельфин"
+correct_answer = "dolphin"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_review"
+title = "Кракен глубин"
+tags = Array[int]([0, 9])
+description = "Повтори английские названия морских обитателей, их признаки и действия. Переводи слова и короткие фразы с русского."
+instruction = "Вспомни английские слова"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

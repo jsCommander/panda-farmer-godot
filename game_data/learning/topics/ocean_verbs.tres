@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_30bbd42def473a5130d3"
+text = "плавать"
+correct_answer = "swim"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_4dcbdeafa77842c0b0e9"
+text = "нырять"
+correct_answer = "dive"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_537916cd8ccf89fa2b0f"
+text = "найти ракушку"
+correct_answer = "find a shell"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_47000d822efa359ccd66"
+text = "прятаться"
+correct_answer = "hide"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_7904978624f62dcbe3b5"
+text = "помогать"
+correct_answer = "help"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_3966aa2545fe2fdb40f4"
+text = "рыба плывёт"
+correct_answer = "the fish swims"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_0e00e614429c92f0a2e2"
+text = "посмотри на кита"
+correct_answer = "look at the whale"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_d6d4921ef018651bd7d9"
+text = "открой коробку"
+correct_answer = "open the box"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_79e860e167d81d715702"
+text = "плыви к лодке"
+correct_answer = "swim to the boat"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_a05c8d6616779467d042"
+text = "ищи краба"
+correct_answer = "look for a crab"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_360b00831c76a64b2c1a"
+text = "помоги черепахе"
+correct_answer = "help the turtle"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_da9c4578072528d568c3"
+text = "наблюдай за дельфином"
+correct_answer = "watch the dolphin"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_c144930dc82132c3f16e"
+text = "иди по пляжу"
+correct_answer = "walk on the beach"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_f16679986b4c7e506a57"
+text = "собери ракушки"
+correct_answer = "collect shells"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_9d7137bb1d90a507d67a"
+text = "греби к острову"
+correct_answer = "row to the island"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_eb7e6269b02cb91e2907"
+text = "закрой коробку"
+correct_answer = "close the box"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_verbs"
+title = "Подводная экспедиция"
+tags = Array[int]([0, 3])
+description = "Учи английские действия и команды морской экспедиции: плавать, нырять, найти ракушку, посмотри на кита. Переводи с русского."
+instruction = "Найди перевод действия"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

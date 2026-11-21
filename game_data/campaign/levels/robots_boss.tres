@@ -6,31 +6,16 @@
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_boss.tres" id="wave"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-title = "Главный сборщик"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("робот", "колесо", "кнопка", "быстрый робот", "тяжёлая коробка", "холодная вода", "строить", "открыть дверь", "тянуть", "нажать кнопку")
-answers = PackedStringArray("robot", "wheel", "button", "a fast robot", "a heavy box", "cold water", "build", "open the door", "pull", "press the button")
-challenge_prompts = PackedStringArray("Робот строит новую дверь.", "Нажми кнопку и открой коробку.", "Тяжёлая коробка стоит у двери.", "Быстрый робот тянет тележку.")
-challenge_answers = PackedStringArray("The robot builds a new door.", "Press the button and open the box.", "The heavy box is by the door.", "The fast robot pulls the cart.")
-master_prompts = PackedStringArray("быстрый робот с тяжёлой коробкой", "Открой новую красную дверь.", "Медленно тяни большую коробку.", "Нажми кнопку у маленькой лампы.")
-master_answers = PackedStringArray("a fast robot with a heavy box", "Open the new red door.", "Slowly pull the big box.", "Press the button by the small lamp.")
-id = "robots_review"
 
 [resource]
 script = ExtResource("level")
 display_name = "Главный сборщик"
 description = "Главный сборщик усиливает реактор в трёх формах. В каждой форме ему помогают роботы фабрики."
-topic_tag = "Босс · повторение английского"
 background_texture = ExtResource("background")
 reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
 is_boss = true
-deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("11_onief")]([ExtResource("12_41hyi")])
 three_star_unlocks = Array[ExtResource("11_onief")]([ExtResource("13_dea8f")])
 id = "robots_boss"

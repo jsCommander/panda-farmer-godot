@@ -12,30 +12,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="gaps"]
-script = ExtResource("deck")
-title = "Послание с глубины"
-instruction = "Заполни пропуск английским словом"
-prompts = PackedStringArray("Жабрами под водой дышит ___.", "Боком по дну ходит ___ с клешнями.", "На берегу лежит пустая морская ___.", "Фонтан брызг выпускает огромный ___.", "По воде на вёслах плывёт ___.", "За пляжем до горизонта тянется синее ___.", "Под ногами на пляже шуршит ___.", "Восемь щупалец есть у ___.")
-answers = PackedStringArray("fish", "crab", "shell", "whale", "boat", "sea", "sand", "octopus")
-challenge_prompts = PackedStringArray("Воздухом дышит и кормит детёныша молоком морской ___.", "Тело с восемью щупальцами есть у ___.", "Твёрдая пустая ___ осталась после моллюска.", "Солёное ___ соединяется с океаном.")
-challenge_answers = PackedStringArray("whale", "octopus", "shell", "sea")
-master_prompts = PackedStringArray("В океане воздухом дышит и кормит детёныша молоком огромный ___.", "Восемь щупалец помогают двигаться животному по имени ___.", "Краб идёт по дну, а по поверхности на вёслах плывёт ___.", "На пляже под ногами шуршат мелкие крупинки — это ___.")
-master_answers = PackedStringArray("whale", "octopus", "boat", "sand")
-id = "ocean_gaps"
+[ext_resource type="Resource" path="res://game_data/learning/topics/ocean_gaps.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Послание с глубины"
 description = "В морском послании не хватает слов. Восстанови русские фразы, выбирая английские названия."
-topic_tag = "Английский · слово в контексте"
 background_texture = ExtResource("background")
 reward_money = 50
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("gaps")
 two_star_unlocks = Array[ExtResource("6_rs5m2")]([ExtResource("7_b4w4b")])
 three_star_unlocks = Array[ExtResource("6_rs5m2")]([ExtResource("8_27hm3"), ExtResource("9_51qnp")])
 id = "ocean_gaps"

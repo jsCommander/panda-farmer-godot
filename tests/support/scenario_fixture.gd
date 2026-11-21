@@ -198,6 +198,7 @@ func start_battle(data: CampaignLevelData) -> void:
 	battle = load(Constants.BATTLE_SCENE).instantiate() as BattleLevel
 	battle.use_campaign_selection = false
 	battle.record_rewards = false
+	battle.record_learning = false
 	battle.level_data = data
 	get_tree().root.add_child(battle)
 	get_tree().current_scene = battle
@@ -216,7 +217,7 @@ func battle_idle() -> bool:
 func answer(correct: bool = true) -> void:
 	if not check(battle.state == Constants.BattleState.AWAITING_ANSWER, "Battle is accepting an answer"):
 		return
-	var slot: int = battle.options.find(battle.entry)
+	var slot: int = battle.correct_slot
 	if not correct:
 		slot = (slot + 1) % battle.options.size()
 	var turns: int = battle.turns

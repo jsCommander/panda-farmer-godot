@@ -8,33 +8,21 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" uid="uid://dghchjhgkwyc6" path="res://game_data/item/forest/thicket_staff.tres" id="reward_item"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/root_wave.tres" id="reward_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
-[sub_resource type="Resource" id="adjectives"]
-script = ExtResource("deck")
-title = "Большие и маленькие"
-instruction = "Найди перевод"
-prompts = PackedStringArray("большое дерево", "маленький кролик", "высокое дерево", "короткая ветка", "зелёный лист", "красное яблоко", "мягкая трава", "твёрдый камень")
-answers = PackedStringArray("a big tree", "a small rabbit", "a tall tree", "a short branch", "a green leaf", "a red apple", "soft grass", "a hard stone")
-challenge_prompts = PackedStringArray("большое зелёное дерево", "маленький белый кролик", "длинная тонкая ветка", "мягкая зелёная трава")
-challenge_answers = PackedStringArray("a big green tree", "a small white rabbit", "a long thin branch", "soft green grass")
-master_prompts = PackedStringArray("большое высокое дерево", "маленький мягкий кролик", "короткая зелёная ветка", "большой твёрдый камень")
-master_answers = PackedStringArray("a big tall tree", "a small soft rabbit", "a short green branch", "a big hard stone")
-id = "forest_adjectives"
+[ext_resource type="Resource" path="res://game_data/learning/topics/forest_adjectives.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "Большие и маленькие"
 description = "Учимся описывать предметы: размер, цвет и простые сочетания слов."
-topic_tag = "Английский · прилагательные"
 background_texture = ExtResource("background")
 reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
-deck = SubResource("adjectives")
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
 three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
 id = "forest_adjectives"

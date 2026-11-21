@@ -11,30 +11,18 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_4.tres" id="w4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_5.tres" id="w5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_6.tres" id="w6"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[sub_resource type="Resource" id="addition"]
-script = ExtResource("deck")
-title = "У костяных ворот"
-instruction = "Найди перевод"
-prompts = PackedStringArray("кость", "призрак", "ворота", "свеча", "ключ", "ночь", "башня", "тень")
-answers = PackedStringArray("bone", "ghost", "gate", "candle", "key", "night", "tower", "shadow")
-challenge_prompts = PackedStringArray()
-challenge_answers = PackedStringArray()
-master_prompts = PackedStringArray()
-master_answers = PackedStringArray()
-id = "necropolis_nouns"
+[ext_resource type="Resource" path="res://game_data/learning/topics/necropolis_nouns.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")
+topic = ExtResource("topic")
 display_name = "У костяных ворот"
 description = "Знакомимся с Некрополем: кости, свечи, башни и дружелюбные призраки."
-topic_tag = "Английский · существительные"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-deck = SubResource("addition")
 two_star_unlocks = Array[ExtResource("6_n7ric")]([ExtResource("7_e5wm5")])
 three_star_unlocks = Array[ExtResource("6_n7ric")]([ExtResource("8_fwbfb")])
 id = "necropolis_nouns"

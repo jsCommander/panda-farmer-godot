@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_9ff40baf243ceebfa673"
+text = "бегать по траве"
+correct_answer = "run on the grass"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_10d34dd3c9ec2cff755a"
+text = "прыгать под деревом"
+correct_answer = "jump under a tree"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_5fb23811b530ccb7a82e"
+text = "есть красное яблоко"
+correct_answer = "eat a red apple"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_48db5f8f29449386487e"
+text = "пить холодную воду"
+correct_answer = "drink cold water"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_f6fc1d71609e728c4a10"
+text = "бегать под деревьями"
+correct_answer = "run under the trees"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_4543df835c3ae05d8e47"
+text = "прыгать через ветку"
+correct_answer = "jump over a branch"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_963e15531a3b284205b7"
+text = "есть зелёное яблоко"
+correct_answer = "eat a green apple"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_287e4fce024dcf5a81ef"
+text = "пить чистую воду"
+correct_answer = "drink clean water"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_047d55ac903bf863fc3b"
+text = "спать под кустом"
+correct_answer = "sleep under a bush"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_246b33ba13dee9840787"
+text = "расти возле реки"
+correct_answer = "grow by the river"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_bb1a9ab4eb7a25335ffd"
+text = "смотреть на птицу"
+correct_answer = "look at a bird"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_c31606ec1312a04fb82d"
+text = "играть на поляне"
+correct_answer = "play in the clearing"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_0bec18b23bf46550e8c9"
+text = "ходить по тропинке"
+correct_answer = "walk along the path"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_d8ab255c7ccdce01737b"
+text = "летать над деревом"
+correct_answer = "fly over a tree"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_1b9fc8dba7856daa6cd1"
+text = "сидеть на камне"
+correct_answer = "sit on a stone"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_13616e0fc7e8bb64bab3"
+text = "слушать птиц"
+correct_answer = "listen to the birds"
+
+[resource]
+script = ExtResource("topic_type")
+id = "forest_verbs_master"
+title = "Кто что делает · повышенная сложность"
+tags = Array[int]([0, 3])
+description = "Переводи на английский фразы о действиях в лесу: бегать по траве, прыгать под деревом, пить холодную воду."
+instruction = "Найди перевод действия"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

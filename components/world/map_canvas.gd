@@ -21,24 +21,23 @@ var _islands: Array[MapIsland] = []
 # --- Lifecycle ---
 
 func _ready() -> void:
-	if campaign == null:
+	if campaign == null and Engine.is_editor_hint():
 		return
+	assert(campaign != null, "MapCanvas %s: assign a CampaignData resource." % get_path())
 	var islands: Dictionary[String, MapIsland] = {}
 	for child: Node in get_children():
 		if child is not MapIsland:
 			continue
 		var island: MapIsland = child
-		if not island.validate_points().is_empty() or not campaign.zones.has(island.zone):
-			Log.log_error(name, "Map island must contain its campaign zone's ordered points: %s" % island.name)
+		if Engine.is_editor_hint() and (not campaign.zones.has(island.zone) or islands.has(island.zone.id)):
 			return
-		if islands.has(island.zone.id):
-			Log.log_error(name, "Duplicate map island: %s" % island.zone.id)
-			return
+		assert(campaign.zones.has(island.zone), "Map island %s: zone must belong to campaign %s." % [island.get_path(), campaign.id])
+		assert(not islands.has(island.zone.id), "Duplicate map island: %s" % island.zone.id)
 		islands[island.zone.id] = island
 	for zone: ZoneData in campaign.zones:
-		if not islands.has(zone.id):
-			Log.log_error(name, "Missing map island: %s" % zone.id)
+		if Engine.is_editor_hint() and not islands.has(zone.id):
 			return
+		assert(islands.has(zone.id), "Missing map island: %s" % zone.id)
 		var island: MapIsland = islands[zone.id]
 		_islands.append(island)
 		island.level_selected.connect(level_selected.emit)
@@ -52,7 +51,7 @@ func _ready() -> void:
 func _on_layout_changed() -> void:
 	points.clear()
 	for island: MapIsland in _islands:
-		if not island.validate_points().is_empty():
+		if Engine.is_editor_hint() and not island.validate_points().is_empty():
 			connections.configure(points)
 			return
 		points.append_array(island.points_in(self))

@@ -21,6 +21,7 @@ class_name BattleUI extends LevelUI
 # --- State ---
 
 var panda_data: PandaStatusData = PandaStatusData.new()
+var _current_question: LearningQuestion
 
 
 # --- Lifecycle ---
@@ -80,9 +81,14 @@ func _on_battle_started() -> void:
 
 
 func _on_question_changed(battle: BattleLevel) -> void:
-	prompt_label.text = battle.entry.prompt
-	var length: int = battle.entry.prompt.length()
-	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
+	_current_question = battle.question
+	_show_question(battle.answer_revealed)
+	var progress: Dictionary = battle.get_learning_progress()
+	var history: QuestionProgress = progress.question_progress.get(battle.question.id)
+	prompt_label.tooltip_text = LearningText.accuracy(history.shown_count, history.correct_count) if history != null else "Нет ответов"
+	var source: LearningTopic = battle.question_topic()
+	if source != null and battle.level_data.is_boss:
+		prompt_label.tooltip_text = "Повторение · %s\n%s" % [source.title, prompt_label.tooltip_text]
 
 
 func _on_battle_changed(battle: BattleLevel) -> void:
@@ -112,6 +118,13 @@ func _on_skill_presented(slot: int) -> void:
 
 
 # --- Private ---
+
+func _show_question(reveal_answer: bool) -> void:
+	prompt_label.text = _current_question.text
+	if reveal_answer:
+		prompt_label.text += " → " + _current_question.correct_answer
+	var length: int = prompt_label.text.length()
+	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
 
 func _refresh_wallet() -> void:
 	panda_data.money = PD.player.money

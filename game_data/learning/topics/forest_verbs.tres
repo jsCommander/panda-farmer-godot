@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_012110d606622105baac"
+text = "бегать"
+correct_answer = "run"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_b8927c64884666725765"
+text = "прыгать"
+correct_answer = "jump"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_e94e0975dedf9309be95"
+text = "есть"
+correct_answer = "eat"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_bcd1dbfb259d7fd4bd15"
+text = "пить"
+correct_answer = "drink"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_60b7b734c7dfe7b8b30d"
+text = "спать"
+correct_answer = "sleep"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_4ddfea8755e52236c3d0"
+text = "расти"
+correct_answer = "grow"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_08f6b54d25dbc84eaf36"
+text = "смотреть"
+correct_answer = "look"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_5d50f795e0203bf5e0a3"
+text = "играть"
+correct_answer = "play"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_59dcd1388a05f5f218f3"
+text = "ходить"
+correct_answer = "walk"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_f74e37310d8b56a34c61"
+text = "летать"
+correct_answer = "fly"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_30bbd42def473a5130d3"
+text = "плавать"
+correct_answer = "swim"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_109cf49e38d293279e6d"
+text = "сидеть"
+correct_answer = "sit"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_08f257a11cf6bbf4c3c3"
+text = "стоять"
+correct_answer = "stand"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_dff995ebd601df99febc"
+text = "петь"
+correct_answer = "sing"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_723c90e8857916c3d8f0"
+text = "читать"
+correct_answer = "read"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_c37d4a78a1c28d3d4032"
+text = "слушать"
+correct_answer = "listen"
+
+[resource]
+script = ExtResource("topic_type")
+id = "forest_verbs"
+title = "Кто что делает"
+tags = Array[int]([0, 3])
+description = "Учи английские названия действий: бегать, прыгать, есть, пить, спать. Выбирай английский перевод русского глагола."
+instruction = "Найди перевод действия"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -95,9 +95,7 @@ func configure(data: EnemyData, slot: int) -> void:
 	name_label.text = data.display_name if slot < 0 else ""
 	name_label.hide()
 	health_display.show()
-	answer_button.visible = slot >= 0
-	if slot >= 0:
-		answer_button.shortcut = LearningUtils.number_shortcut(slot)
+	answer_button.hide()
 	set_selectable(false)
 	show_health(data.max_health)
 	if idle_height > 0.0:
@@ -144,16 +142,6 @@ func configure_player(stats: CharacterData) -> void:
 	_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_idle.tween_property(visual, "position:y", -5.0, 0.9)
 	_idle.tween_property(visual, "position:y", 0.0, 0.9)
-
-
-func set_option(entry: LearningEntry, enabled: bool) -> void:
-	answer_button.modulate = Color.WHITE
-	if entry != null:
-		answer_button.text = entry.answer
-		var font_size: int = 28 if entry.answer.length() > 18 else (30 if entry.answer.length() > 12 else 36)
-		answer_button.add_theme_font_size_override("font_size", font_size)
-	answer_button.visible = entry != null
-	set_selectable(enabled and entry != null)
 
 
 func set_selectable(enabled: bool) -> void:

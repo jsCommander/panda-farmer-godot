@@ -6,31 +6,16 @@
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_boss.tres" id="wave"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-title = "Орбитальный страж"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("ракета", "звезда", "космонавт", "яркая звезда", "далёкая планета", "тёмное небо", "летать", "приземляться", "исследовать", "ракета летит")
-answers = PackedStringArray("rocket", "star", "astronaut", "a bright star", "a far planet", "a dark sky", "fly", "land", "explore", "the rocket flies")
-challenge_prompts = PackedStringArray("Космонавт исследует далёкую планету.", "Большая ракета летит к Луне.", "Посмотри на яркую звезду.", "Ракета приземляется на Землю.")
-challenge_answers = PackedStringArray("The astronaut explores a distant planet.", "The big rocket flies to the Moon.", "Look at the bright star.", "The rocket lands on Earth.")
-master_prompts = PackedStringArray("Ракета повернула к планете, прежде чем приземлиться.", "Космонавт смотрит на Землю из космоса.", "Эта звезда ярче, но дальше той.", "Мы исследуем Луну, которая вращается вокруг Земли.")
-master_answers = PackedStringArray("The rocket turned towards the planet before landing.", "The astronaut looks at Earth from space.", "This star is brighter but farther away than that one.", "We explore the Moon, which orbits Earth.")
-id = "space_review"
 
 [resource]
 script = ExtResource("level")
 display_name = "Орбитальный страж"
 description = "Орбитальный страж закрывает путь домой. Пройди три формы и их помощников, повторяя слова экспедиции."
-topic_tag = "Босс · повторение английского"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
 is_boss = true
-deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("12_uv6ae")])
 three_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("13_5uywi")])
 id = "space_boss"

@@ -6,31 +6,16 @@
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_boss.tres" id="wave"]
-[ext_resource type="Script" path="res://game_data/learning/learning_deck.gd" id="deck"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
-[sub_resource type="Resource" id="review"]
-script = ExtResource("deck")
-title = "Владыка Некрополя"
-instruction = "Вспомни английские слова"
-prompts = PackedStringArray("кость", "призрак", "свеча", "старый ключ", "тёмная ночь", "яркий свет", "охранять", "прятаться", "открытые ворота", "высокая башня")
-answers = PackedStringArray("bone", "ghost", "candle", "an old key", "a dark night", "a bright light", "guard", "hide", "an open gate", "a tall tower")
-challenge_prompts = PackedStringArray()
-challenge_answers = PackedStringArray()
-master_prompts = PackedStringArray()
-master_answers = PackedStringArray()
-id = "necropolis_review"
 
 [resource]
 script = ExtResource("level")
 display_name = "Владыка Некрополя"
 description = "Победи три формы хранителя душ и всех его помощников, повторяя слова Некрополя."
-topic_tag = "Босс · повторение английского"
 background_texture = ExtResource("background")
 reward_money = 60
 waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
 is_boss = true
-deck = SubResource("review")
 two_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("12_si0n2")])
 three_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("13_juoc5")])
 id = "necropolis_boss"

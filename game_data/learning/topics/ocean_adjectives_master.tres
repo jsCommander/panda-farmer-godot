@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "q_ce29b1395c7e12d2a1c6"
+text = "Это море глубже той реки."
+correct_answer = "This sea is deeper than that river."
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "q_8a79861878752f3cdf3b"
+text = "Этот хвост длиннее того."
+correct_answer = "This tail is longer than that one."
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "q_2326b513848621e8da6c"
+text = "Этот кит больше той рыбы."
+correct_answer = "This whale is bigger than that fish."
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "q_b20e85ea9fd7cb227b0c"
+text = "Эта вода холоднее той."
+correct_answer = "This water is colder than that water."
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "q_95df01764cb12c22f090"
+text = "Этот пляж длиннее того."
+correct_answer = "This beach is longer than that one."
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "q_2edc5c97dc01dfe7aed3"
+text = "Эта лодка меньше той."
+correct_answer = "This boat is smaller than that one."
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "q_40cfea731a635f947605"
+text = "Этот песок теплее того."
+correct_answer = "This sand is warmer than that sand."
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "q_33dad28e676d2b7d18d0"
+text = "Этот дельфин быстрее той черепахи."
+correct_answer = "This dolphin is faster than that turtle."
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_390a788ad13c6e8337b3"
+text = "большая белая ракушка"
+correct_answer = "a big white shell"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_d0cbb6346941c45714f8"
+text = "маленький красный краб"
+correct_answer = "a small red crab"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_c97c449fccc94848de0d"
+text = "длинный песчаный пляж"
+correct_answer = "a long sandy beach"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_196c5493cd844b2282df"
+text = "тёплая солёная вода"
+correct_answer = "warm salty water"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_bad12a9d42740b8fb5e5"
+text = "маленькая зелёная черепаха"
+correct_answer = "a small green turtle"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_bc7994f5f0fe2093eda6"
+text = "большая серая акула"
+correct_answer = "a big grey shark"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_12700a6b271a8dd22075"
+text = "тихое синее море"
+correct_answer = "a calm blue sea"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_ccc9099bb35225e29a3f"
+text = "маленькая белая лодка"
+correct_answer = "a small white boat"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ocean_adjectives_master"
+title = "В глубине · повышенная сложность"
+tags = Array[int]([0, 2])
+description = "Сравнивай на английском: море глубже реки, хвост длиннее, кит больше рыбы, вода холоднее. Переводи предложения с русского."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "apple"
+text = "яблоко"
+correct_answer = "apple"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "bread"
+text = "хлеб"
+correct_answer = "bread"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "fish"
+text = "рыба"
+correct_answer = "fish"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "water"
+text = "вода"
+correct_answer = "water"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "carrot"
+text = "морковь"
+correct_answer = "carrot"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "cheese"
+text = "сыр"
+correct_answer = "cheese"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "milk"
+text = "молоко"
+correct_answer = "milk"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "egg"
+text = "яйцо"
+correct_answer = "egg"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "q_d55eee6218dce126077c"
+text = "суп"
+correct_answer = "soup"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "q_544472c062517695ce2b"
+text = "рис"
+correct_answer = "rice"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "q_228cf1c9e5cb03c96c95"
+text = "картофель"
+correct_answer = "potato"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "q_29dc7920af86fd5f816e"
+text = "помидор"
+correct_answer = "tomato"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "q_444851fff2099f9789ed"
+text = "банан"
+correct_answer = "banana"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "q_deec6da9a0c20981a16b"
+text = "апельсин"
+correct_answer = "orange"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "q_f4b65ab41ec910d97f4d"
+text = "чай"
+correct_answer = "tea"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "q_1888aa46ff4c528d7b35"
+text = "сок"
+correct_answer = "juice"
+
+[resource]
+script = ExtResource("topic_type")
+id = "food"
+title = "English · еда и напитки"
+tags = Array[int]([0, 1])
+description = "Учи английские названия еды и напитков: яблоко, хлеб, вода, молоко и другие. Переводи с русского на английский."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
