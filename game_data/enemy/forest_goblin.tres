@@ -1,21 +1,26 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://blqqijkryfua6"]
 
-[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" uid="uid://dxgi4m65yqx58" path="res://assets/battle/enemies/forest_goblin.png" id="art"]
+[ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/forest_goblin.png" id="art"]
+[ext_resource type="Resource" uid="uid://bqsfhy3kclvsu" path="res://game_data/skill/basic_attack.tres" id="skill"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/forest_goblin.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/acorn_strike.tres" id="special"]
 [resource]
 script = ExtResource("data")
-zone_id = "forest"
-id = "forest_goblin"
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+defeated_texture = ExtResource("down")
 display_name = "Лесной гоблин"
-description = "Маленький задира с лесной тропинки. Считает каждый куст своей собственностью и громко спорит с путниками."
-max_health = 10
-strength = 1
-defense = 0
+description = "Лесной воин: больно бьёт, но не защищён от ударов и магии. Каждый второй свой ответ усиливает удар."
+zone_id = "forest"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 overhead_offset = Vector2(0, -280)
+skills = Array[ExtResource("skill_type")]([ExtResource("skill"), ExtResource("special")])
+max_health = 8
+strength = 1
+magic = 1
+physical_defense = 0
+magic_defense = 0
+id = "forest_goblin"

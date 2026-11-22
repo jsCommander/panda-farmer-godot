@@ -5,7 +5,7 @@ class_name BattleStatusEffect extends RefCounted
 # Runtime state only. The shared content Resource is never edited.
 var instance_id: int
 var data: SkillEffectData
-var power: int
+var power: float
 var remaining: int
 var total_duration: int
 var refreshed_turn: int
@@ -13,6 +13,10 @@ var application_revision: int = 0
 
 
 # --- Public ---
+
+func is_active() -> bool:
+	return remaining > 0 or remaining == -1
+
 
 func snapshot() -> BattleStatusEffect:
 	var result: BattleStatusEffect = BattleStatusEffect.new()

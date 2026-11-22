@@ -6,13 +6,12 @@
 [resource]
 script = ExtResource("data")
 display_name = "Посох чащи"
-description = "Природная магия усиливает снаряды, заклинания и периодический урон, но не физические удары."
+description = "Интеллект усиливает магические снаряды, заклинания и ожоги, но не физические удары."
 slot = 1
 price = 70
 texture = ExtResource("art")
 offset = Vector2(12.661, -44.594)
 item_scale = Vector2(0.62, 0.62)
 rotation_degrees = -9.463
-health_bonus = 1
-magic_bonus = 2
+magic_bonus = 3
 id = "thicket_staff"

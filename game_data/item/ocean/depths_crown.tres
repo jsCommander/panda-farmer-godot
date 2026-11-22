@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_2ybwh")
 display_name = "Венец глубин"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Универсальная броня: больше здоровья и обе защиты, но без усиления атаки или интеллекта."
 price = 210
 texture = ExtResource("2_opb8d")
 offset = Vector2(45, -30)
 item_scale = Vector2(0.85, 0.85)
 hide_ears = true
-defense_bonus = 1
-health_bonus = 2
-summoning_bonus = 3
+physical_defense_bonus = 3
+magic_defense_bonus = 3
+health_bonus = 10
 id = "ocean_depths_crown"

@@ -6,14 +6,12 @@
 [resource]
 script = ExtResource("1_5w1xe")
 display_name = "Электромолот"
-description = "Сила для физического удара и приёмов, плюс постоянная защита."
+description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
 slot = 1
 price = 100
 texture = ExtResource("2_kd4o7")
 offset = Vector2(9.356, -25.285)
 item_scale = Vector2(0.6, 0.6)
 rotation_degrees = -2.225
-strength_bonus = 2
-defense_bonus = 1
-health_bonus = 1
+strength_bonus = 4
 id = "robots_electro_hammer"

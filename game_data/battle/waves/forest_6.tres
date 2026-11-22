@@ -4,9 +4,9 @@
 [ext_resource type="Resource" path="res://game_data/enemy/forest_goblin.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="e1"]
 [ext_resource type="Resource" path="res://game_data/enemy/forest_stump.tres" id="e2"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_acorn.tres" id="e3"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_sprout_round.tres" id="e4"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_troll.tres" id="e5"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_goblin.tres" id="e3"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="e4"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_stump.tres" id="e5"]
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3"), ExtResource("e4"), ExtResource("e5")])

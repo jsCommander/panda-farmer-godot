@@ -29,8 +29,20 @@ func _run() -> void:
 	await _check_insufficient_money()
 	await story.reset_case("reequip_owned_item")
 	await _check_reequip_owned_item()
+	await story.reset_case("removed_item_not_for_sale")
+	await _check_removed_item_not_for_sale()
+	await story.reset_case("magic_equipment_strengthens_pet")
+	await _check_magic_equipment_strengthens_pet()
 	await story.reset_case("assign_skill")
 	await _check_assign_skill()
+	await story.reset_case("buy_zonal_ordinary_attack")
+	await _check_buy_zonal_ordinary_attack()
+	await story.reset_case("first_summon_requires_level")
+	await _check_first_summon_requires_level()
+	await story.reset_case("read_enemy_skills")
+	await _check_read_enemy_skills()
+	await story.reset_case("read_buffs_and_debuffs")
+	await _check_read_buffs_and_debuffs()
 	await story.reset_case("buy_and_summon_pet")
 	await _check_buy_and_summon_pet()
 	await story.reset_case("start_selected_level")
@@ -75,14 +87,17 @@ func _check_open_shop() -> void:
 
 func _check_try_item() -> void:
 	PD.player.money = 100
+	PD.campaign.level_ratings["forest_nouns"] = 2
+	story.refresh_player()
 	await story.open_map()
 	var before: Dictionary = PD.serialize()
 	await story.open_shop()
-	await story.select_item("sword")
+	await story.select_item("rootbreaker")
 	var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
-	story.check(preview.rig.hand_item.texture == DR.items["sword"].texture, "Fitting shows the selected sword on the preview panda")
-	story.check((story.shop.get_node("%ItemAttack") as Label).text == "+1", "Fitting shows the sword's strength bonus")
-	story.check(PD.serialize() == before, "Fitting neither spends money nor buys or equips the sword")
+	story.check(preview.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Fitting shows the selected club on the preview panda")
+	story.check((story.shop.get_node("%ItemAttack") as Label).text == "+3", "Fitting shows the warrior weapon's strength bonus")
+	story.check(PD.serialize() == before, "Fitting neither spends money nor buys or equips the weapon")
+	await story.capture("equipment-separate-defenses")
 	await story.close_shop()
 	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 	story.check(panda.rig.hand_item.texture == null, "Unpurchased fitting is not worn on the map")
@@ -90,19 +105,21 @@ func _check_try_item() -> void:
 
 func _check_buy_item() -> void:
 	PD.player.money = 100
+	PD.campaign.level_ratings["forest_nouns"] = 2
+	story.refresh_player()
 	await story.open_map()
 	await story.open_shop()
-	var tile: CatalogTile = await story.select_item("sword")
+	var tile: CatalogTile = await story.select_item("rootbreaker")
 	var action: Button = story.shop.get_node("%ItemAction") as Button
 	await story.click(action)
-	story.check(PD.player.money == 35, "Buying the 65-coin sword from 100 coins leaves 35")
-	story.check(PD.campaign.owned_item_ids.count("sword") == 1
-		and PD.player.equipment_slot("hand").item_id == "sword", "Purchased sword is owned once and immediately equipped")
+	story.check(PD.player.money == 40, "Buying the 60-coin club from 100 coins leaves 40")
+	story.check(PD.campaign.owned_item_ids.count("rootbreaker") == 1
+		and PD.player.equipment_slot("hand").item_id == "rootbreaker", "Purchased weapon is owned once and immediately equipped")
 	story.check(action.text == "Снять" and tile.equipped_badge.visible, "Catalog updates to the equipped state")
-	story.check(PD.effective_stats.strength == 6 and PD.effective_stats.max_health == 6, "Equipped sword changes real player stats")
+	story.check(PD.effective_stats.strength == 8 and PD.effective_stats.max_health == 5, "The warrior weapon adds strength, not health or free defense")
 	await story.close_shop()
 	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-	story.check(panda.rig.hand_item.texture == DR.items["sword"].texture, "Bought sword remains visible on the map panda")
+	story.check(panda.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Bought weapon remains visible on the map panda")
 
 
 func _check_locked_item() -> void:
@@ -119,35 +136,98 @@ func _check_locked_item() -> void:
 
 
 func _check_insufficient_money() -> void:
-	PD.player.money = 64
+	PD.player.money = 59
+	PD.campaign.level_ratings["forest_nouns"] = 2
+	story.refresh_player()
 	await story.open_map()
 	var before: Dictionary = PD.serialize()
 	await story.open_shop()
-	await story.select_item("sword")
+	await story.select_item("rootbreaker")
 	var action: Button = story.shop.get_node("%ItemAction") as Button
 	story.check(action.disabled and action.tooltip_text == "Не хватает 1 монет", "One missing coin disables the purchase and explains why")
 	await story.click(action)
-	story.check(PD.serialize() == before, "Clicking the disabled purchase cannot spend money or acquire the sword")
+	story.check(PD.serialize() == before, "Clicking the disabled purchase cannot spend money or acquire the club")
 
 
 func _check_reequip_owned_item() -> void:
-	PD.campaign.owned_item_ids.append("sword")
-	PD.player.equipment_slot("hand").item_id = "sword"
+	PD.campaign.owned_item_ids.append("rootbreaker")
+	PD.player.equipment_slot("hand").item_id = "rootbreaker"
 	story.refresh_player()
 	await story.open_map()
 	await story.open_shop()
-	await story.select_item("sword")
+	await story.select_item("rootbreaker")
 	var action: Button = story.shop.get_node("%ItemAction") as Button
 	await story.click(action)
 	story.check(PD.player.equipment_slot("hand").item_id.is_empty() and PD.effective_stats.strength == 5, "Remove restores the unequipped stats")
 	story.check(action.text == "Надеть" and not action.disabled, "Owned equipment can be worn with an empty wallet")
 	await story.click(action)
-	story.check(PD.player.equipment_slot("hand").item_id == "sword" and PD.effective_stats.strength == 6, "Wear restores the sword and its bonus")
-	story.check(PD.player.money == 0 and PD.campaign.owned_item_ids.count("sword") == 1, "Reequipping does not charge or duplicate ownership")
+	story.check(PD.player.equipment_slot("hand").item_id == "rootbreaker" and PD.effective_stats.strength == 8, "Wear restores the club and its bonus")
+	story.check(PD.player.money == 0 and PD.campaign.owned_item_ids.count("rootbreaker") == 1, "Reequipping does not charge or duplicate ownership")
+
+
+func _check_removed_item_not_for_sale() -> void:
+	PD.player.money = 1000
+	story.refresh_player()
+	await story.open_map()
+	await story.open_shop()
+	var buttons: Dictionary = story.shop.get("_buttons")
+	story.check(not buttons.has("sword") and buttons.has("rootbreaker")
+		and PD.player.equipment_slot("hand").item_id.is_empty()
+		and PD.player.equipment_slot("head").item_id.is_empty(),
+		"A new panda is unequipped and sees the zonal catalog without the old starter assortment")
+	var before: Dictionary = PD.serialize()
+	SB.item_purchase_requested.emit("sword", "hand")
+	story.check(PD.serialize() == before, "The state owner rejects a direct purchase request for a removed item")
+
+
+func _check_magic_equipment_strengthens_pet() -> void:
+	PD.campaign.level_ratings["forest_quiz"] = 3
+	PD.player.money = 80
+	PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+	PD.campaign.owned_skill_ids.append("summoner_first_helper")
+	story.refresh_player()
+	await story.open_map()
+	await story.open_shop()
+	await story.select_item("grove_call")
+	var magic: SkillParameter = story.shop.get_node("%ItemMagic") as SkillParameter
+	var comparison: EquipmentStatRow = story.shop.get_node("%EquipmentMagic") as EquipmentStatRow
+	var action: Button = story.shop.get_node("%ItemAction") as Button
+	story.check(magic.is_visible_in_tree() and magic.parameter_value.text == "+2"
+		and magic.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+		and comparison.value_label.text == "5" and comparison.change_label.text == "+2"
+		and not story.shop.has_node("%ItemSummoning") and not story.shop.has_node("%EquipmentSummoning"),
+		"The totem previews two magic using the shared magic icon and no separate summoning rows")
+	story.check(PD.effective_stats.magic == 5 and action.text == "Купить за 80",
+		"Previewing the totem preserves base magic and the normal 80-coin price")
+	await story.click(action)
+	story.check(PD.player.money == 0 and PD.campaign.owned_item_ids.count("grove_call") == 1
+		and PD.player.equipment_slot("hand").item_id == "grove_call"
+		and PD.effective_stats.magic == 7 and PD.effective_stats.strength == 7,
+		"Buying the hybrid totem once equips both strength and intellect")
+	await story.click(action)
+	story.check(PD.effective_stats.magic == 5 and action.text == "Надеть",
+		"Removing the owned totem removes its two magic")
+	await story.click(action)
+	story.check(PD.effective_stats.magic == 7 and PD.player.money == 0,
+		"Reequipping the owned totem restores magic without another payment")
+	await story.close_shop()
+	story.check(story.map_ui.panda_status.magic_stat.parameter_value.text == "7"
+		and not story.map_ui.panda_status.has_node("%SummoningStat"),
+		"The map shows the equipped magic value without a summoning stat")
+	await story.select_level("forest_nouns")
+	await story.play_selected()
+	for answer: int in 4:
+		await story.answer()
+	await story.use_skill("tactic")
+	story.check(story.battle.pet != null and story.battle.pet.health == 3
+		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 8.0
+		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 8.0,
+		"The equipped seven magic adds seven strength and magic to the pet summoned through the real support control")
+	await story.capture("magic-equipment-pet")
 
 
 func _check_assign_skill() -> void:
-	PD.campaign.owned_skill_ids.append("lightning")
+	PD.campaign.owned_skill_ids.append("mage_lightning")
 	await story.open_map()
 	await story.open_shop()
 	var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
@@ -156,22 +236,362 @@ func _check_assign_skill() -> void:
 	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 	var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
 	await story.click(loadout.slots[attack_index])
-	await story.select_catalog_entry(loadout.skill_groups, loadout.catalog_scroll, "Молния")
+	await story.select_skill(loadout, "Молния")
+	story.check(loadout.skill_scroll.is_ancestor_of(loadout.skill_name)
+		and loadout.skill_scroll.is_ancestor_of(loadout.skill_icon)
+		and loadout.skill_scroll.is_ancestor_of(loadout.skill_stats)
+		and loadout.skill_scroll.is_ancestor_of(loadout.skill_behavior)
+		and loadout.skill_scroll.is_ancestor_of(loadout.skill_action)
+		and loadout.skill_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
+		"The entire selected-skill card shares one scroll without a nested effect-list scroll")
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await story.frames()
 	await story.click(loadout.skill_action)
-	story.check(PD.player.skill_slot("attack").skill.id == "lightning" and PD.player.money == 0, "Assign selects the owned skill without a purchase")
+	story.check(PD.player.skill_slot("attack").skill.id == "mage_lightning" and PD.player.money == 0, "Assign selects the owned skill without a purchase")
+	story.check(loadout.slots.size() == 5 and not loadout.has_node("%SkillBudget")
+		and not SkillText.behavior(DR.skills["summoner_first_helper"]).contains("бюджет"),
+		"The real loadout shows five slots without exposing internal balancing budgets in its labels or skill explanations")
+	var damage_parameter: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	story.check(damage_parameter.formula.parameter_value.is_visible_in_tree()
+		and damage_parameter.formula.parameter_value.text == "×2 = 10"
+		and damage_parameter.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+		and damage_parameter.effect_icon.texture == preload("res://assets/battle/icons/skills/lightning.png")
+		and damage_parameter.formula.get_child_count() == 2
+		and damage_parameter.theme_type_variation == &"SkillEffectCard"
+		and damage_parameter.get_theme_stylebox("panel") is StyleBoxFlat
+		and damage_parameter.get_child_count() == 1
+		and damage_parameter.effect_icon.get_parent() == damage_parameter.description.get_parent()
+		and damage_parameter.effect_icon.get_parent().get_parent() == damage_parameter.formula.get_parent()
+		and damage_parameter.effect_icon.size == Vector2(72, 72)
+		and damage_parameter.formula.icon.size == Vector2(40, 40)
+		and damage_parameter.formula.parameter_value.get_theme_font_size("font_size") == 32
+		and damage_parameter.description.get_theme_font_size("font_size") == 26
+		and damage_parameter.description.text == "Наносит урон молнией одному врагу."
+		and damage_parameter.effect_icon.get_global_rect().end.x <= damage_parameter.description.get_global_rect().position.x
+		and damage_parameter.description.get_global_rect().end.y <= damage_parameter.formula.get_global_rect().position.y
+		and damage_parameter.effect_icon.get_global_rect().end.y <= damage_parameter.formula.get_global_rect().position.y
+		and damage_parameter.get_global_rect().encloses(damage_parameter.effect_icon.get_global_rect())
+		and damage_parameter.get_global_rect().encloses(damage_parameter.formula.get_global_rect())
+		and damage_parameter.get_global_rect().encloses(damage_parameter.description.get_global_rect()),
+		"Each mini-card shows a large damage symbol beside the description, then a separate source-stat formula below")
+	var formula_bounds: Rect2 = damage_parameter.formula.icon.get_global_rect().merge(
+		damage_parameter.formula.parameter_value.get_global_rect())
+	story.check(absf(formula_bounds.get_center().x - damage_parameter.get_global_rect().get_center().x) <= 1.0,
+		"The source-stat icon and calculation form one centered row inside the effect mini-card")
+	for slot: SkillSlotButton in loadout.slots:
+		story.check(slot.is_visible_in_tree() and story.shop.get_global_rect().encloses(slot.get_global_rect()),
+			"Every skill-slot control remains visible inside the dialog: " + slot.slot_name.text)
+	var visible_slot_ids: Array[String] = []
+	for child: Node in loadout.slot_list.get_children():
+		if child is SkillSlotButton:
+			visible_slot_ids.append(PD.player.skill_slots[loadout.slots.find(child)].id)
+	story.check(visible_slot_ids == ["basic_attack", "attack", "ultimate", "tactic", "support"],
+		"The loadout keeps the ordinary attack above attack, ultimate, buff/debuff and defensive support")
+	await story.capture("five-skill-slots")
 	await story.close_shop()
 	await story.select_level("forest_nouns")
 	await story.play_selected()
 	var card: BattleSkillCard = story.skill_card("attack")
-	story.check(card.skill_icon.texture == DR.skills["lightning"].icon_texture, "Battle shows the skill chosen in the shop")
+	story.check(card.skill_icon.texture == DR.skills["mage_lightning"].icon_texture, "Battle shows the skill chosen in the shop")
+
+
+func _check_buy_zonal_ordinary_attack() -> void:
+	PD.campaign.level_ratings["forest_nouns"] = 3
+	PD.player.money = 40
+	story.refresh_player()
+	await story.open_map()
+	await story.open_shop()
+	var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+	var tab_bar: TabBar = tabs.get_tab_bar()
+	await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+	await story.click(loadout.ordinary_button)
+	await story.select_skill(loadout, "Удар корнем")
+	story.check(loadout.skill_grid.get_child_count() == 6 and loadout.skill_grid.columns == 4
+		and not loadout.has_node("%SkillGroups") and PD.campaign.owned_skill_ids.size() == 5
+		and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
+		"A new profile owns exactly five starters; ordinary attacks form one flat grid without zone groups or removed cards")
+	var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	var guard: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(loadout.skill_action.text == "Купить за 40" and not loadout.skill_action.disabled
+		and not PD.campaign.owned_skill_ids.has("warrior_root_tap"),
+		"Three stars open the forest ordinary attack for purchase rather than granting it for free")
+	story.check(loadout.skill_icon.texture == preload("res://assets/battle/icons/skills/cards/forest/warrior_root_tap.png")
+		and loadout.skill_icon.texture != damage.effect_icon.texture
+		and loadout.skill_icon.texture != damage.formula.icon.texture
+		and loadout.skill_icon.texture != guard.effect_icon.texture
+		and loadout.skill_icon.texture != guard.formula.icon.texture,
+		"The forest skill has its own illustration distinct from damage, buff and source-stat symbols")
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await story.frames()
+	await story.click(loadout.skill_action)
+	story.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("warrior_root_tap") == 1
+		and PD.player.skill_slot("basic_attack").skill == DR.skills["warrior_root_tap"]
+		and PD.player.skill_slot("attack").skill.id == "mage_fireball"
+		and PD.campaign.owned_skill_ids.has("warrior_strike")
+		and PD.campaign.owned_skill_ids.size() == 6,
+		"Buying the zonal ordinary attack equips only its slot and preserves the starter skills")
+	await story.close_shop()
+	await story.select_level("forest_nouns")
+	await story.play_selected()
+	await story.answer()
+	story.check(story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
+		return event is BattleSimulationResult.SkillUsed
+			and (event as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PLAYER_SLOT
+			and (event as BattleSimulationResult.SkillUsed).skill == DR.skills["warrior_root_tap"]),
+		"One correct answer immediately uses the purchased ordinary attack without a manual charge")
+
+
+func _check_first_summon_requires_level() -> void:
+	var summon: SkillData = DR.skills["summoner_first_helper"]
+	story.check(PD.player.skill_slot("tactic").skill == DR.skills["mage_arcane_shield"]
+		and PD.campaign.owned_skill_ids.size() == 5
+		and not PD.campaign.owned_skill_ids.has(summon.id)
+		and not PD.campaign.is_content_unlocked(summon),
+		"The starter loadout has magic shield, not a free or unlocked summon")
+	PD.campaign.level_ratings["forest_nouns"] = 1
+	PD.campaign.level_ratings["forest_adjectives"] = 1
+	story.refresh_player()
+	await story.open_map()
+	var before: Dictionary = PD.serialize()
+	await story.open_shop()
+	var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+	var tab_bar: TabBar = tabs.get_tab_bar()
+	await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+	story.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 2,
+		"The available starter support shows its two real effect cards")
+	await story.select_skill(loadout, "Первый помощник")
+	story.check(not loadout.skill_action.is_visible_in_tree()
+		and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
+		and loadout.skill_behavior.text.contains("3★")
+		and loadout.skill_behavior.text.contains("Кто что делает")
+		and PD.serialize() == before,
+		"The locked summon shows its level requirement without an effects block or placeholder")
+	await story.capture("locked-summon-without-effects")
+	await story.select_skill(loadout, "Магический щит")
+	story.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 2,
+		"Returning to an available skill restores its effect cards after the locked selection")
+	await story.close_shop()
+	await story.select_level("forest_verbs")
+	await story.play_selected()
+	await story.win_battle()
+	await story.return_to_map()
+	story.check(PD.campaign.level_ratings["forest_verbs"] == 3
+		and PD.campaign.is_content_unlocked(summon)
+		and not PD.campaign.owned_skill_ids.has(summon.id)
+		and PD.player.skill_slot("tactic").skill.id == "mage_arcane_shield",
+		"Three stars unlock the summon without granting or equipping it automatically")
+	await story.open_shop()
+	tabs = story.shop.get_node("%Tabs") as TabContainer
+	tab_bar = tabs.get_tab_bar()
+	await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	loadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+	await story.select_skill(loadout, "Первый помощник")
+	story.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled
+		and loadout.skill_action.text == "Взять"
+		and loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
+		"After the level reward, the first summon reveals its effect and is obtainable at its unchanged zero price")
+	await story.capture("unlocked-summon-effects")
+	var money: int = PD.player.money
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await story.frames()
+	await story.click(loadout.skill_action)
+	story.check(PD.campaign.owned_skill_ids.count(summon.id) == 1
+		and PD.player.skill_slot("tactic").skill == summon
+		and PD.player.skill_slot("attack").skill.id == "mage_fireball"
+		and PD.player.money == money,
+		"Obtaining the unlocked summon equips support without changing attack or spending money")
+	await story.close_shop()
+
+
+func _check_read_enemy_skills() -> void:
+	PD.campaign.encountered_enemy_ids.append("forest_stump")
+	await story.open_map()
+	var before: Dictionary = PD.serialize()
+	await story.click(story.map_ui.codex_button)
+	var codex: BaseDialog = story.map.dialog_manager.current_dialog
+	if not story.check(codex != null, "The real codex control opens the encountered enemy's entry"):
+		return
+	var skills: VBoxContainer = codex.get_node("%Skills") as VBoxContainer
+	if not story.check(skills.get_child_count() == 2, "The encountered stump lists its ordinary attack and special action"):
+		return
+	var description: SkillDescription = skills.get_child(1) as SkillDescription
+	story.check(description.scene_file_path == "res://components/ui/dialog_codex/ui_codex_skill_card.tscn"
+		and description.theme_type_variation == &"CatalogSection"
+		and description.get_theme_stylebox("panel") is StyleBoxFlat
+		and description.title.text == "Живая кора"
+		and description.title.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
+		and description.title.get_theme_font_size("font_size") == 44
+		and description.description.is_visible_in_tree()
+		and description.description.text == "Пень бьёт корнями и укрепляет свою физическую защиту на два ответа врагов."
+		and description.icon.custom_minimum_size == Vector2(200, 200)
+		and description.icon.texture == DR.skills["living_bark"].icon_texture,
+		"Each codex skill has its own framed card with a large heading, short description and unique illustration")
+	var damage: SkillEffectRow = description.skill_stats.get_child(0) as SkillEffectRow
+	var armor: SkillEffectRow = description.skill_stats.get_child(1) as SkillEffectRow
+	story.check(description.skill_stats.get_child_count() == 2
+		and damage.description.text == "Наносит физический урон панде или её питомцу."
+		and damage.formula.parameter_value.text == "×1 = 1"
+		and damage.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.STRENGTH)
+		and armor.formula.parameter_value.text == "+50%"
+		and damage.scene_file_path == "res://components/ui/ui_skill_effect_row.tscn"
+		and armor.scene_file_path == damage.scene_file_path
+		and damage.theme_type_variation == &"SkillEffectCard" and armor.theme_type_variation == &"SkillEffectCard"
+		and damage.get_global_rect().end.y <= armor.get_global_rect().position.y,
+		"Enemy skills use the same separate effect mini-cards and calculate from the enemy's own strength, not the panda's")
+	var formula_bounds: Rect2 = damage.formula.icon.get_global_rect().merge(damage.formula.parameter_value.get_global_rect())
+	story.check(absf(formula_bounds.get_center().x - damage.get_global_rect().get_center().x) <= 1.0
+		and description.title.get_global_rect().end.y <= description.description.get_global_rect().position.y
+		and description.title.get_parent() == description.description.get_parent()
+		and description.description.get_global_rect().end.y <= description.icon.get_global_rect().position.y
+		and description.description.get_global_rect().end.y <= description.skill_stats.get_global_rect().position.y
+		and description.icon.get_global_rect().end.x <= description.skill_stats.get_global_rect().position.x
+		and description.get_global_rect().encloses(description.title.get_global_rect())
+		and description.get_global_rect().encloses(description.description.get_global_rect())
+		and description.get_global_rect().encloses(description.icon.get_global_rect())
+		and description.get_global_rect().encloses(damage.get_global_rect())
+		and description.get_global_rect().encloses(armor.get_global_rect()),
+		"The heading and description sit above both columns; the lower row places the illustration left and effect subcards right")
+	var entry_scroll: ScrollContainer = codex.get_node("%EntryScroll") as ScrollContainer
+	story.check(entry_scroll.is_ancestor_of(description)
+		and entry_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
+		"The skill card stays inside the enemy entry's one scroll without adding a nested scroll")
+	await story.capture("codex-two-column-skill-card")
+	var entries: VBoxContainer = codex.get_node("%Entries") as VBoxContainer
+	var catalog: ScrollContainer = codex.get_node("%Catalog") as ScrollContainer
+	var concealed: CatalogTile
+	for node: Node in entries.find_children("*", "Button", true, false):
+		if node is not CatalogTile:
+			continue
+		var tile: CatalogTile = node as CatalogTile
+		if tile.accessibility_name == "???":
+			concealed = tile
+			break
+	if story.check(concealed != null, "The codex also contains an unencountered enemy"):
+		catalog.ensure_control_visible(concealed)
+		await story.frames()
+		await story.click(concealed)
+		story.check((codex.get_node("%EnemyName") as Label).text == "???" and skills.get_child_count() == 0
+			and (codex.get_node("%UnknownSkillsSection") as Control).is_visible_in_tree(),
+			"Selecting an unknown enemy clears all real skill descriptions instead of leaking names, artwork or calculations")
+	await story.click(codex.get_node("%CloseButton") as Button)
+	story.check(PD.serialize() == before, "Reading known and unknown enemy skills never changes purchases, loadout or campaign progress")
+
+
+func _check_read_buffs_and_debuffs() -> void:
+	PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_arcane_shield", "poisoner_caustic_spores",
+		"mage_fireball", "mage_tidal_wave", "mage_collapse", "mage_ice_storm", "warrior_blade_whirlwind"])
+	await story.open_map()
+	var status: PandaStatus = story.map_ui.panda_status
+	story.check(status.magic_stat.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+		and status.magic_stat.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
+		and status.magic_stat.tooltip_text == "Интеллект: 5"
+		and status.magic_defense_stat.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC_DEFENSE)
+		and status.magic_stat.icon.texture != status.magic_defense_stat.icon.texture
+		and not status.defense_value.text.contains("/"),
+		"Player stats give magical defense its own icon and value instead of merging both defenses")
+	story.check(status.attack_value.text == "5" and status.magic_stat.parameter_value.text == "5"
+		and status.defense_value.text == "0" and status.magic_defense_stat.parameter_value.text == "0"
+		and not status.has_node("%SummoningStat"),
+		"The map shows whole stat values without redundant decimal points or zeroes")
+	await story.open_shop()
+	var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+	var tab_bar: TabBar = tabs.get_tab_bar()
+	await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+	await story.select_skill(loadout, "Пробивающий удар")
+	var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	var debuff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(loadout.skill_stats.get_child_count() == 2 and debuff.formula.parameter_value.text == "−30%"
+		and debuff.effect_icon.texture == SkillText.DEBUFF
+		and debuff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.PHYSICAL_DEFENSE)
+		and debuff.description.text == "Снижает физическую защиту у одного врага на 2 хода."
+		and damage.get_global_rect().end.y <= debuff.get_global_rect().position.y,
+		"Armor piercing lists damage above a shield icon and minus percentage, then explains whose defense falls and for how long")
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+	await story.select_skill(loadout, "Магический щит")
+	var buff: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	var magic_buff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(buff.formula.parameter_value.text == "+40%"
+		and buff.effect_icon.texture == SkillText.BUFF
+		and buff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC_DEFENSE)
+		and buff.description.text == "Повышает магическую защиту у себя на 4 хода.",
+		"Magic shield visibly buffs self magical defense rather than looking like enemy weakening or generic magic")
+	story.check(magic_buff.formula.parameter_value.text == "+20%"
+		and magic_buff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+		and magic_buff.description.text == "Повышает интеллект у себя на 2 хода.",
+		"The second magical-shield effect buffs the magic stat instead of showing a separate damage bonus")
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+	await story.select_skill(loadout, "Фаербол")
+	var fire: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	var burn: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(fire.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+		and burn.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+		and fire.effect_icon.texture == preload("res://assets/battle/icons/skills/fireball.png")
+		and burn.effect_icon.texture == fire.effect_icon.texture
+		and fire.description.text == "Наносит огненный урон одному врагу."
+		and burn.description.text == "Наносит огненный урон одному врагу каждый ход. Действует 2 хода.",
+		"Fire hit and burn use the flame symbol above intellect calculations and describe immediate versus periodic damage")
+	await story.select_skill(loadout, "Едкие споры")
+	var hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	var poison: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(hit.description.text == "Наносит физический урон всем врагам." and hit.formula.parameter_value.text == "×0.2 = 1"
+		and poison.formula.parameter_value.text == "×0.2 = 1"
+		and hit.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
+		and poison.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
+		and hit.effect_icon.texture == preload("res://assets/battle/icons/rough/attack.png")
+		and poison.effect_icon.texture == preload("res://assets/battle/icons/skills/poison.png")
+		and poison.description.text == "Наносит урон ядом всем врагам каждый ход. Действует 2 хода."
+		and not poison.formula.tooltip_text.contains("пропадают")
+		and hit.get_global_rect().end.y <= poison.get_global_rect().position.y,
+		"The sword and green poison drop identify effects while both lower calculations use the biceps strength stat")
+	await story.capture("skill-effect-list")
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+	await story.select_skill(loadout, "Прилив")
+	var water: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	story.check(water.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
+		and water.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
+		and water.description.text == "Наносит урон водой всем врагам.",
+		"The tidal-wave card uses water above its independent intellect calculation")
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("ultimate"))])
+	await story.select_skill(loadout, "Коллапс")
+	var magic_hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	story.check(magic_hit.effect_icon.texture == preload("res://assets/battle/icons/stats/magical_damage.png")
+		and magic_hit.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
+		and magic_hit.description.text == "Наносит магический урон одному врагу.",
+		"Collapse distinguishes magical damage from the intellect icon used by its source calculation")
+	await story.select_skill(loadout, "Вихрь клинков")
+	var bleeding: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(bleeding.effect_icon.texture == preload("res://assets/battle/icons/damage/bleeding.png")
+		and bleeding.effect_icon.texture != preload("res://assets/battle/icons/skills/poison.png")
+		and bleeding.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
+		and bleeding.description.text == "Наносит урон кровотечением всем врагам каждый ход. Действует 2 хода.",
+		"Bleeding has a red drop, not the poison symbol, and retains its physical source stat")
+	await story.select_skill(loadout, "Ледяной шторм")
+	var wave: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+	var freeze: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+	story.check(wave.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
+		and freeze.effect_icon.texture == preload("res://assets/battle/icons/skills/ice.png")
+		and not freeze.formula.icon.visible
+		and freeze.description.text == "Отменяет следующие атаки врагов.",
+		"Ice is reserved for the separate freeze effect; its damage entry uses water and no fake freeze scaling")
+	story.check(absf(freeze.formula.parameter_value.get_global_rect().get_center().x
+		- freeze.get_global_rect().get_center().x) <= 1.0,
+		"An unscaled effect also centers its calculation when there is no source-stat icon")
+	await story.capture("damage-symbols-freeze")
 
 
 func _check_buy_and_summon_pet() -> void:
-	PD.campaign.level_ratings["forest_math"] = 3
-	PD.player.money = 90
+	PD.campaign.level_ratings["robots_verbs"] = 3
+	PD.campaign.owned_skill_ids.append("summoner_pet_strength")
+	PD.player.money = 145
 	story.refresh_player()
-	var skill: SkillData = DR.skills["summon_grove"]
-	story.check(skill.display_name == "Помощник чащи" and skill.display_name == skill.pet.display_name
+	var skill: SkillData = DR.skills["summoner_robot_spark"]
+	story.check(skill.display_name == "Искра" and skill.display_name == skill.pet.display_name
 		and skill.has_effect(SkillEffectData.Kind.SUMMON),
 		"The zone skill is named after its pet and identifies summoning through its effect kind")
 	await story.open_map()
@@ -182,22 +602,48 @@ func _check_buy_and_summon_pet() -> void:
 	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 	var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
 	await story.click(loadout.slots[attack_index])
-	await story.select_catalog_entry(loadout.skill_groups, loadout.catalog_scroll, "Помощник чащи")
-	story.check(loadout.skill_action.text == "Купить за 90" and not loadout.skill_action.disabled,
+	var summon_in_attack: bool = false
+	for tile: CatalogTile in loadout.skill_grid.get_children():
+		if tile.accessibility_name == "Искра":
+			summon_in_attack = true
+	story.check(not summon_in_attack, "The attacking catalog does not offer the summon")
+	var tactic_index: int = PD.player.skill_slots.find(PD.player.skill_slot("tactic"))
+	await story.click(loadout.slots[tactic_index])
+	await story.select_skill(loadout, "Искра")
+	story.check(loadout.skill_action.text == "Купить за 145" and not loadout.skill_action.disabled,
 		"The renamed pet skill remains a normally priced zone unlock")
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await story.frames()
 	await story.click(loadout.skill_action)
-	story.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("summon_grove") == 1
-		and PD.player.skill_slot("attack").skill == skill,
-		"Buying the pet skill charges its price and owns and assigns the persistent skill ID")
+	story.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("summoner_robot_spark") == 1
+		and PD.player.skill_slot("tactic").skill == skill
+		and PD.player.skill_slot("attack").skill.id == "mage_fireball",
+		"Buying a pet assigns its persistent ID to support without changing the attacking skill or charging twice")
+	await story.click(loadout.slots[attack_index])
+	await story.select_skill(loadout, "Сила помощника")
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await story.frames()
+	await story.click(loadout.skill_action)
+	story.check(PD.player.skill_slot("attack").skill.id == "summoner_pet_strength"
+		and PD.player.skill_slot("tactic").skill == skill,
+		"The attack enhancement and support summon can be equipped together through the actual shop controls")
 	await story.close_shop()
 	await story.select_level("forest_nouns")
 	await story.play_selected()
-	for answer: int in 4:
+	for answer: int in 3:
 		await story.answer()
-	await story.use_skill("attack")
+	story.check(story.skill_card("tactic").disabled, "The purchased support summon still needs a fourth correct answer")
+	await story.answer()
+	await story.use_skill("tactic")
 	story.check(story.battle.pet != null and story.battle.pet.health == 3
-		and story.battle.pet.data == skill.pet.forms[0],
-		"The purchased zone skill summons its embedded first form through the real battle control")
+		and story.battle.pet.data == skill.pet.actor
+		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0
+		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
+		"The purchased zone skill summons a pet with six strength and magic from the owner's five magic")
+	await story.use_skill("attack")
+	story.check(story.battle.pet != null and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 9.0
+		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
+		"After summoning, the independently charged attack buffs that living pet without replacing the summon")
 
 
 func _check_start_selected_level() -> void:
@@ -239,9 +685,11 @@ func _check_unlock_reward() -> void:
 	await story.win_battle()
 	await story.return_to_map()
 	story.check(PD.campaign.is_content_unlocked(DR.items["rootbreaker"])
-		and PD.campaign.is_content_unlocked(DR.skills["heavy_root"]), "Earned stars unlock the authored item and skill")
+		and PD.campaign.is_content_unlocked(DR.skills["warrior_root_tap"]),
+		"Earned stars unlock the first lesson's authored item and ordinary attack")
 	story.check(not PD.campaign.owned_item_ids.has("rootbreaker")
-		and not PD.campaign.owned_skill_ids.has("heavy_root"), "Unlocking does not grant a free purchase")
+		and not PD.campaign.owned_skill_ids.has("warrior_power_strike")
+		and not PD.campaign.owned_skill_ids.has("warrior_root_tap"), "Unlocking does not grant a free purchase")
 	await story.open_shop()
 	await story.select_item("rootbreaker")
 	var action: Button = story.shop.get_node("%ItemAction") as Button

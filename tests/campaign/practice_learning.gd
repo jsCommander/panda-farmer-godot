@@ -521,6 +521,14 @@ func _check_codex_topics() -> void:
 	var codex: BaseDialog = story.map.dialog_manager.current_dialog
 	if not story.check(codex != null and get_tree().paused, "The map opens the codex through its modal manager"):
 		return
+	var entry_scroll: ScrollContainer = codex.get_node("%EntryScroll") as ScrollContainer
+	story.check(entry_scroll.is_ancestor_of(codex.get_node("%EnemyPortrait"))
+		and entry_scroll.is_ancestor_of(codex.get_node("%EnemyStats"))
+		and entry_scroll.is_ancestor_of(codex.get_node("%EnemyName"))
+		and entry_scroll.is_ancestor_of(codex.get_node("%EnemyDescription"))
+		and entry_scroll.is_ancestor_of(codex.get_node("%Skills"))
+		and entry_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
+		"The enemy portrait, stats, description and skills share one scroll without nested text or skill scrolling")
 	var tabs: TabContainer = codex.get_node("%Tabs") as TabContainer
 	story.check(tabs.current_tab == 0 and tabs.get_tab_title(0) == "Противники" and tabs.get_tab_title(1) == "Темы",
 		"The codex keeps enemies on its first tab and has a separate learning topics tab")

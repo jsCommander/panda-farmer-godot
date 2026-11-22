@@ -6,14 +6,12 @@
 [resource]
 script = ExtResource("1_7lrlg")
 display_name = "Костяной молот"
-description = "Сила для физического удара и приёмов, плюс постоянная защита."
+description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
 slot = 1
 price = 250
 texture = ExtResource("2_bx4t5")
 offset = Vector2(-4.122, -21.815)
 item_scale = Vector2(0.58, 0.58)
 rotation_degrees = -10.163
-strength_bonus = 5
-defense_bonus = 4
-health_bonus = 4
+strength_bonus = 7
 id = "necropolis_bone_hammer"

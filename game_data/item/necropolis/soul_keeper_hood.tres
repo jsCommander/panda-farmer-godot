@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_2g60h")
 display_name = "Капюшон хранителя душ"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Универсальная броня: больше здоровья и обе защиты, но без усиления атаки или интеллекта."
 price = 310
 texture = ExtResource("2_53xpw")
 offset = Vector2(15, 20)
 item_scale = Vector2(0.85, 0.85)
 hide_ears = true
-defense_bonus = 1
-health_bonus = 4
-summoning_bonus = 5
+physical_defense_bonus = 5
+magic_defense_bonus = 5
+health_bonus = 14
 id = "necropolis_soul_keeper_hood"

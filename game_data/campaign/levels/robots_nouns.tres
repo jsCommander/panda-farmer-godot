@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_ae242"]
 [ext_resource type="Resource" path="res://game_data/item/robots/electro_hammer.tres" id="7_cybqe"]
-[ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="8_42a54"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark_bolt.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]
@@ -24,5 +24,5 @@ background_texture = ExtResource("background")
 reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 two_star_unlocks = Array[ExtResource("6_ae242")]([ExtResource("7_cybqe")])
-three_star_unlocks = Array[ExtResource("6_ae242")]([ExtResource("8_42a54")])
+three_star_unlocks = Array[ExtResource("6_ae242")]([ExtResource("zone_skill")])
 id = "robots_nouns"

@@ -5,22 +5,23 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/forest/phase_2_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/forest_lord_spores.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_goblin.tres" id="summon0"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="summon1"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_sprout_round.tres" id="summon2"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="transition"]
 [resource]
 script = ExtResource("data")
-phase_transition_particle = ExtResource("transition")
+role = 3
+money_reward = 0
+arrival_particle = ExtResource("transition")
 zone_id = "forest"
-summons = Array[ExtResource("data")]([ExtResource("summon0"), ExtResource("summon1"), ExtResource("summon2")])
 id = "forest_phase_2"
 display_name = "Древень чащи"
-description = "Разбитая кора раскрывает янтарное сердце. Его удары разносят ядовитые споры."
+description = "Вторая волна древня: хрупкая кора, магическая защита и ядовитые споры каждый второй свой ответ."
 max_health = 18
-strength = 2
-defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+strength = 1
+magic = 3
+physical_defense = 0
+magic_defense = 2
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

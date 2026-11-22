@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3 uid="uid://cnm63tixaugxu"]
+
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+display_name = "Магический урон"
+magnitude = 1.2
+damage_type = 1
+damage_symbol = 4
+id = "mage_fireball_1"

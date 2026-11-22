@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://ctb81ta2qutni"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_1m06b"]
-[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_helmet.tres" id="7_j7v8i"]
-[ext_resource type="Resource" path="res://game_data/skill/necropolis/guardian_verdict.tres" id="8_j63fv"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/necromancer_lantern.tres" id="7_j7v8i"]
+[ext_resource type="Resource" path="res://game_data/skill/common/basic_pet_power.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_1.tres" id="w1"]
@@ -22,7 +22,7 @@ display_name = "Секреты ночи"
 description = "Разгадываем тайны света, теней и ночных обитателей. Ответы — на английском."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
 two_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("7_j7v8i")])
-three_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("8_j63fv")])
+three_star_unlocks = Array[ExtResource("6_1m06b")]([ExtResource("zone_skill")])
 id = "necropolis_quiz"

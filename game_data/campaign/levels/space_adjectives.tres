@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_a7q6p"]
 [ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="7_e7iap"]
-[ext_resource type="Resource" path="res://game_data/skill/space/star_rain.tres" id="8_dbf81"]
+[ext_resource type="Resource" path="res://game_data/skill/space/star_rain.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
@@ -22,7 +22,7 @@ display_name = "Далёкие миры"
 description = "Учимся описывать звёзды и планеты: яркие, далёкие, горячие и холодные."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
 two_star_unlocks = Array[ExtResource("6_a7q6p")]([ExtResource("7_e7iap")])
-three_star_unlocks = Array[ExtResource("6_a7q6p")]([ExtResource("8_dbf81")])
+three_star_unlocks = Array[ExtResource("6_a7q6p")]([ExtResource("zone_skill")])
 id = "space_adjectives"

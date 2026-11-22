@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_stop.tscn" id="hit_stop"]
 [ext_resource type="Script" uid="uid://b7xl3so8vvohk" path="res://levels/battle/battle_level.gd" id="level"]
-[ext_resource type="PackedScene" uid="uid://1x8kbvm6v6y4" path="res://components/ui/battle_ui.tscn" id="ui"]
+[ext_resource type="PackedScene" uid="uid://1x8kbvm6v6y4" path="res://components/ui/ui_battle.tscn" id="ui"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="radial_particles"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="rising_particles"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="projectile_particles"]

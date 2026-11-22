@@ -5,13 +5,13 @@
 script = ExtResource("data")
 id = "bark_guard"
 display_name = "Кора стража"
-description = "Шлем из прочной коры для физической сборки: сила, защита и здоровье."
+description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
 slot = 0
 price = 90
 texture = ExtResource("art")
 strength_bonus = 1
-defense_bonus = 1
-health_bonus = 2
+physical_defense_bonus = 2
+health_bonus = 4
 hide_ears = true
 item_scale = Vector2(0.8, 0.8)
 offset = Vector2(0, -45)

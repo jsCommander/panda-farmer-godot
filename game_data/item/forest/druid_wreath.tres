@@ -5,11 +5,12 @@
 script = ExtResource("data")
 id = "druid_wreath"
 display_name = "Венок друида"
-description = "Общий головной убор мага и дебафера: магия и здоровье без классовых ограничений."
+description = "Броня мага: здоровье, интеллект и магическая защита. Физическая защита остаётся слабым местом."
 slot = 0
 price = 100
 texture = ExtResource("art")
-magic_bonus = 2
+magic_bonus = 1
+magic_defense_bonus = 2
 health_bonus = 2
 item_scale = Vector2(0.8, 0.8)
 offset = Vector2(0, -25)

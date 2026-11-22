@@ -184,6 +184,18 @@ func select_catalog_entry(groups: VBoxContainer, scroll: ScrollContainer, title:
 	return null
 
 
+func select_skill(loadout: SkillLoadout, title: String) -> CatalogTile:
+	for child: Node in loadout.skill_grid.get_children():
+		var tile: CatalogTile = child as CatalogTile
+		if tile.accessibility_name == title:
+			loadout.catalog_scroll.ensure_control_visible(tile)
+			await frames()
+			await click(tile)
+			return tile
+	check(false, "Skill catalog contains: " + title)
+	return null
+
+
 func select_item(id: String) -> CatalogTile:
 	return await select_catalog_entry(shop.get_node("%ItemGroups") as VBoxContainer,
 		shop.get_node("%CatalogScroll") as ScrollContainer, DR.items[id].display_name)
@@ -256,7 +268,7 @@ func use_skill(slot_id: String) -> void:
 	check(skill_activations == used + 1, "Skill card applies exactly one activation")
 	check(last_result != null and last_result.state.turn_number == combat_turns + 1
 		and battle.simulation.snapshot().turn_number == combat_turns + 1,
-		"The real skill control executes one complete simulation turn, including status ticks")
+		"The real skill control executes exactly one simulation action before playback finishes")
 	await battle_idle()
 
 

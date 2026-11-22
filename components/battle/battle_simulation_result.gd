@@ -96,36 +96,28 @@ class ActorChanged extends Event:
 
 	var slot: int
 	var actor: BattleCombatantState
-	var form: int
 	var source_slot: int
-	var previous_actor: BattleCombatantState
 
 	# --- Lifecycle ---
 
-	func _init(change: Constants.BattleEventType, target: int, combatant: BattleCombatantState, form_index: int,
-			source: int = Constants.BATTLE_NO_SLOT,
-			previous: BattleCombatantState = null) -> void:
-		type = change
+	func _init(target: int, combatant: BattleCombatantState, source: int = Constants.BATTLE_NO_SLOT) -> void:
+		type = Constants.BattleEventType.ACTOR_SPAWNED
 		slot = target
 		actor = combatant.snapshot()
-		form = form_index
 		source_slot = source
-		previous_actor = previous.snapshot() if previous != null else null
 
 class ActorDefeated extends Event:
 	# --- State ---
 
 	var slot: int
 	var enemy_source: EnemyData
-	var form: int
 
 	# --- Lifecycle ---
 
-	func _init(target: int, source: EnemyData = null, form_index: int = -1) -> void:
+	func _init(target: int, source: EnemyData = null) -> void:
 		type = Constants.BattleEventType.ACTOR_DEFEATED
 		slot = target
 		enemy_source = source
-		form = form_index
 
 class WaveStarted extends Event:
 	# --- State ---

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+id = "summoner_grove_bond_strength"
+display_name = "Сила рощи"
+kind = 9
+target = 5
+magnitude = 0.3
+duration = 2
+modified_stat = 1
+modifier_sign = 1

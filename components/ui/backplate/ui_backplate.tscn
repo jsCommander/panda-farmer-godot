@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://components/ui/backplate/backplate.gd" id="script"]
+[ext_resource type="Script" path="res://components/ui/backplate/ui_backplate.gd" id="script"]
 [ext_resource type="StyleBox" path="res://resources/ui_backplate.tres" id="style"]
 
 [node name="UIBackplate" type="PanelContainer"]

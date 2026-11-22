@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="SkillEffectData" format=3]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
-[resource]
-script = ExtResource("data")
-id = "deep_piercing_attack"
-display_name = "Сильный пробивающий удар"
-use_attack = true
-defense_piercing = 2

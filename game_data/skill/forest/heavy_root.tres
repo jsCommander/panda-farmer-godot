@@ -1,27 +1,29 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/forest/heavy_root.png" id="art"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/heavy_strike.tres" id="hit"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/lightning_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="vfx_hit_texture"]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bpc0qkoisypn6"]
+
+[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="3_xqx5q"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="after_hit_physical_scene"]
+[ext_resource type="Texture2D" uid="uid://c58fx1fbyj5pn" path="res://assets/battle/effects/particles/speed_streak.png" id="after_hit_physical_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/warrior_power_strike.png" id="art"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_power_strike_1.tres" id="effect_1"]
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_physical_scene"]
+[ext_resource type="Texture2D" uid="uid://d1ad5cb6wnkx0" path="res://assets/battle/effects/particles/impact.png" id="hit_physical_texture"]
+[ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
 
 [resource]
 script = ExtResource("data")
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
-hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
-id = "heavy_root"
-display_name = "Тяжёлый корень"
-description = "Мощный физический удар в самого здорового врага. Усиливается силой."
+display_name = "Мощный удар"
+description = "Тяжёлый дубовый замах обрушивается на одного противника."
 icon_texture = ExtResource("art")
 color = Color(0.46, 0.65, 0.24, 1)
-effect_type = 0
 slot = ExtResource("slot")
 price = 70
-target_rule = 1
-effects = Array[ExtResource("effect_type")]([ExtResource("hit")])
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
+cast_scene = ExtResource("after_hit_physical_scene")
+cast_texture = ExtResource("after_hit_physical_texture")
+hit_scene = ExtResource("hit_physical_scene")
+hit_texture = ExtResource("hit_physical_texture")
+after_hit_scene = ExtResource("after_hit_physical_scene")
+after_hit_texture = ExtResource("after_hit_physical_texture")
+id = "warrior_power_strike"

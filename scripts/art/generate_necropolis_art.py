@@ -23,7 +23,7 @@ def run(name: str, out: Path) -> dict:
     args = [sys.executable, str(ROOT / "scripts/art/openai_image.py"), "edit"]
     for ref in ("dev_head.png", "dev_front.png", "dev_backend.png", "shit_body.png"):
         args += ["--image", str(REFS / ref)]
-    reference = "assets/battle/world_map/numbers.png" if name == "island" else "assets/battle/backgrounds/forest_clearing.png"
+    reference = "unused/assets/battle/world_map/numbers.png" if name == "island" else "assets/battle/backgrounds/forest_clearing.png"
     args += ["--image", str(ROOT / reference), "--prompt", prompt,
              "--out", str(out / (name + ".png")), "--size", size,
              "--background", "opaque" if name == "background" else "transparent",

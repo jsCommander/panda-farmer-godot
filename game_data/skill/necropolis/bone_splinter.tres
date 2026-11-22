@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_sprout_strike_1.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_sprout_strike_2.tres" id="bleeding"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/poisoner_bone_splinter.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="hit_texture"]
+
+[resource]
+script = ExtResource("data")
+id = "poisoner_bone_splinter"
+display_name = "Костяная заноза"
+description = "Острый костяной осколок ранит врага и оставляет кровоточащую царапину."
+icon_texture = ExtResource("art")
+ordinary_attack = true
+price = 160
+effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("bleeding")])
+hit_scene = ExtResource("hit_scene")
+hit_texture = ExtResource("hit_texture")

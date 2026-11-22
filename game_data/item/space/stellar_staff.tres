@@ -6,13 +6,12 @@
 [resource]
 script = ExtResource("1_3w076")
 display_name = "Звёздный посох"
-description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+description = "Интеллект усиливает магические снаряды, заклинания, ожоги и питомца."
 slot = 1
 price = 210
 texture = ExtResource("2_1kehl")
 offset = Vector2(-2.711, -41.217)
 item_scale = Vector2(0.62, 0.62)
 rotation_degrees = -2.315
-health_bonus = 3
-magic_bonus = 4
+magic_bonus = 6
 id = "space_stellar_staff"

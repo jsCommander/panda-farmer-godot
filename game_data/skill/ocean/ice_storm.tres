@@ -1,21 +1,20 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_ewuqe"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_wave.tres" id="2_ewuqe"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/magic_guard.tres" id="3_i5m57"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/ice_storm.png" id="4_888yk"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="5_1i7qe"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="6_gllnn"]
-
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_ice_storm_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_ice_storm_2.tres" id="effect_2"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/mage_ice_storm.png" id="4_888yk"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_after_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="vfx_hit_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_after_hit_texture"]
 
 [resource]
-script = ExtResource("5_1i7qe")
+script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
@@ -23,10 +22,10 @@ hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Ледяной шторм"
-description = "Бьёт всех врагов. Даёт себе щит, который поглощает урон и ломается."
+description = "Ледяной шторм накрывает врагов и даёт передышку от их атак."
 icon_texture = ExtResource("4_888yk")
 color = Color(0.22, 0.64, 0.82, 1)
-slot = ExtResource("6_gllnn")
 price = 225
-effects = Array[ExtResource("1_ewuqe")]([ExtResource("2_ewuqe"), ExtResource("3_i5m57")])
-id = "ocean_ice_storm"
+id = "mage_ice_storm"
+slot = ExtResource("slot")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])

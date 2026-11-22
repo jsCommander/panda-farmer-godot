@@ -2,7 +2,7 @@ class_name BattleLevel extends BaseLevel
 
 # --- Constants ---
 
-const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_result/dialog_battle_result.tscn")
+const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_result/ui_dialog_battle_result.tscn")
 const FEEDBACK: BattleFeedback = preload("res://game_data/battle/default_feedback.tres")
 const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
@@ -109,21 +109,25 @@ var pet: BattleCombatantState:
 var shield: int:
 	get:
 		return _combat.player.shield_amount()
-var defense: int:
+var defense: float:
 	get:
-		return _combat.player.stat_value(Constants.CombatStat.DEFENSE)
+		return _combat.player.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE)
+var magic_defense: float:
+	get:
+		return _combat.player.stat_value(Constants.CombatStat.MAGIC_DEFENSE)
 var freeze_charges: int:
 	get:
 		return _combat.player.status_turns(SkillEffectData.Kind.FREEZE)
 var player_poison_turns: int:
 	get:
-		return _combat.player.status_turns(SkillEffectData.Kind.POISON)
+		return _combat.player.status_turns(SkillEffectData.Kind.POISON, false)
 var player_burn_turns: int:
 	get:
-		return _combat.player.status_turns(SkillEffectData.Kind.BURN)
+		return _combat.player.status_turns(SkillEffectData.Kind.BURN, false)
 var player_weakness_turns: int:
 	get:
-		return _combat.player.status_turns(SkillEffectData.Kind.WEAKEN)
+		return maxi(_combat.player.modifier_turns(Constants.CombatStat.STRENGTH, -1, false),
+			_combat.player.modifier_turns(Constants.CombatStat.MAGIC, -1, false))
 var enemy_burn_turns: Array[int]:
 	get:
 		return _status_durations(SkillEffectData.Kind.BURN)
@@ -273,7 +277,6 @@ func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlot
 	_begin_result(opening)
 	for enemy: BattleCombatantState in _view.enemies:
 		enemy.configure(null, [0], 0)
-	_view.enemy_sources.fill(null)
 	Log.log_info(name, "Starting battle: %s" % level_id)
 	SB.battle_started.emit()
 	SB.battle_changed.emit(self)
@@ -288,6 +291,10 @@ func can_use_skill(slot: int) -> bool:
 
 func hit_damage() -> int:
 	return _combat.player.attack_power()
+
+
+func player_stat_value(stat: Constants.CombatStat) -> float:
+	return _combat.player.stat_value(stat)
 
 
 func enemy_data(slot: int) -> EnemyData:
@@ -390,7 +397,7 @@ func _begin_result(result: BattleSimulationResult) -> void:
 	action_id += 1
 	if not _opening:
 		if _action_type == Constants.BattleTurnType.PLAYER_SKILL:
-			if skill_slots[_skill_slot].kind != Constants.SkillKind.SUPPORT:
+			if skill_slots[_skill_slot].kind in [Constants.SkillKind.ATTACK, Constants.SkillKind.ULTIMATE]:
 				offensive_skills_triggered += 1
 		else:
 			turns += 1
@@ -404,7 +411,7 @@ func _begin_result(result: BattleSimulationResult) -> void:
 				total_damage_dealt += maxi(0, change.previous_health - change.health)
 		elif event is BattleSimulationResult.ActorDefeated:
 			var defeated: BattleSimulationResult.ActorDefeated = event as BattleSimulationResult.ActorDefeated
-			if defeated.enemy_source != null and defeated.form + 1 >= defeated.enemy_source.phases.size():
+			if defeated.enemy_source != null:
 				enemy_money_earned += defeated.enemy_source.money_reward
 
 
@@ -453,8 +460,8 @@ func _status_durations(kind: SkillEffectData.Kind) -> Array[int]:
 func _present_result(result: BattleSimulationResult) -> void:
 	_on_skill_preview_requested(-1)
 	_phased = false
-	for source: EnemyData in _view.enemy_sources:
-		if source != null and not source.phases.is_empty():
+	for actor: BattleCombatantState in _view.enemies:
+		if actor.data is EnemyData and (actor.data as EnemyData).role == Constants.EnemyRole.BOSS:
 			_phased = true
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
@@ -486,6 +493,8 @@ func _present_result(result: BattleSimulationResult) -> void:
 		if event is BattleSimulationResult.ActorChanged:
 			_queue_actor_change(event as BattleSimulationResult.ActorChanged)
 		else:
+			if event is BattleSimulationResult.WaveStarted and not _opening:
+				_sequence.tween_interval(Constants.WAVE_TRANSITION_DURATION)
 			_sequence.tween_callback(_present_event.bind(event))
 			if event is BattleSimulationResult.EffectTicked:
 				index += 1
@@ -517,7 +526,7 @@ func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
 	_present_skill_particles(used, false)
 	if used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type == Constants.BattleTurnType.PLAYER_SKILL:
 		var sound: Constants.Sfx = [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT,
-			Constants.Sfx.ULTIMATE][used.skill.slot.kind]
+			Constants.Sfx.ULTIMATE, Constants.Sfx.SKILL_SUPPORT][used.skill.slot.kind]
 		if used.skill.effect_type == Constants.SkillEffectType.POISON:
 			sound = Constants.Sfx.POISON
 		elif used.skill.effect_type == Constants.SkillEffectType.ICE:
@@ -599,14 +608,16 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 			var applied: bool = changed.type == Constants.BattleEventType.STATUS_APPLIED \
 				or previous != null and previous.application_revision != changed.status.application_revision
 			if changed.type == Constants.BattleEventType.STATUS_REMOVED:
-				actor.statuses.erase(changed.status.instance_id)
+				actor.remove_status(changed.status.instance_id)
 			else:
-				actor.statuses[changed.status.instance_id] = changed.status.snapshot()
+				actor.apply_status_snapshot(changed.status)
 			if applied:
 				_present_status_particles(changed.status.data, changed.slot)
-			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.slot == Constants.BATTLE_PLAYER_SLOT:
-				var amount: int = changed.status.power if changed.status.data.kind == SkillEffectData.Kind.SHIELD else changed.status.remaining
-				player.impact("+%d" % amount, _active_action.skill.color if _active_action != null else Color.GREEN,
+			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.slot == Constants.BATTLE_PLAYER_SLOT \
+					and not changed.status.data.hidden:
+				var amount: int = roundi(changed.status.power) if changed.status.data.kind == SkillEffectData.Kind.SHIELD else changed.status.remaining
+				var text: String = "∞" if changed.status.remaining == -1 else "+%d" % amount
+				player.impact(text, _active_action.skill.color if _active_action != null else Color.GREEN,
 					Constants.IMPACT_DURATION, false, _active_action.skill.icon_texture if _active_action != null else null)
 			_show_statuses()
 	elif event is BattleSimulationResult.DamageAbsorbed:
@@ -626,9 +637,12 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 	elif event is BattleSimulationResult.ActorDefeated:
 		_present_defeat(event as BattleSimulationResult.ActorDefeated)
 	elif event is BattleSimulationResult.WaveStarted:
-		_phased = false
+		var wave: BattleSimulationResult.WaveStarted = event as BattleSimulationResult.WaveStarted
+		_view.wave_index = wave.wave_index
+		_phased = waves[wave.wave_index].boss() != null
 		for slot: int in enemies.size():
-			enemies[slot].hide()
+			if not _phased or slot != Constants.FORM_ACTOR_SLOT:
+				enemies[slot].hide()
 			_view.enemies[slot].configure(null, [0], 0)
 
 
@@ -673,7 +687,7 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 
 
 func _present_status_particles(effect: SkillEffectData, recipient: int) -> void:
-	if effect.particle_scene == null:
+	if effect.hidden or effect.particle_scene == null:
 		return
 	var slots: Array[int] = []
 	if not effect.particles_on_opponents:
@@ -697,10 +711,9 @@ func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
 	if change.slot == Constants.BATTLE_PET_SLOT:
 		_sequence.tween_callback(_show_actor.bind(change))
 		return
-	if change.type == Constants.BattleEventType.ACTOR_FORM_CHANGED:
-		var outgoing: EnemyData = change.previous_actor.data as EnemyData
-		var duration: float = outgoing.phase_transition_duration
-		_sequence.tween_interval(0.18)
+	var incoming: EnemyData = change.actor.data as EnemyData
+	if incoming.role == Constants.EnemyRole.BOSS:
+		var duration: float = incoming.arrival_duration
 		_sequence.tween_callback(_start_form_change.bind(change))
 		_sequence.tween_interval(duration * 0.65)
 		_sequence.tween_callback(_show_actor.bind(change))
@@ -711,9 +724,10 @@ func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
 
 
 func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
-	var outgoing: EnemyData = change.previous_actor.data as EnemyData
-	_emit_particles(rising_particles, outgoing.phase_transition_particle,
-		enemies[change.slot].home_effect_position())
+	var incoming: EnemyData = change.actor.data as EnemyData
+	if incoming.arrival_particle != null:
+		_emit_particles(rising_particles, incoming.arrival_particle,
+			FORM_FORMATION[change.slot] + incoming.impact_offset)
 	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
 
 
@@ -725,7 +739,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 	var data: EnemyData = change.actor.data as EnemyData
 	var fighter: BattleFighter = _fighter(change.slot)
 	if change.slot >= 0:
-		if not data.phases.is_empty():
+		if data.role == Constants.EnemyRole.BOSS:
 			_phased = true
 		var phased_actor: bool = change.slot == Constants.FORM_ACTOR_SLOT and _phased
 		fighter.set_formation(FORM_FORMATION[change.slot] if _phased else _home_positions[change.slot],
@@ -734,12 +748,6 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 	fighter.show_health(change.actor.health)
 	fighter.show()
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:
-		if change.source_slot >= 0:
-			var source: EnemyData = _view.enemies[change.source_slot].data as EnemyData
-			var origin: Vector2 = enemies[change.source_slot].home_effect_position()
-			var target: Vector2 = fighter.home_effect_position()
-			_emit_particles(projectile_particles, source.phase_transition_particle, origin, target)
-			enemies[change.source_slot].punch(0.35)
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.SPAWN)
@@ -751,38 +759,37 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 	if defeated.slot == Constants.BATTLE_PET_SLOT:
 		_view.player.pet = null
+		pet_visual.reset_effects()
+		pet_visual.hide()
+		return
 	if defeated.slot == Constants.BATTLE_PLAYER_SLOT:
 		return
 	var fighter: BattleFighter = _fighter(defeated.slot)
 	if defeated.enemy_source != null:
-		if defeated.form + 1 < defeated.enemy_source.phases.size():
-			return
 		_emit_particles(radial_particles, IMPACT_PARTICLE, fighter.effect_position())
 		if defeated.enemy_source.money_reward > 0:
 			SB.coin_pickup_presented.emit(arena.to_global(fighter.effect_position()), defeated.enemy_source.money_reward)
 			AM.play_battle_sfx(Constants.Sfx.COIN)
-	fighter.reset_effects()
-	fighter.hide()
+	fighter.show_defeated()
 
 
 func _show_statuses() -> void:
 	var actor: BattleCombatantState = _view.player
-	player.show_statuses(actor.shield_amount(), 0, actor.status_turns(SkillEffectData.Kind.REFLECT),
-		actor.status_turns(SkillEffectData.Kind.HINT) + int(hint_visible),
-		actor.status_turns(SkillEffectData.Kind.BURN), actor.status_turns(SkillEffectData.Kind.POISON))
+	player.show_statuses(actor.shield_amount(false), 0, actor.status_turns(SkillEffectData.Kind.REFLECT, false),
+		actor.status_turns(SkillEffectData.Kind.HINT, false) + int(hint_visible),
+		actor.status_turns(SkillEffectData.Kind.BURN, false), actor.status_turns(SkillEffectData.Kind.POISON, false))
 	player.show_timed_statuses(actor.timed_statuses())
-	SB.player_stats_presented.emit(actor.stat_value(Constants.CombatStat.DEFENSE))
 	if actor.pet != null:
-		pet_visual.show_statuses(actor.pet.shield_amount(), actor.pet.status_turns(SkillEffectData.Kind.FREEZE),
-			actor.pet.status_turns(SkillEffectData.Kind.REFLECT), actor.pet.status_turns(SkillEffectData.Kind.HINT),
-			actor.pet.status_turns(SkillEffectData.Kind.BURN), actor.pet.status_turns(SkillEffectData.Kind.POISON))
+		pet_visual.show_statuses(actor.pet.shield_amount(false), actor.pet.status_turns(SkillEffectData.Kind.FREEZE, false),
+			actor.pet.status_turns(SkillEffectData.Kind.REFLECT, false), actor.pet.status_turns(SkillEffectData.Kind.HINT, false),
+			actor.pet.status_turns(SkillEffectData.Kind.BURN, false), actor.pet.status_turns(SkillEffectData.Kind.POISON, false))
 		pet_visual.show_timed_statuses(actor.pet.timed_statuses())
 	for slot: int in enemies.size():
 		var enemy: BattleCombatantState = _view.enemies[slot]
 		if enemy.data == null:
 			continue
-		enemies[slot].show_statuses(0, actor.status_turns(SkillEffectData.Kind.FREEZE), 0, 0,
-			enemy.status_turns(SkillEffectData.Kind.BURN), enemy.status_turns(SkillEffectData.Kind.POISON))
+		enemies[slot].show_statuses(0, actor.status_turns(SkillEffectData.Kind.FREEZE, false), 0, 0,
+			enemy.status_turns(SkillEffectData.Kind.BURN, false), enemy.status_turns(SkillEffectData.Kind.POISON, false))
 		enemies[slot].show_timed_statuses(enemy.timed_statuses())
 
 

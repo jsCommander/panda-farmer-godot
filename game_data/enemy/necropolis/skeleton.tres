@@ -4,15 +4,20 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/necropolis/skeleton.png" id="art"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/sharp_edge.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/necropolis/skeleton.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [resource]
 script = ExtResource("data")
+defeated_texture = ExtResource("down")
 zone_id = "necropolis"
 id = "necropolis_skeleton"
 display_name = "Скелет"
-description = "Костяной привратник не расстаётся со своей дубинкой. Пробивает часть постоянной защиты."
-max_health = 12
-strength = 3
-defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+description = "Воин Некрополя: сильный удар и слабая магическая защита. Каждый второй свой ответ оставляет кровотечение."
+max_health = 24
+strength = 7
+magic = 1
+physical_defense = 2
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

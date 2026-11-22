@@ -6,13 +6,12 @@
 [resource]
 script = ExtResource("1_l1kqj")
 display_name = "Катушка Теслы"
-description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+description = "Интеллект усиливает магические снаряды, заклинания, ожоги и питомца."
 slot = 1
 price = 110
 texture = ExtResource("2_2ie8u")
 offset = Vector2(3.319, -29.238)
 item_scale = Vector2(0.62, 0.62)
 rotation_degrees = 1.59
-health_bonus = 1
-magic_bonus = 2
+magic_bonus = 4
 id = "robots_tesla_coil"

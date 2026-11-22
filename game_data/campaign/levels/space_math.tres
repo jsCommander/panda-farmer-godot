@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://m8tmlcuaf046"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_dcnc0"]
-[ext_resource type="Resource" path="res://game_data/item/space/orbital_beacon.tres" id="7_ndlea"]
-[ext_resource type="Resource" path="res://game_data/skill/space/little_spark.tres" id="8_bac1p"]
+[ext_resource type="Resource" path="res://game_data/item/space/astronaut_helmet.tres" id="7_ndlea"]
+[ext_resource type="Resource" path="res://game_data/skill/ice.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
@@ -22,7 +22,7 @@ display_name = "Грузовые ракеты"
 description = "Считаем груз в пределах двадцати и знакомимся с умножением на два. В каждом примере одно действие."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
 two_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("7_ndlea")])
-three_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("8_bac1p")])
+three_star_unlocks = Array[ExtResource("6_dcnc0")]([ExtResource("zone_skill")])
 id = "space_math"

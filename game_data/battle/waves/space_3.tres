@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="BattleWaveData" format=3]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
-[ext_resource type="Resource" path="res://game_data/enemy/space_alien.tres" id="e0"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_meteor.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/enemy/space_rover.tres" id="e1"]
-[ext_resource type="Resource" path="res://game_data/enemy/space_ufo.tres" id="e2"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_crystal.tres" id="e2"]
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2")])

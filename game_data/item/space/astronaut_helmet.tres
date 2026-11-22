@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_1o5hd")
 display_name = "Шлем астронавта"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
 price = 240
 texture = ExtResource("2_ause7")
 offset = Vector2(5, 75)
 item_scale = Vector2(1.1, 0.95)
 hide_ears = true
-strength_bonus = 3
-defense_bonus = 3
-health_bonus = 3
+strength_bonus = 2
+physical_defense_bonus = 5
+health_bonus = 10
 id = "space_astronaut_helmet"

@@ -49,6 +49,9 @@ def main() -> None:
                 top = 480 - art.height if category == "pet" else (512 - art.height) // 2
                 canvas.alpha_composite(art, ((canvas.width - art.width) // 2, top))
                 target = ROOT / target_dir / (name + ".png")
+                archived = ROOT / "unused" / target.relative_to(ROOT)
+                if archived.exists():
+                    target = archived
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if target.exists() and Image.open(target).convert("RGBA").tobytes() != canvas.tobytes():
                     raise SystemExit(f"Refusing to overwrite different artwork: {target}")

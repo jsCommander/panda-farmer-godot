@@ -1,0 +1,116 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_skill_loadout.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_slot_button.tscn" id="slot"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_description.tscn" id="description"]
+
+[node name="SkillLoadout" type="HBoxContainer"]
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+script = ExtResource("script")
+
+[node name="SlotsSection" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Slots" type="VBoxContainer" parent="SlotsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OrdinaryButton" parent="SlotsSection/Slots" instance=ExtResource("slot")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSlot"
+custom_minimum_size = Vector2(0, 124)
+
+[node name="CatalogSection" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="CatalogContent" type="VBoxContainer" parent="CatalogSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CatalogScroll" type="ScrollContainer" parent="CatalogSection/CatalogContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="SkillGrid" type="GridContainer" parent="CatalogSection/CatalogContent/CatalogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="Right" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="SkillSection" type="PanelContainer" parent="Right"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="SkillScroll" type="ScrollContainer" parent="Right/SkillSection"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="SkillContent" type="VBoxContainer" parent="Right/SkillSection/SkillScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="SkillDescription" parent="Right/SkillSection/SkillScroll/SkillContent" instance=ExtResource("description")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"SkillDescriptionContent"
+
+[node name="SkillDetailsSection" type="MarginContainer" parent="Right/SkillSection/SkillScroll/SkillContent"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SkillDetails" type="VBoxContainer" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SkillBehavior" type="Label" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection/SkillDetails"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="SkillActionCenter" type="CenterContainer" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection/SkillDetails"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="SkillAction" type="Button" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection/SkillDetails/SkillActionCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"CatalogAction"
+theme_override_constants/icon_max_width = 28
+icon_alignment = 2

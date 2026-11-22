@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://84enrcf6abjo"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_r62qw"]
-[ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="12_uv6ae"]
-[ext_resource type="Resource" path="res://game_data/skill/space/stellar_resonance.tres" id="13_5uywi"]
+[ext_resource type="Resource" path="res://game_data/skill/space/collapse.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_boss.tres" id="wave"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_boss_2.tres" id="wave2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/space_boss_3.tres" id="wave3"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [resource]
@@ -14,8 +15,7 @@ display_name = "Орбитальный страж"
 description = "Орбитальный страж закрывает путь домой. Пройди три формы и их помощников, повторяя слова экспедиции."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
+waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
-two_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("12_uv6ae")])
-three_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("13_5uywi")])
+three_star_unlocks = Array[ExtResource("11_r62qw")]([ExtResource("zone_skill")])
 id = "space_boss"

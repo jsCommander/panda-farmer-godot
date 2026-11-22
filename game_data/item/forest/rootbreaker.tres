@@ -6,13 +6,12 @@
 [resource]
 script = ExtResource("data")
 display_name = "Корнелом"
-description = "Тяжёлая дубинка воина: усиливает физический удар и помогает держать ответный удар."
+description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
 slot = 1
 price = 60
 texture = ExtResource("art")
 offset = Vector2(20.054, -37.733)
 item_scale = Vector2(0.58, 0.58)
 rotation_degrees = -12.396
-strength_bonus = 2
-defense_bonus = 1
+strength_bonus = 3
 id = "rootbreaker"

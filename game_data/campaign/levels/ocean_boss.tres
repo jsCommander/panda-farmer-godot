@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://b6x7tad78e081"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_qmjup"]
-[ext_resource type="Resource" path="res://game_data/item/ocean/depths_crown.tres" id="12_s8tkt"]
-[ext_resource type="Resource" path="res://game_data/skill/ocean/ocean_call.tres" id="13_f7kbv"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/ice_storm.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss.tres" id="wave"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss_2.tres" id="wave2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss_3.tres" id="wave3"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [resource]
@@ -14,8 +15,7 @@ display_name = "Кракен глубин"
 description = "Победи кракена, повторяя слова о подводном мире."
 background_texture = ExtResource("background")
 reward_money = 50
-waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
+waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
-two_star_unlocks = Array[ExtResource("11_qmjup")]([ExtResource("12_s8tkt")])
-three_star_unlocks = Array[ExtResource("11_qmjup")]([ExtResource("13_f7kbv")])
+three_star_unlocks = Array[ExtResource("11_qmjup")]([ExtResource("zone_skill")])
 id = "ocean_boss"

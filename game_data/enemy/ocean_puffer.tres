@@ -6,16 +6,21 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/poison_spines.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ocean_puffer.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [resource]
 script = ExtResource("data")
+defeated_texture = ExtResource("down")
 zone_id = "ocean"
 id = "ocean_puffer"
 display_name = "Рыба-ёж"
-description = "Предпочитает казаться больше и страшнее, чем есть. Считает свои колючки лучшим аргументом в любом споре."
+description = "Морской воин с ядовитыми иглами. Каждый второй свой ответ отравляет цель на два правильных ответа."
 max_health = 16
-strength = 2
-defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+strength = 5
+magic = 1
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 overhead_offset = Vector2(0, -280)

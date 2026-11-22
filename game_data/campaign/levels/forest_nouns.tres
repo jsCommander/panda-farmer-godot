@@ -1,28 +1,27 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c56r5okqfdr57"]
 
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
+[ext_resource type="Texture2D" uid="uid://ovynx6txmpat" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
+[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" uid="uid://db358wvomtyry" path="res://game_data/item/forest/rootbreaker.tres" id="reward_item"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/root_tap.tres" id="zone_skill"]
+[ext_resource type="Script" uid="uid://dnfhaoe8kj52j" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
+[ext_resource type="Resource" path="res://game_data/learning/topics/forest_nouns.tres" id="topic"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_1.tres" id="wave1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_2.tres" id="wave2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_3.tres" id="wave3"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
-[ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" uid="uid://db358wvomtyry" path="res://game_data/item/forest/rootbreaker.tres" id="reward_item"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="reward_skill"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
-
-[ext_resource type="Resource" path="res://game_data/learning/topics/forest_nouns.tres" id="topic"]
+[ext_resource type="Script" uid="uid://dngdqx405jpdp" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 
 [resource]
 script = ExtResource("level")
-topic = ExtResource("topic")
 display_name = "Лесная тропинка"
 description = "Знакомимся с лесом: деревья, животные и первые английские слова."
+topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 30
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
+reward_money = 30
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
-three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
+three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("zone_skill")])
 id = "forest_nouns"

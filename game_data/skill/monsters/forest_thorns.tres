@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_thorns.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/thorn.png" id="vfx_cast_texture"]
@@ -17,6 +17,6 @@ hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 id = "forest_thorns"
 display_name = "Колючие ветви"
-description = "Наносит цели урон, равный силе владельца."
+description = "Колючие ветви хлещут выбранную цель."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit")])

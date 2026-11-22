@@ -1,22 +1,20 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_g3g6w"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/caustic_poison.tres" id="2_ivcei"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_dot_vulnerability.tres" id="3_6wv3g"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/mass_outgoing_down.tres" id="4_c5uep"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/space/collapse.png" id="5_fn6xl"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="6_jword"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="7_2e8vp"]
-
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_collapse_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_collapse_2.tres" id="effect_2"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_collapse.png" id="5_fn6xl"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/toxic_puff.png" id="vfx_after_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="vfx_hit_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/toxic_puff.png" id="vfx_after_hit_texture"]
 
 [resource]
-script = ExtResource("6_jword")
+script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
@@ -24,11 +22,11 @@ hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Коллапс"
-description = "Отравляет одного противника. Яд отнимает здоровье после каждого ответа, несмотря на защиту. Усиливает всех противников: уязвимость к яду и ожогу. Ослабляет всех противников: наносимый урон."
+description = "Гравитационный провал обрушивается на цель и задевает весь вражеский отряд."
 icon_texture = ExtResource("5_fn6xl")
 color = Color(0.62, 0.45, 0.86, 1)
 effect_type = 10
-slot = ExtResource("7_2e8vp")
 price = 290
-effects = Array[ExtResource("1_g3g6w")]([ExtResource("2_ivcei"), ExtResource("3_6wv3g"), ExtResource("4_c5uep")])
-id = "space_collapse"
+id = "mage_collapse"
+slot = ExtResource("slot")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])

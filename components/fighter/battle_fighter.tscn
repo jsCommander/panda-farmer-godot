@@ -1,9 +1,9 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
-[ext_resource type="PackedScene" path="res://components/ui/health_display.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_health_display.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://components/traits/clickable_trait.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://components/fighter/fighter_status.tscn" id="status"]
+[ext_resource type="PackedScene" path="res://components/ui/fighter_status/ui_fighter_status.tscn" id="status"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_flash.tscn" id="flash"]
 [ext_resource type="PackedScene" path="res://components/effects/ground_shadow.tscn" id="shadow"]
 

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://82iwn1258hor"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_ydon8"]
-[ext_resource type="Resource" path="res://game_data/item/space/astronaut_helmet.tres" id="7_qiedd"]
-[ext_resource type="Resource" path="res://game_data/skill/space/comet_fall.tres" id="8_pi62a"]
+[ext_resource type="Resource" path="res://game_data/item/space/orbital_beacon.tres" id="7_qiedd"]
+[ext_resource type="Resource" path="res://game_data/skill/space/stellar_resonance.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
@@ -22,7 +22,7 @@ display_name = "Тайны космоса"
 description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
 two_star_unlocks = Array[ExtResource("6_ydon8")]([ExtResource("7_qiedd")])
-three_star_unlocks = Array[ExtResource("6_ydon8")]([ExtResource("8_pi62a")])
+three_star_unlocks = Array[ExtResource("6_ydon8")]([ExtResource("zone_skill")])
 id = "space_quiz"

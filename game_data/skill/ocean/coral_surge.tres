@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_coral_surge_hit.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_coral_surge_current.tres" id="current"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/mage_coral_surge.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/damage/water.png" id="cast_texture"]
+
+[resource]
+script = ExtResource("data")
+id = "mage_coral_surge"
+display_name = "Коралловый всплеск"
+description = "Всплеск с кораллового рифа обрушивается на врага и оставляет бурное течение."
+icon_texture = ExtResource("art")
+ordinary_attack = true
+price = 100
+ranged = true
+effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("current")])
+cast_scene = ExtResource("cast_scene")
+cast_texture = ExtResource("cast_texture")

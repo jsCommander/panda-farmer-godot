@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://de78lalpxassh"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="11_o8mmo"]
-[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_keeper_hood.tres" id="12_si0n2"]
-[ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="13_juoc5"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_boss.tres" id="wave"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_boss_2.tres" id="wave2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_boss_3.tres" id="wave3"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [resource]
@@ -14,8 +15,7 @@ display_name = "Владыка Некрополя"
 description = "Победи три формы хранителя душ и всех его помощников, повторяя слова Некрополя."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("wave")])
+waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
-two_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("12_si0n2")])
-three_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("13_juoc5")])
+three_star_unlocks = Array[ExtResource("11_o8mmo")]([ExtResource("zone_skill")])
 id = "necropolis_boss"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_spark_bolt_hit.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_robot_spark_volley_2.tres" id="debuff"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/mage_spark_bolt.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="cast_texture"]
+
+[resource]
+script = ExtResource("data")
+id = "mage_spark_bolt"
+display_name = "Искровой импульс"
+description = "Короткий разряд находит слабое место в магической защите противника."
+icon_texture = ExtResource("art")
+ordinary_attack = true
+price = 70
+effect_type = 0
+ranged = true
+effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("debuff")])
+cast_scene = ExtResource("cast_scene")
+cast_texture = ExtResource("cast_texture")

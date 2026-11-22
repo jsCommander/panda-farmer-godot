@@ -4,6 +4,8 @@ class_name SkillEffectResult extends RefCounted
 
 var caster: BattleCombatantState
 var opponents: Array[BattleCombatantState] = []
+var allies: Array[BattleCombatantState] = []
+var ally_targets: Array[int] = []
 
 var damage: Array[int] = []
 var applied: Array[Dictionary] = []

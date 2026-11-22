@@ -6,14 +6,12 @@
 [resource]
 script = ExtResource("1_0m22o")
 display_name = "Метеоритный молот"
-description = "Сила для физического удара и приёмов, плюс постоянная защита."
+description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
 slot = 1
 price = 200
 texture = ExtResource("2_c2b1v")
 offset = Vector2(22.181, -31.388)
 item_scale = Vector2(0.6, 0.6)
 rotation_degrees = -11.311
-strength_bonus = 4
-defense_bonus = 3
-health_bonus = 3
+strength_bonus = 6
 id = "space_meteor_hammer"

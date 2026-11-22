@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_skill_effect_row.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
+[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+
+[node name="SkillEffectRow" type="PanelContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"SkillEffectCard"
+script = ExtResource("script")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="EffectIcon" type="TextureRect" parent="Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Formula" parent="Content" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+icon_size = 40
+value_font_size = 32

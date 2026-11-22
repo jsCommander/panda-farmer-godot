@@ -6,13 +6,12 @@
 [resource]
 script = ExtResource("1_lxf78")
 display_name = "Жезл прилива"
-description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+description = "Интеллект усиливает магические снаряды, заклинания, ожоги и питомца."
 slot = 1
 price = 160
 texture = ExtResource("2_iv6ew")
 offset = Vector2(18.047, -40.163)
 item_scale = Vector2(0.62, 0.62)
 rotation_degrees = -0.001
-health_bonus = 2
-magic_bonus = 3
+magic_bonus = 5
 id = "ocean_tide_wand"

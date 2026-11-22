@@ -1,4 +1,4 @@
-[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3]
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://b3burapngog47"]
 
 [sub_resource type="Gradient" id="fade"]
 offsets = PackedFloat32Array(0, 0.2, 1)
@@ -16,9 +16,9 @@ direction = Vector3(0, -1, 0)
 spread = 18.0
 initial_velocity_min = 110.0
 initial_velocity_max = 180.0
-gravity = Vector3(0, -60, 0)
 angular_velocity_min = -45.0
 angular_velocity_max = 45.0
+gravity = Vector3(0, -60, 0)
 scale_min = 0.12
 scale_max = 0.22
 color_ramp = SubResource("fade_texture")

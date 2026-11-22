@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
 [ext_resource type="Resource" path="res://game_data/enemy/robot_worker.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/enemy/robot_roller.tres" id="e1"]
-[ext_resource type="Resource" path="res://game_data/enemy/robot_drone.tres" id="e2"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_magnet.tres" id="e2"]
 [ext_resource type="Resource" path="res://game_data/enemy/robot_magnet.tres" id="e3"]
 [resource]
 script = ExtResource("wave")

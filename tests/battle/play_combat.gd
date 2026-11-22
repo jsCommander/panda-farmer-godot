@@ -76,16 +76,18 @@ func _run() -> void:
 	await _check_correct_answer()
 	await story.reset_case("wrong_answer")
 	await _check_wrong_answer()
-	await story.reset_case("defeated_enemy_disappears")
-	await _check_defeated_enemy_disappears()
+	await story.reset_case("defeated_enemy_remains")
+	await _check_defeated_enemy_remains()
 	await story.reset_case("use_charged_skill")
 	await _check_use_charged_skill()
+	await story.reset_case("charge_tactic")
+	await _check_charge_tactic()
 	await story.reset_case("summon_pet")
 	await _check_summon_pet()
 	await story.reset_case("pet_takes_hit")
 	await _check_pet_takes_hit()
-	await story.reset_case("pet_forms_and_statuses")
-	await _check_pet_forms_and_statuses()
+	await story.reset_case("pet_lifecycle_and_statuses")
+	await _check_pet_lifecycle_and_statuses()
 	await story.reset_case("enemy_poison")
 	await _check_enemy_poison()
 	await story.reset_case("status_uses_authored_particles")
@@ -116,12 +118,14 @@ func _run() -> void:
 	await _check_next_wave_keeps_health()
 	await story.reset_case("boss_changes_form")
 	await _check_boss_changes_form()
-	await story.reset_case("enemy_summons_helpers")
-	await _check_enemy_summons_helpers()
+	await story.reset_case("boss_has_ordinary_guards")
+	await _check_boss_has_ordinary_guards()
 	await story.reset_case("defeat_and_retry")
 	await _check_defeat_and_retry()
-	await story.reset_case("skill_ticks_statuses")
-	await _check_skill_ticks_statuses()
+	await story.reset_case("skill_preserves_status_timers")
+	await _check_skill_preserves_status_timers()
+	await story.reset_case("hint_one_question")
+	await _check_hint_one_question()
 	await story.reset_case("restart_during_action")
 	await _check_restart_during_action()
 	_particle_spawns.clear()
@@ -148,7 +152,7 @@ func _check_wrong_answer() -> void:
 	story.check(not story.battle_ui.answers.buttons[0].disabled, "Player can continue answering after the counterattack")
 
 
-func _check_defeated_enemy_disappears() -> void:
+func _check_defeated_enemy_remains() -> void:
 	await story.start_battle(StoryBattle.level([
 		StoryBattle.wave([StoryBattle.enemy(5), StoryBattle.enemy(10)])]))
 	var first: BattleFighter = story.battle.get_node("%Enemy1") as BattleFighter
@@ -157,18 +161,22 @@ func _check_defeated_enemy_disappears() -> void:
 	story.check(story.battle.enemy_health[0] == 0 and story.battle.enemy_health[1] == 10
 		and story.battle.state == Constants.BattleState.AWAITING_ANSWER,
 		"One enemy is defeated while the other keeps the same wave running")
-	story.check(not first.is_visible_in_tree() and not first.health_display.is_visible_in_tree()
-		and not first.clickable.input_pickable,
-		"A defeated enemy and its overhead disappear instead of remaining translucent")
+	var rig: IllustratedRig = first.visual.get_child(0) as IllustratedRig
+	story.check(first.is_visible_in_tree() and not first.health_display.is_visible_in_tree()
+		and not first.clickable.input_pickable and is_equal_approx(first.visual.modulate.a, 1.0)
+		and rig.artwork.texture == DR.enemies["forest_goblin"].defeated_texture,
+		"A defeated enemy remains opaque in its authored resting pose, with no HP or input")
 	story.check(second.is_visible_in_tree() and is_equal_approx(second.visual.modulate.a, 1.0),
 		"The living enemy stays fully visible")
 	await story.answer()
-	story.check(story.battle.enemy_health[1] == 5 and not first.is_visible_in_tree(),
-		"The next attack targets the survivor without showing the defeated enemy again")
+	story.check(story.battle.enemy_health[1] == 5 and first.is_visible_in_tree()
+		and rig.artwork.texture == DR.enemies["forest_goblin"].defeated_texture,
+		"The next attack targets the survivor without restoring the defeated enemy's live pose")
 	await story.answer()
 	story.check(story.battle.state == Constants.BattleState.VICTORY
-		and not first.is_visible_in_tree() and not second.is_visible_in_tree(),
-		"The final defeated enemy also disappears before the victory dialog")
+		and first.is_visible_in_tree() and second.is_visible_in_tree(),
+		"Both defeated poses remain behind the victory dialog")
+	await story.capture("defeated-monsters-remain")
 	await story.click(story.result_dialog().retry_button)
 	await story.battle_idle()
 	story.check(story.battle.enemy_health[0] == 5 and story.battle.enemy_health[1] == 10
@@ -187,111 +195,141 @@ func _check_use_charged_skill() -> void:
 	story.check(card.disabled, "A fresh attack card cannot be used before charging")
 	await story.click(card)
 	story.check(story.skill_activations == 0, "Clicking an uncharged skill does nothing")
-	for answer: int in 4:
+	for answer: int in 3:
 		await story.answer()
-	story.check(not card.disabled and story.skill_activations == 0, "Four correct answers ready the skill without automatically casting it")
+	story.check(not card.disabled and story.skill_activations == 0, "Three correct answers ready the skill without automatically casting it")
 	await story.capture("charged-fireball")
 	var question: LearningQuestion = story.battle.question
 	await story.use_skill("attack")
-	story.check(story.battle.enemy_health[0] == 28 and story.battle.enemy_burn_turns[0] == 2, "Fireball deals two damage and applies its burn")
+	story.check(story.battle.enemy_health[0] == 29 and story.battle.enemy_burn_turns[0] == 2, "Fireball deals 1.2 times five magic damage and applies its burn")
 	story.check(card.disabled and story.battle.charges[card.slot] == 0, "Using the skill spends its charge")
-	story.check(story.battle.turns == 4 and story.battle.question == question, "Skill use does not answer or replace the current question")
+	story.check(story.battle.turns == 3 and story.battle.question == question, "Skill use does not answer or replace the current question")
 
 
 func _check_summon_pet() -> void:
-	PD.player.skill_slot("attack").skill = DR.skills["basic_summon"]
-	story.check(DR.skills["basic_summon"].effect_type == Constants.SkillEffectType.RENEWAL,
+	PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+	story.check(DR.skills["summoner_first_helper"].effect_type == Constants.SkillEffectType.RENEWAL,
 		"The summon Resource retains its renewal effect type")
-	story.check(DR.skills["basic_summon"].pet == DR.skills["summon_grove"].pet,
-		"The starter summon shares the zone skill's pet forms instead of duplicating them")
+	story.check(DR.skills["summoner_first_helper"].pet.actor.skills.size() == 1
+		and DR.skills["summoner_first_helper"].pet.actor.skills[0].point_cost() == 100.0,
+		"The summon has exactly one separately priced pet attack at 100 points")
 	await story.start_battle(StoryBattle.training())
-	for answer: int in 4:
+	for answer: int in 3:
 		await story.answer()
-	await story.use_skill("attack")
-	story.check(story.battle.pet != null and story.battle.pet.health == 3, "Summon creates the first pet form with its own health")
+	story.check(story.skill_card("tactic").disabled and not story.skill_card("attack").disabled,
+		"Three correct answers ready the attacking card but leave summoning in support one answer short")
+	await story.answer()
+	story.check(not story.skill_card("tactic").disabled, "The fourth correct answer readies the support summon")
+	await story.use_skill("tactic")
+	story.check(story.battle.pet != null and story.battle.pet.health == 3
+		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0
+		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
+		"Summon creates a three-HP pet whose strength and magic include the owner's five magic")
 	var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 	story.check(visual.visible, "Summoned pet is actually displayed on the battlefield")
 	await story.capture("summoned-pet")
 	_observe_particles()
 	await story.answer()
 	var pet_hit: BattleSimulationResult.HealthChanged = story.last_result.events[3] as BattleSimulationResult.HealthChanged
-	story.check(pet_hit != null and pet_hit.previous_health - pet_hit.health == 2 and story.battle.enemy_health[0] == 23,
-		"Next correct answer deals five player damage plus two pet damage")
-	if story.check(_particle_spawns.size() == 6, "The player and pet each present their own contact flash and fragments"):
+	story.check(pet_hit != null and pet_hit.previous_health - pet_hit.health == 4 and story.battle.enemy_health[0] == 21,
+		"Next correct answer deals five player damage plus four pet damage scaled from owner magic and applies bleeding")
+	if story.check(_particle_spawns.size() == 7, "The pet presents its contact flash, fragments and actual bleeding application"):
 		story.check(_particle_spawns[4]["texture"] == IMPACT
 			and cos(_particle_spawns[5]["rotation"]) > 0.0,
 			"The pet's ordinary attack also ejects fragments away from its source without lightning")
 
 
-func _check_pet_takes_hit() -> void:
-	PD.player.skill_slot("attack").skill = DR.skills["basic_summon"]
+func _check_charge_tactic() -> void:
 	await story.start_battle(StoryBattle.training())
+	story.check(story.battle_ui.skill_hand.cards.size() == 4, "The hand contains all four manual cards")
+	for card: BattleSkillCard in story.battle_ui.skill_hand.cards:
+		var screen: Rect2 = get_viewport().get_visible_rect()
+		for corner: Vector2 in [Vector2.ZERO, Vector2(card.size.x, 0), card.size, Vector2(0, card.size.y)]:
+			story.check(screen.has_point(card.get_global_transform_with_canvas() * corner),
+				"All four rotated card corners remain inside the viewport: " + card.name)
+	var tactic: BattleSkillCard = story.skill_card("tactic")
+	var attack: BattleSkillCard = story.skill_card("attack")
+	var ultimate: BattleSkillCard = story.skill_card("ultimate")
+	var support: BattleSkillCard = story.skill_card("support")
+	story.check(attack.global_position.x < ultimate.global_position.x
+		and ultimate.global_position.x < tactic.global_position.x
+		and tactic.global_position.x < support.global_position.x,
+		"The hand displays attack, ultimate, buff/debuff and defensive support from left to right")
+	for answer: int in 3:
+		await story.answer()
+	story.check(tactic.disabled and story.battle.charges[tactic.slot] == 3, "Three correct answers leave the tactic one answer short")
+	await story.answer(false)
+	story.check(story.battle.charges[tactic.slot] == 3, "A mistake keeps the tactic's accumulated correct answers")
+	await story.answer()
+	story.check(not tactic.disabled, "The fourth correct answer makes the actual tactic control usable")
+	await story.capture("four-manual-cards")
+	await story.use_skill("tactic")
+	story.check(tactic.disabled and story.battle.charges[tactic.slot] == 0
+		and is_equal_approx(story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.MAGIC), 6.0),
+		"Using the tactic consumes its charge and raises the caster's magic stat")
+
+
+func _check_pet_takes_hit() -> void:
+	PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(50, 2)])]))
 	for answer: int in 4:
 		await story.answer()
-	await story.use_skill("attack")
+	await story.use_skill("tactic")
 	await story.answer(false)
-	story.check(story.battle.pet.health == 2 and story.battle.player_health == 5, "Living pet takes the enemy counterattack instead of the player")
+	story.check(story.battle.pet.health == 1 and story.battle.player_health == 5, "Living pet takes the enemy counterattack instead of the player")
 	var hit: BattleSimulationResult.HealthChanged = story.last_result.events[1] as BattleSimulationResult.HealthChanged
-	story.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 1,
+	story.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 2,
 		"The simulation's health event identifies the pet as the victim")
 
 
-func _check_pet_forms_and_statuses() -> void:
-	var summon: SkillSlotData = PD.player.skill_slot("attack").duplicate() as SkillSlotData
-	summon.skill = DR.skills["basic_summon"]
+func _check_pet_lifecycle_and_statuses() -> void:
+	var summon: SkillSlotData = PD.player.skill_slot("tactic").duplicate() as SkillSlotData
+	summon.skill = DR.skills["summoner_first_helper"]
 	summon.threshold = 1
-	PD.player.skill_slots[1] = summon
-	var boost: SkillSlotData = PD.player.skill_slot("ultimate").duplicate() as SkillSlotData
-	boost.skill = DR.skills["basic_pet_power"]
+	PD.player.skill_slots[4] = summon
+	var boost: SkillSlotData = PD.player.skill_slot("attack").duplicate() as SkillSlotData
+	boost.skill = DR.skills["summoner_pet_strength"]
 	boost.threshold = 1
-	PD.player.skill_slots[3] = boost
+	PD.player.skill_slots[1] = boost
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 	await story.answer()
-	await story.use_skill("attack")
+	await story.use_skill("tactic")
 	var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 	var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
 	story.check(visual.scene_file_path == "res://components/fighter/battle_fighter.tscn"
-		and visual.health_display.value_label.text == "3" and rig.artwork.texture == summon.skill.pet.forms[0].texture,
+		and visual.health_display.value_label.text == "3" and rig.artwork.texture == summon.skill.pet.actor.texture,
 		"The summoned actor uses the shared fighter scene, health display and resource-selected rig")
 	story.check(rig.artwork.position == Vector2(-192, -480) and not rig.artwork.centered
 		and visual.overhead.position == Vector2(0, -260) and visual.shadow.scale == Vector2(0.55, 0.14)
 		and visual.health_anchor.scale == Vector2(0.8, 0.8),
 		"The shared fighter preserves the authored pet artwork, overhead, shadow and health geometry")
-	await story.use_skill("ultimate")
-	story.check(story.battle.pet.stat_modifier(Constants.CombatStat.STRENGTH) > 0
+	story.check(story.battle.pet.statuses.size() == 2 and story.battle.pet.timed_statuses().is_empty()
+		and not visual.status_effects.is_visible_in_tree(),
+		"The summoned pet uses hidden permanent summoning buffs without displaying status badges")
+	await story.use_skill("attack")
+	story.check(is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 9.0)
 		and visual.status_effects.is_visible_in_tree(),
-		"A pet-targeted buff appears through the ordinary fighter's status component")
+		"The pet-strength attack raises pet strength by 50% and shows its paid buff alongside hidden summoning bonuses")
 	await story.answer(false)
-	story.check(story.battle.pet.health == 2 and visual.health_display.value_label.text == "2"
+	story.check(story.battle.pet.health == 2 and visual.health_display.value_label.text == "2",
+		"The pet immediately loses one whole HP when a positive hit is reduced below one by its defense")
+	await story.answer(false)
+	story.check(story.battle.pet.health == 1 and visual.health_display.value_label.text == "1"
 		and story.battle.player_health == 5,
 		"Pet damage updates the same health display while leaving the protected player untouched")
 	await story.answer()
-	await story.use_skill("attack")
-	rig = visual.visual.get_child(0) as IllustratedRig
-	story.check(story.battle.pet.form == 1 and story.battle.pet.health == 4
-		and rig.artwork.texture == summon.skill.pet.forms[1].texture
-		and visual.overhead.position == Vector2(0, -330) and visual.shadow.scale == Vector2(0.8, 0.18)
-		and visual.status_effects.is_visible_in_tree(),
-		"The next form reconfigures the common fighter and preserves its active buff")
-	await story.answer()
-	await story.use_skill("attack")
-	rig = visual.visual.get_child(0) as IllustratedRig
-	story.check(story.battle.pet.form == 2 and story.battle.pet.health == 5
-		and rig.artwork.texture == summon.skill.pet.forms[2].texture
-		and visual.overhead.position == Vector2(0, -400) and visual.shadow.scale == Vector2(1, 0.22),
-		"The final form keeps its authored artwork and geometry without another actor class")
-	await story.answer()
-	story.check(story.skill_card("attack").disabled, "A fully healthy final form offers no useless resummon")
+	story.check(story.skill_card("tactic").disabled and story.battle.pet.health == 1,
+		"An injured living pet prevents resummoning instead of evolving or healing for free")
 	await story.answer(false)
-	await story.use_skill("attack")
-	story.check(story.battle.pet.form == 2 and story.battle.pet.health == 5
-		and visual.health_display.value_label.text == "5",
-		"Resummoning an injured final form heals through the common health event path")
-	for hit: int in 5:
-		await story.answer(false)
 	story.check(story.battle.pet == null and not visual.is_visible_in_tree()
 		and story.battle.player_health == 5,
 		"The common actor-defeat path hides the pet without transferring excess damage")
+	await story.use_skill("tactic")
+	rig = visual.visual.get_child(0) as IllustratedRig
+	story.check(story.battle.pet.health == 3 and rig.artwork.texture == summon.skill.pet.actor.texture
+		and visual.is_visible_in_tree(), "After defeat, the charged summon creates a new pet with the same authored artwork")
+	for hit: int in 3:
+		await story.answer(false)
 	await story.answer(false)
 	story.check(story.battle.player_health == 4 and not visual.is_visible_in_tree(),
 		"The next enemy action targets the remaining player without reviving the pet visual")
@@ -299,7 +337,7 @@ func _check_pet_forms_and_statuses() -> void:
 
 func _check_enemy_poison() -> void:
 	var enemy: EnemyData = StoryBattle.enemy()
-	enemy.skills = [DR.skills["poison_lead"]]
+	enemy.skills = [StoryBattle.poison_attack()]
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 	_observe_particles()
 	await story.answer(false)
@@ -324,7 +362,7 @@ func _check_enemy_poison() -> void:
 
 
 func _check_status_uses_authored_particles() -> void:
-	var skill: SkillData = DR.skills["poison_lead"].duplicate() as SkillData
+	var skill: SkillData = StoryBattle.poison_attack()
 	var original: SkillEffectData = skill.effects[1]
 	var poison: SkillEffectData = original.duplicate() as SkillEffectData
 	var radial: PackedScene = load("res://components/effects/particles/radial_particles.tscn") as PackedScene
@@ -369,15 +407,16 @@ func _check_particle_refresh_and_restart() -> void:
 	var long_particles: PackedScene = PackedScene.new()
 	story.check(long_particles.pack(template) == OK, "A local long-lived particle fixture packs without changing shared scenes")
 	template.free()
-	var buff: SkillEffectData = DR.skills["basic_pet_power"].effects[0].duplicate() as SkillEffectData
+	var buff: SkillEffectData = preload("res://game_data/skill_effect/catalog/summoner_pet_strength_1.tres").duplicate() as SkillEffectData
 	buff.target = SkillEffectData.Target.SELF
-	buff.modified_stat = Constants.CombatStat.DEFENSE
-	buff.scaling = 0.0
+	buff.modified_stat = Constants.CombatStat.PHYSICAL_DEFENSE
+	buff.magnitude = 0.3
 	buff.particle_scene = long_particles
 	buff.particle_texture = THORN
-	var skill: SkillData = DR.skills["poison_lead"].duplicate() as SkillData
+	var skill: SkillData = StoryBattle.poison_attack()
 	skill.effects = [skill.effects[0], buff]
 	var enemy: EnemyData = StoryBattle.enemy()
+	enemy.physical_defense = 10
 	enemy.skills = [skill]
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 	_observe_particles()
@@ -387,14 +426,15 @@ func _check_particle_refresh_and_restart() -> void:
 	story.check(particles.size() == 2
 		and (particles[0]["instance"] as WeakRef).get_ref() != null
 		and (particles[1]["instance"] as WeakRef).get_ref() != null,
-		"Refreshing the same helpful status plays its configured particles again without replacing the earlier scene")
+		"Reapplying a helpful modifier plays its configured particles again without replacing the earlier scene")
 	var applications: int = 0
 	for event: BattleSimulationResult.Event in story.last_result.events:
 		if event is BattleSimulationResult.StatusChanged:
 			var changed: BattleSimulationResult.StatusChanged = event as BattleSimulationResult.StatusChanged
-			if changed.type == Constants.BattleEventType.STATUS_CHANGED and changed.status.application_revision == 2:
+			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.status.data == buff:
 				applications += 1
-	story.check(applications == 1, "The second particle emission belongs to an actual status refresh, not a fabricated application")
+	story.check(applications == 1 and is_equal_approx(story.battle.simulation.snapshot().enemies[0].stat_value(Constants.CombatStat.PHYSICAL_DEFENSE), 15.0),
+		"The second emission belongs to an independent stacked buff application, capped at +50%")
 	await story.click(story.battle_ui.menu_button)
 	var pause: BaseDialog = story.battle.dialog_manager.current_dialog
 	if not story.check(pause != null and get_tree().paused, "The real pause menu opens while particles are still alive"):
@@ -432,12 +472,12 @@ func _check_gpu_attack_and_form_effects() -> void:
 		and _particle_spawns[0]["count"] == 10 and _particle_spawns[1]["count"] == 10
 		and _particle_spawns[2]["count"] == 10 and fragments != null,
 		"Approach and fragments reuse one saved cone scene; the hit reuses the radial scene")
-	story.check(DR.skills["basic_attack"].effect_type == Constants.SkillEffectType.IMPACT
+	story.check(DR.skills["warrior_strike"].effect_type == Constants.SkillEffectType.IMPACT
 		and _particle_spawns[1]["texture"] == IMPACT
 		and _particle_spawns[2]["texture"] == SPEED_STREAK,
 		"A plain hit uses an impact flash and streak fragments, never the default lightning texture")
-	story.check(DR.skills["lightning"].effect_type == Constants.SkillEffectType.LIGHTNING
-		and DR.skills["lightning"].cast_texture == LIGHTNING,
+	story.check(DR.skills["mage_lightning"].effect_type == Constants.SkillEffectType.LIGHTNING
+		and DR.skills["mage_lightning"].cast_texture == LIGHTNING,
 		"Explicit lightning keeps its serialized effect type and lightning artwork")
 	var player_contact: Vector2 = _particle_spawns[2]["player_impact"]
 	var enemy_contact: Vector2 = _particle_spawns[2]["enemy_impact"]
@@ -446,7 +486,7 @@ func _check_gpu_attack_and_form_effects() -> void:
 		and (_particle_spawns[2]["position"] as Vector2).is_equal_approx(_particle_spawns[2]["enemy_level_impact"])
 		and player_contact.x > story.battle.player.home_effect_position().x,
 		"The flash and fragments start at the victim only after the attacker reaches contact")
-	var ordinary: SkillData = DR.skills["basic_attack"]
+	var ordinary: SkillData = DR.skills["warrior_strike"]
 	var authored_fragments: ParticleEffect = ordinary.after_hit_scene.instantiate() as ParticleEffect
 	story.check(fragments != authored_fragments.process_material
 		and authored_fragments.amount == 10
@@ -515,40 +555,37 @@ func _check_phase_particle_scenes() -> void:
 	var boss: EnemyData = StoryBattle.enemy(5)
 	var next_form: EnemyData = StoryBattle.enemy(20)
 	var helper: EnemyData = StoryBattle.enemy(10)
-	boss.skills = [DR.skills["basic_attack"]]
-	boss.defense = 0
-	boss.summons = []
-	boss.phase_transition_particle = HEAL_LEAF
-	next_form.skills = [DR.skills["basic_attack"]]
-	next_form.summons = [helper]
-	next_form.phase_transition_particle = HEAL_SPARKLE
-	boss.phases = [next_form]
-	await story.start_battle(StoryBattle.level([StoryBattle.wave([boss])]))
+	boss.skills = [DR.skills["warrior_strike"]]
+	boss.physical_defense = 0
+	boss.role = Constants.EnemyRole.BOSS
+	boss.arrival_particle = HEAL_LEAF
+	next_form.skills = [DR.skills["warrior_strike"]]
+	next_form.role = Constants.EnemyRole.BOSS
+	next_form.arrival_particle = HEAL_SPARKLE
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([boss]), StoryBattle.wave([next_form, helper])]))
 	_observe_particles()
 	await story.answer()
 	var form_count: int = 0
-	var summon_count: int = 0
+	var flight_count: int = 0
 	for spawn: Dictionary in _particle_spawns:
 		var path: String = spawn["scene"]
 		if path == "res://components/effects/particles/rising_particles.tscn":
 			form_count += 1
-			story.check(spawn["texture"] == HEAL_LEAF and is_equal_approx(spawn["duration"], 0.6)
+			story.check(spawn["texture"] == HEAL_SPARKLE and is_equal_approx(spawn["duration"], 0.6)
 				and spawn["gpu"] and spawn["one_shot"] and spawn["parent"] == story.battle,
-				"A real form change uses a saved GPU emitter and the outgoing form's texture")
+				"A real next boss wave uses the incoming form's authored GPU arrival particles")
 		elif path == "res://components/effects/particles/projectile_particles.tscn":
-			summon_count += 1
-			story.check(spawn["texture"] == HEAL_SPARKLE and is_equal_approx(spawn["duration"], 0.55)
-				and spawn["gpu"] and spawn["one_shot"] and spawn["parent"] == story.battle,
-				"A real summon reuses the shared flight scene with the summoner's texture")
-	story.check(form_count == 1 and summon_count == 1 and story.battle.alive_count() == 2,
-		"Form changes and summons reuse two basic motions without extra layers or boss-specific scenes")
-	await story.until(_particles_freed, "Form and summon emitters release every layer after playback")
+			flight_count += 1
+	story.check(form_count == 1 and flight_count == 0 and story.battle.alive_count() == 2
+		and story.battle.wave_index == 1,
+		"The next wave contains its ordinary guard without fabricated summon projectiles")
+	await story.until(_particles_freed, "Arrival emitters release every layer after playback")
 	story.check(story.battle.state == Constants.BattleState.AWAITING_ANSWER,
-		"Form and summon particles leave battle input available after event playback")
+		"Wave arrival particles leave battle input available after event playback")
 
 
 func _check_skill_particle_stages() -> void:
-	var skill: SkillData = DR.skills["fireball"]
+	var skill: SkillData = DR.skills["mage_fireball"]
 	await _prepare_particle_skill(skill)
 	await story.use_skill("attack")
 	if not story.check(_particle_spawns.size() == 4, "Fireball presents three skill stages and one actual burn application"):
@@ -568,7 +605,7 @@ func _check_skill_particle_stages() -> void:
 		and _particle_spawns[3]["scene"] == "res://components/effects/particles/rising_particles.tscn"
 		and _particle_spawns[3]["texture"] == FLAME
 		and _particle_spawns[0]["presented_enemy_health"] == 45 and _particle_spawns[1]["presented_enemy_health"] == 45
-		and story.battle.enemy_health[0] == 43,
+		and story.battle.enemy_health[0] == 39,
 		"Contact and residual particles start at the real impact event, before its health update")
 	story.check((cast.get_shader_parameter("origin") as Vector2).is_equal_approx(story.battle.player.home_effect_position())
 		and (cast.get_shader_parameter("target") as Vector2).is_equal_approx(story.battle.enemies[0].home_effect_position())
@@ -578,7 +615,7 @@ func _check_skill_particle_stages() -> void:
 
 
 func _check_independent_particle_settings() -> void:
-	var skill: SkillData = DR.skills["fireball"].duplicate() as SkillData
+	var skill: SkillData = DR.skills["mage_fireball"].duplicate() as SkillData
 	var scene: PackedScene = load("res://components/effects/particles/radial_particles.tscn") as PackedScene
 	var template: ParticleEffect = scene.instantiate() as ParticleEffect
 	var material: ParticleProcessMaterial = template.process_material as ParticleProcessMaterial
@@ -610,7 +647,7 @@ func _check_independent_particle_settings() -> void:
 
 
 func _check_disabled_particle_stages() -> void:
-	var skill: SkillData = DR.skills["fireball"].duplicate() as SkillData
+	var skill: SkillData = DR.skills["mage_fireball"].duplicate() as SkillData
 	skill.cast_scene = null
 	skill.after_hit_scene = null
 	var template: ParticleEffect = skill.hit_scene.instantiate() as ParticleEffect
@@ -623,12 +660,12 @@ func _check_disabled_particle_stages() -> void:
 		and _particle_spawns[1]["scene"] == "res://components/effects/particles/rising_particles.tscn"
 		and _particle_spawns[1]["texture"] == FLAME,
 		"Empty scenes disable stages; an empty texture keeps the selected scene's authored PNG")
-	story.check(story.battle.enemy_health[0] == 43 and story.battle.enemy_burn_turns[0] == 2,
+	story.check(story.battle.enemy_health[0] == 39 and story.battle.enemy_burn_turns[0] == 2,
 		"Disabling particle stages leaves skill damage and statuses unchanged")
 
 
 func _check_residual_outlives_action() -> void:
-	var skill: SkillData = DR.skills["fireball"].duplicate() as SkillData
+	var skill: SkillData = DR.skills["mage_fireball"].duplicate() as SkillData
 	var template: ParticleEffect = load("res://components/effects/particles/rising_particles.tscn").instantiate() as ParticleEffect
 	# Leave a clear margin for the fixture's accelerated frames after playback.
 	# This is authored once into a local scene before the action, not at launch.
@@ -651,7 +688,7 @@ func _check_residual_outlives_action() -> void:
 
 
 func _check_lightning_particle_path() -> void:
-	var skill: SkillData = DR.skills["lightning"]
+	var skill: SkillData = DR.skills["mage_lightning"]
 	var template: ParticleEffect = skill.cast_scene.instantiate() as ParticleEffect
 	var authored_material: ShaderMaterial = template.process_material as ShaderMaterial
 	var authored_target: Variant = authored_material.get_shader_parameter("target")
@@ -677,16 +714,16 @@ func _check_lightning_particle_path() -> void:
 
 
 func _check_freeze_particle_targets() -> void:
-	var skill: SkillData = DR.skills["ice"]
-	await _prepare_particle_skill(skill, "ultimate")
-	await story.use_skill("ultimate")
+	var skill: SkillData = DR.skills["common_frozen_time"]
+	await _prepare_particle_skill(skill, "support")
+	await story.use_skill("support")
 	if not story.check(_particle_spawns.size() == 4, "Freeze presents three skill stages and its status through shared motions"):
 		return
 	story.check(_particle_spawns[1]["texture"] == ICE_SHARD
 		and (_particle_spawns[1]["position"] as Vector2).is_equal_approx(_particle_spawns[1]["enemy_level_impact"])
 		and _particle_spawns[3]["texture"] == ICE_SHARD
 		and (_particle_spawns[3]["position"] as Vector2).is_equal_approx(_particle_spawns[3]["enemy_level_impact"])
-		and story.battle.freeze_charges == 4,
+		and story.battle.freeze_charges == 1,
 		"A self-protecting freeze keeps its mechanics while placing ice on opponents, not the caster")
 
 
@@ -698,7 +735,7 @@ func _prepare_particle_skill(skill: SkillData, slot_id: String = "attack") -> vo
 	PD.player.skill_slots[PD.player.skill_slots.find(original)] = slot
 	await story.start_battle(StoryBattle.training())
 	_observe_particles()
-	await story.answer()
+	await story.answer(slot.trigger != Constants.SkillTrigger.MISTAKE_CHARGE)
 	_particle_spawns.clear()
 
 
@@ -712,7 +749,7 @@ func _check_rendered_hit_directions() -> void:
 		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(viewport)
 		views.append(viewport)
-		var particles: ParticleEffect = DR.skills["basic_attack"].after_hit_scene.instantiate() as ParticleEffect
+		var particles: ParticleEffect = DR.skills["warrior_strike"].after_hit_scene.instantiate() as ParticleEffect
 		particles.texture = SPEED_STREAK
 		particles.place(Vector2(384, 256), Vector2(384, 256) + Vector2.from_angle(heading) * 100)
 		particles.speed_scale = 1.0 / Engine.time_scale
@@ -747,41 +784,41 @@ func _particles_freed() -> bool:
 
 
 func _check_shield_absorbs_hit() -> void:
-	PD.player.skill_slot("support").skill = DR.skills["shield"]
-	story.check(DR.skills["shield"].effect_type == Constants.SkillEffectType.SHIELD,
+	PD.player.skill_slot("support").skill = DR.skills["common_shield"]
+	story.check(DR.skills["common_shield"].effect_type == Constants.SkillEffectType.SHIELD,
 		"The shield Resource selects the shield effect type")
 	await story.start_battle(StoryBattle.training())
 	_observe_particles()
 	for answer: int in 3:
 		await story.answer(false)
 	await story.use_skill("support")
-	story.check(story.battle.shield == 2, "Charged support applies a two-point shield")
+	story.check(story.battle.shield == 1, "Charged support prepares one fully blocked attack")
 	await story.answer(false)
-	story.check(story.battle.player_health == 2 and story.battle.shield == 1, "Shield spends one point instead of losing health to the next mistake")
+	story.check(story.battle.player_health == 2 and story.battle.shield == 0, "Shield completely blocks the next mistake's attack and is consumed")
 	var absorbed: BattleSimulationResult.DamageAbsorbed = story.last_result.events[1] as BattleSimulationResult.DamageAbsorbed
 	story.check(absorbed != null and absorbed.slot == Constants.BATTLE_PLAYER_SLOT and absorbed.amount == 1,
 		"The level receives the simulation's absorbed-hit event")
-	story.check(_particle_spawns.size() == 14, "Shield and enemy actions add only their authored stages, without implicit status particles")
+	story.check(_particle_spawns.size() == 15, "Four enemy actions, shield stages and its authored application create exactly fifteen emitters")
 
 
 func _check_freeze_stops_enemy() -> void:
-	PD.player.skill_slot("ultimate").skill = DR.skills["ice"]
+	PD.player.skill_slot("support").skill = DR.skills["common_frozen_time"]
 	await story.start_battle(StoryBattle.training())
-	story.check(DR.skills["ice"].effect_type == Constants.SkillEffectType.ICE
-		and DR.skills["ice"].hit_texture == ICE_SHARD,
+	story.check(DR.skills["common_frozen_time"].effect_type == Constants.SkillEffectType.ICE
+		and DR.skills["common_frozen_time"].hit_texture == ICE_SHARD,
 		"The ice Resource selects the ice effect type and its particles")
 	_observe_particles()
-	for answer: int in 5:
-		await story.answer()
-	await story.use_skill("ultimate")
-	story.check(story.battle.freeze_charges == 4, "Ultimate prepares four cancelled enemy actions")
+	for mistake: int in 3:
+		await story.answer(false)
+	await story.use_skill("support")
+	story.check(story.battle.freeze_charges == 1, "The assigned freeze card prepares its one paid cancelled action")
 	var ice: Array[Dictionary] = _spawns_with_texture(ICE_SHARD)
 	story.check(ice.size() == 2
 		and (ice[0]["position"] as Vector2).is_equal_approx(ice[0]["enemy_level_impact"])
 		and (ice[1]["position"] as Vector2).is_equal_approx(ice[1]["enemy_level_impact"]),
 		"The freeze Resource places its shared particles on opponents rather than its protected recipient")
 	await story.answer(false)
-	story.check(story.battle.player_health == 5 and story.battle.freeze_charges == 3, "Freeze cancels the next counterattack and spends one charge")
+	story.check(story.battle.player_health == 2 and story.battle.freeze_charges == 0, "Freeze cancels the next counterattack and spends one charge")
 	var blocked: BattleSimulationResult.ActionBlocked = story.last_result.events[0] as BattleSimulationResult.ActionBlocked
 	story.check(blocked != null and blocked.cause == SkillEffectData.Kind.FREEZE,
 		"The level receives a frozen-action event from the simulation")
@@ -808,12 +845,12 @@ func _check_boss_changes_form() -> void:
 	var third: EnemyData = DR.enemies["forest_phase_3"].duplicate() as EnemyData
 	for form: EnemyData in [boss, second, third]:
 		form.max_health = 5
-		form.defense = 0
+		form.physical_defense = 0
 		form.strength = 1
-		form.skills = [DR.skills["basic_attack"]]
-		form.summons = []
-	boss.phases = [second, third]
-	await story.start_battle(StoryBattle.level([StoryBattle.wave([boss])]))
+		form.skills = [DR.skills["warrior_strike"]]
+	await story.start_battle(StoryBattle.level([
+		StoryBattle.wave([boss]), StoryBattle.wave([second]), StoryBattle.wave([third])]))
+	story.check(story.battle_ui.battle_progress.total == 3, "The boss HUD displays three real wave marks")
 	var slot: int = story.enemy_slot("forest_boss")
 	if not story.check(slot >= 0, "Boss is present in the battle"):
 		return
@@ -821,7 +858,8 @@ func _check_boss_changes_form() -> void:
 	await story.answer()
 	var current: EnemyData = story.battle.enemy_data(slot)
 	story.check(current != null and current.id == "forest_phase_2"
-		and story.battle.player_health == 4, "First defeat displays the second form without healing the player")
+		and story.battle.player_health == 4 and story.battle.wave_index == 1,
+		"First defeat starts the second wave without healing the player")
 	story.check(story.battle.enemy_money_earned == 0 and story.result_dialog() == null, "Intermediate form gives neither final bounty nor victory")
 	var visual: BattleFighter = story.battle.get_node("%%Enemy%d" % (slot + 1)) as BattleFighter
 	story.check(visual.is_visible_in_tree() and is_equal_approx(visual.visual.modulate.a, 1.0),
@@ -830,37 +868,42 @@ func _check_boss_changes_form() -> void:
 	await story.answer()
 	current = story.battle.enemy_data(slot)
 	story.check(current != null and current.id == "forest_phase_3"
-		and story.battle.player_health == 4, "Second defeat displays the last form without healing")
+		and story.battle.player_health == 4 and story.battle.wave_index == 2,
+		"Second defeat starts the third wave without healing")
 	await story.answer()
 	story.check(story.battle.state == Constants.BattleState.VICTORY and story.result_dialog() != null, "Only defeating the final form completes the battle")
-	story.check(story.battle.enemy_money_earned == boss.money_reward, "All three forms give the source enemy's bounty exactly once")
-	story.check(not visual.is_visible_in_tree(), "The boss disappears after its final form is defeated")
+	story.check(story.battle.enemy_money_earned == third.money_reward, "Only the last form gives the boss bounty")
+	var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
+	story.check(visual.is_visible_in_tree() and rig.artwork.texture == third.defeated_texture
+		and not visual.health_display.is_visible_in_tree(), "The final defeated boss remains behind the result dialog")
+	await story.capture("boss-final-defeated")
 
 
-func _check_enemy_summons_helpers() -> void:
+func _check_boss_has_ordinary_guards() -> void:
 	await story.start_battle(DR.level_by_id("forest_boss"))
-	story.check(story.battle.alive_count() == 3, "Authored boss summons two independent helpers")
-	var acorn: int = story.enemy_slot("forest_acorn")
-	var sprout: int = story.enemy_slot("forest_sprout_round")
+	story.check(story.battle.alive_count() == 3 and story.battle.waves.size() == 3,
+		"The first authored boss wave contains two ordinary guards")
+	var goblin: int = story.enemy_slot("forest_goblin")
+	var mushroom: int = story.enemy_slot("forest_mushroom_round")
 	var boss: int = story.enemy_slot("forest_boss")
-	if not story.check(acorn >= 0 and sprout >= 0 and boss >= 0, "Summoned helpers are the boss's actual content"):
+	if not story.check(goblin >= 0 and mushroom >= 0 and boss >= 0, "The guards reuse the zone's reduced monster roster"):
 		return
-	var helper: BattleFighter = story.battle.get_node("%%Enemy%d" % (acorn + 1)) as BattleFighter
-	story.check(helper.visible, "Helper appears through the real summoning presentation")
+	var helper: BattleFighter = story.battle.get_node("%%Enemy%d" % (goblin + 1)) as BattleFighter
+	story.check(helper.visible, "The ordinary guard appears through real wave playback")
 	await story.capture("boss-with-helpers")
-	var before: int = story.battle.enemy_health[acorn]
+	var before: int = story.battle.enemy_health[goblin]
 	await story.answer()
-	story.check(story.battle.enemy_health[acorn] < before
-		and story.battle.enemy_health[boss] == 14, "Player damages the helper independently of the summoner")
+	story.check(story.battle.enemy_health[goblin] < before
+		and story.battle.enemy_health[boss] == 14, "Player damages the guard independently of the boss")
 	var attack: BattleSimulationResult.SkillUsed = story.last_result.events[0] as BattleSimulationResult.SkillUsed
-	story.check(attack != null and attack.target_slots == [acorn], "Simulation selects the helper as a normal attack target")
+	story.check(attack != null and attack.target_slots == [goblin], "Simulation selects the guard as a normal attack target")
 
 
 func _check_defeat_and_retry() -> void:
 	await story.open_map()
 	await story.select_level("forest_nouns")
 	await story.play_selected()
-	for answer: int in 5:
+	for answer: int in 4:
 		await story.answer(false)
 	story.check(story.battle.state == Constants.BattleState.DEFEAT and story.battle.player_health == 0, "Lethal counterattack ends the attempt in defeat")
 	story.check(story.battle.reward.stars == 0 and PD.campaign.level_ratings.get("forest_nouns", 0) == 0
@@ -872,17 +915,17 @@ func _check_defeat_and_retry() -> void:
 	await story.battle_idle()
 	story.check(story.battle.simulation != attempt and story.battle.player_health == 5, "Retry starts a new simulation at full initial health")
 	story.check(story.battle.turns == 0 and story.battle.simulation.snapshot().turn_number == 0
-		and story.battle.pet == null and story.battle.charges == [0, 0, 0, 0], "Retry carries over no turns, charges, pet or applied skills")
+		and story.battle.pet == null and story.battle.charges == [0, 0, 0, 0, 0], "Retry carries over no turns, charges, pet or applied skills")
 	story.check(not get_tree().paused and story.result_dialog() == null, "Retry dismisses the result modal and unlocks play")
 
 
-func _check_skill_ticks_statuses() -> void:
+func _check_skill_preserves_status_timers() -> void:
 	var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
-	support.skill = DR.skills["renewal"]
+	support.skill = DR.skills["common_heal"]
 	support.threshold = 1
 	PD.player.skill_slots[2] = support
 	var enemy: EnemyData = StoryBattle.enemy()
-	enemy.skills = [DR.skills["poison_lead"]]
+	enemy.skills = [StoryBattle.poison_attack()]
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 	await story.answer(false)
 	var question: LearningQuestion = story.battle.question
@@ -897,32 +940,54 @@ func _check_skill_ticks_statuses() -> void:
 		"Answers and skills remain locked during event playback")
 	var result: BattleSimulationResult = story.last_result
 	var healing: BattleSimulationResult.HealthChanged = result.events[1] as BattleSimulationResult.HealthChanged
-	var poison: BattleSimulationResult.HealthChanged = result.events[4] as BattleSimulationResult.HealthChanged
 	story.check(healing != null and healing.previous_health == 4 and healing.health == 5
-		and poison != null and poison.previous_health == 5 and poison.health == 4
-		and poison.cause == SkillEffectData.Kind.POISON,
-		"The level receives ordered healing and poison damage, not merely their zero net change")
+		and healing.cause == SkillEffectData.Kind.HEAL and result.events.size() == 2,
+		"The level receives only the selected skill and its healing event, without an unrelated poison tick")
 	story.press(story.battle_ui.answers.buttons[0])
 	story.check(story.battle.simulation.snapshot().turn_number == 2,
 		"A second click during playback cannot execute another simulation turn")
 	await story.capture("skill-healing-playback")
 	await story.battle_idle()
-	story.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 1
+	story.check(story.battle.player_health == 5 and story.battle.player_poison_turns == 2
 		and story.battle.turns == 1 and story.battle.question == question,
-		"A support skill ticks poison without answering or replacing the question")
-	story.check(story.battle_ui.panda_data.health == 4 and story.battle_ui.poison_count.text == "1",
-		"The HUD agrees with the simulation after both health events")
-	story.check(story.battle.hint_visible
-		and story.battle.simulation.snapshot().player.status_turns(SkillEffectData.Kind.HINT) == 1,
-		"Good Advice spends exactly one hint charge on the visible question")
-	await story.capture("skill-poison-and-hint")
+		"A support skill neither ticks poison nor answers or replaces the question")
+	story.check(story.battle_ui.panda_data.health == 5 and story.battle_ui.poison_count.text == "2",
+		"The HUD shows the healed HP and unchanged poison duration")
+	story.check(not story.battle.hint_visible, "A healing card does not bundle a free hint")
+	await story.capture("skill-poison-and-heal")
 	await story.answer()
-	story.check(story.battle.player_health == 3 and story.battle.player_poison_turns == 0
-		and story.battle.hint_visible,
-		"The next answer expires poison and displays the second hint")
+	story.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 1
+		and not story.battle.hint_visible,
+		"The next ordinary player attack triggers the first poison tick without adding an unpaid hint")
+	await story.answer()
+	story.check(not story.battle.hint_visible and story.battle.player_health == 3 and story.battle.player_poison_turns == 0,
+		"The second ordinary player attack triggers the final poison tick and clears its duration")
 	await story.answer()
 	story.check(not story.battle.hint_visible and story.battle.player_health == 3,
-		"The third question has no hint or poison damage")
+		"Later ordinary player attacks have no hint or poison damage")
+
+
+func _check_hint_one_question() -> void:
+	var hint: SkillEffectData = SkillEffectData.new()
+	hint.id = "fixture_hint"
+	hint.display_name = "Подсказка"
+	hint.kind = SkillEffectData.Kind.HINT
+	hint.target = SkillEffectData.Target.SELF
+	hint.duration = 1
+	var skill: SkillData = DR.skills["common_heal"].duplicate() as SkillData
+	skill.id = "fixture_hint_skill"
+	skill.effects = [hint]
+	PD.player.skill_slot("support").skill = skill
+	await story.start_battle(StoryBattle.training())
+	for mistake: int in 3:
+		await story.answer(false)
+	await story.use_skill("support")
+	story.check(story.battle.hint_visible and story.battle.player_health == 2
+		and story.battle.simulation.snapshot().player.status_turns(SkillEffectData.Kind.HINT) == 0,
+		"A paid hint reveals the current answer once without bundling healing")
+	await story.answer()
+	story.check(not story.battle.hint_visible and story.battle.player_health == 2,
+		"The next question receives no second unpaid hint")
 
 
 func _check_restart_during_action() -> void:

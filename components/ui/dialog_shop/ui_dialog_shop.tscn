@@ -1,0 +1,350 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialog_shop/ui_dialog_shop.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_equipment_preview.tscn" id="preview"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_loadout.tscn" id="loadout"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/stats/strength.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_equipment_stat_row.tscn" id="stat_row"]
+
+[node name="ShopDialog" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 36
+script = ExtResource("script")
+
+[node name="Panel" parent="." instance=ExtResource("backplate")]
+layout_mode = 2
+mouse_filter = 0
+content_padding = Vector2(28, 20)
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Header"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("wardrobe")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+text = "Магазин"
+
+[node name="Wallet" type="HBoxContainer" parent="Panel/Content/Header"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Coin" type="TextureRect" parent="Panel/Content/Header/Wallet"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopMoney" type="Label" parent="Panel/Content/Header/Wallet"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 30
+
+[node name="CloseButton" type="Button" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+tooltip_text = "Закрыть"
+icon = ExtResource("close")
+theme_override_constants/icon_max_width = 40
+
+[node name="Tabs" type="TabContainer" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tab_alignment = 1
+current_tab = 0
+
+[node name="Equipment" type="HBoxContainer" parent="Panel/Content/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="PandaSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="PandaVisuals" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PandaSection"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PreviewSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PandaPreview" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/PreviewSection" instance=ExtResource("preview")]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "Примерка"
+
+[node name="StatsSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="EquipmentStats" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="EquipmentHealthStat" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("stat_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquipmentAttackStat" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("stat_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquipmentDefenseStat" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("stat_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquipmentMagic" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("stat_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquipmentMagicDefense" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals/StatsSection/EquipmentStats" instance=ExtResource("stat_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CatalogSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="CatalogContent" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/CatalogSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CatalogScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="ItemGroups" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent/CatalogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="Right" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="ItemSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="ItemContent" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ItemVisuals" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ItemName" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ItemArtSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemIcon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemArtSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 140)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemStatsSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="ItemStatsCenter" type="CenterContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemStats" type="HFlowContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 12
+alignment = 1
+
+[node name="ItemHealthStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Бонус здоровья"
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemHealthStat"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("health")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ItemHealth" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemHealthStat"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+
+[node name="ItemAttackStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Бонус силы"
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemAttackStat"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("attack")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ItemAttack" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemAttackStat"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+
+[node name="ItemDefenseStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Бонус физической защиты"
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemDefenseStat"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("defense")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ItemDefense" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemDefenseStat"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+
+[node name="ItemMagic" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemMagicDefense" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemDetailsSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemDetails" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemDetailsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DescriptionScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemDetailsSection/ItemDetails"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemDescription" type="Label" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemDetailsSection/ItemDetails/DescriptionScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="ItemActionCenter" type="CenterContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemDetailsSection/ItemDetails"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="ItemAction" type="Button" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemDetailsSection/ItemDetails/ItemActionCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"CatalogAction"
+theme_override_constants/icon_max_width = 28
+icon_alignment = 2
+
+[node name="LoadoutPanel" parent="Panel/Content/Tabs" instance=ExtResource("loadout")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

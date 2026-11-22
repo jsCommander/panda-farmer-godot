@@ -7,17 +7,17 @@ static func effective_stats(player: PlayerData, items: Dictionary[String, ItemDa
 	result.id = player.id
 	result.max_health = player.max_health
 	result.strength = player.strength
-	result.defense = player.defense
+	result.physical_defense = player.physical_defense
+	result.magic_defense = player.magic_defense
 	result.magic = player.magic
-	result.summoning = player.summoning
 	for slot: EquipmentSlotData in player.equipment_slots:
 		var item: ItemData = items.get(slot.item_id)
 		if item != null and item.slot == slot.kind:
 			result.max_health += item.health_bonus
 			result.strength += item.strength_bonus
-			result.defense += item.defense_bonus
+			result.physical_defense += item.physical_defense_bonus
+			result.magic_defense += item.magic_defense_bonus
 			result.magic += item.magic_bonus
-			result.summoning += item.summoning_bonus
 	return result
 
 

@@ -3,22 +3,22 @@ class_name PetData extends BaseGameData
 # --- Exports ---
 
 @export var display_name: String
-@export var forms: Array[EnemyData] = []
-@export_range(0.0, 5.0) var summoning_scaling: float = 1.0
+@export var actor: EnemyData
+## Scales both pet strength and intellect from owner intellect (CharacterData.magic).
+@export_range(0.0, 5.0) var magic_scaling: float = 1.0
 
 # --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	if id.is_empty() or display_name.is_empty() or forms.size() != 3:
-		errors.append("Pet requires an id, name and exactly three forms: " + id)
-	if not is_finite(summoning_scaling) or summoning_scaling < 0.0:
+	if id.is_empty() or display_name.is_empty() or actor == null:
+		errors.append("Pet requires an id, name and actor: " + id)
+		return errors
+	if not is_finite(magic_scaling) or magic_scaling < 0.0:
 		errors.append("Invalid pet scaling: " + id)
-	for form: EnemyData in forms:
-		if form == null:
-			errors.append("Pet contains a null form: " + id)
-		else:
-			errors.append_array(form.validate())
-			if form.texture == null:
-				errors.append("Pet form requires artwork: " + form.id)
+	if actor.skills.size() != 1 or not actor.skills[0].pet_attack or actor.skills[0].point_cost() > 100.0:
+		errors.append("Pet requires one attack within 100 points: " + id)
+	if actor.texture == null:
+		errors.append("Pet requires artwork: " + id)
+	errors.append_array(actor.validate())
 	return errors

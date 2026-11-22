@@ -10,7 +10,7 @@ class_name SkillSlotData extends Resource
 @export var icon_texture: Texture2D
 @export var trigger_text: String
 @export_range(1, 30) var threshold: int = 1
-@export var power_budget: float = 4.0
+@export var power_budget: float = 200.0
 @export var balance: SkillBudget
 
 
@@ -32,6 +32,8 @@ func validate() -> PackedStringArray:
 func accepts(candidate: SkillData) -> bool:
 	if candidate == null:
 		return true
+	if balance == null or balance.cost(candidate) < 0.0 or balance.cost(candidate) > power_budget or candidate.pet_attack:
+		return false
 	if trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-		return candidate.ordinary_attack
+		return candidate.ordinary_attack and candidate.slot == null
 	return not candidate.ordinary_attack and candidate.slot != null and candidate.slot.kind == kind

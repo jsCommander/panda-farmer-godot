@@ -49,12 +49,16 @@ def main() -> None:
             outputs.append(("assets/battle/backgrounds/necropolis.png", image.resize((1536, 864), Image.Resampling.LANCZOS), None))
         for relative, canvas, bounds in outputs:
             target = ROOT / relative
+            archived = ROOT / "unused" / relative
+            if archived.exists():
+                target = archived
+            record_path = str(target.relative_to(ROOT))
             target.parent.mkdir(parents=True, exist_ok=True)
             if target.exists() and Image.open(target).convert("RGBA").tobytes() != canvas.tobytes():
-                if not args.update_reviewed or previous.get(relative) != hashlib.sha256(target.read_bytes()).hexdigest():
+                if not args.update_reviewed or previous.get(record_path, previous.get(relative)) != hashlib.sha256(target.read_bytes()).hexdigest():
                     raise SystemExit(f"Refusing to overwrite unreviewed/edited artwork: {target}")
             canvas.save(target)
-            records.append({"path": relative, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+            records.append({"path": record_path, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                             "source": str(source.relative_to(ROOT)), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                             "cell_bounds": bounds, "alpha_cleanup": None if name == "background" else {"floor": 48, "span": 205},
                             "request_id": metadata.get("request_id"), "sources": metadata.get("sources", {}),

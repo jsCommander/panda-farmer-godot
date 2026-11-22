@@ -6,16 +6,22 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/stinging_tentacles.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ocean_jelly.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [resource]
 script = ExtResource("data")
+role = 1
+defeated_texture = ExtResource("down")
 zone_id = "ocean"
 id = "ocean_jelly"
 display_name = "Лунная медуза"
-description = "Плавно покачивается в воде, будто слушает неслышную музыку. Совсем не рада тем, кто мешает её неспешному танцу."
-max_health = 16
-strength = 2
-defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+description = "Морской маг с хрупким телом и сильной магической защитой. Каждый второй свой ответ оставляет магический ожог."
+max_health = 12
+strength = 1
+magic = 5
+physical_defense = 0
+magic_defense = 4
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 overhead_offset = Vector2(0, -280)

@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_skill_description.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameters.tscn" id="parameters"]
+[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+
+[node name="CodexSkillCard" type="PanelContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"CatalogSection"
+script = ExtResource("script")
+show_description = true
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Body" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Art" type="MarginContainer" parent="Content/Body"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Content/Body/Art"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillStats" parent="Content/Body" instance=ExtResource("parameters")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0

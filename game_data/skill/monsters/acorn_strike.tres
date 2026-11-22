@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="art"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/piercing_attack.tres" id="hit"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/acorn_strike.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/heavy_hit.tres" id="hit"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
@@ -19,7 +19,7 @@ hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "acorn_strike"
-display_name = "Острый жёлудь"
-description = "Удар игнорирует 1 защиты экипировки."
+display_name = "Удар задиры"
+description = "Гоблин вкладывает всю силу в один тяжёлый физический удар."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit")])

@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_66dr0")
 display_name = "Шлем костяного стража"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
 price = 290
 texture = ExtResource("2_mffxj")
 offset = Vector2(-5, 25)
 item_scale = Vector2(1.1, 0.65)
 hide_ears = true
-strength_bonus = 4
-defense_bonus = 4
-health_bonus = 4
+strength_bonus = 3
+physical_defense_bonus = 6
+health_bonus = 12
 id = "necropolis_bone_helmet"

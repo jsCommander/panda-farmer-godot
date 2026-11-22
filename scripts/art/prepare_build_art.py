@@ -67,6 +67,9 @@ def prepare(name: str, source_dir: Path) -> list[dict]:
         top = 480 - art.height if name.endswith("pet") else (canvas.height - art.height) // 2
         canvas.alpha_composite(art, ((canvas.width - art.width) // 2, top))
         path = ROOT / target / (asset_name + ".png")
+        archived = ROOT / "unused" / path.relative_to(ROOT)
+        if archived.exists():
+            path = archived
         path.parent.mkdir(parents=True, exist_ok=True)
         if path.exists():
             # Re-running offline extraction is safe only for byte-identical pixels.

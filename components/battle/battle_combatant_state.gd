@@ -1,16 +1,23 @@
 class_name BattleCombatantState extends RefCounted
 
+# --- Constants ---
+
+const PET_SCALING_BUFFS: Array[SkillEffectData] = [
+	preload("res://game_data/skill_effect/common/summoning_strength.tres"),
+	preload("res://game_data/skill_effect/common/summoning_magic.tres"),
+]
+
 # --- State ---
 
 var data: CharacterData
-var base_strength: int = 1
+# Read-only to callers; status changes go through this object's methods.
 var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattleCombatantState
 var summon_data: PetData
-var form: int = 0
 var _health: Array[int] = [0]
 var _slot: int = 0
 var _next_status_id: int = 0
+var _effective_stats: Dictionary[int, float] = {}
 
 var health: int:
 	get:
@@ -23,45 +30,38 @@ var health: int:
 
 func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void:
 	data = stats
-	base_strength = data.strength if data != null else 0
 	_health = health_pool
 	_slot = slot
 	statuses.clear()
 	pet = null
 	summon_data = null
-	form = 0
+	_recalculate_effective_stats()
 
 
-func summon(content: PetData, owner_summoning: int) -> void:
+func summon(content: PetData, owner_magic: float) -> void:
+	configure(content.actor, [content.actor.max_health], 0)
+	summon_data = content
+	refresh_magic_scaling(owner_magic)
+
+
+func refresh_magic_scaling(owner_magic: float) -> void:
 	if summon_data == null:
-		configure(content.forms[0], [content.forms[0].max_health], 0)
-		summon_data = content
-	elif form < summon_data.forms.size() - 1:
-		form += 1
-		data = summon_data.forms[form]
-	else:
-		health = data.max_health
 		return
-	health = data.max_health
-	refresh_summoning(owner_summoning)
-
-
-func refresh_summoning(owner_summoning: int) -> void:
-	if summon_data != null:
-		base_strength = data.strength + floori(owner_summoning * summon_data.summoning_scaling)
+	var bonus: int = floori(owner_magic * summon_data.magic_scaling)
+	for effect: SkillEffectData in PET_SCALING_BUFFS:
+		_set_status_power(effect, bonus)
 
 
 func attack_power() -> int:
-	return maxi(1, stat_value(Constants.CombatStat.STRENGTH) - status_power(SkillEffectData.Kind.WEAKEN))
+	return roundi(stat_value(Constants.CombatStat.STRENGTH))
 
 
-func stat_value(stat: Constants.CombatStat) -> int:
-	var base: int = base_strength if stat == Constants.CombatStat.STRENGTH else BattleBalance.stat_value(data, stat)
-	return maxi(0, base + stat_modifier(stat))
+func stat_value(stat: Constants.CombatStat) -> float:
+	return _effective_stats.get(stat, 0.0)
 
 
-func shield_amount() -> int:
-	return status_power(SkillEffectData.Kind.SHIELD)
+func shield_amount(include_hidden: bool = true) -> int:
+	return roundi(status_power(SkillEffectData.Kind.SHIELD, include_hidden))
 
 
 func gain_shield(effect: SkillEffectData, power: int, turn: int) -> int:
@@ -77,56 +77,44 @@ func gain_shield(effect: SkillEffectData, power: int, turn: int) -> int:
 
 
 func absorb_damage(amount: int) -> int:
-	var absorbed: int = 0
 	for status: BattleStatusEffect in statuses.values():
-		if status.data.kind != SkillEffectData.Kind.SHIELD:
+		if status.data.kind != SkillEffectData.Kind.SHIELD or amount <= 0:
 			continue
-		var used: int = mini(status.power, amount - absorbed)
-		status.power -= used
-		absorbed += used
-		if status.power == 0:
+		status.power -= 1.0
+		if status.power <= 0.0:
 			statuses.erase(status.instance_id)
-		if absorbed == amount:
-			break
-	return absorbed
+		return amount
+	return 0
 
 
-func stat_modifier(stat: Constants.CombatStat) -> int:
-	var total: int = 0
+func status_power(kind: SkillEffectData.Kind, include_hidden: bool = true) -> float:
+	var total: float = 0.0
 	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and status.data.kind == SkillEffectData.Kind.MODIFY_STAT and status.data.modified_stat == stat:
-			total += status.power * status.data.modifier_sign
-	return total
-
-
-func debuff_count() -> int:
-	# Keep the existing bonus per debuff family, not per independent poison copy.
-	var kinds: Dictionary[int, bool] = {}
-	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and status.data.is_debuff():
-			kinds[status.data.status_key()] = true
-	return kinds.size()
-
-
-func status_power(kind: SkillEffectData.Kind) -> int:
-	var total: int = 0
-	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and status.data.kind == kind:
+		if status.is_active() and status.data.kind == kind and (include_hidden or not status.data.hidden):
 			total += status.power
 	return total
 
 
-func status_turns(kind: SkillEffectData.Kind) -> int:
+func status_turns(kind: SkillEffectData.Kind, include_hidden: bool = true) -> int:
 	var remaining: int = 0
 	for status: BattleStatusEffect in statuses.values():
-		if status.data.kind == kind:
+		if status.data.kind == kind and (include_hidden or not status.data.hidden):
+			remaining = maxi(remaining, status.remaining)
+	return remaining
+
+
+func modifier_turns(stat: Constants.CombatStat, sign: int, include_hidden: bool = true) -> int:
+	var remaining: int = 0
+	for status: BattleStatusEffect in statuses.values():
+		if status.data.changes_stat() and status.data.modified_stat == stat and status.data.modifier_sign == sign \
+				and (include_hidden or not status.data.hidden):
 			remaining = maxi(remaining, status.remaining)
 	return remaining
 
 
 func first_status(kind: SkillEffectData.Kind) -> BattleStatusEffect:
 	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and status.data.kind == kind:
+		if status.is_active() and status.data.kind == kind:
 			return status
 	return null
 
@@ -136,19 +124,19 @@ func timed_statuses() -> Array[BattleStatusEffect]:
 	if health <= 0:
 		return result
 	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and status.data.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN,
-				SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.MODIFY_STAT]:
+		if status.is_active() and not status.data.hidden and (status.data.changes_stat()
+				or status.data.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.WEAKEN]):
 			result.append(status.snapshot())
 	return result
 
 
-func apply_status(effect: SkillEffectData, turn: int, resolved_power: int = -1) -> void:
+func apply_status(effect: SkillEffectData, turn: int, resolved_power: float = -1.0) -> void:
 	var status: BattleStatusEffect
-	# Harmful applications never refresh another instance. Helpful charge effects
-	# and pet buffs retain their original strongest/refresh behavior.
-	if not effect.is_debuff():
+	# Periodic damage and modifiers have independent lifetimes. Only charge-based
+	# protection/advice refreshes an existing matching status.
+	if not effect.is_debuff() and not effect.changes_stat():
 		for existing: BattleStatusEffect in statuses.values():
-			if existing.remaining > 0 and existing.data.status_key() == effect.status_key():
+			if existing.is_active() and existing.data.status_key() == effect.status_key():
 				status = existing
 				break
 	if status == null:
@@ -157,28 +145,59 @@ func apply_status(effect: SkillEffectData, turn: int, resolved_power: int = -1) 
 		status.instance_id = _next_status_id
 		statuses[status.instance_id] = status
 	status.data = effect
-	status.power = maxi(status.power, resolved_power if resolved_power >= 0 else effect.power)
-	status.remaining = maxi(status.remaining, effect.duration)
+	status.power = maxf(status.power, resolved_power if resolved_power >= 0.0 else effect.magnitude)
+	status.remaining = -1 if effect.duration == -1 else maxi(status.remaining, effect.duration)
 	if effect.kind == SkillEffectData.Kind.SHIELD:
 		status.remaining = 1
-	status.total_duration = maxi(status.total_duration, status.remaining)
+	status.total_duration = -1 if status.remaining == -1 else maxi(status.total_duration, status.remaining)
 	status.refreshed_turn = turn
 	status.application_revision += 1
+	if effect.changes_stat():
+		_recalculate_effective_stats()
+
+
+func apply_status_snapshot(source: BattleStatusEffect) -> void:
+	if not source.is_active():
+		remove_status(source.instance_id)
+		return
+	var previous: BattleStatusEffect = statuses.get(source.instance_id)
+	var modifier_changed: bool = previous == null or previous.data != source.data or previous.power != source.power
+	statuses[source.instance_id] = source.snapshot()
+	_next_status_id = maxi(_next_status_id, source.instance_id)
+	if modifier_changed and (source.data.changes_stat() or previous != null and previous.data.changes_stat()):
+		_recalculate_effective_stats()
+
+
+func remove_status(instance_id: int) -> void:
+	var status: BattleStatusEffect = statuses.get(instance_id)
+	if status == null:
+		return
+	statuses.erase(instance_id)
+	if status.data.changes_stat():
+		_recalculate_effective_stats()
+
+
+func clear_statuses() -> void:
+	if statuses.is_empty():
+		return
+	statuses.clear()
+	_recalculate_effective_stats()
 
 
 func consume_status(kind: int) -> void:
 	for status: BattleStatusEffect in statuses.values():
-		if status.remaining > 0 and status.data.kind == kind:
+		if status.is_active() and status.data.kind == kind:
 			consume_status_instance(status.instance_id)
 			return
 
 
 func consume_status_instance(instance_id: int) -> void:
-	if not statuses.has(instance_id):
+	var status: BattleStatusEffect = statuses.get(instance_id)
+	if status == null or status.remaining == -1:
 		return
-	statuses[instance_id].remaining -= 1
-	if statuses[instance_id].remaining <= 0:
-		statuses.erase(instance_id)
+	status.remaining -= 1
+	if status.remaining <= 0:
+		remove_status(instance_id)
 
 
 func snapshot_statuses() -> Dictionary[int, BattleStatusEffect]:
@@ -190,22 +209,59 @@ func snapshot_statuses() -> Dictionary[int, BattleStatusEffect]:
 
 func snapshot() -> BattleCombatantState:
 	var result: BattleCombatantState = BattleCombatantState.new()
-	result.configure(data, [health], 0)
 	result.apply_snapshot(self)
 	return result
 
 
 func apply_snapshot(source: BattleCombatantState) -> void:
 	data = source.data
-	base_strength = source.base_strength
 	health = source.health
 	statuses = source.snapshot_statuses()
+	_effective_stats = source._effective_stats.duplicate()
 	_next_status_id = source._next_status_id
 	summon_data = source.summon_data
-	form = source.form
 	if source.pet == null:
 		pet = null
 	elif pet == null:
 		pet = source.pet.snapshot()
 	else:
 		pet.apply_snapshot(source.pet)
+
+# --- Private ---
+
+func _set_status_power(effect: SkillEffectData, power: float) -> void:
+	for status: BattleStatusEffect in statuses.values():
+		if status.data.id != effect.id:
+			continue
+		if power <= 0.0:
+			remove_status(status.instance_id)
+		elif not is_equal_approx(status.power, power):
+			status.power = power
+			status.application_revision += 1
+			if status.data.changes_stat():
+				_recalculate_effective_stats()
+		return
+	if power > 0.0:
+		apply_status(effect, 0, power)
+
+
+func _recalculate_effective_stats() -> void:
+	_effective_stats.clear()
+	var increases: Dictionary[int, float] = {}
+	var decreases: Dictionary[int, float] = {}
+	var bonuses: Dictionary[int, float] = {}
+	for status: BattleStatusEffect in statuses.values():
+		if not status.is_active() or not status.data.changes_stat():
+			continue
+		var stat: Constants.CombatStat = status.data.modified_stat
+		if status.data.kind == SkillEffectData.Kind.ADD_STAT:
+			bonuses[stat] = bonuses.get(stat, 0.0) + status.power * status.data.modifier_sign
+		elif status.data.modifier_sign > 0:
+			increases[stat] = increases.get(stat, 0.0) + status.power
+		else:
+			decreases[stat] = decreases.get(stat, 0.0) + status.power
+	for stat: Constants.CombatStat in Constants.CombatStat.values():
+		var modifier: float = minf(increases.get(stat, 0.0), Constants.MAX_STAT_MODIFIER) \
+			- minf(decreases.get(stat, 0.0), Constants.MAX_STAT_MODIFIER)
+		var base: int = BattleBalance.stat_value(data, stat)
+		_effective_stats[stat] = maxf(0.0, (base + bonuses.get(stat, 0.0)) * (1.0 + modifier))

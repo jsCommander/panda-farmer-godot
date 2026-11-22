@@ -6,16 +6,22 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ocean_crab.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/shell_edge.tres" id="special"]
 [resource]
 script = ExtResource("data")
+role = 2
+defeated_texture = ExtResource("down")
 zone_id = "ocean"
 id = "ocean_crab"
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill"), ExtResource("special")])
 display_name = "Коралловый краб"
-description = "Деловито обходит риф и пересчитывает камешки. Любой новый след на песке считает нарушением своего порядка."
-max_health = 16
-strength = 2
-defense = 3
+description = "Танк рифа: прочный панцирь плохо пропускает удары, но уязвим для магии. Каждый второй свой ответ укрепляет броню."
+max_health = 22
+strength = 3
+magic = 1
+physical_defense = 5
+magic_defense = 1
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 overhead_offset = Vector2(0, -280)

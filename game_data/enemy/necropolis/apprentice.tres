@@ -3,16 +3,23 @@
 [ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/necropolis/apprentice.png" id="art"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/poison_lead.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/necrotic_mend.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/necropolis/apprentice.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [resource]
 script = ExtResource("data")
+role = 1
+special_rule = 1
+defeated_texture = ExtResource("down")
 zone_id = "necropolis"
 id = "necropolis_apprentice"
 display_name = "Ученик некроманта"
-description = "Собирает души в зелёный огонёк и оставляет на противнике порчу."
-max_health = 14
-strength = 4
-defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+description = "Маг-поддержка: слаб против физических ударов. Если здоровье живого союзника не выше половины, вместо обычного луча атакует с подпиткой самого раненого."
+max_health = 18
+strength = 1
+magic = 7
+physical_defense = 1
+magic_defense = 6
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

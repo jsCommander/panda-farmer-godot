@@ -1,16 +1,26 @@
-[gd_resource type="Resource" script_class="PlayerData" format=3]
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cop287mefhed"]
 
-[ext_resource type="Script" path="res://game_data/player/player_data.gd" id="player"]
-[ext_resource type="Script" path="res://game_data/player/equipment_slot_data.gd" id="equipment"]
-[ext_resource type="Script" path="res://game_data/skill/skill_slot_data.gd" id="slot_type"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
-[ext_resource type="Resource" path="res://game_data/skill/fireball.tres" id="fireball"]
-[ext_resource type="Resource" path="res://game_data/skill/heal.tres" id="heal"]
-[ext_resource type="Resource" path="res://game_data/skill/meteor.tres" id="meteor"]
-[ext_resource type="Resource" path="res://game_data/skill/balance.tres" id="balance"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack_art"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/heal.png" id="support_art"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ultimate.png" id="ultimate_art"]
+[ext_resource type="Texture2D" uid="uid://dp8jrl5y6n0ob" path="res://assets/battle/icons/rough/attack.png" id="attack_art"]
+[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="balance"]
+[ext_resource type="Resource" uid="uid://bqsfhy3kclvsu" path="res://game_data/skill/basic_attack.tres" id="basic"]
+[ext_resource type="Script" uid="uid://cw0000000aa1" path="res://game_data/player/equipment_slot_data.gd" id="equipment"]
+[ext_resource type="Resource" uid="uid://o0kbdpf25y50" path="res://game_data/skill/fireball.tres" id="fireball"]
+[ext_resource type="Resource" uid="uid://ei8wxb46hgr6" path="res://game_data/skill/heal.tres" id="heal"]
+[ext_resource type="Resource" uid="uid://b43dxhba8a1wj" path="res://game_data/skill/meteor.tres" id="meteor"]
+[ext_resource type="Script" uid="uid://cwg7lm3pa4t8q" path="res://game_data/player/player_data.gd" id="player"]
+[ext_resource type="Script" uid="uid://cxeeowklll6w8" path="res://game_data/skill/skill_slot_data.gd" id="slot_type"]
+[ext_resource type="Texture2D" uid="uid://dup4sq2guv7y5" path="res://assets/battle/icons/skills/heal.png" id="support_art"]
+[ext_resource type="Resource" path="res://game_data/skill/common/arcane_shield.tres" id="tactic"]
+[ext_resource type="Texture2D" uid="uid://dfleluhwvthjk" path="res://assets/battle/icons/skills/ultimate.png" id="ultimate_art"]
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("equipment")
+id = "head"
+
+[sub_resource type="Resource" id="hand"]
+script = ExtResource("equipment")
+id = "hand"
+kind = 1
 
 [sub_resource type="Resource" id="basic"]
 script = ExtResource("slot_type")
@@ -20,17 +30,17 @@ trigger = 0
 display_name = "Обычная атака"
 icon_texture = ExtResource("attack_art")
 trigger_text = "за верный ответ"
+power_budget = 100.0
 balance = ExtResource("balance")
 
 [sub_resource type="Resource" id="attack"]
 script = ExtResource("slot_type")
 id = "attack"
 skill = ExtResource("fireball")
-trigger = 1
-display_name = "Навык"
+display_name = "Атакующий скилл"
 icon_texture = ExtResource("attack_art")
 trigger_text = "верных"
-threshold = 4
+threshold = 3
 balance = ExtResource("balance")
 
 [sub_resource type="Resource" id="support"]
@@ -55,23 +65,25 @@ display_name = "Ульта"
 icon_texture = ExtResource("ultimate_art")
 trigger_text = "подряд"
 threshold = 5
-power_budget = 8.0
+power_budget = 1000.0
 balance = ExtResource("balance")
 
-[sub_resource type="Resource" id="head"]
-script = ExtResource("equipment")
-id = "head"
-kind = 0
-
-[sub_resource type="Resource" id="hand"]
-script = ExtResource("equipment")
-id = "hand"
-kind = 1
+[sub_resource type="Resource" id="tactic"]
+script = ExtResource("slot_type")
+id = "tactic"
+kind = 3
+skill = ExtResource("tactic")
+display_name = "Саппорт"
+icon_texture = ExtResource("support_art")
+trigger_text = "верных"
+threshold = 4
+balance = ExtResource("balance")
 
 [resource]
 script = ExtResource("player")
-id = "panda"
+equipment_slots = Array[ExtResource("equipment")]([SubResource("head"), SubResource("hand")])
+skill_slots = Array[ExtResource("slot_type")]([SubResource("basic"), SubResource("attack"), SubResource("support"), SubResource("ultimate"), SubResource("tactic")])
 max_health = 5
 strength = 5
-equipment_slots = Array[ExtResource("equipment")]([SubResource("head"), SubResource("hand")])
-skill_slots = Array[ExtResource("slot_type")]([SubResource("basic"), SubResource("attack"), SubResource("support"), SubResource("ultimate")])
+magic = 5
+id = "panda"

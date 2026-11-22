@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" uid="uid://dghchjhgkwyc6" path="res://game_data/item/forest/thicket_staff.tres" id="reward_item"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/root_wave.tres" id="reward_skill"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
 
 [ext_resource type="Resource" path="res://game_data/learning/topics/forest_adjectives.tres" id="topic"]
@@ -22,7 +22,7 @@ display_name = "Большие и маленькие"
 description = "Учимся описывать предметы: размер, цвет и простые сочетания слов."
 background_texture = ExtResource("background")
 reward_money = 30
-waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave5"), ExtResource("wave6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave3"), ExtResource("wave2"), ExtResource("wave4"), ExtResource("wave3"), ExtResource("wave5"), ExtResource("wave4"), ExtResource("wave6"), ExtResource("wave5")])
 two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
-three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_skill")])
+three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("zone_skill")])
 id = "forest_adjectives"

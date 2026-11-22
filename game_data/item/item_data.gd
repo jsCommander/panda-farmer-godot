@@ -12,10 +12,11 @@ class_name ItemData extends BaseGameData
 @export var rotation_degrees: float = 0.0
 @export var hide_ears: bool = false
 @export_range(0, 10) var strength_bonus: int = 0
-@export_range(0, 10) var defense_bonus: int = 0
+@export_range(0, 100) var physical_defense_bonus: int = 0
+@export_range(0, 100) var magic_defense_bonus: int = 0
 @export_range(0, 100) var health_bonus: int = 0
+## Intellect bonus; the serialized magic_bonus field remains stable.
 @export_range(0, 100) var magic_bonus: int = 0
-@export_range(0, 100) var summoning_bonus: int = 0
 
 
 # --- Public ---
@@ -26,6 +27,6 @@ func validate() -> PackedStringArray:
 		errors.append("Item requires id, texture and nonnegative price.")
 	if not Constants.EquipmentSlotKind.values().has(slot):
 		errors.append("Unknown equipment slot kind.")
-	if strength_bonus < 0 or defense_bonus < 0 or health_bonus < 0 or magic_bonus < 0 or summoning_bonus < 0:
+	if strength_bonus < 0 or physical_defense_bonus < 0 or magic_defense_bonus < 0 or health_bonus < 0 or magic_bonus < 0:
 		errors.append("Equipment stats and requirements must be nonnegative.")
 	return errors

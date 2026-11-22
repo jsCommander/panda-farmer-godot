@@ -31,7 +31,6 @@ signal skill_purchase_requested(id: String, slot_id: String)
 signal skill_presented(slot: int)
 signal coin_pickup_presented(origin: Vector2, amount: int)
 signal player_health_presented(health: int)
-signal player_stats_presented(defense: int)
 signal save_failed(reason: String)
 
 # --- Lifecycle ---
@@ -75,6 +74,5 @@ func _get_debug_signals() -> Array[Signal]:
 		skill_presented,
 		coin_pickup_presented,
 		player_health_presented,
-		player_stats_presented,
 		save_failed,
 	]

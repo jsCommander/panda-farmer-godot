@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="SkillEffectData" format=3]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
-[resource]
-script = ExtResource("data")
-id = "needle_hit"
-display_name = "Слабый укол"
-kind = 0
-power = 1

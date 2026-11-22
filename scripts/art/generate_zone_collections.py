@@ -32,7 +32,7 @@ def run(job: tuple[str, str]) -> dict:
     args += ["--image", str(ROOT / "assets/battle/backgrounds" / (ZONES[zone]["background"] + ".png"))]
     if category == "equipment":
         args += ["--image", str(ROOT / "releases/ui-review/builds-v1/panda-reference.png"),
-                 "--image", str(ROOT / "assets/images/items/item_farmer_hat.png")]
+                 "--image", str(ROOT / "unused/assets/images/items/item_farmer_hat.png")]
     args += ["--prompt", prompt(zone, category), "--out", str(OUT / (zone + "_" + category + ".png")),
              "--size", "1536x1536" if category == "skills" else "1536x1024",
              "--quality", "high", "--timeout", "600"]

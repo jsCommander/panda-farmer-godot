@@ -5,23 +5,23 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/robots/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/reactor_overheat.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/enemy/robot_worker.tres" id="summon0"]
-[ext_resource type="Resource" path="res://game_data/enemy/robot_drone.tres" id="summon1"]
-[ext_resource type="Resource" path="res://game_data/enemy/robot_magnet.tres" id="summon2"]
-[ext_resource type="Resource" path="res://game_data/enemy/robot_battery.tres" id="summon3"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "robots"
-phase_transition_particle = ExtResource("form_transition_particle")
-summons = Array[ExtResource("data")]([ExtResource("summon0"), ExtResource("summon1"), ExtResource("summon2"), ExtResource("summon3")])
+role = 3
+money_reward = 15
+arrival_particle = ExtResource("form_transition_particle")
 id = "robots_phase_3"
 display_name = "Главный сборщик · форма 3"
-description = "Усиленная форма босса. Превращение начинается только после зачистки всей группы."
+description = "Последняя волна сборщика: физические удары чередуются с магическим перегревом. Награда босса выдаётся за эту форму."
 max_health = 32
-strength = 4
-defense = 4
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+strength = 5
+magic = 3
+physical_defense = 3
+magic_defense = 2
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

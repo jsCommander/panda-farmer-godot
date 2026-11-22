@@ -1,15 +1,14 @@
-[gd_resource type="Resource" script_class="SkillSlotData" load_steps=4 format=3]
-[ext_resource type="Script" path="res://game_data/skill/skill_slot_data.gd" id="1"]
-[ext_resource type="Resource" path="res://game_data/skill/balance.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ultimate.png" id="art"]
+[gd_resource type="Resource" script_class="SkillSlotData" format=3 uid="uid://se1b1f5vb8ku"]
+
+[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="balance"]
+[ext_resource type="Script" uid="uid://cxeeowklll6w8" path="res://game_data/skill/skill_slot_data.gd" id="data"]
+
 [resource]
-script = ExtResource("1")
+script = ExtResource("data")
 id = "ultimate"
-trigger = 3
 kind = 2
+trigger = 3
 display_name = "Ульта"
-icon_texture = ExtResource("art")
-trigger_text = "подряд"
 threshold = 5
-power_budget = 8.0
-balance = ExtResource("2")
+power_budget = 1000.0
+balance = ExtResource("balance")

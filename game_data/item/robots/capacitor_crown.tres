@@ -6,11 +6,12 @@
 [resource]
 script = ExtResource("1_8dioi")
 display_name = "Корона конденсаторов"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Броня мага: здоровье, интеллект и магическая защита. Физическая защита остаётся слабым местом."
 price = 150
 texture = ExtResource("2_1rvm4")
 offset = Vector2(40, 20)
 item_scale = Vector2(0.85, 0.85)
-health_bonus = 1
-magic_bonus = 2
+health_bonus = 4
+magic_bonus = 1
+magic_defense_bonus = 3
 id = "robots_capacitor_crown"

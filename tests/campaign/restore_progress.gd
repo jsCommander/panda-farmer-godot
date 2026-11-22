@@ -25,7 +25,7 @@ func _run() -> void:
 	var path: String = story.save_fixture()
 	await story.open_map()
 	await story.open_shop()
-	await story.select_item("sword")
+	await story.select_item("rootbreaker")
 	await story.click(story.shop.get_node("%ItemAction") as Button)
 	await story.close_shop()
 	SD.enabled = false
@@ -52,10 +52,10 @@ func _restore_in_fresh_process(path: String) -> void:
 	SD.save_path = SD.SAVE_PATH
 	PD.restore(saved)
 	await story.open_map()
-	story.check(PD.player.money == 35 and PD.campaign.owned_item_ids.has("sword"), "Fresh process restores money and ownership from disk")
-	story.check(PD.player.equipment_slot("hand").item_id == "sword" and PD.effective_stats.strength == 6, "Fresh process restores equipment and derives its stats")
+	story.check(PD.player.money == 40 and PD.campaign.owned_item_ids.has("rootbreaker"), "Fresh process restores money and ownership from disk")
+	story.check(PD.player.equipment_slot("hand").item_id == "rootbreaker" and PD.effective_stats.strength == 8, "Fresh process restores equipment and derives its stats")
 	story.check(PD.campaign.level_ratings.get("forest_nouns") == 3
 		and PD.campaign.last_level_id == "forest_adjectives", "Fresh process retains completion and last location")
 	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-	story.check(panda.rig.hand_item.texture == DR.items["sword"].texture, "Restored map renders the purchased sword")
+	story.check(panda.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Restored map renders the purchased weapon")
 	await story.finish()

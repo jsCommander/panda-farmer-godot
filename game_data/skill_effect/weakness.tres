@@ -1,14 +1,16 @@
-[gd_resource type="Resource" script_class="SkillEffectData" format=3]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+[gd_resource type="Resource" script_class="SkillEffectData" format=3 uid="uid://bd3y8sb64m2ao"]
+
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+[ext_resource type="Texture2D" uid="uid://cq816ad75x87p" path="res://assets/battle/effects/particles/drain_mote.png" id="particle"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particle_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/drain_mote.png" id="particle"]
+
 [resource]
 script = ExtResource("data")
+display_name = "Ослабление"
 particle_scene = ExtResource("particle_scene")
 particle_texture = ExtResource("particle")
-id = "weakness"
-display_name = "Ослабление"
-kind = 5
-power = 1
+kind = 9
+magnitude = 0.1
 duration = 2
-requires_wound = true
+modified_stat = 1
+id = "weakness"

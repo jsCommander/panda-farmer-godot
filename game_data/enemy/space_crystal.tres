@@ -6,16 +6,22 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/lunar_resonance.tres" id="skill"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/space_crystal.png" id="down"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [resource]
 script = ExtResource("data")
+role = 1
+defeated_texture = ExtResource("down")
 zone_id = "space"
 id = "space_crystal"
 display_name = "Лунный кристалл"
-description = "Вырос среди безмолвных лунных камней. Переливается холодным светом и не любит, когда его принимают за украшение."
-max_health = 19
-strength = 2
-defense = 3
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+description = "Маг Луны: хрупок под физическими ударами, но отражает магию защитой. Каждый второй свой ответ снижает интеллект цели."
+max_health = 16
+strength = 1
+magic = 6
+physical_defense = 1
+magic_defense = 5
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 overhead_offset = Vector2(0, -280)

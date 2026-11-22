@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_grove_bond_strength.tres" id="strength"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_grove_bond_magic.tres" id="magic"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_weakening_strike_1.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/summoner_grove_bond.png" id="art"]
+
+[resource]
+script = ExtResource("data")
+id = "summoner_grove_bond"
+display_name = "Связь с рощей"
+description = "Панда наносит удар и через лесную связь усиливает силу и интеллект питомца."
+icon_texture = ExtResource("art")
+slot = ExtResource("slot")
+price = 120
+effect_type = 7
+effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("strength"), ExtResource("magic")])

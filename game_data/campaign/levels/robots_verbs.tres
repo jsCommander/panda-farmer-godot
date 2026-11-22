@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dm6ef78bksm8w"]
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_5mrky"]
-[ext_resource type="Resource" path="res://game_data/item/robots/corrosion_emitter.tres" id="7_f28rh"]
-[ext_resource type="Resource" path="res://game_data/skill/robots/insulation_breach.tres" id="8_0qna2"]
+[ext_resource type="Resource" path="res://game_data/item/robots/operator_helmet.tres" id="7_f28rh"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]
@@ -22,7 +22,7 @@ display_name = "Сборочный цех"
 description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
 background_texture = ExtResource("background")
 reward_money = 40
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w5")])
 two_star_unlocks = Array[ExtResource("6_5mrky")]([ExtResource("7_f28rh")])
-three_star_unlocks = Array[ExtResource("6_5mrky")]([ExtResource("8_0qna2")])
+three_star_unlocks = Array[ExtResource("6_5mrky")]([ExtResource("zone_skill")])
 id = "robots_verbs"

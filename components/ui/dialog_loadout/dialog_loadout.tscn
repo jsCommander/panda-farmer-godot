@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3]
-
-[ext_resource type="PackedScene" path="res://components/ui/dialog_shop/dialog_shop.tscn" id="shop"]
-[ext_resource type="Script" path="res://components/ui/dialog_loadout/dialog_loadout.gd" id="script"]
-
-[node name="LoadoutDialog" instance=ExtResource("shop")]
-script = ExtResource("script")
-initial_tab = 1

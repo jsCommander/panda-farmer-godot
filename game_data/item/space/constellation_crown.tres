@@ -6,11 +6,12 @@
 [resource]
 script = ExtResource("1_om56s")
 display_name = "Корона созвездий"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Броня мага: здоровье, интеллект и магическая защита. Физическая защита остаётся слабым местом."
 price = 250
 texture = ExtResource("2_lgh0t")
 offset = Vector2(25, 40)
 item_scale = Vector2(1.0, 0.9)
-health_bonus = 3
-magic_bonus = 4
+health_bonus = 8
+magic_bonus = 2
+magic_defense_bonus = 5
 id = "space_constellation_crown"

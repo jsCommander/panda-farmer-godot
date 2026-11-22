@@ -130,6 +130,72 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="status_learned"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.87, 0.95, 0.85, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.66, 0.82, 0.61, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="status_learning"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.99, 0.95, 0.79, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.79, 0.45, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="status_locked"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.93, 0.94, 0.92, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.81, 0.84, 0.79, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="skill_effect"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+bg_color = Color(0.96, 0.975, 0.945, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.79, 0.84, 0.75, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxEmpty" id="skill_description_content"]
+
 [sub_resource type="StyleBoxFlat" id="tab_idle"]
 content_margin_left = 30.0
 content_margin_top = 17.0
@@ -151,54 +217,6 @@ border_width_right = 2
 border_color = Color(0.29, 0.48, 0.33, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
-
-[sub_resource type="StyleBoxFlat" id="status_learning"]
-content_margin_left = 18.0
-content_margin_top = 9.0
-content_margin_right = 18.0
-content_margin_bottom = 9.0
-bg_color = Color(0.99, 0.95, 0.79, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.9, 0.79, 0.45, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="status_learned"]
-content_margin_left = 18.0
-content_margin_top = 9.0
-content_margin_right = 18.0
-content_margin_bottom = 9.0
-bg_color = Color(0.87, 0.95, 0.85, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.66, 0.82, 0.61, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="status_locked"]
-content_margin_left = 18.0
-content_margin_top = 9.0
-content_margin_right = 18.0
-content_margin_bottom = 9.0
-bg_color = Color(0.93, 0.94, 0.92, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.81, 0.84, 0.79, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
 
 [resource]
 CatalogAction/base_type = &"Button"
@@ -246,6 +264,10 @@ EquipmentStatRow/base_type = &"HBoxContainer"
 EquipmentStatRow/colors/decrease = Color(0.7, 0.24, 0.2, 1)
 EquipmentStatRow/colors/increase = Color(0.2, 0.48, 0.27, 1)
 EquipmentStatRow/colors/unchanged = Color(0.4, 0.49, 0.4, 1)
+SkillEffectCard/base_type = &"PanelContainer"
+SkillEffectCard/styles/panel = SubResource("skill_effect")
+SkillDescriptionContent/base_type = &"PanelContainer"
+SkillDescriptionContent/styles/panel = SubResource("skill_description_content")
 TabContainer/colors/font_hovered_color = Color(0.16, 0.29, 0.18, 1)
 TabContainer/colors/font_selected_color = Color(0.16, 0.29, 0.18, 1)
 TabContainer/colors/font_unselected_color = Color(0.32, 0.4, 0.3, 1)

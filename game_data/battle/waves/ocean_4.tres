@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://game_data/enemy/ocean_crab.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/enemy/ocean_jelly.tres" id="e1"]
 [ext_resource type="Resource" path="res://game_data/enemy/ocean_puffer.tres" id="e2"]
-[ext_resource type="Resource" path="res://game_data/enemy/ocean_octopus.tres" id="e3"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_puffer.tres" id="e3"]
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3")])

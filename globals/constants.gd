@@ -5,14 +5,18 @@ class_name Constants extends RefCounted
 enum BattleState { AWAITING_ANSWER, RESOLVING, VICTORY, DEFEAT }
 enum BattleTurnType { PLAYER_ATTACK, ENEMY_ATTACK, PLAYER_SKILL }
 enum BattleOutcome { ACTIVE, VICTORY, DEFEAT }
-enum BattleEventType { SKILL_USED, HEALTH_CHANGED, DAMAGE_ABSORBED, EFFECT_TICKED, STATUS_APPLIED, STATUS_CHANGED, STATUS_REMOVED, ACTION_BLOCKED, ACTOR_DEFEATED, ACTOR_SPAWNED, ACTOR_FORM_CHANGED, WAVE_STARTED, BATTLE_FINISHED }
+enum BattleEventType { SKILL_USED, HEALTH_CHANGED, DAMAGE_ABSORBED, EFFECT_TICKED, STATUS_APPLIED, STATUS_CHANGED, STATUS_REMOVED, ACTION_BLOCKED, ACTOR_DEFEATED, ACTOR_SPAWNED, WAVE_STARTED, BATTLE_FINISHED }
 enum Sfx { HIT, BLOCK, COUNTER, WIN, LOSE, COIN, CLICK, HOVER, PURCHASE, EQUIP, MENU_OPEN, MENU_CLOSE, DASH, SPAWN, SKILL_ATTACK, SKILL_SUPPORT, ULTIMATE, BURN, POISON, FREEZE, CORRECT, FOOTSTEP, LANDING }
 enum Music { MAP, BATTLE }
 enum EquipmentSlotKind { HEAD, HAND }
+enum EnemyRole { WARRIOR, MAGE, TANK, BOSS }
+enum EnemySpecialRule { ALTERNATE, WOUNDED_ALLY }
 enum SkillEffectType { LIGHTNING, FIREBALL, SHIELD, HEAL, ICE, DRAIN, METEOR, RENEWAL, THORNS, CHAIN, POISON, IMPACT }
-enum SkillKind { ATTACK, SUPPORT, ULTIMATE }
+enum SkillKind { ATTACK, SUPPORT, ULTIMATE, TACTIC }
 enum SkillTrigger { CORRECT_ANSWER, CORRECT_CHARGE, MISTAKE_CHARGE, COMBO_CHARGE }
-enum CombatStat { NONE, STRENGTH, MAGIC, SUMMONING, DEFENSE, OUTGOING_DAMAGE, DOT_VULNERABILITY }
+# Explicit values keep authored Resource stat IDs stable.
+enum CombatStat { NONE, STRENGTH, MAGIC, PHYSICAL_DEFENSE = 4, MAGIC_DEFENSE = 7 }
+enum DamageSymbol { DEFAULT, PHYSICAL, MAGICAL, POISON, FIRE, BLEEDING, WATER, LIGHTNING, WIND }
 enum TargetRule { FIRST_ALIVE, HIGHEST_HEALTH, LOWEST_HEALTH, UNAFFLICTED }
 enum DevConsoleCommand { RESET_PROGRESS, GRANT_RESOURCES, RESET_PURCHASES, REVEAL_CODEX, RESET_CODEX }
 enum LearningTag {
@@ -34,6 +38,7 @@ const BATTLE_PLAYER_SLOT: int = -1
 const BATTLE_PET_SLOT: int = -2
 const BATTLE_NO_SLOT: int = -3
 const MAX_SHIELD: int = 5
+const MAX_STAT_MODIFIER: float = 0.5
 const MISTAKE_DAMAGE: int = 1
 const MAX_MONEY: int = 2_000_000_000
 const APPROACH_DURATION: float = 0.22
@@ -44,11 +49,12 @@ const SKILL_DURATION: float = 0.55
 const ULTIMATE_DURATION: float = 0.85
 const IMPACT_EFFECT_DURATION: float = 0.40
 const STATUS_TICK_DURATION: float = 0.30
+const WAVE_TRANSITION_DURATION: float = 0.45
 const SHAKE_STRENGTH: float = 4.0
 const HIDDEN_MAP_TITLE: String = "???"
 const DEV_MONEY: int = 1_000_000
-const STAT_IDS: Array[String] = ["max_health", "strength", "defense", "magic", "summoning"]
-const STAT_NAMES: Array[String] = ["Здоровье", "Сила", "Защита", "Магия", "Призыв"]
+const STAT_IDS: Array[String] = ["max_health", "strength", "physical_defense", "magic_defense", "magic"]
+const STAT_NAMES: Array[String] = ["Здоровье", "Сила", "Физическая защита", "Магическая защита", "Интеллект"]
 
 
 # --- Public ---

@@ -8,11 +8,11 @@
 [ext_resource type="PackedScene" path="res://levels/world/islands/space.tscn" id="space"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/necropolis.tscn" id="necropolis"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/sea.png" id="sea"]
-[ext_resource type="Script" path="res://components/world/map_route.gd" id="route"]
-[ext_resource type="Script" path="res://components/world/map_canvas.gd" id="canvas"]
+[ext_resource type="Script" path="res://components/ui/map/ui_map_route.gd" id="route"]
+[ext_resource type="Script" path="res://components/ui/map/ui_map_canvas.gd" id="canvas"]
 [ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="panda"]
 [ext_resource type="Script" path="res://components/world/map_camera.gd" id="camera"]
-[ext_resource type="PackedScene" path="res://components/ui/map_ui.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_map.tscn" id="ui"]
 
 [node name="WorldMap" instance=ExtResource("base")]
 script = ExtResource("level")

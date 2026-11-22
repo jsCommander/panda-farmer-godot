@@ -6,11 +6,12 @@
 [resource]
 script = ExtResource("1_d55wu")
 display_name = "Венец духов"
-description = "Головной убор без классовых ограничений. Можно сочетать с любым оружием и навыками."
+description = "Броня мага: здоровье, интеллект и магическая защита. Физическая защита остаётся слабым местом."
 price = 300
 texture = ExtResource("2_vld8m")
 offset = Vector2(15, -20)
 item_scale = Vector2(0.85, 0.85)
-health_bonus = 4
-magic_bonus = 5
+health_bonus = 10
+magic_bonus = 3
+magic_defense_bonus = 6
 id = "necropolis_spirit_crown"

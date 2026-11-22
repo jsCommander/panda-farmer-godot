@@ -2,6 +2,8 @@
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
 [ext_resource type="Resource" path="res://game_data/enemy/forest_boss.tres" id="boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_goblin.tres" id="warrior"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="mage"]
 [resource]
 script = ExtResource("wave")
-enemies = Array[ExtResource("enemy")]([ExtResource("boss")])
+enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("warrior"), ExtResource("mage")])

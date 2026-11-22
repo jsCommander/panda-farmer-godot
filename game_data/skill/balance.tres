@@ -1,12 +1,150 @@
-[gd_resource type="Resource" script_class="SkillBudget" load_steps=2 format=3]
-[ext_resource type="Script" path="res://game_data/skill/skill_budget.gd" id="1"]
+[gd_resource type="Resource" script_class="SkillBudget" format=3 uid="uid://bhtte17mw16c8"]
+
+[ext_resource type="Script" uid="uid://cy6fqo3lies7y" path="res://game_data/skill/skill_budget.gd" id="data"]
+[ext_resource type="Script" uid="uid://bxj5vuq3uh715" path="res://game_data/skill/effect_price.gd" id="price"]
+
+[sub_resource type="Resource" id="single_physical_damage"]
+script = ExtResource("price")
+parameter = "single_physical_damage"
+base_magnitude = 0.5
+base_price = 50
+step_price = 10
+
+[sub_resource type="Resource" id="single_magical_damage"]
+script = ExtResource("price")
+parameter = "single_magical_damage"
+base_magnitude = 0.5
+base_price = 50
+step_price = 10
+
+[sub_resource type="Resource" id="mass_physical_damage"]
+script = ExtResource("price")
+parameter = "mass_physical_damage"
+base_magnitude = 0.2
+base_price = 50
+step_price = 30
+
+[sub_resource type="Resource" id="mass_magical_damage"]
+script = ExtResource("price")
+parameter = "mass_magical_damage"
+base_magnitude = 0.2
+base_price = 50
+step_price = 30
+
+[sub_resource type="Resource" id="single_periodic_physical_damage"]
+script = ExtResource("price")
+parameter = "single_periodic_physical_damage"
+base_price = 8
+step_price = 8
+repeated = true
+
+[sub_resource type="Resource" id="single_periodic_magical_damage"]
+script = ExtResource("price")
+parameter = "single_periodic_magical_damage"
+base_price = 8
+step_price = 8
+repeated = true
+
+[sub_resource type="Resource" id="mass_periodic_physical_damage"]
+script = ExtResource("price")
+parameter = "mass_periodic_physical_damage"
+base_price = 24
+step_price = 24
+repeated = true
+
+[sub_resource type="Resource" id="mass_periodic_magical_damage"]
+script = ExtResource("price")
+parameter = "mass_periodic_magical_damage"
+base_price = 24
+step_price = 24
+repeated = true
+
+[sub_resource type="Resource" id="single_heal"]
+script = ExtResource("price")
+parameter = "single_heal"
+base_price = 100
+step_price = 100
+
+[sub_resource type="Resource" id="mass_heal"]
+script = ExtResource("price")
+parameter = "mass_heal"
+base_price = 200
+step_price = 200
+
+[sub_resource type="Resource" id="single_buff"]
+script = ExtResource("price")
+parameter = "single_buff"
+base_price = 10
+step_price = 10
+repeated = true
+
+[sub_resource type="Resource" id="mass_buff"]
+script = ExtResource("price")
+parameter = "mass_buff"
+base_price = 20
+step_price = 20
+repeated = true
+
+[sub_resource type="Resource" id="single_debuff"]
+script = ExtResource("price")
+parameter = "single_debuff"
+base_price = 10
+step_price = 10
+repeated = true
+
+[sub_resource type="Resource" id="mass_debuff"]
+script = ExtResource("price")
+parameter = "mass_debuff"
+base_price = 30
+step_price = 30
+repeated = true
+
+[sub_resource type="Resource" id="physical_reflect"]
+script = ExtResource("price")
+parameter = "physical_reflect"
+base_price = 8
+step_price = 8
+repeated = true
+
+[sub_resource type="Resource" id="magical_reflect"]
+script = ExtResource("price")
+parameter = "magical_reflect"
+base_price = 8
+step_price = 8
+repeated = true
+
+[sub_resource type="Resource" id="shield"]
+script = ExtResource("price")
+parameter = "shield"
+base_magnitude = 1.0
+base_price = 200
+step_magnitude = 1.0
+step_price = 200
+
+[sub_resource type="Resource" id="freeze"]
+script = ExtResource("price")
+parameter = "freeze"
+base_magnitude = 1.0
+base_price = 160
+step_magnitude = 1.0
+step_price = 160
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("price")
+parameter = "hint"
+base_magnitude = 1.0
+base_price = 200
+step_magnitude = 1.0
+step_price = 200
+
+[sub_resource type="Resource" id="summon"]
+script = ExtResource("price")
+parameter = "summon"
+base_magnitude = 1.0
+base_price = 200
+step_magnitude = 1.0
+step_price = 200
+
 [resource]
-script = ExtResource("1")
-damage_cost = 1.0
-healing_cost = 2.0
-shield_cost = 2.0
-hint_cost = 1.0
-freeze_cost = 2.0
-ricochet_cost = 1.3333333333
-reference_enemies = 3
-periodic_damage_cost = 1.0
+script = ExtResource("data")
+prices = Array[ExtResource("price")]([SubResource("single_physical_damage"), SubResource("single_magical_damage"), SubResource("mass_physical_damage"), SubResource("mass_magical_damage"), SubResource("single_periodic_physical_damage"), SubResource("single_periodic_magical_damage"), SubResource("mass_periodic_physical_damage"), SubResource("mass_periodic_magical_damage"), SubResource("single_heal"), SubResource("mass_heal"), SubResource("single_buff"), SubResource("mass_buff"), SubResource("single_debuff"), SubResource("mass_debuff"), SubResource("physical_reflect"), SubResource("magical_reflect"), SubResource("shield"), SubResource("freeze"), SubResource("hint"), SubResource("summon")])

@@ -1,109 +1,109 @@
-[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[gd_resource type="Resource" script_class="LearningTopic" format=3 uid="uid://bgi6wmkna1ec7"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
-id = "q_1edbe90300a68d8238ce"
 text = "2 + 3"
 correct_answer = "5"
+id = "q_1edbe90300a68d8238ce"
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
-id = "q_126180830efeccbf98af"
 text = "7 − 3"
 correct_answer = "4"
+id = "q_126180830efeccbf98af"
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
-id = "q_2d8c0df000ae8a0cadbc"
 text = "6 + 2"
 correct_answer = "8"
+id = "q_2d8c0df000ae8a0cadbc"
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
-id = "q_3b7d719ac6d88818d9e6"
 text = "9 − 3"
 correct_answer = "6"
+id = "q_3b7d719ac6d88818d9e6"
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
-id = "q_c4b7eb07e7d041032fac"
 text = "8 + 2"
 correct_answer = "10"
+id = "q_c4b7eb07e7d041032fac"
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
-id = "q_a799bfbd8670b1804919"
 text = "10 − 3"
 correct_answer = "7"
+id = "q_a799bfbd8670b1804919"
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
-id = "q_79d83c26022fbce26235"
 text = "9 − 6"
 correct_answer = "3"
+id = "q_79d83c26022fbce26235"
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
-id = "q_4fa96d5dd4f914aa0e2a"
 text = "8 − 6"
 correct_answer = "2"
+id = "q_4fa96d5dd4f914aa0e2a"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
-id = "q_4fc4f8a83a6e5e6ca8d8"
 text = "1 + 1"
 correct_answer = "2"
+id = "q_4fc4f8a83a6e5e6ca8d8"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
-id = "q_82774c61a0cd8c80f2f8"
 text = "3 + 1"
 correct_answer = "4"
+id = "q_82774c61a0cd8c80f2f8"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
-id = "q_d89823e73dcbfacece7b"
 text = "4 + 2"
 correct_answer = "6"
+id = "q_d89823e73dcbfacece7b"
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
-id = "q_65313fcafd2d092947b7"
 text = "5 + 4"
 correct_answer = "9"
+id = "q_65313fcafd2d092947b7"
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
-id = "q_a5970c146d89301ba4e6"
 text = "10 − 1"
 correct_answer = "9"
+id = "q_a5970c146d89301ba4e6"
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
-id = "q_ad8d4625de8ed9389022"
 text = "6 − 5"
 correct_answer = "1"
+id = "q_ad8d4625de8ed9389022"
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
-id = "q_c322cd0e6986dc294dd5"
 text = "4 − 4"
 correct_answer = "0"
+id = "q_c322cd0e6986dc294dd5"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
-id = "q_04fa831ad77ea1f9e8c8"
 text = "5 + 5"
 correct_answer = "10"
+id = "q_04fa831ad77ea1f9e8c8"
 
 [resource]
 script = ExtResource("topic_type")
-id = "forest_math"
 title = "Лесные запасы"
 tags = Array[int]([5, 6])
 description = "Тренируй сложение и вычитание в пределах десяти. Решай пример и выбирай правильное число."
 instruction = "Реши пример"
 questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+id = "forest_math"

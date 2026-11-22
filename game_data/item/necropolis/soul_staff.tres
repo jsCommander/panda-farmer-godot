@@ -6,13 +6,12 @@
 [resource]
 script = ExtResource("1_tqgyb")
 display_name = "Посох душ"
-description = "Магия для снарядов, заклинаний, щитов и периодического урона."
+description = "Интеллект усиливает магические снаряды, заклинания, ожоги и питомца."
 slot = 1
 price = 260
 texture = ExtResource("2_0n7hg")
 offset = Vector2(13.618, -28.37)
 item_scale = Vector2(0.6, 0.6)
 rotation_degrees = 7.334
-health_bonus = 4
-magic_bonus = 5
+magic_bonus = 7
 id = "necropolis_soul_staff"

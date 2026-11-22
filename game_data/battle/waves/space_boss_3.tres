@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/space_phase_3.tres" id="boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_meteor.tres" id="warrior"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_crystal.tres" id="mage"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_rover.tres" id="tank"]
+[resource]
+script = ExtResource("wave")
+enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("warrior"), ExtResource("mage"), ExtResource("tank"), ExtResource("tank")])

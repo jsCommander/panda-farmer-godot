@@ -1,83 +1,29 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_3lxpn"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/space/summon.tres" id="2_m5682"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_4avs2"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/space/satellite.png" id="10_ym0sf"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_7jj6y"]
-
-[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="pet_actor"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="pet_skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="pet_attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/space/form_1.png" id="pet_art_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/space/form_2.png" id="pet_art_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/space/form_3.png" id="pet_art_3"]
-[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="pet_data"]
-
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_star_spark_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/star_spark.tres" id="pet"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/summoner_star_spark.png" id="10_ym0sf"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
 
-[sub_resource type="Resource" id="pet_form_1"]
-script = ExtResource("pet_actor")
-display_name = "Искорка"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_1")
-impact_offset = Vector2(0, -80)
-overhead_offset = Vector2(0, -260)
-shadow_scale = Vector2(0.55, 0.14)
-strength = 3
-skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
-id = "space_pet_form_1"
-max_health = 3
-
-[sub_resource type="Resource" id="pet_form_2"]
-script = ExtResource("pet_actor")
-display_name = "Комета"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_2")
-impact_offset = Vector2(0, -115)
-overhead_offset = Vector2(0, -330)
-shadow_scale = Vector2(0.8, 0.18)
-strength = 4
-skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
-id = "space_pet_form_2"
-max_health = 4
-
-[sub_resource type="Resource" id="pet_form_3"]
-script = ExtResource("pet_actor")
-display_name = "Пульсар"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_3")
-impact_offset = Vector2(0, -150)
-overhead_offset = Vector2(0, -400)
-shadow_scale = Vector2(1, 0.22)
-strength = 5
-skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
-id = "space_pet_form_3"
-max_health = 5
-
-[sub_resource type="Resource" id="pet"]
-script = ExtResource("pet_data")
-display_name = "Искорка"
-forms = Array[ExtResource("pet_actor")]([SubResource("pet_form_1"), SubResource("pet_form_2"), SubResource("pet_form_3")])
-id = "space_pet"
-
 [resource]
-script = ExtResource("4_4avs2")
+script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
-pet = SubResource("pet")
 display_name = "Искорка"
-description = "Один питомец: Искорка → Комета → Пульсар. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
+description = "Из звёздного кристалла появляется маленькая космическая Искорка."
 icon_texture = ExtResource("10_ym0sf")
 color = Color(0.62, 0.45, 0.86, 1)
 effect_type = 7
-slot = ExtResource("11_7jj6y")
 price = 245
-effects = Array[ExtResource("1_3lxpn")]([ExtResource("2_m5682")])
-id = "space_satellite"
+id = "summoner_star_spark"
+slot = ExtResource("slot")
+pet = ExtResource("pet")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

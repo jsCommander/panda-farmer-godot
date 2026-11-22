@@ -138,6 +138,9 @@ assets/      artwork and audio
 tests/       isolated logic/UI/regression runners
 ```
 
+- Keep game UI components under `components/ui/` and reusable kit UI under
+  `game_kit/components/ui/`. Prefix their scene and script filenames with `ui_`;
+  move script `.uid` sidecars with them without changing the UID.
 - Keep map and battle runnable independently with F6. Do not add a mandatory
   bootstrap scene or GameManager.
 - Preserve handmade art, Inter/Caveat, learning content, combat balance, authored
@@ -153,9 +156,12 @@ tests/       isolated logic/UI/regression runners
 
 ## Documentation
 
-- Describe only current behavior, architecture, data contracts and usage.
+- Write documentation as the canonical specification of game rules, architecture,
+  data contracts and supported usage. Keep each rule in one authoritative section.
 - Do not add work diaries, change histories, test results, run reports, progress
   entries or descriptions of past implementations.
+- Do not include task context, machine-specific paths, local environment state
+  or verification evidence in documentation.
 - Replace outdated explanations in place; do not append before/after comparisons.
 - Keep Markdown documentation in `docs/`. The only root Markdown files are
   `README.md` and `AGENTS.md`; do not create nested READMEs or duplicate instruction files.

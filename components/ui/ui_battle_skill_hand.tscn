@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_battle_skill_hand.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_battle_skill_card.tscn" id="card"]
+
+[node name="BattleSkillHand" type="Control"]
+offset_right = 480.0
+offset_bottom = 252.0
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="AttackCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+offset_left = 10.0
+offset_top = 28.0
+offset_right = 166.0
+offset_bottom = 248.0
+rotation = -0.122173
+scale = Vector2(0.84, 0.84)
+
+[node name="UltimateCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+offset_left = 112.0
+offset_top = 14.0
+offset_right = 268.0
+offset_bottom = 234.0
+rotation = -0.05236
+scale = Vector2(0.84, 0.84)
+
+[node name="TacticCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+offset_left = 214.0
+offset_top = 8.0
+offset_right = 370.0
+offset_bottom = 228.0
+scale = Vector2(0.84, 0.84)
+
+[node name="SupportCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+offset_left = 316.0
+offset_top = 28.0
+offset_right = 472.0
+offset_bottom = 248.0
+rotation = 0.122173
+scale = Vector2(0.84, 0.84)

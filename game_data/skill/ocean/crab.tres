@@ -1,83 +1,29 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_q80x1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/ocean/summon.tres" id="2_gprbp"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_8afjp"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/reef_dweller.png" id="10_6llgu"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="11_safkx"]
-
-[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="pet_actor"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="pet_skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="pet_attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/ocean/form_1.png" id="pet_art_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/ocean/form_2.png" id="pet_art_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/ocean/form_3.png" id="pet_art_3"]
-[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="pet_data"]
-
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_crab_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/crab.tres" id="pet"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/summoner_crab.png" id="10_6llgu"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
 
-[sub_resource type="Resource" id="pet_form_1"]
-script = ExtResource("pet_actor")
-display_name = "Крабик"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_1")
-impact_offset = Vector2(0, -80)
-overhead_offset = Vector2(0, -260)
-shadow_scale = Vector2(0.55, 0.14)
-strength = 2
-skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
-id = "ocean_pet_form_1"
-max_health = 3
-
-[sub_resource type="Resource" id="pet_form_2"]
-script = ExtResource("pet_actor")
-display_name = "Коралловый краб"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_2")
-impact_offset = Vector2(0, -115)
-overhead_offset = Vector2(0, -330)
-shadow_scale = Vector2(0.8, 0.18)
-strength = 3
-skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
-id = "ocean_pet_form_2"
-max_health = 4
-
-[sub_resource type="Resource" id="pet_form_3"]
-script = ExtResource("pet_actor")
-display_name = "Панцирный титан"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_3")
-impact_offset = Vector2(0, -150)
-overhead_offset = Vector2(0, -400)
-shadow_scale = Vector2(1, 0.22)
-strength = 4
-skills = Array[ExtResource("pet_skill_type")]([ExtResource("pet_attack")])
-id = "ocean_pet_form_3"
-max_health = 5
-
-[sub_resource type="Resource" id="pet"]
-script = ExtResource("pet_data")
-display_name = "Крабик"
-forms = Array[ExtResource("pet_actor")]([SubResource("pet_form_1"), SubResource("pet_form_2"), SubResource("pet_form_3")])
-id = "ocean_pet"
-
 [resource]
-script = ExtResource("4_8afjp")
+script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
-pet = SubResource("pet")
 display_name = "Крабик"
-description = "Один питомец: Крабик → Коралловый краб → Панцирный титан. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
+description = "Из раковины выходит Крабик, готовый защищать панду и щёлкать клешнями."
 icon_texture = ExtResource("10_6llgu")
 color = Color(0.22, 0.64, 0.82, 1)
 effect_type = 7
-slot = ExtResource("11_safkx")
 price = 195
-effects = Array[ExtResource("1_q80x1")]([ExtResource("2_gprbp")])
-id = "ocean_reef_dweller"
+id = "summoner_crab"
+slot = ExtResource("slot")
+pet = ExtResource("pet")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

@@ -5,23 +5,23 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/space/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/orbital_breach.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/enemy/space_alien.tres" id="summon0"]
-[ext_resource type="Resource" path="res://game_data/enemy/space_ufo.tres" id="summon1"]
-[ext_resource type="Resource" path="res://game_data/enemy/space_crystal.tres" id="summon2"]
-[ext_resource type="Resource" path="res://game_data/enemy/space_rover.tres" id="summon3"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/drain_mote.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "space"
-phase_transition_particle = ExtResource("form_transition_particle")
-summons = Array[ExtResource("data")]([ExtResource("summon0"), ExtResource("summon1"), ExtResource("summon2"), ExtResource("summon3")])
+role = 3
+money_reward = 21
+arrival_particle = ExtResource("form_transition_particle")
 id = "space_phase_3"
 display_name = "Орбитальный страж · форма 3"
-description = "Усиленная форма босса. Превращение начинается только после зачистки всей группы."
+description = "Последняя волна стража: сильный физический пробой каждый второй свой ответ. Награда босса выдаётся за эту форму."
 max_health = 42
-strength = 5
-defense = 6
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+strength = 7
+magic = 4
+physical_defense = 5
+magic_defense = 3
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

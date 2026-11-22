@@ -4,15 +4,16 @@ class_name CharacterData extends BaseGameData
 
 @export_range(1, 10000) var max_health: int = 1
 @export_range(1, 10000) var strength: int = 1
-@export_range(0, 10000) var defense: int = 0
+@export_range(0, 10000) var physical_defense: int = 0
+@export_range(0, 10000) var magic_defense: int = 0
+## Intellect; keep the serialized magic name for content and profile compatibility.
 @export_range(0, 10000) var magic: int = 1
-@export_range(0, 10000) var summoning: int = 1
 
 # --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	if max_health < 1 or strength < 1 or defense < 0 or magic < 0 or summoning < 0:
+	if max_health < 1 or strength < 1 or physical_defense < 0 or magic_defense < 0 or magic < 0:
 		errors.append("Character requires positive health/strength and nonnegative stats.")
 	return errors
 
@@ -23,10 +24,10 @@ func value(stat_id: String) -> int:
 			return max_health
 		"strength":
 			return strength
-		"defense":
-			return defense
+		"physical_defense":
+			return physical_defense
+		"magic_defense":
+			return magic_defense
 		"magic":
 			return magic
-		"summoning":
-			return summoning
 	return 0

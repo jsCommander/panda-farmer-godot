@@ -4,23 +4,24 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ocean/phase_2.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ocean/phase_2_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/deep_pressure.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/enemy/ocean_crab.tres" id="summon0"]
-[ext_resource type="Resource" path="res://game_data/enemy/ocean_jelly.tres" id="summon1"]
-[ext_resource type="Resource" path="res://game_data/enemy/ocean_shell.tres" id="summon2"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/stinging_tentacles.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "ocean"
-phase_transition_particle = ExtResource("form_transition_particle")
-summons = Array[ExtResource("data")]([ExtResource("summon0"), ExtResource("summon1"), ExtResource("summon2")])
+role = 3
+money_reward = 0
+arrival_particle = ExtResource("form_transition_particle")
 id = "ocean_phase_2"
 display_name = "Кракен глубин · форма 2"
-description = "Усиленная форма босса. Превращение начинается только после зачистки всей группы."
+description = "Вторая волна кракена: магические щупальца оставляют ожог каждый второй свой ответ. Физическая защита тонка."
 max_health = 30
-strength = 4
-defense = 4
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+strength = 2
+magic = 5
+physical_defense = 1
+magic_defense = 5
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

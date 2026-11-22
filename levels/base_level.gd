@@ -2,8 +2,8 @@ class_name BaseLevel extends Node2D
 
 # --- Constants ---
 
-const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/dialog_pause.tscn")
-const DEV_CONSOLE: PackedScene = preload("res://components/ui/dialog_dev_console/dialog_dev_console.tscn")
+const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/ui_dialog_pause.tscn")
+const DEV_CONSOLE: PackedScene = preload("res://components/ui/dialog_dev_console/ui_dialog_dev_console.tscn")
 
 # --- Exports ---
 

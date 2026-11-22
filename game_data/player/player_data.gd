@@ -133,15 +133,27 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String,
 		var id: String = assignments.get(slot.id, slot.item_id)
 		slot.item_id = id if items.has(id) and campaign.owned_item_ids.has(id) and items[id].slot == slot.kind else ""
 	assignments = SaveUtils.slot_assignments(data.get("skill_slots"), "skill_id")
+	var moved: Array[SkillData] = []
 	for slot: SkillSlotData in skill_slots:
 		var fallback: String = slot.skill.id if slot.skill != null else ""
 		var id: String = assignments.get(slot.id, fallback)
 		if id.is_empty():
 			slot.skill = null
-		elif skills.has(id) and campaign.owned_skill_ids.has(id) and slot.accepts(skills[id]):
-			slot.skill = skills[id]
-		elif slot.skill == null or not campaign.owned_skill_ids.has(slot.skill.id) or not slot.accepts(slot.skill):
+			continue
+		if skills.has(id) and campaign.owned_skill_ids.has(id):
+			if slot.accepts(skills[id]):
+				slot.skill = skills[id]
+				continue
+			moved.append(skills[id])
+		if slot.skill != null and (not campaign.owned_skill_ids.has(slot.skill.id) or not slot.accepts(slot.skill)):
 			slot.skill = null
+	# Keep explicit assignments, including empty slots; only fill unspecified slots.
+	for skill: SkillData in moved:
+		for slot: SkillSlotData in skill_slots:
+			if not assignments.has(slot.id) and slot.accepts(skill):
+				slot.skill = skill
+				assignments[slot.id] = skill.id
+				break
 
 # --- Private ---
 

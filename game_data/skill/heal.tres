@@ -1,26 +1,27 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="1"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/heal.png" id="art"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/restoration.tres" id="heal"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://ei8wxb46hgr6"]
+
+[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="1_lpac3"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/common_heal.png" id="art"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_heal_1.tres" id="effect_1"]
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" uid="uid://dvcu0jloqddcc" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Texture2D" uid="uid://paifs1r6xgdc" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+[ext_resource type="Texture2D" uid="uid://bvhlt8mcm7gdn" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
 
 [resource]
-script = ExtResource("1")
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
-hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
-id = "heal"
+script = ExtResource("data")
 display_name = "Лечение"
-description = "Восстанавливает владельцу 2 ед. здоровья."
+description = "Целебное снадобье восстанавливает часть здоровья панды."
 icon = "+"
 icon_texture = ExtResource("art")
 color = Color(0.3, 0.7, 0.44, 1)
 effect_type = 3
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("heal")])
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
+cast_scene = ExtResource("vfx_hit_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+id = "common_heal"

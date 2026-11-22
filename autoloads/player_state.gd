@@ -140,7 +140,7 @@ func serialize() -> Dictionary:
 func restore(data: Dictionary) -> void:
 	player = DR.player_template.create_state()
 	campaign = DR.campaign.create_state()
-	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, DR.skills)
+	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, DR.skills, DR.items, DR.enemies)
 	var campaign_data: Dictionary = SaveUtils.dictionary(saved.get("campaign"))
 	var player_data: Dictionary = SaveUtils.dictionary(saved.get("player"))
 	if campaign_data.get("id", campaign.id) != campaign.id:

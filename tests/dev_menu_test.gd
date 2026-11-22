@@ -287,13 +287,13 @@ func _execute(command: Constants.DevConsoleCommand) -> Error:
 
 
 func _seed_purchases() -> void:
-	PD.campaign.owned_item_ids.assign(["sword", "farmer_hat"])
-	PD.player.equipment_slot("hand").item_id = "sword"
-	PD.player.equipment_slot("head").item_id = "farmer_hat"
-	for id: String in ["lightning", "shield", "ice"]:
+	PD.campaign.owned_item_ids.assign(["rootbreaker", "shepherd_hood"])
+	PD.player.equipment_slot("hand").item_id = "rootbreaker"
+	PD.player.equipment_slot("head").item_id = "shepherd_hood"
+	for id: String in ["mage_lightning", "common_shield", "common_frozen_time"]:
 		if not PD.campaign.owned_skill_ids.has(id):
 			PD.campaign.owned_skill_ids.append(id)
-	StateFixture.set_skills(PD.player, ["lightning", "shield", "ice"])
+	StateFixture.set_skills(PD.player, ["mage_lightning", "common_shield", "common_frozen_time"])
 	StateFixture.refresh_live()
 
 

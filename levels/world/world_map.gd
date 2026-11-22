@@ -2,9 +2,9 @@ extends BaseLevel
 
 # --- Constants ---
 
-const SHOP: PackedScene = preload("res://components/ui/dialog_shop/dialog_shop.tscn")
-const LOADOUT: PackedScene = preload("res://components/ui/dialog_loadout/dialog_loadout.tscn")
-const CODEX: PackedScene = preload("res://components/ui/dialog_codex/dialog_codex.tscn")
+const SHOP: PackedScene = preload("res://components/ui/dialog_shop/ui_dialog_shop.tscn")
+const LOADOUT: PackedScene = preload("res://components/ui/dialog_loadout/ui_dialog_loadout.tscn")
+const CODEX: PackedScene = preload("res://components/ui/dialog_codex/ui_dialog_codex.tscn")
 
 # --- @onready ---
 

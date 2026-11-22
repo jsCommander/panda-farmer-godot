@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_qog7c"]
 [ext_resource type="Resource" path="res://game_data/item/necropolis/spirit_crown.tres" id="7_bi2yk"]
-[ext_resource type="Resource" path="res://game_data/skill/necropolis/spectral_storm.tres" id="8_bqm62"]
-[ext_resource type="Resource" path="res://game_data/skill/necropolis/great_curse.tres" id="9_ko616"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_1.tres" id="w1"]
@@ -23,7 +21,7 @@ display_name = "Пропавшие заклинания"
 description = "Верни английские слова в фразы о свечах, ключах, костях и тенях."
 background_texture = ExtResource("background")
 reward_money = 60
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])
 two_star_unlocks = Array[ExtResource("6_qog7c")]([ExtResource("7_bi2yk")])
-three_star_unlocks = Array[ExtResource("6_qog7c")]([ExtResource("8_bqm62"), ExtResource("9_ko616")])
+three_star_unlocks = Array[ExtResource("6_qog7c")]([])
 id = "necropolis_gaps"

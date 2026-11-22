@@ -1,0 +1,340 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialog_codex/ui_dialog_codex.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/stats/strength.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
+
+[node name="CodexDialog" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 36
+script = ExtResource("script")
+
+[node name="Book" parent="." instance=ExtResource("backplate")]
+layout_mode = 2
+mouse_filter = 0
+content_padding = Vector2(28, 20)
+
+[node name="Content" type="VBoxContainer" parent="Book"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Book/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Icon" type="TextureRect" parent="Book/Content/Header"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("book")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Book/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+text = "Кодекс"
+
+[node name="CloseButton" type="Button" parent="Book/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+icon = ExtResource("close")
+theme_override_constants/icon_max_width = 40
+tooltip_text = "Закрыть"
+
+[node name="Tabs" type="TabContainer" parent="Book/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tab_alignment = 1
+current_tab = 0
+
+[node name="Enemies" type="HBoxContainer" parent="Book/Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="CatalogSection" type="PanelContainer" parent="Book/Content/Tabs/Enemies"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(678, 0)
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Content" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/CatalogSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Catalog" type="ScrollContainer" parent="Book/Content/Tabs/Enemies/CatalogSection/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Entries" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/CatalogSection/Content/Catalog"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="EntryScroll" type="ScrollContainer" parent="Book/Content/Tabs/Enemies"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="EntryColumn" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="EntrySection" type="HBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="EnemyVisuals" type="PanelContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(404, 0)
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="Content" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="EnemyArtSection" type="MarginContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyArtSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 140)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyStatsSection" type="MarginContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="EnemyStats" type="HBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="HealthStat" type="HBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats"]
+layout_mode = 2
+tooltip_text = "Здоровье"
+theme_override_constants/separation = 8
+
+[node name="HealthIcon" type="TextureRect" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/HealthStat"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("health")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Health" type="Label" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/HealthStat"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+tooltip_text = "Здоровье"
+
+[node name="AttackStat" type="HBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats"]
+layout_mode = 2
+tooltip_text = "Сила"
+theme_override_constants/separation = 8
+
+[node name="AttackIcon" type="TextureRect" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/AttackStat"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Attack" type="Label" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/AttackStat"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+tooltip_text = "Сила"
+
+[node name="Magic" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DefenseStat" type="HBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats"]
+layout_mode = 2
+tooltip_text = "Физическая защита"
+theme_override_constants/separation = 8
+
+[node name="DefenseIcon" type="TextureRect" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/DefenseStat"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("defense")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Defense" type="Label" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats/DefenseStat"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 28
+tooltip_text = "Физическая защита"
+
+[node name="MagicDefense" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyStatsSection/EnemyStats" instance=ExtResource("parameter")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DetailsSection" type="PanelContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CatalogSection"
+
+[node name="Details" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/DetailsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EnemyName" type="Label" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/DetailsSection/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+autowrap_mode = 3
+
+[node name="EnemyDescription" type="Label" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/DetailsSection/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="SkillsSection" type="MarginContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/SkillsSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Skills" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/SkillsSection/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="UnknownSkillsSection" type="PanelContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/SkillsSection/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CatalogSection"
+
+[node name="UnknownSkills" type="Label" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/SkillsSection/Body/UnknownSkillsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "???"
+
+[node name="Topics" type="VBoxContainer" parent="Book/Content/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TopicsScroll" type="ScrollContainer" parent="Book/Content/Tabs/Topics"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="ListMargin" type="MarginContainer" parent="Book/Content/Tabs/Topics/TopicsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 16
+
+[node name="List" type="VBoxContainer" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="HeaderMargin" type="MarginContainer" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 6
+
+[node name="Columns" type="HBoxContainer" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="TopicHeading" type="Label" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 24
+text = "Тема"
+
+[node name="QuestionsHeading" type="Label" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 24
+text = "Вопросов"
+horizontal_alignment = 1
+
+[node name="AnswersHeading" type="Label" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 24
+text = "Правильных ответов"
+horizontal_alignment = 1
+
+[node name="StatusHeading" type="Label" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 24
+text = "Статус"
+
+[node name="TopicEntries" type="VBoxContainer" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12

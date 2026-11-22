@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_check_badge.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.06, 0.07, 0.06, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_left = 22
+corner_radius_bottom_right = 22
+
+[node name="CheckBadge" type="PanelContainer"]
+custom_minimum_size = Vector2(44, 44)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("badge")
+script = ExtResource("script")
+
+[node name="Marker" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.13, 0.55, 0.23, 1)
+theme_override_font_sizes/font_size = 30
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1

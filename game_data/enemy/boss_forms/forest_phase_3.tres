@@ -5,23 +5,23 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/forest/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/forest_heart_wrath.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_stump.tres" id="summon0"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="summon1"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_acorn.tres" id="summon2"]
-[ext_resource type="Resource" path="res://game_data/enemy/forest_troll.tres" id="summon3"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="transition"]
 [resource]
 script = ExtResource("data")
-phase_transition_particle = ExtResource("transition")
+role = 3
+money_reward = 12
+arrival_particle = ExtResource("transition")
 zone_id = "forest"
-summons = Array[ExtResource("data")]([ExtResource("summon0"), ExtResource("summon1"), ExtResource("summon2"), ExtResource("summon3")])
 id = "forest_phase_3"
 display_name = "Сердце чащи"
-description = "Последняя форма древня: огромная корневая броня и тяжёлые удары, несущие стойкий яд."
+description = "Последняя волна древня: корневая броня и ядовитый удар каждый второй свой ответ. Награда босса выдаётся за эту форму."
 max_health = 22
 strength = 3
-defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+magic = 2
+physical_defense = 2
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

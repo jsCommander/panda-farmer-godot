@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/drain.png" id="art"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/magnetic_interference.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/magic_hit.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/exhaustion.tres" id="status"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_cast_texture"]
@@ -13,6 +13,7 @@
 
 [resource]
 script = ExtResource("data")
+ranged = true
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
@@ -21,6 +22,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "magnetic_interference"
 display_name = "Магнитная помеха"
-description = "При ранении снижает атаку цели на 2 на следующие 2 ответа."
+description = "Магнитная помеха ранит цель и сбивает её боевой настрой."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("status")])

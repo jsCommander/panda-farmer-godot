@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_equipment_preview.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
+
+[node name="EquipmentPreview" type="Control"]
+custom_minimum_size = Vector2(0, 320)
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="PandaRig" parent="." instance=ExtResource("panda")]
+unique_name_in_owner = true
+follow_profile = false

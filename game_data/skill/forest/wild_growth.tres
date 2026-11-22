@@ -1,15 +1,16 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
+
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/forest/wild_growth.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_pet_heal_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/pet_empowerment.tres" id="buff"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/common_pet_heal.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
 
 [resource]
 script = ExtResource("data")
@@ -19,12 +20,12 @@ hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
-id = "wild_growth"
+id = "common_pet_heal"
 display_name = "Буйный рост"
-description = "На четыре ответа усиливает текущего питомца от призыва. Не вызывает нового и не меняет форму."
+description = "Целебная роса возвращает силы живому питомцу."
 icon_texture = ExtResource("art")
 color = Color(0.46, 0.65, 0.24, 1)
 effect_type = 7
-slot = ExtResource("slot")
 price = 140
-effects = Array[ExtResource("effect_type")]([ExtResource("buff")])
+slot = ExtResource("slot")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

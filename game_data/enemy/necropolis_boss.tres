@@ -6,25 +6,24 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/necropolis/phase_1_weakened.png" id="down"]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/poison_lead.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/enemy/necropolis/skeleton.tres" id="summon0"]
-[ext_resource type="Resource" path="res://game_data/enemy/necropolis/ghost.tres" id="summon1"]
-[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/necropolis_phase_2.tres" id="phase2"]
-[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/necropolis_phase_3.tres" id="phase3"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/sharp_edge.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "necropolis"
-phases = Array[ExtResource("data")]([ExtResource("phase2"), ExtResource("phase3")])
-phase_transition_particle = ExtResource("form_transition_particle")
-summons = Array[ExtResource("data")]([ExtResource("summon0"), ExtResource("summon1")])
+role = 3
+money_reward = 0
+arrival_particle = ExtResource("form_transition_particle")
 id = "necropolis_boss"
 display_name = "Владыка Некрополя"
-description = "Хранитель костяных ворот дважды поднимается в новой форме. Каждую форму защищают помощники."
+description = "Первая волна владыки: костяная броня и кровотечение каждый второй свой ответ. Магия проходит сквозь слабую духовную защиту."
 max_health = 29
-strength = 4
-defense = 5
-skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
+strength = 7
+magic = 2
+physical_defense = 7
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

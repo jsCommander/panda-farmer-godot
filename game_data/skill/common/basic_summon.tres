@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
+
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/common/summoning.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_first_helper_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/sprout.tres" id="pet"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/forest/summon_grove.tres" id="summon"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/grove_helper.tres::pet" id="pet"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/summoner_first_helper.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
@@ -16,12 +17,12 @@ cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
-pet = ExtResource("pet")
-id = "basic_summon"
+id = "summoner_first_helper"
 display_name = "Первый помощник"
-description = "Бесплатный старт призывателя: Росток → Шиповик → Страж чащи. Смена формы восстанавливает здоровье; на третьей форме навык только лечит. Враги сначала атакуют питомца."
+description = "Из семечка появляется Росток, готовый сражаться рядом с пандой."
 icon_texture = ExtResource("art")
 color = Color(0.46, 0.65, 0.24, 1)
 effect_type = 7
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("summon")])
+pet = ExtResource("pet")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

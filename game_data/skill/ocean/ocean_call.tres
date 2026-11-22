@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="1_b8gwo"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/pet_empowerment.tres" id="2_3ce03"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/ocean/ocean_call.png" id="3_1lulo"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="4_nnjwi"]
-[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="5_gyvjn"]
-
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_party_heal_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/common_party_heal.png" id="3_1lulo"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
 
 [resource]
-script = ExtResource("4_nnjwi")
+script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
@@ -22,11 +21,11 @@ hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Зов океана"
-description = "На четыре ответа усиливает текущего питомца от призыва. Не вызывает нового и не меняет форму."
+description = "Целительная морская вода восстанавливает здоровье панды и питомца."
 icon_texture = ExtResource("3_1lulo")
 color = Color(0.22, 0.64, 0.82, 1)
 effect_type = 7
-slot = ExtResource("5_gyvjn")
 price = 255
-effects = Array[ExtResource("1_b8gwo")]([ExtResource("2_3ce03")])
-id = "ocean_ocean_call"
+id = "common_party_heal"
+slot = ExtResource("slot")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

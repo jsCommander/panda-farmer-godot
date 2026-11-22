@@ -1,109 +1,109 @@
-[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[gd_resource type="Resource" script_class="LearningTopic" format=3 uid="uid://5iajeor4covc"]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
-id = "q_f10488df64a45a16f399"
 text = "большое дерево"
 correct_answer = "a big tree"
+id = "q_f10488df64a45a16f399"
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
-id = "q_c3ada7f4eb1f1705e153"
 text = "маленький кролик"
 correct_answer = "a small rabbit"
+id = "q_c3ada7f4eb1f1705e153"
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
-id = "q_e4b7e8b138758864d872"
 text = "высокое дерево"
 correct_answer = "a tall tree"
+id = "q_e4b7e8b138758864d872"
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
-id = "q_8ba90c2bc03681271997"
 text = "короткая ветка"
 correct_answer = "a short branch"
+id = "q_8ba90c2bc03681271997"
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
-id = "q_be4c43d7149eed36a827"
 text = "зелёный лист"
 correct_answer = "a green leaf"
+id = "q_be4c43d7149eed36a827"
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
-id = "q_cd2e70fb52e0fe444c4b"
 text = "красное яблоко"
 correct_answer = "a red apple"
+id = "q_cd2e70fb52e0fe444c4b"
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
-id = "q_61cf21e012c47731cd5c"
 text = "мягкая трава"
 correct_answer = "soft grass"
+id = "q_61cf21e012c47731cd5c"
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
-id = "q_e0b2553a2a61824b7d86"
 text = "твёрдый камень"
 correct_answer = "a hard stone"
+id = "q_e0b2553a2a61824b7d86"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
-id = "q_e0126519b2e2b5273c87"
 text = "длинная ветка"
 correct_answer = "a long branch"
+id = "q_e0126519b2e2b5273c87"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
-id = "q_93ab10476836cf65c9e9"
 text = "жёлтый лист"
 correct_answer = "a yellow leaf"
+id = "q_93ab10476836cf65c9e9"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
-id = "q_819568ee7cb8e04072a5"
 text = "синее небо"
 correct_answer = "a blue sky"
+id = "q_819568ee7cb8e04072a5"
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
-id = "q_d3332f7ad243f7a61b00"
 text = "белый цветок"
 correct_answer = "a white flower"
+id = "q_d3332f7ad243f7a61b00"
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
-id = "q_dbd00ce47b858038e732"
 text = "холодная вода"
 correct_answer = "cold water"
+id = "q_dbd00ce47b858038e732"
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
-id = "q_e131f72cb0e3f54212fc"
 text = "тёплый день"
 correct_answer = "a warm day"
+id = "q_e131f72cb0e3f54212fc"
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
-id = "q_29a7cd9cf30e0a720fc9"
 text = "мокрая трава"
 correct_answer = "wet grass"
+id = "q_29a7cd9cf30e0a720fc9"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
-id = "q_6d8dce6f173b37ad8bf4"
 text = "сухой лист"
 correct_answer = "a dry leaf"
+id = "q_6d8dce6f173b37ad8bf4"
 
 [resource]
 script = ExtResource("topic_type")
-id = "forest_adjectives"
 title = "Большие и маленькие"
 tags = Array[int]([0, 2])
 description = "Учи английские слова о размере, цвете и свойствах. Переводи фразы: большое дерево, зелёный лист, мягкая трава."
 instruction = "Найди перевод"
 questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+id = "forest_adjectives"

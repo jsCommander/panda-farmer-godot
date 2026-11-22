@@ -6,14 +6,12 @@
 [resource]
 script = ExtResource("1_excyt")
 display_name = "Якорный молот"
-description = "Сила для физического удара и приёмов, плюс постоянная защита."
+description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
 slot = 1
 price = 150
 texture = ExtResource("2_cy88f")
 offset = Vector2(-1.844, -32.264)
 item_scale = Vector2(0.6, 0.6)
 rotation_degrees = -1.848
-strength_bonus = 3
-defense_bonus = 2
-health_bonus = 2
+strength_bonus = 5
 id = "ocean_anchor_hammer"

@@ -145,7 +145,7 @@ func configure_player(stats: CharacterData) -> void:
 
 
 func set_selectable(enabled: bool) -> void:
-	_selectable = enabled and _slot >= 0
+	_selectable = enabled and _slot >= 0 and _health > 0
 	answer_button.disabled = not _selectable
 	clickable.input_pickable = _selectable
 	if not _selectable:
@@ -171,16 +171,24 @@ func highlight_target(active: bool) -> void:
 func show_health(current: int) -> void:
 	_health = current
 	health_display.display(current, _maximum_health)
-	visual.modulate.a = _rest_alpha()
+	health_display.visible = current > 0
 	if _illustrated_rig != null:
 		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture)
 	if current == 0:
 		status_effects.hide()
 		set_selectable(false)
 		answer_button.hide()
-		if _data != null and _data.defeated_texture != null and _idle != null:
+		if _idle != null:
 			_idle.kill()
 			visual.position = Vector2.ZERO
+
+
+func show_defeated() -> void:
+	_cancel_effects()
+	show_health(0)
+	status_effects.clear()
+	name_label.hide()
+	show()
 
 
 func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
@@ -260,7 +268,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	_effect.tween_property(visual, "position:x", 12.0, duration * 0.2)
 	_effect.tween_property(visual, "position:x", -8.0, duration * 0.2).set_delay(duration * 0.2)
 	_effect.tween_property(visual, "position:x", 0.0, duration * 0.2).set_delay(duration * 0.4)
-	_effect.tween_property(visual, "modulate", Color(_tint, _rest_alpha()), duration)
+	_effect.tween_property(visual, "modulate", _tint, duration)
 	# Counterattacks must not cancel the preceding block text's cleanup.
 	var text_duration: float = maxf(duration * 2.0, 0.45)
 	_feedback = create_tween().set_parallel(true)
@@ -290,10 +298,6 @@ func arrive(duration: float = 0.22) -> void:
 
 # --- Private ---
 
-func _rest_alpha() -> float:
-	return 0.2 if _health == 0 and (_data == null or _data.defeated_texture == null) else 1.0
-
-
 func _cancel_effects() -> void:
 	visual.reset()
 	if _idle != null:
@@ -312,4 +316,4 @@ func _cancel_effects() -> void:
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
-	visual.modulate = Color(_tint, _rest_alpha())
+	visual.modulate = _tint
