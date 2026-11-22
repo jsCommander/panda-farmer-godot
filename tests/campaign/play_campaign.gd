@@ -47,10 +47,8 @@ func _run() -> void:
 	await _check_buy_and_summon_pet()
 	await story.reset_case("start_selected_level")
 	await _check_start_selected_level()
-	await story.reset_case("complete_level")
+	await story.reset_case("complete_level_unlocks_reward")
 	await _check_complete_level()
-	await story.reset_case("unlock_reward")
-	await _check_unlock_reward()
 	await story.finish()
 
 
@@ -181,6 +179,7 @@ func _check_removed_item_not_for_sale() -> void:
 
 
 func _check_magic_equipment_strengthens_pet() -> void:
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
 	PD.campaign.level_ratings["forest_quiz"] = 3
 	PD.player.money = 80
 	PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
@@ -296,6 +295,7 @@ func _check_assign_skill() -> void:
 
 
 func _check_buy_zonal_ordinary_attack() -> void:
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
 	PD.campaign.level_ratings["forest_nouns"] = 3
 	PD.player.money = 40
 	story.refresh_player()
@@ -336,13 +336,14 @@ func _check_buy_zonal_ordinary_attack() -> void:
 	await story.play_selected()
 	await story.answer()
 	story.check(story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
-		return event is BattleSimulationResult.SkillUsed
+		return (event is BattleSimulationResult.SkillUsed
 			and (event as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PLAYER_SLOT
-			and (event as BattleSimulationResult.SkillUsed).skill == DR.skills["warrior_root_tap"]),
+			and (event as BattleSimulationResult.SkillUsed).skill == DR.skills["warrior_root_tap"])),
 		"One correct answer immediately uses the purchased ordinary attack without a manual charge")
 
 
 func _check_first_summon_requires_level() -> void:
+	story.prepare_single_wave("forest_verbs", [StoryBattle.enemy(5)], 0)
 	var summon: SkillData = DR.skills["summoner_first_helper"]
 	story.check(PD.player.skill_slot("tactic").skill == DR.skills["mage_arcane_shield"]
 		and PD.campaign.owned_skill_ids.size() == 5
@@ -376,7 +377,9 @@ func _check_first_summon_requires_level() -> void:
 	await story.close_shop()
 	await story.select_level("forest_verbs")
 	await story.play_selected()
-	await story.win_battle()
+	await story.answer()
+	story.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
+		"One short wave completes the lesson through its real answer control")
 	await story.return_to_map()
 	story.check(PD.campaign.level_ratings["forest_verbs"] == 3
 		and PD.campaign.is_content_unlocked(summon)
@@ -586,6 +589,7 @@ func _check_read_buffs_and_debuffs() -> void:
 
 
 func _check_buy_and_summon_pet() -> void:
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
 	PD.campaign.level_ratings["robots_verbs"] = 3
 	PD.campaign.owned_skill_ids.append("summoner_pet_strength")
 	PD.player.money = 145
@@ -660,30 +664,24 @@ func _check_start_selected_level() -> void:
 
 
 func _check_complete_level() -> void:
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(5)], 60)
 	await story.open_map()
 	await story.select_level("forest_nouns")
 	await story.play_selected()
-	await story.win_battle()
+	await story.answer()
 	var result: BattleResultDialog = story.result_dialog()
-	story.check(result != null and result.stars.value == 3, "Winning with correct answers displays three stars")
+	story.check(story.battle.waves_completed == 1 and result != null and result.stars.value == 3,
+		"Winning one prepared wave with a correct answer displays three stars")
 	story.check(PD.campaign.level_ratings.get("forest_nouns") == 3
 		and PD.campaign.is_level_unlocked("forest_adjectives"), "Victory records the rating and opens the next lesson")
 	var earned: int = PD.player.money
-	story.check(earned == story.battle.reward.money + story.battle.enemy_money_earned
-		and earned > 0 and story.battle.reward.claimed, "Wallet receives the base reward and enemy bounties once")
+	story.check(earned == 63 and story.battle.reward.money == 60 and story.battle.enemy_money_earned == 3
+		and story.battle.reward.claimed, "Wallet receives the prepared 60-coin reward and 3-coin enemy bounty once")
 	await story.return_to_map()
 	await story.frames(12)
 	story.check(PD.player.money == earned and story.marker("forest_nouns").rating.value == 3, "Returning to the map displays the result without paying it again")
 	await story.select_level("forest_adjectives")
 	story.check(not story.map_ui.level_card.play_button.disabled, "Next lesson is playable through its actual card")
-
-
-func _check_unlock_reward() -> void:
-	await story.open_map()
-	await story.select_level("forest_nouns")
-	await story.play_selected()
-	await story.win_battle()
-	await story.return_to_map()
 	story.check(PD.campaign.is_content_unlocked(DR.items["rootbreaker"])
 		and PD.campaign.is_content_unlocked(DR.skills["warrior_root_tap"]),
 		"Earned stars unlock the first lesson's authored item and ordinary attack")

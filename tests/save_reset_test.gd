@@ -240,6 +240,9 @@ func _test_reassigned_skill_rewards() -> void:
 	var path: String = _fixture()
 	var profile: StateFixture = StateFixture.new()
 	profile.restore(_progress(SaveMigration.SAVE_VERSION))
+	profile.campaign.owned_skill_ids.erase("warrior_root_tap")
+	profile.campaign.unlocked_skill_ids.erase("warrior_root_tap")
+	profile.player.skill_slot("basic_attack").skill = DR.skills["warrior_strike"]
 	profile.campaign.owned_skill_ids.append_array(["summoner_grove_bond", "mage_collapse"])
 	profile.campaign.unlocked_skill_ids.append_array(["summoner_grove_bond", "mage_collapse", "poisoner_caustic_spores"])
 	profile.player.skill_slot("attack").skill = DR.skills["summoner_grove_bond"]

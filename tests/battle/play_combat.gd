@@ -276,9 +276,10 @@ func _check_pet_takes_hit() -> void:
 		await story.answer()
 	await story.use_skill("tactic")
 	await story.answer(false)
-	story.check(story.battle.pet.health == 1 and story.battle.player_health == 5, "Living pet takes the enemy counterattack instead of the player")
+	story.check(story.battle.pet.health == 2 and story.battle.player_health == 5,
+		"Living pet takes one damage from strength 2 minus its physical defense 1 instead of the player")
 	var hit: BattleSimulationResult.HealthChanged = story.last_result.events[1] as BattleSimulationResult.HealthChanged
-	story.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 2,
+	story.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 1,
 		"The simulation's health event identifies the pet as the victim")
 
 

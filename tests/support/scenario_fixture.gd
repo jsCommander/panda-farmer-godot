@@ -23,6 +23,7 @@ var _finishing: bool = false
 var _case: String = ""
 var _original_time_scale: float = 1.0
 var _test_time_scale: float = FAST_TIME_SCALE
+var _original_levels: Dictionary[String, CampaignLevelData] = {}
 
 # --- Lifecycle ---
 
@@ -102,6 +103,7 @@ func click_at(point: Vector2) -> void:
 
 func reset_case(label: String) -> void:
 	await _clear_level()
+	_restore_levels()
 	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale),
 		"Previous case releases its pause and hit-stop")
 	_case = label
@@ -117,6 +119,17 @@ func refresh_player() -> void:
 	PD.campaign.refresh_unlocks(DR.items, DR.skills)
 	PD.effective_stats = CampaignBalance.effective_stats(PD.player, DR.items)
 	SB.player_changed.emit()
+
+
+func prepare_single_wave(level_id: String, enemies: Array[EnemyData], reward_money: int) -> void:
+	var original: CampaignLevelData = DR.level_by_id(level_id)
+	if not _original_levels.has(level_id):
+		_original_levels[level_id] = original
+	# Replace only the test process's registry entry, never the shared authored Resource.
+	var prepared: CampaignLevelData = original.duplicate() as CampaignLevelData
+	prepared.waves = [StoryBattle.wave(enemies)]
+	prepared.reward_money = reward_money
+	DR.levels[level_id] = prepared
 
 
 func open_map() -> void:
@@ -272,18 +285,6 @@ func use_skill(slot_id: String) -> void:
 	await battle_idle()
 
 
-func win_battle(use_attack: bool = false) -> void:
-	var actions: int = 0
-	while battle.state == Constants.BattleState.AWAITING_ANSWER and actions < 150:
-		var card: BattleSkillCard = skill_card("attack")
-		if use_attack and card != null and not card.disabled:
-			await use_skill("attack")
-		else:
-			await answer()
-		actions += 1
-	check(battle.state == Constants.BattleState.VICTORY, "Player reaches victory by answering, without changing battle state")
-
-
 func result_dialog() -> BattleResultDialog:
 	return battle.dialog_manager.current_dialog as BattleResultDialog
 
@@ -344,6 +345,7 @@ func finish() -> void:
 			if FileAccess.file_exists(_save_fixture + suffix):
 				check(DirAccess.remove_absolute(_save_fixture + suffix) == OK, "Remove only this story's persistence fixture")
 	await _clear_level()
+	_restore_levels()
 	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale), "Cleanup leaves no modal pause or hit-stop")
 	Engine.time_scale = _original_time_scale
 	AM.shutdown()
@@ -352,6 +354,12 @@ func finish() -> void:
 	get_tree().quit(0 if failures == 0 else 1)
 
 # --- Private ---
+
+func _restore_levels() -> void:
+	for level_id: String in _original_levels:
+		DR.levels[level_id] = _original_levels[level_id]
+	_original_levels.clear()
+
 
 func _press_at(point: Vector2) -> void:
 	var motion: InputEventMouseMotion = InputEventMouseMotion.new()

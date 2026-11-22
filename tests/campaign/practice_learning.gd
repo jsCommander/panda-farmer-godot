@@ -267,6 +267,7 @@ func _check_answer_and_correction() -> void:
 
 
 func _check_victory_progress() -> void:
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(10)], 0)
 	var other: LearningTopic = DR.learning_topics["space_nouns"]
 	_seed(other, other.questions[0], 10, 8, 100)
 	await story.open_map()
@@ -277,7 +278,9 @@ func _check_victory_progress() -> void:
 	story.check(PD.player.serialize().question_progress == before.question_progress
 		and PD.player.topic_last_practiced_at == before.topic_last_practiced_at,
 		"Correct answers also remain local until the battle finishes")
-	await story.win_battle()
+	await story.answer()
+	story.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
+		"The second correct answer finishes the single wave before learning history is committed")
 	var expected: PlayerData = PlayerData.new()
 	expected.set_learning_progress(story.battle.get_learning_progress())
 	story.check(PD.player.serialize().question_progress == expected.serialize().question_progress
@@ -419,11 +422,11 @@ func _check_card_layout() -> void:
 
 
 func _check_boss_pool() -> void:
+	story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)], 0)
 	var forest: ZoneData = DR.zones["forest"]
 	for level: CampaignLevelData in forest.levels:
 		if not level.is_boss:
 			PD.campaign.level_ratings[level.id] = 1
-	PD.player.max_health = 2000
 	story.refresh_player()
 	await story.open_map()
 	await story.select_level("forest_boss")
@@ -437,27 +440,24 @@ func _check_boss_pool() -> void:
 	var source_ids: Dictionary[String, bool] = {}
 	for source: LearningTopic in story.battle.question_pool.values():
 		source_ids[source.id] = true
-	story.check(story.battle.level_data.topic == null and source_ids.size() == 6
+	story.check(story.battle.level_data.topic == null and story.battle.question_pool.size() == 96 and source_ids.size() == 6
 		and source_ids.keys().all(func(id: String) -> bool: return expected_ids.has(id)),
 		"The actual boss receives a ready pool from all six ordinary zone topics and no synthetic boss topic")
-	var observed: Dictionary[String, bool] = {}
-	var actions: int = 0
-	while story.battle.state == Constants.BattleState.AWAITING_ANSWER and actions < 100:
-		var source: LearningTopic = story.battle.question_topic()
-		observed[source.id] = true
-		story.check(expected_ids.has(source.id) and source.questions.has(story.battle.question),
-			"Each random boss question belongs to an ordinary lesson in this zone")
-		for option: String in story.battle.options:
-			story.check(source.questions.any(func(question: LearningQuestion) -> bool: return question.correct_answer == option),
-				"Boss answer options come from the question's own full source topic")
-		await story.answer()
-		actions += 1
-	story.check(story.battle.state == Constants.BattleState.VICTORY and observed.size() > 1
+	var source: LearningTopic = story.battle.question_topic()
+	var question: LearningQuestion = story.battle.question
+	story.check(expected_ids.has(source.id) and source.questions.has(question),
+		"The displayed boss question belongs to one of the six ordinary lessons in this zone")
+	for option: String in story.battle.options:
+		story.check(source.questions.any(func(candidate: LearningQuestion) -> bool: return candidate.correct_answer == option),
+			"Boss answer options come from the question's own full source topic")
+	await story.answer()
+	story.check(story.battle.state == Constants.BattleState.VICTORY and story.battle.waves_completed == 1
 		and PD.campaign.is_zone_completed(forest) and PD.campaign.level_ratings["forest_boss"] == 3,
-		"Correct answers across the mixed zone material win the boss and award its three stars")
+		"A correct answer from the mixed zone pool completes the prepared wave and awards the boss's three stars")
 	story.check(not PD.player.topic_last_practiced_at.has("forest_review")
-		and PD.player.topic_last_practiced_at.size() == observed.size(),
-		"Boss answers update the real source topics rather than creating a separate boss history")
+		and PD.player.topic_last_practiced_at.size() == 1 and PD.player.topic_last_practiced_at.has(source.id)
+		and PD.player.question_progress[question.id].correct_count == 1,
+		"The boss answer updates its actual source topic and question rather than creating a separate boss history")
 	var pool: Dictionary[LearningQuestion, LearningTopic] = story.battle.question_pool.duplicate()
 	await story.click(story.result_dialog().retry_button)
 	await story.battle_idle()

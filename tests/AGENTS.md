@@ -17,6 +17,9 @@
 - Fixtures may prepare money, ownership, progression and small battle resources
   before the story begins. Do not edit health, charges or victory state to skip
   the actions that the story is supposed to prove.
+- Use one short wave for rewards, unlocks, purchases and learning-history checks.
+  Use multiple waves only to test wave transitions or boss phases; do not replay
+  full authored encounters as setup or duplicate a complete victory for related assertions.
 - Utility tests use explicit inputs and independently specified expected values.
   Keep UI, catalog enumeration and balance simulations out of these tests.
 - Use representative items, skills and enemies. Do not enumerate all catalog
