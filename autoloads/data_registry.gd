@@ -107,6 +107,8 @@ func _validate_creature_artwork() -> void:
 	for skill: SkillData in skills.values():
 		if skill.pet != null:
 			actors[skill.pet.actor] = Constants.BATTLE_PET_SLOT
+			for form: EnemyData in skill.pet.upgrades:
+				actors[form] = Constants.BATTLE_PET_SLOT
 	for actor: EnemyData in actors:
 		if actor.aura != null and not auras.has(actor.aura):
 			var errors: PackedStringArray = actor.aura.validate()

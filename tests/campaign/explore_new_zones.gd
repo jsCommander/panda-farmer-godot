@@ -84,7 +84,7 @@ func _buy_and_summon_pigeon() -> void:
 	PD.campaign.level_ratings["district_verbs"] = 3
 	PD.campaign.level_ratings["district_nouns"] = 2
 	PD.player.money = 645
-	story.prepare_single_wave("district_nouns", [StoryBattle.enemy(100)], 0)
+	story.prepare_single_wave("district_nouns", [StoryBattle.enemy(400)], 0)
 	story.refresh_player()
 	await story.open_map()
 	await story.select_level("district_nouns")
@@ -129,13 +129,14 @@ func _buy_and_summon_pigeon() -> void:
 	await story.answer()
 	story.check(story.battle.enemy_health[0] < health - 13,
 		"The pigeon attacks alongside the panda rather than remaining a cosmetic sprite")
+	await _upgrade_pet("Голубь-спортсмен", "Чемпион двора", "pigeon")
 
 
 func _summon_coal() -> void:
 	_complete_before("lava_adjectives")
 	PD.campaign.owned_skill_ids.append("lava_coal_helper")
 	PD.player.skill_slot("tactic").skill = DR.skills["lava_coal_helper"]
-	story.prepare_single_wave("lava_nouns", [StoryBattle.enemy(100)], 0)
+	story.prepare_single_wave("lava_nouns", [StoryBattle.enemy(300)], 0)
 	story.refresh_player()
 	await story.open_map()
 	await story.select_level("lava_nouns")
@@ -151,6 +152,33 @@ func _summon_coal() -> void:
 	await story.answer()
 	story.check(story.battle.enemy_health[0] == health - 10,
 		"Coal adds its five magic damage to the panda's five physical damage")
+	await _upgrade_pet("Базальтовый страж", "Обсидиановый страж", "coal")
+
+
+func _upgrade_pet(second_name: String, third_name: String, label: String) -> void:
+	for answer: int in 3:
+		await story.answer()
+	story.check(not story.skill_card("tactic").disabled,
+		"Four further correct answers offer an upgrade to the already living pet")
+	var question: LearningQuestion = story.battle.question
+	await story.use_skill("tactic")
+	var rig: IllustratedRig = story.battle.pet_visual.visual.get_child(0) as IllustratedRig
+	story.check(story.battle.pet.form == 1 and story.battle.pet.data.display_name == second_name
+		and story.battle.pet.health == 9 and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 7.0
+		and story.battle.question == question and story.battle.pet_visual.health_display.value_label.text == "9"
+		and rig.artwork.texture == story.battle.pet.summon_data.upgrades[0].texture,
+		"The actual charged control advances to the named second form, displays its new artwork and spends no answer")
+	await story.capture(label + "-second-form")
+	for answer: int in 4:
+		await story.answer()
+	await story.use_skill("tactic")
+	rig = story.battle.pet_visual.visual.get_child(0) as IllustratedRig
+	story.check(story.battle.pet.form == 2 and story.battle.pet.data.display_name == third_name
+		and story.battle.pet.health == 10 and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 8.0
+		and story.battle.pet_visual.health_display.value_label.text == "10"
+		and rig.artwork.texture == story.battle.pet.summon_data.upgrades[1].texture,
+		"The next real activation displays the named final form with its upgraded health and intellect")
+	await story.capture(label + "-third-form")
 
 
 func _check_translation_answers(level_id: String, expected: Dictionary[String, String]) -> void:

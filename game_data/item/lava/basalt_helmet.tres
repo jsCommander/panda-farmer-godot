@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "lava_basalt_helmet"
 display_name = "Шлем базальтового стража"
-description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
+description = "Крепкий шлем вырублен из камня у самого жерла. Прибавляет здоровье, силу и физическую защиту, но не защищает от магии."
 price = 390
 texture = ExtResource("art")
 offset = Vector2(17.6485, -45.4167)

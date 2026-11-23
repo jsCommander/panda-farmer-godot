@@ -4,6 +4,8 @@ class_name PetData extends BaseGameData
 
 @export var display_name: String
 @export var actor: EnemyData
+## Second and third forms, reached by reusing the charged summon.
+@export var upgrades: Array[EnemyData] = []
 ## Scales health at summoning, and strength/intellect before attacks, from owner intellect.
 @export_range(0.0, 5.0) var magic_scaling: float = 1.0
 
@@ -16,9 +18,17 @@ func validate() -> PackedStringArray:
 		return errors
 	if not is_finite(magic_scaling) or magic_scaling < 0.0:
 		errors.append("Invalid pet scaling: " + id)
-	if actor.skills.size() != 1 or not actor.skills[0].pet_attack or actor.skills[0].point_cost() > 100.0:
-		errors.append("Pet requires one attack within 100 points: " + id)
-	if actor.texture == null:
-		errors.append("Pet requires artwork: " + id)
-	errors.append_array(actor.validate())
+	if upgrades.size() != 2:
+		errors.append("Pet requires exactly three forms (actor and two upgrades): " + id)
+	var forms: Array[EnemyData] = [actor]
+	forms.append_array(upgrades)
+	for form: EnemyData in forms:
+		if form == null:
+			errors.append("Pet contains a null form: " + id)
+			continue
+		if form.skills.size() != 1 or form.skills[0] == null or not form.skills[0].pet_attack or form.skills[0].point_cost() > 100.0:
+			errors.append("Pet form requires one attack within 100 points: " + id + "/" + form.id)
+		if form.texture == null:
+			errors.append("Pet form requires artwork: " + id + "/" + form.id)
+		errors.append_array(form.validate())
 	return errors

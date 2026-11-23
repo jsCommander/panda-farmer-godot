@@ -151,7 +151,7 @@ func _refresh() -> void:
 	item_name.text = selected.display_name
 	item_icon.texture = selected.texture
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
-	item_description.text = "" if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
+	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
 	item_description.visible = not item_description.text.is_empty()
 	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")
 	_show_bonus(item_attack_stat, item_attack, selected.strength_bonus, unlocked, "Сила")

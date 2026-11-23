@@ -25,6 +25,7 @@ func _run() -> void:
 	_check_status_clocks_follow_the_correct_side()
 	_check_effective_stats_snapshot_updates()
 	_check_effective_pet_stats_follow_owner_magic()
+	_check_pet_upgrades_keep_wounds_and_statuses()
 	_check_pet_survives_late_zone_hits()
 	_check_pet_healing_uses_summoned_health()
 	_check_pet_health_is_fixed_until_resummoning()
@@ -546,6 +547,69 @@ func _check_effective_pet_stats_follow_owner_magic() -> void:
 			"Pet status events reproduce hidden bonus updates and temporary buff expiration on a detached playback state")
 
 
+func _check_pet_upgrades_keep_wounds_and_statuses() -> void:
+	var summon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
+	var other: SkillData = preload("res://game_data/skill/lava/coal_helper.tres")
+	var strength: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 0.5, 3, SkillEffectData.Target.PET)
+	strength.modified_stat = Constants.CombatStat.STRENGTH
+	strength.modifier_sign = 1
+	var vulnerability: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 0.2, 3, SkillEffectData.Target.PET)
+	vulnerability.modified_stat = Constants.CombatStat.MAGIC_DEFENSE
+	var weakness: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 0.5, -1, SkillEffectData.Target.SELF)
+	weakness.modified_stat = Constants.CombatStat.MAGIC
+	weakness.modifier_sign = -1
+	var simulation: BattleSimulation = _battle(_stats(100, 1, 10), StoryBattle.enemy(1000, 8),
+		[summon, _skill("pet_strength", [strength, vulnerability]), other, _skill("owner_weakness", [weakness])])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 4)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(simulation.can_use_skill(1) and not simulation.can_use_skill(3),
+		"A recharged summon offers the living pet's next form but cannot replace it with a different pet")
+	var second: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	var changed: BattleSimulationResult.ActorChanged = second.events[1] as BattleSimulationResult.ActorChanged
+	story.check(second.state.player.pet.form == 1 and second.state.player.pet.data.display_name == "Голубь-спортсмен"
+		and second.state.player.pet.health == 7 and second.state.player.pet.data.max_health == 14,
+		"The second pigeon form gains one base HP while retaining seven wounds and its original ten-intellect health bonus")
+	story.check(second.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 10.5
+		and second.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 7.0
+		and second.state.player.pet.modifier_turns(Constants.CombatStat.STRENGTH, 1, false) == 2
+		and is_equal_approx(second.state.player.pet.stat_value(Constants.CombatStat.MAGIC_DEFENSE), 0.8)
+		and second.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1, false) == 2,
+		"An upgrade uses current owner intellect for offense and preserves the pet's own buff, debuff and remaining durations")
+	story.check(changed.type == Constants.BattleEventType.ACTOR_FORM_CHANGED
+		and changed.slot == Constants.BATTLE_PET_SLOT and changed.actor.form == 1
+		and changed.actor.health == 7 and changed.actor.data.max_health == 14
+		and changed.actor.stat_value(Constants.CombatStat.STRENGTH) == 10.5,
+		"Form playback receives the complete upgraded actor, including its wounds, effective stats and statuses")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var third: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(third.state.player.pet.form == 2 and third.state.player.pet.data.display_name == "Чемпион двора"
+		and third.state.player.pet.health == 8 and third.state.player.pet.data.max_health == 15
+		and third.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 12.0,
+		"The next activation reaches the third form without losing wounds or the remaining strength buff")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(simulation.is_skill_ready(1) and not simulation.can_use_skill(1) and not simulation.can_use_skill(3),
+		"A wounded final-form pet cannot be healed or replaced through either charged summon")
+	story.check(spawned.state.player.pet.form == 0 and spawned.state.player.pet.health == 13
+		and second.state.player.pet.form == 1 and second.state.player.pet.health == 7
+		and changed.actor.form == 1 and summon.pet.actor.max_health == 3
+		and summon.pet.upgrades[0].max_health == 4 and summon.pet.upgrades[1].max_health == 5,
+		"Later evolutions leave earlier result/event snapshots and every authored form unchanged")
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	var defeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(defeated.state.player.pet == null and simulation.can_use_skill(1),
+		"The final form can die normally and only its defeat makes a new summon available")
+	var renewed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(renewed.state.player.pet.form == 0 and renewed.state.player.pet.health == 8
+		and renewed.state.player.pet.data.id == summon.pet.actor.id
+		and renewed.state.player.pet.timed_statuses().is_empty()
+		and (renewed.events[1] as BattleSimulationResult.ActorChanged).type == Constants.BattleEventType.ACTOR_SPAWNED,
+		"Resummoning after final-form death starts from the first form with current owner intellect and no old temporary buffs")
+
+
 func _check_pet_survives_late_zone_hits() -> void:
 	var pigeon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
 	var simulation: BattleSimulation = _battle(_stats(100, 1, 10),
@@ -633,7 +697,7 @@ func _check_pet_health_is_fixed_until_resummoning() -> void:
 	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 	var defeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 	story.check(defeated.state.player.pet == null and simulation.can_use_skill(1),
-		"Only the pet's actual defeat enables the charged summon again")
+		"The pet's defeat enables a fresh summon rather than another living-form upgrade")
 	var renewed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 	story.check(renewed.state.player.pet.health == 8 and renewed.state.player.pet.data.max_health == 8
 		and renewed.state.player.pet.data != spawned.state.player.pet.data

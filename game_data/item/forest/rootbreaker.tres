@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("data")
 display_name = "Корнелом"
-description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
+description = "Крепкая дубинка из упрямого корня. Добавляет силы, чтобы обычные удары и физические навыки били больнее."
 slot = 1
 price = 60
 texture = ExtResource("art")

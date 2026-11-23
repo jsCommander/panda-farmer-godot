@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "district_coil_beanie"
 display_name = "Шапка на волне"
-description = "Броня мага: здоровье, интеллект и магическая защита. Физическая защита остаётся слабым местом."
+description = "Тёплая шапка ловит волну даже между панельками. Даёт здоровье, интеллект и магическую защиту, чтобы чары шли без помех."
 price = 350
 texture = ExtResource("art")
 offset = Vector2(17.1394, -146.444)

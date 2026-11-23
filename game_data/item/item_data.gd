@@ -25,6 +25,8 @@ func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if id.is_empty() or texture == null or price < 0:
 		errors.append("Item requires id, texture and nonnegative price.")
+	if display_name.strip_edges().is_empty() or description.strip_edges().is_empty():
+		errors.append("Item requires a display name and description: " + id)
 	if not Constants.EquipmentSlotKind.values().has(slot):
 		errors.append("Unknown equipment slot kind.")
 	if strength_bonus < 0 or physical_defense_bonus < 0 or magic_defense_bonus < 0 or health_bonus < 0 or magic_bonus < 0:

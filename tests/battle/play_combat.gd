@@ -464,8 +464,21 @@ func _check_pet_lifecycle_and_statuses() -> void:
 		and story.battle.player_health == 5,
 		"Pet damage updates the same health display while leaving the protected player untouched")
 	await story.answer()
-	story.check(story.skill_card("tactic").disabled and story.battle.pet.health == 2,
-		"An injured living pet prevents resummoning instead of evolving or healing for free")
+	story.check(not story.skill_card("tactic").disabled and story.battle.pet.health == 2,
+		"Recharging the summon offers an upgrade even while the first form is wounded")
+	await story.use_skill("tactic")
+	rig = visual.visual.get_child(0) as IllustratedRig
+	story.check(story.battle.pet.form == 1 and story.battle.pet.health == 3
+		and visual.health_display.value_label.text == "3"
+		and visual.health_display.tooltip_text == "Здоровье: 3 из 9"
+		and rig.artwork.texture == summon.skill.pet.upgrades[0].texture
+		and visual.status_effects.is_visible_in_tree()
+		and is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 10.5),
+		"The real upgrade control changes artwork and HP maximum while preserving wounds and the visible strength buff")
+	await story.capture("pet-second-form-with-buff")
+	story.check(story.skill_card("tactic").disabled and story.battle.charges[story.skill_card("tactic").slot] == 0,
+		"Upgrading spends the summon charge instead of offering another immediate form")
+	await story.answer()
 	await story.answer(false)
 	story.check(story.battle.pet == null and not visual.is_visible_in_tree()
 		and story.battle.player_health == 5,

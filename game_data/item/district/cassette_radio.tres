@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "district_cassette_radio"
 display_name = "Районный магнитофон"
-description = "Гибридное оружие: дворовой ритм прибавляет силу и интеллект."
+description = "Кассета жуётся, бас качает, весь двор узнаёт своих. Магнитофон прибавляет силу и интеллект — и для разборок, и для магии."
 slot = 1
 price = 330
 texture = ExtResource("art")

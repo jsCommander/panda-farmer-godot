@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/pet_robot_spark_volley.tres" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/robots/form_1.png" id="pet_art_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/robots/form_2.png" id="pet_art_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/robots/form_3.png" id="pet_art_3"]
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
 
 [sub_resource type="Resource" id="actor"]
@@ -19,8 +21,35 @@ physical_defense = 1
 magic_defense = 1
 magic = 1
 
+[sub_resource type="Resource" id="form_2"]
+script = ExtResource("actor_type")
+id = "robots_pet_form_2"
+display_name = "Разряд"
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_2")
+max_health = 4
+strength = 2
+magic = 2
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+
+[sub_resource type="Resource" id="form_3"]
+script = ExtResource("actor_type")
+id = "robots_pet_form_3"
+display_name = "Громовой дрон"
+rig_scene = ExtResource("pet_rig")
+texture = ExtResource("pet_art_3")
+max_health = 5
+strength = 3
+magic = 3
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+
 [resource]
 script = ExtResource("data")
 id = "robot_spark_pet"
 display_name = "Искра"
 actor = SubResource("actor")
+upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])

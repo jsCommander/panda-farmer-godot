@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_tqgyb")
 display_name = "Посох душ"
-description = "Интеллект усиливает магические снаряды, заклинания, ожоги и питомца."
+description = "В навершии посоха мерцает огонёк заблудшей души. Увеличивает интеллект для сильных заклинаний и помощи питомцу."
 slot = 1
 price = 260
 texture = ExtResource("2_0n7hg")

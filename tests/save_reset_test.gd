@@ -50,10 +50,18 @@ func _run() -> void:
 	_cleanup()
 	_check(not SD.enabled and SD.save_path == _original_path,
 		"Persistence checks restore the disabled real-save boundary")
+	var playback: WeakRef = weakref(AM._active_music_player.get_stream_playback())
 	AM.shutdown()
-	await get_tree().create_timer(0.15, true, false, true).timeout
+	var deadline: int = Time.get_ticks_msec() + 3000
+	while not _playback_released(playback) and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	_check(_playback_released(playback), "Shutdown releases the map's MP3 playback before exiting")
 	print("Save reset: %d checks, %d failures" % [_checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
+
+
+func _playback_released(playback: WeakRef) -> bool:
+	return playback.get_ref() == null
 
 
 func _test_v5_migration() -> void:

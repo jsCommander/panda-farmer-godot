@@ -226,13 +226,12 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ItemStats" type="HFlowContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter"]
+[node name="ItemStats" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/h_separation = 18
-theme_override_constants/v_separation = 12
+theme_override_constants/separation = 18
 alignment = 1
 
 [node name="ItemHealthStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]

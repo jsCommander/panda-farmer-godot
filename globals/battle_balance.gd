@@ -253,6 +253,8 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 			if caster.pet == null or caster.pet.health <= 0:
 				caster.pet = BattleCombatantState.new()
 				caster.pet.summon(skill.pet, caster.stat_value(Constants.CombatStat.MAGIC))
+			elif caster.pet.summon_data == skill.pet and caster.pet.can_upgrade():
+				caster.pet.upgrade(caster.stat_value(Constants.CombatStat.MAGIC))
 		_:
 			target.apply_status(effect, turn, power(effect, caster))
 

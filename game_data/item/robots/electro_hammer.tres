@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_5w1xe")
 display_name = "Электромолот"
-description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
+description = "Тяжёлый молот из заводского цеха: спор с железом решает одним ударом. Повышает силу и физический урон."
 slot = 1
 price = 100
 texture = ExtResource("2_kd4o7")

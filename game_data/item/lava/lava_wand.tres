@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "lava_lava_wand"
 display_name = "Жезл магмы"
-description = "Интеллект усиливает магические удары, ожоги и призванного помощника."
+description = "В каменном навершии застыла капля магмы. Жезл повышает интеллект, усиливая заклинания, ожоги и питомца."
 slot = 1
 price = 360
 texture = ExtResource("art")

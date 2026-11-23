@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_lxf78")
 display_name = "Жезл прилива"
-description = "Интеллект усиливает магические снаряды, заклинания, ожоги и питомца."
+description = "В изгибе жезла будто застыла морская волна. Добавляет интеллект, усиливая заклинания и верного помощника."
 slot = 1
 price = 160
 texture = ExtResource("2_iv6ew")

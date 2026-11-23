@@ -14,6 +14,7 @@ var data: CharacterData
 var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattleCombatantState
 var summon_data: PetData
+var form: int = 0
 var _health: Array[int] = [0]
 var _slot: int = 0
 var _next_status_id: int = 0
@@ -35,6 +36,7 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 	statuses.clear()
 	pet = null
 	summon_data = null
+	form = 0
 	_recalculate_effective_stats()
 
 
@@ -53,6 +55,23 @@ func refresh_magic_scaling(owner_magic: float) -> void:
 	var bonus: int = floori(owner_magic * summon_data.magic_scaling)
 	for effect: SkillEffectData in PET_SCALING_BUFFS:
 		_set_status_power(effect, bonus)
+
+
+func can_upgrade() -> bool:
+	return summon_data != null and form < summon_data.upgrades.size()
+
+
+func upgrade(owner_magic: float) -> void:
+	assert(can_upgrade(), "Pet upgrade requires a remaining form.")
+	var previous: EnemyData = summon_data.actor if form == 0 else summon_data.upgrades[form - 1]
+	var incoming: EnemyData = summon_data.upgrades[form].duplicate() as EnemyData
+	# Keep the original summoning HP bonus and all wounds/statuses; no replacement heal.
+	incoming.max_health += data.max_health - previous.max_health
+	health += incoming.max_health - data.max_health
+	data = incoming
+	form += 1
+	_recalculate_effective_stats()
+	refresh_magic_scaling(owner_magic)
 
 
 func attack_power() -> int:
@@ -223,6 +242,7 @@ func apply_snapshot(source: BattleCombatantState) -> void:
 	_effective_stats = source._effective_stats.duplicate()
 	_next_status_id = source._next_status_id
 	summon_data = source.summon_data
+	form = source.form
 	if source.pet == null:
 		pet = null
 	elif pet == null:

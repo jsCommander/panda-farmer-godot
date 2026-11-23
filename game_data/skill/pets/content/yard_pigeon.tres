@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/pigeon_kick.tres" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/district/pigeon.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/district/form_2.png" id="art_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/district/form_3.png" id="art_3"]
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
@@ -17,8 +19,35 @@ magic = 1
 physical_defense = 1
 magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+[sub_resource type="Resource" id="form_2"]
+script = ExtResource("actor_type")
+id = "district_pigeon_pet_form_2"
+display_name = "Голубь-спортсмен"
+rig_scene = ExtResource("rig")
+texture = ExtResource("art_2")
+max_health = 4
+strength = 2
+magic = 2
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+
+[sub_resource type="Resource" id="form_3"]
+script = ExtResource("actor_type")
+id = "district_pigeon_pet_form_3"
+display_name = "Чемпион двора"
+rig_scene = ExtResource("rig")
+texture = ExtResource("art_3")
+max_health = 5
+strength = 3
+magic = 3
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+
 [resource]
 script = ExtResource("data")
 id = "yard_pigeon_pet"
 display_name = "Голубь в адидасе"
 actor = SubResource("actor")
+upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])

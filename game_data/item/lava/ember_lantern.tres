@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "lava_ember_lantern"
 display_name = "Фонарь угольщика"
-description = "Гибридное оружие: тепло углей усиливает и силу, и интеллект."
+description = "Угли под стеклом тихо тлеют даже после долгой дороги. Фонарь прибавляет силу и интеллект для смешанной боевой сборки."
 slot = 1
 price = 380
 texture = ExtResource("art")

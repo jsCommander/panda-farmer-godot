@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "district_flat_cap"
 display_name = "Кепка старшего"
-description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
+description = "Кепка сидит ровно, разговор получается коротким. Добавляет здоровье, силу и физическую защиту; против магии козырёк не поможет."
 price = 340
 texture = ExtResource("art")
 offset = Vector2(17.6485, -58)

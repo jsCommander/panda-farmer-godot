@@ -100,8 +100,9 @@ class ActorChanged extends Event:
 
 	# --- Lifecycle ---
 
-	func _init(target: int, combatant: BattleCombatantState, source: int = Constants.BATTLE_NO_SLOT) -> void:
-		type = Constants.BattleEventType.ACTOR_SPAWNED
+	func _init(target: int, combatant: BattleCombatantState, source: int = Constants.BATTLE_NO_SLOT,
+			change: Constants.BattleEventType = Constants.BattleEventType.ACTOR_SPAWNED) -> void:
+		type = change
 		slot = target
 		actor = combatant.snapshot()
 		source_slot = source

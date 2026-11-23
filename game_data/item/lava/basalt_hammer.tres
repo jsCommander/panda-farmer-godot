@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "lava_basalt_hammer"
 display_name = "Базальтовый молот"
-description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
+description = "Базальт остыл, а тяжёлый нрав вулкана в нём остался. Молот повышает силу, усиливая физические атаки."
 slot = 1
 price = 350
 texture = ExtResource("art")

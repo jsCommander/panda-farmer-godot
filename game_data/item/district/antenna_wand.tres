@@ -5,7 +5,7 @@
 script = ExtResource("data")
 id = "district_antenna_wand"
 display_name = "Антенна двора"
-description = "Зачарованная антенна усиливает интеллект: магию, ожоги и призванного помощника."
+description = "Снята со старого телика, настроена на дворовую магию. Повышает интеллект, усиливая заклинания и призванного кореша."
 slot = 1
 price = 310
 texture = ExtResource("art")

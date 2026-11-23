@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_so76n")
 display_name = "Панцирный шлем"
-description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
+description = "Морской панцирь стал крепким шлемом для сухопутного бойца. Прибавляет здоровье, силу и физическую защиту."
 price = 190
 texture = ExtResource("2_liuke")
 offset = Vector2(17.6485, -58.6667)

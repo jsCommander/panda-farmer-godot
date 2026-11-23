@@ -92,7 +92,8 @@ func can_use_skill(slot: int) -> bool:
 	for effect: SkillEffectData in skill.effects:
 		if effect.target == SkillEffectData.Target.PET and (pet == null or pet.health <= 0):
 			return false
-		if effect.kind == SkillEffectData.Kind.SUMMON and pet != null and pet.health > 0:
+		if effect.kind == SkillEffectData.Kind.SUMMON and pet != null and pet.health > 0 \
+				and (pet.summon_data != skill.pet or not pet.can_upgrade()):
 			return false
 	if skill.effects.size() == 1 and skill.has_effect(SkillEffectData.Kind.HEAL):
 		var recipient: BattleCombatantState = pet if skill.effects[0].target == SkillEffectData.Target.PET else _state.player
@@ -278,6 +279,10 @@ func _record_actor_changes(before: BattleSimulationState, result: BattleSimulati
 		if slot == Constants.BATTLE_PET_SLOT and previous == null:
 			result.events.append(BattleSimulationResult.ActorChanged.new(slot, actor,
 				Constants.BATTLE_PLAYER_SLOT))
+			continue
+		if slot == Constants.BATTLE_PET_SLOT and previous.form != actor.form:
+			result.events.append(BattleSimulationResult.ActorChanged.new(slot, actor,
+				Constants.BATTLE_PLAYER_SLOT, Constants.BattleEventType.ACTOR_FORM_CHANGED))
 			continue
 		if previous != null and actor.shield_amount() < previous.shield_amount():
 			result.events.append(BattleSimulationResult.DamageAbsorbed.new(slot,

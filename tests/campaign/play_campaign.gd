@@ -23,6 +23,8 @@ func _run() -> void:
 	await _check_open_shop()
 	await story.reset_case("try_item")
 	await _check_try_item()
+	await story.reset_case("read_item_details")
+	await _check_read_item_details()
 	await story.reset_case("equipment_overlay_fit")
 	await _check_equipment_overlay_fit()
 	await story.reset_case("carry_hanging_lantern")
@@ -316,6 +318,65 @@ func _check_equipment_pose(rig: PandaRig, hand_id: String, head_id: String, grip
 		"The front-only headwear remains over the head while the near paw occludes the weapon's grip")
 
 
+func _check_read_item_details() -> void:
+	PD.campaign.owned_item_ids.append_array(["rootbreaker", "druid_wreath", "district_cassette_radio", "lava_volcanic_hood"])
+	story.refresh_player()
+	await story.open_map()
+	var before: Dictionary = PD.serialize()
+	await story.open_shop()
+	for id: String in ["rootbreaker", "druid_wreath", "district_cassette_radio", "lava_volcanic_hood"]:
+		await story.select_item(id)
+		var item: ItemData = DR.items[id]
+		var description: Label = story.shop.get_node("%ItemDescription") as Label
+		var icon: TextureRect = story.shop.get_node("%ItemIcon") as TextureRect
+		var stats: HBoxContainer = story.shop.get_node("%ItemStats") as HBoxContainer
+		var section: Control = story.shop.get_node("%ItemSection") as Control
+		var details: ScrollContainer = story.shop.get_node("%DescriptionScroll") as ScrollContainer
+		story.check(description.is_visible_in_tree() and description.text == item.description
+			and not description.text.is_empty() and icon.texture == item.texture,
+			"An owned item displays its own artwork and authored description: " + id)
+		_check_item_stats_row(stats, section)
+		story.check(icon.get_global_rect().end.y <= stats.get_global_rect().position.y
+			and stats.get_global_rect().end.y <= details.get_global_rect().position.y,
+			"Item details read top to bottom: artwork, horizontal stats, then description: " + id)
+		if id == "druid_wreath":
+			var health: Label = story.shop.get_node("%ItemHealth") as Label
+			var magic: SkillParameter = story.shop.get_node("%ItemMagic") as SkillParameter
+			var defense: SkillParameter = story.shop.get_node("%ItemMagicDefense") as SkillParameter
+			story.check(health.text == "+2" and magic.parameter_value.text == "+1"
+				and defense.parameter_value.text == "+2" and magic.is_visible_in_tree()
+				and defense.is_visible_in_tree() and not (story.shop.get_node("%ItemAttackStat") as Control).visible,
+				"The three-stat mage headwear keeps its actual bonuses and hides the zero-strength entry")
+		await story.capture("item-details-" + id)
+	await story.select_item("lava_amber_crown")
+	var locked: Label = story.shop.get_node("%ItemDescription") as Label
+	story.check(locked.text.contains("2★") and not locked.text.contains(DR.items["lava_amber_crown"].description),
+		"A locked item's requirement replaces the description rather than leaking hidden content")
+	_check_item_stats_row(story.shop.get_node("%ItemStats") as HBoxContainer,
+		story.shop.get_node("%ItemSection") as Control)
+	await story.capture("item-details-locked")
+	story.check(PD.serialize() == before, "Reading known and locked item details never changes purchases, wallet or equipped gear")
+
+
+func _check_item_stats_row(stats: HBoxContainer, section: Control) -> void:
+	var previous: Rect2
+	var count: int = 0
+	for child: Node in stats.get_children():
+		var stat: Control = child as Control
+		if not stat.visible:
+			continue
+		var bounds: Rect2 = stat.get_global_rect()
+		story.check(section.get_global_rect().grow(1.0).encloses(bounds),
+			"Every item stat stays inside its card without horizontal clipping")
+		if count > 0:
+			story.check(is_equal_approx(bounds.get_center().y, previous.get_center().y)
+				and previous.end.x <= bounds.position.x,
+				"Visible item stats share one row and never overlap or stack vertically")
+		previous = bounds
+		count += 1
+	story.check(count > 0, "The selected item has a visible stat row")
+
+
 func _check_buy_item() -> void:
 	PD.player.money = 100
 	PD.campaign.level_ratings["forest_nouns"] = 2
@@ -324,6 +385,9 @@ func _check_buy_item() -> void:
 	await story.open_shop()
 	var tile: CatalogTile = await story.select_item("rootbreaker")
 	var action: Button = story.shop.get_node("%ItemAction") as Button
+	var description: Label = story.shop.get_node("%ItemDescription") as Label
+	story.check(description.is_visible_in_tree() and description.text == DR.items["rootbreaker"].description,
+		"An unlocked item shows its description before purchase, not only after ownership")
 	await story.click(action)
 	story.check(PD.player.money == 40, "Buying the 60-coin club from 100 coins leaves 40")
 	story.check(PD.campaign.owned_item_ids.count("rootbreaker") == 1
