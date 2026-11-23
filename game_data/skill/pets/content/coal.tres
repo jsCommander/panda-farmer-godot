@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PetData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/coal_bolt.tres" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/coal.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
+[sub_resource type="Resource" id="actor"]
+script = ExtResource("actor_type")
+id = "lava_coal_pet_actor"
+display_name = "Уголёк"
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+max_health = 3
+strength = 1
+magic = 1
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+[resource]
+script = ExtResource("data")
+id = "coal_pet"
+display_name = "Уголёк"
+actor = SubResource("actor")

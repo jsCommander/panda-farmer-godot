@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_heal_1.tres" id="heal"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "district_thermos_tea"
+display_name = "Чай из термоса"
+description = "Глотни горячего чая у подъезда и восстанови здоровье."
+price = 260
+slot = ExtResource("slot")
+effect_type = 3
+icon_texture = ExtResource("art")
+effects = Array[ExtResource("effect")]([ExtResource("heal")])

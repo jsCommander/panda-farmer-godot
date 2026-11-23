@@ -12,8 +12,8 @@ const HEAL_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/
 const FLAME_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/flame.png")
 const POISON_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/poison_bubble.png")
 const THORN_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/thorn.png")
-const FORM_FORMATION: Array[Vector2] = [Vector2(950, 642), Vector2(950, 932),
-	Vector2(1200, 642), Vector2(1200, 932), Vector2(1600, 890), Vector2(1600, 890)]
+const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
+	Vector2(1070, 630), Vector2(1070, 1000), Vector2(1540, 950), Vector2(1540, 950)]
 
 # --- Exports ---
 
@@ -67,7 +67,6 @@ var _leaving: bool = false
 var _sequence: Tween
 var _shake: Tween
 var _home_positions: Array[Vector2] = []
-var _home_scales: Array[Vector2] = []
 var _view: BattleSimulationState
 var _active_action: BattleSimulationResult.SkillUsed
 var _phased: bool = false
@@ -138,7 +137,6 @@ func _ready() -> void:
 	super._ready()
 	for enemy: BattleFighter in enemies:
 		_home_positions.append(enemy.home_position)
-		_home_scales.append(enemy.scale)
 	SB.answer_selected.connect(_on_answer_selected)
 	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
@@ -387,7 +385,7 @@ func _reset_attempt() -> void:
 	player.configure_player(player_stats)
 	for slot: int in enemies.size():
 		enemies[slot].reset_effects()
-		enemies[slot].set_formation(_home_positions[slot], _home_scales[slot])
+		enemies[slot].set_formation(_home_positions[slot])
 		enemies[slot].hide()
 		enemies[slot].set_selectable(false)
 
@@ -727,7 +725,7 @@ func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 	var incoming: EnemyData = change.actor.data as EnemyData
 	if incoming.arrival_particle != null:
 		_emit_particles(rising_particles, incoming.arrival_particle,
-			FORM_FORMATION[change.slot] + incoming.impact_offset)
+			BattleFighter.boss_arrival_position(FORM_FORMATION[change.slot]))
 	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
 
 
@@ -741,9 +739,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 	if change.slot >= 0:
 		if data.role == Constants.EnemyRole.BOSS:
 			_phased = true
-		var phased_actor: bool = change.slot == Constants.FORM_ACTOR_SLOT and _phased
-		fighter.set_formation(FORM_FORMATION[change.slot] if _phased else _home_positions[change.slot],
-			(Vector2.ONE if phased_actor else Vector2.ONE * 0.68) if _phased else _home_scales[change.slot])
+		fighter.set_formation(FORM_FORMATION[change.slot] if _phased else _home_positions[change.slot])
 	fighter.configure(data, change.slot)
 	fighter.show_health(change.actor.health)
 	fighter.show()

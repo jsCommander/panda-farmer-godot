@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/district/gopnik.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/district/gopnik.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/district/shoulder_bash.tres" id="special"]
+[resource]
+script = ExtResource("data")
+id = "district_gopnik"
+zone_id = "district"
+display_name = "Гопник в трениках"
+description = "Воин Района. Каждый второй свой ответ налетает плечом и снижает физическую защиту цели. Магическая защита слаба."
+max_health = 28
+strength = 8
+magic = 1
+physical_defense = 3
+magic_defense = 1
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

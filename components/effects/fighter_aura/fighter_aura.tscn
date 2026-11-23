@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/effects/fighter_aura/fighter_aura.gd" id="script"]
+
+[node name="FighterAura" type="Node2D"]
+visible = false
+script = ExtResource("script")
+
+[node name="Shape" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+
+[node name="LeftLightning" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+rotation = -0.18
+
+[node name="RightLightning" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+rotation = 0.12

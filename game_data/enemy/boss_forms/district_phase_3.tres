@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/district/phase_3.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/district/phase_3_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/district/seed_husks.tres" id="special"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="arrival"]
+[ext_resource type="Resource" path="res://game_data/cosmetic/aura/golden.tres" id="aura"]
+[resource]
+script = ExtResource("data")
+id = "district_phase_3"
+zone_id = "district"
+role = 3
+display_name = "Хозяин района · супер-сайан"
+description = "Последняя форма: тот же лысый хозяин двора, окружённый молниями и яркой золотой аурой. Физические удары чередуются с магическим ослаблением силы. За эту форму выдаётся награда босса."
+max_health = 52
+strength = 9
+magic = 6
+physical_defense = 7
+magic_defense = 3
+money_reward = 28
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+aura = ExtResource("aura")
+arrival_particle = ExtResource("arrival")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

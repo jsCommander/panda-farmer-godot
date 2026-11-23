@@ -408,7 +408,7 @@ func _check_player_facing_skill_text() -> void:
 		"The shield entry presents its icon and count with only its actual action")
 	story.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
 		and parameters[1].icon == null
-		and parameters[1].details == "Призывает питомца «Росток»: его сила и интеллект зависят от вашего интеллекта. Он атакует после верного ответа и принимает удары врагов.",
+		and parameters[1].details == "Призывает питомца «Росток»: его здоровье, сила и интеллект зависят от вашего интеллекта. Здоровье определяется при призыве. Он атакует после верного ответа и принимает удары врагов.",
 		"Summoning explains the pet's useful actions without balance notes or resummoning caveats")
 	var text: String = SkillText.behavior(skill) + "\n" + SkillText.facts(skill, 5)
 	for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "повторный призыв", "бюджет", "тиков"]:

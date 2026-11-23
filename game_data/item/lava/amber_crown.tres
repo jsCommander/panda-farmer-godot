@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lava/amber_crown.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lava_amber_crown"
+display_name = "Венец раскалённых кристаллов"
+description = "Броня мага: здоровье, интеллект и магическая защита. Физическая защита остаётся слабым местом."
+price = 400
+texture = ExtResource("art")
+offset = Vector2(17.6485, -105.917)
+item_scale = Vector2(0.793269, 0.618557)
+health_bonus = 14
+magic_bonus = 4
+magic_defense_bonus = 8

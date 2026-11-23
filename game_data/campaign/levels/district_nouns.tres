@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Resource" path="res://game_data/learning/topics/district_nouns.tres" id="topic"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/district.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/item/district/courtyard_bat.tres" id="item"]
+[ext_resource type="Resource" path="res://game_data/skill/district/turning_punch.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_6.tres" id="w6"]
+[resource]
+script = ExtResource("level")
+id = "district_nouns"
+display_name = "Свой двор"
+description = "Знакомимся с пацанами: треники, семки, кеды, гаражи и голуби. Переводи дворовые слова на английский."
+topic = ExtResource("topic")
+background_texture = ExtResource("background")
+reward_money = 70
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
+three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])

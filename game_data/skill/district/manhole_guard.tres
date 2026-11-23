@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/armor.tres" id="guard"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/manhole_guard.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "district_manhole_guard"
+display_name = "Люк наготове"
+description = "Удар крышкой люка и усиление своей физической защиты на два ответа врагов."
+icon_texture = ExtResource("art")
+effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("guard")])

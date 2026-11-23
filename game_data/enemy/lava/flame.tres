@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/flame.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/flame.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="special"]
+[resource]
+script = ExtResource("data")
+id = "lava_flame"
+zone_id = "lava"
+role = 1
+display_name = "Огонёк"
+description = "Маг Лавовых земель. Каждый второй свой ответ поднимает пепельный вихрь с ожогом и ослаблением магической защиты. Хрупок против физических ударов."
+max_health = 26
+strength = 1
+magic = 9
+physical_defense = 1
+magic_defense = 8
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

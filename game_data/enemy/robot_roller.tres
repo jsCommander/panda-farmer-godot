@@ -24,4 +24,3 @@ magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
-overhead_offset = Vector2(0, -280)

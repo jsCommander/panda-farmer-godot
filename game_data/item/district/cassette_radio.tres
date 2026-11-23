@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/cassette_radio.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "district_cassette_radio"
+display_name = "Районный магнитофон"
+description = "Гибридное оружие: дворовой ритм прибавляет силу и интеллект."
+slot = 1
+price = 330
+texture = ExtResource("art")
+offset = Vector2(-140.476, -2.33333)
+item_scale = Vector2(0.42, 0.42)
+rotation_degrees = -92.8633
+strength_bonus = 7
+magic_bonus = 7

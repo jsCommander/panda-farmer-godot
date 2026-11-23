@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_2.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_2_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="special"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="arrival"]
+[resource]
+script = ExtResource("data")
+id = "lava_phase_2"
+zone_id = "lava"
+role = 3
+display_name = "Сердце вулкана · расколотая оболочка"
+description = "Вторая форма: броня раскололась, открыв магму. Слабая физическая защита и сильные заклинания; каждый второй свой ответ поднимает пепельный вихрь."
+max_health = 48
+strength = 2
+magic = 9
+physical_defense = 3
+magic_defense = 9
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+arrival_particle = ExtResource("arrival")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

@@ -3,7 +3,6 @@ class_name FighterStatus extends Node2D
 # --- Constants ---
 
 const BADGE: PackedScene = preload("res://components/ui/fighter_status/ui_status_badge.tscn")
-const MAX_HEIGHT: float = 70.0
 const STATUS_ICONS: Array[Texture2D] = [
 	preload("res://assets/battle/icons/effects/block.png"),
 	preload("res://assets/battle/icons/skills/ice.png"),
@@ -123,6 +122,5 @@ func _refresh() -> void:
 
 
 func _center_statuses() -> void:
-	# Extra rows stay in the overhead gap, not on the upper enemy's HP card.
-	statuses.scale = Vector2.ONE * minf(1.0, MAX_HEIGHT / maxf(1.0, statuses.size.y))
-	statuses.position = -statuses.size * statuses.scale * 0.5
+	# The bottom edge is fixed above the frame; extra rows grow upward at full badge size.
+	statuses.position = Vector2(-statuses.size.x * 0.5, -statuses.size.y)

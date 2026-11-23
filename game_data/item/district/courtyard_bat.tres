@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/courtyard_bat.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "district_courtyard_bat"
+display_name = "Дворовая бита"
+description = "Оружие воина: максимум силы, без прибавки к интеллекту и защите."
+slot = 1
+price = 300
+texture = ExtResource("art")
+offset = Vector2(31, 8.75862)
+item_scale = Vector2(0.58, 0.58)
+rotation_degrees = -2.86328
+strength_bonus = 8

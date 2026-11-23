@@ -14,12 +14,12 @@
 
 [sub_resource type="Resource" id="Point_Nouns"]
 script = ExtResource("point")
-position = Vector2(1420, 400)
+position = Vector2(320, 350)
 level = ExtResource("nouns")
 
 [sub_resource type="Resource" id="Point_Adjectives"]
 script = ExtResource("point")
-position = Vector2(1170, 230)
+position = Vector2(620, 210)
 level = ExtResource("adjectives")
 
 [sub_resource type="Resource" id="Point_Verbs"]
@@ -29,12 +29,12 @@ level = ExtResource("verbs")
 
 [sub_resource type="Resource" id="Point_Math"]
 script = ExtResource("point")
-position = Vector2(620, 210)
+position = Vector2(1170, 230)
 level = ExtResource("math")
 
 [sub_resource type="Resource" id="Point_Quiz"]
 script = ExtResource("point")
-position = Vector2(320, 350)
+position = Vector2(1420, 400)
 level = ExtResource("quiz")
 
 [sub_resource type="Resource" id="Point_Gaps"]
@@ -44,7 +44,7 @@ level = ExtResource("gaps")
 
 [sub_resource type="Resource" id="Point_Boss"]
 script = ExtResource("point")
-position = Vector2(710, 570)
+position = Vector2(1040, 650)
 level = ExtResource("boss")
 
 [node name="Necropolis" type="TextureRect"]

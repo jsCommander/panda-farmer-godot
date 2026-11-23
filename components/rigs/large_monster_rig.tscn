@@ -4,5 +4,4 @@
 script = ExtResource("rig")
 [node name="Artwork" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -412.16)
-scale = Vector2(0.92, 0.92)
+centered = false

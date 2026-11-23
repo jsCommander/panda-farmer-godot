@@ -16,7 +16,6 @@ description = "Лесной воин: больно бьёт, но не защи�
 zone_id = "forest"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
-overhead_offset = Vector2(0, -280)
 skills = Array[ExtResource("skill_type")]([ExtResource("skill"), ExtResource("special")])
 max_health = 8
 strength = 1

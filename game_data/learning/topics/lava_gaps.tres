@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lava_gap_lava"
+text = "По склону вулкана течёт расплавленная ___."
+correct_answer = "lava"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lava_gap_magma"
+text = "Пока расплавленная порода под землёй, она называется ___."
+correct_answer = "magma"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lava_gap_crater"
+text = "На вершине вулкана находится чашеобразный ___."
+correct_answer = "crater"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lava_gap_ash"
+text = "Серой пылью после извержения ложится вулканический ___."
+correct_answer = "ash"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lava_gap_basalt"
+text = "Страж сложен из тёмной вулканической породы — это ___."
+correct_answer = "basalt"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lava_gap_coal"
+text = "Чёрное топливо для печи — каменный ___."
+correct_answer = "coal"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lava_gap_spark"
+text = "Из костра вылетела маленькая светящаяся ___."
+correct_answer = "spark"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lava_gap_smoke"
+text = "Над горящими углями поднимается серый ___."
+correct_answer = "smoke"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lava_gap_crack"
+text = "Каменная плита раскололась, и в ней появилась ___."
+correct_answer = "crack"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lava_gap_heat"
+text = "От раскалённой лавы идёт сильный ___."
+correct_answer = "heat"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lava_gap_hot"
+text = "Не трогай свежую лаву: она горячая, по-английски ___."
+correct_answer = "hot"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lava_gap_hard"
+text = "Остывший камень твёрдый, по-английски ___."
+correct_answer = "hard"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lava_gap_flow"
+text = "Лава может течь; течь по-английски — ___."
+correct_answer = "flow"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lava_gap_cool"
+text = "Вдали от жара камни начинают остывать — ___."
+correct_answer = "cool"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lava_gap_glow"
+text = "В темноте угли могут светиться; светиться — ___."
+correct_answer = "glow"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lava_gap_flame"
+text = "Видимая горящая часть огня — это ___."
+correct_answer = "flame"
+[resource]
+script = ExtResource("topic")
+id = "lava_gaps"
+title = "Пропавшие искры"
+tags = Array[int]([0, 4])
+description = "Восстанавливай английские слова в фразах о вулканах, лаве, пепле и огоньках."
+instruction = "Заполни пропуск английским словом"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -12,5 +12,5 @@ texture = ExtResource("art")
 magic_bonus = 1
 magic_defense_bonus = 2
 health_bonus = 2
-item_scale = Vector2(0.8, 0.8)
-offset = Vector2(0, -25)
+item_scale = Vector2(0.793269, 0.679245)
+offset = Vector2(17.6485, -17.6389)

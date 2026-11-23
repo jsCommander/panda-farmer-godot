@@ -4,7 +4,7 @@ class_name PetData extends BaseGameData
 
 @export var display_name: String
 @export var actor: EnemyData
-## Scales both pet strength and intellect from owner intellect (CharacterData.magic).
+## Scales health at summoning, and strength/intellect before attacks, from owner intellect.
 @export_range(0.0, 5.0) var magic_scaling: float = 1.0
 
 # --- Public ---

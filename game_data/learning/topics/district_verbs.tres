@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "district_verb_help"
+text = "выручать"
+correct_answer = "help"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "district_verb_share"
+text = "делиться"
+correct_answer = "share"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "district_verb_wait"
+text = "ждать"
+correct_answer = "wait"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "district_verb_come"
+text = "приходить"
+correct_answer = "come"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "district_verb_sit"
+text = "сидеть"
+correct_answer = "sit"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "district_verb_talk"
+text = "базарить"
+correct_answer = "talk"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "district_verb_listen"
+text = "слушать"
+correct_answer = "listen"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "district_verb_run"
+text = "бежать"
+correct_answer = "run"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "district_verb_walk_around_neighborhood"
+text = "гулять по району"
+correct_answer = "walk around the neighborhood"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "district_verb_play_ball"
+text = "гонять мяч"
+correct_answer = "play ball"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "district_verb_count_coins"
+text = "считать мелочь"
+correct_answer = "count coins"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "district_verb_buy_seeds"
+text = "купить семки"
+correct_answer = "buy seeds"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "district_verb_drink_tea"
+text = "пить чай"
+correct_answer = "drink tea"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "district_verb_feed_pigeon"
+text = "кормить голубя"
+correct_answer = "feed a pigeon"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "district_verb_clean_sneakers"
+text = "чистить кроссы"
+correct_answer = "clean sneakers"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "district_verb_carry_thermos"
+text = "нести термос"
+correct_answer = "carry a thermos"
+[resource]
+script = ExtResource("topic")
+id = "district_verbs"
+title = "Пацан сказал — пацан сделал"
+tags = Array[int]([0, 3])
+description = "Учи английские действия: выручать, делиться, базарить, гулять по району и кормить голубя. Переводи слова и фразы целиком."
+instruction = "Найди перевод действия"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

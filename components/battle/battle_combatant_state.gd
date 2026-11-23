@@ -39,7 +39,10 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 
 
 func summon(content: PetData, owner_magic: float) -> void:
-	configure(content.actor, [content.actor.max_health], 0)
+	# Health is fixed at summoning; later offensive scaling must not heal or wound the pet.
+	var stats: EnemyData = content.actor.duplicate() as EnemyData
+	stats.max_health += floori(owner_magic * content.magic_scaling)
+	configure(stats, [stats.max_health], 0)
 	summon_data = content
 	refresh_magic_scaling(owner_magic)
 

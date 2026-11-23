@@ -130,7 +130,7 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 			SkillEffectData.Kind.SUMMON:
 				title = "Призыв питомца"
 				value = "1"
-				details = "Призывает питомца «%s»: его сила и интеллект зависят от вашего интеллекта. Он атакует после верного ответа и принимает удары врагов." % skill.pet.display_name
+				details = "Призывает питомца «%s»: его здоровье, сила и интеллект зависят от вашего интеллекта. Здоровье определяется при призыве. Он атакует после верного ответа и принимает удары врагов." % skill.pet.display_name
 				metric = "pets"
 				meaning = "Один питомец"
 		var icon: Texture2D = effect_icon(effect)

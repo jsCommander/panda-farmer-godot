@@ -341,33 +341,33 @@ func _check_pet_statuses_and_snapshots() -> void:
 	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 	var actor: BattleCombatantState = spawned.state.actor(Constants.BATTLE_PET_SLOT)
-	story.check(actor == spawned.state.player.pet and actor.health == 10 and actor.attack_power() == 5,
+	story.check(actor == spawned.state.player.pet and actor.health == 13 and actor.attack_power() == 5,
 		"The pet slot contains the same ordinary combatant, with three owner magic added through permanent buffs")
 	var poisoned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	story.check(poisoned.state.player.pet.health == 8 and poisoned.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
+	story.check(poisoned.state.player.pet.health == 11 and poisoned.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
 		"The shared damage and status paths wound and poison the pet")
 	var shielded: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
-	story.check(shielded.state.player.pet.health == 10 and shielded.state.player.pet.shield_amount() == 0
+	story.check(shielded.state.player.pet.health == 13 and shielded.state.player.pet.shield_amount() == 0
 		and shielded.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
 		"A pet-targeted heal restores 20% of its own maximum HP without triggering poison")
 	var boosted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
 	story.check(boosted.state.player.pet.attack_power() == 7 and boosted.state.player.pet.shield_amount() == 0
-		and boosted.state.player.pet.health == 10 and boosted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
+		and boosted.state.player.pet.health == 13 and boosted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
 		"A pet-targeted modifier adds to scaled strength without advancing poison")
 	var assisted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(assisted.state.enemies[0].health == 89 and assisted.state.player.pet.attack_power() == 7
-		and assisted.state.player.pet.health == 9 and assisted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 1,
+		and assisted.state.player.pet.health == 12 and assisted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 1,
 		"The boosted pet attacks after the player's two damage, then its poison ticks once")
 	var expired: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(expired.state.enemies[0].health == 80 and expired.state.player.pet.attack_power() == 5,
 		"The second boosted attack spends the last temporary modifier turn without removing the summoning buffs")
-	story.check(actor.health == 10 and actor.statuses.size() == 2 and actor.timed_statuses().is_empty()
+	story.check(actor.health == 13 and actor.statuses.size() == 2 and actor.timed_statuses().is_empty()
 		and actor.attack_power() == 5,
 		"Later pet damage and temporary statuses never mutate an earlier snapshot with its hidden summoning buffs")
 	actor.health = 1
-	story.check(simulation.snapshot().player.pet.health == 8 and content.actor.strength == 2,
+	story.check(simulation.snapshot().player.pet.health == 11 and content.actor.strength == 2 and content.actor.max_health == 10,
 		"Changing a pet snapshot cannot alter live health or shared summon content")
-	story.check(not simulation.can_use_skill(1) and simulation.snapshot().player.pet.health == 8,
+	story.check(not simulation.can_use_skill(1) and simulation.snapshot().player.pet.health == 11,
 		"An injured pet still prevents resummoning; healing requires its own paid effect")
 
 
@@ -476,7 +476,7 @@ func _check_wave_preserves_allies_and_charge() -> void:
 	_check_health_playback(before, next)
 	story.check(next.state.wave_index == 1 and next.state.player.health == 17
 		and next.state.player.pet != null and next.state.player.pet.health == 5
-		and next.state.player.pet.data == content.actor,
+		and next.state.player.pet.data == before.player.pet.data and content.actor.max_health == 8,
 		"Clearing a wave retains the wounded panda and its already summoned wounded pet")
 	story.check(next.state.charges == [0, 1, 3, 1] and next.state.combo == 2
 		and next.state.successful_turns == 3 and simulation.is_skill_ready(2),

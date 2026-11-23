@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/ushanka.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "district_ushanka"
+display_name = "Гаражная ушанка"
+description = "Универсальная броня: большой запас здоровья и обе защиты без усиления урона."
+price = 360
+texture = ExtResource("art")
+offset = Vector2(17.6485, -34.5555)
+item_scale = Vector2(0.793269, 0.478723)
+hide_ears = true
+health_bonus = 16
+physical_defense_bonus = 6
+magic_defense_bonus = 6

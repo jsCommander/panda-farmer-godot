@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_shield_1.tres" id="shield"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lava_obsidian_barrier"
+display_name = "Обсидиановая заслонка"
+description = "Подними обсидиановую заслонку: она полностью блокирует одну входящую атаку."
+price = 300
+slot = ExtResource("slot")
+effect_type = 2
+icon_texture = ExtResource("art")
+effects = Array[ExtResource("effect")]([ExtResource("shield")])

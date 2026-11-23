@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_power_strike_1.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/slag_fist.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="spark"]
+[resource]
+script = ExtResource("data")
+id = "lava_slag_fist"
+display_name = "Шлаковый кулак"
+description = "Тяжёлый базальтовый кулак наносит двойной физический удар."
+price = 280
+slot = ExtResource("slot")
+icon_texture = ExtResource("art")
+effects = Array[ExtResource("effect")]([ExtResource("hit")])
+hit_scene = ExtResource("particles")
+hit_texture = ExtResource("spark")

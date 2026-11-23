@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "district_math_coins"
+text = "У кореша 7 монет, у тебя 3. Сколько скинули вместе?"
+correct_answer = "10"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "district_math_change"
+text = "Было 10 монет, на семки ушло 4. Сколько осталось?"
+correct_answer = "6"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "district_math_pigeons"
+text = "У лавки 5 голубей. Прилетели ещё 3. Сколько теперь?"
+correct_answer = "8"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "district_math_buddies"
+text = "Во дворе 9 пацанов, двое ушли домой. Сколько осталось?"
+correct_answer = "7"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "district_math_shoes"
+text = "У каждого из двух корешей по 2 кроссовка. Сколько кроссовок?"
+correct_answer = "4"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "district_math_seeds"
+text = "В двух кульках по 5 семечек. Сколько семечек всего?"
+correct_answer = "10"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "district_math_garages"
+text = "Слева 8 гаражей, справа 4. Сколько гаражей всего?"
+correct_answer = "12"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "district_math_cups"
+text = "Для компании взяли 6 кружек и ещё 3. Сколько кружек?"
+correct_answer = "9"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "district_math_snowballs"
+text = "Слепили 15 снежков, бросили 4. Сколько осталось?"
+correct_answer = "11"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "district_math_benches"
+text = "Во дворе 7 лавок, поставили ещё 6. Сколько стало?"
+correct_answer = "13"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "district_math_caps"
+text = "В коробке 18 кепок, 4 раздали своим. Сколько осталось?"
+correct_answer = "14"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "district_math_steps"
+text = "До лавки 20 шагов, пацан прошёл 5. Сколько ещё идти?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "district_math_stripes"
+text = "На каждом из двух рукавов по 3 полоски. Сколько полосок?"
+correct_answer = "6"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "district_math_windows"
+text = "В двух рядах панельки по 5 окон. Сколько окон?"
+correct_answer = "10"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "district_math_sacks"
+text = "Кореш принёс 9 кульков семок, ты ещё 7. Сколько всего?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "district_math_flock"
+text = "На крыше 12 голубей, прилетели ещё 5. Сколько стало?"
+correct_answer = "17"
+[resource]
+script = ExtResource("topic")
+id = "district_math"
+title = "Скидываемся на семки"
+tags = Array[int]([5, 6])
+description = "Счёт в пределах двадцати на дворовых задачках: мелочь, семки, пацаны и голуби. Умножение только на два и пять."
+instruction = "Посчитай и выбери число"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lava_adj_hot_lava"
+text = "горячая лава"
+correct_answer = "hot lava"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lava_adj_cold_stone"
+text = "холодный камень"
+correct_answer = "a cold stone"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lava_adj_hard_basalt"
+text = "твёрдый базальт"
+correct_answer = "hard basalt"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lava_adj_soft_ash"
+text = "мягкий пепел"
+correct_answer = "soft ash"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lava_adj_bright_spark"
+text = "яркая искра"
+correct_answer = "a bright spark"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lava_adj_dark_crater"
+text = "тёмный кратер"
+correct_answer = "a dark crater"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lava_adj_heavy_hammer"
+text = "тяжёлый молот"
+correct_answer = "a heavy hammer"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lava_adj_light_stone"
+text = "лёгкий камень"
+correct_answer = "a light stone"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lava_adj_red_flame"
+text = "красное пламя"
+correct_answer = "a red flame"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lava_adj_black_coal"
+text = "чёрный уголь"
+correct_answer = "black coal"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lava_adj_dry_ground"
+text = "сухая земля"
+correct_answer = "dry ground"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lava_adj_wet_stone"
+text = "мокрый камень"
+correct_answer = "a wet stone"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lava_adj_high_mountain"
+text = "высокая гора"
+correct_answer = "a high mountain"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lava_adj_low_fence"
+text = "низкий забор"
+correct_answer = "a low fence"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lava_adj_dangerous_path"
+text = "опасная тропа"
+correct_answer = "a dangerous path"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lava_adj_safe_bridge"
+text = "безопасный мост"
+correct_answer = "a safe bridge"
+[resource]
+script = ExtResource("topic")
+id = "lava_adjectives"
+title = "Жарко и твёрдо"
+tags = Array[int]([0, 2])
+description = "Переводи целые фразы о вулканическом острове: горячая лава, твёрдый базальт, яркая искра и безопасный мост."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

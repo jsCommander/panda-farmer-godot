@@ -76,6 +76,8 @@ func _run() -> void:
 	await _check_correct_answer()
 	await story.reset_case("wrong_answer")
 	await _check_wrong_answer()
+	await story.reset_case("six_monsters_keep_statuses_readable")
+	await _check_six_monsters_keep_statuses_readable()
 	await story.reset_case("defeated_enemy_remains")
 	await _check_defeated_enemy_remains()
 	await story.reset_case("use_charged_skill")
@@ -86,6 +88,8 @@ func _run() -> void:
 	await _check_summon_pet()
 	await story.reset_case("pet_takes_hit")
 	await _check_pet_takes_hit()
+	await story.reset_case("pet_survives_late_hit")
+	await _check_pet_survives_late_hit()
 	await story.reset_case("pet_lifecycle_and_statuses")
 	await _check_pet_lifecycle_and_statuses()
 	await story.reset_case("enemy_poison")
@@ -118,8 +122,8 @@ func _run() -> void:
 	await _check_next_wave_keeps_health()
 	await story.reset_case("boss_changes_form")
 	await _check_boss_changes_form()
-	await story.reset_case("boss_has_ordinary_guards")
-	await _check_boss_has_ordinary_guards()
+	await story.reset_case("boss_party_keeps_statuses_readable")
+	await _check_boss_party_keeps_statuses_readable()
 	await story.reset_case("defeat_and_retry")
 	await _check_defeat_and_retry()
 	await story.reset_case("skill_preserves_status_timers")
@@ -138,9 +142,6 @@ func _check_correct_answer() -> void:
 	story.check(story.battle.enemy_health[0] == 45, "Correct answer deals the player's five damage to the 50-HP enemy")
 	story.check(story.battle.player_health == 5 and story.battle.correct_answers == 1, "A correct answer does not cause an enemy counterattack")
 	story.check(not story.battle_ui.answers.buttons[0].disabled, "Answer controls unlock for the next question")
-	story.check(story.battle.player.shadow.scale == Vector2(1, 0.25)
-		and story.battle.enemies[0].shadow.scale == Vector2(1, 0.25),
-		"Ordinary fighters keep the scene's authored flattened ground shadows")
 	await story.capture("after-correct-answer")
 
 
@@ -152,11 +153,133 @@ func _check_wrong_answer() -> void:
 	story.check(not story.battle_ui.answers.buttons[0].disabled, "Player can continue answering after the counterattack")
 
 
+func _check_six_monsters_keep_statuses_readable() -> void:
+	var authored: Array[EnemyData] = [DR.enemies["forest_goblin"], DR.enemies["forest_goblin"],
+		DR.enemies["district_gopnik"], DR.enemies["district_gopnik"],
+		DR.enemies["ocean_crab"], DR.enemies["ocean_crab"]]
+	var pack: Array[EnemyData] = []
+	for source: EnemyData in authored:
+		var actor: EnemyData = source.duplicate() as EnemyData
+		actor.skills = [_party_status_skill(pack.size() == 1)]
+		pack.append(actor)
+	await story.start_battle(StoryBattle.level([StoryBattle.wave(pack)]))
+	await story.answer(false)
+	_check_status_panels(4)
+	await story.capture("six-monsters-four-statuses")
+	await story.answer(false)
+	_check_status_panels(6)
+	await story.capture("six-monsters-six-statuses")
+	await story.click(story.battle_ui.menu_button)
+	var pause: BaseDialog = story.battle.dialog_manager.current_dialog
+	await story.click(pause.get_node("%RestartButton") as Button)
+	await story.battle_idle()
+	for fighter: BattleFighter in story.battle.enemies:
+		story.check(not fighter.status_effects.visible, "Restart clears the previous battle's status panels")
+
+
+func _party_status_skill(periodic: bool) -> SkillData:
+	var skill: SkillData = DR.skills["warrior_strike"].duplicate() as SkillData
+	skill.id = "fixture_party_periodic" if periodic else "fixture_party_modifiers"
+	skill.ordinary_attack = false
+	skill.ranged = true
+	skill.effects = []
+	if periodic:
+		for kind: SkillEffectData.Kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN]:
+			var effect: SkillEffectData = SkillEffectData.new()
+			effect.id = "fixture_periodic_%d" % kind
+			effect.display_name = "Periodic status"
+			effect.kind = kind
+			effect.target = SkillEffectData.Target.ALL_ALLIES
+			effect.magnitude = 0.1
+			effect.duration = 4
+			skill.effects.append(effect)
+	else:
+		var stats: Array[Constants.CombatStat] = [Constants.CombatStat.STRENGTH,
+			Constants.CombatStat.PHYSICAL_DEFENSE, Constants.CombatStat.MAGIC,
+			Constants.CombatStat.MAGIC_DEFENSE]
+		for index: int in stats.size():
+			var effect: SkillEffectData = SkillEffectData.new()
+			effect.id = "fixture_modifier_%d" % index
+			effect.display_name = "Stat modifier"
+			effect.kind = SkillEffectData.Kind.MODIFY_STAT
+			effect.target = SkillEffectData.Target.ALL_ALLIES
+			effect.magnitude = 0.3
+			effect.duration = 4
+			effect.modified_stat = stats[index]
+			effect.modifier_sign = 1 if index < 2 else -1
+			skill.effects.append(effect)
+	return skill
+
+
+func _check_status_panels(count: int) -> void:
+	var snapshot: BattleSimulationState = story.battle.simulation.snapshot()
+	for index: int in story.battle.enemies.size():
+		var fighter: BattleFighter = story.battle.enemies[index]
+		if not fighter.is_visible_in_tree():
+			continue
+		var grid: GridContainer = fighter.status_effects.statuses
+		var badges: int = 0
+		for child: Node in grid.get_children():
+			var badge: StatusBadge = child as StatusBadge
+			if not badge.visible:
+				continue
+			badges += 1
+		story.check(badges == count and snapshot.enemies[index].timed_statuses().size() == count,
+			"Every living enemy shows the actual timed effects from real counterattack playback")
+		var panel: Rect2 = grid.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, grid.size)
+		for other: BattleFighter in story.battle.enemies:
+			var hp: HealthDisplay = other.health_display
+			if not hp.is_visible_in_tree():
+				continue
+			var health: Rect2 = hp.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, hp.size)
+			story.check(not panel.intersects(health), "A status panel overlaps no fighter's HP card")
+		for button: Button in story.battle_ui.answers.buttons:
+			var answer_bounds: Rect2 = button.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, button.size)
+			story.check(not panel.intersects(answer_bounds), "The six-enemy formation keeps status rows below the answer controls")
+
+
+func _check_boss_party_keeps_statuses_readable() -> void:
+	var authored: CampaignLevelData = DR.level_by_id("forest_boss")
+	story.check(authored.waves.size() == 3 and authored.waves[0].enemies.size() == 3,
+		"The authored boss encounter has three phases and opens with two ordinary guards")
+	var pack: Array[EnemyData] = []
+	var guards: int = 0
+	for source: EnemyData in authored.waves[2].enemies:
+		var actor: EnemyData = source.duplicate() as EnemyData
+		actor.skills = [_party_status_skill(actor.role != Constants.EnemyRole.BOSS and guards == 1)]
+		if actor.role != Constants.EnemyRole.BOSS:
+			guards += 1
+		pack.append(actor)
+	await story.start_battle(StoryBattle.level([StoryBattle.wave(pack)]))
+	var goblin: int = story.enemy_slot("forest_goblin")
+	var boss: int = story.enemy_slot("forest_phase_3")
+	if not story.check(story.battle.alive_count() == 5 and goblin >= 0
+		and story.enemy_slot("forest_mushroom_round") >= 0 and boss == 4,
+		"One focused wave displays the authored boss with four ordinary zone guards"):
+		return
+	var before: int = story.battle.enemy_health[goblin]
+	await story.answer()
+	var attack: BattleSimulationResult.SkillUsed = story.last_result.events[0] as BattleSimulationResult.SkillUsed
+	story.check(story.battle.enemy_health[goblin] < before and story.battle.enemy_health[boss] == 22
+		and attack != null and attack.target_slots == [goblin],
+		"The real answer targets and damages the ordinary guard independently of the boss")
+	await story.answer(false)
+	_check_status_panels(4)
+	await story.answer(false)
+	_check_status_panels(6)
+	await story.capture("boss-party-six-statuses")
+
+
 func _check_defeated_enemy_remains() -> void:
+	var glowing: EnemyData = StoryBattle.enemy(5)
+	glowing.aura = DR.enemies["district_phase_3"].aura
 	await story.start_battle(StoryBattle.level([
-		StoryBattle.wave([StoryBattle.enemy(5), StoryBattle.enemy(10)])]))
+		StoryBattle.wave([glowing, StoryBattle.enemy(10)])]))
 	var first: BattleFighter = story.battle.get_node("%Enemy1") as BattleFighter
 	var second: BattleFighter = story.battle.get_node("%Enemy2") as BattleFighter
+	story.check(first.aura.is_visible_in_tree() and first.aura.shape.texture == glowing.aura.texture
+		and not second.aura.visible, "An ordinary mob displays its data-selected aura without giving it to its neighbour")
+	await story.capture("ordinary-mob-aura")
 	await story.answer()
 	story.check(story.battle.enemy_health[0] == 0 and story.battle.enemy_health[1] == 10
 		and story.battle.state == Constants.BattleState.AWAITING_ANSWER,
@@ -166,6 +289,7 @@ func _check_defeated_enemy_remains() -> void:
 		and not first.clickable.input_pickable and is_equal_approx(first.visual.modulate.a, 1.0)
 		and rig.artwork.texture == DR.enemies["forest_goblin"].defeated_texture,
 		"A defeated enemy remains opaque in its authored resting pose, with no HP or input")
+	story.check(not first.aura.visible, "Defeating a glowing mob removes its aura with its HP display")
 	story.check(second.is_visible_in_tree() and is_equal_approx(second.visual.modulate.a, 1.0),
 		"The living enemy stays fully visible")
 	await story.answer()
@@ -183,6 +307,8 @@ func _check_defeated_enemy_remains() -> void:
 		and first.is_visible_in_tree() and second.is_visible_in_tree()
 		and is_equal_approx(first.visual.modulate.a, 1.0) and is_equal_approx(second.visual.modulate.a, 1.0),
 		"Retry restores both enemy slots with full opacity")
+	story.check(first.aura.is_visible_in_tree() and not second.aura.visible,
+		"Retry restores only the aura selected by each mob's data")
 
 
 func _check_use_charged_skill() -> void:
@@ -221,10 +347,10 @@ func _check_summon_pet() -> void:
 	await story.answer()
 	story.check(not story.skill_card("tactic").disabled, "The fourth correct answer readies the support summon")
 	await story.use_skill("tactic")
-	story.check(story.battle.pet != null and story.battle.pet.health == 3
+	story.check(story.battle.pet != null and story.battle.pet.health == 8
 		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0
 		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
-		"Summon creates a three-HP pet whose strength and magic include the owner's five magic")
+		"Summon creates an eight-HP pet whose health, strength and magic include the owner's five magic")
 	var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 	story.check(visual.visible, "Summoned pet is actually displayed on the battlefield")
 	await story.capture("summoned-pet")
@@ -276,11 +402,34 @@ func _check_pet_takes_hit() -> void:
 		await story.answer()
 	await story.use_skill("tactic")
 	await story.answer(false)
-	story.check(story.battle.pet.health == 2 and story.battle.player_health == 5,
+	story.check(story.battle.pet.health == 7 and story.battle.player_health == 5,
 		"Living pet takes one damage from strength 2 minus its physical defense 1 instead of the player")
 	var hit: BattleSimulationResult.HealthChanged = story.last_result.events[1] as BattleSimulationResult.HealthChanged
 	story.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 1,
 		"The simulation's health event identifies the pet as the victim")
+
+
+func _check_pet_survives_late_hit() -> void:
+	PD.player.magic = 10
+	PD.player.skill_slot("tactic").skill = DR.skills["district_yard_pigeon"]
+	story.refresh_player()
+	var level: CampaignLevelData = preload("res://game_data/campaign/levels/district_nouns.tres").duplicate() as CampaignLevelData
+	level.waves = [StoryBattle.wave([preload("res://game_data/enemy/district/gopnik.tres")])]
+	await story.start_battle(level)
+	for answer: int in 4:
+		await story.answer()
+	await story.use_skill("tactic")
+	var visual: BattleFighter = story.battle.pet_visual
+	story.check(story.battle.pet.health == 13 and visual.health_display.value_label.text == "13"
+		and visual.health_display.tooltip_text == "Здоровье: 13 из 13",
+		"The real summon control and health display use thirteen HP for a ten-intellect pigeon")
+	await story.capture("pigeon-scaled-health")
+	await story.answer(false)
+	story.check(story.battle.pet != null and story.battle.pet.health == 6 and story.battle.player_health == 5
+		and visual.is_visible_in_tree() and visual.health_display.value_label.text == "6"
+		and visual.health_display.tooltip_text == "Здоровье: 6 из 13",
+		"The pigeon remains alive and visible after a real late-zone hit, with its runtime maximum in the health tooltip")
+	await story.capture("pigeon-survives-district-hit")
 
 
 func _check_pet_lifecycle_and_statuses() -> void:
@@ -292,18 +441,14 @@ func _check_pet_lifecycle_and_statuses() -> void:
 	boost.skill = DR.skills["summoner_pet_strength"]
 	boost.threshold = 1
 	PD.player.skill_slots[1] = boost
-	await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200, 4)])]))
 	await story.answer()
 	await story.use_skill("tactic")
 	var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 	var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
 	story.check(visual.scene_file_path == "res://components/fighter/battle_fighter.tscn"
-		and visual.health_display.value_label.text == "3" and rig.artwork.texture == summon.skill.pet.actor.texture,
+		and visual.health_display.value_label.text == "8" and rig.artwork.texture == summon.skill.pet.actor.texture,
 		"The summoned actor uses the shared fighter scene, health display and resource-selected rig")
-	story.check(rig.artwork.position == Vector2(-192, -480) and not rig.artwork.centered
-		and visual.overhead.position == Vector2(0, -260) and visual.shadow.scale == Vector2(0.55, 0.14)
-		and visual.health_anchor.scale == Vector2(0.8, 0.8),
-		"The shared fighter preserves the authored pet artwork, overhead, shadow and health geometry")
 	story.check(story.battle.pet.statuses.size() == 2 and story.battle.pet.timed_statuses().is_empty()
 		and not visual.status_effects.is_visible_in_tree(),
 		"The summoned pet uses hidden permanent summoning buffs without displaying status badges")
@@ -312,14 +457,14 @@ func _check_pet_lifecycle_and_statuses() -> void:
 		and visual.status_effects.is_visible_in_tree(),
 		"The pet-strength attack raises pet strength by 50% and shows its paid buff alongside hidden summoning bonuses")
 	await story.answer(false)
-	story.check(story.battle.pet.health == 2 and visual.health_display.value_label.text == "2",
-		"The pet immediately loses one whole HP when a positive hit is reduced below one by its defense")
+	story.check(story.battle.pet.health == 5 and visual.health_display.value_label.text == "5",
+		"The scaled pet immediately loses three HP from strength four minus its defense one")
 	await story.answer(false)
-	story.check(story.battle.pet.health == 1 and visual.health_display.value_label.text == "1"
+	story.check(story.battle.pet.health == 2 and visual.health_display.value_label.text == "2"
 		and story.battle.player_health == 5,
 		"Pet damage updates the same health display while leaving the protected player untouched")
 	await story.answer()
-	story.check(story.skill_card("tactic").disabled and story.battle.pet.health == 1,
+	story.check(story.skill_card("tactic").disabled and story.battle.pet.health == 2,
 		"An injured living pet prevents resummoning instead of evolving or healing for free")
 	await story.answer(false)
 	story.check(story.battle.pet == null and not visual.is_visible_in_tree()
@@ -327,12 +472,12 @@ func _check_pet_lifecycle_and_statuses() -> void:
 		"The common actor-defeat path hides the pet without transferring excess damage")
 	await story.use_skill("tactic")
 	rig = visual.visual.get_child(0) as IllustratedRig
-	story.check(story.battle.pet.health == 3 and rig.artwork.texture == summon.skill.pet.actor.texture
+	story.check(story.battle.pet.health == 8 and rig.artwork.texture == summon.skill.pet.actor.texture
 		and visual.is_visible_in_tree(), "After defeat, the charged summon creates a new pet with the same authored artwork")
 	for hit: int in 3:
 		await story.answer(false)
 	await story.answer(false)
-	story.check(story.battle.player_health == 4 and not visual.is_visible_in_tree(),
+	story.check(story.battle.player_health == 1 and not visual.is_visible_in_tree(),
 		"The next enemy action targets the remaining player without reviving the pet visual")
 
 
@@ -553,15 +698,15 @@ func _check_gpu_attack_and_form_effects() -> void:
 
 
 func _check_phase_particle_scenes() -> void:
-	var boss: EnemyData = StoryBattle.enemy(5)
-	var next_form: EnemyData = StoryBattle.enemy(20)
+	var boss: EnemyData = DR.enemies["forest_boss"].duplicate() as EnemyData
+	var next_form: EnemyData = DR.enemies["forest_phase_2"].duplicate() as EnemyData
 	var helper: EnemyData = StoryBattle.enemy(10)
+	boss.max_health = 5
+	next_form.max_health = 20
 	boss.skills = [DR.skills["warrior_strike"]]
 	boss.physical_defense = 0
-	boss.role = Constants.EnemyRole.BOSS
 	boss.arrival_particle = HEAL_LEAF
 	next_form.skills = [DR.skills["warrior_strike"]]
-	next_form.role = Constants.EnemyRole.BOSS
 	next_form.arrival_particle = HEAL_SPARKLE
 	await story.start_battle(StoryBattle.level([StoryBattle.wave([boss]), StoryBattle.wave([next_form, helper])]))
 	_observe_particles()
@@ -844,6 +989,7 @@ func _check_boss_changes_form() -> void:
 	var boss: EnemyData = DR.enemies["forest_boss"].duplicate() as EnemyData
 	var second: EnemyData = DR.enemies["forest_phase_2"].duplicate() as EnemyData
 	var third: EnemyData = DR.enemies["forest_phase_3"].duplicate() as EnemyData
+	second.aura = DR.enemies["district_phase_3"].aura
 	for form: EnemyData in [boss, second, third]:
 		form.max_health = 5
 		form.physical_defense = 0
@@ -855,6 +1001,8 @@ func _check_boss_changes_form() -> void:
 	var slot: int = story.enemy_slot("forest_boss")
 	if not story.check(slot >= 0, "Boss is present in the battle"):
 		return
+	var visual: BattleFighter = story.battle.enemies[slot]
+	story.check(not visual.aura.visible, "The first boss form has no aura when none is authored")
 	await story.answer(false)
 	await story.answer()
 	var current: EnemyData = story.battle.enemy_data(slot)
@@ -862,15 +1010,17 @@ func _check_boss_changes_form() -> void:
 		and story.battle.player_health == 4 and story.battle.wave_index == 1,
 		"First defeat starts the second wave without healing the player")
 	story.check(story.battle.enemy_money_earned == 0 and story.result_dialog() == null, "Intermediate form gives neither final bounty nor victory")
-	var visual: BattleFighter = story.battle.get_node("%%Enemy%d" % (slot + 1)) as BattleFighter
 	story.check(visual.is_visible_in_tree() and is_equal_approx(visual.visual.modulate.a, 1.0),
 		"The boss's next form remains fully visible")
+	story.check(visual.aura.is_visible_in_tree() and visual.aura.shape.texture == second.aura.texture,
+		"The incoming form activates its own data-selected aura")
 	await story.capture("boss-second-form")
 	await story.answer()
 	current = story.battle.enemy_data(slot)
 	story.check(current != null and current.id == "forest_phase_3"
 		and story.battle.player_health == 4 and story.battle.wave_index == 2,
 		"Second defeat starts the third wave without healing")
+	story.check(not visual.aura.visible, "Changing to a form without an aura clears the previous form's effect")
 	await story.answer()
 	story.check(story.battle.state == Constants.BattleState.VICTORY and story.result_dialog() != null, "Only defeating the final form completes the battle")
 	story.check(story.battle.enemy_money_earned == third.money_reward, "Only the last form gives the boss bounty")
@@ -878,26 +1028,6 @@ func _check_boss_changes_form() -> void:
 	story.check(visual.is_visible_in_tree() and rig.artwork.texture == third.defeated_texture
 		and not visual.health_display.is_visible_in_tree(), "The final defeated boss remains behind the result dialog")
 	await story.capture("boss-final-defeated")
-
-
-func _check_boss_has_ordinary_guards() -> void:
-	await story.start_battle(DR.level_by_id("forest_boss"))
-	story.check(story.battle.alive_count() == 3 and story.battle.waves.size() == 3,
-		"The first authored boss wave contains two ordinary guards")
-	var goblin: int = story.enemy_slot("forest_goblin")
-	var mushroom: int = story.enemy_slot("forest_mushroom_round")
-	var boss: int = story.enemy_slot("forest_boss")
-	if not story.check(goblin >= 0 and mushroom >= 0 and boss >= 0, "The guards reuse the zone's reduced monster roster"):
-		return
-	var helper: BattleFighter = story.battle.get_node("%%Enemy%d" % (goblin + 1)) as BattleFighter
-	story.check(helper.visible, "The ordinary guard appears through real wave playback")
-	await story.capture("boss-with-helpers")
-	var before: int = story.battle.enemy_health[goblin]
-	await story.answer()
-	story.check(story.battle.enemy_health[goblin] < before
-		and story.battle.enemy_health[boss] == 14, "Player damages the guard independently of the boss")
-	var attack: BattleSimulationResult.SkillUsed = story.last_result.events[0] as BattleSimulationResult.SkillUsed
-	story.check(attack != null and attack.target_slots == [goblin], "Simulation selects the guard as a normal attack target")
 
 
 func _check_defeat_and_retry() -> void:

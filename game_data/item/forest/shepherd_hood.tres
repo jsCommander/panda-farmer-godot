@@ -13,5 +13,5 @@ physical_defense_bonus = 1
 magic_defense_bonus = 1
 health_bonus = 6
 hide_ears = true
-item_scale = Vector2(0.9, 0.9)
-offset = Vector2(0, -20)
+item_scale = Vector2(0.793269, 0.694981)
+offset = Vector2(17.6485, -37.8056)

@@ -17,7 +17,6 @@ description = "Лесной танк: много здоровья и физич�
 zone_id = "forest"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
-overhead_offset = Vector2(0, -280)
 skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
 max_health = 12
 strength = 1

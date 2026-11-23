@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "district_adj_calm_guy"
+text = "спокойный пацан"
+correct_answer = "a calm guy"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "district_adj_local_buddy"
+text = "местный кореш"
+correct_answer = "a local buddy"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "district_adj_cool_outfit"
+text = "крутой прикид"
+correct_answer = "a cool outfit"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "district_adj_quick_buddy"
+text = "шустрый кореш"
+correct_answer = "a quick buddy"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "district_adj_strong_guy"
+text = "крепкий пацан"
+correct_answer = "a strong guy"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "district_adj_noisy_group"
+text = "шумная компания"
+correct_answer = "a noisy group"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "district_adj_quiet_yard"
+text = "тихий двор"
+correct_answer = "a quiet yard"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "district_adj_gray_house"
+text = "серый дом"
+correct_answer = "a gray house"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "district_adj_cold_bench"
+text = "холодная лавка"
+correct_answer = "a cold bench"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "district_adj_wet_sneakers"
+text = "мокрые кроссы"
+correct_answer = "wet sneakers"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "district_adj_dirty_sweatpants"
+text = "грязные треники"
+correct_answer = "dirty sweatpants"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "district_adj_clean_tracksuit"
+text = "чистая спортивка"
+correct_answer = "a clean tracksuit"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "district_adj_old_garage"
+text = "старый гараж"
+correct_answer = "an old garage"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "district_adj_new_cap"
+text = "новая кепка"
+correct_answer = "a new cap"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "district_adj_warm_earflap_hat"
+text = "тёплая ушанка"
+correct_answer = "a warm earflap hat"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "district_adj_slippery_path"
+text = "скользкая дорожка"
+correct_answer = "a slippery path"
+[resource]
+script = ExtResource("topic")
+id = "district_adjectives"
+title = "Ровный разговор"
+tags = Array[int]([0, 2])
+description = "Переводи целые фразы о дворе и компании: спокойный пацан, крутой прикид, мокрые кроссы и тёплая ушанка."
+instruction = "Найди перевод"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

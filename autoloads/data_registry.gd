@@ -36,6 +36,7 @@ func _ready() -> void:
 			enemies[entry.id] = entry
 			var errors: PackedStringArray = (entry as EnemyData).validate()
 			assert(errors.is_empty(), "Invalid enemy %s: %s" % [entry.id, "; ".join(errors)])
+	_validate_creature_artwork()
 	for entry: BaseGameData in _find_game_data_in_path("res://game_data/campaign/levels").values():
 		if entry is CampaignLevelData:
 			levels[entry.id] = entry
@@ -97,6 +98,33 @@ func zone_for_level(id: String) -> ZoneData:
 	return null
 
 # --- Private ---
+
+func _validate_creature_artwork() -> void:
+	var actors: Dictionary[EnemyData, int] = {}
+	var auras: Dictionary[AuraData, bool] = {}
+	for enemy: EnemyData in enemies.values():
+		actors[enemy] = Constants.BATTLE_NO_SLOT
+	for skill: SkillData in skills.values():
+		if skill.pet != null:
+			actors[skill.pet.actor] = Constants.BATTLE_PET_SLOT
+	for actor: EnemyData in actors:
+		if actor.aura != null and not auras.has(actor.aura):
+			var errors: PackedStringArray = actor.aura.validate()
+			assert(errors.is_empty(), "Invalid aura %s for %s: %s" % [actor.aura.resource_path, actor.id, "; ".join(errors)])
+			auras[actor.aura] = true
+		assert(actor.texture != null, "Creature requires artwork: " + actor.id)
+		var expected: Vector2i = BattleFighter.source_artwork_size(actor, actors[actor])
+		for texture: Texture2D in [actor.texture, actor.defeated_texture]:
+			if texture == null:
+				continue
+			var path: String = texture.resource_path
+			assert(texture.get_size() == Vector2(expected),
+				"Normalize creature PNG %s: expected canvas %s for %s" % [path, expected, actor.id])
+			var bounds: Rect2i = texture.get_image().get_used_rect()
+			assert((actor.role == Constants.EnemyRole.BOSS or bounds.position.y == 0) and bounds.end.y == expected.y
+				and absf(float(bounds.position.x + bounds.end.x - expected.x)) <= 1.0,
+				"Normalize creature PNG %s: centered art with its bottom on the ground is required; only enemy and pet poses fill the canvas height" % path)
+
 
 func _validate_skill_icons() -> void:
 	var owners: Dictionary[String, String] = {}

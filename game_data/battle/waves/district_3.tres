@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/gopnik.tres" id="w"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/seed_eater.tres" id="m"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/garage_bruiser.tres" id="t"]
+[resource]
+script = ExtResource("wave")
+enemies = Array[ExtResource("enemy")]([ExtResource("w"), ExtResource("m"), ExtResource("t")])

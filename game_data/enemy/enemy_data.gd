@@ -11,9 +11,7 @@ class_name EnemyData extends CharacterData
 ## Intact resting pose; required for active campaign enemies by the registry.
 @export var defeated_texture: Texture2D
 @export var tint: Color = Color.WHITE
-@export var overhead_offset: Vector2 = Vector2(0, -385)
-@export var impact_offset: Vector2 = Vector2(0, -120)
-@export var shadow_scale: Vector2 = Vector2(1, 0.25)
+@export var aura: AuraData
 @export var skills: Array[SkillData] = []
 ## With two skills, use the first attack normally and the second by this rule.
 @export var special_rule: Constants.EnemySpecialRule = Constants.EnemySpecialRule.ALTERNATE

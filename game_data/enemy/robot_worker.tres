@@ -23,4 +23,3 @@ physical_defense = 1
 magic_defense = 0
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
-overhead_offset = Vector2(0, -280)

@@ -42,33 +42,27 @@ scale = Vector2(0.68, 0.68)
 
 [node name="Enemy1" parent="Arena" index="2" unique_id=808748217 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(950, 642)
-scale = Vector2(0.68, 0.68)
+position = Vector2(950, 630)
 
 [node name="Enemy2" parent="Arena" index="3" unique_id=858755657 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(950, 932)
-scale = Vector2(0.68, 0.68)
+position = Vector2(950, 1000)
 
 [node name="Enemy3" parent="Arena" index="4" unique_id=1577880148 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1300, 642)
-scale = Vector2(0.68, 0.68)
+position = Vector2(1300, 630)
 
 [node name="Enemy4" parent="Arena" index="5" unique_id=534442725 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1300, 932)
-scale = Vector2(0.68, 0.68)
+position = Vector2(1300, 1000)
 
 [node name="Enemy5" parent="Arena" index="6" unique_id=1117840263 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1650, 642)
-scale = Vector2(0.68, 0.68)
+position = Vector2(1650, 630)
 
 [node name="Enemy6" parent="Arena" index="7" unique_id=1504182277 instance=ExtResource("fighter")]
 unique_name_in_owner = true
-position = Vector2(1650, 932)
-scale = Vector2(0.68, 0.68)
+position = Vector2(1650, 1000)
 
 [node name="HitStop" parent="Arena" index="8" instance=ExtResource("hit_stop")]
 unique_name_in_owner = true
@@ -77,8 +71,6 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 visible = false
 position = Vector2(620, 810)
-scale = Vector2(0.75, 0.75)
-health_scale = 0.8
 idle_height = 0.0
 attack_distance = 52.0
 

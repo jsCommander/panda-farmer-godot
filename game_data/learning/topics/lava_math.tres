@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lava_math_coal"
+text = "Уголёк собрал 6 углей и ещё 4. Сколько всего?"
+correct_answer = "10"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lava_math_stones"
+text = "Было 12 камней, для мостика взяли 5. Сколько осталось?"
+correct_answer = "7"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lava_math_sparks"
+text = "Над кратером 3 искры, взлетели ещё 5. Сколько стало?"
+correct_answer = "8"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lava_math_crystals"
+text = "На склоне 9 кристаллов, нашли ещё 4. Сколько всего?"
+correct_answer = "13"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lava_math_pairs"
+text = "В двух корзинках по 2 угля. Сколько углей всего?"
+correct_answer = "4"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lava_math_baskets"
+text = "В двух корзинках по 5 камней. Сколько камней всего?"
+correct_answer = "10"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lava_math_bridge"
+text = "Для мостика нужно 15 плит, уложили 6. Сколько ещё нужно?"
+correct_answer = "9"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lava_math_flames"
+text = "Горели 8 огоньков, два погасли. Сколько осталось гореть?"
+correct_answer = "6"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lava_math_lanterns"
+text = "На тропе 7 фонарей, поставили ещё 5. Сколько стало?"
+correct_answer = "12"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lava_math_cool"
+text = "Из 18 камней 7 уже остыли. Сколько ещё горячих?"
+correct_answer = "11"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lava_math_trail"
+text = "До лагеря 20 шагов, прошли 5. Сколько осталось?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lava_math_chunks"
+text = "В куче 8 кусков базальта и ещё 6 рядом. Сколько всего?"
+correct_answer = "14"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lava_math_guard"
+text = "У двух стражей по 3 каменных пластины. Сколько пластин?"
+correct_answer = "6"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lava_math_bags"
+text = "В трёх мешках по 5 углей. Сколько углей всего?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lava_math_embers"
+text = "Было 19 угольков, три погасли. Сколько светится?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lava_math_camp"
+text = "В лагерь принесли 9 камней утром и 8 вечером. Сколько всего?"
+correct_answer = "17"
+[resource]
+script = ExtResource("topic")
+id = "lava_math"
+title = "Счёт угольщика"
+tags = Array[int]([5, 6])
+description = "Счёт в пределах двадцати: угли, камни, искры и фонари. Простое сложение, вычитание и умножение на два и пять."
+instruction = "Посчитай и выбери число"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

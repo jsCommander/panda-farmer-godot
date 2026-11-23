@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_meteor_shower_1.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_meteor_shower_2.tres" id="burn"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/eruption.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="spark"]
+[resource]
+script = ExtResource("data")
+id = "lava_eruption"
+display_name = "Извержение"
+description = "Вулкан извергает лаву: мощный магический урон и долгий ожог всем врагам."
+price = 500
+slot = ExtResource("slot")
+ranged = true
+effect_type = 6
+icon_texture = ExtResource("art")
+effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("burn")])
+hit_scene = ExtResource("particles")
+hit_texture = ExtResource("spark")

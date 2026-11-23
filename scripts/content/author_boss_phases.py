@@ -9,6 +9,8 @@ GUARDS = {
     "ocean": ["ocean_puffer", "ocean_jelly", "ocean_crab"],
     "space": ["space_meteor", "space_crystal", "space_rover"],
     "necropolis": ["necropolis/skeleton", "necropolis/apprentice", "necropolis/bone_guard"],
+    "district": ["district/gopnik", "district/seed_eater", "district/garage_bruiser"],
+    "lava": ["lava/elemental", "lava/flame", "lava/basalt_guard"],
 }
 
 

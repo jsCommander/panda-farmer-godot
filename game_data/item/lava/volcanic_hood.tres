@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lava/volcanic_hood.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lava_volcanic_hood"
+display_name = "Капюшон пепельного странника"
+description = "Универсальная броня: большой запас здоровья и обе защиты без усиления урона."
+price = 410
+texture = ExtResource("art")
+offset = Vector2(17.6485, -61.9444)
+item_scale = Vector2(0.793269, 0.552147)
+hide_ears = true
+health_bonus = 18
+physical_defense_bonus = 7
+magic_defense_bonus = 7

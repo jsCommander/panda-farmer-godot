@@ -1,12 +1,26 @@
 class_name BattleFighter extends Node2D
 
+# --- Enums ---
+
+enum SizeKind { ENEMY, PET, BOSS }
+
+# --- Constants ---
+
+const FRAMES: Array[Vector2] = [Vector2(220, 160), Vector2(180, 140), Vector2(760, 480)]
+const ART_SCALES: Array[float] = [1.0 / 3.0, 1.0 / 3.0, 1.0]
+const AURA_FRAMES: Array[Vector2] = [Vector2(260, 190), Vector2(220, 170), Vector2(600, 520)]
+const HEALTH_SCALES: Array[float] = [0.68, 0.6, 0.8]
+const SHADOW_SCALES: Array[Vector2] = [Vector2(0.7, 0.17), Vector2(0.45, 0.11), Vector2(1.8, 0.35)]
+const STATUS_SCALE: float = 0.68
+const OVERHEAD_GAP: float = 12.0
+const HEALTH_OFFSET: Vector2 = Vector2(0, 10)
+
 # --- Signals ---
 
 signal selected(slot: int)
 
 # --- Exports ---
 
-@export var health_scale: float = 1.0
 @export var idle_height: float = 5.0
 @export var attack_distance: float = 0.0
 
@@ -25,6 +39,8 @@ signal selected(slot: int)
 @onready var overhead: Node2D = %Overhead
 @onready var status_effects: FighterStatus = %StatusEffects
 @onready var shadow: Polygon2D = %Shadow
+@onready var click_shape: CollisionShape2D = %ClickShape
+@onready var aura: FighterAura = %Aura
 
 # --- State ---
 
@@ -42,12 +58,14 @@ var _feedback: Tween
 var _health: int = 0
 var _spawn: Tween
 var _illustrated_rig: IllustratedRig
+var _frame: Vector2
+var _art_scale: float = 1.0
+var _aura_frame: Vector2 = Vector2(300, 400)
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	home_position = position
-	health_anchor.scale = Vector2.ONE * health_scale
 	# Keep keyboard input, but never show Godot's automatic shortcut tooltip.
 	answer_button.shortcut_in_tooltip = false
 	answer_button.tooltip_text = ""
@@ -62,23 +80,43 @@ func _on_selected() -> void:
 
 # --- Public ---
 
+static func boss_arrival_position(ground: Vector2) -> Vector2:
+	return ground + Vector2(0, -FRAMES[SizeKind.BOSS].y * 0.5)
+
+
+static func source_artwork_size(data: EnemyData, slot: int) -> Vector2i:
+	var kind: SizeKind = _size_kind(data, slot)
+	return Vector2i((FRAMES[kind] / ART_SCALES[kind]).round())
+
+
 func configure(data: EnemyData, slot: int) -> void:
 	_cancel_effects()
 	_data = data
 	_maximum_health = data.max_health
-	_impact_offset = data.impact_offset
+	var size_kind: SizeKind = _size_kind(data, slot)
+	_frame = FRAMES[size_kind]
+	_art_scale = ART_SCALES[size_kind]
+	_aura_frame = AURA_FRAMES[size_kind]
+	_impact_offset = Vector2(0, -_frame.y * 0.5)
 	_tint = data.tint
 	_slot = slot
+	scale = Vector2.ONE
 	shadow.color = Color(0.24, 0.35, 0.2, 0.13) if slot == Constants.BATTLE_PLAYER_SLOT else Color(0.08, 0.1, 0.08, 0.4)
-	shadow.scale = data.shadow_scale
+	shadow.scale = SHADOW_SCALES[size_kind]
+	health_anchor.position = HEALTH_OFFSET
+	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
+	status_effects.scale = Vector2.ONE * STATUS_SCALE
+	floating_feedback.scale = Vector2.ONE * STATUS_SCALE
+	click_shape.position = _impact_offset
+	click_shape.scale = _frame / Vector2(280, 260)
 	position = home_position
 	modulate = Color.WHITE
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
 	visual.modulate = data.tint
-	overhead.position = data.overhead_offset
-	shield.position = data.impact_offset
+	overhead.position = Vector2(0, -_frame.y - OVERHEAD_GAP)
+	shield.position = _impact_offset
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
@@ -87,7 +125,7 @@ func configure(data: EnemyData, slot: int) -> void:
 	visual.prepare(rig)
 	_illustrated_rig = rig as IllustratedRig
 	if _illustrated_rig != null:
-		_illustrated_rig.configure(data.texture)
+		_illustrated_rig.configure(data.texture, _frame, _art_scale)
 	shield.hide()
 	status_effects.clear()
 	show_statuses()
@@ -98,6 +136,7 @@ func configure(data: EnemyData, slot: int) -> void:
 	answer_button.hide()
 	set_selectable(false)
 	show_health(data.max_health)
+	set_aura(data.aura)
 	if idle_height > 0.0:
 		_idle = create_tween().set_loops()
 		_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -108,6 +147,7 @@ func configure(data: EnemyData, slot: int) -> void:
 func configure_player(stats: CharacterData) -> void:
 	_cancel_effects()
 	_data = null
+	_aura_frame = Vector2(300, 400)
 	_maximum_health = stats.max_health
 	_impact_offset = Vector2(0, -120)
 	_tint = Color.WHITE
@@ -120,6 +160,10 @@ func configure_player(stats: CharacterData) -> void:
 	visual.scale = Vector2.ONE
 	shadow.color = Color(0.24, 0.35, 0.2, 0.13)
 	shadow.scale = Vector2(1, 0.25)
+	health_anchor.position = Vector2(0, 22)
+	health_anchor.scale = Vector2.ONE
+	status_effects.scale = Vector2.ONE
+	floating_feedback.scale = Vector2.ONE
 	overhead.position = Vector2(0, -385)
 	shield.position = Vector2(0, -120)
 	for child: Node in visual.get_children():
@@ -138,6 +182,7 @@ func configure_player(stats: CharacterData) -> void:
 	health_display.show()
 	set_selectable(false)
 	show_health(stats.max_health)
+	set_aura(null)
 	_idle = create_tween().set_loops()
 	_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_idle.tween_property(visual, "position:y", -5.0, 0.9)
@@ -150,6 +195,10 @@ func set_selectable(enabled: bool) -> void:
 	clickable.input_pickable = _selectable
 	if not _selectable:
 		answer_button.release_focus()
+
+
+func set_aura(data: AuraData) -> void:
+	aura.display(data, _aura_frame)
 
 
 func set_boss_target(enabled: bool) -> void:
@@ -173,8 +222,9 @@ func show_health(current: int) -> void:
 	health_display.display(current, _maximum_health)
 	health_display.visible = current > 0
 	if _illustrated_rig != null:
-		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture)
+		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture, _frame, _art_scale)
 	if current == 0:
+		aura.clear()
 		status_effects.hide()
 		set_selectable(false)
 		answer_button.hide()
@@ -256,7 +306,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	# Fade the icon and number together without tinting the white font shadow.
 	floating_feedback.modulate = Color.WHITE
 	floating_label.add_theme_color_override("font_color", color.darkened(0.25))
-	floating_feedback.position.y = -190.0
+	floating_feedback.position.y = _impact_offset.y - 70.0
 	floating_feedback.show()
 	visual.modulate = _tint if hit else color.lightened(0.5)
 	if hit:
@@ -272,7 +322,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	# Counterattacks must not cancel the preceding block text's cleanup.
 	var text_duration: float = maxf(duration * 2.0, 0.45)
 	_feedback = create_tween().set_parallel(true)
-	_feedback.tween_property(floating_feedback, "position:y", -210.0, text_duration)
+	_feedback.tween_property(floating_feedback, "position:y", _impact_offset.y - 90.0, text_duration)
 	_feedback.tween_property(floating_feedback, "modulate:a", 0.0, text_duration * 0.5).set_delay(text_duration * 0.5)
 	_feedback.chain().tween_callback(func() -> void:
 		floating_feedback.hide()
@@ -283,10 +333,9 @@ func reset_effects() -> void:
 	_cancel_effects()
 
 
-func set_formation(point: Vector2, actor_scale: Vector2) -> void:
+func set_formation(point: Vector2) -> void:
 	home_position = point
 	position = point
-	scale = actor_scale
 
 
 func arrive(duration: float = 0.22) -> void:
@@ -297,6 +346,12 @@ func arrive(duration: float = 0.22) -> void:
 	_spawn.tween_property(visual, "modulate:a", 1.0, duration)
 
 # --- Private ---
+
+static func _size_kind(data: EnemyData, slot: int) -> SizeKind:
+	if slot == Constants.BATTLE_PET_SLOT:
+		return SizeKind.PET
+	return SizeKind.BOSS if data.role == Constants.EnemyRole.BOSS else SizeKind.ENEMY
+
 
 func _cancel_effects() -> void:
 	visual.reset()

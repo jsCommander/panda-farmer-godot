@@ -26,5 +26,3 @@ skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("sk
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-overhead_offset = Vector2(0, -570)
-impact_offset = Vector2(0, -275)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Resource" path="res://game_data/learning/topics/district_quiz.tres" id="topic"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/district.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/item/district/cassette_radio.tres" id="item"]
+[ext_resource type="Resource" path="res://game_data/skill/district/seed_husks.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/district_6.tres" id="w6"]
+[resource]
+script = ExtResource("level")
+id = "district_quiz"
+display_name = "Тёрки у подъезда"
+description = "Разбираемся, где чья лавка, зачем термос и откуда лужи. Отвечай на дворовые вопросы по-английски."
+topic = ExtResource("topic")
+background_texture = ExtResource("background")
+reward_money = 70
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
+two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
+three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])

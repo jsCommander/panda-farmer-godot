@@ -15,12 +15,18 @@ func _ready() -> void:
 func _run() -> void:
 	await story.reset_case("select_level")
 	await _check_select_level()
+	await story.reset_case("browse_island_chain")
+	await _check_browse_island_chain()
 	await story.reset_case("locked_level")
 	await _check_locked_level()
 	await story.reset_case("open_shop")
 	await _check_open_shop()
 	await story.reset_case("try_item")
 	await _check_try_item()
+	await story.reset_case("equipment_overlay_fit")
+	await _check_equipment_overlay_fit()
+	await story.reset_case("carry_hanging_lantern")
+	await _check_carry_hanging_lantern()
 	await story.reset_case("buy_item")
 	await _check_buy_item()
 	await story.reset_case("locked_item")
@@ -73,6 +79,78 @@ func _check_locked_level() -> void:
 	story.check(get_tree().current_scene == story.map and PD.serialize() == before, "Clicking disabled Play cannot start combat or change progress")
 
 
+func _check_browse_island_chain() -> void:
+	for level: CampaignLevelData in DR.campaign.all_levels():
+		PD.campaign.level_ratings[level.id] = 1
+	PD.campaign.last_level_id = "forest_boss"
+	story.refresh_player()
+	await story.open_map()
+	var forest: MapIsland = story.map_canvas.get_node("Forest") as MapIsland
+	var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
+	var district: MapIsland = story.map_canvas.get_node("District") as MapIsland
+	var lava: MapIsland = story.map_canvas.get_node("Lava") as MapIsland
+	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
+	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+	story.check(is_equal_approx(robots.position.x - forest.get_rect().end.x, 280.0)
+		and is_equal_approx(lava.position.x - district.get_rect().end.x, 280.0)
+		and robots.position.x < district.position.x
+		and absf(robots.position.y - forest.position.y) <= 230.0
+		and absf(lava.position.y - district.position.y) <= 230.0,
+		"Early and late islands continue left to right with the same sea gap and only slight vertical offsets")
+	story.check(story.map_canvas.size == camera.world_size
+		and Rect2(Vector2.ZERO, camera.world_size).encloses(lava.get_rect()),
+		"The scrollable canvas and camera include the final island")
+	_check_route_does_not_cross()
+	await story.select_level("robots_nouns")
+	var robot_marker: LevelMarker = story.marker("robots_nouns")
+	story.check(PD.campaign.last_level_id == "robots_nouns"
+		and panda.position.is_equal_approx(robot_marker.position + robot_marker.size * 0.5 + robots.position),
+		"Choosing the next island moves the panda along the real route and remembers the destination")
+	await story.click(story.map_ui.level_card.close_button)
+	var saved: Dictionary = PD.serialize()
+	await _pan_map_to(district.get_global_rect().get_center())
+	story.check(PD.serialize() == saved and not story.map_ui.is_level_preview_visible(),
+		"Browsing forward along the chain neither selects a lesson nor moves the panda or progress")
+	await story.capture("map-district-browsing")
+	await _pan_map_to(camera.world_size * 2.0)
+	var sea: TextureRect = story.map.get_node("Sea") as TextureRect
+	var visible: Rect2 = get_viewport().get_visible_rect()
+	var to_world: Transform2D = story.map_canvas.get_canvas_transform().affine_inverse()
+	story.check(camera.position.is_equal_approx(camera.world_size)
+		and sea.get_global_rect().has_point(to_world * visible.position)
+		and sea.get_global_rect().has_point(to_world * visible.end),
+		"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
+	await story.select_level("lava_boss")
+	story.check(PD.selected_level_id == "lava_boss" and PD.campaign.last_level_id == "lava_boss"
+		and story.map_ui.level_card.level_title.text == DR.level_by_id("lava_boss").display_name,
+		"The final island remains selectable after a long horizontal scroll")
+	await story.click(story.map_ui.level_card.close_button)
+	await story.capture("map-lava-arrival")
+
+
+func _pan_map_to(point: Vector2) -> void:
+	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
+	var event: InputEventPanGesture = InputEventPanGesture.new()
+	event.position = get_viewport().get_visible_rect().size * 0.5
+	event.delta = (point - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
+	get_viewport().push_input(event, true)
+	await story.frames()
+
+
+func _check_route_does_not_cross() -> void:
+	var points: Array[MapPointData] = story.map_canvas.points
+	var crossing: String = ""
+	for first: int in range(points.size() - 1):
+		for second: int in range(first + 2, points.size() - 1):
+			var intersection: Variant = Geometry2D.segment_intersects_segment(
+				points[first].position, points[first + 1].position,
+				points[second].position, points[second + 1].position)
+			if intersection != null:
+				crossing = "%s → %s / %s → %s" % [points[first].level.id, points[first + 1].level.id,
+					points[second].level.id, points[second + 1].level.id]
+	story.check(crossing.is_empty(), "The assembled map route has no crossing non-adjacent edges: " + crossing)
+
+
 func _check_open_shop() -> void:
 	await story.open_map()
 	var before: Dictionary = PD.serialize()
@@ -99,6 +177,143 @@ func _check_try_item() -> void:
 	await story.close_shop()
 	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 	story.check(panda.rig.hand_item.texture == null, "Unpurchased fitting is not worn on the map")
+
+
+func _check_equipment_overlay_fit() -> void:
+	var loadouts: Array[PackedStringArray] = [
+		PackedStringArray(["rootbreaker", "lava_amber_crown"]),
+		PackedStringArray(["district_cassette_radio", "necropolis_soul_keeper_hood"]),
+		PackedStringArray(["ocean_tide_wand", "district_flat_cap"]),
+		PackedStringArray(["lava_ember_lantern", "lava_volcanic_hood"]),
+		PackedStringArray(["robots_tesla_coil", "space_astronaut_helmet"]),
+	]
+	var grips: Array[Vector2] = [Vector2(206, 380), Vector2(256, 175), Vector2(226, 380), Vector2(256, 70), Vector2(255, 380)]
+	var held_at: Array[Vector2] = [Vector2(-164, 140), Vector2(-146, 120), Vector2(-164, 155), Vector2(-150, 120), Vector2(-164, 155)]
+	var top_directions: Array[Vector2] = [Vector2.RIGHT, Vector2.UP, Vector2.RIGHT, Vector2.UP, Vector2.RIGHT]
+	for pair: PackedStringArray in loadouts:
+		PD.campaign.owned_item_ids.append_array(pair)
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)], 0)
+	story.refresh_player()
+	await story.open_map()
+	await story.open_shop()
+	var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
+	var action: Button = story.shop.get_node("%ItemAction") as Button
+	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+	for index: int in loadouts.size():
+		var pair: PackedStringArray = loadouts[index]
+		await story.select_item(pair[0])
+		await story.click(action)
+		await story.select_item(pair[1])
+		await story.click(action)
+		_check_equipment_pose(preview.rig, pair[0], pair[1], grips[index], held_at[index], top_directions[index])
+		if top_directions[index] == Vector2.UP:
+			_check_equipment_pose(panda.rig, pair[0], pair[1], grips[index], held_at[index], top_directions[index])
+		for sprite: Sprite2D in [preview.rig.hand_item, preview.rig.head_item]:
+			var image: Image = sprite.texture.get_image()
+			var used: Rect2 = Rect2(image.get_used_rect())
+			used.position += sprite.offset - Vector2(image.get_size()) * 0.5
+			var fits: bool = true
+			for corner: Vector2 in [used.position, Vector2(used.end.x, used.position.y), used.end, Vector2(used.position.x, used.end.y)]:
+				fits = fits and preview.get_global_rect().grow(1.0).has_point(sprite.get_global_transform_with_canvas() * corner)
+			story.check(fits, "The entire visible equipment silhouette fits inside the real shop preview: " + sprite.texture.resource_path)
+		if pair[1] == "district_flat_cap":
+			var cap_height: float = preview.rig.head_item.texture.get_image().get_used_rect().size.y * preview.rig.head_item.scale.y
+			story.check(absf(cap_height - 125.0) < 0.1, "The flat cap remains a shallow fitted cap, not an oversized dome")
+		await story.capture("equipment-fit-" + pair[1])
+	await story.click(action)
+	story.check(panda.rig.head_item.texture == null and panda.rig.left_ear.visible and panda.rig.right_ear.visible
+		and panda.rig.hand_item.texture == DR.items["robots_tesla_coil"].texture,
+		"Taking off a helmet clears the real map rig and restores both ears without removing its weapon")
+	await story.click(action)
+	await story.select_item("robots_tesla_coil")
+	await story.click(action)
+	story.check(panda.rig.hand_item.texture == null and panda.rig.head_item.texture == DR.items["space_astronaut_helmet"].texture,
+		"Taking off a weapon clears its sprite without dropping the equipped helmet")
+	await story.click(action)
+	await story.close_shop()
+	_check_equipment_pose(panda.rig, "robots_tesla_coil", "space_astronaut_helmet", grips[-1], held_at[-1])
+	await story.select_level("forest_nouns")
+	await story.play_selected()
+	await story.answer()
+	var battle_rig: PandaRig = story.battle.player.visual.get_child(0) as PandaRig
+	_check_equipment_pose(battle_rig, "robots_tesla_coil", "space_astronaut_helmet", grips[-1], held_at[-1])
+	await story.capture("equipment-fit-battle")
+
+
+func _check_carry_hanging_lantern() -> void:
+	PD.campaign.owned_item_ids.append_array(["necropolis_necromancer_lantern", "district_ushanka"])
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)], 0)
+	story.refresh_player()
+	await story.open_map()
+	await story.open_shop()
+	var action: Button = story.shop.get_node("%ItemAction") as Button
+	await story.select_item("necropolis_necromancer_lantern")
+	await story.click(action)
+	await story.select_item("district_ushanka")
+	await story.click(action)
+	var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
+	_check_equipment_pose(preview.rig, "necropolis_necromancer_lantern", "district_ushanka", Vector2(265, 78), Vector2(-150, 120), Vector2.UP)
+	await story.capture("hanging-necromancer-lantern")
+	await story.close_shop()
+	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+	_check_equipment_pose(panda.rig, "necropolis_necromancer_lantern", "district_ushanka", Vector2(265, 78), Vector2(-150, 120), Vector2.UP)
+	await story.select_level("forest_nouns")
+	await story.play_selected()
+	await story.answer()
+	var battle_rig: PandaRig = story.battle.player.visual.get_child(0) as PandaRig
+	_check_equipment_pose(battle_rig, "necropolis_necromancer_lantern", "district_ushanka", Vector2(265, 78), Vector2(-150, 120), Vector2.UP)
+	await story.capture("hanging-lantern-battle")
+
+
+func _check_equipment_pose(rig: PandaRig, hand_id: String, head_id: String, grip: Vector2, expected: Vector2, expected_top: Vector2 = Vector2.RIGHT) -> void:
+	story.check(rig.hand_item.texture == DR.items[hand_id].texture and rig.head_item.texture == DR.items[head_id].texture,
+		"The actual equipped weapon and headwear reach the shared panda rig")
+	var point: Vector2 = grip - rig.hand_item.texture.get_size() * 0.5 + rig.hand_item.offset
+	var held: Vector2 = rig.to_local(rig.hand_item.to_global(point))
+	story.check(held.distance_to(expected) < 0.1,
+		"The authored handle or carrying loop lies in the near paw, including the hand anchor's rotation: " + hand_id)
+	story.check(rig.hand_item.texture.get_image().get_pixelv(Vector2i(grip)).a > 0.95,
+		"The grip lands on the real solid handle, not an adjacent transparent pixel: " + hand_id)
+	var paw: Sprite2D = rig.get_node("RightHand") as Sprite2D
+	var paw_image: Image = paw.texture.get_image()
+	var paw_pixel: Vector2 = paw.to_local(rig.to_global(held)) - paw.offset + Vector2(paw_image.get_size()) * 0.5
+	story.check(Rect2(Vector2.ZERO, Vector2(paw_image.get_size())).has_point(paw_pixel)
+		and paw_image.get_pixelv(Vector2i(paw_pixel)).a > 0.95,
+		"The near paw's actual opaque silhouette covers the handle's grip: " + hand_id)
+	var top: Vector2 = rig.to_local(rig.hand_item.to_global(Vector2.UP)) - rig.to_local(rig.hand_item.global_position)
+	story.check(top.normalized().distance_to(expected_top) < 0.001,
+		("The carried item hangs vertically down from its handle, not sideways: " if expected_top == Vector2.UP
+		else "The weapon points forward toward the enemy while its grip stays in the paw: ") + hand_id)
+	var held_bounds: Rect2 = Rect2(rig.hand_item.texture.get_image().get_used_rect())
+	held_bounds.position += rig.hand_item.offset - rig.hand_item.texture.get_size() * 0.5
+	var to_rig: Transform2D = rig.global_transform.affine_inverse() * rig.hand_item.global_transform
+	story.check((to_rig * held_bounds).end.y <= rig.standing_point().y,
+		"The held item stays above the soles instead of dragging below the ground: " + hand_id)
+	var face_parts: Array[Sprite2D] = [rig.get_node("EyesBackground") as Sprite2D, rig.get_node("Mouth") as Sprite2D]
+	for sprite: Sprite2D in [rig.head_item, rig.hand_item]:
+		var item_image: Image = sprite.texture.get_image()
+		var overlaps: int = 0
+		for part: Sprite2D in face_parts:
+			var face: Image = part.texture.get_image()
+			var to_item: Transform2D = sprite.global_transform.affine_inverse() * part.global_transform
+			for y: int in face.get_height():
+				for x: int in face.get_width():
+					if face.get_pixel(x, y).a < 0.5:
+						continue
+					var local: Vector2 = Vector2(x, y) - Vector2(face.get_size()) * 0.5 + part.offset
+					var pixel: Vector2 = to_item * local - sprite.offset + Vector2(item_image.get_size()) * 0.5
+					if Rect2(Vector2.ZERO, Vector2(item_image.get_size())).has_point(pixel) and item_image.get_pixelv(Vector2i(pixel)).a >= 0.5:
+						overlaps += 1
+		story.check(overlaps == 0, "Neither headwear nor the held item overlaps actual eye or mouth pixels: %s (%d pixels)" % [sprite.texture.resource_path, overlaps])
+	var image: Image = rig.head_item.texture.get_image()
+	var brow: Vector2 = rig.head_item.to_local(rig.to_global(Vector2(0, -154))) - rig.head_item.offset + Vector2(image.get_size()) * 0.5
+	story.check(image.get_pixelv(Vector2i(brow)).a > 0.2,
+		"The front brim actually rests on the forehead instead of floating above the head")
+	story.check(rig.left_ear.visible == not DR.items[head_id].hide_ears and rig.right_ear.visible == not DR.items[head_id].hide_ears,
+		"Each headwear Resource controls ear concealment without adding a back equipment layer")
+	story.check(rig.head_item.get_index() > rig.get_node("Body").get_index()
+		and rig.hand_item.get_parent().get_index() < rig.get_node("RightHand").get_index(),
+		"The front-only headwear remains over the head while the near paw occludes the weapon's grip")
 
 
 func _check_buy_item() -> void:
@@ -218,10 +433,10 @@ func _check_magic_equipment_strengthens_pet() -> void:
 	for answer: int in 4:
 		await story.answer()
 	await story.use_skill("tactic")
-	story.check(story.battle.pet != null and story.battle.pet.health == 3
+	story.check(story.battle.pet != null and story.battle.pet.health == 10
 		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 8.0
 		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 8.0,
-		"The equipped seven magic adds seven strength and magic to the pet summoned through the real support control")
+		"The equipped seven magic gives the summoned pet ten HP and eight strength and magic through the real support control")
 	await story.capture("magic-equipment-pet")
 
 
@@ -307,7 +522,7 @@ func _check_buy_zonal_ordinary_attack() -> void:
 	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 	await story.click(loadout.ordinary_button)
 	await story.select_skill(loadout, "Удар корнем")
-	story.check(loadout.skill_grid.get_child_count() == 6 and loadout.skill_grid.columns == 4
+	story.check(loadout.skill_grid.get_child_count() == 8 and loadout.skill_grid.columns == 4
 		and not loadout.has_node("%SkillGroups") and PD.campaign.owned_skill_ids.size() == 5
 		and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
 		"A new profile owns exactly five starters; ordinary attacks form one flat grid without zone groups or removed cards")
@@ -639,11 +854,12 @@ func _check_buy_and_summon_pet() -> void:
 	story.check(story.skill_card("tactic").disabled, "The purchased support summon still needs a fourth correct answer")
 	await story.answer()
 	await story.use_skill("tactic")
-	story.check(story.battle.pet != null and story.battle.pet.health == 3
-		and story.battle.pet.data == skill.pet.actor
+	story.check(story.battle.pet != null and story.battle.pet.health == 8
+		and story.battle.pet.data != skill.pet.actor and story.battle.pet.data.id == skill.pet.actor.id
+		and skill.pet.actor.max_health == 3
 		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0
 		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
-		"The purchased zone skill summons a pet with six strength and magic from the owner's five magic")
+		"The purchased zone skill summons an eight-HP pet with six strength and magic without changing its shared base stats")
 	await story.use_skill("attack")
 	story.check(story.battle.pet != null and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 9.0
 		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,

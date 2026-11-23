@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lava/lava_wand.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lava_lava_wand"
+display_name = "Жезл магмы"
+description = "Интеллект усиливает магические удары, ожоги и призванного помощника."
+slot = 1
+price = 360
+texture = ExtResource("art")
+offset = Vector2(6, 4.33333)
+item_scale = Vector2(0.6, 0.6)
+rotation_degrees = -2.86328
+magic_bonus = 9

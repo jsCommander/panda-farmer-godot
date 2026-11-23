@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 [ext_resource type="Script" path="res://levels/world/world_map.gd" id="level"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/main_campaign.tres" id="campaign"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://levels/world/islands/ocean.tscn" id="ocean"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/space.tscn" id="space"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/necropolis.tscn" id="necropolis"]
+[ext_resource type="PackedScene" path="res://levels/world/islands/district.tscn" id="district"]
+[ext_resource type="PackedScene" path="res://levels/world/islands/lava.tscn" id="lava"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/sea.png" id="sea"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_route.gd" id="route"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_canvas.gd" id="canvas"]
@@ -18,52 +20,66 @@
 script = ExtResource("level")
 
 [node name="Sea" type="TextureRect" parent="."]
+texture_repeat = 2
 offset_left = -1920.0
 offset_top = -1440.0
-offset_right = 6220.0
-offset_bottom = 4040.0
+offset_right = 14020.0
+offset_bottom = 3340.0
 mouse_filter = 2
 texture = ExtResource("sea")
 expand_mode = 1
+stretch_mode = 1
 
 [node name="MapWorld" type="TextureRect" parent="."]
 unique_name_in_owner = true
-offset_right = 4300.0
-offset_bottom = 2600.0
+offset_right = 12100.0
+offset_bottom = 1900.0
 mouse_filter = 2
 expand_mode = 1
 script = ExtResource("canvas")
 campaign = ExtResource("campaign")
 
 [node name="Forest" parent="MapWorld" instance=ExtResource("forest")]
-offset_left = 200.0
-offset_top = 300.0
-offset_right = 1330.0
-offset_bottom = 1220.0
+offset_left = 240.0
+offset_top = 620.0
+offset_right = 1370.0
+offset_bottom = 1540.0
 
 [node name="Robots" parent="MapWorld" instance=ExtResource("robots")]
-offset_left = 1470.0
-offset_top = 330.0
-offset_right = 2590.0
-offset_bottom = 1250.0
+offset_left = 1650.0
+offset_top = 470.0
+offset_right = 2770.0
+offset_bottom = 1390.0
 
 [node name="Ocean" parent="MapWorld" instance=ExtResource("ocean")]
-offset_left = 2730.0
-offset_top = 300.0
-offset_right = 3950.0
-offset_bottom = 1220.0
+offset_left = 3050.0
+offset_top = 650.0
+offset_right = 4270.0
+offset_bottom = 1570.0
 
 [node name="Space" parent="MapWorld" instance=ExtResource("space")]
-offset_left = 2450.0
-offset_top = 1450.0
-offset_right = 3950.0
-offset_bottom = 2270.0
+offset_left = 4550.0
+offset_top = 680.0
+offset_right = 6050.0
+offset_bottom = 1500.0
 
 [node name="Necropolis" parent="MapWorld" instance=ExtResource("necropolis")]
-offset_left = 700.0
-offset_top = 1450.0
-offset_right = 2340.0
-offset_bottom = 2270.0
+offset_left = 6330.0
+offset_top = 620.0
+offset_right = 7970.0
+offset_bottom = 1440.0
+
+[node name="District" parent="MapWorld" instance=ExtResource("district")]
+offset_left = 8250.0
+offset_top = 450.0
+offset_right = 9890.0
+offset_bottom = 1270.0
+
+[node name="Lava" parent="MapWorld" instance=ExtResource("lava")]
+offset_left = 10170.0
+offset_top = 650.0
+offset_right = 11810.0
+offset_bottom = 1470.0
 
 [node name="Connections" type="Node2D" parent="MapWorld"]
 unique_name_in_owner = true
@@ -78,6 +94,7 @@ position = Vector2(170, 415)
 unique_name_in_owner = true
 position = Vector2(960, 830)
 script = ExtResource("camera")
+world_size = Vector2(12100, 1900)
 smoothing = 7.0
 follow_target_offset = Vector2(420, -148)
 

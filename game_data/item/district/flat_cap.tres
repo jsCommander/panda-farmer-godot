@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/flat_cap.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "district_flat_cap"
+display_name = "Кепка старшего"
+description = "Броня воина: здоровье, сила и физическая защита. От магии не защищает."
+price = 340
+texture = ExtResource("art")
+offset = Vector2(17.6485, -58)
+item_scale = Vector2(0.793269, 0.555556)
+hide_ears = true
+health_bonus = 14
+strength_bonus = 3
+physical_defense_bonus = 7

@@ -25,6 +25,9 @@ func _run() -> void:
 	_check_status_clocks_follow_the_correct_side()
 	_check_effective_stats_snapshot_updates()
 	_check_effective_pet_stats_follow_owner_magic()
+	_check_pet_survives_late_zone_hits()
+	_check_pet_healing_uses_summoned_health()
+	_check_pet_health_is_fixed_until_resummoning()
 	_check_zero_pet_magic_bonus()
 	_check_permanent_and_hidden_modifiers()
 	await story.finish()
@@ -209,11 +212,11 @@ func _check_mass_and_pet_riders() -> void:
 	story.check(is_equal_approx(attack.state.player.pet.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE), 12.0),
 		"The authored crab attack applies its paid defensive rider to itself, not to a nonexistent pet of the pet")
 	var hurt: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	story.check(hurt.state.player.health == 90 and hurt.state.player.pet.health == 49,
+	story.check(hurt.state.player.health == 90 and hurt.state.player.pet.health == 59,
 		"A hostile mass hit wounds both panda and pet with their own defense; the owner's snapshot cannot restore the pet")
 	var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
-	story.check(healed.state.player.health == 100 and healed.state.player.pet.health == 50
-		and hurt.state.player.pet.health == 49 and crab.actor.max_health == 50,
+	story.check(healed.state.player.health == 100 and healed.state.player.pet.health == 60
+		and hurt.state.player.pet.health == 59 and crab.actor.max_health == 50,
 		"A party heal updates the owner and its pet together, caps their own maxima and leaves earlier snapshots intact")
 
 
@@ -543,6 +546,102 @@ func _check_effective_pet_stats_follow_owner_magic() -> void:
 			"Pet status events reproduce hidden bonus updates and temporary buff expiration on a detached playback state")
 
 
+func _check_pet_survives_late_zone_hits() -> void:
+	var pigeon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
+	var simulation: BattleSimulation = _battle(_stats(100, 1, 10),
+		preload("res://game_data/enemy/district/gopnik.tres"), [pigeon])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	var arrival: BattleSimulationResult.ActorChanged = spawned.events[1] as BattleSimulationResult.ActorChanged
+	story.check(spawned.state.player.pet.health == 13 and spawned.state.player.pet.data.max_health == 13
+		and arrival.actor.health == 13 and arrival.actor.data.max_health == 13,
+		"Ten intellect summons a fully healed thirteen-HP pigeon in both simulation and spawn playback")
+	story.check(spawned.state.player.pet.data != pigeon.pet.actor and pigeon.pet.actor.max_health == 3
+		and spawned.state.player.pet.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE) == 1.0
+		and spawned.state.player.pet.stat_value(Constants.CombatStat.MAGIC_DEFENSE) == 1.0,
+		"Summoning copies runtime HP without changing authored content or granting extra defenses")
+	var hurt: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(hurt.state.player.pet != null and hurt.state.player.pet.health == 6 and hurt.state.player.health == 100,
+		"The pigeon survives the authored strength-eight district enemy's seven-damage ordinary hit and protects its owner")
+	var defeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(defeated.state.player.pet == null and defeated.state.player.health == 100
+		and spawned.state.player.pet.health == 13 and arrival.actor.health == 13,
+		"The next authored heavy hit can still kill the pet without overflow or mutations to earlier spawn snapshots")
+	var coal: SkillData = preload("res://game_data/skill/lava/coal_helper.tres")
+	simulation = _battle(_stats(100, 1, 10), preload("res://game_data/enemy/lava/flame.tres"), [coal])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	var scorched: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(scorched.state.player.pet != null and scorched.state.player.pet.health == 5
+		and scorched.state.player.pet.data.max_health == 13 and scorched.state.player.health == 100,
+		"Coal survives the authored lava mage's eight-damage ordinary spell using its unchanged one magic defense")
+
+
+func _check_pet_healing_uses_summoned_health() -> void:
+	var summon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
+	var heal: SkillData = _skill("heal_pet", [_effect(SkillEffectData.Kind.HEAL, 0.2, 0, SkillEffectData.Target.PET)])
+	var party_heal: SkillData = _skill("heal_party", [_effect(SkillEffectData.Kind.HEAL, 0.5, 0, SkillEffectData.Target.ALL_ALLIES)])
+	var simulation: BattleSimulation = _battle(_stats(100, 1, 10), StoryBattle.enemy(1000, 8), [summon, heal, party_heal])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(not simulation.can_use_skill(2) and not simulation.can_use_skill(3),
+		"A full-health scaled pet does not enable either pet-only or party healing")
+	var hurt: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(simulation.can_use_skill(2) and simulation.can_use_skill(3) and not simulation.can_use_skill(1),
+		"An injured scaled pet enables healing but never free replacement by another summon")
+	var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
+	var change: BattleSimulationResult.HealthChanged = healed.events[1] as BattleSimulationResult.HealthChanged
+	story.check(healed.state.player.pet.health == 9 and healed.state.player.pet.data.max_health == 13
+		and change.slot == Constants.BATTLE_PET_SLOT and change.previous_health == 6 and change.health == 9
+		and change.cause == SkillEffectData.Kind.HEAL,
+		"Twenty-percent pet healing restores three HP from its summoned maximum of thirteen, including playback")
+	var full: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
+	story.check(full.state.player.pet.health == 13 and full.state.player.health == 100
+		and hurt.state.player.pet.health == 6 and summon.pet.actor.max_health == 3,
+		"Party healing caps at the summoned maximum without overwriting earlier injury or shared base HP")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(not simulation.can_use_skill(2) and not simulation.can_use_skill(3),
+		"Recharged healing cards remain unavailable once the pet has reached its runtime maximum")
+
+
+func _check_pet_health_is_fixed_until_resummoning() -> void:
+	var summon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
+	var buff: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 0.5, 1, SkillEffectData.Target.SELF)
+	buff.modified_stat = Constants.CombatStat.MAGIC
+	buff.modifier_sign = 1
+	var debuff: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 0.5, -1, SkillEffectData.Target.SELF)
+	debuff.modified_stat = Constants.CombatStat.MAGIC
+	debuff.modifier_sign = -1
+	var simulation: BattleSimulation = _battle(_stats(100, 1, 10), StoryBattle.enemy(1000, 8),
+		[summon, _skill("owner_magic_buff", [buff]), _skill("owner_magic_debuff", [debuff])])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
+	var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(spawned.state.player.pet.health == 18 and spawned.state.player.pet.data.max_health == 18,
+		"Summoned health includes the owner's effective fifteen intellect, including a temporary pre-summon buff")
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	var expired: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(expired.state.player.stat_value(Constants.CombatStat.MAGIC) == 10.0
+		and expired.state.player.pet.health == 11 and expired.state.player.pet.data.max_health == 18,
+		"Expiration of the owner's intellect buff neither wounds nor heals the existing pet")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
+	var weakened: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(weakened.state.player.stat_value(Constants.CombatStat.MAGIC) == 5.0
+		and weakened.state.player.pet.attack_power() == 6
+		and weakened.state.player.pet.health == 11 and weakened.state.player.pet.data.max_health == 18,
+		"An intellect debuff refreshes offensive pet stats without changing current or maximum HP")
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	var defeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(defeated.state.player.pet == null and simulation.can_use_skill(1),
+		"Only the pet's actual defeat enables the charged summon again")
+	var renewed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(renewed.state.player.pet.health == 8 and renewed.state.player.pet.data.max_health == 8
+		and renewed.state.player.pet.data != spawned.state.player.pet.data
+		and spawned.state.player.pet.health == 18 and spawned.state.player.pet.data.max_health == 18
+		and summon.pet.actor.max_health == 3,
+		"A new summon uses current reduced intellect and its own runtime stats without accumulating HP or editing old snapshots")
+
+
 func _check_zero_pet_magic_bonus() -> void:
 	var content: PetData = PetData.new()
 	content.actor = StoryBattle.enemy(30, 1)
@@ -556,12 +655,15 @@ func _check_zero_pet_magic_bonus() -> void:
 	var simulation: BattleSimulation = _battle(stats, StoryBattle.enemy(200), [summon, _skill("owner_magic_buff", [owner_magic])])
 	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-	story.check(spawned.state.player.pet.statuses.is_empty() and spawned.state.player.pet.attack_power() == 1,
+	story.check(spawned.state.player.pet.statuses.is_empty() and spawned.state.player.pet.attack_power() == 1
+		and spawned.state.player.pet.health == 30 and spawned.state.player.pet.data.max_health == 30,
 		"An owner-magic bonus rounded down to zero does not create an inactive or negative-power permanent buff")
 	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
 	var boosted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(boosted.state.player.pet.statuses.size() == 2 and boosted.state.player.pet.attack_power() == 2,
 		"A temporary owner magic buff creates pet bonuses when scaled magic reaches one whole point")
+	story.check(boosted.state.player.pet.health == 30 and boosted.state.player.pet.data.max_health == 30,
+		"Fractional scaling is floored at summoning and later crossing a whole point never grants free health")
 	var restored: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(restored.state.player.pet.statuses.is_empty() and restored.state.player.pet.attack_power() == 1
 		and boosted.state.player.pet.statuses.size() == 2,

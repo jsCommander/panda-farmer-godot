@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/district/phase_1.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/district/phase_1_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/district/manhole_guard.tres" id="special"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="arrival"]
+[resource]
+script = ExtResource("data")
+id = "district_boss"
+zone_id = "district"
+role = 3
+display_name = "Хозяин района"
+description = "Первая форма: старший по двору в спортивке и жилетке. Крепкая физическая защита, но слабая магическая; каждый второй свой ответ укрепляет броню."
+max_health = 34
+strength = 8
+magic = 2
+physical_defense = 8
+magic_defense = 1
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+arrival_particle = ExtResource("arrival")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
