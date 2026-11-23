@@ -16,8 +16,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Panda · Learning Battle"
 run/main_scene="res://levels/world/world_map.tscn"
+boot_splash/bg_color=Color(0.055, 0.11, 0.055, 1)
+boot_splash/show_image=true
+boot_splash/image="res://assets/application/boot_splash.png"
+boot_splash/stretch_mode=1
+boot_splash/use_filter=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://assets/application/icons/app_icon.png"
 
 [audio]
 
