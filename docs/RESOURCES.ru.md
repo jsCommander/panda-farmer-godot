@@ -208,7 +208,7 @@ PNG нормализуются **при подготовке ассетов**, �
 нормализуйте их командой:
 
 ```sh
-python3 scripts/art/normalize_creature_art.py --write --backup releases/creature-art-originals
+python3 scripts/art/normalize_creature_art.py --write --backup temp/creature-art-originals
 ```
 
 Проверка форматов без изменений:
@@ -321,8 +321,14 @@ python3 scripts/art/normalize_creature_art.py --write --backup releases/creature
 `unused/assets/` хранит неиспользуемые экспортированные изображения с исходной
 структурой каталогов и импортными sidecar-файлами. `unused/.gdignore` исключает
 архив из импорта и обнаружения ресурсов Godot. Runtime не ссылается на архив.
-Офлайн-извлечение старых листов сохраняет уже архивированные результаты в архиве;
-материалы генерации остаются в `scripts/art/`.
+
+`scripts/art/` содержит общие инструменты подготовки изображений:
+`openai_image.py` для генерации и редактирования PNG по заданию и референсам,
+`normalize_creature_art.py` для формата существ и `prepare_launcher_icons.gd`
+для иконок приложения и F-Droid. Задание и пути входных изображений передаются
+генератору явно; генерация не является этапом сборки игры.
+Рабочие листы, параметры запросов и временные материалы хранятся под `temp/`,
+а не в исходниках инструментов.
 
 ### Частицы
 

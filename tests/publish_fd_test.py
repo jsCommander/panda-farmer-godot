@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import io
 import importlib.util
 import json
@@ -307,6 +309,56 @@ class PublisherTest(unittest.TestCase):
         self.assertEqual((work / "repo-icon.png").read_bytes(), source.read_bytes())
         self.assertEqual(other.read_bytes(), b"other app fixture icon")
 
+    def test_copied_catalog_regenerates_indexed_icon_aliases_without_deleting_sources(self) -> None:
+        site, work = self.directory / "public", self.directory / "work"
+        packages = {}
+        for package in ("io.github.jscommander.panda", "org.example.other"):
+            content = package.encode()
+            name = "icon_" + base64.urlsafe_b64encode(hashlib.sha256(content).digest()).decode() + ".png"
+            directory = site / "fdroid/repo" / package / "en-US"
+            directory.mkdir(parents=True)
+            (directory / "icon.png").write_bytes(content)
+            (directory / name).write_bytes(content)  # A clone has separate files, not hardlinks.
+            (directory / "icon_user.png").write_bytes(b"authored graphic")
+            packages[package] = {"metadata": {"icon": {"en-US": {"name": f"/{package}/en-US/{name}"}}}}
+        publisher.write_json(site / "fdroid/repo/index-v2.json", {"packages": packages})
+        publisher.copy_existing_catalog(site, work)
+        for package, app in packages.items():
+            relative = app["metadata"]["icon"]["en-US"]["name"].lstrip("/")
+            self.assertFalse((work / "repo" / relative).exists(), "fdroid update must recreate the copied alias")
+            self.assertTrue((site / "fdroid/repo" / relative).is_file(), "The original catalog is never changed")
+            directory = work / "repo" / package / "en-US"
+            self.assertEqual((directory / "icon.png").read_bytes(), package.encode())
+            self.assertEqual((directory / "icon_user.png").read_bytes(), b"authored graphic")
+
+    def test_indexed_app_and_repository_icons_must_exist_and_match_the_index(self) -> None:
+        repo = self.directory / "repo"
+        paths = ("icons/repo-icon.png", "io.github.jscommander.panda/en-US/icon.png")
+        content = b"fixture image"
+        entries = []
+        for name in paths:
+            path = repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+            entries.append({"name": "/" + name, "size": len(content), "sha256": hashlib.sha256(content).hexdigest()})
+        index = {"repo": {"icon": {"en-US": entries[0]}},
+                 "packages": {"io.github.jscommander.panda": {"metadata": {"icon": {"en-US": entries[1]}}}}}
+        publisher.verify_catalog_icons(repo, index)
+        for name in paths:
+            with self.subTest(icon=name):
+                path = repo / name
+                path.unlink()
+                with self.assertRaisesRegex(RuntimeError, "Indexed icon is missing"):
+                    publisher.verify_catalog_icons(repo, index)
+                path.write_bytes(b"fixture imagE")  # Same byte count, wrong hash.
+                with self.assertRaisesRegex(RuntimeError, "size/hash mismatch"):
+                    publisher.verify_catalog_icons(repo, index)
+                path.write_bytes(content + b"extra bytes")
+                with self.assertRaisesRegex(RuntimeError, "size/hash mismatch"):
+                    publisher.verify_catalog_icons(repo, index)
+                path.write_bytes(content)
+        publisher.verify_catalog_icons(repo, index)
+
     def test_public_site_excludes_private_working_files(self) -> None:
         site, work = self.directory / "public", self.directory / "work"
         site.mkdir()
@@ -398,7 +450,7 @@ class CatalogIntegrationTest(unittest.TestCase):
                     index = publisher.update_fdroid_catalog(work, config, {"Name": "Fixture", "License": "Unknown"}, apk,
                                                             version, env)
                 finally:
-                    logs = ROOT / "releases/ui-review/fdroid/icon-integration"
+                    logs = ROOT / "temp/ui-review/fdroid/icon-integration"
                     logs.mkdir(parents=True, exist_ok=True)
                     if (work / "fdroid.log").exists():
                         shutil.copy2(work / "fdroid.log", logs / f"{package}-{code}.log")
@@ -422,6 +474,21 @@ class CatalogIntegrationTest(unittest.TestCase):
                 self.assertTrue((work / "repo" / icon["name"].lstrip("/")).is_file())
             self.assertNotIn("repo_icon", (work / "fdroid.log").read_text())
             self.assertNotIn(password, (work / "config.yml").read_text())
+
+            # A subsequent publication starts from a clone/copy, not the original
+            # fdroid workspace. Hash-named icon files no longer share an inode.
+            site, copied = root / "public", root / "copied"
+            site.mkdir()
+            copied.mkdir()
+            publisher.assemble_public_site(site, work, config, fingerprint)
+            publisher.copy_existing_catalog(site, copied)
+            publisher.copy_catalog_icons(ROOT / "fdroid/icon.png", copied, "org.example.panda")
+            publisher.update_fdroid_catalog(copied, config, {"Name": "Fixture", "License": "Unknown"},
+                                            apk, version, env)
+            regenerated = publisher.read_json(copied / "repo/index-v2.json")
+            for package in ("org.example.panda", "org.example.other"):
+                self.assertEqual(regenerated["packages"][package]["versions"], modern["packages"][package]["versions"])
+            publisher.verify_catalog_icons(copied / "repo", regenerated)
 
 
 if __name__ == "__main__":

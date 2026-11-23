@@ -1,7 +1,0 @@
-{
-  "forest": ["forest_goblin", "forest_mushroom_round", "forest_stump"],
-  "robots": ["robot_worker", "robot_magnet", "robot_roller"],
-  "ocean": ["ocean_puffer", "ocean_jelly", "ocean_crab"],
-  "space": ["space_meteor", "space_crystal", "space_rover"],
-  "necropolis": ["necropolis/skeleton", "necropolis/apprentice", "necropolis/bone_guard"]
-}

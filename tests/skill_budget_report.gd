@@ -3,7 +3,7 @@ extends Node
 # --- Constants ---
 
 const BALANCE: SkillBudget = preload("res://game_data/skill/balance.tres")
-const LOG_DIRECTORY: String = "res://releases/ui-review"
+const LOG_DIRECTORY: String = "res://temp/ui-review"
 
 # --- State ---
 

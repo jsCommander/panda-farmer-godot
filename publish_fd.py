@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import html
 import json
 import os
@@ -56,7 +57,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         print(f"Ready: {config['repository']} → {config['url']}. No files or GitHub settings changed.")
         return 0
 
-    with lock_publication(root / "releases/fdroid"):
+    with lock_publication(root / "temp/fdroid"):
         # 2. Get the current public catalog into a fresh, disposable workspace.
         workspace = create_publication_workspace(root)
         prepare_public_checkout(workspace.public, root, config, remote)
@@ -215,9 +216,9 @@ def lock_publication(output: Path) -> Iterator[None]:
 
 
 def create_publication_workspace(root: Path) -> PublicationWorkspace:
-    output = root / "releases/fdroid"
+    output = root / "temp/fdroid"
     output.mkdir(parents=True, exist_ok=True)
-    (root / "releases/.gdignore").touch()
+    (root / "temp/.gdignore").touch()
     folder = Path(mkdtemp(prefix="publish-", dir=output))
     work = folder / "work"
     work.mkdir()
@@ -246,6 +247,17 @@ def copy_existing_catalog(site: Path, work: Path) -> None:
     for source, target in ((site / "fdroid/repo", work / "repo"), (site / "metadata", work / "metadata")):
         if source.exists():
             shutil.copytree(source, target)
+    # Git/copytree do not preserve fdroidserver's icon.png hardlinks. Its image
+    # scan would index the copied hash-name, then delete it as a stale hardlink.
+    # Drop only indexed, generated PNG aliases in this disposable workspace;
+    # fdroid update recreates them from the retained icon.png before indexing.
+    previous = read_json(work / "repo/index-v2.json")
+    for app in previous.get("packages", {}).values():
+        for icon in app.get("metadata", {}).get("icon", {}).values():
+            path = work / "repo" / icon["name"].lstrip("/")
+            if (re.fullmatch(r"icon_[A-Za-z0-9_-]{43}=\.png", path.name)
+                    and path.with_name("icon.png").is_file() and path.is_file()):
+                path.unlink()
 
 
 def verify_signing_continuity(certificates: SigningCertificates, previous_fingerprint: str | None, previous: dict) -> None:
@@ -333,7 +345,21 @@ def update_fdroid_catalog(work: Path, config: dict, metadata: dict, apk: Path, v
     modern_index = read_json(work / "repo/index-v2.json")
     if not modern_index.get("packages", {}).get(package, {}).get("metadata", {}).get("icon"):
         raise RuntimeError("fdroid update did not include the app icon; nothing will be uploaded")
+    verify_catalog_icons(work / "repo", modern_index)
     return index
+
+
+def verify_catalog_icons(repo: Path, index: dict) -> None:
+    icons = list(index.get("repo", {}).get("icon", {}).values())
+    for app in index.get("packages", {}).values():
+        icons.extend(app.get("metadata", {}).get("icon", {}).values())
+    for icon in icons:
+        path = repo / icon["name"].lstrip("/")
+        if not path.is_file():
+            raise RuntimeError(f"Indexed icon is missing: {path}; nothing will be uploaded")
+        content = path.read_bytes()
+        if len(content) != icon["size"] or hashlib.sha256(content).hexdigest() != icon["sha256"]:
+            raise RuntimeError(f"Indexed icon size/hash mismatch: {path}; nothing will be uploaded")
 
 
 def add_apk_to_catalog(repo: Path, package: str, apk: Path, code: int) -> None:

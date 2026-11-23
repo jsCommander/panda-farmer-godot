@@ -350,7 +350,7 @@ func _check_layout() -> void:
 
 
 func _check_persistence(fresh: StateFixture) -> void:
-	var directory: String = ProjectSettings.globalize_path("res://releases/ui-review/dev-menu-v2/save-fixtures")
+	var directory: String = ProjectSettings.globalize_path("res://temp/ui-review/dev-menu-v2/save-fixtures")
 	DirAccess.make_dir_recursive_absolute(directory)
 	var path: String = directory.path_join("progress-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()])
 	_check(not SD.enabled and not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"),

@@ -40,7 +40,7 @@ func _run() -> void:
 
 
 func _restore_in_fresh_process(path: String) -> void:
-	var allowed_directory: String = ProjectSettings.globalize_path("res://releases/ui-review/save-fixtures/")
+	var allowed_directory: String = ProjectSettings.globalize_path("res://temp/ui-review/save-fixtures/")
 	if not story.check(path.begins_with(allowed_directory) and path.get_file().begins_with("story_")
 		and path.simplify_path() == path, "Child process only reads an explicitly isolated story fixture"):
 		await story.finish()

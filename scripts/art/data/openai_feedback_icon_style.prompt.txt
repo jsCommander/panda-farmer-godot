@@ -1,9 +1,0 @@
-Create exactly ONE simple hand-drawn gameplay UI icon, on a genuinely transparent RGBA background. The specific symbol is requested below.
-
-ACTUAL ATTACHED STYLE REFERENCES:
-Images 1–4 are the user's original dev_head.png, dev_front.png, dev_backend.png and shit_body.png. Match their chunky homemade raster drawing hand: imperfect thick near-black contours, blunt shapes and broad saturated color fills. These are style-only references: do NOT draw their characters, bloodshot eyes, faces, clothes, body parts or objects; never depict excrement.
-Image 5 is our approved forest battle background: the same rough black linework and simple color masses. Do not include scenery.
-
-The symbol must be immediately readable beside a small number at 40–48 px. One broad compact silhouette, thick slightly wonky near-black outline, limited palette, mostly flat solid fills. At most ONE or TWO large interior marks. Deliberately rough handmade cartoon, NOT slick vector clipart, generic emoji, fantasy spell illustration, 3D, pixel art, watercolor, gradients, glossy highlights, dense texture or thin decorative detail.
-
-One isolated symbol only, centered in a square 1024×1024 canvas, occupying approximately 75% of its height, with generous transparent padding on EVERY side. No clipping. All colored symbol interiors and any white interior marks must be opaque. Genuine alpha transparency outside its contour, including between lobes. No plaque, enclosing circle, button tile, white rectangle, decorative backing, badge, cast shadow, glow, haze, halo, floor, character, face, text, letters, numerals, HP lettering, watermark, frame, sheet or extra symbols. No reference image fragments pasted into the output. Thin normal antialiasing at the black edge is fine.

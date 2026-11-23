@@ -84,8 +84,9 @@ class GodotDiagnosticsTest(unittest.TestCase):
     def test_normal_launches_have_clean_logs(self) -> None:
         executable = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
         self.assertIsNotNone(executable, "Install Godot or set GODOT_BIN to its executable path")
-        output_dir = ROOT / "releases/ui-review/diagnostics" / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
+        output_dir = ROOT / "temp/ui-review/diagnostics" / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
         output_dir.mkdir(parents=True)
+        (ROOT / "temp/.gdignore").touch()
         print(f"Godot diagnostics logs: {output_dir.relative_to(ROOT)}", flush=True)
         cases = []
         if SELECTED_SCENES:

@@ -44,7 +44,7 @@
 - Run intentional assertion-failure fixtures in separate processes and check the
   specific assertion and failed scenario. Do not mix expected crashes into clean
   gameplay runs or duplicate `DR` content validation in runtime test helpers.
-- Keep screenshots and logs under ignored `releases/ui-review/`. Run graphical
+- Keep screenshots and logs under ignored `temp/ui-review/`. Run graphical
   checks for UI stories; headless success alone does not verify appearance.
 - Keep audio asset checks separate from game stories. Update their
   structural expectations when intentionally changing test layout, not to hide

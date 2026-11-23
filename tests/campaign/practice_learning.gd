@@ -642,7 +642,7 @@ func _topic_row(codex: BaseDialog, topic_id: String) -> LearningTopicRow:
 
 
 func _check_fresh_process(path: String, topic_id: String, question_id: String) -> void:
-	var allowed: String = ProjectSettings.globalize_path("res://releases/ui-review/save-fixtures/")
+	var allowed: String = ProjectSettings.globalize_path("res://temp/ui-review/save-fixtures/")
 	if not story.check(path.begins_with(allowed) and path.get_file().begins_with("story_")
 		and path.simplify_path() == path and DR.learning_topics.has(topic_id)
 		and DR.learning_topics[topic_id].has_question(question_id), "Child reads only an explicit isolated learning fixture"):

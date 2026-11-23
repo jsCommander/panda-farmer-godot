@@ -135,6 +135,7 @@ game_data/   Resource schemas and .tres content
 globals/     stateless helpers and shared constants
 resources/   reusable themes, fonts and styles
 assets/      artwork and audio
+scripts/     reusable artwork, music and build tools
 tests/       isolated logic/UI/regression runners
 ```
 
@@ -168,9 +169,12 @@ tests/       isolated logic/UI/regression runners
 - Keep `README.md` to a short project description and documentation links.
 - Put only actionable project rules in `AGENTS.md`, without origin stories or commentary.
 - Report work and verification in the task response; keep evidence under ignored
-  `releases/ui-review/`.
+  `temp/ui-review/`.
 - Do not commit review sites, alternate previews, generation reports or editor backups.
-  Write disposable tool output under ignored `releases/`.
+  Keep only reusable tools in `scripts/`. Write one-off generators, migrations,
+  review scripts, tool output and publication workspaces under ignored `temp/`,
+  with a `.gdignore` marker to exclude them from Godot.
+  Reserve `releases/` for distributable builds and their signatures/checksums.
 
 ## Verification and Save Safety
 
@@ -179,7 +183,7 @@ tests/       isolated logic/UI/regression runners
 - Persistence checks explicitly select a new isolated fixture path before enabling
   writes, restore the disabled-save boundary afterwards, and clean up only those
   fixtures.
-- Keep screenshots/logs under ignored `releases/ui-review/`; do not modify the
+- Keep screenshots/logs under ignored `temp/ui-review/`; do not modify the
   existing running editor/game, release APKs or export settings for a UI refactor.
 - Run headless import, relevant test scenes and graphical UI checks.
   Check the actual logs, not only process exit codes.

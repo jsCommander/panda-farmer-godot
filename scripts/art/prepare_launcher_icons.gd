@@ -41,9 +41,10 @@ func _initialize() -> void:
 	var background: Image = Image.create(ADAPTIVE_SIZE, ADAPTIVE_SIZE, false, Image.FORMAT_RGBA8)
 	background.fill(BACKGROUND)
 	var success: bool = _save(main, "app_icon.png")
+	success = _save(main, "icon.png", "res://fdroid") and success
 	success = _save(foreground, "adaptive_foreground.png") and success
 	success = _save(background, "adaptive_background.png") and success
-	print("Launcher artwork: original panda preserved, adaptive foreground inside the centered 66dp safe circle.")
+	print("Launcher and F-Droid artwork: original panda preserved, adaptive foreground inside the centered 66dp safe circle.")
 	quit(0 if success else 1)
 
 # --- Private ---
@@ -60,8 +61,8 @@ func _compose(panda: Image, size: int, safe_radius: float, source_radius: float,
 	return result
 
 
-func _save(image: Image, filename: String) -> bool:
-	var path: String = OUTPUT.path_join(filename)
+func _save(image: Image, filename: String, directory: String = OUTPUT) -> bool:
+	var path: String = directory.path_join(filename)
 	var saved: Error = image.save_png(path)
 	if saved != OK:
 		printerr("Cannot save launcher artwork: " + path)

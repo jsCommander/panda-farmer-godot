@@ -1,7 +1,7 @@
 """Prepare the three fixed creature PNG formats; never fit individual art at runtime.
 
 Check: python3 scripts/art/normalize_creature_art.py --check
-Prepare: python3 scripts/art/normalize_creature_art.py --write --backup releases/creature-art-originals
+Prepare: python3 scripts/art/normalize_creature_art.py --write --backup temp/creature-art-originals
 """
 
 from __future__ import annotations

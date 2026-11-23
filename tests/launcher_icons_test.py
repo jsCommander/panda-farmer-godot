@@ -57,6 +57,12 @@ class LauncherIconsTest(unittest.TestCase):
                     self.assertEqual(alpha.getpixel((x, y)), 0,
                                      "The full panda, not only its face, must stay inside the adaptive safe circle")
 
+    def test_fdroid_catalog_uses_the_same_padded_square_as_the_main_icon(self) -> None:
+        resource = json.loads(self.android["launcher_icons/main_192x192"])
+        main = ROOT / resource.removeprefix("res://")
+        self.assertEqual((ROOT / "fdroid/icon.png").read_bytes(), main.read_bytes(),
+                         "F-Droid must publish the padded square, not the unpadded original panda")
+
     def test_adaptive_background_is_separate_opaque_and_covers_the_canvas(self) -> None:
         background = self.image(self.android["launcher_icons/adaptive_background_432x432"])
         foreground = self.image(self.android["launcher_icons/adaptive_foreground_432x432"])

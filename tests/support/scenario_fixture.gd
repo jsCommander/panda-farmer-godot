@@ -305,9 +305,9 @@ func return_to_map() -> void:
 
 
 func save_fixture() -> String:
-	var directory: String = ProjectSettings.globalize_path("res://releases/ui-review/save-fixtures")
+	var directory: String = ProjectSettings.globalize_path("res://temp/ui-review/save-fixtures")
 	if not check(directory.is_absolute_path() and not directory.begins_with("res://")
-		and directory.simplify_path() == directory and directory.ends_with("/releases/ui-review/save-fixtures"),
+		and directory.simplify_path() == directory and directory.ends_with("/temp/ui-review/save-fixtures"),
 		"Persistence fixture uses an absolute isolated review directory"):
 		return ""
 	DirAccess.make_dir_recursive_absolute(directory)

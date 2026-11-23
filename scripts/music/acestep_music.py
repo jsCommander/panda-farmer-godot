@@ -2,7 +2,7 @@
 r"""Generate local music or covers with ACE-Step; no server or API key needed.
 
 Use --dry-run to validate a request without loading the model or writing files.
-Choose an output under ignored releases/; existing audio is never overwritten.
+Choose an output under ignored temp/; existing audio is never overwritten.
 Generation uses one worker without automatic retries. Runs above 30 seconds or
 with XL require --allow-heavy; avoid concurrent GPU-heavy work.
 
@@ -15,7 +15,7 @@ with XL require --allow-heavy; avoid concurrent GPU-heavy work.
 
 Запуск из корня проекта (выберите новую папку work):
   src="$HOME/Downloads/down under.mp3"
-  work="releases/ui-review/music/down-under-next-v1"
+  work="temp/ui-review/music/down-under-next-v1"
   mkdir -p "$work/inputs"
   ffmpeg -nostdin -v error -n -i "$src" -t 20 -map 0:a:0 -map_metadata -1 \
     -ac 2 -ar 48000 -c:a pcm_s16le "$work/inputs/style-20s.wav"
