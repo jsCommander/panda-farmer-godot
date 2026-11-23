@@ -11,7 +11,7 @@
 script = ExtResource("data")
 id = "district_yard_pigeon"
 display_name = "Голубь в адидасе"
-description = "Позови дворового голубя в спортивке с тремя полосками. Его сила и интеллект растут от интеллекта панды."
+description = "Голубь в спортивке бьёт лапой и снижает физическую защиту врага."
 price = 345
 slot = ExtResource("slot")
 pet = ExtResource("pet")

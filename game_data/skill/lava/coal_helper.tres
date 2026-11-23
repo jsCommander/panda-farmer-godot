@@ -11,7 +11,7 @@
 script = ExtResource("data")
 id = "lava_coal_helper"
 display_name = "Уголёк"
-description = "Призови Уголька. Маленький помощник швыряет угли; его сила и интеллект растут от интеллекта панды."
+description = "Уголёк стреляет огнём и снижает магическую защиту врага."
 price = 395
 slot = ExtResource("slot")
 pet = ExtResource("pet")

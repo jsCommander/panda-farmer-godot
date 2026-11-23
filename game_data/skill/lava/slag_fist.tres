@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "lava_slag_fist"
 display_name = "Шлаковый кулак"
-description = "Тяжёлый базальтовый кулак наносит двойной физический удар."
+description = "Тяжёлый базальтовый кулак наносит усиленный физический удар."
 price = 280
 slot = ExtResource("slot")
 icon_texture = ExtResource("art")

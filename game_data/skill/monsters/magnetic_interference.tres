@@ -22,6 +22,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "magnetic_interference"
 display_name = "Магнитная помеха"
-description = "Магнитная помеха ранит цель и сбивает её боевой настрой."
+description = "Магнитная помеха ранит цель и снижает её силу."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("status")])

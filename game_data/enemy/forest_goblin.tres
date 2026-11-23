@@ -12,7 +12,7 @@
 script = ExtResource("data")
 defeated_texture = ExtResource("down")
 display_name = "Лесной гоблин"
-description = "Лесной воин: больно бьёт, но не защищён от ударов и магии. Каждый второй свой ответ усиливает удар."
+description = "Лесной задира без брони и магической защиты. Каждая вторая атака — усиленный физический удар."
 zone_id = "forest"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

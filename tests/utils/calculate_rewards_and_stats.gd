@@ -408,11 +408,8 @@ func _check_player_facing_skill_text() -> void:
 		"The shield entry presents its icon and count with only its actual action")
 	story.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
 		and parameters[1].icon == null
-		and parameters[1].details.contains("Призывает питомца «Росток»")
-		and parameters[1].details.contains("до второй, затем третьей формы")
-		and parameters[1].details.contains("Ранения и эффекты сохраняются")
-		and parameters[1].details.contains("на третьей форме карта недоступна"),
-		"Summoning explains its three forms, preserved wounds and final-form restriction")
+		and parameters[1].details == "Призывает питомца «Росток»: он атакует после верного ответа и защищает панду. Повторное применение улучшает его до второй, затем третьей формы.",
+		"Summoning briefly explains the pet's combat role and three forms")
 	var text: String = SkillText.behavior(skill) + "\n" + SkillText.facts(skill, 5)
 	for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "повторный призыв", "бюджет", "тиков"]:
 		story.check(not text.contains(technical_note), "Player-facing descriptions and tooltips omit technical notes: " + technical_note)

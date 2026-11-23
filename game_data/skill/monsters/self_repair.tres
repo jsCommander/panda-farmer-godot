@@ -21,6 +21,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "self_repair"
 display_name = "Саморемонт"
-description = "Запасная деталь помогает владельцу восстановиться во время атаки."
+description = "Во время атаки робот чинит себя, восстанавливая здоровье."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("heal")])
