@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/panda_r_hand.png-8e703fea4710388a4f0c3899d6c3
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.95
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

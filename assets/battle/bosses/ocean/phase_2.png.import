@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/phase_2.png-ad844e9f8fdf47af1eb78bd3952f8d92.
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.95
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
