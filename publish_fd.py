@@ -228,8 +228,20 @@ def create_publication_workspace(root: Path) -> PublicationWorkspace:
 def prepare_public_checkout(site: Path, root: Path, config: dict, remote: dict | None) -> None:
     url = f"git@github.com:{config['repository']}.git"
     if remote and run_command(["git", "ls-remote", url, "HEAD"], root).strip():
-        run_command(["gh", "repo", "clone", config["repository"], str(site), "--", "--depth", "1",
-                     "--branch", config["branch"]], root)
+        cache = root / "temp/fdroid/catalog-cache" / (config["repository"] + ".git")
+        if cache.exists():
+            if (cache.is_symlink()
+                    or run_command(["git", "rev-parse", "--is-bare-repository"], cache).strip() != "true"
+                    or run_command(["git", "remote", "get-url", "origin"], cache).strip() != url):
+                raise RuntimeError(f"Catalog cache is not the expected bare repository: {cache}")
+            print("Updating the cached F-Droid catalog; unchanged APKs are reused locally…", flush=True)
+        else:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            run_command(["git", "init", "--bare", str(cache)], root)
+            run_command(["git", "remote", "add", "origin", url], cache)
+            print("Downloading the F-Droid catalog into the local cache for the first time…", flush=True)
+        run_command(["git", "fetch", "--depth", "1", "origin", "refs/heads/" + config["branch"]], cache)
+        run_command(["git", "worktree", "add", "--detach", str(site), "FETCH_HEAD"], cache)
     else:
         site.mkdir()
         run_command(["git", "init", "-b", config["branch"]], site)

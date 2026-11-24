@@ -277,6 +277,79 @@ class PublisherTest(unittest.TestCase):
             publisher.verify_catalog_checkout(site)
         self.assertEqual(source.read_text(), "fixture user work")
 
+    def test_catalog_fetch_reuses_objects_and_keeps_workspaces_independent(self) -> None:
+        origin = self.directory / "catalog-origin"
+        origin.mkdir()
+        publisher.run_command(["git", "init", "-b", "main"], origin)
+        apk = origin / "fdroid/repo/fixture_1.apk"
+        apk.parent.mkdir(parents=True)
+        apk.write_bytes(os.urandom(256 * 1024))
+        index = origin / "fdroid/repo/index-v1.json"
+        index.write_text('{"revision": 1}')
+
+        def commit() -> None:
+            publisher.run_command(["git", "add", "."], origin)
+            publisher.run_command(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.org",
+                                   "-c", "commit.gpgsign=false", "commit", "-m", "Fixture catalog"], origin)
+
+        commit()
+        config = publisher.load_publication_settings(self.project)
+        url = f"git@github.com:{config['repository']}.git"
+        first, second = self.directory / "first", self.directory / "second"
+        real_command = publisher.run_command
+        commands = []
+
+        def local_transport(argv: list[str], cwd: Path, env: dict | None = None) -> str:
+            commands.append(argv)
+            if argv[:2] == ["git", "ls-remote"]:
+                argv = [*argv[:2], origin.as_uri(), *argv[3:]]
+            elif argv[:5] == ["git", "fetch", "--depth", "1", "origin"]:
+                argv = [*argv[:4], origin.as_uri(), *argv[5:]]
+            return real_command(argv, cwd, env)
+
+        with patch.object(publisher, "run_command", side_effect=local_transport), \
+                patch("sys.stdout", new_callable=io.StringIO):
+            publisher.prepare_public_checkout(first, self.project, config, {"default_branch": "main"})
+            cache = self.project / "temp/fdroid/catalog-cache" / (config["repository"] + ".git")
+            original_objects = {p.relative_to(cache / "objects"): p.read_bytes()
+                                for p in (cache / "objects").rglob("*") if p.is_file()}
+            self.assertTrue(original_objects)
+            (first / "fdroid/repo/index-v1.json").write_text("unfinished local publication")
+            index.write_text('{"revision": 2}')
+            commit()
+            publisher.prepare_public_checkout(second, self.project, config, {"default_branch": "main"})
+            self.assertEqual((second / "fdroid/repo/index-v1.json").read_text(), '{"revision": 2}')
+            self.assertEqual((first / "fdroid/repo/index-v1.json").read_text(), "unfinished local publication")
+            self.assertEqual((second / "fdroid/repo/fixture_1.apk").read_bytes(), apk.read_bytes())
+            self.assertTrue((first / ".git").is_file() and (second / ".git").is_file())
+            self.assertEqual(real_command(["git", "remote", "get-url", "origin"], cache).strip(), url)
+            for name, contents in original_objects.items():
+                self.assertEqual((cache / "objects" / name).read_bytes(), contents)
+            self.assertLess(sum(p.stat().st_size for p in (cache / "objects").rglob("*")
+                                if p.is_file() and p.relative_to(cache / "objects") not in original_objects), 16 * 1024)
+            real_command(["git", "remote", "set-url", "origin", "git@github.com:fixture/unrelated.git"], cache)
+            with self.assertRaisesRegex(RuntimeError, "not the expected bare repository"):
+                publisher.prepare_public_checkout(self.directory / "refused", self.project, config, {"default_branch": "main"})
+            self.assertFalse((self.directory / "refused").exists())
+        self.assertEqual(sum(args[:3] == ["git", "init", "--bare"] for args in commands), 1)
+        self.assertEqual(sum(args[:2] == ["git", "fetch"] for args in commands), 2)
+        self.assertFalse(any(args[:3] == ["gh", "repo", "clone"] or args[:2] == ["git", "clone"] for args in commands))
+
+    def test_latest_only_prunes_this_apps_apks_without_touching_another_app(self) -> None:
+        repo = self.directory / "repo"
+        repo.mkdir()
+        package = "io.github.jscommander.panda"
+        for code in [16, 17, 18]:
+            (repo / f"{package}_{code}.apk").write_bytes(str(code).encode())
+        other = repo / "org.example.other_1.apk"
+        other.write_bytes(b"another application")
+        config = publisher.load_publication_settings(self.project)
+        self.assertEqual(config["keep_versions"], 1)
+        publisher.prune_old_app_versions(repo, package, config["keep_versions"])
+        self.assertEqual(sorted(p.name for p in repo.glob("*.apk")),
+                         [f"{package}_18.apk", "org.example.other_1.apk"])
+        self.assertEqual(other.read_bytes(), b"another application")
+
     def test_github_permission_errors_never_trigger_creation(self) -> None:
         failure = subprocess.CompletedProcess([], 1, stdout="", stderr="HTTP 403")
         with patch.object(publisher.subprocess, "run", return_value=failure):
@@ -462,12 +535,13 @@ class CatalogIntegrationTest(unittest.TestCase):
                 if package == "org.example.other":
                     other = index["packages"][package][0]["hash"]
                 previous = fingerprint
-            self.assertEqual({v["versionCode"] for v in index["packages"]["org.example.panda"]}, {2, 3})
+            self.assertEqual({v["versionCode"] for v in index["packages"]["org.example.panda"]}, {3})
             self.assertEqual(index["packages"]["org.example.panda"][0]["versionCode"], 3)
             self.assertEqual(index["packages"]["org.example.panda"][0]["versionName"], "0.3.11")
             self.assertEqual(index["packages"]["org.example.other"][0]["hash"], other)
             self.assertTrue((work / "repo/entry.jar").is_file())
             self.assertFalse((work / "repo/org.example.panda_1.apk").exists())
+            self.assertFalse((work / "repo/org.example.panda_2.apk").exists())
             modern = publisher.read_json(work / "repo/index-v2.json")
             for package in ("org.example.panda", "org.example.other"):
                 icon = modern["packages"][package]["metadata"]["icon"]["en-US"]
