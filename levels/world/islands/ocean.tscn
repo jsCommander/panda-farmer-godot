@@ -14,37 +14,37 @@
 
 [sub_resource type="Resource" id="Point_Hearth"]
 script = ExtResource("point")
-position = Vector2(130, 550)
+position = Vector2(150, 500)
 level = ExtResource("nouns")
 
 [sub_resource type="Resource" id="Point_OceanAdjectives"]
 script = ExtResource("point")
-position = Vector2(280, 320)
+position = Vector2(300, 530)
 level = ExtResource("adjectives")
 
 [sub_resource type="Resource" id="Point_OceanVerbs"]
 script = ExtResource("point")
-position = Vector2(550, 260)
+position = Vector2(450, 560)
 level = ExtResource("verbs")
 
 [sub_resource type="Resource" id="Point_OceanMath"]
 script = ExtResource("point")
-position = Vector2(820, 330)
+position = Vector2(610, 570)
 level = ExtResource("math")
 
 [sub_resource type="Resource" id="Point_OceanQuiz"]
 script = ExtResource("point")
-position = Vector2(1030, 540)
+position = Vector2(770, 560)
 level = ExtResource("quiz")
 
 [sub_resource type="Resource" id="Point_OceanGaps"]
 script = ExtResource("point")
-position = Vector2(480, 750)
+position = Vector2(920, 530)
 level = ExtResource("gaps")
 
 [sub_resource type="Resource" id="Point_OceanBoss"]
 script = ExtResource("point")
-position = Vector2(800, 780)
+position = Vector2(1070, 500)
 level = ExtResource("boss")
 
 [node name="Ocean" type="TextureRect"]

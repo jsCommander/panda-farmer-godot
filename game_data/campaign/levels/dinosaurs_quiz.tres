@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/dinosaurs.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/learning/topics/dinosaurs_quiz.tres" id="topic"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/fern_scepter.tres" id="item"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_6.tres" id="w6"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/fern_spores.tres" id="skill"]
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_quiz"
+display_name = "Динозавры и спорт"
+background_texture = ExtResource("background")
+reward_money = 90
+description = "Узнавай настоящих динозавров и простой спортивный инвентарь. Отвечай по-русски."
+topic = ExtResource("topic")
+two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
+three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])

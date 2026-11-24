@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_big_dinosaur"
+text = "большой динозавр"
+correct_answer = "a big dinosaur"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_sharp_claw"
+text = "острый коготь"
+correct_answer = "a sharp claw"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_long_tail"
+text = "длинный хвост"
+correct_answer = "a long tail"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_old_bone"
+text = "старая кость"
+correct_answer = "an old bone"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_fast_raptor"
+text = "быстрый раптор"
+correct_answer = "a fast raptor"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_young_dinosaur"
+text = "молодой динозавр"
+correct_answer = "a young dinosaur"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_thick_armor"
+text = "толстая броня"
+correct_answer = "thick armor"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_small_egg"
+text = "маленькое яйцо"
+correct_answer = "a small egg"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_heavy_dumbbell"
+text = "тяжёлая гантель"
+correct_answer = "a heavy dumbbell"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_strong_muscle"
+text = "сильная мышца"
+correct_answer = "a strong muscle"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_tired_coach"
+text = "уставший тренер"
+correct_answer = "a tired coach"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_loud_whistle"
+text = "громкий свисток"
+correct_answer = "a loud whistle"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_black_shirt"
+text = "чёрная футболка"
+correct_answer = "a black T-shirt"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_blue_headband"
+text = "синяя повязка"
+correct_answer = "a blue headband"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_clean_towel"
+text = "чистое полотенце"
+correct_answer = "a clean towel"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "dinosaurs_adjectives_wide_belt"
+text = "широкий пояс"
+correct_answer = "a wide belt"
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_adjectives"
+title = "Бицепсы, рога и штанги"
+tags = Array[int]([0, 2, 4])
+description = "Переводи целиком короткие фразы о динозаврах и качалке."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

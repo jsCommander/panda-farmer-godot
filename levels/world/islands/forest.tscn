@@ -14,37 +14,37 @@
 
 [sub_resource type="Resource" id="Point_Meadow"]
 script = ExtResource("point")
-position = Vector2(200, 430)
+position = Vector2(170, 430)
 level = ExtResource("nouns")
 
 [sub_resource type="Resource" id="Point_ForestAdjectives"]
 script = ExtResource("point")
-position = Vector2(400, 240)
+position = Vector2(300, 470)
 level = ExtResource("adjectives")
 
 [sub_resource type="Resource" id="Point_ForestVerbs"]
 script = ExtResource("point")
-position = Vector2(670, 300)
+position = Vector2(430, 500)
 level = ExtResource("verbs")
 
 [sub_resource type="Resource" id="Point_ForestMath"]
 script = ExtResource("point")
-position = Vector2(840, 510)
+position = Vector2(565, 510)
 level = ExtResource("math")
 
 [sub_resource type="Resource" id="Point_ForestQuiz"]
 script = ExtResource("point")
-position = Vector2(460, 640)
+position = Vector2(700, 500)
 level = ExtResource("quiz")
 
 [sub_resource type="Resource" id="Point_ForestGaps"]
 script = ExtResource("point")
-position = Vector2(710, 820)
+position = Vector2(830, 470)
 level = ExtResource("gaps")
 
 [sub_resource type="Resource" id="Point_ForestBoss"]
 script = ExtResource("point")
-position = Vector2(990, 730)
+position = Vector2(960, 430)
 level = ExtResource("boss")
 
 [node name="Forest" type="TextureRect"]

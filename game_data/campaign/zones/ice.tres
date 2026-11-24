@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_nouns.tres" id="nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_adjectives.tres" id="adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_verbs.tres" id="verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_math.tres" id="math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_quiz.tres" id="quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_boss.tres" id="boss"]
+[resource]
+script = ExtResource("data")
+id = "ice"
+display_name = "Курорт «Дубак»"
+color = Color(0.39, 0.78, 0.94, 1)
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])

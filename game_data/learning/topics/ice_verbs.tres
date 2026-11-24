@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ice_verbs_freeze"
+text = "замерзать"
+correct_answer = "freeze"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ice_verbs_melt"
+text = "таять"
+correct_answer = "melt"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ice_verbs_shiver"
+text = "дрожать"
+correct_answer = "shiver"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ice_verbs_slide"
+text = "скользить"
+correct_answer = "slide"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ice_verbs_drink"
+text = "пить тёплый чай"
+correct_answer = "drink warm tea"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ice_verbs_take_selfie"
+text = "сделать селфи"
+correct_answer = "take a selfie"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ice_verbs_book_room"
+text = "забронировать номер"
+correct_answer = "book a room"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ice_verbs_pack_bag"
+text = "собрать сумку"
+correct_answer = "pack a bag"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ice_verbs_wear_sunglasses"
+text = "надеть солнцезащитные очки"
+correct_answer = "put on sunglasses"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ice_verbs_carry_towel"
+text = "нести полотенце"
+correct_answer = "carry a towel"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ice_verbs_open_parasol"
+text = "раскрыть пляжный зонт"
+correct_answer = "open a parasol"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ice_verbs_write_review"
+text = "написать отзыв"
+correct_answer = "write a review"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ice_verbs_rest_pool"
+text = "отдыхать у бассейна"
+correct_answer = "rest by the pool"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ice_verbs_call_lifeguard"
+text = "позвать спасателя"
+correct_answer = "call a lifeguard"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ice_verbs_walk_beach"
+text = "гулять по пляжу"
+correct_answer = "walk on the beach"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ice_verbs_visit_hotel"
+text = "посетить отель"
+correct_answer = "visit a hotel"
+[resource]
+script = ExtResource("data")
+id = "ice_verbs"
+title = "Отдыхаем на льду"
+tags = Array[int]([0, 3, 4])
+description = "Переводи действия отдыхающих и короткие фразы о зимнем отпуске."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

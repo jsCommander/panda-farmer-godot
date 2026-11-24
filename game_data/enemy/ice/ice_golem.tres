@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/ice/ice_golem.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ice/ice_golem.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/ice_armor.tres" id="special"]
+[resource]
+script = ExtResource("data")
+id = "ice_ice_golem"
+zone_id = "ice"
+role = 2
+display_name = "Пингвин: «Всё включено»"
+description = "Подвыпивший отдыхающий с кругом и коктейлем. Защитный приём — «Я ещё нормально стою»."
+max_health = 58
+strength = 6
+magic = 3
+physical_defense = 11
+magic_defense = 3
+money_reward = 4
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

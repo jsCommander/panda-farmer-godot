@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "dinosaurs_math_horns"
+text = "У трёх трицератопсов по 3 рога. Сколько рогов всего?"
+correct_answer = "9"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_3"
+text = "В пяти ящиках по 3 гантели. Сколько гантелей всего?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_4_4"
+text = "Анкилозавр сделал 4 подхода по 4 повторения. Сколько повторений всего?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_4_6"
+text = "В четырёх ящиках по 6 гантелей. Сколько гантелей всего?"
+correct_answer = "24"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "dinosaurs_math_gym_dumbbells"
+text = "В качалке 8 гантелей, принесли ещё 7. Сколько стало?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "dinosaurs_math_gym_plates"
+text = "На штанге 4 блина слева и 4 справа. Сколько блинов всего?"
+correct_answer = "8"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "dinosaurs_math_gym_reps"
+text = "Раптор сделал 6 повторений, затем ещё 5. Сколько всего?"
+correct_answer = "11"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "dinosaurs_math_gym_towels"
+text = "Было 17 полотенец, выдали 8. Сколько осталось?"
+correct_answer = "9"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "dinosaurs_math_gym_sets"
+text = "Рогатик сделал 3 подхода по 4 повторения. Сколько повторений?"
+correct_answer = "12"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_4"
+text = "Рогатик сделал 5 подходов по 4 повторения. Сколько повторений всего?"
+correct_answer = "20"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "dinosaurs_math_gym_pairs"
+text = "У пяти динозавров по 2 гантели. Сколько гантелей всего?"
+correct_answer = "10"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_5"
+text = "На пяти стойках по 5 блинов для штанги. Сколько блинов всего?"
+correct_answer = "25"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_6"
+text = "В пяти ящиках по 6 костей. Сколько костей всего?"
+correct_answer = "30"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_7"
+text = "Каждый из пяти рапторов сделал по 7 повторений. Сколько повторений всего?"
+correct_answer = "35"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_8"
+text = "В пять шейкеров положили по 8 ягод. Сколько ягод всего?"
+correct_answer = "40"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "dinosaurs_math_multiply_5_9"
+text = "Каждый из пяти трицератопсов съел по 9 листьев. Сколько листьев всего?"
+correct_answer = "45"
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_math"
+title = "Счёт на штанге"
+tags = Array[int]([5, 6])
+description = "Умножай на пять, повторяй на три и четыре. Считай гантели и подходы; сложение и вычитание — в пределах двадцати."
+instruction = "Посчитай и выбери число"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

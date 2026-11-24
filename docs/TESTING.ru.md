@@ -44,8 +44,9 @@ python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
 |---|---|
 | `campaign/play_campaign.tscn` | Карта и прокрутка цепочки островов без пересечений маршрута, доступность, магазин, покупки, сборка, кодекс и награды |
 | `campaign/explore_new_zones.tscn` | Вход в Район из прежнего прохождения, покупка голубя, развитие голубя и Уголька до третьей формы, три формы новых боссов с охраной и открытие Лавовых земель |
+| `campaign/explore_frozen_prehistory.tscn` | Открытие качалки после Лавовых земель и «Дубака» после Бицухозавра, обычные покупки, три формы Рогатика и Снежка, фазы боссов с охраной, тематические вопросы и арифметика |
 | `campaign/restore_progress.tscn` | Загрузка сохранённого профиля в новом процессе |
-| `campaign/practice_learning.tscn` | Учебные вопросы, история, завершение попытки и кодекс тем |
+| `campaign/practice_learning.tscn` | Учебные вопросы, история, завершение попытки, кодекс тем и рост таблиц умножения от Района до «Дубака» |
 | `battle/play_combat.tscn` | Настоящий боевой ввод, воспроизведение, статусы, питомцы, волны и перезапуск |
 | `battle/execute_combat_turns.tscn` | Команды симуляции, состояние и события без уровня и UI |
 | `battle/use_skill_system.tscn` | Заряды, характеристики, эффекты, щиты и масштабирование питомца |
@@ -62,6 +63,7 @@ python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
 
 - `play_combat`: `--particles-only` — частицы и связанные анимации;
 - `practice_learning`: `--codex-only` или `--topic-cards-only` — выбранная область UI;
+  `--progressive-math-only` — карточки и реальные ответы на умножение ×3–×6;
 - `save_reset_test` и `dev_menu_test`: `--failure-paths` — намеренные ошибки границ.
 
 Аудиоресурсы проверяются отдельно командой `python3 tests/audio_assets_test.py`.

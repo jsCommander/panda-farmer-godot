@@ -17,6 +17,8 @@ func _run() -> void:
 	await _check_select_level()
 	await story.reset_case("browse_island_chain")
 	await _check_browse_island_chain()
+	await story.reset_case("follow_direct_interisland_route")
+	await _check_follow_direct_interisland_route()
 	await story.reset_case("locked_level")
 	await _check_locked_level()
 	await story.reset_case("open_shop")
@@ -91,17 +93,31 @@ func _check_browse_island_chain() -> void:
 	var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
 	var district: MapIsland = story.map_canvas.get_node("District") as MapIsland
 	var lava: MapIsland = story.map_canvas.get_node("Lava") as MapIsland
+	var dinosaurs: MapIsland = story.map_canvas.get_node("Dinosaurs") as MapIsland
+	var ice: MapIsland = story.map_canvas.get_node("Ice") as MapIsland
 	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
 	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 	story.check(is_equal_approx(robots.position.x - forest.get_rect().end.x, 280.0)
 		and is_equal_approx(lava.position.x - district.get_rect().end.x, 280.0)
+		and is_equal_approx(dinosaurs.position.x - lava.get_rect().end.x, 280.0)
+		and is_equal_approx(ice.position.x - dinosaurs.get_rect().end.x, 280.0)
 		and robots.position.x < district.position.x
 		and absf(robots.position.y - forest.position.y) <= 230.0
-		and absf(lava.position.y - district.position.y) <= 230.0,
+		and absf(lava.position.y - district.position.y) <= 230.0
+		and absf(dinosaurs.position.y - lava.position.y) <= 230.0
+		and absf(ice.position.y - dinosaurs.position.y) <= 230.0,
 		"Early and late islands continue left to right with the same sea gap and only slight vertical offsets")
 	story.check(story.map_canvas.size == camera.world_size
-		and Rect2(Vector2.ZERO, camera.world_size).encloses(lava.get_rect()),
+		and Rect2(Vector2.ZERO, camera.world_size).encloses(ice.get_rect()),
 		"The scrollable canvas and camera include the final island")
+	_check_islands_progress_left_to_right()
+	var ground: Image = dinosaurs.texture.get_image()
+	var opaque_grass: bool = true
+	for y: int in range(450, 801, 25):
+		for x: int in range(300, 1201, 25):
+			opaque_grass = opaque_grass and is_equal_approx(ground.get_pixel(x, y).a, 1.0)
+	story.check(opaque_grass and is_zero_approx(ground.get_pixel(0, 0).a),
+		"The dinosaur island's central grass is solid land, while the sea remains visible only outside its coastline")
 	_check_route_does_not_cross()
 	await story.select_level("robots_nouns")
 	var robot_marker: LevelMarker = story.marker("robots_nouns")
@@ -122,12 +138,77 @@ func _check_browse_island_chain() -> void:
 		and sea.get_global_rect().has_point(to_world * visible.position)
 		and sea.get_global_rect().has_point(to_world * visible.end),
 		"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
-	await story.select_level("lava_boss")
-	story.check(PD.selected_level_id == "lava_boss" and PD.campaign.last_level_id == "lava_boss"
-		and story.map_ui.level_card.level_title.text == DR.level_by_id("lava_boss").display_name,
+	await story.select_level("ice_boss")
+	story.check(PD.selected_level_id == "ice_boss" and PD.campaign.last_level_id == "ice_boss"
+		and story.map_ui.level_card.level_title.text == DR.level_by_id("ice_boss").display_name,
 		"The final island remains selectable after a long horizontal scroll")
 	await story.click(story.map_ui.level_card.close_button)
-	await story.capture("map-lava-arrival")
+	await story.capture("map-ice-arrival")
+
+
+func _check_islands_progress_left_to_right() -> void:
+	for child: Node in story.map_canvas.get_children():
+		if child is not MapIsland:
+			continue
+		var island: MapIsland = child as MapIsland
+		var first: MapPointData = island.points.front()
+		var last: MapPointData = island.points.back()
+		var forward: bool = true
+		var spaced: bool = true
+		var shallow: bool = true
+		var on_land: bool = true
+		var image: Image = island.texture.get_image()
+		for point: MapPointData in island.points:
+			var radius: float = LevelMarker.artwork_radius(point.level) + 7.0
+			for sample: int in 16:
+				var edge: Vector2 = point.position + Vector2.from_angle(TAU * float(sample) / 16.0) * radius
+				var pixel: Vector2i = Vector2i(edge / island.size * Vector2(image.get_size()))
+				on_land = on_land and image.get_pixelv(pixel).a > 0.9
+		for index: int in range(1, island.points.size()):
+			var previous: Vector2 = island.points[index - 1].position
+			var current: Vector2 = island.points[index].position
+			forward = forward and current.x > previous.x
+			spaced = spaced and current.x - previous.x >= 120.0
+			shallow = shallow and absf(current.y - previous.y) <= 40.0
+		story.check(not first.level.is_boss and last.level.is_boss
+			and first.position.x < island.size.x * 0.25 and last.position.x > island.size.x * 0.75
+			and forward and spaced and shallow,
+			"The island reads left to right: first lesson at the left, boss at the right, evenly separated lessons on a shallow path: " + island.zone.id)
+		story.check(on_land, "Every marker's full illustrated rim stays on the island, not over the sea: " + island.zone.id)
+
+
+func _check_follow_direct_interisland_route() -> void:
+	for level: CampaignLevelData in DR.campaign.all_levels():
+		PD.campaign.level_ratings[level.id] = 1
+	PD.campaign.last_level_id = "lava_boss"
+	story.refresh_player()
+	await story.open_map()
+	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+	panda.travel_duration = 3.0
+	panda.max_travel_duration = 3.0
+	var lava: MapIsland = story.map_canvas.get_node("Lava") as MapIsland
+	var dinosaurs: MapIsland = story.map_canvas.get_node("Dinosaurs") as MapIsland
+	var path: PackedVector2Array = [lava.position + Vector2(1340, 440), dinosaurs.position + Vector2(220, 440)]
+	for destination: String in ["dinosaurs_nouns", "lava_boss"]:
+		var marker: LevelMarker = story.marker(destination)
+		await _pan_map_to(marker.get_global_rect().get_center())
+		story.press(marker)
+		var follows_path: bool = true
+		var samples: int = 0
+		var deadline: int = Time.get_ticks_msec() + 5000
+		while not story.map_ui.is_level_preview_visible() and Time.get_ticks_msec() < deadline:
+			var distance: float = INF
+			for segment: int in range(path.size() - 1):
+				distance = minf(distance, panda.position.distance_to(Geometry2D.get_closest_point_to_segment(
+					panda.position, path[segment], path[segment + 1])))
+			follows_path = follows_path and distance < 0.1
+			samples += 1
+			await get_tree().process_frame
+		story.check(samples > 1 and follows_path and story.map_ui.is_level_preview_visible()
+			and PD.campaign.last_level_id == destination and panda.position.distance_to(path[-1]) < 0.1,
+			"The real panda follows the direct sea crossing between the rightmost boss and the next leftmost lesson, in either direction: " + destination)
+		await story.click(story.map_ui.level_card.close_button)
+		path.reverse()
 
 
 func _pan_map_to(point: Vector2) -> void:
@@ -141,15 +222,21 @@ func _pan_map_to(point: Vector2) -> void:
 
 func _check_route_does_not_cross() -> void:
 	var points: Array[MapPointData] = story.map_canvas.points
+	var segments: Array[PackedVector2Array] = []
+	for index: int in range(points.size() - 1):
+		var path: PackedVector2Array = story.map_canvas.connections.path_between(index)
+		if points[index].level.is_boss:
+			story.check(path.size() == 2 and path[1].x > path[0].x,
+				"The interisland connection goes directly right without a detour: " + points[index].level.id)
+		for segment: int in range(path.size() - 1):
+			segments.append(PackedVector2Array([path[segment], path[segment + 1]]))
 	var crossing: String = ""
-	for first: int in range(points.size() - 1):
-		for second: int in range(first + 2, points.size() - 1):
+	for first: int in range(segments.size() - 1):
+		for second: int in range(first + 2, segments.size()):
 			var intersection: Variant = Geometry2D.segment_intersects_segment(
-				points[first].position, points[first + 1].position,
-				points[second].position, points[second + 1].position)
+				segments[first][0], segments[first][1], segments[second][0], segments[second][1])
 			if intersection != null:
-				crossing = "%s → %s / %s → %s" % [points[first].level.id, points[first + 1].level.id,
-					points[second].level.id, points[second + 1].level.id]
+				crossing = "%s → %s / %s → %s" % [segments[first][0], segments[first][1], segments[second][0], segments[second][1]]
 	story.check(crossing.is_empty(), "The assembled map route has no crossing non-adjacent edges: " + crossing)
 
 
@@ -188,10 +275,12 @@ func _check_equipment_overlay_fit() -> void:
 		PackedStringArray(["ocean_tide_wand", "district_flat_cap"]),
 		PackedStringArray(["lava_ember_lantern", "lava_volcanic_hood"]),
 		PackedStringArray(["robots_tesla_coil", "space_astronaut_helmet"]),
+		PackedStringArray(["dinosaurs_bone_club", "dinosaurs_horn_helmet"]),
+		PackedStringArray(["ice_glacier_hammer", "ice_polar_hood"]),
 	]
-	var grips: Array[Vector2] = [Vector2(206, 380), Vector2(256, 175), Vector2(226, 380), Vector2(256, 70), Vector2(255, 380)]
-	var held_at: Array[Vector2] = [Vector2(-164, 140), Vector2(-146, 120), Vector2(-164, 155), Vector2(-150, 120), Vector2(-164, 155)]
-	var top_directions: Array[Vector2] = [Vector2.RIGHT, Vector2.UP, Vector2.RIGHT, Vector2.UP, Vector2.RIGHT]
+	var grips: Array[Vector2] = [Vector2(206, 380), Vector2(256, 175), Vector2(226, 380), Vector2(256, 70), Vector2(255, 380), Vector2(256, 384), Vector2(256, 384)]
+	var held_at: Array[Vector2] = [Vector2(-164, 140), Vector2(-146, 120), Vector2(-164, 155), Vector2(-150, 120), Vector2(-164, 155), Vector2(-164, 155), Vector2(-164, 155)]
+	var top_directions: Array[Vector2] = [Vector2.RIGHT, Vector2.UP, Vector2.RIGHT, Vector2.UP, Vector2.RIGHT, Vector2.RIGHT, Vector2.RIGHT]
 	for pair: PackedStringArray in loadouts:
 		PD.campaign.owned_item_ids.append_array(pair)
 	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)], 0)
@@ -222,6 +311,10 @@ func _check_equipment_overlay_fit() -> void:
 			var cap_height: float = preview.rig.head_item.texture.get_image().get_used_rect().size.y * preview.rig.head_item.scale.y
 			story.check(absf(cap_height - 125.0) < 0.1, "The flat cap remains a shallow fitted cap, not an oversized dome")
 		await story.capture("equipment-fit-" + pair[1])
+	await story.select_item("robots_tesla_coil")
+	await story.click(action)
+	await story.select_item("space_astronaut_helmet")
+	await story.click(action)
 	await story.click(action)
 	story.check(panda.rig.head_item.texture == null and panda.rig.left_ear.visible and panda.rig.right_ear.visible
 		and panda.rig.hand_item.texture == DR.items["robots_tesla_coil"].texture,
@@ -233,12 +326,12 @@ func _check_equipment_overlay_fit() -> void:
 		"Taking off a weapon clears its sprite without dropping the equipped helmet")
 	await story.click(action)
 	await story.close_shop()
-	_check_equipment_pose(panda.rig, "robots_tesla_coil", "space_astronaut_helmet", grips[-1], held_at[-1])
+	_check_equipment_pose(panda.rig, "robots_tesla_coil", "space_astronaut_helmet", grips[4], held_at[4])
 	await story.select_level("forest_nouns")
 	await story.play_selected()
 	await story.answer()
 	var battle_rig: PandaRig = story.battle.player.visual.get_child(0) as PandaRig
-	_check_equipment_pose(battle_rig, "robots_tesla_coil", "space_astronaut_helmet", grips[-1], held_at[-1])
+	_check_equipment_pose(battle_rig, "robots_tesla_coil", "space_astronaut_helmet", grips[4], held_at[4])
 	await story.capture("equipment-fit-battle")
 
 
@@ -586,7 +679,7 @@ func _check_buy_zonal_ordinary_attack() -> void:
 	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 	await story.click(loadout.ordinary_button)
 	await story.select_skill(loadout, "Удар корнем")
-	story.check(loadout.skill_grid.get_child_count() == 8 and loadout.skill_grid.columns == 4
+	story.check(loadout.skill_grid.get_child_count() == 10 and loadout.skill_grid.columns == 4
 		and not loadout.has_node("%SkillGroups") and PD.campaign.owned_skill_ids.size() == 5
 		and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
 		"A new profile owns exactly five starters; ordinary attacks form one flat grid without zone groups or removed cards")

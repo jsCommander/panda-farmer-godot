@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/polar_hood.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "ice_polar_hood"
+display_name = "Курортная меховая шапка"
+description = "Тёплая меховая полоса для зимнего пляжа."
+slot = 0
+price = 510
+texture = ExtResource("art")
+health_bonus = 22
+physical_defense_bonus = 9
+magic_defense_bonus = 9
+offset = Vector2(0, 0)
+item_scale = Vector2(1, 1)
+hide_ears = true

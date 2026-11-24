@@ -11,7 +11,7 @@ class_name ItemData extends BaseGameData
 @export var item_scale: Vector2 = Vector2.ONE
 @export var rotation_degrees: float = 0.0
 @export var hide_ears: bool = false
-@export_range(0, 10) var strength_bonus: int = 0
+@export_range(0, 100) var strength_bonus: int = 0
 @export_range(0, 100) var physical_defense_bonus: int = 0
 @export_range(0, 100) var magic_defense_bonus: int = 0
 @export_range(0, 100) var health_bonus: int = 0

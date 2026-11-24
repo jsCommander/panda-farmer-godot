@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="PetData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/horn_strike.tres" id="attack"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/dinosaurs/form_1.png" id="art1"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/dinosaurs/form_2.png" id="art2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/dinosaurs/form_3.png" id="art3"]
+[sub_resource type="Resource" id="form1"]
+script = ExtResource("actor_type")
+id = "dinosaurs_pet_form_1"
+display_name = "Рогатик"
+rig_scene = ExtResource("rig")
+texture = ExtResource("art1")
+max_health = 3
+strength = 1
+magic = 1
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+[sub_resource type="Resource" id="form2"]
+script = ExtResource("actor_type")
+id = "dinosaurs_pet_form_2"
+display_name = "Рогатик · разрыв футболки"
+rig_scene = ExtResource("rig")
+texture = ExtResource("art2")
+max_health = 4
+strength = 2
+magic = 2
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+[sub_resource type="Resource" id="form3"]
+script = ExtResource("actor_type")
+id = "dinosaurs_pet_form_3"
+display_name = "Рогатик · кожаная броня"
+rig_scene = ExtResource("rig")
+texture = ExtResource("art3")
+max_health = 5
+strength = 3
+magic = 3
+physical_defense = 1
+magic_defense = 1
+skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_pet"
+display_name = "Рогатик"
+actor = SubResource("form1")
+upgrades = Array[ExtResource("actor_type")]([SubResource("form2"), SubResource("form3")])

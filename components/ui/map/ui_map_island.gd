@@ -84,6 +84,9 @@ func validate_points() -> PackedStringArray:
 	for index: int in points.size():
 		if points[index] == null or points[index].level != zone.levels[index]:
 			return ["Island points must reference their zone's levels in campaign order."]
+		if index > 0 and points[index].position.x <= points[index - 1].position.x:
+			return ["Map island %s: level %s must be to the right of %s; place lessons left to right, with the boss last." % [
+				zone.id, points[index].level.id, points[index - 1].level.id]]
 	return []
 
 
@@ -94,6 +97,8 @@ func points_in(canvas: CanvasItem) -> Array[MapPointData]:
 		var map_point: MapPointData = MapPointData.new()
 		map_point.position = transform_to_map * point.position
 		map_point.level = point.level
+		for bend: Vector2 in point.route_to_next:
+			map_point.route_to_next.append(transform_to_map * bend)
 		result.append(map_point)
 	return result
 

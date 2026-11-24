@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=19 format=3]
 [ext_resource type="Script" path="res://levels/world/world_map.gd" id="level"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/main_campaign.tres" id="campaign"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://levels/world/islands/necropolis.tscn" id="necropolis"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/district.tscn" id="district"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/lava.tscn" id="lava"]
+[ext_resource type="PackedScene" path="res://levels/world/islands/dinosaurs.tscn" id="dinosaurs"]
+[ext_resource type="PackedScene" path="res://levels/world/islands/ice.tscn" id="ice"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/sea.png" id="sea"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_route.gd" id="route"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_canvas.gd" id="canvas"]
@@ -23,7 +25,7 @@ script = ExtResource("level")
 texture_repeat = 2
 offset_left = -1920.0
 offset_top = -1440.0
-offset_right = 14020.0
+offset_right = 17860.0
 offset_bottom = 3340.0
 mouse_filter = 2
 texture = ExtResource("sea")
@@ -32,7 +34,7 @@ stretch_mode = 1
 
 [node name="MapWorld" type="TextureRect" parent="."]
 unique_name_in_owner = true
-offset_right = 12100.0
+offset_right = 15940.0
 offset_bottom = 1900.0
 mouse_filter = 2
 expand_mode = 1
@@ -81,6 +83,18 @@ offset_top = 650.0
 offset_right = 11810.0
 offset_bottom = 1470.0
 
+[node name="Dinosaurs" parent="MapWorld" instance=ExtResource("dinosaurs")]
+offset_left = 12090.0
+offset_top = 500.0
+offset_right = 13730.0
+offset_bottom = 1320.0
+
+[node name="Ice" parent="MapWorld" instance=ExtResource("ice")]
+offset_left = 14010.0
+offset_top = 650.0
+offset_right = 15650.0
+offset_bottom = 1470.0
+
 [node name="Connections" type="Node2D" parent="MapWorld"]
 unique_name_in_owner = true
 z_index = 1
@@ -94,7 +108,7 @@ position = Vector2(170, 415)
 unique_name_in_owner = true
 position = Vector2(960, 830)
 script = ExtResource("camera")
-world_size = Vector2(12100, 1900)
+world_size = Vector2(15940, 1900)
 smoothing = 7.0
 follow_target_offset = Vector2(420, -148)
 

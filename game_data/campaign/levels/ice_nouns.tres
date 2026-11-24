@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ice.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/learning/topics/ice_nouns.tres" id="topic"]
+[ext_resource type="Resource" path="res://game_data/item/ice/glacier_hammer.tres" id="item"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ice_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ice_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ice_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ice_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ice_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/ice_6.tres" id="w6"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/frost_shard.tres" id="skill"]
+[resource]
+script = ExtResource("data")
+id = "ice_nouns"
+display_name = "Заселение в «Дубак»"
+background_texture = ExtResource("background")
+reward_money = 100
+description = "Английские названия курортных вещей, северных зверей и зимней погоды."
+topic = ExtResource("topic")
+two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])

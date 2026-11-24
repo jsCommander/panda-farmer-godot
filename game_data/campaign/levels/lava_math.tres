@@ -16,7 +16,7 @@
 script = ExtResource("level")
 id = "lava_math"
 display_name = "Счёт угольщика"
-description = "Считаем угли, камни и искры в пределах двадцати. Без деления и цепочек действий."
+description = "Умножай на четыре, повторяй на два и три. Считай угли, камни и фонари; сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
 reward_money = 80

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/horn_helmet.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_horn_helmet"
+display_name = "Повязка атлета"
+description = "Оранжевая спортивная повязка с рогом."
+slot = 0
+price = 440
+texture = ExtResource("art")
+health_bonus = 18
+strength_bonus = 4
+physical_defense_bonus = 9
+offset = Vector2(0, 0)
+item_scale = Vector2(1, 1)
+hide_ears = false

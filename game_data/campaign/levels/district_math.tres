@@ -16,7 +16,7 @@
 script = ExtResource("level")
 id = "district_math"
 display_name = "Скидываемся на семки"
-description = "Считаем мелочь, семки и голубей в пределах двадцати. Простое сложение, вычитание и умножение на два и пять."
+description = "Умножай на три и повторяй на два в задачах про семки, монеты и голубей. Сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
 reward_money = 70

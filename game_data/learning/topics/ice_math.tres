@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ice_math_snowballs"
+text = "Слепили 8 снежков, потом ещё 6. Сколько всего?"
+correct_answer = "14"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ice_math_resort_loungers"
+text = "У бассейна 15 лежаков, 7 заняты. Сколько свободных?"
+correct_answer = "8"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ice_math_resort_slippers"
+text = "У четырёх туристов по 2 шлёпанца. Сколько шлёпанцев?"
+correct_answer = "8"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ice_math_resort_towels"
+text = "Было 13 полотенец, выдали 4. Сколько осталось?"
+correct_answer = "9"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_2"
+text = "У шести туристов по 2 шлёпанца. Сколько шлёпанцев всего?"
+correct_answer = "12"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ice_math_multiply_4_4"
+text = "В четырёх номерах по 4 гостя. Сколько гостей всего?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_3"
+text = "В шести номерах по 3 гостя. Сколько гостей всего?"
+correct_answer = "18"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_4"
+text = "На шести лежаках лежит по 4 полотенца. Сколько полотенец всего?"
+correct_answer = "24"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ice_math_resort_wristbands"
+text = "Выдали 9 браслетов утром и 7 вечером. Сколько всего?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_5"
+text = "Каждый из шести туристов сделал по 5 селфи. Сколько селфи всего?"
+correct_answer = "30"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ice_math_multiply_5_4"
+text = "В пяти рядах по 4 лежака. Сколько лежаков всего?"
+correct_answer = "20"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_6"
+text = "На шести столах по 6 чашек. Сколько чашек всего?"
+correct_answer = "36"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_7"
+text = "С шести пляжных зонтов свисает по 7 сосулек. Сколько сосулек всего?"
+correct_answer = "42"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ice_math_multiply_5_6"
+text = "В пяти коробках по 6 курортных браслетов. Сколько браслетов всего?"
+correct_answer = "30"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_8"
+text = "Каждый из шести пингвинов слепил по 8 снежков. Сколько снежков всего?"
+correct_answer = "48"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ice_math_multiply_6_9"
+text = "Каждый из шести спасателей выдал по 9 браслетов. Сколько браслетов всего?"
+correct_answer = "54"
+[resource]
+script = ExtResource("data")
+id = "ice_math"
+title = "Счёт у бассейна"
+tags = Array[int]([5, 6])
+description = "Умножай на шесть, повторяй на четыре и пять. Считай туристов и лежаки; сложение и вычитание — в пределах двадцати."
+instruction = "Посчитай и выбери число"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

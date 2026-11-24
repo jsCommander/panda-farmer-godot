@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/dinosaurs/raptor.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/dinosaurs/raptor.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/claw_tap.tres" id="special"]
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_raptor"
+zone_id = "dinosaurs"
+role = 0
+display_name = "Раптор-качок"
+description = "Ближние физические удары. Тематическое действие — «Бицухой в лоб»."
+max_health = 36
+strength = 10
+magic = 2
+physical_defense = 4
+magic_defense = 2
+money_reward = 4
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

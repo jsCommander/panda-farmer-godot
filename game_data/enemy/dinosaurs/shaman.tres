@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/dinosaurs/shaman.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/dinosaurs/shaman.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/fern_spores.tres" id="special"]
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_shaman"
+zone_id = "dinosaurs"
+role = 1
+display_name = "Дилофозавр-тренер"
+description = "Давит магией и ослаблениями через «Тренерский свисток»."
+max_health = 30
+strength = 1
+magic = 10
+physical_defense = 2
+magic_defense = 9
+money_reward = 4
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])

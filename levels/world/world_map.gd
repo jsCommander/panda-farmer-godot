@@ -16,6 +16,8 @@ const CODEX: PackedScene = preload("res://components/ui/dialog_codex/ui_dialog_c
 # --- State ---
 
 var _points: Array[MapPointData] = []
+var _route_points: Array[Vector2] = []
+var _point_route_indices: Array[int] = []
 var _route_indices: Array[int] = []
 var _selected: CampaignLevelData
 var _at_index: int = 0
@@ -45,6 +47,11 @@ func _ready() -> void:
 	_points = map_canvas.points
 	if _points.is_empty():
 		return
+	for point: MapPointData in _points:
+		_point_route_indices.append(_route_points.size())
+		_route_points.append(point.position)
+		for bend: Vector2 in point.route_to_next:
+			_route_points.append(bend)
 	var saved_index: int = _point_index(PD.campaign.last_level_id)
 	if saved_index >= 0 and PD.campaign.is_level_unlocked(PD.campaign.last_level_id):
 		_at_index = saved_index
@@ -142,7 +149,7 @@ func _on_level_selected(id: String) -> void:
 
 
 func _on_panda_arrived() -> void:
-	_at_index = _route_indices.back()
+	_at_index = _point_route_indices.find(_route_indices.back())
 	_travelling = false
 	PD.visit_level(_points[_at_index].level.id)
 	PD.select_level(_points[_at_index].level.id)
@@ -176,26 +183,27 @@ func _point_index(id: String) -> int:
 
 func _path_to(to: int) -> Array[Vector2]:
 	var path: Array[Vector2] = []
-	var from: int = _at_index
+	var target: int = _point_route_indices[to]
+	var from: int = _point_route_indices[_at_index]
 	var segment_start: int = from
 	if _travelling:
 		# Stay on the current edge, choosing its endpoint in the new direction.
 		# Never search for a nearby button or cut across the authored route.
 		var first: int = _route_indices[panda_anchor.current_segment]
 		var second: int = _route_indices[panda_anchor.current_segment + 1]
-		from = mini(first, second) if to <= mini(first, second) else maxi(first, second)
+		from = mini(first, second) if target <= mini(first, second) else maxi(first, second)
 		segment_start = second if from == first else first
-		path.append(_points[from].position)
+		path.append(_route_points[from])
 	_route_indices = [segment_start]
 	if _travelling:
 		_route_indices.append(from)
-	var step: int = 1 if to > from else -1
-	for index: int in range(from + step, to + step, step):
-		path.append(_points[index].position)
+	var step: int = 1 if target > from else -1
+	for index: int in range(from + step, target + step, step):
+		path.append(_route_points[index])
 		_route_indices.append(index)
 	if path.is_empty():
-		path.append(_points[to].position)
-		_route_indices.append(to)
+		path.append(_route_points[target])
+		_route_indices.append(target)
 	return path
 
 

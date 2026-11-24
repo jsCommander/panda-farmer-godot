@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_egg"
+text = "A baby dinosaur hatches from an ___."
+correct_answer = "egg"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_tail"
+text = "The dinosaur swings its long ___."
+correct_answer = "tail"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_horns"
+text = "A triceratops has three ___ on its head."
+correct_answer = "horns"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_bones"
+text = "A skeleton is made of ___."
+correct_answer = "bones"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_teeth"
+text = "The predator bites with sharp ___."
+correct_answer = "teeth"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_leaves"
+text = "A plant-eating dinosaur eats ___."
+correct_answer = "leaves"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_dumbbells"
+text = "The raptor lifts two small ___. Выбери снаряды для рук."
+correct_answer = "dumbbells"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_coach"
+text = "The ___ explains the exercise to the dinosaurs. Выбери человека, который тренирует."
+correct_answer = "coach"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_whistle"
+text = "The coach blows a ___. Выбери предмет для звукового сигнала."
+correct_answer = "whistle"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_water"
+text = "After training, I drink ___. Выбери напиток без добавок."
+correct_answer = "water"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_shirt"
+text = "Rogatik wears a black ___. Выбери одежду для верхней части тела."
+correct_answer = "T-shirt"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_repetitions"
+text = "The coach counts ten ___. Выбери название повторов упражнения."
+correct_answer = "repetitions"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_belt"
+text = "The dinosaur fastens a gym ___ around its waist."
+correct_answer = "belt"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_towel"
+text = "I dry my face with a clean ___."
+correct_answer = "towel"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_barbell"
+text = "The dinosaur lifts a heavy ___. Выбери длинный гриф с грузами."
+correct_answer = "barbell"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "dinosaurs_gaps_gym_muscles"
+text = "The strong dinosaur flexes its ___. Выбери части тела, которые напрягают."
+correct_answer = "muscles"
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_gaps"
+title = "Дневник качалки"
+tags = Array[int]([0, 4])
+description = "Выбирай английское слово для пропуска в предложениях о динозаврах и тренировке."
+instruction = "Заполни пропуск"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

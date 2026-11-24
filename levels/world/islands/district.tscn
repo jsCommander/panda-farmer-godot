@@ -13,31 +13,31 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/district_boss.tres" id="boss"]
 [sub_resource type="Resource" id="Point_Nouns"]
 script = ExtResource("point")
-position = Vector2(350, 440)
+position = Vector2(300, 440)
 level = ExtResource("nouns")
 [sub_resource type="Resource" id="Point_Adjectives"]
 script = ExtResource("point")
-position = Vector2(600, 350)
+position = Vector2(470, 480)
 level = ExtResource("adjectives")
 [sub_resource type="Resource" id="Point_Verbs"]
 script = ExtResource("point")
-position = Vector2(870, 420)
+position = Vector2(640, 510)
 level = ExtResource("verbs")
 [sub_resource type="Resource" id="Point_Math"]
 script = ExtResource("point")
-position = Vector2(1120, 350)
+position = Vector2(820, 520)
 level = ExtResource("math")
 [sub_resource type="Resource" id="Point_Quiz"]
 script = ExtResource("point")
-position = Vector2(1300, 470)
+position = Vector2(1000, 510)
 level = ExtResource("quiz")
 [sub_resource type="Resource" id="Point_Gaps"]
 script = ExtResource("point")
-position = Vector2(600, 620)
+position = Vector2(1170, 480)
 level = ExtResource("gaps")
 [sub_resource type="Resource" id="Point_Boss"]
 script = ExtResource("point")
-position = Vector2(1160, 670)
+position = Vector2(1340, 440)
 level = ExtResource("boss")
 [node name="District" type="TextureRect"]
 offset_right = 1640.0

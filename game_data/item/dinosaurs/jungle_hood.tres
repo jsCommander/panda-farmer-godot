@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/jungle_hood.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_jungle_hood"
+display_name = "Бандана качалки"
+description = "Синяя бандана с боковым узлом."
+slot = 0
+price = 460
+texture = ExtResource("art")
+health_bonus = 20
+physical_defense_bonus = 8
+magic_defense_bonus = 8
+offset = Vector2(0, 0)
+item_scale = Vector2(1, 1)
+hide_ears = false

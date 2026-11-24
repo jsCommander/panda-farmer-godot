@@ -14,37 +14,37 @@
 
 [sub_resource type="Resource" id="Point_Pastures"]
 script = ExtResource("point")
-position = Vector2(110, 570)
+position = Vector2(140, 490)
 level = ExtResource("nouns")
 
 [sub_resource type="Resource" id="Point_RobotsAdjectives"]
 script = ExtResource("point")
-position = Vector2(260, 340)
+position = Vector2(280, 520)
 level = ExtResource("adjectives")
 
 [sub_resource type="Resource" id="Point_RobotsVerbs"]
 script = ExtResource("point")
-position = Vector2(530, 280)
+position = Vector2(420, 550)
 level = ExtResource("verbs")
 
 [sub_resource type="Resource" id="Point_RobotsMath"]
 script = ExtResource("point")
-position = Vector2(800, 350)
+position = Vector2(560, 560)
 level = ExtResource("math")
 
 [sub_resource type="Resource" id="Point_RobotsQuiz"]
 script = ExtResource("point")
-position = Vector2(960, 570)
+position = Vector2(700, 550)
 level = ExtResource("quiz")
 
 [sub_resource type="Resource" id="Point_RobotsGaps"]
 script = ExtResource("point")
-position = Vector2(460, 760)
+position = Vector2(840, 520)
 level = ExtResource("gaps")
 
 [sub_resource type="Resource" id="Point_RobotsBoss"]
 script = ExtResource("point")
-position = Vector2(760, 790)
+position = Vector2(980, 490)
 level = ExtResource("boss")
 
 [node name="Robots" type="TextureRect"]

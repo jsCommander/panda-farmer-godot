@@ -27,6 +27,10 @@ func _run() -> void:
 		await _check_fresh_process(fixture_path, topic_id, question_id)
 		await story.finish()
 		return
+	if OS.get_cmdline_user_args().has("--progressive-math-only"):
+		await _check_progressive_math_lessons()
+		await story.finish()
+		return
 	if OS.get_cmdline_user_args().has("--codex-only"):
 		await story.reset_case("codex_topics")
 		await _check_codex_topics()
@@ -70,6 +74,7 @@ func _run() -> void:
 	await _check_late_math_lesson("space_math")
 	await story.reset_case("necropolis_keeps_multiplication_light")
 	await _check_late_math_lesson("necropolis_math")
+	await _check_progressive_math_lessons()
 	await story.finish()
 
 
@@ -117,7 +122,7 @@ func _check_learning_content() -> void:
 					and ((parts[1] == "+" and answer == left + right) or (parts[1] == "−" and answer == left - right))
 			story.check(correct, "The result is correct and the example stays within the zone's light arithmetic: " + question.text)
 		story.check(multiplication_count == (0 if index < 3 else (8 if index == 3 else 12)),
-			"Only the last two arithmetic levels introduce multiplication, mixed with familiar addition and subtraction")
+			"Among the first five islands, only Space and Necropolis introduce multiplication alongside familiar addition and subtraction")
 		var boss: CampaignLevelData = zone.levels.back()
 		var pool: Dictionary[LearningQuestion, LearningTopic] = DR.campaign.learning_questions(boss)
 		var boss_math: int = 0
@@ -169,6 +174,93 @@ func _check_late_math_lesson(level_id: String) -> void:
 		and story.battle.get_learning_progress().question_progress.size() == 16
 		and PD.player.question_progress.is_empty(),
 		"All sixteen examples, including multiplication, keep independent local history until the battle ends")
+
+
+func _check_progressive_math_lessons() -> void:
+	await story.reset_case("district_practices_times_three")
+	await _check_progressive_math_lesson("district_math", {
+		"На трёх рукавах по 3 полоски. Сколько полосок всего?": "9",
+		"У трёх корешей по 8 монет. Сколько монет всего?": "24",
+		"В трёх подъездах по 9 окон. Сколько окон всего?": "27",
+	})
+	await story.reset_case("lava_practices_times_four")
+	await _check_progressive_math_lesson("lava_math", {
+		"На четырёх тропах по 4 фонаря. Сколько фонарей всего?": "16",
+		"В четырёх корзинах по 8 угольков. Сколько угольков всего?": "32",
+		"Для каждого из четырёх мостиков взяли по 9 плит. Сколько плит всего?": "36",
+	})
+	await story.reset_case("dinosaur_gym_practices_times_five")
+	await _check_progressive_math_lesson("dinosaurs_math", {
+		"На пяти стойках по 5 блинов для штанги. Сколько блинов всего?": "25",
+		"Каждый из пяти рапторов сделал по 7 повторений. Сколько повторений всего?": "35",
+		"Каждый из пяти трицератопсов съел по 9 листьев. Сколько листьев всего?": "45",
+	})
+	await story.reset_case("winter_resort_practices_times_six")
+	await _check_progressive_math_lesson("ice_math", {
+		"На шести столах по 6 чашек. Сколько чашек всего?": "36",
+		"С шести пляжных зонтов свисает по 7 сосулек. Сколько сосулек всего?": "42",
+		"Каждый из шести спасателей выдал по 9 браслетов. Сколько браслетов всего?": "54",
+	})
+
+
+func _check_progressive_math_lesson(level_id: String, expected: Dictionary[String, String]) -> void:
+	for previous: CampaignLevelData in DR.campaign.all_levels():
+		if previous.id == level_id:
+			break
+		PD.campaign.level_ratings[previous.id] = 1
+	story.prepare_single_wave(level_id, [StoryBattle.enemy(15)], 0)
+	var topic: LearningTopic = DR.level_by_id(level_id).topic
+	var independent: int = 0
+	# Previously learned questions make the three untested examples appear first,
+	# without changing the real authored pool or the live picker's state.
+	for question: LearningQuestion in topic.questions:
+		if expected.has(question.text):
+			independent += 1
+		else:
+			_seed(topic, question, 3, 3, 100)
+	if not story.check(independent == 3, "The authored lesson contains all three independently specified multiplication problems: " + level_id):
+		return
+	story.refresh_player()
+	await story.open_map()
+	await story.select_level(level_id)
+	story.check(_card_topic() == "Тема: " + topic.title
+		and story.map_ui.level_card.learning_summary.text == topic.description
+		and _card_tags() == PackedStringArray(["Математика", "Счёт"]),
+		"The real map card explains the island's multiplication topic and retains its math badges")
+	_check_card_layout()
+	await story.capture(level_id + "-progression-card")
+	await story.play_selected()
+	var seen: Dictionary[String, bool] = {}
+	for index: int in 3:
+		if not story.check(story.battle.state == Constants.BattleState.AWAITING_ANSWER,
+			"The short arithmetic encounter awaits the next real answer"):
+			return
+		var question: LearningQuestion = story.battle.question
+		if not story.check(expected.has(question.text), "Untested multiplication is offered before learned review questions"):
+			return
+		story.check(story.battle.question_topic() == topic and not seen.has(question.id)
+			and question.correct_answer == expected[question.text]
+			and story.battle_ui.prompt_label.text == question.text
+			and story.battle_ui.answers.buttons[story.battle.correct_slot].text == expected[question.text],
+			"The real multiplication prompt and answer match the independently calculated product: " + question.text)
+		seen[question.id] = true
+		var answers: BattleAnswers = story.battle_ui.answers
+		var distinct: Dictionary[String, bool] = {}
+		for button: Button in answers.buttons:
+			distinct[button.text] = true
+			story.check(button.text.is_valid_int() and answers.get_global_rect().encloses(button.get_global_rect()),
+				"Numeric options, including products above twenty, fit the actual answer controls")
+		story.check(distinct.size() == 3, "Multiplication offers three different numeric options")
+		await story.capture("%s-product-%s" % [level_id, question.correct_answer])
+		await story.answer()
+	story.check(seen.size() == 3 and story.battle.state == Constants.BattleState.VICTORY
+		and PD.campaign.level_ratings[level_id] == 3,
+		"Three real correct answers finish the short wave and award the lesson's normal perfect rating")
+	for question_id: String in seen:
+		story.check(PD.player.question_progress.has(question_id)
+			and PD.player.question_progress[question_id].shown_count == 1
+			and PD.player.question_progress[question_id].correct_count == 1,
+			"A new multiplication problem commits its own first correct check without inheriting older question history")
 
 
 func _check_answer_and_correction() -> void:

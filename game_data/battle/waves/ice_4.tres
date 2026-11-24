@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/snow_wolf.tres" id="e0"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/frost_owl.tres" id="e1"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/ice_golem.tres" id="e2"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/snow_wolf.tres" id="e3"]
+[resource]
+script = ExtResource("data")
+enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3")])

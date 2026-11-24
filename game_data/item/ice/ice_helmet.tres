@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/ice_helmet.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "ice_ice_helmet"
+display_name = "Батина панама"
+description = "Пляжная панама даже на ледяном курорте."
+slot = 0
+price = 490
+texture = ExtResource("art")
+health_bonus = 20
+strength_bonus = 5
+physical_defense_bonus = 10
+offset = Vector2(0, 0)
+item_scale = Vector2(1, 1)
+hide_ears = true

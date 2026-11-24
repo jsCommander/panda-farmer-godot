@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/amber_crown.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_amber_crown"
+display_name = "Козырёк тренера"
+description = "Зелёный козырёк с янтарным краем."
+slot = 0
+price = 450
+texture = ExtResource("art")
+health_bonus = 16
+magic_bonus = 4
+magic_defense_bonus = 9
+offset = Vector2(0, 0)
+item_scale = Vector2(1, 1)
+hide_ears = false

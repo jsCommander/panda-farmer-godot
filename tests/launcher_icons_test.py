@@ -79,8 +79,9 @@ class LauncherIconsTest(unittest.TestCase):
         illustration = self.image(application["boot_splash/image"])
         self.assertGreater(illustration.width, illustration.height)
         self.assertEqual(illustration.getchannel("A").getextrema(), (255, 255))
-        self.assertEqual(application["boot_splash/show_image"], "true")
-        self.assertEqual(application["boot_splash/stretch_mode"], "1",
+        # The editor omits unchanged Godot defaults when saving project.godot.
+        self.assertTrue(application.getboolean("boot_splash/show_image", fallback=True))
+        self.assertEqual(application.getint("boot_splash/stretch_mode", fallback=1), 1,
                          "Keep the whole title and combatants visible using aspect-fit, not cover or distortion")
 
 

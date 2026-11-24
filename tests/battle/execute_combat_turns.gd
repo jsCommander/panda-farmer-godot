@@ -22,6 +22,7 @@ func _run() -> void:
 	_check_shield_freeze_and_reflection()
 	_check_healing_and_modifiers()
 	_check_burning_and_enemy_skill_sequence()
+	_check_gym_and_resort_actions()
 	_check_pet_actions()
 	_check_pet_statuses_and_snapshots()
 	_check_wave_transition()
@@ -412,6 +413,46 @@ func _check_burning_and_enemy_skill_sequence() -> void:
 	story.check(result.state.player.health == 20 and result.state.player.status_turns(SkillEffectData.Kind.BURN) == 2
 		and (result.events[0] as BattleSimulationResult.SkillUsed).skill.id == "enemy_burn",
 		"A cancelled response still advances the enemy's personal cadence, so its next response is the special action")
+
+
+func _check_gym_and_resort_actions() -> void:
+	var simulation: BattleSimulation = _start([
+		preload("res://game_data/enemy/boss_forms/dinosaurs_phase_2.tres")], [], 100)
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	var pumped: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	var used: BattleSimulationResult.SkillUsed = pumped.events[0] as BattleSimulationResult.SkillUsed
+	story.check(used.skill.id == "dinosaurs_pump" and used.source_slot == Constants.FORM_ACTOR_SLOT
+		and pumped.state.player.health == 90
+		and pumped.state.enemies[Constants.FORM_ACTOR_SLOT].stat_value(Constants.CombatStat.STRENGTH) == 14.0
+		and pumped.state.enemies[Constants.FORM_ACTOR_SLOT].modifier_turns(Constants.CombatStat.STRENGTH, 1) == 3,
+		"The bulking dinosaur replaces its second hit with Pump: no damage, +40% strength for three enemy responses")
+	var strengthened: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(strengthened.state.player.health == 76
+		and strengthened.state.enemies[Constants.FORM_ACTOR_SLOT].modifier_turns(Constants.CombatStat.STRENGTH, 1) == 2,
+		"The following dinosaur punch uses fourteen strength and spends one Pump turn")
+	simulation = _start([preload("res://game_data/enemy/ice_boss.tres")], [], 100)
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	var slapped: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	used = slapped.events[0] as BattleSimulationResult.SkillUsed
+	story.check(used.skill.id == "ice_dad_slap" and slapped.state.player.health == 76
+		and _types(slapped) == [Constants.BattleEventType.SKILL_USED, Constants.BattleEventType.HEALTH_CHANGED],
+		"Walrus dad follows an eleven-damage ordinary hit with a thirteen-damage slap, without an obsolete armor buff")
+	var wave_maker: EnemyData = StoryBattle.enemy(100, 3)
+	wave_maker.magic = 8
+	wave_maker.skills = [preload("res://game_data/skill/ice/pool_wave.tres")]
+	var summon: SkillData = preload("res://game_data/skill/ice/snow_fox.tres")
+	simulation = _start([wave_maker], [_slot(summon)])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	var splashed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	used = splashed.events[0] as BattleSimulationResult.SkillUsed
+	story.check(used.skill.id == "ice_pool_wave"
+		and used.target_slots.has(Constants.BATTLE_PLAYER_SLOT) and used.target_slots.has(Constants.BATTLE_PET_SLOT)
+		and splashed.state.player.health == 16 and splashed.state.player.pet.health == 1,
+		"The pool wave independently damages both panda and living fox, respecting the fox's physical-independent magic defense")
+	story.check(splashed.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 3
+		and splashed.state.player.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 0,
+		"Pool water weakens one automatically selected opponent, not every recipient of its area damage")
 
 
 func _check_wave_transition() -> void:

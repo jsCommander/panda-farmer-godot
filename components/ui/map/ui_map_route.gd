@@ -28,27 +28,41 @@ func _draw() -> void:
 			var zone: ZoneData = DR.zone_for_level(next.level.id)
 			if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
 				continue
-		var start: Vector2 = first.position
-		var end: Vector2 = next.position
 		var unlocked: bool = Engine.is_editor_hint() or PD.campaign.is_level_unlocked(next.level.id)
 		# Stop outside both illustrated rims; no dots show through their padding.
 		var start_clearance: float = LevelMarker.artwork_radius(first.level) + DOT_RADIUS + MARKER_GAP
 		var end_clearance: float = LevelMarker.artwork_radius(next.level) + DOT_RADIUS + MARKER_GAP
-		var visible_length: float = start.distance_to(end) - start_clearance - end_clearance
-		if visible_length <= 0.0:
-			continue
-		var direction: Vector2 = start.direction_to(end)
-		var dot_count: int = floori(visible_length / DOT_SPACING) + 1
-		var spacing: float = visible_length / maxi(1, dot_count - 1)
 		var ink: Color = Color("b99b53") if unlocked else Color("aeb7af")
-		for dot: int in dot_count:
-			var along: float = visible_length * 0.5 if dot_count == 1 else dot * spacing
-			var point: Vector2 = start + direction * (start_clearance + along)
-			draw_circle(point, DOT_RADIUS, Color.WHITE, true, -1.0, true)
-			draw_circle(point, DOT_INNER_RADIUS, ink, true, -1.0, true)
+		var path: PackedVector2Array = path_between(index)
+		for segment: int in range(path.size() - 1):
+			_draw_segment(path[segment], path[segment + 1],
+				start_clearance if segment == 0 else 0.0,
+				end_clearance if segment == path.size() - 2 else 0.0, ink)
 
 # --- Public ---
 
 func configure(points: Array[MapPointData]) -> void:
 	_points = points
 	queue_redraw()
+
+
+func path_between(index: int) -> PackedVector2Array:
+	var path: PackedVector2Array = [_points[index].position]
+	path.append_array(_points[index].route_to_next)
+	path.append(_points[index + 1].position)
+	return path
+
+# --- Private ---
+
+func _draw_segment(start: Vector2, end: Vector2, start_clearance: float, end_clearance: float, ink: Color) -> void:
+	var visible_length: float = start.distance_to(end) - start_clearance - end_clearance
+	if visible_length <= 0.0:
+		return
+	var direction: Vector2 = start.direction_to(end)
+	var dot_count: int = floori(visible_length / DOT_SPACING) + 1
+	var spacing: float = visible_length / maxi(1, dot_count - 1)
+	for dot: int in dot_count:
+		var along: float = visible_length * 0.5 if dot_count == 1 else dot * spacing
+		var point: Vector2 = start + direction * (start_clearance + along)
+		draw_circle(point, DOT_RADIUS, Color.WHITE, true, -1.0, true)
+		draw_circle(point, DOT_INNER_RADIUS, ink, true, -1.0, true)

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_hatch"
+text = "вылупляться"
+correct_answer = "hatch"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_roar"
+text = "рычать"
+correct_answer = "roar"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_dig"
+text = "копать"
+correct_answer = "dig"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_run"
+text = "бежать"
+correct_answer = "run"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_swing"
+text = "махать хвостом"
+correct_answer = "swing a tail"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_find"
+text = "найти окаменелость"
+correct_answer = "find a fossil"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_eat"
+text = "есть листья"
+correct_answer = "eat leaves"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_protect"
+text = "защищать гнездо"
+correct_answer = "protect the nest"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_lift_barbell"
+text = "поднять штангу"
+correct_answer = "lift a barbell"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_flex_arms"
+text = "напрячь руки"
+correct_answer = "flex your arms"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_warm_up"
+text = "разминаться"
+correct_answer = "warm up"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_rest"
+text = "отдыхать"
+correct_answer = "rest"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_drink_water"
+text = "пить воду"
+correct_answer = "drink water"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_count_reps"
+text = "считать повторения"
+correct_answer = "count repetitions"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_listen_coach"
+text = "слушать тренера"
+correct_answer = "listen to the coach"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "dinosaurs_verbs_tear_shirt"
+text = "разорвать футболку"
+correct_answer = "tear a T-shirt"
+[resource]
+script = ExtResource("data")
+id = "dinosaurs_verbs"
+title = "Тренировка раптора"
+tags = Array[int]([0, 3, 4])
+description = "Переводи действия динозавров и короткие фразы о тренировке."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

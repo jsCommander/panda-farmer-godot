@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ice_quiz_freezing"
+text = "Во что превращается вода при замерзании?"
+correct_answer = "В лёд"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ice_quiz_melting"
+text = "Как называется превращение льда в воду при нагревании?"
+correct_answer = "Таяние"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ice_quiz_walrus"
+text = "У какого морского зверя есть длинные клыки-бивни?"
+correct_answer = "Морж"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ice_quiz_fox"
+text = "Какой небольшой северный зверь меняет зимнюю белую шубку на летнюю тёмную?"
+correct_answer = "Песец"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ice_quiz_snowflake"
+text = "Как называется маленький ледяной кристалл, падающий из облака?"
+correct_answer = "Снежинка"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ice_quiz_blizzard"
+text = "Как называется сильный ветер, который переносит снег?"
+correct_answer = "Метель"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ice_quiz_resort_lifeguard"
+text = "Кто дежурит у бассейна и помогает людям в воде?"
+correct_answer = "Спасатель"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ice_quiz_resort_lounger"
+text = "Как называется длинное пляжное кресло, на котором отдыхают лёжа?"
+correct_answer = "Лежак"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ice_quiz_resort_towel"
+text = "Чем вытираются после купания?"
+correct_answer = "Полотенцем"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ice_quiz_resort_parasol"
+text = "Что раскрывают над лежаком для защиты от солнца?"
+correct_answer = "Пляжный зонт"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ice_quiz_resort_hotel"
+text = "Как называется здание с номерами для проживания туристов?"
+correct_answer = "Отель"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ice_quiz_resort_review"
+text = "Как называется оценка и описание впечатлений гостя об отеле?"
+correct_answer = "Отзыв"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ice_quiz_resort_ring"
+text = "Как называется надувной предмет в форме кольца для отдыха на воде?"
+correct_answer = "Плавательный круг"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ice_quiz_resort_safe_pool"
+text = "Где купаться безопаснее: в открытом бассейне со спасателем или в закрытом замёрзшем?"
+correct_answer = "В открытом со спасателем"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ice_quiz_resort_warm_clothes"
+text = "Что надеть для прогулки по морозу: тёплую куртку или только плавки?"
+correct_answer = "Тёплую куртку"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ice_quiz_resort_beach"
+text = "Как называется берег, оборудованный для отдыха у воды?"
+correct_answer = "Пляж"
+[resource]
+script = ExtResource("data")
+id = "ice_quiz"
+title = "Туристы на морозе"
+tags = Array[int]([7, 8])
+description = "Узнавай зимние явления, северных зверей и правила обычного отдыха у воды."
+instruction = "Выбери верный ответ"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

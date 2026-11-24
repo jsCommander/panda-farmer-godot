@@ -12,3 +12,8 @@ class_name MapPointData extends Resource
 	set(value):
 		level = value
 		emit_changed()
+## Optional bends before the next marker, in the same coordinates as position.
+@export var route_to_next: PackedVector2Array = []:
+	set(value):
+		route_to_next = value
+		emit_changed()
