@@ -1,5 +1,7 @@
 """Validate the approved runtime SFX, import settings and license."""
 
+import configparser
+import fnmatch
 import hashlib
 import re
 import unittest
@@ -44,12 +46,18 @@ class AudioAssetsTest(unittest.TestCase):
     def test_license_and_runtime_resource_paths(self) -> None:
         self.assertEqual(hashlib.sha256((SFX / "CC0-1.0.txt").read_bytes()).hexdigest(),
                          "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499")
+        presets = configparser.ConfigParser(interpolation=None)
+        presets.read(ROOT / "export_presets.cfg")
+        android = next(section for section in presets.sections() if presets[section].get("name") == '"Android"')
+        excluded = presets[android]["exclude_filter"].strip('"').split(",")
         for path in ("game_data/audio/default_audio.tres", "game_data/battle/default_feedback.tres"):
             resources = re.findall(r'type="AudioStream"[^\n]*path="res://([^"]+)"', (ROOT / path).read_text())
             self.assertTrue(resources, path)
             for resource in resources:
                 self.assertEqual(Path(resource).parts[0], "assets")
                 self.assertTrue((ROOT / resource).is_file(), resource)
+                self.assertFalse(any(fnmatch.fnmatchcase(resource, pattern.strip()) for pattern in excluded),
+                                 f"Android must retain the approved runtime audio: {resource}")
 
 
 if __name__ == "__main__":
