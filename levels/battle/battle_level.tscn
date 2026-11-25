@@ -10,6 +10,11 @@
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="radial_particles"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="rising_particles"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="projectile_particles"]
+[ext_resource type="PackedScene" path="res://game_kit/components/effect_pool/effect_pool.tscn" id="effect_pool"]
+[ext_resource type="PackedScene" path="res://components/ui/effects/ui_damage_text.tscn" id="damage_text"]
+[ext_resource type="PackedScene" path="res://components/ui/effects/ui_status_text.tscn" id="status_text"]
+[ext_resource type="PackedScene" path="res://components/effects/sprite_effect.tscn" id="sprite_effect"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="directional_particles"]
 
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
@@ -76,3 +81,15 @@ attack_distance = 52.0
 
 [node name="UI" parent="." index="2" unique_id=414971498 instance=ExtResource("ui")]
 unique_name_in_owner = true
+
+[node name="EffectPool" parent="." instance=ExtResource("effect_pool")]
+unique_name_in_owner = true
+prewarm_counts = Dictionary[PackedScene, int]({
+ExtResource("damage_text"): 20,
+ExtResource("status_text"): 8,
+ExtResource("sprite_effect"): 4,
+ExtResource("radial_particles"): 6,
+ExtResource("rising_particles"): 4,
+ExtResource("directional_particles"): 4,
+ExtResource("projectile_particles"): 2
+})

@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ui/effects/ui_damage_text.gd" id="script"]
+[ext_resource type="Theme" path="res://resources/floating_text_theme.tres" id="theme"]
+
+[node name="DamageText" type="Node2D"]
+z_index = 60
+script = ExtResource("script")
+
+[node name="Motion" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Content" type="Node2D" parent="Motion"]
+unique_name_in_owner = true
+
+[node name="Row" type="HBoxContainer" parent="Motion/Content"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"DamageTextRow"
+alignment = 1
+
+[node name="Amount" type="Label" parent="Motion/Content/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Motion/Content/Row"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

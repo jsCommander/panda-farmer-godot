@@ -4,8 +4,13 @@
 [ext_resource type="ParticleProcessMaterial" path="res://resources/particles/directional.tres" id="motion"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="texture"]
 
-[node name="DirectionalParticles" type="GPUParticles2D"]
+[node name="DirectionalParticles" type="Node2D"]
 z_index = 10
+script = ExtResource("script")
+directed = true
+
+[node name="Emitter" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
 emitting = false
 amount = 10
 lifetime = 0.4
@@ -16,5 +21,3 @@ fixed_fps = 0
 texture = ExtResource("texture")
 visibility_rect = Rect2(-500, -500, 1000, 1000)
 process_material = ExtResource("motion")
-script = ExtResource("script")
-directed = true

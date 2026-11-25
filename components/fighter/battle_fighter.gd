@@ -14,6 +14,11 @@ const SHADOW_SCALES: Array[Vector2] = [Vector2(0.7, 0.17), Vector2(0.45, 0.11), 
 const STATUS_SCALE: float = 0.68
 const OVERHEAD_GAP: float = 12.0
 const HEALTH_OFFSET: Vector2 = Vector2(0, 10)
+const FLOATING_TEXT_ORIGIN: Vector2 = Vector2(140, -40)
+const FLOATING_TEXT_OFFSETS: Array[Vector2] = [Vector2.ZERO, Vector2(34, -30), Vector2(68, 0)]
+const DAMAGE_TEXT: PackedScene = preload("res://components/ui/effects/ui_damage_text.tscn")
+const STATUS_TEXT: PackedScene = preload("res://components/ui/effects/ui_status_text.tscn")
+const SPRITE_EFFECT: PackedScene = preload("res://components/effects/sprite_effect.tscn")
 
 # --- Signals ---
 
@@ -31,10 +36,6 @@ signal selected(slot: int)
 @onready var health_display: HealthDisplay = %HealthDisplay
 @onready var health_anchor: Node2D = %HealthAnchor
 @onready var name_label: Label = %NameLabel
-@onready var floating_feedback: HBoxContainer = %FloatingFeedback
-@onready var floating_icon: TextureRect = %FloatingIcon
-@onready var floating_label: Label = %FloatingLabel
-@onready var shield: Polygon2D = %Shield
 @onready var clickable: ClickableTrait = %ClickableTrait
 @onready var overhead: Node2D = %Overhead
 @onready var status_effects: FighterStatus = %StatusEffects
@@ -54,7 +55,7 @@ var _selectable: bool = false
 var _idle: Tween
 var _effect: Tween
 var _attack: Tween
-var _feedback: Tween
+var _floating_text_count: int = 0
 var _health: int = 0
 var _spawn: Tween
 var _illustrated_rig: IllustratedRig
@@ -106,7 +107,7 @@ func configure(data: EnemyData, slot: int) -> void:
 	health_anchor.position = HEALTH_OFFSET
 	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
 	status_effects.scale = Vector2.ONE * STATUS_SCALE
-	floating_feedback.scale = Vector2.ONE * STATUS_SCALE
+	_floating_text_count = 0
 	click_shape.position = _impact_offset
 	click_shape.scale = _frame / Vector2(280, 260)
 	position = home_position
@@ -116,7 +117,6 @@ func configure(data: EnemyData, slot: int) -> void:
 	visual.scale = Vector2.ONE
 	visual.modulate = data.tint
 	overhead.position = Vector2(0, -_frame.y - OVERHEAD_GAP)
-	shield.position = _impact_offset
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
@@ -126,10 +126,8 @@ func configure(data: EnemyData, slot: int) -> void:
 	_illustrated_rig = rig as IllustratedRig
 	if _illustrated_rig != null:
 		_illustrated_rig.configure(data.texture, _frame, _art_scale)
-	shield.hide()
 	status_effects.clear()
 	show_statuses()
-	floating_feedback.hide()
 	name_label.text = data.display_name if slot < 0 else ""
 	name_label.hide()
 	health_display.show()
@@ -163,9 +161,8 @@ func configure_player(stats: CharacterData) -> void:
 	health_anchor.position = Vector2(0, 22)
 	health_anchor.scale = Vector2.ONE
 	status_effects.scale = Vector2.ONE
-	floating_feedback.scale = Vector2.ONE
+	_floating_text_count = 0
 	overhead.position = Vector2(0, -385)
-	shield.position = Vector2(0, -120)
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
@@ -175,8 +172,6 @@ func configure_player(stats: CharacterData) -> void:
 	_illustrated_rig = null
 	status_effects.clear()
 	show_statuses()
-	floating_feedback.hide()
-	shield.hide()
 	name_label.hide()
 	answer_button.hide()
 	health_display.show()
@@ -274,7 +269,6 @@ func home_status_position() -> Vector2:
 func punch(duration: float) -> void:
 	if _attack != null:
 		_attack.kill()
-	shield.hide()
 	_attack = create_tween()
 	if not is_zero_approx(attack_distance):
 		visual.position.x = 0.0
@@ -291,42 +285,24 @@ func flash_visual() -> void:
 
 func impact(text: String, color: Color, duration: float, blocked: bool = false,
 		icon: Texture2D = null, hit: bool = false) -> void:
-	if _effect != null:
-		_effect.kill()
-	if _attack != null:
-		_attack.kill()
-	if _feedback != null:
-		_feedback.kill()
-	visual.rotation = 0.0
-	shield.visible = blocked
-	shield.color = Color(color, 0.72)
-	floating_label.text = text
-	floating_icon.texture = icon
-	floating_icon.visible = icon != null
-	# Fade the icon and number together without tinting the white font shadow.
-	floating_feedback.modulate = Color.WHITE
-	floating_label.add_theme_color_override("font_color", color.darkened(0.25))
-	floating_feedback.position.y = _impact_offset.y - 70.0
-	floating_feedback.show()
-	visual.modulate = _tint if hit else color.lightened(0.5)
-	if hit:
-		visual.play()
-	duration = maxf(duration, 0.12)
-	_effect = create_tween().set_parallel(true)
-	visual.scale = Vector2(1.14, 0.87)
-	_effect.tween_property(visual, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_effect.tween_property(visual, "position:x", 12.0, duration * 0.2)
-	_effect.tween_property(visual, "position:x", -8.0, duration * 0.2).set_delay(duration * 0.2)
-	_effect.tween_property(visual, "position:x", 0.0, duration * 0.2).set_delay(duration * 0.4)
-	_effect.tween_property(visual, "modulate", _tint, duration)
-	# Counterattacks must not cancel the preceding block text's cleanup.
-	var text_duration: float = maxf(duration * 2.0, 0.45)
-	_feedback = create_tween().set_parallel(true)
-	_feedback.tween_property(floating_feedback, "position:y", _impact_offset.y - 90.0, text_duration)
-	_feedback.tween_property(floating_feedback, "modulate:a", 0.0, text_duration * 0.5).set_delay(text_duration * 0.5)
-	_feedback.chain().tween_callback(func() -> void:
-		floating_feedback.hide()
-		shield.hide())
+	var data: StatusTextData = StatusTextData.new()
+	data.text = text
+	data.color = color
+	data.icon = icon
+	_show_floating_text(STATUS_TEXT, data)
+	if blocked:
+		var block: SpriteEffectData = SpriteEffectData.new()
+		block.texture = icon
+		block.color = Color(1, 1, 1, 0.72)
+		block.duration = maxf(duration * 2.0, 0.45)
+		block.size *= global_scale
+		_show_effect(to_global(_impact_offset), SPRITE_EFFECT, block)
+	_animate_fighter_reaction(color, duration, hit)
+
+
+func impact_damage(data: DamageTextData, duration: float) -> void:
+	_show_floating_text(DAMAGE_TEXT, data)
+	_animate_fighter_reaction(Color.WHITE, duration, true)
 
 
 func reset_effects() -> void:
@@ -361,14 +337,41 @@ func _cancel_effects() -> void:
 		_effect.kill()
 	if _attack != null:
 		_attack.kill()
-	if _feedback != null:
-		_feedback.kill()
 	if _spawn != null:
 		_spawn.kill()
-	floating_feedback.hide()
-	shield.hide()
 	status_effects.hide()
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
 	visual.modulate = _tint
+
+
+func _show_floating_text(scene: PackedScene, data: EffectData) -> void:
+	var lane: int = _floating_text_count % FLOATING_TEXT_OFFSETS.size()
+	_floating_text_count += 1
+	_show_effect(to_global(_impact_offset) + FLOATING_TEXT_ORIGIN + FLOATING_TEXT_OFFSETS[lane], scene, data)
+
+
+func _show_effect(point: Vector2, scene: PackedScene, data: EffectData) -> void:
+	var pool: EffectPool = get_tree().get_first_node_in_group("effect_pool") as EffectPool
+	if pool != null:
+		pool.show(point, scene, data)
+
+
+func _animate_fighter_reaction(color: Color, duration: float, hit: bool) -> void:
+	if _effect != null:
+		_effect.kill()
+	if _attack != null:
+		_attack.kill()
+	visual.rotation = 0.0
+	visual.modulate = _tint if hit else color.lightened(0.5)
+	if hit:
+		visual.play()
+	duration = maxf(duration, 0.12)
+	_effect = create_tween().set_parallel(true)
+	visual.scale = Vector2(1.14, 0.87)
+	_effect.tween_property(visual, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_effect.tween_property(visual, "position:x", 12.0, duration * 0.2)
+	_effect.tween_property(visual, "position:x", -8.0, duration * 0.2).set_delay(duration * 0.2)
+	_effect.tween_property(visual, "position:x", 0.0, duration * 0.2).set_delay(duration * 0.4)
+	_effect.tween_property(visual, "modulate", _tint, duration)

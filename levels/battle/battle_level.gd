@@ -34,6 +34,7 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
 @onready var enemies: Array[BattleFighter] = [%Enemy1, %Enemy2, %Enemy3, %Enemy4, %Enemy5, %Enemy6]
 @onready var hit_stop: HitStop = %HitStop
 @onready var pet_visual: BattleFighter = %Pet
+@onready var effect_pool: EffectPool = %EffectPool
 
 # --- State ---
 
@@ -70,7 +71,6 @@ var _home_positions: Array[Vector2] = []
 var _view: BattleSimulationState
 var _active_action: BattleSimulationResult.SkillUsed
 var _phased: bool = false
-var _particle_effects: Array[ParticleEffect] = []
 
 var question: LearningQuestion:
 	get:
@@ -226,10 +226,6 @@ func _on_turn_presented(run_id: int, token: int) -> void:
 		SB.question_changed.emit(self)
 
 
-func _on_particle_effect_exited(particles: ParticleEffect) -> void:
-	_particle_effects.erase(particles)
-
-
 func _on_skill_preview_requested(slot: int) -> void:
 	var targets: Array[int] = []
 	if simulation != null and state == Constants.BattleState.AWAITING_ANSWER:
@@ -375,10 +371,7 @@ func _reset_attempt() -> void:
 		_sequence.kill()
 	if _shake != null:
 		_shake.kill()
-	for particles: ParticleEffect in _particle_effects:
-		if is_instance_valid(particles):
-			particles.queue_free()
-	_particle_effects.clear()
+	effect_pool.clear_all()
 	arena.position = Vector2.ZERO
 	pet_visual.reset_effects()
 	pet_visual.hide()
@@ -544,11 +537,11 @@ func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bo
 	for slot: int in _skill_particle_targets(used):
 		var target: Vector2 = _fighter(slot).effect_position()
 		if not impact:
-			_emit_particles(skill.cast_scene, skill.cast_texture, source, target)
+			_show_particles(skill.cast_scene, skill.cast_texture, source, target)
 		else:
 			var outward: Vector2 = target + (target - source)
-			_emit_particles(skill.hit_scene, skill.hit_texture, target, outward)
-			_emit_particles(skill.after_hit_scene, skill.after_hit_texture, target, outward)
+			_show_particles(skill.hit_scene, skill.hit_texture, target, outward)
+			_show_particles(skill.after_hit_scene, skill.after_hit_texture, target, outward)
 
 
 func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[int]:
@@ -567,24 +560,15 @@ func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[in
 	return used.target_slots
 
 
-func _emit_particles(scene: PackedScene, texture: Texture2D, origin: Vector2,
-		target: Vector2 = Vector2.ZERO) -> ParticleEffect:
+func _show_particles(scene: PackedScene, texture: Texture2D, origin: Vector2,
+		target: Vector2 = Vector2.ZERO) -> void:
 	if scene == null:
-		return null
-	var level: Node2D = get_tree().get_first_node_in_group("level") as Node2D
-	if level == null:
-		return null
-	var instance: Node = scene.instantiate()
-	var particles: ParticleEffect = instance as ParticleEffect
-	assert(particles != null, "Particle scene must have a ParticleEffect root: " + scene.resource_path)
-	if texture != null:
-		particles.texture = texture
-	particles.transform = level.global_transform.affine_inverse() * arena.global_transform * particles.transform
-	particles.place(origin, target)
-	_particle_effects.append(particles)
-	particles.tree_exited.connect(_on_particle_effect_exited.bind(particles))
-	level.add_child(particles)
-	return particles
+		return
+	var data: ParticleEffectData = ParticleEffectData.new()
+	data.texture = texture
+	data.target = arena.to_global(target)
+	data.emission_space = arena.global_transform
+	effect_pool.show(arena.to_global(origin), scene, data)
 
 
 func _move_attack(progress: float, source: int, target: int, returning: bool) -> void:
@@ -650,21 +634,16 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 		return
 	actor.health = change.health
 	var delta: int = change.health - change.previous_health
-	var color: Color = Color.GREEN if delta > 0 else FEEDBACK.hit_color
-	if delta < 0 and change.slot < 0:
-		color = FEEDBACK.hurt_color
-	if change.cause == SkillEffectData.Kind.BURN:
-		color = Color("ef792c")
-	elif change.cause == SkillEffectData.Kind.POISON:
-		color = Color("72a943")
-	elif change.cause == SkillEffectData.Kind.REFLECT:
-		color = Color.YELLOW_GREEN
-	elif _active_action != null and change.slot >= 0:
-		color = _active_action.skill.color
 	var fighter: BattleFighter = _fighter(change.slot)
 	fighter.show_health(change.health)
-	fighter.impact(("+%d" if delta > 0 else "−%d") % absi(delta), color,
-		Constants.IMPACT_DURATION, false, HEAL_ICON if delta > 0 else null, delta < 0)
+	if delta < 0:
+		var data: DamageTextData = DamageTextData.new()
+		data.number = -delta
+		data.damage_type = _damage_symbol(change)
+		fighter.impact_damage(data, Constants.IMPACT_DURATION)
+	else:
+		var color: Color = _active_action.skill.color if _active_action != null and change.slot >= 0 else Color.GREEN
+		fighter.impact("+%d" % delta, color, Constants.IMPACT_DURATION, false, HEAL_ICON)
 	if change.slot == Constants.BATTLE_PLAYER_SLOT:
 		SB.player_health_presented.emit(change.health)
 	if delta < 0:
@@ -677,11 +656,28 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 					texture = POISON_PARTICLE
 				SkillEffectData.Kind.REFLECT:
 					texture = THORN_PARTICLE
-			_emit_particles(radial_particles, texture, _effect_position(change.slot))
+			_show_particles(radial_particles, texture, _effect_position(change.slot))
 		if change.cause not in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
 			AM.play_battle_sfx(Constants.Sfx.HIT if change.slot >= 0 else Constants.Sfx.COUNTER)
 			hit_stop.play()
 			_shake_arena(Constants.SHAKE_STRENGTH)
+
+
+func _damage_symbol(change: BattleSimulationResult.HealthChanged) -> Constants.DamageSymbol:
+	if change.cause in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN]:
+		for status: BattleStatusEffect in _view.actor(change.slot).statuses.values():
+			if status.data.kind == change.cause:
+				return status.data.resolved_damage_symbol()
+	if change.cause == SkillEffectData.Kind.REFLECT:
+		for slot: int in _active_action.target_slots:
+			for status: BattleStatusEffect in _view.actor(slot).statuses.values():
+				if status.data.kind == SkillEffectData.Kind.REFLECT:
+					return status.data.resolved_damage_symbol()
+	elif _active_action != null:
+		for effect: SkillEffectData in _active_action.skill.effects:
+			if effect.kind == change.cause and effect.deals_damage():
+				return effect.resolved_damage_symbol()
+	return Constants.DamageSymbol.PHYSICAL
 
 
 func _present_status_particles(effect: SkillEffectData, recipient: int) -> void:
@@ -702,7 +698,7 @@ func _present_status_particles(effect: SkillEffectData, recipient: int) -> void:
 		var actor: BattleCombatantState = _view.actor(slot)
 		if actor == null or actor.health <= 0:
 			continue
-		_emit_particles(effect.particle_scene, effect.particle_texture, _effect_position(slot))
+		_show_particles(effect.particle_scene, effect.particle_texture, _effect_position(slot))
 
 
 func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
@@ -724,7 +720,7 @@ func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
 func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 	var incoming: EnemyData = change.actor.data as EnemyData
 	if incoming.arrival_particle != null:
-		_emit_particles(rising_particles, incoming.arrival_particle,
+		_show_particles(rising_particles, incoming.arrival_particle,
 			BattleFighter.boss_arrival_position(FORM_FORMATION[change.slot]))
 	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
 
@@ -748,7 +744,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 			fighter.arrive(Constants.APPROACH_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.SPAWN)
 	if change.slot < 0:
-		_emit_particles(rising_particles, HEAL_PARTICLE, fighter.effect_position())
+		_show_particles(rising_particles, HEAL_PARTICLE, fighter.effect_position())
 	_show_statuses()
 
 
@@ -762,7 +758,7 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 		return
 	var fighter: BattleFighter = _fighter(defeated.slot)
 	if defeated.enemy_source != null:
-		_emit_particles(radial_particles, IMPACT_PARTICLE, fighter.effect_position())
+		_show_particles(radial_particles, IMPACT_PARTICLE, fighter.effect_position())
 		if defeated.enemy_source.money_reward > 0:
 			SB.coin_pickup_presented.emit(arena.to_global(fighter.effect_position()), defeated.enemy_source.money_reward)
 			AM.play_battle_sfx(Constants.Sfx.COIN)

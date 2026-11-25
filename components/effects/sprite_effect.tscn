@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/effects/sprite_effect.gd" id="script"]
+
+[node name="SpriteEffect" type="Node2D"]
+z_index = 10
+script = ExtResource("script")
+
+[node name="Artwork" type="Sprite2D" parent="."]
+unique_name_in_owner = true

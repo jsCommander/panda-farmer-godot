@@ -4,8 +4,12 @@
 [ext_resource type="ParticleProcessMaterial" path="res://resources/particles/radial.tres" id="motion"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="texture"]
 
-[node name="RadialParticles" type="GPUParticles2D"]
+[node name="RadialParticles" type="Node2D"]
 z_index = 10
+script = ExtResource("script")
+
+[node name="Emitter" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
 emitting = false
 amount = 10
 lifetime = 0.4
@@ -16,4 +20,3 @@ fixed_fps = 0
 texture = ExtResource("texture")
 visibility_rect = Rect2(-240, -240, 480, 480)
 process_material = ExtResource("motion")
-script = ExtResource("script")

@@ -35,18 +35,6 @@ z_index = 20
 unique_name_in_owner = true
 visible = false
 
-[node name="Shield" type="Polygon2D" parent="."]
-unique_name_in_owner = true
-visible = false
-position = Vector2(0, -120)
-polygon = PackedVector2Array(-74, -84, 74, -84, 68, 15, 0, 85, -68, 15)
-color = Color(0.49, 0.58, 0.84, 0.7)
-
-[node name="ShieldOutline" type="Line2D" parent="Shield"]
-points = PackedVector2Array(-74, -84, 74, -84, 68, 15, 0, 85, -68, 15, -74, -84)
-width = 5.0
-default_color = Color(0.96, 0.98, 1, 1)
-
 [node name="AnswerButton" type="Button" parent="."]
 unique_name_in_owner = true
 offset_left = -150.0
@@ -76,41 +64,6 @@ position = Vector2(0, 22)
 
 [node name="HealthDisplay" parent="HealthAnchor" instance=ExtResource("2")]
 unique_name_in_owner = true
-
-[node name="FloatingFeedback" type="HBoxContainer" parent="."]
-unique_name_in_owner = true
-visible = false
-offset_left = -180.0
-offset_top = -190.0
-offset_right = 180.0
-offset_bottom = -146.0
-z_index = 20
-mouse_filter = 2
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="FloatingIcon" type="TextureRect" parent="FloatingFeedback"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="FloatingLabel" type="Label" parent="FloatingFeedback"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"Strong"
-theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/shadow_outline_size = 3
-theme_override_font_sizes/font_size = 34
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ClickableTrait" parent="." instance=ExtResource("3")]
 unique_name_in_owner = true
