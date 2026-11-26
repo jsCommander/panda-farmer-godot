@@ -6,12 +6,14 @@ import base64
 import io
 import json
 import os
+import ssl
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -57,6 +59,52 @@ class RuStoreTest(unittest.TestCase):
             with patch.object(client, "request") as request, self.assertRaisesRegex(RuntimeError, "RUSTORE_API_KEY_ID"):
                 client.authenticate()
             request.assert_not_called()
+
+    def test_ca_environment_adds_trust_without_disabling_https_verification(self) -> None:
+        from cryptography import x509
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import rsa
+        from cryptography.x509.oid import NameOID
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Isolated RuStore CA fixture")])
+        now: datetime = datetime.now(timezone.utc)
+        certificate = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
+                       .public_key(key.public_key()).serial_number(x509.random_serial_number())
+                       .not_valid_before(now - timedelta(days=1)).not_valid_after(now + timedelta(days=1))
+                       .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+                       .sign(key, hashes.SHA256()))
+        encoded: str = base64.b64encode(certificate.public_bytes(serialization.Encoding.PEM)).decode()
+        with patch.dict(os.environ, {"RUSTORE_CA_CERT": encoded}):
+            context: ssl.SSLContext = publisher.rustore_tls_context()
+            self.assertTrue(context.check_hostname)
+            self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+            self.assertIn(certificate.public_bytes(serialization.Encoding.DER), context.get_ca_certs(binary_form=True))
+            with patch.object(publisher, "build_opener") as build:
+                publisher.RuStoreClient()
+            self.assertIsInstance(build.call_args.args[0], publisher.NoRedirects)
+            self.assertIsInstance(build.call_args.args[1], publisher.HTTPSHandler)
+            self.assertEqual(build.call_args.args[1]._context.verify_mode, ssl.CERT_REQUIRED)
+        with patch.dict(os.environ, {}, clear=True):
+            default: ssl.SSLContext = publisher.rustore_tls_context()
+        self.assertNotIn(certificate.public_bytes(serialization.Encoding.DER), default.get_ca_certs(binary_form=True))
+        self.assertTrue(default.check_hostname)
+        self.assertEqual(default.verify_mode, ssl.CERT_REQUIRED)
+
+    def test_invalid_ca_environment_is_rejected_without_printing_its_value(self) -> None:
+        for value in ("invalid-private-value", base64.b64encode(b"not a certificate").decode(),
+                      base64.b64encode(b"\xff").decode()):
+            with self.subTest(value=value), patch.dict(os.environ, {"RUSTORE_CA_CERT": value}), \
+                    self.assertRaisesRegex(RuntimeError, "RUSTORE_CA_CERT") as error:
+                publisher.RuStoreClient()
+            self.assertNotIn(value, str(error.exception))
+
+    def test_missing_tls_trust_reports_the_ca_environment_and_does_not_retry(self) -> None:
+        client = publisher.RuStoreClient()
+        failure: URLError = URLError(ssl.SSLCertVerificationError(1, "fixture untrusted issuer"))
+        with patch.object(client.opener, "open", side_effect=failure) as opened:
+            with self.assertRaisesRegex(RuntimeError, "RUSTORE_CA_CERT"):
+                client.request("GET", self.path)
+        opened.assert_called_once()
 
     def test_draft_upload_is_manual_and_does_not_submit_or_publish(self) -> None:
         args = publisher.parse_arguments(["upload", str(self.apk), "--moderator-comment", "Обучающая игра"])

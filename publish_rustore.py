@@ -9,6 +9,7 @@ import binascii
 import hashlib
 import json
 import os
+import ssl
 import sys
 from collections.abc import Iterator
 from datetime import datetime, timezone
@@ -16,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from uuid import uuid4
 
 from scripts.build.verify_android_release import android_build_tools, android_identity, release_apk_path, verify_apk
@@ -30,6 +31,18 @@ class NoRedirects(HTTPRedirectHandler):
                          headers: Any, newurl: str) -> None:
         # Never forward API credentials or an APK to another destination.
         return None
+
+
+def rustore_tls_context() -> ssl.SSLContext:
+    context: ssl.SSLContext = ssl.create_default_context()
+    encoded: str = os.environ.get("RUSTORE_CA_CERT", "").strip()
+    if encoded:
+        try:
+            pem: str = base64.b64decode("".join(encoded.split()), validate=True).decode("ascii")
+            context.load_verify_locations(cadata=pem)
+        except (ValueError, binascii.Error, UnicodeDecodeError, ssl.SSLError):
+            raise RuntimeError("RUSTORE_CA_CERT must contain a Base64-encoded PEM CA certificate bundle.") from None
+    return context
 
 
 def authentication_payload(key_id: str, private_key: str) -> dict[str, str]:
@@ -54,7 +67,7 @@ class RuStoreClient:
     def __init__(self) -> None:
         self.token: str = ""
         self.private_key: str = os.environ.get("RUSTORE_API_KEY", "")
-        self.opener = build_opener(NoRedirects())
+        self.opener = build_opener(NoRedirects(), HTTPSHandler(context=rustore_tls_context()))
 
     def request(self, method: str, path: str, payload: dict | None = None,
                 apk: Path | None = None) -> Any:
@@ -89,7 +102,11 @@ class RuStoreClient:
                 except (ValueError, AttributeError):
                     message = ""
             raise RuntimeError(f"RuStore HTTP {error.code}: {self.redact(message)}") from None
-        except (URLError, TimeoutError, ConnectionError, OSError):
+        except URLError as error:
+            if isinstance(error.reason, ssl.SSLCertVerificationError):
+                raise RuntimeError("RuStore HTTPS certificate verification failed. Set RUSTORE_CA_CERT to the official CA certificate bundle in Base64; HTTPS verification remains enabled.") from None
+            raise RuntimeError("RuStore connection failed. The request is not retried; check status before repeating a write.") from None
+        except (TimeoutError, ConnectionError, OSError):
             raise RuntimeError("RuStore connection failed. The request is not retried; check status before repeating a write.") from None
         except ValueError:
             raise RuntimeError("RuStore returned invalid JSON. Check status before repeating a write.") from None
