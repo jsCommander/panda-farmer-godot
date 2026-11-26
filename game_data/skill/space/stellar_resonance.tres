@@ -6,12 +6,10 @@
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/summoner_stellar_resonance.png" id="3_enl06"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")
@@ -19,8 +17,6 @@ cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
-after_hit_scene = ExtResource("vfx_after_hit_scene")
-after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Звёздный резонанс"
 description = "Звёздный снаряд ранит противника и усиливает интеллект питомца."
 icon_texture = ExtResource("3_enl06")

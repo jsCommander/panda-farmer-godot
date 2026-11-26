@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/hatchling.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/content/dinosaurs.tres" id="pet"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="texture"]
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_hatchling"

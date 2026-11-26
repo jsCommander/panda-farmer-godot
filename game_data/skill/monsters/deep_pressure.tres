@@ -5,9 +5,9 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/weakness.tres" id="status"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="vfx_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/droplet_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")

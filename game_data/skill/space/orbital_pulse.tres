@@ -6,7 +6,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_robot_spark_volley_2.tres" id="debuff"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_orbital_pulse.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="hit_texture"]
 
 [resource]
 script = ExtResource("data")

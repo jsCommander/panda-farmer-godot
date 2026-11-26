@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_tick_scene"]
 
 [resource]
 script = ExtResource("data")
@@ -15,3 +16,6 @@ target = 1
 damage_type = 0
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")
+tick_scene = ExtResource("presentation_tick_scene")
+tick_texture = ExtResource("texture")
+tick_sfx = 18

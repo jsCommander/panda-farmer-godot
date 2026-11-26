@@ -6,26 +6,23 @@
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_collapse.png" id="5_fn6xl"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/toxic_puff.png" id="vfx_after_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="vfx_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/implosion_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")
+ranged = true
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
-after_hit_scene = ExtResource("vfx_after_hit_scene")
-after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Коллапс"
 description = "Гравитационный провал обрушивается на цель и задевает весь вражеский отряд."
 icon_texture = ExtResource("5_fn6xl")
 color = Color(0.62, 0.45, 0.86, 1)
-effect_type = 10
+effect_type = 6
 price = 290
 id = "mage_collapse"
 slot = ExtResource("slot")

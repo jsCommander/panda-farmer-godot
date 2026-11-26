@@ -7,6 +7,8 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_weakening_strike_1.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/summoner_grove_bond.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="presentation_hit_texture"]
 
 [resource]
 script = ExtResource("data")
@@ -18,3 +20,5 @@ slot = ExtResource("slot")
 price = 120
 effect_type = 7
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("strength"), ExtResource("magic")])
+hit_scene = ExtResource("presentation_hit_scene")
+hit_texture = ExtResource("presentation_hit_texture")

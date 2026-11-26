@@ -4,6 +4,9 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_shield_1.tres" id="shield"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="presentation_hit_texture"]
+
 [resource]
 script = ExtResource("data")
 id = "lava_obsidian_barrier"
@@ -14,3 +17,5 @@ slot = ExtResource("slot")
 effect_type = 2
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("shield")])
+hit_scene = ExtResource("presentation_hit_scene")
+hit_texture = ExtResource("presentation_hit_texture")

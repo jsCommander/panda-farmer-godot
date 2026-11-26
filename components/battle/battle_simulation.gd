@@ -341,6 +341,19 @@ func _tick_effects(type: Constants.BattleTurnType, previous: Dictionary[int, Dic
 				continue
 			if actor.health <= 0 or not _has_tick(actor, statuses, kind):
 				continue
+			if periodic:
+				# Each instance keeps its own damage symbol, particles and sound, even
+				# when bleeding and poison share the same calculation kind.
+				for status: BattleStatusEffect in statuses.values():
+					if status.data.kind != kind or not _can_tick(actor, status):
+						continue
+					var before_tick: BattleSimulationState = snapshot()
+					var instance: Dictionary[int, BattleStatusEffect] = {status.instance_id: status}
+					result.events.append(BattleSimulationResult.EffectTicked.new(slot, kind, status.data))
+					var tick: SkillEffectResult = BattleBalance.tick(actor, kind, instance, _state.turn_number)
+					actor.apply_snapshot(tick.caster)
+					_record_actor_changes(before_tick, result, kind)
+				continue
 			var before: BattleSimulationState = snapshot()
 			result.events.append(BattleSimulationResult.EffectTicked.new(slot, kind))
 			if kind in [SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.ADD_STAT]:
@@ -353,11 +366,15 @@ func _tick_effects(type: Constants.BattleTurnType, previous: Dictionary[int, Dic
 
 func _has_tick(actor: BattleCombatantState, previous: Dictionary[int, BattleStatusEffect], kind: SkillEffectData.Kind) -> bool:
 	for status: BattleStatusEffect in previous.values():
-		if status.data.kind == kind and status.remaining > 0 and status.refreshed_turn != _state.turn_number \
-				and actor.statuses.has(status.instance_id) \
-				and actor.statuses[status.instance_id].refreshed_turn != _state.turn_number:
+		if status.data.kind == kind and _can_tick(actor, status):
 			return true
 	return false
+
+
+func _can_tick(actor: BattleCombatantState, status: BattleStatusEffect) -> bool:
+	return status.remaining > 0 and status.refreshed_turn != _state.turn_number \
+		and actor.statuses.has(status.instance_id) \
+		and actor.statuses[status.instance_id].refreshed_turn != _state.turn_number
 
 
 func _resolve_defeats(result: BattleSimulationResult) -> void:

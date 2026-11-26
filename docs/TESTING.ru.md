@@ -64,6 +64,10 @@ python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
 Режимы отдельных сценариев:
 
 - `play_combat`: `--particles-only` — частицы и связанные анимации;
+  `--vfx-review-only` — соответствие частиц крови, воды, магии, гравитации,
+  звука и щита, раздельные тики и получатели смешанных действий.
+  Сочетание с `--normal-speed --output=<каталог>` сохраняет игровые кадры
+  во время появления шести видов частиц;
 - `practice_learning`: `--codex-only` или `--topic-cards-only` — выбранная область UI;
   `--progressive-math-only` — карточки и реальные ответы на умножение ×3–×6;
 - `save_reset_test` и `dev_menu_test`: `--failure-paths` — намеренные ошибки границ.

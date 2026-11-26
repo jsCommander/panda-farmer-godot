@@ -2,6 +2,8 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_tick_scene"]
+
 [resource]
 script = ExtResource("data")
 id = "monster_magic_spores"
@@ -12,3 +14,6 @@ magnitude = 0.2
 duration = 2
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("art")
+tick_scene = ExtResource("presentation_tick_scene")
+tick_texture = ExtResource("art")
+tick_sfx = 18

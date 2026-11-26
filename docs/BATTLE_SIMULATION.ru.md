@@ -102,7 +102,7 @@ var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTur
 | `SKILL_USED` | Слот источника, `SkillData`, слоты целей |
 | `HEALTH_CHANGED` | Слот, прежнее и новое HP, причина |
 | `DAMAGE_ABSORBED` | Слот и поглощение щитом |
-| `EFFECT_TICKED` | Слот и вид эффекта |
+| `EFFECT_TICKED` | Слот, вид эффекта и конкретный `SkillEffectData` для периодического урона |
 | `STATUS_APPLIED`, `STATUS_CHANGED`, `STATUS_REMOVED` | Слот и снимок конкретного наложения |
 | `ACTION_BLOCKED` | Источник, получатель и причина отмены |
 | `ACTOR_DEFEATED` | Слот и описание побеждённого врага; у панды и питомца описания нет |
@@ -114,6 +114,10 @@ var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTur
 `result.state` и изменяемые данные событий независимы от живого состояния.
 Следующий ход не изменяет предыдущий результат. Общие описания навыков,
 эффектов и персонажей остаются ссылками только для чтения.
+
+Каждое наложение периодического урона выдаёт собственный `EFFECT_TICKED`
+и следующее за ним изменение HP. Разные наложения с одним внутренним видом
+эффекта не объединяются в один визуальный тик.
 
 ## Воспроизведение и завершение
 

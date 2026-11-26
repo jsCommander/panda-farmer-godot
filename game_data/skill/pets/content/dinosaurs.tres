@@ -7,8 +7,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/pets/dinosaurs/form_1.png" id="art1"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/dinosaurs/form_2.png" id="art2"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/dinosaurs/form_3.png" id="art3"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="arrival"]
 [sub_resource type="Resource" id="form1"]
 script = ExtResource("actor_type")
+arrival_particle = ExtResource("arrival")
 id = "dinosaurs_pet_form_1"
 display_name = "Рогатик"
 rig_scene = ExtResource("rig")
@@ -21,6 +23,7 @@ magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form2"]
 script = ExtResource("actor_type")
+arrival_particle = ExtResource("arrival")
 id = "dinosaurs_pet_form_2"
 display_name = "Рогатик · разрыв футболки"
 rig_scene = ExtResource("rig")
@@ -33,6 +36,7 @@ magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form3"]
 script = ExtResource("actor_type")
+arrival_particle = ExtResource("arrival")
 id = "dinosaurs_pet_form_3"
 display_name = "Рогатик · кожаная броня"
 rig_scene = ExtResource("rig")

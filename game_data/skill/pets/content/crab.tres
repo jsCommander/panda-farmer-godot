@@ -8,9 +8,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/pets/ocean/form_3.png" id="pet_art_3"]
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="arrival"]
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
+arrival_particle = ExtResource("arrival")
 display_name = "Крабик"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_1")
@@ -22,6 +23,7 @@ id = "ocean_pet_form_1"
 
 [sub_resource type="Resource" id="form_2"]
 script = ExtResource("actor_type")
+arrival_particle = ExtResource("arrival")
 id = "ocean_pet_form_2"
 display_name = "Коралловый краб"
 rig_scene = ExtResource("pet_rig")
@@ -35,6 +37,7 @@ skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
 script = ExtResource("actor_type")
+arrival_particle = ExtResource("arrival")
 id = "ocean_pet_form_3"
 display_name = "Панцирный титан"
 rig_scene = ExtResource("pet_rig")

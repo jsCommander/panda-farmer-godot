@@ -1,15 +1,14 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bg8hwm1rbjxby"]
 
-[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="1_o86tn"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_arcane_shield_1.tres" id="effect_1"]
 [ext_resource type="Resource" uid="uid://bogd66rddvft2" path="res://game_data/skill_effect/catalog/mage_arcane_shield_2.tres" id="effect_2"]
 [ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
-[ext_resource type="Texture2D" uid="uid://vxdecpa2ig0d" path="res://assets/battle/icons/skills/shield.png" id="vfx_cast_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="vfx_cast_texture"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/mage_arcane_shield.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" uid="uid://d1ad5cb6wnkx0" path="res://assets/battle/effects/particles/impact.png" id="vfx_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")

@@ -6,7 +6,8 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_coral_surge_current.tres" id="current"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/mage_coral_surge.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/damage/water.png" id="cast_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/droplet_particles.tscn" id="presentation_hit_scene"]
 
 [resource]
 script = ExtResource("data")
@@ -20,3 +21,5 @@ ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("current")])
 cast_scene = ExtResource("cast_scene")
 cast_texture = ExtResource("cast_texture")
+hit_scene = ExtResource("presentation_hit_scene")
+hit_texture = ExtResource("cast_texture")

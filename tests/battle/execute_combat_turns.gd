@@ -19,6 +19,7 @@ func _run() -> void:
 	_check_automatic_targets()
 	_check_poison_waits_for_player_attacks()
 	_check_independent_poison_instances()
+	_check_mixed_periodic_playback()
 	_check_shield_freeze_and_reflection()
 	_check_healing_and_modifiers()
 	_check_burning_and_enemy_skill_sequence()
@@ -222,6 +223,32 @@ func _check_independent_poison_instances() -> void:
 	story.check(tick.state.player.health == 17 and tick.state.player.statuses.size() == 1
 		and tick.state.player.status_turns(SkillEffectData.Kind.POISON) == 1,
 		"Both existing poisons tick and only the older instance expires")
+
+
+func _check_mixed_periodic_playback() -> void:
+	var poison: SkillEffectData = _effect(SkillEffectData.Kind.POISON, 2, 2)
+	var bleeding: SkillEffectData = _effect(SkillEffectData.Kind.POISON, 3, 2)
+	bleeding.damage_symbol = Constants.DamageSymbol.BLEEDING
+	var skill: SkillData = _skill("poison_and_bleeding", [poison, bleeding])
+	var simulation: BattleSimulation = _start([StoryBattle.enemy(30)], [_slot(skill)])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	var before: BattleSimulationState = simulation.snapshot()
+	var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var ticks: Array[BattleSimulationResult.EffectTicked] = []
+	var damage: Array[int] = []
+	for event: BattleSimulationResult.Event in result.events:
+		if event is BattleSimulationResult.EffectTicked:
+			ticks.append(event as BattleSimulationResult.EffectTicked)
+		elif event is BattleSimulationResult.HealthChanged:
+			var changed: BattleSimulationResult.HealthChanged = event as BattleSimulationResult.HealthChanged
+			damage.append(changed.previous_health - changed.health)
+	story.check(ticks.size() == 2 and ticks[0].effect == poison and ticks[1].effect == bleeding
+		and ticks[0].effect_kind == ticks[1].effect_kind,
+		"Poison and bleeding retain their individual immutable effect data despite sharing a calculation kind")
+	story.check(damage == [2, 2, 3] and result.state.enemies[0].health == 21,
+		"Separately presented periodic instances preserve their damage and the turn's final HP")
+	_check_health_playback(before, result)
 
 
 func _check_shield_freeze_and_reflection() -> void:

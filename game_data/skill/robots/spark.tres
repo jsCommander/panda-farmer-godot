@@ -7,16 +7,12 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/summoner_robot_spark.png" id="10_it8sx"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="vfx_cast_texture"]
 
 [resource]
 script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
-hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
 display_name = "Искра"
 description = "Летающий робот поражает врагов разрядами."
 icon_texture = ExtResource("10_it8sx")

@@ -15,7 +15,7 @@ enum DamageType { PHYSICAL, MAGICAL }
 @export var particle_scene: PackedScene
 @export var particle_texture: Texture2D
 @export var particles_on_opponents: bool = false
-## Hide effect details, status badges and application particles without changing its mechanics.
+## Hide effect details, status badges and particles without changing its mechanics.
 @export var hidden: bool = false
 @export var kind: Kind = Kind.DAMAGE
 @export var target: Target = Target.OPPONENT
@@ -28,6 +28,11 @@ enum DamageType { PHYSICAL, MAGICAL }
 @export var damage_symbol: Constants.DamageSymbol = Constants.DamageSymbol.DEFAULT
 @export var modified_stat: Constants.CombatStat = Constants.CombatStat.NONE
 @export_enum("Decrease:-1", "Increase:1") var modifier_sign: int = -1
+
+@export_group("Periodic damage particles", "tick_")
+@export var tick_scene: PackedScene
+@export var tick_texture: Texture2D
+@export var tick_sfx: Constants.Sfx = Constants.Sfx.HIT
 
 # --- Public ---
 
@@ -109,6 +114,10 @@ func validate() -> PackedStringArray:
 		errors.append("Invalid effect kind, target or damage type: " + id)
 	if not Constants.DamageSymbol.values().has(damage_symbol):
 		errors.append("Invalid damage symbol: " + id)
+	if not Constants.Sfx.values().has(tick_sfx):
+		errors.append("Invalid periodic sound: " + id)
+	if tick_scene != null and not is_periodic():
+		errors.append("Only periodic damage can have tick particles: " + id)
 	if damage_symbol != Constants.DamageSymbol.DEFAULT and not deals_damage():
 		errors.append("Only damage effects can have a damage symbol: " + id)
 	if not is_finite(magnitude) or magnitude <= 0.0 or not is_equal_approx(magnitude * 10.0, roundf(magnitude * 10.0)) or duration < -1:

@@ -55,13 +55,15 @@ class EffectTicked extends Event:
 
 	var slot: int
 	var effect_kind: SkillEffectData.Kind
+	var effect: SkillEffectData
 
 	# --- Lifecycle ---
 
-	func _init(target: int, effect: SkillEffectData.Kind) -> void:
+	func _init(target: int, kind: SkillEffectData.Kind, data: SkillEffectData = null) -> void:
 		type = Constants.BattleEventType.EFFECT_TICKED
 		slot = target
-		effect_kind = effect
+		effect_kind = kind
+		effect = data
 
 class StatusChanged extends Event:
 	# --- State ---

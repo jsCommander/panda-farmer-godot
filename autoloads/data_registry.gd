@@ -140,7 +140,7 @@ func _validate_skill_icons() -> void:
 			assert(texture == null or not texture.resource_path.begins_with("res://assets/battle/icons/skills/cards/"),
 				"Skill %s must use particle artwork separately from its card illustration: %s" % [skill.id, skill.resource_path])
 	for effect: SkillEffectData in skill_effects.values():
-		for texture: Texture2D in [effect.icon_texture, effect.particle_texture]:
+		for texture: Texture2D in [effect.icon_texture, effect.particle_texture, effect.tick_texture]:
 			assert(texture == null or not texture.resource_path.begins_with("res://assets/battle/icons/skills/cards/"),
 				"Effect %s must not use a skill illustration: %s" % [effect.id, effect.resource_path])
 

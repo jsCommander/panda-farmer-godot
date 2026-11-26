@@ -4,6 +4,12 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/lava/ember_hit.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_robot_spark_volley_2.tres" id="debuff"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/coal_bolt.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="presentation_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="presentation_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_hit_scene"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="presentation_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="presentation_after_hit_texture"]
+
 [resource]
 script = ExtResource("data")
 id = "pet_coal_bolt"
@@ -14,3 +20,9 @@ ranged = true
 effect_type = 1
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])
+cast_scene = ExtResource("presentation_cast_scene")
+cast_texture = ExtResource("presentation_cast_texture")
+hit_scene = ExtResource("presentation_hit_scene")
+hit_texture = ExtResource("presentation_cast_texture")
+after_hit_scene = ExtResource("presentation_after_hit_scene")
+after_hit_texture = ExtResource("presentation_after_hit_texture")

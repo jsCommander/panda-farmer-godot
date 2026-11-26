@@ -11,6 +11,12 @@ const HEAL_LEAF: Texture2D = preload("res://assets/battle/effects/particles/heal
 const HEAL_SPARKLE: Texture2D = preload("res://assets/battle/effects/particles/heal_sparkle.png")
 const THORN: Texture2D = preload("res://assets/battle/effects/particles/thorn.png")
 const ICE_SHARD: Texture2D = preload("res://assets/battle/effects/particles/ice_shard.png")
+const BLOOD_DROP: Texture2D = preload("res://assets/battle/effects/particles/blood_drop.png")
+const WATER_SPLASH: Texture2D = preload("res://assets/battle/effects/particles/water_splash.png")
+const ARCANE_SPARK: Texture2D = preload("res://assets/battle/effects/particles/arcane_spark.png")
+const VOID_MOTE: Texture2D = preload("res://assets/battle/effects/particles/void_mote.png")
+const SOUND_WAVE: Texture2D = preload("res://assets/battle/effects/particles/sound_wave.png")
+const BARRIER_SPARK: Texture2D = preload("res://assets/battle/effects/particles/barrier_spark.png")
 
 # --- @onready ---
 
@@ -19,6 +25,10 @@ const ICE_SHARD: Texture2D = preload("res://assets/battle/effects/particles/ice_
 # --- State ---
 
 var _particle_spawns: Array[Dictionary] = []
+var _review_texture: Texture2D
+var _review_label: String
+var _review_motion: String
+var _review_complete: bool = true
 
 # --- Lifecycle ---
 
@@ -52,11 +62,20 @@ func _on_particle_visibility_changed(particles: ParticleEffect) -> void:
 		"player_level_impact": story.battle.to_local(story.battle.arena.to_global(story.battle.player.effect_position())),
 		"enemy_level_impact": story.battle.to_local(story.battle.arena.to_global(story.battle.enemies[0].effect_position()))}
 	_particle_spawns.append(spawn)
+	if emitter.texture == _review_texture and particles.scene_file_path.ends_with("/" + _review_motion + "_particles.tscn"):
+		_review_texture = null
+		_capture_particle_review.call_deferred(_review_label)
 
 # --- Private ---
 
 func _run() -> void:
+	if OS.get_cmdline_user_args().has("--vfx-review-only"):
+		await _check_damage_particle_identity()
+		_particle_spawns.clear()
+		await story.finish()
+		return
 	if OS.get_cmdline_user_args().has("--particles-only"):
+		await _check_damage_particle_identity()
 		await story.reset_case("status_uses_authored_particles")
 		await _check_status_uses_authored_particles()
 		await story.reset_case("particle_refresh_and_restart")
@@ -82,6 +101,7 @@ func _run() -> void:
 		_particle_spawns.clear()
 		await story.finish()
 		return
+	await _check_damage_particle_identity()
 	await story.reset_case("correct_answer")
 	await _check_correct_answer()
 	await story.reset_case("wrong_answer")
@@ -144,6 +164,150 @@ func _run() -> void:
 	await _check_restart_during_action()
 	_particle_spawns.clear()
 	await story.finish()
+
+
+func _check_damage_particle_identity() -> void:
+	await story.reset_case("bleeding_uses_red_drops")
+	await _prepare_particle_skill(DR.skills["warrior_blade_whirlwind"], "ultimate")
+	await story.use_skill("ultimate")
+	story.check(_spawns_with_texture(BLOOD_DROP).size() == 1 and _spawns_with_texture(POISON_BUBBLE).is_empty(),
+		"Applying real blade-whirlwind bleeding uses red drops, not poison bubbles")
+	_particle_spawns.clear()
+	_arm_particle_review(BLOOD_DROP, "01-bleeding", "droplet")
+	await story.answer()
+	story.check(_spawns_with_texture(BLOOD_DROP).size() == 1 and _spawns_with_texture(POISON_BUBBLE).is_empty(),
+		"The following real answer ticks bleeding with its own red-drop artwork")
+	var blood: Array[Dictionary] = _spawns_with_texture(BLOOD_DROP)
+	if not blood.is_empty():
+		story.check((blood[0]["material"] as ParticleProcessMaterial).gravity.y > 0.0,
+			"Blood droplets fall instead of rising like poison bubbles")
+	await _finish_particle_review()
+
+	await story.reset_case("water_stays_water_on_ticks")
+	PD.player.skill_slot("basic_attack").skill = DR.skills["mage_coral_surge"]
+	await story.start_battle(StoryBattle.training())
+	_observe_particles()
+	await story.answer()
+	_particle_spawns.clear()
+	_arm_particle_review(WATER_SPLASH, "02-water", "droplet")
+	await story.answer()
+	story.check(_spawns_with_texture(WATER_SPLASH).size() == 4 and _spawns_with_texture(FLAME).is_empty(),
+		"Coral surge presents its water flight, splash, new current and previous current's water tick without fire")
+	await _finish_particle_review()
+
+	await story.reset_case("collapse_uses_gravity_not_poison")
+	await _prepare_particle_skill(DR.skills["mage_collapse"], "ultimate")
+	_arm_particle_review(VOID_MOTE, "03-gravity", "implosion")
+	await story.use_skill("ultimate")
+	story.check(_spawns_with_texture(VOID_MOTE).size() == 2 and _spawns_with_texture(POISON_BUBBLE).is_empty()
+		and DR.skills["mage_collapse"].effect_type != Constants.SkillEffectType.POISON,
+		"Collapse uses gravity flight and implosion without poison artwork, rising bubbles or poison audio")
+	var gravity: Array[Dictionary] = _spawns_with_texture(VOID_MOTE)
+	if gravity.size() == 2:
+		story.check((gravity[1]["material"] as ParticleProcessMaterial).radial_accel_max < 0.0,
+			"Gravity fragments accelerate inward toward the victim")
+	await _finish_particle_review()
+
+	await story.reset_case("magic_projectile_has_arcane_artwork")
+	var mage: EnemyData = StoryBattle.enemy()
+	mage.skills = [DR.skills["monster_magic_projectile"]]
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([mage])]))
+	_observe_particles()
+	_arm_particle_review(ARCANE_SPARK, "04-arcane")
+	await story.answer(false)
+	story.check(_spawns_with_texture(ARCANE_SPARK).size() == 2 and _spawns_with_texture(SPEED_STREAK).is_empty(),
+		"A real incoming magic projectile flies and hits with arcane sparks rather than melee streaks")
+	await _finish_particle_review()
+
+	await story.reset_case("ringing_uses_sound_waves")
+	await _prepare_particle_skill(DR.skills["dinosaurs_fern_spores"])
+	_arm_particle_review(SOUND_WAVE, "05-sound", "pulse")
+	await story.use_skill("attack")
+	story.check(_spawns_with_texture(SOUND_WAVE).size() == 3 and _spawns_with_texture(POISON_BUBBLE).is_empty(),
+		"The coach's whistle and ringing application use sound-wave artwork")
+	await _finish_particle_review()
+	_particle_spawns.clear()
+	await story.answer()
+	story.check(_spawns_with_texture(SOUND_WAVE).size() == 1 and _spawns_with_texture(POISON_BUBBLE).is_empty(),
+		"The ringing tick remains sound-themed without changing its magical damage")
+
+	await story.reset_case("shield_uses_barrier_not_thorns")
+	await _prepare_particle_skill(DR.skills["common_shield"], "support")
+	_arm_particle_review(BARRIER_SPARK, "06-barrier")
+	await story.use_skill("support")
+	story.check(_spawns_with_texture(BARRIER_SPARK).size() == 3 and _spawns_with_texture(THORN).is_empty()
+		and story.battle.shield == 1, "The shield's cast, hit and application use barrier fragments while retaining its one block")
+	await _finish_particle_review()
+
+	await story.reset_case("instant_heal_uses_effect_particles")
+	await _prepare_particle_skill(DR.skills["district_thermos_tea"], "support")
+	await story.use_skill("support")
+	story.check(_spawns_with_texture(HEAL_SPARKLE).size() == 1 and story.battle.player_health == 5,
+		"Thermos tea presents its authored healing particles even without skill-stage emitters")
+
+	await story.reset_case("mixed_periodic_particles_remain_distinct")
+	var mixed: SkillData = DR.skills["poison_spines"].duplicate() as SkillData
+	mixed.effects = [mixed.effects[0], DR.skill_effects["monster_poison"], DR.skill_effects["monster_bleeding"]]
+	var poisoner: EnemyData = StoryBattle.enemy()
+	poisoner.skills = [mixed]
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([poisoner])]))
+	_observe_particles()
+	await story.answer(false)
+	_particle_spawns.clear()
+	await story.answer()
+	story.check(_spawns_with_texture(BLOOD_DROP).size() == 1 and _spawns_with_texture(POISON_BUBBLE).size() == 1,
+		"Coexisting poison and bleeding each present their own tick instead of borrowing the first status's visual")
+
+	await story.reset_case("pet_buffs_do_not_heal_enemies_visually")
+	PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+	PD.player.skill_slot("tactic").threshold = 1
+	PD.player.skill_slot("attack").skill = DR.skills["summoner_pet_strength"]
+	PD.player.skill_slot("attack").threshold = 1
+	await story.start_battle(StoryBattle.training())
+	await story.answer()
+	await story.use_skill("tactic")
+	_observe_particles()
+	await story.use_skill("attack")
+	var hits: Array[Dictionary] = _spawns_with_texture(IMPACT)
+	var buffs: Array[Dictionary] = _spawns_with_texture(ARCANE_SPARK)
+	story.check(hits.size() == 1 and buffs.size() == 1 and _spawns_with_texture(HEAL_LEAF).is_empty()
+		and _spawns_with_texture(HEAL_SPARKLE).is_empty(),
+		"A damaging pet enhancement uses an impact on the enemy and a separate arcane buff, never healing leaves")
+	if hits.size() == 1 and buffs.size() == 1:
+		story.check((hits[0]["position"] as Vector2).is_equal_approx(hits[0]["enemy_level_impact"])
+			and not (buffs[0]["position"] as Vector2).is_equal_approx(hits[0]["enemy_level_impact"]),
+			"The common action's damaging stages never spill onto its allied buff recipient")
+
+	await story.reset_case("pet_arrival_matches_its_element")
+	await _prepare_particle_skill(DR.skills["lava_coal_helper"], "tactic")
+	await story.use_skill("tactic")
+	story.check(_spawns_with_texture(FLAME).size() == 2 and _spawns_with_texture(HEAL_LEAF).is_empty()
+		and story.battle.pet != null, "The coal pet's real cast and arrival both use fire, not the universal green leaf")
+
+
+func _arm_particle_review(texture: Texture2D, label: String, motion: String = "radial") -> void:
+	if DisplayServer.get_name() == "headless" or not OS.get_cmdline_user_args().has("--normal-speed"):
+		return
+	_review_texture = texture
+	_review_label = label
+	_review_motion = motion
+	_review_complete = false
+
+
+func _capture_particle_review(label: String) -> void:
+	await get_tree().create_timer(0.12, true, false, true).timeout
+	# An unfocused macOS window may stop automatic GPU frames. Advance rendering
+	# without changing the battle clock, particle resources or event playback.
+	RenderingServer.force_draw(false, 0.06)
+	await story.frames(1)
+	RenderingServer.force_draw(false, 0.06)
+	await story.capture(label)
+	_review_complete = true
+
+
+func _finish_particle_review() -> void:
+	await story.until(func() -> bool: return _review_complete, "Particle review capture completes during real playback")
+	story.check(_review_texture == null, "The requested particle actually appeared in the live battle")
 
 
 func _check_correct_answer() -> void:

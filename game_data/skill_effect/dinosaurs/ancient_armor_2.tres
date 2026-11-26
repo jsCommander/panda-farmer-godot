@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillEffectData" format=3]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="texture"]
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_ancient_armor_2"

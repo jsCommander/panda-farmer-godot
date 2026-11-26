@@ -8,9 +8,6 @@ const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
 const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
 const IMPACT_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/impact.png")
-const HEAL_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/heal_leaf.png")
-const FLAME_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/flame.png")
-const POISON_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/poison_bubble.png")
 const THORN_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/thorn.png")
 const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
 	Vector2(1070, 630), Vector2(1070, 1000), Vector2(1540, 950), Vector2(1540, 950)]
@@ -70,6 +67,7 @@ var _shake: Tween
 var _home_positions: Array[Vector2] = []
 var _view: BattleSimulationState
 var _active_action: BattleSimulationResult.SkillUsed
+var _active_tick_effect: SkillEffectData
 var _phased: bool = false
 
 var question: LearningQuestion:
@@ -365,6 +363,7 @@ func _reset_attempt() -> void:
 	_skill_slot = -1
 	_action_type = Constants.BattleTurnType.PLAYER_ATTACK
 	_active_action = null
+	_active_tick_effect = null
 	_phased = false
 	hit_stop.cancel()
 	if _sequence != null:
@@ -514,6 +513,7 @@ func _skill_duration(used: BattleSimulationResult.SkillUsed) -> float:
 
 func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
 	_active_action = used
+	_active_tick_effect = null
 	_present_skill_particles(used, false)
 	if used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type == Constants.BattleTurnType.PLAYER_SKILL:
 		var sound: Constants.Sfx = [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT,
@@ -557,6 +557,12 @@ func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[in
 				if _view.player.pet != null:
 					opponents.append(Constants.BATTLE_PET_SLOT)
 			return opponents
+	if used.skill.has_effect(SkillEffectData.Kind.DAMAGE):
+		var opponents: Array[int] = []
+		for slot: int in used.target_slots:
+			if (slot < 0) != (used.source_slot < 0):
+				opponents.append(slot)
+		return opponents
 	return used.target_slots
 
 
@@ -594,7 +600,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 			else:
 				actor.apply_status_snapshot(changed.status)
 			if applied:
-				_present_status_particles(changed.status.data, changed.slot)
+				_present_effect_particles(changed.status.data, changed.slot)
 			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.slot == Constants.BATTLE_PLAYER_SLOT \
 					and not changed.status.data.hidden:
 				var amount: int = roundi(changed.status.power) if changed.status.data.kind == SkillEffectData.Kind.SHIELD else changed.status.remaining
@@ -610,8 +616,11 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 	elif event is BattleSimulationResult.EffectTicked:
 		_active_action = null
 		var tick: BattleSimulationResult.EffectTicked = event as BattleSimulationResult.EffectTicked
+		_active_tick_effect = tick.effect
 		if tick.effect_kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
-			AM.play_battle_sfx(Constants.Sfx.BURN if tick.effect_kind == SkillEffectData.Kind.BURN else Constants.Sfx.POISON)
+			assert(tick.effect != null, "Periodic playback requires its concrete SkillEffectData.")
+			if not tick.effect.hidden:
+				AM.play_battle_sfx(tick.effect.tick_sfx)
 	elif event is BattleSimulationResult.ActionBlocked:
 		var blocked: BattleSimulationResult.ActionBlocked = event as BattleSimulationResult.ActionBlocked
 		_fighter(blocked.source_slot).impact("0", Color.SKY_BLUE, Constants.IMPACT_EFFECT_DURATION, true, ICE_ICON)
@@ -644,18 +653,19 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 	else:
 		var color: Color = _active_action.skill.color if _active_action != null and change.slot >= 0 else Color.GREEN
 		fighter.impact("+%d" % delta, color, Constants.IMPACT_DURATION, false, HEAL_ICON)
+		if _active_action != null:
+			for effect: SkillEffectData in _active_action.skill.effects:
+				if effect.kind == SkillEffectData.Kind.HEAL:
+					_present_effect_particles(effect, change.slot)
+					break
 	if change.slot == Constants.BATTLE_PLAYER_SLOT:
 		SB.player_health_presented.emit(change.health)
 	if delta < 0:
-		if _active_action == null or change.cause != SkillEffectData.Kind.DAMAGE:
-			var texture: Texture2D = IMPACT_PARTICLE
-			match change.cause:
-				SkillEffectData.Kind.BURN:
-					texture = FLAME_PARTICLE
-				SkillEffectData.Kind.POISON:
-					texture = POISON_PARTICLE
-				SkillEffectData.Kind.REFLECT:
-					texture = THORN_PARTICLE
+		if change.cause in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
+			if not _active_tick_effect.hidden:
+				_show_particles(_active_tick_effect.tick_scene, _active_tick_effect.tick_texture, _effect_position(change.slot))
+		elif _active_action == null or change.cause != SkillEffectData.Kind.DAMAGE:
+			var texture: Texture2D = THORN_PARTICLE if change.cause == SkillEffectData.Kind.REFLECT else IMPACT_PARTICLE
 			_show_particles(radial_particles, texture, _effect_position(change.slot))
 		if change.cause not in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
 			AM.play_battle_sfx(Constants.Sfx.HIT if change.slot >= 0 else Constants.Sfx.COUNTER)
@@ -665,9 +675,7 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 
 func _damage_symbol(change: BattleSimulationResult.HealthChanged) -> Constants.DamageSymbol:
 	if change.cause in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN]:
-		for status: BattleStatusEffect in _view.actor(change.slot).statuses.values():
-			if status.data.kind == change.cause:
-				return status.data.resolved_damage_symbol()
+		return _active_tick_effect.resolved_damage_symbol()
 	if change.cause == SkillEffectData.Kind.REFLECT:
 		for slot: int in _active_action.target_slots:
 			for status: BattleStatusEffect in _view.actor(slot).statuses.values():
@@ -680,7 +688,7 @@ func _damage_symbol(change: BattleSimulationResult.HealthChanged) -> Constants.D
 	return Constants.DamageSymbol.PHYSICAL
 
 
-func _present_status_particles(effect: SkillEffectData, recipient: int) -> void:
+func _present_effect_particles(effect: SkillEffectData, recipient: int) -> void:
 	if effect.hidden or effect.particle_scene == null:
 		return
 	var slots: Array[int] = []
@@ -743,8 +751,8 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.SPAWN)
-	if change.slot < 0:
-		_show_particles(rising_particles, HEAL_PARTICLE, fighter.effect_position())
+	if change.slot == Constants.BATTLE_PET_SLOT and data.arrival_particle != null:
+		_show_particles(rising_particles, data.arrival_particle, fighter.effect_position())
 	_show_statuses()
 
 
