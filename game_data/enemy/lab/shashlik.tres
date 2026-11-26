@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/lab/shashlik.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lab/shashlik.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/pressure_burst.tres" id="action"]
+[resource]
+script = ExtResource("data")
+id = "lab_shashlik"
+zone_id = "lab"
+role = 0
+display_name = "Шашлык на взводе"
+description = "Три куска мяса действуют как один воин. Паровым хлопком физически бьёт весь отряд и ослабляет броню одной цели."
+max_health = 40
+strength = 12
+magic = 3
+physical_defense = 5
+magic_defense = 3
+money_reward = 4
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])

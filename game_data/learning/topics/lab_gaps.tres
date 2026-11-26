@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lab_gaps_goggles"
+text = "Wear safety ___ to protect your eyes from splashes."
+correct_answer = "goggles"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lab_gaps_label"
+text = "Read the ___ on the container to learn what is inside."
+correct_answer = "label"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lab_gaps_temperature"
+text = "A thermometer measures ___."
+correct_answer = "temperature"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lab_gaps_eat"
+text = "Do not ___ or drink in the laboratory."
+correct_answer = "eat"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lab_gaps_chemicals"
+text = "Do not taste unknown ___. They may be dangerous substances."
+correct_answer = "chemicals"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lab_gaps_hands"
+text = "After laboratory work, wash your ___ with soap and water."
+correct_answer = "hands"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lab_gaps_teacher"
+text = "If something spills during class, tell your ___."
+correct_answer = "teacher"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lab_gaps_microscope"
+text = "We use a ___ to look at very small objects."
+correct_answer = "microscope"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lab_gaps_gloves"
+text = "These protective ___ cover our hands, not our eyes."
+correct_answer = "gloves"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lab_gaps_coat"
+text = "Put on a lab ___ to cover your clothes."
+correct_answer = "coat"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lab_gaps_exit"
+text = "Keep the way to the emergency ___ clear."
+correct_answer = "exit"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lab_gaps_broken"
+text = "This test tube has a crack. It is ___."
+correct_answer = "broken"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lab_gaps_hot"
+text = "The flask was just heated. It may still be ___."
+correct_answer = "hot"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lab_gaps_instructions"
+text = "Before an experiment, read the ___ with your teacher."
+correct_answer = "instructions"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lab_gaps_results"
+text = "After measuring, record the ___ in your notebook."
+correct_answer = "results"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lab_gaps_touch"
+text = "Look at the unknown sample, but do not ___ it."
+correct_answer = "touch"
+[resource]
+script = ExtResource("data")
+id = "lab_gaps"
+title = "Инструкция для стажёра"
+tags = Array[int]([0, 4])
+description = "Дополняй короткие английские инструкции о защите, приборах и безопасном поведении. Используй слова из лабораторных уроков."
+instruction = "Выбери слово для пропуска"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

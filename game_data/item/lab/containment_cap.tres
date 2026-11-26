@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/containment_cap.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lab_containment_cap"
+display_name = "Шапочка смотрителя"
+description = "Плотная шапочка для долгого дежурства. Универсальная боевая броня с запасом здоровья."
+slot = 0
+price = 560
+texture = ExtResource("art")
+health_bonus = 24
+physical_defense_bonus = 10
+magic_defense_bonus = 10
+hide_ears = true

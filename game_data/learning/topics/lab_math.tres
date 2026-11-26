@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_2"
+text = "В двух коробках по 7 пар перчаток. Сколько пар всего?"
+correct_answer = "14"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_3"
+text = "На трёх полках по 7 контейнеров. Сколько контейнеров всего?"
+correct_answer = "21"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_4"
+text = "В четырёх шкафах по 7 халатов. Сколько халатов всего?"
+correct_answer = "28"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_5"
+text = "На пяти листах по 7 этикеток. Сколько этикеток всего?"
+correct_answer = "35"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_6"
+text = "В шести ящиках по 7 защитных очков. Сколько очков всего?"
+correct_answer = "42"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_7"
+text = "В семи штативах по 7 пробирок. Сколько пробирок всего?"
+correct_answer = "49"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_8"
+text = "В восьми комнатах по 7 приборов. Сколько приборов всего?"
+correct_answer = "56"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lab_math_multiply_7_9"
+text = "В девяти наборах по 7 карточек безопасности. Сколько карточек всего?"
+correct_answer = "63"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lab_math_multiply_5_4"
+text = "На пяти столах по 4 штатива. Сколько штативов всего?"
+correct_answer = "20"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lab_math_multiply_5_6"
+text = "В пяти папках по 6 инструкций. Сколько инструкций всего?"
+correct_answer = "30"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lab_math_multiply_6_3"
+text = "В шести комнатах по 3 термометра. Сколько термометров всего?"
+correct_answer = "18"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lab_math_multiply_6_8"
+text = "В шести коробках по 8 образцов. Сколько образцов всего?"
+correct_answer = "48"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lab_math_add_labels"
+text = "Подготовили 8 этикеток, затем ещё 7. Сколько всего?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lab_math_subtract_kits"
+text = "Было 20 защитных комплектов. Выдали 13. Сколько осталось?"
+correct_answer = "7"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lab_math_add_samples"
+text = "В журнал записали 9 образцов утром и 6 вечером. Сколько всего?"
+correct_answer = "15"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lab_math_subtract_containers"
+text = "Было 18 пустых контейнеров. Шесть убрали в шкаф. Сколько осталось?"
+correct_answer = "12"
+[resource]
+script = ExtResource("data")
+id = "lab_math"
+title = "Учёт подопытных"
+tags = Array[int]([5, 6])
+description = "Умножай на семь, повторяй на пять и шесть. Считай оборудование и защитные комплекты; сложение и вычитание — в пределах двадцати."
+instruction = "Посчитай и выбери число"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

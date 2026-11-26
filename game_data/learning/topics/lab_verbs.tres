@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lab_verbs_read"
+text = "читать"
+correct_answer = "read"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lab_verbs_measure"
+text = "измерять"
+correct_answer = "measure"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lab_verbs_observe"
+text = "наблюдать"
+correct_answer = "observe"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lab_verbs_compare"
+text = "сравнивать"
+correct_answer = "compare"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lab_verbs_record_results"
+text = "записать результаты"
+correct_answer = "record the results"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lab_verbs_check_equipment"
+text = "проверить оборудование"
+correct_answer = "check the equipment"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lab_verbs_put_on_goggles"
+text = "надеть защитные очки"
+correct_answer = "put on safety goggles"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lab_verbs_put_on_gloves"
+text = "надеть перчатки"
+correct_answer = "put on gloves"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lab_verbs_read_label"
+text = "прочитать этикетку"
+correct_answer = "read the label"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lab_verbs_close_container"
+text = "закрыть контейнер"
+correct_answer = "close the container"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lab_verbs_wash_hands"
+text = "вымыть руки"
+correct_answer = "wash your hands"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lab_verbs_call_teacher"
+text = "позвать учителя"
+correct_answer = "call the teacher"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lab_verbs_follow_instructions"
+text = "следовать инструкциям"
+correct_answer = "follow the instructions"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lab_verbs_leave_laboratory"
+text = "выйти из лаборатории"
+correct_answer = "leave the laboratory"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lab_verbs_keep_distance"
+text = "держаться на расстоянии"
+correct_answer = "keep your distance"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lab_verbs_do_not_touch"
+text = "Не трогай образец."
+correct_answer = "Do not touch the sample."
+[resource]
+script = ExtResource("data")
+id = "lab_verbs"
+title = "Сначала прочитай инструкцию"
+tags = Array[int]([0, 3])
+description = "Действия исследователя и безопасные указания: наблюдать, читать этикетку, надевать защиту и звать учителя. Переводи фразы целиком."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

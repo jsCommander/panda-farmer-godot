@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/sample_tongs.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lab_sample_tongs"
+display_name = "Захват подопытных"
+description = "Массивный захват для сбежавшего обеда. Оружие для физической сборки."
+slot = 1
+price = 500
+texture = ExtResource("art")
+strength_bonus = 12
+offset = Vector2(0, -9.53846)
+item_scale = Vector2(0.65, 0.65)
+rotation_degrees = -2.86328

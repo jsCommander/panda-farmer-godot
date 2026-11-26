@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/safety_helmet.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lab_safety_helmet"
+display_name = "Каска испытателя"
+description = "Крепкая каска против кулаков подопытных. Броня физической сборки, не защита от радиации."
+slot = 0
+price = 540
+texture = ExtResource("art")
+health_bonus = 22
+strength_bonus = 6
+physical_defense_bonus = 11
+hide_ears = true

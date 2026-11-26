@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/lab/safety_screen.tres" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/safety_screen.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[resource]
+script = ExtResource("data")
+id = "lab_safety_screen"
+display_name = "Защитный экран"
+description = "Фантастический боевой экран блокирует одну входящую атаку. Не заменяет настоящие средства лабораторной защиты."
+price = 435
+icon_texture = ExtResource("art")
+color = Color(0.55, 0.78, 0.24, 1)
+effects = Array[ExtResource("effect")]([ExtResource("e1")])
+slot = ExtResource("slot")
+ranged = true
+effect_type = 2

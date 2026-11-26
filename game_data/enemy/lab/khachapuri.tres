@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/lab/khachapuri.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lab/khachapuri.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/enemy_broth.tres" id="action"]
+[resource]
+script = ExtResource("data")
+id = "lab_khachapuri"
+zone_id = "lab"
+role = 1
+display_name = "Хачапури-испытатель"
+description = "Лодочка с сыром и яйцом стала лабораторным магом. Бьёт одну цель едким бульоном и накладывает яд; хрупкое тесто лучше защищено от магии, чем от физических ударов."
+max_health = 34
+strength = 1
+magic = 12
+physical_defense = 2
+magic_defense = 11
+money_reward = 4
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])

@@ -24,7 +24,18 @@ func _run() -> void:
 	await story.answer()
 	story.check(story.battle.waves_completed == 1 and story.result_dialog().stars.value == 3
 		and PD.player.money == 63, "The unequipped panda wins one wave, earns 63 coins and unlocks the first weapon")
+	story.check(PD.campaign.level_ratings["forest_nouns"] == 3
+		and PD.campaign.is_content_unlocked(DR.items["rootbreaker"])
+		and PD.campaign.is_content_unlocked(DR.skills["warrior_root_tap"])
+		and not PD.campaign.owned_item_ids.has("rootbreaker")
+		and not PD.campaign.owned_skill_ids.has("warrior_root_tap"),
+		"Victory unlocks the lesson's item and skill for purchase, without free ownership")
+	story.check(story.battle.reward.money == 60 and story.battle.enemy_money_earned == 3 and story.battle.reward.claimed,
+		"The battle applies its base reward and bounty exactly once")
 	await story.return_to_map()
+	await story.frames(12)
+	story.check(PD.player.money == 63 and story.marker("forest_nouns").rating.value == 3,
+		"Returning to the map displays the result without paying it a second time")
 	var money: int = PD.player.money
 	await story.open_shop()
 	await story.select_item("rootbreaker")

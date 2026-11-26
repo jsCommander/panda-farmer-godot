@@ -23,7 +23,8 @@ func _run() -> void:
 	_check_shield_freeze_and_reflection()
 	_check_healing_and_modifiers()
 	_check_burning_and_enemy_skill_sequence()
-	_check_gym_and_resort_actions()
+	_check_enemy_area_hit_and_targeted_debuff()
+	_check_single_enemy_action()
 	_check_pet_actions()
 	_check_pet_statuses_and_snapshots()
 	_check_wave_transition()
@@ -447,37 +448,16 @@ func _check_burning_and_enemy_skill_sequence() -> void:
 		"A cancelled response still advances the enemy's personal cadence, so its next response is the special action")
 
 
-func _check_gym_and_resort_actions() -> void:
-	var simulation: BattleSimulation = _start([
-		preload("res://game_data/enemy/boss_forms/dinosaurs_phase_2.tres")], [], 100)
-	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	var pumped: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	var used: BattleSimulationResult.SkillUsed = pumped.events[0] as BattleSimulationResult.SkillUsed
-	story.check(used.skill.id == "dinosaurs_pump" and used.source_slot == Constants.FORM_ACTOR_SLOT
-		and pumped.state.player.health == 90
-		and pumped.state.enemies[Constants.FORM_ACTOR_SLOT].stat_value(Constants.CombatStat.STRENGTH) == 14.0
-		and pumped.state.enemies[Constants.FORM_ACTOR_SLOT].modifier_turns(Constants.CombatStat.STRENGTH, 1) == 3,
-		"The bulking dinosaur replaces its second hit with Pump: no damage, +40% strength for three enemy responses")
-	var strengthened: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	story.check(strengthened.state.player.health == 76
-		and strengthened.state.enemies[Constants.FORM_ACTOR_SLOT].modifier_turns(Constants.CombatStat.STRENGTH, 1) == 2,
-		"The following dinosaur punch uses fourteen strength and spends one Pump turn")
-	simulation = _start([preload("res://game_data/enemy/ice_boss.tres")], [], 100)
-	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	var slapped: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	used = slapped.events[0] as BattleSimulationResult.SkillUsed
-	story.check(used.skill.id == "ice_dad_slap" and slapped.state.player.health == 76
-		and _types(slapped) == [Constants.BattleEventType.SKILL_USED, Constants.BattleEventType.HEALTH_CHANGED],
-		"Walrus dad follows an eleven-damage ordinary hit with a thirteen-damage slap, without an obsolete armor buff")
+func _check_enemy_area_hit_and_targeted_debuff() -> void:
 	var wave_maker: EnemyData = StoryBattle.enemy(100, 3)
 	wave_maker.magic = 8
 	wave_maker.skills = [preload("res://game_data/skill/ice/pool_wave.tres")]
 	var summon: SkillData = preload("res://game_data/skill/ice/snow_fox.tres")
-	simulation = _start([wave_maker], [_slot(summon)])
+	var simulation: BattleSimulation = _start([wave_maker], [_slot(summon)])
 	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 	var splashed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-	used = splashed.events[0] as BattleSimulationResult.SkillUsed
+	var used: BattleSimulationResult.SkillUsed = splashed.events[0] as BattleSimulationResult.SkillUsed
 	story.check(used.skill.id == "ice_pool_wave"
 		and used.target_slots.has(Constants.BATTLE_PLAYER_SLOT) and used.target_slots.has(Constants.BATTLE_PET_SLOT)
 		and splashed.state.player.health == 16 and splashed.state.player.pet.health == 1,
@@ -485,6 +465,25 @@ func _check_gym_and_resort_actions() -> void:
 	story.check(splashed.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 3
 		and splashed.state.player.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 0,
 		"Pool water weakens one automatically selected opponent, not every recipient of its area damage")
+
+
+func _check_single_enemy_action() -> void:
+	var enemy: EnemyData = preload("res://game_data/enemy/lab/khachapuri.tres")
+	var simulation: BattleSimulation = _start([enemy], [], 100)
+	var applied: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(applied.state.player.health == 90 and applied.state.player.status_turns(SkillEffectData.Kind.POISON) == 2,
+		"A single-action poison enemy deals its hit and applies two future ticks")
+	var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var second: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var third: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(first.state.player.health == 84 and second.state.player.health == 78
+		and third.state.player.health == 78 and third.state.player.status_turns(SkillEffectData.Kind.POISON) == 0,
+		"Both poison ticks deal six HP, then the next correct answer has no hidden third tick")
+	var repeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	for result: BattleSimulationResult in [applied, repeated]:
+		story.check(_types(result).count(Constants.BattleEventType.SKILL_USED) == 1
+			and (result.events[0] as BattleSimulationResult.SkillUsed).skill == enemy.skills[0],
+			"An enemy with one action repeats that skill without an extra basic attack or alternation")
 
 
 func _check_wave_transition() -> void:

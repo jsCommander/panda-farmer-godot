@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "lab_adjectives_hot_flask"
+text = "горячая колба"
+correct_answer = "a hot flask"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "lab_adjectives_cold_sample"
+text = "холодный образец"
+correct_answer = "a cold sample"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "lab_adjectives_broken_tube"
+text = "разбитая пробирка"
+correct_answer = "a broken test tube"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "lab_adjectives_wet_floor"
+text = "мокрый пол"
+correct_answer = "a wet floor"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "lab_adjectives_dry_gloves"
+text = "сухие перчатки"
+correct_answer = "dry gloves"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "lab_adjectives_closed_container"
+text = "закрытый контейнер"
+correct_answer = "a closed container"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "lab_adjectives_open_door"
+text = "открытая дверь"
+correct_answer = "an open door"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "lab_adjectives_clean_goggles"
+text = "чистые защитные очки"
+correct_answer = "clean safety goggles"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "lab_adjectives_dirty_coat"
+text = "грязный халат"
+correct_answer = "a dirty lab coat"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "lab_adjectives_empty_flask"
+text = "пустая колба"
+correct_answer = "an empty flask"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "lab_adjectives_full_container"
+text = "полный контейнер"
+correct_answer = "a full container"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "lab_adjectives_dangerous_experiment"
+text = "опасный эксперимент"
+correct_answer = "a dangerous experiment"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "lab_adjectives_safe_distance"
+text = "безопасное расстояние"
+correct_answer = "a safe distance"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "lab_adjectives_unknown_substance"
+text = "неизвестное вещество"
+correct_answer = "an unknown substance"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "lab_adjectives_clear_instruction"
+text = "понятная инструкция"
+correct_answer = "a clear instruction"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "lab_adjectives_loud_alarm"
+text = "громкая тревога"
+correct_answer = "a loud alarm"
+[resource]
+script = ExtResource("data")
+id = "lab_adjectives"
+title = "Осторожно, горячее!"
+tags = Array[int]([0, 2])
+description = "Переводи целые фразы о состоянии предметов: горячая колба, мокрый пол, закрытый контейнер. Цвет не доказывает безопасность."
+instruction = "Переведи всю фразу на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

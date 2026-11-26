@@ -22,9 +22,15 @@
   full authored encounters as setup or duplicate a complete victory for related assertions.
 - Utility tests use explicit inputs and independently specified expected values.
   Keep UI, catalog enumeration and balance simulations out of these tests.
-- Use representative items, skills and enemies. Do not enumerate all catalog
-  entries, loadouts or equipment combinations. Do not recreate removed runtime
-  APIs just to keep old tests compiling.
+- Write one representative case per mechanic, not one case per item, skill,
+  creature or zone. A case may assert all consequences of that mechanic.
+  Add another case only for a different outcome or boundary, such as rejection,
+  death, expiration or a different carrying mode; a new content ID is not one.
+- Do not enumerate catalog entries, dress the panda in every outfit, grow every
+  pet or defeat every zone's boss to retest shared behavior. Content loading owns
+  authored-data validation. Keep balance/loadout sweeps out of regression scenes;
+  run requested balance experiments separately under ignored `temp/`.
+- Do not recreate removed runtime APIs just to keep old tests compiling.
 - Share only launch safety, cleanup and concrete fixture/actions. Do not build a
   test discovery framework, suite registry or mandatory Python game-test runner.
 - Run the affected scenario first. Broader diagnostics are an explicit final

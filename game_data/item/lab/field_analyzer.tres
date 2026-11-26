@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/field_analyzer.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "lab_field_analyzer"
+display_name = "Полевой анализатор"
+description = "Прибор для учёта слишком активных образцов. Усиливает физические и магические действия."
+slot = 1
+price = 530
+texture = ExtResource("art")
+strength_bonus = 11
+magic_bonus = 11
+offset = Vector2(0, -9.53846)
+item_scale = Vector2(0.65, 0.65)
+rotation_degrees = -2.86328

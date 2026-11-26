@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_nouns.tres" id="nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_adjectives.tres" id="adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_verbs.tres" id="verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_math.tres" id="math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_quiz.tres" id="quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_boss.tres" id="boss"]
+[resource]
+script = ExtResource("data")
+id = "lab"
+display_name = "Тайная лаборатория"
+color = Color(0.55, 0.78, 0.24, 1)
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
