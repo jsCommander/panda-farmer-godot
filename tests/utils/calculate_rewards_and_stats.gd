@@ -22,6 +22,7 @@ func _run() -> void:
 	_check_reward_for_accuracy()
 	_check_effect_budgets()
 	_check_summon_slot()
+	_check_final_form_summon_text_and_budget()
 	_check_skill_damage_multipliers()
 	_check_damage_symbols()
 	_check_player_facing_skill_text()
@@ -30,6 +31,18 @@ func _run() -> void:
 	_check_modifiers_only_change_stats()
 	_check_whole_stat_text()
 	await story.finish()
+
+
+func _check_final_form_summon_text_and_budget() -> void:
+	var summon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
+	var buffs: SkillData = SkillData.new()
+	buffs.effects = summon.pet.final_form_effects
+	story.check(summon.point_cost() == 200.0 and buffs.point_cost() == 200.0,
+		"Summoning and its conditional two-stat final-form empowerment each cost 200 points, not a combined 400")
+	var description: String = SkillText.behavior(summon)
+	story.check(description.contains("третьей форме") and description.contains("сила +50% на 2 хода")
+		and description.contains("интеллект +50% на 2 хода"),
+		"The summon description explains both final-form buff amounts and their duration from authored effect data")
 
 
 func _check_equipment_bonus() -> void:
@@ -408,8 +421,8 @@ func _check_player_facing_skill_text() -> void:
 		"The shield entry presents its icon and count with only its actual action")
 	story.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
 		and parameters[1].icon == null
-		and parameters[1].details == "Призывает питомца «Росток»: он атакует после верного ответа и защищает панду. Повторное применение улучшает его до второй, затем третьей формы.",
-		"Summoning briefly explains the pet's combat role and three forms")
+		and parameters[1].details == "Призывает питомца «Росток»: он атакует после верного ответа и защищает панду. Повторное применение улучшает его до второй, затем третьей формы. На третьей форме повторное применение даёт временное усиление питомцу: сила +50% на 2 хода, интеллект +50% на 2 хода.",
+		"Summoning explains the pet's combat role, three forms and the final-form alternative with exact buff amounts")
 	var text: String = SkillText.behavior(skill) + "\n" + SkillText.facts(skill, 5)
 	for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "повторный призыв", "бюджет", "тиков"]:
 		story.check(not text.contains(technical_note), "Player-facing descriptions and tooltips omit technical notes: " + technical_note)

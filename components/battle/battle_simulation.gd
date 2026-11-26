@@ -89,12 +89,17 @@ func can_use_skill(slot: int) -> bool:
 		return false
 	var skill: SkillData = _state.skill_slots[slot].skill
 	var pet: BattleCombatantState = _state.player.pet
+	var has_recipient: bool = false
 	for effect: SkillEffectData in skill.effects:
-		if effect.target == SkillEffectData.Target.PET and (pet == null or pet.health <= 0):
-			return false
+		if effect.target == SkillEffectData.Target.PET:
+			has_recipient = has_recipient or (pet != null and pet.health > 0)
+			continue
 		if effect.kind == SkillEffectData.Kind.SUMMON and pet != null and pet.health > 0 \
-				and (pet.summon_data != skill.pet or not pet.can_upgrade()):
+				and pet.summon_data != skill.pet:
 			return false
+		has_recipient = true
+	if not has_recipient:
+		return false
 	if skill.effects.size() == 1 and skill.has_effect(SkillEffectData.Kind.HEAL):
 		var recipient: BattleCombatantState = pet if skill.effects[0].target == SkillEffectData.Target.PET else _state.player
 		if skill.effects[0].target == SkillEffectData.Target.ALL_ALLIES:
@@ -259,9 +264,14 @@ func _action_targets(skill: SkillData, source: int, opponent_slots: Array[int], 
 			continue
 		var slot: int = source
 		if effect.target == SkillEffectData.Target.PET:
+			if _state.player.pet == null or _state.player.pet.health <= 0:
+				continue
 			slot = Constants.BATTLE_PET_SLOT
 		elif effect.target != SkillEffectData.Target.SELF:
 			continue
+		elif effect.kind == SkillEffectData.Kind.SUMMON and before.actor(source).pet != null \
+				and not before.actor(source).pet.can_upgrade():
+			slot = Constants.BATTLE_PET_SLOT
 		if not targets.has(slot):
 			targets.append(slot)
 	if targets.is_empty() and target >= 0:

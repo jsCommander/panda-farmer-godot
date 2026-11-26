@@ -8,6 +8,11 @@ class_name PetData extends BaseGameData
 @export var upgrades: Array[EnemyData] = []
 ## Scales health at summoning, and strength/intellect before attacks, from owner intellect.
 @export_range(0.0, 5.0) var magic_scaling: float = 1.0
+## Reusing the summon at the final form applies these temporary pet buffs instead.
+@export var final_form_effects: Array[SkillEffectData] = [
+	preload("res://game_data/skill_effect/common/summoning_empowered_strength.tres"),
+	preload("res://game_data/skill_effect/common/summoning_empowered_magic.tres"),
+]
 
 # --- Public ---
 
@@ -20,6 +25,12 @@ func validate() -> PackedStringArray:
 		errors.append("Invalid pet scaling: " + id)
 	if upgrades.size() != 2:
 		errors.append("Pet requires exactly three forms (actor and two upgrades): " + id)
+	if final_form_effects.is_empty():
+		errors.append("Pet requires final-form summon buffs: " + id)
+	for effect: SkillEffectData in final_form_effects:
+		if effect == null or effect.kind != SkillEffectData.Kind.MODIFY_STAT \
+				or effect.target != SkillEffectData.Target.PET or effect.modifier_sign != 1 or effect.duration <= 0:
+			errors.append("Final-form summon effects must be temporary pet stat buffs: " + id)
 	var forms: Array[EnemyData] = [actor]
 	forms.append_array(upgrades)
 	for form: EnemyData in forms:

@@ -27,6 +27,7 @@ const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/ui_lear
 # --- State ---
 
 var _buttons: Dictionary[String, CatalogTile] = {}
+var _portraits: Dictionary[String, AtlasTexture] = {}
 var _zone_labels: Array[Label] = []
 var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
@@ -54,6 +55,11 @@ func _ready() -> void:
 		grid.add_theme_constant_override("h_separation", 8)
 		group.add_child(grid)
 		for enemy: EnemyData in DR.zone_enemies(zone):
+			# Battle PNGs retain category-sized transparent canvases; catalog art fits the silhouette.
+			var portrait: AtlasTexture = AtlasTexture.new()
+			portrait.atlas = enemy.texture
+			portrait.region = Rect2(enemy.texture.get_image().get_used_rect())
+			_portraits[enemy.id] = portrait
 			var button: CatalogTile = TILE.instantiate()
 			button.custom_minimum_size = Vector2(82, 82)
 			button.button_group = _selection
@@ -93,7 +99,7 @@ func _refresh() -> void:
 		_zone_labels[index].text = zone.display_name if PD.campaign.is_zone_unlocked(index) else "???"
 	for id: String in _buttons:
 		var enemy: EnemyData = DR.enemies[id]
-		_buttons[id].configure(enemy.texture, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
+		_buttons[id].configure(_portraits[id], enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 	_refresh_topics()
 
@@ -113,7 +119,7 @@ func _show_entry(id: String) -> void:
 	var discovered: bool = PD.campaign.encountered_enemy_ids.has(id)
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
-	enemy_portrait.texture = enemy.texture
+	enemy_portrait.texture = _portraits[id]
 	enemy_portrait.self_modulate = Color.WHITE if discovered else Color.BLACK
 	health.text = str(enemy.max_health) if discovered else "???"
 	attack.text = str(enemy.strength) if discovered else "???"

@@ -255,6 +255,9 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 				caster.pet.summon(skill.pet, caster.stat_value(Constants.CombatStat.MAGIC))
 			elif caster.pet.summon_data == skill.pet and caster.pet.can_upgrade():
 				caster.pet.upgrade(caster.stat_value(Constants.CombatStat.MAGIC))
+			elif caster.pet.summon_data == skill.pet:
+				for bonus: SkillEffectData in skill.pet.final_form_effects:
+					_apply_to(bonus, skill, caster, caster.pet, -1, turn, result)
 		_:
 			target.apply_status(effect, turn, power(effect, caster))
 

@@ -18,6 +18,7 @@ func _run() -> void:
 	_check_shield_and_reflection()
 	_check_percent_healing_and_allies()
 	_check_mass_and_pet_riders()
+	_check_damage_without_pet()
 	_check_authored_debuff_recipients()
 	_check_stats_drive_direct_and_periodic_damage()
 	_check_modifier_caps()
@@ -26,6 +27,7 @@ func _run() -> void:
 	_check_effective_stats_snapshot_updates()
 	_check_effective_pet_stats_follow_owner_magic()
 	_check_pet_upgrades_keep_wounds_and_statuses()
+	_check_final_form_summon_empowers_pet()
 	_check_pet_survives_late_zone_hits()
 	_check_pet_healing_uses_summoned_health()
 	_check_pet_health_is_fixed_until_resummoning()
@@ -37,7 +39,7 @@ func _run() -> void:
 func _check_five_slots() -> void:
 	var player: PlayerData = preload("res://game_data/player/player.tres").create_state()
 	var simulation: BattleSimulation = BattleSimulation.create(player, player.skill_slots, [StoryBattle.wave([StoryBattle.enemy(500)])])
-	story.check(player.skill_slots.size() == 5 and simulation != null, "The game loadout has an ordinary attack and four manual slots")
+	story.check(player.skill_slots.size() == 5 and simulation != null, "The game loadout has an ordinary attack and four skill slots")
 	var attack: int = player.skill_slots.find(player.skill_slot("attack"))
 	var tactic: int = player.skill_slots.find(player.skill_slot("tactic"))
 	var support: int = player.skill_slots.find(player.skill_slot("support"))
@@ -219,6 +221,45 @@ func _check_mass_and_pet_riders() -> void:
 	story.check(healed.state.player.health == 100 and healed.state.player.pet.health == 60
 		and hurt.state.player.pet.health == 59 and crab.actor.max_health == 50,
 		"A party heal updates the owner and its pet together, caps their own maxima and leaves earlier snapshots intact")
+
+
+func _check_damage_without_pet() -> void:
+	var summon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
+	var simulation: BattleSimulation = _battle(_stats(), StoryBattle.enemy(1000, 30), [
+		DR.skills["summoner_pet_strength"], DR.skills["summoner_grove_bond"],
+		DR.skills["summoner_stellar_resonance"], DR.skills["summoner_dark_power"], summon])
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(simulation.can_use_skill(1) and simulation.can_use_skill(2) and simulation.can_use_skill(3)
+		and not simulation.can_use_skill(4) and simulation.snapshot().charges[4] == 1,
+		"Without a pet, damaging pet enhancements are usable while a pet-only ultimate keeps its charge")
+	var physical: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	var grove: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
+	var magical: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
+	story.check(physical.state.enemies[0].health == 985 and grove.state.enemies[0].health == 977
+		and magical.state.enemies[0].health == 972 and magical.state.player.pet == null,
+		"The three authored mixed skills deal their five, eight and five damage even before the first summon")
+	story.check((physical.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0]
+		and (grove.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0]
+		and (magical.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0]
+		and magical.state.player.statuses.is_empty(),
+		"Mixed-skill playback has no phantom pet recipient or fallback buff on the panda")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 5)
+	story.check(simulation.can_use_skill(4), "A living pet makes the pet-only ultimate available")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var boosted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(boosted.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 16.5
+		and boosted.state.player.pet.modifier_turns(Constants.CombatStat.STRENGTH, 1, false) == 3
+		and (boosted.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0, Constants.BATTLE_PET_SLOT],
+		"With a pet, the same attack still applies its full rider to the real pet recipient")
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(simulation.snapshot().player.pet == null and not simulation.can_use_skill(4),
+		"A defeated pet makes pet-only effects unavailable without consuming their charge")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(simulation.can_use_skill(1), "The damaging enhancement becomes usable again after the pet dies")
+	var alone: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check((alone.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0]
+		and alone.state.player.pet == null and alone.state.charges[1] == 0,
+		"After pet defeat the mixed skill consumes its charge for damage without a ghost pet target")
 
 
 func _check_authored_debuff_recipients() -> void:
@@ -413,7 +454,7 @@ func _check_status_clocks_follow_the_correct_side() -> void:
 		and paused.state.enemies[0].modifier_turns(Constants.CombatStat.STRENGTH, -1) == 2
 		and paused.state.player.status_turns(SkillEffectData.Kind.POISON) == 2
 		and paused.state.enemies[0].status_turns(SkillEffectData.Kind.POISON) == 2,
-		"A second manual skill preserves poison HP and every positive and negative status timer on both sides")
+		"A second skill activation preserves poison HP and every positive and negative status timer on both sides")
 	var player_turn: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(player_turn.state.player.health == 99 and player_turn.state.enemies[0].health == 472
 		and player_turn.state.player.modifier_turns(Constants.CombatStat.STRENGTH, 1) == 1
@@ -522,7 +563,7 @@ func _check_effective_pet_stats_follow_owner_magic() -> void:
 		"The next pet attack uses restored owner magic and keeps its still-active personal buff")
 	var lasting: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(is_equal_approx(lasting.state.player.pet.stat_value(Constants.CombatStat.MAGIC), 7.2),
-		"The pet's four-turn modifier counts only ordinary player attacks, not the intervening manual skills")
+		"The pet's four-turn modifier counts only ordinary player attacks, not the intervening skill activations")
 	var expired: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 	story.check(expired.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0
 		and spawned.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0
@@ -591,8 +632,8 @@ func _check_pet_upgrades_keep_wounds_and_statuses() -> void:
 		and third.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 12.0,
 		"The next activation reaches the third form without losing wounds or the remaining strength buff")
 	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-	story.check(simulation.is_skill_ready(1) and not simulation.can_use_skill(1) and not simulation.can_use_skill(3),
-		"A wounded final-form pet cannot be healed or replaced through either charged summon")
+	story.check(simulation.is_skill_ready(1) and simulation.can_use_skill(1) and not simulation.can_use_skill(3),
+		"A wounded final-form pet offers its own charged empowerment but cannot be replaced by another summon")
 	story.check(spawned.state.player.pet.form == 0 and spawned.state.player.pet.health == 13
 		and second.state.player.pet.form == 1 and second.state.player.pet.health == 7
 		and changed.actor.form == 1 and summon.pet.actor.max_health == 3
@@ -608,6 +649,65 @@ func _check_pet_upgrades_keep_wounds_and_statuses() -> void:
 		and renewed.state.player.pet.timed_statuses().is_empty()
 		and (renewed.events[1] as BattleSimulationResult.ActorChanged).type == Constants.BattleEventType.ACTOR_SPAWNED,
 		"Resummoning after final-form death starts from the first form with current owner intellect and no old temporary buffs")
+
+
+func _check_final_form_summon_empowers_pet() -> void:
+	var content: PetData = PetData.new()
+	content.actor = StoryBattle.enemy(3, 2)
+	content.upgrades = [StoryBattle.enemy(4, 4), StoryBattle.enemy(5, 10)]
+	content.upgrades[1].magic = 20
+	content.magic_scaling = 0.0
+	var attack: SkillData = _skill("mixed_pet_attack", [_effect(SkillEffectData.Kind.DAMAGE, 1.0),
+		_effect(SkillEffectData.Kind.DAMAGE, 1.0, 0, SkillEffectData.Target.OPPONENT, SkillEffectData.DamageType.MAGICAL)])
+	for form: EnemyData in [content.actor, content.upgrades[0], content.upgrades[1]]:
+		form.skills = [attack]
+	var summon: SkillData = _skill("summon", [_effect(SkillEffectData.Kind.SUMMON, 1.0, 0, SkillEffectData.Target.SELF)])
+	summon.pet = content
+	var simulation: BattleSimulation = _battle(_stats(100, 1, 0), StoryBattle.enemy(1000, 2), [summon])
+	for form: int in 3:
+		simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+		simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var before: BattleSimulationState = simulation.snapshot()
+	story.check(simulation.can_use_skill(1) and before.player.pet.form == 2 and before.player.pet.health == 3,
+		"A charged summon remains usable on a wounded third-form pet")
+	var empowered: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(empowered.state.player.pet.form == 2 and empowered.state.player.pet.health == 3
+		and empowered.state.player.pet.data.max_health == 5 and empowered.state.charges[1] == 0
+		and empowered.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 15.0
+		and empowered.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 30.0,
+		"The final-form summon spends its charge for +50% strength and intellect without healing or replacing the pet")
+	story.check(empowered.events.size() == 3
+		and (empowered.events[0] as BattleSimulationResult.SkillUsed).target_slots == [Constants.BATTLE_PET_SLOT]
+		and (empowered.events[1] as BattleSimulationResult.StatusChanged).slot == Constants.BATTLE_PET_SLOT
+		and (empowered.events[2] as BattleSimulationResult.StatusChanged).slot == Constants.BATTLE_PET_SLOT
+		and empowered.state.player.pet.timed_statuses().size() == 2,
+		"Empowerment emits two visible pet status applications, not a spawn, form change or healing event")
+	var waiting: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+	story.check(waiting.state.player.pet.health == 1
+		and waiting.state.player.pet.modifier_turns(Constants.CombatStat.STRENGTH, 1, false) == 2
+		and waiting.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC, 1, false) == 2,
+		"Enemy attacks can still wound the empowered pet and do not spend its two attack turns")
+	var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var second: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(waiting.state.enemies[0].health - first.state.enemies[0].health == 46
+		and first.state.enemies[0].health - second.state.enemies[0].health == 46
+		and first.state.player.pet.modifier_turns(Constants.CombatStat.STRENGTH, 1, false) == 1
+		and second.state.player.pet.timed_statuses().is_empty()
+		and second.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 10.0
+		and second.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 20.0,
+		"Both following pet attacks use boosted physical and magical damage, then both buffs expire")
+	var again: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	var stacked: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(stacked.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 15.0
+		and stacked.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 30.0
+		and stacked.state.player.pet.modifier_turns(Constants.CombatStat.STRENGTH, 1, false) == 2
+		and stacked.state.player.pet.health == 1 and before.player.pet.timed_statuses().is_empty()
+		and empowered.state.player.pet.health == 3 and again.state.player.pet.timed_statuses().size() == 2
+		and content.upgrades[1].strength == 10 and content.final_form_effects[0].duration == 2,
+		"Further charged uses renew the opportunity without exceeding +50%, healing, or mutating earlier snapshots and content")
 
 
 func _check_pet_survives_late_zone_hits() -> void:

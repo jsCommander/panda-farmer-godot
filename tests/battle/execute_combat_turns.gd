@@ -337,13 +337,18 @@ func _check_pet_actions() -> void:
 	story.check(assisted.state.enemies[0].health == 33 and assisted.events.size() == 4
 		and (assisted.events[2] as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PET_SLOT,
 		"A successful basic attack is followed by the pet's independently calculated attack")
-	story.check(simulation.is_skill_ready(1) and not simulation.can_use_skill(1),
-		"A living pet prevents resummoning even when the charge is ready")
+	story.check(simulation.is_skill_ready(1) and simulation.can_use_skill(1),
+		"A living final-form fixture pet allows empowerment instead of replacement when the charge is ready")
+	var empowered: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+	story.check(empowered.state.player.pet.health == 4 and empowered.state.player.pet.form == 0
+		and empowered.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 4.5,
+		"Repeating a summon with no remaining form buffs the same pet without replacing its health")
 	var hit: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 	story.check(hit.state.player.health == 20 and hit.state.player.pet == null
 		and _types(hit).has(Constants.BattleEventType.ACTOR_DEFEATED),
 		"A defeated pet is removed without dealing excess damage to the player")
-	story.check(simulation.can_use_skill(1), "The charged summon becomes available after the pet's defeat")
+	simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+	story.check(simulation.can_use_skill(1), "After the pet's defeat, recharging offers a fresh summon")
 	var alone: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 	story.check(alone.state.player.health == 15, "The next enemy turn automatically targets the unprotected player")
 
@@ -395,8 +400,8 @@ func _check_pet_statuses_and_snapshots() -> void:
 	actor.health = 1
 	story.check(simulation.snapshot().player.pet.health == 11 and content.actor.strength == 2 and content.actor.max_health == 10,
 		"Changing a pet snapshot cannot alter live health or shared summon content")
-	story.check(not simulation.can_use_skill(1) and simulation.snapshot().player.pet.health == 11,
-		"An injured pet still prevents resummoning; healing requires its own paid effect")
+	story.check(simulation.can_use_skill(1) and simulation.snapshot().player.pet.health == 11,
+		"An injured final-form pet can be empowered without availability checks healing or replacing it")
 
 
 func _check_burning_and_enemy_skill_sequence() -> void:

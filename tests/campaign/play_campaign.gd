@@ -51,6 +51,8 @@ func _run() -> void:
 	await _check_first_summon_requires_level()
 	await story.reset_case("read_enemy_skills")
 	await _check_read_enemy_skills()
+	await story.reset_case("codex_portrait_scale")
+	await _check_codex_portrait_scale()
 	await story.reset_case("read_buffs_and_debuffs")
 	await _check_read_buffs_and_debuffs()
 	await story.reset_case("buy_and_summon_pet")
@@ -711,7 +713,7 @@ func _check_buy_zonal_ordinary_attack() -> void:
 		return (event is BattleSimulationResult.SkillUsed
 			and (event as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PLAYER_SLOT
 			and (event as BattleSimulationResult.SkillUsed).skill == DR.skills["warrior_root_tap"])),
-		"One correct answer immediately uses the purchased ordinary attack without a manual charge")
+		"One correct answer immediately uses the purchased ordinary attack without charging a skill card first")
 
 
 func _check_first_summon_requires_level() -> void:
@@ -854,6 +856,46 @@ func _check_read_enemy_skills() -> void:
 			"Selecting an unknown enemy clears all real skill descriptions instead of leaking names, artwork or calculations")
 	await story.click(codex.get_node("%CloseButton") as Button)
 	story.check(PD.serialize() == before, "Reading known and unknown enemy skills never changes purchases, loadout or campaign progress")
+
+
+func _check_codex_portrait_scale() -> void:
+	var ids: Array[String] = ["forest_stump", "forest_boss", "ice_phase_3"]
+	PD.campaign.encountered_enemy_ids.append_array(ids)
+	await story.open_map()
+	var before: Dictionary = PD.serialize()
+	await story.click(story.map_ui.codex_button)
+	var codex: BaseDialog = story.map.dialog_manager.current_dialog
+	var entries: VBoxContainer = codex.get_node("%Entries") as VBoxContainer
+	var catalog: ScrollContainer = codex.get_node("%Catalog") as ScrollContainer
+	var portrait: TextureRect = codex.get_node("%EnemyPortrait") as TextureRect
+	for id: String in ids:
+		var enemy: EnemyData = DR.enemies[id]
+		var selected: CatalogTile
+		for node: Node in entries.find_children("*", "Button", true, false):
+			if node is CatalogTile and (node as CatalogTile).accessibility_name == enemy.display_name:
+				selected = node as CatalogTile
+				break
+		if not story.check(selected != null, "The codex contains the known creature: " + id):
+			continue
+		catalog.ensure_control_visible(selected)
+		await story.frames()
+		await story.click(selected)
+		var art: AtlasTexture = portrait.texture as AtlasTexture
+		if not story.check(art != null and art.atlas == enemy.texture and selected.artwork.texture == art,
+			"Thumbnail and portrait share a silhouette-only view of the unchanged battle artwork: " + id):
+			continue
+		var visible: Rect2i = art.get_image().get_used_rect()
+		story.check(visible.position == Vector2i.ZERO and Vector2(visible.size) == art.get_size()
+			and art.region.size.x < enemy.texture.get_width(),
+			"Transparent battle-canvas margins cannot shrink the catalog silhouette: " + id)
+		var ratio: float = minf(portrait.size.x / art.get_width(), portrait.size.y / art.get_height())
+		var tile_ratio: float = minf(selected.artwork.size.x / art.get_width(), selected.artwork.size.y / art.get_height())
+		story.check(visible.size.y * ratio >= portrait.size.y * 0.95
+			and visible.size.y * tile_ratio >= selected.artwork.size.y * 0.95,
+			"Ordinary and boss silhouettes fill the same portrait and thumbnail height without stretching: " + id)
+		await story.capture("codex-portrait-" + id)
+	await story.click(codex.get_node("%CloseButton") as Button)
+	story.check(PD.serialize() == before, "Comparing creature sizes in the codex changes no player progress")
 
 
 func _check_read_buffs_and_debuffs() -> void:

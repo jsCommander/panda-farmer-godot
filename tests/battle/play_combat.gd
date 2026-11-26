@@ -122,6 +122,10 @@ func _run() -> void:
 	await _check_pet_survives_late_hit()
 	await story.reset_case("pet_lifecycle_and_statuses")
 	await _check_pet_lifecycle_and_statuses()
+	await story.reset_case("mixed_attack_without_pet")
+	await _check_mixed_attack_without_pet()
+	await story.reset_case("final_form_pet_empowerment")
+	await _check_final_form_pet_empowerment()
 	await story.reset_case("enemy_poison")
 	await _check_enemy_poison()
 	await story.reset_case("status_uses_authored_particles")
@@ -541,7 +545,7 @@ func _check_summon_pet() -> void:
 
 func _check_charge_tactic() -> void:
 	await story.start_battle(StoryBattle.training())
-	story.check(story.battle_ui.skill_hand.cards.size() == 4, "The hand contains all four manual cards")
+	story.check(story.battle_ui.skill_hand.cards.size() == 4, "The hand contains all four skill cards")
 	for card: BattleSkillCard in story.battle_ui.skill_hand.cards:
 		var screen: Rect2 = get_viewport().get_visible_rect()
 		for corner: Vector2 in [Vector2.ZERO, Vector2(card.size.x, 0), card.size, Vector2(0, card.size.y)]:
@@ -562,7 +566,7 @@ func _check_charge_tactic() -> void:
 	story.check(story.battle.charges[tactic.slot] == 3, "A mistake keeps the tactic's accumulated correct answers")
 	await story.answer()
 	story.check(not tactic.disabled, "The fourth correct answer makes the actual tactic control usable")
-	await story.capture("four-manual-cards")
+	await story.capture("four-skill-cards")
 	await story.use_skill("tactic")
 	story.check(tactic.disabled and story.battle.charges[tactic.slot] == 0
 		and is_equal_approx(story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.MAGIC), 6.0),
@@ -666,6 +670,58 @@ func _check_pet_lifecycle_and_statuses() -> void:
 	await story.answer(false)
 	story.check(story.battle.player_health == 1 and not visual.is_visible_in_tree(),
 		"The next enemy action targets the remaining player without reviving the pet visual")
+
+
+func _check_mixed_attack_without_pet() -> void:
+	PD.player.skill_slot("attack").skill = DR.skills["summoner_grove_bond"]
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
+	for answer: int in 3:
+		await story.answer()
+	story.check(story.battle.pet == null and not story.skill_card("attack").disabled,
+		"The real damaging pet-enhancement card is enabled without a summoned pet")
+	await story.use_skill("attack")
+	story.check(story.battle.enemy_health[0] == 181 and story.battle.pet == null
+		and not story.battle.pet_visual.is_visible_in_tree()
+		and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0],
+		"Clicking the mixed card deals its four damage and completes playback without a phantom pet")
+	await story.capture("mixed-attack-without-pet")
+
+
+func _check_final_form_pet_empowerment() -> void:
+	var summon: SkillSlotData = PD.player.skill_slot("tactic").duplicate() as SkillSlotData
+	summon.skill = DR.skills["summoner_first_helper"]
+	summon.threshold = 1
+	PD.player.skill_slots[4] = summon
+	await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(500, 2)])]))
+	for form: int in 3:
+		await story.answer()
+		await story.use_skill("tactic")
+	await story.answer(false)
+	await story.answer()
+	story.check(story.battle.pet.form == 2 and story.battle.pet.health == 9
+		and not story.skill_card("tactic").disabled,
+		"A wounded third-form pet keeps its recharged real summon control enabled")
+	await story.use_skill("tactic")
+	var visual: BattleFighter = story.battle.pet_visual
+	var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
+	story.check(story.battle.pet.form == 2 and story.battle.pet.health == 9
+		and visual.health_display.value_label.text == "9"
+		and rig.artwork.texture == summon.skill.pet.upgrades[1].texture
+		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 12.0
+		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 12.0
+		and story.battle.pet.timed_statuses().size() == 2 and visual.status_effects.is_visible_in_tree(),
+		"Final-form playback keeps the same wounded pet and artwork, and shows two actual +50% buffs")
+	await story.capture("pet-third-form-empowered")
+	await story.answer()
+	story.check(story.battle.pet.modifier_turns(Constants.CombatStat.STRENGTH, 1, false) == 1
+		and story.battle.pet.modifier_turns(Constants.CombatStat.MAGIC, 1, false) == 1,
+		"One real correct answer uses the boosted pet and leaves one turn on both badges")
+	await story.answer()
+	story.check(story.battle.pet.timed_statuses().is_empty() and not visual.status_effects.is_visible_in_tree()
+		and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 8.0
+		and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 8.0
+		and story.battle.pet.health == 9,
+		"The second real answer expires both buffs in simulation and presentation without healing the pet")
 
 
 func _check_enemy_poison() -> void:

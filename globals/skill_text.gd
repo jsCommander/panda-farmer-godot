@@ -131,6 +131,11 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				title = "Призыв питомца"
 				value = "1"
 				details = "Призывает питомца «%s»: он атакует после верного ответа и защищает панду. Повторное применение улучшает его до второй, затем третьей формы." % skill.pet.display_name
+				var bonuses: PackedStringArray = []
+				for bonus: SkillEffectData in skill.pet.final_form_effects:
+					bonuses.append("%s +%d%% на %s" % [stat_name(bonus.modified_stat).to_lower(),
+						roundi(bonus.magnitude * 100.0), _counted(bonus.duration, "ход", "хода", "ходов")])
+				details += " На третьей форме повторное применение даёт временное усиление питомцу: %s." % ", ".join(bonuses)
 				metric = "pets"
 				meaning = "Один питомец"
 		var icon: Texture2D = effect_icon(effect)
