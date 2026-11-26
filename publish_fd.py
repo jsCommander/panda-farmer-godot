@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish an Android debug build to the shared F-Droid catalog."""
+"""Publish a signed release APK to the shared, custom F-Droid catalog."""
 
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import mkdtemp
 from typing import Iterator, NamedTuple
+
+from scripts.build.verify_android_release import android_identity, release_apk_path, release_certificate
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = (".nojekyll", "README.md", "index.html", "metadata", "fdroid")
@@ -52,6 +54,10 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     check_required_tools(args.local_only)
     env, aapt = load_android_environment(root)
     certificates = load_signing_certificates(env, root)
+    if args.check and args.apk is not None:
+        _, code, name = android_identity(root)
+        verify_apk_identity(args.apk.resolve(), config["application_id"], AndroidVersion(code, name), aapt, env)
+        verify_apk_signature(args.apk.resolve(), certificates.android, aapt, env)
     remote = inspect_github_destination(root, config) if not args.local_only else None
     if args.check:
         print(f"Ready: {config['repository']} → {config['url']}. No files or GitHub settings changed.")
@@ -70,8 +76,16 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         verify_signing_continuity(certificates, previous_fingerprint, previous_modern)
 
         # 4. Reserve the next version, then use the existing Android builder.
-        version = reserve_android_version(root, config["application_id"], args.bump, previous)
-        apk = build_android_apk(root, workspace.output, env)
+        if args.apk is None:
+            version = reserve_android_version(root, config["application_id"], args.bump, previous)
+            apk = build_android_apk(root, workspace.output, env)
+        else:
+            _, code, name = android_identity(root)
+            version = AndroidVersion(code, name)
+            published = previous.get("packages", {}).get(config["application_id"], [])
+            if code <= max([0, *(entry["versionCode"] for entry in published)]):
+                raise RuntimeError("APK versionCode must exceed the published version; build a new release first")
+            apk = args.apk.resolve()
         verify_apk_identity(apk, config["application_id"], version, aapt, env)
         verify_apk_signature(apk, certificates.android, aapt, env)
 
@@ -104,10 +118,15 @@ def parse_arguments(argv: list[str] | None = None) -> argparse.Namespace:
     bump = parser.add_mutually_exclusive_group()
     for part in ("major", "minor", "patch"):
         bump.add_argument("--" + part, dest="bump", action="store_const", const=part)
-    parser.set_defaults(bump="patch")
+    parser.set_defaults(bump=None)
+    parser.add_argument("--apk", type=Path, help="Publish an existing release APK without building or bumping its version")
     parser.add_argument("--check", action="store_true", help="Read-only prerequisite check")
     parser.add_argument("--local-only", action="store_true", help="Build catalog without contacting/pushing GitHub")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.apk is not None and args.bump is not None:
+        parser.error("--apk cannot be combined with --major/--minor/--patch")
+    args.bump = args.bump or "patch"
+    return args
 
 
 def load_publication_settings(root: Path) -> dict:
@@ -177,12 +196,11 @@ def inspect_github_destination(root: Path, config: dict) -> dict | None:
 
 def load_signing_certificates(env: dict[str, str], root: Path) -> SigningCertificates:
     required = ("FDROID_KEYSTORE", "FDROID_KEY_ALIAS", "FDROID_KEYSTORE_PASSWORD",
-                "GODOT_ANDROID_KEYSTORE_DEBUG_PATH", "GODOT_ANDROID_KEYSTORE_DEBUG_USER",
-                "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD")
+                "ANDROID_RELEASE_KEY")
     missing = [name for name in required if not env.get(name)]
     if missing:
         raise RuntimeError("Missing environment variables: " + ", ".join(missing))
-    for name in ("FDROID_KEYSTORE", "GODOT_ANDROID_KEYSTORE_DEBUG_PATH"):
+    for name in ("FDROID_KEYSTORE",):
         path = Path(env[name]).expanduser().resolve()
         if not path.is_file():
             raise RuntimeError(f"{name} does not point to an existing keystore")
@@ -191,8 +209,7 @@ def load_signing_certificates(env: dict[str, str], root: Path) -> SigningCertifi
         env[name] = str(path)
     env["FDROID_KEY_PASSWORD"] = env.get("FDROID_KEY_PASSWORD") or env["FDROID_KEYSTORE_PASSWORD"]
     catalog = read_keystore_certificate("FDROID_KEYSTORE", "FDROID_KEY_ALIAS", "FDROID_KEYSTORE_PASSWORD", env, root)
-    android = read_keystore_certificate("GODOT_ANDROID_KEYSTORE_DEBUG_PATH", "GODOT_ANDROID_KEYSTORE_DEBUG_USER",
-                                        "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD", env, root)
+    android = release_certificate(env, root)
     return SigningCertificates(catalog, android)
 
 
@@ -326,14 +343,18 @@ def build_android_apk(root: Path, output: Path, env: dict[str, str]) -> Path:
     run_command_to_log(["bash", str(root / "build_android.sh")], root, env, log_path)
     if BUILD_DIAGNOSTICS.search(log_path.read_text(errors="replace")):
         raise RuntimeError(f"Build failed; no upload. See {log_path}")
-    return root / "releases/android/Panda.apk"
+    return release_apk_path(root)
 
 
 def verify_apk_identity(apk: Path, package: str, version: AndroidVersion, aapt: Path, env: dict[str, str]) -> None:
+    if not apk.is_file() or apk.suffix != ".apk" or apk.stat().st_size == 0:
+        raise RuntimeError("Provide an existing, non-empty .apk file")
     badging = run_command([str(aapt), "dump", "badging", str(apk)], apk.parent, env)
     expected = f"name='{package}' versionCode='{version.code}' versionName='{version.name}'"
     if expected not in badging:
         raise RuntimeError("Built APK ID/version does not match the expected game")
+    if "application-debuggable" in badging:
+        raise RuntimeError("APK is debuggable; use build_android.sh without --debug")
 
 
 def verify_apk_signature(apk: Path, expected: str, aapt: Path, env: dict[str, str]) -> None:

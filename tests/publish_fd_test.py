@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import ExitStack
@@ -17,6 +18,8 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.build.verify_android_release import encode_signing_key
 SPEC = importlib.util.spec_from_file_location("publish_fd", ROOT / "publish_fd.py")
 publisher = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(publisher)
@@ -123,6 +126,23 @@ class PublisherTest(unittest.TestCase):
         for flags, expected in (([], "patch"), (["--minor"], "minor"), (["--patch"], "patch"), (["--major"], "major")):
             self.assertEqual(publisher.parse_arguments(flags).bump, expected)
 
+    def test_ready_apk_cannot_also_request_a_version_bump(self) -> None:
+        self.assertEqual(publisher.parse_arguments(["--apk", "ready.apk"]).apk, Path("ready.apk"))
+        with patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+            publisher.parse_arguments(["--apk", "ready.apk", "--patch"])
+
+    def test_ready_release_skips_build_and_version_reservation(self) -> None:
+        apk = self.directory / "ready.apk"
+        apk.write_bytes(b"ready release")
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(publisher, "parse_arguments", return_value=publisher.parse_arguments(["--apk", str(apk), "--local-only"])))
+            build = stack.enter_context(patch.object(publisher, "build_android_apk"))
+            reserve = stack.enter_context(patch.object(publisher, "reserve_android_version"))
+            self.exercise_pipeline(local=True)
+            build.assert_not_called()
+            reserve.assert_not_called()
+        self.assertEqual((self.project / "export_presets.cfg").read_text(), PRESET)
+
     def exercise_pipeline(self, *, check: bool = False, local: bool = False, failed_build: bool = False) -> list:
         env = dict(os.environ, ANDROID_HOME="/fixture/sdk")
         commands = []
@@ -133,7 +153,8 @@ class PublisherTest(unittest.TestCase):
                 self.assertNotEqual(argv[0], "gh")
             self.assertNotEqual(argv[:2], ["fdroid", "init"])
             if argv[0] == "/fixture/aapt":
-                return "package: name='io.github.jscommander.panda' versionCode='8' versionName='0.3.11'"
+                package, code, version = publisher.android_identity(self.project)
+                return f"package: name='{package}' versionCode='{code}' versionName='{version}'"
             if argv[0] == "/fixture/apksigner":
                 return "Signer #1 certificate SHA-256 digest: deadbeef"
             return ""
@@ -141,7 +162,8 @@ class PublisherTest(unittest.TestCase):
         def process(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess:
             commands.append((argv, kwargs.get("cwd")))
             if argv[0] == "bash":
-                apk = self.project / "releases/android/Panda.apk"
+                self.assertEqual(argv, ["bash", str(self.project / "build_android.sh")])
+                apk = publisher.release_apk_path(self.project)
                 apk.parent.mkdir(parents=True)
                 apk.write_bytes(b"fixture APK")
                 kwargs["stdout"].write("ERROR: fixture\n" if failed_build else "Build checks passed\n")
@@ -213,13 +235,14 @@ class PublisherTest(unittest.TestCase):
         android.write_bytes(b"android fixture")
         return {"FDROID_KEYSTORE": str(catalog), "FDROID_KEY_ALIAS": "catalog",
                 "FDROID_KEYSTORE_PASSWORD": "fixture-secret",
-                "GODOT_ANDROID_KEYSTORE_DEBUG_PATH": str(android), "GODOT_ANDROID_KEYSTORE_DEBUG_USER": "android",
-                "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD": "fixture-android", "JAVA_HOME": "/fixture/java"}
+                "ANDROID_RELEASE_KEY": encode_signing_key(android.read_bytes(), "android", "fixture-android"),
+                "JAVA_HOME": "/fixture/java"}
 
     def test_key_paths_are_arbitrary_and_existing_files_are_unchanged(self) -> None:
         env = self.fixture_signing_environment()
-        before = {name: Path(env[name]).read_bytes() for name in ("FDROID_KEYSTORE", "GODOT_ANDROID_KEYSTORE_DEBUG_PATH")}
-        with patch.object(publisher, "read_keystore_certificate", side_effect=["CATALOG", "ANDROID"]):
+        before = {name: Path(env[name]).read_bytes() for name in ("FDROID_KEYSTORE",)}
+        with patch.object(publisher, "read_keystore_certificate", return_value="CATALOG"), \
+                patch.object(publisher, "release_certificate", return_value="ANDROID"):
             self.assertEqual(publisher.load_signing_certificates(env, self.project), ("CATALOG", "ANDROID"))
         self.assertEqual(env["FDROID_KEY_PASSWORD"], "fixture-secret")
         for name, original in before.items():
@@ -257,6 +280,14 @@ class PublisherTest(unittest.TestCase):
         with patch.object(publisher, "run_command", return_value="Signer #1 certificate SHA-256 digest: bb"):
             with self.assertRaisesRegex(RuntimeError, "configured shared Android key"):
                 publisher.verify_apk_signature(self.directory / "fixture.apk", "AA", Path("/fixture/aapt"), {})
+
+    def test_existing_debug_apk_cannot_be_published_as_a_release(self) -> None:
+        apk = self.directory / "debug.apk"
+        apk.write_bytes(b"fixture APK")
+        badging = "package: name='org.example.panda' versionCode='1' versionName='1.0.0'\napplication-debuggable"
+        with patch.object(publisher, "run_command", return_value=badging):
+            with self.assertRaisesRegex(RuntimeError, "debuggable"):
+                publisher.verify_apk_identity(apk, "org.example.panda", publisher.AndroidVersion(1, "1.0.0"), Path("/fixture/aapt"), {})
 
     def test_catalog_continuity_rejects_changed_key_or_other_app(self) -> None:
         previous = {"packages": {"org.example.other": [{"versionCode": 1, "hash": "original"}]}}
@@ -496,13 +527,12 @@ class CatalogIntegrationTest(unittest.TestCase):
             work.mkdir()
             password = "fixture-password"
             env = dict(env, FIXTURE_PASSWORD=password, FDROID_KEYSTORE=str(keys / "catalog.p12"), FDROID_KEY_ALIAS="catalog",
-                       FDROID_KEYSTORE_PASSWORD=password, FDROID_KEY_PASSWORD=password,
-                       GODOT_ANDROID_KEYSTORE_DEBUG_PATH=str(keys / "debug.p12"), GODOT_ANDROID_KEYSTORE_DEBUG_USER="fixture",
-                       GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=password)
-            for filename, alias in (("catalog.p12", "catalog"), ("debug.p12", "fixture")):
+                       FDROID_KEYSTORE_PASSWORD=password, FDROID_KEY_PASSWORD=password)
+            for filename, alias in (("catalog.p12", "catalog"), ("release.p12", "fixture")):
                 publisher.run_command([str(Path(env["JAVA_HOME"]) / "bin/keytool"), "-genkeypair", "-keystore", str(keys / filename),
                                 "-storepass:env", "FIXTURE_PASSWORD", "-keypass:env", "FIXTURE_PASSWORD", "-alias", alias,
                                 "-keyalg", "RSA", "-validity", "10000", "-dname", "CN=Fixture"], keys, env)
+            env["ANDROID_RELEASE_KEY"] = encode_signing_key((keys / "release.p12").read_bytes(), "fixture", password)
             certificates = publisher.load_signing_certificates(env, ROOT)
             apksigner = aapt.parent / "apksigner"
             config = publisher.read_json(ROOT / "fdroid/publish.json")
@@ -512,10 +542,10 @@ class CatalogIntegrationTest(unittest.TestCase):
             for package, code in (("org.example.panda", 1), ("org.example.other", 1), ("org.example.panda", 2), ("org.example.panda", 3)):
                 version_name = "0.3.11" if code == 3 else f"1.{code}.0"
                 manifest = root / "AndroidManifest.xml"
-                manifest.write_text(f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}" android:versionCode="{code}" android:versionName="{version_name}"><uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/><application android:label="Fixture" android:hasCode="false" android:debuggable="true"/></manifest>')
+                manifest.write_text(f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}" android:versionCode="{code}" android:versionName="{version_name}"><uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/><application android:label="Fixture" android:hasCode="false" android:debuggable="false"/></manifest>')
                 unsigned, apk = root / "unsigned.apk", root / "fixture.apk"
                 publisher.run_command([str(aapt), "package", "-f", "-M", str(manifest), "-I", str(Path(env["ANDROID_HOME"]) / "platforms/android-36/android.jar"), "-F", str(unsigned)], root, env)
-                publisher.run_command([str(apksigner), "sign", "--ks", str(keys / "debug.p12"), "--ks-pass", "env:FIXTURE_PASSWORD", "--key-pass", "env:FIXTURE_PASSWORD", "--out", str(apk), str(unsigned)], root, env)
+                publisher.run_command([str(apksigner), "sign", "--ks", str(keys / "release.p12"), "--ks-pass", "env:FIXTURE_PASSWORD", "--key-pass", "env:FIXTURE_PASSWORD", "--out", str(apk), str(unsigned)], root, env)
                 config["application_id"] = package
                 version = publisher.AndroidVersion(code, version_name)
                 publisher.copy_catalog_icons(ROOT / "fdroid/icon.png", work, package)
