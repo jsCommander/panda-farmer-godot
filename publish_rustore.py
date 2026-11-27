@@ -20,7 +20,7 @@ from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from uuid import uuid4
 
-from scripts.build.verify_android_release import android_build_tools, android_identity, release_apk_path, verify_apk
+from build_android import android_build_tools, android_identity, release_apk_path, verify_apk
 
 ROOT = Path(__file__).resolve().parent
 API = "https://public-api-m.rustore.ru"

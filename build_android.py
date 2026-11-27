@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare Android signing from one secret per build type and verify APKs."""
+"""Build a signed Android APK: release by default, or --debug."""
 
 from __future__ import annotations
 
@@ -7,9 +7,11 @@ import argparse
 import base64
 import binascii
 import configparser
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,7 +19,13 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parent
+ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+DIAGNOSTICS = re.compile(
+    r"^\s*(?:(?:SCRIPT|USER|SHADER)\s+)?(?:ERROR|WARNING):"
+    r"|\[(?:WARN|WARNING|ERROR)\]|(?:Parse|Parser|Compile) Error:"
+    r"|Leaked instance:|Resource still in use:", re.MULTILINE,
+)
 
 
 def encode_signing_key(keystore: bytes, alias: str, password: str) -> str:
@@ -64,16 +72,11 @@ def signing_environment(env: dict[str, str], build_type: str = "release") -> Ite
         yield configured
 
 
-def release_certificate(env: dict[str, str], root: Path = ROOT) -> str:
-    with signing_environment(env) as configured:
-        return signing_certificate(configured, root)
-
-
 def run_tool(command: list[str], description: str, env: dict[str, str] | None = None) -> str:
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace", env=env)
     if result.returncode:
-        raise RuntimeError(f"{description} failed (exit {result.returncode}). Check the keystore path, alias, password and Android build-tools.")
+        raise RuntimeError(f"{description} failed (exit {result.returncode}). Check the signing configuration and required tools.")
     return result.stdout
 
 
@@ -110,8 +113,9 @@ def signing_certificate(env: dict[str, str], root: Path = ROOT, build_type: str 
     return fingerprint[1].replace(":", "").upper()
 
 
-def android_build_tools() -> Path:
-    sdk: str = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT", "")
+def android_build_tools(env: dict[str, str] | None = None) -> Path:
+    source: dict[str, str] = dict(os.environ) if env is None else env
+    sdk: str = source.get("ANDROID_HOME") or source.get("ANDROID_SDK_ROOT", "")
     if not sdk:
         for candidate in (Path.home() / "Library/Android/sdk", Path.home() / "Android/Sdk"):
             if (candidate / "build-tools").is_dir():
@@ -125,6 +129,54 @@ def android_build_tools() -> Path:
     if not candidates:
         raise RuntimeError("ANDROID_HOME must contain Android build-tools with aapt and apksigner.")
     return max(candidates, key=lambda path: tuple(int(number) for number in re.findall(r"\d+", path.name)))
+
+
+def load_android_environment(root: Path = ROOT) -> tuple[dict[str, str], Path]:
+    godot: str = os.environ.get("GODOT_BIN") or shutil.which("godot") or "/Applications/Godot.app/Contents/MacOS/Godot"
+    version: str = ".".join(run_tool([godot, "--version"], "Godot version").strip().split(".")[:2])
+    settings_dir: Path = (Path.home() / "Library/Application Support/Godot" if sys.platform == "darwin"
+                          else Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "godot")
+    settings_path: Path = Path(os.environ.get("GODOT_EDITOR_SETTINGS_FILE", settings_dir / f"editor_settings-{version}.tres"))
+    settings: str = settings_path.read_text() if settings_path.exists() else ""
+
+    def setting(name: str) -> str:
+        match: re.Match[str] | None = re.search(r"^export/android/" + name + r' = (".*")$', settings, re.MULTILINE)
+        return json.loads(match[1]) if match else ""
+
+    java: str = os.environ.get("JAVA_HOME") or setting("java_sdk_path")
+    if not java and sys.platform == "darwin":
+        result: subprocess.CompletedProcess[str] = subprocess.run(["/usr/libexec/java_home", "-v", "17"], capture_output=True, text=True)
+        if result.returncode == 0:
+            java = result.stdout.strip()
+    if not java:
+        raise RuntimeError("Configure Godot's Java SDK or set JAVA_HOME to JDK 17.")
+    env: dict[str, str] = dict(os.environ, GODOT_BIN=godot, JAVA_HOME=java, NO_COLOR="1",
+                               GODOT_EDITOR_SETTINGS_FILE=str(settings_path))
+    sdk: str = env.get("ANDROID_HOME") or env.get("ANDROID_SDK_ROOT") or setting("android_sdk_path")
+    if sdk:
+        env["ANDROID_HOME"] = sdk
+    tools: Path = android_build_tools(env)
+    env["ANDROID_HOME"] = str(tools.parent.parent)
+    env["PATH"] = str(Path(java) / "bin") + os.pathsep + env.get("PATH", "")
+    return env, tools / "aapt"
+
+
+def configure_android(env: dict[str, str]) -> None:
+    path: Path = Path(env["GODOT_EDITOR_SETTINGS_FILE"])
+    text: str = path.read_text() if path.exists() else '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n'
+    if "[resource]\n" not in text:
+        raise RuntimeError(f"Cannot read Godot editor settings: {path}")
+    for name, value in (("java_sdk_path", env["JAVA_HOME"]), ("android_sdk_path", env["ANDROID_HOME"])):
+        key: str = "export/android/" + name
+        line: str = key + " = " + json.dumps(value)
+        if re.search(r"^" + key + r" = .*?$", text, re.MULTILINE):
+            text = re.sub(r"^" + key + r" = .*?$", lambda match: line, text, flags=re.MULTILINE)
+        else:
+            text = text.replace("[resource]\n", "[resource]\n" + line + "\n", 1)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary: Path = path.with_name(path.name + ".android-build.tmp")
+    temporary.write_text(text)
+    temporary.replace(path)
 
 
 def android_identity(root: Path = ROOT) -> tuple[str, int, str]:
@@ -158,7 +210,7 @@ def verify_apk(apk: Path, certificate: str | None, tools: Path,
         raise RuntimeError("APK package/version does not match the Android export preset.")
     debuggable: bool = "application-debuggable" in badging
     if build_type == "release" and debuggable:
-        raise RuntimeError("APK is debuggable; use build_android.sh without --debug for distribution.")
+        raise RuntimeError("APK is debuggable; use build_android.py --release for distribution.")
     if build_type == "debug" and not debuggable:
         raise RuntimeError("Expected a debuggable APK from the debug export.")
     signatures: str = run_tool([str(tools / "apksigner"), "verify", "--print-certs", str(apk)], "APK signature verification", env)
@@ -172,35 +224,59 @@ def verify_apk(apk: Path, certificate: str | None, tools: Path,
     print(f"Signing certificate SHA-256: {next(iter(signers))}")
 
 
-def main() -> int:
+def run_godot(arguments: list[str], root: Path, env: dict[str, str], log: Path) -> None:
+    with log.open("w") as stream:
+        result: subprocess.CompletedProcess = subprocess.run(
+            [env["GODOT_BIN"], "--headless", "--path", str(root), *arguments, "--", "--test-profile"],
+            cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT,
+        )
+    if result.returncode or DIAGNOSTICS.search(ANSI.sub("", log.read_text(errors="replace"))):
+        raise RuntimeError(f"Godot build failed; see {log}")
+
+
+def build(build_type: str = "release", root: Path = ROOT) -> Path:
+    env, aapt = load_android_environment(root)
+    output: Path = release_apk_path(root) if build_type == "release" else root / "releases/android/Panda.apk"
+    review: Path = root / "temp/ui-review"
+    review.mkdir(parents=True, exist_ok=True)
+    (root / "temp/.gdignore").touch()
+    logs: Path = Path(tempfile.mkdtemp(prefix=f"android-{build_type}.", dir=review))
+    print(f"Build logs: {logs}", flush=True)
+    with signing_environment(env, build_type) as configured, tempfile.TemporaryDirectory(prefix="apk-", dir=logs) as temporary:
+        certificate: str = signing_certificate(configured, root, build_type)
+        configure_android(configured)
+        run_godot(["--editor", "--import", "--quit"], root, configured, logs / "import.log")
+        for index in (root / ".godot/exported").glob("*/file_cache"):
+            index.unlink()  # Godot's generated cache misses changed script property defaults.
+        apk: Path = Path(temporary) / "Panda.apk"
+        run_godot(["--export-" + build_type, "Android", str(apk)], root, configured, logs / "export.log")
+        verify_apk(apk, certificate, aapt.parent, root, configured, build_type)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        apk.replace(output)
+        signature: Path = apk.with_suffix(".apk.idsig")
+        if signature.exists():
+            signature.replace(output.with_suffix(".apk.idsig"))
+        elif output.with_suffix(".apk.idsig").exists():
+            output.with_suffix(".apk.idsig").unlink()
+        checksum: str = hashlib.sha256(output.read_bytes()).hexdigest()
+        output.with_suffix(".apk.sha256").write_text(f"{checksum}  {output.name}\n")
+    print(f"Android APK is ready: {output}", flush=True)
+    return output
+
+
+def parse_arguments(argv: list[str] | None = None) -> argparse.Namespace:
     parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("apk", nargs="?", type=Path, help="Verify an exported APK after the signing preflight")
-    parser.add_argument("--output-path", action="store_true", help="Print the versioned release output path without building")
-    parser.add_argument("--build-output", type=Path, help="Run the Android builder with a temporary signing keystore")
-    parser.add_argument("--build-type", choices=("release", "debug"), default="release")
-    arguments: argparse.Namespace = parser.parse_args()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--release", dest="build_type", action="store_const", const="release", help="Build a release APK (default)")
+    mode.add_argument("--debug", dest="build_type", action="store_const", const="debug", help="Build a local debug APK")
+    parser.set_defaults(build_type="release")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    arguments: argparse.Namespace = parse_arguments(argv)
     try:
-        if arguments.output_path:
-            print(release_apk_path())
-            return 0
-        env: dict[str, str] = dict(os.environ)
-        build_type: str = arguments.build_type
-        if arguments.build_output is not None:
-            with signing_environment(env, build_type) as configured:
-                configured["_PANDA_ANDROID_SIGNING_READY"] = build_type
-                return subprocess.run(["bash", str(ROOT / "build_android.sh"), "--" + build_type, "--output",
-                                       str(arguments.build_output)], env=configured).returncode
-        certificate: str
-        if env.get("_PANDA_ANDROID_SIGNING_READY") == build_type:
-            certificate = signing_certificate(env, build_type=build_type)
-        else:
-            with signing_environment(env, build_type) as configured:
-                certificate = signing_certificate(configured, build_type=build_type)
-        tools: Path = android_build_tools()
-        if arguments.apk is not None:
-            verify_apk(arguments.apk, certificate, tools, build_type=build_type)
-        else:
-            print(f"{build_type.capitalize()} signing key and Android verification tools are available.")
+        build(arguments.build_type)
     except (OSError, RuntimeError, ValueError, KeyError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1

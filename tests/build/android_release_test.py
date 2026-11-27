@@ -5,8 +5,6 @@ from __future__ import annotations
 import io
 import json
 import os
-import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,7 +13,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.build import verify_android_release as release
+import build_android as release
 
 
 class AndroidReleaseTest(unittest.TestCase):
@@ -26,7 +24,8 @@ class AndroidReleaseTest(unittest.TestCase):
         self.directory: Path = Path(self.temporary.name)
         self.root: Path = self.directory / "project with spaces"
         self.root.mkdir()
-        self.apk: Path = self.directory / "ready.apk"
+        self.apk: Path = self.root / "releases/android/Panda-1.2.3.apk"
+        self.apk.parent.mkdir(parents=True)
         self.apk.write_bytes(b"fixture APK")
 
     def tearDown(self) -> None:
@@ -36,7 +35,8 @@ class AndroidReleaseTest(unittest.TestCase):
         env: dict[str, str] = {"ANDROID_DEBUG_KEY": "fixture-debug-key"}
         with self.assertRaisesRegex(RuntimeError, "ANDROID_RELEASE_KEY"), \
                 patch.object(release, "run_tool") as tool:
-            release.release_certificate(env, self.root)
+            with release.signing_environment(env):
+                self.fail("Missing release credentials must not initialize signing")
         tool.assert_not_called()
 
     def test_single_secret_supplies_godot_parameters_and_temporary_key_is_cleaned(self) -> None:
@@ -152,79 +152,131 @@ class AndroidReleaseTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Expected a debuggable APK"):
                 release.verify_apk(self.apk, "AABB", Path("/sdk"), build_type="debug")
 
-    def build_fixture(self, *, diagnostic: bool = False, default_output: bool = False,
-                      debug: bool = False) -> subprocess.CompletedProcess[str]:
-        shutil.copy2(ROOT / "build_android.sh", self.root / "build_android.sh")
-        helper: Path = self.root / "scripts/build/verify_android_release.py"
-        helper.parent.mkdir(parents=True)
-        helper.write_text('''import os, subprocess, sys
-from pathlib import Path
-root = Path(__file__).resolve().parents[2]
-if "--build-output" in sys.argv:
-    mode = sys.argv[sys.argv.index("--build-type") + 1]
-    env = dict(os.environ, _PANDA_ANDROID_SIGNING_READY=mode)
-    raise SystemExit(subprocess.run(["bash", str(root / "build_android.sh"), "--" + mode, "--output", sys.argv[-1]], env=env).returncode)
-print(root / "releases/android/Panda-1.2.3.apk" if "--output-path" in sys.argv else "Fixture release verification passed")
-''')
+    def test_android_tools_are_found_from_godot_settings_without_manual_paths(self) -> None:
+        sdk: Path = self.directory / "Android SDK"
+        for version in ("35.0.0", "36.0.0", "37.0.0"):
+            tools: Path = sdk / "build-tools" / version
+            tools.mkdir(parents=True)
+            (tools / "aapt").touch()
+            if version != "37.0.0":
+                (tools / "apksigner").touch()
+        settings: Path = self.directory / "editor_settings.tres"
+        settings.write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\n'
+                            'export/android/java_sdk_path = "/fixture/Java SDK"\n'
+                            'export/android/android_sdk_path = ' + json.dumps(str(sdk)) + '\n')
+        with patch.dict(os.environ, {"GODOT_BIN": "/fixture/godot", "GODOT_EDITOR_SETTINGS_FILE": str(settings)}, clear=True), \
+                patch.object(release, "run_tool", return_value="4.7.2.stable.official.fixture"):
+            env, aapt = release.load_android_environment(self.root)
+        self.assertEqual(env["JAVA_HOME"], "/fixture/Java SDK")
+        self.assertEqual(env["ANDROID_HOME"], str(sdk))
+        self.assertEqual(env["PATH"].split(os.pathsep)[0], "/fixture/Java SDK/bin")
+        self.assertEqual(aapt, sdk / "build-tools/36.0.0/aapt")
+
+    def test_android_configuration_preserves_other_editor_settings(self) -> None:
+        settings: Path = self.directory / "editor_settings.tres"
+        settings.write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\n'
+                            'interface/editor/fixture = true\n'
+                            'export/android/java_sdk_path = "/old/jdk"\n')
+        env: dict[str, str] = {"GODOT_EDITOR_SETTINGS_FILE": str(settings), "JAVA_HOME": "/fixture/Java SDK",
+                               "ANDROID_HOME": '/fixture/Android "SDK"'}
+        release.configure_android(env)
+        text: str = settings.read_text()
+        self.assertIn("interface/editor/fixture = true\n", text)
+        for name, value in (("java_sdk_path", env["JAVA_HOME"]), ("android_sdk_path", env["ANDROID_HOME"])):
+            self.assertEqual(text.count("export/android/" + name), 1)
+            self.assertIn("export/android/" + name + " = " + json.dumps(value) + "\n", text)
+        release.configure_android(env)
+        self.assertEqual(settings.read_text(), text)
+
+    def build_fixture(self, *, diagnostic: bool = False, debug: bool = False, rejected_apk: bool = False) -> Path:
+        (self.root / "export_presets.cfg").write_text(
+            '[preset.0]\nname="Android"\n[preset.0.options]\nversion/code=2\nversion/name="1.2.3"\npackage/unique_name="org.example.panda"\n')
+        settings: Path = self.directory / "editor_settings.tres"
+        settings.write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\ninterface/editor/fixture = true\n')
         godot: Path = self.directory / "godot"
         godot.write_text('''#!/usr/bin/env python3
 import json, os, pathlib, sys
 args = sys.argv[1:]
+assert pathlib.Path.cwd() == pathlib.Path(os.environ["FIXTURE_PROJECT"]), "Build from the project root"
 with open(os.environ["FIXTURE_COMMANDS"], "a") as output:
     output.write(json.dumps(args) + "\\n")
 if "--export-release" in args or "--export-debug" in args:
     flag = "--export-release" if "--export-release" in args else "--export-debug"
+    mode = "RELEASE" if flag == "--export-release" else "DEBUG"
+    assert pathlib.Path(os.environ["GODOT_ANDROID_KEYSTORE_" + mode + "_PATH"]).is_file()
+    assert "ANDROID_RELEASE_KEY" not in os.environ and "ANDROID_DEBUG_KEY" not in os.environ
     pathlib.Path(args[args.index(flag) + 2]).write_bytes(b"fixture APK")
 if os.environ.get("FIXTURE_DIAGNOSTIC") and "--import" in args:
     print("\\x1b[31mERROR: fixture zero-exit diagnostic\\x1b[0m")
 ''')
         godot.chmod(0o755)
-        env: dict[str, str] = dict(os.environ, GODOT_BIN=str(godot), FIXTURE_COMMANDS=str(self.directory / "commands.jsonl"))
+        env: dict[str, str] = dict(os.environ, GODOT_BIN=str(godot), FIXTURE_COMMANDS=str(self.directory / "commands.jsonl"),
+                                   FIXTURE_PROJECT=str(self.root), GODOT_EDITOR_SETTINGS_FILE=str(settings),
+                                   JAVA_HOME="/fixture/jdk", ANDROID_HOME="/fixture/sdk",
+                                   ANDROID_RELEASE_KEY=release.encode_signing_key(b"release key", "release", "fixture-secret"),
+                                   ANDROID_DEBUG_KEY=release.encode_signing_key(b"debug key", "debug", "fixture-secret"))
         if diagnostic:
             env["FIXTURE_DIAGNOSTIC"] = "1"
-        command: list[str] = ["bash", str(self.root / "build_android.sh")]
-        if debug:
-            command.append("--debug")
-        if not default_output:
-            command.extend(["--output", str(self.apk)])
-        return subprocess.run(command,
-                              cwd=self.directory, env=env, capture_output=True, text=True, timeout=30)
+        with patch.object(release, "load_android_environment", return_value=(env, Path("/fixture/sdk/build-tools/36/aapt"))), \
+                patch.object(release, "signing_certificate", return_value="AABB"), \
+                patch.object(release, "verify_apk", side_effect=RuntimeError("Rejected APK") if rejected_apk else None) as verify, \
+                patch("sys.stdout", new_callable=io.StringIO):
+            output: Path = release.build("debug" if debug else "release", self.root)
+        self.export_environment: dict[str, str] = verify.call_args.args[4]
+        self.assertEqual(verify.call_args.args[5], "debug" if debug else "release")
+        self.assertIn("interface/editor/fixture = true", settings.read_text())
+        self.assertNotIn("fixture-secret", settings.read_text())
+        return output
 
-    def test_common_builder_exports_release_and_checks_the_pack_safely(self) -> None:
-        result = self.build_fixture()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    def test_builder_imports_and_exports_without_a_test_runner_or_helper_scripts(self) -> None:
+        self.assertEqual(self.build_fixture(), self.apk)
         commands: list[list[str]] = [json.loads(line) for line in (self.directory / "commands.jsonl").read_text().splitlines()]
         self.assertTrue(any("--export-release" in command for command in commands))
         self.assertFalse(any("--export-debug" in command for command in commands))
+        self.assertEqual(len(commands), 2)
         for command in commands:
             self.assertIn("--test-profile", command[command.index("--") + 1:])
-            if "--main-pack" in command:
-                scene = command[command.index("--main-pack") + 2]
-                self.assertTrue(scene.startswith("res://tests/game/"), scene)
-                self.assertTrue((ROOT / scene.removeprefix("res://")).is_file(), scene)
-        self.assertEqual(sum("--main-pack" in command for command in commands), 3)
-        self.assertIn("ready.apk", self.apk.with_suffix(".apk.sha256").read_text())
+            self.assertNotIn("--script", command)
+            self.assertNotIn("--main-pack", command)
+        self.assertIn("Panda-1.2.3.apk", self.apk.with_suffix(".apk.sha256").read_text())
 
     def test_default_release_output_is_a_versioned_filename(self) -> None:
-        result = self.build_fixture(default_output=True)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        output: Path = self.build_fixture()
         apk: Path = self.root / "releases/android/Panda-1.2.3.apk"
+        self.assertEqual(output, apk)
         self.assertEqual(apk.read_bytes(), b"fixture APK")
         self.assertIn("Panda-1.2.3.apk", apk.with_suffix(".apk.sha256").read_text())
-        self.assertIn(str(apk), result.stdout)
+
+    def test_build_removes_its_temporary_signing_key(self) -> None:
+        self.build_fixture()
+        self.assertFalse(Path(self.export_environment["GODOT_ANDROID_KEYSTORE_RELEASE_PATH"]).exists())
 
     def test_debug_export_is_an_explicit_option_of_the_same_builder(self) -> None:
-        result = self.build_fixture(default_output=True, debug=True)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.build_fixture(debug=True), self.root / "releases/android/Panda.apk")
         self.assertEqual((self.root / "releases/android/Panda.apk").read_bytes(), b"fixture APK")
         commands: list[list[str]] = [json.loads(line) for line in (self.directory / "commands.jsonl").read_text().splitlines()]
         self.assertTrue(any("--export-debug" in command for command in commands))
         self.assertFalse(any("--export-release" in command for command in commands))
 
+    def test_builder_rejects_manual_paths_and_conflicting_modes(self) -> None:
+        for arguments in (["--output", "ready.apk"], ["--release", "--debug"], ["--unknown"]):
+            with self.subTest(arguments=arguments), patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+                release.parse_arguments(arguments)
+        self.assertEqual(release.parse_arguments([]).build_type, "release")
+        self.assertEqual(release.parse_arguments(["--release"]).build_type, "release")
+        self.assertEqual(release.parse_arguments(["--debug"]).build_type, "debug")
+
     def test_zero_exit_engine_error_preserves_the_previous_apk(self) -> None:
         self.apk.write_bytes(b"previous good release")
-        result = self.build_fixture(diagnostic=True)
-        self.assertNotEqual(result.returncode, 0)
+        with self.assertRaisesRegex(RuntimeError, "Godot build failed"):
+            self.build_fixture(diagnostic=True)
+        self.assertEqual(self.apk.read_bytes(), b"previous good release")
+        self.assertFalse(self.apk.with_suffix(".apk.sha256").exists())
+
+    def test_rejected_apk_preserves_the_previous_release(self) -> None:
+        self.apk.write_bytes(b"previous good release")
+        with self.assertRaisesRegex(RuntimeError, "Rejected APK"):
+            self.build_fixture(rejected_apk=True)
         self.assertEqual(self.apk.read_bytes(), b"previous good release")
         self.assertFalse(self.apk.with_suffix(".apk.sha256").exists())
 

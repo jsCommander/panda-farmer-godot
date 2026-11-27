@@ -2,7 +2,7 @@
 
 ## Границы процесса
 
-`build_android.sh` [собирает APK](ANDROID_RELEASE.ru.md), а `publish_rustore.py`
+`build_android.py` [собирает APK](ANDROID_RELEASE.ru.md), а `publish_rustore.py`
 работает только с готовым файлом. Публикующий скрипт не собирает игру,
 не меняет версию и не меняет локальные сохранения.
 
@@ -48,7 +48,7 @@ Base64 от содержимого PEM-файла, не путь к нему. О
 ## Команды
 
 ```sh
-./build_android.sh
+./build_android.py
 ./publish_rustore.py upload
 ./publish_rustore.py status
 ./publish_rustore.py submit --version-id 123456

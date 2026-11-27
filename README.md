@@ -18,7 +18,7 @@
 - [Каталог вещей](docs/ITEM_CATALOG.ru.md) — оружие, броня, цены и компромиссы сборок.
 - [Баланс врагов](docs/ENEMY_BALANCE.ru.md) — роли отрядов и требования к сложности встреч.
 - [Тестирование](docs/TESTING.ru.md) — пользовательские сценарии и адресный запуск через Godot.
-- [Релиз Android](docs/ANDROID_RELEASE.ru.md) — `./build_android.sh`, версии и подпись APK.
+- [Релиз Android](docs/ANDROID_RELEASE.ru.md) — `./build_android.py`, версии и подпись APK.
 - [RuStore](docs/RUSTORE_PUBLISHING.ru.md) — `./publish_rustore.py`, загрузка и публикация.
 - [Собственный F-Droid-каталог](docs/FDROID_PUBLISHING.ru.md) — `./publish_fd.py` и подпись индекса.
 - [Правила разработки](AGENTS.md) — соглашения проекта и требования к работе с кодом.

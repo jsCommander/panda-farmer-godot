@@ -19,7 +19,6 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.build.verify_android_release import encode_signing_key
 SPEC = importlib.util.spec_from_file_location("publish_fd", ROOT / "publish_fd.py")
 publisher = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(publisher)
@@ -53,27 +52,24 @@ class PublisherTest(unittest.TestCase):
         self.temp.cleanup()
 
     def test_semver(self) -> None:
-        self.assertEqual(publisher.next_version("0.3.10", "patch"), "0.3.11")
-        self.assertEqual(publisher.next_version("1.0.6", "minor"), "1.1.0")
-        self.assertEqual(publisher.next_version("1.1.0", "minor"), "1.2.0")
-        self.assertEqual(publisher.next_version("1.0.6", "patch"), "1.0.7")
-        self.assertEqual(publisher.next_version("1.2.3", "major"), "2.0.0")
+        self.assertEqual(publisher.next_version("0.3.10"), "0.3.11")
+        self.assertEqual(publisher.next_version("1.0.6"), "1.0.7")
+        self.assertEqual(publisher.next_version("0.3.9"), "0.3.10")
         for invalid in ("dev-7", "1.0", "v1.2.3"):
             with self.assertRaises(ValueError):
-                publisher.next_version(invalid, "minor")
+                publisher.next_version(invalid)
 
     def test_only_android_version_changes_and_code_stays_monotonic(self) -> None:
         path = self.project / "export_presets.cfg"
-        self.assertEqual(publisher.bump_android_preset(path, "minor", 42), (43, "0.4.0"))
-        self.assertEqual(path.read_text(), PRESET.replace('version/code=7\nversion/name="0.3.10"', 'version/code=43\nversion/name="0.4.0"'))
-        self.assertEqual(publisher.bump_android_preset(path, "patch", 1), (44, "0.4.1"))
+        self.assertEqual(publisher.bump_android_preset(path, 42), (43, "0.3.11"))
+        self.assertEqual(path.read_text(), PRESET.replace('version/code=7\nversion/name="0.3.10"', 'version/code=43\nversion/name="0.3.11"'))
+        self.assertEqual(publisher.bump_android_preset(path, 1), (44, "0.3.12"))
 
     def test_default_patch_keeps_code_above_previously_published_version(self) -> None:
         package = "io.github.jscommander.panda"
         previous = {"packages": {package: [{"versionCode": 8, "versionName": "1.1.0"}]}}
         with patch("sys.stdout", new_callable=io.StringIO):
-            version = publisher.reserve_android_version(self.project, package,
-                                                         publisher.parse_arguments([]).bump, previous)
+            version = publisher.reserve_android_version(self.project, package, previous)
         self.assertEqual(version, publisher.AndroidVersion(9, "0.3.11"))
         self.assertIn("version/code=9", (self.project / "export_presets.cfg").read_text())
 
@@ -112,92 +108,65 @@ class PublisherTest(unittest.TestCase):
         self.assertNotIn("fixture-private", (work / "config.yml").read_text())
         self.assertEqual((work / "config.yml").stat().st_mode & 0o777, 0o600)
 
-    def test_help_has_explicit_version_choices(self) -> None:
+    def test_help_only_offers_release_and_debug(self) -> None:
         self.assertEqual(publisher.ROOT, ROOT)
         self.assertFalse((ROOT / "publish_fd.sh").exists())
         self.assertFalse((ROOT / "scripts/build/publish_fd.py").exists())
         result = subprocess.run([str(ROOT / "publish_fd.py"), "--help"], cwd=self.directory, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        for flag in ("--minor", "--major", "--patch", "--check", "--local-only"):
+        for flag in ("--release", "--debug"):
             self.assertIn(flag, result.stdout)
-        self.assertIn("Default version bump: patch", result.stdout)
+        for flag in ("--minor", "--major", "--patch", "--check", "--local-only", "--apk"):
+            self.assertNotIn(flag, result.stdout)
+        self.assertIn("Default: release", result.stdout)
 
-    def test_cli_defaults_to_patch_and_accepts_explicit_override(self) -> None:
-        for flags, expected in (([], "patch"), (["--minor"], "minor"), (["--patch"], "patch"), (["--major"], "major")):
-            self.assertEqual(publisher.parse_arguments(flags).bump, expected)
+    def test_cli_defaults_to_release_and_accepts_debug(self) -> None:
+        for flags, expected in (([], "release"), (["--release"], "release"), (["--debug"], "debug")):
+            self.assertEqual(publisher.parse_arguments(flags).build_type, expected)
 
-    def test_ready_apk_cannot_also_request_a_version_bump(self) -> None:
-        self.assertEqual(publisher.parse_arguments(["--apk", "ready.apk"]).apk, Path("ready.apk"))
-        with patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
-            publisher.parse_arguments(["--apk", "ready.apk", "--patch"])
+    def test_conflicting_modes_and_manual_release_arguments_are_rejected(self) -> None:
+        for flags in (["--release", "--debug"], ["--apk", "ready.apk"], ["--local-only"],
+                      ["--check"], ["--patch"], ["--minor"], ["--major"]):
+            with self.subTest(flags=flags), patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+                publisher.parse_arguments(flags)
 
-    def test_ready_release_skips_build_and_version_reservation(self) -> None:
-        apk = self.directory / "ready.apk"
-        apk.write_bytes(b"ready release")
-        with ExitStack() as stack:
-            stack.enter_context(patch.object(publisher, "parse_arguments", return_value=publisher.parse_arguments(["--apk", str(apk), "--local-only"])))
-            build = stack.enter_context(patch.object(publisher, "build_android_apk"))
-            reserve = stack.enter_context(patch.object(publisher, "reserve_android_version"))
-            self.exercise_pipeline(local=True)
-            build.assert_not_called()
-            reserve.assert_not_called()
-        self.assertEqual((self.project / "export_presets.cfg").read_text(), PRESET)
-
-    def exercise_pipeline(self, *, check: bool = False, local: bool = False, failed_build: bool = False) -> list:
+    def exercise_pipeline(self, *, failed_build: bool = False) -> list:
         env = dict(os.environ, ANDROID_HOME="/fixture/sdk")
         commands = []
 
         def command(argv: list[str], cwd: Path, env: dict | None = None) -> str:
             commands.append((argv, cwd))
-            if local:
-                self.assertNotEqual(argv[0], "gh")
             self.assertNotEqual(argv[:2], ["fdroid", "init"])
-            if argv[0] == "/fixture/aapt":
-                package, code, version = publisher.android_identity(self.project)
-                return f"package: name='{package}' versionCode='{code}' versionName='{version}'"
-            if argv[0] == "/fixture/apksigner":
-                return "Signer #1 certificate SHA-256 digest: deadbeef"
             return ""
 
         def process(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess:
             commands.append((argv, kwargs.get("cwd")))
-            if argv[0] == "bash":
-                self.assertEqual(argv, ["bash", str(self.project / "build_android.sh")])
+            if argv[0] == sys.executable:
+                self.assertEqual(argv, [sys.executable, str(self.project / "build_android.py")])
                 apk = publisher.release_apk_path(self.project)
                 apk.parent.mkdir(parents=True)
                 apk.write_bytes(b"fixture APK")
-                kwargs["stdout"].write("ERROR: fixture\n" if failed_build else "Build checks passed\n")
-                return subprocess.CompletedProcess(argv, 0)
-            self.assertFalse(local, "local-only must not contact GitHub")
+                kwargs["stdout"].write("Fixture build failed\n" if failed_build else "Build checks passed\n")
+                return subprocess.CompletedProcess(argv, 1 if failed_build else 0)
             return subprocess.CompletedProcess(argv, 1, stdout="", stderr="HTTP 404")
 
         def catalog(work: Path, config: dict, *unused: object) -> dict:
+            self.assertFalse(failed_build, "A failed build must stop before catalog generation")
             (work / "repo").mkdir(exist_ok=True)
             (work / "repo/fixture.apk").write_bytes(b"fixture APK")
             publisher.write_json(work / "metadata/fixture.yml", {"Name": "Fixture"})
             return {"repo": {"pubkey": "00"}, "packages": {}}
 
-        flags = []
-        if check:
-            flags.append("--check")
-        if local:
-            flags.append("--local-only")
         with patch.object(publisher, "load_android_environment", return_value=(env, Path("/fixture/aapt"))), \
-                patch.object(publisher, "load_signing_certificates", return_value=publisher.SigningCertificates("ABC123", "DEADBEEF")), \
+                patch.object(publisher, "load_catalog_certificate", return_value="ABC123"), \
                 patch.object(publisher, "check_required_tools"), \
                 patch.object(publisher, "run_command", side_effect=command), \
                 patch.object(publisher.subprocess, "run", side_effect=process), \
                 patch.object(publisher, "read_catalog_fingerprint", return_value="ABC123"), \
                 patch.object(publisher, "update_fdroid_catalog", side_effect=catalog), \
                 patch("sys.stdout", new_callable=io.StringIO):
-            self.assertEqual(publisher.main(flags, self.project), 0)
+            self.assertEqual(publisher.main([], self.project), 0)
         return commands
-
-    def test_check_is_read_only(self) -> None:
-        commands = self.exercise_pipeline(check=True)
-        self.assertEqual((self.project / "export_presets.cfg").read_text(), PRESET)
-        self.assertFalse((self.project / "releases").exists())
-        self.assertFalse(any("create" in args or "push" in args for args, _ in commands))
 
     def test_only_public_catalog_is_pushed_not_private_project(self) -> None:
         commands = self.exercise_pipeline()
@@ -213,37 +182,49 @@ class PublisherTest(unittest.TestCase):
         self.assertFalse(list(public.rglob("config.yml")))
         self.assertFalse(list(public.rglob("*.p12")))
 
-    def test_local_only_never_calls_github_or_pushes(self) -> None:
-        commands = self.exercise_pipeline(local=True)
-        self.assertFalse(any(args[0] == "gh" or args[:2] == ["git", "push"] for args, _ in commands))
+    def test_debug_only_builds_locally_without_changing_version_or_reading_publication_settings(self) -> None:
+        with patch.object(publisher.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as build, \
+                patch.object(publisher, "load_publication_settings") as settings:
+            self.assertEqual(publisher.main(["--debug"], self.project), 0)
+        build.assert_called_once_with([sys.executable, str(self.project / "build_android.py"), "--debug"], cwd=self.project)
+        settings.assert_not_called()
+        self.assertEqual((self.project / "export_presets.cfg").read_text(), PRESET)
 
-    def test_build_errors_stop_upload_even_if_exit_code_is_zero(self) -> None:
-        with self.assertRaisesRegex(RuntimeError, "Build failed"):
-            self.exercise_pipeline(local=True, failed_build=True)
+    def test_debug_build_failure_is_reported(self) -> None:
+        with patch.object(publisher.subprocess, "run", return_value=subprocess.CompletedProcess([], 9)):
+            self.assertEqual(publisher.main(["--debug"], self.project), 9)
+
+    def test_release_builds_once_without_rechecking_the_apk(self) -> None:
+        commands = self.exercise_pipeline()
+        self.assertEqual(sum(args == [sys.executable, str(self.project / "build_android.py")] for args, _ in commands), 1)
+        self.assertFalse(any(Path(args[0]).name in ("aapt", "apksigner", "keytool") for args, _ in commands))
+
+    def test_failed_build_stops_before_catalog_update_or_upload(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "failed; no upload"), \
+                patch.object(publisher, "commit_and_push_catalog") as upload:
+            self.exercise_pipeline(failed_build=True)
+        upload.assert_not_called()
         self.assertIn('version/name="0.3.11"', (self.project / "export_presets.cfg").read_text())
 
     def test_missing_signing_environment_never_generates_keys(self) -> None:
         with patch.object(publisher, "run_command") as command:
             with self.assertRaisesRegex(RuntimeError, "Missing environment variables: FDROID_KEYSTORE"):
-                publisher.load_signing_certificates({}, self.project)
+                publisher.load_catalog_certificate({}, self.project)
             command.assert_not_called()
 
     def fixture_signing_environment(self) -> dict[str, str]:
         catalog = self.directory / "arbitrary catalog key.p12"
-        android = self.directory / "another android key.jks"
         catalog.write_bytes(b"catalog fixture")
-        android.write_bytes(b"android fixture")
         return {"FDROID_KEYSTORE": str(catalog), "FDROID_KEY_ALIAS": "catalog",
                 "FDROID_KEYSTORE_PASSWORD": "fixture-secret",
-                "ANDROID_RELEASE_KEY": encode_signing_key(android.read_bytes(), "android", "fixture-android"),
                 "JAVA_HOME": "/fixture/java"}
 
     def test_key_paths_are_arbitrary_and_existing_files_are_unchanged(self) -> None:
         env = self.fixture_signing_environment()
         before = {name: Path(env[name]).read_bytes() for name in ("FDROID_KEYSTORE",)}
-        with patch.object(publisher, "read_keystore_certificate", return_value="CATALOG"), \
-                patch.object(publisher, "release_certificate", return_value="ANDROID"):
-            self.assertEqual(publisher.load_signing_certificates(env, self.project), ("CATALOG", "ANDROID"))
+        with patch.object(publisher, "run_command", return_value="SHA256: AA:BB") as command:
+            self.assertEqual(publisher.load_catalog_certificate(env, self.project), "AABB")
+        self.assertEqual(command.call_count, 1)
         self.assertEqual(env["FDROID_KEY_PASSWORD"], "fixture-secret")
         for name, original in before.items():
             self.assertEqual(Path(env[name]).read_bytes(), original)
@@ -255,39 +236,24 @@ class PublisherTest(unittest.TestCase):
         env["FDROID_KEYSTORE"] = str(path)
         with patch.object(publisher, "run_command") as command:
             with self.assertRaisesRegex(RuntimeError, "FDROID_KEYSTORE does not point"):
-                publisher.load_signing_certificates(env, self.project)
+                publisher.load_catalog_certificate(env, self.project)
             command.assert_not_called()
         self.assertFalse(path.exists())
 
     def test_keytool_passwords_are_passed_only_by_environment(self) -> None:
         env = self.fixture_signing_environment()
         with patch.object(publisher, "run_command", return_value="SHA256: AA:BB") as command:
-            self.assertEqual(publisher.read_keystore_certificate("FDROID_KEYSTORE", "FDROID_KEY_ALIAS", "FDROID_KEYSTORE_PASSWORD", env, self.project), "AABB")
+            self.assertEqual(publisher.load_catalog_certificate(env, self.project), "AABB")
         args = command.call_args.args[0]
         self.assertIn("-storepass:env", args)
         self.assertIn("FDROID_KEYSTORE_PASSWORD", args)
         self.assertNotIn("fixture-secret", args)
 
-    def test_shared_published_key_is_checked_before_building(self) -> None:
-        previous = {"packages": {"org.example.other": {"versions": {"hash": {"manifest": {"signer": {"sha256": ["aa"]}}}}}}}
-        with self.assertRaisesRegex(RuntimeError, "Android signing key differs"):
-            publisher.verify_signing_continuity(publisher.SigningCertificates("CATALOG", "BB"), "CATALOG", previous)
+    def test_catalog_trust_anchor_is_checked_before_building(self) -> None:
         with self.assertRaisesRegex(RuntimeError, "Catalog signing key changed"):
-            publisher.verify_signing_continuity(publisher.SigningCertificates("OTHER", "AA"), "CATALOG", previous)
-        publisher.verify_signing_continuity(publisher.SigningCertificates("CATALOG", "AA"), "CATALOG", previous)
-
-    def test_built_apk_must_use_the_configured_key(self) -> None:
-        with patch.object(publisher, "run_command", return_value="Signer #1 certificate SHA-256 digest: bb"):
-            with self.assertRaisesRegex(RuntimeError, "configured shared Android key"):
-                publisher.verify_apk_signature(self.directory / "fixture.apk", "AA", Path("/fixture/aapt"), {})
-
-    def test_existing_debug_apk_cannot_be_published_as_a_release(self) -> None:
-        apk = self.directory / "debug.apk"
-        apk.write_bytes(b"fixture APK")
-        badging = "package: name='org.example.panda' versionCode='1' versionName='1.0.0'\napplication-debuggable"
-        with patch.object(publisher, "run_command", return_value=badging):
-            with self.assertRaisesRegex(RuntimeError, "debuggable"):
-                publisher.verify_apk_identity(apk, "org.example.panda", publisher.AndroidVersion(1, "1.0.0"), Path("/fixture/aapt"), {})
+            publisher.verify_catalog_signing_key("OTHER", "CATALOG")
+        publisher.verify_catalog_signing_key("CATALOG", "CATALOG")
+        publisher.verify_catalog_signing_key("CATALOG", None)
 
     def test_catalog_continuity_rejects_changed_key_or_other_app(self) -> None:
         previous = {"packages": {"org.example.other": [{"versionCode": 1, "hash": "original"}]}}
@@ -487,11 +453,9 @@ class PublisherTest(unittest.TestCase):
         names = {
             "prepare_public_checkout": None,
             "copy_existing_catalog": None,
-            "verify_signing_continuity": None,
+            "verify_catalog_signing_key": None,
             "reserve_android_version": publisher.AndroidVersion(8, "0.3.11"),
             "build_android_apk": self.directory / "Panda.apk",
-            "verify_apk_identity": None,
-            "verify_apk_signature": None,
             "copy_catalog_icons": None,
             "update_fdroid_catalog": {},
             "read_catalog_fingerprint": "ABC123",
@@ -505,7 +469,7 @@ class PublisherTest(unittest.TestCase):
         with ExitStack() as stack:
             stack.enter_context(patch.object(publisher, "check_required_tools"))
             stack.enter_context(patch.object(publisher, "load_android_environment", return_value=({}, Path("/fixture/aapt"))))
-            stack.enter_context(patch.object(publisher, "load_signing_certificates", return_value=publisher.SigningCertificates("CATALOG", "ANDROID")))
+            stack.enter_context(patch.object(publisher, "load_catalog_certificate", return_value="CATALOG"))
             stack.enter_context(patch.object(publisher, "inspect_github_destination", return_value=None))
             stack.enter_context(patch.object(publisher, "create_publication_workspace", return_value=workspace))
             stack.enter_context(patch("sys.stdout", new_callable=io.StringIO))
@@ -532,8 +496,7 @@ class CatalogIntegrationTest(unittest.TestCase):
                 publisher.run_command([str(Path(env["JAVA_HOME"]) / "bin/keytool"), "-genkeypair", "-keystore", str(keys / filename),
                                 "-storepass:env", "FIXTURE_PASSWORD", "-keypass:env", "FIXTURE_PASSWORD", "-alias", alias,
                                 "-keyalg", "RSA", "-validity", "10000", "-dname", "CN=Fixture"], keys, env)
-            env["ANDROID_RELEASE_KEY"] = encode_signing_key((keys / "release.p12").read_bytes(), "fixture", password)
-            certificates = publisher.load_signing_certificates(env, ROOT)
+            catalog_certificate = publisher.load_catalog_certificate(env, ROOT)
             apksigner = aapt.parent / "apksigner"
             config = publisher.read_json(ROOT / "fdroid/publish.json")
             config["url"] = "https://example.org/fdroid/repo"
@@ -558,8 +521,7 @@ class CatalogIntegrationTest(unittest.TestCase):
                     if (work / "fdroid.log").exists():
                         shutil.copy2(work / "fdroid.log", logs / f"{package}-{code}.log")
                 fingerprint = publisher.read_catalog_fingerprint(work / "repo", env)
-                self.assertEqual(fingerprint, certificates.catalog)
-                publisher.verify_apk_signature(apk, certificates.android, aapt, env)
+                self.assertEqual(fingerprint, catalog_certificate)
                 if previous:
                     self.assertEqual(previous, fingerprint)
                 if package == "org.example.other":
