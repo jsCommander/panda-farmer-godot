@@ -1,9 +1,13 @@
 # Test Rules
 
-- Organize executable scenarios in `campaign/`, `battle/`, `utils/` and `journey/`.
+- Keep game scenarios, fixtures and runtime asset checks in `tests/game/`.
+  Keep build, signing, packaging and publishing checks in `tests/build/`.
+  Game-only runs must not invoke build/publishing integration tests.
+- Organize executable game scenarios in `game/campaign/`, `game/battle/`,
+  `game/utils/` and `game/journey/`.
   Group related checks in one directly runnable `.tscn`; recreate levels and
   reset fixture state between independent cases, not the Godot process.
-  Keep related save/JSON/migration utility checks together in `utils/save_utils.gd`,
+  Keep related save/JSON/migration utility checks together in `game/utils/save_utils.gd`,
   not a separate script and scene for every invalid field or format.
 - Name a test after observable behavior, not an implementation class. State the
   starting situation, perform the action, and assert its specific outcome.

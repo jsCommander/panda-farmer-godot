@@ -1,5 +1,15 @@
 # Тестирование
 
+## Организация
+
+- `tests/game/` — игровые сценарии, расчёты, UI, сохранения и аудиоресурсы.
+  Общие игровые фикстуры находятся в `support/` и `fixtures/` этого каталога.
+- `tests/build/` — сборка Android, подписи, упаковка иконок и заставки,
+  публикация в F-Droid и RuStore.
+
+Наборы запускаются независимо. Игровой прогон не включает проверки сборки
+и публикации.
+
 ## Безопасность
 
 Каждый автоматический запуск Godot, включая импорт, использует
@@ -10,28 +20,34 @@
 выключает запись перед очисткой и удаляет только собственную фикстуру.
 Нельзя использовать настоящее сохранение для подготовки теста.
 
-## Запуск
+## Игровые тесты
+
+Полный игровой набор, включая импорт, анализ логов и аудиоресурсы:
+
+```sh
+python3 -m unittest discover -s tests/game -p '*_test.py'
+```
 
 Один сценарий запускается непосредственно через Godot из корня проекта:
 
 ```sh
-godot --headless --path . res://tests/campaign/play_campaign.tscn -- --test-profile
+godot --headless --path . res://tests/game/campaign/play_campaign.tscn -- --test-profile
 ```
 
 Для графической проверки используется тот же вызов без `--headless`.
 В редакторе сценарий запускается через F6 с тем же аргументом безопасности.
 Фикстуры по умолчанию ускоряют игровое время; `--normal-speed` включает обычную скорость.
 
-Полная проверка с импортом и анализом логов:
+Только игровые сценарии с импортом и анализом логов:
 
 ```sh
-python3 tests/godot_diagnostics_test.py
+python3 tests/game/godot_diagnostics_test.py
 ```
 
 Адресная проверка логов одной сцены:
 
 ```sh
-python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
+python3 tests/game/godot_diagnostics_test.py --scene tests/game/battle/play_combat.tscn
 ```
 
 `--scene` можно повторить; `--user-arg=--flag` передаёт дополнительный аргумент
@@ -40,7 +56,7 @@ python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
 
 ## Сценарии
 
-| Сцена в `tests/` | Область проверки |
+| Сцена в `tests/game/` | Область проверки |
 |---|---|
 | `campaign/play_campaign.tscn` | Карта, открытие следующего острова, магазин, сборка и кодекс; обычное и подвесное снаряжение |
 | `campaign/restore_progress.tscn` | Загрузка сохранённого профиля в новом процессе |
@@ -71,7 +87,28 @@ python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
   `--progressive-math-only` — текстовая задача с числовыми ответами выше двадцати;
 - `save_reset_test` и `dev_menu_test`: `--failure-paths` — намеренные ошибки границ.
 
-Аудиоресурсы проверяются отдельно командой `python3 tests/audio_assets_test.py`.
+Аудиоресурсы можно проверить отдельно командой `python3 tests/game/audio_assets_test.py`.
+
+## Тесты сборки и публикации
+
+```sh
+python3 -m unittest discover -s tests/build -p '*_test.py'
+```
+
+Обычный набор проверяет сборочные скрипты, подписи, иконки и правила публикации.
+Внешние команды сборки и API магазинов подменяются фикстурами; настоящая игра
+не пересобирается, APK и каталоги никуда не публикуются.
+
+Интеграционная проверка F-Droid с настоящими инструментами включается явно:
+
+```sh
+FDROID_INTEGRATION=1 python3 tests/build/publish_fd_test.py
+```
+
+Она требует Android SDK с платформой Android 36, Java и `fdroidserver`.
+Проверка создаёт временные APK, ключи и каталог, проверяет реальные подписи,
+индекс, иконки и удаление старых версий без публикации наружу.
+Без `FDROID_INTEGRATION=1` только этот тест пропускается.
 
 ## Требования к проверке
 

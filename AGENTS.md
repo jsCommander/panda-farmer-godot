@@ -136,7 +136,7 @@ globals/     stateless helpers and shared constants
 resources/   reusable themes, fonts and styles
 assets/      artwork and audio
 scripts/     reusable artwork, music and build tools
-tests/       isolated logic/UI/regression runners
+tests/       isolated game regressions and build/publishing checks
 ```
 
 - Keep game UI components under `components/ui/` and reusable kit UI under
@@ -187,7 +187,7 @@ tests/       isolated logic/UI/regression runners
   existing running editor/game, release APKs or export settings for a UI refactor.
 - Run headless import, relevant test scenes and graphical UI checks.
   Check the actual logs, not only process exit codes.
-- Run `python3 tests/godot_diagnostics_test.py`: normal import, map/battle startup
+- Run `python3 tests/game/godot_diagnostics_test.py`: normal import, map/battle startup
   and UI/navigation regressions must have zero warnings, errors or shutdown leaks.
   Fix their causes; do not mute diagnostics or add blanket allowlists. Negative
   failure-path fixtures and pre-existing balance failures are checked

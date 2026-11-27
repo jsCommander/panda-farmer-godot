@@ -135,15 +135,15 @@ run_godot extract --headless --path "${PROJECT_DIR}" \
     --script res://scripts/build/extract_apk_pack.gd -- \
     "${BUILD_DIR}/Panda.apk" "${BUILD_DIR}/exported-assets.zip" --test-profile
 run_godot campaign --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
-    res://tests/campaign/play_campaign.tscn -- --test-profile
+    res://tests/game/campaign/play_campaign.tscn -- --test-profile
 
 echo "Checking the shop-to-victory player journey from the APK..."
 run_godot journey --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
-    res://tests/journey/shop_to_victory.tscn -- --test-profile
+    res://tests/game/journey/shop_to_victory.tscn -- --test-profile
 
 echo "Checking save normalization and migrations from the APK..."
 run_godot saves --headless --main-pack "${BUILD_DIR}/exported-assets.zip" \
-    res://tests/utils/save_utils.tscn -- --test-profile
+    res://tests/game/utils/save_utils.tscn -- --test-profile
 
 mkdir -p "$(dirname -- "${EXPORT_PATH}")"
 mv -f "${BUILD_DIR}/Panda.apk" "${EXPORT_PATH}"
