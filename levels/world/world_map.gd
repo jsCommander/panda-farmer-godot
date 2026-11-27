@@ -23,6 +23,7 @@ var _selected: CampaignLevelData
 var _at_index: int = 0
 var _travelling: bool = false
 var _leaving: bool = false
+var _revealing_island: bool = false
 
 # --- Lifecycle ---
 
@@ -31,6 +32,7 @@ func _ready() -> void:
 	super._ready()
 	AM.play_map_music()
 	SB.level_requested.connect(_on_level_requested)
+	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
 	SB.player_changed.connect(_on_player_changed)
 	SB.shop_requested.connect(_on_map_dialog_requested.bind(SHOP))
 	SB.loadout_requested.connect(_on_map_dialog_requested.bind(LOADOUT))
@@ -59,6 +61,7 @@ func _ready() -> void:
 	PD.visit_level(_points[_at_index].level.id)
 	_refresh()
 	camera.snap_to_target()
+	PD.request_next_zone_reveal()
 
 
 func _exit_tree() -> void:
@@ -68,6 +71,9 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _revealing_island:
+		get_viewport().set_input_as_handled()
+		return
 	if dialog_manager.is_open or _leaving:
 		camera.cancel_pointer()
 		return
@@ -78,6 +84,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if _revealing_island:
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("ui_cancel") and not event.is_echo() and map_ui.is_level_preview_visible() and not dialog_manager.is_open:
 		get_viewport().set_input_as_handled()
 		_clear_selection()
@@ -87,12 +96,32 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 # --- Handlers ---
 
+func _on_zone_reveal_requested(zone: ZoneData) -> void:
+	if _revealing_island or _leaving or dialog_manager.is_open:
+		return
+	_revealing_island = true
+	camera.cancel_pointer()
+	_clear_selection()
+	map_ui.set_cinematic_active(true)
+	var original_position: Vector2 = camera.global_position
+	var original_zoom: Vector2 = camera.zoom
+	var island: MapIsland = map_canvas.island_for_zone(zone.id)
+	await camera.frame_island(island.get_global_rect())
+	await island.reveal()
+	SB.zone_reveal_completed.emit(zone.id)
+	await get_tree().create_timer(0.55, false).timeout
+	await camera.move_view(original_position, original_zoom)
+	_revealing_island = false
+	map_ui.set_cinematic_active(false)
+	PD.request_next_zone_reveal()
+
+
 func _on_selection_dismissed() -> void:
 	_clear_selection()
 
 
 func _on_level_play_requested(id: String) -> void:
-	if _travelling or _selected == null or _selected.id != id or dialog_manager.is_open or _leaving:
+	if _revealing_island or _travelling or _selected == null or _selected.id != id or dialog_manager.is_open or _leaving:
 		return
 	SB.level_requested.emit(id)
 
@@ -103,7 +132,7 @@ func _on_player_changed() -> void:
 
 
 func _on_map_dialog_requested(scene: PackedScene) -> void:
-	if _leaving or dialog_manager.is_open:
+	if _revealing_island or _leaving or dialog_manager.is_open:
 		return
 	_clear_selection()
 	camera.cancel_pointer()
@@ -124,7 +153,7 @@ func _on_map_tapped(point: Vector2) -> void:
 
 
 func _on_level_selected(id: String) -> void:
-	if _leaving or dialog_manager.is_open:
+	if _revealing_island or _leaving or dialog_manager.is_open:
 		return
 	var to: int = _point_index(id)
 	if to < 0:
@@ -166,11 +195,18 @@ func _on_panda_landed() -> void:
 
 
 func _on_level_requested(id: String) -> void:
-	if _leaving or _travelling or dialog_manager.is_open or not PD.select_level(id):
+	if _revealing_island or _leaving or _travelling or dialog_manager.is_open or not PD.select_level(id):
 		return
 	_leaving = true
 	_clear_selection()
 	get_tree().change_scene_to_file.call_deferred(Constants.BATTLE_SCENE)
+
+# --- Public ---
+
+func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
+	if _revealing_island:
+		return {}
+	return await super.open_modal(scene, data)
 
 # --- Private ---
 

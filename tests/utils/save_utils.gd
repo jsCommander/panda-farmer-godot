@@ -15,6 +15,7 @@ func _ready() -> void:
 func _run() -> void:
 	_check_fields()
 	_check_current_save()
+	_check_pending_island_reveals()
 	_check_v5_migration()
 	_check_v6_migration()
 	_check_v7_migration()
@@ -61,6 +62,42 @@ func _check_current_save() -> void:
 	story.check(migrated == original, "Current save does not need migration")
 	migrated.player.money = 0
 	story.check(saved == original, "Returned current save owns its nested state independently")
+
+
+func _check_pending_island_reveals() -> void:
+	var first_level: CampaignLevelData = CampaignLevelData.new()
+	first_level.id = "first_boss"
+	var next_level: CampaignLevelData = CampaignLevelData.new()
+	next_level.id = "next_lesson"
+	var first: ZoneData = ZoneData.new()
+	first.id = "first"
+	first.levels = [first_level]
+	var next: ZoneData = ZoneData.new()
+	next.id = "next"
+	next.levels = [next_level]
+	var template: CampaignData = CampaignData.new()
+	template.zones = [first, next]
+	var source: Dictionary = {"level_ratings": {"first_boss": 1},
+		"pending_zone_reveal_ids": ["next", "next", "first", "removed"]}
+	var state: CampaignData = template.create_state()
+	state.restore(source, {}, {}, PlayerData.new(), {})
+	story.check(state.pending_zone_reveal_ids == ["next"],
+		"Restoration keeps only distinct, unlocked, nonstarter islands awaiting their appearance")
+	var restored: CampaignData = template.create_state()
+	restored.restore(state.serialize(), {}, {}, PlayerData.new(), {})
+	story.check(restored.pending_zone_reveal_ids == ["next"],
+		"An unacknowledged island appearance survives a save round trip")
+	var copied: CampaignData = state.create_state()
+	copied.pending_zone_reveal_ids.clear()
+	story.check(state.pending_zone_reveal_ids == ["next"] and template.pending_zone_reveal_ids.is_empty()
+		and source.pending_zone_reveal_ids.size() == 4,
+		"Runtime appearance queues do not mutate templates, copies or parsed save data")
+	state = template.create_state()
+	state.restore({"pending_zone_reveal_ids": ["next"], "level_ratings": {}}, {}, {}, PlayerData.new(), {})
+	story.check(state.pending_zone_reveal_ids.is_empty(), "A locked island cannot acquire an appearance from corrupt saved data")
+	state.restore({"level_ratings": {"first_boss": 1}}, {}, {}, PlayerData.new(), {})
+	story.check(state.is_zone_unlocked(1) and state.pending_zone_reveal_ids.is_empty(),
+		"Older saves without an appearance queue retain unlocked islands without replaying their discovery")
 
 
 func _check_v5_migration() -> void:

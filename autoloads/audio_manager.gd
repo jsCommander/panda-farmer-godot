@@ -16,22 +16,8 @@ var _last_hover: int = 0
 func _ready() -> void:
 	super._ready()
 	crossfade_duration = PROFILE.crossfade_seconds
-	register_music(Constants.Music.MAP, PROFILE.map_music)
-	register_music(Constants.Music.BATTLE, PROFILE.battle_music)
-	register_sfx(Constants.Sfx.CLICK, PROFILE.click)
-	register_sfx(Constants.Sfx.HOVER, PROFILE.hover)
-	register_sfx(Constants.Sfx.MENU_OPEN, PROFILE.menu_open)
-	register_sfx(Constants.Sfx.MENU_CLOSE, PROFILE.menu_close)
-	for id: int in [Constants.Sfx.PURCHASE, Constants.Sfx.EQUIP]:
-		register_sfx(id, PROFILE.confirm)
-	register_sfx(Constants.Sfx.DASH, PROFILE.dash)
-	register_sfx(Constants.Sfx.SPAWN, PROFILE.landing)
-	register_sfx(Constants.Sfx.LANDING, PROFILE.landing)
-	register_sfx(Constants.Sfx.FOOTSTEP, PROFILE.footstep)
-	for id: int in [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT, Constants.Sfx.ULTIMATE,
-		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE]:
-		register_sfx(id, PROFILE.magic)
-	_register_battle_feedback(FEEDBACK)
+	_volume = FEEDBACK.volume
+	_register_audio()
 	_apply_volume("Music", SD.music_volume)
 	_apply_volume("Sfx", SD.sfx_volume)
 	muted = SD.sfx_volume == 0.0
@@ -147,15 +133,30 @@ func stop_battle_sfx() -> void:
 
 # --- Private ---
 
-func _register_battle_feedback(feedback: BattleFeedback) -> void:
-	_volume = feedback.volume
-	register_sfx(Constants.Sfx.HIT, feedback.hit_sound)
-	register_sfx(Constants.Sfx.CORRECT, feedback.correct_sound)
-	register_sfx(Constants.Sfx.BLOCK, feedback.block_sound)
-	register_sfx(Constants.Sfx.COUNTER, feedback.counter_sound)
-	register_sfx(Constants.Sfx.WIN, feedback.win_sound)
-	register_sfx(Constants.Sfx.LOSE, feedback.lose_sound)
-	register_sfx(Constants.Sfx.COIN, feedback.coin_sound)
+func _register_audio() -> void:
+	register_music(Constants.Music.MAP, PROFILE.map_music)
+	register_music(Constants.Music.BATTLE, PROFILE.battle_music)
+	register_sfx(Constants.Sfx.CLICK, PROFILE.click)
+	register_sfx(Constants.Sfx.HOVER, PROFILE.hover)
+	register_sfx(Constants.Sfx.MENU_OPEN, PROFILE.menu_open)
+	register_sfx(Constants.Sfx.MENU_CLOSE, PROFILE.menu_close)
+	for id: int in [Constants.Sfx.PURCHASE, Constants.Sfx.EQUIP]:
+		register_sfx(id, PROFILE.confirm)
+	register_sfx(Constants.Sfx.DASH, PROFILE.dash)
+	for id: int in [Constants.Sfx.SPAWN, Constants.Sfx.LANDING]:
+		register_sfx(id, PROFILE.landing)
+	register_sfx(Constants.Sfx.FOOTSTEP, PROFILE.footstep)
+	for id: int in [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT, Constants.Sfx.ULTIMATE,
+		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE, Constants.Sfx.ISLAND_CHARGE]:
+		register_sfx(id, PROFILE.magic)
+	register_sfx(Constants.Sfx.HIT, FEEDBACK.hit_sound)
+	register_sfx(Constants.Sfx.CORRECT, FEEDBACK.correct_sound)
+	register_sfx(Constants.Sfx.BLOCK, FEEDBACK.block_sound)
+	register_sfx(Constants.Sfx.COUNTER, FEEDBACK.counter_sound)
+	for id: int in [Constants.Sfx.WIN, Constants.Sfx.ISLAND_REVEAL]:
+		register_sfx(id, FEEDBACK.win_sound)
+	register_sfx(Constants.Sfx.LOSE, FEEDBACK.lose_sound)
+	register_sfx(Constants.Sfx.COIN, FEEDBACK.coin_sound)
 
 
 func _apply_volume(bus_name: String, value: float) -> void:

@@ -17,6 +17,8 @@ signal audio_toggle_requested
 signal audio_mute_changed(muted: bool)
 signal map_requested
 signal level_requested(id: String)
+signal zone_reveal_requested(zone: ZoneData)
+signal zone_reveal_completed(id: String)
 signal shop_requested
 signal loadout_requested
 signal dev_console_requested
@@ -66,6 +68,8 @@ func _get_debug_signals() -> Array[Signal]:
 		audio_mute_changed,
 		map_requested,
 		level_requested,
+		zone_reveal_requested,
+		zone_reveal_completed,
 		shop_requested,
 		loadout_requested,
 		dev_console_requested,

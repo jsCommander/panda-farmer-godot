@@ -1,9 +1,10 @@
 @tool
-class_name MapIsland extends TextureRect
+class_name MapIsland extends Control
 
 # --- Constants ---
 
 const MARKER: PackedScene = preload("res://components/ui/map/ui_level_marker.tscn")
+const REVEAL_PARTICLES: PackedScene = preload("res://components/effects/particles/scatter_particles.tscn")
 
 # --- Signals ---
 
@@ -28,16 +29,33 @@ signal level_selected(id: String)
 
 @onready var zone_name: Backplate = %ZoneName
 @onready var zone_label: Label = %Name
+@onready var island_visual: TextureRect = %IslandVisual
+@onready var reveal_material: ShaderMaterial = island_visual.material as ShaderMaterial
 
 # --- State ---
 
 var _markers: Array[LevelMarker] = []
+var _presenting_reveal: bool = false
+var _shake_strength: float = 0.0
+var _shake_time: float = 0.0
 
 # --- Lifecycle ---
 
 func _ready() -> void:
+	set_process(false)
 	set_notify_transform(true)
 	_on_points_changed()
+
+
+func _process(delta: float) -> void:
+	_shake_time += delta
+	island_visual.position = Vector2(sin(_shake_time * 67.0), cos(_shake_time * 83.0)) * _shake_strength
+	island_visual.rotation = sin(_shake_time * 53.0) * _shake_strength * 0.0008
+
+
+func _exit_tree() -> void:
+	if _presenting_reveal:
+		_stop_reveal_sfx()
 
 
 func _notification(what: int) -> void:
@@ -116,11 +134,82 @@ func set_selected(level: CampaignLevelData) -> void:
 
 
 func refresh() -> void:
-	var unlocked: bool = PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone))
+	if _presenting_reveal:
+		return
+	var unlocked: bool = PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)) \
+		and not PD.campaign.pending_zone_reveal_ids.has(zone.id)
 	# Only the alpha silhouette remains: no art details or enemy/level spoilers.
-	self_modulate = Color.WHITE if unlocked else Color.BLACK
+	_set_reveal_progress(1.0 if unlocked else 0.0)
 	for marker: LevelMarker in _markers:
 		marker.visible = unlocked
 		marker.refresh()
 	zone_label.text = zone.display_name if unlocked else Constants.HIDDEN_MAP_TITLE
 	zone_name.reset_size()
+
+
+func reveal() -> void:
+	_presenting_reveal = true
+	_shake_time = 0.0
+	island_visual.pivot_offset = size * 0.5
+	island_visual.z_index = 2
+	reveal_material.set_shader_parameter("reveal_color", zone.color.lightened(0.65))
+	_set_reveal_progress(0.0)
+	zone_name.hide()
+	set_process(true)
+	AM.play_sfx(Constants.Sfx.ISLAND_CHARGE, 0.0, 0.45)
+	var anticipation: Tween = create_tween().set_parallel(true)
+	anticipation.tween_property(island_visual, "scale", Vector2.ONE * 0.92, 0.22).set_trans(Tween.TRANS_QUAD)
+	anticipation.tween_property(self, "_shake_strength", 5.04, 0.22)
+	await anticipation.finished
+	var rise: Tween = create_tween().set_parallel(true)
+	rise.tween_property(island_visual, "scale", Vector2.ONE * 1.16, 0.95).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	rise.tween_property(self, "_shake_strength", 14.0, 0.95)
+	await rise.finished
+	AM.stop_sfx(Constants.Sfx.ISLAND_CHARGE)
+	AM.play_sfx(Constants.Sfx.ISLAND_REVEAL, 0.0, 0.55)
+	_show_reveal_particles()
+	var appearance: Tween = create_tween().set_parallel(true)
+	appearance.tween_method(_set_reveal_progress, 0.0, 1.0, 0.65).set_trans(Tween.TRANS_SINE)
+	appearance.tween_property(self, "_shake_strength", 0.0, 0.3)
+	appearance.tween_property(island_visual, "scale", Vector2.ONE, 1.1).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	await appearance.finished
+	set_process(false)
+	island_visual.position = Vector2.ZERO
+	island_visual.rotation = 0.0
+	island_visual.scale = Vector2.ONE
+	island_visual.z_index = 0
+	zone_label.text = zone.display_name
+	zone_name.reset_size()
+	zone_name.modulate.a = 0.0
+	zone_name.show()
+	var details: Tween = create_tween().set_parallel(true)
+	details.tween_property(zone_name, "modulate:a", 1.0, 0.3)
+	for marker: LevelMarker in _markers:
+		marker.refresh()
+		marker.modulate.a = 0.0
+		marker.show()
+		details.tween_property(marker, "modulate:a", 1.0, 0.3)
+	await details.finished
+	_stop_reveal_sfx()
+	_presenting_reveal = false
+
+# --- Private ---
+
+func _set_reveal_progress(value: float) -> void:
+	reveal_material.set_shader_parameter("reveal_progress", value)
+
+
+func _show_reveal_particles() -> void:
+	var pool: EffectPool = get_tree().get_first_node_in_group("effect_pool") as EffectPool
+	if pool == null:
+		return
+	var particles: ParticleEffectData = ParticleEffectData.new()
+	particles.texture = zone.particle_texture
+	particles.emission_space = island_visual.get_global_transform()
+	particles.target = particles.emission_space * Vector2(size.x * 0.5, 0.0)
+	pool.show(particles.emission_space * (size * 0.5), REVEAL_PARTICLES, particles)
+
+
+func _stop_reveal_sfx() -> void:
+	AM.stop_sfx(Constants.Sfx.ISLAND_CHARGE)
+	AM.stop_sfx(Constants.Sfx.ISLAND_REVEAL)

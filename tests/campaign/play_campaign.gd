@@ -13,6 +13,11 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
+	if OS.get_cmdline_user_args().has("--island-reveal-only"):
+		await story.reset_case("boss_opens_next_island")
+		await _check_boss_opens_next_island()
+		await story.finish()
+		return
 	await story.reset_case("select_level")
 	await _check_select_level()
 	await story.reset_case("browse_island_chain")
@@ -130,6 +135,9 @@ func _check_browse_island_chain() -> void:
 
 
 func _check_boss_opens_next_island() -> void:
+	var requested_zones: Array[String] = []
+	var record_request: Callable = func(zone: ZoneData) -> void: requested_zones.append(zone.id)
+	SB.zone_reveal_requested.connect(record_request)
 	for level: CampaignLevelData in DR.zones["forest"].levels:
 		if not level.is_boss:
 			PD.campaign.level_ratings[level.id] = 1
@@ -146,14 +154,115 @@ func _check_boss_opens_next_island() -> void:
 		"Clicking a concealed island explains the unfinished zone instead of offering Play")
 	await story.capture("next-island-locked")
 	await story.select_level("forest_boss")
+	var save_path: String = story.save_fixture()
 	await story.play_selected()
 	await story.answer()
-	await story.return_to_map()
+	var pending_save: Dictionary = SD.load_data()
+	story.check(PD.campaign.pending_zone_reveal_ids == ["robots"]
+		and pending_save.campaign.pending_zone_reveal_ids == ["robots"],
+		"The real victory persists exactly one newly unlocked island before leaving the battle")
+	story.check(requested_zones.is_empty(), "A victory queues the unlock without requesting a map animation inside the battle")
+	await story.return_to_map(false)
+	var island: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
+	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
+	var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+	var panda_position: Vector2 = panda.position
+	var island_position: Vector2 = island.position
+	var island_size: Vector2 = island.size
+	var visual: TextureRect = island.get_node("%IslandVisual") as TextureRect
+	var particle_pool: EffectPool = story.map.get_node("%EffectPool") as EffectPool
+	var original_camera_position: Vector2 = panda.global_position + camera.follow_target_offset
+	story.check(not story.marker("robots_nouns").visible
+		and island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
+		and not story.map_ui.actions.visible,
+		"The newly unlocked island stays a black silhouette and map controls are withheld during the camera approach")
+	if await story.until(func() -> bool: return visual.scale != Vector2.ONE,
+		"Camera reaches the island before its appearance effect starts"):
+		if story.check(visual.get_parent() == island and visual.size == island_size,
+			"The zone animates its own full-size artwork inside its scene"):
+			var forest_visual: TextureRect = story.map_canvas.get_node("Forest/IslandVisual") as TextureRect
+			story.check(visual.material != forest_visual.material, "Each zone owns an independent reveal material")
+			story.check(island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
+				and AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_CHARGE),
+				"The charge sound starts while the island is still a black silhouette")
+			story.check(camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
+				and not story.marker("robots_nouns").visible,
+				"The camera frames the destination without exposing its level markers early")
+			if await story.until(func() -> bool:
+				return is_equal_approx(visual.scale.x, 1.16),
+				"The black island grows beyond its authored size"):
+				story.check(not visual.position.is_zero_approx()
+					and island.position == island_position and island.size == island_size
+					and island.reveal_material.get_shader_parameter("reveal_progress") == 0.0,
+					"At its authored growth peak the black island shakes without changing map geometry")
+				await story.capture("island-reveal-anticipation")
+			var pan: InputEventPanGesture = InputEventPanGesture.new()
+			pan.position = get_viewport().get_visible_rect().size * 0.5
+			pan.delta = Vector2(100, 0)
+			get_viewport().push_input(pan, true)
+			var cancel: InputEventKey = InputEventKey.new()
+			cancel.keycode = KEY_ESCAPE
+			cancel.pressed = true
+			get_viewport().push_input(cancel, true)
+			await story.click_at(story.map_ui.shop_button.get_global_transform_with_canvas() * (story.map_ui.shop_button.size * 0.5))
+			story.check(not story.map.dialog_manager.is_open and not get_tree().paused
+				and camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
+				and panda.position == panda_position,
+				"Panning, Escape and the shop cannot interrupt the reveal or move the panda")
+			if await story.until(func() -> bool:
+				return float(island.reveal_material.get_shader_parameter("reveal_progress")) > 0.45,
+				"A radial color reveal follows the anticipation"):
+				story.check(particle_pool.active_count == 1 and not story.marker("robots_nouns").visible
+					and AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_REVEAL),
+					"The appearance burst emits sparkles and its sound while the lesson details remain concealed")
+				await story.capture("island-reveal-color")
+	await story.until(func() -> bool: return story.map_ui.actions.visible, "Opening finishes and restores map control")
+	story.check(requested_zones == ["robots"], "PD requests the newly opened zone through SB exactly once when the map is ready")
+	story.check(PD.campaign.pending_zone_reveal_ids.is_empty()
+		and SD.load_data().campaign.pending_zone_reveal_ids.is_empty()
+		and island.position == island_position and island.size == island_size and island.scale == Vector2.ONE
+		and visual.position == Vector2.ZERO and visual.scale == Vector2.ONE and is_zero_approx(visual.rotation)
+		and island.reveal_material.get_shader_parameter("reveal_progress") == 1.0 and island.zone_label.text == island.zone.display_name
+		and camera.global_position.distance_to(original_camera_position) < 1.0 and camera.zoom == Vector2.ONE
+		and panda.position == panda_position,
+		"The reveal is acknowledged in the isolated save, restores authored geometry and returns the camera without moving the panda")
 	await story.select_level("robots_nouns")
 	story.check(PD.campaign.level_ratings["forest_boss"] == 3 and story.marker("robots_nouns").visible
 		and not story.map_ui.level_card.play_button.disabled,
 		"Finishing the zone opens the next island through the actual result and map controls")
 	await story.capture("next-island-unlocked")
+	await story.open_shop()
+	await story.close_shop()
+	story.check(not save_path.is_empty(), "Reveal persistence used an explicitly isolated fixture")
+	var restored: Dictionary = SD.load_data()
+	SD.enabled = false
+	SD.save_path = SD.SAVE_PATH
+	await story.reset_case("reopen_revealed_island")
+	PD.restore(restored)
+	await story.open_map()
+	island = story.map_canvas.get_node("Robots") as MapIsland
+	story.check(PD.campaign.pending_zone_reveal_ids.is_empty() and island.reveal_material.get_shader_parameter("reveal_progress") == 1.0
+		and story.marker("robots_nouns").visible and story.map_ui.actions.visible and requested_zones == ["robots"],
+		"Reloading the acknowledged unlock keeps the island visible without replaying its cinematic")
+	await story.reset_case("interrupt_island_appearance")
+	PD.restore(pending_save)
+	await story.open_map(false)
+	island = story.map_canvas.get_node("Robots") as MapIsland
+	await story.until(func() -> bool: return island.island_visual.scale != Vector2.ONE,
+		"An unacknowledged saved unlock starts its appearance on a fresh map")
+	story.check(PD.campaign.pending_zone_reveal_ids == ["robots"] and not story.map_ui.actions.visible,
+		"An in-progress appearance is not acknowledged early")
+	await story.reset_case("resume_island_appearance")
+	story.check(not AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_CHARGE)
+		and not AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_REVEAL),
+		"Removing a map during its cinematic releases both island sounds")
+	PD.restore(pending_save)
+	await story.open_map()
+	story.check(PD.campaign.pending_zone_reveal_ids.is_empty() and story.marker("robots_nouns").visible
+		and PD.player.money == pending_save.player.money and PD.campaign.level_ratings["forest_boss"] == 3
+		and requested_zones == ["robots", "robots", "robots"],
+		"An interrupted appearance completes on reload without granting rewards again")
+	SB.zone_reveal_requested.disconnect(record_request)
 
 
 func _check_follow_direct_interisland_route() -> void:

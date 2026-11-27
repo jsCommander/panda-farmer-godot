@@ -17,6 +17,7 @@ signal level_selected(id: String)
 
 var points: Array[MapPointData] = []
 var _islands: Array[MapIsland] = []
+var _islands_by_id: Dictionary[String, MapIsland] = {}
 
 # --- Lifecycle ---
 
@@ -40,6 +41,7 @@ func _ready() -> void:
 		assert(islands.has(zone.id), "Missing map island: %s" % zone.id)
 		var island: MapIsland = islands[zone.id]
 		_islands.append(island)
+		_islands_by_id[zone.id] = island
 		island.level_selected.connect(level_selected.emit)
 		if Engine.is_editor_hint():
 			island.item_rect_changed.connect(_on_layout_changed)
@@ -58,6 +60,10 @@ func _on_layout_changed() -> void:
 	connections.configure(points)
 
 # --- Public ---
+
+func island_for_zone(id: String) -> MapIsland:
+	return _islands_by_id[id]
+
 
 func level_at(point: Vector2) -> CampaignLevelData:
 	for island: MapIsland in _islands:

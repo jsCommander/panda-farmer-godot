@@ -114,6 +114,8 @@ static func _valid_structure(data: Dictionary) -> bool:
 	for field: String in ["question_progress", "topic_last_practiced_at"]:
 		if player.has(field) and not player[field] is Dictionary:
 			return false
+	if campaign.has("pending_zone_reveal_ids") and not _string_array(campaign.pending_zone_reveal_ids):
+		return false
 	return true
 
 

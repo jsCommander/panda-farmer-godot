@@ -22,8 +22,16 @@ func _ready() -> void:
 	SB.save_export_requested.connect(_on_save_export_requested)
 	SB.save_import_preview_requested.connect(_on_save_import_preview_requested)
 	SB.save_import_requested.connect(_on_save_import_requested)
+	SB.zone_reveal_completed.connect(_on_zone_reveal_completed)
 
 # --- Handlers ---
+
+func _on_zone_reveal_completed(id: String) -> void:
+	if not campaign.pending_zone_reveal_ids.has(id):
+		return
+	campaign.pending_zone_reveal_ids.erase(id)
+	_commit()
+
 
 func _on_learning_progress_completed(progress: Dictionary) -> void:
 	player.set_learning_progress(progress)
@@ -171,6 +179,12 @@ func _on_save_import_requested(data: Dictionary) -> void:
 
 # --- Public ---
 
+func request_next_zone_reveal() -> void:
+	if campaign.pending_zone_reveal_ids.is_empty():
+		return
+	SB.zone_reveal_requested.emit(DR.zone_by_id(campaign.pending_zone_reveal_ids.front()))
+
+
 func serialize() -> Dictionary:
 	return {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
 
@@ -244,8 +258,7 @@ func complete_battle(battle: BattleLevel, level_id: String) -> bool:
 	claim_enemy_money(battle, level_id)
 	battle.reward.claimed = true
 	player.money = CampaignBalance.money_after_reward(player.money, battle.reward.money)
-	campaign.level_ratings[level_id] = CampaignBalance.best_rating(campaign.level_ratings.get(level_id, 0), battle.reward.stars)
-	campaign.last_level_id = level_id
+	campaign.record_level_result(level_id, battle.reward.stars)
 	campaign.refresh_unlocks(DR.items, DR.skills)
 	_commit()
 	return true

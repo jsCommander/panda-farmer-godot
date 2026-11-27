@@ -61,6 +61,9 @@ python3 tests/godot_diagnostics_test.py --scene tests/battle/play_combat.tscn
 
 Режимы отдельных сценариев:
 
+- `play_campaign`: `--island-reveal-only` — открытие острова после победы,
+  блокировка и возврат управления, сохранение и возобновление показа;
+  `--normal-speed --output=<каталог>` сохраняет кадры анимации;
 - `play_combat`: `--particles-only` — частицы и связанные анимации;
   `--vfx-review-only` — представление боевых эффектов.
   `--normal-speed --output=<каталог>` сохраняет кадры показа;

@@ -5,3 +5,4 @@ class_name ZoneData extends BaseGameData
 @export var display_name: String
 @export var color: Color = Color.WHITE
 @export var levels: Array[CampaignLevelData] = []
+@export var particle_texture: Texture2D

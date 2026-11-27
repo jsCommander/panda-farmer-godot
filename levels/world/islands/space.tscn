@@ -1,7 +1,8 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_island.gd" id="island"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/space.tres" id="zone"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/space.png" id="art"]
+[ext_resource type="Material" path="res://resources/island_reveal.tres" id="reveal_material"]
 [ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_world_backplate.tscn" id="label"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/space_nouns.tres" id="nouns"]
@@ -47,15 +48,26 @@ script = ExtResource("point")
 position = Vector2(1310, 490)
 level = ExtResource("boss")
 
-[node name="Space" type="TextureRect"]
+[node name="Space" type="Control"]
 offset_right = 1500.0
 offset_bottom = 820.0
 mouse_filter = 2
-texture = ExtResource("art")
-expand_mode = 1
 script = ExtResource("island")
 zone = ExtResource("zone")
 points = Array[ExtResource("point")]([SubResource("Point_Highlands"), SubResource("Point_SpaceAdjectives"), SubResource("Point_SpaceVerbs"), SubResource("Point_SpaceMath"), SubResource("Point_SpaceQuiz"), SubResource("Point_SpaceGaps"), SubResource("Point_SpaceBoss")])
+
+[node name="IslandVisual" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = ExtResource("reveal_material")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("art")
+expand_mode = 1
 
 [node name="ZoneName" parent="." instance=ExtResource("label")]
 unique_name_in_owner = true

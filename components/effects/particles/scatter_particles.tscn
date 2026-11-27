@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game_kit/components/particle_effect/particle_effect.gd" id="script"]
+[ext_resource type="ParticleProcessMaterial" path="res://resources/particles/scatter.tres" id="motion"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="sparkle"]
+
+[node name="ScatterParticles" type="Node2D"]
+z_index = 10
+script = ExtResource("script")
+
+[node name="Emitter" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
+emitting = false
+amount = 52
+lifetime = 1.1
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+fixed_fps = 0
+texture = ExtResource("sparkle")
+visibility_rect = Rect2(-800, -700, 1600, 1400)
+process_material = ExtResource("motion")

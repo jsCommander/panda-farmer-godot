@@ -19,6 +19,7 @@ func _run() -> void:
 	_check_whole_hp_rounding()
 	_check_shield_after_defense()
 	_check_keep_best_rating()
+	_check_new_island_is_queued_once()
 	_check_reward_for_accuracy()
 	_check_effect_budgets()
 	_check_summon_slot()
@@ -170,6 +171,35 @@ func _check_whole_hp_rounding() -> void:
 func _check_keep_best_rating() -> void:
 	story.check(CampaignBalance.best_rating(3, 1) == 3, "A one-star replay cannot replace an existing three-star result")
 	story.check(CampaignBalance.best_rating(1, 2) == 2, "A better replay improves the stored result")
+
+
+func _check_new_island_is_queued_once() -> void:
+	var lesson: CampaignLevelData = CampaignLevelData.new()
+	lesson.id = "lesson"
+	var boss: CampaignLevelData = CampaignLevelData.new()
+	boss.id = "boss"
+	boss.is_boss = true
+	var next_lesson: CampaignLevelData = CampaignLevelData.new()
+	next_lesson.id = "next_lesson"
+	var first: ZoneData = ZoneData.new()
+	first.id = "first"
+	first.levels = [lesson, boss]
+	var next: ZoneData = ZoneData.new()
+	next.id = "next"
+	next.levels = [next_lesson]
+	var campaign: CampaignData = CampaignData.new()
+	campaign.zones = [first, next]
+	campaign.record_level_result("lesson", 1)
+	story.check(campaign.pending_zone_reveal_ids.is_empty(), "An ordinary lesson cannot queue a still-locked island")
+	campaign.record_level_result("boss", 3)
+	story.check(campaign.pending_zone_reveal_ids == ["next"] and campaign.last_level_id == "boss",
+		"Finishing the last prerequisite queues exactly the newly unlocked island")
+	campaign.record_level_result("boss", 1)
+	story.check(campaign.pending_zone_reveal_ids == ["next"] and campaign.level_ratings["boss"] == 3,
+		"A replay neither duplicates a pending island appearance nor lowers its prerequisite rating")
+	campaign.pending_zone_reveal_ids.clear()
+	campaign.record_level_result("boss", 3)
+	story.check(campaign.pending_zone_reveal_ids.is_empty(), "A replay cannot requeue an already revealed island")
 
 
 func _check_effect_budgets() -> void:

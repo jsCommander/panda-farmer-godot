@@ -132,13 +132,15 @@ func prepare_single_wave(level_id: String, enemies: Array[EnemyData], reward_mon
 	DR.levels[level_id] = prepared
 
 
-func open_map() -> void:
+func open_map(wait_for_reveal: bool = true) -> void:
 	map = load(Constants.MAP_SCENE).instantiate() as BaseLevel
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	map_ui = map.get_node("%UI") as MapUI
 	map_canvas = map.get_node("%MapWorld") as MapCanvas
 	await frames()
+	if wait_for_reveal:
+		await until(func() -> bool: return map_ui.actions.visible, "Map finishes any pending island reveal")
 
 
 func marker(id: String) -> LevelMarker:
@@ -289,7 +291,7 @@ func result_dialog() -> BattleResultDialog:
 	return battle.dialog_manager.current_dialog as BattleResultDialog
 
 
-func return_to_map() -> void:
+func return_to_map(wait_for_reveal: bool = true) -> void:
 	var dialog: BattleResultDialog = result_dialog()
 	if not check(dialog != null, "Finished battle shows its result dialog"):
 		return
@@ -302,6 +304,8 @@ func return_to_map() -> void:
 	map_ui = map.get_node("%UI") as MapUI
 	map_canvas = map.get_node("%MapWorld") as MapCanvas
 	await frames()
+	if wait_for_reveal:
+		await until(func() -> bool: return map_ui.actions.visible, "Map returns control after any island reveal")
 
 
 func save_fixture() -> String:

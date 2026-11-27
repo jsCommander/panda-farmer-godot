@@ -8,8 +8,11 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ice_quiz.tres" id="quiz"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ice_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ice_boss.tres" id="boss"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="particle_texture"]
+
 [resource]
 script = ExtResource("data")
+particle_texture = ExtResource("particle_texture")
 id = "ice"
 display_name = "Курорт «Дубак»"
 color = Color(0.39, 0.78, 0.94, 1)

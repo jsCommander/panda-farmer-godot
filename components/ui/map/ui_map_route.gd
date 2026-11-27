@@ -26,7 +26,8 @@ func _draw() -> void:
 		var next: MapPointData = _points[index + 1]
 		if not Engine.is_editor_hint():
 			var zone: ZoneData = DR.zone_for_level(next.level.id)
-			if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
+			if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)) \
+					or PD.campaign.pending_zone_reveal_ids.has(zone.id):
 				continue
 		var unlocked: bool = Engine.is_editor_hint() or PD.campaign.is_level_unlocked(next.level.id)
 		# Stop outside both illustrated rims; no dots show through their padding.

@@ -6,6 +6,7 @@ class_name CampaignData extends BaseGameData
 @export var zones: Array[ZoneData] = []
 
 @export var visited_zone_ids: Array[String] = []
+@export var pending_zone_reveal_ids: Array[String] = []
 @export var encountered_enemy_ids: Array[String] = []
 @export var unlocked_item_ids: Array[String] = []
 @export var owned_item_ids: Array[String] = []
@@ -30,6 +31,8 @@ func validate() -> PackedStringArray:
 		if ids.has(zone.id):
 			errors.append("Duplicate zone: %s" % zone.id)
 		ids[zone.id] = true
+		if zone.particle_texture == null:
+			errors.append("Zone requires a reveal particle texture: %s" % zone.id)
 		if zone.levels.is_empty():
 			errors.append("Zone requires levels: %s" % zone.id)
 		for level: CampaignLevelData in zone.levels:
@@ -94,6 +97,7 @@ func create_state() -> CampaignData:
 	result.title = title
 	result.zones = zones.duplicate()
 	result.visited_zone_ids = visited_zone_ids.duplicate()
+	result.pending_zone_reveal_ids = pending_zone_reveal_ids.duplicate()
 	result.encountered_enemy_ids = encountered_enemy_ids.duplicate()
 	result.unlocked_item_ids = unlocked_item_ids.duplicate()
 	result.owned_item_ids = owned_item_ids.duplicate()
@@ -136,6 +140,10 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 	for level: CampaignLevelData in all_levels():
 		level_ratings[level.id] = SaveUtils.safe_int(ratings.get(level.id), defaults.get(level.id, 0), 0, 3)
 	refresh_unlocks(items, skills)
+	# Optional in older saves: only newly earned unlocks need a presentation.
+	pending_zone_reveal_ids = SaveUtils.known_ids(data.get("pending_zone_reveal_ids", []), zone_ids)
+	pending_zone_reveal_ids = pending_zone_reveal_ids.filter(func(zone_id: String) -> bool:
+		return zone_ids.find(zone_id) > 0 and is_zone_unlocked(zone_ids.find(zone_id)))
 	var saved_level: Variant = data.get("last_level_id", last_level_id)
 	var level_ids: Array[String] = []
 	for level: CampaignLevelData in all_levels():
@@ -147,10 +155,23 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 
 func serialize() -> Dictionary:
 	return {"id": id, "visited_zone_ids": visited_zone_ids.duplicate(),
+		"pending_zone_reveal_ids": pending_zone_reveal_ids.duplicate(),
 		"encountered_enemy_ids": encountered_enemy_ids.duplicate(),
 		"unlocked_item_ids": unlocked_item_ids.duplicate(), "owned_item_ids": owned_item_ids.duplicate(),
 		"unlocked_skill_ids": unlocked_skill_ids.duplicate(), "owned_skill_ids": owned_skill_ids.duplicate(),
 		"level_ratings": level_ratings.duplicate(), "last_level_id": last_level_id}
+
+
+func record_level_result(level_id: String, stars: int) -> void:
+	var locked_zones: Array[int] = []
+	for index: int in range(1, zones.size()):
+		if not is_zone_unlocked(index):
+			locked_zones.append(index)
+	level_ratings[level_id] = CampaignBalance.best_rating(level_ratings.get(level_id, 0), stars)
+	last_level_id = level_id
+	for index: int in locked_zones:
+		if is_zone_unlocked(index):
+			pending_zone_reveal_ids.append(zones[index].id)
 
 
 func refresh_unlocks(items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData]) -> void:

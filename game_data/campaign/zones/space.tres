@@ -9,8 +9,11 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/space_gaps.tres" id="l_gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/space_boss.tres" id="l6"]
 
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="particle_texture"]
+
 [resource]
 script = ExtResource("zone")
+particle_texture = ExtResource("particle_texture")
 id = "space"
 display_name = "Космическая экспедиция"
 color = Color(0.52, 0.43, 0.67, 1)

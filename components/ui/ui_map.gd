@@ -50,6 +50,13 @@ func _on_save_failed(reason: String) -> void:
 
 # --- Public ---
 
+func set_cinematic_active(active: bool) -> void:
+	actions.visible = not active
+	panda_status.visible = not active
+	if active:
+		get_viewport().gui_release_focus()
+
+
 func is_level_preview_visible() -> bool:
 	return preview_layout.visible
 

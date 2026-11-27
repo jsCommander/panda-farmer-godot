@@ -28,6 +28,23 @@ func _notification(what: int) -> void:
 
 # --- Public ---
 
+func frame_island(bounds: Rect2) -> void:
+	var available: Vector2 = get_viewport_rect().size / (bounds.size * 1.4)
+	var framing_zoom: float = minf(1.05, minf(available.x, available.y))
+	await move_view(bounds.get_center(), Vector2.ONE * framing_zoom)
+
+
+func move_view(point: Vector2, target_zoom: Vector2) -> void:
+	cancel_pointer()
+	set_idle()
+	var movement: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	movement.tween_property(self, "global_position", point, 0.85)
+	movement.tween_property(self, "zoom", target_zoom, 0.85)
+	await movement.finished
+	reset_smoothing()
+	force_update_scroll()
+
+
 func snap_to_target() -> void:
 	cancel_pointer()
 	set_idle()
