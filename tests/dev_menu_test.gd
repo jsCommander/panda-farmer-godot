@@ -262,10 +262,10 @@ func _check_pause_menu(level: BaseLevel) -> void:
 	for button: Button in buttons:
 		if button.is_visible_in_tree():
 			captions.append(button.text)
-	var expected: Array[String] = ["Продолжить", "Выйти из игры"]
+	var expected: Array[String] = ["Продолжить", "Импорт / экспорт", "Выйти из игры"]
 	if level.in_battle:
-		expected = ["Продолжить", "Начать заново", "На карту", "Выйти из игры"]
-	_check(buttons.size() == 4 and captions == expected, "The pause menu contains only resume, battle navigation and exit actions")
+		expected = ["Продолжить", "Начать заново", "На карту", "Импорт / экспорт", "Выйти из игры"]
+	_check(buttons.size() == 5 and captions == expected, "The pause menu contains resume, battle navigation, save transfer and exit actions")
 	_check(get_viewport().get_visible_rect().encloses((pause.get_node("Panel") as Control).get_global_rect()),
 		"All pause controls fit the viewport")
 	_capture("pause-battle" if level.in_battle else "pause-map")

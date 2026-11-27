@@ -1,0 +1,199 @@
+extends Node
+
+# --- @onready ---
+
+@onready var story: ScenarioFixture = %Fixture
+
+# --- State ---
+
+var _external_paths: Array[String] = []
+
+# --- Lifecycle ---
+
+func _ready() -> void:
+	if story.safe:
+		_run.call_deferred()
+
+# --- Private ---
+
+func _run() -> void:
+	await story.reset_case("transfer_profile")
+	await _check_transfer()
+	SD.enabled = false
+	await story.reset_case("battle_import_guard")
+	await _check_battle_guard()
+	for path: String in _external_paths:
+		if FileAccess.file_exists(path):
+			story.check(DirAccess.remove_absolute(path) == OK, "Remove only this scenario's external transfer fixture")
+	await story.finish()
+
+
+func _check_transfer() -> void:
+	PD.player.money = 135
+	PD.campaign.owned_item_ids.append("rootbreaker")
+	PD.player.equipment_slot("hand").item_id = "rootbreaker"
+	PD.campaign.owned_skill_ids.append("mage_lightning")
+	PD.player.skill_slot("attack").skill = DR.skills["mage_lightning"]
+	PD.campaign.level_ratings["forest_nouns"] = 3
+	PD.campaign.encountered_enemy_ids.append("forest_goblin")
+	PD.campaign.last_level_id = "forest_adjectives"
+	var progress: QuestionProgress = QuestionProgress.new()
+	progress.restore({"shown_count": 5, "correct_count": 3, "last_checked_at": 123})
+	PD.player.question_progress["forest_nouns.apple"] = progress
+	PD.player.topic_last_practiced_at["forest_nouns"] = 123
+	SD.music_volume = 0.31
+	SD.sfx_volume = 0.63
+	story.refresh_player()
+	var path: String = story.save_fixture()
+	if path.is_empty():
+		return
+	await story.open_map()
+	story.check(SD.save_data(PD.serialize()) == OK, "Write the source profile only to its isolated fixture")
+	var original: Dictionary = PD.serialize()
+	var original_file: String = FileAccess.get_file_as_string(path)
+	var dialog: SaveTransferDialog = await _open_section()
+	await story.capture("save-transfer-section")
+	_check_layout(dialog)
+	var exported: String = path.trim_suffix(".json") + "_export.json"
+	_write_fixture(exported, "{}")
+	await _select_file(dialog, exported, true)
+	var result: Dictionary = SD.read_import(exported)
+	var exported_file: String = FileAccess.get_file_as_string(exported)
+	story.check(result.error.is_empty() and result.data == JSON.parse_string(JSON.stringify(original)), "Export includes wallet, purchases, assignments, ratings, codex and learning history in parsed JSON types")
+	story.check(dialog.feedback.text == "Сохранение экспортировано в JSON." and PD.serialize() == original
+		and FileAccess.get_file_as_string(path) == original_file, "Successful export reports completion without changing live or saved progress")
+	story.check(SD.export_data(path, original) == ERR_INVALID_PARAMETER
+		and FileAccess.get_file_as_string(path) == original_file, "Export cannot overwrite the active internal save")
+	await story.capture("save-export-complete")
+	# Simulate a clean installation before importing the exported progress.
+	PD.restore({})
+	story.refresh_player()
+	story.check(SD.save_data(PD.serialize()) == OK, "A fresh target installation writes only the same isolated fixture")
+	var fresh: Dictionary = PD.serialize()
+	var fresh_file: String = FileAccess.get_file_as_string(path)
+	var imported: String = path.trim_suffix(".json") + "_import.json"
+	_write_fixture(imported, JSON.stringify({"version": SaveMigration.SAVE_VERSION + 1}))
+	await _select_file(dialog, imported, false)
+	story.check(dialog.feedback.visible and dialog.feedback.text.contains("Неизвестная версия") and not dialog.preview.visible
+		and PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file,
+		"An unsupported import shows a recoverable error without offering replacement or changing progress")
+	await story.capture("save-import-rejected")
+	var legacy: Dictionary = original.duplicate(true)
+	legacy.version = 9
+	var imported_text: String = JSON.stringify(legacy)
+	_write_fixture(imported, imported_text)
+	await _select_file(dialog, imported, false)
+	story.check(dialog.preview.visible and dialog.summary.text.contains("V9 → V10") and dialog.summary.text.contains("135")
+		and PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file,
+		"Import previews the detected format and wallet without replacing the target profile")
+	_check_layout(dialog)
+	await story.capture("save-import-confirmation")
+	await story.click(dialog.cancel_button)
+	story.check(not dialog.preview.visible and PD.serialize() == fresh, "Cancelling import preserves the target profile")
+	await story.click(dialog.back_button)
+	story.check(story.map.dialog_manager.current_dialog != null and get_tree().paused, "Back returns to the pause menu through DialogManager")
+	await story.click(story.map.dialog_manager.current_dialog.get_node("%ResumeButton") as Button)
+	story.check(not get_tree().paused and story.map.menu_button.has_focus(), "Resume restores map input and focus")
+	dialog = await _open_section()
+	await _select_file(dialog, imported, false)
+	if OS.get_cmdline_user_args().has("--failure-paths"):
+		SD.save_path = path + ".missing/progress.json"
+		await story.click(dialog.confirm_button)
+		story.check(PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file
+			and dialog.feedback.text.contains("Не удалось сохранить импорт"), "A failed write preserves the live profile and the target's existing save")
+		SD.save_path = path
+	await story.click(dialog.confirm_button)
+	await story.until(func() -> bool: return get_tree().current_scene != story.map, "Confirmed import rebuilds the map for the imported profile")
+	story.map = get_tree().current_scene as BaseLevel
+	await story.frames()
+	story.check(story.map != null and not story.map.dialog_manager.is_open and not get_tree().paused
+		and PD.selected_level_id.is_empty() and PD.selected_zone_id.is_empty(), "Imported progress opens a playable map without stale modal or level selection")
+	var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, DR.items)
+	story.check(PD.serialize() == original and PD.effective_stats.strength == expected_stats.strength
+		and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,
+		"Confirmed transfer restores every serialized field and recalculates equipment stats")
+	story.check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(original))
+		and FileAccess.get_file_as_string(path + ".bak") == fresh_file, "Import persists V10 while retaining the target's previous progress as backup")
+	story.check(FileAccess.get_file_as_string(imported) == imported_text and FileAccess.get_file_as_string(exported) == exported_file,
+		"Import leaves its source file and exported backup unchanged")
+	story.check(is_equal_approx(SD.music_volume, 0.31) and is_equal_approx(SD.sfx_volume, 0.63), "Transfer keeps device-local audio settings")
+	await story.capture("save-imported-map")
+
+
+func _check_battle_guard() -> void:
+	await story.start_battle(StoryBattle.training())
+	story.map = story.battle
+	var original: Dictionary = PD.serialize()
+	var turns: int = story.battle.turns
+	var dialog: SaveTransferDialog = await _open_section()
+	story.check(dialog.import_button.disabled and dialog.battle_notice.visible and not dialog.export_button.disabled,
+		"The battle menu allows exporting campaign progress but disables import")
+	var errors: Array[String] = []
+	SB.save_import_completed.connect(func(message: String) -> void: errors.append(message))
+	SB.save_import_requested.emit(original)
+	story.check(errors.size() == 1 and errors[0].contains("во время боя") and PD.serialize() == original,
+		"The state owner rejects import during battle even if the UI is bypassed")
+	_check_layout(dialog)
+	await story.capture("save-battle-import-disabled")
+	await story.click(dialog.back_button)
+	await story.click(story.map.dialog_manager.current_dialog.get_node("%ResumeButton") as Button)
+	await story.battle_idle()
+	story.check(story.battle.turns == turns, "Browsing transfer tools never advances or replaces the active attempt")
+
+
+func _open_section() -> SaveTransferDialog:
+	await story.click(story.map.menu_button)
+	await story.click(story.map.dialog_manager.current_dialog.get_node("%SavesButton") as Button)
+	var dialog: SaveTransferDialog = story.map.dialog_manager.current_dialog as SaveTransferDialog
+	if story.check(dialog != null, "The pause menu opens save transfer through the existing DialogManager"):
+		dialog.file_dialog.use_native_dialog = false
+	return dialog
+
+
+func _select_file(dialog: SaveTransferDialog, path: String, exporting: bool) -> void:
+	dialog.file_dialog.current_dir = path.get_base_dir()
+	if not story.check(dialog.file_dialog.current_dir == path.get_base_dir(), "The picker uses only this scenario's isolated fixture directory"):
+		return
+	await story.click(dialog.export_button if exporting else dialog.import_button)
+	var picker: FileDialog = dialog.file_dialog
+	if not story.check(picker.visible, "The real file picker opens"):
+		return
+	var input: LineEdit = picker.get_line_edit()
+	input.clear()
+	input.insert_text_at_caret(path.get_file())
+	_accept_picker(picker)
+	await story.frames()
+	for child: Node in picker.get_children(true):
+		if child is ConfirmationDialog and (child as ConfirmationDialog).visible:
+			story.check(true, "Overwriting the exported fixture requires file-picker confirmation")
+			_accept_picker(child as ConfirmationDialog)
+			await story.frames()
+	await story.until(func() -> bool: return not picker.visible, "Selecting the JSON file closes the file picker")
+
+
+func _accept_picker(window: AcceptDialog) -> void:
+	window.get_ok_button().grab_focus()
+	for pressed: bool in [true, false]:
+		var event: InputEventKey = InputEventKey.new()
+		event.keycode = KEY_SPACE
+		event.pressed = pressed
+		window.push_input(event)
+
+
+func _write_fixture(path: String, text: String) -> void:
+	if not _external_paths.has(path):
+		if not story.check(not FileAccess.file_exists(path), "External transfer fixtures never overwrite an existing user file"):
+			return
+		_external_paths.append(path)
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if story.check(file != null, "Open only this scenario's external JSON fixture"):
+		file.store_string(text)
+		file.close()
+
+
+func _check_layout(dialog: SaveTransferDialog) -> void:
+	var viewport: Rect2 = get_viewport().get_visible_rect()
+	story.check(viewport.encloses((dialog.get_node("Margin/Panel") as Control).get_global_rect()), "Transfer content fits the visible viewport")
+	for button: Button in [dialog.export_button, dialog.import_button, dialog.back_button, dialog.confirm_button, dialog.cancel_button]:
+		if button.is_visible_in_tree():
+			story.check(viewport.encloses(button.get_global_rect()), "Transfer action remains on screen: " + button.text)

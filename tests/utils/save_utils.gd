@@ -25,6 +25,7 @@ func _run() -> void:
 	_check_restore_reclassified_pet_enhancement()
 	_check_learning_history()
 	_check_versions()
+	_check_import_boundaries()
 	await story.finish()
 
 
@@ -83,6 +84,9 @@ func _check_v5_migration() -> void:
 	story.check(migrated.campaign.level_ratings == {"forest_nouns": 3}
 		and migrated.campaign.last_level_id == "robots_nouns", "Migration keeps completed lessons and renames the last location")
 	story.check(saved == before, "Migration does not modify its parsed input")
+	var imported: Dictionary = SaveUtils.prepare_import(saved, player, campaign, {item.id: item}, {lightning.id: lightning}, {})
+	story.check(imported.error.is_empty() and imported.source_version == 5 and imported.data.version == SaveMigration.SAVE_VERSION
+		and imported.data.player.money == 123, "The external import boundary also accepts and migrates the distinct flat V5 schema")
 	v6.campaign.owned_item_ids.clear()
 	story.check(saved.owned_cosmetics == ["rootbreaker"], "The V6 result owns its arrays independently from the V5 source")
 
@@ -273,6 +277,35 @@ func _check_versions() -> void:
 		story.check(not SaveMigration.is_supported_save(saved)
 			and SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {}, {}, {}).is_empty(),
 			"Unsupported versions and malformed sections cannot be migrated: " + str(saved))
+
+
+func _check_import_boundaries() -> void:
+	var player: PlayerData = PlayerData.new()
+	player.money = 123
+	var campaign: CampaignData = CampaignData.new()
+	campaign.id = "transfer_fixture"
+	var source: Dictionary = {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
+	var parsed: Dictionary = SaveUtils.parse_json(SaveUtils.export_json(source))
+	story.check(parsed.error.is_empty() and parsed.data == JSON.parse_string(JSON.stringify(source)), "Transfer JSON retains the complete profile in parsed JSON types")
+	for text: String in ["{broken", "[]", " ".repeat(SaveUtils.MAX_FILE_BYTES + 1)]:
+		var invalid: Dictionary = SaveUtils.parse_json(text)
+		story.check(not invalid.error.is_empty() and invalid.data.is_empty(), "Invalid JSON, non-object roots and oversized input report recoverable import errors")
+	var prepared: Dictionary = SaveUtils.prepare_import(parsed.data, player, campaign, {}, {}, {})
+	story.check(prepared.error.is_empty() and prepared.data == source and prepared.source_version == SaveMigration.SAVE_VERSION,
+		"A current transfer normalizes without changing its wallet or format")
+	var invalid: Dictionary = source.duplicate(true)
+	invalid.player.money = -1
+	story.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.is_empty(), "A corrupt wallet cannot replace progress through import")
+	invalid = source.duplicate(true)
+	invalid.player.skill_slots = [{"slot_id": "attack", "skill_id": ""}, {"slot_id": "attack", "skill_id": ""}]
+	story.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.is_empty(), "Duplicate slot assignments are rejected at the import boundary")
+	invalid = source.duplicate(true)
+	invalid.campaign.id = "another_campaign"
+	story.check(SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.contains("другой кампании"), "A different campaign requires rejection, not a silent progress reset")
+	invalid = source.duplicate(true)
+	invalid.player.question_progress = []
+	story.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.is_empty(), "Import does not silently discard a malformed learning-history section")
+	story.check(source.player.money == 123 and source.player.skill_slots.is_empty(), "Transfer validation leaves its source unchanged")
 
 
 func _check_v8_skill_migration() -> void:

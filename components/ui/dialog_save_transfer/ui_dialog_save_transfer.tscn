@@ -1,0 +1,119 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+
+[sub_resource type="Theme" id="file_picker_theme"]
+Label/colors/font_color = Color(0.92, 0.94, 0.92, 1)
+
+[node name="SaveTransferDialog" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 220
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 220
+theme_override_constants/margin_bottom = 48
+mouse_filter = 2
+
+[node name="Panel" parent="Margin" instance=ExtResource("backplate")]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+content_padding = Vector2(36, 24)
+
+[node name="Content" type="VBoxContainer" parent="Margin/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Margin/Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+text = "Импорт / экспорт"
+
+[node name="Description" type="Label" parent="Margin/Panel/Content"]
+layout_mode = 2
+text = "Сохраните прогресс в JSON-файл или перенесите его с другого устройства. Монеты, покупки, экипировка, результаты, кодекс и история обучения входят в сохранение. Настройки звука остаются на устройстве."
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ExportButton" type="Button" parent="Margin/Panel/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Экспорт в JSON"
+
+[node name="ImportButton" type="Button" parent="Margin/Panel/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Импорт из JSON"
+
+[node name="BattleNotice" type="Label" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Во время боя доступен только экспорт прогресса кампании, без текущей попытки. Для импорта вернитесь на карту."
+autowrap_mode = 3
+
+[node name="Preview" type="VBoxContainer" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Summary" type="Label" parent="Margin/Panel/Content/Preview"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ConfirmActions" type="HBoxContainer" parent="Margin/Panel/Content/Preview"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CancelButton" type="Button" parent="Margin/Panel/Content/Preview/ConfirmActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Отмена"
+
+[node name="ConfirmButton" type="Button" parent="Margin/Panel/Content/Preview/ConfirmActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Заменить прогресс"
+
+[node name="Feedback" type="Label" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+text = "Назад в меню"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Сохранение JSON"
+size = Vector2i(1500, 850)
+access = 2
+filters = PackedStringArray("*.json;Сохранения JSON;application/json")
+use_native_dialog = true
+theme = SubResource("file_picker_theme")
