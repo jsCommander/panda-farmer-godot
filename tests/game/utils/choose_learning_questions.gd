@@ -20,6 +20,7 @@ func _run() -> void:
 	_check_revealed_answers()
 	_check_topic_validation()
 	_check_context_prompt_language()
+	_check_answer_language()
 	_check_topic_tags()
 	_check_new_questions_first()
 	_check_weighted_practice()
@@ -253,6 +254,23 @@ func _check_context_prompt_language() -> void:
 	topic.questions[0].text = "A red ___ grows on the tree. Выбери фрукт."
 	story.check(not topic.validate().is_empty(),
 		"A Russian hint does not make an English context sentence suitable for a Russian-speaking learner")
+
+
+func _check_answer_language() -> void:
+	var question: LearningQuestion = LearningQuestion.new()
+	question.id = "quiz_bird"
+	question.text = "Кто вьёт гнездо?"
+	question.correct_answer = "A bird"
+	story.check(question.validate().is_empty(), "A Russian quiz question accepts an English answer")
+	question.correct_answer = "Птица"
+	story.check(question.validate() == PackedStringArray([
+		"Question quiz_bird must use an English or numeric answer, not Russian."]),
+		"A Russian quiz answer is rejected with its permanent question ID")
+	question.correct_answer = "A bird (птица)"
+	story.check(not question.validate().is_empty(), "A Russian translation cannot leak into an English answer option")
+	question.text = "Сколько будет 7 × 9?"
+	question.correct_answer = "63"
+	story.check(question.validate().is_empty(), "Numeric math answers remain valid")
 
 
 func _check_topic_tags() -> void:

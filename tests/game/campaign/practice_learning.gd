@@ -37,6 +37,11 @@ func _run() -> void:
 		await _check_russian_context()
 		await story.finish()
 		return
+	if OS.get_cmdline_user_args().has("--english-quiz-only"):
+		await story.reset_case("russian_quiz_with_english_answers")
+		await _check_english_quiz()
+		await story.finish()
+		return
 	if OS.get_cmdline_user_args().has("--codex-only"):
 		await story.reset_case("codex_topics")
 		await _check_codex_topics()
@@ -67,7 +72,46 @@ func _run() -> void:
 	await _check_word_problem()
 	await story.reset_case("russian_context_with_english_answers")
 	await _check_russian_context()
+	await story.reset_case("russian_quiz_with_english_answers")
+	await _check_english_quiz()
 	await story.finish()
+
+
+func _check_english_quiz() -> void:
+	var level_id: String = "lab_quiz"
+	var question_id: String = "lab_quiz_radiation_protection"
+	var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
+	var answer: String = "No, they do not remove radiation hazards"
+	for previous: CampaignLevelData in DR.campaign.all_levels():
+		if previous.id == level_id:
+			break
+		PD.campaign.level_ratings[previous.id] = 1
+	story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+	var topic: LearningTopic = DR.level_by_id(level_id).topic
+	for question: LearningQuestion in topic.questions:
+		if question.id != question_id:
+			_seed(topic, question, 3, 3, 100)
+	story.refresh_player()
+	await story.open_map()
+	await story.select_level(level_id)
+	story.check(story.map_ui.level_card.learning_summary.text.ends_with("Выбирай ответ на английском."),
+		"The quiz card explicitly describes English answer options")
+	await story.play_selected()
+	story.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
+		and story.battle.question.correct_answer == answer,
+		"The safety quiz keeps its Russian question and stable ID with the correct English answer")
+	var russian_letters: RegEx = RegEx.create_from_string("[А-Яа-яЁё]")
+	for button: Button in story.battle_ui.answers.buttons:
+		story.check(russian_letters.search(button.text) == null
+			and story.battle_ui.answers.get_global_rect().encloses(button.get_global_rect()),
+			"Every displayed quiz option is English and stays within the answer controls")
+	story.check(story.battle_ui.answers.buttons[story.battle.correct_slot].text == answer,
+		"The full English safety answer appears on the real correct-answer control")
+	await story.capture("russian-quiz-english-answers")
+	await story.answer()
+	story.check(story.battle.state == Constants.BattleState.VICTORY
+		and PD.player.question_progress[question_id].correct_count == 1,
+		"The English quiz answer is accepted and records history under the original ID")
 
 
 func _check_russian_context() -> void:
