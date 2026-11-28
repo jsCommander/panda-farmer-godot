@@ -3,6 +3,9 @@ class_name SkillData extends BaseGameData
 # --- Exports ---
 
 @export var display_name: String
+@export var rarity: Constants.Rarity = Constants.Rarity.COMMON
+## Recommended builds, not restrictions on equipment or skill assignment.
+@export var archetypes: Array[Constants.BuildArchetype] = []
 @export_multiline var description: String
 @export var icon: String
 @export var icon_texture: Texture2D
@@ -22,7 +25,6 @@ class_name SkillData extends BaseGameData
 ## Shared immutable pet content.
 @export var pet: PetData
 @export var pet_attack: bool = false
-@export var balance: SkillBudget = preload("res://game_data/skill/balance.tres")
 
 @export_group("Cast particles", "cast_")
 @export var cast_scene: PackedScene
@@ -61,10 +63,6 @@ func effect_duration(kind: SkillEffectData.Kind) -> int:
 	return duration
 
 
-func point_cost() -> float:
-	return balance.cost(self) if balance != null else -1.0
-
-
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if id.is_empty() or display_name.is_empty():
@@ -73,9 +71,12 @@ func validate() -> PackedStringArray:
 		errors.append("Skill needs a description, icon and effects: " + id)
 	if price < 0:
 		errors.append("Skill prices cannot be negative.")
-	if balance == null:
-		errors.append("Skill requires balance rules: " + id)
+	if not Constants.Rarity.values().has(rarity):
+		errors.append("Unknown skill rarity: " + id)
 		return errors
+	for archetype: Constants.BuildArchetype in archetypes:
+		if not Constants.BuildArchetype.values().has(archetype) or archetypes.count(archetype) != 1:
+			errors.append("Invalid or duplicate skill archetype: " + id)
 	if not Constants.TargetRule.values().has(target_rule):
 		errors.append("Unknown target selection rule: " + id)
 	if pet_attack and (slot != null or ordinary_attack):
@@ -93,10 +94,6 @@ func validate() -> PackedStringArray:
 			errors.append("Skill contains a null effect: " + id)
 			continue
 		damage = damage or effect.deals_damage()
-	var limit: float = slot.power_budget if slot != null else float(balance.pet_attack_budget if pet_attack else balance.ordinary_attack_budget)
-	if (slot != null or ordinary_attack or pet_attack) and (point_cost() < 0.0 or point_cost() > limit):
-		errors.append("%s costs %.1f points; budget is %.1f." % [id, point_cost(), limit])
-	# Enemy actions have no player slot budget.
 	if slot == null:
 		return errors
 	errors.append_array(slot.validate())

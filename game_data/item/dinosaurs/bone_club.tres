@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "dinosaurs_bone_club"
 display_name = "Каменная гантель"
+rarity = 2
+archetypes = Array[int]([0, 1])
 description = "Физическое оружие для качалки."
 slot = 1
 price = 400

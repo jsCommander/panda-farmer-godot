@@ -12,6 +12,8 @@
 script = ExtResource("data")
 id = "poisoner_bone_splinter"
 display_name = "Костяная заноза"
+rarity = 1
+archetypes = Array[int]([0])
 description = "Острый костяной осколок ранит врага и оставляет кровоточащую царапину."
 icon_texture = ExtResource("art")
 ordinary_attack = true

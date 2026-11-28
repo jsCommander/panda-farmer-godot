@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_b5wo5")
 display_name = "Шлем заземления"
+rarity = 0
+archetypes = Array[int]([2])
 description = "Рабочий шлем пережил немало встреч с конвейером. Добавляет здоровье, силу и физическую защиту, но не спасает от чар."
 price = 140
 texture = ExtResource("2_olx4j")

@@ -37,8 +37,8 @@ func validate() -> PackedStringArray:
 		if form == null:
 			errors.append("Pet contains a null form: " + id)
 			continue
-		if form.skills.size() != 1 or form.skills[0] == null or not form.skills[0].pet_attack or form.skills[0].point_cost() > 100.0:
-			errors.append("Pet form requires one attack within 100 points: " + id + "/" + form.id)
+		if form.skills.size() != 1 or form.skills[0] == null or not form.skills[0].pet_attack:
+			errors.append("Pet form requires one pet attack: " + id + "/" + form.id)
 		if form.texture == null:
 			errors.append("Pet form requires artwork: " + id + "/" + form.id)
 		errors.append_array(form.validate())

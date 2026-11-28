@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "ice_frost_shard"
 display_name = "Тут занято!"
+rarity = 2
+archetypes = Array[int]([3])
 description = "Замёрзшее полотенце магически бьёт одну цель и ненадолго снижает её силу."
 price = 300
 icon_texture = ExtResource("art")

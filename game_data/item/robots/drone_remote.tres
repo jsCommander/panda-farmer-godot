@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_jidkc")
 display_name = "Пульт дрона"
+rarity = 0
+archetypes = Array[int]([0, 1, 3, 4])
 description = "Кнопок немного, зато каждая нажимается с характером. Пульт прибавляет силу и интеллект, поддерживая удары и магию."
 slot = 1
 price = 130

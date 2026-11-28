@@ -1,0 +1,60 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="success"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.92, 0.97, 0.93, 1)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.55, 0.37, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="warning"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 0.97, 0.88, 1)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.48, 0.15, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="error"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 0.93, 0.92, 1)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.27, 0.23, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[resource]
+AlertMessage/base_type = &"Label"
+AlertMessage/colors/font_color = Color(0.2, 0.26, 0.23, 1)
+AlertMessage/font_sizes/font_size = 22
+AlertTitle/base_type = &"Label"
+AlertTitle/colors/font_color = Color(0.15, 0.23, 0.18, 1)
+AlertTitle/font_sizes/font_size = 26
+UIAlert/styles/error = SubResource("error")
+UIAlert/styles/success = SubResource("success")
+UIAlert/styles/warning = SubResource("warning")

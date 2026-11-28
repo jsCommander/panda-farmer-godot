@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_i5yyq")
 display_name = "Шлем навигатора"
+rarity = 1
+archetypes = Array[int]([2, 5])
 description = "Навигатору нужна целая голова, какой бы ни была посадка. Шлем увеличивает здоровье и обе защиты без прибавки к урону."
 price = 260
 texture = ExtResource("2_d4syc")

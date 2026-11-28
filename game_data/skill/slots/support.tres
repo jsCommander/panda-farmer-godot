@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="SkillSlotData" format=3 uid="uid://dvcu0jloqddcc"]
 
-[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="balance"]
 [ext_resource type="Script" uid="uid://cxeeowklll6w8" path="res://game_data/skill/skill_slot_data.gd" id="data"]
 
 [resource]
@@ -10,4 +9,3 @@ kind = 1
 trigger = 2
 display_name = "Поддержка"
 threshold = 3
-balance = ExtResource("balance")

@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "district_turning_punch"
 display_name = "Удар с разворота"
+rarity = 1
+archetypes = Array[int]([0, 2])
 description = "Короткий удар с разворота: задел соперника и сразу прикрылся."
 ordinary_attack = true
 price = 190

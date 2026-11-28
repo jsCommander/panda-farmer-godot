@@ -241,7 +241,6 @@ func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlot
 	for slot: SkillSlotData in slots:
 		assert(not slot_ids.has(slot.id), "BattleLevel %s: duplicate skill slot id: %s" % [data.id, slot.id])
 		slot_ids[slot.id] = true
-		assert(slot.accepts(slot.skill), "BattleLevel %s: assigned skill does not fit slot %s." % [data.id, slot.id])
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(data)
 	assert(not pool.is_empty(), "BattleLevel %s: learning question pool is empty." % data.id)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), data.is_boss)

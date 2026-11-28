@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bqsfhy3kclvsu"]
 
-[ext_resource type="Resource" path="res://game_data/skill/balance.tres" id="3_jxpl2"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="after_hit_physical_scene"]
 [ext_resource type="Texture2D" uid="uid://c58fx1fbyj5pn" path="res://assets/battle/effects/particles/speed_streak.png" id="after_hit_physical_texture"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/warrior_strike.png" id="art"]
@@ -13,6 +12,8 @@
 [resource]
 script = ExtResource("data")
 display_name = "Удар"
+rarity = 0
+archetypes = Array[int]([0])
 description = "Простой точный удар по одному противнику."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

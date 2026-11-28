@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "dinosaurs_tail_sweep"
 display_name = "Хвостовая тяга"
+rarity = 2
+archetypes = Array[int]([1])
 description = "Физический урон по группе и снижение физической защиты одной цели."
 price = 350
 icon_texture = ExtResource("art")

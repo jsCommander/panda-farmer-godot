@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lava_basalt_helmet"
 display_name = "Шлем базальтового стража"
+rarity = 2
+archetypes = Array[int]([2])
 description = "Крепкий шлем вырублен из камня у самого жерла. Прибавляет здоровье, силу и физическую защиту, но не защищает от магии."
 price = 390
 texture = ExtResource("art")

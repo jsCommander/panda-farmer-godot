@@ -14,6 +14,8 @@
 script = ExtResource("data")
 id = "summoner_grove_bond"
 display_name = "Связь с рощей"
+rarity = 0
+archetypes = Array[int]([0, 3])
 description = "Панда наносит удар и через лесную связь усиливает силу и интеллект питомца."
 icon_texture = ExtResource("art")
 slot = ExtResource("slot")

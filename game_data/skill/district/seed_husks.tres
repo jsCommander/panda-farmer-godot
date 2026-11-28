@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "district_seed_husks"
 display_name = "Шелуха в глаза"
+rarity = 1
+archetypes = Array[int]([3])
 description = "Зачарованная шелуха летит в глаза: магический удар и ослабление силы."
 price = 280
 slot = ExtResource("slot")

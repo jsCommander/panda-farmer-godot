@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lab_lab_visor"
 display_name = "Козырёк исследователя"
+rarity = 3
+archetypes = Array[int]([5])
 description = "Козырёк с индикаторами для сосредоточенной работы. Усиливает интеллект и магическую защиту в бою."
 slot = 0
 price = 550

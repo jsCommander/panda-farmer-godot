@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "dinosaurs_claw_tap"
 display_name = "Бицухой в лоб"
+rarity = 2
+archetypes = Array[int]([0])
 description = "Одиночный физический удар с коротким кровотечением."
 price = 260
 icon_texture = ExtResource("art")

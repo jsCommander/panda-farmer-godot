@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("data")
 display_name = "Корнелом"
+rarity = 0
+archetypes = Array[int]([0, 1])
 description = "Крепкая дубинка из упрямого корня. Добавляет силы, чтобы обычные удары и физические навыки били больнее."
 slot = 1
 price = 60

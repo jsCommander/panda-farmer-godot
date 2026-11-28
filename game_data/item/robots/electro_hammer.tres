@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_5w1xe")
 display_name = "Электромолот"
+rarity = 0
+archetypes = Array[int]([0, 1])
 description = "Тяжёлый молот из заводского цеха: спор с железом решает одним ударом. Повышает силу и физический урон."
 slot = 1
 price = 100

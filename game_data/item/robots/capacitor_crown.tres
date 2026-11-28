@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_8dioi")
 display_name = "Корона конденсаторов"
+rarity = 0
+archetypes = Array[int]([5])
 description = "Собирать мысли помогает целая батарея конденсаторов. Корона даёт здоровье, интеллект и защиту от магических атак."
 price = 150
 texture = ExtResource("2_1rvm4")

@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_0m22o")
 display_name = "Метеоритный молот"
+rarity = 1
+archetypes = Array[int]([0, 1])
 description = "Кусок метеорита на рукояти — веский довод в любом споре. Повышает силу обычных ударов и физических навыков."
 slot = 1
 price = 200

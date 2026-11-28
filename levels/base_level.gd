@@ -74,7 +74,7 @@ func open_pause() -> void:
 	elif result.get("exit"):
 		quit_game()
 	elif result.get("saves"):
-		var transfer: Dictionary = await open_modal(SAVE_TRANSFER, {"in_battle": in_battle})
+		var transfer: Dictionary = await open_modal(SAVE_TRANSFER)
 		if transfer.get("imported"):
 			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
 		elif transfer.get("back"):

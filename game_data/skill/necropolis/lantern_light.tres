@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "common_lantern_light"
 display_name = "Свет фонаря"
+rarity = 1
+archetypes = Array[int]([2, 5])
 description = "Тёплый свет фонаря возвращает панде силы среди холодных склепов."
 icon_texture = ExtResource("art")
 slot = ExtResource("slot")

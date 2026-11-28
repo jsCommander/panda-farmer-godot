@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_2ybwh")
 display_name = "Венец глубин"
+rarity = 0
+archetypes = Array[int]([2, 5])
 description = "Коралловый венец выдерживает нрав глубокого моря. Даёт запас здоровья и защиту как от ударов, так и от заклинаний."
 price = 210
 texture = ExtResource("2_opb8d")

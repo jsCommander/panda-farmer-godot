@@ -20,7 +20,7 @@ func _run() -> void:
 	await story.reset_case("transfer_profile")
 	await _check_transfer()
 	SD.enabled = false
-	await story.reset_case("battle_import_guard")
+	await story.reset_case("battle_has_no_transfer")
 	await _check_battle_guard()
 	for path: String in _external_paths:
 		if FileAccess.file_exists(path):
@@ -52,6 +52,10 @@ func _check_transfer() -> void:
 	var original: Dictionary = PD.serialize()
 	var original_file: String = FileAccess.get_file_as_string(path)
 	var dialog: SaveTransferDialog = await _open_section()
+	var export_style: StyleBoxFlat = dialog.export_button.get_theme_stylebox("normal") as StyleBoxFlat
+	var import_style: StyleBoxFlat = dialog.import_button.get_theme_stylebox("normal") as StyleBoxFlat
+	story.check(export_style.bg_color == Color.WHITE and import_style.bg_color == Color.WHITE,
+		"The ordinary save and load buttons retain their original neutral appearance")
 	await story.capture("save-transfer-section")
 	_check_layout(dialog)
 	var exported: String = path.trim_suffix(".json") + "_export.json"
@@ -60,11 +64,14 @@ func _check_transfer() -> void:
 	var result: Dictionary = SD.read_import(exported)
 	var exported_file: String = FileAccess.get_file_as_string(exported)
 	story.check(result.error.is_empty() and result.data == JSON.parse_string(JSON.stringify(original)), "Export includes wallet, purchases, assignments, ratings, codex and learning history in parsed JSON types")
-	story.check(dialog.feedback.text == "Сохранение экспортировано в JSON." and PD.serialize() == original
+	story.check(dialog.feedback.is_visible_in_tree() and dialog.feedback.kind == UIAlert.Kind.SUCCESS
+		and dialog.feedback.title == "Прогресс сохранён в файл" and PD.serialize() == original
 		and FileAccess.get_file_as_string(path) == original_file, "Successful export reports completion without changing live or saved progress")
-	story.check(SD.export_data(path, original) == ERR_INVALID_PARAMETER
-		and FileAccess.get_file_as_string(path) == original_file, "Export cannot overwrite the active internal save")
 	await story.capture("save-export-complete")
+	SB.save_export_requested.emit(path)
+	story.check(dialog.feedback.kind == UIAlert.Kind.ERROR and dialog.feedback.message.contains("основное сохранение")
+		and FileAccess.get_file_as_string(path) == original_file, "Export cannot overwrite the active internal save and explains the rejection")
+	await story.capture("save-export-rejected")
 	# Simulate a clean installation before importing the exported progress.
 	PD.restore({})
 	story.refresh_player()
@@ -74,7 +81,8 @@ func _check_transfer() -> void:
 	var imported: String = path.trim_suffix(".json") + "_import.json"
 	_write_fixture(imported, JSON.stringify({"version": SaveMigration.SAVE_VERSION + 1}))
 	await _select_file(dialog, imported, false)
-	story.check(dialog.feedback.visible and dialog.feedback.text.contains("Неизвестная версия") and not dialog.preview.visible
+	story.check(dialog.feedback.visible and dialog.feedback.kind == UIAlert.Kind.ERROR
+		and dialog.feedback.message.contains("не поддерживается") and not dialog.preview.visible
 		and PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file,
 		"An unsupported import shows a recoverable error without offering replacement or changing progress")
 	await story.capture("save-import-rejected")
@@ -83,13 +91,23 @@ func _check_transfer() -> void:
 	var imported_text: String = JSON.stringify(legacy)
 	_write_fixture(imported, imported_text)
 	await _select_file(dialog, imported, false)
-	story.check(dialog.preview.visible and dialog.summary.text.contains("V9 → V10") and dialog.summary.text.contains("135")
+	story.check(dialog.preview.visible and dialog.import_warning.kind == UIAlert.Kind.WARNING
+		and dialog.import_warning.is_visible_in_tree() and not dialog.has_node("%Summary")
+		and dialog.preview.get_child_count() == 2 and not dialog.actions.visible
 		and PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file,
-		"Import previews the detected format and wallet without replacing the target profile")
+		"Import confirmation shows only a replacement warning and actions, without source-profile data or changing current progress")
+	var replace_style: StyleBoxFlat = dialog.confirm_button.get_theme_stylebox("normal") as StyleBoxFlat
+	story.check(dialog.confirm_button.text == "Заменить прогресс"
+		and replace_style.bg_color.r > replace_style.bg_color.g * 2.0
+		and dialog.confirm_button.get_theme_color("font_color") == Color.WHITE
+		and (dialog.cancel_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color == Color.WHITE
+		and dialog.cancel_button.has_focus(),
+		"Replacement is a red destructive action while keyboard focus safely starts on Cancel")
 	_check_layout(dialog)
 	await story.capture("save-import-confirmation")
 	await story.click(dialog.cancel_button)
-	story.check(not dialog.preview.visible and PD.serialize() == fresh, "Cancelling import preserves the target profile")
+	story.check(not dialog.preview.visible and dialog.actions.visible and PD.serialize() == fresh,
+		"Cancelling import restores the transfer actions and preserves the target profile")
 	await story.click(dialog.back_button)
 	story.check(story.map.dialog_manager.current_dialog != null and get_tree().paused, "Back returns to the pause menu through DialogManager")
 	await story.click(story.map.dialog_manager.current_dialog.get_node("%ResumeButton") as Button)
@@ -100,9 +118,21 @@ func _check_transfer() -> void:
 		SD.save_path = path + ".missing/progress.json"
 		await story.click(dialog.confirm_button)
 		story.check(PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file
-			and dialog.feedback.text.contains("Не удалось сохранить импорт"), "A failed write preserves the live profile and the target's existing save")
+			and dialog.feedback.kind == UIAlert.Kind.ERROR and dialog.feedback.message.contains("Не удалось применить сохранение"),
+			"A failed write preserves the live profile and the target's existing save")
+		_check_layout(dialog)
+		await story.capture("save-import-write-failed")
 		SD.save_path = path
 	await story.click(dialog.confirm_button)
+	story.check(dialog.feedback.is_visible_in_tree() and dialog.feedback.kind == UIAlert.Kind.SUCCESS
+		and dialog.feedback.title == "Прогресс загружен" and not dialog.preview.visible
+		and not dialog.actions.visible and dialog.back_button.has_focus()
+		and (dialog.back_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color == Color.WHITE
+		and get_tree().current_scene == story.map and PD.serialize() == original,
+		"Import success is visible until the player chooses to return to the map")
+	_check_layout(dialog)
+	await story.capture("save-import-complete")
+	await story.click(dialog.back_button)
 	await story.until(func() -> bool: return get_tree().current_scene != story.map, "Confirmed import rebuilds the map for the imported profile")
 	story.map = get_tree().current_scene as BaseLevel
 	await story.frames()
@@ -122,23 +152,17 @@ func _check_transfer() -> void:
 
 func _check_battle_guard() -> void:
 	await story.start_battle(StoryBattle.training())
-	story.map = story.battle
-	var original: Dictionary = PD.serialize()
 	var turns: int = story.battle.turns
-	var dialog: SaveTransferDialog = await _open_section()
-	story.check(dialog.import_button.disabled and dialog.battle_notice.visible and not dialog.export_button.disabled,
-		"The battle menu allows exporting campaign progress but disables import")
-	var errors: Array[String] = []
-	SB.save_import_completed.connect(func(message: String) -> void: errors.append(message))
-	SB.save_import_requested.emit(original)
-	story.check(errors.size() == 1 and errors[0].contains("во время боя") and PD.serialize() == original,
-		"The state owner rejects import during battle even if the UI is bypassed")
-	_check_layout(dialog)
-	await story.capture("save-battle-import-disabled")
-	await story.click(dialog.back_button)
-	await story.click(story.map.dialog_manager.current_dialog.get_node("%ResumeButton") as Button)
+	await story.click(story.battle.menu_button)
+	var pause: BaseDialog = story.battle.dialog_manager.current_dialog
+	story.check(pause != null and get_tree().paused
+		and not (pause.get_node("%SavesButton") as Button).is_visible_in_tree(),
+		"The battle pause menu offers neither import nor export")
+	await story.capture("save-battle-menu")
+	await story.click(pause.get_node("%ResumeButton") as Button)
 	await story.battle_idle()
-	story.check(story.battle.turns == turns, "Browsing transfer tools never advances or replaces the active attempt")
+	story.check(story.battle.turns == turns and not story.battle.dialog_manager.is_open and not get_tree().paused,
+		"Browsing the battle menu leaves the active attempt intact and resume returns control to battle")
 
 
 func _open_section() -> SaveTransferDialog:

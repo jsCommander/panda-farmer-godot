@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "ice_snow_crown"
 display_name = "Козырёк блогера"
+rarity = 2
+archetypes = Array[int]([5])
 description = "Фиолетовый козырёк со снежинкой."
 slot = 0
 price = 500

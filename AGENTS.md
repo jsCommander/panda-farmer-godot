@@ -111,8 +111,14 @@ headers below. Preserve declaration/initializer order within each section when r
 - Invalid authored content and broken internal contracts must fail with `assert`
   and an actionable resource ID/path or condition. Logging and then continuing,
   silently returning or substituting defaults is not error handling for these bugs.
-- Check each contract at its owning boundary. `DR` validates authored Resources
-  during loading; battles, pickers and UI must not revalidate the same content.
+- Check each contract at its owning boundary. `DR` loads and indexes Resources;
+  it only checks loading and registry identity invariants. Tests in
+  `tests/game/content/` validate authored Resource rules and catalog consistency;
+  battles, pickers and UI must not revalidate the same content.
+- Keep skill-budget tariffs, costing and over-budget checks in test scripts.
+  Filter skill choices by slot category in the catalog; do not recheck that
+  compatibility in purchase/equip handlers or battle startup. Keep save
+  reconciliation at the persistence boundary.
 - A `validate()` result must be asserted by its owner or explicitly checked by
   a test; do not collect errors that have no failing consumer.
 - Keep required initialization and state changes outside `assert` expressions:

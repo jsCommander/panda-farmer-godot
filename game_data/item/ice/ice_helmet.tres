@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "ice_ice_helmet"
 display_name = "Батина панама"
+rarity = 2
+archetypes = Array[int]([2])
 description = "Пляжная панама даже на ледяном курорте."
 slot = 0
 price = 490

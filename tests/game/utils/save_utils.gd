@@ -16,6 +16,7 @@ func _run() -> void:
 	_check_fields()
 	_check_current_save()
 	_check_pending_island_reveals()
+	_check_saved_loadout_uses_content_rarity()
 	_check_v5_migration()
 	_check_v6_migration()
 	_check_v7_migration()
@@ -98,6 +99,29 @@ func _check_pending_island_reveals() -> void:
 	state.restore({"level_ratings": {"first_boss": 1}}, {}, {}, PlayerData.new(), {})
 	story.check(state.is_zone_unlocked(1) and state.pending_zone_reveal_ids.is_empty(),
 		"Older saves without an appearance queue retain unlocked islands without replaying their discovery")
+
+
+func _check_saved_loadout_uses_content_rarity() -> void:
+	var template: PlayerData = preload("res://game_data/player/player.tres")
+	var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")
+	var skill: SkillData = preload("res://game_data/skill/lab/caustic_splash.tres")
+	var player: PlayerData = template.create_state()
+	var campaign: CampaignData = CampaignData.new()
+	campaign.owned_item_ids = ["lab_sample_tongs"]
+	campaign.owned_skill_ids = ["lab_caustic_splash"]
+	var saved: Dictionary = {"money": 456, "equipment_slots": [
+		{"slot_id": "head", "item_id": ""}, {"slot_id": "hand", "item_id": "lab_sample_tongs"}], "skill_slots": [
+		{"slot_id": "basic_attack", "skill_id": ""}, {"slot_id": "attack", "skill_id": "lab_caustic_splash"},
+		{"slot_id": "support", "skill_id": ""}, {"slot_id": "ultimate", "skill_id": ""},
+		{"slot_id": "tactic", "skill_id": ""}], "question_progress": {}, "topic_last_practiced_at": {}}
+	player.restore(saved, campaign, {item.id: item}, {skill.id: skill})
+	story.check(player.money == 456 and player.equipment_slot("hand").item_id == "lab_sample_tongs"
+		and player.skill_slot("attack").skill == skill and skill.rarity == Constants.Rarity.EPIC
+		and item.rarity == Constants.Rarity.EPIC,
+		"A save without rarity metadata retains paid equipment and skill assignments with rarity from authored content")
+	story.check(player.serialize() == saved and campaign.owned_item_ids == ["lab_sample_tongs"]
+		and campaign.owned_skill_ids == ["lab_caustic_splash"],
+		"Saving an epic loadout preserves the ID-only schema and ownership without copying rarity or archetypes into the profile")
 
 
 func _check_v5_migration() -> void:

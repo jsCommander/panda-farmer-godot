@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "ice_snowflake_staff"
 display_name = "Палка блогера"
+rarity = 2
+archetypes = Array[int]([3, 4])
 description = "Телефон на селфи-палке для магического билда."
 slot = 1
 price = 460

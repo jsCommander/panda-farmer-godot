@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "district_yard_pigeon"
 display_name = "Голубь в адидасе"
+rarity = 1
+archetypes = Array[int]([3])
 description = "Голубь в спортивке бьёт лапой и снижает физическую защиту врага."
 price = 345
 slot = ExtResource("slot")

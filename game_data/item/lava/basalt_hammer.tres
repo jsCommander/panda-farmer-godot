@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lava_basalt_hammer"
 display_name = "Базальтовый молот"
+rarity = 2
+archetypes = Array[int]([0, 1])
 description = "Базальт остыл, а тяжёлый нрав вулкана в нём остался. Молот повышает силу, усиливая физические атаки."
 slot = 1
 price = 350

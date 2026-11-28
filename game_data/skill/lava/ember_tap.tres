@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "lava_ember_tap"
 display_name = "Угольная искра"
+rarity = 2
+archetypes = Array[int]([3])
 description = "Огненная искра ранит цель и ослабляет её магическую защиту."
 ordinary_attack = true
 price = 220

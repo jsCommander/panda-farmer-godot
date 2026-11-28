@@ -12,6 +12,8 @@
 script = ExtResource("data")
 id = "lab_quarantine"
 display_name = "Карантин"
+rarity = 3
+archetypes = Array[int]([4])
 description = "Аварийный импульс магически бьёт всех врагов, отменяет три входящих действия и временно усиливает интеллект панды."
 price = 770
 icon_texture = ExtResource("art")

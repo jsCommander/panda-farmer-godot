@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "ice_aurora_scepter"
 display_name = "Зонтик «Минус сорок»"
+rarity = 2
+archetypes = Array[int]([0, 1, 3, 4])
 description = "Закрытый пляжный зонт: сила и магия."
 slot = 1
 price = 480

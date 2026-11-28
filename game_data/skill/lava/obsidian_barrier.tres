@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "lava_obsidian_barrier"
 display_name = "Обсидиановая заслонка"
+rarity = 2
+archetypes = Array[int]([2, 5])
 description = "Подними обсидиановую заслонку: она полностью блокирует одну входящую атаку."
 price = 300
 slot = ExtResource("slot")

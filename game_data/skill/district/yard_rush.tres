@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "district_yard_rush"
 display_name = "Дворовой разгон"
+rarity = 1
+archetypes = Array[int]([1])
 description = "Весь двор идёт в натиск: физический урон и кровотечение всем противникам."
 price = 440
 slot = ExtResource("slot")

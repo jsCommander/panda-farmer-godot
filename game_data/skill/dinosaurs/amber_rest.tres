@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "dinosaurs_amber_rest"
 display_name = "Банановый шейк"
+rarity = 2
+archetypes = Array[int]([2, 5])
 description = "Восстанавливает здоровье панды."
 price = 305
 icon_texture = ExtResource("art")

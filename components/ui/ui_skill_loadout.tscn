@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_loadout.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_slot_button.tscn" id="slot"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_description.tscn" id="description"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
 
 [node name="SkillLoadout" type="HBoxContainer"]
 size_flags_vertical = 3
@@ -44,14 +45,11 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="SkillGrid" type="GridContainer" parent="CatalogSection/CatalogContent/CatalogScroll"]
+[node name="SkillGroups" parent="CatalogSection/CatalogContent/CatalogScroll" instance=ExtResource("catalog")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
-columns = 4
 
 [node name="Right" type="VBoxContainer" parent="."]
 custom_minimum_size = Vector2(600, 0)

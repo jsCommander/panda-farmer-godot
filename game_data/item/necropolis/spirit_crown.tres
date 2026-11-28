@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_d55wu")
 display_name = "Венец духов"
+rarity = 1
+archetypes = Array[int]([5])
 description = "Кристаллы венца отзываются на шёпот духов. Укрепляет здоровье, повышает интеллект и защищает от заклинаний."
 price = 300
 texture = ExtResource("2_vld8m")

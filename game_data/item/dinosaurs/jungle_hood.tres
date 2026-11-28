@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "dinosaurs_jungle_hood"
 display_name = "Бандана качалки"
+rarity = 2
+archetypes = Array[int]([2, 5])
 description = "Синяя бандана с боковым узлом."
 slot = 0
 price = 460

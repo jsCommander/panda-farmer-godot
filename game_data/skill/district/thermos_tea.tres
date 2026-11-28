@@ -8,6 +8,8 @@
 script = ExtResource("data")
 id = "district_thermos_tea"
 display_name = "Чай из термоса"
+rarity = 1
+archetypes = Array[int]([2, 5])
 description = "Глотни горячего чая у подъезда и восстанови здоровье."
 price = 260
 slot = ExtResource("slot")

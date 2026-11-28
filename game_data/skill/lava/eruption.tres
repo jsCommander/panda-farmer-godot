@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "lava_eruption"
 display_name = "Извержение"
+rarity = 2
+archetypes = Array[int]([4])
 description = "Вулкан извергает лаву: мощный магический урон и долгий ожог всем врагам."
 price = 500
 slot = ExtResource("slot")

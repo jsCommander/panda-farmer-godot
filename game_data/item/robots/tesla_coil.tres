@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_l1kqj")
 display_name = "Катушка Теслы"
+rarity = 0
+archetypes = Array[int]([3, 4])
 description = "В катушке потрескивает непослушный заводской заряд. Повышает интеллект для заклинаний и усиления питомца."
 slot = 1
 price = 110

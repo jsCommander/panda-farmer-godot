@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "district_coil_beanie"
 display_name = "Шапка на волне"
+rarity = 1
+archetypes = Array[int]([5])
 description = "Тёплая шапка ловит волну даже между панельками. Даёт здоровье, интеллект и магическую защиту, чтобы чары шли без помех."
 price = 350
 texture = ExtResource("art")

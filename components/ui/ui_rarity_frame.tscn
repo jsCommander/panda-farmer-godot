@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_rarity_frame.gd" id="script"]
+[ext_resource type="Theme" path="res://resources/rarity_theme.tres" id="theme"]
+
+[node name="RarityFrame" type="Panel"]
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"RarityFrame"
+script = ExtResource("script")

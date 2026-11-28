@@ -514,9 +514,6 @@ func _check_summon_pet() -> void:
 	PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
 	story.check(DR.skills["summoner_first_helper"].effect_type == Constants.SkillEffectType.RENEWAL,
 		"The summon Resource retains its renewal effect type")
-	story.check(DR.skills["summoner_first_helper"].pet.actor.skills.size() == 1
-		and DR.skills["summoner_first_helper"].pet.actor.skills[0].point_cost() == 100.0,
-		"The summon has exactly one separately priced pet attack at 100 points")
 	await story.start_battle(StoryBattle.training())
 	for answer: int in 3:
 		await story.answer()

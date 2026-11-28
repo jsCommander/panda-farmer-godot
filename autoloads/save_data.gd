@@ -110,7 +110,7 @@ func read_import(path: String) -> Dictionary:
 	var result: Dictionary = {"data": {}, "error": "", "source_version": 0}
 	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		result.error = "Не удалось открыть файл: %s." % error_string(FileAccess.get_open_error())
+		result.error = "Не удалось открыть файл. Выберите его заново и проверьте доступ."
 		return result
 	if file.get_length() > MAX_SAVE_BYTES:
 		file.close()
@@ -120,7 +120,7 @@ func read_import(path: String) -> Dictionary:
 	var error: Error = file.get_error()
 	file.close()
 	if error != OK and error != ERR_FILE_EOF:
-		result.error = "Не удалось прочитать файл: %s." % error_string(error)
+		result.error = "Не удалось прочитать файл. Выберите другую копию сохранения."
 		return result
 	return SaveUtils.parse_json(text)
 

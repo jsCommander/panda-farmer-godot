@@ -103,7 +103,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             self.assertEqual(diagnostics(imported.stdout), [], f"Import produced diagnostics; see {log}")
             print(f"  import: {monotonic() - started:.2f}s", flush=True)
             stories = [path.relative_to(ROOT).as_posix()
-                       for directory in ("campaign", "battle", "utils", "journey")
+                       for directory in ("content", "campaign", "battle", "utils", "journey")
                        for path in sorted((ROOT / "tests/game" / directory).glob("*.tscn"))]
             cases.extend([
                 ("map-menu-exit", ["res://tests/game/shutdown_test.tscn"], [], r"Shutdown: [1-9]\d* checks, 0 failures"),

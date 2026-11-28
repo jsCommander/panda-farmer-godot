@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "district_cassette_radio"
 display_name = "Районный магнитофон"
+rarity = 1
+archetypes = Array[int]([0, 1, 3, 4])
 description = "Кассета жуётся, бас качает, весь двор узнаёт своих. Магнитофон прибавляет силу и интеллект — и для разборок, и для магии."
 slot = 1
 price = 330

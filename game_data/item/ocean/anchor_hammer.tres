@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_excyt")
 display_name = "Якорный молот"
+rarity = 0
+archetypes = Array[int]([0, 1])
 description = "Якорь сменил профессию и теперь работает молотом. Увеличивает силу, помогая пробивать панцири физическими ударами."
 slot = 1
 price = 150

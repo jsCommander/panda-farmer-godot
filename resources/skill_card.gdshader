@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+#include "res://resources/skill_card_frame.gdshaderinc"
+
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 curtain_color : source_color = vec4(0.08, 0.12, 0.13, 0.65);
 uniform vec4 edge_color : source_color = vec4(1.0, 0.88, 0.50, 0.8);
@@ -7,7 +9,8 @@ uniform vec4 edge_color : source_color = vec4(1.0, 0.88, 0.50, 0.8);
 void fragment() {
 	// One overlay covers the backing and icon together. The existing PNG alpha
 	// clips it to the handmade card, including its rounded, irregular edges.
-	float mask = texture(TEXTURE, UV).a;
+	vec4 art = texture(TEXTURE, UV);
+	float mask = art.a * (1.0 - card_frame_mask(art.rgb));
 	float boundary = 1.0 - progress;
 	float covered = 1.0 - step(boundary, UV.y);
 	float partial = step(0.001, progress) * (1.0 - step(0.999, progress));

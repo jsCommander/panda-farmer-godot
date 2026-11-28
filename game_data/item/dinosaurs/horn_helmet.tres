@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "dinosaurs_horn_helmet"
 display_name = "Повязка атлета"
+rarity = 2
+archetypes = Array[int]([2])
 description = "Оранжевая спортивная повязка с рогом."
 slot = 0
 price = 440

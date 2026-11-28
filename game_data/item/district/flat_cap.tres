@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "district_flat_cap"
 display_name = "Кепка старшего"
+rarity = 1
+archetypes = Array[int]([2])
 description = "Кепка сидит ровно, разговор получается коротким. Добавляет здоровье, силу и физическую защиту; против магии козырёк не поможет."
 price = 340
 texture = ExtResource("art")

@@ -8,6 +8,8 @@
 script = ExtResource("data")
 id = "lab_safety_screen"
 display_name = "Защитный экран"
+rarity = 3
+archetypes = Array[int]([2, 5])
 description = "Фантастический боевой экран блокирует одну входящую атаку. Не заменяет настоящие средства лабораторной защиты."
 price = 435
 icon_texture = ExtResource("art")

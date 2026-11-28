@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "dinosaurs_amber_staff"
 display_name = "Посох тренера"
+rarity = 2
+archetypes = Array[int]([3, 4])
 description = "Посох с янтарным свистком для магического билда."
 slot = 1
 price = 410

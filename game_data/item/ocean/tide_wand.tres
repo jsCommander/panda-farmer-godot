@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_lxf78")
 display_name = "Жезл прилива"
+rarity = 0
+archetypes = Array[int]([3, 4])
 description = "В изгибе жезла будто застыла морская волна. Добавляет интеллект, усиливая заклинания и верного помощника."
 slot = 1
 price = 160

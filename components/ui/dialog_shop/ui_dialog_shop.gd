@@ -1,10 +1,5 @@
 extends BaseDialog
 
-# --- Constants ---
-
-const TILE: PackedScene = preload("res://components/ui/ui_catalog_tile.tscn")
-const GROUP: PackedScene = preload("res://components/ui/ui_catalog_group.tscn")
-
 # --- Exports ---
 
 @export_enum("Вещи", "Навыки") var initial_tab: int = 0
@@ -14,11 +9,12 @@ const GROUP: PackedScene = preload("res://components/ui/ui_catalog_group.tscn")
 @onready var close_button: Button = %CloseButton
 @onready var tabs: TabContainer = %Tabs
 @onready var item_action: Button = %ItemAction
-@onready var item_groups: VBoxContainer = %ItemGroups
+@onready var item_groups: BuildCatalog = %ItemGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
 @onready var shop_money: Label = %ShopMoney
 @onready var item_name: Label = %ItemName
 @onready var item_icon: TextureRect = %ItemIcon
+@onready var item_rarity_frame: RarityFrame = %ItemRarityFrame
 @onready var item_description: Label = %ItemDescription
 @onready var item_health: Label = %ItemHealth
 @onready var item_attack: Label = %ItemAttack
@@ -38,9 +34,6 @@ const GROUP: PackedScene = preload("res://components/ui/ui_catalog_group.tscn")
 # --- State ---
 
 var _selected_id: String = ""
-var _buttons: Dictionary[String, CatalogTile] = {}
-var _groups: Dictionary[String, CatalogGroup] = {}
-var _selection: ButtonGroup = ButtonGroup.new()
 
 
 # --- Lifecycle ---
@@ -52,19 +45,13 @@ func _ready() -> void:
 	tabs.set_tab_icon(0, preload("res://assets/battle/icons/rough/wardrobe.png"))
 	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
-	for zone: ZoneData in DR.campaign.zones:
-		_add_group(zone.id, zone.display_name)
 	var items: Array[ItemData] = []
 	items.assign(DR.items.values())
 	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
-	for item: ItemData in items:
-		var tile: CatalogTile = TILE.instantiate()
-		tile.custom_minimum_size = Vector2(112, 112)
-		tile.show_ownership = true
-		tile.button_group = _selection
-		_groups[ProgressionUtils.zone_id(item, DR.campaign)].add_entry(tile)
-		tile.pressed.connect(select_item.bind(item.id))
-		_buttons[item.id] = tile
+	var contents: Array[BaseGameData] = []
+	contents.assign(items)
+	item_groups.configure(contents)
+	item_groups.entry_selected.connect(select_item)
 	_selected_id = items[0].id
 	for item: ItemData in items:
 		if PD.campaign.owned_item_ids.has(item.id):
@@ -74,7 +61,7 @@ func _ready() -> void:
 	for kind: int in [Constants.EquipmentSlotKind.HAND, Constants.EquipmentSlotKind.HEAD]:
 		var slot: EquipmentSlotData = PD.player.equipment_slot_for_kind(kind)
 		var equipped_id: String = slot.item_id if slot != null else ""
-		if _buttons.has(equipped_id):
+		if item_groups.has_entry(equipped_id):
 			_selected_id = equipped_id
 			break
 	SB.player_changed.connect(_on_player_changed)
@@ -117,13 +104,6 @@ func select_item(id: String) -> void:
 
 # --- Private ---
 
-func _add_group(id: String, title: String) -> void:
-	var group: CatalogGroup = GROUP.instantiate()
-	item_groups.add_child(group)
-	group.configure(title, 4)
-	_groups[id] = group
-
-
 func _scroll_to_selection() -> void:
 	for frame: int in 2:
 		if not is_inside_tree():
@@ -131,19 +111,17 @@ func _scroll_to_selection() -> void:
 		await get_tree().process_frame
 	if not is_inside_tree():
 		return
-	catalog_scroll.ensure_control_visible(_groups[ProgressionUtils.zone_id(DR.items[_selected_id], DR.campaign)].heading)
-	catalog_scroll.ensure_control_visible(_buttons[_selected_id])
+	catalog_scroll.ensure_control_visible(item_groups.entry_control(_selected_id))
 
 
 func _refresh() -> void:
 	shop_money.text = str(PD.player.money)
-	for id: String in _buttons:
+	for id: String in item_groups.entry_ids():
 		var item: ItemData = DR.items[id]
 		var item_owned: bool = PD.campaign.owned_item_ids.has(id)
 		var item_known: bool = item_owned or PD.campaign.is_content_unlocked(item)
-		_buttons[id].configure(item.texture, item.display_name, not item_known,
-			PD.player.is_item_equipped(id), item_owned, true)
-		_buttons[id].set_pressed_no_signal(id == _selected_id)
+		item_groups.refresh_entry(id, item_known, PD.player.is_item_equipped(id), item_owned)
+	item_groups.select_entry(_selected_id)
 	var selected: ItemData = DR.items[_selected_id]
 	var owned: bool = PD.campaign.owned_item_ids.has(_selected_id)
 	var equipped: bool = PD.player.is_item_equipped(_selected_id)
@@ -151,6 +129,7 @@ func _refresh() -> void:
 	item_name.text = selected.display_name
 	item_icon.texture = selected.texture
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
+	item_rarity_frame.configure(selected.rarity, unlocked)
 	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
 	item_description.visible = not item_description.text.is_empty()
 	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")

@@ -200,15 +200,7 @@ func select_catalog_entry(groups: VBoxContainer, scroll: ScrollContainer, title:
 
 
 func select_skill(loadout: SkillLoadout, title: String) -> CatalogTile:
-	for child: Node in loadout.skill_grid.get_children():
-		var tile: CatalogTile = child as CatalogTile
-		if tile.accessibility_name == title:
-			loadout.catalog_scroll.ensure_control_visible(tile)
-			await frames()
-			await click(tile)
-			return tile
-	check(false, "Skill catalog contains: " + title)
-	return null
+	return await select_catalog_entry(loadout.skill_catalog, loadout.catalog_scroll, title)
 
 
 func select_item(id: String) -> CatalogTile:

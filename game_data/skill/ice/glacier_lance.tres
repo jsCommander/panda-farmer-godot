@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "ice_glacier_lance"
 display_name = "Пузотёрка"
+rarity = 2
+archetypes = Array[int]([3])
 description = "Разгон пузом по льду наносит магический урон и снижает магическую защиту цели."
 price = 400
 icon_texture = ExtResource("art")

@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("data")
 display_name = "Посох чащи"
+rarity = 0
+archetypes = Array[int]([3, 4])
 description = "Ветви этого посоха помнят шёпот старого леса. Повышает интеллект, усиливая заклинания и призванного помощника."
 slot = 1
 price = 70

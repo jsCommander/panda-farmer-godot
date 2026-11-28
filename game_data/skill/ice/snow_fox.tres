@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "ice_snow_fox"
 display_name = "Снежок"
+rarity = 2
+archetypes = Array[int]([3])
 description = "Призывает песца. Повторные призывы развивают его в спасателя курорта."
 price = 495
 icon_texture = ExtResource("art")

@@ -74,38 +74,6 @@ func status_key() -> int:
 	return int(kind) + int(damage_type) * 1000
 
 
-func parameter_id() -> String:
-	var scope: String = "mass_" if is_mass() else "single_"
-	var damage: String = "physical" if damage_type == DamageType.PHYSICAL else "magical"
-	match kind:
-		Kind.DAMAGE:
-			return scope + damage + "_damage"
-		Kind.POISON, Kind.BURN:
-			return scope + "periodic_" + damage + "_damage"
-		Kind.HEAL:
-			return scope + "heal"
-		Kind.MODIFY_STAT, Kind.WEAKEN:
-			return scope + ("debuff" if is_debuff() else "buff")
-		Kind.REFLECT:
-			return damage + "_reflect"
-		Kind.SHIELD:
-			return "shield"
-		Kind.FREEZE:
-			return "freeze"
-		Kind.HINT:
-			return "hint"
-		Kind.SUMMON:
-			return "summon"
-	return ""
-
-
-func pricing_key() -> String:
-	# Poison and bleeding with identical recipients/type are one periodic purchase.
-	var attribute: int = modified_stat if changes_stat() else Constants.CombatStat.NONE
-	var sign: int = modifier_sign if changes_stat() else 0
-	return "%s:%d:%d:%d" % [parameter_id(), target, attribute, sign]
-
-
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if id.is_empty() or display_name.is_empty():

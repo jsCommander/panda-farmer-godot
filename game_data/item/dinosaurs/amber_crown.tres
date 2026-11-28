@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "dinosaurs_amber_crown"
 display_name = "Козырёк тренера"
+rarity = 2
+archetypes = Array[int]([5])
 description = "Зелёный козырёк с янтарным краем."
 slot = 0
 price = 450

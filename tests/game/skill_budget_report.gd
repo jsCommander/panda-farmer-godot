@@ -2,12 +2,12 @@ extends Node
 
 # --- Constants ---
 
-const BALANCE: SkillBudget = preload("res://game_data/skill/balance.tres")
 const LOG_DIRECTORY: String = "res://temp/ui-review"
 
 # --- State ---
 
 var _log_file: FileAccess
+var _budget: SkillBudget = SkillBudget.new()
 var _checked: int = 0
 var _over_budget: int = 0
 var _incomplete: int = 0
@@ -40,7 +40,7 @@ func _run() -> void:
 	var skill_ids: Array[String] = []
 	skill_ids.assign(DR.skills.keys())
 	skill_ids.sort()
-	_record("START skills=%d balance=%s log=%s" % [skill_ids.size(), BALANCE.resource_path, log_path])
+	_record("START skills=%d log=%s" % [skill_ids.size(), log_path])
 	if skill_ids.is_empty():
 		_incomplete += 1
 		_record("INCOMPLETE no skills found in DR.skills", true)
@@ -65,22 +65,17 @@ func _report_skill(skill: SkillData) -> void:
 	var breakdown: PackedStringArray = []
 	var total: int = 0
 	var has_budget: bool = skill.ordinary_attack or skill.pet_attack or skill.slot != null
-	var budget: float = -1.0
+	var budget: float = float(_budget.limit(skill)) if has_budget else -1.0
 	if skill.ordinary_attack:
-		budget = BALANCE.ordinary_attack_budget
 		if skill.slot != null:
 			issues.append("ordinary attack also has a charged slot")
-	elif skill.slot != null:
-		budget = skill.slot.power_budget
-	elif skill.pet_attack:
-		budget = BALANCE.pet_attack_budget
-	else:
+	elif not has_budget:
 		_unbudgeted += 1
 	if has_budget and (not is_finite(budget) or budget <= 0.0):
 		issues.append("invalid budget")
 	if skill.effects.is_empty():
 		issues.append("empty effect list")
-	for entry: Dictionary in BALANCE.breakdown(skill):
+	for entry: Dictionary in _budget.breakdown(skill):
 		if entry.cost < 0:
 			issues.append(str(entry.get("error", "Invalid price steps")))
 			continue

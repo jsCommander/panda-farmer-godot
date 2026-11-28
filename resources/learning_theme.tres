@@ -110,6 +110,70 @@ corner_radius_top_right = 7
 corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
 
+[sub_resource type="StyleBoxFlat" id="danger_action"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.68, 0.22, 0.20, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.52, 0.16, 0.14, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="danger_action_hover"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.77, 0.27, 0.23, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.52, 0.16, 0.14, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="danger_action_pressed"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.56, 0.17, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.43, 0.12, 0.10, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="action_focus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.12, 0.2, 0.16, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
 [resource]
 default_font = ExtResource("font")
 default_font_size = 26
@@ -131,6 +195,17 @@ Button/styles/hover = SubResource("hover")
 Button/styles/hover_pressed = SubResource("pressed")
 Button/styles/normal = SubResource("button")
 Button/styles/pressed = SubResource("pressed")
+DangerAction/base_type = &"Button"
+DangerAction/colors/font_color = Color(1, 1, 1, 1)
+DangerAction/colors/font_focus_color = Color(1, 1, 1, 1)
+DangerAction/colors/font_hover_color = Color(1, 1, 1, 1)
+DangerAction/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+DangerAction/colors/font_pressed_color = Color(1, 1, 1, 1)
+DangerAction/styles/focus = SubResource("action_focus")
+DangerAction/styles/hover = SubResource("danger_action_hover")
+DangerAction/styles/hover_pressed = SubResource("danger_action_pressed")
+DangerAction/styles/normal = SubResource("danger_action")
+DangerAction/styles/pressed = SubResource("danger_action_pressed")
 Heading/base_type = &"Label"
 Heading/font_sizes/font_size = 48
 Heading/fonts/font = ExtResource("heading")

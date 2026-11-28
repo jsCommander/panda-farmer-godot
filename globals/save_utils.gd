@@ -47,9 +47,9 @@ static func parse_json(text: String) -> Dictionary:
 		return result
 	var parser: JSON = JSON.new()
 	if parser.parse(text) != OK:
-		result.error = "Некорректный JSON: строка %d." % parser.get_error_line()
+		result.error = "Файл повреждён или не является сохранением игры."
 	elif not parser.data is Dictionary:
-		result.error = "Сохранение должно быть JSON-объектом."
+		result.error = "Файл повреждён или не является сохранением игры."
 	else:
 		result.data = parser.data
 	return result
@@ -60,11 +60,11 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 		enemies: Dictionary[String, EnemyData]) -> Dictionary:
 	var result: Dictionary = {"data": {}, "error": "", "source_version": 0}
 	if not SaveMigration.is_supported_save(data):
-		result.error = "Неизвестная версия или неверная структура сохранения. Поддерживаются V5–V%d." % SaveMigration.SAVE_VERSION
+		result.error = "Это сохранение не поддерживается. Проверьте файл или обновите игру."
 		return result
 	result.source_version = int(data.version)
 	if not _valid_structure(data):
-		result.error = "Сохранение повреждено: проверьте монеты, покупки, слоты и результаты уровней."
+		result.error = "Сохранение повреждено. Выберите другую копию файла."
 		return result
 	var player: PlayerData = player_template.create_state()
 	var campaign: CampaignData = campaign_template.create_state()
@@ -77,17 +77,6 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 	result.data = {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
 	return result
 
-
-static func import_summary(data: Dictionary, source_version: int) -> String:
-	var completed: int = 0
-	for rating: Variant in data.campaign.level_ratings.values():
-		if rating > 0:
-			completed += 1
-	var version: String = "Формат V%d — миграция не нужна." % source_version
-	if source_version != SaveMigration.SAVE_VERSION:
-		version = "Формат V%d → V%d — будет выполнена миграция." % [source_version, SaveMigration.SAVE_VERSION]
-	return "%s\nМонеты: %d · Пройдено уровней: %d\nВ коллекции — вещей: %d · Навыков: %d\n\nИмпорт заменит текущий прогресс. Рекомендуем сначала экспортировать его." % [
-		version, data.player.money, completed, data.campaign.owned_item_ids.size(), data.campaign.owned_skill_ids.size()]
 
 # --- Private ---
 

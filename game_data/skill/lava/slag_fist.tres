@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "lava_slag_fist"
 display_name = "Шлаковый кулак"
+rarity = 2
+archetypes = Array[int]([0])
 description = "Тяжёлый базальтовый кулак наносит усиленный физический удар."
 price = 280
 slot = ExtResource("slot")

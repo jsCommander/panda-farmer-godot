@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "lab_pressure_burst"
 display_name = "Сброс давления"
+rarity = 3
+archetypes = Array[int]([1])
 description = "Паровой хлопок физически бьёт всех противников и ослабляет броню одной цели."
 price = 440
 icon_texture = ExtResource("art")

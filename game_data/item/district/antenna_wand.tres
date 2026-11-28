@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "district_antenna_wand"
 display_name = "Антенна двора"
+rarity = 1
+archetypes = Array[int]([3, 4])
 description = "Снята со старого телика, настроена на дворовую магию. Повышает интеллект, усиливая заклинания и призванного кореша."
 slot = 1
 price = 310

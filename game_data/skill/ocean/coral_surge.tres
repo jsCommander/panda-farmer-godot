@@ -13,6 +13,8 @@
 script = ExtResource("data")
 id = "mage_coral_surge"
 display_name = "Коралловый всплеск"
+rarity = 0
+archetypes = Array[int]([3])
 description = "Всплеск с кораллового рифа обрушивается на врага и оставляет бурное течение."
 icon_texture = ExtResource("art")
 ordinary_attack = true

@@ -4,6 +4,10 @@ extends Node
 
 @onready var story: ScenarioFixture = %Fixture
 
+# --- State ---
+
+var _budget: SkillBudget = SkillBudget.new()
+
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -22,6 +26,7 @@ func _run() -> void:
 	_check_new_island_is_queued_once()
 	_check_reward_for_accuracy()
 	_check_effect_budgets()
+	_check_rarity_budgets()
 	_check_summon_slot()
 	_check_final_form_summon_text_and_budget()
 	_check_skill_damage_multipliers()
@@ -38,7 +43,7 @@ func _check_final_form_summon_text_and_budget() -> void:
 	var summon: SkillData = preload("res://game_data/skill/district/yard_pigeon.tres")
 	var buffs: SkillData = SkillData.new()
 	buffs.effects = summon.pet.final_form_effects
-	story.check(summon.point_cost() == 200.0 and buffs.point_cost() == 200.0,
+	story.check(_budget.cost(summon) == 200.0 and _budget.cost(buffs) == 200.0,
 		"Summoning and its conditional two-stat final-form empowerment each cost 200 points, not a combined 400")
 	var description: String = SkillText.behavior(summon)
 	story.check(description.contains("третьей форме") and description.contains("сила +50% на 2 хода")
@@ -203,7 +208,7 @@ func _check_new_island_is_queued_once() -> void:
 
 
 func _check_effect_budgets() -> void:
-	var budget: SkillBudget = preload("res://game_data/skill/balance.tres")
+	var budget: SkillBudget = SkillBudget.new()
 	var hit: SkillEffectData = SkillEffectData.new()
 	hit.id = "fixture_hit"
 	hit.display_name = "Hit"
@@ -238,20 +243,21 @@ func _check_effect_budgets() -> void:
 	skill.effects = [dot, burning]
 	story.check(budget.cost(skill) == 96.0 and budget.breakdown(skill).size() == 1,
 		"Periodic effects with the same damage type and recipient combine before pricing regardless of their visual name")
-	var changed: SkillBudget = budget.duplicate(true) as SkillBudget
+	var changed: SkillBudget = SkillBudget.new()
 	changed.effect_price("single_periodic_physical_damage").step_price = 9
 	story.check(changed.cost(skill) == 107.0 and budget.cost(skill) == 96.0
 		and changed.effect_price("single_periodic_magical_damage").step_price == 8,
-		"Each tariff is configurable independently and duplicated price resources do not edit shared content")
+		"Each test calculator owns independent tariffs without modifying another calculator")
 	var slot: SkillSlotData = SkillSlotData.new()
-	slot.balance = budget
-	slot.power_budget = 200.0
 	skill.slot = slot
 	skill.effects = [half]
-	story.check(slot.accepts(skill), "A valid attack below the slot's budget remains assignable")
+	story.check(budget.validate_skill(skill).is_empty() and slot.accepts(skill),
+		"An attack below its authoring budget passes the content check and fits its category")
 	hit.magnitude = 2.1
 	skill.effects = [hit]
-	story.check(not slot.accepts(skill) and budget.cost(skill) == 210.0, "An over-budget card is priced and rejected, not silently capped")
+	story.check(not budget.validate_skill(skill).is_empty() and budget.cost(skill) == 210.0
+		and slot.accepts(skill) and hit.magnitude == 2.1,
+		"The test rejects an over-budget card without capping its effect or changing runtime slot compatibility")
 	hit.magnitude = 0.1
 	story.check(budget.cost(skill) < 0.0, "Damage weaker than the configured base has no valid complete price")
 	half.hidden = true
@@ -273,6 +279,31 @@ func _check_effect_budgets() -> void:
 	permanent.magnitude = 4.0
 	story.check(permanent.validate().is_empty() and budget.cost(skill) < 0.0,
 		"Flat summoning-style bonuses are valid runtime effects rather than free budgeted card bonuses")
+
+
+func _check_rarity_budgets() -> void:
+	story.check(Constants.ORDINARY_ATTACK_BUDGETS == [100, 200, 300, 400, 500, 600]
+		and Constants.ACTIVE_SKILL_BUDGETS == [200, 400, 600, 800, 1000, 1200]
+		and Constants.ULTIMATE_BUDGETS == [1000, 2000, 3000, 4000, 5000, 6000],
+		"Six rarities have explicit independent budgets, including the two reserved tiers")
+	var hit: SkillEffectData = SkillEffectData.new()
+	hit.id = "rarity_budget_hit"
+	hit.display_name = "Rarity budget hit"
+	hit.magnitude = 4.0
+	var slot: SkillSlotData = SkillSlotData.new()
+	var skill: SkillData = SkillData.new()
+	skill.slot = slot
+	skill.effects = [hit]
+	story.check(not _budget.validate_skill(skill).is_empty() and slot.accepts(skill),
+		"A common charged card fails the 200-point authoring budget without changing its compatible slot")
+	skill.rarity = Constants.Rarity.UNCOMMON
+	story.check(_budget.limit(skill) == 400 and _budget.validate_skill(skill).is_empty() and slot.accepts(skill)
+		and _budget.cost(skill) == 400.0 and hit.magnitude == 4.0,
+		"An uncommon card fits its 400-point budget without changing its authored effect")
+	hit.magnitude = 4.1
+	story.check(not _budget.validate_skill(skill).is_empty() and _budget.cost(skill) == 410.0
+		and slot.accepts(skill),
+		"The content check rejects an uncommon card above 400 points while runtime assignment remains category-only")
 
 
 func _check_summon_slot() -> void:
@@ -406,7 +437,7 @@ func _check_damage_symbols() -> void:
 		var result: SkillEffectResult = BattleBalance.apply(skill, caster, [target], 0, 1)
 		story.check(effect.validate().is_empty() and parameter.effect_icon == symbols[symbol]
 			and parameter.icon == preload("res://assets/battle/icons/stats/intelligence.png")
-			and parameter.formula == "×0.6 = 5" and result.damage == [1] and skill.point_cost() == 60.0,
+			and parameter.formula == "×0.6 = 5" and result.damage == [1] and _budget.cost(skill) == 60.0,
 			"A damage symbol changes only presentation, not the intellect source, magic defense or price: " + str(symbol))
 	effect.damage_symbol = Constants.DamageSymbol.WATER
 	effect.damage_type = SkillEffectData.DamageType.PHYSICAL

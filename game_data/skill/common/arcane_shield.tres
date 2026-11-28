@@ -13,6 +13,8 @@
 [resource]
 script = ExtResource("data")
 display_name = "Магический щит"
+rarity = 0
+archetypes = Array[int]([5])
 description = "Заклинание укрепляет магическую защиту панды и проясняет мысли."
 icon_texture = ExtResource("art")
 color = Color(0.36, 0.57, 0.85, 1)

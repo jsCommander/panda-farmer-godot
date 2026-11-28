@@ -30,6 +30,8 @@ func _run() -> void:
 	await _check_boss_opens_next_island()
 	await story.reset_case("open_shop")
 	await _check_open_shop()
+	await story.reset_case("shop_groups_by_rarity")
+	await _check_shop_groups_by_rarity()
 	await story.reset_case("try_item")
 	await _check_try_item()
 	await story.reset_case("read_item_details")
@@ -318,6 +320,96 @@ func _check_open_shop() -> void:
 	story.check(PD.serialize() == before and get_tree().current_scene == story.map, "Browsing and closing the shop preserves the campaign")
 
 
+func _check_shop_groups_by_rarity() -> void:
+	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
+	PD.player.money = 100
+	PD.campaign.level_ratings["forest_nouns"] = 2
+	PD.campaign.owned_item_ids.append("lab_sample_tongs")
+	PD.campaign.owned_skill_ids.append("lab_caustic_splash")
+	story.refresh_player()
+	await story.open_map()
+	await story.open_shop()
+	var catalog: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
+	var headings: Array[String] = []
+	for child: Node in catalog.get_children():
+		var group: CatalogGroup = child as CatalogGroup
+		headings.append(group.heading.text)
+		story.check(group.visible and group.entries.columns == 4,
+			"Equipment rarity groups are populated and retain the four-column layout")
+	story.check(headings == ["Обычный", "Необычный", "Редкий", "Эпический"],
+		"The equipment catalog groups by ascending rarity and omits empty legendary and mythic groups")
+	var tile: CatalogTile = await story.select_item("rootbreaker")
+	var copies: Array[CatalogTile] = catalog.entry_tiles("rootbreaker")
+	story.check(copies.size() == 1
+		and (tile.get_parent().get_parent() as CatalogGroup).heading.text == "Обычный",
+		"A weapon recommended for multiple builds appears once in its rarity group")
+	var common_color: Color = (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
+	var action: Button = story.shop.get_node("%ItemAction") as Button
+	await story.click(action)
+	story.check(PD.player.money == 40 and PD.campaign.owned_item_ids.count("rootbreaker") == 1,
+		"Buying through a rarity group still uses the original price and one ownership ID")
+	story.check(tile.equipped_badge.visible and tile.button_pressed
+		and (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
+		"The tile reflects equipment and selection without replacing its rarity border with a purchase color")
+	await story.click(action)
+	await story.click(action)
+	story.check(PD.player.money == 40 and PD.campaign.owned_item_ids.count("rootbreaker") == 1
+		and PD.player.equipment_slot("hand").item_id == "rootbreaker",
+		"Reequipping an item in its rarity group neither charges again nor duplicates ownership")
+	await story.select_item("lab_sample_tongs")
+	var preview_frame: RarityFrame = story.shop.get_node("%ItemRarityFrame") as RarityFrame
+	story.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+		and (story.shop.get_node("%ItemAttack") as Label).text == "+12",
+		"Known laboratory equipment has a purple epic frame and its unchanged authored bonus: color=%s bonus=%s title=%s" % [
+			(preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
+			(story.shop.get_node("%ItemAttack") as Label).text, (story.shop.get_node("%ItemName") as Label).text])
+	await story.capture("rarity-catalog-epic-equipment")
+	await story.select_item("lava_basalt_hammer")
+	story.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
+		"A locked item's frame remains neutral rather than revealing its rarity")
+	var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+	var tab_bar: TabBar = tabs.get_tab_bar()
+	await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+	var skill_headings: Array[String] = []
+	for child: Node in loadout.skill_catalog.get_children():
+		var group: CatalogGroup = child as CatalogGroup
+		skill_headings.append(group.heading.text)
+	story.check(skill_headings == ["Обычный", "Необычный", "Редкий", "Эпический"]
+		and not loadout.skill_catalog.has_entry("common_heal"),
+		"Skills use the same rarity order while still offering only the selected slot's category")
+	var skill_tile: CatalogTile = await story.select_skill(loadout, "Едкий бульон")
+	story.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
+		and (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+		and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+		and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×0.8 = 4",
+		"The skill list and detail share the epic frame and keep the original damage formula in the epic group: tile=%s detail=%s formula=%s group=%s" % [
+			(skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
+			(loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
+			(loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text,
+			(skill_tile.get_parent().get_parent() as CatalogGroup).heading.text])
+	await story.capture("rarity-catalog-epic-skill")
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+	story.check(loadout.skill_catalog.entry_tiles("common_heal").size() == 1
+		and (loadout.skill_catalog.entry_control("common_heal").get_parent().get_parent() as CatalogGroup).heading.text == "Обычный",
+		"Shared healing appears once in the common group regardless of its build recommendations")
+	await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+	await story.select_skill(loadout, "Едкий бульон")
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await story.frames()
+	await story.click(loadout.skill_action)
+	await story.close_shop()
+	await story.select_level("forest_nouns")
+	await story.play_selected()
+	var battle_card: BattleSkillCard = story.skill_card("attack")
+	var battle_frame_color: Color = battle_card.frame_material.get_shader_parameter("frame_color")
+	story.check(battle_frame_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+		and battle_card.skill_icon.texture == DR.skills["lab_caustic_splash"].icon_texture,
+		"The equipped epic skill keeps its illustration and uses a purple tint on the original handmade frame in combat")
+	await story.capture("rarity-battle-frame")
+
+
 func _check_try_item() -> void:
 	PD.player.money = 100
 	PD.campaign.level_ratings["forest_nouns"] = 2
@@ -582,8 +674,8 @@ func _check_removed_item_not_for_sale() -> void:
 	story.refresh_player()
 	await story.open_map()
 	await story.open_shop()
-	var buttons: Dictionary = story.shop.get("_buttons")
-	story.check(not buttons.has("sword") and buttons.has("rootbreaker")
+	var catalog: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
+	story.check(not catalog.has_entry("sword") and catalog.has_entry("rootbreaker")
 		and PD.player.equipment_slot("hand").item_id.is_empty()
 		and PD.player.equipment_slot("head").item_id.is_empty(),
 		"A new panda is unequipped and sees the zonal catalog without the old starter assortment")
@@ -721,10 +813,10 @@ func _check_buy_zonal_ordinary_attack() -> void:
 	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 	await story.click(loadout.ordinary_button)
 	await story.select_skill(loadout, "Удар корнем")
-	story.check(loadout.skill_grid.get_child_count() == 11 and loadout.skill_grid.columns == 4
-		and not loadout.has_node("%SkillGroups") and PD.campaign.owned_skill_ids.size() == 5
+	story.check(loadout.skill_catalog.entry_ids().size() == 11
+		and loadout.skill_catalog.get_child_count() == 4 and PD.campaign.owned_skill_ids.size() == 5
 		and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
-		"A new profile owns exactly five starters; ordinary attacks form one flat grid without zone groups or removed cards")
+		"A new profile owns exactly five starters; all eleven ordinary attacks remain available in four rarity groups without removed cards")
 	var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 	var guard: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 	story.check(loadout.skill_action.text == "Купить за 40" and not loadout.skill_action.disabled
@@ -836,6 +928,8 @@ func _check_read_enemy_skills() -> void:
 	if not story.check(skills.get_child_count() == 2, "The encountered stump lists its ordinary attack and special action"):
 		return
 	var description: SkillDescription = skills.get_child(1) as SkillDescription
+	story.check(not description.rarity_frame.visible,
+		"Enemy skill descriptions do not use player rarity frames")
 	story.check(description.scene_file_path == "res://components/ui/dialog_codex/ui_codex_skill_card.tscn"
 		and description.theme_type_variation == &"CatalogSection"
 		and description.get_theme_stylebox("panel") is StyleBoxFlat
@@ -888,6 +982,7 @@ func _check_read_enemy_skills() -> void:
 			concealed = tile
 			break
 	if story.check(concealed != null, "The codex also contains an unencountered enemy"):
+		story.check(not concealed.rarity_frame.visible, "Codex creatures retain their neutral non-rarity styling")
 		catalog.ensure_control_visible(concealed)
 		await story.frames()
 		await story.click(concealed)
@@ -1058,11 +1153,7 @@ func _check_buy_and_summon_pet() -> void:
 	var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 	var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
 	await story.click(loadout.slots[attack_index])
-	var summon_in_attack: bool = false
-	for tile: CatalogTile in loadout.skill_grid.get_children():
-		if tile.accessibility_name == "Искра":
-			summon_in_attack = true
-	story.check(not summon_in_attack, "The attacking catalog does not offer the summon")
+	story.check(not loadout.skill_catalog.has_entry("summoner_robot_spark"), "The attacking catalog does not offer the summon")
 	var tactic_index: int = PD.player.skill_slots.find(PD.player.skill_slot("tactic"))
 	await story.click(loadout.slots[tactic_index])
 	await story.select_skill(loadout, "Искра")

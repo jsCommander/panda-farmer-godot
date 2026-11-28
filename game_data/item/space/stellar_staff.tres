@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_3w076")
 display_name = "Звёздный посох"
+rarity = 1
+archetypes = Array[int]([3, 4])
 description = "Звезда на посохе указывает дорогу даже среди астероидов. Повышает интеллект, усиливая магию и призванного питомца."
 slot = 1
 price = 210

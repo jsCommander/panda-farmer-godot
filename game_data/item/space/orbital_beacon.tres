@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_kkexi")
 display_name = "Орбитальный маяк"
+rarity = 1
+archetypes = Array[int]([0, 1, 3, 4])
 description = "Карманный маяк ловит сигналы с далёкой орбиты. Добавляет силу и интеллект, чтобы отвечать врагам и ударом, и заклинанием."
 slot = 1
 price = 230

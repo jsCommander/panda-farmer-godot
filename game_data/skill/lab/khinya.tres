@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "lab_khinya"
 display_name = "Хиня"
+rarity = 3
+archetypes = Array[int]([3])
 description = "Призывает дружелюбного хинкали с вилкой и ножом. Повторные призывы растят того же помощника без одежды и украшений."
 price = 545
 icon_texture = ExtResource("art")

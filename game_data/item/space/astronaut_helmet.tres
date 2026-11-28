@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_1o5hd")
 display_name = "Шлем астронавта"
+rarity = 1
+archetypes = Array[int]([2])
 description = "Шлем готов к встречам с летящими обломками. Увеличивает здоровье, силу и физическую защиту, но не магическую."
 price = 240
 texture = ExtResource("2_ause7")

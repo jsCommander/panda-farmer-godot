@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "lava_coal_helper"
 display_name = "Уголёк"
+rarity = 2
+archetypes = Array[int]([3])
 description = "Уголёк стреляет огнём и снижает магическую защиту врага."
 price = 395
 slot = ExtResource("slot")

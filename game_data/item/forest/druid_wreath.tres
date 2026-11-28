@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "druid_wreath"
 display_name = "Венок друида"
+rarity = 0
+archetypes = Array[int]([5])
 description = "Зелёные листья сплетены по древнему обычаю друидов. Укрепляет здоровье, повышает интеллект и защищает от магии."
 slot = 0
 price = 100

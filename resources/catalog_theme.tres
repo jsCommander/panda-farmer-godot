@@ -146,6 +146,36 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
+[sub_resource type="StyleBoxFlat" id="build_tile_hover"]
+bg_color = Color(0.95, 0.96, 0.97, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="build_tile_selected"]
+bg_color = Color(0.87, 0.92, 0.97, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="build_tile_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.27, 0.33, 0.39, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="status_learning"]
 content_margin_left = 18.0
 content_margin_top = 9.0
@@ -219,6 +249,11 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 
 [resource]
+BuildCatalogTile/base_type = &"CatalogTile"
+BuildCatalogTile/styles/focus = SubResource("build_tile_focus")
+BuildCatalogTile/styles/hover = SubResource("build_tile_hover")
+BuildCatalogTile/styles/hover_pressed = SubResource("build_tile_selected")
+BuildCatalogTile/styles/pressed = SubResource("build_tile_selected")
 CatalogAction/base_type = &"Button"
 CatalogAction/colors/font_color = Color(1, 1, 1, 1)
 CatalogAction/colors/font_disabled_color = Color(0.36, 0.42, 0.33, 1)

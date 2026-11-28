@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_shop/ui_dialog_shop.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_equipment_preview.tscn" id="preview"]
@@ -13,6 +13,8 @@
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_equipment_stat_row.tscn" id="stat_row"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_rarity_frame.tscn" id="rarity"]
 
 [node name="ShopDialog" type="MarginContainer"]
 anchors_preset = 15
@@ -161,7 +163,7 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="ItemGroups" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent/CatalogScroll"]
+[node name="ItemGroups" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent/CatalogScroll" instance=ExtResource("catalog")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
@@ -216,6 +218,10 @@ size_flags_vertical = 3
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="ItemRarityFrame" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemArtSection" instance=ExtResource("rarity")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="ItemStatsSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content"]
 unique_name_in_owner = true

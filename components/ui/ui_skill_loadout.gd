@@ -2,14 +2,13 @@ class_name SkillLoadout extends HBoxContainer
 
 # --- Constants ---
 
-const TILE: PackedScene = preload("res://components/ui/ui_catalog_tile.tscn")
 const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_button.tscn")
 
 # --- @onready ---
 
 @onready var slot_list: VBoxContainer = %Slots
 @onready var skill_action: Button = %SkillAction
-@onready var skill_grid: GridContainer = %SkillGrid
+@onready var skill_catalog: BuildCatalog = %SkillGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
 @onready var skill_scroll: ScrollContainer = %SkillScroll
 @onready var skill_description: SkillDescription = %SkillDescription
@@ -24,14 +23,13 @@ const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_butt
 
 var _selected_slot: int = -1
 var _selected_id: String = ""
-var _buttons: Dictionary[String, CatalogTile] = {}
-var _selection: ButtonGroup = ButtonGroup.new()
 var slots: Array[SkillSlotButton] = []
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	_build_slots()
+	skill_catalog.entry_selected.connect(select_skill)
 	ordinary_button.pressed.connect(_on_ordinary_pressed)
 	skill_action.pressed.connect(_on_action_pressed)
 	SB.player_changed.connect(_on_player_changed)
@@ -71,25 +69,17 @@ func select_slot(index: int) -> void:
 	_selected_slot = index
 	var rule: SkillSlotData = PD.player.skill_slots[index]
 	_selected_id = rule.skill.id if rule.skill != null else ""
-	for child: Node in skill_grid.get_children():
-		skill_grid.remove_child(child)
-		child.queue_free()
-	_buttons.clear()
 	var skills: Array[SkillData] = DR.ordinary_attacks() if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else DR.loadout_skills()
 	skills.sort_custom(func(a: SkillData, b: SkillData) -> bool:
 		return a.display_name.naturalnocasecmp_to(b.display_name) < 0 if a.price == b.price else a.price < b.price)
+	var contents: Array[BaseGameData] = []
 	for skill: SkillData in skills:
 		if not rule.accepts(skill):
 			continue
-		var tile: CatalogTile = TILE.instantiate()
-		tile.custom_minimum_size = Vector2(112, 112)
-		tile.show_ownership = true
-		tile.button_group = _selection
-		skill_grid.add_child(tile)
-		tile.pressed.connect(select_skill.bind(skill.id))
-		_buttons[skill.id] = tile
-	if not _buttons.has(_selected_id) and not _buttons.is_empty():
-		_selected_id = _buttons.keys()[0]
+		contents.append(skill)
+	skill_catalog.configure(contents)
+	if not skill_catalog.has_entry(_selected_id) and not contents.is_empty():
+		_selected_id = contents[0].id
 	_refresh()
 	skill_scroll.scroll_vertical = 0
 	_scroll_to_selection.call_deferred()
@@ -134,9 +124,9 @@ func _scroll_to_selection() -> void:
 		if not is_inside_tree():
 			return
 		await get_tree().process_frame
-	if not is_inside_tree() or not _buttons.has(_selected_id):
+	if not is_inside_tree() or not skill_catalog.has_entry(_selected_id):
 		return
-	catalog_scroll.ensure_control_visible(_buttons[_selected_id])
+	catalog_scroll.ensure_control_visible(skill_catalog.entry_control(_selected_id))
 
 
 func _refresh() -> void:
@@ -144,13 +134,12 @@ func _refresh() -> void:
 		var rule: SkillSlotData = PD.player.skill_slots[index]
 		slots[index].configure(rule.skill, null if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else rule)
 		slots[index].set_pressed_no_signal(index == _selected_slot)
-	for id: String in _buttons:
+	for id: String in skill_catalog.entry_ids():
 		var skill: SkillData = DR.skills[id]
 		var skill_owned: bool = PD.campaign.owned_skill_ids.has(id)
 		var known: bool = skill_owned or PD.campaign.is_content_unlocked(skill)
-		_buttons[id].configure(skill.icon_texture, skill.display_name, not known,
-			PD.player.is_skill_equipped(id), skill_owned, true)
-		_buttons[id].set_pressed_no_signal(id == _selected_id)
+		skill_catalog.refresh_entry(id, known, PD.player.is_skill_equipped(id), skill_owned)
+	skill_catalog.select_entry(_selected_id)
 	var selected: SkillData = DR.skills.get(_selected_id)
 	if selected == null:
 		skill_action.hide()

@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lab_safety_helmet"
 display_name = "Каска испытателя"
+rarity = 3
+archetypes = Array[int]([2])
 description = "Крепкая каска против кулаков подопытных. Броня физической сборки, не защита от радиации."
 slot = 0
 price = 540

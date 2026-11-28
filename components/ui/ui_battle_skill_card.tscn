@@ -1,9 +1,14 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_battle_skill_card.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/battle/ui/skill_card.png" id="frame"]
 [ext_resource type="Theme" path="res://resources/skill_card_theme.tres" id="theme"]
 [ext_resource type="Shader" path="res://resources/skill_card.gdshader" id="shader"]
+[ext_resource type="Shader" path="res://resources/skill_card_rarity.gdshader" id="rarity"]
+
+[sub_resource type="ShaderMaterial" id="frame_material"]
+resource_local_to_scene = true
+shader = ExtResource("rarity")
 
 [sub_resource type="ShaderMaterial" id="curtain"]
 resource_local_to_scene = true
@@ -29,6 +34,7 @@ mouse_filter = 2
 
 [node name="Frame" type="TextureRect" parent="Artwork"]
 unique_name_in_owner = true
+material = SubResource("frame_material")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/alert/ui_alert.tscn" id="alert"]
 
 [sub_resource type="Theme" id="file_picker_theme"]
 Label/colors/font_color = Color(0.92, 0.94, 0.92, 1)
@@ -16,9 +17,9 @@ script = ExtResource("script")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 220
+theme_override_constants/margin_left = 380
 theme_override_constants/margin_top = 48
-theme_override_constants/margin_right = 220
+theme_override_constants/margin_right = 380
 theme_override_constants/margin_bottom = 48
 mouse_filter = 2
 
@@ -26,7 +27,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 0
-content_padding = Vector2(36, 24)
+content_padding = Vector2(36, 28)
 
 [node name="Content" type="VBoxContainer" parent="Margin/Panel"]
 layout_mode = 2
@@ -36,37 +37,32 @@ theme_override_constants/separation = 24
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 52
-text = "Импорт / экспорт"
+text = "Перенос прогресса"
 
 [node name="Description" type="Label" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Сохраните прогресс в JSON-файл или перенесите его с другого устройства. Монеты, покупки, экипировка, результаты, кодекс и история обучения входят в сохранение. Настройки звука остаются на устройстве."
+text = "Сохраните прогресс в файл или загрузите его с другого устройства."
 autowrap_mode = 3
 
 [node name="Actions" type="HBoxContainer" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 20
 
 [node name="ExportButton" type="Button" parent="Margin/Panel/Content/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Экспорт в JSON"
+text = "Сохранить в файл"
 
 [node name="ImportButton" type="Button" parent="Margin/Panel/Content/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Импорт из JSON"
-
-[node name="BattleNotice" type="Label" parent="Margin/Panel/Content"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-text = "Во время боя доступен только экспорт прогресса кампании, без текущей попытки. Для импорта вернитесь на карту."
-autowrap_mode = 3
+text = "Загрузить из файла"
 
 [node name="Preview" type="VBoxContainer" parent="Margin/Panel/Content"]
 unique_name_in_owner = true
@@ -74,14 +70,13 @@ visible = false
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Summary" type="Label" parent="Margin/Panel/Content/Preview"]
+[node name="ImportWarning" parent="Margin/Panel/Content/Preview" instance=ExtResource("alert")]
 unique_name_in_owner = true
 layout_mode = 2
-autowrap_mode = 3
 
 [node name="ConfirmActions" type="HBoxContainer" parent="Margin/Panel/Content/Preview"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 20
 
 [node name="CancelButton" type="Button" parent="Margin/Panel/Content/Preview/ConfirmActions"]
 unique_name_in_owner = true
@@ -95,25 +90,24 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"DangerAction"
 text = "Заменить прогресс"
 
-[node name="Feedback" type="Label" parent="Margin/Panel/Content"]
+[node name="Feedback" parent="Margin/Panel/Content" instance=ExtResource("alert")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
-autowrap_mode = 3
 
 [node name="BackButton" type="Button" parent="Margin/Panel/Content"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
-text = "Назад в меню"
+text = "Назад"
 
 [node name="FileDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true
-title = "Сохранение JSON"
+title = "Выбрать сохранение"
 size = Vector2i(1500, 850)
 access = 2
-filters = PackedStringArray("*.json;Сохранения JSON;application/json")
+filters = PackedStringArray("*.json;Сохранения игры;application/json")
 use_native_dialog = true
 theme = SubResource("file_picker_theme")

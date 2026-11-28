@@ -80,7 +80,7 @@ func _on_skill_equip_requested(slot_id: String, id: String) -> void:
 	if _loadout_locked() or skill == null or not campaign.owned_skill_ids.has(id):
 		return
 	var slot: SkillSlotData = player.skill_slot(slot_id)
-	if slot == null or not slot.accepts(skill):
+	if slot == null:
 		return
 	slot.skill = skill
 	AM.play_ui_sfx(Constants.Sfx.EQUIP)
@@ -94,7 +94,7 @@ func _on_skill_purchase_requested(id: String, slot_id: String) -> void:
 	if not CampaignBalance.can_purchase(player.money, skill.price, campaign.is_content_unlocked(skill), campaign.owned_skill_ids.has(id)):
 		return
 	var slot: SkillSlotData = player.skill_slot(slot_id)
-	if slot == null or not slot.accepts(skill):
+	if slot == null:
 		return
 	player.money = CampaignBalance.money_after_purchase(player.money, skill.price)
 	campaign.owned_skill_ids.append(id)
@@ -145,13 +145,15 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 
 func _on_save_export_requested(path: String) -> void:
 	var error: Error = SD.export_data(path, serialize())
-	SB.save_export_completed.emit("" if error == OK else "Не удалось экспортировать: %s." % error_string(error))
+	var message: String = ""
+	if error == ERR_INVALID_PARAMETER:
+		message = "Выберите другой файл: основное сохранение игры нельзя перезаписывать."
+	elif error != OK:
+		message = "Проверьте доступ к выбранной папке и свободное место, затем попробуйте ещё раз."
+	SB.save_export_completed.emit(message)
 
 
 func _on_save_import_preview_requested(path: String) -> void:
-	if _loadout_locked():
-		SB.save_import_previewed.emit({"data": {}, "error": "Импорт доступен только на карте. Сначала вернитесь на карту.", "source_version": 0})
-		return
 	var result: Dictionary = SD.read_import(path)
 	if result.error.is_empty():
 		result = SaveUtils.prepare_import(result.data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
@@ -159,9 +161,6 @@ func _on_save_import_preview_requested(path: String) -> void:
 
 
 func _on_save_import_requested(data: Dictionary) -> void:
-	if _loadout_locked():
-		SB.save_import_completed.emit("Импорт недоступен во время боя.")
-		return
 	var result: Dictionary = SaveUtils.prepare_import(data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
 	if not result.error.is_empty():
 		SB.save_import_completed.emit(result.error)
@@ -169,7 +168,7 @@ func _on_save_import_requested(data: Dictionary) -> void:
 	# Persist first: a failed write must leave the live profile untouched.
 	var error: Error = SD.save_data(result.data)
 	if error != OK:
-		SB.save_import_completed.emit("Не удалось сохранить импорт: %s." % error_string(error))
+		SB.save_import_completed.emit("Не удалось применить сохранение. Проверьте свободное место и попробуйте ещё раз.")
 		return
 	restore(result.data)
 	selected_level_id = ""

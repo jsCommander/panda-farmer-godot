@@ -15,6 +15,8 @@
 script = ExtResource("data")
 id = "dinosaurs_fern_spores"
 display_name = "Тренерский свисток"
+rarity = 2
+archetypes = Array[int]([3])
 description = "Магический свист ранит цель, оставляет звон в ушах и временно ослабляет её силу."
 price = 385
 icon_texture = ExtResource("art")

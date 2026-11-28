@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "ice_whiteout"
 display_name = "Не беспокоить"
+rarity = 2
+archetypes = Array[int]([2, 5])
 description = "Отменяет следующее входящее действие противника."
 price = 355
 icon_texture = ExtResource("art")

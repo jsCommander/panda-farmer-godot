@@ -54,6 +54,7 @@ func _on_volume_changed(_value: float) -> void:
 func set_data(data: Dictionary) -> void:
 	restart_button.visible = data.get("in_battle", true)
 	map_button.visible = data.get("in_battle", true)
+	saves_button.visible = not data.get("in_battle", true)
 
 
 # --- Private ---

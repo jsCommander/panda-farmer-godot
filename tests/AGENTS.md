@@ -3,8 +3,8 @@
 - Keep game scenarios, fixtures and runtime asset checks in `tests/game/`.
   Keep build, signing, packaging and publishing checks in `tests/build/`.
   Game-only runs must not invoke build/publishing integration tests.
-- Organize executable game scenarios in `game/campaign/`, `game/battle/`,
-  `game/utils/` and `game/journey/`.
+- Organize executable game scenarios in `game/content/`, `game/campaign/`,
+  `game/battle/`, `game/utils/` and `game/journey/`.
   Group related checks in one directly runnable `.tscn`; recreate levels and
   reset fixture state between independent cases, not the Godot process.
   Keep related save/JSON/migration utility checks together in `game/utils/save_utils.gd`,
@@ -31,9 +31,12 @@
   Add another case only for a different outcome or boundary, such as rejection,
   death, expiration or a different carrying mode; a new content ID is not one.
 - Do not enumerate catalog entries, dress the panda in every outfit, grow every
-  pet or defeat every zone's boss to retest shared behavior. Content loading owns
-  authored-data validation. Keep balance/loadout sweeps out of regression scenes;
-  run requested balance experiments separately under ignored `temp/`.
+  pet or defeat every zone's boss to retest shared behavior. Keep cross-resource
+  catalog rules and artwork checks in `game/content/`, separate from gameplay
+  stories and utility tests. Content tests own authored Resource validation;
+  runtime loading only enforces registry identity and loading invariants.
+  Do not repeat catalog validation in gameplay fixtures. Keep balance/loadout sweeps out of
+  regression scenes; run requested balance experiments separately under ignored `temp/`.
 - Do not recreate removed runtime APIs just to keep old tests compiling.
 - Share only launch safety, cleanup and concrete fixture/actions. Do not build a
   test discovery framework, suite registry or mandatory Python game-test runner.
@@ -53,7 +56,7 @@
   never mute them or replace them with log-only checks to keep a scenario running.
 - Run intentional assertion-failure fixtures in separate processes and check the
   specific assertion and failed scenario. Do not mix expected crashes into clean
-  gameplay runs or duplicate `DR` content validation in runtime test helpers.
+  gameplay runs or duplicate content validation in runtime test helpers.
 - Keep screenshots and logs under ignored `temp/ui-review/`. Run graphical
   checks for UI stories; headless success alone does not verify appearance.
 - Keep audio asset checks separate from game stories. Update their

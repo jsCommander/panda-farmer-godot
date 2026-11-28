@@ -12,6 +12,8 @@
 script = ExtResource("data")
 id = "ice_avalanche"
 display_name = "Бомбочка"
+rarity = 2
+archetypes = Array[int]([4])
 description = "Прыжок в ледяной бассейн накрывает врагов магической волной, отменяет три входящих действия и временно усиливает интеллект панды."
 price = 615
 icon_texture = ExtResource("art")

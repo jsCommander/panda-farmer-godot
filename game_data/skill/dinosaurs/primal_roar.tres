@@ -12,6 +12,8 @@
 script = ExtResource("data")
 id = "dinosaurs_primal_roar"
 display_name = "День рук"
+rarity = 2
+archetypes = Array[int]([1])
 description = "Массовый физический удар, ослабление силы врагов и временное усиление силы панды."
 price = 565
 icon_texture = ExtResource("art")

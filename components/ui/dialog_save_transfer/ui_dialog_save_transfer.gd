@@ -6,10 +6,11 @@ class_name SaveTransferDialog extends BaseDialog
 @onready var import_button: Button = %ImportButton
 @onready var back_button: Button = %BackButton
 @onready var file_dialog: FileDialog = %FileDialog
+@onready var description: Label = %Description
+@onready var actions: HBoxContainer = %Actions
 @onready var preview: VBoxContainer = %Preview
-@onready var summary: Label = %Summary
-@onready var feedback: Label = %Feedback
-@onready var battle_notice: Label = %BattleNotice
+@onready var import_warning: UIAlert = %ImportWarning
+@onready var feedback: UIAlert = %Feedback
 @onready var confirm_button: Button = %ConfirmButton
 @onready var cancel_button: Button = %CancelButton
 
@@ -17,6 +18,7 @@ class_name SaveTransferDialog extends BaseDialog
 
 var _pending: Dictionary = {}
 var _exporting: bool = false
+var _imported: bool = false
 
 # --- Lifecycle ---
 
@@ -26,13 +28,15 @@ func _ready() -> void:
 		file_dialog.current_dir = documents
 	export_button.pressed.connect(_on_export_pressed)
 	import_button.pressed.connect(_on_import_pressed)
-	back_button.pressed.connect(func() -> void: close_dialog({"back": true}))
+	back_button.pressed.connect(_on_back_pressed)
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
 	file_dialog.file_selected.connect(_on_file_selected)
 	SB.save_export_completed.connect(_on_export_completed)
 	SB.save_import_previewed.connect(_on_import_previewed)
 	SB.save_import_completed.connect(_on_import_completed)
+	import_warning.configure(UIAlert.Kind.WARNING, "Заменить текущий прогресс?",
+		"Чтобы оставить копию текущего прогресса, сначала сохраните его в файл.")
 	export_button.grab_focus()
 
 
@@ -42,7 +46,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if preview.visible:
 			_on_cancel_pressed()
 		else:
-			close_dialog({"back": true})
+			_on_back_pressed()
 
 # --- Handlers ---
 
@@ -50,7 +54,7 @@ func _on_export_pressed() -> void:
 	_on_cancel_pressed()
 	_exporting = true
 	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
-	file_dialog.title = "Экспорт сохранения"
+	file_dialog.title = "Сохранить прогресс в файл"
 	file_dialog.current_file = "panda-save-%s.json" % Time.get_date_string_from_system()
 	file_dialog.popup_centered_ratio(0.85)
 
@@ -59,7 +63,7 @@ func _on_import_pressed() -> void:
 	_on_cancel_pressed()
 	_exporting = false
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-	file_dialog.title = "Импорт сохранения"
+	file_dialog.title = "Выбрать сохранение"
 	file_dialog.current_file = ""
 	file_dialog.popup_centered_ratio(0.85)
 
@@ -72,8 +76,10 @@ func _on_file_selected(path: String) -> void:
 
 
 func _on_export_completed(error: String) -> void:
-	feedback.text = "Сохранение экспортировано в JSON." if error.is_empty() else error
-	feedback.show()
+	if error.is_empty():
+		feedback.configure(UIAlert.Kind.SUCCESS, "Прогресс сохранён в файл")
+	else:
+		feedback.configure(UIAlert.Kind.ERROR, "Не удалось сохранить файл", error)
 	export_button.grab_focus()
 
 
@@ -81,13 +87,12 @@ func _on_import_previewed(result: Dictionary) -> void:
 	_pending = {}
 	preview.hide()
 	if not result.error.is_empty():
-		feedback.text = result.error
-		feedback.show()
+		feedback.configure(UIAlert.Kind.ERROR, "Не удалось загрузить сохранение", result.error)
 		import_button.grab_focus()
 		return
 	_pending = result.data.duplicate(true)
-	summary.text = SaveUtils.import_summary(_pending, result.source_version)
 	feedback.hide()
+	actions.hide()
 	preview.show()
 	cancel_button.grab_focus()
 
@@ -101,19 +106,23 @@ func _on_cancel_pressed() -> void:
 	_pending = {}
 	preview.hide()
 	feedback.hide()
+	actions.show()
 	import_button.grab_focus()
 
 
 func _on_import_completed(error: String) -> void:
 	if error.is_empty():
-		close_dialog({"imported": true})
+		_imported = true
+		_pending = {}
+		preview.hide()
+		actions.hide()
+		description.hide()
+		feedback.configure(UIAlert.Kind.SUCCESS, "Прогресс загружен")
+		back_button.text = "На карту"
+		back_button.grab_focus()
 	else:
-		feedback.text = error
-		feedback.show()
+		feedback.configure(UIAlert.Kind.ERROR, "Не удалось загрузить прогресс", error)
 
-# --- Public ---
 
-func set_data(data: Dictionary) -> void:
-	var in_battle: bool = data.get("in_battle", false)
-	import_button.disabled = in_battle
-	battle_notice.visible = in_battle
+func _on_back_pressed() -> void:
+	close_dialog({"imported": true} if _imported else {"back": true})

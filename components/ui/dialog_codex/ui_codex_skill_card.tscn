@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_description.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameters.tscn" id="parameters"]
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_rarity_frame.tscn" id="rarity"]
 
 [node name="CodexSkillCard" type="PanelContainer"]
 size_flags_horizontal = 3
@@ -51,6 +52,11 @@ layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="RarityFrame" parent="Content/Body/Art" instance=ExtResource("rarity")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
 
 [node name="SkillStats" parent="Content/Body" instance=ExtResource("parameters")]
 unique_name_in_owner = true

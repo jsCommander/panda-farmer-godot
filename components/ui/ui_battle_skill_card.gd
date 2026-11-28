@@ -11,6 +11,7 @@ signal highlighted(card: BattleSkillCard, active: bool)
 @onready var skill_icon: TextureRect = %SkillIcon
 @onready var charge_overlay: TextureRect = %ChargeOverlay
 @onready var card_material: ShaderMaterial = charge_overlay.material as ShaderMaterial
+@onready var frame_material: ShaderMaterial = frame.material as ShaderMaterial
 
 # --- State ---
 
@@ -66,6 +67,7 @@ func configure(skill: SkillData, rule: SkillSlotData, charge: int, usable: bool)
 	disabled = not usable
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if usable else Control.CURSOR_ARROW
 	skill_icon.texture = skill.icon_texture
+	frame_material.set_shader_parameter("frame_color", RarityFrame.color_for(skill.rarity))
 	_show_charge(charge)
 	# Battle cards are intentionally icon-only; detailed information stays in the shop.
 	tooltip_text = ""

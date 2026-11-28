@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_bpe3n")
 display_name = "Фонарь некроманта"
+rarity = 1
+archetypes = Array[int]([0, 1, 3, 4])
 description = "Этот фонарь освещает дорогу даже там, где обычный огонь гаснет. Прибавляет силу и интеллект для ударов и магии."
 slot = 1
 price = 280

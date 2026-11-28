@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lab_coil_probe"
 display_name = "Катушечный пробник"
+rarity = 3
+archetypes = Array[int]([3, 4])
 description = "Медная катушка собирает фантастическую энергию опытов. Оружие для магической сборки."
 slot = 1
 price = 510

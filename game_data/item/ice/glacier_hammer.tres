@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "ice_glacier_hammer"
 display_name = "Батин сланец"
+rarity = 2
+archetypes = Array[int]([0, 1])
 description = "Замёрзший пляжный сланец вместо серьёзного оружия."
 slot = 1
 price = 450

@@ -12,6 +12,8 @@
 script = ExtResource("data")
 id = "mage_orbital_pulse"
 display_name = "Орбитальный импульс"
+rarity = 1
+archetypes = Array[int]([4])
 description = "Орбитальная волна задевает весь отряд врагов и нарушает защиту выбранной цели."
 icon_texture = ExtResource("art")
 ordinary_attack = true

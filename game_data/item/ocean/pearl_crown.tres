@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_e3o7d")
 display_name = "Жемчужная корона"
+rarity = 0
+archetypes = Array[int]([5])
 description = "Жемчужины хранят тихую мудрость морских глубин. Корона повышает здоровье, интеллект и магическую защиту."
 price = 200
 texture = ExtResource("2_bptoq")

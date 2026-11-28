@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="SkillSlotData" format=3]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_slot_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill/balance.tres" id="balance"]
 
 [resource]
 script = ExtResource("data")
@@ -9,6 +8,4 @@ id = "tactic"
 kind = 3
 trigger = 1
 threshold = 4
-power_budget = 200.0
 display_name = "Саппорт"
-balance = ExtResource("balance")

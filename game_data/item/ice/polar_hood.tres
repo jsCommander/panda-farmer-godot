@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "ice_polar_hood"
 display_name = "Курортная меховая шапка"
+rarity = 2
+archetypes = Array[int]([2, 5])
 description = "Тёплая меховая полоса для зимнего пляжа."
 slot = 0
 price = 510

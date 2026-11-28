@@ -8,7 +8,7 @@ class_name EnemyData extends CharacterData
 @export var role: Constants.EnemyRole = Constants.EnemyRole.WARRIOR
 @export var rig_scene: PackedScene
 @export var texture: Texture2D
-## Intact resting pose; required for active campaign enemies by the registry.
+## Intact resting pose; required for active campaign enemies by the content tests.
 @export var defeated_texture: Texture2D
 @export var tint: Color = Color.WHITE
 @export var aura: AuraData

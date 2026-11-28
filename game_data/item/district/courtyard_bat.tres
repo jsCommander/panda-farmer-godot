@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "district_courtyard_bat"
 display_name = "Дворовая бита"
+rarity = 1
+archetypes = Array[int]([0, 1])
 description = "Потёртая бита с соседней коробки: мяч давно потерялся, а характер остался. Прибавляет силу обычным ударам и физическим навыкам."
 slot = 1
 price = 300

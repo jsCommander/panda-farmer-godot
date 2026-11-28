@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "lava_ash_vortex"
 display_name = "Пепельный вихрь"
+rarity = 2
+archetypes = Array[int]([4])
 description = "Раскалённый пепел обжигает всех врагов и ослабляет магическую защиту одной цели."
 price = 320
 slot = ExtResource("slot")

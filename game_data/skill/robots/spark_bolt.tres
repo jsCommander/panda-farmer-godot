@@ -12,6 +12,8 @@
 script = ExtResource("data")
 id = "mage_spark_bolt"
 display_name = "Искровой импульс"
+rarity = 0
+archetypes = Array[int]([3])
 description = "Короткий разряд находит слабое место в магической защите противника."
 icon_texture = ExtResource("art")
 ordinary_attack = true

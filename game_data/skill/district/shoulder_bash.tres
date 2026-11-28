@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "district_shoulder_bash"
 display_name = "Плечом с разбега"
+rarity = 1
+archetypes = Array[int]([0])
 description = "Налетай плечом: крепкий удар сбивает физическую защиту цели."
 price = 240
 slot = ExtResource("slot")

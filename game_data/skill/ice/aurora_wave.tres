@@ -11,6 +11,8 @@
 script = ExtResource("data")
 id = "ice_aurora_wave"
 display_name = "Одна звезда!"
+rarity = 2
+archetypes = Array[int]([4])
 description = "Магическая атака по группе и ослабление магической защиты одной цели."
 price = 435
 icon_texture = ExtResource("art")

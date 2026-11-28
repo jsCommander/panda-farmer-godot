@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_so76n")
 display_name = "Панцирный шлем"
+rarity = 0
+archetypes = Array[int]([2])
 description = "Морской панцирь стал крепким шлемом для сухопутного бойца. Прибавляет здоровье, силу и физическую защиту."
 price = 190
 texture = ExtResource("2_liuke")

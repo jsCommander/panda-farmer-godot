@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lab_field_analyzer"
 display_name = "Полевой анализатор"
+rarity = 3
+archetypes = Array[int]([0, 1, 3, 4])
 description = "Прибор для учёта слишком активных образцов. Усиливает физические и магические действия."
 slot = 1
 price = 530

@@ -1,13 +1,24 @@
-class_name EffectPrice extends Resource
+class_name EffectPrice extends RefCounted
 
-# --- Exports ---
+# --- State ---
 
-@export var parameter: String
-@export var base_magnitude: float = 0.1
-@export var base_price: int = 1
-@export var step_magnitude: float = 0.1
-@export var step_price: int = 1
-@export var repeated: bool = false
+var parameter: String
+var base_magnitude: float
+var base_price: int
+var step_magnitude: float
+var step_price: int
+var repeated: bool
+
+# --- Lifecycle ---
+
+func _init(id: String, base_amount: float, base_points: int, step_amount: float,
+		step_points: int, per_tick: bool = false) -> void:
+	parameter = id
+	base_magnitude = base_amount
+	base_price = base_points
+	step_magnitude = step_amount
+	step_price = step_points
+	repeated = per_tick
 
 # --- Public ---
 

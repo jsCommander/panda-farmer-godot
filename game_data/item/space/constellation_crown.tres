@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_om56s")
 display_name = "Корона созвездий"
+rarity = 1
+archetypes = Array[int]([5])
 description = "Крупные звёзды складываются в созвездие прямо над головой. Даёт здоровье, интеллект и защиту от магии."
 price = 250
 texture = ExtResource("2_lgh0t")

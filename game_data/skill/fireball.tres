@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://o0kbdpf25y50"]
 
-[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="3_pjwpa"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/mage_fireball.png" id="art"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_fireball_1.tres" id="effect_1"]
@@ -16,6 +15,8 @@
 [resource]
 script = ExtResource("data")
 display_name = "Фаербол"
+rarity = 0
+archetypes = Array[int]([3])
 description = "Огненный снаряд обжигает противника и оставляет пламя."
 icon = "✹"
 icon_texture = ExtResource("art")

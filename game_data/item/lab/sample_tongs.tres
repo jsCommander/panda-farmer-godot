@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "lab_sample_tongs"
 display_name = "Захват подопытных"
+rarity = 3
+archetypes = Array[int]([0, 1])
 description = "Массивный захват для сбежавшего обеда. Оружие для физической сборки."
 slot = 1
 price = 500

@@ -10,6 +10,8 @@
 script = ExtResource("data")
 id = "lab_sample_tap"
 display_name = "Укол пробником"
+rarity = 3
+archetypes = Array[int]([3])
 description = "Пробник наносит магический удар и на один ход ослабляет магическую защиту цели."
 price = 330
 icon_texture = ExtResource("art")

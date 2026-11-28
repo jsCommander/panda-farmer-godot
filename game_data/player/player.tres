@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cop287mefhed"]
 
 [ext_resource type="Texture2D" uid="uid://dp8jrl5y6n0ob" path="res://assets/battle/icons/rough/attack.png" id="attack_art"]
-[ext_resource type="Resource" uid="uid://bhtte17mw16c8" path="res://game_data/skill/balance.tres" id="balance"]
 [ext_resource type="Resource" uid="uid://bqsfhy3kclvsu" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Script" uid="uid://cw0000000aa1" path="res://game_data/player/equipment_slot_data.gd" id="equipment"]
 [ext_resource type="Resource" uid="uid://o0kbdpf25y50" path="res://game_data/skill/fireball.tres" id="fireball"]
@@ -30,8 +29,6 @@ trigger = 0
 display_name = "Обычная атака"
 icon_texture = ExtResource("attack_art")
 trigger_text = "за верный ответ"
-power_budget = 100.0
-balance = ExtResource("balance")
 
 [sub_resource type="Resource" id="attack"]
 script = ExtResource("slot_type")
@@ -41,7 +38,6 @@ display_name = "Атакующий скилл"
 icon_texture = ExtResource("attack_art")
 trigger_text = "верных"
 threshold = 3
-balance = ExtResource("balance")
 
 [sub_resource type="Resource" id="support"]
 script = ExtResource("slot_type")
@@ -53,7 +49,6 @@ display_name = "Поддержка"
 icon_texture = ExtResource("support_art")
 trigger_text = "ошибок"
 threshold = 3
-balance = ExtResource("balance")
 
 [sub_resource type="Resource" id="ultimate"]
 script = ExtResource("slot_type")
@@ -65,8 +60,6 @@ display_name = "Ульта"
 icon_texture = ExtResource("ultimate_art")
 trigger_text = "подряд"
 threshold = 5
-power_budget = 1000.0
-balance = ExtResource("balance")
 
 [sub_resource type="Resource" id="tactic"]
 script = ExtResource("slot_type")
@@ -77,7 +70,6 @@ display_name = "Саппорт"
 icon_texture = ExtResource("support_art")
 trigger_text = "верных"
 threshold = 4
-balance = ExtResource("balance")
 
 [resource]
 script = ExtResource("player")

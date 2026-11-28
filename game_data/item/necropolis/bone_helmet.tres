@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_66dr0")
 display_name = "Шлем костяного стража"
+rarity = 1
+archetypes = Array[int]([2])
 description = "Костяной страж оставил шлем тому, кто крепче держится на ногах. Даёт здоровье, силу и физическую защиту."
 price = 290
 texture = ExtResource("2_mffxj")

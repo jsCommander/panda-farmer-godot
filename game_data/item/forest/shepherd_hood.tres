@@ -5,6 +5,8 @@
 script = ExtResource("data")
 id = "shepherd_hood"
 display_name = "Капюшон лесного пастуха"
+rarity = 0
+archetypes = Array[int]([2, 5])
 description = "Под этим капюшоном не страшны ни колючие ветки, ни лесные чары. Увеличивает запас здоровья и обе защиты."
 slot = 0
 price = 110

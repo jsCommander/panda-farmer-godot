@@ -9,6 +9,8 @@ enum BattleEventType { SKILL_USED, HEALTH_CHANGED, DAMAGE_ABSORBED, EFFECT_TICKE
 enum Sfx { HIT, BLOCK, COUNTER, WIN, LOSE, COIN, CLICK, HOVER, PURCHASE, EQUIP, MENU_OPEN, MENU_CLOSE, DASH, SPAWN, SKILL_ATTACK, SKILL_SUPPORT, ULTIMATE, BURN, POISON, FREEZE, CORRECT, FOOTSTEP, LANDING, ISLAND_CHARGE, ISLAND_REVEAL }
 enum Music { MAP, BATTLE }
 enum EquipmentSlotKind { HEAD, HAND }
+enum Rarity { COMMON = 0, UNCOMMON = 1, RARE = 2, EPIC = 3, LEGENDARY = 4, MYTHIC = 5 }
+enum BuildArchetype { WARRIOR_SINGLE = 0, WARRIOR_MULTI = 1, WARRIOR_DEFENSE = 2, MAGE_SINGLE = 3, MAGE_MULTI = 4, MAGE_DEFENSE = 5 }
 enum EnemyRole { WARRIOR, MAGE, TANK, BOSS }
 enum EnemySpecialRule { ALTERNATE, WOUNDED_ALLY }
 enum SkillEffectType { LIGHTNING, FIREBALL, SHIELD, HEAL, ICE, DRAIN, METEOR, RENEWAL, THORNS, CHAIN, POISON, IMPACT }
@@ -29,6 +31,15 @@ enum LearningTag {
 const SECONDS_PER_DAY: int = 86_400
 const LEARNING_CONFIDENT_MIN_ANSWERS: int = 3
 const LEARNING_CONFIDENT_ACCURACY: float = 80.0
+const ZONES_PER_RARITY: int = 3
+const RARITY_NAMES: Array[String] = ["Обычный", "Необычный", "Редкий", "Эпический", "Легендарный", "Мифический"]
+const ORDINARY_ATTACK_BUDGETS: Array[int] = [100, 200, 300, 400, 500, 600]
+const ACTIVE_SKILL_BUDGETS: Array[int] = [200, 400, 600, 800, 1000, 1200]
+const ULTIMATE_BUDGETS: Array[int] = [1000, 2000, 3000, 4000, 5000, 6000]
+const ARCHETYPE_NAMES: Array[String] = [
+	"Воин — атака одного", "Воин — атака многих", "Воин — защита",
+	"Маг — атака одного", "Маг — атака многих", "Маг — защита",
+]
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"
