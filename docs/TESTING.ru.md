@@ -85,6 +85,7 @@ python3 tests/game/godot_diagnostics_test.py --scene tests/game/battle/play_comb
   `--normal-speed --output=<каталог>` сохраняет кадры показа;
 - `practice_learning`: `--codex-only` или `--topic-cards-only` — выбранная область UI;
   `--progressive-math-only` — текстовая задача с числовыми ответами выше двадцати;
+  `--russian-context-only` — русское предложение с пропуском и английские варианты ответа;
 - `save_reset_test` и `dev_menu_test`: `--failure-paths` — намеренные ошибки границ.
 
 Аудиоресурсы можно проверить отдельно командой `python3 tests/game/audio_assets_test.py`.

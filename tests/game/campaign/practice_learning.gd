@@ -32,6 +32,11 @@ func _run() -> void:
 		await _check_word_problem()
 		await story.finish()
 		return
+	if OS.get_cmdline_user_args().has("--russian-context-only"):
+		await story.reset_case("russian_context_with_english_answers")
+		await _check_russian_context()
+		await story.finish()
+		return
 	if OS.get_cmdline_user_args().has("--codex-only"):
 		await story.reset_case("codex_topics")
 		await _check_codex_topics()
@@ -60,7 +65,45 @@ func _run() -> void:
 	await _check_level_replay()
 	await story.reset_case("word_problem_with_large_numeric_answers")
 	await _check_word_problem()
+	await story.reset_case("russian_context_with_english_answers")
+	await _check_russian_context()
 	await story.finish()
+
+
+func _check_russian_context() -> void:
+	var level_id: String = "lab_gaps"
+	var question_id: String = "lab_gaps_teacher"
+	var prompt: String = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
+	for previous: CampaignLevelData in DR.campaign.all_levels():
+		if previous.id == level_id:
+			break
+		PD.campaign.level_ratings[previous.id] = 1
+	story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+	var topic: LearningTopic = DR.level_by_id(level_id).topic
+	for question: LearningQuestion in topic.questions:
+		if question.id != question_id:
+			_seed(topic, question, 3, 3, 100)
+	story.refresh_player()
+	await story.open_map()
+	await story.select_level(level_id)
+	story.check(story.map_ui.level_card.learning_summary.text
+		== "Читай русские инструкции о защите, приборах и безопасном поведении. Выбирай английское слово для пропуска.",
+		"The map explains that context sentences are Russian and answer options are English")
+	await story.play_selected()
+	story.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
+		and story.battle.question_topic().instruction == "Заполни пропуск английским словом",
+		"The battle displays the Russian context from a topic that explicitly requests an English word")
+	story.check(story.battle.question.correct_answer == "teacher"
+		and story.battle_ui.answers.buttons[story.battle.correct_slot].text == "teacher",
+		"The translated context retains the original question ID and English answer")
+	story.check(story.battle_ui.prompt_label.get_line_count() > 1
+		and story.battle_ui.prompt_label.get_visible_line_count() == story.battle_ui.prompt_label.get_line_count(),
+		"The longer Russian context wraps without hiding any lines")
+	await story.capture("russian-context-english-answers")
+	await story.answer()
+	story.check(story.battle.state == Constants.BattleState.VICTORY
+		and PD.player.question_progress[question_id].correct_count == 1,
+		"The English answer is accepted through the real control and history uses the stable question ID")
 
 
 func _check_word_problem() -> void:

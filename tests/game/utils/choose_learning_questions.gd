@@ -19,6 +19,7 @@ func _run() -> void:
 	_check_shared_history()
 	_check_revealed_answers()
 	_check_topic_validation()
+	_check_context_prompt_language()
 	_check_topic_tags()
 	_check_new_questions_first()
 	_check_weighted_practice()
@@ -235,6 +236,23 @@ func _check_topic_validation() -> void:
 	topic.questions[2].correct_answer = "plum"
 	topic.questions[2].id = ""
 	story.check(not topic.validate().is_empty(), "Authored questions must have an explicit permanent ID")
+
+
+func _check_context_prompt_language() -> void:
+	var topic: LearningTopic = _topic("fruit_context", ["apple", "pear", "plum"])
+	topic.tags = [Constants.LearningTag.ENGLISH, Constants.LearningTag.WORDS_IN_CONTEXT]
+	topic.instruction = "Заполни пропуск английским словом"
+	topic.questions[0].text = "На яблоне созрело красное ___."
+	topic.questions[1].text = "На грушевом дереве созрела ___."
+	topic.questions[2].text = "Чернослив делают из ___."
+	story.check(topic.validate().is_empty(), "Russian context prompts accept English answer options")
+	topic.questions[0].text = "A red ___ grows on the tree."
+	story.check(topic.validate() == PackedStringArray([
+		"Context question apple must use a Russian prompt; English belongs in the answer options."]),
+		"An English context sentence is rejected with the question ID at the content boundary")
+	topic.questions[0].text = "A red ___ grows on the tree. Выбери фрукт."
+	story.check(not topic.validate().is_empty(),
+		"A Russian hint does not make an English context sentence suitable for a Russian-speaking learner")
 
 
 func _check_topic_tags() -> void:

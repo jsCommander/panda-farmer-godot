@@ -39,6 +39,7 @@ func _validate_questions(values: Array[LearningQuestion], minimum: int) -> Packe
 	var ids: Dictionary[String, bool] = {}
 	var texts: Dictionary[String, bool] = {}
 	var answers: Dictionary[String, bool] = {}
+	var english_letters: RegEx = RegEx.create_from_string("[A-Za-z]")
 	if values.size() < minimum:
 		errors.append("Topic needs at least %d questions." % minimum)
 	for question: LearningQuestion in values:
@@ -48,6 +49,8 @@ func _validate_questions(values: Array[LearningQuestion], minimum: int) -> Packe
 		var text_key: String = question.text.strip_edges().to_lower()
 		var answer_key: String = question.correct_answer.strip_edges().to_lower()
 		errors.append_array(question.validate())
+		if tags.has(Constants.LearningTag.WORDS_IN_CONTEXT) and english_letters.search(question.text) != null:
+			errors.append("Context question %s must use a Russian prompt; English belongs in the answer options." % question.id)
 		if ids.has(question.id) or texts.has(text_key):
 			errors.append("Duplicate question ID or text: " + question.id)
 		ids[question.id] = true

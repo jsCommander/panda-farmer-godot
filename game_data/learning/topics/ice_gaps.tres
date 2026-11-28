@@ -4,88 +4,88 @@
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ice_gaps_snow"
-text = "White ___ falls from the clouds. Выбери зимние осадки."
+text = "Из облаков падает белый ___. Выбери зимние осадки."
 correct_answer = "snow"
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ice_gaps_ice"
-text = "Water turns into ___ when it freezes."
+text = "Когда вода замерзает, она превращается в ___."
 correct_answer = "ice"
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ice_gaps_resort_hotel"
-text = "We sleep in a room at the ___. Выбери место для проживания туристов."
+text = "Туристы ночуют в номере ___. Выбери место для проживания на курорте."
 correct_answer = "hotel"
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ice_gaps_resort_towel"
-text = "I dry my body with a ___."
+text = "После купания я вытираюсь ___."
 correct_answer = "towel"
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ice_gaps_resort_pool"
-text = "Tourists swim in the warm ___. Выбери искусственный водоём."
+text = "Туристы плавают в тёплом ___. Выбери искусственный водоём."
 correct_answer = "pool"
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ice_gaps_resort_lifeguard"
-text = "The ___ watches the swimmers and helps them in the water."
+text = "За пловцами следит ___. Он помогает тем, кто попал в беду на воде."
 correct_answer = "lifeguard"
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ice_gaps_resort_sunglasses"
-text = "I wear ___ to protect my eyes from the bright sun."
+text = "От яркого солнца мои глаза защищают ___."
 correct_answer = "sunglasses"
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ice_gaps_resort_parasol"
-text = "The seal opens a ___ above its sun lounger."
+text = "Чтобы укрыться от солнца, тюлень раскрывает над шезлонгом ___."
 correct_answer = "parasol"
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ice_gaps_resort_selfie"
-text = "The owl takes a ___ with her phone. Выбери фото самой себя."
+text = "Сова снимает на телефон ___. Выбери фото самой себя."
 correct_answer = "selfie"
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ice_gaps_resort_review"
-text = "The owl writes a ___ about the hotel. Выбери оценку впечатлений."
+text = "Сова пишет об отеле ___. В нём она делится впечатлениями и ставит оценку."
 correct_answer = "review"
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ice_gaps_resort_wristband"
-text = "The tourist wears a bright ___ on his wrist."
+text = "На запястье туриста надет яркий ___."
 correct_answer = "wristband"
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ice_gaps_resort_slippers"
-text = "The walrus puts beach ___ on his feet."
+text = "На лапы морж надевает пляжные ___."
 correct_answer = "slippers"
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ice_gaps_resort_beach"
-text = "We walk on the sandy ___ by the sea."
+text = "У моря мы гуляем по песчаному ___."
 correct_answer = "beach"
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ice_gaps_resort_walrus"
-text = "The ___ has two long tusks. Выбери морского зверя."
+text = "Два длинных бивня есть у ___. Выбери морского зверя."
 correct_answer = "walrus"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ice_gaps_resort_cold"
-text = "Put on a coat because the weather is ___. Выбери температуру."
+text = "Надень пальто: погода холодная. Холодный по-английски — ___."
 correct_answer = "cold"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ice_gaps_resort_warm"
-text = "We drink ___ tea to warm up. Выбери температуру напитка."
+text = "Чтобы согреться, мы пьём тёплый чай. Тёплый по-английски — ___."
 correct_answer = "warm"
 [resource]
 script = ExtResource("data")
 id = "ice_gaps"
 title = "Открытка из «Дубака»"
 tags = Array[int]([0, 4])
-description = "Выбирай английские слова для пропусков в предложениях о зимнем курорте."
-instruction = "Заполни пропуск"
+description = "Читай русские предложения о зимнем курорте. Выбирай английское слово для пропуска."
+instruction = "Заполни пропуск английским словом"
 questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
