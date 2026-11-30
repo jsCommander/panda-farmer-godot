@@ -7,19 +7,19 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/molten_surface.tres" id="skill"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/space_meteor.png" id="down"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [resource]
 script = ExtResource("data")
 defeated_texture = ExtResource("down")
 zone_id = "space"
+money_reward = 2
 id = "space_meteor"
 display_name = "Метеорит-ворчун"
-description = "Метеорит разогревается: каждая вторая атака повышает его силу. Магическая защита слаба."
+description = "Метеорит разогревается: каждая атака повышает его силу. Магическая защита слаба."
 max_health = 20
 strength = 6
 magic = 2
 physical_defense = 2
 magic_defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

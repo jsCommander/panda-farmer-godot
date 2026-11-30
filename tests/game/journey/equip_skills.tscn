@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://tests/game/journey/equip_skills.gd" id="story"]
+[ext_resource type="PackedScene" path="res://tests/game/support/scenario_fixture.tscn" id="fixture"]
+[node name="equip_skills" type="Node"]
+process_mode = 3
+script = ExtResource("story")
+[node name="Fixture" parent="." instance=ExtResource("fixture")]
+unique_name_in_owner = true

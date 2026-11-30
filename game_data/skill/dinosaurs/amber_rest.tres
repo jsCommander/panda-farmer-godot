@@ -1,22 +1,25 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/amber_rest_1.tres" id="e1"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="texture"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/amber_rest_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/dinosaurs_amber_rest_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/dinosaurs_amber_rest_3.tres" id="progression_3"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/dinosaurs_amber_rest_4.tres" id="progression_4"]
+
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_amber_rest"
 display_name = "Банановый шейк"
 rarity = 2
 archetypes = Array[int]([2, 5])
-description = "Восстанавливает здоровье панды."
-price = 305
+description = "Банановый шейк лечит и очищает весь отряд, усиливая две атаки каждого типа у каждого союзника."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
-effects = Array[ExtResource("effect")]([ExtResource("e1")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4")])
 slot = ExtResource("slot")
 ranged = true
 effect_type = 3

@@ -7,20 +7,20 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/forest_spores.tres" id="skill"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/forest_mushroom_round.png" id="down"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [resource]
 script = ExtResource("data")
 role = 1
 defeated_texture = ExtResource("down")
 zone_id = "forest"
+money_reward = 1
 id = "forest_mushroom_round"
 display_name = "Гриб-злюка"
-description = "Ядовитый гриб с высокой магической защитой, но без физической. Каждая вторая атака отравляет цель."
+description = "Гриб лечит самого раненого союзника. Магическая защита высока, физической нет."
 max_health = 6
 strength = 1
 magic = 2
 physical_defense = 0
 magic_defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

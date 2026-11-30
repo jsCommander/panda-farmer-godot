@@ -1,4 +1,4 @@
-extends BaseDialog
+class_name ShopDialog extends BaseDialog
 
 # --- Exports ---
 
@@ -8,6 +8,7 @@ extends BaseDialog
 
 @onready var close_button: Button = %CloseButton
 @onready var tabs: TabContainer = %Tabs
+@onready var loadout: SkillLoadout = %LoadoutPanel
 @onready var item_action: Button = %ItemAction
 @onready var item_groups: BuildCatalog = %ItemGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
@@ -46,7 +47,9 @@ func _ready() -> void:
 	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
 	var items: Array[ItemData] = []
-	items.assign(DR.items.values())
+	for item: ItemData in DR.items.values():
+		if not item.legacy_only or PD.campaign.is_content_unlocked(item):
+			items.append(item)
 	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
 	var contents: Array[BaseGameData] = []
 	contents.assign(items)
@@ -130,7 +133,12 @@ func _refresh() -> void:
 	item_icon.texture = selected.texture
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
 	item_rarity_frame.configure(selected.rarity, unlocked)
-	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
+	var build_names: PackedStringArray = []
+	for archetype: Constants.BuildArchetype in selected.archetypes:
+		var build_name: String = Constants.ARCHETYPE_NAMES[archetype]
+		if not build_names.has(build_name):
+			build_names.append(build_name)
+	item_description.text = (" · ".join(build_names) + "\n" + selected.description) if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
 	item_description.visible = not item_description.text.is_empty()
 	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")
 	_show_bonus(item_attack_stat, item_attack, selected.strength_bonus, unlocked, "Сила")
@@ -142,7 +150,7 @@ func _refresh() -> void:
 	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % selected.price
 	var missing_money: int = maxi(0, selected.price - PD.player.money)
 	item_action.visible = unlocked
-	item_action.tooltip_text = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
+	item_action.accessibility_description = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
 	var target: EquipmentSlotData = PD.player.equipment_slot_for_kind(selected.slot)
 	item_action.disabled = target == null or (not owned and (missing_money > 0 or not unlocked))
 	var preview_items: Dictionary[int, String] = PD.player.equipped_items()
@@ -178,5 +186,4 @@ func _show_secondary_bonus(row: SkillParameter, stat: Constants.CombatStat, bonu
 func _show_bonus(row: Control, value: Label, bonus: int, known: bool, stat_name: String) -> void:
 	value.text = "%+d" % bonus if known else "?"
 	row.visible = not known or bonus != 0
-	row.tooltip_text = "%s: %s" % [stat_name, value.text]
-	value.accessibility_name = row.tooltip_text
+	value.accessibility_name = "%s: %s" % [stat_name, value.text]

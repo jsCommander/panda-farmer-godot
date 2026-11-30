@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_1.tres" id="effect_1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_2.tres" id="effect_2"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_3.tres" id="effect_3"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/summoner_dark_power.png" id="3_gwou7"]
@@ -13,6 +10,13 @@
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_3.tres" id="progression_3"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/summoner_dark_power_4.tres" id="progression_4"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/summoner_dark_power_5.tres" id="progression_5"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/summoner_dark_power_6.tres" id="progression_6"]
 
 [resource]
 script = ExtResource("data")
@@ -25,11 +29,10 @@ after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Тёмное могущество"
 rarity = 1
 archetypes = Array[int]([5])
-description = "Сила древнего склепа укрепляет обе защиты питомца и восстанавливает ему здоровье."
+description = "Усиливает силу и интеллект питомца на шесть атак каждого типа, обе защиты на четыре попадания, лечит половину HP и даёт два щита."
 icon_texture = ExtResource("3_gwou7")
 color = Color(0.58, 0.36, 0.72, 1)
 effect_type = 7
-price = 355
 id = "summoner_dark_power"
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2"), ExtResource("effect_3")])
+effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4"), ExtResource("progression_5"), ExtResource("progression_6")])

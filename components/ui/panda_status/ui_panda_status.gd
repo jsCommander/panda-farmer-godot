@@ -77,7 +77,7 @@ func flash_coins() -> void:
 func _render() -> void:
 	if not is_instance_valid(health_value):
 		return
-	health_row.tooltip_text = "Здоровье: текущее / максимальное" if show_current_health else "Максимальное здоровье"
+	health_row.accessibility_name = "Здоровье: текущее / максимальное" if show_current_health else "Максимальное здоровье"
 	health_value.text = "—"
 	if data != null:
 		health_value.text = "%d/%d" % [data.health, data.max_health] if show_current_health else str(data.max_health)

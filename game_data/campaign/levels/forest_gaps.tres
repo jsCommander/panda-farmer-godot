@@ -9,8 +9,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/item/forest/druid_wreath.tres" id="reward_item"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
+[ext_resource type="Resource" path="res://game_data/skill/fireball.tres" id="gold_reward"]
 
 [ext_resource type="Resource" path="res://game_data/learning/topics/forest_gaps.tres" id="topic"]
 
@@ -20,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Пропавшие слова"
 description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
 background_texture = ExtResource("background")
-reward_money = 30
+reward_money = 65
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave3"), ExtResource("wave2"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6")])
-two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
-three_star_unlocks = Array[ExtResource("reward_type")]([])
+gold_reward = ExtResource("gold_reward")
 id = "forest_gaps"

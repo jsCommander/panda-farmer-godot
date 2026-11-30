@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_shield_1.tres" id="shield"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_obsidian_barrier_shield.tres" id="shield"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_obsidian_barrier_physical.tres" id="physical"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_obsidian_barrier_magic.tres" id="magic"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_hit_scene"]
@@ -13,11 +15,10 @@ id = "lava_obsidian_barrier"
 display_name = "Обсидиановая заслонка"
 rarity = 2
 archetypes = Array[int]([2, 5])
-description = "Подними обсидиановую заслонку: она полностью блокирует одну входящую атаку."
-price = 300
+description = "Обсидиановая заслонка блокирует две атаки по самому раненому союзнику и укрепляет обе его защиты."
 slot = ExtResource("slot")
 effect_type = 2
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("shield")])
+effects = Array[ExtResource("effect")]([ExtResource("shield"), ExtResource("physical"), ExtResource("magic")])
 hit_scene = ExtResource("presentation_hit_scene")
 hit_texture = ExtResource("presentation_hit_texture")

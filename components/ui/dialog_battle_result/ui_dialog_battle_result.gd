@@ -1,23 +1,17 @@
 class_name BattleResultDialog extends BaseDialog
 
-# --- Constants ---
-
-const REWARD: PackedScene = preload("res://components/ui/dialog_battle_result/ui_battle_result_row.tscn")
-
 # --- @onready ---
 
 @onready var title_label: Label = %ResultTitle
-@onready var stars: StarRating = %ResultStars
+@onready var panel: Backplate = %Panel
+@onready var achievement: LevelAchievement = %ResultAchievement
 @onready var reward_label: Label = %RewardLabel
-@onready var reward_row: HBoxContainer = %RewardRow
-@onready var rewards: VBoxContainer = %Rewards
+@onready var answer_stats: Label = %AnswerStats
+@onready var reward_card: PanelContainer = %RewardCard
+@onready var reward: LevelReward = %Reward
 @onready var continue_button: Button = %ContinueButton
 @onready var retry_button: Button = %RetryButton
 @onready var pause_button: Button = %PauseButton
-
-# --- State ---
-
-var reward_rows: Array[BattleResultRow] = []
 
 # --- Lifecycle ---
 
@@ -37,15 +31,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func set_data(data: Dictionary) -> void:
 	title_label.text = data["title"]
-	stars.value = data["stars"]
-	reward_label.text = str(data["coins"]).trim_prefix("+")
-	for row: BattleResultRow in reward_rows:
-		rewards.remove_child(row)
-		row.queue_free()
-	reward_rows.clear()
-	for tier: BattleResultTier in data["tiers"]:
-		for reward: BaseGameData in tier.rewards:
-			var row: BattleResultRow = REWARD.instantiate()
-			rewards.add_child(row)
-			row.configure(tier, reward)
-			reward_rows.append(row)
+	achievement.value = data["rating"]
+	achievement.visible = achievement.value == Constants.LevelState.GOLD
+	var half_height: float = 440.0 if achievement.visible else 300.0
+	panel.offset_top = -half_height
+	panel.offset_bottom = half_height
+	answer_stats.text = data["stats"]
+	reward_label.text = str(data["coins"])
+	var content: BaseGameData = data["reward"]
+	reward_card.visible = content != null
+	if content != null:
+		var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
+			else PD.campaign.owned_skill_ids.has(content.id)
+		reward.configure(content, owned or data["reward_unlocked"], owned)

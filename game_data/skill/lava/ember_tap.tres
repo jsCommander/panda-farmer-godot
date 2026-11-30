@@ -1,23 +1,24 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lava/ember_hit.tres" id="hit"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_robot_spark_volley_2.tres" id="debuff"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/ember_tap.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="spark"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ember_tap_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ember_tap_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ember_tap_3.tres" id="progression_3"]
+
 [resource]
 script = ExtResource("data")
 id = "lava_ember_tap"
 display_name = "Угольная искра"
 rarity = 2
 archetypes = Array[int]([3])
-description = "Огненная искра ранит цель и ослабляет её магическую защиту."
+description = "Огненный удар прожигает одну цель, оставляет длительный ожог и ослабляет её магическую защиту."
 ordinary_attack = true
-price = 220
 ranged = true
 effect_type = 1
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])
 hit_scene = ExtResource("particles")
 hit_texture = ExtResource("spark")

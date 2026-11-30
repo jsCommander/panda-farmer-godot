@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c4lfqumtrlo27"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_6f3ay"]
-[ext_resource type="Resource" path="res://game_data/item/robots/grounded_helmet.tres" id="7_th35k"]
-[ext_resource type="Resource" path="res://game_data/skill/shield.tres" id="zone_skill"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark_bolt.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Конвейер чисел"
 description = "Складываем и вычитаем детали в пределах двадцати. Без умножения, в каждом примере одно действие."
 background_texture = ExtResource("background")
-reward_money = 40
+reward_money = 5
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("6_6f3ay")]([ExtResource("7_th35k")])
-three_star_unlocks = Array[ExtResource("6_6f3ay")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "robots_math"

@@ -30,6 +30,6 @@ description = "Едкие споры ранят и отравляют враго
 icon_texture = ExtResource("art")
 color = Color(0.62, 0.37, 0.72, 1)
 effect_type = 10
-price = 80
 slot = ExtResource("slot")
+legacy_only = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2"), ExtResource("effect_3")])

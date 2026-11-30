@@ -78,7 +78,7 @@ theme_override_font_sizes/font_size = 30
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
-tooltip_text = "Закрыть"
+accessibility_name = "Закрыть"
 icon = ExtResource("close")
 theme_override_constants/icon_max_width = 40
 
@@ -243,7 +243,7 @@ alignment = 1
 [node name="ItemHealthStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Бонус здоровья"
+accessibility_name = "Бонус здоровья"
 theme_override_constants/separation = 8
 
 [node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemHealthStat"]
@@ -264,7 +264,7 @@ theme_override_font_sizes/font_size = 28
 [node name="ItemAttackStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Бонус силы"
+accessibility_name = "Бонус силы"
 theme_override_constants/separation = 8
 
 [node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemAttackStat"]
@@ -285,7 +285,7 @@ theme_override_font_sizes/font_size = 28
 [node name="ItemDefenseStat" type="HBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Бонус физической защиты"
+accessibility_name = "Бонус физической защиты"
 theme_override_constants/separation = 8
 
 [node name="Icon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemStatsSection/ItemStatsCenter/ItemStats/ItemDefenseStat"]

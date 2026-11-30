@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
-[ext_resource type="PackedScene" path="res://components/ui/ui_star_rating.tscn" id="rating"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 
 [node name="LevelPreview" type="VBoxContainer"]
 custom_minimum_size = Vector2(760, 0)
@@ -41,7 +41,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_vertical = 0
-tooltip_text = "Закрыть"
+accessibility_name = "Закрыть"
 icon = ExtResource("close")
 expand_icon = false
 theme_override_constants/icon_max_width = 40
@@ -65,28 +65,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 autowrap_mode = 3
 
-[node name="UnlockLabel" type="Label" parent="LevelCard/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-theme_override_colors/font_color = Color(0.55, 0.36, 0.26, 1)
-autowrap_mode = 3
-
-[node name="BestStars" parent="LevelCard/Content" instance=ExtResource("rating")]
+[node name="BestResult" parent="LevelCard/Content" instance=ExtResource("achievement")]
 unique_name_in_owner = true
 layout_mode = 2
 icon_size = 44
+show_text = true
 
 [node name="RewardsSection" type="VBoxContainer" parent="LevelCard/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
-
-[node name="RewardsHeading" type="Label" parent="LevelCard/Content/RewardsSection"]
-layout_mode = 2
-theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 28
-text = "Награды"
 
 [node name="Rewards" type="HBoxContainer" parent="LevelCard/Content/RewardsSection"]
 unique_name_in_owner = true
@@ -103,3 +91,10 @@ text = "Играть"
 icon = ExtResource("play")
 expand_icon = false
 theme_override_constants/icon_max_width = 48
+
+[node name="UnlockLabel" type="Label" parent="LevelCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.55, 0.36, 0.26, 1)
+autowrap_mode = 3

@@ -115,7 +115,8 @@ headers below. Preserve declaration/initializer order within each section when r
   it only checks loading and registry identity invariants. Tests in
   `tests/game/content/` validate authored Resource rules and catalog consistency;
   battles, pickers and UI must not revalidate the same content.
-- Keep skill-budget tariffs, costing and over-budget checks in test scripts.
+- Share stat/effect tariffs and computed purchase prices between game code and
+  budget tests. Keep rarity-budget validation in test scripts, not gameplay code.
   Filter skill choices by slot category in the catalog; do not recheck that
   compatibility in purchase/equip handlers or battle startup. Keep save
   reconciliation at the persistence boundary.

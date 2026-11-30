@@ -4,31 +4,32 @@ class_name ScenarioFixture extends Node
 
 const FAST_TIME_SCALE: float = 40.0
 
+# --- @onready ---
+
+@onready var tests: TestSuite = %Tests
+
 # --- State ---
 
 var safe: bool = false
-var checks: int = 0
-var failures: int = 0
-var map: BaseLevel
+var map: WorldMap
 var map_ui: MapUI
 var map_canvas: MapCanvas
 var battle: BattleLevel
 var battle_ui: BattleUI
-var shop: BaseDialog
+var shop: ShopDialog
 var last_result: BattleSimulationResult
 var skill_activations: int = 0
 var _output: String = ""
 var _save_fixture: String = ""
-var _finishing: bool = false
-var _case: String = ""
 var _original_time_scale: float = 1.0
 var _test_time_scale: float = FAST_TIME_SCALE
 var _original_levels: Dictionary[String, CampaignLevelData] = {}
+var _original_items: Dictionary[String, ItemData] = {}
 
 # --- Lifecycle ---
 
 func _ready() -> void:
-	safe = OS.get_cmdline_user_args().has("--test-profile") and not SD.enabled
+	safe = tests.safe and not SD.enabled
 	if not safe:
 		printerr("Scenario requires -- --test-profile; refusing to touch real progress.")
 		get_tree().quit(2)
@@ -43,8 +44,11 @@ func _ready() -> void:
 	PD.selected_level_id = ""
 	PD.selected_zone_id = ""
 	SB.combat_started.connect(_on_combat_started)
-	get_tree().create_timer(300.0 if _test_time_scale == 1.0 else 45.0, true, false, true).timeout.connect(_on_timeout)
-	print("SCENARIO " + get_parent().name)
+	tests.timeout_seconds = 300.0 if _test_time_scale == 1.0 else 45.0
+	tests.suite_name = str(get_parent().name)
+	tests.before_each = reset
+	tests.after_each = _cleanup_case
+	tests.before_finish = _shutdown
 
 # --- Handlers ---
 
@@ -57,20 +61,10 @@ func _on_combat_started(result: BattleSimulationResult) -> void:
 				skill_activations += 1
 
 
-func _on_timeout() -> void:
-	if _finishing:
-		return
-	check(false, "Scenario exceeded its real-time deadline")
-	finish()
-
 # --- Public ---
 
 func check(condition: bool, description: String) -> bool:
-	checks += 1
-	if not condition:
-		failures += 1
-		push_error("FAIL [%s]: %s" % [_case, description])
-	return condition
+	return tests.check(condition, description)
 
 
 func until(condition: Callable, description: String, seconds: float = 8.0) -> bool:
@@ -93,26 +87,69 @@ func click(control: Control) -> void:
 func press(control: Control) -> void:
 	if not check(control.is_visible_in_tree(), "Control is visible: " + str(control.name)):
 		return
-	_press_at(control.get_global_transform_with_canvas() * (control.size * 0.5))
+	press_at(control.get_global_transform_with_canvas() * (control.size * 0.5))
 
 
 func click_at(point: Vector2) -> void:
-	_press_at(point)
+	press_at(point)
 	await frames()
 
 
-func reset_case(label: String) -> void:
+func press_at(point: Vector2) -> void:
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = point
+	get_viewport().push_input(motion, true)
+	for pressed: bool in [true, false]:
+		var event: InputEventMouseButton = InputEventMouseButton.new()
+		event.position = point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		get_viewport().push_input(event, true)
+
+
+func reset() -> void:
 	await _clear_level()
-	_restore_levels()
+	_restore_content()
 	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale),
 		"Previous case releases its pause and hit-stop")
-	_case = label
 	PD.restore({})
 	PD.selected_level_id = ""
 	PD.selected_zone_id = ""
 	last_result = null
 	skill_activations = 0
-	print("CASE " + label)
+
+
+func prepare_profile(money: int, ratings: Dictionary[String, Constants.LevelState]) -> void:
+	PD.player.money = money
+	PD.campaign.level_ratings.merge(ratings, true)
+	refresh_player()
+
+
+func play_level(id: String) -> void:
+	await select_level(id)
+	await play_selected()
+
+
+func buy_item(id: String) -> void:
+	await open_shop()
+	await select_item(id)
+	await click(shop.item_action)
+	await close_shop()
+
+
+func open_skill_shop(slot_id: String) -> SkillLoadout:
+	await open_shop()
+	var tab_bar: TabBar = shop.tabs.get_tab_bar()
+	await click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	var loadout: SkillLoadout = shop.loadout
+	await click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot(slot_id))])
+	return loadout
+
+
+func apply_skill(loadout: SkillLoadout) -> void:
+	loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+	await frames()
+	await click(loadout.skill_action)
 
 
 func refresh_player() -> void:
@@ -132,12 +169,18 @@ func prepare_single_wave(level_id: String, enemies: Array[EnemyData], reward_mon
 	DR.levels[level_id] = prepared
 
 
+func prepare_item(item: ItemData) -> void:
+	if not _original_items.has(item.id):
+		_original_items[item.id] = DR.items[item.id]
+	DR.items[item.id] = item
+
+
 func open_map(wait_for_reveal: bool = true) -> void:
-	map = load(Constants.MAP_SCENE).instantiate() as BaseLevel
+	map = load(Constants.MAP_SCENE).instantiate() as WorldMap
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
-	map_ui = map.get_node("%UI") as MapUI
-	map_canvas = map.get_node("%MapWorld") as MapCanvas
+	map_ui = map.map_ui
+	map_canvas = map.map_canvas
 	await frames()
 	if wait_for_reveal:
 		await until(func() -> bool: return map_ui.actions.visible, "Map finishes any pending island reveal")
@@ -157,7 +200,7 @@ func select_level(id: String) -> void:
 	var target: LevelMarker = marker(id)
 	if not check(target != null, "Map contains the requested level: " + id):
 		return
-	var camera: MapCamera = map.get_node("%MapCamera") as MapCamera
+	var camera: MapCamera = map.camera
 	var event: InputEventPanGesture = InputEventPanGesture.new()
 	event.position = get_viewport().get_visible_rect().size * 0.5
 	event.delta = (target.global_position + target.size * 0.5 - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
@@ -180,7 +223,7 @@ func open_shop() -> void:
 	await click(map_ui.shop_button)
 	if not check(map.dialog_manager.is_open, "Map shop button opens a dialog"):
 		return
-	shop = map.dialog_manager.current_dialog
+	shop = map.dialog_manager.current_dialog as ShopDialog
 	await frames()
 
 
@@ -204,12 +247,11 @@ func select_skill(loadout: SkillLoadout, title: String) -> CatalogTile:
 
 
 func select_item(id: String) -> CatalogTile:
-	return await select_catalog_entry(shop.get_node("%ItemGroups") as VBoxContainer,
-		shop.get_node("%CatalogScroll") as ScrollContainer, DR.items[id].display_name)
+	return await select_catalog_entry(shop.item_groups, shop.catalog_scroll, DR.items[id].display_name)
 
 
 func close_shop() -> void:
-	await click(shop.get_node("%CloseButton") as Button)
+	await click(shop.close_button)
 	check(not map.dialog_manager.is_open and not get_tree().paused, "Closing the shop returns control to the map")
 
 
@@ -292,9 +334,9 @@ func return_to_map(wait_for_reveal: bool = true) -> void:
 		return get_tree().current_scene is BaseLevel and not (get_tree().current_scene as BaseLevel).in_battle,
 		"Continue returns to the actual map"):
 		return
-	map = get_tree().current_scene as BaseLevel
-	map_ui = map.get_node("%UI") as MapUI
-	map_canvas = map.get_node("%MapWorld") as MapCanvas
+	map = get_tree().current_scene as WorldMap
+	map_ui = map.map_ui
+	map_canvas = map.map_canvas
 	await frames()
 	if wait_for_reveal:
 		await until(func() -> bool: return map_ui.actions.visible, "Map returns control after any island reveal")
@@ -322,51 +364,41 @@ func capture(label: String) -> void:
 	if _output.is_empty() or DisplayServer.get_name() == "headless":
 		return
 	DirAccess.make_dir_recursive_absolute(_output)
-	await frames()
+	# Capture the asserted state without advancing accelerated animation timelines.
 	RenderingServer.force_draw(false)
 	check(get_viewport().get_texture().get_image().save_png(_output.path_join(label + ".png")) == OK,
 		"Screenshot saved: " + label)
 
 
-func finish() -> void:
-	if _finishing:
-		return
-	_finishing = true
-	if checks == 0:
-		check(false, "Scenario made no assertions")
+# --- Private ---
+
+func _shutdown() -> void:
+	Engine.time_scale = _original_time_scale
+	AM.shutdown()
+	await get_tree().create_timer(0.15, true, false, true).timeout
+
+
+func _cleanup_case() -> void:
 	SD.enabled = false
 	SD.save_path = SD.SAVE_PATH
 	if not _save_fixture.is_empty():
 		for suffix: String in ["", ".bak", ".tmp"]:
 			if FileAccess.file_exists(_save_fixture + suffix):
 				check(DirAccess.remove_absolute(_save_fixture + suffix) == OK, "Remove only this story's persistence fixture")
+		_save_fixture = ""
 	await _clear_level()
-	_restore_levels()
-	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale), "Cleanup leaves no modal pause or hit-stop")
-	Engine.time_scale = _original_time_scale
-	AM.shutdown()
-	await get_tree().create_timer(0.15, true, false, true).timeout
-	print("%s %s: %d checks, %d failures" % ["PASS" if failures == 0 else "FAIL", get_parent().name, checks, failures])
-	get_tree().quit(0 if failures == 0 else 1)
+	_restore_content()
+	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale),
+		"Cleanup leaves no modal pause or hit-stop")
 
-# --- Private ---
 
-func _restore_levels() -> void:
+func _restore_content() -> void:
 	for level_id: String in _original_levels:
 		DR.levels[level_id] = _original_levels[level_id]
 	_original_levels.clear()
-
-
-func _press_at(point: Vector2) -> void:
-	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
-	motion.position = point
-	get_viewport().push_input(motion, true)
-	for pressed: bool in [true, false]:
-		var event: InputEventMouseButton = InputEventMouseButton.new()
-		event.position = point
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = pressed
-		get_viewport().push_input(event, true)
+	for item_id: String in _original_items:
+		DR.items[item_id] = _original_items[item_id]
+	_original_items.clear()
 
 
 func _clear_level() -> void:

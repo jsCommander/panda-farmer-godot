@@ -17,7 +17,6 @@ archetypes = Array[int]([3])
 description = "Короткий разряд находит слабое место в магической защите противника."
 icon_texture = ExtResource("art")
 ordinary_attack = true
-price = 70
 effect_type = 0
 ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("debuff")])

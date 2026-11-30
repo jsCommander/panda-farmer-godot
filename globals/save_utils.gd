@@ -81,21 +81,14 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 # --- Private ---
 
 static func _valid_structure(data: Dictionary) -> bool:
-	if data.version == 5:
-		return _whole_number(data.get("coins"), Constants.MAX_MONEY) \
-			and _string_array(data.get("owned_cosmetics")) and _string_array(data.get("owned_skills")) \
-			and _string_array(data.get("skill_slots")) and _string_values(data.get("equipped_cosmetics")) \
-			and _ratings(data.get("stars")) \
-			and _optional_strings(data, ["ordinary_attack", "last_level", "last_zone"]) \
-			and (not data.has("encountered_enemies") or data.encountered_enemies is Dictionary)
 	var player: Dictionary = data.player
 	var campaign: Dictionary = data.campaign
 	if not _whole_number(player.get("money"), Constants.MAX_MONEY) \
 			or not _slots(player.get("equipment_slots"), "item_id") or not _slots(player.get("skill_slots"), "skill_id"):
 		return false
-	if not _optional_strings(player, ["basic_attack_id"]) or not _optional_strings(campaign, ["last_level_id"]):
+	if not _optional_strings(campaign, ["last_level_id"]):
 		return false
-	if not campaign.get("id") is String or not _ratings(campaign.get("level_ratings")):
+	if not campaign.get("id") is String or not _ratings(campaign.get("level_ratings"), Constants.LevelState.GOLD if data.version == SaveMigration.SAVE_VERSION else 3):
 		return false
 	for field: String in ["owned_item_ids", "owned_skill_ids", "visited_zone_ids", "encountered_enemy_ids", "unlocked_item_ids", "unlocked_skill_ids"]:
 		if not _string_array(campaign.get(field)):
@@ -122,20 +115,11 @@ static func _string_array(value: Variant) -> bool:
 	return true
 
 
-static func _string_values(value: Variant) -> bool:
+static func _ratings(value: Variant, maximum: int) -> bool:
 	if not value is Dictionary:
 		return false
 	for key: Variant in value:
-		if not key is String or not value[key] is String:
-			return false
-	return true
-
-
-static func _ratings(value: Variant) -> bool:
-	if not value is Dictionary:
-		return false
-	for key: Variant in value:
-		if not key is String or not _whole_number(value[key], 3):
+		if not key is String or not _whole_number(value[key], maximum):
 			return false
 	return true
 

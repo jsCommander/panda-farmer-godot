@@ -10,7 +10,6 @@ rarity = 1
 archetypes = Array[int]([0, 1])
 description = "Кусок метеорита на рукояти — веский довод в любом споре. Повышает силу обычных ударов и физических навыков."
 slot = 1
-price = 200
 texture = ExtResource("2_c2b1v")
 offset = Vector2(48, 13.5)
 item_scale = Vector2(0.56, 0.56)

@@ -43,7 +43,8 @@ func configure(title: String, description: String, image: Texture2D,
 func set_action(text: String, unavailable: bool = false) -> void:
 	action_button.text = text
 	action_button.disabled = unavailable
-	action_button.tooltip_text = ""
+	action_button.accessibility_name = text
+	action_button.accessibility_description = ""
 	price.hide()
 
 
@@ -55,7 +56,8 @@ func set_price(amount: int, unavailable: bool = false) -> void:
 	set_action("Купить", unavailable)
 	price_amount.text = str(amount)
 	price.show()
-	action_button.tooltip_text = "Недостаточно монет" if unavailable else "Купить за %d монет" % amount
+	action_button.accessibility_name = "Купить за %d монет" % amount
+	action_button.accessibility_description = "Недостаточно монет" if unavailable else ""
 
 
 func set_stats(attack: int, defense: int) -> void:

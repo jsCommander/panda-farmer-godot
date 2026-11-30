@@ -8,7 +8,7 @@
 script = ExtResource("data")
 id = "common_pet_heal_1"
 display_name = "Лечение"
-magnitude = 0.2
+magnitude = 0.1
 kind = 1
 target = 5
 damage_type = 0

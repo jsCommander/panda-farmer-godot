@@ -10,7 +10,6 @@ rarity = 1
 archetypes = Array[int]([3, 4])
 description = "В навершии посоха мерцает огонёк заблудшей души. Увеличивает интеллект для сильных заклинаний и помощи питомцу."
 slot = 1
-price = 260
 texture = ExtResource("2_0n7hg")
 offset = Vector2(6, 4.33333)
 item_scale = Vector2(0.6, 0.6)

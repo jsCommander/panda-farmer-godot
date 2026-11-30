@@ -115,7 +115,7 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 			data.player.money = maxi(data.player.money, Constants.DEV_MONEY)
 			var granted: CampaignData = campaign.create_state()
 			for level: CampaignLevelData in granted.all_levels():
-				granted.level_ratings[level.id] = 3
+				granted.level_ratings[level.id] = Constants.LevelState.GOLD
 			granted.refresh_unlocks(DR.items, DR.skills)
 			data.campaign = granted.serialize()
 		Constants.DevConsoleCommand.RESET_PURCHASES:
@@ -257,7 +257,7 @@ func complete_battle(battle: BattleLevel, level_id: String) -> bool:
 	claim_enemy_money(battle, level_id)
 	battle.reward.claimed = true
 	player.money = CampaignBalance.money_after_reward(player.money, battle.reward.money)
-	campaign.record_level_result(level_id, battle.reward.stars)
+	campaign.record_level_result(level_id, battle.reward.rating)
 	campaign.refresh_unlocks(DR.items, DR.skills)
 	_commit()
 	return true

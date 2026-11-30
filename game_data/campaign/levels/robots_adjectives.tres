@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bplxe17ryh3gu"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_kwj0d"]
-[ext_resource type="Resource" path="res://game_data/item/robots/tesla_coil.tres" id="7_elctg"]
-[ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="zone_skill"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Испытательный цех"
 description = "Сравниваем роботов и детали: быстрые, тяжёлые, горячие и холодные."
 background_texture = ExtResource("background")
-reward_money = 40
+reward_money = 5
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("6_kwj0d")]([ExtResource("7_elctg")])
-three_star_unlocks = Array[ExtResource("6_kwj0d")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "robots_adjectives"

@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://assets/battle/pets/forest/form_3.png" id="pet_art_3"]
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="arrival"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/final_guard.tres" id="final_guard"]
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
@@ -56,3 +58,4 @@ id = "sprout_pet"
 display_name = "Росток"
 actor = SubResource("actor")
 upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])
+final_form_effects = Array[ExtResource("effect_type")]([ExtResource("final_guard")])

@@ -1,23 +1,24 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/tail_sweep_1.tres" id="e1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/tail_sweep_2.tres" id="e2"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/tail_sweep.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="texture"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/tail_sweep_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/tail_sweep_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/dinosaurs_tail_sweep_3.tres" id="progression_3"]
+
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_tail_sweep"
 display_name = "Хвостовая тяга"
 rarity = 2
 archetypes = Array[int]([1])
-description = "Физический урон по группе и снижение физической защиты одной цели."
-price = 350
+description = "Хвостовой мах бьёт весь вражеский отряд, ослабляет броню первой цели и усиливает три физических атаки панды."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
-effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])
 slot = ExtResource("slot")
 ranged = false
 effect_type = 11

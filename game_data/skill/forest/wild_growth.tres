@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_pet_heal_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/cleanse_pet.tres" id="cleanse"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/common_pet_heal.png" id="art"]
@@ -24,10 +25,10 @@ id = "common_pet_heal"
 display_name = "Буйный рост"
 rarity = 0
 archetypes = Array[int]([5])
-description = "Целебная роса возвращает силы живому питомцу."
+description = "Целебная роса лечит живого питомца и снимает с него яды, ожоги и ослабления."
 icon_texture = ExtResource("art")
 color = Color(0.46, 0.65, 0.24, 1)
 effect_type = 7
-price = 140
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
+legacy_only = true
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("cleanse")])

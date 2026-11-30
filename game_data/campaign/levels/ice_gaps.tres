@@ -1,10 +1,9 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ice.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/learning/topics/ice_gaps.tres" id="topic"]
-[ext_resource type="Resource" path="res://game_data/item/ice/snow_crown.tres" id="item"]
+[ext_resource type="Resource" path="res://game_data/item/ice/aurora_scepter.tres" id="gold_reward"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ice_1.tres" id="w1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ice_2.tres" id="w2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ice_3.tres" id="w3"]
@@ -16,8 +15,8 @@ script = ExtResource("data")
 id = "ice_gaps"
 display_name = "Открытка из «Дубака»"
 background_texture = ExtResource("background")
-reward_money = 100
+reward_money = 65
 description = "Выбирай английские слова для пропусков в предложениях о зимнем курорте."
 topic = ExtResource("topic")
-two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
+gold_reward = ExtResource("gold_reward")
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6")])

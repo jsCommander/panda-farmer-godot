@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_1.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_1_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/dinosaurs/claw_tap.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="arrival"]
 [resource]
@@ -14,7 +13,7 @@ zone_id = "dinosaurs"
 role = 3
 display_name = "Бицухозавр · Разминка"
 description = "Самодовольный качок в чёрном борцовском трико; тяжёлые одиночные удары."
-max_health = 45
+max_health = 68
 strength = 10
 magic = 2
 physical_defense = 10
@@ -23,5 +22,5 @@ money_reward = 0
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])
 arrival_particle = ExtResource("arrival")

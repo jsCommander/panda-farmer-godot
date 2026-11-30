@@ -1,24 +1,27 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lab/quarantine_damage.tres" id="e1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lab/quarantine_lock.tres" id="e2"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lab/focused_intellect.tres" id="e3"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/quarantine.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="texture"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/lab/quarantine_damage.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/lab/quarantine_lock.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/lab/focused_intellect.tres" id="progression_3"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lab_quarantine_4.tres" id="progression_4"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lab_quarantine_5.tres" id="progression_5"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lab_quarantine_6.tres" id="progression_6"]
+
 [resource]
 script = ExtResource("data")
 id = "lab_quarantine"
 display_name = "Карантин"
 rarity = 3
 archetypes = Array[int]([4])
-description = "Аварийный импульс магически бьёт всех врагов, отменяет три входящих действия и временно усиливает интеллект панды."
-price = 770
+description = "Карантин заражает весь вражеский отряд магическим ожогом, раскрывает его магическую защиту, очищает союзников, даёт им щиты и подсказывает один ответ."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
-effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2"), ExtResource("e3")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4"), ExtResource("progression_5"), ExtResource("progression_6")])
 slot = ExtResource("slot")
 ranged = true
 hit_scene = ExtResource("particles")

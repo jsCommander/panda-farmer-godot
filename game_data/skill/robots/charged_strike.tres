@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_armor_piercing_strike_1.tres" id="effect_1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_armor_piercing_strike_2.tres" id="effect_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="cast_physical_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="cast_physical_texture"]
@@ -12,6 +10,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="after_hit_physical_texture"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/warrior_armor_piercing_strike.png" id="3_akpw7"]
+
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/warrior_armor_piercing_strike_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/warrior_armor_piercing_strike_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/warrior_armor_piercing_strike_3.tres" id="progression_3"]
 
 [resource]
 script = ExtResource("data")
@@ -24,12 +26,11 @@ after_hit_texture = ExtResource("after_hit_physical_texture")
 display_name = "Пробивающий удар"
 rarity = 0
 archetypes = Array[int]([0])
-description = "Стальной клин ранит противника и ослабляет его физическую защиту."
+description = "Физический удар пробивает броню цели и на одно попадание прикрывает панду."
 icon_texture = ExtResource("3_akpw7")
 color = Color(0.32, 0.65, 0.88, 1)
-price = 100
 id = "warrior_armor_piercing_strike"
 slot = ExtResource("slot")
 effect_type = 11
 ranged = false
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])
+effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])

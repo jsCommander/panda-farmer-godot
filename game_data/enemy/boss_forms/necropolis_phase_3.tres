@@ -5,24 +5,22 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/necropolis/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/necrotic_mend.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "necropolis"
 role = 3
-special_rule = 1
-money_reward = 24
+money_reward = 160
 arrival_particle = ExtResource("form_transition_particle")
 id = "necropolis_phase_3"
 display_name = "Владыка Некрополя · форма 3"
-description = "Владыка укрыт костяной бронёй и наносит сильные удары. Если у союзника не больше половины здоровья, атакует магией и лечит самого раненого."
-max_health = 47
+description = "Владыка укрыт костяной бронёй. Лечит самого раненого союзника, включая себя."
+max_health = 71
 strength = 8
 magic = 5
 physical_defense = 6
 magic_defense = 3
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

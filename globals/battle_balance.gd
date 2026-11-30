@@ -5,8 +5,7 @@ class_name BattleBalance extends RefCounted
 const COMBO_BONUS: float = 0.15
 const MISTAKE_PENALTY: float = 0.2
 const DEFEAT_FACTOR: float = 0.2
-const TWO_STAR_ACCURACY: float = 0.7
-const THREE_STAR_ACCURACY: float = 0.9
+const GOLD_ACCURACY: float = 0.9
 const MAX_SKILL_MULTIPLIER: float = 1.6
 
 # --- Public ---
@@ -27,20 +26,14 @@ static func reward(outcome: Constants.BattleOutcome, answers: int, correct_answe
 		1.0 + offensive_skills * COMBO_BONUS)
 	result.accuracy_multiplier = 1.0 / (1.0 + mistakes * MISTAKE_PENALTY)
 	if outcome == Constants.BattleOutcome.VICTORY:
-		result.stars = 1
-		if answers > 0 and accuracy >= TWO_STAR_ACCURACY:
-			result.stars = 2
-			if accuracy >= THREE_STAR_ACCURACY:
-				result.stars = 3
+		result.rating = Constants.LevelState.COMPLETED
+		if answers > 0 and accuracy >= GOLD_ACCURACY:
+			result.rating = Constants.LevelState.GOLD
 		result.money = roundi(result.base_money * result.combo_multiplier * result.accuracy_multiplier)
 	else:
 		var fraction: float = minf(1.0, float(damage_dealt) / maxi(1, enemy_health))
 		result.money = roundi(result.base_money * DEFEAT_FACTOR * fraction)
 	return result
-
-
-static func stars_text(stars: int) -> String:
-	return "★".repeat(clampi(stars, 0, 3)) + "☆".repeat(3 - clampi(stars, 0, 3))
 
 
 static func stat_value(stats: CharacterData, stat: Constants.CombatStat) -> int:
@@ -127,6 +120,18 @@ static func power(effect: SkillEffectData, caster: BattleCombatantState) -> floa
 	return caster.stat_value(stat) * effect.magnitude
 
 
+static func select_ally(caster: BattleCombatantState, allies: Array[BattleCombatantState]) -> BattleCombatantState:
+	var chosen: BattleCombatantState = caster
+	for ally: BattleCombatantState in allies:
+		if ally.health <= 0:
+			continue
+		var ratio: float = float(ally.health) / ally.data.max_health
+		var chosen_ratio: float = float(chosen.health) / chosen.data.max_health
+		if ratio < chosen_ratio or (is_equal_approx(ratio, chosen_ratio) and ally.has_debuff() and not chosen.has_debuff()):
+			chosen = ally
+	return chosen
+
+
 static func tick(actor: BattleCombatantState, kind: SkillEffectData.Kind,
 		previous: Dictionary[int, BattleStatusEffect], turn: int) -> SkillEffectResult:
 	var result: SkillEffectResult = SkillEffectResult.new(1)
@@ -141,15 +146,6 @@ static func tick(actor: BattleCombatantState, kind: SkillEffectData.Kind,
 	result.caster = working
 	return result
 
-
-static func tick_modifiers(actor: BattleCombatantState, previous: Dictionary[int, BattleStatusEffect], turn: int,
-		kind: SkillEffectData.Kind = SkillEffectData.Kind.MODIFY_STAT) -> BattleCombatantState:
-	var working: BattleCombatantState = actor.snapshot()
-	for key: int in previous:
-		if previous[key].data.kind == kind and previous[key].remaining > 0 and previous[key].refreshed_turn != turn \
-				and working.statuses.has(key) and working.statuses[key].refreshed_turn != turn:
-			working.consume_status_instance(key)
-	return working
 
 # --- Private ---
 
@@ -173,6 +169,11 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 	target = select_target(skill, opponents, target)
 	var blocked: Dictionary[int, bool] = {}
 	var incoming: Array[int] = []
+	var caster_statuses: Dictionary[int, BattleStatusEffect] = caster.snapshot_statuses()
+	var target_statuses: Array[Dictionary] = []
+	for opponent: BattleCombatantState in opponents:
+		target_statuses.append(opponent.snapshot_statuses())
+	var ally_target: BattleCombatantState = select_ally(caster, allies)
 	# A shield covers this attack's whole direct hit, not just its first damage record.
 	for index: int in opponents.size():
 		for effect: SkillEffectData in skill.effects:
@@ -204,12 +205,8 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 						if not result.ally_targets.has(index):
 							result.ally_targets.append(index)
 		elif effect.target == SkillEffectData.Target.ALLY:
-			var chosen: BattleCombatantState = caster
-			for ally: BattleCombatantState in allies:
-				if ally.health > 0 and float(ally.health) / ally.data.max_health < float(chosen.health) / chosen.data.max_health:
-					chosen = ally
-			_apply_to(effect, skill, caster, chosen, -1, turn, result)
-			var index: int = allies.find(chosen)
+			_apply_to(effect, skill, caster, ally_target, -1, turn, result)
+			var index: int = allies.find(ally_target)
 			if index >= 0 and not result.ally_targets.has(index):
 				result.ally_targets.append(index)
 		else:
@@ -230,6 +227,27 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 			result.reflected += response.x
 			result.absorbed += response.y
 			recipient.consume_status(SkillEffectData.Kind.REFLECT)
+	var attack_stats: Array[Constants.CombatStat] = []
+	for effect: SkillEffectData in skill.effects:
+		if effect.kind not in [SkillEffectData.Kind.DAMAGE, SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN]:
+			continue
+		var magical: bool = effect.damage_type == SkillEffectData.DamageType.MAGICAL
+		var attack_stat: Constants.CombatStat = Constants.CombatStat.MAGIC if magical else Constants.CombatStat.STRENGTH
+		if not attack_stats.has(attack_stat):
+			attack_stats.append(attack_stat)
+	caster.consume_modifier_charges(attack_stats, caster_statuses)
+	for index: int in incoming:
+		if not blocked.has(index):
+			var defense_stats: Array[Constants.CombatStat] = []
+			for effect: SkillEffectData in skill.effects:
+				if effect.kind != SkillEffectData.Kind.DAMAGE or (effect.target != SkillEffectData.Target.ALL_OPPONENTS and index != target):
+					continue
+				var stat: Constants.CombatStat = Constants.CombatStat.MAGIC_DEFENSE if effect.damage_type == SkillEffectData.DamageType.MAGICAL else Constants.CombatStat.PHYSICAL_DEFENSE
+				if not defense_stats.has(stat):
+					defense_stats.append(stat)
+			var previous: Dictionary[int, BattleStatusEffect] = {}
+			previous.assign(target_statuses[index])
+			opponents[index].consume_modifier_charges(defense_stats, previous)
 	return result
 
 
@@ -249,6 +267,8 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 			result.healing += healed
 		SkillEffectData.Kind.SHIELD:
 			result.shielding += target.gain_shield(effect, roundi(effect.magnitude), turn)
+		SkillEffectData.Kind.CLEANSE:
+			target.cleanse()
 		SkillEffectData.Kind.SUMMON:
 			if caster.pet == null or caster.pet.health <= 0:
 				caster.pet = BattleCombatantState.new()

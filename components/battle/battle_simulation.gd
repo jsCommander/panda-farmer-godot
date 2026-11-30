@@ -30,7 +30,6 @@ static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Arr
 		var enemy: BattleCombatantState = BattleCombatantState.new()
 		enemy.configure(null, [0], 0)
 		simulation._state.enemies.append(enemy)
-		simulation._state.enemy_actions.append(0)
 		simulation._defeated.append(false)
 	var opening: BattleSimulationResult = BattleSimulationResult.new()
 	simulation._spawn_wave(opening)
@@ -100,13 +99,13 @@ func can_use_skill(slot: int) -> bool:
 		has_recipient = true
 	if not has_recipient:
 		return false
-	if skill.effects.size() == 1 and skill.has_effect(SkillEffectData.Kind.HEAL):
-		var recipient: BattleCombatantState = pet if skill.effects[0].target == SkillEffectData.Target.PET else _state.player
-		if skill.effects[0].target == SkillEffectData.Target.ALL_ALLIES:
-			return _state.player.health < _state.player.data.max_health or (pet != null and pet.health < pet.data.max_health)
-		return recipient != null and recipient.health < recipient.data.max_health
+	var recovery_only: bool = true
+	for effect: SkillEffectData in skill.effects:
+		recovery_only = recovery_only and effect.kind in [SkillEffectData.Kind.HEAL, SkillEffectData.Kind.CLEANSE]
+	if recovery_only:
+		return _recovery_available(skill)
 	if skill.effects.size() == 1 and skill.has_effect(SkillEffectData.Kind.SHIELD):
-		return _state.player.shield_amount() < Constants.MAX_SHIELD
+		return _shield_available(skill.effects[0])
 	return true
 
 
@@ -165,7 +164,6 @@ func _execute_player_attack(result: BattleSimulationResult) -> void:
 func _execute_enemy_attack(result: BattleSimulationResult) -> void:
 	var source: int = _counter_slot()
 	_state.next_enemy_slot = (source + 1) % _state.enemies.size()
-	_state.enemy_actions[source] += 1
 	var target: int = Constants.BATTLE_PLAYER_SLOT
 	if _state.player.pet != null and _state.player.pet.health > 0:
 		target = Constants.BATTLE_PET_SLOT
@@ -175,19 +173,51 @@ func _execute_enemy_attack(result: BattleSimulationResult) -> void:
 		opponents.append(_state.player)
 		slots.append(Constants.BATTLE_PLAYER_SLOT)
 	var enemy: EnemyData = _state.enemies[source].data as EnemyData
-	var skill: SkillData = enemy.skills[0]
-	if enemy.skills.size() == 2 and _use_enemy_special(enemy, source):
-		skill = enemy.skills[1]
-	_execute_action([skill], source, opponents, slots, false, result)
+	_execute_action(enemy.skills, source, opponents, slots, false, result)
 
 
-func _use_enemy_special(enemy: EnemyData, source: int) -> bool:
-	if enemy.special_rule == Constants.EnemySpecialRule.WOUNDED_ALLY:
-		for ally: BattleCombatantState in _state.enemies:
-			if ally.health > 0 and ally.health * 2 <= ally.data.max_health:
+func _recovery_available(skill: SkillData) -> bool:
+	var allies: Array[BattleCombatantState] = [_state.player]
+	if _state.player.pet != null and _state.player.pet.health > 0:
+		allies.append(_state.player.pet)
+	var chosen: BattleCombatantState = BattleBalance.select_ally(_state.player, allies)
+	for effect: SkillEffectData in skill.effects:
+		var recipients: Array[BattleCombatantState] = []
+		if effect.target == SkillEffectData.Target.ALLY:
+			recipients.append(chosen)
+		elif effect.target == SkillEffectData.Target.ALL_ALLIES:
+			recipients.assign(allies)
+		elif effect.target == SkillEffectData.Target.SELF:
+			recipients.append(_state.player)
+		elif effect.target == SkillEffectData.Target.PET and _state.player.pet != null:
+			recipients.append(_state.player.pet)
+		for recipient: BattleCombatantState in recipients:
+			if recipient.health <= 0:
+				continue
+			if effect.kind == SkillEffectData.Kind.HEAL and recipient.health < recipient.data.max_health:
 				return true
-		return false
-	return _state.enemy_actions[source] % 2 == 0
+			if effect.kind == SkillEffectData.Kind.CLEANSE and recipient.has_debuff():
+				return true
+	return false
+
+
+func _shield_available(effect: SkillEffectData) -> bool:
+	var allies: Array[BattleCombatantState] = [_state.player]
+	if _state.player.pet != null and _state.player.pet.health > 0:
+		allies.append(_state.player.pet)
+	var recipients: Array[BattleCombatantState] = [_state.player]
+	match effect.target:
+		SkillEffectData.Target.ALLY:
+			recipients = [BattleBalance.select_ally(_state.player, allies)]
+		SkillEffectData.Target.PET:
+			recipients = [_state.player.pet]
+		SkillEffectData.Target.ALL_ALLIES:
+			recipients = allies
+	for recipient: BattleCombatantState in recipients:
+		if recipient != null and recipient.health > 0 \
+				and recipient.shield_amount() < mini(roundi(effect.magnitude), Constants.MAX_SHIELD):
+			return true
+	return false
 
 
 func _execute_player_skill(slot: int, result: BattleSimulationResult) -> void:
@@ -342,36 +372,21 @@ func _tick_effects(type: Constants.BattleTurnType, previous: Dictionary[int, Dic
 		if actor == null or actor.health <= 0 or not previous.has(slot):
 			continue
 		var statuses: Dictionary[int, BattleStatusEffect] = previous[slot]
-		for kind: SkillEffectData.Kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON,
-				SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.ADD_STAT]:
-			var periodic: bool = kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]
-			var tick_turn: Constants.BattleTurnType = Constants.BattleTurnType.PLAYER_ATTACK \
-				if periodic or slot < 0 else Constants.BattleTurnType.ENEMY_ATTACK
-			if type != tick_turn:
+		for kind: SkillEffectData.Kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
+			if type != Constants.BattleTurnType.PLAYER_ATTACK:
 				continue
 			if actor.health <= 0 or not _has_tick(actor, statuses, kind):
 				continue
-			if periodic:
-				# Each instance keeps its own damage symbol, particles and sound, even
-				# when bleeding and poison share the same calculation kind.
-				for status: BattleStatusEffect in statuses.values():
-					if status.data.kind != kind or not _can_tick(actor, status):
-						continue
-					var before_tick: BattleSimulationState = snapshot()
-					var instance: Dictionary[int, BattleStatusEffect] = {status.instance_id: status}
-					result.events.append(BattleSimulationResult.EffectTicked.new(slot, kind, status.data))
-					var tick: SkillEffectResult = BattleBalance.tick(actor, kind, instance, _state.turn_number)
-					actor.apply_snapshot(tick.caster)
-					_record_actor_changes(before_tick, result, kind)
-				continue
-			var before: BattleSimulationState = snapshot()
-			result.events.append(BattleSimulationResult.EffectTicked.new(slot, kind))
-			if kind in [SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.ADD_STAT]:
-				actor.apply_snapshot(BattleBalance.tick_modifiers(actor, statuses, _state.turn_number, kind))
-			else:
-				var resolved: SkillEffectResult = BattleBalance.tick(actor, kind, statuses, _state.turn_number)
-				actor.apply_snapshot(resolved.caster)
-			_record_actor_changes(before, result, kind)
+			# Periodic instances keep their own damage symbol, particles and sound.
+			for status: BattleStatusEffect in statuses.values():
+				if status.data.kind != kind or not _can_tick(actor, status):
+					continue
+				var before_tick: BattleSimulationState = snapshot()
+				var instance: Dictionary[int, BattleStatusEffect] = {status.instance_id: status}
+				result.events.append(BattleSimulationResult.EffectTicked.new(slot, kind, status.data))
+				var tick: SkillEffectResult = BattleBalance.tick(actor, kind, instance, _state.turn_number)
+				actor.apply_snapshot(tick.caster)
+				_record_actor_changes(before_tick, result, kind)
 
 
 func _has_tick(actor: BattleCombatantState, previous: Dictionary[int, BattleStatusEffect], kind: SkillEffectData.Kind) -> bool:
@@ -428,7 +443,6 @@ func _finish(outcome: Constants.BattleOutcome, result: BattleSimulationResult) -
 func _spawn_wave(result: BattleSimulationResult) -> void:
 	for slot: int in _state.enemies.size():
 		_state.enemies[slot].configure(null, [0], 0)
-		_state.enemy_actions[slot] = 0
 		_defeated[slot] = false
 	_state.next_enemy_slot = 0
 	result.events.append(BattleSimulationResult.WaveStarted.new(_state.wave_index))

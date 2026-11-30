@@ -2,6 +2,7 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/whiteout_1.tres" id="e1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/cleanse_ally.tres" id="cleanse"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/whiteout.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
@@ -12,12 +13,12 @@ id = "ice_whiteout"
 display_name = "Не беспокоить"
 rarity = 2
 archetypes = Array[int]([2, 5])
-description = "Отменяет следующее входящее действие противника."
-price = 355
+description = "Лечит самого раненого союзника и снимает с него яды, ожоги и ослабления."
 icon_texture = ExtResource("art")
 color = Color(0.39, 0.78, 0.94, 1)
-effects = Array[ExtResource("effect")]([ExtResource("e1")])
+effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("cleanse")])
 slot = ExtResource("slot")
+legacy_only = true
 ranged = true
 effect_type = 4
 hit_scene = ExtResource("particles")

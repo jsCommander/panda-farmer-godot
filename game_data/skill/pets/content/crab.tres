@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="arrival"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/final_guard.tres" id="final_guard"]
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
@@ -55,3 +57,4 @@ display_name = "Крабик"
 actor = SubResource("actor")
 upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])
 id = "crab_pet"
+final_form_effects = Array[ExtResource("effect_type")]([ExtResource("final_guard")])

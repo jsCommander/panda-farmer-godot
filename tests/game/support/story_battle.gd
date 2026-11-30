@@ -29,6 +29,24 @@ static func training() -> CampaignLevelData:
 	return level([wave([enemy()])])
 
 
+static func attacking_summon(source: SkillData) -> SkillData:
+	var result: SkillData = source.duplicate() as SkillData
+	result.pet = source.pet.duplicate() as PetData
+	result.pet.actor = source.pet.actor.duplicate() as EnemyData
+	result.pet.upgrades = []
+	for form: EnemyData in source.pet.upgrades:
+		result.pet.upgrades.append(form.duplicate() as EnemyData)
+	var forms: Array[EnemyData] = [result.pet.actor]
+	forms.append_array(result.pet.upgrades)
+	for form: EnemyData in forms:
+		form.skills = [preload("res://game_data/skill/basic_attack.tres")]
+	result.pet.final_form_effects = [
+		preload("res://game_data/skill_effect/common/summoning_empowered_strength.tres"),
+		preload("res://game_data/skill_effect/common/summoning_empowered_magic.tres"),
+	]
+	return result
+
+
 static func poison_attack() -> SkillData:
 	var result: SkillData = preload("res://game_data/skill/monsters/poison_spines.tres").duplicate() as SkillData
 	result.ranged = true

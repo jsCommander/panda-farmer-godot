@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/dinosaurs/ankylosaurus.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/dinosaurs/ankylosaurus.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/dinosaurs/ancient_armor.tres" id="special"]
 [resource]
 script = ExtResource("data")
@@ -18,8 +17,8 @@ strength = 6
 magic = 2
 physical_defense = 10
 magic_defense = 2
-money_reward = 4
+money_reward = 5
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

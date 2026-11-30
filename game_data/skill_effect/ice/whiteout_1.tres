@@ -5,15 +5,14 @@
 [resource]
 script = ExtResource("data")
 id = "ice_whiteout_1"
-display_name = "Заморозка"
-kind = 6
-target = 2
-magnitude = 1.0
-duration = 1
+display_name = "Отдых"
+kind = 1
+target = 7
+magnitude = 0.2
+duration = 0
 damage_type = 0
 modified_stat = 0
 modifier_sign = -1
 damage_symbol = 0
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")
-particles_on_opponents = true

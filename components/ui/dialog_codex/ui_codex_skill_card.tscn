@@ -39,13 +39,14 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 24
 
-[node name="Art" type="MarginContainer" parent="Content/Body"]
+[node name="ArtSection" type="MarginContainer" parent="Content/Body"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Body/Art"]
+[node name="Icon" type="TextureRect" parent="Content/Body/ArtSection"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
@@ -53,7 +54,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RarityFrame" parent="Content/Body/Art" instance=ExtResource("rarity")]
+[node name="RarityFrame" parent="Content/Body/ArtSection" instance=ExtResource("rarity")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

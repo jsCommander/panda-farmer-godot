@@ -11,7 +11,6 @@ script = ExtResource("data")
 id = "dinosaurs_ancient_armor"
 display_name = "Каменный пресс"
 description = "Физический удар с временным усилением собственной физической защиты."
-price = 0
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])

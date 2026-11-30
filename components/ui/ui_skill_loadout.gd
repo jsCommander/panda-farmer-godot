@@ -16,6 +16,7 @@ const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_butt
 @onready var skill_icon: TextureRect = skill_description.icon
 @onready var skill_behavior: Label = %SkillBehavior
 @onready var skill_stats: SkillParameters = skill_description.skill_stats
+@onready var pet_skill_description: SkillDescription = %PetSkillDescription
 @onready var ordinary_button: SkillSlotButton = %OrdinaryButton
 
 
@@ -76,6 +77,8 @@ func select_slot(index: int) -> void:
 	for skill: SkillData in skills:
 		if not rule.accepts(skill):
 			continue
+		if skill.legacy_only and not PD.campaign.is_content_unlocked(skill) and not PD.campaign.owned_skill_ids.has(skill.id):
+			continue
 		contents.append(skill)
 	skill_catalog.configure(contents)
 	if not skill_catalog.has_entry(_selected_id) and not contents.is_empty():
@@ -113,7 +116,7 @@ func _build_slots() -> void:
 		slots.append(button)
 	# Display order does not change stable saved slot IDs or charge routing.
 	for kind: Constants.SkillKind in [Constants.SkillKind.ATTACK, Constants.SkillKind.ULTIMATE,
-			Constants.SkillKind.TACTIC, Constants.SkillKind.SUPPORT]:
+			Constants.SkillKind.PET, Constants.SkillKind.SUPPORT]:
 		for index: int in slots.size():
 			if PD.player.skill_slots[index].kind == kind and slots[index] != ordinary_button:
 				slot_list.move_child(slots[index], -1)
@@ -146,6 +149,8 @@ func _refresh() -> void:
 		skill_behavior.text = ""
 		skill_behavior.hide()
 		skill_description.configure(null)
+		pet_skill_description.hide()
+		pet_skill_description.configure(null)
 		return
 	var owned: bool = PD.campaign.owned_skill_ids.has(_selected_id)
 	var unlocked: bool = owned or PD.campaign.is_content_unlocked(selected)
@@ -156,6 +161,8 @@ func _refresh() -> void:
 	var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: attack,
 		Constants.CombatStat.MAGIC: player.value("magic")}
 	skill_description.configure(selected, attack, stats, unlocked)
+	pet_skill_description.visible = unlocked and selected.pet != null
+	pet_skill_description.configure(selected.pet.actor.skills[0] if pet_skill_description.visible else null)
 	var assigned: SkillData = PD.player.skill_slots[_selected_slot].skill
 	var equipped: bool = assigned != null and assigned.id == _selected_id
 	skill_action.text = "Назначить" if owned else ("Взять" if selected.price == 0 else "Купить за %d" % selected.price)
@@ -163,5 +170,5 @@ func _refresh() -> void:
 	skill_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
 	skill_action.accessibility_name = skill_action.text if owned else "Купить за %d монет" % selected.price
 	var missing_money: int = maxi(0, selected.price - PD.player.money)
-	skill_action.tooltip_text = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
+	skill_action.accessibility_description = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
 	skill_action.disabled = equipped or (not owned and (missing_money > 0 or not unlocked))

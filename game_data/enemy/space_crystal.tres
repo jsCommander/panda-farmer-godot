@@ -7,20 +7,20 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/lunar_resonance.tres" id="skill"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/space_crystal.png" id="down"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [resource]
 script = ExtResource("data")
 role = 1
 defeated_texture = ExtResource("down")
 zone_id = "space"
+money_reward = 2
 id = "space_crystal"
 display_name = "Лунный кристалл"
-description = "Магическая защита кристалла высока, физическая слаба. Каждая вторая атака резонансом снижает интеллект цели."
+description = "Кристалл повышает обе защиты всего своего отряда."
 max_health = 16
 strength = 1
 magic = 6
 physical_defense = 1
 magic_defense = 5
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

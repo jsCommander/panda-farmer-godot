@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ice/phase_2.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ice/phase_2_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/ice/glacier_lance.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="arrival"]
 [resource]
@@ -14,7 +13,7 @@ zone_id = "ice"
 role = 3
 display_name = "Морж-батя · Щас батя покажет"
 description = "Морж-батя снял рубаху и надел плавательный круг. Магические удары и «Пузотёрка» снижают магическую защиту цели; физические атаки пробивают более слабую физическую броню этой формы."
-max_health = 61
+max_health = 92
 strength = 3
 magic = 11
 physical_defense = 4
@@ -23,5 +22,5 @@ money_reward = 0
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])
 arrival_particle = ExtResource("arrival")

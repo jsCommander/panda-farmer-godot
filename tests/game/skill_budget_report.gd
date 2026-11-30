@@ -77,10 +77,10 @@ func _report_skill(skill: SkillData) -> void:
 		issues.append("empty effect list")
 	for entry: Dictionary in _budget.breakdown(skill):
 		if entry.cost < 0:
-			issues.append(str(entry.get("error", "Invalid price steps")))
+			issues.append(str(entry.get("error", "Unpriced effect")))
 			continue
 		total += int(entry.cost)
-		breakdown.append("%s=%d+%d=%d" % [entry.parameter, entry.base, entry.additional, entry.cost])
+		breakdown.append("%s=%s×%d=%d" % [entry.parameter, str(entry.magnitude), entry.unit_price, entry.cost])
 	var identity: String = "%s path=%s" % [skill.id, skill.resource_path]
 	var budget_text: String = "%.2f" % budget if has_budget else "none"
 	var details: String = "budget=%s effects={%s}" % [budget_text, ", ".join(breakdown)]
@@ -92,6 +92,7 @@ func _report_skill(skill: SkillData) -> void:
 	if not has_budget:
 		_record("UNBUDGETED %s cost=%d %s" % [identity, total, details])
 		return
+	total = int(_budget.cost(skill))
 	_checked += 1
 	if total > budget:
 		_over_budget += 1

@@ -1,25 +1,22 @@
-class_name LevelReward extends TextureRect
-
-# --- Constants ---
-
-const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
+class_name LevelReward extends HBoxContainer
 
 # --- @onready ---
 
-@onready var check_badge: CheckBadge = %CheckBadge
+@onready var artwork: TextureRect = %Artwork
+@onready var reward_name: Label = %RewardName
+@onready var availability: Label = %Availability
 
 # --- Public ---
 
-func configure(content: BaseGameData, rating: int, unlocked: bool, show_badge: bool = true) -> void:
-	var title: String = ""
+func configure(content: BaseGameData, unlocked: bool, owned: bool = false) -> void:
+	var price: int = 0
 	if content is ItemData:
-		texture = content.texture
-		title = content.display_name
+		artwork.texture = content.texture
+		reward_name.text = content.display_name
+		price = content.price
 	elif content is SkillData:
-		texture = content.icon_texture
-		title = content.display_name
-	material = null if unlocked else CONCEALED
-	check_badge.visible = unlocked and show_badge
-	check_badge.configure("Открыто")
-	tooltip_text = "%s · %d★" % [title, rating]
-	accessibility_name = tooltip_text + (" · открыто" if unlocked else " · закрыто")
+		artwork.texture = content.icon_texture
+		reward_name.text = content.display_name
+		price = content.price
+	availability.text = ProgressionUtils.reward_availability(price, unlocked, owned)
+	accessibility_name = "%s · %s" % [reward_name.text, availability.text]

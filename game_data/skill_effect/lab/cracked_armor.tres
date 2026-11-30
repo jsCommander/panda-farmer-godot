@@ -5,11 +5,14 @@
 [resource]
 script = ExtResource("data")
 id = "lab_cracked_armor"
-display_name = "Ослабление физической защиты"
+display_name = "Ослабление"
 kind = 9
-magnitude = 0.2
-duration = 3
+magnitude = 0.4
+duration = 4
 modified_stat = 4
 modifier_sign = -1
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")
+target = 0
+damage_type = 0
+damage_symbol = 0

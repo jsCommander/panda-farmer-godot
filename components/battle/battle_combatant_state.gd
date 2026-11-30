@@ -87,14 +87,11 @@ func shield_amount(include_hidden: bool = true) -> int:
 
 
 func gain_shield(effect: SkillEffectData, power: int, turn: int) -> int:
-	var gained: int = clampi(power, 0, Constants.MAX_SHIELD - shield_amount())
+	var incoming: int = clampi(power, 0, Constants.MAX_SHIELD)
+	var gained: int = maxi(0, incoming - shield_amount())
 	if gained == 0:
 		return 0
-	var status: BattleStatusEffect = first_status(SkillEffectData.Kind.SHIELD)
-	if status == null:
-		apply_status(effect, turn, 0)
-		status = first_status(SkillEffectData.Kind.SHIELD)
-	status.power += gained
+	apply_status(effect, turn, incoming)
 	return gained
 
 
@@ -154,9 +151,8 @@ func timed_statuses() -> Array[BattleStatusEffect]:
 
 func apply_status(effect: SkillEffectData, turn: int, resolved_power: float = -1.0) -> void:
 	var status: BattleStatusEffect
-	# Periodic damage and modifiers have independent lifetimes. Only charge-based
-	# protection/advice refreshes an existing matching status.
-	if not effect.is_debuff() and not effect.changes_stat():
+	# Only periodic damage stacks. Other effects share one slot per status key.
+	if not effect.is_periodic():
 		for existing: BattleStatusEffect in statuses.values():
 			if existing.is_active() and existing.data.status_key() == effect.status_key():
 				status = existing
@@ -166,9 +162,11 @@ func apply_status(effect: SkillEffectData, turn: int, resolved_power: float = -1
 		_next_status_id += 1
 		status.instance_id = _next_status_id
 		statuses[status.instance_id] = status
-	status.data = effect
-	status.power = maxf(status.power, resolved_power if resolved_power >= 0.0 else effect.magnitude)
-	status.remaining = -1 if effect.duration == -1 else maxi(status.remaining, effect.duration)
+	var incoming: float = resolved_power if resolved_power >= 0.0 else effect.magnitude
+	if status.data == null or incoming >= status.power:
+		status.data = effect
+	status.power = maxf(status.power, incoming)
+	status.remaining = -1 if status.remaining == -1 or effect.duration == -1 else maxi(status.remaining, effect.duration)
 	if effect.kind == SkillEffectData.Kind.SHIELD:
 		status.remaining = 1
 	status.total_duration = -1 if status.remaining == -1 else maxi(status.total_duration, status.remaining)
@@ -204,6 +202,26 @@ func clear_statuses() -> void:
 		return
 	statuses.clear()
 	_recalculate_effective_stats()
+
+
+func has_debuff() -> bool:
+	for status: BattleStatusEffect in statuses.values():
+		if status.is_active() and status.data.is_debuff():
+			return true
+	return false
+
+
+func cleanse() -> void:
+	for id: int in statuses.keys():
+		if statuses[id].data.is_debuff():
+			remove_status(id)
+
+
+func consume_modifier_charges(stats: Array[Constants.CombatStat], previous: Dictionary[int, BattleStatusEffect]) -> void:
+	for status: BattleStatusEffect in previous.values():
+		if status.data.changes_stat() and status.data.modified_stat in stats and statuses.has(status.instance_id) \
+				and statuses[status.instance_id].application_revision == status.application_revision:
+			consume_status_instance(status.instance_id)
 
 
 func consume_status(kind: int) -> void:

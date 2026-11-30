@@ -15,6 +15,7 @@ const EFFECT_ICONS: Dictionary[int, Texture2D] = {
 	SkillEffectData.Kind.MODIFY_STAT: preload("res://assets/battle/icons/rough/defense.png"),
 	SkillEffectData.Kind.ADD_STAT: preload("res://assets/battle/icons/rough/defense.png"),
 	SkillEffectData.Kind.SUMMON: preload("res://assets/battle/icons/skills/common/summoning.png"),
+	SkillEffectData.Kind.CLEANSE: preload("res://assets/battle/icons/skills/renewal.png"),
 }
 const BUFF: Texture2D = preload("res://assets/battle/icons/effects/buff.png")
 const DEBUFF: Texture2D = preload("res://assets/battle/icons/effects/debuff.png")
@@ -103,6 +104,11 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				value = str(roundi(effect.magnitude))
 				details = "Блокирует следующую атаку." if roundi(effect.magnitude) == 1 else "Блокирует следующие атаки."
 				meaning = "Щит · полностью блокирует атак: " + value
+			SkillEffectData.Kind.CLEANSE:
+				title = "Очищение"
+				value = "Все"
+				details = "Снимает яд, ожог и ослабления %s. Полезные эффекты сохраняются." % _recipient(effect, enemy_skill)
+				meaning = "Снятие негативных эффектов"
 			SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN:
 				title = ("Ослабление: " if effect.is_debuff() else "Усиление: ") + stat_name(effect.modified_stat).to_lower()
 				value = "%s%d%%" % ["+" if effect.modifier_sign > 0 else "−", roundi(effect.magnitude * 100.0)]
@@ -130,12 +136,7 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 			SkillEffectData.Kind.SUMMON:
 				title = "Призыв питомца"
 				value = "1"
-				details = "Призывает питомца «%s»: он атакует после верного ответа и защищает панду. Повторное применение улучшает его до второй, затем третьей формы." % skill.pet.display_name
-				var bonuses: PackedStringArray = []
-				for bonus: SkillEffectData in skill.pet.final_form_effects:
-					bonuses.append("%s +%d%% на %s" % [stat_name(bonus.modified_stat).to_lower(),
-						roundi(bonus.magnitude * 100.0), _counted(bonus.duration, "ход", "хода", "ходов")])
-				details += " На третьей форме повторное применение даёт временное усиление питомцу: %s." % ", ".join(bonuses)
+				details = summon_description(skill.pet)
 				metric = "pets"
 				meaning = "Один питомец"
 		var icon: Texture2D = effect_icon(effect)
@@ -149,11 +150,22 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 			"formula": formula if effect.deals_damage() else value,
 			"value": value, "meaning": meaning + ". " + details, "effect_id": effect.id, "metric": metric}
 		if effect.is_periodic() or effect.changes_stat() or effect.kind in [SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.REFLECT]:
-			var charges: bool = effect.kind == SkillEffectData.Kind.REFLECT
+			var charges: bool = effect.kind == SkillEffectData.Kind.REFLECT or effect.changes_stat()
 			parameter.duration_value = "∞" if effect.duration == -1 else str(effect.duration)
 			parameter.duration_metric = "charges" if charges else "ticks"
 		result.append(parameter)
 	return result
+
+
+static func summon_description(pet: PetData) -> String:
+	var bonuses: PackedStringArray = []
+	for bonus: SkillEffectData in pet.final_form_effects:
+		if bonus.kind == SkillEffectData.Kind.SHIELD:
+			bonuses.append("щит на %s" % _counted(roundi(bonus.magnitude), "атаку", "атаки", "атак"))
+		else:
+			bonuses.append("%s +%d%% на %s" % [stat_name(bonus.modified_stat).to_lower(),
+				roundi(bonus.magnitude * 100.0), _counted(bonus.duration, "атаку", "атаки", "атак")])
+	return "%s действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем %s." % [pet.display_name, ", ".join(bonuses)]
 
 
 static func behavior(skill: SkillData) -> String:
@@ -238,7 +250,9 @@ static func _modifier_description(effect: SkillEffectData, enemy_skill: bool) ->
 			owner = "у себя и союзников"
 		SkillEffectData.Target.ALLY:
 			owner = "у раненого союзника"
-	var duration: String = "до конца боя" if effect.duration == -1 else "на " + _counted(effect.duration, "ход", "хода", "ходов")
+	var attacks: bool = effect.modified_stat in [Constants.CombatStat.STRENGTH, Constants.CombatStat.MAGIC]
+	var count: String = _counted(effect.duration, "атаку", "атаки", "атак") if attacks else _counted(effect.duration, "входящее попадание", "входящих попадания", "входящих попаданий")
+	var duration: String = "до конца боя" if effect.duration == -1 else "на " + count
 	return "%s %s %s %s." % ["Повышает" if effect.modifier_sign > 0 else "Снижает",
 		attributes[effect.modified_stat], owner, duration]
 

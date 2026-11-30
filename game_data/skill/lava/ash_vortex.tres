@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_starfall_1.tres" id="burn"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_starfall_2.tres" id="debuff"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ash_vortex_burn.tres" id="burn"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ash_vortex_defense.tres" id="debuff"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/ash_vortex.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
@@ -14,7 +14,6 @@ display_name = "Пепельный вихрь"
 rarity = 2
 archetypes = Array[int]([4])
 description = "Раскалённый пепел обжигает всех врагов и ослабляет магическую защиту одной цели."
-price = 320
 slot = ExtResource("slot")
 ranged = true
 effect_type = 1

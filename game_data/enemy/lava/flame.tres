@@ -4,15 +4,15 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/flame.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/flame.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
-[ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/obsidian_barrier.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "lava_flame"
 zone_id = "lava"
+money_reward = 4
 role = 1
 display_name = "Огонёк"
-description = "Огонёк со слабой физической защитой. Каждая вторая атака обжигает панду и питомца, снижая магическую защиту одной цели."
+description = "Огонёк прикрывает самого раненого союзника обсидиановым щитом."
 max_health = 26
 strength = 1
 magic = 9
@@ -21,4 +21,4 @@ magic_defense = 8
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

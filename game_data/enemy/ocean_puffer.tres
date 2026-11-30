@@ -7,19 +7,19 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/poison_spines.tres" id="skill"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ocean_puffer.png" id="down"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [resource]
 script = ExtResource("data")
 defeated_texture = ExtResource("down")
 zone_id = "ocean"
+money_reward = 2
 id = "ocean_puffer"
 display_name = "Рыба-ёж"
-description = "Рыба с ядовитыми иглами и слабой защитой. Каждая вторая атака отравляет цель."
+description = "Рыба с ядовитыми иглами и слабой защитой. Каждая атака отравляет цель."
 max_health = 16
 strength = 5
 magic = 1
 physical_defense = 1
 magic_defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

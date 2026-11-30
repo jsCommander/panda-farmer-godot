@@ -4,22 +4,21 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/ice/frost_owl.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ice/frost_owl.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/monsters/magic_projectile.tres" id="basic"]
-[ext_resource type="Resource" path="res://game_data/skill/ice/aurora_wave.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/whiteout.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "ice_frost_owl"
 zone_id = "ice"
 role = 1
 display_name = "Сова-блогерша"
-description = "Селфи-палка, очки и грозный отзыв. Тематическая атака — «Одна звезда!»."
+description = "Сова-блогерша лечит самого раненого союзника и снимает негативные эффекты."
 max_health = 34
 strength = 1
 magic = 11
 physical_defense = 2
 magic_defense = 10
-money_reward = 4
+money_reward = 5
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

@@ -2,16 +2,102 @@ class_name SaveMigration extends RefCounted
 
 # --- Constants ---
 
-const SAVE_VERSION: int = 10
-const LEGACY_LEVEL_IDS: Dictionary[String, String] = {
-	"meadow": "forest_nouns", "pastures": "robots_nouns",
-	"hearth": "ocean_nouns", "highlands": "space_nouns",
-	"numbers_addition": "necropolis_nouns", "numbers_subtraction": "necropolis_adjectives",
-	"numbers_multiplication": "necropolis_verbs", "numbers_power": "necropolis_math",
-	"numbers_problems": "necropolis_quiz", "numbers_gaps": "necropolis_gaps",
-	"numbers_boss": "necropolis_boss",
+const SAVE_VERSION: int = 11
+## Historical reward IDs and their individual V10 star thresholds, before item reconciliation.
+const V10_REWARDS: Dictionary[String, Dictionary] = {
+	"forest_adjectives": {"thicket_staff": 2, "warrior_power_strike": 3},
+	"forest_boss": {"poisoner_contagion": 3},
+	"forest_gaps": {"druid_wreath": 2},
+	"forest_math": {"bark_guard": 2, "common_pet_heal": 3},
+	"forest_nouns": {"rootbreaker": 2, "warrior_root_tap": 3},
+	"forest_quiz": {"grove_call": 2, "summoner_grove_bond": 3},
+	"forest_verbs": {"shepherd_hood": 2, "summoner_first_helper": 3},
+	"robots_adjectives": {"robots_tesla_coil": 2, "warrior_armor_piercing_strike": 3},
+	"robots_boss": {"warrior_blade_whirlwind": 3},
+	"robots_gaps": {"robots_capacitor_crown": 2},
+	"robots_math": {"robots_grounded_helmet": 2, "common_shield": 3},
+	"robots_nouns": {"robots_electro_hammer": 2, "mage_spark_bolt": 3},
+	"robots_quiz": {"robots_drone_remote": 2, "mage_lightning": 3},
+	"robots_verbs": {"robots_operator_helmet": 2, "summoner_robot_spark": 3},
+	"ocean_adjectives": {"ocean_tide_wand": 2, "warrior_battering_ram": 3},
+	"ocean_boss": {"mage_ice_storm": 3},
+	"ocean_gaps": {"ocean_pearl_crown": 2},
+	"ocean_math": {"ocean_shell_helmet": 2, "common_party_heal": 3},
+	"ocean_nouns": {"ocean_anchor_hammer": 2, "mage_coral_surge": 3},
+	"ocean_quiz": {"ocean_summoning_shell": 2, "mage_tidal_wave": 3},
+	"ocean_verbs": {"ocean_depths_crown": 2, "summoner_crab": 3},
+	"space_adjectives": {"space_stellar_staff": 2, "mage_starfall": 3},
+	"space_boss": {"mage_collapse": 3},
+	"space_gaps": {"space_constellation_crown": 2},
+	"space_math": {"space_astronaut_helmet": 2, "common_frozen_time": 3},
+	"space_nouns": {"space_meteor_hammer": 2, "mage_orbital_pulse": 3},
+	"space_quiz": {"space_orbital_beacon": 2, "summoner_stellar_resonance": 3},
+	"space_verbs": {"space_navigator_helmet": 2, "summoner_star_spark": 3},
+	"necropolis_adjectives": {"necropolis_soul_staff": 2, "poisoner_caustic_spores": 3},
+	"necropolis_boss": {"summoner_dark_power": 3},
+	"necropolis_gaps": {"necropolis_spirit_crown": 2},
+	"necropolis_math": {"necropolis_bone_helmet": 2, "common_lantern_light": 3},
+	"necropolis_nouns": {"necropolis_bone_hammer": 2, "poisoner_bone_splinter": 3},
+	"necropolis_quiz": {"necropolis_necromancer_lantern": 2, "summoner_pet_strength": 3},
+	"necropolis_verbs": {"necropolis_soul_keeper_hood": 2, "summoner_skeleton": 3},
+	"district_adjectives": {"district_antenna_wand": 2, "district_shoulder_bash": 3},
+	"district_boss": {"district_yard_rush": 3},
+	"district_gaps": {"district_coil_beanie": 2},
+	"district_math": {"district_flat_cap": 2, "district_thermos_tea": 3},
+	"district_nouns": {"district_courtyard_bat": 2, "district_turning_punch": 3},
+	"district_quiz": {"district_cassette_radio": 2, "district_seed_husks": 3},
+	"district_verbs": {"district_ushanka": 2, "district_yard_pigeon": 3},
+	"lava_adjectives": {"lava_lava_wand": 2, "lava_slag_fist": 3},
+	"lava_boss": {"lava_eruption": 3},
+	"lava_gaps": {"lava_amber_crown": 2},
+	"lava_math": {"lava_basalt_helmet": 2, "lava_obsidian_barrier": 3},
+	"lava_nouns": {"lava_basalt_hammer": 2, "lava_ember_tap": 3},
+	"lava_quiz": {"lava_ember_lantern": 2, "lava_ash_vortex": 3},
+	"lava_verbs": {"lava_volcanic_hood": 2, "lava_coal_helper": 3},
+	"dinosaurs_adjectives": {"dinosaurs_amber_staff": 2, "dinosaurs_tail_sweep": 3},
+	"dinosaurs_boss": {"dinosaurs_primal_roar": 3},
+	"dinosaurs_gaps": {"dinosaurs_amber_crown": 2},
+	"dinosaurs_math": {"dinosaurs_horn_helmet": 2, "dinosaurs_amber_rest": 3},
+	"dinosaurs_nouns": {"dinosaurs_bone_club": 2, "dinosaurs_claw_tap": 3},
+	"dinosaurs_quiz": {"dinosaurs_fern_scepter": 2, "dinosaurs_fern_spores": 3},
+	"dinosaurs_verbs": {"dinosaurs_jungle_hood": 2, "dinosaurs_hatchling": 3},
+	"ice_adjectives": {"ice_snowflake_staff": 2, "ice_glacier_lance": 3},
+	"ice_boss": {"ice_avalanche": 3},
+	"ice_gaps": {"ice_snow_crown": 2},
+	"ice_math": {"ice_ice_helmet": 2, "ice_whiteout": 3},
+	"ice_nouns": {"ice_glacier_hammer": 2, "ice_frost_shard": 3},
+	"ice_quiz": {"ice_aurora_scepter": 2, "ice_aurora_wave": 3},
+	"ice_verbs": {"ice_polar_hood": 2, "ice_snow_fox": 3},
+	"lab_adjectives": {"lab_coil_probe": 2, "lab_pressure_burst": 3},
+	"lab_boss": {"lab_quarantine": 3},
+	"lab_gaps": {"lab_lab_visor": 2},
+	"lab_math": {"lab_safety_helmet": 2, "lab_safety_screen": 3},
+	"lab_nouns": {"lab_sample_tongs": 2, "lab_sample_tap": 3},
+	"lab_quiz": {"lab_field_analyzer": 2, "lab_caustic_splash": 3},
+	"lab_verbs": {"lab_containment_cap": 2, "lab_khinya": 3},
 }
-
+const LEGACY_ITEM_IDS: Dictionary[String, String] = {
+	"dinosaurs_bone_club": "lava_basalt_hammer",
+	"dinosaurs_fern_scepter": "lava_ember_lantern",
+	"district_antenna_wand": "necropolis_soul_staff",
+	"district_coil_beanie": "district_ushanka",
+	"bark_guard": "shepherd_hood",
+	"druid_wreath": "shepherd_hood",
+	"ice_snow_crown": "ice_polar_hood",
+	"ice_snowflake_staff": "dinosaurs_amber_staff",
+	"lab_lab_visor": "lab_containment_cap",
+	"lab_safety_helmet": "lab_containment_cap",
+	"lava_amber_crown": "lava_volcanic_hood",
+	"lava_basalt_helmet": "lava_volcanic_hood",
+	"necropolis_bone_hammer": "space_meteor_hammer",
+	"necropolis_necromancer_lantern": "space_orbital_beacon",
+	"ocean_pearl_crown": "ocean_depths_crown",
+	"ocean_tide_wand": "robots_tesla_coil",
+	"robots_drone_remote": "grove_call",
+	"robots_electro_hammer": "rootbreaker",
+	"space_astronaut_helmet": "space_navigator_helmet",
+	"space_constellation_crown": "space_navigator_helmet",
+}
 
 # --- Public ---
 
@@ -23,179 +109,50 @@ static func is_current_save(data: Dictionary) -> bool:
 
 static func is_supported_save(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
-	if not (version is int or version is float) or not is_finite(float(version)):
-		return false
-	return version == 5 or is_current_save(data) or ((version == 6 or version == 7 or version == 8 or version == 9)
-		and data.get("player") is Dictionary and data.get("campaign") is Dictionary)
+	return (version is int or version is float) and (version == 10 or version == SAVE_VERSION) \
+		and data.get("player") is Dictionary and data.get("campaign") is Dictionary
 
 
 static func migrate_save(data: Dictionary, player: PlayerData, campaign: CampaignData,
 		skills: Dictionary[String, SkillData], items: Dictionary[String, ItemData],
 		enemies: Dictionary[String, EnemyData]) -> Dictionary:
-	if data.is_empty() or not is_supported_save(data):
+	if not is_supported_save(data):
 		return {}
 	if is_current_save(data):
 		return _remove_missing_content(data, player, skills, items, enemies)
-	var migrated: Dictionary = migrate_v5_to_v6(data, player, campaign, skills) if data.get("version") == 5 else data.duplicate(true)
-	if migrated.get("version") == 6:
-		migrated = migrate_v6_to_v7(migrated, player)
-	if migrated.get("version") == 7:
-		migrated = migrate_v7_to_v8(migrated)
-	if migrated.get("version") == 8:
-		migrated = migrate_v8_to_v9(migrated, player, skills)
-	return migrate_v9_to_v10(migrated, player, skills, items, enemies)
+	return migrate_v10_to_v11(data, campaign, player, skills, items, enemies)
 
 
-static func migrate_v5_to_v6(data: Dictionary, player: PlayerData, campaign: CampaignData,
-		skills: Dictionary[String, SkillData]) -> Dictionary:
-	if data.get("version") != 5:
-		return {}
-	var equipment: Array[Dictionary] = []
-	var equipped: Dictionary = SaveUtils.dictionary(data.get("equipped_cosmetics"))
-	var assigned_kinds: Dictionary[int, bool] = {}
-	for slot: EquipmentSlotData in player.equipment_slots:
-		if equipped.has(str(slot.kind)) and not assigned_kinds.has(slot.kind):
-			equipment.append({"slot_id": slot.id, "item_id": equipped[str(slot.kind)]})
-			assigned_kinds[slot.kind] = true
-	var valid_ids: Array = skills.keys()
-	valid_ids.append_array(SkillIds.LEGACY.keys())
-	var owned: Array[String] = SaveUtils.known_ids(data.get("owned_skills", campaign.owned_skill_ids), valid_ids)
-	var assignments: Array[Dictionary] = _v5_skill_assignments(data.get("skill_slots"), player)
-	var encountered: Array[String] = []
-	if not data.has("encountered_enemies"):
-		encountered = campaign.encountered_enemy_ids.duplicate()
-	for enemy_id: Variant in SaveUtils.dictionary(data.get("encountered_enemies")):
-		if enemy_id is String:
-			encountered.append(enemy_id)
-	var last_level: String = _v5_last_level(data, campaign)
-	var ratings: Dictionary = _level_ratings(SaveUtils.dictionary(data.get("stars", campaign.level_ratings)))
-	var visited: Array[String] = campaign.visited_zone_ids.duplicate()
-	for zone: ZoneData in campaign.zones:
-		for level: CampaignLevelData in zone.levels:
-			if (SaveUtils.safe_int(ratings.get(level.id), 0, 0, 3) > 0 or level.id == last_level) and not visited.has(zone.id):
-				visited.append(zone.id)
-	var migrated_campaign: Dictionary = campaign.serialize()
-	migrated_campaign.visited_zone_ids = visited
-	migrated_campaign.encountered_enemy_ids = encountered
-	migrated_campaign.owned_item_ids = data.get("owned_cosmetics", campaign.owned_item_ids)
-	migrated_campaign.owned_skill_ids = owned
-	migrated_campaign.level_ratings = ratings
-	migrated_campaign.last_level_id = last_level
-	var basic_attack: Variant = ""
-	for slot: SkillSlotData in player.skill_slots:
-		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			basic_attack = data.get("ordinary_attack", slot.skill.id if slot.skill != null else "")
-	return {"version": 6,
-		"player": {"money": data.get("coins", player.money), "equipment_slots": equipment,
-			"skill_slots": assignments, "basic_attack_id": basic_attack,
-		},
-		"campaign": migrated_campaign}.duplicate(true)
-
-
-static func migrate_v6_to_v7(source: Dictionary, player: PlayerData) -> Dictionary:
-	if source.get("version") != 6:
-		return {}
-	var data: Dictionary = source.duplicate(true)
-	var saved_player: Dictionary = SaveUtils.dictionary(data.get("player"))
-	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(saved_player.get("skill_slots"), "skill_id")
-	for slot: SkillSlotData in player.skill_slots:
-		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER and not assignments.has(slot.id):
-			var legacy: Variant = saved_player.get("basic_attack_id", slot.skill.id if slot.skill != null else "")
-			if legacy is String:
-				assignments[slot.id] = legacy
-	var slots: Array[Dictionary] = []
-	for id: String in assignments:
-		slots.append({"slot_id": id, "skill_id": assignments[id]})
-	saved_player.skill_slots = slots
-	saved_player.erase("basic_attack_id")
-	var saved_campaign: Dictionary = SaveUtils.dictionary(data.get("campaign"))
-	saved_campaign.level_ratings = _level_ratings(SaveUtils.dictionary(saved_campaign.get("level_ratings")))
-	var last: Variant = saved_campaign.get("last_level_id", "")
-	saved_campaign.last_level_id = LEGACY_LEVEL_IDS.get(last, last) if last is String else ""
-	for field: String in ["visited_zone_ids", "encountered_enemy_ids"]:
-		var values: Variant = saved_campaign.get(field, [])
-		if values is Array:
-			for index: int in values.size():
-				if values[index] == "numbers":
-					values[index] = "necropolis"
-				elif values[index] == "numbers_boss":
-					values[index] = "necropolis_boss"
-	data.version = 7
-	data.player = saved_player
-	data.campaign = saved_campaign
-	return data
-
-
-static func migrate_v7_to_v8(source: Dictionary) -> Dictionary:
-	if source.get("version") != 7:
-		return {}
-	var data: Dictionary = source.duplicate(true)
-	var saved_player: Dictionary = SaveUtils.dictionary(data.get("player"))
-	saved_player.question_progress = SaveUtils.dictionary(saved_player.get("question_progress"))
-	saved_player.topic_last_practiced_at = SaveUtils.dictionary(saved_player.get("topic_last_practiced_at"))
-	data.player = saved_player
-	data.version = 8
-	return data
-
-
-static func migrate_v8_to_v9(source: Dictionary, player: PlayerData, skills: Dictionary[String, SkillData]) -> Dictionary:
-	if source.get("version") != 8:
-		return {}
-	var data: Dictionary = source.duplicate(true)
-	var saved_player: Dictionary = SaveUtils.dictionary(data.get("player"))
-	var saved_campaign: Dictionary = SaveUtils.dictionary(data.get("campaign"))
-	for field: String in ["owned_skill_ids", "unlocked_skill_ids"]:
-		var values: Variant = saved_campaign.get(field)
-		if values is Array:
-			var mapped: Array[String] = []
-			for value: Variant in values:
-				if value is String:
-					var id: String = SkillIds.LEGACY.get(value, value)
-					if not mapped.has(id):
-						mapped.append(id)
-			saved_campaign[field] = mapped
-	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(saved_player.get("skill_slots"), "skill_id")
-	var restored: Dictionary[String, String] = {}
-	var moved: Array[SkillData] = []
-	for slot_id: String in assignments:
-		var id: String = SkillIds.LEGACY.get(assignments[slot_id], assignments[slot_id])
-		var slot: SkillSlotData = player.skill_slot(slot_id)
-		var skill: SkillData = skills.get(id)
-		if slot != null and (id.is_empty() or skill == null or slot.accepts(skill)):
-			restored[slot_id] = id if skill != null else ""
-		elif skill != null:
-			moved.append(skill)
-	for skill: SkillData in moved:
-		for slot: SkillSlotData in player.skill_slots:
-			if not restored.has(slot.id) and slot.accepts(skill):
-				restored[slot.id] = skill.id
-				break
-	var slots: Array[Dictionary] = []
-	for slot_id: String in restored:
-		slots.append({"slot_id": slot_id, "skill_id": restored[slot_id]})
-	# Older saves stored the free ordinary attack as an assignment without ownership.
-	# Keep that selection even when the same card now opens through a zone reward.
-	var owned: Array[String] = SaveUtils.known_ids(saved_campaign.get("owned_skill_ids", []), skills.keys())
-	for id: String in restored.values():
-		var skill: SkillData = skills.get(id)
-		if skill != null and skill.ordinary_attack and skill.price == 0 and not owned.has(id):
-			owned.append(id)
-	saved_campaign.owned_skill_ids = owned
-	saved_player.skill_slots = slots
-	data.player = saved_player
-	data.campaign = saved_campaign
-	data.version = 9
-	return data
-
-
-static func migrate_v9_to_v10(source: Dictionary, player: PlayerData,
+static func migrate_v10_to_v11(source: Dictionary, campaign: CampaignData, player: PlayerData,
 		skills: Dictionary[String, SkillData], items: Dictionary[String, ItemData],
 		enemies: Dictionary[String, EnemyData]) -> Dictionary:
-	if source.get("version") != 9:
+	if source.get("version") != 10:
 		return {}
-	var data: Dictionary = _remove_missing_content(source, player, skills, items, enemies)
+	var data: Dictionary = source.duplicate(true)
+	var saved: Dictionary = SaveUtils.dictionary(data.get("campaign"))
+	var ratings: Dictionary[String, int] = _level_ratings(SaveUtils.dictionary(saved.get("level_ratings")))
+	var item_unlocks: Array[String] = SaveUtils.known_ids(saved.get("unlocked_item_ids", []), items.keys() + LEGACY_ITEM_IDS.keys())
+	var skill_unlocks: Array[String] = SaveUtils.known_ids(saved.get("unlocked_skill_ids", []), skills.keys())
+	for level: CampaignLevelData in campaign.all_levels():
+		if ratings.get(level.id, 0) < 2 or not V10_REWARDS.has(level.id):
+			continue
+		for id: String in V10_REWARDS[level.id]:
+			if ratings[level.id] < V10_REWARDS[level.id][id]:
+				continue
+			if (items.has(id) or LEGACY_ITEM_IDS.has(id)) and not item_unlocks.has(id):
+				item_unlocks.append(id)
+			elif skills.has(id) and not skill_unlocks.has(id):
+				skill_unlocks.append(id)
+	var results: Dictionary[String, Constants.LevelState] = {}
+	for id: String in ratings:
+		results[id] = Constants.LevelState.GOLD if ratings[id] == 3 else Constants.LevelState.COMPLETED if ratings[id] > 0 else Constants.LevelState.UNLOCKED
+	saved.level_ratings = results
+	if not campaign.zones.is_empty():
+		saved.unlocked_item_ids = item_unlocks
+		saved.unlocked_skill_ids = skill_unlocks
+	data.campaign = saved
 	data.version = SAVE_VERSION
-	return data
+	return _remove_missing_content(data, player, skills, items, enemies)
 
 # --- Private ---
 
@@ -211,7 +168,14 @@ static func _remove_missing_content(source: Dictionary, player: PlayerData,
 			skill_ids.append(skill.id)
 	for field: String in ["owned_item_ids", "unlocked_item_ids"]:
 		if saved_campaign.has(field):
-			saved_campaign[field] = SaveUtils.known_ids(saved_campaign[field], items.keys())
+			var known: Array[String] = items.keys()
+			known.append_array(LEGACY_ITEM_IDS.keys())
+			var mapped: Array[String] = []
+			for id: String in SaveUtils.known_ids(saved_campaign[field], known):
+				var current: String = LEGACY_ITEM_IDS.get(id, id)
+				if items.has(current) and not mapped.has(current):
+					mapped.append(current)
+			saved_campaign[field] = mapped
 	for field: String in ["owned_skill_ids", "unlocked_skill_ids"]:
 		if saved_campaign.has(field):
 			saved_campaign[field] = SaveUtils.known_ids(saved_campaign[field], skill_ids)
@@ -222,7 +186,7 @@ static func _remove_missing_content(source: Dictionary, player: PlayerData,
 		var slots: Array[Dictionary] = []
 		for slot_id: String in assignments:
 			if player.equipment_slot(slot_id) != null:
-				var id: String = assignments[slot_id]
+				var id: String = LEGACY_ITEM_IDS.get(assignments[slot_id], assignments[slot_id])
 				slots.append({"slot_id": slot_id, "item_id": id if items.has(id) else ""})
 		saved_player.equipment_slots = slots
 	if saved_player.has("skill_slots"):
@@ -238,46 +202,9 @@ static func _remove_missing_content(source: Dictionary, player: PlayerData,
 	return data
 
 
-static func _level_ratings(value: Dictionary) -> Dictionary:
-	var result: Dictionary = {}
+static func _level_ratings(value: Dictionary) -> Dictionary[String, int]:
+	var result: Dictionary[String, int] = {}
 	for id: Variant in value:
 		if id is String:
-			var current: String = LEGACY_LEVEL_IDS.get(id, id)
-			result[current] = maxi(SaveUtils.safe_int(result.get(current), 0, 0, 3), SaveUtils.safe_int(value[id], 0, 0, 3))
+			result[id] = SaveUtils.safe_int(value[id], 0, 0, 3)
 	return result
-
-static func _v5_skill_assignments(value: Variant, player: PlayerData) -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
-	if not value is Array:
-		return result
-	var assigned_kinds: Dictionary[int, bool] = {}
-	for slot: SkillSlotData in player.skill_slots:
-		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			continue
-		if assigned_kinds.has(slot.kind):
-			continue
-		if slot.kind >= 0 and slot.kind < value.size():
-			# V5 stored fixed kind indices; V6 stores concrete slot IDs.
-			result.append({"slot_id": slot.id, "skill_id": value[slot.kind]})
-		assigned_kinds[slot.kind] = true
-	return result
-
-
-static func _v5_last_level(data: Dictionary, campaign: CampaignData) -> String:
-	if not data.has("last_level") and not data.has("last_zone"):
-		return campaign.last_level_id
-	var saved: Variant = data.get("last_level", "")
-	if not saved is String or saved.is_empty():
-		saved = data.get("last_zone", "")
-	if not saved is String:
-		return ""
-	saved = LEGACY_LEVEL_IDS.get(saved, saved)
-	if saved == "numbers":
-		saved = "necropolis"
-	for level: CampaignLevelData in campaign.all_levels():
-		if level.id == saved:
-			return saved
-	for zone: ZoneData in campaign.zones:
-		if zone.id == saved and not zone.levels.is_empty():
-			return zone.levels[0].id
-	return ""

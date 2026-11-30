@@ -11,7 +11,6 @@ script = ExtResource("data")
 id = "ice_ice_armor"
 display_name = "Я ещё нормально стою"
 description = "Пингвин ударяет противника и укрепляет свою физическую защиту, упрямо удерживаясь на ногах."
-price = 0
 icon_texture = ExtResource("art")
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])

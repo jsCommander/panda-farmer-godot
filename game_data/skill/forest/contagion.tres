@@ -28,6 +28,6 @@ description = "Разрастающаяся грибница отравляет 
 icon_texture = ExtResource("art")
 color = Color(0.62, 0.37, 0.72, 1)
 effect_type = 10
-price = 130
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
+legacy_only = true

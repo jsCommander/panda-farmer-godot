@@ -1,0 +1,990 @@
+extends Node
+
+# --- @onready ---
+
+@onready var story: ScenarioFixture = %Fixture
+@onready var tests: TestSuite = story.tests
+
+# --- Lifecycle ---
+
+func _ready() -> void:
+	if story.safe:
+		_run.call_deferred()
+
+# --- Private ---
+
+func _run() -> void:
+	await tests.describe("Map and catalog presentation", func() -> void:
+		await tests.it("shows full locked lesson details with a prerequisite instead of Play", func() -> void:
+			await story.open_map()
+			var before: Dictionary = PD.serialize()
+			await story.select_level("forest_adjectives")
+			var card: MapLevelCard = story.map_ui.level_card
+			tests.check(card.level_title.text == "Большие и маленькие" and not card.play_button.is_visible_in_tree()
+				and card.play_button.disabled and card.unlock_label.is_visible_in_tree()
+				and card.unlock_label.text == "Сначала пройди «Лесная тропинка».",
+				"A locked lesson shows its actual name and replaces Play with its prerequisite")
+			var topic: LearningTopic = DR.level_by_id("forest_adjectives").topic
+			var tags: PackedStringArray = []
+			for child: Node in card.topic_tags.get_children():
+				tags.append((child as TopicTag).text)
+			tests.check(card.learning_summary.is_visible_in_tree() and card.learning_summary.text == topic.description
+				and card.learning_title.text == topic.title
+				and card.learning_title.visible == (topic.title != card.level_title.text)
+				and card.topic_tags.is_visible_in_tree() and tags == PackedStringArray(["Английский", "Прилагательные"]),
+				"The locked preview retains the same topic title, description and badges as an available lesson")
+			tests.check(card.get_global_rect().encloses(card.learning_summary.get_global_rect())
+				and card.get_global_rect().encloses(card.topic_tags.get_global_rect())
+				and card.get_global_rect().encloses(card.unlock_label.get_global_rect())
+				and card.unlock_label.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
+				"The complete description and tags fit, with the unavailable reason below the rewards where Play normally appears")
+			if tests.check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == 1,
+				"A locked lesson still shows its skill reward"):
+				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
+				tests.check(reward.reward_name.text == "Лечение"
+					and reward.artwork.texture == DR.skills["common_heal"].icon_texture
+					and reward.artwork.material == null
+					and reward.availability.text == "За золото: победа и не менее 90% верных ответов",
+					"The preview reveals the skill name and artwork without claiming it is already available")
+				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
+					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect())
+					and reward.get_global_rect().encloses(reward.availability.get_global_rect()),
+					"The reward name and gold requirement fit inside the locked lesson card")
+			await story.capture("locked-level-skill-reward")
+			await story.click(card.close_button)
+			await story.select_level("forest_math")
+			tests.check(card.level_title.text == "Лесные запасы" and not card.play_button.is_visible_in_tree()
+				and card.play_button.disabled
+				and card.unlock_label.text == "Сначала пройди «Кто что делает».",
+				"A later locked lesson also names its prerequisite even when that prerequisite is locked")
+			if tests.check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == 1,
+				"A locked lesson also shows an equipment reward"):
+				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
+				tests.check(reward.reward_name.text == "Капюшон лесного пастуха"
+					and reward.artwork.texture == DR.items["shepherd_hood"].texture
+					and reward.artwork.material == null
+					and reward.availability.text == "За золото: победа и не менее 90% верных ответов",
+					"Equipment rewards retain their actual illustration and gold requirement before lesson access")
+				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
+					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect())
+					and reward.get_global_rect().encloses(reward.availability.get_global_rect()),
+					"A long equipment name and its requirement fit inside the locked lesson card")
+			await story.capture("locked-level-equipment-reward")
+			tests.check(PD.serialize() == before and not PD.campaign.is_content_unlocked(DR.skills["common_heal"])
+				and not PD.campaign.is_content_unlocked(DR.items["shepherd_hood"]),
+				"Browsing locked lesson rewards changes neither progress, wallet, ownership nor shop availability")
+		)
+
+		await tests.it("shows locked boss review details with a prerequisite instead of Play", func() -> void:
+			await story.open_map()
+			var before: Dictionary = PD.serialize()
+			await story.select_level("forest_boss")
+			var card: MapLevelCard = story.map_ui.level_card
+			tests.check(card.level_title.text == DR.level_by_id("forest_boss").display_name
+				and card.learning_title.is_visible_in_tree() and card.learning_title.text == "Повторение тем зоны"
+				and card.learning_summary.is_visible_in_tree()
+				and card.learning_summary.text == "Случайные вопросы из всех тем этой зоны: вспоминай слова, решай примеры и отвечай на вопросы."
+				and card.topic_tags.is_visible_in_tree() and card.topic_tags.get_child_count() == 1
+				and (card.topic_tags.get_child(0) as TopicTag).text == "Повторение",
+				"A locked boss reveals its review title, description and tag just like an available boss")
+			tests.check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == 1
+				and not card.play_button.is_visible_in_tree() and card.unlock_label.is_visible_in_tree()
+				and card.unlock_label.text == "Сначала пройди «Пропавшие слова».",
+				"The boss reward remains visible and its prerequisite replaces Play")
+			tests.check(card.get_global_rect().encloses(card.learning_summary.get_global_rect())
+				and card.get_global_rect().encloses(card.unlock_label.get_global_rect())
+				and card.unlock_label.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
+				"The longer boss review description and prerequisite fit inside the card")
+			await story.capture("locked-boss-full-details")
+			tests.check(PD.serialize() == before, "Previewing the locked boss does not grant access or alter progress")
+		)
+
+		await tests.it("keeps the island chain navigable within the sea canvas", func() -> void:
+			for level: CampaignLevelData in DR.campaign.all_levels():
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+			PD.campaign.last_level_id = "forest_boss"
+			story.refresh_player()
+			await story.open_map()
+			var forest: MapIsland = story.map_canvas.get_node("Forest") as MapIsland
+			var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
+			var lab: MapIsland = story.map_canvas.get_node("Lab") as MapIsland
+			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
+			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			tests.check(story.marker("forest_boss").state == Constants.LevelState.COMPLETED
+				and story.marker("forest_boss").accessibility_description == "Пройден"
+				and LevelMarker.artwork_radius(story.marker("forest_boss").level) == 60.0
+				and LevelMarker.artwork_radius(story.marker("forest_nouns").level) == 42.0,
+				"A completed boss uses the same green result as an ordinary level and a visibly larger point")
+			await story.capture("completed-boss-marker")
+			tests.check(is_equal_approx(robots.position.x - forest.get_rect().end.x, 280.0)
+				and absf(robots.position.y - forest.position.y) <= 230.0,
+				"The next island continues to the right across a navigable sea gap")
+			tests.check(story.map_canvas.size == camera.world_size
+				and Rect2(Vector2.ZERO, camera.world_size).encloses(lab.get_rect()),
+				"The scrollable canvas and camera include the final island")
+			await story.select_level("robots_nouns")
+			var robot_marker: LevelMarker = story.marker("robots_nouns")
+			tests.check(PD.campaign.last_level_id == "robots_nouns"
+				and panda.position.is_equal_approx(robot_marker.position + robot_marker.size * 0.5 + robots.position),
+				"Choosing the next island moves the panda along the real route and remembers the destination")
+			await story.click(story.map_ui.level_card.close_button)
+			var saved: Dictionary = PD.serialize()
+			await _pan_map_to(lab.get_global_rect().get_center())
+			tests.check(PD.serialize() == saved and not story.map_ui.is_level_preview_visible(),
+				"Browsing forward along the chain neither selects a lesson nor moves the panda or progress")
+			await story.capture("map-island-browsing")
+			await _pan_map_to(camera.world_size * 2.0)
+			var sea: TextureRect = story.map.get_node("Sea") as TextureRect
+			var visible: Rect2 = get_viewport().get_visible_rect()
+			var to_world: Transform2D = story.map_canvas.get_canvas_transform().affine_inverse()
+			tests.check(camera.position.is_equal_approx(camera.world_size)
+				and sea.get_global_rect().has_point(to_world * visible.position)
+				and sea.get_global_rect().has_point(to_world * visible.end),
+				"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
+			await story.select_level("lab_boss")
+			tests.check(PD.selected_level_id == "lab_boss" and PD.campaign.last_level_id == "lab_boss"
+				and story.map_ui.level_card.level_title.text == DR.level_by_id("lab_boss").display_name,
+				"The final island remains selectable after a long horizontal scroll")
+			await story.click(story.map_ui.level_card.close_button)
+			await story.capture("map-lab-arrival")
+		)
+
+		await tests.it("follows the authored sea route in both directions", func() -> void:
+			for level: CampaignLevelData in DR.campaign.all_levels():
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+			PD.campaign.last_level_id = "lava_boss"
+			story.refresh_player()
+			await story.open_map()
+			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			panda.travel_duration = 3.0
+			panda.max_travel_duration = 3.0
+			var lava: MapIsland = story.map_canvas.get_node("Lava") as MapIsland
+			var dinosaurs: MapIsland = story.map_canvas.get_node("Dinosaurs") as MapIsland
+			var path: PackedVector2Array = [lava.position + Vector2(1340, 440), dinosaurs.position + Vector2(220, 440)]
+			for destination: String in ["dinosaurs_nouns", "lava_boss"]:
+				var marker: LevelMarker = story.marker(destination)
+				await _pan_map_to(marker.get_global_rect().get_center())
+				story.press(marker)
+				var follows_path: bool = true
+				var samples: int = 0
+				var deadline: int = Time.get_ticks_msec() + 5000
+				while not story.map_ui.is_level_preview_visible() and Time.get_ticks_msec() < deadline:
+					var distance: float = INF
+					for segment: int in range(path.size() - 1):
+						distance = minf(distance, panda.position.distance_to(Geometry2D.get_closest_point_to_segment(
+							panda.position, path[segment], path[segment + 1])))
+					follows_path = follows_path and distance < 0.1
+					samples += 1
+					await get_tree().process_frame
+				tests.check(samples > 1 and follows_path and story.map_ui.is_level_preview_visible()
+					and PD.campaign.last_level_id == destination and panda.position.distance_to(path[-1]) < 0.1,
+					"The real panda follows the direct sea crossing between the rightmost boss and the next leftmost lesson, in either direction: " + destination)
+				await story.click(story.map_ui.level_card.close_button)
+				path.reverse()
+		)
+
+		await tests.it("shows rarity consistently in catalog details and combat", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
+			PD.player.money = 160
+			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
+			PD.campaign.level_ratings["lab_nouns"] = Constants.LevelState.GOLD
+			PD.campaign.level_ratings["lab_boss"] = Constants.LevelState.GOLD
+			PD.campaign.owned_skill_ids.append("lab_caustic_splash")
+			story.refresh_player()
+			await story.open_map()
+			await story.open_shop()
+			var catalog: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
+			var headings: Array[String] = []
+			for child: Node in catalog.get_children():
+				var group: CatalogGroup = child as CatalogGroup
+				headings.append(group.heading.text)
+				tests.check(group.visible and group.entries.columns == 4,
+					"Equipment rarity groups are populated and retain the four-column layout")
+			tests.check(headings == ["Обычный", "Необычный", "Редкий", "Эпический"],
+				"The equipment catalog groups by ascending rarity and omits empty legendary and mythic groups")
+			var tile: CatalogTile = await story.select_item("rootbreaker")
+			var copies: Array[CatalogTile] = catalog.entry_tiles("rootbreaker")
+			tests.check(copies.size() == 1
+				and (tile.get_parent().get_parent() as CatalogGroup).heading.text == "Обычный",
+				"A weapon recommended for multiple builds appears once in its rarity group")
+			var common_color: Color = (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
+			var action: Button = story.shop.get_node("%ItemAction") as Button
+			await story.click(action)
+			tests.check(PD.player.money == 40 and PD.campaign.owned_item_ids.count("rootbreaker") == 1,
+				"Buying through a rarity group uses the computed 120-coin price and one ownership ID")
+			tests.check(tile.equipped_badge.visible and tile.button_pressed
+				and (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
+				"The tile reflects equipment and selection without replacing its rarity border with a purchase color")
+			await story.click(action)
+			await story.click(action)
+			tests.check(PD.player.money == 40 and PD.campaign.owned_item_ids.count("rootbreaker") == 1
+				and PD.player.equipment_slot("hand").item_id == "rootbreaker",
+				"Reequipping an item in its rarity group neither charges again nor duplicates ownership")
+			await story.select_item("lab_sample_tongs")
+			var preview_frame: RarityFrame = story.shop.get_node("%ItemRarityFrame") as RarityFrame
+			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+				and (story.shop.get_node("%ItemAttack") as Label).text == "+12"
+				and action.text == "Купить за 480" and action.disabled,
+				"Unlocked laboratory equipment has a purple epic frame, its authored bonus and a computed 480-coin price: color=%s bonus=%s title=%s" % [
+					(preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
+					(story.shop.get_node("%ItemAttack") as Label).text, (story.shop.get_node("%ItemName") as Label).text])
+			await story.capture("rarity-catalog-epic-equipment")
+			await story.select_item("lava_basalt_hammer")
+			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
+				"A locked item's frame remains neutral rather than revealing its rarity")
+			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+			var tab_bar: TabBar = tabs.get_tab_bar()
+			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			var skill_headings: Array[String] = []
+			for child: Node in loadout.skill_catalog.get_children():
+				var group: CatalogGroup = child as CatalogGroup
+				skill_headings.append(group.heading.text)
+			tests.check(skill_headings == ["Обычный", "Необычный", "Редкий", "Эпический"]
+				and not loadout.skill_catalog.has_entry("common_heal"),
+				"The ten-zone skill catalog uses the same four rarity tiers as equipment and offers only the selected slot's category")
+			var skill_tile: CatalogTile = await story.select_skill(loadout, "Едкий бульон")
+			tests.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
+				and (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+				and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×0.8 = 4",
+				"The skill list and detail share the epic frame and keep the original damage formula in the epic group: tile=%s detail=%s formula=%s group=%s" % [
+					(skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
+					(loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
+					(loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text,
+					(skill_tile.get_parent().get_parent() as CatalogGroup).heading.text])
+			await story.capture("rarity-catalog-epic-skill")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("ultimate"))])
+			var quarantine: CatalogTile = await story.select_skill(loadout, "Карантин")
+			tests.check((quarantine.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
+				and (quarantine.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+				and loadout.skill_stats.get_child_count() == 6
+				and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×4 = 20"
+				and loadout.skill_action.text == "Купить за 3752" and loadout.skill_action.disabled,
+				"The laboratory ultimate is epic, with a purple frame and six effects priced below its 4000-point budget")
+			await story.capture("rarity-catalog-epic-ultimate")
+			loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
+			await story.frames()
+			tests.check(loadout.skill_scroll.get_global_rect().encloses(loadout.skill_action.get_global_rect()),
+				"The single skill scroll reaches the purchase control below all six epic ultimate effects")
+			await story.capture("rarity-catalog-epic-ultimate-price")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+			tests.check(loadout.skill_catalog.entry_tiles("common_heal").size() == 1
+				and (loadout.skill_catalog.entry_control("common_heal").get_parent().get_parent() as CatalogGroup).heading.text == "Обычный",
+				"Shared healing appears once in the common group regardless of its build recommendations")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.select_skill(loadout, "Едкий бульон")
+			await story.apply_skill(loadout)
+			await story.close_shop()
+			await story.play_level("forest_nouns")
+			var battle_card: BattleSkillCard = story.skill_card("attack")
+			var battle_frame_color: Color = battle_card.frame_material.get_shader_parameter("frame_color")
+			tests.check(battle_frame_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
+				and battle_card.skill_icon.texture == DR.skills["lab_caustic_splash"].icon_texture,
+				"The equipped epic skill keeps its illustration and uses a purple tint on the original handmade frame in combat")
+			await story.capture("rarity-battle-frame")
+		)
+
+		await tests.it("keeps archived equipment only for profiles that earned or bought it", func() -> void:
+			await story.open_map()
+			await story.open_shop()
+			var groups: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
+			tests.check(not groups.has_entry("grove_call") and not groups.has_entry("space_orbital_beacon"),
+				"A fresh shop does not offer archived equipment as free or locked starter content")
+			await story.close_shop()
+			var saved: Dictionary = PD.serialize()
+			saved.player.money = 240
+			saved.player.equipment_slots = [{"slot_id": "hand", "item_id": "grove_call"}]
+			saved.campaign.owned_item_ids = ["grove_call"]
+			saved.campaign.unlocked_item_ids = ["space_orbital_beacon"]
+			PD.restore(saved)
+			await story.open_shop()
+			groups = story.shop.get_node("%ItemGroups") as BuildCatalog
+			tests.check(groups.has_entry("grove_call") and groups.has_entry("space_orbital_beacon")
+				and not groups.has_entry("lava_ember_lantern")
+				and PD.player.equipment_slot("hand").item_id == "grove_call"
+				and PD.player.money == 240,
+				"Restoration preserves paid equipment, earned but unbought equipment and the wallet, without revealing unrelated archived items")
+			await story.select_item("space_orbital_beacon")
+			var action: Button = story.shop.get_node("%ItemAction") as Button
+			tests.check(action.is_visible_in_tree() and not action.disabled and action.text == "Купить за 240",
+				"An old earned unlock remains purchasable at its calculated price without a new level requirement")
+			await story.click(action)
+			await story.select_item("grove_call")
+			await story.click(action)
+			tests.check(PD.player.money == 0 and PD.player.equipment_slot("hand").item_id == "grove_call"
+				and PD.campaign.owned_item_ids == ["grove_call", "space_orbital_beacon"]
+				and ProgressionUtils.source_text(DR.items["grove_call"], DR.campaign) == "Сохранено из прежней коллекции",
+				"The old unlock can be bought once and the original item reequipped freely, without losing either purchase")
+			await story.capture("archived-owned-equipment")
+			var round_trip: Dictionary = PD.serialize()
+			await story.close_shop()
+			PD.restore(round_trip)
+			tests.check(PD.player.equipment_slot("hand").item_id == "grove_call"
+				and PD.campaign.owned_item_ids == ["grove_call", "space_orbital_beacon"] and PD.player.money == 0,
+				"A second save round trip keeps both archived purchases and the current assignment")
+		)
+
+		await tests.it("fits weapon and headwear on the shared preview map and battle rig", func() -> void:
+			PD.campaign.owned_item_ids.append_array(["robots_tesla_coil", "district_flat_cap"])
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)], 0)
+			story.refresh_player()
+			await story.open_map()
+			await story.open_shop()
+			var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
+			var action: Button = story.shop.get_node("%ItemAction") as Button
+			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			await story.select_item("robots_tesla_coil")
+			await story.click(action)
+			await story.select_item("district_flat_cap")
+			await story.click(action)
+			_check_equipment_pose(preview.rig, "robots_tesla_coil", "district_flat_cap", Vector2(255, 380), Vector2(-164, 155))
+			for sprite: Sprite2D in [preview.rig.hand_item, preview.rig.head_item]:
+				var image: Image = sprite.texture.get_image()
+				var used: Rect2 = Rect2(image.get_used_rect())
+				used.position += sprite.offset - Vector2(image.get_size()) * 0.5
+				var fits: bool = true
+				for corner: Vector2 in [used.position, Vector2(used.end.x, used.position.y), used.end, Vector2(used.position.x, used.end.y)]:
+					fits = fits and preview.get_global_rect().grow(1.0).has_point(sprite.get_global_transform_with_canvas() * corner)
+				tests.check(fits, "The visible equipment silhouette fits inside the shop preview")
+			await story.capture("equipment-fit-preview")
+			await story.click(action)
+			tests.check(panda.rig.head_item.texture == null and panda.rig.left_ear.visible and panda.rig.right_ear.visible
+				and panda.rig.hand_item.texture == DR.items["robots_tesla_coil"].texture,
+				"Taking off a helmet clears the real map rig and restores both ears without removing its weapon")
+			await story.click(action)
+			await story.select_item("robots_tesla_coil")
+			await story.click(action)
+			tests.check(panda.rig.hand_item.texture == null and panda.rig.head_item.texture == DR.items["district_flat_cap"].texture,
+				"Taking off a weapon clears its sprite without dropping the equipped helmet")
+			await story.click(action)
+			await story.close_shop()
+			tests.check(panda.rig.hand_item.texture == DR.items["robots_tesla_coil"].texture
+				and panda.rig.head_item.texture == DR.items["district_flat_cap"].texture
+				and not panda.rig.left_ear.visible and not panda.rig.right_ear.visible,
+				"The map receives both equipped items and the helmet's ear-concealment setting")
+			await story.play_level("forest_nouns")
+			await story.answer()
+			var battle_rig: PandaRig = story.battle.player.visual.get_child(0) as PandaRig
+			tests.check(battle_rig.hand_item.texture == DR.items["robots_tesla_coil"].texture
+				and battle_rig.head_item.texture == DR.items["district_flat_cap"].texture,
+				"Starting combat carries the same equipment into the battle rig")
+			await story.capture("equipment-fit-battle")
+		)
+
+		await tests.it("hangs loop-carried equipment down from the paw", func() -> void:
+			PD.campaign.owned_item_ids.append("district_cassette_radio")
+			story.refresh_player()
+			await story.open_map()
+			await story.open_shop()
+			var action: Button = story.shop.get_node("%ItemAction") as Button
+			await story.select_item("district_cassette_radio")
+			await story.click(action)
+			var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
+			var item: Sprite2D = preview.rig.hand_item
+			var grip: Vector2 = Vector2(246.5, 175) - item.texture.get_size() * 0.5 + item.offset
+			var held: Vector2 = preview.rig.to_local(item.to_global(grip))
+			var top: Vector2 = preview.rig.to_local(item.to_global(Vector2.UP)) - preview.rig.to_local(item.global_position)
+			tests.check(item.texture == DR.items["district_cassette_radio"].texture
+				and held.distance_to(Vector2(-150, 120)) < 0.1 and top.normalized().distance_to(Vector2.UP) < 0.001,
+				"Hanging equipment rotates around its carrying loop and hangs down instead of pointing forward like a weapon")
+			await story.capture("hanging-cassette-radio")
+			await story.close_shop()
+		)
+
+		await tests.it("fits all five bonuses in either slot and conceals locked item details", func() -> void:
+			for id: String in ["rootbreaker", "robots_capacitor_crown"]:
+				var prepared: ItemData = DR.items[id].duplicate() as ItemData
+				prepared.health_bonus = 4
+				prepared.strength_bonus = 1
+				prepared.magic_bonus = 2
+				prepared.physical_defense_bonus = 2
+				prepared.magic_defense_bonus = 1
+				story.prepare_item(prepared)
+				PD.campaign.owned_item_ids.append(id)
+			story.refresh_player()
+			await story.open_map()
+			var before: Dictionary = PD.serialize()
+			await story.open_shop()
+			var description: Label = story.shop.get_node("%ItemDescription") as Label
+			var icon: TextureRect = story.shop.get_node("%ItemIcon") as TextureRect
+			var stats: HBoxContainer = story.shop.get_node("%ItemStats") as HBoxContainer
+			var section: Control = story.shop.get_node("%ItemSection") as Control
+			var details: ScrollContainer = story.shop.get_node("%DescriptionScroll") as ScrollContainer
+			var health: Label = story.shop.get_node("%ItemHealth") as Label
+			var strength: Label = story.shop.get_node("%ItemAttack") as Label
+			var physical_defense: Label = story.shop.get_node("%ItemDefense") as Label
+			var magic: SkillParameter = story.shop.get_node("%ItemMagic") as SkillParameter
+			var defense: SkillParameter = story.shop.get_node("%ItemMagicDefense") as SkillParameter
+			for id: String in ["rootbreaker", "robots_capacitor_crown"]:
+				await story.select_item(id)
+				var item: ItemData = DR.items[id]
+				tests.check(description.is_visible_in_tree() and description.text.ends_with(item.description)
+					and not description.text.is_empty() and icon.texture == item.texture,
+					"An owned item displays its own artwork and authored description: " + id)
+				_check_item_stats_row(stats, section)
+				tests.check(icon.get_global_rect().end.y <= stats.get_global_rect().position.y
+					and stats.get_global_rect().end.y <= details.get_global_rect().position.y,
+					"Item details read top to bottom: artwork, horizontal stats, then description")
+				tests.check(health.is_visible_in_tree() and health.text == "+4"
+					and strength.is_visible_in_tree() and strength.text == "+1"
+					and physical_defense.is_visible_in_tree() and physical_defense.text == "+2"
+					and magic.is_visible_in_tree() and magic.parameter_value.text == "+2"
+					and defense.is_visible_in_tree() and defense.parameter_value.text == "+1",
+					"Weapons can show HP and unequal defenses; headwear can show strength and intellect: " + id)
+				await story.capture("item-details-" + id)
+			await story.select_item("dinosaurs_amber_crown")
+			var locked: Label = story.shop.get_node("%ItemDescription") as Label
+			tests.check(locked.text.contains("кубок") and locked.text.contains("90%") and not locked.text.contains(DR.items["dinosaurs_amber_crown"].description),
+				"A locked item's requirement replaces the description rather than leaking hidden content")
+			_check_item_stats_row(story.shop.get_node("%ItemStats") as HBoxContainer,
+				story.shop.get_node("%ItemSection") as Control)
+			await story.capture("item-details-locked")
+			tests.check(PD.serialize() == before, "Reading known and locked item details never changes purchases, wallet or equipped gear")
+		)
+
+		await tests.it("explains encountered enemies without revealing unknown skills", func() -> void:
+			PD.campaign.encountered_enemy_ids.append("forest_stump")
+			await story.open_map()
+			var before: Dictionary = PD.serialize()
+			await story.click(story.map_ui.codex_button)
+			var codex: BaseDialog = story.map.dialog_manager.current_dialog
+			if not tests.check(codex != null, "The real codex control opens the encountered enemy's entry"):
+				return
+			var skills: VBoxContainer = codex.get_node("%Skills") as VBoxContainer
+			if not tests.check(skills.get_child_count() == 1, "The encountered stump lists its one combined skill"):
+				return
+			var description: SkillDescription = skills.get_child(0) as SkillDescription
+			tests.check(not description.rarity_frame.visible,
+				"Enemy skill descriptions do not use player rarity frames")
+			tests.check(description.scene_file_path == "res://components/ui/dialog_codex/ui_codex_skill_card.tscn"
+				and description.theme_type_variation == &"CatalogSection"
+				and description.get_theme_stylebox("panel") is StyleBoxFlat
+				and description.title.text == "Живая кора"
+				and description.title.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
+				and description.title.get_theme_font_size("font_size") == 44
+				and description.description.is_visible_in_tree()
+				and description.description.text == "Пень бьёт корнями и укрепляет свою физическую защиту на два ответа врагов."
+				and description.icon.custom_minimum_size == Vector2(200, 200)
+				and description.icon.texture == DR.skills["living_bark"].icon_texture,
+				"Each codex skill has its own framed card with a large heading, short description and unique illustration")
+			var damage: SkillEffectRow = description.skill_stats.get_child(0) as SkillEffectRow
+			var armor: SkillEffectRow = description.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(description.skill_stats.get_child_count() == 2
+				and damage.description.text == "Наносит физический урон панде или её питомцу."
+				and damage.formula.parameter_value.text == "×1 = 1"
+				and damage.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.STRENGTH)
+				and armor.formula.parameter_value.text == "+50%"
+				and damage.scene_file_path == "res://components/ui/ui_skill_effect_row.tscn"
+				and armor.scene_file_path == damage.scene_file_path
+				and damage.theme_type_variation == &"SkillEffectCard" and armor.theme_type_variation == &"SkillEffectCard"
+				and damage.get_global_rect().end.y <= armor.get_global_rect().position.y,
+				"Enemy skills use the same separate effect mini-cards and calculate from the enemy's own strength, not the panda's")
+			var formula_bounds: Rect2 = damage.formula.icon.get_global_rect().merge(damage.formula.parameter_value.get_global_rect())
+			tests.check(absf(formula_bounds.get_center().x - damage.get_global_rect().get_center().x) <= 1.0
+				and description.title.get_global_rect().end.y <= description.description.get_global_rect().position.y
+				and description.title.get_parent() == description.description.get_parent()
+				and description.description.get_global_rect().end.y <= description.icon.get_global_rect().position.y
+				and description.description.get_global_rect().end.y <= description.skill_stats.get_global_rect().position.y
+				and description.icon.get_global_rect().end.x <= description.skill_stats.get_global_rect().position.x
+				and description.get_global_rect().encloses(description.title.get_global_rect())
+				and description.get_global_rect().encloses(description.description.get_global_rect())
+				and description.get_global_rect().encloses(description.icon.get_global_rect())
+				and description.get_global_rect().encloses(damage.get_global_rect())
+				and description.get_global_rect().encloses(armor.get_global_rect()),
+				"The heading and description sit above both columns; the lower row places the illustration left and effect subcards right")
+			var entry_scroll: ScrollContainer = codex.get_node("%EntryScroll") as ScrollContainer
+			tests.check(entry_scroll.is_ancestor_of(description)
+				and entry_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
+				"The skill card stays inside the enemy entry's one scroll without adding a nested scroll")
+			await story.capture("codex-two-column-skill-card")
+			var entries: VBoxContainer = codex.get_node("%Entries") as VBoxContainer
+			var catalog: ScrollContainer = codex.get_node("%Catalog") as ScrollContainer
+			var concealed: CatalogTile
+			for node: Node in entries.find_children("*", "Button", true, false):
+				if node is not CatalogTile:
+					continue
+				var tile: CatalogTile = node as CatalogTile
+				if tile.accessibility_name == "???":
+					concealed = tile
+					break
+			if tests.check(concealed != null, "The codex also contains an unencountered enemy"):
+				tests.check(not concealed.rarity_frame.visible, "Codex creatures retain their neutral non-rarity styling")
+				catalog.ensure_control_visible(concealed)
+				await story.frames()
+				await story.click(concealed)
+				tests.check((codex.get_node("%EnemyName") as Label).text == "???" and skills.get_child_count() == 0
+					and (codex.get_node("%UnknownSkillsSection") as Control).is_visible_in_tree(),
+					"Selecting an unknown enemy clears all real skill descriptions instead of leaking names, artwork or calculations")
+			await story.click(codex.get_node("%CloseButton") as Button)
+			tests.check(PD.serialize() == before, "Reading known and unknown enemy skills never changes purchases, loadout or campaign progress")
+		)
+
+		await tests.it("fills portraits using the original creature silhouette", func() -> void:
+			PD.campaign.encountered_enemy_ids.append("forest_boss")
+			await story.open_map()
+			var before: Dictionary = PD.serialize()
+			await story.click(story.map_ui.codex_button)
+			var codex: BaseDialog = story.map.dialog_manager.current_dialog
+			var entries: VBoxContainer = codex.get_node("%Entries") as VBoxContainer
+			var catalog: ScrollContainer = codex.get_node("%Catalog") as ScrollContainer
+			var portrait: TextureRect = codex.get_node("%EnemyPortrait") as TextureRect
+			var enemy: EnemyData = DR.enemies["forest_boss"]
+			var selected: CatalogTile
+			for node: Node in entries.find_children("*", "Button", true, false):
+				if node is CatalogTile and (node as CatalogTile).accessibility_name == enemy.display_name:
+					selected = node as CatalogTile
+					break
+			if not tests.check(selected != null, "The codex contains the known creature"):
+				return
+			catalog.ensure_control_visible(selected)
+			await story.frames()
+			await story.click(selected)
+			var art: AtlasTexture = portrait.texture as AtlasTexture
+			if not tests.check(art != null and art.atlas == enemy.texture and selected.artwork.texture == art,
+				"Thumbnail and portrait share a silhouette-only view of the unchanged battle artwork"):
+				return
+			var visible: Rect2i = art.get_image().get_used_rect()
+			tests.check(visible.position == Vector2i.ZERO and Vector2(visible.size) == art.get_size()
+				and art.region.size.x < enemy.texture.get_width(),
+				"Transparent battle-canvas margins cannot shrink the catalog silhouette")
+			var ratio: float = minf(portrait.size.x / art.get_width(), portrait.size.y / art.get_height())
+			var tile_ratio: float = minf(selected.artwork.size.x / art.get_width(), selected.artwork.size.y / art.get_height())
+			tests.check(visible.size.y * ratio >= portrait.size.y * 0.95
+				and visible.size.y * tile_ratio >= selected.artwork.size.y * 0.95,
+				"The silhouette fills its portrait and thumbnail without stretching")
+			await story.capture("codex-portrait")
+			await story.click(codex.get_node("%CloseButton") as Button)
+			tests.check(PD.serialize() == before, "Comparing creature sizes in the codex changes no player progress")
+		)
+
+		await tests.it("distinguishes effect symbols recipients and source stats", func() -> void:
+			PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_arcane_shield", "poisoner_caustic_spores",
+				"mage_fireball", "mage_tidal_wave", "mage_collapse", "mage_ice_storm", "warrior_blade_whirlwind"])
+			await story.open_map()
+			var status: PandaStatus = story.map_ui.panda_status
+			tests.check(status.magic_stat.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and status.magic_stat.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
+				and status.magic_stat.tooltip_text.is_empty()
+				and status.magic_stat.parameter_value.accessibility_name == "Интеллект: 5"
+				and status.magic_defense_stat.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC_DEFENSE)
+				and status.magic_stat.icon.texture != status.magic_defense_stat.icon.texture
+				and not status.defense_value.text.contains("/"),
+				"Player stats give magical defense its own icon and value instead of merging both defenses")
+			tests.check(status.attack_value.text == "5" and status.magic_stat.parameter_value.text == "5"
+				and status.defense_value.text == "0" and status.magic_defense_stat.parameter_value.text == "0"
+				and not status.has_node("%SummoningStat"),
+				"The map shows whole stat values without redundant decimal points or zeroes")
+			await story.open_shop()
+			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+			var tab_bar: TabBar = tabs.get_tab_bar()
+			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.select_skill(loadout, "Пробивающий удар")
+			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			var debuff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(loadout.skill_stats.get_child_count() == 3 and debuff.formula.parameter_value.text == "−40%"
+				and debuff.effect_icon.texture == SkillText.DEBUFF
+				and debuff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.PHYSICAL_DEFENSE)
+				and debuff.description.text == "Снижает физическую защиту у одного врага на 2 входящих попадания."
+				and damage.get_global_rect().end.y <= debuff.get_global_rect().position.y,
+				"Armor piercing lists damage above a shield icon and minus percentage, then explains whose defense falls and for how long")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+			await story.select_skill(loadout, "Магический щит")
+			var buff: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			var magic_buff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(buff.formula.parameter_value.text == "+40%"
+				and buff.effect_icon.texture == SkillText.BUFF
+				and buff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC_DEFENSE)
+				and buff.description.text == "Повышает магическую защиту у себя на 4 входящих попадания.",
+				"Magic shield visibly buffs self magical defense rather than looking like enemy weakening or generic magic")
+			tests.check(magic_buff.formula.parameter_value.text == "+20%"
+				and magic_buff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and magic_buff.description.text == "Повышает интеллект у себя на 2 атаки.",
+				"The second magical-shield effect buffs the magic stat instead of showing a separate damage bonus")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.select_skill(loadout, "Фаербол")
+			var fire: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			var burn: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(fire.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and burn.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and fire.effect_icon.texture == preload("res://assets/battle/icons/skills/fireball.png")
+				and burn.effect_icon.texture == fire.effect_icon.texture
+				and fire.description.text == "Наносит огненный урон одному врагу."
+				and burn.description.text == "Наносит огненный урон одному врагу каждый ход. Действует 2 хода.",
+				"Fire hit and burn use the flame symbol above intellect calculations and describe immediate versus periodic damage")
+			await story.select_skill(loadout, "Едкие споры")
+			var hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			var poison: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(hit.description.text == "Наносит физический урон всем врагам." and hit.formula.parameter_value.text == "×0.2 = 1"
+				and poison.formula.parameter_value.text == "×0.2 = 1"
+				and hit.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
+				and poison.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
+				and hit.effect_icon.texture == preload("res://assets/battle/icons/rough/attack.png")
+				and poison.effect_icon.texture == preload("res://assets/battle/icons/skills/poison.png")
+				and poison.description.text == "Наносит урон ядом всем врагам каждый ход. Действует 2 хода."
+				and not poison.formula.tooltip_text.contains("пропадают")
+				and hit.get_global_rect().end.y <= poison.get_global_rect().position.y,
+				"The sword and green poison drop identify effects while both lower calculations use the biceps strength stat")
+			await story.capture("skill-effect-list")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.select_skill(loadout, "Прилив")
+			var water: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			tests.check(water.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
+				and water.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
+				and water.description.text == "Наносит урон водой всем врагам.",
+				"The tidal-wave card uses water above its independent intellect calculation")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("ultimate"))])
+			await story.select_skill(loadout, "Коллапс")
+			var magic_hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			tests.check(magic_hit.effect_icon.texture == preload("res://assets/battle/icons/stats/magical_damage.png")
+				and magic_hit.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
+				and magic_hit.description.text == "Наносит магический урон одному врагу.",
+				"Collapse distinguishes magical damage from the intellect icon used by its source calculation")
+			await story.select_skill(loadout, "Вихрь клинков")
+			var bleeding: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(bleeding.effect_icon.texture == preload("res://assets/battle/icons/damage/bleeding.png")
+				and bleeding.effect_icon.texture != preload("res://assets/battle/icons/skills/poison.png")
+				and bleeding.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
+				and bleeding.description.text == "Наносит урон кровотечением всем врагам каждый ход. Действует 2 хода.",
+				"Bleeding has a red drop, not the poison symbol, and retains its physical source stat")
+			await story.select_skill(loadout, "Ледяной шторм")
+			var wave: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			var freeze: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(wave.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
+				and freeze.effect_icon.texture == preload("res://assets/battle/icons/skills/ice.png")
+				and not freeze.formula.icon.visible
+				and freeze.description.text == "Отменяет следующие атаки врагов.",
+				"Ice is reserved for the separate freeze effect; its damage entry uses water and no fake freeze scaling")
+			tests.check(absf(freeze.formula.parameter_value.get_global_rect().get_center().x
+				- freeze.get_global_rect().get_center().x) <= 1.0,
+				"An unscaled effect also centers its calculation when there is no source-stat icon")
+			await story.capture("damage-symbols-freeze")
+		)
+
+		await tests.it("shows a pet's own skill and clears it for other or locked selections", func() -> void:
+			PD.campaign.unlocked_skill_ids.append_array(["lava_coal_helper", "summoner_first_helper"])
+			story.refresh_player()
+			await story.open_map()
+			await story.open_shop()
+			var before: Dictionary = PD.serialize()
+			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+			var tab_bar: TabBar = tabs.get_tab_bar()
+			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+			await story.select_skill(loadout, "Уголёк")
+			var pet_card: SkillDescription = loadout.pet_skill_description
+			tests.check(pet_card.is_visible_in_tree()
+				and pet_card.scene_file_path == "res://components/ui/ui_skill_description.tscn"
+				and pet_card.title.text == "Горячий уголёк"
+				and not pet_card.art_section.visible and not pet_card.icon.is_visible_in_tree()
+				and not pet_card.rarity_frame.is_visible_in_tree()
+				and pet_card.skill_stats.get_child_count() == 3,
+				"An unlocked summon shows the pet action's name and all three effects without a second illustration or rarity frame")
+			var summon_card: SkillDescription = loadout.skill_description
+			tests.check(summon_card.icon.is_visible_in_tree()
+				and summon_card.icon.texture == DR.skills["lava_coal_helper"].icon_texture
+				and summon_card.description.is_visible_in_tree()
+				and summon_card.description.text == "Уголёк действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем сила +50% на 2 атаки, интеллект +50% на 2 атаки."
+				and not summon_card.skill_stats.visible and summon_card.skill_stats.get_child_count() == 0,
+				"The summon has one main illustration and a plain explanation, without a separate pet-symbol effect card or a meaningless count")
+			tests.check(summon_card.art_section.get_global_rect().end.y <= summon_card.description.get_global_rect().position.y
+				and summon_card.description.get_global_rect().end.y <= pet_card.title.get_global_rect().position.y
+				and pet_card.title.get_global_rect().end.y <= pet_card.skill_stats.get_global_rect().position.y,
+				"Pet details read top to bottom: illustration, summon description, then the named pet skill and its effects")
+			await story.capture("pet-summon-description")
+			var hit: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
+			var burn: SkillEffectRow = pet_card.skill_stats.get_child(1) as SkillEffectRow
+			var buff: SkillEffectRow = pet_card.skill_stats.get_child(2) as SkillEffectRow
+			tests.check(hit.formula.parameter_value.text == "×0.6"
+				and hit.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and hit.description.text == "Наносит огненный урон всем врагам."
+				and burn.formula.parameter_value.text == "×0.3"
+				and burn.description.text == "Наносит огненный урон всем врагам каждый ход. Действует 1 ход."
+				and buff.formula.parameter_value.text == "+20%"
+				and buff.description.text == "Повышает интеллект у себя на 3 атаки.",
+				"The pet skill explains damage scope, burn strength and duration, and its own intellect buff without calculating damage from panda stats")
+			tests.check(loadout.skill_scroll.is_ancestor_of(pet_card)
+				and pet_card.find_children("*", "ScrollContainer", true, false).is_empty()
+				and pet_card.get_global_rect().encloses(pet_card.title.get_global_rect())
+				and pet_card.get_global_rect().encloses(buff.get_global_rect()),
+				"The complete pet skill fits in its card and shares the existing outer scroll, without a nested scroll")
+			loadout.skill_scroll.ensure_control_visible(pet_card.title)
+			await story.frames()
+			await story.capture("pet-skill-name-and-effects")
+			loadout.skill_scroll.ensure_control_visible(buff)
+			await story.frames()
+			await story.capture("pet-skill-all-effects")
+			await story.select_skill(loadout, "Первый помощник")
+			var heal: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
+			tests.check(pet_card.title.text == "Забота Ростка"
+				and not pet_card.art_section.visible
+				and pet_card.skill_stats.get_child_count() == 1
+				and heal.formula.parameter_value.text == "10%"
+				and heal.description.text == "Восстанавливает раненому союзнику часть максимального здоровья."
+				and summon_card.description.text == "Росток действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем щит на 1 атаку.",
+				"Switching to a healer replaces the attack card with its named healing skill and exact healing percentage")
+			loadout.skill_scroll.ensure_control_visible(heal)
+			await story.frames()
+			await story.capture("pet-skill-healing")
+			await story.select_skill(loadout, "Крабик")
+			tests.check(not pet_card.visible and pet_card.icon.texture == null
+				and pet_card.skill_stats.get_child_count() == 0 and not loadout.skill_action.visible,
+				"A locked summon conceals and clears the previous pet action instead of leaking its name, art or effects")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("basic_attack"))])
+			tests.check(not pet_card.visible and pet_card.skill_stats.get_child_count() == 0
+				and loadout.skill_name.text == "Удар" and not summon_card.description.visible
+				and summon_card.art_section.visible and summon_card.skill_stats.is_visible_in_tree(),
+				"An ordinary skill has no pet section; selected title: " + loadout.skill_name.text)
+			tests.check(PD.serialize() == before, "Reading pet skills never changes purchases or the loadout")
+		)
+
+		await tests.it("keeps the skill card and all five slot controls readable", func() -> void:
+			PD.campaign.owned_skill_ids.append("mage_lightning")
+			await story.open_map()
+			await story.open_shop()
+			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
+			var tab_bar: TabBar = tabs.get_tab_bar()
+			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
+			await story.click(loadout.slots[attack_index])
+			await story.select_skill(loadout, "Молния")
+			tests.check(loadout.skill_scroll.is_ancestor_of(loadout.skill_name)
+				and loadout.skill_scroll.is_ancestor_of(loadout.skill_icon)
+				and loadout.skill_scroll.is_ancestor_of(loadout.skill_stats)
+				and loadout.skill_scroll.is_ancestor_of(loadout.skill_behavior)
+				and loadout.skill_scroll.is_ancestor_of(loadout.skill_action)
+				and loadout.skill_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
+				"The entire selected-skill card shares one scroll without a nested effect-list scroll")
+			await story.apply_skill(loadout)
+			tests.check(PD.player.skill_slot("attack").skill.id == "mage_lightning" and PD.player.money == 0, "Assign selects the owned skill without a purchase")
+			tests.check(loadout.slots.size() == 5 and not loadout.has_node("%SkillBudget")
+				and not SkillText.behavior(DR.skills["summoner_first_helper"]).contains("бюджет"),
+				"The real loadout shows five slots without exposing internal balancing budgets in its labels or skill explanations")
+			var damage_parameter: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			tests.check(damage_parameter.formula.parameter_value.is_visible_in_tree()
+				and damage_parameter.formula.parameter_value.text == "×2 = 10"
+				and damage_parameter.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and damage_parameter.effect_icon.texture == preload("res://assets/battle/icons/skills/lightning.png")
+				and damage_parameter.formula.get_child_count() == 2
+				and damage_parameter.theme_type_variation == &"SkillEffectCard"
+				and damage_parameter.get_theme_stylebox("panel") is StyleBoxFlat
+				and damage_parameter.get_child_count() == 1
+				and damage_parameter.effect_icon.get_parent() == damage_parameter.description.get_parent()
+				and damage_parameter.effect_icon.get_parent().get_parent() == damage_parameter.formula.get_parent()
+				and damage_parameter.effect_icon.size == Vector2(72, 72)
+				and damage_parameter.formula.icon.size == Vector2(40, 40)
+				and damage_parameter.formula.parameter_value.get_theme_font_size("font_size") == 32
+				and damage_parameter.description.get_theme_font_size("font_size") == 26
+				and damage_parameter.description.text == "Наносит урон молнией одному врагу."
+				and damage_parameter.effect_icon.get_global_rect().end.x <= damage_parameter.description.get_global_rect().position.x
+				and damage_parameter.description.get_global_rect().end.y <= damage_parameter.formula.get_global_rect().position.y
+				and damage_parameter.effect_icon.get_global_rect().end.y <= damage_parameter.formula.get_global_rect().position.y
+				and damage_parameter.get_global_rect().encloses(damage_parameter.effect_icon.get_global_rect())
+				and damage_parameter.get_global_rect().encloses(damage_parameter.formula.get_global_rect())
+				and damage_parameter.get_global_rect().encloses(damage_parameter.description.get_global_rect()),
+				"Each mini-card shows a large damage symbol beside the description, then a separate source-stat formula below")
+			var formula_bounds: Rect2 = damage_parameter.formula.icon.get_global_rect().merge(
+				damage_parameter.formula.parameter_value.get_global_rect())
+			tests.check(absf(formula_bounds.get_center().x - damage_parameter.get_global_rect().get_center().x) <= 1.0,
+				"The source-stat icon and calculation form one centered row inside the effect mini-card")
+			for slot: SkillSlotButton in loadout.slots:
+				tests.check(slot.is_visible_in_tree() and story.shop.get_global_rect().encloses(slot.get_global_rect()),
+					"Every skill-slot control remains visible inside the dialog: " + slot.slot_name.text)
+			var visible_slot_ids: Array[String] = []
+			for child: Node in loadout.slot_list.get_children():
+				if child is SkillSlotButton:
+					visible_slot_ids.append(PD.player.skill_slots[loadout.slots.find(child)].id)
+			tests.check(visible_slot_ids == ["basic_attack", "attack", "ultimate", "tactic", "support"],
+				"The loadout keeps the ordinary attack above attack, ultimate, buff/debuff and defensive support")
+			await story.capture("five-skill-slots")
+			await story.close_shop()
+			await story.play_level("forest_nouns")
+			var card: BattleSkillCard = story.skill_card("attack")
+			tests.check(card.skill_icon.texture == DR.skills["mage_lightning"].icon_texture, "Battle shows the skill chosen in the shop")
+		)
+
+		await tests.it("conceals retired equipment and rejects stale purchase requests", func() -> void:
+			PD.player.money = 1000
+			story.refresh_player()
+			await story.open_map()
+			await story.open_shop()
+			var catalog: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
+			tests.check(not catalog.has_entry("sword") and catalog.has_entry("rootbreaker")
+				and PD.player.equipment_slot("hand").item_id.is_empty()
+				and PD.player.equipment_slot("head").item_id.is_empty(),
+				"A new panda is unequipped and sees the zonal catalog without the old starter assortment")
+			var before: Dictionary = PD.serialize()
+			SB.item_purchase_requested.emit("sword", "hand")
+			tests.check(PD.serialize() == before, "The state owner rejects a direct purchase request for a removed item")
+		)
+
+		await tests.it("presents island anticipation burst and return without changing map geometry", func() -> void:
+			for level: CampaignLevelData in DR.zones["forest"].levels:
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
+			PD.campaign.pending_zone_reveal_ids.assign(["robots"])
+			story.refresh_player()
+			await story.open_map(false)
+			var island: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
+			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
+			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			var panda_position: Vector2 = panda.position
+			var island_position: Vector2 = island.position
+			var island_size: Vector2 = island.size
+			var visual: TextureRect = island.get_node("%IslandVisual") as TextureRect
+			var particle_pool: EffectPool = story.map.get_node("%EffectPool") as EffectPool
+			var burst: Dictionary = {}
+			var observe_particle: Callable = func(child: Node) -> void:
+				if child is not ParticleEffect:
+					return
+				var effect: ParticleEffect = child as ParticleEffect
+				effect.visibility_changed.connect(func() -> void:
+					if not effect.visible:
+						return
+					burst["active_count"] = particle_pool.active_count
+					burst["markers_visible"] = story.marker("robots_nouns").visible
+					burst["sound_playing"] = AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_REVEAL)
+				)
+			story.map.child_entered_tree.connect(observe_particle)
+			for child: Node in story.map.get_children():
+				observe_particle.call(child)
+			var original_camera_position: Vector2 = panda.global_position + camera.follow_target_offset
+			tests.check(not story.marker("robots_nouns").visible
+				and island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
+				and not story.map_ui.actions.visible,
+				"The newly unlocked island stays a black silhouette and map controls are withheld during the camera approach")
+			if await story.until(func() -> bool: return visual.scale != Vector2.ONE,
+				"Camera reaches the island before its appearance effect starts"):
+				if tests.check(visual.get_parent() == island and visual.size == island_size,
+					"The zone animates its own full-size artwork inside its scene"):
+					var forest_visual: TextureRect = story.map_canvas.get_node("Forest/IslandVisual") as TextureRect
+					tests.check(visual.material != forest_visual.material, "Each zone owns an independent reveal material")
+					tests.check(island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
+						and AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_CHARGE),
+						"The charge sound starts while the island is still a black silhouette")
+					tests.check(camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
+						and not story.marker("robots_nouns").visible,
+						"The camera frames the destination without exposing its level markers early")
+					if await story.until(func() -> bool:
+						return is_equal_approx(visual.scale.x, 1.16),
+						"The black island grows beyond its authored size"):
+						tests.check(not visual.position.is_zero_approx()
+							and island.position == island_position and island.size == island_size
+							and island.reveal_material.get_shader_parameter("reveal_progress") == 0.0,
+							"At its authored growth peak the black island shakes without changing map geometry")
+						await story.capture("island-reveal-anticipation")
+					var pan: InputEventPanGesture = InputEventPanGesture.new()
+					pan.position = get_viewport().get_visible_rect().size * 0.5
+					pan.delta = Vector2(100, 0)
+					get_viewport().push_input(pan, true)
+					var cancel: InputEventKey = InputEventKey.new()
+					cancel.keycode = KEY_ESCAPE
+					cancel.pressed = true
+					get_viewport().push_input(cancel, true)
+					story.press_at(story.map_ui.shop_button.get_global_transform_with_canvas() * (story.map_ui.shop_button.size * 0.5))
+					tests.check(not story.map.dialog_manager.is_open and not get_tree().paused
+						and camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
+						and panda.position == panda_position,
+						"Panning, Escape and the shop cannot interrupt the reveal or move the panda")
+					if await story.until(func() -> bool:
+						return float(island.reveal_material.get_shader_parameter("reveal_progress")) > 0.45,
+						"A radial color reveal follows the anticipation"):
+						if tests.check(not burst.is_empty(), "The real appearance emits a particle burst"):
+							tests.check(burst.active_count == 1 and not burst.markers_visible and burst.sound_playing,
+								"At emission the burst owns one active effect and its sound while lesson details remain concealed")
+						await story.capture("island-reveal-color")
+			await story.until(func() -> bool: return story.map_ui.actions.visible, "Opening finishes and restores map control")
+			tests.check(PD.campaign.pending_zone_reveal_ids.is_empty()
+				and island.position == island_position and island.size == island_size and island.scale == Vector2.ONE
+				and visual.position == Vector2.ZERO and visual.scale == Vector2.ONE and is_zero_approx(visual.rotation)
+				and island.reveal_material.get_shader_parameter("reveal_progress") == 1.0 and island.zone_label.text == island.zone.display_name
+				and camera.global_position.distance_to(original_camera_position) < 1.0 and camera.zoom == Vector2.ONE
+				and panda.position == panda_position,
+				"The real reveal restores authored geometry and returns the camera without moving the panda")
+		)
+	)
+	await tests.finish()
+
+
+func _pan_map_to(point: Vector2) -> void:
+	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
+	var event: InputEventPanGesture = InputEventPanGesture.new()
+	event.position = get_viewport().get_visible_rect().size * 0.5
+	event.delta = (point - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
+	get_viewport().push_input(event, true)
+	await story.frames()
+
+
+func _check_equipment_pose(rig: PandaRig, hand_id: String, head_id: String, grip: Vector2, expected: Vector2, expected_top: Vector2 = Vector2.RIGHT) -> void:
+	tests.check(rig.hand_item.texture == DR.items[hand_id].texture and rig.head_item.texture == DR.items[head_id].texture,
+		"The actual equipped weapon and headwear reach the shared panda rig")
+	var point: Vector2 = grip - rig.hand_item.texture.get_size() * 0.5 + rig.hand_item.offset
+	var held: Vector2 = rig.to_local(rig.hand_item.to_global(point))
+	tests.check(held.distance_to(expected) < 0.1,
+		"The authored handle or carrying loop lies in the near paw, including the hand anchor's rotation: " + hand_id)
+	tests.check(rig.hand_item.texture.get_image().get_pixelv(Vector2i(grip)).a > 0.95,
+		"The grip lands on the real solid handle, not an adjacent transparent pixel: " + hand_id)
+	var paw: Sprite2D = rig.get_node("RightHand") as Sprite2D
+	var paw_image: Image = paw.texture.get_image()
+	var paw_pixel: Vector2 = paw.to_local(rig.to_global(held)) - paw.offset + Vector2(paw_image.get_size()) * 0.5
+	tests.check(Rect2(Vector2.ZERO, Vector2(paw_image.get_size())).has_point(paw_pixel)
+		and paw_image.get_pixelv(Vector2i(paw_pixel)).a > 0.95,
+		"The near paw's actual opaque silhouette covers the handle's grip: " + hand_id)
+	var top: Vector2 = rig.to_local(rig.hand_item.to_global(Vector2.UP)) - rig.to_local(rig.hand_item.global_position)
+	tests.check(top.normalized().distance_to(expected_top) < 0.001,
+		("The carried item hangs vertically down from its handle, not sideways: " if expected_top == Vector2.UP
+		else "The weapon points forward toward the enemy while its grip stays in the paw: ") + hand_id)
+	var held_bounds: Rect2 = Rect2(rig.hand_item.texture.get_image().get_used_rect())
+	held_bounds.position += rig.hand_item.offset - rig.hand_item.texture.get_size() * 0.5
+	var to_rig: Transform2D = rig.global_transform.affine_inverse() * rig.hand_item.global_transform
+	tests.check((to_rig * held_bounds).end.y <= rig.standing_point().y,
+		"The held item stays above the soles instead of dragging below the ground: " + hand_id)
+	var face_parts: Array[Sprite2D] = [rig.get_node("EyesBackground") as Sprite2D, rig.get_node("Mouth") as Sprite2D]
+	for sprite: Sprite2D in [rig.head_item, rig.hand_item]:
+		var item_image: Image = sprite.texture.get_image()
+		var overlaps: int = 0
+		for part: Sprite2D in face_parts:
+			var face: Image = part.texture.get_image()
+			var to_item: Transform2D = sprite.global_transform.affine_inverse() * part.global_transform
+			for y: int in face.get_height():
+				for x: int in face.get_width():
+					if face.get_pixel(x, y).a < 0.5:
+						continue
+					var local: Vector2 = Vector2(x, y) - Vector2(face.get_size()) * 0.5 + part.offset
+					var pixel: Vector2 = to_item * local - sprite.offset + Vector2(item_image.get_size()) * 0.5
+					if Rect2(Vector2.ZERO, Vector2(item_image.get_size())).has_point(pixel) and item_image.get_pixelv(Vector2i(pixel)).a >= 0.5:
+						overlaps += 1
+		tests.check(overlaps == 0, "Neither headwear nor the held item overlaps actual eye or mouth pixels: %s (%d pixels)" % [sprite.texture.resource_path, overlaps])
+	var image: Image = rig.head_item.texture.get_image()
+	var brow: Vector2 = rig.head_item.to_local(rig.to_global(Vector2(0, -154))) - rig.head_item.offset + Vector2(image.get_size()) * 0.5
+	tests.check(image.get_pixelv(Vector2i(brow)).a > 0.2,
+		"The front brim actually rests on the forehead instead of floating above the head")
+	tests.check(rig.left_ear.visible == not DR.items[head_id].hide_ears and rig.right_ear.visible == not DR.items[head_id].hide_ears,
+		"Each headwear Resource controls ear concealment without adding a back equipment layer")
+	tests.check(rig.head_item.get_index() > rig.get_node("Body").get_index()
+		and rig.hand_item.get_parent().get_index() < rig.get_node("RightHand").get_index(),
+		"The front-only headwear remains over the head while the near paw occludes the weapon's grip")
+
+
+func _check_item_stats_row(stats: HBoxContainer, section: Control) -> void:
+	var previous: Rect2
+	var count: int = 0
+	for child: Node in stats.get_children():
+		var stat: Control = child as Control
+		if not stat.visible:
+			continue
+		var bounds: Rect2 = stat.get_global_rect()
+		tests.check(section.get_global_rect().grow(1.0).encloses(bounds),
+			"Every item stat stays inside its card without horizontal clipping")
+		if count > 0:
+			tests.check(is_equal_approx(bounds.get_center().y, previous.get_center().y)
+				and previous.end.x <= bounds.position.x,
+				"Visible item stats share one row and never overlap or stack vertically")
+		previous = bounds
+		count += 1
+	tests.check(count > 0, "The selected item has a visible stat row")

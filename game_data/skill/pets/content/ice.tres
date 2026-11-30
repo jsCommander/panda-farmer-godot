@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/battle/pets/ice/form_2.png" id="art2"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/ice/form_3.png" id="art3"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/snowflake.png" id="arrival"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/final_guard.tres" id="final_guard"]
 [sub_resource type="Resource" id="form1"]
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
@@ -53,3 +55,4 @@ id = "ice_pet"
 display_name = "Снежок"
 actor = SubResource("form1")
 upgrades = Array[ExtResource("actor_type")]([SubResource("form2"), SubResource("form3")])
+final_form_effects = Array[ExtResource("effect_type")]([ExtResource("final_guard")])

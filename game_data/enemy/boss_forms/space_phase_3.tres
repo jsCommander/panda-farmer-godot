@@ -5,23 +5,22 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/space/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/orbital_breach.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/drain_mote.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "space"
 role = 3
-money_reward = 21
+money_reward = 150
 arrival_particle = ExtResource("form_transition_particle")
 id = "space_phase_3"
 display_name = "Орбитальный страж · форма 3"
-description = "Орбитальный бур снижает физическую защиту цели каждой второй атакой. Сам страж слабее защищён от магии."
-max_health = 42
+description = "Орбитальный бур снижает физическую защиту цели каждой атакой. Сам страж слабее защищён от магии."
+max_health = 63
 strength = 7
 magic = 4
 physical_defense = 5
 magic_defense = 3
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

@@ -7,7 +7,6 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/deep_pressure.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
@@ -17,13 +16,13 @@ money_reward = 0
 arrival_particle = ExtResource("form_transition_particle")
 id = "ocean_boss"
 display_name = "Кракен глубин"
-description = "Толстая шкура защищает от ударов, но слабо держит магию. Каждая вторая атака давлением глубин снижает силу цели."
-max_health = 23
+description = "Толстая шкура защищает от ударов, но слабо держит магию. Каждая атака давлением глубин снижает силу цели."
+max_health = 35
 strength = 5
 magic = 2
 physical_defense = 5
 magic_defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

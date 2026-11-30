@@ -2,7 +2,7 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/district/seed_hit.tres" id="hit"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/exhaustion.tres" id="debuff"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/district/seed_defense.tres" id="debuff"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/seed_husks.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="particles"]
@@ -13,9 +13,9 @@ id = "district_seed_husks"
 display_name = "Шелуха в глаза"
 rarity = 1
 archetypes = Array[int]([3])
-description = "Зачарованная шелуха летит в глаза: магический удар и ослабление силы."
-price = 280
+description = "Зачарованная шелуха пробивает магическую защиту цели и наносит магический урон."
 slot = ExtResource("slot")
+legacy_only = true
 ranged = true
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])

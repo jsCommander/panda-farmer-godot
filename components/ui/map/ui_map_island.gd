@@ -82,7 +82,6 @@ func _on_points_changed() -> void:
 			continue
 		var marker: LevelMarker = MARKER.instantiate()
 		marker.level = point.level
-		marker.color = zone.color if zone != null else Color.WHITE
 		marker.position = point.position - marker.size * 0.5
 		marker.level_selected.connect(level_selected.emit)
 		add_child(marker)

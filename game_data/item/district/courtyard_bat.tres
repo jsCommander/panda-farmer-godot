@@ -9,7 +9,6 @@ rarity = 1
 archetypes = Array[int]([0, 1])
 description = "Потёртая бита с соседней коробки: мяч давно потерялся, а характер остался. Прибавляет силу обычным ударам и физическим навыкам."
 slot = 1
-price = 300
 texture = ExtResource("art")
 offset = Vector2(31, 8.75862)
 item_scale = Vector2(0.58, 0.58)

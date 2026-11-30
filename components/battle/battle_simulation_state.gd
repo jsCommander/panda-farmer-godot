@@ -11,7 +11,6 @@ var successful_turns: int = 0
 var combo: int = 0
 var wave_index: int = 0
 var outcome: Constants.BattleOutcome = Constants.BattleOutcome.ACTIVE
-var enemy_actions: Array[int] = []
 var next_enemy_slot: int = 0
 
 # --- Public ---
@@ -29,7 +28,6 @@ func snapshot() -> BattleSimulationState:
 	copy.combo = combo
 	copy.wave_index = wave_index
 	copy.outcome = outcome
-	copy.enemy_actions = enemy_actions.duplicate()
 	copy.next_enemy_slot = next_enemy_slot
 	return copy
 

@@ -4,8 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_3.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
-[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/tail_sweep.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/dinosaurs_tail_sweep.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="arrival"]
 [resource]
 script = ExtResource("data")
@@ -14,14 +13,14 @@ zone_id = "dinosaurs"
 role = 3
 display_name = "Бицухозавр · Пик формы"
 description = "Бицухозавр показывает двойной бицепс и чемпионский пояс. Чередует обычные удары с «Хвостовой тягой» по панде и питомцу, снижая физическую защиту одной цели."
-max_health = 65
+max_health = 98
 strength = 11
 magic = 5
 physical_defense = 9
 magic_defense = 5
-money_reward = 36
+money_reward = 280
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])
 arrival_particle = ExtResource("arrival")

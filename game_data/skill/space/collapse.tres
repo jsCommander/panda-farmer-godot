@@ -25,7 +25,6 @@ description = "Гравитационный провал обрушиваетс�
 icon_texture = ExtResource("5_fn6xl")
 color = Color(0.62, 0.45, 0.86, 1)
 effect_type = 6
-price = 290
 id = "mage_collapse"
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])

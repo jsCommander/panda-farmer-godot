@@ -59,7 +59,6 @@ var _current_question: QuestionPicker.Result
 var _action_type: Constants.BattleTurnType = Constants.BattleTurnType.PLAYER_ATTACK
 var _skill_slot: int = -1
 var _opening: bool = false
-var _zone_access: Array[bool] = []
 var _dialog_battle_id: int = -1
 var _leaving: bool = false
 var _sequence: Tween
@@ -255,9 +254,6 @@ func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlot
 	simulation = combat
 	dialog_manager.close_dialog()
 	_dialog_battle_id = -1
-	_zone_access.clear()
-	for index: int in PD.campaign.zones.size():
-		_zone_access.append(PD.campaign.is_zone_unlocked(index))
 	_reset_attempt()
 	_combat = simulation.snapshot()
 	_question_picker = picker
@@ -333,7 +329,7 @@ func _show_battle_dialog() -> void:
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
-		var data: Dictionary = BattleText.result(self, PD.campaign, _zone_access, level_id)
+		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
 		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
 		if current != battle_id or _leaving or _quitting:
 			return

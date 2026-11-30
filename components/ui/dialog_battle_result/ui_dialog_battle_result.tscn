@@ -1,12 +1,13 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_battle_result/ui_dialog_battle_result.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[ext_resource type="PackedScene" path="res://components/ui/ui_star_rating.tscn" id="stars"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_dialog_pause_button.tscn" id="pause"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="retry"]
 [ext_resource type="Theme" path="res://resources/battle_result_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/ui/level_card/ui_level_reward.tscn" id="reward"]
 
 [node name="BattleResultDialog" type="Control"]
 anchors_preset = 15
@@ -19,15 +20,16 @@ script = ExtResource("script")
 unique_name_in_owner = true
 
 [node name="Panel" parent="." instance=ExtResource("backplate")]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -710.0
+offset_left = -600.0
 offset_top = -440.0
-offset_right = 710.0
+offset_right = 600.0
 offset_bottom = 440.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -46,18 +48,28 @@ theme_override_font_sizes/font_size = 104
 text = "Победа!"
 horizontal_alignment = 1
 
-[node name="RewardRow" type="HBoxContainer" parent="Panel/Content"]
+[node name="ResultAchievement" parent="Panel/Content" instance=ExtResource("achievement")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 80
+icon_size = 224
+
+[node name="RewardRow" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 40
 alignment = 1
+
+[node name="AnswerStats" type="Label" parent="Panel/Content/RewardRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30
 
 [node name="Coins" type="HBoxContainer" parent="Panel/Content/RewardRow"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Coin" type="TextureRect" parent="Panel/Content/RewardRow/Coins"]
-custom_minimum_size = Vector2(88, 88)
+custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -70,22 +82,23 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 72
-
-[node name="ResultStars" parent="Panel/Content/RewardRow" instance=ExtResource("stars")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 12
-icon_size = 64
-show_unearned = false
+theme_override_font_sizes/font_size = 40
 
 [node name="Rewards" type="VBoxContainer" parent="Panel/Content"]
-unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 alignment = 1
+
+[node name="RewardCard" type="PanelContainer" parent="Panel/Content/Rewards"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ResultRow"
+
+[node name="Reward" parent="Panel/Content/Rewards/RewardCard" instance=ExtResource("reward")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="Actions" type="HBoxContainer" parent="Panel/Content"]
 layout_mode = 2

@@ -9,7 +9,6 @@ rarity = 2
 archetypes = Array[int]([3, 4])
 description = "В каменном навершии застыла капля магмы. Жезл повышает интеллект, усиливая заклинания, ожоги и питомца."
 slot = 1
-price = 360
 texture = ExtResource("art")
 offset = Vector2(6, 4.33333)
 item_scale = Vector2(0.6, 0.6)

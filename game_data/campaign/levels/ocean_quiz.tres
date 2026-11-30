@@ -1,8 +1,5 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cexgxli1m1t3g"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_vveqw"]
-[ext_resource type="Resource" path="res://game_data/item/ocean/summoning_shell.tres" id="7_rmtvd"]
-[ext_resource type="Resource" path="res://game_data/skill/ocean/tide.tres" id="zone_skill"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_1.tres" id="w1"]
@@ -15,14 +12,15 @@
 
 [ext_resource type="Resource" path="res://game_data/learning/topics/ocean_quiz.tres" id="topic"]
 
+[ext_resource type="Resource" path="res://game_data/item/ocean/depths_crown.tres" id="gold_reward"]
+
 [resource]
 script = ExtResource("level")
+gold_reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
 display_name = "Кто живёт в океане"
 description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
 background_texture = ExtResource("background")
-reward_money = 50
+reward_money = 240
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("6_vveqw")]([ExtResource("7_rmtvd")])
-three_star_unlocks = Array[ExtResource("6_vveqw")]([ExtResource("zone_skill")])
 id = "ocean_quiz"

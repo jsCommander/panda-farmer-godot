@@ -25,6 +25,5 @@ func configure(art: Texture2D, title: String, concealed: bool = false, equipped:
 	equipped_badge.configure("Экипировано")
 	rarity_frame.visible = show_ownership
 	rarity_frame.configure(rarity, not concealed)
-	tooltip_text = "???" if concealed and not reveal_title else title
-	accessibility_name = tooltip_text
+	accessibility_name = "???" if concealed and not reveal_title else title
 	accessibility_description = "Куплено" if show_ownership and purchased else ""

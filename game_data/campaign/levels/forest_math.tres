@@ -9,9 +9,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/item/forest/bark_guard.tres" id="reward_item"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/wild_growth.tres" id="zone_skill"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="reward_type"]
+[ext_resource type="Resource" path="res://game_data/item/forest/shepherd_hood.tres" id="gold_reward"]
 
 [ext_resource type="Resource" path="res://game_data/learning/topics/forest_math.tres" id="topic"]
 
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Лесные запасы"
 description = "Помоги собрать запасы: складываем и вычитаем в пределах десяти."
 background_texture = ExtResource("background")
-reward_money = 30
+reward_money = 65
 waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave4"), ExtResource("wave3"), ExtResource("wave5"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave6"), ExtResource("wave5")])
-two_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("reward_item")])
-three_star_unlocks = Array[ExtResource("reward_type")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "forest_math"

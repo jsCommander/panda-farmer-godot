@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c2rwo710bdav4"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_fmxio"]
-[ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="7_iae0s"]
-[ext_resource type="Resource" path="res://game_data/skill/space/little_spark.tres" id="zone_skill"]
+[ext_resource type="Resource" path="res://game_data/skill/space/collapse.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Полёт"
 description = "Летим и исследуем: используем глаголы и короткие фразы в новом мире."
 background_texture = ExtResource("background")
-reward_money = 60
+reward_money = 55
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("7_iae0s")])
-three_star_unlocks = Array[ExtResource("6_fmxio")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "space_verbs"

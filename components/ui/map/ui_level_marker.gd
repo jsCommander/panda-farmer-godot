@@ -3,13 +3,15 @@ class_name LevelMarker extends Button
 
 # --- Constants ---
 
-const LEVEL_MARKER: Texture2D = preload("res://assets/battle/world_map/markers/level.png")
-const BOSS_MARKER: Texture2D = preload("res://assets/battle/world_map/markers/boss.png")
-const LOCKED_LEVEL_MARKER: Texture2D = preload("res://assets/battle/world_map/markers/level_locked.png")
-const LOCKED_BOSS_MARKER: Texture2D = preload("res://assets/battle/world_map/markers/boss_locked.png")
+const STATE_ARTWORK: Dictionary[Constants.LevelState, Texture2D] = {
+	Constants.LevelState.LOCKED: preload("res://assets/battle/world_map/markers/level_locked.png"),
+	Constants.LevelState.UNLOCKED: preload("res://assets/battle/world_map/markers/level_locked.png"),
+	Constants.LevelState.COMPLETED: preload("res://assets/battle/world_map/markers/level.png"),
+	Constants.LevelState.GOLD: preload("res://assets/battle/world_map/markers/boss.png"),
+}
 const LOCK: Texture2D = preload("res://assets/battle/icons/rough/lock.png")
 const LEVEL_RADIUS: float = 42.0
-const BOSS_RADIUS: float = 52.5
+const BOSS_RADIUS: float = 60.0
 # Generated circles occupy 224 px of their transparent 256 px canvases.
 const SPRITE_FILL: float = 224.0 / 256.0
 
@@ -23,16 +25,13 @@ signal level_selected(id: String)
 	set(value):
 		level = value
 		queue_redraw()
-@export var color: Color = Color.WHITE
-# --- @onready ---
-
-@onready var rating: StarRating = %Rating
-@onready var star_panel: PanelContainer = %Stars
-
+@export var state: Constants.LevelState = Constants.LevelState.UNLOCKED:
+	set(value):
+		state = value
+		queue_redraw()
 
 # --- State ---
 
-var _unlocked: bool = false
 var _selected: bool = false
 
 # --- Lifecycle ---
@@ -49,20 +48,14 @@ func _ready() -> void:
 	refresh()
 
 
-
-
 func _get_configuration_warnings() -> PackedStringArray:
 	return ["Assign this marker's CampaignLevelData resource."] if level == null else []
-
-
 
 
 func _has_point(point: Vector2) -> bool:
 	# Circular targets avoid stealing taps in the corners of neighbouring buttons.
 	var radius: float = minf(size.x, size.y) * 0.5
 	return point.distance_squared_to(size * 0.5) <= radius * radius
-
-
 
 
 func _draw() -> void:
@@ -72,18 +65,11 @@ func _draw() -> void:
 	var radius: float = artwork_radius(level)
 	if _selected or is_hovered() or has_focus():
 		draw_circle(center, radius + 7.0, Color.WHITE, true, -1.0, true)
-		var highlight: Color = color.darkened(0.3) if _unlocked else Color("737b78")
-		draw_arc(center, radius + 5.0, 0.0, TAU, 64, highlight, 2.0, true)
-	var artwork: Texture2D
-	var unlocked: bool = Engine.is_editor_hint() or _unlocked
-	if unlocked:
-		artwork = BOSS_MARKER if level.is_boss else LEVEL_MARKER
-	else:
-		artwork = LOCKED_BOSS_MARKER if level.is_boss else LOCKED_LEVEL_MARKER
+		draw_arc(center, radius + 5.0, 0.0, TAU, 64, Color("737b78"), 2.0, true)
+	var artwork: Texture2D = STATE_ARTWORK[state]
 	var artwork_size: Vector2 = Vector2.ONE * radius * 2.0 / SPRITE_FILL
 	draw_texture_rect(artwork, Rect2(center - artwork_size * 0.5, artwork_size), false)
-	if not unlocked:
-		# Locked bosses keep the larger silhouette and thicker rim, but no gold.
+	if state == Constants.LevelState.LOCKED:
 		var lock_size: Vector2 = Vector2.ONE * (44.0 if level.is_boss else 36.0)
 		draw_texture_rect(LOCK, Rect2(center - lock_size * 0.5, lock_size), false)
 
@@ -94,10 +80,17 @@ func contains_world_point(point: Vector2) -> bool:
 
 
 func refresh() -> void:
-	_unlocked = PD.campaign.is_level_unlocked(level.id)
-	rating.value = PD.campaign.level_ratings.get(level.id, 0)
-	star_panel.visible = _unlocked
-	queue_redraw()
+	state = PD.campaign.level_state(level.id)
+	accessibility_name = Constants.HIDDEN_MAP_TITLE if state == Constants.LevelState.LOCKED else level.display_name
+	match state:
+		Constants.LevelState.LOCKED:
+			accessibility_description = "Закрыт"
+		Constants.LevelState.UNLOCKED:
+			accessibility_description = "Не пройден"
+		Constants.LevelState.COMPLETED:
+			accessibility_description = "Пройден"
+		Constants.LevelState.GOLD:
+			accessibility_description = "Пройден на золото"
 
 
 func set_selected(value: bool) -> void:

@@ -31,3 +31,4 @@ hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "mage_meteor_shower"
+legacy_only = true

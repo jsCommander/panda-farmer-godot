@@ -2,8 +2,7 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/stinging_tentacles.png" id="art"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/magic_hit.tres" id="hit"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/water_burn.tres" id="status"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_party_heal_1.tres" id="recovery"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/droplet_particles.tscn" id="vfx_hit_scene"]
@@ -16,7 +15,7 @@ cast_texture = ExtResource("vfx_cast_texture")
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_cast_texture")
 id = "stinging_tentacles"
-display_name = "Обжигающие щупальца"
-description = "Обжигающие щупальца ранят цель и оставляют ожог."
+display_name = "Живительный прилив"
+description = "Восстанавливает здоровье всего своего отряда."
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("status")])
+effects = Array[ExtResource("effect_type")]([ExtResource("recovery")])

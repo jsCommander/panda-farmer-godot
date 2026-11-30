@@ -4,7 +4,7 @@
   Keep build, signing, packaging and publishing checks in `tests/build/`.
   Game-only runs must not invoke build/publishing integration tests.
 - Organize executable game scenarios in `game/content/`, `game/campaign/`,
-  `game/battle/`, `game/utils/` and `game/journey/`.
+  `game/battle/`, `game/presentation/`, `game/utils/` and `game/journey/`.
   Group related checks in one directly runnable `.tscn`; recreate levels and
   reset fixture state between independent cases, not the Godot process.
   Keep related save/JSON/migration utility checks together in `game/utils/save_utils.gd`,
@@ -38,8 +38,17 @@
   Do not repeat catalog validation in gameplay fixtures. Keep balance/loadout sweeps out of
   regression scenes; run requested balance experiments separately under ignored `temp/`.
 - Do not recreate removed runtime APIs just to keep old tests compiling.
-- Share only launch safety, cleanup and concrete fixture/actions. Do not build a
-  test discovery framework, suite registry or mandatory Python game-test runner.
+- Use the scene-based `TestSuite` from `game_kit/components/testing/` for
+  `describe` / `it`, assertions, reporting, filtering and real-time deadlines.
+  Keep it independent of game data and autoloads. Compose game preparation,
+  actions and cleanup in `tests/game/support/`, not in the kit runner.
+- One `it` is one independently runnable behavior, not one assertion or button
+  click. Write its arrange/action/assert code directly in the `it` block, not in
+  a separate `_check_*` scenario method. Extract only reusable actions and checks.
+  Keep preparation inside the selected test or its hooks. Report tests
+  and assertions separately; keep layout/particles in `game/presentation/` and
+  authored artwork mappings in `game/content/`, not as repeated battle stories.
+- Do not build test discovery, a suite registry or a mandatory Python game-test runner.
 - Run the affected scenario first. Broader diagnostics are an explicit final
   verification, not a prerequisite for launching an individual test.
 - Run automated stories at the fixture's accelerated speed by default. Keep

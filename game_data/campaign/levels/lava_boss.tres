@@ -1,9 +1,8 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/lava.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/skill/lava/eruption.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/obsidian_barrier.tres" id="gold_reward"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lava_boss.tres" id="w1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lava_boss_2.tres" id="w2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lava_boss_3.tres" id="w3"]
@@ -13,7 +12,7 @@ id = "lava_boss"
 display_name = "Сердце вулкана"
 description = "Разбей оболочку, одолей раскалённое ядро и переживи извержение. Три формы босса с охраной повторяют все темы Лавовых земель."
 background_texture = ExtResource("background")
-reward_money = 80
+reward_money = 485
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
-three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])
+gold_reward = ExtResource("gold_reward")

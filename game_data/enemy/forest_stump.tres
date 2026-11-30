@@ -7,17 +7,17 @@
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/forest_stump.png" id="down"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [resource]
 script = ExtResource("data")
 role = 2
 defeated_texture = ExtResource("down")
 display_name = "Пень-леший"
-description = "Крепкая кора защищает от ударов, но не от магии. Каждая вторая атака повышает его физическую защиту."
+description = "Крепкая кора защищает от ударов, но не от магии. Каждая атака повышает его физическую защиту."
 zone_id = "forest"
+money_reward = 1
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 max_health = 12
 strength = 1
 magic = 1

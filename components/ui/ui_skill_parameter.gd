@@ -29,7 +29,6 @@ func configure(parameter: Dictionary) -> void:
 	icon.visible = icon.texture != null
 	parameter_value.text = parameter.value
 	parameter_value.accessibility_name = parameter.meaning
-	tooltip_text = parameter.meaning
 	set_meta("effect_id", parameter.effect_id)
 	set_meta("metric", parameter.metric)
 

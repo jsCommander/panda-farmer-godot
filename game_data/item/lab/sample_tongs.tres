@@ -9,7 +9,6 @@ rarity = 3
 archetypes = Array[int]([0, 1])
 description = "Массивный захват для сбежавшего обеда. Оружие для физической сборки."
 slot = 1
-price = 500
 texture = ExtResource("art")
 strength_bonus = 12
 offset = Vector2(0, -9.53846)

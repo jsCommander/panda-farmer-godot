@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_2.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_2_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/dinosaurs/pump.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="arrival"]
 [resource]
@@ -13,8 +12,8 @@ id = "dinosaurs_phase_2"
 zone_id = "dinosaurs"
 role = 3
 display_name = "Бицухозавр · На массе"
-description = "Бицухозавр набирает массу: чередует физические удары с «Пампом», временно усиливающим силу. Физическая защита этой формы слабее магической."
-max_health = 55
+description = "Бицухозавр набирает массу: использует «Памп», временно усиливающий силу. Физическая защита этой формы слабее магической."
+max_health = 83
 strength = 10
 magic = 2
 physical_defense = 3
@@ -23,5 +22,5 @@ money_reward = 0
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])
 arrival_particle = ExtResource("arrival")

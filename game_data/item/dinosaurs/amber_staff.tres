@@ -9,7 +9,6 @@ rarity = 2
 archetypes = Array[int]([3, 4])
 description = "Посох с янтарным свистком для магического билда."
 slot = 1
-price = 410
 texture = ExtResource("art")
 magic_bonus = 10
 offset = Vector2(0, -9.53846)

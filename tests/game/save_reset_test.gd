@@ -32,12 +32,10 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(SaveMigration.SAVE_VERSION == 10, "All supported save formats converge on V10")
+	_check(SaveMigration.SAVE_VERSION == 11, "All supported save formats converge on V11")
 	SD.music_volume = 0.35
 	SD.sfx_volume = 0.65
-	_test_v5_migration()
-	_test_skill_migration(7)
-	_test_skill_migration(8)
+	_test_v10_migration()
 	_test_removed_content_migration()
 	await _test_map_after_migration()
 	_test_backup_boundary()
@@ -64,9 +62,11 @@ func _playback_released(playback: WeakRef) -> bool:
 	return playback.get_ref() == null
 
 
-func _test_v5_migration() -> void:
+func _test_v10_migration() -> void:
 	var path: String = _fixture()
-	var legacy: Dictionary = _progress(5)
+	var legacy: Dictionary = _progress(10)
+	legacy.player.question_progress = {"english_basics.apple": {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}}
+	legacy.player.topic_last_practiced_at = {"english_basics": 123}
 	_write(path, legacy)
 	_write(path + ".bak", legacy)
 	var original: String = FileAccess.get_file_as_string(path)
@@ -77,12 +77,16 @@ func _test_v5_migration() -> void:
 		and PD.player.equipment_slot("hand").item_id == "rootbreaker"
 		and PD.player.skill_slot("attack").skill.id == "mage_lightning"
 		and PD.player.skill_slot("basic_attack").skill.id == "warrior_root_tap"
-		and PD.campaign.level_ratings["forest_nouns"] == 3
+		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD
 		and PD.campaign.last_level_id == "forest_math" and PD.campaign.encountered_enemy_ids.size() == 1,
-		"V5 migrates money, ratings, gear, skills, ordinary attack, location and codex without resetting")
-	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes V10")
+		"V10 migrates money, ratings, gear, skills, ordinary attack, location and codex without resetting")
+	_check(PD.player.skill_slot("tactic").skill == null
+		and PD.player.question_progress["english_basics.apple"].correct_count == 3
+		and PD.player.topic_last_practiced_at == {"english_basics": 123},
+		"V10 retains the empty pet slot, existing answer history and practice timestamps")
+	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes V11")
 	_check(FileAccess.get_file_as_string(path + ".bak") == original,
-		"Migration retains the exact pre-migration V5 file as a backup")
+		"Migration retains the exact pre-migration V10 file as a backup")
 	_check(not FileAccess.file_exists(path + ".tmp"), "Successful migration leaves no temporary file")
 	_check_audio()
 	var current: Dictionary = PD.serialize()
@@ -90,45 +94,12 @@ func _test_v5_migration() -> void:
 	PD._restore_saved_state()
 	_check(PD.serialize() == current and FileAccess.get_file_as_string(path) == migrated_file
 		and FileAccess.get_file_as_string(path + ".bak") == original,
-		"The next launch reads V10 without repeating migration or replacing its source backup")
-
-
-func _test_skill_migration(version: int) -> void:
-	var path: String = _fixture()
-	var saved: Dictionary = _progress(version)
-	saved.player.question_progress = {"english_basics.apple": {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}}
-	saved.player.topic_last_practiced_at = {"english_basics": 123}
-	saved.campaign.owned_skill_ids = ["lightning", "arcane_shield", "basic_attack"]
-	saved.campaign.unlocked_skill_ids = ["lightning", "arcane_shield", "basic_attack"]
-	saved.player.skill_slots = [
-		{"slot_id": "attack", "skill_id": "lightning"},
-		{"slot_id": "support", "skill_id": "arcane_shield"},
-		{"slot_id": "basic_attack", "skill_id": "basic_attack"}]
-	_write(path, saved)
-	var original: String = FileAccess.get_file_as_string(path)
-	PD._restore_saved_state()
-	_check(PD.player.money == 424242 and PD.player.equipment_slot("hand").item_id == "rootbreaker"
-		and PD.campaign.level_ratings["forest_nouns"] == 3,
-		"V%d skill migration retains money, paid equipment and lesson results" % version)
-	_check(PD.player.skill_slot("attack").skill.id == "mage_lightning"
-		and PD.player.skill_slot("basic_attack").skill.id == "warrior_strike"
-		and PD.player.skill_slot("tactic").skill.id == "mage_arcane_shield"
-		and PD.campaign.owned_skill_ids.has("mage_arcane_shield"),
-		"A purchased support buff keeps ownership and moves to the compatible tactic slot")
-	_check(PD.player.question_progress["english_basics.apple"].correct_count == 3
-		and PD.player.topic_last_practiced_at == {"english_basics": 123},
-		"V%d skill migration preserves existing answer history and practice timestamps" % version)
-	_check(SD.read_progress_file(path).version == 10 and FileAccess.get_file_as_string(path + ".bak") == original,
-		"V%d becomes V10 while the exact source file survives as its backup" % version)
-	var migrated: Dictionary = PD.serialize()
-	PD._restore_saved_state()
-	_check(PD.serialize() == migrated and FileAccess.get_file_as_string(path + ".bak") == original,
-		"A second launch retains the migrated five-slot assignments and original backup")
+		"The next launch reads V11 without repeating migration or replacing its source backup")
 
 
 func _test_removed_content_migration() -> void:
 	var path: String = _fixture()
-	var legacy: Dictionary = _progress(9)
+	var legacy: Dictionary = _progress(10)
 	legacy.player.money = 1717
 	legacy.campaign.owned_item_ids.append("sword")
 	legacy.campaign.unlocked_item_ids.append("farmer_hat")
@@ -147,13 +118,13 @@ func _test_removed_content_migration() -> void:
 	_check(PD.player.equipment_slot("hand").item_id.is_empty() and PD.player.equipment_slot("head").item_id.is_empty()
 		and PD.player.skill_slot("basic_attack").skill == null and PD.player.skill_slot("tactic").skill == null
 		and PD.player.skill_slot("support").skill == null and PD.player.skill_slot("attack").skill.id == "mage_lightning",
-		"V9 cleanup empties obsolete gear and skill assignments without replacing them or disturbing current cards")
+		"V10 cleanup empties obsolete gear and skill assignments without replacing them or disturbing current cards")
 	_check(PD.campaign.owned_item_ids.has("rootbreaker") and not PD.campaign.owned_item_ids.has("sword")
 		and not PD.campaign.unlocked_item_ids.has("farmer_hat") and not PD.campaign.owned_skill_ids.has("mage_magic_bolt")
 		and not PD.campaign.owned_skill_ids.has("warrior_battle_cry") and not PD.campaign.unlocked_skill_ids.has("common_hint")
 		and not PD.campaign.encountered_enemy_ids.has("numbers_ruler"),
 		"No removed resource survives in restored ownership, unlocks or encountered enemies")
-	_check(PD.player.money == 1717 and PD.campaign.level_ratings["forest_nouns"] == 3
+	_check(PD.player.money == 1717 and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD
 		and PD.campaign.last_level_id == "forest_math"
 		and PD.player.serialize().question_progress == legacy.player.question_progress
 		and PD.player.topic_last_practiced_at == {"food": 123},
@@ -161,7 +132,7 @@ func _test_removed_content_migration() -> void:
 	var current: Dictionary = PD.serialize()
 	_check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(current))
 		and FileAccess.get_file_as_string(path + ".bak") == original,
-		"The cleaned V10 primary is written immediately while the exact V9 source remains its backup")
+		"The cleaned V11 primary is written immediately while the exact V10 source remains its backup")
 	PD._restore_saved_state()
 	_check(PD.serialize() == current and FileAccess.get_file_as_string(path + ".bak") == original,
 		"A second launch does not resurrect removed content or replace the migration backup")
@@ -169,7 +140,7 @@ func _test_removed_content_migration() -> void:
 
 func _test_backup_boundary() -> void:
 	var path: String = _fixture()
-	var legacy: Dictionary = _progress(5)
+	var legacy: Dictionary = _progress(10)
 	_write(path + ".bak", legacy)
 	var original_backup: String = FileAccess.get_file_as_string(path + ".bak")
 	PD._restore_saved_state()
@@ -181,21 +152,21 @@ func _test_backup_boundary() -> void:
 	var current: Dictionary = _progress(SaveMigration.SAVE_VERSION)
 	_write(path + ".bak", current)
 	PD._restore_saved_state()
-	_check(PD.serialize() == current, "A compatible V10 backup still recovers a missing primary")
+	_check(PD.serialize() == current, "A compatible V11 backup still recovers a missing primary")
 	path = _fixture()
-	legacy.coins = 1717
+	legacy.player.money = 1717
 	_write(path, legacy)
 	_write(path + ".bak", current)
 	PD._restore_saved_state()
 	_check(PD.player.money == 1717 and SaveMigration.is_current_save(SD.read_progress_file(path))
-		and SD.read_progress_file(path + ".bak").coins == 1717,
+		and SD.read_progress_file(path + ".bak").player.money == 1717,
 		"A readable legacy primary takes priority over the backup and migrates without a reset")
 
 
 func _test_map_after_migration() -> void:
 	var path: String = _fixture()
-	_write(path, _progress(5))
-	_write(path + ".bak", _progress(5))
+	_write(path, _progress(10))
+	_write(path + ".bak", _progress(10))
 	PD._restore_saved_state()
 	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
 	get_tree().root.add_child(map)
@@ -210,7 +181,7 @@ func _test_map_after_migration() -> void:
 	for level: CampaignLevelData in DR.campaign.all_levels():
 		unlocked += int(PD.campaign.is_level_unlocked(level.id))
 	_check(unlocked == 2 and PD.campaign.is_level_unlocked(DR.campaign.zones[0].levels[1].id)
-		and PD.campaign.level_ratings["forest_nouns"] == 3,
+		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD,
 		"The migrated first-level result still opens the next lesson")
 	_check(not map.map_ui.save_error_plate.visible and not map.dialog_manager.is_open,
 		"Migration opens the normal map, without a save error or reset modal")
@@ -233,14 +204,14 @@ func _test_current_profile() -> void:
 	var path: String = _fixture()
 	var current: Dictionary = _progress(SaveMigration.SAVE_VERSION)
 	_write(path, current)
-	_write(path + ".bak", _progress(5))
+	_write(path + ".bak", _progress(10))
 	var primary_before: String = FileAccess.get_file_as_string(path)
 	var backup_before: String = FileAccess.get_file_as_string(path + ".bak")
 	PD._restore_saved_state()
-	_check(PD.serialize() == current, "A V10 primary retains money, ratings, purchases, slots, attack, codex and location")
+	_check(PD.serialize() == current, "A V11 primary retains money, ratings, purchases, slots, attack, codex and location")
 	_check(FileAccess.get_file_as_string(path) == primary_before
 		and FileAccess.get_file_as_string(path + ".bak") == backup_before,
-		"Loading an existing V10 save does not overwrite either save file")
+		"Loading an existing V11 save does not overwrite either save file")
 	_check_audio()
 
 
@@ -265,25 +236,26 @@ func _test_reassigned_skill_rewards() -> void:
 		and PD.campaign.owned_skill_ids.has("mage_collapse")
 		and PD.player.skill_slot("attack").skill.id == "summoner_grove_bond"
 		and PD.player.skill_slot("ultimate").skill.id == "mage_collapse"
-		and PD.campaign.level_ratings["space_nouns"] == 0 and PD.campaign.level_ratings["ocean_boss"] == 0,
-		"Existing active skills keep their purchases and compatible assignments without requiring zone stars again")
+		and PD.campaign.level_ratings["space_nouns"] == Constants.LevelState.UNLOCKED
+		and PD.campaign.level_ratings["ocean_boss"] == Constants.LevelState.UNLOCKED,
+		"Existing active skills keep purchases and compatible assignments without requiring gold again")
 	_check(PD.campaign.is_content_unlocked(DR.skills["poisoner_caustic_spores"])
 		and not PD.campaign.owned_skill_ids.has("poisoner_caustic_spores")
-		and PD.campaign.level_ratings["necropolis_nouns"] == 0,
+		and PD.campaign.level_ratings["necropolis_nouns"] == Constants.LevelState.UNLOCKED,
 		"An already unlocked but unbought skill remains available after moving to another zone")
-	_check(PD.campaign.is_content_unlocked(DR.skills["warrior_root_tap"])
+	_check(not PD.campaign.is_content_unlocked(DR.skills["warrior_root_tap"])
 		and not PD.campaign.owned_skill_ids.has("warrior_root_tap")
 		and PD.player.money == 424242 and PD.player.equipment_slot("hand").item_id == "rootbreaker"
-		and PD.campaign.level_ratings["forest_nouns"] == 3
+		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD
 		and PD.player.serialize().question_progress == profile.player.serialize().question_progress
 		and PD.player.topic_last_practiced_at == profile.player.topic_last_practiced_at,
-		"Recorded stars open new cards for normal purchase while money, equipment, ratings and learning history stay intact")
+		"Gold opens only its own reward; unrelated paid cards, equipment and learning history stay intact")
 
 
 func _test_disabled_saves() -> void:
 	var path: String = _fixture()
-	_write(path, _progress(5))
-	_write(path + ".bak", _progress(5))
+	_write(path, _progress(10))
+	_write(path + ".bak", _progress(10))
 	var primary_before: String = FileAccess.get_file_as_string(path)
 	var backup_before: String = FileAccess.get_file_as_string(path + ".bak")
 	SD.enabled = false
@@ -299,8 +271,10 @@ func _test_disabled_saves() -> void:
 
 
 func _test_invalid_saves() -> void:
-	var invalid: Array[String] = ["{\n\"version\": 7,\n\"player\":", "[]", "{}", "{\"version\":8}",
-		"{\"version\":7,\"player\":[],\"campaign\":{}}", " ".repeat(SD.MAX_SAVE_BYTES + 1)]
+	var obsolete: Dictionary = _progress(SaveMigration.SAVE_VERSION)
+	obsolete.version = 9
+	var invalid: Array[String] = ["{\n\"version\": 10,\n\"player\":", "[]", "{}", "{\"version\":10}",
+		"{\"version\":10,\"player\":[],\"campaign\":{}}", JSON.stringify(obsolete), " ".repeat(SD.MAX_SAVE_BYTES + 1)]
 	for text: String in invalid:
 		var path: String = _fixture()
 		_write(path + ".bak", _progress(SaveMigration.SAVE_VERSION))
@@ -333,7 +307,7 @@ func _fixture() -> String:
 func _progress(version: int) -> Dictionary:
 	var profile: StateFixture = StateFixture.new()
 	profile.player.money = 424242
-	profile.campaign.level_ratings["forest_nouns"] = 3
+	profile.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
 	profile.campaign.owned_item_ids.append("rootbreaker")
 	profile.player.equipment_slot("hand").item_id = "rootbreaker"
 	profile.campaign.owned_skill_ids.append_array(["mage_lightning", "warrior_root_tap"])
@@ -343,15 +317,10 @@ func _progress(version: int) -> Dictionary:
 	profile.campaign.visited_zone_ids = ["forest"]
 	profile.campaign.encountered_enemy_ids.append(DR.enemies.keys()[0])
 	profile.campaign.refresh_unlocks(DR.items, DR.skills)
-	if version == 5:
-		return {"version": version, "coins": profile.player.money,
-			"stars": {"meadow": 3}, "owned_cosmetics": ["rootbreaker"],
-			"equipped_cosmetics": {"1": "rootbreaker"}, "owned_skills": ["mage_lightning", "warrior_root_tap"],
-			"skill_slots": ["mage_lightning", "common_heal", "mage_meteor_shower"], "ordinary_attack": "warrior_root_tap",
-			"last_zone": "forest", "last_level": "forest_math",
-			"encountered_enemies": {DR.enemies.keys()[0]: 1}}
 	var data: Dictionary = profile.serialize()
 	data.version = version
+	if version == 10:
+		data.campaign.level_ratings = {"forest_nouns": 3}
 	return data
 
 
@@ -372,7 +341,7 @@ func _check_fresh(description: String) -> void:
 	var expected_json: Dictionary = JSON.parse_string(JSON.stringify(fresh.serialize()))
 	for suffix: String in ["", ".bak"]:
 		_check(SD.read_progress_file(SD.save_path + suffix) == expected_json,
-			description + " immediately creates both files with fresh V10 state")
+			description + " immediately creates both files with fresh V11 state")
 	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "Creating fresh state leaves no temporary save behind")
 
 

@@ -3,7 +3,12 @@
 [resource]
 script = ExtResource("data")
 id = "lab_pressure_damage"
-display_name = "Урон"
+display_name = "Физический урон"
 kind = 0
 target = 1
-magnitude = 0.5
+magnitude = 2.0
+duration = 0
+damage_type = 0
+modified_stat = 0
+modifier_sign = -1
+damage_symbol = 0

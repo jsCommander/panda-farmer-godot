@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_1.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_1_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/lava/basalt_guard.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="arrival"]
 [resource]
@@ -13,8 +12,8 @@ id = "lava_boss"
 zone_id = "lava"
 role = 3
 display_name = "Сердце вулкана"
-description = "Базальтовая оболочка даёт высокую физическую защиту, но слаба против магии. Каждая вторая атака укрепляет броню."
-max_health = 39
+description = "Базальтовая оболочка даёт высокую физическую защиту, но слаба против магии. Каждая атака укрепляет броню."
+max_health = 59
 strength = 9
 magic = 2
 physical_defense = 9
@@ -24,4 +23,4 @@ rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
 arrival_particle = ExtResource("arrival")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

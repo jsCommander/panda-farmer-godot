@@ -4,15 +4,15 @@
 [resource]
 script = ExtResource("data")
 id = "lab_field_analyzer"
+legacy_only = true
 display_name = "Полевой анализатор"
 rarity = 3
 archetypes = Array[int]([0, 1, 3, 4])
 description = "Прибор для учёта слишком активных образцов. Усиливает физические и магические действия."
 slot = 1
-price = 530
 texture = ExtResource("art")
-strength_bonus = 11
-magic_bonus = 11
+strength_bonus = 6
+magic_bonus = 6
 offset = Vector2(0, -9.53846)
 item_scale = Vector2(0.65, 0.65)
 rotation_degrees = -2.86328

@@ -46,7 +46,7 @@ text = "Dev-меню"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(88, 88)
 layout_mode = 2
-tooltip_text = "Закрыть (~ / Ё или Esc)"
+accessibility_name = "Закрыть (~ / Ё или Esc)"
 icon = ExtResource("close")
 theme_override_constants/icon_max_width = 36
 

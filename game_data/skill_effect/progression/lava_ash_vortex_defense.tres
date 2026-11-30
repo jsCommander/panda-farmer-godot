@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+id = "progression_lava_ash_vortex_defense"
+display_name = "Снижение магической защиты"
+kind = 9
+target = 0
+magnitude = 0.4
+duration = 3
+modified_stat = 7
+modifier_sign = -1

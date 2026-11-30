@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_starfall_1.tres" id="effect_1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_starfall_2.tres" id="effect_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_starfall.png" id="3_66s7s"]
@@ -10,6 +8,10 @@
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="vfx_hit_texture"]
+
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/mage_starfall_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/mage_starfall_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/mage_starfall_3.tres" id="progression_3"]
 
 [resource]
 script = ExtResource("data")
@@ -21,10 +23,9 @@ hit_texture = ExtResource("vfx_hit_texture")
 display_name = "Звёздный дождь"
 rarity = 1
 archetypes = Array[int]([4])
-description = "Звёздный дождь ранит весь отряд и ослабляет защиту выбранного врага."
+description = "Звёздный дождь обжигает всех противников и раскрывает магическую защиту первой цели."
 icon_texture = ExtResource("3_66s7s")
 color = Color(0.62, 0.45, 0.86, 1)
-price = 215
 id = "mage_starfall"
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])
+effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])

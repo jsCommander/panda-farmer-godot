@@ -10,7 +10,8 @@
 script = ExtResource("data")
 id = "lab_cutlery"
 display_name = "Вилка и нож"
-description = "Хиня стучит столовыми приборами: физический удар на один ход ослабляет броню цели."
+description = "Хиня бьёт столовыми приборами и надолго ослабляет физическую защиту цели."
+rarity = 3
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])

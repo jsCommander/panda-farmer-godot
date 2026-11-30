@@ -15,7 +15,7 @@ signal play_requested(level_id: String)
 @onready var close_button: Button = %CloseButton
 @onready var play_button: Button = %PlayButton
 @onready var topic_tags: HFlowContainer = %TopicTags
-@onready var best_stars: StarRating = %BestStars
+@onready var best_result: LevelAchievement = %BestResult
 @onready var level_title: Label = %LevelTitle
 @onready var learning_title: Label = %LearningTitle
 @onready var learning_summary: Label = %LearningSummary
@@ -86,36 +86,37 @@ func _refresh() -> void:
 
 
 func _show_level() -> void:
-	var unlocked: bool = PD.campaign.is_level_unlocked(_level.id)
-	topic_tags.visible = unlocked
-	best_stars.visible = unlocked
-	play_button.show()
-	level_title.text = _level_title(_level)
-	learning_title.visible = unlocked
+	var state: Constants.LevelState = PD.campaign.level_state(_level.id)
+	var unlocked: bool = state != Constants.LevelState.LOCKED
+	level_title.text = _level.display_name
 	learning_title.text = ""
-	learning_summary.visible = unlocked
 	learning_summary.text = ""
 	var topic: LearningTopic = _level.topic
 	var tags: Array[Constants.LearningTag] = []
-	if unlocked and topic != null:
-		learning_title.text = "Тема: " + topic.title
+	if topic != null:
+		learning_title.text = topic.title
 		learning_summary.text = topic.description
 		tags = topic.tags
-	elif unlocked and _level.is_boss:
+	elif _level.is_boss:
 		learning_title.text = "Повторение тем зоны"
 		learning_summary.text = "Случайные вопросы из всех тем этой зоны: вспоминай слова, решай примеры и отвечай на вопросы."
 		tags = [Constants.LearningTag.REVIEW]
+	learning_title.visible = not learning_title.text.is_empty() and learning_title.text != _level.display_name
+	learning_summary.visible = not learning_summary.text.is_empty()
+	topic_tags.visible = not tags.is_empty()
 	_set_tags(tags)
-	best_stars.value = PD.campaign.level_ratings.get(_level.id, 0)
-	rewards_section.visible = unlocked and not _level.all_unlocks().is_empty()
+	best_result.value = state
+	best_result.visible = state >= Constants.LevelState.COMPLETED
+	rewards_section.visible = not _level.all_unlocks().is_empty()
 	_refresh_rewards()
+	play_button.visible = unlocked
 	play_button.disabled = not unlocked
 	unlock_label.visible = not unlocked
 	if unlocked:
 		return
 	var zone: ZoneData = DR.zone_for_level(_level.id)
 	var previous: CampaignLevelData = zone.levels[zone.levels.find(_level) - 1]
-	unlock_label.text = "Сначала пройди «%s»." % _level_title(previous)
+	unlock_label.text = "Сначала пройди «%s»." % previous.display_name
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
@@ -126,7 +127,7 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	learning_summary.hide()
 	topic_tags.hide()
 	_set_tags([])
-	best_stars.hide()
+	best_result.hide()
 	rewards_section.hide()
 	play_button.hide()
 	play_button.disabled = true
@@ -136,12 +137,6 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	if prerequisite != null:
 		unlock_label.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
 			PD.campaign.completed_levels(prerequisite), prerequisite.levels.size()]
-
-
-func _level_title(level: CampaignLevelData) -> String:
-	if not PD.campaign.is_level_unlocked(level.id):
-		return Constants.HIDDEN_MAP_TITLE
-	return level.display_name
 
 
 func _zone_title(zone: ZoneData) -> String:
@@ -166,8 +161,9 @@ func _refresh_rewards() -> void:
 		child.queue_free()
 	if not rewards_section.visible:
 		return
-	for rating: int in range(2, 4):
-		for content: BaseGameData in _level.unlocks_for_rating(rating):
-			var icon: LevelReward = REWARD.instantiate()
-			rewards.add_child(icon)
-			icon.configure(content, rating, PD.campaign.is_content_unlocked(content))
+	for content: BaseGameData in _level.all_unlocks():
+		var icon: LevelReward = REWARD.instantiate()
+		rewards.add_child(icon)
+		var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
+			else PD.campaign.owned_skill_ids.has(content.id)
+		icon.configure(content, owned or PD.campaign.is_content_unlocked(content), owned)

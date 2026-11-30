@@ -2,7 +2,7 @@ class_name BattleReward extends RefCounted
 
 # --- State ---
 
-var stars: int = 0
+var rating: Constants.LevelState = Constants.LevelState.UNLOCKED
 var money: int = 0
 var base_money: int = 0
 var combo_multiplier: float = 1.0

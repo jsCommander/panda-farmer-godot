@@ -16,7 +16,8 @@ class_name SkillData extends BaseGameData
 @export var ranged: bool = false
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
-@export_range(0, 10000) var price: int = 0
+## Retained for existing saves, but not offered to new profiles.
+@export var legacy_only: bool = false
 ## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
 @export var effects: Array[SkillEffectData] = []
 @export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
@@ -24,6 +25,7 @@ class_name SkillData extends BaseGameData
 @export var ordinary_attack: bool = false
 ## Shared immutable pet content.
 @export var pet: PetData
+## Unequippable pet action; may deal damage, heal, buff or weaken instead.
 @export var pet_attack: bool = false
 
 @export_group("Cast particles", "cast_")
@@ -37,6 +39,12 @@ class_name SkillData extends BaseGameData
 @export_group("After-hit particles", "after_hit_")
 @export var after_hit_scene: PackedScene
 @export var after_hit_texture: Texture2D
+
+# --- State ---
+
+var price: int:
+	get:
+		return SkillPricing.purchase_price(effects, pet)
 
 # --- Public ---
 
@@ -69,8 +77,6 @@ func validate() -> PackedStringArray:
 		errors.append("Skill requires an id and name.")
 	if description.is_empty() or icon_texture == null or effects.is_empty():
 		errors.append("Skill needs a description, icon and effects: " + id)
-	if price < 0:
-		errors.append("Skill prices cannot be negative.")
 	if not Constants.Rarity.values().has(rarity):
 		errors.append("Unknown skill rarity: " + id)
 		return errors
@@ -82,8 +88,8 @@ func validate() -> PackedStringArray:
 	if pet_attack and (slot != null or ordinary_attack):
 		errors.append("Pet attacks cannot be equipped by the player: " + id)
 	if has_effect(SkillEffectData.Kind.SUMMON):
-		if ordinary_attack or pet_attack or (slot != null and slot.kind != Constants.SkillKind.TACTIC):
-			errors.append("Player summoning requires the tactic/support slot: " + id)
+		if ordinary_attack or pet_attack or (slot != null and slot.kind != Constants.SkillKind.PET):
+			errors.append("Player summoning requires the pet slot: " + id)
 		if pet == null:
 			errors.append("Summoning skill requires pet data: " + id)
 		else:
@@ -97,15 +103,13 @@ func validate() -> PackedStringArray:
 	if slot == null:
 		return errors
 	errors.append_array(slot.validate())
-	if slot.kind in [Constants.SkillKind.SUPPORT, Constants.SkillKind.TACTIC] and damage:
+	if slot.kind in [Constants.SkillKind.SUPPORT, Constants.SkillKind.PET] and damage:
 		errors.append("Support cannot deal damage.")
 	for effect: SkillEffectData in effects:
-		if slot.kind == Constants.SkillKind.TACTIC and effect.target == SkillEffectData.Target.PET:
-			errors.append("Pet-only enhancements must not compete with summoning in the tactic slot: " + id)
-		if slot.kind == Constants.SkillKind.TACTIC and effect.kind not in [SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.SUMMON]:
-			errors.append("Tactic only accepts buffs, debuffs and summons: " + id)
-		if slot.kind == Constants.SkillKind.SUPPORT and effect.kind not in [SkillEffectData.Kind.HEAL, SkillEffectData.Kind.SHIELD, SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.HINT]:
-			errors.append("Defensive support only accepts healing, shields, hints and cancelled actions: " + id)
+		if slot.kind == Constants.SkillKind.PET and effect.kind != SkillEffectData.Kind.SUMMON:
+			errors.append("Pet slot only accepts summoning: " + id)
+		if slot.kind == Constants.SkillKind.SUPPORT and effect.kind not in [SkillEffectData.Kind.HEAL, SkillEffectData.Kind.CLEANSE, SkillEffectData.Kind.SHIELD, SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.HINT, SkillEffectData.Kind.MODIFY_STAT]:
+			errors.append("Support requires healing, cleansing, protection or self buffs: " + id)
 	if slot.kind == Constants.SkillKind.ATTACK and not damage:
 		errors.append("Attack requires damage: " + id)
 	if ordinary_attack:

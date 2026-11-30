@@ -48,7 +48,7 @@ var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTur
 
 | Команда | Причина | Основное действие |
 |---|---|---|
-| `PLAYER_ATTACK` | Верный ответ | Обычная атака панды, затем атака живого питомца |
+| `PLAYER_ATTACK` | Верный ответ | Обычная атака панды, затем действие живого питомца |
 | `ENEMY_ATTACK` | Ошибка | Действие выбранного живого врага |
 | `PLAYER_SKILL` | Нажатие готовой карты | Применение навыка и расход заряда его слота |
 
@@ -72,7 +72,7 @@ var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTur
 
 `BattleSimulationState` содержит участников, назначения и заряды,
 `turn_number`, `successful_turns`, `combo`, `wave_index`, `outcome`,
-`next_enemy_slot` и личные счётчики ответов `enemy_actions`.
+`next_enemy_slot`.
 
 Панда, враги и питомец используют `BattleCombatantState` с HP, отдельными
 наложениями эффектов и готовыми эффективными характеристиками.

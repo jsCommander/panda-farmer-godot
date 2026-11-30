@@ -25,6 +25,6 @@ icon = "ϟ"
 icon_texture = ExtResource("art")
 color = Color(0.95, 0.72, 0.18, 1)
 effect_type = 0
-price = 45
 slot = ExtResource("slot")
+legacy_only = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Resource" path="res://game_data/learning/topics/district_adjectives.tres" id="topic"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/district.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/item/district/antenna_wand.tres" id="item"]
-[ext_resource type="Resource" path="res://game_data/skill/district/shoulder_bash.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/district/shoulder_bash.tres" id="gold_reward"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/district_1.tres" id="w1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/district_2.tres" id="w2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/district_3.tres" id="w3"]
@@ -19,7 +17,6 @@ display_name = "Ровный разговор"
 description = "Кто тут свой, кто шустрый, а кто шумный? Описываем дворовую компанию и серую оттепель по-английски."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 70
+reward_money = 85
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
-three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])
+gold_reward = ExtResource("gold_reward")

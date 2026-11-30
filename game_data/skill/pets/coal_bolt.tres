@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lava/ember_hit.tres" id="hit"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/pet_robot_spark_volley_2.tres" id="debuff"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/coal_bolt.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="presentation_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="presentation_cast_texture"]
@@ -10,19 +8,24 @@
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="presentation_after_hit_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="presentation_after_hit_texture"]
 
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/pet_coal_bolt_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/pet_coal_bolt_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/pet_coal_bolt_3.tres" id="progression_3"]
+
 [resource]
 script = ExtResource("data")
 id = "pet_coal_bolt"
 display_name = "Горячий уголёк"
-description = "Огненный снаряд ослабляет магическую защиту цели."
+description = "Поджигает всех врагов и усиливает три следующих магических атаки Уголька."
 pet_attack = true
 ranged = true
 effect_type = 1
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])
 cast_scene = ExtResource("presentation_cast_scene")
 cast_texture = ExtResource("presentation_cast_texture")
 hit_scene = ExtResource("presentation_hit_scene")
 hit_texture = ExtResource("presentation_cast_texture")
 after_hit_scene = ExtResource("presentation_after_hit_scene")
 after_hit_texture = ExtResource("presentation_after_hit_texture")
+rarity = 2

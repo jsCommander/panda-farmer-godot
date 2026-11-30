@@ -3,6 +3,7 @@ extends Node
 # --- @onready ---
 
 @onready var story: ScenarioFixture = %Fixture
+@onready var tests: TestSuite = story.tests
 
 # --- Lifecycle ---
 
@@ -13,366 +14,563 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	var fixture_path: String = ""
-	var question_id: String = ""
-	var topic_id: String = ""
+	var restore_fixture_path: String = ""
+	var restore_question_id: String = ""
+	var restore_topic_id: String = ""
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--restore-learning-fixture="):
-			fixture_path = argument.trim_prefix("--restore-learning-fixture=")
+			restore_fixture_path = argument.trim_prefix("--restore-learning-fixture=")
 		elif argument.begins_with("--question-id="):
-			question_id = argument.trim_prefix("--question-id=")
+			restore_question_id = argument.trim_prefix("--question-id=")
 		elif argument.begins_with("--topic-id="):
-			topic_id = argument.trim_prefix("--topic-id=")
-	if not fixture_path.is_empty():
-		await _check_fresh_process(fixture_path, topic_id, question_id)
-		await story.finish()
+			restore_topic_id = argument.trim_prefix("--topic-id=")
+	if not restore_fixture_path.is_empty():
+		await tests.describe("Learning persistence", func() -> void:
+			await tests.it("restores answer history in a fresh process", func() -> void:
+				var fixture_path_argument: String = restore_fixture_path
+				var fixture_topic_id_argument: String = restore_topic_id
+				var fixture_question_id_argument: String = restore_question_id
+				var allowed: String = ProjectSettings.globalize_path("res://temp/ui-review/save-fixtures/")
+				if not tests.check(fixture_path_argument.begins_with(allowed) and fixture_path_argument.get_file().begins_with("story_")
+					and fixture_path_argument.simplify_path() == fixture_path_argument and DR.learning_topics.has(fixture_topic_id_argument)
+					and DR.learning_topics[fixture_topic_id_argument].has_question(fixture_question_id_argument), "Child reads only an explicit isolated learning fixture"):
+					return
+				PD.restore(SD.read_progress_file(fixture_path_argument))
+				tests.check(PD.player.question_progress.has(fixture_question_id_argument) and PD.player.question_progress[fixture_question_id_argument].shown_count == 1
+					and PD.player.question_progress[fixture_question_id_argument].correct_count == 0
+					and PD.player.question_progress[fixture_question_id_argument].last_checked_at > 0, "A fresh process retains the missed check, not a successful correction")
+				await story.open_map()
+				await story.select_level("forest_nouns")
+				tests.check(_card_topic() == "Лесная тропинка"
+					and DR.level_by_id("forest_nouns").topic.id == fixture_topic_id_argument,
+					"A fresh process shows the same fixed level topic despite its restored answer history")
+				await story.click(story.map_ui.level_card.close_button)
+				await story.click(story.map_ui.codex_button)
+				var codex: BaseDialog = story.map.dialog_manager.current_dialog
+				if tests.check(codex != null, "A fresh process can open the codex with restored learning history"):
+					await _select_tab(codex.get_node("%Tabs") as TabContainer, 1)
+					var row: LearningTopicRow = _topic_row(codex, fixture_topic_id_argument)
+					tests.check(row.answers.text == "0 из 1 (0%)",
+						"The codex restores the missed first attempt without counting retries")
+					await story.click(codex.get_node("%CloseButton") as Button)
+			)
+
+		)
+		await tests.finish()
 		return
-	if OS.get_cmdline_user_args().has("--progressive-math-only"):
-		await story.reset_case("word_problem_with_large_numeric_answers")
-		await _check_word_problem()
-		await story.finish()
-		return
-	if OS.get_cmdline_user_args().has("--russian-context-only"):
-		await story.reset_case("russian_context_with_english_answers")
-		await _check_russian_context()
-		await story.finish()
-		return
-	if OS.get_cmdline_user_args().has("--english-quiz-only"):
-		await story.reset_case("russian_quiz_with_english_answers")
-		await _check_english_quiz()
-		await story.finish()
-		return
-	if OS.get_cmdline_user_args().has("--codex-only"):
-		await story.reset_case("codex_topics")
-		await _check_codex_topics()
-		await story.finish()
-		return
-	if OS.get_cmdline_user_args().has("--topic-cards-only"):
-		await story.reset_case("topic_feedback")
-		await _check_topic_feedback()
-		await story.finish()
-		return
-	await story.reset_case("answers_saved_after_defeat")
-	await _check_answer_and_correction()
-	SD.enabled = false
-	SD.save_path = SD.SAVE_PATH
-	await story.reset_case("answers_saved_after_victory")
-	await _check_victory_progress()
-	await story.reset_case("unfinished_battle_exit")
-	await _check_unfinished_exit()
-	await story.reset_case("topic_feedback")
-	await _check_topic_feedback()
-	await story.reset_case("codex_topics")
-	await _check_codex_topics()
-	await story.reset_case("boss_repeats_its_zone")
-	await _check_boss_pool()
-	await story.reset_case("learned_level_keeps_its_topic")
-	await _check_level_replay()
-	await story.reset_case("word_problem_with_large_numeric_answers")
-	await _check_word_problem()
-	await story.reset_case("russian_context_with_english_answers")
-	await _check_russian_context()
-	await story.reset_case("russian_quiz_with_english_answers")
-	await _check_english_quiz()
-	await story.finish()
+	await tests.describe("Learning history", func() -> void:
+		await tests.it("records the first mistake but not its revealed correction and survives defeat", func() -> void:
+			var path: String = story.save_fixture()
+			var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
+			tests.check(prepared == DR.learning_topics["forest_nouns"],
+				"The noun level explicitly assigns its learning topic in its resource")
+			await story.open_map()
+			await story.select_level("forest_nouns")
+			tests.check(story.map_ui.level_card.learning_summary.text == prepared.description
+				and _card_topic() == prepared.title, "The level card previews the exact prepared topic and its content description")
+			tests.check(PD.player.topic_last_practiced_at.is_empty(), "Opening a topic card is not practice")
+			await story.play_selected()
+			tests.check(story.battle.question_topic() == prepared, "Starting the battle uses the topic assigned to its level and shown on its card")
+			var question: LearningQuestion = story.battle.question
+			var original_options: Array[String] = story.battle.options.duplicate()
+			var wrong_slot: int = (story.battle.correct_slot + 1) % 3
+			var saved_text: String = FileAccess.get_file_as_string(path)
+			story.press(story.battle_ui.answers.buttons[wrong_slot])
+			tests.check(story.battle_ui.prompt_label.text == question.text
+				and story.battle_ui.answers.buttons[story.battle.correct_slot].modulate == Color.WHITE,
+				"A mistake marks only the selected option without showing or highlighting the correct answer")
+			var saved: Dictionary = SD.read_progress_file(path)
+			tests.check(story.battle.state == Constants.BattleState.RESOLVING
+				and saved.player.question_progress.is_empty() and PD.player.question_progress.is_empty()
+				and saved.player.topic_last_practiced_at.is_empty() and PD.player.topic_last_practiced_at.is_empty()
+				and FileAccess.get_file_as_string(path) == saved_text,
+				"An answer changes neither the player history nor the save file while the battle is running")
+			var local: Dictionary = story.battle.get_learning_progress()
+			var checked_at: int = local.question_progress[question.id].last_checked_at
+			tests.check(checked_at > 0 and local.question_progress[question.id].shown_count == 1
+				and local.question_progress[question.id].correct_count == 0
+				and local.topic_last_practiced_at[prepared.id] == checked_at,
+				"The picker alone records the failed check and its source-topic practice date")
+			SB.answer_selected.emit(wrong_slot)
+			tests.check(story.battle.get_learning_progress().question_progress[question.id].shown_count == 1
+				and FileAccess.get_file_as_string(path) == saved_text, "Duplicate answer input during playback cannot record another answer")
+			await story.battle_idle()
+			tests.check(story.battle.question == question and not story.battle.answer_revealed
+				and story.battle.options == original_options and story.battle_ui.prompt_label.text == question.text
+				and story.battle_ui.answers.buttons[story.battle.correct_slot].modulate == Color.WHITE,
+				"A mistake keeps the same question and options for another attempt without revealing the answer")
+			tests.check(story.battle_ui.prompt_label.tooltip_text.is_empty(),
+				"The active question does not cover the battlefield with a learning-history hover popup")
+			await story.capture("learning-retry")
+			await story.answer()
+			local = story.battle.get_learning_progress()
+			tests.check(story.battle.question != question and local.question_progress[question.id].shown_count == 1
+				and local.question_progress[question.id].correct_count == 0
+				and local.question_progress[question.id].last_checked_at == checked_at
+				and PD.player.question_progress.is_empty() and SD.read_progress_file(path).player.question_progress.is_empty(),
+				"A successful retry advances locally without replacing the failed first attempt or saving unfinished learning")
+			var before_restart: Dictionary = PD.player.serialize()
+			await _pause_action("RestartButton")
+			await story.battle_idle()
+			tests.check(PD.player.serialize() == before_restart and story.battle.get_learning_progress().question_progress.is_empty(),
+				"Restarting an unfinished battle discards its local answers and starts from the last saved history")
+			tests.check(story.battle.question_topic() == prepared,
+				"Restarting an unfinished battle keeps its level's assigned topic")
+			var missed: LearningQuestion = story.battle.question
+			var missed_topic: LearningTopic = story.battle.question_topic()
+			var actions: int = 0
+			while story.battle.state == Constants.BattleState.AWAITING_ANSWER and actions < 10:
+				await story.answer(false)
+				actions += 1
+			tests.check(story.battle.state == Constants.BattleState.DEFEAT
+				and PD.player.question_progress[missed.id].shown_count == 1
+				and PD.player.question_progress[missed.id].correct_count == 0
+				and PD.player.question_progress.size() == 1,
+				"Defeat applies the picker's final history once, without the discarded attempt or corrections")
+			tests.check(story.battle.level_data.topic == prepared,
+				"Defeat never changes the level's assigned topic")
+			tests.check(not SD.read_progress_file(path).player.has("next_topic_id")
+				and not SD.read_progress_file(path).campaign.has("current_zone_id"),
+				"Fixed topic assignments require no next-topic or current-zone fields in the save")
+			var restored: PlayerData = PlayerData.new()
+			restored.restore(SD.read_progress_file(path).player, PD.campaign, DR.items, DR.skills)
+			tests.check(restored.serialize().question_progress == PD.player.serialize().question_progress
+				and restored.topic_last_practiced_at == PD.player.topic_last_practiced_at,
+				"The saved final history restores with exactly the same counters and practice dates")
+			SD.enabled = false
+			var output: Array[String] = []
+			var exit_code: int = OS.execute(OS.get_executable_path(), PackedStringArray([
+				"--headless", "--quit-after", "6000", "--path", ProjectSettings.globalize_path("res://"),
+				"res://tests/game/campaign/practice_learning.tscn", "--", "--test-profile",
+				"--restore-learning-fixture=" + path, "--topic-id=" + missed_topic.id, "--question-id=" + missed.id]), output, true)
+			for line: String in output:
+				print(line)
+			tests.check(exit_code == 0 and str(output).contains("PASS practice_learning"),
+				"A fresh process restores the history saved at battle completion")
+			var before_retry: Dictionary = PD.player.serialize()
+			await story.click(story.result_dialog().retry_button)
+			await story.battle_idle()
+			tests.check(PD.player.serialize() == before_retry and story.battle.question_topic() == prepared,
+				"Retrying after defeat preserves history and uses the same assigned topic")
+		)
 
+		await tests.it("preserves correct answer history after victory", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(10)], 0)
+			var other: LearningTopic = DR.learning_topics["space_nouns"]
+			_seed(other, other.questions[0], 10, 8, 100)
+			await story.open_map()
+			await story.play_level("forest_nouns")
+			var before: Dictionary = PD.player.serialize()
+			await story.answer()
+			tests.check(PD.player.serialize().question_progress == before.question_progress
+				and PD.player.topic_last_practiced_at == before.topic_last_practiced_at,
+				"Correct answers also remain local until the battle finishes")
+			await story.answer()
+			tests.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
+				"The second correct answer finishes the single wave before learning history is committed")
+			var expected: PlayerData = PlayerData.new()
+			expected.set_learning_progress(story.battle.get_learning_progress())
+			tests.check(PD.player.serialize().question_progress == expected.serialize().question_progress
+				and PD.player.topic_last_practiced_at == expected.topic_last_practiced_at
+				and PD.player.question_progress[other.questions[0].id].shown_count == 10
+				and PD.player.question_progress[other.questions[0].id].correct_count == 8
+				and PD.player.topic_last_practiced_at[other.id] == 100,
+				"Victory applies the complete picker result and preserves unrelated pre-battle history")
+		)
 
-func _check_english_quiz() -> void:
-	var level_id: String = "lab_quiz"
-	var question_id: String = "lab_quiz_radiation_protection"
-	var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
-	var answer: String = "No, they do not remove radiation hazards"
-	for previous: CampaignLevelData in DR.campaign.all_levels():
-		if previous.id == level_id:
-			break
-		PD.campaign.level_ratings[previous.id] = 1
-	story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
-	var topic: LearningTopic = DR.level_by_id(level_id).topic
-	for question: LearningQuestion in topic.questions:
-		if question.id != question_id:
-			_seed(topic, question, 3, 3, 100)
-	story.refresh_player()
-	await story.open_map()
-	await story.select_level(level_id)
-	story.check(story.map_ui.level_card.learning_summary.text.ends_with("Выбирай ответ на английском."),
-		"The quiz card explicitly describes English answer options")
-	await story.play_selected()
-	story.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
-		and story.battle.question.correct_answer == answer,
-		"The safety quiz keeps its Russian question and stable ID with the correct English answer")
-	var russian_letters: RegEx = RegEx.create_from_string("[А-Яа-яЁё]")
-	for button: Button in story.battle_ui.answers.buttons:
-		story.check(russian_letters.search(button.text) == null
-			and story.battle_ui.answers.get_global_rect().encloses(button.get_global_rect()),
-			"Every displayed quiz option is English and stays within the answer controls")
-	story.check(story.battle_ui.answers.buttons[story.battle.correct_slot].text == answer,
-		"The full English safety answer appears on the real correct-answer control")
-	await story.capture("russian-quiz-english-answers")
-	await story.answer()
-	story.check(story.battle.state == Constants.BattleState.VICTORY
-		and PD.player.question_progress[question_id].correct_count == 1,
-		"The English quiz answer is accepted and records history under the original ID")
+		await tests.it("keeps answered questions when leaving an unfinished battle", func() -> void:
+			var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
+			await story.open_map()
+			await story.play_level("forest_nouns")
+			await story.answer(false)
+			tests.check(not story.battle.get_learning_progress().question_progress.is_empty()
+				and PD.player.question_progress.is_empty(), "An unfinished battle has local answers but no committed history")
+			await _pause_action("MapButton")
+			await story.until(func() -> bool:
+				return get_tree().current_scene is BaseLevel and not (get_tree().current_scene as BaseLevel).in_battle,
+				"The pause menu returns from the unfinished battle to the map")
+			tests.check(PD.player.question_progress.is_empty() and PD.player.topic_last_practiced_at.is_empty(),
+				"Leaving an unfinished battle discards its answers instead of committing its progress")
+			story.map = get_tree().current_scene as WorldMap
+			story.map_ui = story.map.ui as MapUI
+			story.map_canvas = story.map.map_canvas
+			await story.select_level("forest_nouns")
+			tests.check(_card_topic() == prepared.title,
+				"Returning after an unfinished exit shows the level's same assigned topic")
+		)
 
+	)
+	await tests.describe("Topic practice", func() -> void:
+		await tests.it("shows practice feedback on the selected topic card", func() -> void:
+			var topic: LearningTopic = DR.learning_topics["forest_nouns"]
+			var now: int = int(Time.get_unix_time_from_system())
+			_seed(topic, topic.questions[0], 10, 8, now - 8 * 86400)
+			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
+			await story.open_map()
+			await story.select_level("forest_nouns")
+			var card: MapLevelCard = story.map_ui.level_card
+			var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
+			tests.check(card.learning_summary.text == prepared.description and _card_topic() == prepared.title,
+				"The card shows the level's assigned lesson instead of a generic zone label")
+			tests.check(card.level_title.text == prepared.title and not card.learning_title.visible,
+				"A topic matching the level title appears once in the heading, not again in a separate topic line")
+			tests.check(_card_tags() == PackedStringArray(["Английский", "Существительные"]),
+				"The prepared noun topic has separate subject and part-of-speech badges")
+			tests.check(card.best_result.value == Constants.LevelState.COMPLETED, "Learning history does not turn an ordinary completion into a trophy")
+			await story.capture("learning-topic-progress")
+			await story.click(card.close_button)
+			await story.select_level("forest_adjectives")
+			var adjectives: LearningTopic = DR.level_by_id("forest_adjectives").topic
+			tests.check(_card_topic() == adjectives.title and card.learning_summary.text == adjectives.description,
+				"Choosing the adjective level switches the card to that level's own topic")
+			tests.check(_card_tags() == PackedStringArray(["Английский", "Прилагательные"]),
+				"The adjective level shows adjective badges rather than the previous noun topic's badges")
+			_check_card_layout()
+			await story.capture("learning-topic-card")
+			story.refresh_player()
+			await story.frames()
+			tests.check(_card_topic() == adjectives.title,
+				"A profile notification cannot replace the selected level's topic")
+			await story.click(card.close_button)
+			await story.select_level("forest_verbs")
+			var verbs: LearningTopic = DR.level_by_id("forest_verbs").topic
+			tests.check(card.learning_summary.is_visible_in_tree() and card.learning_summary.text == verbs.description
+				and _card_topic() == verbs.title
+				and card.topic_tags.is_visible_in_tree() and _card_tags() == PackedStringArray(["Английский", "Глаголы"])
+				and not card.play_button.is_visible_in_tree() and card.unlock_label.is_visible_in_tree(),
+				"A locked lesson retains its full topic details and badges, replacing only Play with its prerequisite")
+		)
 
-func _check_russian_context() -> void:
-	var level_id: String = "lab_gaps"
-	var question_id: String = "lab_gaps_teacher"
-	var prompt: String = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
-	for previous: CampaignLevelData in DR.campaign.all_levels():
-		if previous.id == level_id:
-			break
-		PD.campaign.level_ratings[previous.id] = 1
-	story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
-	var topic: LearningTopic = DR.level_by_id(level_id).topic
-	for question: LearningQuestion in topic.questions:
-		if question.id != question_id:
-			_seed(topic, question, 3, 3, 100)
-	story.refresh_player()
-	await story.open_map()
-	await story.select_level(level_id)
-	story.check(story.map_ui.level_card.learning_summary.text
-		== "Читай русские инструкции о защите, приборах и безопасном поведении. Выбирай английское слово для пропуска.",
-		"The map explains that context sentences are Russian and answer options are English")
-	await story.play_selected()
-	story.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
-		and story.battle.question_topic().instruction == "Заполни пропуск английским словом",
-		"The battle displays the Russian context from a topic that explicitly requests an English word")
-	story.check(story.battle.question.correct_answer == "teacher"
-		and story.battle_ui.answers.buttons[story.battle.correct_slot].text == "teacher",
-		"The translated context retains the original question ID and English answer")
-	story.check(story.battle_ui.prompt_label.get_line_count() > 1
-		and story.battle_ui.prompt_label.get_visible_line_count() == story.battle_ui.prompt_label.get_line_count(),
-		"The longer Russian context wraps without hiding any lines")
-	await story.capture("russian-context-english-answers")
-	await story.answer()
-	story.check(story.battle.state == Constants.BattleState.VICTORY
-		and PD.player.question_progress[question_id].correct_count == 1,
-		"The English answer is accepted through the real control and history uses the stable question ID")
+		await tests.it("shows topic progress in the codex without changing it", func() -> void:
+			var topic: LearningTopic = DR.learning_topics["forest_nouns"]
+			var untouched: LearningTopic = DR.learning_topics["forest_adjectives"]
+			var started: LearningTopic = DR.learning_topics["forest_verbs"]
+			var single: LearningTopic = DR.learning_topics["forest_math"]
+			var locked: LearningTopic = DR.learning_topics["ocean_nouns"]
+			var now: int = int(Time.get_unix_time_from_system())
+			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
+			PD.campaign.level_ratings["forest_adjectives"] = Constants.LevelState.COMPLETED
+			PD.campaign.level_ratings["forest_verbs"] = Constants.LevelState.COMPLETED
+			_seed(topic, topic.questions[0], 10, 8, now - 9 * 86400)
+			_seed(topic, topic.questions[1], 2, 1, now - 8 * 86400)
+			for question: LearningQuestion in started.questions:
+				_seed(started, question, 5, 4, now)
+			_seed(single, single.questions[0], 1, 1, now)
+			_seed(locked, locked.questions[0], 1, 1, now - 8 * 86400)
+			await story.open_map()
+			var before: Dictionary = PD.serialize()
+			await story.click(story.map_ui.codex_button)
+			var codex: BaseDialog = story.map.dialog_manager.current_dialog
+			if not tests.check(codex != null and get_tree().paused, "The map opens the codex through its modal manager"):
+				return
+			var entry_scroll: ScrollContainer = codex.get_node("%EntryScroll") as ScrollContainer
+			tests.check(entry_scroll.is_ancestor_of(codex.get_node("%EnemyPortrait"))
+				and entry_scroll.is_ancestor_of(codex.get_node("%EnemyStats"))
+				and entry_scroll.is_ancestor_of(codex.get_node("%EnemyName"))
+				and entry_scroll.is_ancestor_of(codex.get_node("%EnemyDescription"))
+				and entry_scroll.is_ancestor_of(codex.get_node("%Skills"))
+				and entry_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
+				"The enemy portrait, stats, description and skills share one scroll without nested text or skill scrolling")
+			var tabs: TabContainer = codex.get_node("%Tabs") as TabContainer
+			tests.check(tabs.current_tab == 0 and tabs.get_tab_title(0) == "Противники" and tabs.get_tab_title(1) == "Темы",
+				"The codex keeps enemies on its first tab and has a separate learning topics tab")
+			var panel: StyleBoxFlat = tabs.get_theme_stylebox("panel") as StyleBoxFlat
+			tests.check(panel != null and panel.corner_radius_top_left > 0
+				and panel.corner_radius_top_left == panel.corner_radius_top_right
+				and panel.corner_radius_top_left == panel.corner_radius_bottom_left
+				and panel.corner_radius_top_left == panel.corner_radius_bottom_right,
+				"Both codex pages share a background with four equally rounded corners")
+			await _select_tab(tabs, 1)
+			var row: LearningTopicRow = _topic_row(codex, topic.id)
+			if tests.check(row != null and row.is_visible_in_tree(), "The topics tab includes the current campaign's learning topic"):
+				tests.check(row.title.text == "Лесная тропинка"
+					and row.answers.text == "9 из 12 (75%)"
+					and row.questions.text == str(topic.questions.size()) and row.status.text == "В процессе"
+					and row.status.theme_type_variation == &"CatalogStatusLearning",
+					"A topic card shows total questions and one correct-answer cell with the percentage in parentheses")
+				var entries: VBoxContainer = codex.get_node("%TopicEntries") as VBoxContainer
+				tests.check(is_equal_approx(row.size.x, entries.size.x)
+					and row.get_theme_stylebox("panel") is StyleBoxFlat,
+					"Each topic is a full-width card using the shared catalog panel style")
+				tests.check(row.title.get_global_rect().end.x <= row.questions.global_position.x
+					and row.questions.get_global_rect().end.x <= row.answers.global_position.x
+					and row.answers.get_global_rect().end.x <= row.status.global_position.x
+					and row.get_global_rect().encloses(row.title.get_global_rect())
+					and row.get_global_rect().encloses(row.status.get_global_rect())
+					and row.get_global_rect().encloses(row.questions.get_global_rect())
+					and row.get_global_rect().encloses(row.answers.get_global_rect()),
+					"All columns and the status fit inside their card without overlap")
+				var badge: StyleBoxFlat = row.status.get_theme_stylebox("normal") as StyleBoxFlat
+				tests.check(badge != null and badge.corner_radius_top_left > 0
+					and badge.bg_color.r > badge.bg_color.b
+					and row.status.size.y < row.size.y and row.status.size.x < 320.0,
+					"An in-progress status is a compact rounded yellow badge rather than a full-cell background")
+				var questions_heading: Label = codex.get_node("%QuestionsHeading") as Label
+				var answers_heading: Label = codex.get_node("%AnswersHeading") as Label
+				var status_heading: Label = codex.get_node("%StatusHeading") as Label
+				tests.check(answers_heading.text == "Правильных ответов"
+					and questions_heading.text == "Вопросов"
+					and status_heading.text == "Статус"
+					and is_equal_approx(questions_heading.global_position.x, row.questions.global_position.x)
+					and is_equal_approx(answers_heading.global_position.x, row.answers.global_position.x)
+					and is_equal_approx(status_heading.global_position.x, row.status.global_position.x),
+					"The question count, combined correct-answer column and status line up with their headings")
+			var empty: LearningTopicRow = _topic_row(codex, untouched.id)
+			if tests.check(empty != null, "The codex includes available topics without any independent answers"):
+				tests.check(empty.title.text == "Большие и маленькие"
+					and empty.answers.text == "—" and empty.answers.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
+					and empty.questions.text == str(untouched.questions.size()) and empty.status.text == "В процессе"
+					and empty.status.theme_type_variation == &"CatalogStatusLearning"
+					and empty.answers.tooltip_text.is_empty()
+					and empty.accessibility_name.contains("нет ответов"),
+					"Available topics without answers are in progress with a yellow badge and a centered dash")
+				if row != null:
+					tests.check(is_equal_approx(row.size.x, empty.size.x)
+						and is_equal_approx(row.answers.global_position.x, empty.answers.global_position.x),
+						"Card widths and numeric columns remain aligned across topics with different titles and history")
+			var reinforced: LearningTopicRow = _topic_row(codex, started.id)
+			if tests.check(reinforced != null, "The codex includes a topic with repeated checks of every question"):
+				tests.check(reinforced.status.text == "Выучено" and reinforced.status.theme_type_variation == &"CatalogStatusLearned"
+					and reinforced.questions.text == str(started.questions.size())
+					and reinforced.answers.text == "%d из %d (80%%)" % [4 * started.questions.size(), 5 * started.questions.size()],
+					"A reinforced topic shows correct answers out of all attempts with the percentage in the same cell")
+			var one_answer: LearningTopicRow = _topic_row(codex, single.id)
+			if tests.check(one_answer != null, "The codex includes a topic with just one correct answer"):
+				tests.check(one_answer.answers.text == "1 из 1 (100%)"
+					and one_answer.questions.text == str(single.questions.size()) and one_answer.status.text == "В процессе",
+					"One correct answer does not claim a whole topic is well reinforced")
+			var hidden: LearningTopicRow = _topic_row(codex, locked.id)
+			if tests.check(hidden != null, "The codex reserves a concealed entry for a locked campaign topic"):
+				tests.check(hidden.title.text == "???" and not hidden.answers.visible
+					and hidden.status.visible and not hidden.questions.visible
+					and hidden.answers.text.is_empty()
+					and hidden.status.text == "Закрыта" and hidden.questions.text.is_empty()
+					and hidden.status.theme_type_variation == &"CatalogStatusLocked"
+					and hidden.answers.tooltip_text.is_empty() and hidden.accessibility_name == "???, Закрыта",
+					"A locked topic shows question marks and its closed status without leaking statistics")
+				if row != null:
+					tests.check(is_equal_approx(hidden.status.global_position.x, row.status.global_position.x),
+						"The closed status stays in the same last column when numeric cells are hidden")
+			var locally_locked: LearningTopicRow = _topic_row(codex, "forest_quiz")
+			tests.check(locally_locked != null and locally_locked.title.text == "???" and locally_locked.status.text == "Закрыта",
+				"A topic stays concealed until its assigned level opens, even inside an already available zone")
+			tests.check(_topic_row(codex, "english_basics") == null and _topic_row(codex, "forest_nouns_master") == null
+				and _topic_row(codex, "forest_review") == null,
+				"The codex includes only assigned level topics, not library variants or a separate boss topic")
+			var scroll: ScrollContainer = codex.get_node("%TopicsScroll") as ScrollContainer
+			tests.check(scroll.get_v_scroll_bar().max_value > scroll.size.y, "The full topics catalog remains vertically scrollable")
+			await story.capture("learning-codex-topics")
+			await _select_tab(tabs, 0)
+			tests.check((codex.get_node("%EnemyName") as Label).text == "???", "Switching tabs preserves enemy discovery concealment")
+			await story.capture("learning-codex-enemies")
+			await story.click(codex.get_node("%CloseButton") as Button)
+			tests.check(not story.map.dialog_manager.is_open and not get_tree().paused and PD.serialize() == before,
+				"Browsing both codex tabs changes no learning or campaign state and returns control to the map")
+		)
 
+		await tests.it("repeats the current island material in its boss battle", func() -> void:
+			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)], 0)
+			var forest: ZoneData = DR.zones["forest"]
+			for level: CampaignLevelData in forest.levels:
+				if not level.is_boss:
+					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+			story.refresh_player()
+			await story.open_map()
+			await story.select_level("forest_boss")
+			tests.check(_card_topic() == "Повторение тем зоны" and _card_tags() == PackedStringArray(["Повторение"])
+				and story.map_ui.level_card.learning_summary.text.contains("Случайные вопросы из всех тем этой зоны"),
+				"The boss card explains a random review of its zone, not a separate boss topic")
+			_check_card_layout()
+			await story.capture("learning-boss-card")
+			await story.play_selected()
+			var expected_ids: PackedStringArray = ["forest_nouns", "forest_adjectives", "forest_verbs", "forest_math", "forest_quiz", "forest_gaps"]
+			var source_ids: Dictionary[String, bool] = {}
+			for source: LearningTopic in story.battle.question_pool.values():
+				source_ids[source.id] = true
+			tests.check(story.battle.level_data.topic == null and story.battle.question_pool.size() == 96 and source_ids.size() == 6
+				and source_ids.keys().all(func(id: String) -> bool: return expected_ids.has(id)),
+				"The actual boss receives a ready pool from all six ordinary zone topics and no synthetic boss topic")
+			var source: LearningTopic = story.battle.question_topic()
+			var question: LearningQuestion = story.battle.question
+			tests.check(expected_ids.has(source.id) and source.questions.has(question),
+				"The displayed boss question belongs to one of the six ordinary lessons in this zone")
+			for option: String in story.battle.options:
+				tests.check(source.questions.any(func(candidate: LearningQuestion) -> bool: return candidate.correct_answer == option),
+					"Boss answer options come from the question's own full source topic")
+			await story.answer()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY and story.battle.waves_completed == 1
+				and PD.campaign.is_zone_completed(forest) and PD.campaign.level_ratings["forest_boss"] == Constants.LevelState.GOLD,
+				"A correct answer from the mixed zone pool completes the prepared wave and earns the boss trophy")
+			tests.check(not PD.player.topic_last_practiced_at.has("forest_review")
+				and PD.player.topic_last_practiced_at.size() == 1 and PD.player.topic_last_practiced_at.has(source.id)
+				and PD.player.question_progress[question.id].correct_count == 1,
+				"The boss answer updates its actual source topic and question rather than creating a separate boss history")
+			var pool: Dictionary[LearningQuestion, LearningTopic] = story.battle.question_pool.duplicate()
+			await story.click(story.result_dialog().retry_button)
+			await story.battle_idle()
+			tests.check(story.battle.question_pool == pool,
+				"A retry after the boss victory repeats the same zone pool, not topics from another zone")
+			await _pause_action("RestartButton")
+			await story.battle_idle()
+			tests.check(story.battle.question_pool == pool,
+				"Restarting a boss rebuilds the same ready question pool")
+			await story.capture("learning-boss-question")
+		)
 
-func _check_word_problem() -> void:
-	var level_id: String = "lab_math"
-	var prompt: String = "В девяти наборах по 7 карточек безопасности. Сколько карточек всего?"
-	var product: String = "63"
-	for previous: CampaignLevelData in DR.campaign.all_levels():
-		if previous.id == level_id:
-			break
-		PD.campaign.level_ratings[previous.id] = 1
-	story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
-	var topic: LearningTopic = DR.level_by_id(level_id).topic
-	# Previously learned questions make the representative word problem appear first,
-	# without changing the real authored pool or the live picker's state.
-	for question: LearningQuestion in topic.questions:
-		if question.text != prompt:
-			_seed(topic, question, 3, 3, 100)
-	story.refresh_player()
-	await story.open_map()
-	await story.select_level(level_id)
-	story.check(_card_topic() == "Тема: " + topic.title
-		and story.map_ui.level_card.learning_summary.text == topic.description
-		and _card_tags() == PackedStringArray(["Математика", "Счёт"]),
-		"The real map card explains the island's multiplication topic and retains its math badges")
-	await story.play_selected()
-	var question: LearningQuestion = story.battle.question
-	story.check(story.battle.question_topic() == topic and question.text == prompt
-		and question.correct_answer == product and story.battle_ui.prompt_label.text == prompt
-		and story.battle_ui.answers.buttons[story.battle.correct_slot].text == product,
-		"The real word problem and numeric answer match the independently calculated product")
-	var answers: BattleAnswers = story.battle_ui.answers
-	var distinct: Dictionary[String, bool] = {}
-	for button: Button in answers.buttons:
-		distinct[button.text] = true
-		story.check(button.text.is_valid_int() and answers.get_global_rect().encloses(button.get_global_rect()),
-			"Numeric options above twenty fit the actual answer controls")
-	story.check(distinct.size() == 3, "The word problem offers three different numeric options")
-	await story.capture("word-problem-numeric-answers")
-	await story.answer()
-	story.check(story.battle.state == Constants.BattleState.VICTORY,
-		"The displayed correct numeric answer is accepted through its real control")
+		await tests.it("replays a learned lesson using its own topic", func() -> void:
+			var forest: ZoneData = DR.zones["forest"]
+			var robots: ZoneData = DR.zones["robots"]
+			for level: CampaignLevelData in forest.levels:
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
+			PD.campaign.visited_zone_ids = [forest.id, robots.id]
+			PD.campaign.last_level_id = "robots_nouns"
+			for level: CampaignLevelData in robots.levels:
+				if level.topic != null:
+					for question: LearningQuestion in level.topic.questions:
+						_seed(level.topic, question, 5, 4, 100)
+			story.refresh_player()
+			var saved: Dictionary = PD.serialize()
+			PD.restore(saved)
+			tests.check(PD.serialize() == saved, "Loading learned material adds no next-topic or scheduling fields to the save")
+			await story.open_map()
+			await story.select_level("robots_nouns")
+			var assigned: LearningTopic = DR.level_by_id("robots_nouns").topic
+			tests.check(_card_topic() == assigned.title
+				and story.map_ui.level_card.learning_summary.text == assigned.description,
+				"Even when all local topics are learned, the card keeps the selected level's own topic")
+			await story.capture("learning-fixed-topic-replay")
+			await story.play_selected()
+			for index: int in 6:
+				tests.check(story.battle.question_topic() == assigned and assigned.questions.has(story.battle.question),
+					"A learned ordinary level keeps every question in its assigned topic, including the fifth")
+				await story.answer()
+		)
 
+	)
+	await tests.describe("Question controls", func() -> void:
+		await tests.it("accepts a word problem with numeric answers above twenty", func() -> void:
+			var level_id: String = "lab_math"
+			var prompt: String = "В девяти наборах по 7 карточек безопасности. Сколько карточек всего?"
+			var product: String = "63"
+			for previous: CampaignLevelData in DR.campaign.all_levels():
+				if previous.id == level_id:
+					break
+				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+			var topic: LearningTopic = DR.level_by_id(level_id).topic
+			# Previously learned questions make the representative word problem appear first,
+			# without changing the real authored pool or the live picker's state.
+			for question: LearningQuestion in topic.questions:
+				if question.text != prompt:
+					_seed(topic, question, 3, 3, 100)
+			story.refresh_player()
+			await story.open_map()
+			await story.select_level(level_id)
+			tests.check(_card_topic() == topic.title
+				and story.map_ui.level_card.learning_summary.text == topic.description
+				and _card_tags() == PackedStringArray(["Математика", "Счёт"]),
+				"The real map card explains the island's multiplication topic and retains its math badges")
+			await story.play_selected()
+			var question: LearningQuestion = story.battle.question
+			tests.check(story.battle.question_topic() == topic and question.text == prompt
+				and question.correct_answer == product and story.battle_ui.prompt_label.text == prompt
+				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == product,
+				"The real word problem and numeric answer match the independently calculated product")
+			var answers: BattleAnswers = story.battle_ui.answers
+			var distinct: Dictionary[String, bool] = {}
+			for button: Button in answers.buttons:
+				distinct[button.text] = true
+				tests.check(button.text.is_valid_int() and answers.get_global_rect().encloses(button.get_global_rect()),
+					"Numeric options above twenty fit the actual answer controls")
+			tests.check(distinct.size() == 3, "The word problem offers three different numeric options")
+			await story.capture("word-problem-numeric-answers")
+			await story.answer()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY,
+				"The displayed correct numeric answer is accepted through its real control")
+		)
 
-func _check_answer_and_correction() -> void:
-	var path: String = story.save_fixture()
-	var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
-	story.check(prepared == DR.learning_topics["forest_nouns"],
-		"The noun level explicitly assigns its learning topic in its resource")
-	await story.open_map()
-	await story.select_level("forest_nouns")
-	story.check(story.map_ui.level_card.learning_summary.text == prepared.description
-		and _card_topic() == "Тема: " + prepared.title, "The level card previews the exact prepared topic and its content description")
-	story.check(PD.player.topic_last_practiced_at.is_empty(), "Opening a topic card is not practice")
-	await story.play_selected()
-	story.check(story.battle.question_topic() == prepared, "Starting the battle uses the topic assigned to its level and shown on its card")
-	var question: LearningQuestion = story.battle.question
-	var original_options: Array[String] = story.battle.options.duplicate()
-	var wrong_slot: int = (story.battle.correct_slot + 1) % 3
-	var saved_text: String = FileAccess.get_file_as_string(path)
-	story.press(story.battle_ui.answers.buttons[wrong_slot])
-	story.check(story.battle_ui.prompt_label.text == question.text
-		and story.battle_ui.answers.buttons[story.battle.correct_slot].modulate == Color.WHITE,
-		"A mistake marks only the selected option without showing or highlighting the correct answer")
-	var saved: Dictionary = SD.read_progress_file(path)
-	story.check(story.battle.state == Constants.BattleState.RESOLVING
-		and saved.player.question_progress.is_empty() and PD.player.question_progress.is_empty()
-		and saved.player.topic_last_practiced_at.is_empty() and PD.player.topic_last_practiced_at.is_empty()
-		and FileAccess.get_file_as_string(path) == saved_text,
-		"An answer changes neither the player history nor the save file while the battle is running")
-	var local: Dictionary = story.battle.get_learning_progress()
-	var checked_at: int = local.question_progress[question.id].last_checked_at
-	story.check(checked_at > 0 and local.question_progress[question.id].shown_count == 1
-		and local.question_progress[question.id].correct_count == 0
-		and local.topic_last_practiced_at[prepared.id] == checked_at,
-		"The picker alone records the failed check and its source-topic practice date")
-	SB.answer_selected.emit(wrong_slot)
-	story.check(story.battle.get_learning_progress().question_progress[question.id].shown_count == 1
-		and FileAccess.get_file_as_string(path) == saved_text, "Duplicate answer input during playback cannot record another answer")
-	await story.battle_idle()
-	story.check(story.battle.question == question and not story.battle.answer_revealed
-		and story.battle.options == original_options and story.battle_ui.prompt_label.text == question.text
-		and story.battle_ui.answers.buttons[story.battle.correct_slot].modulate == Color.WHITE,
-		"A mistake keeps the same question and options for another attempt without revealing the answer")
-	story.check(story.battle_ui.prompt_label.tooltip_text == "0% · 0 из 1",
-		"The battle UI reads the picker's current history rather than the unmodified player profile")
-	await story.capture("learning-retry")
-	await story.answer()
-	local = story.battle.get_learning_progress()
-	story.check(story.battle.question != question and local.question_progress[question.id].shown_count == 1
-		and local.question_progress[question.id].correct_count == 0
-		and local.question_progress[question.id].last_checked_at == checked_at
-		and PD.player.question_progress.is_empty() and SD.read_progress_file(path).player.question_progress.is_empty(),
-		"A successful retry advances locally without replacing the failed first attempt or saving unfinished learning")
-	var before_restart: Dictionary = PD.player.serialize()
-	await _pause_action("RestartButton")
-	await story.battle_idle()
-	story.check(PD.player.serialize() == before_restart and story.battle.get_learning_progress().question_progress.is_empty(),
-		"Restarting an unfinished battle discards its local answers and starts from the last saved history")
-	story.check(story.battle.question_topic() == prepared,
-		"Restarting an unfinished battle keeps its level's assigned topic")
-	var missed: LearningQuestion = story.battle.question
-	var missed_topic: LearningTopic = story.battle.question_topic()
-	var actions: int = 0
-	while story.battle.state == Constants.BattleState.AWAITING_ANSWER and actions < 10:
-		await story.answer(false)
-		actions += 1
-	story.check(story.battle.state == Constants.BattleState.DEFEAT
-		and PD.player.question_progress[missed.id].shown_count == 1
-		and PD.player.question_progress[missed.id].correct_count == 0
-		and PD.player.question_progress.size() == 1,
-		"Defeat applies the picker's final history once, without the discarded attempt or corrections")
-	story.check(story.battle.level_data.topic == prepared,
-		"Defeat never changes the level's assigned topic")
-	story.check(not SD.read_progress_file(path).player.has("next_topic_id")
-		and not SD.read_progress_file(path).campaign.has("current_zone_id"),
-		"Fixed topic assignments require no next-topic or current-zone fields in the save")
-	var restored: PlayerData = PlayerData.new()
-	restored.restore(SD.read_progress_file(path).player, PD.campaign, DR.items, DR.skills)
-	story.check(restored.serialize().question_progress == PD.player.serialize().question_progress
-		and restored.topic_last_practiced_at == PD.player.topic_last_practiced_at,
-		"The saved final history restores with exactly the same counters and practice dates")
-	SD.enabled = false
-	var output: Array[String] = []
-	var exit_code: int = OS.execute(OS.get_executable_path(), PackedStringArray([
-		"--headless", "--quit-after", "6000", "--path", ProjectSettings.globalize_path("res://"),
-		"res://tests/game/campaign/practice_learning.tscn", "--", "--test-profile",
-		"--restore-learning-fixture=" + path, "--topic-id=" + missed_topic.id, "--question-id=" + missed.id]), output, true)
-	for line: String in output:
-		print(line)
-	story.check(exit_code == 0 and str(output).contains("PASS practice_learning"),
-		"A fresh process restores the history saved at battle completion")
-	var before_retry: Dictionary = PD.player.serialize()
-	await story.click(story.result_dialog().retry_button)
-	await story.battle_idle()
-	story.check(PD.player.serialize() == before_retry and story.battle.question_topic() == prepared,
-		"Retrying after defeat preserves history and uses the same assigned topic")
+		await tests.it("shows a Russian context with English answer choices", func() -> void:
+			var level_id: String = "lab_gaps"
+			var question_id: String = "lab_gaps_teacher"
+			var prompt: String = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
+			for previous: CampaignLevelData in DR.campaign.all_levels():
+				if previous.id == level_id:
+					break
+				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+			var topic: LearningTopic = DR.level_by_id(level_id).topic
+			for question: LearningQuestion in topic.questions:
+				if question.id != question_id:
+					_seed(topic, question, 3, 3, 100)
+			story.refresh_player()
+			await story.open_map()
+			await story.select_level(level_id)
+			tests.check(story.map_ui.level_card.learning_summary.text
+				== "Читай русские инструкции о защите, приборах и безопасном поведении. Выбирай английское слово для пропуска.",
+				"The map explains that context sentences are Russian and answer options are English")
+			await story.play_selected()
+			tests.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
+				and story.battle.question_topic().instruction == "Заполни пропуск английским словом",
+				"The battle displays the Russian context from a topic that explicitly requests an English word")
+			tests.check(story.battle.question.correct_answer == "teacher"
+				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == "teacher",
+				"The translated context retains the original question ID and English answer")
+			tests.check(story.battle_ui.prompt_label.get_line_count() > 1
+				and story.battle_ui.prompt_label.get_visible_line_count() == story.battle_ui.prompt_label.get_line_count(),
+				"The longer Russian context wraps without hiding any lines")
+			await story.capture("russian-context-english-answers")
+			await story.answer()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY
+				and PD.player.question_progress[question_id].correct_count == 1,
+				"The English answer is accepted through the real control and history uses the stable question ID")
+		)
 
+		await tests.it("shows a Russian quiz prompt with English answer choices", func() -> void:
+			var level_id: String = "lab_quiz"
+			var question_id: String = "lab_quiz_radiation_protection"
+			var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
+			var answer: String = "No, they do not remove radiation hazards"
+			for previous: CampaignLevelData in DR.campaign.all_levels():
+				if previous.id == level_id:
+					break
+				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+			var topic: LearningTopic = DR.level_by_id(level_id).topic
+			for question: LearningQuestion in topic.questions:
+				if question.id != question_id:
+					_seed(topic, question, 3, 3, 100)
+			story.refresh_player()
+			await story.open_map()
+			await story.select_level(level_id)
+			tests.check(story.map_ui.level_card.learning_summary.text.ends_with("Выбирай ответ на английском."),
+				"The quiz card explicitly describes English answer options")
+			await story.play_selected()
+			tests.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
+				and story.battle.question.correct_answer == answer,
+				"The safety quiz keeps its Russian question and stable ID with the correct English answer")
+			var russian_letters: RegEx = RegEx.create_from_string("[А-Яа-яЁё]")
+			for button: Button in story.battle_ui.answers.buttons:
+				tests.check(russian_letters.search(button.text) == null
+					and story.battle_ui.answers.get_global_rect().encloses(button.get_global_rect()),
+					"Every displayed quiz option is English and stays within the answer controls")
+			tests.check(story.battle_ui.answers.buttons[story.battle.correct_slot].text == answer,
+				"The full English safety answer appears on the real correct-answer control")
+			await story.capture("russian-quiz-english-answers")
+			await story.answer()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY
+				and PD.player.question_progress[question_id].correct_count == 1,
+				"The English quiz answer is accepted and records history under the original ID")
+		)
 
-func _check_victory_progress() -> void:
-	story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(10)], 0)
-	var other: LearningTopic = DR.learning_topics["space_nouns"]
-	_seed(other, other.questions[0], 10, 8, 100)
-	await story.open_map()
-	await story.select_level("forest_nouns")
-	await story.play_selected()
-	var before: Dictionary = PD.player.serialize()
-	await story.answer()
-	story.check(PD.player.serialize().question_progress == before.question_progress
-		and PD.player.topic_last_practiced_at == before.topic_last_practiced_at,
-		"Correct answers also remain local until the battle finishes")
-	await story.answer()
-	story.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
-		"The second correct answer finishes the single wave before learning history is committed")
-	var expected: PlayerData = PlayerData.new()
-	expected.set_learning_progress(story.battle.get_learning_progress())
-	story.check(PD.player.serialize().question_progress == expected.serialize().question_progress
-		and PD.player.topic_last_practiced_at == expected.topic_last_practiced_at
-		and PD.player.question_progress[other.questions[0].id].shown_count == 10
-		and PD.player.question_progress[other.questions[0].id].correct_count == 8
-		and PD.player.topic_last_practiced_at[other.id] == 100,
-		"Victory applies the complete picker result and preserves unrelated pre-battle history")
-
-
-func _check_unfinished_exit() -> void:
-	var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
-	await story.open_map()
-	await story.select_level("forest_nouns")
-	await story.play_selected()
-	await story.answer(false)
-	story.check(not story.battle.get_learning_progress().question_progress.is_empty()
-		and PD.player.question_progress.is_empty(), "An unfinished battle has local answers but no committed history")
-	await _pause_action("MapButton")
-	await story.until(func() -> bool:
-		return get_tree().current_scene is BaseLevel and not (get_tree().current_scene as BaseLevel).in_battle,
-		"The pause menu returns from the unfinished battle to the map")
-	story.check(PD.player.question_progress.is_empty() and PD.player.topic_last_practiced_at.is_empty(),
-		"Leaving an unfinished battle discards its answers instead of committing its progress")
-	story.map = get_tree().current_scene as BaseLevel
-	story.map_ui = story.map.ui as MapUI
-	story.map_canvas = story.map.get_node("%MapWorld") as MapCanvas
-	await story.select_level("forest_nouns")
-	story.check(_card_topic() == "Тема: " + prepared.title,
-		"Returning after an unfinished exit shows the level's same assigned topic")
-
-
-func _check_topic_feedback() -> void:
-	var topic: LearningTopic = DR.learning_topics["forest_nouns"]
-	var now: int = int(Time.get_unix_time_from_system())
-	_seed(topic, topic.questions[0], 10, 8, now - 8 * 86400)
-	PD.campaign.level_ratings["forest_nouns"] = 1
-	await story.open_map()
-	await story.select_level("forest_nouns")
-	var card: MapLevelCard = story.map_ui.level_card
-	var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
-	story.check(card.learning_summary.text == prepared.description and _card_topic() == "Тема: " + prepared.title,
-		"The card shows the level's assigned lesson instead of a generic zone label")
-	story.check(_card_tags() == PackedStringArray(["Английский", "Существительные"]),
-		"The prepared noun topic has separate subject and part-of-speech badges")
-	story.check(card.best_stars.value == 1, "Learning accuracy does not change the fixture's completion stars")
-	await story.capture("learning-topic-progress")
-	await story.click(card.close_button)
-	await story.select_level("forest_adjectives")
-	var adjectives: LearningTopic = DR.level_by_id("forest_adjectives").topic
-	story.check(_card_topic() == "Тема: " + adjectives.title and card.learning_summary.text == adjectives.description,
-		"Choosing the adjective level switches the card to that level's own topic")
-	story.check(_card_tags() == PackedStringArray(["Английский", "Прилагательные"]),
-		"The adjective level shows adjective badges rather than the previous noun topic's badges")
-	_check_card_layout()
-	await story.capture("learning-topic-card")
-	story.refresh_player()
-	await story.frames()
-	story.check(_card_topic() == "Тема: " + adjectives.title,
-		"A profile notification cannot replace the selected level's topic")
-	await story.click(card.close_button)
-	await story.select_level("forest_verbs")
-	story.check(not card.learning_summary.visible and card.learning_summary.text.is_empty()
-		and not card.learning_title.visible and card.learning_title.text.is_empty()
-		and not card.topic_tags.visible and _card_tags().is_empty(),
-		"Locked lesson cards do not reveal learning content or history")
+	)
+	await tests.finish()
 
 
 func _check_card_layout() -> void:
 	var card: MapLevelCard = story.map_ui.level_card
 	var bounds: Rect2 = card.get_global_rect()
-	story.check(bounds.encloses(card.learning_title.get_global_rect())
+	var topic_title: Label = card.learning_title if card.learning_title.visible else card.level_title
+	tests.check(bounds.encloses(topic_title.get_global_rect())
 		and bounds.encloses(card.learning_summary.get_global_rect())
 		and bounds.encloses(card.topic_tags.get_global_rect())
 		and bounds.encloses(card.play_button.get_global_rect()),
@@ -381,230 +579,25 @@ func _check_card_layout() -> void:
 	var outlines: Array[Color] = []
 	for child: Node in card.topic_tags.get_children():
 		var tag: TopicTag = child as TopicTag
-		story.check(card.topic_tags.get_global_rect().encloses(tag.get_global_rect()),
+		tests.check(card.topic_tags.get_global_rect().encloses(tag.get_global_rect()),
 			"Topic badges flow within the available card width")
 		var style: StyleBoxFlat = tag.get_theme_stylebox("normal") as StyleBoxFlat
-		if story.check(style != null and style.border_width_left == 2 and style.border_width_top == 2
+		if tests.check(style != null and style.border_width_left == 2 and style.border_width_top == 2
 			and style.border_width_right == 2 and style.border_width_bottom == 2
 			and style.corner_radius_top_left >= 20 and style.content_margin_left >= 16
 			and style.bg_color.a == 1.0 and style.border_color.a == 1.0,
 			"Each topic tag has a filled rounded badge with a visible outline and text padding"):
-			story.check(not fills.has(style.bg_color) and not outlines.has(style.border_color)
+			tests.check(not fills.has(style.bg_color) and not outlines.has(style.border_color)
 				and tag.get_theme_color("font_color").get_luminance() < 0.4,
 				"Different tags have different fill and outline colors with dark readable text")
 			fills.append(style.bg_color)
 			outlines.append(style.border_color)
 
 
-func _check_boss_pool() -> void:
-	story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)], 0)
-	var forest: ZoneData = DR.zones["forest"]
-	for level: CampaignLevelData in forest.levels:
-		if not level.is_boss:
-			PD.campaign.level_ratings[level.id] = 1
-	story.refresh_player()
-	await story.open_map()
-	await story.select_level("forest_boss")
-	story.check(_card_topic() == "Повторение тем зоны" and _card_tags() == PackedStringArray(["Повторение"])
-		and story.map_ui.level_card.learning_summary.text.contains("Случайные вопросы из всех тем этой зоны"),
-		"The boss card explains a random review of its zone, not a separate boss topic")
-	_check_card_layout()
-	await story.capture("learning-boss-card")
-	await story.play_selected()
-	var expected_ids: PackedStringArray = ["forest_nouns", "forest_adjectives", "forest_verbs", "forest_math", "forest_quiz", "forest_gaps"]
-	var source_ids: Dictionary[String, bool] = {}
-	for source: LearningTopic in story.battle.question_pool.values():
-		source_ids[source.id] = true
-	story.check(story.battle.level_data.topic == null and story.battle.question_pool.size() == 96 and source_ids.size() == 6
-		and source_ids.keys().all(func(id: String) -> bool: return expected_ids.has(id)),
-		"The actual boss receives a ready pool from all six ordinary zone topics and no synthetic boss topic")
-	var source: LearningTopic = story.battle.question_topic()
-	var question: LearningQuestion = story.battle.question
-	story.check(expected_ids.has(source.id) and source.questions.has(question),
-		"The displayed boss question belongs to one of the six ordinary lessons in this zone")
-	for option: String in story.battle.options:
-		story.check(source.questions.any(func(candidate: LearningQuestion) -> bool: return candidate.correct_answer == option),
-			"Boss answer options come from the question's own full source topic")
-	await story.answer()
-	story.check(story.battle.state == Constants.BattleState.VICTORY and story.battle.waves_completed == 1
-		and PD.campaign.is_zone_completed(forest) and PD.campaign.level_ratings["forest_boss"] == 3,
-		"A correct answer from the mixed zone pool completes the prepared wave and awards the boss's three stars")
-	story.check(not PD.player.topic_last_practiced_at.has("forest_review")
-		and PD.player.topic_last_practiced_at.size() == 1 and PD.player.topic_last_practiced_at.has(source.id)
-		and PD.player.question_progress[question.id].correct_count == 1,
-		"The boss answer updates its actual source topic and question rather than creating a separate boss history")
-	var pool: Dictionary[LearningQuestion, LearningTopic] = story.battle.question_pool.duplicate()
-	await story.click(story.result_dialog().retry_button)
-	await story.battle_idle()
-	story.check(story.battle.question_pool == pool,
-		"A retry after the boss victory repeats the same zone pool, not topics from another zone")
-	await _pause_action("RestartButton")
-	await story.battle_idle()
-	story.check(story.battle.question_pool == pool,
-		"Restarting a boss rebuilds the same ready question pool")
-	await story.capture("learning-boss-question")
-
-
-func _check_level_replay() -> void:
-	var forest: ZoneData = DR.zones["forest"]
-	var robots: ZoneData = DR.zones["robots"]
-	for level: CampaignLevelData in forest.levels:
-		PD.campaign.level_ratings[level.id] = 3
-	PD.campaign.visited_zone_ids = [forest.id, robots.id]
-	PD.campaign.last_level_id = "robots_nouns"
-	for level: CampaignLevelData in robots.levels:
-		if level.topic != null:
-			for question: LearningQuestion in level.topic.questions:
-				_seed(level.topic, question, 5, 4, 100)
-	story.refresh_player()
-	var saved: Dictionary = PD.serialize()
-	PD.restore(saved)
-	story.check(PD.serialize() == saved, "Loading learned material adds no next-topic or scheduling fields to the save")
-	await story.open_map()
-	await story.select_level("robots_nouns")
-	var assigned: LearningTopic = DR.level_by_id("robots_nouns").topic
-	story.check(_card_topic() == "Тема: " + assigned.title
-		and story.map_ui.level_card.learning_summary.text == assigned.description,
-		"Even when all local topics are learned, the card keeps the selected level's own topic")
-	await story.capture("learning-fixed-topic-replay")
-	await story.play_selected()
-	for index: int in 6:
-		story.check(story.battle.question_topic() == assigned and assigned.questions.has(story.battle.question),
-			"A learned ordinary level keeps every question in its assigned topic, including the fifth")
-		await story.answer()
-
-
-func _check_codex_topics() -> void:
-	var topic: LearningTopic = DR.learning_topics["forest_nouns"]
-	var untouched: LearningTopic = DR.learning_topics["forest_adjectives"]
-	var started: LearningTopic = DR.learning_topics["forest_verbs"]
-	var single: LearningTopic = DR.learning_topics["forest_math"]
-	var locked: LearningTopic = DR.learning_topics["ocean_nouns"]
-	var now: int = int(Time.get_unix_time_from_system())
-	PD.campaign.level_ratings["forest_nouns"] = 1
-	PD.campaign.level_ratings["forest_adjectives"] = 1
-	PD.campaign.level_ratings["forest_verbs"] = 1
-	_seed(topic, topic.questions[0], 10, 8, now - 9 * 86400)
-	_seed(topic, topic.questions[1], 2, 1, now - 8 * 86400)
-	for question: LearningQuestion in started.questions:
-		_seed(started, question, 5, 4, now)
-	_seed(single, single.questions[0], 1, 1, now)
-	_seed(locked, locked.questions[0], 1, 1, now - 8 * 86400)
-	await story.open_map()
-	var before: Dictionary = PD.serialize()
-	await story.click(story.map_ui.codex_button)
-	var codex: BaseDialog = story.map.dialog_manager.current_dialog
-	if not story.check(codex != null and get_tree().paused, "The map opens the codex through its modal manager"):
-		return
-	var entry_scroll: ScrollContainer = codex.get_node("%EntryScroll") as ScrollContainer
-	story.check(entry_scroll.is_ancestor_of(codex.get_node("%EnemyPortrait"))
-		and entry_scroll.is_ancestor_of(codex.get_node("%EnemyStats"))
-		and entry_scroll.is_ancestor_of(codex.get_node("%EnemyName"))
-		and entry_scroll.is_ancestor_of(codex.get_node("%EnemyDescription"))
-		and entry_scroll.is_ancestor_of(codex.get_node("%Skills"))
-		and entry_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
-		"The enemy portrait, stats, description and skills share one scroll without nested text or skill scrolling")
-	var tabs: TabContainer = codex.get_node("%Tabs") as TabContainer
-	story.check(tabs.current_tab == 0 and tabs.get_tab_title(0) == "Противники" and tabs.get_tab_title(1) == "Темы",
-		"The codex keeps enemies on its first tab and has a separate learning topics tab")
-	var panel: StyleBoxFlat = tabs.get_theme_stylebox("panel") as StyleBoxFlat
-	story.check(panel != null and panel.corner_radius_top_left > 0
-		and panel.corner_radius_top_left == panel.corner_radius_top_right
-		and panel.corner_radius_top_left == panel.corner_radius_bottom_left
-		and panel.corner_radius_top_left == panel.corner_radius_bottom_right,
-		"Both codex pages share a background with four equally rounded corners")
-	await _select_tab(tabs, 1)
-	var row: LearningTopicRow = _topic_row(codex, topic.id)
-	if story.check(row != null and row.is_visible_in_tree(), "The topics tab includes the current campaign's learning topic"):
-		story.check(row.title.text == "Лесная тропинка"
-			and row.answers.text == "9 из 12 (75%)"
-			and row.questions.text == str(topic.questions.size()) and row.status.text == "В процессе"
-			and row.status.theme_type_variation == &"CatalogStatusLearning",
-			"A topic card shows total questions and one correct-answer cell with the percentage in parentheses")
-		var entries: VBoxContainer = codex.get_node("%TopicEntries") as VBoxContainer
-		story.check(is_equal_approx(row.size.x, entries.size.x)
-			and row.get_theme_stylebox("panel") is StyleBoxFlat,
-			"Each topic is a full-width card using the shared catalog panel style")
-		story.check(row.title.get_global_rect().end.x <= row.questions.global_position.x
-			and row.questions.get_global_rect().end.x <= row.answers.global_position.x
-			and row.answers.get_global_rect().end.x <= row.status.global_position.x
-			and row.get_global_rect().encloses(row.title.get_global_rect())
-			and row.get_global_rect().encloses(row.status.get_global_rect())
-			and row.get_global_rect().encloses(row.questions.get_global_rect())
-			and row.get_global_rect().encloses(row.answers.get_global_rect()),
-			"All columns and the status fit inside their card without overlap")
-		var badge: StyleBoxFlat = row.status.get_theme_stylebox("normal") as StyleBoxFlat
-		story.check(badge != null and badge.corner_radius_top_left > 0
-			and badge.bg_color.r > badge.bg_color.b
-			and row.status.size.y < row.size.y and row.status.size.x < 320.0,
-			"An in-progress status is a compact rounded yellow badge rather than a full-cell background")
-		var questions_heading: Label = codex.get_node("%QuestionsHeading") as Label
-		var answers_heading: Label = codex.get_node("%AnswersHeading") as Label
-		var status_heading: Label = codex.get_node("%StatusHeading") as Label
-		story.check(answers_heading.text == "Правильных ответов"
-			and questions_heading.text == "Вопросов"
-			and status_heading.text == "Статус"
-			and is_equal_approx(questions_heading.global_position.x, row.questions.global_position.x)
-			and is_equal_approx(answers_heading.global_position.x, row.answers.global_position.x)
-			and is_equal_approx(status_heading.global_position.x, row.status.global_position.x),
-			"The question count, combined correct-answer column and status line up with their headings")
-	var empty: LearningTopicRow = _topic_row(codex, untouched.id)
-	if story.check(empty != null, "The codex includes available topics without any independent answers"):
-		story.check(empty.title.text == "Большие и маленькие"
-			and empty.answers.text == "—" and empty.answers.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
-			and empty.questions.text == str(untouched.questions.size()) and empty.status.text == "В процессе"
-			and empty.status.theme_type_variation == &"CatalogStatusLearning"
-			and empty.answers.tooltip_text == "Нет ответов"
-			and empty.accessibility_name.contains("нет ответов"),
-			"Available topics without answers are in progress with a yellow badge and a centered dash")
-		if row != null:
-			story.check(is_equal_approx(row.size.x, empty.size.x)
-				and is_equal_approx(row.answers.global_position.x, empty.answers.global_position.x),
-				"Card widths and numeric columns remain aligned across topics with different titles and history")
-	var reinforced: LearningTopicRow = _topic_row(codex, started.id)
-	if story.check(reinforced != null, "The codex includes a topic with repeated checks of every question"):
-		story.check(reinforced.status.text == "Выучено" and reinforced.status.theme_type_variation == &"CatalogStatusLearned"
-			and reinforced.questions.text == str(started.questions.size())
-			and reinforced.answers.text == "%d из %d (80%%)" % [4 * started.questions.size(), 5 * started.questions.size()],
-			"A reinforced topic shows correct answers out of all attempts with the percentage in the same cell")
-	var one_answer: LearningTopicRow = _topic_row(codex, single.id)
-	if story.check(one_answer != null, "The codex includes a topic with just one correct answer"):
-		story.check(one_answer.answers.text == "1 из 1 (100%)"
-			and one_answer.questions.text == str(single.questions.size()) and one_answer.status.text == "В процессе",
-			"One correct answer does not claim a whole topic is well reinforced")
-	var hidden: LearningTopicRow = _topic_row(codex, locked.id)
-	if story.check(hidden != null, "The codex reserves a concealed entry for a locked campaign topic"):
-		story.check(hidden.title.text == "???" and not hidden.answers.visible
-			and hidden.status.visible and not hidden.questions.visible
-			and hidden.answers.text.is_empty()
-			and hidden.status.text == "Закрыта" and hidden.questions.text.is_empty()
-			and hidden.status.theme_type_variation == &"CatalogStatusLocked"
-			and hidden.answers.tooltip_text.is_empty() and hidden.accessibility_name == "???, Закрыта",
-			"A locked topic shows question marks and its closed status without leaking statistics")
-		if row != null:
-			story.check(is_equal_approx(hidden.status.global_position.x, row.status.global_position.x),
-				"The closed status stays in the same last column when numeric cells are hidden")
-	var locally_locked: LearningTopicRow = _topic_row(codex, "forest_quiz")
-	story.check(locally_locked != null and locally_locked.title.text == "???" and locally_locked.status.text == "Закрыта",
-		"A topic stays concealed until its assigned level opens, even inside an already available zone")
-	story.check(_topic_row(codex, "english_basics") == null and _topic_row(codex, "forest_nouns_master") == null
-		and _topic_row(codex, "forest_review") == null,
-		"The codex includes only assigned level topics, not library variants or a separate boss topic")
-	var scroll: ScrollContainer = codex.get_node("%TopicsScroll") as ScrollContainer
-	story.check(scroll.get_v_scroll_bar().max_value > scroll.size.y, "The full topics catalog remains vertically scrollable")
-	await story.capture("learning-codex-topics")
-	await _select_tab(tabs, 0)
-	story.check((codex.get_node("%EnemyName") as Label).text == "???", "Switching tabs preserves enemy discovery concealment")
-	await story.capture("learning-codex-enemies")
-	await story.click(codex.get_node("%CloseButton") as Button)
-	story.check(not story.map.dialog_manager.is_open and not get_tree().paused and PD.serialize() == before,
-		"Browsing both codex tabs changes no learning or campaign state and returns control to the map")
-
-
 func _select_tab(tabs: TabContainer, index: int) -> void:
 	var bar: TabBar = tabs.get_tab_bar()
 	await story.click_at(bar.get_global_transform_with_canvas() * bar.get_tab_rect(index).get_center())
-	story.check(tabs.current_tab == index, "A real tab click selects the requested codex page")
+	tests.check(tabs.current_tab == index, "A real tab click selects the requested codex page")
 
 
 func _topic_row(codex: BaseDialog, topic_id: String) -> LearningTopicRow:
@@ -616,41 +609,16 @@ func _topic_row(codex: BaseDialog, topic_id: String) -> LearningTopicRow:
 	return null
 
 
-func _check_fresh_process(path: String, topic_id: String, question_id: String) -> void:
-	var allowed: String = ProjectSettings.globalize_path("res://temp/ui-review/save-fixtures/")
-	if not story.check(path.begins_with(allowed) and path.get_file().begins_with("story_")
-		and path.simplify_path() == path and DR.learning_topics.has(topic_id)
-		and DR.learning_topics[topic_id].has_question(question_id), "Child reads only an explicit isolated learning fixture"):
-		return
-	PD.restore(SD.read_progress_file(path))
-	story.check(PD.player.question_progress.has(question_id) and PD.player.question_progress[question_id].shown_count == 1
-		and PD.player.question_progress[question_id].correct_count == 0
-		and PD.player.question_progress[question_id].last_checked_at > 0, "A fresh process retains the missed check, not a successful correction")
-	await story.open_map()
-	await story.select_level("forest_nouns")
-	story.check(_card_topic() == "Тема: Лесная тропинка"
-		and DR.level_by_id("forest_nouns").topic.id == topic_id,
-		"A fresh process shows the same fixed level topic despite its restored answer history")
-	await story.click(story.map_ui.level_card.close_button)
-	await story.click(story.map_ui.codex_button)
-	var codex: BaseDialog = story.map.dialog_manager.current_dialog
-	if story.check(codex != null, "A fresh process can open the codex with restored learning history"):
-		await _select_tab(codex.get_node("%Tabs") as TabContainer, 1)
-		var row: LearningTopicRow = _topic_row(codex, topic_id)
-		story.check(row.answers.text == "0 из 1 (0%)",
-			"The codex restores the missed first attempt without counting retries")
-		await story.click(codex.get_node("%CloseButton") as Button)
-
-
 func _pause_action(button_name: String) -> void:
 	await story.click(story.battle_ui.menu_button)
 	var pause: BaseDialog = story.battle.dialog_manager.current_dialog
-	if story.check(pause != null and get_tree().paused, "The actual pause menu opens"):
+	if tests.check(pause != null and get_tree().paused, "The actual pause menu opens"):
 		await story.click(pause.get_node("%" + button_name) as Button)
 
 
 func _card_topic() -> String:
-	return story.map_ui.level_card.learning_title.text
+	var card: MapLevelCard = story.map_ui.level_card
+	return card.learning_title.text if card.learning_title.visible else card.level_title.text
 
 
 func _card_tags() -> PackedStringArray:

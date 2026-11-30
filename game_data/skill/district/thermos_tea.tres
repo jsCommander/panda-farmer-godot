@@ -1,18 +1,21 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_heal_1.tres" id="heal"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="art"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_2.tres" id="progression_2"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_3.tres" id="progression_3"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_4.tres" id="progression_4"]
+
 [resource]
 script = ExtResource("data")
 id = "district_thermos_tea"
 display_name = "Чай из термоса"
 rarity = 1
 archetypes = Array[int]([2, 5])
-description = "Глотни горячего чая у подъезда и восстанови здоровье."
-price = 260
+description = "Лечит и очищает самого раненого союзника, затем укрепляет обе его защиты на следующее попадание соответствующего типа."
 slot = ExtResource("slot")
 effect_type = 3
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("heal")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4")])

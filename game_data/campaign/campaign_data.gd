@@ -12,7 +12,7 @@ class_name CampaignData extends BaseGameData
 @export var owned_item_ids: Array[String] = []
 @export var unlocked_skill_ids: Array[String] = []
 @export var owned_skill_ids: Array[String] = []
-@export var level_ratings: Dictionary[String, int] = {}
+@export var level_ratings: Dictionary[String, Constants.LevelState] = {}
 @export var last_level_id: String = ""
 
 # --- Public ---
@@ -130,15 +130,17 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 		if slot.skill != null and slot.accepts(slot.skill) and not owned_skill_ids.has(slot.skill.id):
 			owned_skill_ids.append(slot.skill.id)
 	for skill: SkillData in skills.values():
-		if skill.ordinary_attack and skill.price == 0 \
-				and ProgressionUtils.requirement(skill, self).is_empty() \
+		if (skill.ordinary_attack or skill.slot != null) \
+				and not skill.legacy_only and ProgressionUtils.requirement(skill, self).is_empty() \
 				and not owned_skill_ids.has(skill.id):
 			owned_skill_ids.append(skill.id)
-	var defaults: Dictionary[String, int] = level_ratings.duplicate()
+	var defaults: Dictionary[String, Constants.LevelState] = level_ratings.duplicate()
 	var ratings: Dictionary = SaveUtils.dictionary(data.get("level_ratings", defaults))
 	level_ratings.clear()
 	for level: CampaignLevelData in all_levels():
-		level_ratings[level.id] = SaveUtils.safe_int(ratings.get(level.id), defaults.get(level.id, 0), 0, 3)
+		level_ratings[level.id] = SaveUtils.safe_int(ratings.get(level.id),
+			defaults.get(level.id, Constants.LevelState.UNLOCKED),
+			Constants.LevelState.UNLOCKED, Constants.LevelState.GOLD) as Constants.LevelState
 	refresh_unlocks(items, skills)
 	# Optional in older saves: only newly earned unlocks need a presentation.
 	pending_zone_reveal_ids = SaveUtils.known_ids(data.get("pending_zone_reveal_ids", []), zone_ids)
@@ -162,12 +164,13 @@ func serialize() -> Dictionary:
 		"level_ratings": level_ratings.duplicate(), "last_level_id": last_level_id}
 
 
-func record_level_result(level_id: String, stars: int) -> void:
+func record_level_result(level_id: String, rating: Constants.LevelState) -> void:
 	var locked_zones: Array[int] = []
 	for index: int in range(1, zones.size()):
 		if not is_zone_unlocked(index):
 			locked_zones.append(index)
-	level_ratings[level_id] = CampaignBalance.best_rating(level_ratings.get(level_id, 0), stars)
+	level_ratings[level_id] = CampaignBalance.best_rating(
+		level_ratings.get(level_id, Constants.LevelState.UNLOCKED), rating)
 	last_level_id = level_id
 	for index: int in locked_zones:
 		if is_zone_unlocked(index):
@@ -206,13 +209,17 @@ func incomplete_zone_before(index: int) -> ZoneData:
 
 
 func is_level_unlocked(id_to_find: String) -> bool:
-	return CampaignBalance.is_level_unlocked(id_to_find, zones, level_ratings)
+	return level_state(id_to_find) != Constants.LevelState.LOCKED
+
+
+func level_state(level_id: String) -> Constants.LevelState:
+	return CampaignBalance.level_state(level_id, zones, level_ratings)
 
 
 func is_zone_completed(zone: ZoneData) -> bool:
 	if zone == null:
 		return false
 	for level: CampaignLevelData in zone.levels:
-		if level.is_boss and level_ratings.get(level.id, 0) > 0:
+		if level.is_boss and level_ratings.get(level.id, Constants.LevelState.UNLOCKED) >= Constants.LevelState.COMPLETED:
 			return true
 	return false

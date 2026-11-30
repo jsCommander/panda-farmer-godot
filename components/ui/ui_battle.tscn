@@ -233,7 +233,7 @@ theme_override_font_sizes/font_size = 24
 [node name="WeakStatus" type="HBoxContainer" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="2" unique_id=1768214912]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Ослабление силы или интеллекта"
+accessibility_name = "Ослабление силы или интеллекта"
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus" index="0" unique_id=1543584533]

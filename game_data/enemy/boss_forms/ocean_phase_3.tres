@@ -5,23 +5,22 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ocean/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/deep_pressure.tres" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="form_transition_particle"]
 [resource]
 script = ExtResource("data")
 zone_id = "ocean"
 role = 3
-money_reward = 18
+money_reward = 125
 arrival_particle = ExtResource("form_transition_particle")
 id = "ocean_phase_3"
 display_name = "Кракен глубин · форма 3"
-description = "Огромный кракен с крепкой физической защитой. Каждая вторая атака давлением глубин снижает силу цели."
-max_health = 37
+description = "Огромный кракен с крепкой физической защитой. Каждая атака давлением глубин снижает силу цели."
+max_health = 56
 strength = 6
 magic = 4
 physical_defense = 4
 magic_defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

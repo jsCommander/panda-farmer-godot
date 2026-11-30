@@ -8,10 +8,10 @@
 [resource]
 script = ExtResource("data")
 id = "mage_coral_surge_current"
-display_name = "Бурное течение"
-kind = 4
-magnitude = 0.3
-duration = 2
+display_name = "Периодический урон"
+kind = 3
+magnitude = 0.5
+duration = 1
 damage_type = 1
 damage_symbol = 6
 particle_scene = ExtResource("presentation_particle_scene")
@@ -19,3 +19,6 @@ particle_texture = ExtResource("presentation_particle_texture")
 tick_scene = ExtResource("presentation_tick_scene")
 tick_texture = ExtResource("presentation_particle_texture")
 tick_sfx = 0
+target = 0
+modified_stat = 0
+modifier_sign = -1

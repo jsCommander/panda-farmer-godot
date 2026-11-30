@@ -22,6 +22,5 @@ func _on_resized() -> void:
 
 func display(current: int, maximum: int) -> void:
 	value_label.text = str(current)
-	tooltip_text = "Здоровье: %d из %d" % [current, maximum]
-	accessibility_name = tooltip_text
+	accessibility_name = "Здоровье: %d из %d" % [current, maximum]
 	reset_size()

@@ -78,12 +78,6 @@ func _on_battle_started() -> void:
 func _on_question_changed(battle: BattleLevel) -> void:
 	_current_question = battle.question
 	_show_question(battle.answer_revealed)
-	var progress: Dictionary = battle.get_learning_progress()
-	var history: QuestionProgress = progress.question_progress.get(battle.question.id)
-	prompt_label.tooltip_text = LearningText.accuracy(history.shown_count, history.correct_count) if history != null else "Нет ответов"
-	var source: LearningTopic = battle.question_topic()
-	if source != null and battle.level_data.is_boss:
-		prompt_label.tooltip_text = "Повторение · %s\n%s" % [source.title, prompt_label.tooltip_text]
 
 
 func _on_battle_changed(battle: BattleLevel) -> void:

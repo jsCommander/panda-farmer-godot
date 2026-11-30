@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bxqgmhkcyxgrq"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_3d6vq"]
-[ext_resource type="Resource" path="res://game_data/item/ocean/shell_helmet.tres" id="7_x6akl"]
-[ext_resource type="Resource" path="res://game_data/skill/ocean/ocean_call.tres" id="zone_skill"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/shell_helmet.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_1.tres" id="w1"]
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Сундуки сокровищ"
 description = "Закрепляем сложение и вычитание в пределах двадцати на простых примерах в одно действие."
 background_texture = ExtResource("background")
-reward_money = 50
+reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("6_3d6vq")]([ExtResource("7_x6akl")])
-three_star_unlocks = Array[ExtResource("6_3d6vq")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "ocean_math"

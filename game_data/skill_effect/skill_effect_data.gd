@@ -2,7 +2,7 @@ class_name SkillEffectData extends BaseGameData
 
 # --- Enums ---
 
-enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, HINT, MODIFY_STAT, SUMMON, ADD_STAT }
+enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, HINT, MODIFY_STAT, SUMMON, ADD_STAT, CLEANSE }
 enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPONENTS, PET, ALL_ALLIES, ALLY }
 enum DamageType { PHYSICAL, MAGICAL }
 
@@ -21,7 +21,7 @@ enum DamageType { PHYSICAL, MAGICAL }
 @export var target: Target = Target.OPPONENT
 ## Damage multiplier, recipient max-HP fraction, percentage/flat modifier or shield count.
 @export_range(0.1, 100.0, 0.1) var magnitude: float = 1.0
-## -1 is a permanent stat effect; positive values count turns or charges.
+## -1 is a permanent stat effect; positive values count periodic ticks or action charges.
 @export_range(-1, 100) var duration: int = 0
 @export var damage_type: DamageType = DamageType.PHYSICAL
 ## Presentation only; DEFAULT uses the effect kind and physical/magical calculation.
@@ -71,7 +71,7 @@ func is_debuff() -> bool:
 func status_key() -> int:
 	if changes_stat():
 		return (200 if kind == Kind.ADD_STAT else 100) + int(modified_stat) * 2 + (1 if modifier_sign > 0 else 0)
-	return int(kind) + int(damage_type) * 1000
+	return int(kind)
 
 
 func validate() -> PackedStringArray:
@@ -96,8 +96,10 @@ func validate() -> PackedStringArray:
 		errors.append("Lasting effects need a duration: " + id)
 	if duration == -1 and not changes_stat():
 		errors.append("Only stat effects can be permanent: " + id)
-	if kind in [Kind.SHIELD, Kind.SUMMON, Kind.FREEZE, Kind.REFLECT, Kind.HINT] and target != Target.SELF:
+	if kind in [Kind.SUMMON, Kind.FREEZE, Kind.REFLECT, Kind.HINT] and target != Target.SELF:
 		errors.append("This effect must target the caster: " + id)
+	if kind in [Kind.SHIELD, Kind.CLEANSE] and target not in [Target.SELF, Target.PET, Target.ALL_ALLIES, Target.ALLY]:
+		errors.append("Shield and cleansing effects require an allied recipient: " + id)
 	if changes_stat() and (modified_stat == Constants.CombatStat.NONE
 			or not Constants.CombatStat.values().has(modified_stat) or modifier_sign not in [-1, 1]):
 		errors.append("Stat modifier requires strength, intellect or a defense, with sign -1 or +1: " + id)

@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/elemental.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/elemental.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/lava/slag_fist.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "lava_elemental"
 zone_id = "lava"
+money_reward = 4
 display_name = "Лавовый элементаль"
-description = "Каждая вторая атака — усиленный удар базальтовым кулаком. Магическая защита слаба."
+description = "Каждая атака — усиленный удар базальтовым кулаком. Магическая защита слаба."
 max_health = 32
 strength = 9
 magic = 2
@@ -20,4 +20,4 @@ magic_defense = 2
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

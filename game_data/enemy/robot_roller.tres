@@ -7,20 +7,20 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/self_repair.tres" id="skill"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/robot_roller.png" id="down"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [resource]
 script = ExtResource("data")
 role = 2
 defeated_texture = ExtResource("down")
 zone_id = "robots"
+money_reward = 1
 id = "robot_roller"
 display_name = "Гусеничный робот"
-description = "Гусеничная броня защищает от ударов, но не от магии. Каждая вторая атака восстанавливает ему 10% максимального здоровья."
+description = "Гусеничная броня защищает от ударов, но не от магии. Каждая атака восстанавливает ему 10% максимального здоровья."
 max_health = 18
 strength = 2
 magic = 1
 physical_defense = 4
 magic_defense = 0
-skills = Array[ExtResource("skill_type")]([ExtResource("basic"), ExtResource("skill")])
+skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")

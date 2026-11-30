@@ -2,7 +2,7 @@
 
 Default (also --all): import, grouped stories and persistence/dev-console/exit
 safety checks. --scene tests/game/battle/play_combat.tscn checks only that scene.
-Use --scene with --user-arg=--particles-only for a scene's targeted particle mode.
+Use --scene with --user-arg=--test=<full name> to select one declared test.
 Scenes remain directly runnable with Godot, without this optional log checker.
 """
 
@@ -103,7 +103,7 @@ class GodotDiagnosticsTest(unittest.TestCase):
             self.assertEqual(diagnostics(imported.stdout), [], f"Import produced diagnostics; see {log}")
             print(f"  import: {monotonic() - started:.2f}s", flush=True)
             stories = [path.relative_to(ROOT).as_posix()
-                       for directory in ("content", "campaign", "battle", "utils", "journey")
+                       for directory in ("content", "campaign", "battle", "presentation", "utils", "journey")
                        for path in sorted((ROOT / "tests/game" / directory).glob("*.tscn"))]
             cases.extend([
                 ("map-menu-exit", ["res://tests/game/shutdown_test.tscn"], [], r"Shutdown: [1-9]\d* checks, 0 failures"),
@@ -118,8 +118,9 @@ class GodotDiagnosticsTest(unittest.TestCase):
             path = ROOT / relative.removeprefix("res://")
             self.assertTrue(path.is_file() and path.suffix == ".tscn", f"Missing scenario: {relative}")
             name = path.parent.name + "-" + path.stem
-            cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], SCENE_ARGUMENTS,
-                          rf"PASS {re.escape(path.stem)}: [1-9]\d* checks, 0 failures"))
+            summary = (rf"LIST {re.escape(path.stem)}: [1-9]\d* tests" if "--list-tests" in SCENE_ARGUMENTS else
+                       rf"PASS {re.escape(path.stem)}: [1-9]\d* tests, 0 failed; [1-9]\d* assertions, 0 failures")
+            cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], SCENE_ARGUMENTS, summary))
         def run_case(arguments: list[str], user_arguments: list[str]) -> tuple[subprocess.CompletedProcess[str], float]:
             started = monotonic()
             command = [executable, "--headless", "--path", str(ROOT), *arguments, "--", "--test-profile", *user_arguments]

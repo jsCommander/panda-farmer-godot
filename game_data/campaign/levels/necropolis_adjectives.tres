@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cr6mdxrppbe3i"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_lu1l1"]
-[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_staff.tres" id="7_fgdw2"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/caustic_spores.tres" id="zone_skill"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_staff.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_1.tres" id="w1"]
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Свет и тени"
 description = "Описываем Некрополь: тёмный, яркий, старый, тихий и холодный."
 background_texture = ExtResource("background")
-reward_money = 60
+reward_money = 5
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
-two_star_unlocks = Array[ExtResource("6_lu1l1")]([ExtResource("7_fgdw2")])
-three_star_unlocks = Array[ExtResource("6_lu1l1")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "necropolis_adjectives"

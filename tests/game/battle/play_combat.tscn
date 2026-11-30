@@ -1,9 +1,8 @@
 [gd_scene load_steps=3 format=3]
 [ext_resource type="Script" path="res://tests/game/battle/play_combat.gd" id="story"]
-[ext_resource type="Script" path="res://tests/game/support/scenario_fixture.gd" id="fixture"]
+[ext_resource type="PackedScene" path="res://tests/game/support/scenario_fixture.tscn" id="fixture"]
 [node name="play_combat" type="Node"]
 process_mode = 3
 script = ExtResource("story")
-[node name="Fixture" type="Node" parent="."]
+[node name="Fixture" parent="." instance=ExtResource("fixture")]
 unique_name_in_owner = true
-script = ExtResource("fixture")

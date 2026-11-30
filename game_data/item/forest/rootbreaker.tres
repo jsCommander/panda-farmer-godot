@@ -10,7 +10,6 @@ rarity = 0
 archetypes = Array[int]([0, 1])
 description = "Крепкая дубинка из упрямого корня. Добавляет силы, чтобы обычные удары и физические навыки били больнее."
 slot = 1
-price = 60
 texture = ExtResource("art")
 offset = Vector2(21.1538, 24.0769)
 item_scale = Vector2(0.52, 0.52)

@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_3.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="arrival"]
 [resource]
@@ -13,15 +12,15 @@ id = "lava_phase_3"
 zone_id = "lava"
 role = 3
 display_name = "Сердце вулкана · извержение"
-description = "Лавовый гейзер чередует удары кулаками с пепельным вихрем. Вихрь обжигает панду и питомца и снижает магическую защиту одной цели."
-max_health = 57
+description = "Лавовый гейзер использует пепельный вихрь. Вихрь обжигает панду и питомца и снижает магическую защиту одной цели."
+max_health = 86
 strength = 10
 magic = 6
 physical_defense = 8
 magic_defense = 4
-money_reward = 32
+money_reward = 230
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
 arrival_particle = ExtResource("arrival")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

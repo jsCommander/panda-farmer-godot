@@ -45,7 +45,7 @@ func _on_player_changed() -> void:
 
 func _on_save_failed(reason: String) -> void:
 	save_error.text = "Не удалось сохранить прогресс"
-	save_error.tooltip_text = reason
+	save_error.accessibility_description = reason
 	save_error_plate.show()
 
 # --- Public ---

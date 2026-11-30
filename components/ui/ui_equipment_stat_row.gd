@@ -18,9 +18,9 @@ func configure(stat_name: String, texture: Texture2D, current: int, delta: int, 
 	value_label.accessibility_name = "%s сейчас: %s" % [stat_name, value_label.text] if known \
 		else "%s сейчас: %s · бонус неизвестен" % [stat_name, value_label.text]
 	change_label.accessibility_name = "%s: изменение %s" % [stat_name, change_label.text]
-	tooltip_text = value_label.accessibility_name
+	accessibility_name = value_label.accessibility_name
 	if known and delta != 0:
-		tooltip_text += " · изменение: %+d" % delta
+		accessibility_name += " · изменение: %+d" % delta
 	var color_name: StringName = &"unchanged"
 	if known and delta != 0:
 		color_name = &"increase" if delta > 0 else &"decrease"

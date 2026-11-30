@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="content"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/lab.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/learning/topics/lab_nouns.tres" id="topic"]
-[ext_resource type="Resource" path="res://game_data/item/lab/sample_tongs.tres" id="item"]
-[ext_resource type="Resource" path="res://game_data/skill/lab/sample_tap.tres" id="skill"]
+[ext_resource type="Resource" path="res://game_data/item/lab/sample_tongs.tres" id="gold_reward"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lab_1.tres" id="w1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lab_2.tres" id="w2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lab_3.tres" id="w3"]
@@ -18,8 +16,7 @@ id = "lab_nouns"
 display_name = "Что в лаборатории?"
 description = "Знакомство с приборами, образцами и средствами защиты. Подопытный обед уже покинул контейнеры."
 background_texture = ExtResource("background")
-reward_money = 110
+reward_money = 70
 topic = ExtResource("topic")
-two_star_unlocks = Array[ExtResource("content")]([ExtResource("item")])
-three_star_unlocks = Array[ExtResource("content")]([ExtResource("skill")])
+gold_reward = ExtResource("gold_reward")
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])

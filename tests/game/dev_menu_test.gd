@@ -115,7 +115,7 @@ func _run() -> void:
 	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.level_ratings.size() == DR.campaign.all_levels().size(),
 		"The grant gives a million coins and sets a rating for every campaign level")
 	for level: CampaignLevelData in DR.campaign.all_levels():
-		_check(PD.campaign.level_ratings[level.id] == 3 and PD.campaign.is_level_unlocked(level.id),
+		_check(PD.campaign.level_ratings[level.id] == Constants.LevelState.GOLD and PD.campaign.is_level_unlocked(level.id),
 			"The grant unlocks every level and boss through real progression: " + level.id)
 	_check(PD.campaign.owned_item_ids == fresh.campaign.owned_item_ids and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids
 		and PD.campaign.encountered_enemy_ids.is_empty(), "Granting resources does not buy equipment, skills or codex discovery")
@@ -317,7 +317,7 @@ func _check_menu_copy() -> void:
 		_check(button.text == captions[node_name], "Every activation button names its own action: " + node_name)
 	_check(menu.get_node("%ResetSaveDescription").text.contains("Звук останется")
 		and menu.resource_description.text.contains(str(Constants.DEV_MONEY))
-		and menu.resource_description.text.contains("3 ★")
+		and menu.resource_description.text.contains("Кубки")
 		and menu.get_node("%ResetPurchasesDescription").text.contains("Без возврата монет")
 		and menu.get_node("%ResetCodexDescription").text.contains("Новые встречи"),
 		"Short descriptions retain important effects, limits and reset consequences")

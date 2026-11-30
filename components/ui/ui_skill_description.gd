@@ -3,6 +3,7 @@ class_name SkillDescription extends PanelContainer
 # --- Exports ---
 
 @export var show_description: bool = false
+@export var show_art: bool = true
 
 # --- @onready ---
 
@@ -11,11 +12,13 @@ class_name SkillDescription extends PanelContainer
 @onready var description: Label = %Description
 @onready var skill_stats: SkillParameters = %SkillStats
 @onready var rarity_frame: RarityFrame = %RarityFrame
+@onready var art_section: MarginContainer = %ArtSection
 
 # --- Public ---
 
 func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int, int] = {},
 		known: bool = true, enemy_skill: bool = false) -> void:
+	art_section.visible = show_art and skill != null
 	if skill == null:
 		rarity_frame.hide()
 		icon.texture = null
@@ -26,10 +29,16 @@ func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int,
 		skill_stats.configure(null)
 		return
 	icon.texture = skill.icon_texture
-	rarity_frame.visible = not enemy_skill
+	rarity_frame.visible = show_art and not enemy_skill
 	rarity_frame.configure(skill.rarity, known)
 	icon.material = null if known else CatalogTile.CONCEALED
 	title.text = skill.display_name
-	description.text = skill.description if show_description and known else ""
+	var summoning: bool = skill.pet != null
+	description.text = ""
+	if known:
+		if summoning:
+			description.text = SkillText.summon_description(skill.pet)
+		elif show_description:
+			description.text = skill.description
 	description.visible = not description.text.is_empty()
-	skill_stats.configure(skill, caster_attack, stats, known, enemy_skill)
+	skill_stats.configure(null if summoning else skill, caster_attack, stats, known, enemy_skill)

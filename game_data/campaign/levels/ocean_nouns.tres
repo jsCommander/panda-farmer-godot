@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c4rtettqcvq3g"]
 
-[ext_resource type="Script" path="res://game_kit/autoloads/base_game_data.gd" id="6_crbph"]
-[ext_resource type="Resource" path="res://game_data/item/ocean/anchor_hammer.tres" id="7_ynl7s"]
-[ext_resource type="Resource" path="res://game_data/skill/ocean/coral_surge.tres" id="zone_skill"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/coral_surge.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_1.tres" id="w1"]
@@ -21,8 +19,7 @@ topic = ExtResource("topic")
 display_name = "Коралловый риф"
 description = "Встречаем морских обитателей и запоминаем их английские названия."
 background_texture = ExtResource("background")
-reward_money = 50
+reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
-two_star_unlocks = Array[ExtResource("6_crbph")]([ExtResource("7_ynl7s")])
-three_star_unlocks = Array[ExtResource("6_crbph")]([ExtResource("zone_skill")])
+gold_reward = ExtResource("gold_reward")
 id = "ocean_nouns"

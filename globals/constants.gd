@@ -5,16 +5,16 @@ class_name Constants extends RefCounted
 enum BattleState { AWAITING_ANSWER, RESOLVING, VICTORY, DEFEAT }
 enum BattleTurnType { PLAYER_ATTACK, ENEMY_ATTACK, PLAYER_SKILL }
 enum BattleOutcome { ACTIVE, VICTORY, DEFEAT }
+enum LevelState { LOCKED = -1, UNLOCKED = 0, COMPLETED = 1, GOLD = 2 }
 enum BattleEventType { SKILL_USED, HEALTH_CHANGED, DAMAGE_ABSORBED, EFFECT_TICKED, STATUS_APPLIED, STATUS_CHANGED, STATUS_REMOVED, ACTION_BLOCKED, ACTOR_DEFEATED, ACTOR_SPAWNED, WAVE_STARTED, BATTLE_FINISHED, ACTOR_FORM_CHANGED }
 enum Sfx { HIT, BLOCK, COUNTER, WIN, LOSE, COIN, CLICK, HOVER, PURCHASE, EQUIP, MENU_OPEN, MENU_CLOSE, DASH, SPAWN, SKILL_ATTACK, SKILL_SUPPORT, ULTIMATE, BURN, POISON, FREEZE, CORRECT, FOOTSTEP, LANDING, ISLAND_CHARGE, ISLAND_REVEAL }
 enum Music { MAP, BATTLE }
 enum EquipmentSlotKind { HEAD, HAND }
 enum Rarity { COMMON = 0, UNCOMMON = 1, RARE = 2, EPIC = 3, LEGENDARY = 4, MYTHIC = 5 }
 enum BuildArchetype { WARRIOR_SINGLE = 0, WARRIOR_MULTI = 1, WARRIOR_DEFENSE = 2, MAGE_SINGLE = 3, MAGE_MULTI = 4, MAGE_DEFENSE = 5 }
-enum EnemyRole { WARRIOR, MAGE, TANK, BOSS }
-enum EnemySpecialRule { ALTERNATE, WOUNDED_ALLY }
+enum EnemyRole { DAMAGE, SUPPORT, TANK, BOSS }
 enum SkillEffectType { LIGHTNING, FIREBALL, SHIELD, HEAL, ICE, DRAIN, METEOR, RENEWAL, THORNS, CHAIN, POISON, IMPACT }
-enum SkillKind { ATTACK, SUPPORT, ULTIMATE, TACTIC }
+enum SkillKind { ATTACK, SUPPORT, ULTIMATE, PET }
 enum SkillTrigger { CORRECT_ANSWER, CORRECT_CHARGE, MISTAKE_CHARGE, COMBO_CHARGE }
 # Explicit values keep authored Resource stat IDs stable.
 enum CombatStat { NONE, STRENGTH, MAGIC, PHYSICAL_DEFENSE = 4, MAGIC_DEFENSE = 7 }
@@ -35,10 +35,43 @@ const ZONES_PER_RARITY: int = 3
 const RARITY_NAMES: Array[String] = ["Обычный", "Необычный", "Редкий", "Эпический", "Легендарный", "Мифический"]
 const ORDINARY_ATTACK_BUDGETS: Array[int] = [100, 200, 300, 400, 500, 600]
 const ACTIVE_SKILL_BUDGETS: Array[int] = [200, 400, 600, 800, 1000, 1200]
+const ITEM_BUDGETS: Array[int] = ACTIVE_SKILL_BUDGETS
+const PET_ATTACK_BUDGETS: Array[int] = ORDINARY_ATTACK_BUDGETS
+const SUMMON_INCLUDED_ATTACK_COST: int = 100
+const SUMMON_INCLUDED_EMPOWERMENT_COST: int = 200
+const ITEM_STAT_PRICES: Dictionary[String, int] = {
+	"health_bonus": 8, "strength_bonus": 40, "magic_bonus": 40,
+	"physical_defense_bonus": 16, "magic_defense_bonus": 16,
+}
+# Price per 1.0 magnitude, or per action for count-based effects.
+const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
+	"single_physical_damage": 100,
+	"single_magical_damage": 100,
+	"mass_physical_damage": 250,
+	"mass_magical_damage": 250,
+	"single_periodic_physical_damage": 80,
+	"single_periodic_magical_damage": 80,
+	"mass_periodic_physical_damage": 240,
+	"mass_periodic_magical_damage": 240,
+	"single_heal": 1000,
+	"mass_heal": 2000,
+	"single_buff": 100,
+	"mass_buff": 200,
+	"single_debuff": 100,
+	"mass_debuff": 300,
+	"physical_reflect": 80,
+	"magical_reflect": 80,
+	"shield": 200,
+	"freeze": 160,
+	"hint": 200,
+	"summon": 200,
+	"single_cleanse": 100,
+	"mass_cleanse": 200,
+}
 const ULTIMATE_BUDGETS: Array[int] = [1000, 2000, 3000, 4000, 5000, 6000]
 const ARCHETYPE_NAMES: Array[String] = [
-	"Воин — атака одного", "Воин — атака многих", "Воин — защита",
-	"Маг — атака одного", "Маг — атака многих", "Маг — защита",
+	"Физическая атака", "Физическая атака", "Физическая атака и защита",
+	"Магическая атака", "Магическая атака", "Магическая атака и защита",
 ]
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"

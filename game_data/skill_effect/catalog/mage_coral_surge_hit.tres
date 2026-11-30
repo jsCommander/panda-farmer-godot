@@ -5,7 +5,12 @@
 [resource]
 script = ExtResource("data")
 id = "mage_coral_surge_hit"
-display_name = "Коралловый всплеск"
-magnitude = 0.5
+display_name = "Магический урон"
+magnitude = 0.6
 damage_type = 1
 damage_symbol = 6
+kind = 0
+target = 0
+duration = 0
+modified_stat = 0
+modifier_sign = -1

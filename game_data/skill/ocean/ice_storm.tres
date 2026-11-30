@@ -28,7 +28,6 @@ archetypes = Array[int]([4])
 description = "Ледяной шторм накрывает врагов и даёт передышку от их атак."
 icon_texture = ExtResource("4_888yk")
 color = Color(0.22, 0.64, 0.82, 1)
-price = 225
 id = "mage_ice_storm"
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])

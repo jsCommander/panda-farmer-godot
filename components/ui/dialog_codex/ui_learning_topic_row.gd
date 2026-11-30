@@ -31,7 +31,6 @@ func configure(topic: LearningTopic, progress: Dictionary[String, QuestionProgre
 	status.text = "Закрыта"
 	status.theme_type_variation = STATUS_THEMES[status.text]
 	questions.text = ""
-	answers.tooltip_text = ""
 	accessibility_name = "???, Закрыта"
 	if available:
 		var columns: Dictionary[String, String] = LearningText.topic_columns(topic, progress)
@@ -39,6 +38,5 @@ func configure(topic: LearningTopic, progress: Dictionary[String, QuestionProgre
 		status.text = columns.status
 		status.theme_type_variation = STATUS_THEMES[status.text]
 		questions.text = columns.questions
-		answers.tooltip_text = "Нет ответов" if answers.text == "—" else ""
 		accessibility_name = "%s, вопросов в теме %s, правильных ответов: %s, статус: %s" % [
 			title.text, questions.text, answers.text if answers.text != "—" else "нет ответов", status.text]

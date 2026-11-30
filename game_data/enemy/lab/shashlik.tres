@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/lab/shashlik.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lab/shashlik.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/lab/pressure_burst.tres" id="action"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/lab_pressure_burst.tres" id="action"]
 [resource]
 script = ExtResource("data")
 id = "lab_shashlik"
@@ -17,7 +17,7 @@ strength = 12
 magic = 3
 physical_defense = 5
 magic_defense = 3
-money_reward = 4
+money_reward = 6
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/lab/phase_3.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/lab/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/lab/pressure_burst.tres" id="action"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/lab_pressure_burst.tres" id="action"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="arrival"]
 [resource]
 script = ExtResource("data")
@@ -13,12 +13,12 @@ zone_id = "lab"
 role = 3
 display_name = "Хинкалище · Критическая масса"
 description = "Шесть рук и слишком много бульона. Паровым хлопком бьёт весь отряд и ослабляет физическую защиту одной цели."
-max_health = 79
+max_health = 119
 strength = 13
 magic = 8
 physical_defense = 11
 magic_defense = 7
-money_reward = 44
+money_reward = 500
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")

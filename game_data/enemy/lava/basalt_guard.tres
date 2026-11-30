@@ -4,15 +4,15 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/basalt_guard.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/basalt_guard.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Resource" path="res://game_data/skill/lava/basalt_guard.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "lava_basalt_guard"
 zone_id = "lava"
+money_reward = 4
 role = 2
 display_name = "Базальтовый страж"
-description = "Базальтовая броня слаба против магии. Каждая вторая атака повышает его физическую защиту."
+description = "Базальтовая броня слаба против магии. Каждая атака повышает его физическую защиту."
 max_health = 46
 strength = 5
 magic = 2
@@ -21,4 +21,4 @@ magic_defense = 2
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
-skills = Array[ExtResource("skill")]([ExtResource("basic"), ExtResource("special")])
+skills = Array[ExtResource("skill")]([ExtResource("special")])

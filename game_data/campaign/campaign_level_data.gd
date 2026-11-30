@@ -10,8 +10,7 @@ class_name CampaignLevelData extends BaseGameData
 @export_range(0, 10000) var reward_money: int = 0
 @export var is_boss: bool = false
 ## Availability only: unlocked content still requires its normal coin purchase.
-@export var two_star_unlocks: Array[BaseGameData] = []
-@export var three_star_unlocks: Array[BaseGameData] = []
+@export var gold_reward: BaseGameData
 
 # --- Public ---
 
@@ -33,25 +32,16 @@ func validate() -> PackedStringArray:
 	return errors
 
 
-func unlocks_for_rating(rating: int) -> Array[BaseGameData]:
-	if rating == 2:
-		return two_star_unlocks
-	if rating == 3:
-		return three_star_unlocks
-	return []
-
-
 func all_unlocks() -> Array[BaseGameData]:
-	var result: Array[BaseGameData] = two_star_unlocks.duplicate()
-	result.append_array(three_star_unlocks)
+	var result: Array[BaseGameData] = []
+	if gold_reward != null:
+		result.append(gold_reward)
 	return result
 
 
-func unlock_rating(content: BaseGameData) -> int:
+func unlock_rating(content: BaseGameData) -> Constants.LevelState:
 	if content == null:
-		return 0
-	for rating: int in range(2, 4):
-		for candidate: BaseGameData in unlocks_for_rating(rating):
-			if candidate != null and candidate.id == content.id and candidate.get_script() == content.get_script():
-				return rating
-	return 0
+		return Constants.LevelState.UNLOCKED
+	if gold_reward != null and gold_reward.id == content.id and gold_reward.get_script() == content.get_script():
+		return Constants.LevelState.GOLD
+	return Constants.LevelState.UNLOCKED

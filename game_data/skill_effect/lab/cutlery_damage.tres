@@ -5,4 +5,4 @@ script = ExtResource("data")
 id = "lab_cutlery_damage"
 display_name = "Урон"
 kind = 0
-magnitude = 0.8
+magnitude = 1.8

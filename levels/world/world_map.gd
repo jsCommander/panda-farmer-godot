@@ -1,4 +1,4 @@
-extends BaseLevel
+class_name WorldMap extends BaseLevel
 
 # --- Constants ---
 

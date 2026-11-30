@@ -6,9 +6,10 @@ class_name ItemData extends BaseGameData
 @export var rarity: Constants.Rarity = Constants.Rarity.COMMON
 ## A shared item can support several builds without granting extra attacks.
 @export var archetypes: Array[Constants.BuildArchetype] = []
+## Retained for earned unlocks and purchases, excluded from new campaigns.
+@export var legacy_only: bool = false
 @export_multiline var description: String
 @export var slot: Constants.EquipmentSlotKind
-@export_range(0, 10000) var price: int = 0
 @export var texture: Texture2D
 @export var offset: Vector2 = Vector2.ZERO
 @export var item_scale: Vector2 = Vector2.ONE
@@ -21,13 +22,18 @@ class_name ItemData extends BaseGameData
 ## Intellect bonus; the serialized magic_bonus field remains stable.
 @export_range(0, 100) var magic_bonus: int = 0
 
+# --- State ---
+
+var price: int:
+	get:
+		return ItemPricing.price(health_bonus, strength_bonus, magic_bonus, physical_defense_bonus, magic_defense_bonus)
 
 # --- Public ---
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	if id.is_empty() or texture == null or price < 0:
-		errors.append("Item requires id, texture and nonnegative price.")
+	if id.is_empty() or texture == null:
+		errors.append("Item requires id and texture.")
 	if display_name.strip_edges().is_empty() or description.strip_edges().is_empty():
 		errors.append("Item requires a display name and description: " + id)
 	if not Constants.Rarity.values().has(rarity):
