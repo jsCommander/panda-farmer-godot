@@ -17,6 +17,5 @@ display_name = "У подножия вулкана"
 description = "Учи английские названия вулкана, лавы, пепла и базальта."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 5
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

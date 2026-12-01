@@ -41,16 +41,13 @@ var player_stats: CharacterData
 var skill_slots: Array[SkillSlotData] = []
 var waves: Array[BattleWaveData] = []
 var question_pool: Dictionary[LearningQuestion, LearningTopic] = {}
-var reward_money: int = 0
 var battle_id: int = 0
 var state: Constants.BattleState = Constants.BattleState.RESOLVING
 var turns: int = 0
 var action_id: int = 0
 var correct_answers: int = 0
-var offensive_skills_triggered: int = 0
 var enemy_money_earned: int = 0
 var enemy_money_claimed: int = 0
-var total_damage_dealt: int = 0
 var hint_visible: bool = false
 var reward: BattleReward
 var _combat: BattleSimulationState
@@ -248,7 +245,6 @@ func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlot
 	player_stats = stats
 	skill_slots = slots
 	waves = data.waves
-	reward_money = data.reward_money
 	battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
 	simulation = combat
@@ -286,14 +282,6 @@ func player_stat_value(stat: Constants.CombatStat) -> float:
 
 func enemy_data(slot: int) -> EnemyData:
 	return _combat.enemies[slot].data as EnemyData
-
-
-func total_enemy_health() -> int:
-	var total: int = 0
-	for wave: BattleWaveData in waves:
-		for enemy: EnemyData in wave.enemies:
-			total += BattleBalance.enemy_total_health(enemy)
-	return total
 
 
 func alive_count() -> int:
@@ -349,10 +337,8 @@ func _reset_attempt() -> void:
 	turns = 0
 	action_id = 0
 	correct_answers = 0
-	offensive_skills_triggered = 0
 	enemy_money_earned = 0
 	enemy_money_claimed = 0
-	total_damage_dealt = 0
 	hint_visible = false
 	reward = null
 	_skill_slot = -1
@@ -380,21 +366,13 @@ func _reset_attempt() -> void:
 func _begin_result(result: BattleSimulationResult) -> void:
 	state = Constants.BattleState.RESOLVING
 	action_id += 1
-	if not _opening:
-		if _action_type == Constants.BattleTurnType.PLAYER_SKILL:
-			if skill_slots[_skill_slot].kind in [Constants.SkillKind.ATTACK, Constants.SkillKind.ULTIMATE]:
-				offensive_skills_triggered += 1
-		else:
-			turns += 1
-			correct_answers += int(_action_type == Constants.BattleTurnType.PLAYER_ATTACK)
+	if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
+		turns += 1
+		correct_answers += int(_action_type == Constants.BattleTurnType.PLAYER_ATTACK)
 	_view = _combat.snapshot()
 	_combat = result.state.snapshot()
 	for event: BattleSimulationResult.Event in result.events:
-		if event is BattleSimulationResult.HealthChanged:
-			var change: BattleSimulationResult.HealthChanged = event as BattleSimulationResult.HealthChanged
-			if change.slot >= 0:
-				total_damage_dealt += maxi(0, change.previous_health - change.health)
-		elif event is BattleSimulationResult.ActorDefeated:
+		if event is BattleSimulationResult.ActorDefeated:
 			var defeated: BattleSimulationResult.ActorDefeated = event as BattleSimulationResult.ActorDefeated
 			if defeated.enemy_source != null:
 				enemy_money_earned += defeated.enemy_source.money_reward
@@ -409,8 +387,7 @@ func _finish_playback() -> void:
 		_:
 			state = Constants.BattleState.AWAITING_ANSWER
 	if is_finished():
-		reward = BattleBalance.reward(_combat.outcome, turns, correct_answers, reward_money,
-			enemy_money_earned, offensive_skills_triggered, total_damage_dealt, total_enemy_health())
+		reward = BattleBalance.reward(_combat.outcome, turns, correct_answers)
 	else:
 		if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
 			if _action_type == Constants.BattleTurnType.PLAYER_ATTACK:

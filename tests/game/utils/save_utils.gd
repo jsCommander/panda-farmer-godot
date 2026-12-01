@@ -344,39 +344,53 @@ func _run() -> void:
 				"Reconstruction leaves the input and its missing lists untouched")
 		)
 
-		await tests.it("adds the free starter ultimate without replacing a saved ultimate or explicit empty slot", func() -> void:
+		await tests.it("adds free starter skills without replacing saved skills or explicit empty slots", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var starter: SkillData = preload("res://game_data/skill/common/basic_ultimate.tres")
+			var starter_attack: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
 			var owned: SkillData = preload("res://game_data/skill/ocean/ice_storm.tres")
+			var owned_attack: SkillData = preload("res://game_data/skill/fireball.tres")
 			var ordinary: SkillData = preload("res://game_data/skill/basic_attack.tres")
-			var skills: Dictionary[String, SkillData] = {starter.id: starter, owned.id: owned, ordinary.id: ordinary}
+			var skills: Dictionary[String, SkillData] = {starter.id: starter, starter_attack.id: starter_attack,
+				owned.id: owned, owned_attack.id: owned_attack, ordinary.id: ordinary}
 			var level: CampaignLevelData = CampaignLevelData.new()
 			level.id = "upgrade"
 			level.gold_reward = owned
+			var attack_level: CampaignLevelData = CampaignLevelData.new()
+			attack_level.id = "attack_upgrade"
+			attack_level.gold_reward = owned_attack
 			var zone: ZoneData = ZoneData.new()
 			zone.id = "fixture"
-			zone.levels = [level]
+			zone.levels = [level, attack_level]
 			var campaign: CampaignData = CampaignData.new()
 			campaign.zones = [zone]
 			var player: PlayerData = template.create_state()
-			campaign.restore({"owned_skill_ids": [owned.id]}, {}, skills, player, {})
-			player.restore({"money": 321, "skill_slots": [{"slot_id": "ultimate", "skill_id": owned.id}]}, campaign, {}, skills)
-			tests.check(player.skill_slot("ultimate").skill == owned and campaign.owned_skill_ids.has(owned.id)
-				and campaign.owned_skill_ids.has(starter.id) and campaign.is_content_unlocked(starter) and player.money == 321,
-				"An old paid ultimate remains equipped and owned; the simple starter becomes available without spending or changing the wallet")
-			player.restore({"skill_slots": [{"slot_id": "ultimate", "skill_id": ""}]}, campaign, {}, skills)
-			tests.check(player.skill_slot("ultimate").skill == null and campaign.owned_skill_ids.has(starter.id),
-				"An explicit saved empty ultimate slot stays empty even though the new starter is available")
+			campaign.restore({"owned_skill_ids": [owned.id, owned_attack.id]}, {}, skills, player, {})
+			player.restore({"money": 321, "skill_slots": [{"slot_id": "ultimate", "skill_id": owned.id},
+				{"slot_id": "attack", "skill_id": owned_attack.id}]}, campaign, {}, skills)
+			tests.check(player.skill_slot("ultimate").skill == owned and player.skill_slot("attack").skill == owned_attack
+				and campaign.owned_skill_ids.has(owned.id) and campaign.owned_skill_ids.has(owned_attack.id)
+				and campaign.owned_skill_ids.has(starter.id) and campaign.is_content_unlocked(starter)
+				and campaign.owned_skill_ids.has(starter_attack.id) and campaign.is_content_unlocked(starter_attack)
+				and player.money == 321,
+				"Paid attack and ultimate remain equipped and owned; both starters become available without spending or changing the wallet")
+			player.restore({"skill_slots": [{"slot_id": "ultimate", "skill_id": ""},
+				{"slot_id": "attack", "skill_id": ""}]}, campaign, {}, skills)
+			tests.check(player.skill_slot("ultimate").skill == null and player.skill_slot("attack").skill == null
+				and campaign.owned_skill_ids.has(starter.id) and campaign.owned_skill_ids.has(starter_attack.id),
+				"Explicit saved empty attack and ultimate slots stay empty even though the starters are available")
 			var saved: Dictionary = player.serialize()
 			var restored: PlayerData = template.create_state()
 			restored.restore(saved, campaign, {}, skills)
-			tests.check(restored.skill_slot("ultimate").skill == null and restored.money == 321
-				and campaign.owned_skill_ids.has(owned.id),
-				"A save round trip preserves the empty assignment, previous purchase and wallet instead of reequipping the starter")
+			tests.check(restored.skill_slot("ultimate").skill == null and restored.skill_slot("attack").skill == null
+				and restored.money == 321 and campaign.owned_skill_ids.has(owned.id)
+				and campaign.owned_skill_ids.has(owned_attack.id),
+				"A save round trip preserves empty assignments, previous purchases and wallet instead of reequipping starters")
 		)
 
 		await tests.it("moves a summon only into an unspecified compatible slot", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
+			var original_template: Dictionary = template.serialize()
 			var summon: SkillData = preload("res://game_data/skill/common/basic_summon.tres")
 			var fireball: SkillData = preload("res://game_data/skill/fireball.tres")
 			var shield: SkillData = preload("res://game_data/skill/common/arcane_shield.tres")
@@ -422,13 +436,13 @@ func _run() -> void:
 			player.restore(saved.player, campaign, {}, skills)
 			tests.check(player.skill_slot("tactic").skill == null and not player.is_skill_equipped(summon.id),
 				"A saved summon cannot be relocated or granted without ownership")
-			tests.check(source == original and template.skill_slot("attack").skill == null
-				and template.skill_slot("tactic").skill == null,
+			tests.check(source == original and template.serialize() == original_template,
 				"Restoration never rewrites the input save or shared player template")
 		)
 
 		await tests.it("relocates a pet enhancement without replacing explicit assignments", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
+			var original_template: Dictionary = template.serialize()
 			var enhancement: SkillData = preload("res://game_data/skill/space/stellar_resonance.tres")
 			var summon: SkillData = preload("res://game_data/skill/space/little_spark.tres")
 			var fireball: SkillData = preload("res://game_data/skill/fireball.tres")
@@ -475,8 +489,7 @@ func _run() -> void:
 				and migrated.campaign.unlocked_skill_ids == ["summoner_stellar_resonance"]
 				and migrated.campaign.level_ratings == {"space_math": 2} and player.money == 876,
 				"The old summon and ultimate pet enhancement migrate into separate slots without repurchasing either skill")
-			tests.check(legacy == legacy_original
-				and template.skill_slot("attack").skill == null and template.skill_slot("tactic").skill == null,
+			tests.check(legacy == legacy_original and template.serialize() == original_template,
 				"Restoring pet enhancements leaves the legacy source and shared player template unchanged")
 		)
 

@@ -17,6 +17,5 @@ display_name = "Жарко и твёрдо"
 description = "Описываем лаву и камни: горячий, твёрдый, яркий, тёмный и тяжёлый."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 5
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
 gold_reward = ExtResource("gold_reward")

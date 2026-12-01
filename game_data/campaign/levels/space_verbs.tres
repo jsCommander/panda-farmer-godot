@@ -19,7 +19,6 @@ topic = ExtResource("topic")
 display_name = "Полёт"
 description = "Летим и исследуем: используем глаголы и короткие фразы в новом мире."
 background_texture = ExtResource("background")
-reward_money = 55
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w5")])
 gold_reward = ExtResource("gold_reward")
 id = "space_verbs"

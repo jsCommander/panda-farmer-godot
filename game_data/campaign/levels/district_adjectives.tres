@@ -17,6 +17,5 @@ display_name = "Ровный разговор"
 description = "Кто тут свой, кто шустрый, а кто шумный? Описываем дворовую компанию и серую оттепель по-английски."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 85
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
 gold_reward = ExtResource("gold_reward")

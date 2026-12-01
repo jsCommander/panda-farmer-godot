@@ -19,7 +19,6 @@ topic = ExtResource("topic")
 display_name = "Подводная экспедиция"
 description = "Ныряем, ищем ракушки и соединяем знакомые слова в короткие фразы."
 background_texture = ExtResource("background")
-reward_money = 40
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w5")])
 gold_reward = ExtResource("gold_reward")
 id = "ocean_verbs"

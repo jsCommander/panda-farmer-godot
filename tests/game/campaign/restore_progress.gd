@@ -59,6 +59,7 @@ func _run() -> void:
 				SD.enabled = false
 				PD.restore(restored)
 				var expected_collection: Array[String] = collection.duplicate()
+				expected_collection.append("warrior_power_strike")
 				expected_collection.append("warrior_sweeping_strike")
 				tests.check(PD.campaign.owned_skill_ids == expected_collection and PD.player.money == 1234
 					and PD.player.skill_slot("basic_attack").skill == DR.skills["warrior_root_tap"]
@@ -67,7 +68,7 @@ func _run() -> void:
 					and PD.player.skill_slot("ultimate").skill == DR.skills["mage_meteor_shower"]
 					and PD.player.skill_slot("tactic").skill == null
 					and PD.campaign.level_ratings["forest_adjectives"] == Constants.LevelState.GOLD,
-					"The free starter ultimate is added without stripping old skills or replacing assignments, coins or gold")
+					"The free starter attack and ultimate are added without stripping old skills or replacing assignments, coins or gold")
 				await story.open_map()
 				var loadout: SkillLoadout = await story.open_skill_shop("support")
 				await story.select_skill(loadout, "Магический щит")

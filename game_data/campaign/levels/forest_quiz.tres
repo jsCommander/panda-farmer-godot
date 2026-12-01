@@ -21,6 +21,5 @@ topic = ExtResource("topic")
 display_name = "Секреты леса"
 description = "Узнай, как живут растения и животные и что помогает им расти."
 background_texture = ExtResource("background")
-reward_money = 105
 waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave1"), ExtResource("wave3"), ExtResource("wave5"), ExtResource("wave4"), ExtResource("wave3"), ExtResource("wave6"), ExtResource("wave4"), ExtResource("wave5")])
 id = "forest_quiz"

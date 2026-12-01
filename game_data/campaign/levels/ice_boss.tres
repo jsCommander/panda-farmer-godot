@@ -11,7 +11,6 @@ script = ExtResource("data")
 id = "ice_boss"
 display_name = "Морж-батя"
 background_texture = ExtResource("background")
-reward_money = 1130
 description = "Три фазы босса с охраной повторяют все шесть тем зоны «Курорт «Дубак»»."
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])

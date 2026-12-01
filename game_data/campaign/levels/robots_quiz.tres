@@ -21,6 +21,5 @@ topic = ExtResource("topic")
 display_name = "Как это работает"
 description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
 background_texture = ExtResource("background")
-reward_money = 215
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
 id = "robots_quiz"

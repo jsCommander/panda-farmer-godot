@@ -13,7 +13,6 @@ script = ExtResource("level")
 display_name = "Злой древень"
 description = "Три формы разгневанного древня и его лесные помощники. Повторяй знакомые английские слова."
 background_texture = ExtResource("background")
-reward_money = 153
 waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
 gold_reward = ExtResource("gold_reward")

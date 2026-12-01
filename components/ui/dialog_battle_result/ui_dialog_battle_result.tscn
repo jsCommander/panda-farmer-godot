@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_battle_result/ui_dialog_battle_result.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_dialog_pause_button.tscn" id="pause"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="retry"]
 [ext_resource type="Theme" path="res://resources/battle_result_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://components/ui/level_card/ui_level_reward.tscn" id="reward"]
@@ -19,102 +18,109 @@ script = ExtResource("script")
 [node name="PauseButton" parent="." instance=ExtResource("pause")]
 unique_name_in_owner = true
 
-[node name="Panel" parent="." instance=ExtResource("backplate")]
-unique_name_in_owner = true
+[node name="Layout" type="CenterContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -600.0
-offset_top = -440.0
-offset_right = 600.0
-offset_bottom = 440.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = -48.0
+offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
-content_padding = Vector2(40, 24)
+mouse_filter = 2
 
-[node name="Content" type="VBoxContainer" parent="Panel"]
+[node name="Panel" parent="Layout" instance=ExtResource("backplate")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+mouse_filter = 0
+content_padding = Vector2(30, 18)
+
+[node name="Content" type="VBoxContainer" parent="Layout/Panel"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="ResultTitle" type="Label" parent="Panel/Content"]
+[node name="Heading" type="CenterContainer" parent="Layout/Panel/Content"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="Layout/Panel/Content/Heading"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResultAchievement" parent="Layout/Panel/Content/Heading/TitleRow" instance=ExtResource("achievement")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
+icon_size = 96
+
+[node name="ResultTitle" type="Label" parent="Layout/Panel/Content/Heading/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 104
+theme_override_font_sizes/font_size = 80
 text = "Победа!"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ResultAchievement" parent="Panel/Content" instance=ExtResource("achievement")]
+[node name="AnswersSection" type="VBoxContainer" parent="Layout/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AnswersTitle" type="Label" parent="Layout/Panel/Content/AnswersSection"]
 unique_name_in_owner = true
 layout_mode = 2
-icon_size = 224
+theme_type_variation = &"ResultSectionTitle"
+text = "Верные ответы"
 
-[node name="RewardRow" type="HBoxContainer" parent="Panel/Content"]
-layout_mode = 2
-theme_override_constants/separation = 40
-alignment = 1
-
-[node name="AnswerStats" type="Label" parent="Panel/Content/RewardRow"]
+[node name="AnswerStats" type="Label" parent="Layout/Panel/Content/AnswersSection"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 30
+theme_type_variation = &"ResultStats"
 
-[node name="Coins" type="HBoxContainer" parent="Panel/Content/RewardRow"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Coin" type="TextureRect" parent="Panel/Content/RewardRow/Coins"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="RewardLabel" type="Label" parent="Panel/Content/RewardRow/Coins"]
+[node name="Rewards" type="VBoxContainer" parent="Layout/Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 40
+theme_override_constants/separation = 8
 
-[node name="Rewards" type="VBoxContainer" parent="Panel/Content"]
+[node name="RewardsTitle" type="Label" parent="Layout/Panel/Content/Rewards"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 12
-alignment = 1
+theme_type_variation = &"ResultSectionTitle"
+text = "Награды"
 
-[node name="RewardCard" type="PanelContainer" parent="Panel/Content/Rewards"]
+[node name="RewardCard" type="PanelContainer" parent="Layout/Panel/Content/Rewards"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"ResultRow"
 
-[node name="Reward" parent="Panel/Content/Rewards/RewardCard" instance=ExtResource("reward")]
+[node name="Reward" parent="Layout/Panel/Content/Rewards/RewardCard" instance=ExtResource("reward")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Actions" type="HBoxContainer" parent="Panel/Content"]
+[node name="Actions" type="HBoxContainer" parent="Layout/Panel/Content"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="RetryButton" type="Button" parent="Panel/Content/Actions"]
+[node name="RetryButton" type="Button" parent="Layout/Panel/Content/Actions"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 theme_override_constants/icon_max_width = 36
 text = "Ещё раз"
 icon = ExtResource("retry")
 
-[node name="ContinueButton" type="Button" parent="Panel/Content/Actions"]
+[node name="ContinueButton" type="Button" parent="Layout/Panel/Content/Actions"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Primary"
+theme_override_font_sizes/font_size = 32
 text = "На карту"

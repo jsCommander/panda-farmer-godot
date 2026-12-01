@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="StyleBox" path="res://game_kit/resources/ui_alert_info.tres" id="info"]
+
 [sub_resource type="StyleBoxFlat" id="success"]
 content_margin_left = 22.0
 content_margin_top = 16.0
@@ -56,5 +58,6 @@ AlertTitle/base_type = &"Label"
 AlertTitle/colors/font_color = Color(0.15, 0.23, 0.18, 1)
 AlertTitle/font_sizes/font_size = 26
 UIAlert/styles/error = SubResource("error")
+UIAlert/styles/info = ExtResource("info")
 UIAlert/styles/success = SubResource("success")
 UIAlert/styles/warning = SubResource("warning")

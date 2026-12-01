@@ -17,10 +17,11 @@ func _run() -> void:
 	await tests.describe("Battle controls", func() -> void:
 		await tests.it("attacks once for a correct answer and accepts the next question", func() -> void:
 			await story.start_battle(StoryBattle.training())
-			tests.check(PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_sweeping_strike"]
+			tests.check(PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_power_strike", "warrior_sweeping_strike"]
+				and story.skill_card("attack").is_visible_in_tree() and story.skill_card("attack").disabled
 				and story.skill_card("ultimate").is_visible_in_tree() and story.skill_card("ultimate").disabled
-				and story.battle_ui.skill_hand.cards.filter(func(card: BattleSkillCard) -> bool: return card.is_visible_in_tree()).size() == 1,
-				"The fresh panda starts with its ordinary strike and one visible, initially uncharged free ultimate")
+				and story.battle_ui.skill_hand.cards.filter(func(card: BattleSkillCard) -> bool: return card.is_visible_in_tree()).size() == 2,
+				"The fresh panda starts with its ordinary strike and two visible, initially uncharged cards: one free attack and one ultimate")
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == 45, "Correct answer deals the player's five damage to the 50-HP enemy")
 			tests.check(story.battle.player_health == 5 and story.battle.correct_answers == 1, "A correct answer does not cause an enemy counterattack")
@@ -81,6 +82,43 @@ func _run() -> void:
 			tests.check(not story.battle.player.status_effects.visible and story.battle.enemies[0].status_effects.visible
 				and story.battle.player_stat_value(Constants.CombatStat.STRENGTH) == 5.0,
 				"Two physical panda attacks expire its sole weakness and badge without removing the enemy's unused buff")
+		)
+
+		await tests.it("shows a mushroom protecting healthy allies and healing the wounded party", func() -> void:
+			var basic: SkillSlotData = PD.player.skill_slot("basic_attack").duplicate() as SkillSlotData
+			basic.skill = basic.skill.duplicate() as SkillData
+			var hit: SkillEffectData = basic.skill.effects[0].duplicate() as SkillEffectData
+			hit.target = SkillEffectData.Target.ALL_OPPONENTS
+			hit.magnitude = 0.4
+			basic.skill.effects = [hit]
+			PD.player.skill_slots[0] = basic
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([
+				DR.enemies["forest_mushroom_round"], DR.enemies["forest_goblin"], DR.enemies["forest_stump"]])]))
+			await story.answer(false)
+			tests.check(story.battle.player_health == 5
+				and story.last_result.events.filter(func(event: BattleSimulationResult.Event) -> bool:
+					return event is BattleSimulationResult.HealthChanged).is_empty(),
+				"At full party HP the mushroom protects allies without a pointless healing number or damage to the panda")
+			for index: int in 3:
+				tests.check(story.battle.enemies[index].status_effects.is_visible_in_tree(),
+					"The mushroom's protective status is visible on each party member")
+			await story.capture("mushroom-protects-healthy-party")
+			await story.answer()
+			await story.answer()
+			tests.check(story.battle.enemy_health.slice(0, 3) == [4, 6, 10],
+				"Two real area attacks wound all three enemies through the mushroom's temporary armor")
+			await story.answer(false)
+			await story.answer(false)
+			await story.answer(false)
+			var used: BattleSimulationResult.SkillUsed = story.last_result.events[0] as BattleSimulationResult.SkillUsed
+			tests.check(used.skill.id == "forest_spores" and used.target_slots == [0, 1, 2]
+				and story.battle.enemy_health.slice(0, 3) == [6, 8, 12],
+				"On its next queued action the mushroom heals the entire wounded party for two HP each, not just itself")
+			for index: int in 3:
+				tests.check(story.battle.enemies[index].health_display.value_label.text == str(story.battle.enemy_health[index])
+					and story.battle.enemies[index].status_effects.is_visible_in_tree(),
+					"Playback updates every recipient's actual HP display and restores its armor badge")
+			await story.capture("mushroom-heals-and-protects-party")
 		)
 
 		await tests.it("shows independent statuses for a full ordinary enemy party", func() -> void:
@@ -514,7 +552,7 @@ func _run() -> void:
 		)
 
 		await tests.it("retries a defeat with fresh actors and charges", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			await story.open_map()
 			await story.play_level("forest_nouns")
 			for answer: int in 5:

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dup4sq2guv7y5" path="res://assets/battle/icons/skills/heal.png" id="support_art"]
 [ext_resource type="Texture2D" uid="uid://dfleluhwvthjk" path="res://assets/battle/icons/skills/ultimate.png" id="ultimate_art"]
 [ext_resource type="Resource" path="res://game_data/skill/common/basic_ultimate.tres" id="starter_ultimate"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="starter_attack"]
 
 [sub_resource type="Resource" id="head"]
 script = ExtResource("equipment")
@@ -30,6 +31,7 @@ trigger_text = "за верный ответ"
 [sub_resource type="Resource" id="attack"]
 script = ExtResource("slot_type")
 id = "attack"
+skill = ExtResource("starter_attack")
 display_name = "Атакующий скилл"
 icon_texture = ExtResource("attack_art")
 trigger_text = "верных"

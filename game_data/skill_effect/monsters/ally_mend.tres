@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("data")
 id = "monster_ally_mend"
-display_name = "Подпитка союзника"
+display_name = "Лечение отряда"
 kind = 1
-target = 7
-magnitude = 0.1
+target = 6
+magnitude = 0.2
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")

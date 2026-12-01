@@ -12,7 +12,6 @@ id = "lava_boss"
 display_name = "Сердце вулкана"
 description = "Разбей оболочку, одолей раскалённое ядро и переживи извержение. Три формы босса с охраной повторяют все темы Лавовых земель."
 background_texture = ExtResource("background")
-reward_money = 485
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
 gold_reward = ExtResource("gold_reward")

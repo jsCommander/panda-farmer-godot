@@ -19,7 +19,6 @@ topic = ExtResource("topic")
 display_name = "Конвейер чисел"
 description = "Складываем и вычитаем детали в пределах двадцати. Без умножения, в каждом примере одно действие."
 background_texture = ExtResource("background")
-reward_money = 5
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
 gold_reward = ExtResource("gold_reward")
 id = "robots_math"

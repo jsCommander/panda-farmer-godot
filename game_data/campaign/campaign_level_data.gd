@@ -7,7 +7,6 @@ class_name CampaignLevelData extends BaseGameData
 @export var topic: LearningTopic
 @export var background_texture: Texture2D
 @export var waves: Array[BattleWaveData] = []
-@export_range(0, 10000) var reward_money: int = 0
 @export var is_boss: bool = false
 ## Availability only: unlocked content still requires its normal coin purchase.
 @export var gold_reward: BaseGameData
@@ -18,8 +17,8 @@ func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if id.is_empty() or display_name.is_empty() or background_texture == null:
 		errors.append("Level requires identity and a background.")
-	if reward_money < 0 or waves.is_empty():
-		errors.append("Level requires waves and a nonnegative money reward.")
+	if waves.is_empty():
+		errors.append("Level requires at least one wave.")
 	for wave: BattleWaveData in waves:
 		if wave == null:
 			errors.append("Level contains a missing wave.")

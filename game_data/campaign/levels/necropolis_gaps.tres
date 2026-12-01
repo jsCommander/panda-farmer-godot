@@ -19,7 +19,6 @@ topic = ExtResource("topic")
 display_name = "Пропавшие заклинания"
 description = "Верни английские слова в фразы о свечах, ключах, костях и тенях."
 background_texture = ExtResource("background")
-reward_money = 5
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")
 id = "necropolis_gaps"

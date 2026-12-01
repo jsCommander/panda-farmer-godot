@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/flame.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/flame.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/lava/obsidian_barrier.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/obsidian_barrier.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "lava_flame"
@@ -12,7 +12,7 @@ zone_id = "lava"
 money_reward = 4
 role = 1
 display_name = "Огонёк"
-description = "Огонёк прикрывает самого раненого союзника обсидиановым щитом."
+description = "Огонёк лечит весь отряд, укрывает его обсидиановым щитом и укрепляет магическую защиту."
 max_health = 26
 strength = 1
 magic = 9

@@ -11,7 +11,7 @@ void vertex() {
 
 void fragment() {
 	vec4 art = texture(TEXTURE, UV);
-	float value = max(art.r, max(art.g, art.b));
-	vec3 tint = frame_color.rgb * min(1.0, value * 1.2);
+	// Give both authored border bands one quiet tone, without a bright inner rim.
+	vec3 tint = frame_color.rgb * 0.65;
 	COLOR = vec4(mix(art.rgb, tint, card_frame_mask(art.rgb)), art.a) * item_color;
 }

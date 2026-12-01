@@ -2,14 +2,19 @@ class_name UIAlert extends PanelContainer
 
 # --- Enums ---
 
-enum Kind { SUCCESS, WARNING, ERROR }
+enum Kind { SUCCESS, WARNING, ERROR, INFO }
 
 # --- Constants ---
 
-const STYLES: Array[StringName] = [&"success", &"warning", &"error"]
+const STYLES: Array[StringName] = [&"success", &"warning", &"error", &"info"]
+
+# --- Exports ---
+
+@export var icon_texture: Texture2D
 
 # --- @onready ---
 
+@onready var icon: TextureRect = %Icon
 @onready var title_label: Label = %AlertTitle
 @onready var message_label: Label = %AlertMessage
 
@@ -18,6 +23,12 @@ const STYLES: Array[StringName] = [&"success", &"warning", &"error"]
 var kind: Kind = Kind.SUCCESS
 var title: String = ""
 var message: String = ""
+
+# --- Lifecycle ---
+
+func _ready() -> void:
+	icon.texture = icon_texture
+	icon.visible = icon_texture != null
 
 # --- Public ---
 

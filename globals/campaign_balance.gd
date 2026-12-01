@@ -29,8 +29,8 @@ static func money_after_purchase(money: int, price: int) -> int:
 	return clampi(money - maxi(0, price), 0, Constants.MAX_MONEY)
 
 
-static func money_after_reward(money: int, reward_money: int) -> int:
-	return clampi(money + maxi(0, reward_money), 0, Constants.MAX_MONEY)
+static func money_after_reward(money: int, amount: int) -> int:
+	return clampi(money + maxi(0, amount), 0, Constants.MAX_MONEY)
 
 
 static func best_rating(previous: Constants.LevelState, earned: Constants.LevelState) -> Constants.LevelState:

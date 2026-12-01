@@ -256,7 +256,6 @@ func complete_battle(battle: BattleLevel, level_id: String) -> bool:
 		return false
 	claim_enemy_money(battle, level_id)
 	battle.reward.claimed = true
-	player.money = CampaignBalance.money_after_reward(player.money, battle.reward.money)
 	campaign.record_level_result(level_id, battle.reward.rating)
 	campaign.refresh_unlocks(DR.items, DR.skills)
 	_commit()
@@ -290,7 +289,7 @@ func _matches_level(battle: BattleLevel, level_id: String) -> bool:
 	return battle != null and level != null and campaign.is_level_unlocked(level_id) \
 		and battle.question_pool == campaign.learning_questions(level) \
 		and battle.level_id == level.id and is_same(battle.waves, level.waves) \
-		and battle.reward_money == level.reward_money and battle.player_stats == effective_stats \
+		and battle.player_stats == effective_stats \
 		and is_same(battle.skill_slots, player.skill_slots)
 
 

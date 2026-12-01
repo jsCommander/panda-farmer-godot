@@ -155,7 +155,7 @@ func _run() -> void:
 		)
 
 		await tests.it("preserves correct answer history after victory", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(10)], 0)
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(10)])
 			var other: LearningTopic = DR.learning_topics["space_nouns"]
 			_seed(other, other.questions[0], 10, 8, 100)
 			await story.open_map()
@@ -237,7 +237,7 @@ func _run() -> void:
 			tests.check(card.learning_summary.is_visible_in_tree() and card.learning_summary.text == verbs.description
 				and _card_topic() == verbs.title
 				and card.topic_tags.is_visible_in_tree() and _card_tags() == PackedStringArray(["Английский", "Глаголы"])
-				and not card.play_button.is_visible_in_tree() and card.unlock_label.is_visible_in_tree(),
+				and not card.play_button.is_visible_in_tree() and card.unlock_alert.is_visible_in_tree(),
 				"A locked lesson retains its full topic details and badges, replacing only Play with its prerequisite")
 		)
 
@@ -369,7 +369,7 @@ func _run() -> void:
 		)
 
 		await tests.it("repeats the current island material in its boss battle", func() -> void:
-			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)], 0)
+			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)])
 			var forest: ZoneData = DR.zones["forest"]
 			for level: CampaignLevelData in forest.levels:
 				if not level.is_boss:
@@ -456,7 +456,7 @@ func _run() -> void:
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)])
 			var topic: LearningTopic = DR.level_by_id(level_id).topic
 			# Previously learned questions make the representative word problem appear first,
 			# without changing the real authored pool or the live picker's state.
@@ -497,7 +497,7 @@ func _run() -> void:
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)])
 			var topic: LearningTopic = DR.level_by_id(level_id).topic
 			for question: LearningQuestion in topic.questions:
 				if question.id != question_id:
@@ -534,7 +534,7 @@ func _run() -> void:
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)], 0)
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)])
 			var topic: LearningTopic = DR.level_by_id(level_id).topic
 			for question: LearningQuestion in topic.questions:
 				if question.id != question_id:

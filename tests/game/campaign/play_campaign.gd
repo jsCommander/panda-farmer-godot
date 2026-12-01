@@ -31,9 +31,11 @@ func _run() -> void:
 				"Ordinary completion changes the marker to its green-rimmed result")
 			var goal: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
 			tests.check(goal.reward_name.text == DR.level_by_id("forest_adjectives").gold_reward.display_name
-				and goal.availability.text == "За золото: победа и не менее 90% верных ответов"
-				and not story.map_ui.level_card.best_result.visible,
-				"The unplayed lesson names its reward and one gold requirement without a redundant unplayed label")
+				and goal.artwork.material == LevelReward.CONCEALED
+				and goal.get_child_count() == 2 and not goal.requirement.visible
+				and not story.map_ui.level_card.best_result.visible
+				and not story.map_ui.level_card.unlock_alert.visible,
+				"An available but unplayed lesson keeps its reward concealed and shows Play without a warning")
 			tests.check(goal.tooltip_text.is_empty() and story.map_ui.shop_button.tooltip_text.is_empty()
 				and story.map_ui.codex_button.tooltip_text.is_empty()
 				and story.map_ui.level_card.close_button.tooltip_text.is_empty(),
@@ -56,13 +58,14 @@ func _run() -> void:
 			await story.select_level("forest_adjectives")
 			tests.check(not story.map_ui.level_card.play_button.is_visible_in_tree()
 				and story.map_ui.level_card.play_button.disabled, "An unfinished prerequisite replaces Play with the reason it is unavailable")
-			tests.check(story.map_ui.level_card.unlock_label.is_visible_in_tree()
-				and story.map_ui.level_card.unlock_label.text.contains("Лесная тропинка"), "Card explains which lesson to complete")
+			tests.check(story.map_ui.level_card.unlock_alert.is_visible_in_tree()
+				and story.map_ui.level_card.unlock_alert.kind == UIAlert.Kind.WARNING
+				and story.map_ui.level_card.unlock_alert.message.contains("Лесная тропинка"), "A warning alert explains which lesson to complete")
 			tests.check(story.marker("forest_adjectives").state == Constants.LevelState.LOCKED
 				and story.marker("forest_adjectives").accessibility_description == "Закрыт"
 				and not story.map_ui.level_card.best_result.visible,
 				"A locked marker stays gray and locked without a completion badge or an empty trophy")
-			await story.click(story.map_ui.level_card.unlock_label)
+			await story.click(story.map_ui.level_card.unlock_alert)
 			tests.check(get_tree().current_scene == story.map and PD.serialize() == before, "Clicking the prerequisite explanation cannot start combat or change progress")
 		)
 
@@ -154,14 +157,14 @@ func _run() -> void:
 	)
 	await tests.describe("Pet progression", func() -> void:
 		await tests.it("advances on ordinary victory and opens the first pet only after gold", func() -> void:
-			story.prepare_single_wave("forest_quiz", [StoryBattle.enemy(15)], 0)
+			story.prepare_single_wave("forest_quiz", [StoryBattle.enemy(15)])
 			PD.player.money = 198
 			var summon: SkillData = DR.skills["summoner_first_helper"]
 			tests.check(PD.player.skill_slot("tactic").skill == null
-				and PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_sweeping_strike"]
+				and PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_power_strike", "warrior_sweeping_strike"]
 				and not PD.campaign.owned_skill_ids.has(summon.id)
 				and not PD.campaign.is_content_unlocked(summon),
-				"The new profile has its strike and simple ultimate, but no pet ownership or assignment")
+				"The new profile has its strike, charged attack and simple ultimate, but no pet ownership or assignment")
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
 			PD.campaign.level_ratings["forest_adjectives"] = Constants.LevelState.GOLD
 			PD.campaign.level_ratings["forest_verbs"] = Constants.LevelState.COMPLETED
@@ -199,10 +202,18 @@ func _run() -> void:
 			tests.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
 				"Three correct answers after one mistake finish the short lesson without gold")
 			tests.check(not story.result_dialog().achievement.visible
-				and story.result_dialog().answer_stats.text == "3 из 4 верно · 75%"
-				and story.result_dialog().reward_label.text == "+1"
-				and is_equal_approx(story.result_dialog().panel.size.y, 600.0),
-				"An ordinary victory uses a compact result with accuracy and earned coins, not an oversized check or empty trophy")
+				and story.result_dialog().reward.artwork.material == LevelReward.CONCEALED
+				and not story.result_dialog().has_node("%AnswersAlert")
+				and story.result_dialog().answer_stats.text == "3 из 4 · 75%"
+				and (story.result_dialog().get_node("%AnswersTitle") as Label).text == "Верные ответы"
+				and (story.result_dialog().get_node("%AnswersTitle") as Label).get_theme_font_size("font_size")
+					== (story.result_dialog().get_node("%RewardsTitle") as Label).get_theme_font_size("font_size")
+				and not story.result_dialog().has_node("%RewardLabel")
+				and (story.result_dialog().get_node("%RewardsTitle") as Label).text == "Награды"
+				and story.result_dialog().reward.requirement.visible
+				and story.result_dialog().reward.requirement_label.text == "Победи с точностью от 90%"
+				and is_equal_approx(story.result_dialog().panel.size.x, 760.0),
+				"An ordinary victory uses level-card sizing with separate accuracy and reward blocks, and no empty trophy")
 			await story.capture("ordinary-victory")
 			await story.return_to_map()
 			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.COMPLETED
@@ -211,8 +222,10 @@ func _run() -> void:
 				"An ordinary victory opens the next lesson and gives its marker a green rim, but keeps the reward locked")
 			await story.capture("ordinary-completion-green")
 			await story.select_level("forest_quiz")
-			tests.check(story.map_ui.level_card.best_result.caption.text == "Пройден",
-				"The ordinary result is labelled as completed without a bronze or silver tier")
+			tests.check(story.map_ui.level_card.best_result.caption.text == "Пройден"
+				and (story.map_ui.level_card.rewards.get_child(0) as LevelReward).artwork.material == LevelReward.CONCEALED,
+				"An ordinary completion is labelled as completed but keeps the unearned reward concealed")
+			await story.capture("ordinary-completion-concealed-reward")
 			await story.play_selected()
 			for answer: int in 3:
 				await story.answer()
@@ -221,13 +234,17 @@ func _run() -> void:
 				"A clean replay shows the ruby trophy and exactly one content reward")
 			var result: BattleResultDialog = story.result_dialog()
 			var reward_card: LevelReward = result.reward
-			tests.check(result.achievement.icon_size == 224 and not result.achievement.show_text
-				and result.answer_stats.text == "3 из 3 верно · 100%"
-				and result.reward_label.text == "+1"
+			tests.check(result.achievement.icon_size == 96 and not result.achievement.show_text
+				and not result.has_node("%AnswersAlert")
+				and result.answer_stats.text == "3 из 3 · 100%"
+				and not reward_card.requirement.visible
+				and not result.has_node("%RewardLabel")
+				and result.achievement.get_global_rect().end.x < result.title_label.get_global_rect().position.x
 				and reward_card.reward_name.text == "Первый помощник"
-				and reward_card.availability.text == "В магазине · 200 монет"
+				and reward_card.artwork.material == null
+				and reward_card.get_child_count() == 2
 				and reward_card.tooltip_text.is_empty() and result.achievement.tooltip_text.is_empty(),
-				"Victory puts the large ruby trophy first and names the shop opening once, with the actual answer result")
+				"Victory shows the ruby trophy, actual answer result and a reward illustration with its name, without shop text")
 			tests.check(result.reward_card.get_global_rect().encloses(reward_card.get_global_rect())
 				and reward_card.get_global_rect().encloses(reward_card.reward_name.get_global_rect()),
 				"The named opening fits inside its result card without clipping")
@@ -246,9 +263,10 @@ func _run() -> void:
 				"The level card names gold explicitly, independently of the icon's colors")
 			reward_card = story.map_ui.level_card.rewards.get_child(0) as LevelReward
 			tests.check(reward_card.reward_name.text == "Первый помощник"
-				and reward_card.availability.text == "В магазине · 200 монет"
+				and reward_card.artwork.material == null
+				and reward_card.get_child_count() == 2
 				and story.marker("forest_quiz").get_child_count() == 0,
-				"The map uses only its gold ring and the card shows the named shop opening without another unlock badge")
+				"The map keeps its gold ring and shows only the revealed reward illustration and name in the card")
 			await story.capture("gold-level-card")
 			await story.click(story.map_ui.level_card.close_button)
 			await story.capture("map-completion-rings")
@@ -262,7 +280,7 @@ func _run() -> void:
 			tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled
 				and loadout.skill_action.text == "Купить за 200"
 				and loadout.skill_description.description.is_visible_in_tree()
-				and loadout.skill_description.description.text.contains("щит на 1 атаку")
+				and loadout.skill_description.description.text == "Росток действует после верного ответа и принимает одиночные удары вместо панды."
 				and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
 				and loadout.pet_skill_description.is_visible_in_tree()
 				and loadout.pet_skill_description.title.text == "Забота Ростка"
@@ -276,14 +294,14 @@ func _run() -> void:
 			await story.apply_skill(loadout)
 			tests.check(PD.campaign.owned_skill_ids.count(summon.id) == 1
 				and PD.player.skill_slot("tactic").skill == summon
-				and PD.player.skill_slot("attack").skill == null
+				and PD.player.skill_slot("attack").skill == DR.skills["warrior_power_strike"]
 				and PD.player.money == money - 200,
 				"Buying the unlocked summon spends its computed price once without changing the attacking skill")
 			await story.close_shop()
 		)
 
 		await tests.it("buys and summons an earned legacy pet without replacing its attack enhancement", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			PD.campaign.unlocked_skill_ids.append("summoner_robot_spark")
 			PD.campaign.owned_skill_ids.append("summoner_pet_strength")
 			PD.player.money = 200
@@ -309,7 +327,7 @@ func _run() -> void:
 			await story.apply_skill(loadout)
 			tests.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("summoner_robot_spark") == 1
 				and PD.player.skill_slot("tactic").skill == skill
-				and PD.player.skill_slot("attack").skill == null,
+				and PD.player.skill_slot("attack").skill == DR.skills["warrior_power_strike"],
 				"Buying a pet assigns its persistent ID to support without changing the attacking skill or charging twice")
 			await story.click(loadout.slots[attack_index])
 			await story.select_skill(loadout, "Сила помощника")
@@ -337,7 +355,7 @@ func _run() -> void:
 		)
 
 		await tests.it("carries purchased intellect into the summoned pet stats", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			PD.campaign.level_ratings["ocean_gaps"] = Constants.LevelState.GOLD
 			PD.player.money = 200
 			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
@@ -391,7 +409,7 @@ func _run() -> void:
 			for level: CampaignLevelData in DR.zones["forest"].levels:
 				if not level.is_boss:
 					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)], 0)
+			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)])
 			story.refresh_player()
 			await story.open_map()
 			var next: LevelMarker = story.marker("robots_nouns")
@@ -400,7 +418,10 @@ func _run() -> void:
 			await _pan_map_to(next.get_global_rect().get_center())
 			await story.click_at(next.get_global_transform_with_canvas() * (next.size * 0.5))
 			tests.check(story.map_ui.is_level_preview_visible() and not story.map_ui.level_card.play_button.visible
-				and story.map_ui.level_card.unlock_label.text.contains("6/7"),
+				and story.map_ui.level_card.unlock_alert.is_visible_in_tree()
+				and story.map_ui.level_card.unlock_alert.kind == UIAlert.Kind.WARNING
+				and story.map_ui.level_card.unlock_alert.title == "Остров закрыт"
+				and story.map_ui.level_card.unlock_alert.message.contains("6/7"),
 				"Clicking a concealed island explains the unfinished zone instead of offering Play")
 			await story.capture("next-island-locked")
 			await story.select_level("forest_boss")

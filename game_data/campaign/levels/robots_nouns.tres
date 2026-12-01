@@ -19,7 +19,6 @@ topic = ExtResource("topic")
 display_name = "Склад деталей"
 description = "Разбираем детали и знакомимся с английскими словами о машинах."
 background_texture = ExtResource("background")
-reward_money = 5
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")
 id = "robots_nouns"

@@ -17,7 +17,6 @@ gold_reward = ExtResource("gold_reward")
 id = "dinosaurs_quiz"
 display_name = "Динозавры и спорт"
 background_texture = ExtResource("background")
-reward_money = 805
 description = "Узнавай настоящих динозавров и простой спортивный инвентарь. Отвечай по-русски."
 topic = ExtResource("topic")
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])

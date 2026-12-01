@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_card/ui_level_reward.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/lock.png" id="lock"]
 
 [node name="LevelReward" type="HBoxContainer"]
 size_flags_horizontal = 3
@@ -10,29 +11,43 @@ script = ExtResource("script")
 
 [node name="Artwork" type="TextureRect" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(128, 128)
+custom_minimum_size = Vector2(192, 192)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Description" type="VBoxContainer" parent="."]
+[node name="Details" type="VBoxContainer" parent="."]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 12
 
-[node name="RewardName" type="Label" parent="Description"]
+[node name="RewardName" type="Label" parent="Details"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"LevelRewardName"
 autowrap_mode = 3
 
-[node name="Availability" type="Label" parent="Description"]
+[node name="Requirement" type="HBoxContainer" parent="Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Lock" type="TextureRect" parent="Details/Requirement"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RequirementLabel" type="Label" parent="Details/Requirement"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
 autowrap_mode = 3

@@ -19,7 +19,7 @@ signal play_requested(level_id: String)
 @onready var level_title: Label = %LevelTitle
 @onready var learning_title: Label = %LearningTitle
 @onready var learning_summary: Label = %LearningSummary
-@onready var unlock_label: Label = %UnlockLabel
+@onready var unlock_alert: UIAlert = %UnlockAlert
 @onready var rewards_section: VBoxContainer = %RewardsSection
 @onready var rewards: HBoxContainer = %Rewards
 
@@ -111,12 +111,13 @@ func _show_level() -> void:
 	_refresh_rewards()
 	play_button.visible = unlocked
 	play_button.disabled = not unlocked
-	unlock_label.visible = not unlocked
+	unlock_alert.visible = not unlocked
 	if unlocked:
 		return
 	var zone: ZoneData = DR.zone_for_level(_level.id)
 	var previous: CampaignLevelData = zone.levels[zone.levels.find(_level) - 1]
-	unlock_label.text = "Сначала пройди «%s»." % previous.display_name
+	unlock_alert.configure(UIAlert.Kind.WARNING, "Уровень закрыт",
+		"Сначала пройди «%s»." % previous.display_name)
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
@@ -131,12 +132,12 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	rewards_section.hide()
 	play_button.hide()
 	play_button.disabled = true
-	unlock_label.show()
 	var prerequisite: ZoneData = PD.campaign.incomplete_zone_before(PD.campaign.zones.find(zone))
-	unlock_label.text = "Пройди предыдущие зоны."
+	var requirement: String = "Пройди предыдущие зоны."
 	if prerequisite != null:
-		unlock_label.text = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
+		requirement = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
 			PD.campaign.completed_levels(prerequisite), prerequisite.levels.size()]
+	unlock_alert.configure(UIAlert.Kind.WARNING, "Остров закрыт", requirement)
 
 
 func _zone_title(zone: ZoneData) -> String:
@@ -166,4 +167,4 @@ func _refresh_rewards() -> void:
 		rewards.add_child(icon)
 		var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
 			else PD.campaign.owned_skill_ids.has(content.id)
-		icon.configure(content, owned or PD.campaign.is_content_unlocked(content), owned)
+		icon.configure(content, owned or PD.campaign.is_content_unlocked(content))

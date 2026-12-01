@@ -12,7 +12,6 @@ id = "lab_boss"
 display_name = "Хинкалище"
 description = "Подопытный → Раздуло → Критическая масса. Три формы с охраной повторяют все шесть лабораторных тем."
 background_texture = ExtResource("background")
-reward_money = 1415
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
 gold_reward = ExtResource("gold_reward")

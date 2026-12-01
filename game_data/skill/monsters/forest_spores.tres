@@ -2,7 +2,8 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_spores.png" id="art"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="status"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/forest_mend.tres" id="heal"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_flat_armor.tres" id="armor"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
@@ -21,6 +22,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "forest_spores"
 display_name = "Целебные споры"
-description = "Гриб лечит самого раненого союзника, включая себя."
+description = "Восстанавливает всему отряду 30% максимального здоровья и даёт +1 к физической защите на два физических попадания."
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect_type")]([ExtResource("status")])
+effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("armor")])

@@ -207,44 +207,31 @@ func _run() -> void:
 			tests.check(campaign.pending_zone_reveal_ids.is_empty(), "A replay cannot requeue an already revealed island")
 		)
 
-		await tests.it("awards gold at ninety percent only on victory without a coin premium", func() -> void:
-			var reward: BattleReward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 9, 100, 7, 2, 100, 100)
-			tests.check(reward.rating == Constants.LevelState.GOLD and reward.money == 108 and reward.enemy_money == 7,
-				"Exactly ninety percent earns a trophy without a separate coin premium")
-			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 100, 89, 100, 0, 0, 100, 100)
+		await tests.it("awards gold at ninety percent only on victory", func() -> void:
+			var reward: BattleReward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 9)
+			tests.check(reward.rating == Constants.LevelState.GOLD, "Exactly ninety percent earns a trophy")
+			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 100, 89)
 			tests.check(reward.rating == Constants.LevelState.COMPLETED, "Eighty-nine percent completes a level without a trophy")
-			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 7, 100, 0, 0, 100, 100)
-			tests.check(reward.rating == Constants.LevelState.COMPLETED and reward.money == 63, "Seventy percent gives ordinary completion and the unchanged mistake penalty")
-			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 6, 100, 0, 0, 100, 100)
-			tests.check(reward.rating == Constants.LevelState.COMPLETED and reward.money == 56, "A victory below seventy percent still completes the level")
-			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 0, 0, 100, 0, 0, 100, 100)
+			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 7)
+			tests.check(reward.rating == Constants.LevelState.COMPLETED, "Seventy percent gives ordinary completion")
+			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 6)
+			tests.check(reward.rating == Constants.LevelState.COMPLETED, "A victory below seventy percent still completes the level")
+			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 0, 0)
 			tests.check(reward.rating == Constants.LevelState.COMPLETED, "A victory with no answers cannot manufacture a gold trophy")
-			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 10, 100, 0, 10, 100, 100)
-			tests.check(reward.money == 160 and is_equal_approx(reward.combo_multiplier, 1.6),
-				"Offensive skill bonuses retain their 1.6 cap")
-			reward = BattleBalance.reward(Constants.BattleOutcome.DEFEAT, 10, 3, 100, 7, 2, 25, 100)
-			tests.check(reward.rating == Constants.LevelState.UNLOCKED and reward.money == 5 and reward.enemy_money == 7,
-				"Defeat retains proportional money and bounties without completion or a trophy")
-			reward = BattleBalance.reward(Constants.BattleOutcome.DEFEAT, 10, 10, 100, 0, 0, 25, 100)
+			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 10)
+			tests.check(reward.rating == Constants.LevelState.GOLD, "Perfect accuracy earns a trophy on victory")
+			reward = BattleBalance.reward(Constants.BattleOutcome.DEFEAT, 10, 3)
+			tests.check(reward.rating == Constants.LevelState.UNLOCKED, "Defeat does not complete the level")
+			reward = BattleBalance.reward(Constants.BattleOutcome.DEFEAT, 10, 10)
 			tests.check(reward.rating == Constants.LevelState.UNLOCKED, "Even perfect accuracy cannot award a trophy for a defeat")
-			reward = BattleBalance.reward(Constants.BattleOutcome.ACTIVE, 10, 10, 100, 7, 2, 100, 100)
-			tests.check(reward.rating == Constants.LevelState.UNLOCKED and reward.money == 0 and reward.enemy_money == 0,
-				"An active battle cannot produce a reward")
+			reward = BattleBalance.reward(Constants.BattleOutcome.ACTIVE, 10, 10)
+			tests.check(reward.rating == Constants.LevelState.UNLOCKED, "An active battle cannot produce a reward")
 		)
 
-		await tests.it("distinguishes locked rewards from unbought and owned rewards", func() -> void:
+		await tests.it("formats whole and fractional accuracy percentages", func() -> void:
 			tests.check(ProgressionUtils.percent(0.9) == "90" and ProgressionUtils.percent(0.955) == "95,5"
 				and ProgressionUtils.percent(1.0) == "100",
 				"Accuracy and requirement text preserve fractional percentages without a redundant decimal")
-			tests.check(ProgressionUtils.reward_availability(60, false, false)
-				== "За золото: победа и не менее 90% верных ответов",
-				"A closed reward states the victory and gold condition once")
-			tests.check(ProgressionUtils.reward_availability(60, true, false) == "В магазине · 60 монет",
-				"An unlocked reward names its normal purchase price instead of implying free ownership")
-			tests.check(ProgressionUtils.reward_availability(0, true, false) == "В магазине · бесплатно",
-				"A free opening still directs the player to obtain it in the shop")
-			tests.check(ProgressionUtils.reward_availability(60, true, true) == "Уже куплено",
-				"An owned reward does not ask the player to pay a second time")
 		)
 
 	)
@@ -488,21 +475,20 @@ func _run() -> void:
 				"Even a larger ultimate budget cannot move summoning out of support")
 		)
 
-		await tests.it("prices and explains conditional final-form summon empowerment", func() -> void:
+		await tests.it("prices final-form empowerment without adding it to the summon description", func() -> void:
 			var summon: SkillData = preload("res://game_data/skill/necropolis/skeleton.tres")
 			var buffs: SkillData = SkillData.new()
 			buffs.effects = summon.pet.final_form_effects
 			tests.check(_budget.cost(summon) == 300.0 and _budget.cost(buffs) == 200.0,
 				"A 200-point pet action adds 100 to summoning while the conditional 200-point final buff remains included")
 			var description: String = SkillText.behavior(summon)
-			tests.check(description.contains("до 3-й формы, затем сила +50% на 2 атаки")
-				and description.contains("интеллект +50% на 2 атаки"),
-				"The summon description explains both final-form buff amounts and their duration from authored effect data")
+			tests.check(description == "1 — Скелетик действует после верного ответа и принимает одиночные удары вместо панды.",
+				"The summon description explains only its combat role, without form-development or bonus prose")
 			var support: SkillData = preload("res://game_data/skill/common/basic_summon.tres")
 			var shield_text: String = SkillText.behavior(support)
-			tests.check(support.price == 200 and shield_text.contains("щит на 1 атаку")
-				and not shield_text.contains("Характеристика") and not shield_text.contains("+100%"),
-				"A support pet's final shield is included and described as a block, not an unknown hundred-percent stat")
+			tests.check(support.price == 200
+				and shield_text == "1 — Росток действует после верного ответа и принимает одиночные удары вместо панды.",
+				"A support pet's final shield remains priced without expanding the summon description")
 		)
 
 		await tests.it("charges stronger pet attacks and empowerment without a rarity markup", func() -> void:
@@ -719,10 +705,10 @@ func _run() -> void:
 				"The shield entry presents its icon and count with only its actual action")
 			tests.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
 				and parameters[1].icon == null
-				and parameters[1].details == "Росток действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем сила +50% на 2 атаки, интеллект +50% на 2 атаки.",
-				"Summoning explains the pet's combat role, three forms and the final-form alternative with exact buff amounts")
+				and parameters[1].details == "Росток действует после верного ответа и принимает одиночные удары вместо панды.",
+				"Summoning explains only the pet's combat role without form-development or bonus prose")
 			var text: String = SkillText.behavior(skill) + "\n" + SkillText.facts(skill, 5)
-			for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "повторный призыв", "бюджет", "тиков"]:
+			for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "Повторный призыв", "3-й формы", "бюджет", "тиков"]:
 				tests.check(not text.contains(technical_note), "Player-facing descriptions and tooltips omit technical notes: " + technical_note)
 			poison.duration = 1
 			tests.check(SkillText.parameters(skill)[2].details.ends_with("Действует 1 ход."), "A one-turn duration reads naturally")

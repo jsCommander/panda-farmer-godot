@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/ice/frost_owl.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ice/frost_owl.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/ice/whiteout.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/ice_whiteout.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "ice_frost_owl"
 zone_id = "ice"
 role = 1
 display_name = "Сова-блогерша"
-description = "Сова-блогерша лечит самого раненого союзника и снимает негативные эффекты."
+description = "Сова-блогерша лечит весь отряд, снимает негативные эффекты и укрепляет магическую защиту."
 max_health = 34
 strength = 1
 magic = 11

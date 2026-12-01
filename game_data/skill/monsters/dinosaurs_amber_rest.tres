@@ -2,27 +2,21 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/cleanse_ally.tres" id="cleanse"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/party_cleanse.tres" id="cleanse"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_strength.tres" id="strength"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="texture"]
-
-[sub_resource type="Resource" id="heal"]
-script = ExtResource("effect")
-id = "monster_amber_heal"
-display_name = "Лечение"
-kind = 1
-target = 7
-magnitude = 0.2
 
 [resource]
 script = ExtResource("data")
 id = "monster_dinosaurs_amber_rest"
 display_name = "Банановый шейк"
-description = "Восстанавливает здоровье самого раненого союзника и снимает с него яды, ожоги и ослабления."
+description = "Восстанавливает всему отряду 20% максимального здоровья, снимает негативные эффекты и повышает силу на 30% на две физические атаки."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
-effects = Array[ExtResource("effect")]([SubResource("heal"), ExtResource("cleanse")])
+effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("cleanse"), ExtResource("strength")])
 ranged = true
 effect_type = 3
 hit_scene = ExtResource("particles")

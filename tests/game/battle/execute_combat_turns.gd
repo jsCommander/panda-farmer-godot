@@ -607,15 +607,88 @@ func _run() -> void:
 			tests.check(sources == [0, 1, 2, 0] and actions[0] == "heavy" and actions[3] == "heavy",
 				"Living enemies rotate deterministically, each repeating exactly one skill")
 			var healer: EnemyData = StoryBattle.enemy(10, 1)
-			healer.skills = [preload("res://game_data/skill/monsters/necrotic_mend.tres")]
+			healer.skills = [_skill("fixture_ally_mend", [_effect(SkillEffectData.Kind.HEAL, 1, 0, SkillEffectData.Target.ALLY)])]
 			simulation = _start([StoryBattle.enemy(6, 1), healer])
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			var used: BattleSimulationResult.SkillUsed = healed.events[0] as BattleSimulationResult.SkillUsed
-			tests.check(used.source_slot == 1 and used.skill.id == "necrotic_mend" and healed.state.enemies[0].health == 3,
+			tests.check(used.source_slot == 1 and used.skill.id == "fixture_ally_mend" and healed.state.enemies[0].health == 3,
 				"A queued rear healer acts on its wounded ally instead of remaining idle")
+		)
+
+		await tests.it("protects healthy allies then heals the whole living squad without stacking armor", func() -> void:
+			var armor: SkillEffectData = _effect(SkillEffectData.Kind.ADD_STAT, 2, 2, SkillEffectData.Target.ALL_ALLIES)
+			armor.modified_stat = Constants.CombatStat.PHYSICAL_DEFENSE
+			armor.modifier_sign = 1
+			var support: EnemyData = StoryBattle.enemy(20)
+			support.skills = [_skill("party_recovery", [
+				_effect(SkillEffectData.Kind.HEAL, 2, 0, SkillEffectData.Target.ALL_ALLIES), armor])]
+			var basic: SkillSlotData = _basic_slot()
+			basic.skill = _skill("party_hit", [_effect(SkillEffectData.Kind.DAMAGE, 6, 0, SkillEffectData.Target.ALL_OPPONENTS)])
+			var simulation: BattleSimulation = BattleSimulation.create(_stats(), [basic], [
+				StoryBattle.wave([support, StoryBattle.enemy(30, 2), StoryBattle.enemy(2)])])
+			var protected: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var used: BattleSimulationResult.SkillUsed = protected.events[0] as BattleSimulationResult.SkillUsed
+			tests.check(used.source_slot == 0 and used.target_slots == [0, 1, 2]
+				and _types(protected).count(Constants.BattleEventType.HEALTH_CHANGED) == 0
+				and _types(protected).count(Constants.BattleEventType.STATUS_APPLIED) == 3
+				and protected.state.player.health == 20,
+				"At full HP one support action protects all three allies without a fake heal or an attack on the panda")
+			var wounded: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(wounded.state.enemies[0].health == 15 and wounded.state.enemies[1].health == 25
+				and wounded.state.enemies[2].health == 0
+				and wounded.state.enemies[0].modifier_turns(Constants.CombatStat.PHYSICAL_DEFENSE, 1) == 1,
+				"Flat armor reduces a six-damage area hit to five even on zero-defense allies and spends one hit charge")
+			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			used = healed.events[0] as BattleSimulationResult.SkillUsed
+			tests.check(used.source_slot == 0 and used.target_slots == [0, 1]
+				and healed.state.enemies[0].health == 19 and healed.state.enemies[1].health == 30
+				and healed.state.enemies[2].health == 0 and healed.state.enemies[2].statuses.is_empty()
+				and _types(healed).count(Constants.BattleEventType.HEALTH_CHANGED) == 2,
+				"The next support turn heals itself for four and its ally for five, caps HP and neither heals nor revives the defeated member")
+			for index: int in 2:
+				var actor: BattleCombatantState = healed.state.enemies[index]
+				tests.check(actor.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE) == 1.0
+					and actor.statuses.size() == 1 and actor.modifier_turns(Constants.CombatStat.PHYSICAL_DEFENSE, 1) == 2,
+					"Repeated squad support refreshes one armor bonus to two hits instead of stacking it")
+			_check_health_playback(protected.state, wounded)
+		)
+
+		await tests.it("combines group healing cleansing and shields in one support action", func() -> void:
+			var weakness: SkillEffectData = _effect(SkillEffectData.Kind.MODIFY_STAT, 3, 2, SkillEffectData.Target.ALL_OPPONENTS)
+			weakness.modified_stat = Constants.CombatStat.STRENGTH
+			var support: EnemyData = StoryBattle.enemy(20)
+			support.skills = [_skill("party_rescue", [
+				_effect(SkillEffectData.Kind.HEAL, 2, 0, SkillEffectData.Target.ALL_ALLIES),
+				_effect(SkillEffectData.Kind.CLEANSE, 2, 0, SkillEffectData.Target.ALL_ALLIES),
+				_effect(SkillEffectData.Kind.SHIELD, 2, 0, SkillEffectData.Target.ALL_ALLIES)])]
+			var basic: SkillSlotData = _basic_slot()
+			basic.skill = _skill("afflicted_party", [
+				_effect(SkillEffectData.Kind.DAMAGE, 4, 0, SkillEffectData.Target.ALL_OPPONENTS),
+				_effect(SkillEffectData.Kind.POISON, 2, 2, SkillEffectData.Target.ALL_OPPONENTS), weakness])
+			var simulation: BattleSimulation = BattleSimulation.create(_stats(), [basic], [
+				StoryBattle.wave([support, StoryBattle.enemy(40)])])
+			var wounded: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(wounded.state.enemies[0].health == 16 and wounded.state.enemies[1].health == 36
+				and wounded.state.enemies[0].has_debuff() and wounded.state.enemies[1].has_debuff(),
+				"A real area attack wounds and afflicts both support recipients before their rescue")
+			var rescued: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var used: BattleSimulationResult.SkillUsed = rescued.events[0] as BattleSimulationResult.SkillUsed
+			tests.check(used.source_slot == 0 and used.target_slots == [0, 1]
+				and rescued.state.enemies[0].health == 20 and rescued.state.enemies[1].health == 40
+				and not rescued.state.enemies[0].has_debuff() and not rescued.state.enemies[1].has_debuff()
+				and rescued.state.enemies[0].shield_amount() == 1 and rescued.state.enemies[1].shield_amount() == 1
+				and _types(rescued).count(Constants.BattleEventType.SKILL_USED) == 1,
+				"One queued support action heals and cleanses both allies and gives each a one-attack shield")
+			_check_health_playback(wounded.state, rescued)
+			var blocked: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(blocked.state.enemies[0].health == 20 and blocked.state.enemies[1].health == 40
+				and blocked.state.enemies[0].shield_amount() == 0 and blocked.state.enemies[1].shield_amount() == 0
+				and _types(blocked).count(Constants.BattleEventType.DAMAGE_ABSORBED) == 2,
+				"Both shields actually stop the next area hit and are consumed independently")
 		)
 
 		await tests.it("stops actions after victory or defeat", func() -> void:

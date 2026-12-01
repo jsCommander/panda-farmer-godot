@@ -17,6 +17,5 @@ display_name = "Пацан сказал — пацан сделал"
 description = "Подтянись к лавке, поделись семками, выручи своего. Учи английские глаголы на дворовых делах."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 85
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w5")])
 gold_reward = ExtResource("gold_reward")

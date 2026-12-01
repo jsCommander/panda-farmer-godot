@@ -3,14 +3,16 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/cleanse_ally.tres" id="cleanse"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/party_cleanse.tres" id="cleanse"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_flat_armor.tres" id="armor"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="art"]
 
 [resource]
 script = ExtResource("data")
 id = "monster_district_thermos_tea"
 display_name = "Чай из термоса"
-description = "Лечит самого раненого союзника и снимает с него яды, ожоги и ослабления."
+description = "Восстанавливает всему отряду 20% максимального здоровья, снимает негативные эффекты и даёт +1 к физической защите на два физических попадания."
 effect_type = 3
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("cleanse")])
+effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("cleanse"), ExtResource("armor")])
+ranged = true

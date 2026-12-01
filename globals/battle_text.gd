@@ -15,10 +15,13 @@ static func result(battle: BattleLevel, campaign: CampaignData, level_id: String
 		unlocked = unlocked or campaign.is_content_unlocked(reward)
 	return {
 		"title": "Победа!" if won else "Попробуем ещё?",
-		"stats": "%d из %d верно · %s%%" % [battle.correct_answers, battle.turns,
+		"stats": "%d из %d · %s%%" % [battle.correct_answers, battle.turns,
 			ProgressionUtils.percent(float(battle.correct_answers) / maxi(1, battle.turns))],
 		"rating": battle.reward.rating,
-		"coins": "+%d" % (battle.reward.money + battle.reward.enemy_money),
 		"reward": reward,
 		"reward_unlocked": unlocked,
 	}
+
+
+static func reward_unlock_requirement() -> String:
+	return "Победи с точностью от %s%%" % ProgressionUtils.percent(BattleBalance.GOLD_ACCURACY)

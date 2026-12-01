@@ -21,6 +21,5 @@ topic = ExtResource("topic")
 display_name = "Секреты ночи"
 description = "Разгадываем тайны света, теней и ночных обитателей. Ответы — на английском."
 background_texture = ExtResource("background")
-reward_money = 375
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
 id = "necropolis_quiz"

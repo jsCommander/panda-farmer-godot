@@ -15,7 +15,6 @@ script = ExtResource("data")
 id = "ice_adjectives"
 display_name = "Морозный отпуск"
 background_texture = ExtResource("background")
-reward_money = 65
 description = "Переводи целиком фразы о туристах, зимнем пляже и отдыхе."
 topic = ExtResource("topic")
 gold_reward = ExtResource("gold_reward")

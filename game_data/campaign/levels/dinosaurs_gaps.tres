@@ -15,7 +15,6 @@ script = ExtResource("data")
 id = "dinosaurs_gaps"
 display_name = "Дневник качалки"
 background_texture = ExtResource("background")
-reward_money = 30
 description = "Выбирай английское слово для пропуска в предложениях о динозаврах и тренировке."
 topic = ExtResource("topic")
 gold_reward = ExtResource("gold_reward")

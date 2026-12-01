@@ -17,6 +17,5 @@ display_name = "Слова на районе"
 description = "Верни английские слова в разговоры про пацанов, семки, треники и гаражи."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 85
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

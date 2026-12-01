@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/necrotic_mend.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_strength.tres" id="strength"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="flight"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="impact"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/drain_mote.png" id="mote"]
@@ -10,10 +11,10 @@
 script = ExtResource("data")
 id = "necrotic_mend"
 display_name = "Подпитка тлена"
-description = "Лечит самого раненого живого союзника на 10% его полного здоровья."
+description = "Восстанавливает всему отряду 20% максимального здоровья и повышает силу на 30% на две физические атаки."
 ranged = true
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect_type")]([ExtResource("heal")])
+effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("strength")])
 cast_scene = ExtResource("flight")
 cast_texture = ExtResource("mote")
 hit_scene = ExtResource("impact")

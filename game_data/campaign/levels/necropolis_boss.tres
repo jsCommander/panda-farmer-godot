@@ -13,7 +13,6 @@ script = ExtResource("level")
 display_name = "Владыка Некрополя"
 description = "Победи три формы хранителя душ и всех его помощников, повторяя слова Некрополя."
 background_texture = ExtResource("background")
-reward_money = 515
 waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
 gold_reward = ExtResource("gold_reward")

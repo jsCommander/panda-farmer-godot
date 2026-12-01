@@ -31,14 +31,6 @@ static func zone_id(content: BaseGameData, campaign: CampaignData) -> String:
 	return rule.zone.id if not rule.is_empty() else ""
 
 
-static func reward_availability(price: int, unlocked: bool, owned: bool) -> String:
-	if owned:
-		return "Уже куплено"
-	if unlocked:
-		return "В магазине · %d монет" % price if price > 0 else "В магазине · бесплатно"
-	return "За золото: победа и не менее %s%% верных ответов" % percent(BattleBalance.GOLD_ACCURACY)
-
-
 static func percent(ratio: float) -> String:
 	var value: float = floorf(ratio * 1000.0) / 10.0
 	return ("%.1f" % value).trim_suffix(".0").replace(".", ",")

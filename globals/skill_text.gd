@@ -158,14 +158,7 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 
 
 static func summon_description(pet: PetData) -> String:
-	var bonuses: PackedStringArray = []
-	for bonus: SkillEffectData in pet.final_form_effects:
-		if bonus.kind == SkillEffectData.Kind.SHIELD:
-			bonuses.append("щит на %s" % _counted(roundi(bonus.magnitude), "атаку", "атаки", "атак"))
-		else:
-			bonuses.append("%s +%d%% на %s" % [stat_name(bonus.modified_stat).to_lower(),
-				roundi(bonus.magnitude * 100.0), _counted(bonus.duration, "атаку", "атаки", "атак")])
-	return "%s действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем %s." % [pet.display_name, ", ".join(bonuses)]
+	return "%s действует после верного ответа и принимает одиночные удары вместо панды." % pet.display_name
 
 
 static func behavior(skill: SkillData) -> String:

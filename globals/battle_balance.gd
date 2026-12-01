@@ -2,37 +2,20 @@ class_name BattleBalance extends RefCounted
 
 # --- Constants ---
 
-const COMBO_BONUS: float = 0.15
-const MISTAKE_PENALTY: float = 0.2
-const DEFEAT_FACTOR: float = 0.2
 const GOLD_ACCURACY: float = 0.9
-const MAX_SKILL_MULTIPLIER: float = 1.6
 
 # --- Public ---
 
 
-static func reward(outcome: Constants.BattleOutcome, answers: int, correct_answers: int,
-		base_money: int, enemy_money: int, offensive_skills: int, damage_dealt: int,
-		enemy_health: int) -> BattleReward:
+static func reward(outcome: Constants.BattleOutcome, answers: int, correct_answers: int) -> BattleReward:
 	var result: BattleReward = BattleReward.new()
 	if outcome == Constants.BattleOutcome.ACTIVE:
 		return result
-	var mistakes: int = answers - correct_answers
 	var accuracy: float = float(correct_answers) / maxi(1, answers)
-	result.base_money = base_money
-	result.enemy_money = enemy_money
-	# Mistakes must not be a way to farm money through support activations.
-	result.combo_multiplier = minf(MAX_SKILL_MULTIPLIER,
-		1.0 + offensive_skills * COMBO_BONUS)
-	result.accuracy_multiplier = 1.0 / (1.0 + mistakes * MISTAKE_PENALTY)
 	if outcome == Constants.BattleOutcome.VICTORY:
 		result.rating = Constants.LevelState.COMPLETED
 		if answers > 0 and accuracy >= GOLD_ACCURACY:
 			result.rating = Constants.LevelState.GOLD
-		result.money = roundi(result.base_money * result.combo_multiplier * result.accuracy_multiplier)
-	else:
-		var fraction: float = minf(1.0, float(damage_dealt) / maxi(1, enemy_health))
-		result.money = roundi(result.base_money * DEFEAT_FACTOR * fraction)
 	return result
 
 
@@ -49,10 +32,6 @@ static func stat_value(stats: CharacterData, stat: Constants.CombatStat) -> int:
 		Constants.CombatStat.MAGIC:
 			return stats.magic
 	return 0
-
-
-static func enemy_total_health(enemy: EnemyData) -> int:
-	return enemy.max_health
 
 
 static func action(skills: Array[SkillData], caster: BattleCombatantState,

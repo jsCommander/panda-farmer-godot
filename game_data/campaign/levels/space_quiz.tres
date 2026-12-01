@@ -21,6 +21,5 @@ topic = ExtResource("topic")
 display_name = "Тайны космоса"
 description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
 background_texture = ExtResource("background")
-reward_money = 260
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
 id = "space_quiz"

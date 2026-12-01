@@ -108,6 +108,37 @@ func _run() -> void:
 				and mass.has_effect(SkillEffectData.Kind.BURN), "Single-target and mass-damage pets remain separate offensive choices")
 		)
 
+		await tests.it("gives enemy supports group recovery and a useful action at full health", func() -> void:
+			var supports: int = 0
+			for enemy: EnemyData in DR.enemies.values():
+				if enemy.role != Constants.EnemyRole.SUPPORT:
+					continue
+				supports += 1
+				var skill: SkillData = enemy.skills[0]
+				tests.check(skill.slot == null and skill.ranged,
+					"Enemy support must use its own unequippable, ranged action: " + enemy.resource_path)
+				var healing: float = 0.0
+				var proactive: bool = false
+				for effect: SkillEffectData in skill.effects:
+					tests.check(effect.target == SkillEffectData.Target.ALL_ALLIES and not effect.deals_damage(),
+						"Support effects must help the whole living squad without attacking: " + skill.resource_path)
+					if effect.kind == SkillEffectData.Kind.HEAL:
+						healing += effect.magnitude
+					proactive = proactive or effect.kind == SkillEffectData.Kind.SHIELD \
+						or effect.changes_stat() and effect.modifier_sign > 0
+				tests.check(healing >= 0.2 and proactive,
+					"Support needs at least twenty-percent group healing plus protection or an attack buff at full HP: " + skill.resource_path)
+			tests.check(supports == DR.campaign.zones.size(), "Every authored island has a support with useful group effects")
+			var spores: SkillData = DR.skills["forest_spores"]
+			tests.check(spores.effects[0].magnitude == 0.3 and spores.effects[1].kind == SkillEffectData.Kind.ADD_STAT
+				and spores.effects[1].modified_stat == Constants.CombatStat.PHYSICAL_DEFENSE
+				and spores.effects[1].magnitude == 1.0 and spores.effects[1].duration == 2,
+				"Forest spores heal even a six-HP mushroom for two and protect zero-defense allies with a flat bonus")
+			tests.check(DR.enemies["lava_flame"].skills[0] != DR.skills["lava_obsidian_barrier"]
+				and DR.enemies["ice_frost_owl"].skills[0] != DR.skills["ice_whiteout"],
+				"Enemy support tuning must not change the player's purchased or archived cards")
+		)
+
 		await tests.it("fits each item's combined stat bonuses within its rarity budget", func() -> void:
 			var budget: ItemBudget = ItemBudget.new()
 			for item: ItemData in DR.items.values():
@@ -216,16 +247,24 @@ func _run() -> void:
 		await tests.it("assigns starters build recommendations and zonal skill rewards", func() -> void:
 			var starters: Dictionary[String, bool] = {}
 			for slot: SkillSlotData in DR.player_template.skill_slots:
-				if slot.id not in ["basic_attack", "ultimate"]:
-					tests.check(slot.skill == null, "Attack, support and pet start empty and unlock from levels: " + slot.id)
+				if slot.id not in ["basic_attack", "attack", "ultimate"]:
+					tests.check(slot.skill == null, "Support and pet start empty and unlock from levels: " + slot.id)
 					continue
 				if not tests.check(slot.skill != null, "Player template requires one starter skill in slot: " + slot.id):
 					continue
 				tests.check(not slot.skill.has_effect(SkillEffectData.Kind.SUMMON),
 					"Starter skill %s must not summon a pet; summons unlock only from levels: %s" % [slot.skill.id, slot.skill.resource_path])
 				starters[slot.skill.id] = true
-			tests.check(starters.size() == 2 and starters.has("warrior_strike") and starters.has("warrior_sweeping_strike"),
-				"Player template equips its ordinary strike and one simple free ultimate")
+			tests.check(starters.size() == 3 and starters.has("warrior_strike")
+				and starters.has("warrior_power_strike") and starters.has("warrior_sweeping_strike"),
+				"Player template equips its ordinary strike, one free charged attack and one simple free ultimate")
+			var attack: SkillData = DR.skills["warrior_power_strike"]
+			tests.check(attack.slot.id == "attack" and attack.slot.threshold == 3 and attack.effects.size() == 1
+				and attack.effects[0].kind == SkillEffectData.Kind.DAMAGE
+				and attack.effects[0].damage_type == SkillEffectData.DamageType.PHYSICAL
+				and attack.effects[0].target == SkillEffectData.Target.OPPONENT
+				and attack.effects[0].magnitude == 2.0,
+				"The starter attack charges after three correct answers and deals one physical x2 hit without extra effects")
 			var ultimate: SkillData = DR.skills["warrior_sweeping_strike"]
 			tests.check(ultimate.slot.id == "ultimate" and ultimate.effects.size() == 1
 				and ultimate.effects[0].kind == SkillEffectData.Kind.DAMAGE
@@ -249,12 +288,14 @@ func _run() -> void:
 				tests.check(rule.is_empty() == starters.has(skill.id)
 					and PD.campaign.owned_skill_ids.has(skill.id) == rule.is_empty(),
 					"Skill %s must either be an owned common starter or unlock for purchase from a level: %s" % [skill.id, skill.resource_path])
-			var expected_starters: Array[String] = ["warrior_strike", "warrior_sweeping_strike"]
+			var expected_starters: Array[String] = ["warrior_power_strike", "warrior_strike", "warrior_sweeping_strike"]
 			var actual_starters: Array[String] = []
 			actual_starters.assign(starters.keys())
 			actual_starters.sort()
-			tests.check(actual_starters == expected_starters and PD.campaign.owned_skill_ids == expected_starters,
-				"A fresh profile owns its strike and simple ultimate, but no charged attack, support or pet")
+			var owned_starters: Array[String] = PD.campaign.owned_skill_ids.duplicate()
+			owned_starters.sort()
+			tests.check(actual_starters == expected_starters and owned_starters == expected_starters,
+				"A fresh profile owns its ordinary strike, charged attack and simple ultimate, but no support or pet")
 			for zone: ZoneData in DR.campaign.zones:
 				var counts: Dictionary[String, int] = {"ordinary": 0, "attack": 0, "ultimate": 0, "tactic": 0, "support": 0}
 				for level: CampaignLevelData in zone.levels:
@@ -406,7 +447,7 @@ func _run() -> void:
 			for mistake: int in 3:
 				simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			tests.check(simulation.snapshot().player.health > 0 and not simulation.can_use_skill(player.skill_slots.find(player.skill_slot("support"))),
-				"The strike-only starter survives three entry-level mistakes without an unearned support skill")
+				"The starter survives three entry-level mistakes without an unearned support skill")
 			for level: CampaignLevelData in DR.campaign.all_levels():
 				tests.check(level.all_unlocks().size() == 1 and (level.gold_reward is ItemData or level.gold_reward is SkillData),
 					"Every level, including quizzes and bosses, must open exactly one item or skill for a trophy: " + level.id)
@@ -428,53 +469,6 @@ func _run() -> void:
 							"Campaign enemy must have a defeated pose: %s (%s)" % [enemy.id, enemy.resource_path])
 		)
 
-		await tests.it("funds alternative purchases without buying the whole catalog", func() -> void:
-			var previous_mob_reward: int = 0
-			var previous_boss_reward: int = 0
-			var previous_zone_income: int = 0
-			for zone: ZoneData in DR.campaign.zones:
-				var mob_rewards: Dictionary[int, bool] = {}
-				var intermediate_money: int = 0
-				var final_boss_reward: int = 0
-				var zone_income: int = 0
-				var ordinary_income: int = 0
-				var boss_income: int = 0
-				var catalog_cost: int = 0
-				var largest_purchase: int = 0
-				for level: CampaignLevelData in zone.levels:
-					zone_income += _victory_income(level, 5, 4)
-					if level.is_boss:
-						boss_income = _victory_income(level, 0, 4)
-					else:
-						ordinary_income = maxi(ordinary_income, _victory_income(level, 0, 4))
-					for content: BaseGameData in level.all_unlocks():
-						var price: int = (content as ItemData).price if content is ItemData else (content as SkillData).price
-						catalog_cost += price
-						largest_purchase = maxi(largest_purchase, price)
-					for index: int in level.waves.size():
-						for enemy: EnemyData in level.waves[index].enemies:
-							if enemy.role != Constants.EnemyRole.BOSS:
-								mob_rewards[enemy.money_reward] = true
-							elif index == level.waves.size() - 1:
-								final_boss_reward += enemy.money_reward
-							else:
-								intermediate_money += enemy.money_reward
-				tests.check(mob_rewards.size() == 1 and mob_rewards.keys()[0] >= previous_mob_reward,
-					"Zone %s must pay ordinary species equally without lowering their bounty: %s" % [zone.id, mob_rewards.keys()])
-				tests.check(intermediate_money == 0 and final_boss_reward > previous_boss_reward,
-					"Zone %s must reserve the growing boss bounty for its final form: %d / %d" % [zone.id, intermediate_money, final_boss_reward])
-				tests.check(boss_income * 2 >= ordinary_income * 3,
-					"Zone %s boss victory must pay at least 1.5 ordinary victories at maximum clean skill bonus: %d / %d" % [zone.id, boss_income, ordinary_income])
-				tests.check(ordinary_income * 2 >= largest_purchase,
-					"Two clean ordinary victories must afford any single zone %s purchase: %d / %d" % [zone.id, ordinary_income * 2, largest_purchase])
-				tests.check(zone_income > previous_zone_income and zone_income * 10 >= catalog_cost * 4
-					and zone_income * 10 <= catalog_cost * 6,
-					"Zone %s reference income must grow and cover 40–60%% of its item-and-skill catalog: %d / %d" % [zone.id, zone_income, catalog_cost])
-				previous_mob_reward = int(mob_rewards.keys()[0])
-				previous_boss_reward = final_boss_reward
-				previous_zone_income = zone_income
-		)
-
 	)
 	await tests.finish()
 
@@ -493,13 +487,3 @@ func _mechanics_key(skill: SkillData) -> String:
 	if skill.pet != null:
 		parts.append(_mechanics_key(skill.pet.actor.skills[0]))
 	return "|".join(parts)
-
-
-func _victory_income(level: CampaignLevelData, mistakes: int, offensive_skills: int) -> int:
-	var enemy_money: int = 0
-	for wave: BattleWaveData in level.waves:
-		for enemy: EnemyData in wave.enemies:
-			enemy_money += enemy.money_reward
-	var reward: BattleReward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 20, 20 - mistakes,
-		level.reward_money, enemy_money, offensive_skills, 0, 0)
-	return reward.money + reward.enemy_money

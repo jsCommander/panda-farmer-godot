@@ -19,5 +19,4 @@ display_name = "Тёрки у подъезда"
 description = "Разбираемся, где чья лавка, зачем термос и откуда лужи. Отвечай на дворовые вопросы по-английски."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-reward_money = 95
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])

@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontVariation" path="res://resources/fonts/inter_medium.tres" id="font"]
+[ext_resource type="FontVariation" path="res://resources/fonts/caveat_bold.tres" id="heading"]
+
+[sub_resource type="StyleBoxFlat" id="warning"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 0.97, 0.88, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.64, 0.43, 0.12, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[resource]
+default_font = ExtResource("font")
+AlertTitle/base_type = &"Label"
+AlertTitle/colors/font_color = Color(0.39, 0.27, 0.11, 1)
+AlertTitle/fonts/font = ExtResource("heading")
+AlertTitle/font_sizes/font_size = 40
+AlertMessage/base_type = &"Label"
+AlertMessage/colors/font_color = Color(0.25, 0.28, 0.22, 1)
+AlertMessage/font_sizes/font_size = 28
+UIAlert/styles/warning = SubResource("warning")

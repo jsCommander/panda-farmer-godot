@@ -9,6 +9,7 @@ static func enemy(health: int = 50, strength: int = 1) -> EnemyData:
 	result.magic = 1
 	result.physical_defense = 0
 	result.magic_defense = 0
+	result.money_reward = 1
 	result.skills = [preload("res://game_data/skill/basic_attack.tres")]
 	return result
 

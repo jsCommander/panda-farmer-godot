@@ -1,16 +1,20 @@
 [gd_resource type="Theme" format=3 uid="uid://bos3wes57oukh"]
 
-[sub_resource type="StyleBoxFlat" id="row"]
-content_margin_left = 20.0
-content_margin_top = 16.0
-content_margin_right = 20.0
-content_margin_bottom = 16.0
-bg_color = Color(0.96, 0.975, 0.945, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+[ext_resource type="FontVariation" path="res://resources/fonts/caveat_bold.tres" id="heading"]
+[ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="semibold"]
+
+[sub_resource type="StyleBoxEmpty" id="row"]
 
 [resource]
+LevelReward/constants/artwork_size = 144
+LevelRewardName/base_type = &"Label"
+LevelRewardName/font_sizes/font_size = 32
+LevelRewardName/fonts/font = ExtResource("semibold")
 ResultRow/base_type = &"PanelContainer"
 ResultRow/styles/panel = SubResource("row")
+ResultSectionTitle/base_type = &"Label"
+ResultSectionTitle/font_sizes/font_size = 64
+ResultSectionTitle/fonts/font = ExtResource("heading")
+ResultStats/base_type = &"Label"
+ResultStats/font_sizes/font_size = 40
+ResultStats/fonts/font = ExtResource("semibold")

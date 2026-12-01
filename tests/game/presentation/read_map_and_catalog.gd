@@ -20,10 +20,19 @@ func _run() -> void:
 			var before: Dictionary = PD.serialize()
 			await story.select_level("forest_adjectives")
 			var card: MapLevelCard = story.map_ui.level_card
+			var rewards_title: Label = card.get_node("%RewardsTitle") as Label
 			tests.check(card.level_title.text == "Большие и маленькие" and not card.play_button.is_visible_in_tree()
-				and card.play_button.disabled and card.unlock_label.is_visible_in_tree()
-				and card.unlock_label.text == "Сначала пройди «Лесная тропинка».",
-				"A locked lesson shows its actual name and replaces Play with its prerequisite")
+				and card.play_button.disabled and card.unlock_alert.is_visible_in_tree()
+				and card.unlock_alert.kind == UIAlert.Kind.WARNING
+				and card.unlock_alert.title == "Уровень закрыт"
+				and card.unlock_alert.message == "Сначала пройди «Лесная тропинка».",
+				"A locked lesson replaces Play with the shared warning alert and its prerequisite")
+			tests.check(card.unlock_alert.icon.is_visible_in_tree()
+				and card.unlock_alert.icon.texture == preload("res://assets/battle/icons/rough/lock.png")
+				and card.unlock_alert.icon.get_global_rect().end.x <= card.unlock_alert.title_label.get_global_rect().position.x
+				and card.unlock_alert.title_label.get_theme_font_size("font_size") == 40
+				and card.unlock_alert.message_label.get_theme_font_size("font_size") == 28,
+				"The warning uses a large authored lock beside a prominent heading and readable prerequisite")
 			var topic: LearningTopic = DR.level_by_id("forest_adjectives").topic
 			var tags: PackedStringArray = []
 			for child: Node in card.topic_tags.get_children():
@@ -35,44 +44,63 @@ func _run() -> void:
 				"The locked preview retains the same topic title, description and badges as an available lesson")
 			tests.check(card.get_global_rect().encloses(card.learning_summary.get_global_rect())
 				and card.get_global_rect().encloses(card.topic_tags.get_global_rect())
-				and card.get_global_rect().encloses(card.unlock_label.get_global_rect())
-				and card.unlock_label.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
+				and story.map_ui.preview_layout.get_global_rect().encloses(card.get_global_rect())
+				and card.get_global_rect().encloses(card.unlock_alert.get_global_rect())
+				and card.unlock_alert.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
 				"The complete description and tags fit, with the unavailable reason below the rewards where Play normally appears")
 			if tests.check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == 1,
 				"A locked lesson still shows its skill reward"):
+				tests.check(rewards_title.is_visible_in_tree() and rewards_title.text == "Награды"
+					and rewards_title.get_theme_font_size("font_size") == card.level_title.get_theme_font_size("font_size")
+					and card.rewards_section.is_ancestor_of(rewards_title)
+					and rewards_title.get_global_rect().position.y >= card.learning_summary.get_global_rect().end.y
+					and rewards_title.get_global_rect().end.y <= card.rewards.get_global_rect().position.y
+					and card.rewards_section.get_global_rect().encloses(rewards_title.get_global_rect()),
+					"A distinct Rewards section has its heading after the description and above the reward, before the lock alert")
 				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
 				tests.check(reward.reward_name.text == "Лечение"
 					and reward.artwork.texture == DR.skills["common_heal"].icon_texture
-					and reward.artwork.material == null
-					and reward.availability.text == "За золото: победа и не менее 90% верных ответов",
-					"The preview reveals the skill name and artwork without claiming it is already available")
+					and reward.artwork.material == LevelReward.CONCEALED
+					and reward.artwork.custom_minimum_size == Vector2(192, 192)
+					and reward.reward_name.get_theme_font_size("font_size") == 40
+					and reward.get_child_count() == 2 and not reward.requirement.visible
+					and reward.accessibility_name == "Лечение",
+					"The unearned skill shows only a black silhouette and its name, without price, shop or requirement text")
 				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
-					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect())
-					and reward.get_global_rect().encloses(reward.availability.get_global_rect()),
-					"The reward name and gold requirement fit inside the locked lesson card")
+					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
+					"The reward illustration and name fit inside the locked lesson card")
 			await story.capture("locked-level-skill-reward")
 			await story.click(card.close_button)
 			await story.select_level("forest_math")
 			tests.check(card.level_title.text == "Лесные запасы" and not card.play_button.is_visible_in_tree()
 				and card.play_button.disabled
-				and card.unlock_label.text == "Сначала пройди «Кто что делает».",
+				and card.unlock_alert.is_visible_in_tree()
+				and card.unlock_alert.kind == UIAlert.Kind.WARNING
+				and card.unlock_alert.message == "Сначала пройди «Кто что делает».",
 				"A later locked lesson also names its prerequisite even when that prerequisite is locked")
 			if tests.check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == 1,
 				"A locked lesson also shows an equipment reward"):
 				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
 				tests.check(reward.reward_name.text == "Капюшон лесного пастуха"
 					and reward.artwork.texture == DR.items["shepherd_hood"].texture
-					and reward.artwork.material == null
-					and reward.availability.text == "За золото: победа и не менее 90% верных ответов",
-					"Equipment rewards retain their actual illustration and gold requirement before lesson access")
+					and reward.artwork.material == LevelReward.CONCEALED
+					and reward.get_child_count() == 2 and not reward.requirement.visible,
+					"Unearned equipment also shows only its concealed illustration and name")
 				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
-					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect())
-					and reward.get_global_rect().encloses(reward.availability.get_global_rect()),
-					"A long equipment name and its requirement fit inside the locked lesson card")
+					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
+					"A long equipment name fits beside its illustration inside the locked lesson card")
 			await story.capture("locked-level-equipment-reward")
 			tests.check(PD.serialize() == before and not PD.campaign.is_content_unlocked(DR.skills["common_heal"])
 				and not PD.campaign.is_content_unlocked(DR.items["shepherd_hood"]),
 				"Browsing locked lesson rewards changes neither progress, wallet, ownership nor shop availability")
+			await story.click(card.close_button)
+			await story.select_level("forest_nouns")
+			tests.check(rewards_title.is_visible_in_tree() and rewards_title.text == "Награды"
+				and card.rewards_section.is_visible_in_tree() and card.play_button.is_visible_in_tree()
+				and not card.play_button.disabled and not card.unlock_alert.is_visible_in_tree()
+				and card.play_button.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
+				"An available lesson keeps the same titled Rewards section and places Play below it without a lock alert")
+			await story.capture("available-level-reward-section")
 		)
 
 		await tests.it("shows locked boss review details with a prerequisite instead of Play", func() -> void:
@@ -88,12 +116,14 @@ func _run() -> void:
 				and (card.topic_tags.get_child(0) as TopicTag).text == "Повторение",
 				"A locked boss reveals its review title, description and tag just like an available boss")
 			tests.check(card.rewards_section.is_visible_in_tree() and card.rewards.get_child_count() == 1
-				and not card.play_button.is_visible_in_tree() and card.unlock_label.is_visible_in_tree()
-				and card.unlock_label.text == "Сначала пройди «Пропавшие слова».",
+				and not card.play_button.is_visible_in_tree() and card.unlock_alert.is_visible_in_tree()
+				and card.unlock_alert.kind == UIAlert.Kind.WARNING
+				and card.unlock_alert.message == "Сначала пройди «Пропавшие слова».",
 				"The boss reward remains visible and its prerequisite replaces Play")
 			tests.check(card.get_global_rect().encloses(card.learning_summary.get_global_rect())
-				and card.get_global_rect().encloses(card.unlock_label.get_global_rect())
-				and card.unlock_label.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
+				and card.get_global_rect().encloses(card.unlock_alert.get_global_rect())
+				and story.map_ui.preview_layout.get_global_rect().encloses(card.get_global_rect())
+				and card.unlock_alert.get_global_rect().position.y >= card.rewards_section.get_global_rect().end.y,
 				"The longer boss review description and prerequisite fit inside the card")
 			await story.capture("locked-boss-full-details")
 			tests.check(PD.serialize() == before, "Previewing the locked boss does not grant access or alter progress")
@@ -184,8 +214,8 @@ func _run() -> void:
 		)
 
 		await tests.it("shows rarity consistently in catalog details and combat", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)], 0)
-			PD.player.money = 160
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
+			PD.campaign.owned_item_ids.append("rootbreaker")
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
 			PD.campaign.level_ratings["lab_nouns"] = Constants.LevelState.GOLD
 			PD.campaign.level_ratings["lab_boss"] = Constants.LevelState.GOLD
@@ -210,16 +240,9 @@ func _run() -> void:
 			var common_color: Color = (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
 			var action: Button = story.shop.get_node("%ItemAction") as Button
 			await story.click(action)
-			tests.check(PD.player.money == 40 and PD.campaign.owned_item_ids.count("rootbreaker") == 1,
-				"Buying through a rarity group uses the computed 120-coin price and one ownership ID")
 			tests.check(tile.equipped_badge.visible and tile.button_pressed
 				and (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
-				"The tile reflects equipment and selection without replacing its rarity border with a purchase color")
-			await story.click(action)
-			await story.click(action)
-			tests.check(PD.player.money == 40 and PD.campaign.owned_item_ids.count("rootbreaker") == 1
-				and PD.player.equipment_slot("hand").item_id == "rootbreaker",
-				"Reequipping an item in its rarity group neither charges again nor duplicates ownership")
+				"Equipping an owned item changes its badge and selection without replacing its rarity border")
 			await story.select_item("lab_sample_tongs")
 			var preview_frame: RarityFrame = story.shop.get_node("%ItemRarityFrame") as RarityFrame
 			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
@@ -329,7 +352,7 @@ func _run() -> void:
 
 		await tests.it("fits weapon and headwear on the shared preview map and battle rig", func() -> void:
 			PD.campaign.owned_item_ids.append_array(["robots_tesla_coil", "district_flat_cap"])
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)], 0)
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)])
 			story.refresh_player()
 			await story.open_map()
 			await story.open_shop()
@@ -689,7 +712,7 @@ func _run() -> void:
 			tests.check(summon_card.icon.is_visible_in_tree()
 				and summon_card.icon.texture == DR.skills["lava_coal_helper"].icon_texture
 				and summon_card.description.is_visible_in_tree()
-				and summon_card.description.text == "Уголёк действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем сила +50% на 2 атаки, интеллект +50% на 2 атаки."
+				and summon_card.description.text == "Уголёк действует после верного ответа и принимает одиночные удары вместо панды."
 				and not summon_card.skill_stats.visible and summon_card.skill_stats.get_child_count() == 0,
 				"The summon has one main illustration and a plain explanation, without a separate pet-symbol effect card or a meaningless count")
 			tests.check(summon_card.art_section.get_global_rect().end.y <= summon_card.description.get_global_rect().position.y
@@ -726,7 +749,7 @@ func _run() -> void:
 				and pet_card.skill_stats.get_child_count() == 1
 				and heal.formula.parameter_value.text == "10%"
 				and heal.description.text == "Восстанавливает раненому союзнику часть максимального здоровья."
-				and summon_card.description.text == "Росток действует после верного ответа и принимает одиночные удары вместо панды.\nПовторный призыв: развитие до 3-й формы, затем щит на 1 атаку.",
+				and summon_card.description.text == "Росток действует после верного ответа и принимает одиночные удары вместо панды.",
 				"Switching to a healer replaces the attack card with its named healing skill and exact healing percentage")
 			loadout.skill_scroll.ensure_control_visible(heal)
 			await story.frames()

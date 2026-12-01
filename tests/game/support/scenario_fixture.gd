@@ -158,14 +158,13 @@ func refresh_player() -> void:
 	SB.player_changed.emit()
 
 
-func prepare_single_wave(level_id: String, enemies: Array[EnemyData], reward_money: int) -> void:
+func prepare_single_wave(level_id: String, enemies: Array[EnemyData]) -> void:
 	var original: CampaignLevelData = DR.level_by_id(level_id)
 	if not _original_levels.has(level_id):
 		_original_levels[level_id] = original
 	# Replace only the test process's registry entry, never the shared authored Resource.
 	var prepared: CampaignLevelData = original.duplicate() as CampaignLevelData
 	prepared.waves = [StoryBattle.wave(enemies)]
-	prepared.reward_money = reward_money
 	DR.levels[level_id] = prepared
 
 
