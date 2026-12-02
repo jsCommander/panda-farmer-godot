@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="texture"]
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_warden_burn"
+display_name = "Ожог"
+kind = 4
+target = 0
+magnitude = 0.3
+duration = 2
+damage_type = 1
+modified_stat = 0
+modifier_sign = -1
+damage_symbol = 0
+particle_scene = ExtResource("particles")
+particle_texture = ExtResource("texture")
+tick_scene = ExtResource("particles")
+tick_texture = ExtResource("texture")
+tick_sfx = 17

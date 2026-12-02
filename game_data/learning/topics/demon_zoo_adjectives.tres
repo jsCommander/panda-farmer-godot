@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_horned"
+text = "рогатый демон"
+correct_answer = "horned demon"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_toothy"
+text = "зубастый мимик"
+correct_answer = "toothy mimic"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_winged"
+text = "крылатая гаргулья"
+correct_answer = "winged gargoyle"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_slimy"
+text = "склизкое щупальце"
+correct_answer = "slimy tentacle"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_spiky"
+text = "шипастая спина"
+correct_answer = "spiky back"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_scaly"
+text = "чешуйчатый хвост"
+correct_answer = "scaly tail"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_creepy"
+text = "жуткая пещера"
+correct_answer = "creepy cave"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_grumpy"
+text = "ворчливый смотритель"
+correct_answer = "grumpy keeper"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_sleepy"
+text = "сонный зомби"
+correct_answer = "sleepy zombie"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_sleeping"
+text = "спящий демон"
+correct_answer = "sleeping demon"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_empty"
+text = "пустой вольер"
+correct_answer = "empty enclosure"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_locked"
+text = "запертые ворота"
+correct_answer = "locked gate"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_deep"
+text = "глубокая купальня"
+correct_answer = "deep pool"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_shallow"
+text = "мелкий пруд"
+correct_answer = "shallow pond"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_sharp"
+text = "острый зуб"
+correct_answer = "sharp tooth"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "demon_zoo_adjectives_blunt"
+text = "тупой коготь"
+correct_answer = "blunt claw"
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_adjectives"
+title = "Рогатый и зубастый"
+tags = Array[int]([0, 2])
+description = "Переводи короткие описания целиком: рогатый демон, крылатая гаргулья, сонный зомби и пустой вольер."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_watch"
+text = "наблюдать за воротами"
+correct_answer = "watch the gate"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_blink"
+text = "моргать одним глазом"
+correct_answer = "blink one eye"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_roar"
+text = "реветь"
+correct_answer = "roar"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_growl"
+text = "рычать на незнакомца"
+correct_answer = "growl at a stranger"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_crawl"
+text = "ползать по камням"
+correct_answer = "crawl over rocks"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_slither"
+text = "ползти по земле, извиваясь"
+correct_answer = "slither along the ground"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_hover"
+text = "парить на месте"
+correct_answer = "hover"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_guard"
+text = "охранять вольер"
+correct_answer = "guard the enclosure"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_escape"
+text = "сбежать из вольера"
+correct_answer = "escape from the enclosure"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_hide"
+text = "прятаться в пещере"
+correct_answer = "hide in a cave"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_approach"
+text = "приближаться"
+correct_answer = "approach"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_retreat"
+text = "отступать"
+correct_answer = "retreat"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_lock"
+text = "запирать ворота"
+correct_answer = "lock the gate"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_unlock"
+text = "отпирать"
+correct_answer = "unlock"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_count"
+text = "считать клыки"
+correct_answer = "count the fangs"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "demon_zoo_verbs_follow"
+text = "следовать за смотрителем"
+correct_answer = "follow the keeper"
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_verbs"
+title = "Не буди мимика"
+tags = Array[int]([0, 3])
+description = "Действия обитателей и смотрителя: моргать, рычать, ползать, парить, охранять и запирать."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

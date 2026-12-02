@@ -88,13 +88,15 @@ func _run() -> void:
 			var loadout: SkillLoadout = story.shop.loadout
 			await story.click(loadout.ordinary_button)
 			await story.select_skill(loadout, "Искровой импульс")
-			tests.check(loadout.skill_catalog.entry_ids().size() == 7
-				and loadout.skill_catalog.get_child_count() == 3
+			tests.check(loadout.skill_catalog.entry_ids().size() == 8
+				and loadout.skill_catalog.get_child_count() == 4
 				and PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_power_strike", "warrior_sweeping_strike"]
 				and loadout.skill_catalog.has_entry("mage_orbital_pulse")
+				and loadout.skill_catalog.has_entry("demon_zoo_abyss_seal")
+				and not loadout.skill_catalog.has_entry("warrior_sweeping_strike")
 				and not loadout.skill_catalog.has_entry("warrior_root_tap")
 				and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
-				"The profile sees six ordinary rewards across three rarity tiers, without its starter ultimate leaking into the ordinary-attack catalog")
+				"The profile sees seven ordinary rewards across four rarity tiers, without its starter ultimate leaking into the ordinary-attack catalog")
 			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var guard: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Купить за 100" and not loadout.skill_action.disabled

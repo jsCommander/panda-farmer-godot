@@ -116,6 +116,41 @@ func _run() -> void:
 				"Older saves without an appearance queue retain unlocked islands without replaying their discovery")
 		)
 
+		await tests.it("opens an appended island without completing it or changing saved purchases", func() -> void:
+			var template: CampaignData = CampaignData.new()
+			var previous: ZoneData = ZoneData.new()
+			previous.id = "previous"
+			var old_level: CampaignLevelData = CampaignLevelData.new()
+			old_level.id = "previous_boss"
+			previous.levels = [old_level]
+			var appended: ZoneData = ZoneData.new()
+			appended.id = "appended"
+			var new_level: CampaignLevelData = CampaignLevelData.new()
+			new_level.id = "appended_lesson"
+			var reward: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
+			new_level.gold_reward = reward
+			appended.levels = [new_level]
+			template.zones = [previous, appended]
+			var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")
+			var saved: Dictionary = {"last_level_id": "previous_boss", "level_ratings": {"previous_boss": 2},
+				"owned_item_ids": [item.id], "unlocked_item_ids": [item.id]}
+			var original: Dictionary = saved.duplicate(true)
+			var state: CampaignData = template.create_state()
+			var player: PlayerData = PlayerData.new()
+			player.money = 876
+			state.restore(saved, {item.id: item, reward.id: reward}, {}, player, {})
+			tests.check(state.level_state("previous_boss") == Constants.LevelState.GOLD
+				and state.level_state("appended_lesson") == Constants.LevelState.UNLOCKED
+				and state.is_zone_unlocked(1),
+				"A completed former final island opens only the appended island's first lesson")
+			tests.check(state.owned_item_ids == [item.id] and state.unlocked_item_ids == [item.id]
+				and not state.is_content_unlocked(reward) and player.money == 876
+				and state.last_level_id == "previous_boss" and state.pending_zone_reveal_ids.is_empty(),
+				"Loading preserves the wallet, purchases and map destination without free rewards or replayed appearances")
+			tests.check(saved == original and template.level_ratings.is_empty(),
+				"Reconciliation neither rewrites the input save nor mutates the content template")
+		)
+
 		await tests.it("takes loadout rarity from authored content", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")

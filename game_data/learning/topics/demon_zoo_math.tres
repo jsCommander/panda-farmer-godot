@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_2"
+text = "На двух воротах по 8 железных клыков. Сколько клыков всего?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_3"
+text = "В трёх рядах по 8 пустых вольеров. Сколько вольеров всего?"
+correct_answer = "24"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_4"
+text = "У четырёх фантастических существ по 8 щупалец. Сколько щупалец всего?"
+correct_answer = "32"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_5"
+text = "На пяти арках по 8 каменных шипов. Сколько шипов всего?"
+correct_answer = "40"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_6"
+text = "В шести секциях по 8 замков. Сколько замков всего?"
+correct_answer = "48"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_7"
+text = "На семи оградах по 8 прутьев. Сколько прутьев всего?"
+correct_answer = "56"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_8"
+text = "В восьми ящиках по 8 табличек. Сколько табличек всего?"
+correct_answer = "64"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "demon_zoo_math_eight_9"
+text = "В девяти альбомах по 8 рисунков чудовищ. Сколько рисунков всего?"
+correct_answer = "72"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "demon_zoo_math_seven_3"
+text = "На трёх воротах по 7 заклёпок. Сколько заклёпок всего?"
+correct_answer = "21"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "demon_zoo_math_seven_6"
+text = "В шести связках по 7 ключей. Сколько ключей всего?"
+correct_answer = "42"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "demon_zoo_math_six_3"
+text = "У трёх нарисованных существ по 6 глаз. Сколько глаз всего?"
+correct_answer = "18"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "demon_zoo_math_six_5"
+text = "На пяти полках по 6 журналов. Сколько журналов всего?"
+correct_answer = "30"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "demon_zoo_math_add_9_7"
+text = "В одном вольере 9 зомби, в другом 7. Сколько зомби всего?"
+correct_answer = "16"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "demon_zoo_math_subtract_20_8"
+text = "Было 20 пустых клеток. Восемь заняли. Сколько осталось пустых?"
+correct_answer = "12"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "demon_zoo_math_add_6_8"
+text = "Смотритель проверил 6 замков, затем ещё 8. Сколько проверил всего?"
+correct_answer = "14"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "demon_zoo_math_subtract_19_7"
+text = "Из 19 табличек семь установили. Сколько осталось установить?"
+correct_answer = "12"
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_math"
+title = "Перепись клыков"
+tags = Array[int]([5, 6])
+description = "Умножай на восемь, повторяй таблицы на шесть и семь. Сложение и вычитание — в пределах двадцати."
+instruction = "Посчитай и выбери число"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

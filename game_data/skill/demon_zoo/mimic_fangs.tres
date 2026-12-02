@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/mimic_fangs.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="texture"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/fangs_hit.tres" id="e0"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/fangs_exposure.tres" id="e1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/fangs_strength.tres" id="e2"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_mimic_fangs"
+display_name = "Клыки мимика"
+description = "Пробивает одну цель, ослабляет её броню и усиливает следующие физические атаки панды."
+icon_texture = ExtResource("art")
+color = Color(0.7, 0.24, 0.29, 1)
+effect_type = 11
+effects = Array[ExtResource("effect")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2")])
+ranged = false
+hit_scene = ExtResource("particles")
+hit_texture = ExtResource("texture")
+slot = ExtResource("slot")
+rarity = 3
+archetypes = Array[int]([0])

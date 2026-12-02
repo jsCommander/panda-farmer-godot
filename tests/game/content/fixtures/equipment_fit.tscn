@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/game/content/fixtures/equipment_fit_fixture.gd" id="fixture"]
+[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
+
+[node name="EquipmentFitFixture" type="Node2D"]
+script = ExtResource("fixture")
+
+[node name="PandaRig" parent="." instance=ExtResource("panda")]
+unique_name_in_owner = true
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+follow_profile = false
+
+[node name="HeadAllowedArea" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.08, 0.5, 0.25, 0.07)
+polygon = PackedVector2Array(-180, -340, 190, -340, 190, -70, -180, -70)
+
+[node name="HeadSeatArea" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0, 0.45, 0.85, 0.45)
+polygon = PackedVector2Array(-60, -144, 80, -144, 80, -137, -60, -137)
+
+[node name="HandAllowedArea" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.08, 0.5, 0.25, 0.07)
+polygon = PackedVector2Array(-240, 40, 220, 40, 220, 257, -240, 257)
+
+[node name="HandGripArea" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0, 0.45, 0.85, 0.45)
+polygon = PackedVector2Array(-172, 110, -142, 110, -142, 166, -172, 166)

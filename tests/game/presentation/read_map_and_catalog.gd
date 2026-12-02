@@ -137,7 +137,7 @@ func _run() -> void:
 			await story.open_map()
 			var forest: MapIsland = story.map_canvas.get_node("Forest") as MapIsland
 			var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			var lab: MapIsland = story.map_canvas.get_node("Lab") as MapIsland
+			var final_island: MapIsland = story.map_canvas.get_node("DemonZoo") as MapIsland
 			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 			tests.check(story.marker("forest_boss").state == Constants.LevelState.COMPLETED
@@ -150,7 +150,7 @@ func _run() -> void:
 				and absf(robots.position.y - forest.position.y) <= 230.0,
 				"The next island continues to the right across a navigable sea gap")
 			tests.check(story.map_canvas.size == camera.world_size
-				and Rect2(Vector2.ZERO, camera.world_size).encloses(lab.get_rect()),
+				and Rect2(Vector2.ZERO, camera.world_size).encloses(final_island.get_rect()),
 				"The scrollable canvas and camera include the final island")
 			await story.select_level("robots_nouns")
 			var robot_marker: LevelMarker = story.marker("robots_nouns")
@@ -159,7 +159,7 @@ func _run() -> void:
 				"Choosing the next island moves the panda along the real route and remembers the destination")
 			await story.click(story.map_ui.level_card.close_button)
 			var saved: Dictionary = PD.serialize()
-			await _pan_map_to(lab.get_global_rect().get_center())
+			await _pan_map_to(final_island.get_global_rect().get_center())
 			tests.check(PD.serialize() == saved and not story.map_ui.is_level_preview_visible(),
 				"Browsing forward along the chain neither selects a lesson nor moves the panda or progress")
 			await story.capture("map-island-browsing")
@@ -171,12 +171,12 @@ func _run() -> void:
 				and sea.get_global_rect().has_point(to_world * visible.position)
 				and sea.get_global_rect().has_point(to_world * visible.end),
 				"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
-			await story.select_level("lab_boss")
-			tests.check(PD.selected_level_id == "lab_boss" and PD.campaign.last_level_id == "lab_boss"
-				and story.map_ui.level_card.level_title.text == DR.level_by_id("lab_boss").display_name,
+			await story.select_level("demon_zoo_boss")
+			tests.check(PD.selected_level_id == "demon_zoo_boss" and PD.campaign.last_level_id == "demon_zoo_boss"
+				and story.map_ui.level_card.level_title.text == DR.level_by_id("demon_zoo_boss").display_name,
 				"The final island remains selectable after a long horizontal scroll")
 			await story.click(story.map_ui.level_card.close_button)
-			await story.capture("map-lab-arrival")
+			await story.capture("map-demon-zoo-arrival")
 		)
 
 		await tests.it("follows the authored sea route in both directions", func() -> void:
@@ -266,7 +266,7 @@ func _run() -> void:
 				skill_headings.append(group.heading.text)
 			tests.check(skill_headings == ["Обычный", "Необычный", "Редкий", "Эпический"]
 				and not loadout.skill_catalog.has_entry("common_heal"),
-				"The ten-zone skill catalog uses the same four rarity tiers as equipment and offers only the selected slot's category")
+				"The eleven-zone skill catalog uses the same four rarity tiers as equipment and offers only the selected slot's category")
 			var skill_tile: CatalogTile = await story.select_skill(loadout, "Едкий бульон")
 			tests.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
 				and (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="particle_texture"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_nouns.tres" id="nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_adjectives.tres" id="adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_verbs.tres" id="verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_math.tres" id="math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_quiz.tres" id="quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_boss.tres" id="boss"]
+[resource]
+script = ExtResource("data")
+id = "demon_zoo"
+display_name = "Демонический контактный зоопарк"
+color = Color(0.7, 0.24, 0.29, 1)
+particle_texture = ExtResource("particle_texture")
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])

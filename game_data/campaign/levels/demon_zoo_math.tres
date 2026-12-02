@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/demon_zoo.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/horned_helmet.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/learning/topics/demon_zoo_math.tres" id="topic"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/demon_zoo_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/demon_zoo_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/demon_zoo_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/demon_zoo_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/demon_zoo_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/demon_zoo_6.tres" id="w6"]
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_math"
+display_name = "Перепись клыков"
+description = "Умножай на восемь, повторяй таблицы на шесть и семь. Сложение и вычитание — в пределах двадцати."
+background_texture = ExtResource("background")
+gold_reward = ExtResource("gold_reward")
+topic = ExtResource("topic")
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])

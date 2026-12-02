@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_zoo"
+text = "зоопарк"
+correct_answer = "zoo"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_keeper"
+text = "смотритель"
+correct_answer = "keeper"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_enclosure"
+text = "вольер"
+correct_answer = "enclosure"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_gate"
+text = "ворота"
+correct_answer = "gate"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_fence"
+text = "ограда"
+correct_answer = "fence"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_claw"
+text = "коготь"
+correct_answer = "claw"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_horn"
+text = "рог"
+correct_answer = "horn"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_wing"
+text = "крыло"
+correct_answer = "wing"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_tentacle"
+text = "щупальце"
+correct_answer = "tentacle"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_tooth"
+text = "зуб"
+correct_answer = "tooth"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_eye"
+text = "глаз"
+correct_answer = "eye"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_tail"
+text = "хвост"
+correct_answer = "tail"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_cave"
+text = "пещера"
+correct_answer = "cave"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_bridge"
+text = "мост"
+correct_answer = "bridge"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_sign"
+text = "табличка"
+correct_answer = "sign"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "demon_zoo_nouns_pond"
+text = "пруд"
+correct_answer = "pond"
+[resource]
+script = ExtResource("data")
+id = "demon_zoo_nouns"
+title = "Кто в вольере?"
+tags = Array[int]([0, 1])
+description = "Английские названия частей тела и мест в зоопарке: рога, когти, щупальца, вольеры и ограды."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

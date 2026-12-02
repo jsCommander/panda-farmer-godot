@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_2.tres" id="boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/mimic.tres" id="mimic"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/cthulhu.tres" id="cthulhu"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/zombie.tres" id="zombie"]
+[resource]
+script = ExtResource("data")
+enemies = Array[ExtResource("enemy")]([ExtResource("boss_2"), ExtResource("mimic"), ExtResource("cthulhu"), ExtResource("zombie")])

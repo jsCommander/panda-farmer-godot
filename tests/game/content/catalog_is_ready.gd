@@ -157,6 +157,75 @@ func _run() -> void:
 							"Purchase price must not be an independently stored Resource field: " + content.resource_path)
 		)
 
+		await tests.it("fits all equipment inside shared zones with real forehead and paw contact", func() -> void:
+			var fixture: EquipmentFitFixture = preload("res://tests/game/content/fixtures/equipment_fit.tscn").instantiate() as EquipmentFitFixture
+			add_child(fixture)
+			var review_all: bool = OS.get_cmdline_user_args().has("--equipment-fit-review")
+			var report_dir: String = "res://temp/ui-review/equipment-fit/%d-%d" % [int(Time.get_unix_time_from_system() * 1000.0), OS.get_process_id()]
+			var reports: Array[Dictionary] = []
+			var ids: Array[String] = []
+			ids.assign(DR.items.keys())
+			ids.sort()
+			for id: String in ids:
+				var item: ItemData = DR.items[id]
+				fixture.rig.apply_items({item.slot: item.id})
+				var fit: EquipmentFitFixture.Measurement = fixture.measure(item.slot)
+				var passed: bool = tests.check(fit.issues.is_empty(), "Equipment fit %s: %s" % [item.resource_path, "; ".join(fit.issues)])
+				if not passed or review_all:
+					if reports.is_empty():
+						tests.check(DirAccess.make_dir_recursive_absolute(report_dir) == OK, "Equipment review directory is writable: " + report_dir)
+					tests.check(fixture.report(fit).save_png(report_dir.path_join(item.id + ".png")) == OK,
+						"Equipment fit overlay is saved: " + item.id)
+					reports.append({"id": item.id, "name": item.display_name, "slot": item.slot, "resource": item.resource_path,
+						"contact_pixels": fit.contact_pixels, "contact_area": fit.contact_area,
+						"outside": fit.outside.size(), "face_overlap": fit.face_overlap.size(), "below_ground": fit.below_ground.size(),
+						"issues": Array(fit.issues)})
+			if not reports.is_empty():
+				var manifest: FileAccess = FileAccess.open(report_dir.path_join("manifest.json"), FileAccess.WRITE)
+				if tests.check(manifest != null, "Equipment fit manifest is writable"):
+					manifest.store_string(JSON.stringify(reports, "  ") + "\n")
+					manifest.close()
+				print("Equipment fit reports: " + report_dir)
+			fixture.queue_free()
+			await story.frames()
+		)
+
+		await tests.it("rejects floating oversized face-covering and grounded equipment", func() -> void:
+			var fixture: EquipmentFitFixture = preload("res://tests/game/content/fixtures/equipment_fit.tscn").instantiate() as EquipmentFitFixture
+			add_child(fixture)
+			fixture.rig.apply_items({Constants.EquipmentSlotKind.HEAD: "district_flat_cap"})
+			var head_position: Vector2 = fixture.rig.head_item.position
+			fixture.rig.head_item.position.y -= 60.0
+			var floating: EquipmentFitFixture.Measurement = fixture.measure(Constants.EquipmentSlotKind.HEAD)
+			tests.check(floating.outside.is_empty() and floating.coverage() < EquipmentFitFixture.MIN_HEAD_COVERAGE
+				and not floating.issues.is_empty(), "A hat can fit the outer frame and still fail its forehead coverage")
+			fixture.rig.head_item.position = head_position + Vector2(0, 80)
+			var covered: EquipmentFitFixture.Measurement = fixture.measure(Constants.EquipmentSlotKind.HEAD)
+			tests.check(not covered.face_overlap.is_empty() and not covered.issues.is_empty(), "A low hat must fail for covering actual face pixels")
+			fixture.rig.head_item.position = head_position
+			fixture.rig.head_item.scale *= 3.0
+			var oversized: EquipmentFitFixture.Measurement = fixture.measure(Constants.EquipmentSlotKind.HEAD)
+			tests.check(not oversized.outside.is_empty() and not oversized.issues.is_empty(), "Oversized headwear must fail the common outer frame")
+			fixture.rig.apply_items({Constants.EquipmentSlotKind.HAND: "robots_tesla_coil"})
+			var hand_position: Vector2 = fixture.rig.hand_item.global_position
+			fixture.rig.hand_item.global_position += Vector2(100, 0)
+			var detached: EquipmentFitFixture.Measurement = fixture.measure(Constants.EquipmentSlotKind.HAND)
+			tests.check(detached.outside.is_empty() and detached.coverage() < EquipmentFitFixture.MIN_HAND_COVERAGE
+				and not detached.issues.is_empty(), "A weapon inside its frame still fails when it leaves the paw")
+			fixture.rig.hand_item.global_position = hand_position + Vector2(0, 150)
+			var grounded: EquipmentFitFixture.Measurement = fixture.measure(Constants.EquipmentSlotKind.HAND)
+			tests.check(not grounded.below_ground.is_empty() and not grounded.issues.is_empty(), "A held item below the soles cannot pass")
+			fixture.rig.hand_item.global_position = hand_position
+			fixture.rig.apply_items({Constants.EquipmentSlotKind.HEAD: "district_flat_cap", Constants.EquipmentSlotKind.HAND: "robots_tesla_coil"})
+			fixture.position = Vector2(91, 57)
+			fixture.scale = Vector2(0.45, 0.45)
+			tests.check(fixture.measure(Constants.EquipmentSlotKind.HEAD).issues.is_empty()
+				and fixture.measure(Constants.EquipmentSlotKind.HAND).issues.is_empty(),
+				"The fit contract uses panda-local units, independent of screen placement and scale")
+			fixture.queue_free()
+			await story.frames()
+		)
+
 		await tests.it("uses distinct skill card illustrations separate from particles", func() -> void:
 			var owners: Dictionary[String, String] = {}
 			for skill: SkillData in DR.skills.values():
@@ -331,8 +400,9 @@ func _run() -> void:
 					tests.check(equipment == 11 and counts.values().all(func(count: int) -> bool: return count == 2),
 						"Zones %d–%d must give eleven items and exactly two rewards per skill category: %s" % [start + 1, end, counts])
 				else:
-					tests.check(equipment == 3 and counts == {"ordinary": 0, "attack": 1, "support": 1, "tactic": 1, "ultimate": 1},
-						"The final laboratory starts the next tier with three items and all four charged skill categories")
+					tests.check(end - start == 2 and equipment == 7
+						and counts == {"ordinary": 1, "attack": 2, "support": 1, "tactic": 1, "ultimate": 2},
+						"Laboratory and demon zoo start the epic tier with seven items and seven skill rewards across all five categories")
 			var forest: ZoneData = DR.campaign.zones[0]
 			tests.check(forest.levels[2].gold_reward == DR.skills["warrior_blade_whirlwind"]
 				and DR.skills["warrior_blade_whirlwind"].price == 392,
@@ -351,7 +421,7 @@ func _run() -> void:
 			for skill: SkillData in DR.skills.values():
 				if skill.ordinary_attack or skill.slot != null or skill.pet_attack:
 					tests.check(skill.rarity <= Constants.Rarity.EPIC,
-						"The ten-zone catalog cannot contain legendary or mythic player cards or pet attacks: " + skill.resource_path)
+						"The eleven-zone catalog cannot contain legendary or mythic player cards or pet attacks: " + skill.resource_path)
 			var counts: Dictionary[String, int] = {"ordinary": 0, "attack": 0, "support": 0, "tactic": 0, "ultimate": 0}
 			var previous_prices: Dictionary[String, int] = {}
 			var previous_rarities: Dictionary[String, int] = {}
@@ -382,12 +452,14 @@ func _run() -> void:
 							tests.check(form.skills[0].rarity == skill.rarity,
 								"A pet attack uses its summon rarity's separate attack budget: " + skill.id + "/" + form.id)
 			for category: String in counts:
-				tests.check(counts[category] == (6 if category == "ordinary" else 7),
-					"The campaign has six rewards per category in complete tiers plus four charged laboratory rewards: " + category)
+				var expected: int = 8 if category in ["attack", "ultimate"] else 7
+				tests.check(counts[category] == expected,
+					"The campaign keeps complete tiers plus the laboratory and demon zoo reward categories: " + category)
 		)
 
 		await tests.it("alternates three and four equipment choices without dropping old purchases", func() -> void:
-			tests.check(DR.campaign.zones.size() == 10, "The campaign keeps its ten authored islands")
+			tests.check(DR.campaign.zones.size() == 11 and DR.campaign.zones[10].id == "demon_zoo",
+				"The demon zoo follows the ten existing authored islands")
 			var counts: Dictionary[String, Vector2i] = {}
 			var archived: int = 0
 			for item: ItemData in DR.items.values():
@@ -410,8 +482,8 @@ func _run() -> void:
 				else:
 					count.y += 1
 				counts[zone.id] = count
-			tests.check(DR.items.size() == 40 and archived == 4,
-				"The registry preserves forty item IDs: thirty-six rewards and four archived items")
+			tests.check(DR.items.size() == 44 and archived == 4,
+				"The registry preserves forty-four item IDs: forty rewards and four archived items")
 			for old_id: String in SaveMigration.LEGACY_ITEM_IDS:
 				tests.check(not DR.items.has(old_id) and DR.items.has(SaveMigration.LEGACY_ITEM_IDS[old_id]),
 					"Retired item ID must map directly to a registered replacement: " + old_id)
