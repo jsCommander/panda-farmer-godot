@@ -128,33 +128,13 @@ func _run() -> void:
 				"One correct answer immediately uses the purchased ordinary attack without charging a skill card first")
 		)
 
-		await tests.it("buys a replacement reward summon while keeping an archived purchase and grows it in battle", func() -> void:
+		await tests.it("evolves a charged pet through three visibly larger forms", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
-			PD.campaign.owned_skill_ids.append("demon_zoo_mimic_fangs")
-			PD.player.skill_slot("attack").skill = DR.skills["demon_zoo_mimic_fangs"]
-			PD.campaign.level_ratings["demon_zoo_verbs"] = Constants.LevelState.GOLD
-			PD.player.money = 1000
+			var summon: SkillData = DR.skills["demon_zoo_cthulhu"]
+			PD.campaign.owned_skill_ids.append(summon.id)
+			PD.player.skill_slot("tactic").skill = summon
 			story.refresh_player()
-			var saved: Dictionary = PD.serialize()
-			PD.restore(saved)
-			tests.check(PD.player.money == 1000 and PD.campaign.owned_skill_ids.has("demon_zoo_mimic_fangs")
-				and PD.player.skill_slot("attack").skill == DR.skills["demon_zoo_mimic_fangs"]
-				and PD.campaign.is_content_unlocked(DR.skills["demon_zoo_cthulhu"])
-				and not PD.campaign.owned_skill_ids.has("demon_zoo_cthulhu"),
-				"Restoring a previous purchase keeps the old paid attack and opens the new trophy reward only for purchase")
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
-			await story.select_skill(loadout, "Ктулёнок")
-			tests.check(loadout.skill_action.text == "Купить за 500" and not loadout.skill_action.disabled,
-				"The demon zoo's third trophy opens its epic summon at the computed price")
-			await story.capture("cthulhu-summon-shop")
-			await story.apply_skill(loadout)
-			tests.check(PD.player.money == 500 and PD.campaign.owned_skill_ids.has("demon_zoo_mimic_fangs")
-				and PD.campaign.owned_skill_ids.has("demon_zoo_cthulhu")
-				and PD.player.skill_slot("attack").skill.id == "demon_zoo_mimic_fangs"
-				and PD.player.skill_slot("tactic").skill.id == "demon_zoo_cthulhu",
-				"Buying the pet charges once and assigns only its own slot without losing the archived purchase")
-			await story.close_shop()
 			await story.play_level("forest_nouns")
 			var heights: Array[float] = [80.0, 140.0, 200.0]
 			for form: int in 3:

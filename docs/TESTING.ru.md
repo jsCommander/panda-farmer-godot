@@ -278,11 +278,14 @@ python3 tests/game/godot_diagnostics_test.py --scene tests/game/content/catalog_
 Без флага сохраняются только нарушившие контракт питомцы.
 
 `journey/equip_skills.tscn` проверяет передачу номера формы настоящим боевым
-представлением: покупка призыва, заряд правильными ответами и два улучшения
-проходят через реальные элементы управления. Для графической проверки:
+представлением: фикстура заранее выдаёт и назначает призыв, затем заряд
+правильными ответами и два улучшения проходят через реальные элементы
+управления. Покупка питомца проверяется один раз в сценарии первого помощника
+из `campaign/play_campaign.tscn`, а не повторяется для каждого вида.
+Для графической проверки:
 
 ```sh
-godot --path . res://tests/game/journey/equip_skills.tscn -- --test-profile --output=res://temp/ui-review/pet-growth-ui
+godot --path . res://tests/game/journey/equip_skills.tscn -- --test-profile '--test=Skill loadout > evolves a charged pet through three visibly larger forms' --output=res://temp/ui-review/pet-growth-ui
 ```
 
 ## Тесты сборки и публикации

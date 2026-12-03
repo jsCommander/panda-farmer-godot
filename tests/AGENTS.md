@@ -30,6 +30,9 @@
   creature or zone. A case may assert all consequences of that mechanic.
   Add another case only for a different outcome or boundary, such as rejection,
   death, expiration or a different carrying mode; a new content ID is not one.
+- Test each distinct purchase flow with one representative content choice, not
+  every pet or reward. Set ownership and equipment in the fixture when testing
+  stats, summoning, evolution or effects; do not replay a purchase as their setup.
 - Do not enumerate catalog entries, dress the panda in every outfit, grow every
   pet or defeat every zone's boss to retest shared behavior. Keep cross-resource
   catalog rules and artwork checks in `game/content/`, separate from gameplay

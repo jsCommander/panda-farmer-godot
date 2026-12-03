@@ -300,46 +300,19 @@ func _run() -> void:
 			await story.close_shop()
 		)
 
-		await tests.it("buys and summons an earned legacy pet without replacing its attack enhancement", func() -> void:
+		await tests.it("charges a summon independently from its pet enhancement", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
-			PD.campaign.unlocked_skill_ids.append("summoner_robot_spark")
-			PD.campaign.owned_skill_ids.append("summoner_pet_strength")
-			PD.player.money = 200
-			story.refresh_player()
 			var skill: SkillData = DR.skills["summoner_robot_spark"]
-			tests.check(skill.display_name == "Искра" and skill.display_name == skill.pet.display_name
-				and skill.has_effect(SkillEffectData.Kind.SUMMON),
-				"The zone skill is named after its pet and identifies summoning through its effect kind")
+			PD.campaign.owned_skill_ids.append_array([skill.id, "summoner_pet_strength"])
+			PD.player.skill_slot("tactic").skill = skill
+			PD.player.skill_slot("attack").skill = DR.skills["summoner_pet_strength"]
+			story.refresh_player()
 			await story.open_map()
-			await story.open_shop()
-			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
-			var tab_bar: TabBar = tabs.get_tab_bar()
-			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
-			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
-			await story.click(loadout.slots[attack_index])
-			tests.check(not loadout.skill_catalog.has_entry("summoner_robot_spark"), "The attacking catalog does not offer the summon")
-			var tactic_index: int = PD.player.skill_slots.find(PD.player.skill_slot("tactic"))
-			await story.click(loadout.slots[tactic_index])
-			await story.select_skill(loadout, "Искра")
-			tests.check(loadout.skill_action.text == "Купить за 200" and not loadout.skill_action.disabled,
-				"An unbought legacy pet remains normally priced when already unlocked in an older collection")
-			await story.apply_skill(loadout)
-			tests.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("summoner_robot_spark") == 1
-				and PD.player.skill_slot("tactic").skill == skill
-				and PD.player.skill_slot("attack").skill == DR.skills["warrior_power_strike"],
-				"Buying a pet assigns its persistent ID to support without changing the attacking skill or charging twice")
-			await story.click(loadout.slots[attack_index])
-			await story.select_skill(loadout, "Сила помощника")
-			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("attack").skill.id == "summoner_pet_strength"
-				and PD.player.skill_slot("tactic").skill == skill,
-				"The attack enhancement and support summon can be equipped together through the actual shop controls")
-			await story.close_shop()
 			await story.play_level("forest_nouns")
 			for answer: int in 3:
 				await story.answer()
-			tests.check(story.skill_card("tactic").disabled, "The purchased support summon still needs a fourth correct answer")
+			tests.check(story.skill_card("tactic").disabled and not story.skill_card("attack").disabled,
+				"The summon needs a fourth correct answer while its separate enhancement is already charged")
 			await story.answer()
 			await story.use_skill("tactic")
 			tests.check(story.battle.pet != null and story.battle.pet.health == 8
@@ -347,7 +320,7 @@ func _run() -> void:
 				and skill.pet.actor.max_health == 3
 				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0
 				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
-				"The purchased zone skill summons an eight-HP pet with six strength and magic without changing its shared base stats")
+				"The owned summon creates an eight-HP pet with six strength and magic without changing its shared base stats")
 			await story.use_skill("attack")
 			tests.check(story.battle.pet != null and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 9.0
 				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
