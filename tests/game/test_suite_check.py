@@ -1,4 +1,4 @@
-"""Exercise the reusable kit runner in a project without game autoloads."""
+"""Explicit engine-only check of the kit runner; excluded from offline *_test.py discovery."""
 
 from pathlib import Path
 import os

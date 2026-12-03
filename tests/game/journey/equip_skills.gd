@@ -128,5 +128,48 @@ func _run() -> void:
 				"One correct answer immediately uses the purchased ordinary attack without charging a skill card first")
 		)
 
+		await tests.it("buys a replacement reward summon while keeping an archived purchase and grows it in battle", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
+			PD.campaign.owned_skill_ids.append("demon_zoo_mimic_fangs")
+			PD.player.skill_slot("attack").skill = DR.skills["demon_zoo_mimic_fangs"]
+			PD.campaign.level_ratings["demon_zoo_verbs"] = Constants.LevelState.GOLD
+			PD.player.money = 1000
+			story.refresh_player()
+			var saved: Dictionary = PD.serialize()
+			PD.restore(saved)
+			tests.check(PD.player.money == 1000 and PD.campaign.owned_skill_ids.has("demon_zoo_mimic_fangs")
+				and PD.player.skill_slot("attack").skill == DR.skills["demon_zoo_mimic_fangs"]
+				and PD.campaign.is_content_unlocked(DR.skills["demon_zoo_cthulhu"])
+				and not PD.campaign.owned_skill_ids.has("demon_zoo_cthulhu"),
+				"Restoring a previous purchase keeps the old paid attack and opens the new trophy reward only for purchase")
+			await story.open_map()
+			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			await story.select_skill(loadout, "Ктулёнок")
+			tests.check(loadout.skill_action.text == "Купить за 500" and not loadout.skill_action.disabled,
+				"The demon zoo's third trophy opens its epic summon at the computed price")
+			await story.capture("cthulhu-summon-shop")
+			await story.apply_skill(loadout)
+			tests.check(PD.player.money == 500 and PD.campaign.owned_skill_ids.has("demon_zoo_mimic_fangs")
+				and PD.campaign.owned_skill_ids.has("demon_zoo_cthulhu")
+				and PD.player.skill_slot("attack").skill.id == "demon_zoo_mimic_fangs"
+				and PD.player.skill_slot("tactic").skill.id == "demon_zoo_cthulhu",
+				"Buying the pet charges once and assigns only its own slot without losing the archived purchase")
+			await story.close_shop()
+			await story.play_level("forest_nouns")
+			var heights: Array[float] = [80.0, 140.0, 200.0]
+			for form: int in 3:
+				for answer: int in 4:
+					await story.answer()
+				await story.use_skill("tactic")
+				var rig: IllustratedRig = story.battle.pet_visual.visual.get_child(0) as IllustratedRig
+				tests.check(story.battle.pet.form == form
+					and is_equal_approx(rig.artwork.scale.y * rig.artwork.texture.get_height(), heights[form])
+					and is_equal_approx(rig.artwork.position.y, -heights[form]),
+					"Real charged summon playback presents form %d at its fixed height and unchanged ground" % (form + 1))
+				await story.capture("cthulhu-form-%d" % (form + 1))
+			tests.check(story.battle.pet.data.display_name == "Хранитель бездны"
+				and story.battle.simulation.snapshot().enemies[0].modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 4,
+				"The evolved pet performs its real whisper and leaves the paid four-hit magical exposure on the enemy")
+		)
 	)
 	await tests.finish()

@@ -59,15 +59,15 @@ correct_answer = "light a candle"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
-id = "q_bd06c1679c80a751b8bd"
-text = "потушить свечу"
-correct_answer = "blow out a candle"
+id = "necropolis_verb_blow_out_candles"
+text = "потушить свечи"
+correct_answer = "blow out candles"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_3b58744ddaaa31f12771"
 text = "подняться по лестнице"
-correct_answer = "go up the stairs"
+correct_answer = "climb the stairs"
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")

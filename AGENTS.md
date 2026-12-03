@@ -192,12 +192,20 @@ tests/       isolated game regressions and build/publishing checks
   fixtures.
 - Keep screenshots/logs under ignored `temp/ui-review/`; do not modify the
   existing running editor/game, release APKs or export settings for a UI refactor.
-- Run headless import, relevant test scenes and graphical UI checks.
-  Check the actual logs, not only process exit codes.
-- Run `python3 tests/game/godot_diagnostics_test.py`: normal import, map/battle startup
-  and UI/navigation regressions must have zero warnings, errors or shutdown leaks.
-  Fix their causes; do not mute diagnostics or add blanket allowlists. Negative
-  failure-path fixtures and pre-existing balance failures are checked
+- Run checks relevant to the change, not the entire suite after every edit.
+  Use `python3 tests/game/godot_diagnostics_test.py --check <name>` for offline
+  Resource/file checks, `--scene <path> --test '<exact name>'` for one user story,
+  and explicit `--import` when import needs verification. Run graphical checks
+  for changed UI. Inspect actual logs, not only process exit codes.
+- Godot regression runs cover user actions and visible outcomes. Keep catalog
+  enumeration and pure utility checks out of the user-story aggregate; use
+  Python for authored data/files without duplicating GDScript gameplay algorithms.
+  Engine-dependent technical suites require explicit selection. Use `--all` only
+  when a broad user-story verification is requested, never as an implicit default.
+- Normal import, map/battle startup and UI/navigation regressions must have zero
+  warnings, errors or shutdown leaks. Fix their causes; do not mute diagnostics
+  or add blanket allowlists. Negative failure-path fixtures and pre-existing
+  balance failures are checked
   separately, not treated as clean normal launches.
 - Do not weaken failing tests to hide regressions. Report pre-existing failures
   separately in the task response, including exactly what was and was not verified.

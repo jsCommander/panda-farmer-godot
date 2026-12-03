@@ -90,7 +90,7 @@ static func source_artwork_size(data: EnemyData, slot: int) -> Vector2i:
 	return Vector2i((FRAMES[kind] / ART_SCALES[kind]).round())
 
 
-func configure(data: EnemyData, slot: int) -> void:
+func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 	_cancel_effects()
 	_data = data
 	_maximum_health = data.max_health
@@ -98,12 +98,18 @@ func configure(data: EnemyData, slot: int) -> void:
 	_frame = FRAMES[size_kind]
 	_art_scale = ART_SCALES[size_kind]
 	_aura_frame = AURA_FRAMES[size_kind]
+	var form_scale: float = 1.0
+	if size_kind == SizeKind.PET:
+		form_scale = Constants.PET_FORM_HEIGHTS[pet_form] / FRAMES[SizeKind.PET].y
+		_frame *= form_scale
+		_art_scale *= form_scale
+		_aura_frame *= form_scale
 	_impact_offset = Vector2(0, -_frame.y * 0.5)
 	_tint = data.tint
 	_slot = slot
 	scale = Vector2.ONE
 	shadow.color = Color(0.24, 0.35, 0.2, 0.13) if slot == Constants.BATTLE_PLAYER_SLOT else Color(0.08, 0.1, 0.08, 0.4)
-	shadow.scale = SHADOW_SCALES[size_kind]
+	shadow.scale = SHADOW_SCALES[size_kind] * form_scale
 	health_anchor.position = HEALTH_OFFSET
 	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
 	status_effects.scale = Vector2.ONE * STATUS_SCALE

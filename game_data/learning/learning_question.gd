@@ -14,4 +14,7 @@ func validate() -> PackedStringArray:
 	var russian_letters: RegEx = RegEx.create_from_string("[А-Яа-яЁё]")
 	if russian_letters.search(correct_answer) != null:
 		errors.append("Question %s must use an English or numeric answer, not Russian." % id)
+	var words: PackedStringArray = correct_answer.replace("\n", " ").replace("\r", " ").replace("\t", " ").split(" ", false)
+	if words.size() > 3:
+		errors.append("Question %s answer must contain at most 3 words (%d): %s" % [id, words.size(), correct_answer])
 	return errors

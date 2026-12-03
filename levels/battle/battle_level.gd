@@ -716,7 +716,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 		if data.role == Constants.EnemyRole.BOSS:
 			_phased = true
 		fighter.set_formation(FORM_FORMATION[change.slot] if _phased else _home_positions[change.slot])
-	fighter.configure(data, change.slot)
+	fighter.configure(data, change.slot, change.actor.form)
 	fighter.show_health(change.actor.health)
 	fighter.show()
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:

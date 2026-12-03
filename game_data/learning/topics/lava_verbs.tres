@@ -55,7 +55,7 @@ correct_answer = "the stone cracks"
 script = ExtResource("question")
 id = "lava_verb_shine_in_dark"
 text = "сиять в темноте"
-correct_answer = "shine in the dark"
+correct_answer = "shine in darkness"
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lava_verb_carry_stones"
@@ -73,9 +73,9 @@ text = "строить мост"
 correct_answer = "build a bridge"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
-id = "lava_verb_wait_for_helper"
-text = "ждать помощника"
-correct_answer = "wait for a helper"
+id = "lava_verb_wait_for_helpers"
+text = "ждать помощников"
+correct_answer = "wait for helpers"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lava_verb_help_friend"

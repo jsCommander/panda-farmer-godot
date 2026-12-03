@@ -69,8 +69,8 @@ correct_answer = "A swim ring"
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ice_quiz_resort_safe_pool"
-text = "Где купаться безопаснее: в открытом бассейне со спасателем или в закрытом замёрзшем?"
-correct_answer = "In the open pool with a lifeguard"
+text = "Один бассейн открыт, и рядом дежурит спасатель. Другой закрыт и замёрз. Какой выбрать?"
+correct_answer = "The open pool"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ice_quiz_resort_warm_clothes"

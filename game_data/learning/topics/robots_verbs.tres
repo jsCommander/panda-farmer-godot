@@ -53,15 +53,15 @@ correct_answer = "stop"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
-id = "q_408dbdd05d9766e5d0ae"
-text = "включить лампу"
-correct_answer = "turn on the lamp"
+id = "robots_verb_turn_on_lamps"
+text = "включить лампы"
+correct_answer = "turn on lamps"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
-id = "q_5388b9585f683db3be44"
-text = "выключить лампу"
-correct_answer = "turn off the lamp"
+id = "robots_verb_turn_off_lamps"
+text = "выключить лампы"
+correct_answer = "turn off lamps"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
@@ -77,9 +77,9 @@ correct_answer = "carry a tool"
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
-id = "q_e9a7359a3561c494f912"
-text = "поставить коробку"
-correct_answer = "put down the box"
+id = "robots_verb_put_down_boxes"
+text = "поставить коробки"
+correct_answer = "put down boxes"
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")

@@ -41,9 +41,9 @@ correct_answer = "the fish swims"
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
-id = "q_0e00e614429c92f0a2e2"
-text = "посмотри на кита"
-correct_answer = "look at the whale"
+id = "ocean_verb_look_at_whales"
+text = "посмотри на китов"
+correct_answer = "look at whales"
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
@@ -53,15 +53,15 @@ correct_answer = "open the box"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
-id = "q_79e860e167d81d715702"
-text = "плыви к лодке"
-correct_answer = "swim to the boat"
+id = "ocean_verb_swim_to_boats"
+text = "плыви к лодкам"
+correct_answer = "swim to boats"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
-id = "q_a05c8d6616779467d042"
-text = "ищи краба"
-correct_answer = "look for a crab"
+id = "ocean_verb_look_for_crabs"
+text = "ищи крабов"
+correct_answer = "look for crabs"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
@@ -79,7 +79,7 @@ correct_answer = "watch the dolphin"
 script = ExtResource("question_type")
 id = "q_c144930dc82132c3f16e"
 text = "иди по пляжу"
-correct_answer = "walk on the beach"
+correct_answer = "walk the beach"
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
@@ -89,9 +89,9 @@ correct_answer = "collect shells"
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
-id = "q_9d7137bb1d90a507d67a"
-text = "греби к острову"
-correct_answer = "row to the island"
+id = "ocean_verb_row_to_islands"
+text = "греби к островам"
+correct_answer = "row to islands"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")

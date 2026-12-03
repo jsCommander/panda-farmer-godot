@@ -65,7 +65,7 @@ correct_answer = "write a review"
 script = ExtResource("question")
 id = "ice_verbs_rest_pool"
 text = "отдыхать у бассейна"
-correct_answer = "rest by the pool"
+correct_answer = "rest poolside"
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ice_verbs_call_lifeguard"
@@ -75,7 +75,7 @@ correct_answer = "call a lifeguard"
 script = ExtResource("question")
 id = "ice_verbs_walk_beach"
 text = "гулять по пляжу"
-correct_answer = "walk on the beach"
+correct_answer = "walk the beach"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ice_verbs_visit_hotel"

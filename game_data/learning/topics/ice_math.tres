@@ -58,34 +58,34 @@ text = "В пяти рядах по 4 лежака. Сколько лежако�
 correct_answer = "20"
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
-id = "ice_math_multiply_6_6"
-text = "На шести столах по 6 чашек. Сколько чашек всего?"
-correct_answer = "36"
+id = "ice_math_multiply_3_3"
+text = "На трёх столах по 3 чашки. Сколько чашек всего?"
+correct_answer = "9"
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
-id = "ice_math_multiply_6_7"
-text = "С шести пляжных зонтов свисает по 7 сосулек. Сколько сосулек всего?"
-correct_answer = "42"
+id = "ice_math_multiply_4_3"
+text = "С четырёх пляжных зонтов свисает по 3 сосульки. Сколько сосулек всего?"
+correct_answer = "12"
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
-id = "ice_math_multiply_5_6"
-text = "В пяти коробках по 6 курортных браслетов. Сколько браслетов всего?"
-correct_answer = "30"
+id = "ice_math_multiply_5_5"
+text = "В пяти коробках по 5 курортных браслетов. Сколько браслетов всего?"
+correct_answer = "25"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
-id = "ice_math_multiply_6_8"
-text = "Каждый из шести пингвинов слепил по 8 снежков. Сколько снежков всего?"
-correct_answer = "48"
+id = "ice_math_multiply_3_4"
+text = "Каждый из трёх пингвинов слепил по 4 снежка. Сколько снежков всего?"
+correct_answer = "12"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
-id = "ice_math_multiply_6_9"
-text = "Каждый из шести спасателей выдал по 9 браслетов. Сколько браслетов всего?"
-correct_answer = "54"
+id = "ice_math_multiply_5_2"
+text = "Каждый из пяти спасателей выдал по 2 браслета. Сколько браслетов всего?"
+correct_answer = "10"
 [resource]
 script = ExtResource("data")
 id = "ice_math"
 title = "Счёт у бассейна"
 tags = Array[int]([5, 6])
-description = "Умножай на шесть, повторяй на четыре и пять. Считай туристов и лежаки; сложение и вычитание — в пределах двадцати."
+description = "Повторяй умножение на два, три, четыре и пять. На шесть умножай только числа от двух до пяти; ответы — до тридцати. Сложение и вычитание — в пределах двадцати."
 instruction = "Посчитай и выбери число"
 questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -18,9 +18,9 @@ text = "реветь"
 correct_answer = "roar"
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
-id = "demon_zoo_verbs_growl"
-text = "рычать на незнакомца"
-correct_answer = "growl at a stranger"
+id = "demon_zoo_verbs_growl_strangers"
+text = "рычать на незнакомцев"
+correct_answer = "growl at strangers"
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_crawl"
@@ -28,9 +28,9 @@ text = "ползать по камням"
 correct_answer = "crawl over rocks"
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
-id = "demon_zoo_verbs_slither"
-text = "ползти по земле, извиваясь"
-correct_answer = "slither along the ground"
+id = "demon_zoo_verbs_slither_forward"
+text = "ползти вперёд, извиваясь"
+correct_answer = "slither forward"
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_hover"
@@ -45,12 +45,12 @@ correct_answer = "guard the enclosure"
 script = ExtResource("question")
 id = "demon_zoo_verbs_escape"
 text = "сбежать из вольера"
-correct_answer = "escape from the enclosure"
+correct_answer = "escape the enclosure"
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
-id = "demon_zoo_verbs_hide"
-text = "прятаться в пещере"
-correct_answer = "hide in a cave"
+id = "demon_zoo_verbs_hide_caves"
+text = "прятаться в пещерах"
+correct_answer = "hide in caves"
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_approach"

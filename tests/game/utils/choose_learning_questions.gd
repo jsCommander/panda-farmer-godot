@@ -236,6 +236,25 @@ func _run() -> void:
 			tests.check(question.validate().is_empty(), "Numeric math answers remain valid")
 		)
 
+		await tests.it("rejects answer essays but accepts complete phrases of up to three words", func() -> void:
+			var question: LearningQuestion = LearningQuestion.new()
+			question.id = "short_answer"
+			question.text = "Какой бассейн выбрать?"
+			for answer: String in ["Yes", "A lifeguard", "The open pool", "Earth's natural satellite", "Don't touch samples."]:
+				question.correct_answer = answer
+				tests.check(question.validate().is_empty(), "A complete answer of up to three words is valid: " + answer)
+			question.correct_answer = "In the open pool"
+			tests.check(question.validate() == PackedStringArray([
+				"Question short_answer answer must contain at most 3 words (4): In the open pool"]),
+				"A fourth word is rejected with the question ID and offending answer")
+			question.correct_answer = "In the open pool with a lifeguard"
+			tests.check(not question.validate().is_empty(), "Safety explanations belong in the prompt rather than a seven-word answer")
+			question.correct_answer = "In\tthe\nopen\rpool"
+			tests.check(not question.validate().is_empty(), "Tabs and line breaks cannot bypass the answer word limit")
+			question.correct_answer = "  The   open   pool  "
+			tests.check(question.validate().is_empty(), "Incidental surrounding or repeated spaces do not count as extra words")
+		)
+
 		await tests.it("formats topic tags independently of question selection", func() -> void:
 			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum"])
 			var selectable: bool = false

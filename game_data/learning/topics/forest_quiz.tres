@@ -29,8 +29,8 @@ id = "q_81deab5b165bee2babe4"
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
-text = "Где белка может устроить дом?"
-correct_answer = "In a tree hollow"
+text = "Где в дереве белка может устроить дом?"
+correct_answer = "In a hollow"
 id = "q_b434ad7306c838186b0d"
 
 [sub_resource type="Resource" id="question_5"]

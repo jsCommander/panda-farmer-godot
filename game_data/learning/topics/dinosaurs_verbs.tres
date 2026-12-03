@@ -73,9 +73,9 @@ text = "считать повторения"
 correct_answer = "count repetitions"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
-id = "dinosaurs_verbs_listen_coach"
-text = "слушать тренера"
-correct_answer = "listen to the coach"
+id = "dinosaurs_verbs_listen_coaches"
+text = "слушать тренеров"
+correct_answer = "listen to coaches"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_tear_shirt"

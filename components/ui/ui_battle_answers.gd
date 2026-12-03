@@ -37,8 +37,6 @@ func _on_question_changed(battle: BattleLevel) -> void:
 		button.text = battle.options[slot]
 		button.modulate = Color.WHITE
 		button.disabled = battle.state != Constants.BattleState.AWAITING_ANSWER
-		var font_size: int = 22 if button.text.length() > 48 else (24 if button.text.length() > 32 else (28 if button.text.length() > 18 else 36))
-		button.add_theme_font_size_override("font_size", font_size)
 	if battle.answer_revealed:
 		buttons[_correct_slot].modulate = preload("res://game_data/battle/default_feedback.tres").hit_color.lightened(0.35)
 

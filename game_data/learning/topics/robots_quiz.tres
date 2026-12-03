@@ -49,7 +49,7 @@ correct_answer = "To measure light"
 script = ExtResource("question_type")
 id = "q_2895aab9ef0e5c14007b"
 text = "Что нужно сделать перед ремонтом прибора?"
-correct_answer = "Turn off the power"
+correct_answer = "Turn off power"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")

@@ -15,7 +15,7 @@ correct_answer = "a cold sample"
 script = ExtResource("question")
 id = "lab_adjectives_broken_tube"
 text = "разбитая пробирка"
-correct_answer = "a broken test tube"
+correct_answer = "broken test tube"
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lab_adjectives_wet_floor"
@@ -45,7 +45,7 @@ correct_answer = "clean safety goggles"
 script = ExtResource("question")
 id = "lab_adjectives_dirty_coat"
 text = "грязный халат"
-correct_answer = "a dirty lab coat"
+correct_answer = "dirty lab coat"
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lab_adjectives_empty_flask"

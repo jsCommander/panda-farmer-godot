@@ -11,13 +11,23 @@ func validate() -> PackedStringArray:
 	if enemies.is_empty() or enemies.size() > Constants.MAX_ENEMIES:
 		errors.append("A wave requires 1–6 enemies.")
 	var bosses: int = 0
+	var support_ids: PackedStringArray = []
+	var companions: int = 0
 	for enemy: EnemyData in enemies:
 		if enemy == null:
 			errors.append("Wave contains a missing enemy.")
-		elif enemy.role == Constants.EnemyRole.BOSS:
+			continue
+		if enemy.role == Constants.EnemyRole.BOSS:
 			bosses += 1
+		if enemy.role == Constants.EnemyRole.SUPPORT:
+			support_ids.append(enemy.id)
+		else:
+			companions += 1
 	if bosses > 1:
 		errors.append("A wave can contain only one boss form.")
+	if not support_ids.is_empty() and companions < 2:
+		errors.append("Wave %s: support %s requires at least two non-support allies; found %d." % [
+			resource_path, ", ".join(support_ids), companions])
 	return errors
 
 

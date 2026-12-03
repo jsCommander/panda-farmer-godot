@@ -15,6 +15,50 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Map and catalog presentation", func() -> void:
+		await tests.it("keeps short answer choices large complete and unchanged after a mistake", func() -> void:
+			var topic: LearningTopic = LearningTopic.new()
+			topic.id = "readable_answers"
+			topic.title = "Короткие ответы"
+			topic.description = "Выбирай короткий ответ на английском."
+			topic.instruction = "Выбери ответ на английском"
+			topic.tags = [Constants.LearningTag.WORLD, Constants.LearningTag.QUIZ]
+			var prompts: Array[String] = ["Что такое Луна?", "Кто такой Ктулху?", "Что защищает от солнца на пляже?"]
+			var options: Array[String] = ["Earth's natural satellite", "An imaginary creature", "A beach umbrella"]
+			for index: int in prompts.size():
+				var question: LearningQuestion = LearningQuestion.new()
+				question.id = "readable_answer_%d" % index
+				question.text = prompts[index]
+				question.correct_answer = options[index]
+				topic.questions.append(question)
+			var level: CampaignLevelData = preload("res://game_data/campaign/levels/ice_quiz.tres").duplicate() as CampaignLevelData
+			level.topic = topic
+			level.waves = [StoryBattle.wave([StoryBattle.enemy(5)])]
+			await story.start_battle(level)
+			var answers: BattleAnswers = story.battle_ui.answers
+			var presented: Array[String] = []
+			for button: Button in answers.buttons:
+				presented.append(button.text)
+				tests.check(button.get_theme_font_size("font_size") == 34
+					and not button.has_theme_font_size_override("font_size")
+					and button.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING,
+					"Both short and two-line answers retain the same large theme font with no truncation: " + button.text)
+				tests.check(is_equal_approx(button.size.y, 112.0) and answers.get_global_rect().encloses(button.get_global_rect()),
+					"The complete answer fits the approved control geometry without growing or leaving the row: " + button.text)
+			presented.sort()
+			options.sort()
+			tests.check(presented == options, "All three choices preserve their complete words rather than ellipses or shortened UI copies")
+			await story.capture("readable-short-answer-buttons")
+			await story.answer(false)
+			tests.check(story.battle.state == Constants.BattleState.AWAITING_ANSWER,
+				"A mistake returns to the same readable question")
+			for button: Button in answers.buttons:
+				tests.check(button.get_theme_font_size("font_size") == 34 and options.has(button.text)
+					and not button.has_theme_font_size_override("font_size"),
+					"Feedback and question refresh never shrink an answer or replace its text")
+			await story.answer()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY, "The full readable answer is accepted through its real button")
+		)
+
 		await tests.it("shows full locked lesson details with a prerequisite instead of Play", func() -> void:
 			await story.open_map()
 			var before: Dictionary = PD.serialize()

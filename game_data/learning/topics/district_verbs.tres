@@ -45,7 +45,7 @@ correct_answer = "run"
 script = ExtResource("question")
 id = "district_verb_walk_around_neighborhood"
 text = "гулять по району"
-correct_answer = "walk around the neighborhood"
+correct_answer = "walk the neighborhood"
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "district_verb_play_ball"

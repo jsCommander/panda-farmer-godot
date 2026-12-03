@@ -75,7 +75,7 @@ correct_answer = "a new cap"
 script = ExtResource("question")
 id = "district_adj_warm_earflap_hat"
 text = "тёплая ушанка"
-correct_answer = "a warm earflap hat"
+correct_answer = "warm earflap hat"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "district_adj_slippery_path"

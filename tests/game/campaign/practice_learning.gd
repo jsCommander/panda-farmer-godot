@@ -529,7 +529,7 @@ func _run() -> void:
 			var level_id: String = "lab_quiz"
 			var question_id: String = "lab_quiz_radiation_protection"
 			var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
-			var answer: String = "No, they do not remove radiation hazards"
+			var answer: String = "No"
 			for previous: CampaignLevelData in DR.campaign.all_levels():
 				if previous.id == level_id:
 					break
@@ -554,7 +554,7 @@ func _run() -> void:
 					and story.battle_ui.answers.get_global_rect().encloses(button.get_global_rect()),
 					"Every displayed quiz option is English and stays within the answer controls")
 			tests.check(story.battle_ui.answers.buttons[story.battle.correct_slot].text == answer,
-				"The full English safety answer appears on the real correct-answer control")
+				"The concise English safety answer appears on the real correct-answer control")
 			await story.capture("russian-quiz-english-answers")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY

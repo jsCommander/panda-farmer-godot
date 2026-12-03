@@ -48,9 +48,18 @@
   Keep preparation inside the selected test or its hooks. Report tests
   and assertions separately; keep layout/particles in `game/presentation/` and
   authored artwork mappings in `game/content/`, not as repeated battle stories.
-- Do not build test discovery, a suite registry or a mandatory Python game-test runner.
-- Run the affected scenario first. Broader diagnostics are an explicit final
-  verification, not a prerequisite for launching an individual test.
+- Do not add automatic Godot-scene discovery, a separate suite registry or a
+  mandatory Python game-test runner. Scenes must remain directly runnable.
+  The optional wrapper's explicit `--all` aggregate contains only user stories.
+- The wrapper runs only requested checks: no selection shows help, `--check`
+  runs offline Python checks, `--scene` selects scenes, and `--test` selects exact
+  independent stories. Import is explicit, never a hidden prerequisite.
+- Ordinary `*_test.py` discovery must not start Godot. Keep engine-only harness
+  checks under explicit `*_check.py` commands. Check authored Resource fields,
+  references and source artwork in Python where no engine behavior is involved;
+  do not port gameplay calculations just to test a Python copy.
+- Run the affected scenario first. Broader user-story diagnostics require an
+  explicit request, not a prerequisite or an automatic final step after every edit.
 - Run automated stories at the fixture's accelerated speed by default. Keep
   real input, event playback and assertions intact; do not skip mechanics to
   shorten a run. `--normal-speed` is an optional debugging aid.

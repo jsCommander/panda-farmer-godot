@@ -15,7 +15,7 @@ correct_answer = "white snow"
 script = ExtResource("question")
 id = "ice_adjectives_small_fox"
 text = "маленький песец"
-correct_answer = "a small arctic fox"
+correct_answer = "small Arctic fox"
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ice_adjectives_warm_scarf"
@@ -35,7 +35,7 @@ correct_answer = "a frozen pool"
 script = ExtResource("question")
 id = "ice_adjectives_empty_lounger"
 text = "пустой лежак"
-correct_answer = "an empty sun lounger"
+correct_answer = "empty sun lounger"
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ice_adjectives_wet_towel"

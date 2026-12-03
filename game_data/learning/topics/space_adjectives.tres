@@ -97,7 +97,7 @@ correct_answer = "a deep crater"
 script = ExtResource("question_type")
 id = "q_6b9233bae253dbbdb567"
 text = "длинный хвост кометы"
-correct_answer = "a long comet tail"
+correct_answer = "long comet tail"
 
 [resource]
 script = ExtResource("topic_type")

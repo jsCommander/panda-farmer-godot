@@ -10,7 +10,7 @@ correct_answer = "An imaginary creature"
 script = ExtResource("question")
 id = "demon_zoo_quiz_mimic"
 text = "Может ли настоящий деревянный сундук сам отрастить зубы и ноги?"
-correct_answer = "No, that is fantasy"
+correct_answer = "No"
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_octopus"
@@ -45,27 +45,27 @@ correct_answer = "At night"
 script = ExtResource("question")
 id = "demon_zoo_quiz_fence"
 text = "Для чего посетителям зоопарка нужна ограда у вольера?"
-correct_answer = "To keep a safe distance"
+correct_answer = "A safe distance"
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_feed"
 text = "Можно ли кормить животных в настоящем зоопарке своей едой без разрешения?"
-correct_answer = "No, follow the zoo rules"
+correct_answer = "Only with permission"
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_reach"
 text = "Что делать, если хочется протянуть руку через решётку к незнакомому животному?"
-correct_answer = "Keep your hands outside"
+correct_answer = "Keep hands outside"
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_noise"
 text = "Как лучше вести себя рядом с отдыхающими животными?"
-correct_answer = "Stay calm and quiet"
+correct_answer = "Calm and quiet"
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_gate"
-text = "Ты заметил открытые служебные ворота вольера. Что делать?"
-correct_answer = "Tell a keeper and stay back"
+text = "Ты заметил открытые служебные ворота вольера. Останься подальше. Кому сообщить?"
+correct_answer = "A keeper"
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_hands"
@@ -74,13 +74,13 @@ correct_answer = "Wash your hands"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_sign"
-text = "Где узнать правила посещения конкретного вольера?"
-correct_answer = "Read the signs and ask a keeper"
+text = "О правилах вольера можно спросить смотрителя. Где ещё прочитать правила?"
+correct_answer = "On the signs"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_horns"
 text = "У всех ли настоящих животных есть рога?"
-correct_answer = "No, only some animals have horns"
+correct_answer = "Only some animals"
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_quiz"

@@ -45,6 +45,55 @@ func _run() -> void:
 
 		if tests.failures > 0:
 			return
+		await tests.it("fits every complete answer at the same large font without splitting words", func() -> void:
+			var ui: BattleUI = preload("res://components/ui/ui_battle.tscn").instantiate() as BattleUI
+			add_child(ui)
+			await story.frames()
+			var button: Button = ui.answers.buttons[0]
+			var font: Font = button.get_theme_font("font")
+			var font_size: int = button.get_theme_font_size("font_size")
+			var style: StyleBox = button.get_theme_stylebox("normal")
+			var available: Vector2 = button.size - style.get_minimum_size()
+			tests.check(font_size == 34 and not button.has_theme_font_size_override("font_size"),
+				"Answer text uses the shared 34-point theme, never a length-dependent font override")
+			for topic: LearningTopic in DR.learning_topics.values():
+				for question: LearningQuestion in topic.questions:
+					var paragraph: TextParagraph = TextParagraph.new()
+					paragraph.width = available.x
+					paragraph.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND
+					paragraph.add_string(question.correct_answer, font, font_size)
+					var fits: bool = paragraph.get_size().y <= available.y
+					for line: int in paragraph.get_line_count():
+						fits = fits and paragraph.get_line_size(line).x <= available.x
+					tests.check(fits, "Answer %s (%s) must fit whole at size %d in %s without shrinking or clipping: %s (%s)" % [
+						question.id, topic.resource_path, font_size, available, question.correct_answer, paragraph.get_size()])
+			ui.queue_free()
+			await story.frames()
+		)
+
+		await tests.it("keeps resort multiplication gentle without reusing harder question identities", func() -> void:
+			var topic: LearningTopic = DR.learning_topics["ice_math"]
+			var products: Dictionary[String, String] = {
+				"ice_math_multiply_6_2": "12", "ice_math_multiply_4_4": "16",
+				"ice_math_multiply_6_3": "18", "ice_math_multiply_6_4": "24",
+				"ice_math_multiply_6_5": "30", "ice_math_multiply_5_4": "20",
+				"ice_math_multiply_3_3": "9", "ice_math_multiply_4_3": "12",
+				"ice_math_multiply_5_5": "25", "ice_math_multiply_3_4": "12", "ice_math_multiply_5_2": "10",
+			}
+			tests.check(topic.questions.size() == 16, "The resort retains sixteen one-step questions, including familiar addition and subtraction")
+			var checked: int = 0
+			for question: LearningQuestion in topic.questions:
+				tests.check(question.correct_answer.is_valid_int() and int(question.correct_answer) > 0 and int(question.correct_answer) <= 30,
+					"The resort's numeric answers stay at or below thirty: " + question.id)
+				if products.has(question.id):
+					checked += 1
+					tests.check(question.correct_answer == products[question.id], "Resort word problem has its independently specified product: " + question.id)
+			tests.check(checked == products.size(), "All short multiplication problems remain present")
+			for old_id: String in ["ice_math_multiply_6_6", "ice_math_multiply_6_7", "ice_math_multiply_5_6",
+				"ice_math_multiply_6_8", "ice_math_multiply_6_9"]:
+				tests.check(not topic.has_question(old_id), "An easier problem must not inherit the learned history of a harder product: " + old_id)
+		)
+
 		await tests.it("fits authored skill effects within rarity budgets", func() -> void:
 			var budget: SkillBudget = SkillBudget.new()
 			var tariff_errors: PackedStringArray = budget.validate()
@@ -69,7 +118,8 @@ func _run() -> void:
 
 		await tests.it("offers useful distinct pet actions without free damage on support pets", func() -> void:
 			var prices: Dictionary[String, int] = {"summoner_first_helper": 200, "summoner_crab": 200,
-				"summoner_skeleton": 300, "district_yard_pigeon": 300, "lava_coal_helper": 382, "ice_snow_fox": 390}
+				"summoner_skeleton": 300, "district_yard_pigeon": 300, "lava_coal_helper": 382, "ice_snow_fox": 390,
+				"demon_zoo_cthulhu": 500}
 			var support_ids: Array[String] = ["summoner_first_helper", "summoner_crab", "district_yard_pigeon", "ice_snow_fox"]
 			for id: String in prices:
 				var summon: SkillData = DR.skills[id]
@@ -106,6 +156,14 @@ func _run() -> void:
 			tests.check(single.effects[0].kind == SkillEffectData.Kind.DAMAGE and single.effects[0].target == SkillEffectData.Target.OPPONENT
 				and mass.effects[0].kind == SkillEffectData.Kind.DAMAGE and mass.effects[0].target == SkillEffectData.Target.ALL_OPPONENTS
 				and mass.has_effect(SkillEffectData.Kind.BURN), "Single-target and mass-damage pets remain separate offensive choices")
+			var whisper: SkillData = DR.skills["demon_zoo_cthulhu"].pet.actor.skills[0]
+			tests.check(whisper == DR.skills["demon_zoo_cthulhu_whisper"] and whisper.ranged and whisper.effects.size() == 2
+				and whisper.effects[0].kind == SkillEffectData.Kind.DAMAGE and whisper.effects[0].target == SkillEffectData.Target.OPPONENT
+				and whisper.effects[0].damage_type == SkillEffectData.DamageType.MAGICAL and whisper.effects[0].magnitude == 2.0
+				and whisper.effects[1].modified_stat == Constants.CombatStat.MAGIC_DEFENSE and whisper.effects[1].modifier_sign == -1
+				and whisper.effects[1].target == SkillEffectData.Target.OPPONENT and whisper.effects[1].magnitude == 0.5
+				and whisper.effects[1].duration == 4,
+				"Little Cthulhu supplies a paid single-target magical action with four-hit magical exposure, not a reskinned physical pet")
 		)
 
 		await tests.it("gives enemy supports group recovery and a useful action at full health", func() -> void:
@@ -222,6 +280,83 @@ func _run() -> void:
 			tests.check(fixture.measure(Constants.EquipmentSlotKind.HEAD).issues.is_empty()
 				and fixture.measure(Constants.EquipmentSlotKind.HAND).issues.is_empty(),
 				"The fit contract uses panda-local units, independent of screen placement and scale")
+			fixture.queue_free()
+			await story.frames()
+		)
+
+		await tests.it("grows every pet form in visible height width and opaque area", func() -> void:
+			tests.check(Constants.PET_FORM_HEIGHTS == [80.0, 140.0, 200.0], "All pets use the authored 80 / 140 / 200 local-unit form heights")
+			var fixture: PetGrowthFixture = preload("res://tests/game/content/fixtures/pet_growth.tscn").instantiate() as PetGrowthFixture
+			add_child(fixture)
+			var pets: Dictionary[PetData, bool] = {}
+			for skill: SkillData in DR.skills.values():
+				if skill.pet != null:
+					pets[skill.pet] = true
+			var review_all: bool = OS.get_cmdline_user_args().has("--pet-growth-review")
+			var report_dir: String = "res://temp/ui-review/pet-growth/%d-%d" % [int(Time.get_unix_time_from_system() * 1000.0), OS.get_process_id()]
+			var reports: Array[Dictionary] = []
+			for pet: PetData in pets:
+				fixture.configure(pet)
+				var measurements: Array[PetGrowthFixture.Measurement] = fixture.measure()
+				var passed: bool = true
+				var forms: Array[Dictionary] = []
+				for index: int in measurements.size():
+					var fit: PetGrowthFixture.Measurement = measurements[index]
+					var valid: bool = tests.check(fit.issues.is_empty(), "Pet growth %s form %d: %s" % [pet.resource_path, index + 1, "; ".join(fit.issues)])
+					passed = passed and valid
+					forms.append({"form": index + 1, "width": fit.bounds.size.x, "height": fit.bounds.size.y,
+						"bottom": fit.bounds.end.y, "opaque_area": fit.area, "issues": Array(fit.issues)})
+				if not passed or review_all:
+					if reports.is_empty():
+						tests.check(DirAccess.make_dir_recursive_absolute(report_dir) == OK, "Pet growth review directory is writable")
+					tests.check(fixture.report(measurements).save_png(report_dir.path_join(pet.id + ".png")) == OK, "Pet growth overlay is saved: " + pet.id)
+					reports.append({"id": pet.id, "name": pet.display_name, "resource": pet.resource_path, "forms": forms})
+			if not reports.is_empty():
+				var manifest: FileAccess = FileAccess.open(report_dir.path_join("manifest.json"), FileAccess.WRITE)
+				if tests.check(manifest != null, "Pet growth manifest is writable"):
+					manifest.store_string(JSON.stringify(reports, "  ") + "\n")
+					manifest.close()
+				print("Pet growth reports: " + report_dir)
+			fixture.queue_free()
+			await story.frames()
+		)
+
+		await tests.it("rejects equal shrinking padded and floating pet forms", func() -> void:
+			var fixture: PetGrowthFixture = preload("res://tests/game/content/fixtures/pet_growth.tscn").instantiate() as PetGrowthFixture
+			add_child(fixture)
+			var pet: PetData = DR.skills["summoner_first_helper"].pet
+			fixture.configure(pet)
+			fixture.rigs[1].artwork.scale *= 80.0 / 140.0
+			tests.check(not fixture.measure()[1].issues.is_empty(), "An upgrade with the old form's height must fail")
+			fixture.configure(pet)
+			fixture.rigs[1].artwork.scale *= 0.5
+			var shrinking: PetGrowthFixture.Measurement = fixture.measure()[1]
+			tests.check(shrinking.bounds.size.y < 80.0 and shrinking.issues.size() >= 3,
+				"A shrunken next form fails height width and opaque-area growth")
+			fixture.configure(pet)
+			var content: Image = fixture.rigs[1].artwork.texture.get_image().duplicate() as Image
+			content.resize(270, 210, Image.INTERPOLATE_LANCZOS)
+			var padded: Image = Image.create(540, 420, false, Image.FORMAT_RGBA8)
+			padded.blit_rect(content, Rect2i(0, 0, 270, 210), Vector2i(135, 210))
+			fixture.rigs[1].artwork.texture = ImageTexture.create_from_image(padded)
+			tests.check(not fixture.measure()[1].issues.is_empty(), "A correct PNG canvas cannot hide a smaller visible character in transparent padding")
+			fixture.configure(pet)
+			var thin: Image = Image.create(540, 420, false, Image.FORMAT_RGBA8)
+			thin.fill_rect(Rect2i(250, 0, 40, 420), Color.WHITE)
+			fixture.rigs[1].artwork.texture = ImageTexture.create_from_image(thin)
+			var narrow: PetGrowthFixture.Measurement = fixture.measure()[1]
+			tests.check(is_equal_approx(narrow.bounds.size.y, 140.0)
+				and "; ".join(narrow.issues).contains("width did not grow") and "; ".join(narrow.issues).contains("opaque area"),
+				"Correct height alone cannot disguise a narrower and less substantial next form")
+			fixture.configure(pet)
+			fixture.rigs[2].artwork.position.y -= 12.0
+			tests.check(not fixture.measure()[2].issues.is_empty(), "A larger form must still stand on the same ground")
+			fixture.configure(pet)
+			fixture.position = Vector2(47, 91)
+			fixture.scale = Vector2(0.6, 0.6)
+			fixture.rotation = 0.2
+			for fit: PetGrowthFixture.Measurement in fixture.measure():
+				tests.check(fit.issues.is_empty(), "Screen translation rotation and scale do not change the local pet growth contract")
 			fixture.queue_free()
 			await story.frames()
 		)
@@ -401,7 +536,7 @@ func _run() -> void:
 						"Zones %d–%d must give eleven items and exactly two rewards per skill category: %s" % [start + 1, end, counts])
 				else:
 					tests.check(end - start == 2 and equipment == 7
-						and counts == {"ordinary": 1, "attack": 2, "support": 1, "tactic": 1, "ultimate": 2},
+						and counts == {"ordinary": 1, "attack": 1, "support": 1, "tactic": 2, "ultimate": 2},
 						"Laboratory and demon zoo start the epic tier with seven items and seven skill rewards across all five categories")
 			var forest: ZoneData = DR.campaign.zones[0]
 			tests.check(forest.levels[2].gold_reward == DR.skills["warrior_blade_whirlwind"]
@@ -452,7 +587,7 @@ func _run() -> void:
 							tests.check(form.skills[0].rarity == skill.rarity,
 								"A pet attack uses its summon rarity's separate attack budget: " + skill.id + "/" + form.id)
 			for category: String in counts:
-				var expected: int = 8 if category in ["attack", "ultimate"] else 7
+				var expected: int = 8 if category in ["tactic", "ultimate"] else 7
 				tests.check(counts[category] == expected,
 					"The campaign keeps complete tiers plus the laboratory and demon zoo reward categories: " + category)
 		)
@@ -511,6 +646,42 @@ func _run() -> void:
 						tests.check(not enemy.skills[0].effects.any(func(effect: SkillEffectData) -> bool: return effect.deals_damage()),
 							"Support enemies must protect or restore allies without damage: " + enemy.resource_path)
 				tests.check(roles.size() == 3, "Zone needs a damage dealer, tank and support: " + zone.id)
+		)
+
+		await tests.it("requires two non-support companions in an authored support wave", func() -> void:
+			var support: EnemyData = DR.enemies["forest_mushroom_round"]
+			var damage: EnemyData = DR.enemies["forest_goblin"]
+			var tank: EnemyData = DR.enemies["forest_stump"]
+			var boss: EnemyData = DR.enemies["forest_boss"]
+			var wave: BattleWaveData = BattleWaveData.new()
+			wave.enemies = [support]
+			var errors: PackedStringArray = wave.validate()
+			tests.check(errors.size() == 1 and errors[0].contains(support.id)
+				and errors[0].contains("requires at least two non-support allies; found 0"),
+				"A lone non-attacking support is rejected with its resource identity and missing companions")
+			wave.enemies = [support, damage]
+			tests.check(not wave.validate().is_empty(), "One attacking companion is not enough for a support")
+			wave.enemies = [support, support, support]
+			tests.check(not wave.validate().is_empty(), "Supports cannot count each other as attacking companions")
+			wave.enemies = [support, support, damage]
+			tests.check(not wave.validate().is_empty(), "A three-member party with two supports still lacks two attackers")
+			wave.enemies = [support, damage, null]
+			tests.check("; ".join(wave.validate()).contains("requires at least two non-support allies; found 1"),
+				"A missing enemy cannot count as a support's second companion")
+			wave.enemies = [support, damage, tank]
+			tests.check(wave.validate().is_empty(), "A support can join a damage dealer and a tank")
+			wave.enemies = [support, damage, damage]
+			tests.check(wave.validate().is_empty(), "Two concrete attackers can be instances of the same species")
+			wave.enemies = [support, support, damage, tank]
+			tests.check(wave.validate().is_empty(), "A larger party can carry two supports when two non-support companions remain")
+			wave.enemies = [support, boss]
+			tests.check(not wave.validate().is_empty(), "A boss alone is still only one companion")
+			wave.enemies = [support, boss, damage]
+			tests.check(wave.validate().is_empty(), "A boss and one attacking guard supply the two required companions")
+			wave.enemies = [damage]
+			tests.check(wave.validate().is_empty(), "A single attacking enemy remains a valid small wave")
+			wave.enemies = [damage, tank]
+			tests.check(wave.validate().is_empty(), "A two-enemy wave remains valid without a support")
 		)
 
 		await tests.it("provides boss waves and defeated creature poses", func() -> void:

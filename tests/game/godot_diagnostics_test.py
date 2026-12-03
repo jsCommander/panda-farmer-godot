@@ -1,9 +1,9 @@
-"""Complete accelerated game check with clean engine logs.
+"""Run only explicitly selected checks; no arguments list the available choices.
 
-Default (also --all): import, grouped stories and persistence/dev-console/exit
-safety checks. --scene tests/game/battle/play_combat.tscn checks only that scene.
-Use --scene with --user-arg=--test=<full name> to select one declared test.
-Scenes remain directly runnable with Godot, without this optional log checker.
+--check waves runs Python only. --scene selects a Godot scene; --test selects
+one exact story within it. Import is separate (--import). --all explicitly runs
+offline checks, import and user stories, never the technical Godot suites.
+Scenes also remain directly runnable without this optional wrapper.
 """
 
 from __future__ import annotations
@@ -11,19 +11,32 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import threading
 import unittest
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from time import monotonic
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
-SELECTED_SCENES: list[str] = []
-SCENE_ARGUMENTS: list[str] = []
+OFFLINE_CHECKS = ("waves", "answers", "resort-math", "references", "pets", "audio")
+# Only this explicit aggregate is run by --all. Adding a .tscn never adds a launch.
+USER_SCENES = (
+    "tests/game/campaign/play_campaign.tscn",
+    "tests/game/campaign/practice_learning.tscn",
+    "tests/game/campaign/restore_progress.tscn",
+    "tests/game/campaign/save_transfer.tscn",
+    "tests/game/battle/play_combat.tscn",
+    "tests/game/battle/read_damage_and_status.tscn",
+    "tests/game/presentation/read_map_and_catalog.tscn",
+    "tests/game/journey/shop_to_victory.tscn",
+    "tests/game/journey/equip_skills.tscn",
+)
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 DIAGNOSTIC = re.compile(
     r"^\s*(?:(?:SCRIPT|USER|SHADER)\s+)?(?:WARNING|ERROR):"
@@ -67,6 +80,166 @@ def launch(command: list[str], timeout: int) -> subprocess.CompletedProcess[str]
         return subprocess.CompletedProcess(command, process.returncode, "".join(lines))
 
 
+@dataclass(frozen=True)
+class EngineCheck:
+    name: str
+    arguments: tuple[str, ...]
+    user_arguments: tuple[str, ...] = ()
+    summary: str = ""
+    timeout: int = 60
+
+    def command(self, executable: str) -> list[str]:
+        return [executable, "--headless", "--path", str(ROOT), *self.arguments,
+                "--", "--test-profile", *self.user_arguments]
+
+
+def argument_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="append", default=[], choices=OFFLINE_CHECKS,
+                        help="Run only this offline Python check (repeatable; no Godot)")
+    parser.add_argument("--scene", action="append", default=[], help="Run only this .tscn (repeatable)")
+    parser.add_argument("--test", action="append", default=[], help="Exact full story name; requires one --scene (repeatable)")
+    parser.add_argument("--list-tests", action="store_true", help="List names in one --scene without running story bodies")
+    parser.add_argument("--import", dest="import_assets", action="store_true", help="Explicitly check headless editor import")
+    parser.add_argument("--all", action="store_true", help="Explicitly run offline checks, import and all user-story scenes")
+    parser.add_argument("--list", action="store_true", help="Show available choices without starting Godot")
+    parser.add_argument("--dry-run", action="store_true", help="Print selected checks and commands without running them")
+    parser.add_argument("--user-arg", action="append", default=[], help="Extra scene argument (use --user-arg=--flag)")
+    return parser
+
+
+def selected_checks(options: argparse.Namespace, parser: argparse.ArgumentParser) -> tuple[list[str], list[EngineCheck]]:
+    if options.all and (options.check or options.scene or options.test or options.import_assets
+                        or options.list_tests or options.user_arg):
+        parser.error("--all cannot be combined with individual selections")
+    if (options.test or options.list_tests) and len(options.scene) != 1:
+        parser.error("--test and --list-tests require exactly one --scene")
+    if options.user_arg and not options.scene:
+        parser.error("--user-arg requires an explicit --scene")
+    if options.list_tests and (options.check or options.import_assets or options.test):
+        parser.error("--list-tests only lists the selected scene; do not combine it with other checks")
+    if options.test and any(argument.startswith("--test=") for argument in options.user_arg):
+        parser.error("Choose --test or --user-arg=--test=..., not both")
+    if any(argument == "--list-tests" for argument in options.user_arg):
+        parser.error("Use --list-tests directly")
+    named_tests = options.test + [argument.removeprefix("--test=") for argument in options.user_arg
+                                  if argument.startswith("--test=")]
+    if any(not name.strip() for name in named_tests):
+        parser.error("--test requires a nonempty exact story name")
+    if sum(argument.startswith("--test=") for argument in options.user_arg) > 1:
+        parser.error("Use repeated --test options to run multiple named stories independently")
+
+    offline = list(dict.fromkeys(OFFLINE_CHECKS if options.all else options.check))
+    checks: list[EngineCheck] = []
+    if options.import_assets or options.all:
+        checks.append(EngineCheck("import", ("--editor", "--import", "--quit"), timeout=150))
+    for relative in dict.fromkeys(USER_SCENES if options.all else options.scene):
+        path = (ROOT / relative.removeprefix("res://")).resolve()
+        if not path.is_relative_to(ROOT) or not path.is_file() or path.suffix != ".tscn":
+            parser.error(f"Missing project scenario: {relative}")
+        legacy = {"shutdown_test": "Shutdown", "logger_test": "Logger",
+                  "save_reset_test": "Save reset", "dev_menu_test": "Dev menu"}
+        if path.stem in legacy and (named_tests or options.list_tests):
+            parser.error(f"{path.name} does not support named stories")
+        for test in dict.fromkeys(options.test or [""]):
+            user_arguments = list(options.user_arg)
+            if test:
+                user_arguments.append("--test=" + test)
+            if options.list_tests:
+                user_arguments.append("--list-tests")
+            if options.list_tests:
+                summary = rf"LIST {re.escape(path.stem)}: [1-9]\d* tests"
+            elif path.stem in legacy:
+                summary = rf"{legacy[path.stem]}: [1-9]\d* checks, 0 failures"
+            else:
+                count = "1" if named_tests else r"[1-9]\d*"
+                summary = rf"PASS {re.escape(path.stem)}: {count} tests, 0 failed; [1-9]\d* assertions, 0 failures"
+            name = f"{len(checks) + 1:02d}-{path.parent.name}-{path.stem}"
+            checks.append(EngineCheck(name, ("res://" + path.relative_to(ROOT).as_posix(),),
+                                      tuple(user_arguments), summary))
+    return offline, checks
+
+
+def run_offline(names: list[str]) -> bool:
+    # Use unittest directly, not a second framework or a copy of gameplay logic.
+    from content.resource_checks_test import ResourceChecksTest
+    from audio_assets_test import AudioAssetsTest
+
+    suite = unittest.TestSuite()
+    for name in names:
+        if name == "audio":
+            suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(AudioAssetsTest))
+        else:
+            suite.addTest(ResourceChecksTest("test_" + name.replace("-", "_")))
+    return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+
+
+def run_engine(checks: list[EngineCheck]) -> bool:
+    executable = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
+    if not executable:
+        print("Install Godot or set GODOT_BIN to its executable path")
+        return False
+    output_dir = ROOT / "temp/ui-review/diagnostics" / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
+    output_dir.mkdir(parents=True)
+    (ROOT / "temp/.gdignore").touch()
+    print(f"Godot diagnostics logs: {output_dir.relative_to(ROOT)}", flush=True)
+
+    def run(check: EngineCheck) -> bool:
+        started = monotonic()
+        log = output_dir / (check.name + ".log")
+        try:
+            result = launch(check.command(executable), check.timeout)
+        except OSError as error:
+            log.write_text(str(error) + "\n", encoding="utf-8")
+            print(f"FAIL {check.name}: {error}; see {log}", flush=True)
+            return False
+        except subprocess.TimeoutExpired as error:
+            captured = error.stdout or ""
+            text = captured.decode("utf-8", errors="replace") if isinstance(captured, bytes) else captured
+            log.write_text(text + "\nPROCESS TIMEOUT\n", encoding="utf-8")
+            print(f"FAIL {check.name}: timeout; see {log}", flush=True)
+            return False
+        log.write_text(result.stdout, encoding="utf-8")
+        clean = result.returncode == 0 and not diagnostics(result.stdout)
+        complete = not check.summary or re.search(check.summary, result.stdout) is not None
+        if "logger_test.tscn" in " ".join(check.arguments):
+            complete = complete and "debug-enabled-marker" in result.stdout and "debug-disabled-marker" not in result.stdout
+        passed = clean and complete
+        print(f"{'PASS' if passed else 'FAIL'} {check.name}: {monotonic() - started:.2f}s; {log.relative_to(ROOT)}", flush=True)
+        return passed
+
+    # Import is a separate explicit selection, completed before any scene loads.
+    scenes = checks
+    if checks[0].name == "import":
+        if not run(checks[0]):
+            return False
+        scenes = checks[1:]
+    if not scenes:
+        return True
+    with ThreadPoolExecutor(max_workers=min(4, len(scenes))) as workers:
+        results = [future.result() for future in as_completed([workers.submit(run, check) for check in scenes])]
+    return all(results)
+
+
+def main(arguments: list[str] | None = None) -> int:
+    parser = argument_parser()
+    options = parser.parse_args(arguments)
+    offline, engine = selected_checks(options, parser)
+    if options.list or not (offline or engine):
+        parser.print_help()
+        print("\nUser-story scenes in --all:\n  " + "\n  ".join(USER_SCENES))
+        return 0
+    if options.dry_run:
+        for name in offline:
+            print("Python check: " + name)
+        for check in engine:
+            print(shlex.join(check.command("godot")))
+        return 0
+    if offline and not run_offline(offline):
+        return 1
+    return 0 if not engine or run_engine(engine) else 1
+
+
 class GodotDiagnosticsTest(unittest.TestCase):
     def test_detector(self) -> None:
         dirty = (
@@ -81,85 +254,6 @@ class GodotDiagnosticsTest(unittest.TestCase):
         self.assertEqual(len(diagnostics(dirty)), 11)
         self.assertEqual(diagnostics("Godot Engine v4.7.2\n[date] [INFO] (DR) loaded\n478 checks, 0 failures"), [])
 
-    def test_normal_launches_have_clean_logs(self) -> None:
-        executable = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
-        self.assertIsNotNone(executable, "Install Godot or set GODOT_BIN to its executable path")
-        output_dir = ROOT / "temp/ui-review/diagnostics" / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
-        output_dir.mkdir(parents=True)
-        (ROOT / "temp/.gdignore").touch()
-        print(f"Godot diagnostics logs: {output_dir.relative_to(ROOT)}", flush=True)
-        cases = []
-        if SELECTED_SCENES:
-            stories = SELECTED_SCENES
-        else:
-            # Finish import before concurrent read-only game processes load resources.
-            command = [executable, "--headless", "--path", str(ROOT), "--editor", "--import", "--quit",
-                       "--", "--test-profile"]
-            started = monotonic()
-            imported = launch(command, timeout=150)
-            log = output_dir / "import.log"
-            log.write_text(imported.stdout, encoding="utf-8")
-            self.assertEqual(imported.returncode, 0, f"Import failed; see {log}")
-            self.assertEqual(diagnostics(imported.stdout), [], f"Import produced diagnostics; see {log}")
-            print(f"  import: {monotonic() - started:.2f}s", flush=True)
-            stories = [path.relative_to(ROOT).as_posix()
-                       for directory in ("content", "campaign", "battle", "presentation", "utils", "journey")
-                       for path in sorted((ROOT / "tests/game" / directory).glob("*.tscn"))]
-            cases.extend([
-                ("map-menu-exit", ["res://tests/game/shutdown_test.tscn"], [], r"Shutdown: [1-9]\d* checks, 0 failures"),
-                ("battle-menu-exit", ["res://tests/game/shutdown_test.tscn"], ["--battle"], r"Shutdown: [1-9]\d* checks, 0 failures"),
-                ("logger", ["res://tests/game/logger_test.tscn"], [], r"Logger: [1-9]\d* checks, 0 failures"),
-                ("save-reset", ["res://tests/game/save_reset_test.tscn"], [], r"Save reset: [1-9]\d* checks, 0 failures"),
-                ("dev-console", ["res://tests/game/dev_menu_test.tscn"], [], r"Dev menu: [1-9]\d* checks, 0 failures"),
-                ("map-window-exit", ["res://tests/game/shutdown_test.tscn"], ["--window-close"], r"Shutdown: [1-9]\d* checks, 0 failures"),
-                ("battle-window-exit", ["res://tests/game/shutdown_test.tscn"], ["--battle", "--window-close"], r"Shutdown: [1-9]\d* checks, 0 failures"),
-            ])
-        for relative in stories:
-            path = ROOT / relative.removeprefix("res://")
-            self.assertTrue(path.is_file() and path.suffix == ".tscn", f"Missing scenario: {relative}")
-            name = path.parent.name + "-" + path.stem
-            summary = (rf"LIST {re.escape(path.stem)}: [1-9]\d* tests" if "--list-tests" in SCENE_ARGUMENTS else
-                       rf"PASS {re.escape(path.stem)}: [1-9]\d* tests, 0 failed; [1-9]\d* assertions, 0 failures")
-            cases.append((name, ["res://" + path.relative_to(ROOT).as_posix()], SCENE_ARGUMENTS, summary))
-        def run_case(arguments: list[str], user_arguments: list[str]) -> tuple[subprocess.CompletedProcess[str], float]:
-            started = monotonic()
-            command = [executable, "--headless", "--path", str(ROOT), *arguments, "--", "--test-profile", *user_arguments]
-            return launch(command, timeout=60), monotonic() - started
-
-        # Fixtures use process-local profiles and unique save files, never shared progress.
-        with ThreadPoolExecutor(max_workers=4) as workers:
-            pending = {workers.submit(run_case, arguments, user_arguments): (name, summary)
-                       for name, arguments, user_arguments, summary in cases}
-            for future in as_completed(pending):
-                name, summary = pending[future]
-                with self.subTest(launch=name):
-                    try:
-                        result, elapsed = future.result()
-                    except subprocess.TimeoutExpired as error:
-                        captured = error.stdout or b""
-                        output = captured.decode("utf-8", errors="replace") if isinstance(captured, bytes) else captured
-                        (output_dir / f"{name}.log").write_text(output + "\nPROCESS TIMEOUT\n", encoding="utf-8")
-                        self.fail(f"{name} timed out; see {output_dir / (name + '.log')}")
-                    log = output_dir / f"{name}.log"
-                    log.write_text(result.stdout, encoding="utf-8")
-                    print(f"  {name}: {elapsed:.2f}s", flush=True)
-                    self.assertEqual(result.returncode, 0, f"{name} exited with {result.returncode}; see {log}")
-                    self.assertEqual(diagnostics(result.stdout), [], f"{name} produced diagnostics; see {log}")
-                    self.assertRegex(result.stdout, summary, f"{name} did not finish its checks; see {log}")
-                    if name == "logger":
-                        self.assertIn("debug-enabled-marker", result.stdout)
-                        self.assertNotIn("debug-disabled-marker", result.stdout)
-
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--scene", action="append", default=[], help="Audit only this Godot scenario (repeatable)")
-    selection.add_argument("--all", action="store_true", help="Check every grouped scenario and safety check (the default)")
-    parser.add_argument("--user-arg", action="append", default=[], help="Extra scene argument; requires --scene (use --user-arg=--flag)")
-    options = parser.parse_args()
-    if options.user_arg and not options.scene:
-        parser.error("--user-arg requires an explicit --scene")
-    SELECTED_SCENES = options.scene
-    SCENE_ARGUMENTS = options.user_arg
-    unittest.main(argv=[__file__])
+    raise SystemExit(main())

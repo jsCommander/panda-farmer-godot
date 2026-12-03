@@ -35,7 +35,7 @@ correct_answer = "check the equipment"
 script = ExtResource("question")
 id = "lab_verbs_put_on_goggles"
 text = "надеть защитные очки"
-correct_answer = "put on safety goggles"
+correct_answer = "put on goggles"
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lab_verbs_put_on_gloves"
@@ -78,9 +78,9 @@ text = "держаться на расстоянии"
 correct_answer = "keep your distance"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
-id = "lab_verbs_do_not_touch"
-text = "Не трогай образец."
-correct_answer = "Do not touch the sample."
+id = "lab_verbs_do_not_touch_samples"
+text = "Не трогай образцы."
+correct_answer = "Don't touch samples."
 [resource]
 script = ExtResource("data")
 id = "lab_verbs"

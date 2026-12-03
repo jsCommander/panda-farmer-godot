@@ -43,7 +43,7 @@ correct_answer = "open the door"
 script = ExtResource("question_type")
 id = "q_ddeb3edef1b19f640caf"
 text = "посмотри на звёзды"
-correct_answer = "look at the stars"
+correct_answer = "look at stars"
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
@@ -65,9 +65,9 @@ correct_answer = "watch the Moon"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
-id = "q_1bacdc7f22205dd9edec"
-text = "надеть скафандр"
-correct_answer = "put on a spacesuit"
+id = "space_verb_put_on_spacesuits"
+text = "надеть скафандры"
+correct_answer = "put on spacesuits"
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
@@ -89,15 +89,15 @@ correct_answer = "return to Earth"
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
-id = "q_c786214fef330dbdd674"
-text = "искать планету"
-correct_answer = "look for a planet"
+id = "space_verb_look_for_planets"
+text = "искать планеты"
+correct_answer = "look for planets"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_a09c922b43f7350c7af5"
 text = "сфотографировать Луну"
-correct_answer = "take a photo of the Moon"
+correct_answer = "photograph the Moon"
 
 [resource]
 script = ExtResource("topic_type")

@@ -81,6 +81,7 @@ const FORM_ACTOR_SLOT: int = 4
 const BATTLE_PLAYER_SLOT: int = -1
 const BATTLE_PET_SLOT: int = -2
 const BATTLE_NO_SLOT: int = -3
+const PET_FORM_HEIGHTS: Array[float] = [80.0, 140.0, 200.0]
 const MAX_SHIELD: int = 5
 const MAX_STAT_MODIFIER: float = 0.5
 const MISTAKE_DAMAGE: int = 1
