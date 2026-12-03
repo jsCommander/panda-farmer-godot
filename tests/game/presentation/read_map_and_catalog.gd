@@ -34,6 +34,10 @@ func _run() -> void:
 			level.topic = topic
 			level.waves = [StoryBattle.wave([StoryBattle.enemy(5)])]
 			await story.start_battle(level)
+			var clear_backdrop: Rect2 = Rect2(384, 0, 1152, 432)
+			for control: Control in [story.battle_ui.battle_progress, story.battle_ui.question_panel, story.battle_ui.answers]:
+				tests.check(clear_backdrop.encloses(control.get_global_rect()),
+					"The real learning control stays inside the background's protected clear area: " + str(control.name))
 			var answers: BattleAnswers = story.battle_ui.answers
 			var presented: Array[String] = []
 			for button: Button in answers.buttons:

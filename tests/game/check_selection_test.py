@@ -39,6 +39,11 @@ class CheckSelectionTest(unittest.TestCase):
         self.assertEqual(command[command.index("--") + 1:], ["--test-profile", "--test=" + name])
         self.assertIn("1 tests, 0 failed", checks[0].summary)
 
+    def test_background_selection_only_checks_source_artwork(self) -> None:
+        offline, checks = self.select("--check", "backgrounds")
+        self.assertEqual(offline, ["backgrounds"])
+        self.assertEqual(checks, [])
+
     def test_multiple_selections_do_not_add_other_checks(self) -> None:
         offline, scenes = self.select("--scene", runner.USER_SCENES[0], "--scene", runner.USER_SCENES[-1])
         self.assertEqual(offline, [])

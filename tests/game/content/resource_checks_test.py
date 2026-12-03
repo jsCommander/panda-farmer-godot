@@ -7,6 +7,7 @@ import re
 import unittest
 from dataclasses import dataclass
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[3]
 REFERENCE = re.compile(r'(ExtResource|SubResource)\("([^"\n]+)"\)')
@@ -51,6 +52,48 @@ class TextResource:
 
 
 class ResourceChecksTest(unittest.TestCase):
+    def test_backgrounds(self) -> None:
+        from PIL import Image
+        from .background_art import CLEAR_RECT, REFERENCE_SIZE, measure, report
+
+        backgrounds: dict[Path, list[str]] = {}
+        for path in sorted((ROOT / "game_data/campaign/levels").glob("*.tres")):
+            resource = TextResource.read(path)
+            reference = resource.references(resource.sections[""]["background_texture"])
+            self.assertEqual(len(reference), 1, f"{path}: requires one background texture")
+            texture = resource.external[reference[0][1]]
+            backgrounds.setdefault(texture, []).append(path.stem)
+        self.assertTrue(backgrounds, "No campaign backgrounds found")
+        output: Path = ROOT / "temp/ui-review/background-layout" / uuid4().hex[:12]
+        manifest: list[dict] = []
+        failed: bool = False
+        for index, (path, levels) in enumerate(backgrounds.items()):
+            with self.subTest(background=path.relative_to(ROOT).as_posix()):
+                with Image.open(path) as source:
+                    self.assertEqual(source.format, "PNG", str(path))
+                    self.assertEqual(source.width * REFERENCE_SIZE[1], source.height * REFERENCE_SIZE[0],
+                                     f"{path}: background must match the shared canvas aspect ratio")
+                    self.assertEqual(source.convert("RGBA").getchannel("A").getextrema(), (255, 255),
+                                     f"{path}: backdrop must be opaque")
+                    measurement = measure(source)
+                    overlay: str = ""
+                    if measurement.issues:
+                        failed = True
+                        output.mkdir(parents=True, exist_ok=True)
+                        (ROOT / "temp/.gdignore").touch()
+                        destination: Path = output / f"{index + 1:02d}-{path.stem}.png"
+                        report(source, measurement, path.relative_to(ROOT).as_posix()).save(destination)
+                        overlay = destination.relative_to(ROOT).as_posix()
+                manifest.append({"background": path.relative_to(ROOT).as_posix(), "levels": levels,
+                                 "clear_rect": CLEAR_RECT, "horizon_y": measurement.horizon_y,
+                                 "horizon_band": measurement.horizon_band, "detail_pixels": measurement.detail_pixels,
+                                 "issues": measurement.issues, "overlay": overlay})
+                self.assertEqual(measurement.issues, [], f"{path.relative_to(ROOT)}: "
+                                 + "; ".join(measurement.issues) + f"; overlay: {overlay}")
+        if failed:
+            (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print("Background layout reports: " + output.relative_to(ROOT).as_posix(), flush=True)
+
     def test_references(self) -> None:
         paths = sorted((ROOT / "game_data").rglob("*.tres"))
         self.assertTrue(paths, "No authored Resources found")
