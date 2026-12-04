@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_pet_strength_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/poisoner_poison_needle_1.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/summoner_pet_strength.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="vfx_hit_texture"]
+
+[resource]
+script = ExtResource("data")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+id = "summoner_pet_strength"
+display_name = "Костяная мощь"
+rarity = 1
+archetypes = Array[int]([0, 3])
+description = "Панда бьёт противника и через костяной оберег усиливает физические атаки питомца."
+icon_texture = ExtResource("art")
+color = Color(0.46, 0.65, 0.24, 1)
+effect_type = 7
+slot = ExtResource("slot")
+legacy_only = true
+effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("effect_1")])

@@ -4,7 +4,7 @@
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "district_math_coins"
-text = "У кореша 7 монет, у тебя 3. Сколько скинули вместе?"
+text = "У кореша 7 монет, у тебя 3. Сколько монет у вас вместе?"
 correct_answer = "10"
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")

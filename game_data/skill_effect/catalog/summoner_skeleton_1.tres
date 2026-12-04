@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="texture"]
 
 [resource]
 script = ExtResource("data")

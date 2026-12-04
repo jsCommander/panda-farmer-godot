@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://b6x7tad78e081"]
 
-[ext_resource type="Resource" path="res://game_data/skill/ocean/ice_storm.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/whirlpool.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss.tres" id="wave"]

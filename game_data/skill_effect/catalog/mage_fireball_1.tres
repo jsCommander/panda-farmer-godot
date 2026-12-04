@@ -7,5 +7,5 @@ script = ExtResource("data")
 display_name = "Магический урон"
 magnitude = 1.2
 damage_type = 1
-damage_symbol = 4
+damage_symbol = 2
 id = "mage_fireball_1"

@@ -249,7 +249,9 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 		SkillEffectData.Kind.CLEANSE:
 			target.cleanse()
 		SkillEffectData.Kind.SUMMON:
-			if caster.pet == null or caster.pet.health <= 0:
+			if skill.enemy_summon != null:
+				result.enemy_summons.append(skill.enemy_summon)
+			elif caster.pet == null or caster.pet.health <= 0:
 				caster.pet = BattleCombatantState.new()
 				caster.pet.summon(skill.pet, caster.stat_value(Constants.CombatStat.MAGIC))
 			elif caster.pet.summon_data == skill.pet and caster.pet.can_upgrade():

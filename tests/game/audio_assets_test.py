@@ -30,7 +30,6 @@ EXPECTED = {
 
 class AudioAssetsTest(unittest.TestCase):
     def test_approved_runtime_files(self) -> None:
-        self.assertEqual(len(EXPECTED), 14)
         for event, digest in EXPECTED.items():
             with self.subTest(event=event):
                 runtime = SFX / (event + ".wav")

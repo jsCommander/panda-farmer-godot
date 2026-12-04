@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/computer.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/backup.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/computer_boss_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/computer_boss_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/computer_boss_3.tres" id="w3"]
+[resource]
+script = ExtResource("data")
+id = "computer_boss"
+display_name = "Клод"
+description = "Техно-маг → Пробуждение → Демон ядра. Каждая волна начинается с четырьмя сабагентами; Клод в свой ход призывает новых на свободные места. Повторение всех шести тем острова."
+background_texture = ExtResource("background")
+gold_reward = ExtResource("gold_reward")
+is_boss = true
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])

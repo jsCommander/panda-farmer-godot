@@ -115,13 +115,13 @@ func _run() -> void:
 			player.question_progress = {"pear": _history(10, 10, 50), "plum": _history(10, 10, 50)}
 			var first: QuestionPicker = QuestionPicker.new(_pool(first_topic), player.learning_snapshot(), false, _rng())
 			tests.check(first.get_next_question().question.id == "apple", "The first topic offers its untested apple question")
-			first.record_answer(true, false, 100)
+			first.record_answer(true, 100)
 			tests.check(not player.question_progress.has("apple") and player.topic_last_practiced_at.is_empty(),
 				"The picker owns the only changing history until its result is applied")
 			player.set_learning_progress(first.get_progress())
 			var second: QuestionPicker = QuestionPicker.new(_pool(second_topic), player.learning_snapshot(), false, _rng())
 			tests.check(second.get_next_question().question.id == "apple", "The second topic prefers the shared question with fewer answers")
-			second.record_answer(false, false, 200)
+			second.record_answer(false, 200)
 			player.set_learning_progress(second.get_progress())
 			tests.check(first_topic.questions[0] != second_topic.questions[2]
 				and player.question_progress.size() == 3 and player.question_progress["apple"].shown_count == 2
@@ -130,7 +130,7 @@ func _run() -> void:
 				"Distinct embedded questions with the same ID update one shared history")
 			tests.check(player.topic_last_practiced_at == {"fruit": 100, "food": 200},
 				"Each accepted answer records the practice date of its source topic")
-			second.record_answer(true, false, 300)
+			second.record_answer(true, 300)
 			player.set_learning_progress(second.get_progress())
 			tests.check(player.question_progress["apple"].shown_count == 2
 				and player.question_progress["apple"].correct_count == 1
@@ -147,27 +147,21 @@ func _run() -> void:
 				"Returned progress snapshots do not share mutable counters or dates with the picker or player")
 		)
 
-		await tests.it("does not count a revealed correction as a new check", func() -> void:
+		await tests.it("counts only the first attempt when retrying a question", func() -> void:
 			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum"])
 			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {}, false, _rng())
-			var hinted: String = picker.get_next_question().question.id
-			picker.record_answer(true, true, 100)
-			picker.record_answer(false, false, 200)
-			tests.check(not picker.get_progress().question_progress.has(hinted)
-				and picker.get_progress().topic_last_practiced_at["fruit"] == 200,
-				"An answer revealed by a hint marks practice but neither it nor a later click becomes a knowledge check")
 			var missed: String = picker.get_next_question().question.id
-			picker.record_answer(false, false, 300)
-			picker.record_answer(true, false, 400)
+			picker.record_answer(false, 300)
+			picker.record_answer(true, 400)
 			var history: QuestionProgress = picker.get_progress().question_progress[missed]
 			tests.check(history.shown_count == 1 and history.correct_count == 0 and history.last_checked_at == 300,
-				"Retrying after a mistake preserves exactly one failed check without requiring the reveal flag")
+				"Retrying after a mistake preserves exactly one failed check")
 			var correct: String = picker.get_next_question().question.id
-			picker.record_answer(true, false, 500)
-			picker.record_answer(true, false, 600)
+			picker.record_answer(true, 500)
+			picker.record_answer(true, 600)
 			history = picker.get_progress().question_progress[correct]
 			tests.check(history.shown_count == 1 and history.correct_count == 1 and history.last_checked_at == 500,
-				"The picker records the first unrevealed answer once, even if called again without the reveal flag")
+				"The picker records the first answer once, even if called again")
 		)
 
 		await tests.it("reports invalid authored topic contracts", func() -> void:
@@ -285,7 +279,7 @@ func _run() -> void:
 			var progress: Dictionary[String, QuestionProgress] = {"apple": _history(10, 0, 100)}
 			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {"question_progress": progress}, false, _rng())
 			var first: LearningQuestion = picker.get_next_question().question
-			picker.record_answer(true, false, 101)
+			picker.record_answer(true, 101)
 			var second: LearningQuestion = picker.get_next_question().question
 			tests.check(first.id != "apple" and second.id != "apple" and second != first,
 				"Both unseen questions are offered before a previously missed question")
@@ -296,7 +290,7 @@ func _run() -> void:
 			for index: int in 200:
 				var question: LearningQuestion = picker.get_next_question().question
 				repeated = repeated or question.id == previous
-				picker.record_answer(true, false, 102 + index)
+				picker.record_answer(true, 102 + index)
 				previous = question.id
 			tests.check(not repeated, "A question never immediately repeats while another is available")
 		)
@@ -344,7 +338,7 @@ func _run() -> void:
 				for option: String in options:
 					valid = valid and result.topic.questions.any(func(question: LearningQuestion) -> bool:
 						return question.correct_answer == option)
-				picker.record_answer(true, false, 1000 + index)
+				picker.record_answer(true, 1000 + index)
 				previous = result.question.id
 			tests.check(valid and seen.size() == 7,
 				"Random boss questions cover both supplied topics, never immediately repeat and keep source-topic answer options")
@@ -357,7 +351,7 @@ func _run() -> void:
 			for index: int in 20:
 				var result: QuestionPicker.Result = ordinary.get_next_question()
 				confined = confined and result.topic == current and current.questions.has(result.question)
-				ordinary.record_answer(true, false, 2000 + index)
+				ordinary.record_answer(true, 2000 + index)
 			tests.check(confined, "Old foreign-topic history never injects a fifth-question review into an ordinary level")
 		)
 
@@ -401,7 +395,7 @@ func _run() -> void:
 					and result.options.has("4") and result.options.has("5") and result.options.has("6") \
 					and result.options[result.correct_slot] == result.question.correct_answer
 				seen[result.question.id] = true
-				picker.record_answer(result.question.id != "difference_five", false, 100 + index)
+				picker.record_answer(result.question.id != "difference_five", 100 + index)
 			var progress: Dictionary = picker.get_progress().question_progress
 			tests.check(valid and seen.size() == 4 and progress.size() == 4,
 				"Every unseen example is selected once and its three displayed numeric options stay distinct")

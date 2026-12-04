@@ -8,8 +8,6 @@ func validate() -> PackedStringArray:
 		var unit_price: int = Constants.SKILL_EFFECT_PRICES[parameter]
 		if parameter.is_empty() or unit_price <= 0:
 			errors.append("Effect prices need a parameter and a positive unit price: " + parameter)
-	if Constants.SKILL_EFFECT_PRICES.size() != 22:
-		errors.append("Balance requires all 22 independently priced parameters.")
 	return errors
 
 

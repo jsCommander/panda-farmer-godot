@@ -9,12 +9,12 @@ correct_answer = "The teacher"
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lab_quiz_broken_glass"
-text = "На полу осколки пробирки. Учитель уже идёт. Можно ли трогать осколки?"
+text = "На полу осколки пробирки. Учитель уже идёт. Как поступить с осколками?"
 correct_answer = "Do not touch"
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lab_quiz_labels"
-text = "Зачем на лабораторных контейнерах нужны этикетки?"
+text = "Что указано на этикетках лабораторных контейнеров?"
 correct_answer = "Contents and warnings"
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
@@ -39,7 +39,7 @@ correct_answer = "A dosimeter"
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lab_quiz_no_food"
-text = "Можно перекусить только в разрешённом месте. Где оно должно быть относительно лаборатории?"
+text = "Где можно перекусить: среди лабораторных образцов или за пределами лаборатории?"
 correct_answer = "Outside the lab"
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
@@ -59,17 +59,17 @@ correct_answer = "Follow the teacher"
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lab_quiz_radiation_color"
-text = "Можно ли узнать о радиоактивности предмета только по его цвету?"
-correct_answer = "Not by color"
+text = "Какой внешний признак не показывает радиоактивность предмета?"
+correct_answer = "Its color"
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lab_quiz_radiation_protection"
-text = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
-correct_answer = "No"
+text = "Какую опасность не устраняют обычные лабораторные перчатки и очки?"
+correct_answer = "Radiation"
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lab_quiz_taste"
-text = "Какое правило действует для неизвестных веществ в лаборатории?"
+text = "Какое правило запрещает пробовать неизвестные вещества на вкус?"
 correct_answer = "Never taste them"
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")

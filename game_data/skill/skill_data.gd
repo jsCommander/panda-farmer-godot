@@ -25,6 +25,8 @@ class_name SkillData extends BaseGameData
 @export var ordinary_attack: bool = false
 ## Shared immutable pet content.
 @export var pet: PetData
+## Unequippable summon action for any enemy, including bosses.
+@export var enemy_summon: EnemySummonData
 ## Unequippable pet action; may deal damage, heal, buff or weaken instead.
 @export var pet_attack: bool = false
 
@@ -88,12 +90,19 @@ func validate() -> PackedStringArray:
 	if pet_attack and (slot != null or ordinary_attack):
 		errors.append("Pet attacks cannot be equipped by the player: " + id)
 	if has_effect(SkillEffectData.Kind.SUMMON):
-		if ordinary_attack or pet_attack or (slot != null and slot.kind != Constants.SkillKind.PET):
-			errors.append("Player summoning requires the pet slot: " + id)
-		if pet == null:
-			errors.append("Summoning skill requires pet data: " + id)
+		if enemy_summon != null:
+			if pet != null or slot != null or ordinary_attack or pet_attack:
+				errors.append("Enemy summoning cannot use pet data or a player/pet action slot: " + id)
+			errors.append_array(enemy_summon.validate())
 		else:
-			errors.append_array(pet.validate())
+			if ordinary_attack or pet_attack or (slot != null and slot.kind != Constants.SkillKind.PET):
+				errors.append("Player summoning requires the pet slot: " + id)
+			if pet == null:
+				errors.append("Summoning skill requires pet or enemy summon data: " + id)
+			else:
+				errors.append_array(pet.validate())
+	elif enemy_summon != null:
+		errors.append("Enemy summon data requires a SUMMON effect: " + id)
 	var damage: bool = false
 	for effect: SkillEffectData in effects:
 		if effect == null:
@@ -108,7 +117,7 @@ func validate() -> PackedStringArray:
 	for effect: SkillEffectData in effects:
 		if slot.kind == Constants.SkillKind.PET and effect.kind != SkillEffectData.Kind.SUMMON:
 			errors.append("Pet slot only accepts summoning: " + id)
-		if slot.kind == Constants.SkillKind.SUPPORT and effect.kind not in [SkillEffectData.Kind.HEAL, SkillEffectData.Kind.CLEANSE, SkillEffectData.Kind.SHIELD, SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.HINT, SkillEffectData.Kind.MODIFY_STAT]:
+		if slot.kind == Constants.SkillKind.SUPPORT and effect.kind not in [SkillEffectData.Kind.HEAL, SkillEffectData.Kind.CLEANSE, SkillEffectData.Kind.SHIELD, SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.MODIFY_STAT]:
 			errors.append("Support requires healing, cleansing, protection or self buffs: " + id)
 	if slot.kind == Constants.SkillKind.ATTACK and not damage:
 		errors.append("Attack requires damage: " + id)

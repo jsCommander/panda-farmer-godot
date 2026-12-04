@@ -422,13 +422,17 @@ func _run() -> void:
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 			await story.answer(false)
 			tests.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 2, "Enemy's skill wounds the player and applies two turns of poison")
-			tests.check(story.battle_ui.poison_status.is_visible_in_tree() and story.battle_ui.poison_count.text == "2", "HUD shows the actual poison")
+			var badge: StatusBadge = _player_status_badge(SkillText.effect_icon(enemy.skills[0].effects[1]))
+			tests.check(badge != null and badge.accessibility_name.ends_with("Осталось 2 из 2 ответов"),
+				"The poison badge over the panda shows the actual two-tick status")
 			await story.capture("enemy-poison")
 			await story.answer()
 			tests.check(story.battle.player_health == 3 and story.battle.player_poison_turns == 1, "Poison deals one damage on the following answer")
 			await story.answer()
+			await story.until(func() -> bool: return not story.battle.player.status_effects.visible,
+				"The expired poison badge completes its retirement")
 			tests.check(story.battle.player_health == 2 and story.battle.player_poison_turns == 0
-				and not story.battle_ui.poison_status.visible, "Second poison tick expires the effect and clears its HUD")
+				and not story.battle.player.status_effects.visible, "Second poison tick expires the effect and clears its badge")
 		)
 
 		await tests.it("spends a charged shield on the next complete incoming attack", func() -> void:
@@ -472,6 +476,65 @@ func _run() -> void:
 			tests.check(visual.is_visible_in_tree() and is_equal_approx(visual.visual.modulate.a, 1.0),
 				"A new wave reuses the defeated enemy slot without retaining its hidden state")
 			await story.capture("second-wave")
+		)
+
+		await tests.it("starts with subagents and refills a defeated position only on the boss's turn", func() -> void:
+			PD.player.max_health = 30
+			story.refresh_player()
+			var boss: EnemyData = DR.enemies["computer_boss_1"].duplicate() as EnemyData
+			boss.max_health = 100
+			var mini: EnemyData = DR.enemies["computer_mini_claude_2"].duplicate() as EnemyData
+			mini.max_health = 5
+			mini.physical_defense = 0
+			mini.strength = 1
+			mini.skills = [DR.skills["warrior_strike"]]
+			var summon: SkillData = boss.skills[0].duplicate() as SkillData
+			summon.enemy_summon = EnemySummonData.new()
+			summon.enemy_summon.variants = [mini]
+			summon.enemy_summon.count = 4
+			boss.skills = [summon]
+			var data: CampaignLevelData = DR.level_by_id("computer_boss").duplicate() as CampaignLevelData
+			data.waves = [StoryBattle.wave([boss, mini, mini, mini, mini])]
+			await story.start_battle(data)
+			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_data(0) == mini
+				and story.battle.enemy_data(3) == mini and story.battle.enemy_data(4) == boss,
+				"The real battle starts with the boss and four subagents before any mistake")
+			await story.capture("claude-opening-subagents")
+			await story.answer()
+			var first: BattleFighter = story.battle.enemies[0]
+			tests.check(not first.health_display.is_visible_in_tree() and story.battle.alive_count() == 4,
+				"The correct answer leaves one defeated subagent resting beside its living allies")
+			for guard_action: int in 3:
+				await story.answer(false)
+				tests.check(story.battle.alive_count() == 4 and not first.health_display.is_visible_in_tree()
+					and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).source_slot == guard_action + 1,
+					"Each living subagent takes its own attack without refilling the defeated position")
+			await story.capture("claude-vacancy-before-boss-turn")
+			var before_summon: int = story.battle.player_health
+			await story.answer(false)
+			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_health[0] == 5
+				and first.is_visible_in_tree() and first.health_display.is_visible_in_tree()
+				and story.battle.player_health == before_summon
+				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).skill == summon,
+				"Only the boss's queued summon turn restores the defeated subagent, without also attacking")
+			var rig: IllustratedRig = first.visual.get_child(0) as IllustratedRig
+			tests.check(rig.artwork.texture == mini.texture and is_equal_approx(first.visual.modulate.a, 1.0)
+				and not story.battle_ui.answers.buttons[0].disabled,
+				"Spawn playback restores the live mini artwork and re-enables answer controls")
+			await story.capture("claude-first-summon")
+			await story.answer()
+			tests.check(rig.artwork.texture == mini.defeated_texture
+				and not first.health_display.is_visible_in_tree() and story.battle.enemy_money_earned == 0,
+				"Defeating a summoned mini shows its intact resting pose without an extra coin reward")
+			for guard_action: int in 3:
+				await story.answer(false)
+				tests.check(story.battle.alive_count() == 4, "The vacancy persists throughout the guards' next round")
+			await story.answer(false)
+			rig = first.visual.get_child(0) as IllustratedRig
+			tests.check(story.battle.alive_count() == 5 and rig.artwork.texture == mini.texture
+				and first.health_display.is_visible_in_tree() and story.result_dialog() == null,
+				"The boss's next summon restores the same slot again without a stale defeated pose or premature result dialog")
+			await story.capture("claude-refilled-slot")
 		)
 
 		await tests.it("presents the next boss form instead of a premature victory", func() -> void:
@@ -604,43 +667,20 @@ func _run() -> void:
 			tests.check(story.battle.player_health == 5 and story.battle.player_poison_turns == 2
 				and story.battle.turns == 1 and story.battle.question == question,
 				"A support skill neither ticks poison nor answers or replaces the question")
-			tests.check(story.battle_ui.panda_data.health == 5 and story.battle_ui.poison_count.text == "2",
-				"The HUD shows the healed HP and unchanged poison duration")
-			tests.check(not story.battle.hint_visible, "A healing card does not bundle a free hint")
+			var poison: StatusBadge = _player_status_badge(SkillText.effect_icon(enemy.skills[0].effects[1]))
+			tests.check(story.battle_ui.panda_data.health == 5 and poison != null
+				and poison.accessibility_name.ends_with("Осталось 2 из 2 ответов"),
+				"The HUD shows healed HP and the panda's badge retains the unchanged poison duration")
 			await story.capture("skill-poison-and-heal")
 			await story.answer()
-			tests.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 1
-				and not story.battle.hint_visible,
-				"The next ordinary player attack triggers the first poison tick without adding an unpaid hint")
+			tests.check(story.battle.player_health == 4 and story.battle.player_poison_turns == 1,
+				"The next ordinary player attack triggers the first poison tick")
 			await story.answer()
-			tests.check(not story.battle.hint_visible and story.battle.player_health == 3 and story.battle.player_poison_turns == 0,
+			tests.check(story.battle.player_health == 3 and story.battle.player_poison_turns == 0,
 				"The second ordinary player attack triggers the final poison tick and clears its duration")
 			await story.answer()
-			tests.check(not story.battle.hint_visible and story.battle.player_health == 3,
-				"Later ordinary player attacks have no hint or poison damage")
-		)
-
-		await tests.it("uses a hint only for the current question", func() -> void:
-			var hint: SkillEffectData = SkillEffectData.new()
-			hint.id = "fixture_hint"
-			hint.display_name = "Подсказка"
-			hint.kind = SkillEffectData.Kind.HINT
-			hint.target = SkillEffectData.Target.SELF
-			hint.duration = 1
-			var skill: SkillData = DR.skills["common_heal"].duplicate() as SkillData
-			skill.id = "fixture_hint_skill"
-			skill.effects = [hint]
-			PD.player.skill_slot("support").skill = skill
-			await story.start_battle(StoryBattle.training())
-			for mistake: int in 3:
-				await story.answer(false)
-			await story.use_skill("support")
-			tests.check(story.battle.hint_visible and story.battle.player_health == 2
-				and story.battle.simulation.snapshot().player.status_turns(SkillEffectData.Kind.HINT) == 0,
-				"A paid hint reveals the current answer once without bundling healing")
-			await story.answer()
-			tests.check(not story.battle.hint_visible and story.battle.player_health == 2,
-				"The next question receives no second unpaid hint")
+			tests.check(story.battle.player_health == 3,
+				"Later ordinary player attacks have no poison damage")
 		)
 
 		await tests.it("cancels playback when restarting through the pause menu", func() -> void:
@@ -670,6 +710,14 @@ func _run() -> void:
 
 	)
 	await tests.finish()
+
+
+func _player_status_badge(texture: Texture2D) -> StatusBadge:
+	for child: Node in story.battle.player.status_effects.statuses.get_children():
+		var badge: StatusBadge = child as StatusBadge
+		if badge.is_visible_in_tree() and badge.icon.texture == texture:
+			return badge
+	return null
 
 
 func _party_status_skill(periodic: bool) -> SkillData:

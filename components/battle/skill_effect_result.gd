@@ -14,6 +14,7 @@ var shielding: int = 0
 var absorbed: int = 0
 var reflected: int = 0
 var frozen: bool = false
+var enemy_summons: Array[EnemySummonData] = []
 
 
 # --- Lifecycle ---
@@ -36,3 +37,4 @@ func merge(other: SkillEffectResult) -> void:
 	absorbed += other.absorbed
 	reflected += other.reflected
 	frozen = frozen or other.frozen
+	enemy_summons.append_array(other.enemy_summons)

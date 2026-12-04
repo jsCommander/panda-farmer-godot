@@ -459,7 +459,7 @@ func _run() -> void:
 		)
 
 		await tests.it("allows only summons in the pet slot", func() -> void:
-			var skill: SkillData = preload("res://game_data/skill/common/basic_summon.tres").duplicate() as SkillData
+			var skill: SkillData = preload("res://game_data/skill/forest/sprout.tres").duplicate() as SkillData
 			var tactic: SkillSlotData = preload("res://game_data/skill/slots/tactic.tres")
 			var attack: SkillSlotData = preload("res://game_data/skill/slots/attack.tres")
 			var defense: SkillSlotData = preload("res://game_data/skill/slots/support.tres")
@@ -484,7 +484,7 @@ func _run() -> void:
 			var description: String = SkillText.behavior(summon)
 			tests.check(description == "1 — Скелетик действует после верного ответа и принимает одиночные удары вместо панды.",
 				"The summon description explains only its combat role, without form-development or bonus prose")
-			var support: SkillData = preload("res://game_data/skill/common/basic_summon.tres")
+			var support: SkillData = preload("res://game_data/skill/forest/sprout.tres")
 			var shield_text: String = SkillText.behavior(support)
 			tests.check(support.price == 200
 				and shield_text == "1 — Росток действует после верного ответа и принимает одиночные удары вместо панды.",
@@ -748,6 +748,30 @@ func _run() -> void:
 				"Enemy mass damage distinguishes both player-side recipients while a self buff still describes its actual owner")
 			tests.check(hit.target == SkillEffectData.Target.ALL_OPPONENTS and weakness.target == SkillEffectData.Target.SELF,
 				"Presentation context never rewrites the skill's authored targeting")
+			var summon: SkillEffectData = SkillEffectData.new()
+			summon.kind = SkillEffectData.Kind.SUMMON
+			summon.target = SkillEffectData.Target.SELF
+			var skeleton: EnemyData = EnemyData.new()
+			skeleton.display_name = "Скелет"
+			var zombie: EnemyData = EnemyData.new()
+			zombie.display_name = "Зомби"
+			skill.effects = [summon]
+			skill.enemy_summon = EnemySummonData.new()
+			skill.enemy_summon.variants = [skeleton, zombie]
+			enemy = SkillText.parameters(skill, 9, {}, true)
+			tests.check(enemy[0].title == "Призыв союзников" and enemy[0].value == "1"
+				and enemy[0].details == "Призывает до 1 союзника на свободные места: Скелет, Зомби. Живых бойцов не заменяет."
+				and enemy[0].metric == "allies",
+				"An enemy summon describes its default single-helper count without requiring player pet data")
+			skill.enemy_summon.count = 2
+			enemy = SkillText.parameters(skill, 9, {}, true)
+			tests.check(enemy[0].value == "2"
+				and enemy[0].details == "Призывает до 2 союзников на свободные места: Скелет, Зомби. Живых бойцов не заменяет.",
+				"The same presentation explains a fixed-count summon from its data")
+			skill.enemy_summon.count = 0
+			enemy = SkillText.parameters(skill, 9, {}, true)
+			tests.check(enemy[0].value == "0" and enemy[0].details.begins_with("Призывает до 0 союзников"),
+				"A zero count is displayed literally rather than as an unlimited summon")
 		)
 
 		await tests.it("matches modifier icons and wording to their recipients", func() -> void:

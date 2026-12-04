@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/computer/processor.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/computer/processor.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/processor_cycle.tres" id="action"]
+[resource]
+script = ExtResource("data")
+id = "computer_processor"
+zone_id = "computer"
+display_name = "Процессор на взводе"
+description = "Сердитая микросхема без кулера. Бьёт контактом и ослабляет физическую защиту."
+max_health = 48
+strength = 14
+magic = 3
+physical_defense = 6
+magic_defense = 4
+money_reward = 12
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])

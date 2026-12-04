@@ -25,6 +25,8 @@ func validate() -> PackedStringArray:
 			companions += 1
 	if bosses > 1:
 		errors.append("A wave can contain only one boss form.")
+	if bosses > 0 and enemies.size() > Constants.MAX_BOSS_ENEMIES:
+		errors.append("A boss formation has five positions: one boss and up to four guards.")
 	if not support_ids.is_empty() and companions < 2:
 		errors.append("Wave %s: support %s requires at least two non-support allies; found %d." % [
 			resource_path, ", ".join(support_ids), companions])

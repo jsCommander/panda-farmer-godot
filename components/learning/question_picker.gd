@@ -58,11 +58,11 @@ func get_next_question() -> Result:
 	return result
 
 
-func record_answer(is_correct: bool, answer_revealed: bool, checked_at: int = -1) -> void:
+func record_answer(is_correct: bool, checked_at: int = -1) -> void:
 	assert(_current_question != null, "QuestionPicker: get a question before recording its answer.")
 	var now: int = int(Time.get_unix_time_from_system()) if checked_at < 0 else checked_at
 	_topic_last_practiced_at[_source_topics[_current_question].id] = clampi(now, 0, QuestionProgress.MAX_TIMESTAMP)
-	if not answer_revealed and not _question_answered:
+	if not _question_answered:
 		var question_id: String = _current_question.id
 		if not _progress.has(question_id):
 			_progress[question_id] = QuestionProgress.new()

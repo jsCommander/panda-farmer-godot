@@ -10,7 +10,6 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/focused_intellect.tres" id="progression_3"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/lab_quarantine_4.tres" id="progression_4"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/lab_quarantine_5.tres" id="progression_5"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lab_quarantine_6.tres" id="progression_6"]
 
 [resource]
 script = ExtResource("data")
@@ -18,10 +17,10 @@ id = "lab_quarantine"
 display_name = "Карантин"
 rarity = 3
 archetypes = Array[int]([4])
-description = "Карантин заражает весь вражеский отряд магическим ожогом, раскрывает его магическую защиту, очищает союзников, даёт им щиты и подсказывает один ответ."
+description = "Карантин поражает весь вражеский отряд магическим ударом и ожогом, снижает его магическую защиту, очищает союзников и даёт им щиты."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4"), ExtResource("progression_5"), ExtResource("progression_6")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4"), ExtResource("progression_5")])
 slot = ExtResource("slot")
 ranged = true
 hit_scene = ExtResource("particles")

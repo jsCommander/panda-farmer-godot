@@ -156,6 +156,84 @@ func _run() -> void:
 
 	)
 	await tests.describe("Pet progression", func() -> void:
+		await tests.it("skips a companion reward on an island without pets", func() -> void:
+			story.prepare_single_wave("computer_boss", [StoryBattle.enemy(15)])
+			var companion: SkillData = DR.skills["computer_claude"]
+			var gold_reward: SkillData = DR.skills["computer_backup"]
+			for level: CampaignLevelData in DR.campaign.all_levels():
+				if level.id != "computer_boss":
+					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+			PD.campaign.visited_zone_ids.assign(DR.zones.keys())
+			PD.campaign.pending_zone_reveal_ids.clear()
+			story.refresh_player()
+			await story.open_map()
+			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			tests.check(not loadout.skill_catalog.has_entry(companion.id)
+				and not PD.campaign.is_content_unlocked(companion),
+				"A new collection does not offer a companion from a skipped island")
+			await story.close_shop()
+			await story.play_level("computer_boss")
+			await story.answer(false)
+			for answer: int in 3:
+				await story.answer()
+			var result: BattleResultDialog = story.result_dialog()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY
+				and PD.campaign.level_ratings["computer_boss"] == Constants.LevelState.COMPLETED
+				and not PD.campaign.is_content_unlocked(companion) and not PD.campaign.is_content_unlocked(gold_reward),
+				"An ordinary boss victory advances the island without opening a companion or the gold-only support")
+			tests.check(not result.achievement.visible and result.rewards_section.is_visible_in_tree()
+				and result.reward_card.is_visible_in_tree()
+				and result.reward.reward_name.text == gold_reward.display_name
+				and result.reward.artwork.material == LevelReward.CONCEALED and result.reward.requirement.visible,
+				"The result has no companion row and keeps the separate gold support concealed")
+			tests.check(result.panel.get_global_rect().encloses(result.reward.get_global_rect())
+				and result.panel.get_global_rect().encloses(result.continue_button.get_global_rect()),
+				"The single reward and continue control fit inside the result card")
+			await story.capture("skipped-island-boss-reward")
+			await story.return_to_map()
+			await story.select_level("computer_boss")
+			var card: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
+			tests.check(story.map_ui.level_card.rewards.get_child_count() == 1
+				and card.reward_name.text == gold_reward.display_name and card.artwork.material == LevelReward.CONCEALED,
+				"The map offers only the gold support, without a companion from the skipped island")
+			await story.click(story.map_ui.level_card.close_button)
+			loadout = await story.open_skill_shop("tactic")
+			tests.check(not loadout.skill_catalog.has_entry(companion.id)
+				and not PD.campaign.owned_skill_ids.has(companion.id),
+				"Finishing the skipped island does not add a new companion to its shop or ownership")
+			await story.close_shop()
+			PD.restore(PD.serialize())
+			tests.check(not PD.campaign.is_content_unlocked(companion) and not PD.campaign.owned_skill_ids.has(companion.id),
+				"Restoring a skipped-island victory does not turn its archived companion into a free starter")
+		)
+
+		await tests.it("keeps an archived companion usable after restoring a purchase", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
+			var companion: SkillData = DR.skills["district_yard_pigeon"]
+			var saved: Dictionary = PD.serialize()
+			saved.player.money = 321
+			saved.campaign.owned_skill_ids.append(companion.id)
+			saved.campaign.unlocked_skill_ids.append(companion.id)
+			PD.restore(saved)
+			await story.open_map()
+			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			await story.select_skill(loadout, companion.display_name)
+			tests.check(loadout.skill_catalog.has_entry(companion.id)
+				and loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled,
+				"An archived paid companion remains visible and free to assign in a restored collection")
+			await story.apply_skill(loadout)
+			tests.check(PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
+				"Assigning the old companion keeps the purchase and does not charge again")
+			await story.close_shop()
+			await story.play_level("forest_nouns")
+			for answer: int in 4:
+				await story.answer()
+			await story.use_skill("tactic")
+			tests.check(story.battle.pet != null and story.battle.pet.data.id == companion.pet.actor.id,
+				"The companion removed from new island rewards still summons through its real charged control")
+			await story.capture("archived-companion-restored")
+		)
+
 		await tests.it("advances on ordinary victory and opens the first pet only after gold", func() -> void:
 			story.prepare_single_wave("forest_quiz", [StoryBattle.enemy(15)])
 			PD.player.money = 198
@@ -178,11 +256,11 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
-			await story.select_skill(loadout, "Лечение")
+			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"The earned but unbought forest support shows its real healing effect")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
-			await story.select_skill(loadout, "Первый помощник")
+			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
 			tests.check(not loadout.skill_action.is_visible_in_tree()
 				and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
 				and loadout.skill_behavior.text.contains("кубок") and loadout.skill_behavior.text.contains("90%")
@@ -191,7 +269,7 @@ func _run() -> void:
 				"The locked summon shows its level requirement without an effects block or placeholder")
 			await story.capture("locked-summon-without-effects")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
-			await story.select_skill(loadout, "Лечение")
+			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"Returning to an available skill restores its effect cards after the locked selection")
 			await story.close_shop()
@@ -240,7 +318,7 @@ func _run() -> void:
 				and not reward_card.requirement.visible
 				and not result.has_node("%RewardLabel")
 				and result.achievement.get_global_rect().end.x < result.title_label.get_global_rect().position.x
-				and reward_card.reward_name.text == "Первый помощник"
+				and reward_card.reward_name.text == DR.skills["summoner_first_helper"].display_name
 				and reward_card.artwork.material == null
 				and reward_card.get_child_count() == 2
 				and reward_card.tooltip_text.is_empty() and result.achievement.tooltip_text.is_empty(),
@@ -262,7 +340,7 @@ func _run() -> void:
 			tests.check(story.map_ui.level_card.best_result.caption.text == "Пройден на золото",
 				"The level card names gold explicitly, independently of the icon's colors")
 			reward_card = story.map_ui.level_card.rewards.get_child(0) as LevelReward
-			tests.check(reward_card.reward_name.text == "Первый помощник"
+			tests.check(reward_card.reward_name.text == DR.skills["summoner_first_helper"].display_name
 				and reward_card.artwork.material == null
 				and reward_card.get_child_count() == 2
 				and story.marker("forest_quiz").get_child_count() == 0,
@@ -276,7 +354,7 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			loadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
-			await story.select_skill(loadout, "Первый помощник")
+			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
 			tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled
 				and loadout.skill_action.text == "Купить за 200"
 				and loadout.skill_description.description.is_visible_in_tree()

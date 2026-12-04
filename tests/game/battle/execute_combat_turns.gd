@@ -691,6 +691,206 @@ func _run() -> void:
 				"Both shields actually stop the next area hit and are consumed independently")
 		)
 
+		await tests.it("fills vacant and defeated slots only on the summoner's own turn", func() -> void:
+			var mini_a: EnemyData = StoryBattle.enemy(2)
+			var mini_b: EnemyData = StoryBattle.enemy(4)
+			mini_a.money_reward = 0
+			mini_b.money_reward = 0
+			var boss: EnemyData = StoryBattle.enemy(30)
+			boss.role = Constants.EnemyRole.BOSS
+			boss.skills = [_summon_skill([mini_a, mini_b], 4)]
+			var guard: EnemyData = StoryBattle.enemy(30)
+			var simulation: BattleSimulation = _start([boss, StoryBattle.enemy(2), guard])
+			var killed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(killed.state.enemies[0].health == 0
+				and not _types(killed).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"A correct answer defeats the front guard without triggering reinforcements")
+			var guard_turn: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(guard_turn.state.player.health == 19 and not _types(guard_turn).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"The guard's response to a mistake does not activate the boss's summon skill")
+			var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var used: BattleSimulationResult.SkillUsed = first.events[0] as BattleSimulationResult.SkillUsed
+			tests.check(used.source_slot == 4 and used.skill == boss.skills[0] and used.target_slots == [4]
+				and first.state.player.health == 19 and first.state.enemies[1].data == guard
+				and first.state.enemies[1].health == 30 and first.state.enemies[4].data == boss
+				and first.state.enemies[4].health == 30,
+				"The boss uses its ordinary summon skill instead of an attack; living actors keep their identity and health")
+			tests.check(_types(first).count(Constants.BattleEventType.ACTOR_SPAWNED) == 3
+				and first.state.enemies[0].data == mini_a and first.state.enemies[2].data == mini_b
+				and first.state.enemies[3].data == mini_a and first.state.enemies[5].data == null,
+				"One summon fills three vacant guard positions without using the sixth overlapping boss-formation slot")
+			for event: BattleSimulationResult.Event in first.events:
+				if event is BattleSimulationResult.ActorChanged:
+					var spawn: BattleSimulationResult.ActorChanged = event as BattleSimulationResult.ActorChanged
+					tests.check(spawn.source_slot == 4 and spawn.actor.health == spawn.actor.data.max_health
+						and spawn.actor.statuses.is_empty(),
+						"Each spawn carries its living summoner and a fresh full-health actor for playback")
+			_check_health_playback(guard_turn.state, first)
+			var second_kill: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(_types(second_kill).count(Constants.BattleEventType.ACTOR_DEFEATED) == 1,
+				"A reused slot can be defeated and reported again")
+			var mini_turn: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var attacker: BattleSimulationResult.SkillUsed = mini_turn.events[0] as BattleSimulationResult.SkillUsed
+			tests.check(attacker.source_slot == 1 and not _types(mini_turn).has(Constants.BattleEventType.ACTOR_SPAWNED)
+				and mini_turn.state.enemies[0].health == 0,
+				"A guard attacks on its own turn and leaves the vacancy unfilled")
+			for guard_action: int in 2:
+				simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var refill: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check((refill.events[0] as BattleSimulationResult.SkillUsed).source_slot == 4
+				and _types(refill).count(Constants.BattleEventType.ACTOR_SPAWNED) == 1
+				and refill.state.enemies[0].health == 2 and second_kill.state.enemies[0].health == 0,
+				"Only the boss's next queued turn refills the defeated mini's position")
+			for guard_action: int in 4:
+				simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var before_full: BattleSimulationState = simulation.snapshot()
+			var full: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(full.events.size() == 1 and (full.events[0] as BattleSimulationResult.SkillUsed).source_slot == 4
+				and full.state.player.health == before_full.player.health,
+				"A full formation still spends the boss's skill turn, without replacement actors or a fallback attack")
+		)
+
+		await tests.it("lets an ordinary monster summon a fixed number within the formation capacity", func() -> void:
+			var summoner: EnemyData = StoryBattle.enemy(30)
+			var mini_a: EnemyData = StoryBattle.enemy(2)
+			var mini_b: EnemyData = StoryBattle.enemy(4)
+			summoner.skills = [_summon_skill([mini_a, mini_b], 2)]
+			var simulation: BattleSimulation = _start([summoner])
+			var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(_types(first).count(Constants.BattleEventType.ACTOR_SPAWNED) == 2
+				and first.state.enemies[1].data == mini_a and first.state.enemies[2].data == mini_b
+				and first.state.enemies[3].data == null and first.state.player.health == 20,
+				"An ordinary monster uses the same skill to summon exactly two allies instead of filling the field")
+			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var second: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(_types(second).count(Constants.BattleEventType.ACTOR_SPAWNED) == 2
+				and second.state.enemies[3].data == mini_a and second.state.enemies[4].data == mini_b
+				and second.state.enemies[5].data == null,
+				"Each cast restarts the authored variant order and adds no more than its count")
+			for guard_action: int in 4:
+				simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var last: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(_types(last).count(Constants.BattleEventType.ACTOR_SPAWNED) == 1
+				and last.state.enemies[5].data == mini_a and last.state.player.health == 14,
+				"An ordinary formation may use its sixth position but truncates the cast to its single remaining vacancy")
+			_check_health_playback(simulation.opening_result().state, first)
+		)
+
+		await tests.it("summons one helper by default and none for a zero count", func() -> void:
+			var mini: EnemyData = StoryBattle.enemy(2)
+			var skill: SkillData = _skill("default_summon", [
+				_effect(SkillEffectData.Kind.SUMMON, 2, 0, SkillEffectData.Target.SELF)])
+			skill.enemy_summon = EnemySummonData.new()
+			skill.enemy_summon.variants = [mini]
+			var summoner: EnemyData = StoryBattle.enemy(30)
+			summoner.skills = [skill]
+			var simulation: BattleSimulation = _start([summoner])
+			var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(_types(first).count(Constants.BattleEventType.ACTOR_SPAWNED) == 1
+				and first.state.enemies[1].data == mini and first.state.enemies[1].health == 2
+				and first.state.enemies[2].data == null and first.state.player.health == 20,
+				"An omitted count summons exactly one helper even when five positions are free")
+			_check_health_playback(simulation.opening_result().state, first)
+			var zero_summoner: EnemyData = StoryBattle.enemy(30)
+			zero_summoner.skills = [_summon_skill([mini], 0)]
+			var zero_simulation: BattleSimulation = _start([zero_summoner])
+			var zero: BattleSimulationResult = zero_simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(zero.events.size() == 1 and zero.events[0] is BattleSimulationResult.SkillUsed
+				and zero.state.enemies[1].data == null and zero.state.enemies[5].data == null
+				and zero.state.player.health == 20,
+				"A zero-count skill spends its turn but summons nobody rather than filling the formation")
+		)
+
+		await tests.it("does not summon when reflection defeats the caster during its skill", func() -> void:
+			var summoner: EnemyData = StoryBattle.enemy(3)
+			var skill: SkillData = _summon_skill([StoryBattle.enemy(2)])
+			skill.effects.append(_effect(SkillEffectData.Kind.DAMAGE, 2))
+			summoner.skills = [skill]
+			var reflection: SkillSlotData = _slot(_skill("summon_reflection",
+				[_effect(SkillEffectData.Kind.REFLECT, 2, 1, SkillEffectData.Target.SELF)]))
+			var simulation: BattleSimulation = _start([summoner, StoryBattle.enemy(4)], [reflection])
+			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+			var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(result.state.enemies[0].health == 0 and result.state.enemies[1].health == 4
+				and result.state.outcome == Constants.BattleOutcome.ACTIVE
+				and not _types(result).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"Reflection defeats the caster during its combined skill, so no allies arrive after its death")
+			var after: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(not _types(after).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"The surviving guard cannot use the dead monster's summon skill")
+			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			var victory: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(victory.state.outcome == Constants.BattleOutcome.VICTORY,
+				"Defeating the surviving guard completes the wave normally")
+		)
+
+		await tests.it("cancels the summon skill when freeze blocks the summoner's action", func() -> void:
+			var summoner: EnemyData = StoryBattle.enemy(30)
+			summoner.skills = [_summon_skill([StoryBattle.enemy(2)], 5)]
+			var freeze: SkillSlotData = _slot(_skill("summon_freeze",
+				[_effect(SkillEffectData.Kind.FREEZE, 1, 1, SkillEffectData.Target.SELF)]))
+			var simulation: BattleSimulation = _start([summoner], [freeze])
+			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			var cast: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+			tests.check(not _types(cast).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"Charging and casting a player skill never executes an enemy's summon")
+			var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(result.state.player.health == 20 and result.state.player.status_turns(SkillEffectData.Kind.FREEZE) == 0
+				and _types(result).count(Constants.BattleEventType.ACTION_BLOCKED) == 1
+				and not _types(result).has(Constants.BattleEventType.SKILL_USED)
+				and not _types(result).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"Freeze cancels the whole summon action and consumes the protection normally")
+			var next: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(_types(next).count(Constants.BattleEventType.ACTOR_SPAWNED) == 5
+				and next.state.player.health == 20,
+				"The ordinary summoner can fill all five remaining ordinary positions on its next unblocked turn")
+		)
+
+		await tests.it("waits for summoned guards before advancing to the next boss form", func() -> void:
+			var boss: EnemyData = StoryBattle.enemy(2)
+			boss.role = Constants.EnemyRole.BOSS
+			boss.skills = [_summon_skill([StoryBattle.enemy(4)], 4)]
+			var second: EnemyData = StoryBattle.enemy(4)
+			second.role = Constants.EnemyRole.BOSS
+			var strike: SkillData = _skill("boss_first", [_effect(SkillEffectData.Kind.DAMAGE, 2)])
+			strike.target_rule = Constants.TargetRule.LOWEST_HEALTH
+			var basic: SkillSlotData = _basic_slot()
+			basic.skill = strike
+			var simulation: BattleSimulation = BattleSimulation.create(_stats(), [basic],
+				[StoryBattle.wave([boss]), StoryBattle.wave([second])])
+			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var defeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(defeated.state.enemies[4].health == 0 and defeated.state.enemies[0].health == 4
+				and defeated.state.wave_index == 0 and not _types(defeated).has(Constants.BattleEventType.WAVE_STARTED),
+				"Defeating the boss leaves its final summoned guard and does not advance the wave")
+			var mistake: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(not _types(mistake).has(Constants.BattleEventType.ACTOR_SPAWNED),
+				"The surviving mini answers a mistake without refilling the dead boss's formation")
+			for attack: int in 7:
+				simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			var next: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(next.state.wave_index == 1 and next.state.enemies[4].data == second
+				and next.state.enemies[4].health == 4 and next.state.player.health == 19
+				and _types(next).count(Constants.BattleEventType.WAVE_STARTED) == 1
+				and _types(next).count(Constants.BattleEventType.ACTOR_SPAWNED) == 1,
+				"Only defeating the final mini starts the next fresh form and preserves the player's wounds")
+		)
+
+		await tests.it("ends a lethal combined skill without summoning onto a finished battlefield", func() -> void:
+			var summoner: EnemyData = StoryBattle.enemy(30, 25)
+			var skill: SkillData = _summon_skill([StoryBattle.enemy(2)])
+			skill.effects.append(_effect(SkillEffectData.Kind.DAMAGE, 2))
+			summoner.skills = [skill]
+			var simulation: BattleSimulation = _start([summoner])
+			var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(result.state.outcome == Constants.BattleOutcome.DEFEAT
+				and not _types(result).has(Constants.BattleEventType.ACTOR_SPAWNED)
+				and _types(result).back() == Constants.BattleEventType.BATTLE_FINISHED,
+				"A lethal counterattack goes straight to defeat rather than filling an already finished battlefield")
+		)
+
 		await tests.it("stops actions after victory or defeat", func() -> void:
 			var simulation: BattleSimulation = _start([StoryBattle.enemy(2)])
 			if simulation == null:
@@ -807,6 +1007,14 @@ func _skill(id: String, effects: Array[SkillEffectData]) -> SkillData:
 	var skill: SkillData = SkillData.new()
 	skill.id = id
 	skill.effects = effects
+	return skill
+
+
+func _summon_skill(variants: Array[EnemyData], count: int = 1) -> SkillData:
+	var skill: SkillData = _skill("fixture_summon", [_effect(SkillEffectData.Kind.SUMMON, 2, 0, SkillEffectData.Target.SELF)])
+	skill.enemy_summon = EnemySummonData.new()
+	skill.enemy_summon.variants = variants
+	skill.enemy_summon.count = count
 	return skill
 
 

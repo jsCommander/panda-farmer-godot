@@ -9,8 +9,8 @@ correct_answer = "An imaginary creature"
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_mimic"
-text = "Может ли настоящий деревянный сундук сам отрастить зубы и ноги?"
-correct_answer = "No"
+text = "Что есть у игрового сундука-мимика, чего нет у обычного сундука?"
+correct_answer = "Teeth and legs"
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_octopus"
@@ -44,12 +44,12 @@ correct_answer = "At night"
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_fence"
-text = "Для чего посетителям зоопарка нужна ограда у вольера?"
+text = "Что помогает сохранять ограда между посетителями и животными в зоопарке?"
 correct_answer = "A safe distance"
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_feed"
-text = "Можно ли кормить животных в настоящем зоопарке своей едой без разрешения?"
+text = "В зоопарке есть специальный корм. При каком условии его можно дать животным?"
 correct_answer = "Only with permission"
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
@@ -79,7 +79,7 @@ correct_answer = "On the signs"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_quiz_horns"
-text = "У всех ли настоящих животных есть рога?"
+text = "У каких животных в природе бывают рога: у всех или только у некоторых?"
 correct_answer = "Only some animals"
 [resource]
 script = ExtResource("data")

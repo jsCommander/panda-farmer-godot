@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/computer/phase_1.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/computer/phase_1_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/claude_subagents.tres" id="action"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="arrival"]
+[resource]
+script = ExtResource("data")
+id = "computer_boss_1"
+zone_id = "computer"
+role = 3
+display_name = "Клод · Техно-маг"
+description = "Двурукий техно-маг с лучистым посохом. Начинает бой с сабагентами и в свой ход призывает новых на свободные места."
+max_health = 104
+strength = 4
+magic = 14
+physical_defense = 6
+magic_defense = 13
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+arrival_particle = ExtResource("arrival")

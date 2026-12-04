@@ -19,13 +19,13 @@ correct_answer = "a dark sky"
 script = ExtResource("question_type")
 id = "q_4bfa992be22f2628a9ae"
 text = "близкая планета"
-correct_answer = "a near planet"
+correct_answer = "a nearby planet"
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_2df4c716586389be73b5"
 text = "далёкая планета"
-correct_answer = "a far planet"
+correct_answer = "a distant planet"
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")

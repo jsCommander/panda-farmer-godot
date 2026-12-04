@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/computer/circuit_helmet.png" id="art"]
+[resource]
+script = ExtResource("data")
+id = "computer_circuit_helmet"
+display_name = "Шлем схемотехника"
+description = "Шлем с медными дорожками: здоровье и защита от обоих типов урона."
+rarity = 3
+archetypes = Array[int]([2, 5])
+slot = 0
+texture = ExtResource("art")
+health_bonus = 36
+physical_defense_bonus = 8
+magic_defense_bonus = 8
+offset = Vector2(14.197, 17.512)
+item_scale = Vector2(0.88, 0.88)
+rotation_degrees = -3
+hide_ears = true

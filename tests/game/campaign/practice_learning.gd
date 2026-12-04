@@ -59,7 +59,7 @@ func _run() -> void:
 		await tests.finish()
 		return
 	await tests.describe("Learning history", func() -> void:
-		await tests.it("records the first mistake but not its revealed correction and survives defeat", func() -> void:
+		await tests.it("records the first mistake but not its correction and survives defeat", func() -> void:
 			var path: String = story.save_fixture()
 			var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
 			tests.check(prepared == DR.learning_topics["forest_nouns"],
@@ -95,7 +95,7 @@ func _run() -> void:
 			tests.check(story.battle.get_learning_progress().question_progress[question.id].shown_count == 1
 				and FileAccess.get_file_as_string(path) == saved_text, "Duplicate answer input during playback cannot record another answer")
 			await story.battle_idle()
-			tests.check(story.battle.question == question and not story.battle.answer_revealed
+			tests.check(story.battle.question == question
 				and story.battle.options == original_options and story.battle_ui.prompt_label.text == question.text
 				and story.battle_ui.answers.buttons[story.battle.correct_slot].modulate == Color.WHITE,
 				"A mistake keeps the same question and options for another attempt without revealing the answer")
@@ -383,17 +383,18 @@ func _run() -> void:
 			_check_card_layout()
 			await story.capture("learning-boss-card")
 			await story.play_selected()
-			var expected_ids: PackedStringArray = ["forest_nouns", "forest_adjectives", "forest_verbs", "forest_math", "forest_quiz", "forest_gaps"]
-			var source_ids: Dictionary[String, bool] = {}
-			for source: LearningTopic in story.battle.question_pool.values():
-				source_ids[source.id] = true
-			tests.check(story.battle.level_data.topic == null and story.battle.question_pool.size() == 96 and source_ids.size() == 6
-				and source_ids.keys().all(func(id: String) -> bool: return expected_ids.has(id)),
-				"The actual boss receives a ready pool from all six ordinary zone topics and no synthetic boss topic")
+			var expected: Dictionary[LearningQuestion, LearningTopic] = {}
+			for level: CampaignLevelData in forest.levels:
+				if level.is_boss:
+					continue
+				for question: LearningQuestion in level.topic.questions:
+					expected[question] = level.topic
+			tests.check(story.battle.level_data.topic == null and story.battle.question_pool == expected,
+				"The actual boss receives every ordinary zone question with its source topic and no synthetic boss topic")
 			var source: LearningTopic = story.battle.question_topic()
 			var question: LearningQuestion = story.battle.question
-			tests.check(expected_ids.has(source.id) and source.questions.has(question),
-				"The displayed boss question belongs to one of the six ordinary lessons in this zone")
+			tests.check(expected.get(question) == source and source.questions.has(question),
+				"The displayed boss question belongs to its ordinary source lesson in this zone")
 			for option: String in story.battle.options:
 				tests.check(source.questions.any(func(candidate: LearningQuestion) -> bool: return candidate.correct_answer == option),
 					"Boss answer options come from the question's own full source topic")

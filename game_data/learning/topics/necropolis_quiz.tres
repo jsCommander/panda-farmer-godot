@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_bdccfbd9835745bb2640"
-text = "Что освещает комнату, когда горит?"
+text = "Что сделано из воска и горит маленьким огоньком?"
 correct_answer = "A candle"
 
 [sub_resource type="Resource" id="question_1"]
@@ -36,7 +36,7 @@ correct_answer = "A shadow"
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_626642f304bb00b3b644"
-text = "Что помогает видеть в темноте?"
+text = "Какой переносной светильник можно нести за ручку?"
 correct_answer = "A lantern"
 
 [sub_resource type="Resource" id="question_6"]
@@ -54,7 +54,7 @@ correct_answer = "A gate"
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_8c50a355480c77527271"
-text = "Какой предмет показывает направление?"
+text = "Какой прибор со стрелкой помогает найти север?"
 correct_answer = "A compass"
 
 [sub_resource type="Resource" id="question_9"]

@@ -11,7 +11,6 @@ const EFFECT_ICONS: Dictionary[int, Texture2D] = {
 	SkillEffectData.Kind.WEAKEN: preload("res://assets/battle/icons/rough/attack.png"),
 	SkillEffectData.Kind.FREEZE: preload("res://assets/battle/icons/skills/ice.png"),
 	SkillEffectData.Kind.REFLECT: preload("res://assets/battle/icons/skills/thorns.png"),
-	SkillEffectData.Kind.HINT: preload("res://assets/battle/icons/skills/renewal.png"),
 	SkillEffectData.Kind.MODIFY_STAT: preload("res://assets/battle/icons/rough/defense.png"),
 	SkillEffectData.Kind.ADD_STAT: preload("res://assets/battle/icons/rough/defense.png"),
 	SkillEffectData.Kind.SUMMON: preload("res://assets/battle/icons/skills/common/summoning.png"),
@@ -127,18 +126,23 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 					details = "Отменяет следующую атаку панды или питомца." if effect.duration == 1 else "Отменяет следующие атаки панды или питомца."
 				metric = "blocked_attacks"
 				meaning = "Отмена атак: " + value
-			SkillEffectData.Kind.HINT:
-				title = "Вопросы с подсказкой"
-				value = str(effect.duration)
-				details = "Показывает правильный ответ на следующий вопрос." if effect.duration == 1 else "Показывает правильные ответы на следующие вопросы."
-				metric = "hint_answers"
-				meaning = "Вопросов с подсказкой: " + value
 			SkillEffectData.Kind.SUMMON:
-				title = "Призыв питомца"
-				value = "1"
-				details = summon_description(skill.pet)
-				metric = "pets"
-				meaning = "Один питомец"
+				if skill.enemy_summon != null:
+					title = "Призыв союзников"
+					value = str(skill.enemy_summon.count)
+					var names: PackedStringArray = []
+					for variant: EnemyData in skill.enemy_summon.variants:
+						names.append(variant.display_name)
+					details = "Призывает до %s на свободные места" % _counted(skill.enemy_summon.count, "союзника", "союзников", "союзников")
+					details += ": %s. Живых бойцов не заменяет." % ", ".join(names)
+					metric = "allies"
+					meaning = "Призыв союзников: " + value
+				else:
+					title = "Призыв питомца"
+					value = "1"
+					details = summon_description(skill.pet)
+					metric = "pets"
+					meaning = "Один питомец"
 		var icon: Texture2D = effect_icon(effect)
 		if effect.deals_damage():
 			icon = stat_icon(Constants.CombatStat.MAGIC if effect.damage_type == SkillEffectData.DamageType.MAGICAL else Constants.CombatStat.STRENGTH)

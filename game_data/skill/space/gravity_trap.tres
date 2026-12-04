@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/gravity_trap.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_after_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_hit_texture"]
+
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_frozen_time_1.tres" id="progression_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/progression/common_frozen_time_2.tres" id="progression_2"]
+
+[resource]
+script = ExtResource("data")
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_cast_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+after_hit_scene = ExtResource("vfx_after_hit_scene")
+after_hit_texture = ExtResource("vfx_after_hit_texture")
+id = "common_frozen_time"
+display_name = "Гравитационная ловушка"
+rarity = 1
+archetypes = Array[int]([2, 5])
+description = "Гравитационное поле сдерживает врагов: отменяет два входящих действия и усиливает четыре магические атаки панды."
+icon_texture = ExtResource("art")
+color = Color(0.58, 0.38, 0.82, 1)
+effect_type = 2
+slot = ExtResource("slot")
+effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2")])

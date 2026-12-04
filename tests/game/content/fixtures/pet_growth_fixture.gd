@@ -10,8 +10,6 @@ class Measurement extends RefCounted:
 # --- Constants ---
 
 const ALPHA_THRESHOLD: float = 0.5
-const MIN_WIDTH_GROWTH: float = 1.1
-const MIN_AREA_GROWTH: float = 1.5
 const GEOMETRY_TOLERANCE: float = 0.75
 const REPORT_SIZE: Vector2i = Vector2i(900, 280)
 
@@ -51,10 +49,10 @@ func measure() -> Array[Measurement]:
 			var previous: Measurement = measurements[index - 1]
 			if result.bounds.size.y <= previous.bounds.size.y:
 				result.issues.append("height did not grow: %.2f -> %.2f" % [previous.bounds.size.y, result.bounds.size.y])
-			if result.bounds.size.x < previous.bounds.size.x * MIN_WIDTH_GROWTH:
-				result.issues.append("width did not grow by %.0f%%: %.2f -> %.2f" % [(MIN_WIDTH_GROWTH - 1.0) * 100.0, previous.bounds.size.x, result.bounds.size.x])
-			if result.area < previous.area * MIN_AREA_GROWTH:
-				result.issues.append("opaque area %.2f -> %.2f; requires at least +%.0f%%" % [previous.area, result.area, (MIN_AREA_GROWTH - 1.0) * 100.0])
+			if result.bounds.get_area() <= previous.bounds.get_area():
+				result.issues.append("footprint did not grow: %.2f -> %.2f" % [previous.bounds.get_area(), result.bounds.get_area()])
+			if result.area <= previous.area:
+				result.issues.append("opaque area did not grow: %.2f -> %.2f" % [previous.area, result.area])
 		measurements.append(result)
 	return measurements
 

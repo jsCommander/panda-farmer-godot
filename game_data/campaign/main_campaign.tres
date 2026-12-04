@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CampaignData" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="CampaignData" load_steps=15 format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_data.gd" id="1"]
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="2"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/forest.tres" id="4"]
@@ -12,8 +12,9 @@
 [ext_resource type="Resource" path="res://game_data/campaign/zones/ice.tres" id="ice"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/lab.tres" id="lab"]
 [ext_resource type="Resource" path="res://game_data/campaign/zones/demon_zoo.tres" id="demon_zoo"]
+[ext_resource type="Resource" path="res://game_data/campaign/zones/computer.tres" id="computer"]
 [resource]
 script = ExtResource("1")
 id = "word_island"
 title = "Остров открытий"
-zones = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("15"), ExtResource("district"), ExtResource("lava"), ExtResource("dinosaurs"), ExtResource("ice"), ExtResource("lab"), ExtResource("demon_zoo")])
+zones = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("15"), ExtResource("district"), ExtResource("lava"), ExtResource("dinosaurs"), ExtResource("ice"), ExtResource("lab"), ExtResource("demon_zoo"), ExtResource("computer")])

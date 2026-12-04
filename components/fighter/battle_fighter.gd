@@ -243,8 +243,8 @@ func show_defeated() -> void:
 
 
 func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
-		reflect_amount: int = 0, hint_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0) -> void:
-	status_effects.display(shield_amount, freeze_amount, reflect_amount, hint_amount, burn_turns, poison_turns)
+		reflect_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0) -> void:
+	status_effects.display(shield_amount, freeze_amount, reflect_amount, burn_turns, poison_turns)
 	if _health <= 0:
 		status_effects.hide()
 

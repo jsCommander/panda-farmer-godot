@@ -5,11 +5,11 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/summoner_dark_power.png" id="3_gwou7"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/drain_mote.png" id="vfx_after_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/drain_mote.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_hit_texture"]
 
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_1.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_2.tres" id="progression_2"]
@@ -29,7 +29,7 @@ after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Тёмное могущество"
 rarity = 1
 archetypes = Array[int]([5])
-description = "Усиливает силу и интеллект питомца на шесть атак каждого типа, обе защиты на четыре попадания, лечит половину HP и даёт два щита."
+description = "Энергия Некрополя усиливает силу и интеллект питомца на четыре атаки каждого типа, обе защиты на четыре попадания, лечит 20% его максимального здоровья и даёт два щита."
 icon_texture = ExtResource("3_gwou7")
 color = Color(0.58, 0.36, 0.72, 1)
 effect_type = 7

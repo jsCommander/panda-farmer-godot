@@ -46,13 +46,6 @@ func opening_result() -> BattleSimulationResult:
 	return _opening
 
 
-func consume_hint() -> bool:
-	if _state.player.status_turns(SkillEffectData.Kind.HINT) <= 0:
-		return false
-	_state.player.consume_status(SkillEffectData.Kind.HINT)
-	return true
-
-
 func execute_turn(type: Constants.BattleTurnType, skill_slot: int = -1) -> BattleSimulationResult:
 	assert(not _waves.is_empty(), "BattleSimulation: use create() before executing a turn.")
 	assert(not _state.is_finished(), "BattleSimulation: do not execute turns after the battle has finished.")
@@ -176,6 +169,15 @@ func _execute_enemy_attack(result: BattleSimulationResult) -> void:
 	_execute_action(enemy.skills, source, opponents, slots, false, result)
 
 
+func _summon_enemies(summon: EnemySummonData, source: int, result: BattleSimulationResult) -> void:
+	assert(source >= 0, "Enemy summon skills require an enemy caster, slot: %d." % source)
+	for spawned: int in summon.count:
+		var slot: int = _free_slot()
+		if slot < 0:
+			break
+		_spawn_enemy(summon.variants[spawned % summon.variants.size()], slot, result, source)
+
+
 func _recovery_available(skill: SkillData) -> bool:
 	var allies: Array[BattleCombatantState] = [_state.player]
 	if _state.player.pet != null and _state.player.pet.health > 0:
@@ -259,6 +261,9 @@ func _execute_action(skills: Array[SkillData], source: int, opponents: Array[Bat
 			_action_targets(skill, source, opponent_slots, selected, resolved, before, ally_slots)))
 		_record_actor_changes(before, result, SkillEffectData.Kind.DAMAGE,
 			source if resolved.reflected > 0 else Constants.BATTLE_NO_SLOT)
+		if caster.health > 0 and _state.player.health > 0:
+			for summon: EnemySummonData in resolved.enemy_summons:
+				_summon_enemies(summon, source, result)
 
 
 func _block_frozen_action(source: int, opponents: Array[BattleCombatantState], opponent_slots: Array[int],
@@ -469,8 +474,9 @@ func _spawn_enemy(enemy: EnemyData, slot: int, result: BattleSimulationResult,
 
 
 func _free_slot() -> int:
-	for slot: int in _state.enemies.size():
-		if _state.enemies[slot].data == null:
+	var capacity: int = Constants.MAX_BOSS_ENEMIES if _waves[_state.wave_index].boss() != null else Constants.MAX_ENEMIES
+	for slot: int in capacity:
+		if _state.enemies[slot].health <= 0:
 			return slot
 	return -1
 

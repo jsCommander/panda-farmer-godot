@@ -57,7 +57,7 @@ func _run() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			await story.open_map()
 			var loadout: SkillLoadout = await story.open_skill_shop("attack")
-			await story.select_skill(loadout, "Молния")
+			await story.select_skill(loadout, DR.skills["mage_lightning"].display_name)
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("attack").skill.id == "mage_lightning" and PD.player.money == 0,
 				"An owned attack is assigned without payment")
@@ -88,15 +88,13 @@ func _run() -> void:
 			var loadout: SkillLoadout = story.shop.loadout
 			await story.click(loadout.ordinary_button)
 			await story.select_skill(loadout, "Искровой импульс")
-			tests.check(loadout.skill_catalog.entry_ids().size() == 8
-				and loadout.skill_catalog.get_child_count() == 4
-				and PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_power_strike", "warrior_sweeping_strike"]
+			tests.check(PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_power_strike", "warrior_sweeping_strike"]
 				and loadout.skill_catalog.has_entry("mage_orbital_pulse")
 				and loadout.skill_catalog.has_entry("demon_zoo_abyss_seal")
 				and not loadout.skill_catalog.has_entry("warrior_sweeping_strike")
 				and not loadout.skill_catalog.has_entry("warrior_root_tap")
 				and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
-				"The profile sees seven ordinary rewards across four rarity tiers, without its starter ultimate leaking into the ordinary-attack catalog")
+				"The profile can browse zonal ordinary attacks without its starter ultimate or archived rewards leaking into the catalog")
 			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var guard: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Купить за 100" and not loadout.skill_action.disabled
@@ -136,7 +134,7 @@ func _run() -> void:
 			story.refresh_player()
 			await story.open_map()
 			await story.play_level("forest_nouns")
-			var heights: Array[float] = [80.0, 140.0, 200.0]
+			var heights: Array[float] = [120.0, 160.0, 200.0]
 			for form: int in 3:
 				for answer: int in 4:
 					await story.answer()
@@ -147,7 +145,7 @@ func _run() -> void:
 					and is_equal_approx(rig.artwork.position.y, -heights[form]),
 					"Real charged summon playback presents form %d at its fixed height and unchanged ground" % (form + 1))
 				await story.capture("cthulhu-form-%d" % (form + 1))
-			tests.check(story.battle.pet.data.display_name == "Хранитель бездны"
+			tests.check(story.battle.pet.data.id == summon.pet.upgrades[1].id
 				and story.battle.simulation.snapshot().enemies[0].modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 4,
 				"The evolved pet performs its real whisper and leaves the paid four-hit magical exposure on the enemy")
 		)

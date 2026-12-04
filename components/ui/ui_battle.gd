@@ -10,18 +10,10 @@ class_name BattleUI extends LevelUI
 @onready var answers: BattleAnswers = %Answers
 @onready var skill_hand: BattleSkillHand = %SkillHand
 @onready var battle_progress: BattleProgress = %BattleProgress
-@onready var poison_status: HBoxContainer = %PoisonStatus
-@onready var burn_status: HBoxContainer = %BurnStatus
-@onready var weak_status: HBoxContainer = %WeakStatus
-@onready var poison_count: Label = %PoisonCount
-@onready var burn_count: Label = %BurnCount
-@onready var weak_count: Label = %WeakCount
-@onready var ailments_panel: PanelContainer = %AilmentsPanel
 
 # --- State ---
 
 var panda_data: PandaStatusData = PandaStatusData.new()
-var _current_question: LearningQuestion
 
 
 # --- Lifecycle ---
@@ -76,8 +68,9 @@ func _on_battle_started() -> void:
 
 
 func _on_question_changed(battle: BattleLevel) -> void:
-	_current_question = battle.question
-	_show_question(battle.answer_revealed)
+	prompt_label.text = battle.question.text
+	var length: int = prompt_label.text.length()
+	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
 
 
 func _on_battle_changed(battle: BattleLevel) -> void:
@@ -91,13 +84,6 @@ func _on_battle_changed(battle: BattleLevel) -> void:
 	panda_data.magic_defense = battle.magic_defense
 	skill_hand.configure(battle)
 	battle_progress.set_progress(battle.waves_completed)
-	poison_status.visible = battle.player_poison_turns > 0
-	burn_status.visible = battle.player_burn_turns > 0
-	weak_status.visible = battle.player_weakness_turns > 0
-	poison_count.text = str(battle.player_poison_turns)
-	burn_count.text = str(battle.player_burn_turns)
-	weak_count.text = str(battle.player_weakness_turns)
-	ailments_panel.visible = battle.player_poison_turns + battle.player_burn_turns + battle.player_weakness_turns > 0
 
 
 func _on_combat_started(result: BattleSimulationResult) -> void:
@@ -109,13 +95,6 @@ func _on_skill_presented(slot: int) -> void:
 
 
 # --- Private ---
-
-func _show_question(reveal_answer: bool) -> void:
-	prompt_label.text = _current_question.text
-	if reveal_answer:
-		prompt_label.text += " → " + _current_question.correct_answer
-	var length: int = prompt_label.text.length()
-	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
 
 func _refresh_wallet() -> void:
 	panda_data.money = PD.player.money

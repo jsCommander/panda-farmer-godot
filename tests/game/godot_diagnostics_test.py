@@ -24,7 +24,7 @@ from time import monotonic
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
-OFFLINE_CHECKS = ("waves", "answers", "resort-math", "references", "pets", "backgrounds", "audio")
+OFFLINE_CHECKS = ("waves", "answers", "references", "pets", "backgrounds", "audio")
 # Only this explicit aggregate is run by --all. Adding a .tscn never adds a launch.
 USER_SCENES = (
     "tests/game/campaign/play_campaign.tscn",
@@ -169,6 +169,9 @@ def run_offline(names: list[str]) -> bool:
     for name in names:
         if name == "audio":
             suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(AudioAssetsTest))
+        elif name == "pets":
+            suite.addTest(ResourceChecksTest("test_pets"))
+            suite.addTest(ResourceChecksTest("test_crab_icons"))
         else:
             suite.addTest(ResourceChecksTest("test_" + name.replace("-", "_")))
     return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()

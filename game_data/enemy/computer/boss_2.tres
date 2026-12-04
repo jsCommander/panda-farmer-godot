@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/computer/phase_2.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/computer/phase_2_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/claude_subagents.tres" id="action"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="arrival"]
+[resource]
+script = ExtResource("data")
+id = "computer_boss_2"
+zone_id = "computer"
+role = 3
+display_name = "Клод · Пробуждение"
+description = "Четыре руки и многослойная мантия. Начинает волну с сабагентами и в свой ход восполняет их потери призывом."
+max_health = 122
+strength = 5
+magic = 15
+physical_defense = 7
+magic_defense = 14
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+arrival_particle = ExtResource("arrival")

@@ -10,6 +10,7 @@
 [resource]
 script = ExtResource("data")
 id = "district_yard_pigeon"
+legacy_only = true
 display_name = "Голубь в адидасе"
 rarity = 1
 archetypes = Array[int]([0, 1, 3, 4])

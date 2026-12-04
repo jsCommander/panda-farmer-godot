@@ -2,7 +2,8 @@ class_name SkillEffectData extends BaseGameData
 
 # --- Enums ---
 
-enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, HINT, MODIFY_STAT, SUMMON, ADD_STAT, CLEANSE }
+# Keep serialized effect IDs stable; 8 is not used.
+enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, MODIFY_STAT = 9, SUMMON, ADD_STAT, CLEANSE }
 enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPONENTS, PET, ALL_ALLIES, ALLY }
 enum DamageType { PHYSICAL, MAGICAL }
 
@@ -92,11 +93,11 @@ func validate() -> PackedStringArray:
 		errors.append("Effect needs a positive magnitude in 0.1 steps: " + id)
 	if target in [Target.DISTRIBUTED_OPPONENTS, Target.WEAKEST_OPPONENTS]:
 		errors.append("Distributed and spillover damage are not supported: " + id)
-	if kind in [Kind.POISON, Kind.BURN, Kind.WEAKEN, Kind.FREEZE, Kind.REFLECT, Kind.HINT, Kind.MODIFY_STAT, Kind.ADD_STAT] and duration == 0:
+	if kind in [Kind.POISON, Kind.BURN, Kind.WEAKEN, Kind.FREEZE, Kind.REFLECT, Kind.MODIFY_STAT, Kind.ADD_STAT] and duration == 0:
 		errors.append("Lasting effects need a duration: " + id)
 	if duration == -1 and not changes_stat():
 		errors.append("Only stat effects can be permanent: " + id)
-	if kind in [Kind.SUMMON, Kind.FREEZE, Kind.REFLECT, Kind.HINT] and target != Target.SELF:
+	if kind in [Kind.SUMMON, Kind.FREEZE, Kind.REFLECT] and target != Target.SELF:
 		errors.append("This effect must target the caster: " + id)
 	if kind in [Kind.SHIELD, Kind.CLEANSE] and target not in [Target.SELF, Target.PET, Target.ALL_ALLIES, Target.ALLY]:
 		errors.append("Shield and cleansing effects require an allied recipient: " + id)
@@ -116,5 +117,5 @@ func validate() -> PackedStringArray:
 	if kind in [Kind.SHIELD, Kind.SUMMON] and not is_equal_approx(magnitude, roundf(magnitude)):
 		errors.append("Shield and summon counts must be whole: " + id)
 	if kind == Kind.SUMMON and magnitude != 1.0:
-		errors.append("Only one pet can be summoned: " + id)
+		errors.append("SUMMON magnitude must be one; the summon data defines the actors and count: " + id)
 	return errors

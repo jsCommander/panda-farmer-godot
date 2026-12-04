@@ -48,7 +48,6 @@ var action_id: int = 0
 var correct_answers: int = 0
 var enemy_money_earned: int = 0
 var enemy_money_claimed: int = 0
-var hint_visible: bool = false
 var reward: BattleReward
 var _combat: BattleSimulationState
 var _question_picker: QuestionPicker
@@ -75,9 +74,6 @@ var options: Array[String]:
 var correct_slot: int:
 	get:
 		return _current_question.correct_slot
-var answer_revealed: bool:
-	get:
-		return hint_visible
 var player_health: int:
 	get:
 		return _combat.player.health
@@ -172,7 +168,7 @@ func _on_answer_selected(slot: int) -> void:
 	_skill_slot = -1
 	var result: BattleSimulationResult = simulation.execute_turn(_action_type)
 	_begin_result(result)
-	_question_picker.record_answer(correct, answer_revealed)
+	_question_picker.record_answer(correct)
 	Log.log_info(name, "Answer %d: %s → %s (%s)" % [turns, question.text,
 		options[slot], "hit" if correct else "blocked"])
 	SB.answer_submitted.emit(slot, correct)
@@ -339,7 +335,6 @@ func _reset_attempt() -> void:
 	correct_answers = 0
 	enemy_money_earned = 0
 	enemy_money_claimed = 0
-	hint_visible = false
 	reward = null
 	_skill_slot = -1
 	_action_type = Constants.BattleTurnType.PLAYER_ATTACK
@@ -388,14 +383,8 @@ func _finish_playback() -> void:
 			state = Constants.BattleState.AWAITING_ANSWER
 	if is_finished():
 		reward = BattleBalance.reward(_combat.outcome, turns, correct_answers)
-	else:
-		if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
-			if _action_type == Constants.BattleTurnType.PLAYER_ATTACK:
-				_current_question = _question_picker.get_next_question()
-			hint_visible = simulation.consume_hint()
-		elif not hint_visible:
-			hint_visible = simulation.consume_hint()
-		_combat = simulation.snapshot()
+	elif not _opening and _action_type == Constants.BattleTurnType.PLAYER_ATTACK:
+		_current_question = _question_picker.get_next_question()
 	_view = _combat.snapshot()
 	player.show_health(_view.player.health)
 	if _view.player.pet != null:
@@ -499,7 +488,9 @@ func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
 	else:
 		var fighter: BattleFighter = _fighter(used.source_slot)
 		fighter.punch(_skill_duration(used) if used.source_slot == Constants.BATTLE_PET_SLOT else Constants.IMPACT_DURATION)
-		if not used.skill.ranged:
+		if used.skill.has_effect(SkillEffectData.Kind.SUMMON):
+			AM.play_battle_sfx(Constants.Sfx.SKILL_SUPPORT)
+		elif not used.skill.ranged:
 			AM.play_battle_sfx(Constants.Sfx.DASH)
 
 
@@ -723,7 +714,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.SPAWN)
-	if change.slot == Constants.BATTLE_PET_SLOT and data.arrival_particle != null:
+	if data.arrival_particle != null and (change.slot == Constants.BATTLE_PET_SLOT or change.source_slot >= 0):
 		_show_particles(rising_particles, data.arrival_particle, fighter.effect_position())
 	_show_statuses()
 
@@ -748,19 +739,18 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 func _show_statuses() -> void:
 	var actor: BattleCombatantState = _view.player
 	player.show_statuses(actor.shield_amount(false), 0, actor.status_turns(SkillEffectData.Kind.REFLECT, false),
-		actor.status_turns(SkillEffectData.Kind.HINT, false) + int(hint_visible),
 		actor.status_turns(SkillEffectData.Kind.BURN, false), actor.status_turns(SkillEffectData.Kind.POISON, false))
 	player.show_timed_statuses(actor.timed_statuses())
 	if actor.pet != null:
 		pet_visual.show_statuses(actor.pet.shield_amount(false), actor.pet.status_turns(SkillEffectData.Kind.FREEZE, false),
-			actor.pet.status_turns(SkillEffectData.Kind.REFLECT, false), actor.pet.status_turns(SkillEffectData.Kind.HINT, false),
+			actor.pet.status_turns(SkillEffectData.Kind.REFLECT, false),
 			actor.pet.status_turns(SkillEffectData.Kind.BURN, false), actor.pet.status_turns(SkillEffectData.Kind.POISON, false))
 		pet_visual.show_timed_statuses(actor.pet.timed_statuses())
 	for slot: int in enemies.size():
 		var enemy: BattleCombatantState = _view.enemies[slot]
 		if enemy.data == null:
 			continue
-		enemies[slot].show_statuses(0, actor.status_turns(SkillEffectData.Kind.FREEZE, false), 0, 0,
+		enemies[slot].show_statuses(0, actor.status_turns(SkillEffectData.Kind.FREEZE, false), 0,
 			enemy.status_turns(SkillEffectData.Kind.BURN, false), enemy.status_turns(SkillEffectData.Kind.POISON, false))
 		enemies[slot].show_timed_statuses(enemy.timed_statuses())
 

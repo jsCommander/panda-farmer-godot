@@ -95,7 +95,7 @@ id = "q_cb5225335d0d69042117"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
-text = "Что помогает птице летать?"
+text = "Чем птица машет в полёте?"
 correct_answer = "Wings"
 id = "q_62ac63c0c1bb357f128d"
 

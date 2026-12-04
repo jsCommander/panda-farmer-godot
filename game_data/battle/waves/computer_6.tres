@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/processor.tres" id="processor"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/transistor.tres" id="transistor"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/vacuum_tube.tres" id="tube"]
+[resource]
+script = ExtResource("data")
+enemies = Array[ExtResource("enemy")]([ExtResource("transistor"), ExtResource("processor"), ExtResource("tube"), ExtResource("processor"), ExtResource("transistor"), ExtResource("processor")])

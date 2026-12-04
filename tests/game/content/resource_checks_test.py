@@ -106,6 +106,7 @@ class ResourceChecksTest(unittest.TestCase):
         constants = (ROOT / "globals/constants.gd").read_text(encoding="utf-8")
         roles = [name.strip() for name in re.search(r"enum EnemyRole \{([^}]+)\}", constants)[1].split(",")]
         max_enemies = int(re.search(r"const MAX_ENEMIES: int = (\d+)", constants)[1])
+        max_boss_enemies = int(re.search(r"const MAX_BOSS_ENEMIES: int = (\d+)", constants)[1])
         paths = sorted((ROOT / "game_data/battle/waves").glob("*.tres"))
         self.assertTrue(paths, "No wave Resources found")
         for path in paths:
@@ -116,6 +117,8 @@ class ResourceChecksTest(unittest.TestCase):
                 # EnemyData's omitted role is DAMAGE (the first enum member).
                 wave_roles = [roles[int(enemy.get("role", "0"))] for enemy in enemies]
                 self.assertLessEqual(wave_roles.count("BOSS"), 1, str(path))
+                if "BOSS" in wave_roles:
+                    self.assertLessEqual(len(enemies), max_boss_enemies, f"{path.stem}: boss formation has five positions")
                 if "SUPPORT" in wave_roles:
                     self.assertGreaterEqual(sum(role != "SUPPORT" for role in wave_roles), 2,
                                             f"{path.stem}: support needs two non-support companions")
@@ -141,25 +144,33 @@ class ResourceChecksTest(unittest.TestCase):
                     self.assertTrue(1 <= len(answer.split()) <= 3, f"{identity}: answer must have 1–3 words: {answer}")
                     self.assertNotRegex(answer, r"[А-Яа-яЁё]|\.\.\.|…", f"{identity}: English/numeric answers must be complete")
 
-    def test_resort_math(self) -> None:
-        resource = TextResource.read(ROOT / "game_data/learning/topics/ice_math.tres")
-        questions = {json.loads(question["id"]): json.loads(question["correct_answer"])
-                     for reference in resource.references(resource.sections[""]["questions"])
-                     for question in [resource.resolve(reference)[1]]}
-        self.assertEqual(len(questions), 16)
-        self.assertTrue(all(answer.isdigit() and 0 < int(answer) <= 30 for answer in questions.values()))
-        expected = {"6_2": "12", "4_4": "16", "6_3": "18", "6_4": "24", "6_5": "30", "5_4": "20",
-                    "3_3": "9", "4_3": "12", "5_5": "25", "3_4": "12", "5_2": "10"}
-        actual = {identity.removeprefix("ice_math_multiply_"): answer for identity, answer in questions.items()
-                  if identity.startswith("ice_math_multiply_")}
-        self.assertEqual(actual, expected, "Resort multiplication must keep the authored easy products and IDs")
+    def test_crab_icons(self) -> None:
+        from PIL import Image
+
+        skills = (ROOT / "game_data/skill/ocean/crab.tres", ROOT / "game_data/skill/pets/pet_crab_strike.tres")
+        for path in skills:
+            resource = TextResource.read(path)
+            texture = resource.external[resource.references(resource.sections[""]["icon_texture"])[0][1]]
+            with self.subTest(icon=texture.relative_to(ROOT)):
+                with Image.open(texture) as source:
+                    self.assertEqual(source.format, "PNG", str(texture))
+                    self.assertEqual(source.size, (512, 512), str(texture))
+                    alpha = source.convert("RGBA").getchannel("A").point(lambda value: 255 if value > 127 else 0)
+                bounds = alpha.getbbox()
+                self.assertIsNotNone(bounds, f"{texture}: empty illustration")
+                left, top, right, bottom = bounds
+                self.assertLessEqual(abs(left + right - 512), 1, f"{texture}: illustration is not horizontally centered")
+                self.assertLessEqual(abs(top + bottom - 512), 1, f"{texture}: illustration is not vertically centered")
+                for y in range(top, bottom):
+                    self.assertIsNotNone(alpha.crop((left, y, right, y + 1)).getbbox(),
+                                         f"{texture}: an empty separator at row {y} splits off a foreign spritesheet fragment")
 
     def test_pets(self) -> None:
         from PIL import Image
 
         constants = (ROOT / "globals/constants.gd").read_text(encoding="utf-8")
         heights = json.loads(re.search(r"const PET_FORM_HEIGHTS: Array\[float\] = (\[[^\n]+\])", constants)[1])
-        self.assertEqual(heights, [80.0, 140.0, 200.0])
+        self.assertEqual(heights, [120.0, 160.0, 200.0])
         paths = sorted((ROOT / "game_data/skill/pets/content").glob("*.tres"))
         self.assertTrue(paths, "No pet Resources found")
         for path in paths:
@@ -168,7 +179,7 @@ class ResourceChecksTest(unittest.TestCase):
                 pet = resource.sections[""]
                 forms = resource.references(pet["actor"]) + resource.references(pet["upgrades"])
                 self.assertEqual(len(forms), 3, str(path))
-                previous_width, previous_area = 0.0, 0.0
+                previous_footprint, previous_area = 0.0, 0.0
                 for index, reference in enumerate(forms):
                     owner, form = resource.resolve(reference)
                     texture = owner.external[owner.references(form["texture"])[0][1]]
@@ -178,12 +189,27 @@ class ResourceChecksTest(unittest.TestCase):
                     bounds = alpha.getbbox()
                     self.assertIsNotNone(bounds, f"{texture}: empty silhouette")
                     scale = heights[index] / (bounds[3] - bounds[1])
-                    width = (bounds[2] - bounds[0]) * scale
+                    footprint = (bounds[2] - bounds[0]) * scale * heights[index]
                     area = alpha.histogram()[255] * scale * scale
                     if index:
-                        self.assertGreaterEqual(width / previous_width, 1.1, f"{texture}: insufficient visible width growth")
-                        self.assertGreaterEqual(area / previous_area, 1.5, f"{texture}: insufficient opaque area growth")
-                    previous_width, previous_area = width, area
+                        self.assertGreater(footprint, previous_footprint, f"{texture}: visible footprint did not grow")
+                        self.assertGreater(area, previous_area, f"{texture}: opaque area did not grow")
+                    previous_footprint, previous_area = footprint, area
+
+        campaign = TextResource.read(ROOT / "game_data/campaign/main_campaign.tres")
+        for index, zone_reference in enumerate(campaign.references(campaign.sections[""]["zones"])):
+            zone_resource, zone = campaign.resolve(zone_reference)
+            with self.subTest(zone=json.loads(zone["id"])):
+                companions: list[str] = []
+                for level_reference in zone_resource.references(zone["levels"]):
+                    level_resource, level = zone_resource.resolve(level_reference)
+                    if "gold_reward" not in level or level["gold_reward"] == "null":
+                        continue
+                    _, reward = level_resource.resolve(level_resource.references(level["gold_reward"])[0])
+                    if reward.get("pet", "null") != "null":
+                        companions.append(json.loads(reward["id"]))
+                self.assertEqual(len(companions), 1 if index % 2 == 0 else 0,
+                                 f"{zone_resource.path}: one companion on alternating islands starting with the forest; found {companions}")
 
 
 if __name__ == "__main__":

@@ -79,7 +79,7 @@ correct_answer = "15"
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lab_math_subtract_containers"
-text = "Было 18 пустых контейнеров. Шесть убрали в шкаф. Сколько осталось?"
+text = "На столе было 18 пустых контейнеров. Шесть убрали в шкаф. Сколько осталось на столе?"
 correct_answer = "12"
 [resource]
 script = ExtResource("data")

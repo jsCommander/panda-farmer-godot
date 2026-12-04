@@ -63,6 +63,49 @@ func _run() -> void:
 			tests.check(story.battle.state == Constants.BattleState.VICTORY, "The full readable answer is accepted through its real button")
 		)
 
+		await tests.it("keeps summoned guards in the five unchanged boss formation positions", func() -> void:
+			PD.player.max_health = 30
+			PD.player.strength = 24
+			story.refresh_player()
+			var data: CampaignLevelData = DR.level_by_id("computer_boss").duplicate() as CampaignLevelData
+			data.waves = [data.waves[2]]
+			await story.start_battle(data)
+			tests.check(story.battle.alive_count() == 5, "The authored wave opens with the boss and four subagents before any mistake")
+			await story.capture("claude-authored-opening-subagents")
+			await story.answer()
+			for guard_action: int in 3:
+				await story.answer(false)
+				tests.check(story.battle.alive_count() == 4, "Guard actions preserve the vacant position until the boss's queued turn")
+			var before_summon: int = story.battle.player_health
+			await story.answer(false)
+			tests.check(story.battle.player_health == before_summon and not story.battle_ui.has_node("PlayerDetailsSlot"),
+				"The summon is not also an attack and leaves no duplicate status panel under the wallet")
+			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_data(5) == null
+				and not story.battle.enemies[5].is_visible_in_tree(),
+				"The boss's summon skill fills four existing guard positions without activating a sixth fighter")
+			var bodies: Array[Rect2] = []
+			var health: Array[Rect2] = []
+			var positions: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000), Vector2(1070, 630),
+				Vector2(1070, 1000), Vector2(1540, 950)]
+			for index: int in 5:
+				var fighter: BattleFighter = story.battle.enemies[index]
+				tests.check(fighter.home_position == positions[index], "The authored boss and guard positions remain unchanged")
+				var rig: IllustratedRig = fighter.visual.get_child(0) as IllustratedRig
+				var bounds: Rect2 = rig.artwork.get_global_transform_with_canvas() * Rect2(rig.artwork.texture.get_image().get_used_rect())
+				for previous: Rect2 in bodies:
+					tests.check(not bounds.intersects(previous), "Summoned silhouettes do not overlap an existing fighter or the boss")
+				for control: Control in [story.battle_ui.question_panel, story.battle_ui.answers]:
+					tests.check(not bounds.intersects(control.get_global_rect()), "Every fighter stays below the learning controls")
+				bodies.append(bounds)
+				health.append(fighter.health_display.get_global_rect())
+			for index: int in health.size():
+				for other: int in health.size():
+					if index != other:
+						tests.check(not health[index].intersects(health[other]) and not health[index].intersects(bodies[other]),
+							"Each health display stays separate from every other fighter and health display")
+			await story.capture("claude-five-fighter-formation")
+		)
+
 		await tests.it("shows full locked lesson details with a prerequisite instead of Play", func() -> void:
 			await story.open_map()
 			var before: Dictionary = PD.serialize()
@@ -106,13 +149,13 @@ func _run() -> void:
 					and card.rewards_section.get_global_rect().encloses(rewards_title.get_global_rect()),
 					"A distinct Rewards section has its heading after the description and above the reward, before the lock alert")
 				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
-				tests.check(reward.reward_name.text == "Лечение"
+				tests.check(reward.reward_name.text == DR.skills["common_heal"].display_name
 					and reward.artwork.texture == DR.skills["common_heal"].icon_texture
 					and reward.artwork.material == LevelReward.CONCEALED
 					and reward.artwork.custom_minimum_size == Vector2(192, 192)
 					and reward.reward_name.get_theme_font_size("font_size") == 40
 					and reward.get_child_count() == 2 and not reward.requirement.visible
-					and reward.accessibility_name == "Лечение",
+					and reward.accessibility_name == DR.skills["common_heal"].display_name,
 					"The unearned skill shows only a black silhouette and its name, without price, shop or requirement text")
 				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
 					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
@@ -185,7 +228,7 @@ func _run() -> void:
 			await story.open_map()
 			var forest: MapIsland = story.map_canvas.get_node("Forest") as MapIsland
 			var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			var final_island: MapIsland = story.map_canvas.get_node("DemonZoo") as MapIsland
+			var final_island: MapIsland = story.map_canvas.get_node("Computer") as MapIsland
 			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 			tests.check(story.marker("forest_boss").state == Constants.LevelState.COMPLETED
@@ -219,12 +262,14 @@ func _run() -> void:
 				and sea.get_global_rect().has_point(to_world * visible.position)
 				and sea.get_global_rect().has_point(to_world * visible.end),
 				"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
-			await story.select_level("demon_zoo_boss")
-			tests.check(PD.selected_level_id == "demon_zoo_boss" and PD.campaign.last_level_id == "demon_zoo_boss"
-				and story.map_ui.level_card.level_title.text == DR.level_by_id("demon_zoo_boss").display_name,
+			await story.select_level("computer_boss")
+			tests.check(PD.selected_level_id == "computer_boss" and PD.campaign.last_level_id == "computer_boss"
+				and story.map_ui.level_card.level_title.text == DR.level_by_id("computer_boss").display_name,
 				"The final island remains selectable after a long horizontal scroll")
 			await story.click(story.map_ui.level_card.close_button)
-			await story.capture("map-demon-zoo-arrival")
+			await story.capture("map-computer-arrival")
+			await _pan_map_to(final_island.get_global_rect().get_center())
+			await story.capture("map-computer-overview")
 		)
 
 		await tests.it("follows the authored sea route in both directions", func() -> void:
@@ -272,14 +317,15 @@ func _run() -> void:
 			await story.open_map()
 			await story.open_shop()
 			var catalog: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
-			var headings: Array[String] = []
+			var previous_rarity: int = -1
 			for child: Node in catalog.get_children():
 				var group: CatalogGroup = child as CatalogGroup
-				headings.append(group.heading.text)
+				var rarity: int = Constants.RARITY_NAMES.find(group.heading.text)
 				tests.check(group.visible and group.entries.columns == 4,
 					"Equipment rarity groups are populated and retain the four-column layout")
-			tests.check(headings == ["Обычный", "Необычный", "Редкий", "Эпический"],
-				"The equipment catalog groups by ascending rarity and omits empty legendary and mythic groups")
+				tests.check(rarity > previous_rarity and group.entries.get_child_count() > 0,
+					"Equipment groups follow ascending rarity and omit empty categories")
+				previous_rarity = rarity
 			var tile: CatalogTile = await story.select_item("rootbreaker")
 			var copies: Array[CatalogTile] = catalog.entry_tiles("rootbreaker")
 			tests.check(copies.size() == 1
@@ -308,13 +354,15 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
-			var skill_headings: Array[String] = []
+			previous_rarity = -1
 			for child: Node in loadout.skill_catalog.get_children():
 				var group: CatalogGroup = child as CatalogGroup
-				skill_headings.append(group.heading.text)
-			tests.check(skill_headings == ["Обычный", "Необычный", "Редкий", "Эпический"]
-				and not loadout.skill_catalog.has_entry("common_heal"),
-				"The eleven-zone skill catalog uses the same four rarity tiers as equipment and offers only the selected slot's category")
+				var rarity: int = Constants.RARITY_NAMES.find(group.heading.text)
+				tests.check(rarity > previous_rarity and group.entries.get_child_count() > 0,
+					"Skill groups follow ascending rarity and omit empty categories")
+				previous_rarity = rarity
+			tests.check(not loadout.skill_catalog.has_entry("common_heal"),
+				"The attack catalog excludes support cards rather than mixing incompatible slots")
 			var skill_tile: CatalogTile = await story.select_skill(loadout, "Едкий бульон")
 			tests.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
 				and (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
@@ -331,15 +379,15 @@ func _run() -> void:
 			tests.check((quarantine.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
 				and (quarantine.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
 				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and loadout.skill_stats.get_child_count() == 6
-				and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×4 = 20"
+				and loadout.skill_stats.get_child_count() == 5
+				and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×4.8 = 24"
 				and loadout.skill_action.text == "Купить за 3752" and loadout.skill_action.disabled,
-				"The laboratory ultimate is epic, with a purple frame and six effects priced below its 4000-point budget")
+				"The laboratory ultimate is epic, with a purple frame and five effects priced below its 4000-point budget")
 			await story.capture("rarity-catalog-epic-ultimate")
 			loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
 			await story.frames()
 			tests.check(loadout.skill_scroll.get_global_rect().encloses(loadout.skill_action.get_global_rect()),
-				"The single skill scroll reaches the purchase control below all six epic ultimate effects")
+				"The single skill scroll reaches the purchase control below all five epic ultimate effects")
 			await story.capture("rarity-catalog-epic-ultimate-price")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
 			tests.check(loadout.skill_catalog.entry_tiles("common_heal").size() == 1
@@ -517,7 +565,7 @@ func _run() -> void:
 		)
 
 		await tests.it("explains encountered enemies without revealing unknown skills", func() -> void:
-			PD.campaign.encountered_enemy_ids.append("forest_stump")
+			PD.campaign.encountered_enemy_ids.append_array(["forest_stump", "computer_boss_1"])
 			await story.open_map()
 			var before: Dictionary = PD.serialize()
 			await story.click(story.map_ui.codex_button)
@@ -573,6 +621,28 @@ func _run() -> void:
 			await story.capture("codex-two-column-skill-card")
 			var entries: VBoxContainer = codex.get_node("%Entries") as VBoxContainer
 			var catalog: ScrollContainer = codex.get_node("%Catalog") as ScrollContainer
+			var summoner: CatalogTile
+			for node: Node in entries.find_children("*", "Button", true, false):
+				var tile: CatalogTile = node as CatalogTile
+				if tile != null and tile.accessibility_name == DR.enemies["computer_boss_1"].display_name:
+					summoner = tile
+					break
+			if tests.check(summoner != null, "The encountered summoner has a real codex entry"):
+				catalog.ensure_control_visible(summoner)
+				await story.frames()
+				await story.click(summoner)
+				var summon_card: SkillDescription = skills.get_child(0) as SkillDescription
+				var summon_effect: SkillEffectRow = summon_card.skill_stats.get_child(0) as SkillEffectRow
+				tests.check(skills.get_child_count() == 1 and summon_card.skill_stats.get_child_count() == 1
+					and summon_card.title.text == "Призыв сабагентов"
+					and summon_effect.formula.parameter_value.text == "4"
+					and summon_effect.description.text == "Призывает до 4 союзников на свободные места: Мини-Клод · Искра. Живых бойцов не заменяет.",
+					"The codex explains the enemy's real summon instead of a pet or removed attack")
+				entry_scroll.ensure_control_visible(summon_card)
+				await story.frames()
+				tests.check(summon_effect.get_global_rect().encloses(summon_effect.description.get_global_rect()),
+					"The complete summon description fits inside its ordinary effect card")
+				await story.capture("codex-enemy-summon")
 			var concealed: CatalogTile
 			for node: Node in entries.find_children("*", "Button", true, false):
 				if node is not CatalogTile:
@@ -654,7 +724,7 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
-			await story.select_skill(loadout, "Пробивающий удар")
+			await story.select_skill(loadout, DR.skills["warrior_armor_piercing_strike"].display_name)
 			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var debuff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(loadout.skill_stats.get_child_count() == 3 and debuff.formula.parameter_value.text == "−40%"
@@ -677,17 +747,17 @@ func _run() -> void:
 				and magic_buff.description.text == "Повышает интеллект у себя на 2 атаки.",
 				"The second magical-shield effect buffs the magic stat instead of showing a separate damage bonus")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
-			await story.select_skill(loadout, "Фаербол")
-			var fire: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
-			var burn: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
-			tests.check(fire.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
-				and burn.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
-				and fire.effect_icon.texture == preload("res://assets/battle/icons/skills/fireball.png")
-				and burn.effect_icon.texture == fire.effect_icon.texture
-				and fire.description.text == "Наносит огненный урон одному врагу."
-				and burn.description.text == "Наносит огненный урон одному врагу каждый ход. Действует 2 хода.",
-				"Fire hit and burn use the flame symbol above intellect calculations and describe immediate versus periodic damage")
-			await story.select_skill(loadout, "Едкие споры")
+			await story.select_skill(loadout, DR.skills["mage_fireball"].display_name)
+			var nettle: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
+			var sting: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(nettle.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and sting.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
+				and nettle.effect_icon.texture == preload("res://assets/battle/icons/stats/magical_damage.png")
+				and sting.effect_icon.texture == nettle.effect_icon.texture
+				and nettle.description.text == "Наносит магический урон одному врагу."
+				and sting.description.text == "Наносит магический урон одному врагу каждый ход. Действует 2 хода.",
+				"Nettle hit and sting use their authored magical symbol above intellect calculations and distinguish immediate from periodic damage")
+			await story.select_skill(loadout, DR.skills["poisoner_caustic_spores"].display_name)
 			var hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var poison: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(hit.description.text == "Наносит физический урон всем врагам." and hit.formula.parameter_value.text == "×0.2 = 1"
@@ -715,21 +785,21 @@ func _run() -> void:
 				and magic_hit.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
 				and magic_hit.description.text == "Наносит магический урон одному врагу.",
 				"Collapse distinguishes magical damage from the intellect icon used by its source calculation")
-			await story.select_skill(loadout, "Вихрь клинков")
+			await story.select_skill(loadout, DR.skills["warrior_blade_whirlwind"].display_name)
 			var bleeding: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(bleeding.effect_icon.texture == preload("res://assets/battle/icons/damage/bleeding.png")
 				and bleeding.effect_icon.texture != preload("res://assets/battle/icons/skills/poison.png")
 				and bleeding.formula.icon.texture == preload("res://assets/battle/icons/stats/strength.png")
 				and bleeding.description.text == "Наносит урон кровотечением всем врагам каждый ход. Действует 2 хода.",
 				"Bleeding has a red drop, not the poison symbol, and retains its physical source stat")
-			await story.select_skill(loadout, "Ледяной шторм")
+			await story.select_skill(loadout, DR.skills["mage_ice_storm"].display_name)
 			var wave: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var freeze: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(wave.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
-				and freeze.effect_icon.texture == preload("res://assets/battle/icons/skills/ice.png")
+				and freeze.effect_icon.texture == preload("res://assets/battle/effects/particles/water_splash.png")
 				and not freeze.formula.icon.visible
 				and freeze.description.text == "Отменяет следующие атаки врагов.",
-				"Ice is reserved for the separate freeze effect; its damage entry uses water and no fake freeze scaling")
+				"The whirlpool uses water for damage and its authored current icon for cancellation without fake stat scaling")
 			tests.check(absf(freeze.formula.parameter_value.get_global_rect().get_center().x
 				- freeze.get_global_rect().get_center().x) <= 1.0,
 				"An unscaled effect also centers its calculation when there is no source-stat icon")
@@ -790,7 +860,7 @@ func _run() -> void:
 			loadout.skill_scroll.ensure_control_visible(buff)
 			await story.frames()
 			await story.capture("pet-skill-all-effects")
-			await story.select_skill(loadout, "Первый помощник")
+			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
 			var heal: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(pet_card.title.text == "Забота Ростка"
 				and not pet_card.art_section.visible
@@ -824,7 +894,7 @@ func _run() -> void:
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
 			await story.click(loadout.slots[attack_index])
-			await story.select_skill(loadout, "Молния")
+			await story.select_skill(loadout, DR.skills["mage_lightning"].display_name)
 			tests.check(loadout.skill_scroll.is_ancestor_of(loadout.skill_name)
 				and loadout.skill_scroll.is_ancestor_of(loadout.skill_icon)
 				and loadout.skill_scroll.is_ancestor_of(loadout.skill_stats)

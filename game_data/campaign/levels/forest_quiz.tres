@@ -12,7 +12,7 @@
 
 [ext_resource type="Resource" path="res://game_data/learning/topics/forest_quiz.tres" id="topic"]
 
-[ext_resource type="Resource" path="res://game_data/skill/common/basic_summon.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/sprout.tres" id="gold_reward"]
 
 [resource]
 script = ExtResource("level")

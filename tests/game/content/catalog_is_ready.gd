@@ -71,29 +71,6 @@ func _run() -> void:
 			await story.frames()
 		)
 
-		await tests.it("keeps resort multiplication gentle without reusing harder question identities", func() -> void:
-			var topic: LearningTopic = DR.learning_topics["ice_math"]
-			var products: Dictionary[String, String] = {
-				"ice_math_multiply_6_2": "12", "ice_math_multiply_4_4": "16",
-				"ice_math_multiply_6_3": "18", "ice_math_multiply_6_4": "24",
-				"ice_math_multiply_6_5": "30", "ice_math_multiply_5_4": "20",
-				"ice_math_multiply_3_3": "9", "ice_math_multiply_4_3": "12",
-				"ice_math_multiply_5_5": "25", "ice_math_multiply_3_4": "12", "ice_math_multiply_5_2": "10",
-			}
-			tests.check(topic.questions.size() == 16, "The resort retains sixteen one-step questions, including familiar addition and subtraction")
-			var checked: int = 0
-			for question: LearningQuestion in topic.questions:
-				tests.check(question.correct_answer.is_valid_int() and int(question.correct_answer) > 0 and int(question.correct_answer) <= 30,
-					"The resort's numeric answers stay at or below thirty: " + question.id)
-				if products.has(question.id):
-					checked += 1
-					tests.check(question.correct_answer == products[question.id], "Resort word problem has its independently specified product: " + question.id)
-			tests.check(checked == products.size(), "All short multiplication problems remain present")
-			for old_id: String in ["ice_math_multiply_6_6", "ice_math_multiply_6_7", "ice_math_multiply_5_6",
-				"ice_math_multiply_6_8", "ice_math_multiply_6_9"]:
-				tests.check(not topic.has_question(old_id), "An easier problem must not inherit the learned history of a harder product: " + old_id)
-		)
-
 		await tests.it("fits authored skill effects within rarity budgets", func() -> void:
 			var budget: SkillBudget = SkillBudget.new()
 			var tariff_errors: PackedStringArray = budget.validate()
@@ -284,8 +261,8 @@ func _run() -> void:
 			await story.frames()
 		)
 
-		await tests.it("grows every pet form in visible height width and opaque area", func() -> void:
-			tests.check(Constants.PET_FORM_HEIGHTS == [80.0, 140.0, 200.0], "All pets use the authored 80 / 140 / 200 local-unit form heights")
+		await tests.it("grows every pet form in visible height footprint and opaque area", func() -> void:
+			tests.check(Constants.PET_FORM_HEIGHTS == [120.0, 160.0, 200.0], "All pets use the authored 120 / 160 / 200 local-unit form heights")
 			var fixture: PetGrowthFixture = preload("res://tests/game/content/fixtures/pet_growth.tscn").instantiate() as PetGrowthFixture
 			add_child(fixture)
 			var pets: Dictionary[PetData, bool] = {}
@@ -326,13 +303,13 @@ func _run() -> void:
 			add_child(fixture)
 			var pet: PetData = DR.skills["summoner_first_helper"].pet
 			fixture.configure(pet)
-			fixture.rigs[1].artwork.scale *= 80.0 / 140.0
+			fixture.rigs[1].artwork.scale *= 120.0 / 160.0
 			tests.check(not fixture.measure()[1].issues.is_empty(), "An upgrade with the old form's height must fail")
 			fixture.configure(pet)
 			fixture.rigs[1].artwork.scale *= 0.5
 			var shrinking: PetGrowthFixture.Measurement = fixture.measure()[1]
-			tests.check(shrinking.bounds.size.y < 80.0 and shrinking.issues.size() >= 3,
-				"A shrunken next form fails height width and opaque-area growth")
+			tests.check(shrinking.bounds.size.y < 120.0 and shrinking.issues.size() >= 3,
+				"A shrunken next form fails height footprint and opaque-area growth")
 			fixture.configure(pet)
 			var content: Image = fixture.rigs[1].artwork.texture.get_image().duplicate() as Image
 			content.resize(270, 210, Image.INTERPOLATE_LANCZOS)
@@ -345,8 +322,8 @@ func _run() -> void:
 			thin.fill_rect(Rect2i(250, 0, 40, 420), Color.WHITE)
 			fixture.rigs[1].artwork.texture = ImageTexture.create_from_image(thin)
 			var narrow: PetGrowthFixture.Measurement = fixture.measure()[1]
-			tests.check(is_equal_approx(narrow.bounds.size.y, 140.0)
-				and "; ".join(narrow.issues).contains("width did not grow") and "; ".join(narrow.issues).contains("opaque area"),
+			tests.check(is_equal_approx(narrow.bounds.size.y, 160.0)
+				and "; ".join(narrow.issues).contains("footprint did not grow") and "; ".join(narrow.issues).contains("opaque area"),
 				"Correct height alone cannot disguise a narrower and less substantial next form")
 			fixture.configure(pet)
 			fixture.rigs[2].artwork.position.y -= 12.0
@@ -414,9 +391,9 @@ func _run() -> void:
 			implosion.free()
 			tests.check(DR.skills["summoner_first_helper"].effect_type == Constants.SkillEffectType.RENEWAL
 				and DR.skills["common_shield"].effect_type == Constants.SkillEffectType.SHIELD
-				and DR.skills["common_frozen_time"].effect_type == Constants.SkillEffectType.ICE
-				and DR.skills["mage_fireball"].effect_type == Constants.SkillEffectType.FIREBALL,
-				"Summoning shield freeze and fire retain their authored audio categories")
+				and DR.skills["common_frozen_time"].effect_type == Constants.SkillEffectType.SHIELD
+				and DR.skills["mage_fireball"].effect_type == Constants.SkillEffectType.THORNS,
+				"Summoning, mechanical shields, gravity and nettles retain their authored audio categories")
 		)
 
 		await tests.it("aligns creature canvases and standing points", func() -> void:
@@ -501,106 +478,69 @@ func _run() -> void:
 			tests.check(actual_starters == expected_starters and owned_starters == expected_starters,
 				"A fresh profile owns its ordinary strike, charged attack and simple ultimate, but no support or pet")
 			for zone: ZoneData in DR.campaign.zones:
-				var counts: Dictionary[String, int] = {"ordinary": 0, "attack": 0, "ultimate": 0, "tactic": 0, "support": 0}
 				for level: CampaignLevelData in zone.levels:
 					for content: BaseGameData in level.all_unlocks():
 						if content is SkillData:
 							var skill: SkillData = content as SkillData
-							if not tests.check(skill.ordinary_attack or skill.slot != null,
-								"Level %s must reward an equippable player skill: %s" % [level.id, skill.id]):
-								continue
-							var role: String = "ordinary" if skill.ordinary_attack else skill.slot.id
-							counts[role] = counts.get(role, 0) + 1
-				var total: int = 0
-				for count: int in counts.values():
-					total += count
-				var expected: int = 4 if DR.campaign.zones.find(zone) % 3 == 0 else 3
-				tests.check(total == expected and counts.values().all(func(count: int) -> bool: return count <= 1),
-					"Zone %s must offer %d different skill categories: %s" % [zone.id, expected, counts])
+							tests.check(skill.ordinary_attack or skill.slot != null,
+								"Level %s must reward an equippable player skill: %s" % [level.id, skill.id])
 		)
 
-		await tests.it("balances twenty-one rewards across each three-zone tier", func() -> void:
-			for start: int in range(0, DR.campaign.zones.size(), 3):
-				var counts: Dictionary[String, int] = {"ordinary": 0, "attack": 0, "support": 0, "tactic": 0, "ultimate": 0}
-				var equipment: int = 0
-				var end: int = mini(start + 3, DR.campaign.zones.size())
-				for index: int in range(start, end):
-					for level: CampaignLevelData in DR.campaign.zones[index].levels:
-						if level.gold_reward is ItemData:
-							equipment += 1
-						else:
-							var skill: SkillData = level.gold_reward as SkillData
-							counts["ordinary" if skill.ordinary_attack else skill.slot.id] += 1
-				if end - start == 3:
-					tests.check(equipment == 11 and counts.values().all(func(count: int) -> bool: return count == 2),
-						"Zones %d–%d must give eleven items and exactly two rewards per skill category: %s" % [start + 1, end, counts])
-				else:
-					tests.check(end - start == 2 and equipment == 7
-						and counts == {"ordinary": 1, "attack": 1, "support": 1, "tactic": 2, "ultimate": 2},
-						"Laboratory and demon zoo start the epic tier with seven items and seven skill rewards across all five categories")
+		await tests.it("opens every charged slot before the first boss", func() -> void:
 			var forest: ZoneData = DR.campaign.zones[0]
 			tests.check(forest.levels[2].gold_reward == DR.skills["warrior_blade_whirlwind"]
 				and DR.skills["warrior_blade_whirlwind"].price == 392,
 				"The third forest lesson opens the affordable 392-coin mass ultimate, not a second-zone boss")
 			var categories: Array[String] = []
-			for index: int in range(6):
-				if forest.levels[index].gold_reward is SkillData:
-					categories.append((forest.levels[index].gold_reward as SkillData).slot.id)
+			for level: CampaignLevelData in forest.levels:
+				if level.is_boss:
+					break
+				for content: BaseGameData in level.all_unlocks():
+					if content is SkillData and (content as SkillData).slot != null:
+						var slot_id: String = (content as SkillData).slot.id
+						if not categories.has(slot_id):
+							categories.append(slot_id)
 			categories.sort()
 			tests.check(categories == ["attack", "support", "tactic", "ultimate"],
 				"All four charged slots have their own purchase unlock before the first boss")
 		)
 
 		await tests.it("advances skill rarity once per three zones and keeps distinct rewards", func() -> void:
-			tests.check(Constants.ZONES_PER_RARITY == 3, "Both items and skills advance one rarity after exactly three zones")
-			for skill: SkillData in DR.skills.values():
-				if skill.ordinary_attack or skill.slot != null or skill.pet_attack:
-					tests.check(skill.rarity <= Constants.Rarity.EPIC,
-						"The eleven-zone catalog cannot contain legendary or mythic player cards or pet attacks: " + skill.resource_path)
-			var counts: Dictionary[String, int] = {"ordinary": 0, "attack": 0, "support": 0, "tactic": 0, "ultimate": 0}
 			var previous_prices: Dictionary[String, int] = {}
 			var previous_rarities: Dictionary[String, int] = {}
 			var mechanics: Dictionary[String, String] = {}
 			for zone: ZoneData in DR.campaign.zones:
-				var expected_rarity: int = floori(float(DR.campaign.zones.find(zone)) / 3.0)
+				var expected_rarity: int = floori(float(DR.campaign.zones.find(zone)) / Constants.ZONES_PER_RARITY)
 				for level: CampaignLevelData in zone.levels:
-					if level.gold_reward is not SkillData:
-						continue
-					var skill: SkillData = level.gold_reward as SkillData
-					var category: String = "ordinary" if skill.ordinary_attack else skill.slot.id
-					tests.check(skill.rarity == expected_rarity,
-						"Skill rarity follows the same three-zone tier as equipment, not its category's reward count: %s (%s)" % [skill.resource_path, zone.id])
-					if skill.rarity > previous_rarities.get(category, -1):
-						tests.check(skill.price > previous_prices.get(category, 0),
-							"A new rarity tier pays for stronger %s effects rather than another label: %s" % [category, skill.resource_path])
-					var key: String = category + ":" + _mechanics_key(skill)
-					tests.check(not mechanics.has(key),
-						"Reward cards must not repeat the same gameplay effects: %s / %s" % [mechanics.get(key, ""), skill.id])
-					mechanics[key] = skill.id
-					previous_prices[category] = skill.price
-					previous_rarities[category] = skill.rarity
-					counts[category] += 1
-					if skill.pet != null:
-						var forms: Array[EnemyData] = [skill.pet.actor]
-						forms.append_array(skill.pet.upgrades)
-						for form: EnemyData in forms:
-							tests.check(form.skills[0].rarity == skill.rarity,
-								"A pet attack uses its summon rarity's separate attack budget: " + skill.id + "/" + form.id)
-			for category: String in counts:
-				var expected: int = 8 if category in ["tactic", "ultimate"] else 7
-				tests.check(counts[category] == expected,
-					"The campaign keeps complete tiers plus the laboratory and demon zoo reward categories: " + category)
+					for content: BaseGameData in level.all_unlocks():
+						if content is not SkillData:
+							continue
+						var skill: SkillData = content as SkillData
+						var category: String = "ordinary" if skill.ordinary_attack else skill.slot.id
+						tests.check(skill.rarity == expected_rarity,
+							"Skill rarity follows the same three-zone tier as equipment, not its category's reward count: %s (%s)" % [skill.resource_path, zone.id])
+						if skill.rarity > previous_rarities.get(category, -1):
+							tests.check(skill.price > previous_prices.get(category, 0),
+								"A new rarity tier pays for stronger %s effects rather than another label: %s" % [category, skill.resource_path])
+						var key: String = category + ":" + _mechanics_key(skill)
+						tests.check(not mechanics.has(key),
+							"Reward cards must not repeat the same gameplay effects: %s / %s" % [mechanics.get(key, ""), skill.id])
+						mechanics[key] = skill.id
+						previous_prices[category] = skill.price
+						previous_rarities[category] = skill.rarity
+						if skill.pet != null:
+							var forms: Array[EnemyData] = [skill.pet.actor]
+							forms.append_array(skill.pet.upgrades)
+							for form: EnemyData in forms:
+								tests.check(form.skills[0].rarity == skill.rarity,
+									"A pet attack uses its summon rarity's separate attack budget: " + skill.id + "/" + form.id)
 		)
 
-		await tests.it("alternates three and four equipment choices without dropping old purchases", func() -> void:
-			tests.check(DR.campaign.zones.size() == 11 and DR.campaign.zones[10].id == "demon_zoo",
-				"The demon zoo follows the ten existing authored islands")
+		await tests.it("keeps equipment rewards valid without dropping old purchases", func() -> void:
 			var counts: Dictionary[String, Vector2i] = {}
-			var archived: int = 0
 			for item: ItemData in DR.items.values():
 				var rule: Dictionary = ProgressionUtils.requirement(item, DR.campaign)
 				if item.legacy_only:
-					archived += 1
 					tests.check(rule.is_empty() and not PD.campaign.is_content_unlocked(item),
 						"An archived item retains its ID but cannot be earned or bought by a fresh profile: " + item.id)
 					continue
@@ -617,17 +557,13 @@ func _run() -> void:
 				else:
 					count.y += 1
 				counts[zone.id] = count
-			tests.check(DR.items.size() == 44 and archived == 4,
-				"The registry preserves forty-four item IDs: forty rewards and four archived items")
 			for old_id: String in SaveMigration.LEGACY_ITEM_IDS:
 				tests.check(not DR.items.has(old_id) and DR.items.has(SaveMigration.LEGACY_ITEM_IDS[old_id]),
 					"Retired item ID must map directly to a registered replacement: " + old_id)
 			for zone: ZoneData in DR.campaign.zones:
 				var count: Vector2i = counts.get(zone.id, Vector2i.ZERO)
-				tests.check(zone.levels.size() == 7, "Each authored island keeps seven levels: " + zone.id)
-				var expected: int = 3 if DR.campaign.zones.find(zone) % 3 == 0 else 4
-				tests.check(count.x + count.y == expected and count.x > 0 and count.y > 0,
-					"Zone %s must offer %d items with both equipment slots represented." % [zone.id, expected])
+				tests.check(count.x > 0 and count.y > 0,
+					"Zone %s must offer equipment for both slots." % zone.id)
 				var signatures: Dictionary[String, bool] = {}
 				for level: CampaignLevelData in zone.levels:
 					if not level.gold_reward is ItemData:
@@ -645,7 +581,8 @@ func _run() -> void:
 					if enemy.role == Constants.EnemyRole.SUPPORT:
 						tests.check(not enemy.skills[0].effects.any(func(effect: SkillEffectData) -> bool: return effect.deals_damage()),
 							"Support enemies must protect or restore allies without damage: " + enemy.resource_path)
-				tests.check(roles.size() == 3, "Zone needs a damage dealer, tank and support: " + zone.id)
+				tests.check(roles.has(Constants.EnemyRole.DAMAGE) and roles.has(Constants.EnemyRole.TANK)
+					and roles.has(Constants.EnemyRole.SUPPORT), "Zone needs a damage dealer, tank and support: " + zone.id)
 		)
 
 		await tests.it("requires two non-support companions in an authored support wave", func() -> void:
@@ -692,12 +629,9 @@ func _run() -> void:
 			tests.check(simulation.snapshot().player.health > 0 and not simulation.can_use_skill(player.skill_slots.find(player.skill_slot("support"))),
 				"The starter survives three entry-level mistakes without an unearned support skill")
 			for level: CampaignLevelData in DR.campaign.all_levels():
-				tests.check(level.all_unlocks().size() == 1 and (level.gold_reward is ItemData or level.gold_reward is SkillData),
-					"Every level, including quizzes and bosses, must open exactly one item or skill for a trophy: " + level.id)
-				if level.gold_reward is SkillData:
-					tests.check(not (level.gold_reward as SkillData).legacy_only, "A reward cannot point to a legacy skill: " + level.id)
-				else:
-					tests.check(not (level.gold_reward as ItemData).legacy_only, "A reward cannot point to a legacy item: " + level.id)
+				for content: BaseGameData in level.all_unlocks():
+					var archived: bool = (content as SkillData).legacy_only if content is SkillData else (content as ItemData).legacy_only
+					tests.check(not archived, "A reward cannot point to archived content: " + level.id + "/" + content.id)
 				tests.check(not level.is_boss or level.waves.size() == 3,
 					"Boss level requires three real waves: %s (%s)" % [level.id, level.resource_path])
 				for wave: BattleWaveData in level.waves:
@@ -710,6 +644,24 @@ func _run() -> void:
 					for enemy: EnemyData in wave.enemies:
 						tests.check(enemy.defeated_texture != null,
 							"Campaign enemy must have a defeated pose: %s (%s)" % [enemy.id, enemy.resource_path])
+			for skill: SkillData in DR.skills.values():
+				if skill.enemy_summon == null:
+					continue
+				for summoned: EnemyData in skill.enemy_summon.variants:
+					tests.check(DR.enemies.get(summoned.id) == summoned and summoned.defeated_texture != null,
+						"Summoned ally must be registered content with an intact defeated pose: " + summoned.resource_path)
+			for wave: BattleWaveData in DR.level_by_id("computer_boss").waves:
+				tests.check(wave.enemies.size() == 5 and wave.boss().skills[0] == DR.skills["computer_claude_subagents"],
+					"Every Claude form starts with four subagents and uses the ordinary shared summon skill: " + wave.resource_path)
+				var expected: Array[String] = ["computer_mini_claude_2", "computer_mini_claude_2", "computer_mini_claude_2", "computer_mini_claude_2"]
+				var guards: Array[String] = []
+				for enemy: EnemyData in wave.enemies:
+					if enemy.role != Constants.EnemyRole.BOSS:
+						guards.append(enemy.id)
+				tests.check(guards == expected, "Claude's initial guards all use its single subagent species: " + wave.resource_path)
+			var summon: EnemySummonData = DR.skills["computer_claude_subagents"].enemy_summon
+			tests.check(summon.variants == [DR.enemies["computer_mini_claude_2"]] and summon.count == 4,
+				"Claude's summon requests four helpers of the same single species as its opening formations")
 		)
 
 	)

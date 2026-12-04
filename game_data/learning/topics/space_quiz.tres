@@ -96,7 +96,7 @@ correct_answer = "Jupiter"
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_33a346ff41c19eaa495c"
-text = "Что даёт Земле дневной свет и тепло?"
+text = "Как называется свет, который приходит к нам от Солнца?"
 correct_answer = "Sunlight"
 
 [resource]

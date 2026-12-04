@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://o0kbdpf25y50"]
+
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/nettle_burst.png" id="art"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_fireball_1.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_fireball_2.tres" id="effect_2"]
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_after_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_after_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_hit_texture"]
+
+[resource]
+script = ExtResource("data")
+display_name = "Крапивный всплеск"
+rarity = 0
+archetypes = Array[int]([3])
+description = "Зачарованная крапива поражает одного врага. Жжение наносит магический урон ещё два хода."
+icon_texture = ExtResource("art")
+color = Color(0.46, 0.7, 0.2, 1)
+effect_type = 8
+slot = ExtResource("slot")
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])
+cast_scene = ExtResource("vfx_cast_scene")
+cast_texture = ExtResource("vfx_hit_texture")
+hit_scene = ExtResource("vfx_hit_scene")
+hit_texture = ExtResource("vfx_hit_texture")
+after_hit_scene = ExtResource("vfx_after_hit_scene")
+after_hit_texture = ExtResource("vfx_after_hit_texture")
+id = "mage_fireball"

@@ -3,13 +3,10 @@
 [ext_resource type="Script" uid="uid://dxf15mypmbb3x" path="res://components/ui/ui_battle.gd" id="1"]
 [ext_resource type="Script" uid="uid://ba2yh5pk7r83m" path="res://components/ui/panda_status/ui_panda_status_data.gd" id="3_cavhk"]
 [ext_resource type="Script" uid="uid://vcl3c7t6q6ft" path="res://components/ui/ui_battle_answers.gd" id="answers"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/effects/debuff.png" id="weakness_icon"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/stats/periodic_magical_damage.png" id="burn"]
 [ext_resource type="Script" uid="uid://b2yyjqax0vrpg" path="res://components/ui/effects/ui_coin_flight.gd" id="flight"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/ui_panda_status.tscn" id="panda_status"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/stats/periodic_physical_damage.png" id="poison"]
 [ext_resource type="Script" uid="uid://caddohf4bs8uv" path="res://components/ui/ui_battle_progress.gd" id="progress"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_battle_skill_hand.tscn" id="skill_hand"]
 
@@ -44,25 +41,6 @@ content_margin_left = 24.0
 content_margin_top = 12.0
 content_margin_right = 24.0
 content_margin_bottom = 12.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.22, 0.34, 0.25, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_color = Color(0.08, 0.17, 0.17, 0.22)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k73im"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 3
 border_width_top = 3
@@ -170,83 +148,6 @@ text = "яблоко"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="PlayerDetailsSlot" type="MarginContainer" parent="." index="6" unique_id=818547803]
-offset_left = 32.0
-offset_top = 112.0
-offset_right = 392.0
-offset_bottom = 112.0
-mouse_filter = 2
-
-[node name="PlayerDetails" type="VBoxContainer" parent="PlayerDetailsSlot" index="0" unique_id=2111513997]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 18
-
-[node name="AilmentsPanel" parent="PlayerDetailsSlot/PlayerDetails" index="0" unique_id=799923295 instance=ExtResource("backplate")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_k73im")
-content_padding = Vector2(18, 8)
-
-[node name="PlayerAilments" type="HBoxContainer" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel" index="0" unique_id=1890306586]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="PoisonStatus" type="HBoxContainer" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="0" unique_id=1126456918]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/PoisonStatus" index="0" unique_id=1689453584]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("poison")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="PoisonCount" type="Label" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/PoisonStatus" index="1" unique_id=650050823]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-
-[node name="BurnStatus" type="HBoxContainer" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="1" unique_id=360368082]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/BurnStatus" index="0" unique_id=845431951]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("burn")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="BurnCount" type="Label" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/BurnStatus" index="1" unique_id=2141318587]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-
-[node name="WeakStatus" type="HBoxContainer" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments" index="2" unique_id=1768214912]
-unique_name_in_owner = true
-layout_mode = 2
-accessibility_name = "Ослабление силы или интеллекта"
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus" index="0" unique_id=1543584533]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("weakness_icon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="WeakCount" type="Label" parent="PlayerDetailsSlot/PlayerDetails/AilmentsPanel/PlayerAilments/WeakStatus" index="1" unique_id=1264955145]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
 
 [node name="AnswersSlot" type="MarginContainer" parent="Header" index="1" unique_id=431331399]
 layout_mode = 2

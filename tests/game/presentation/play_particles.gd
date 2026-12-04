@@ -277,7 +277,7 @@ func _run() -> void:
 			var skill: SkillData = DR.skills["mage_fireball"]
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
-			if not tests.check(_particle_spawns.size() == 4, "Fireball presents three skill stages and one actual burn application"):
+			if not tests.check(_particle_spawns.size() == 4, "Nettles present three skill stages and one actual periodic sting application"):
 				return
 			var cast: ShaderMaterial = _particle_spawns[0]["material"] as ShaderMaterial
 			tests.check(_particle_spawns[0]["scene"] == skill.cast_scene.resource_path
@@ -286,7 +286,7 @@ func _run() -> void:
 				and _particle_spawns[0]["texture"] == skill.cast_texture and _particle_spawns[0]["count"] == 7
 				and cast.get_shader_parameter("lightning") == false
 				and cast.get_shader_parameter("trail_spacing") == 18.0,
-				"Fireball reuses the shared GPU flight scene with trailing flame PNGs")
+				"Nettles reuse the shared GPU flight scene with trailing leaf PNGs")
 			tests.check(_particle_spawns[1]["texture"] == skill.hit_texture
 				and _particle_spawns[2]["texture"] == skill.after_hit_texture
 				and _particle_spawns[1]["material"] is ParticleProcessMaterial
@@ -341,7 +341,7 @@ func _run() -> void:
 				and _particle_spawns[3]["texture"] == skill.effects[0].particle_texture
 				and (_particle_spawns[3]["position"] as Vector2).is_equal_approx(_particle_spawns[3]["enemy_level_impact"])
 				and story.battle.freeze_charges == 2,
-				"A self-protecting freeze keeps its mechanics while placing ice on opponents, not the caster")
+				"A self-protecting cancellation keeps its mechanics while placing gravity particles on opponents, not the caster")
 		)
 
 		await tests.it("independent particle settings", func() -> void:

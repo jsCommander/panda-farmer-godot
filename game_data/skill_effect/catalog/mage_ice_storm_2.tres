@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="texture"]
 
 [resource]
 script = ExtResource("data")
 id = "mage_ice_storm_2"
-display_name = "Заморозка"
+display_name = "Бурное течение"
+icon_texture = ExtResource("texture")
 magnitude = 1.0
 duration = 2
 kind = 6

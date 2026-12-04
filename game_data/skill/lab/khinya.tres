@@ -10,6 +10,7 @@
 [resource]
 script = ExtResource("data")
 id = "lab_khinya"
+legacy_only = true
 display_name = "Хиня"
 rarity = 3
 archetypes = Array[int]([0])

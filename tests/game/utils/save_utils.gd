@@ -151,6 +151,36 @@ func _run() -> void:
 				"Reconciliation neither rewrites the input save nor mutates the content template")
 		)
 
+		await tests.it("opens a new gold reward only from a saved trophy", func() -> void:
+			var trophy: ItemData = ItemData.new()
+			trophy.id = "boss_trophy_reward"
+			var boss: CampaignLevelData = CampaignLevelData.new()
+			boss.id = "boss"
+			boss.gold_reward = trophy
+			var zone: ZoneData = ZoneData.new()
+			zone.id = "island"
+			zone.levels = [boss]
+			var template: CampaignData = CampaignData.new()
+			template.zones = [zone]
+			var saved: Dictionary = {"level_ratings": {"boss": 1}, "unlocked_item_ids": []}
+			var original: Dictionary = saved.duplicate(true)
+			var player: PlayerData = PlayerData.new()
+			player.money = 123
+			var restored: CampaignData = template.create_state()
+			restored.restore(saved, {trophy.id: trophy}, {}, player, {})
+			tests.check(not restored.is_content_unlocked(trophy)
+				and restored.level_ratings["boss"] == Constants.LevelState.COMPLETED,
+				"An ordinary saved victory neither opens a new gold reward nor upgrades its result to gold")
+			var gold: Dictionary = saved.duplicate(true)
+			gold.level_ratings["boss"] = 2
+			restored.restore(gold, {trophy.id: trophy}, {}, player, {})
+			tests.check(restored.is_content_unlocked(trophy) and restored.owned_item_ids.is_empty()
+				and player.money == 123 and player.equipment_slots.is_empty(),
+				"A saved trophy opens the new reward without buying, equipping or charging for it")
+			tests.check(saved == original and template.unlocked_item_ids.is_empty(),
+				"Restoring a gold reward leaves the source save and content template unchanged")
+		)
+
 		await tests.it("takes loadout rarity from authored content", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")
@@ -297,7 +327,7 @@ func _run() -> void:
 			var armor: ItemData = preload("res://game_data/item/forest/shepherd_hood.tres")
 			var ordinary: SkillData = preload("res://game_data/skill/forest/root_tap.tres")
 			var retired: SkillData = preload("res://game_data/skill/forest/grove_bond.tres")
-			var summon: SkillData = preload("res://game_data/skill/common/basic_summon.tres")
+			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
 			var nouns: CampaignLevelData = CampaignLevelData.new()
 			nouns.id = "forest_nouns"
 			nouns.gold_reward = weapon
@@ -383,8 +413,8 @@ func _run() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var starter: SkillData = preload("res://game_data/skill/common/basic_ultimate.tres")
 			var starter_attack: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
-			var owned: SkillData = preload("res://game_data/skill/ocean/ice_storm.tres")
-			var owned_attack: SkillData = preload("res://game_data/skill/fireball.tres")
+			var owned: SkillData = preload("res://game_data/skill/ocean/whirlpool.tres")
+			var owned_attack: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
 			var ordinary: SkillData = preload("res://game_data/skill/basic_attack.tres")
 			var skills: Dictionary[String, SkillData] = {starter.id: starter, starter_attack.id: starter_attack,
 				owned.id: owned, owned_attack.id: owned_attack, ordinary.id: ordinary}
@@ -426,8 +456,8 @@ func _run() -> void:
 		await tests.it("moves a summon only into an unspecified compatible slot", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var original_template: Dictionary = template.serialize()
-			var summon: SkillData = preload("res://game_data/skill/common/basic_summon.tres")
-			var fireball: SkillData = preload("res://game_data/skill/fireball.tres")
+			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
+			var fireball: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
 			var shield: SkillData = preload("res://game_data/skill/common/arcane_shield.tres")
 			var skills: Dictionary[String, SkillData] = {summon.id: summon, fireball.id: fireball, shield.id: shield}
 			var campaign: CampaignData = CampaignData.new()
@@ -480,7 +510,7 @@ func _run() -> void:
 			var original_template: Dictionary = template.serialize()
 			var enhancement: SkillData = preload("res://game_data/skill/space/stellar_resonance.tres")
 			var summon: SkillData = preload("res://game_data/skill/space/little_spark.tres")
-			var fireball: SkillData = preload("res://game_data/skill/fireball.tres")
+			var fireball: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
 			var shield: SkillData = preload("res://game_data/skill/common/arcane_shield.tres")
 			var skills: Dictionary[String, SkillData] = {
 				enhancement.id: enhancement, summon.id: summon, fireball.id: fireball, shield.id: shield}

@@ -42,7 +42,7 @@ static func breakdown(effects: Array[SkillEffectData], tariffs: Dictionary[Strin
 		if not tariffs.has(parameter):
 			return [{"error": "Unpriced effect: " + effect.id, "cost": -1}]
 		var amount: float = effect.magnitude
-		if effect.kind in [SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.HINT]:
+		if effect.kind == SkillEffectData.Kind.FREEZE:
 			amount = float(effect.duration)
 		elif effect.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN,
 				SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.REFLECT]:
@@ -76,8 +76,6 @@ static func _parameter_id(effect: SkillEffectData) -> String:
 			return "shield"
 		SkillEffectData.Kind.FREEZE:
 			return "freeze"
-		SkillEffectData.Kind.HINT:
-			return "hint"
 		SkillEffectData.Kind.SUMMON:
 			return "summon"
 		SkillEffectData.Kind.CLEANSE:

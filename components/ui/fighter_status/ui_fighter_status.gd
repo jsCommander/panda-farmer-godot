@@ -7,7 +7,6 @@ const STATUS_ICONS: Array[Texture2D] = [
 	preload("res://assets/battle/icons/effects/block.png"),
 	preload("res://assets/battle/icons/skills/ice.png"),
 	preload("res://assets/battle/icons/skills/thorns.png"),
-	preload("res://assets/battle/icons/skills/renewal.png"),
 	preload("res://assets/battle/icons/stats/periodic_magical_damage.png"),
 	preload("res://assets/battle/icons/stats/periodic_physical_damage.png"),
 ]
@@ -17,8 +16,8 @@ const STATUS_ICONS: Array[Texture2D] = [
 
 # --- State ---
 
-var _amounts: Array[int] = [0, 0, 0, 0, 0, 0]
-var _totals: Array[int] = [0, 0, 0, 0, 0, 0]
+var _amounts: Array[int] = [0, 0, 0, 0, 0]
+var _totals: Array[int] = [0, 0, 0, 0, 0]
 var _badges: Array[StatusBadge] = []
 var _timed_badges: Dictionary[int, StatusBadge] = {}
 var _retiring_badges: Array[StatusBadge] = []
@@ -51,9 +50,9 @@ func _on_badge_expired(badge: StatusBadge) -> void:
 
 # --- Public ---
 
-func display(shield_amount: int, freeze_amount: int, reflect_amount: int, hint_amount: int,
+func display(shield_amount: int, freeze_amount: int, reflect_amount: int,
 		burn_turns: int = 0, poison_turns: int = 0) -> void:
-	_amounts.assign([shield_amount, freeze_amount, reflect_amount, hint_amount, burn_turns, poison_turns])
+	_amounts.assign([shield_amount, freeze_amount, reflect_amount, burn_turns, poison_turns])
 	for index: int in _amounts.size():
 		_totals[index] = maxi(_totals[index], _amounts[index]) if _amounts[index] > 0 else 0
 	_refresh()
@@ -110,7 +109,7 @@ func clear() -> void:
 
 func _refresh() -> void:
 	for kind: int in _badges.size():
-		if kind >= 4 and _using_instances:
+		if kind >= 3 and _using_instances:
 			_badges[kind].reset()
 		else:
 			_badges[kind].display(_amounts[kind], _totals[kind])

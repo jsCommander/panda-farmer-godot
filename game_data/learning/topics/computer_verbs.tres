@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "computer_verbs_type"
+text = "набирать текст"
+correct_answer = "type text"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "computer_verbs_click"
+text = "щёлкать"
+correct_answer = "click"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "computer_verbs_save_file"
+text = "сохранить файл"
+correct_answer = "save a file"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "computer_verbs_open_folder"
+text = "открыть папку"
+correct_answer = "open a folder"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "computer_verbs_close_window"
+text = "закрыть окно"
+correct_answer = "close a window"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "computer_verbs_copy_text"
+text = "скопировать текст"
+correct_answer = "copy text"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "computer_verbs_paste_text"
+text = "вставить текст"
+correct_answer = "paste text"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "computer_verbs_delete_file"
+text = "удалить файл"
+correct_answer = "delete a file"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "computer_verbs_print_page"
+text = "распечатать страницу"
+correct_answer = "print a page"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "computer_verbs_connect_cable"
+text = "подключить кабель"
+correct_answer = "connect a cable"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "computer_verbs_run_program"
+text = "запустить программу"
+correct_answer = "run a program"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "computer_verbs_check_answer"
+text = "проверить ответ"
+correct_answer = "check an answer"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "computer_verbs_scroll"
+text = "прокручивать"
+correct_answer = "scroll"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "computer_verbs_restart"
+text = "перезапустить"
+correct_answer = "restart"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "computer_verbs_search"
+text = "искать"
+correct_answer = "search"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "computer_verbs_update"
+text = "обновить"
+correct_answer = "update"
+[resource]
+script = ExtResource("data")
+id = "computer_verbs"
+title = "Сохрани и запусти"
+tags = Array[int]([0, 3])
+description = "Действия за компьютером: работа с файлами, текстом и программами."
+instruction = "Выбери перевод на английский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
