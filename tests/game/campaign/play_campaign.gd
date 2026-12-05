@@ -207,31 +207,46 @@ func _run() -> void:
 				"Restoring a skipped-island victory does not turn its archived companion into a free starter")
 		)
 
-		await tests.it("keeps an archived companion usable after restoring a purchase", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
-			var companion: SkillData = DR.skills["district_yard_pigeon"]
+		await tests.it("removes a retired companion from an old save without losing current pets", func() -> void:
+			var retired: SkillData = DR.skills["district_yard_pigeon"]
+			var companion: SkillData = DR.skills["summoner_first_helper"]
 			var saved: Dictionary = PD.serialize()
 			saved.player.money = 321
-			saved.campaign.owned_skill_ids.append(companion.id)
-			saved.campaign.unlocked_skill_ids.append(companion.id)
-			PD.restore(saved)
+			saved.campaign.owned_skill_ids.append_array([retired.id, companion.id])
+			saved.campaign.unlocked_skill_ids.append_array([retired.id, companion.id])
+			saved.campaign.level_ratings = {"district_verbs": Constants.LevelState.GOLD}
+			for slot: Dictionary in saved.player.skill_slots:
+				if slot.slot_id == "tactic":
+					slot.skill_id = retired.id
+			story.save_fixture()
+			tests.check(SD.save_data(saved) == OK, "Write the old paid and equipped companion only to an isolated save fixture")
+			var restored: Dictionary = SD.load_data()
+			SD.enabled = false
+			PD.restore(restored)
+			tests.check(not PD.campaign.owned_skill_ids.has(retired.id)
+				and not PD.campaign.unlocked_skill_ids.has(retired.id) and PD.player.skill_slot("tactic").skill == null,
+				"Loading removes retired pet ownership, unlock and assignment even after earning gold on its former island")
+			tests.check(PD.campaign.owned_skill_ids.has(companion.id) and PD.campaign.is_content_unlocked(companion)
+				and PD.player.money == 321 and PD.campaign.level_ratings["district_verbs"] == Constants.LevelState.GOLD,
+				"Current pet purchases, money and level progress survive without granting replacement pets")
 			await story.open_map()
 			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			tests.check(not loadout.skill_catalog.has_entry(retired.id) and loadout.skill_catalog.has_entry(companion.id),
+				"The restored pet collection hides the retired companion but still offers the purchased current one")
 			await story.select_skill(loadout, companion.display_name)
-			tests.check(loadout.skill_catalog.has_entry(companion.id)
-				and loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled,
-				"An archived paid companion remains visible and free to assign in a restored collection")
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
-				"Assigning the old companion keeps the purchase and does not charge again")
+				"The remaining purchased pet can be assigned through the real control without another payment")
+			await story.capture("retired-companion-removed")
 			await story.close_shop()
-			await story.play_level("forest_nouns")
-			for answer: int in 4:
-				await story.answer()
-			await story.use_skill("tactic")
-			tests.check(story.battle.pet != null and story.battle.pet.data.id == companion.pet.actor.id,
-				"The companion removed from new island rewards still summons through its real charged control")
-			await story.capture("archived-companion-restored")
+			SD.enabled = true
+			tests.check(SD.save_data(PD.serialize()) == OK, "Persist the cleaned profile only in the same fixture")
+			restored = SD.load_data()
+			SD.enabled = false
+			PD.restore(restored)
+			tests.check(not PD.campaign.owned_skill_ids.has(retired.id) and not PD.campaign.unlocked_skill_ids.has(retired.id)
+				and PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
+				"A second disk load does not resurrect the removed pet or lose the current assignment")
 		)
 
 		await tests.it("advances on ordinary victory and opens the first pet only after gold", func() -> void:

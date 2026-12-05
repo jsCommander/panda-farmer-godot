@@ -213,6 +213,26 @@ func _test_current_profile() -> void:
 		and FileAccess.get_file_as_string(path + ".bak") == backup_before,
 		"Loading an existing V11 save does not overwrite either save file")
 	_check_audio()
+	current.campaign.owned_skill_ids.append_array(["district_yard_pigeon", "summoner_first_helper"])
+	current.campaign.unlocked_skill_ids.append_array(["district_yard_pigeon", "computer_claude", "summoner_first_helper"])
+	for slot: Dictionary in current.player.skill_slots:
+		if slot.slot_id == "tactic":
+			slot.skill_id = "district_yard_pigeon"
+	_write(path, current)
+	var retired_source: String = FileAccess.get_file_as_string(path)
+	PD._restore_saved_state()
+	_check(not PD.campaign.owned_skill_ids.has("district_yard_pigeon")
+		and not PD.campaign.unlocked_skill_ids.has("district_yard_pigeon")
+		and not PD.campaign.unlocked_skill_ids.has("computer_claude") and PD.player.skill_slot("tactic").skill == null
+		and PD.campaign.owned_skill_ids.has("summoner_first_helper") and PD.player.money == current.player.money,
+		"Current-format startup removes owned, unlocked-only and equipped retired pets without removing current pets or money")
+	var cleaned: String = FileAccess.get_file_as_string(path)
+	_check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(PD.serialize()))
+		and FileAccess.get_file_as_string(path + ".bak") == retired_source and not FileAccess.file_exists(path + ".tmp"),
+		"Current-format reconciliation immediately persists the clean profile and keeps the original as its backup")
+	PD._restore_saved_state()
+	_check(FileAccess.get_file_as_string(path) == cleaned and FileAccess.get_file_as_string(path + ".bak") == retired_source,
+		"The next startup neither resurrects retired pets nor rewrites the reconciliation backup")
 
 
 func _test_reassigned_skill_rewards() -> void:

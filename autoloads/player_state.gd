@@ -189,18 +189,7 @@ func serialize() -> Dictionary:
 
 
 func restore(data: Dictionary) -> void:
-	player = DR.player_template.create_state()
-	campaign = DR.campaign.create_state()
-	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, DR.skills, DR.items, DR.enemies)
-	var campaign_data: Dictionary = SaveUtils.dictionary(saved.get("campaign"))
-	var player_data: Dictionary = SaveUtils.dictionary(saved.get("player"))
-	if campaign_data.get("id", campaign.id) != campaign.id:
-		Log.log_warn(name, "Saved campaign id does not match the loaded campaign.")
-		campaign_data = {}
-		player_data = {}
-	campaign.restore(campaign_data, DR.items, DR.skills, player, DR.enemies)
-	player.restore(player_data, campaign, DR.items, DR.skills)
-	effective_stats = CampaignBalance.effective_stats(player, DR.items)
+	_restore_profile(data)
 
 
 func select_level(id: String) -> bool:
@@ -306,17 +295,33 @@ func _fresh_save() -> Dictionary:
 	return {"version": SaveMigration.SAVE_VERSION, "player": initial.serialize(), "campaign": initial_campaign.serialize()}
 
 
+func _restore_profile(data: Dictionary) -> bool:
+	player = DR.player_template.create_state()
+	campaign = DR.campaign.create_state()
+	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, DR.skills, DR.items, DR.enemies)
+	var campaign_data: Dictionary = SaveUtils.dictionary(saved.get("campaign"))
+	var player_data: Dictionary = SaveUtils.dictionary(saved.get("player"))
+	if campaign_data.get("id", campaign.id) != campaign.id:
+		Log.log_warn(name, "Saved campaign id does not match the loaded campaign.")
+		campaign_data = {}
+		player_data = {}
+	campaign.restore(campaign_data, DR.items, DR.skills, player, DR.enemies)
+	player.restore(player_data, campaign, DR.items, DR.skills)
+	effective_stats = CampaignBalance.effective_stats(player, DR.items)
+	return saved != data
+
+
 func _restore_saved_state() -> void:
 	var data: Dictionary = SD.load_data()
-	restore(data)
+	var reconciled: bool = _restore_profile(data)
 	if not SD.enabled:
 		return
 	if data.is_empty():
 		if SD.replace_progress(serialize()) == OK:
 			Log.log_info(name, "Created player and campaign save V%d" % SaveMigration.SAVE_VERSION)
-	elif not SaveMigration.is_current_save(data):
+	elif reconciled:
 		if SD.save_data(serialize()) == OK:
-			Log.log_info(name, "Migrated save V%d to V%d" % [int(data.get("version", 1)), SaveMigration.SAVE_VERSION])
+			Log.log_info(name, "Reconciled save V%d with current V%d content" % [int(data.get("version", 1)), SaveMigration.SAVE_VERSION])
 
 
 func _commit(update_stats: bool = false) -> void:

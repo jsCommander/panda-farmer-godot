@@ -164,7 +164,7 @@ static func _remove_missing_content(source: Dictionary, player: PlayerData,
 	var saved_campaign: Dictionary = SaveUtils.dictionary(data.get("campaign"))
 	var skill_ids: Array[String] = []
 	for skill: SkillData in skills.values():
-		if skill.ordinary_attack or skill.slot != null:
+		if (skill.ordinary_attack or skill.slot != null) and not (skill.legacy_only and skill.pet != null):
 			skill_ids.append(skill.id)
 	for field: String in ["owned_item_ids", "unlocked_item_ids"]:
 		if saved_campaign.has(field):

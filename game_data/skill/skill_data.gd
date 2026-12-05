@@ -17,7 +17,7 @@ class_name SkillData extends BaseGameData
 @export var ranged: bool = false
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
-## Retained for existing saves, but not offered to new profiles.
+## Not offered to new profiles. Retired summons are also removed from restored saves.
 @export var legacy_only: bool = false
 ## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
 @export var effects: Array[SkillEffectData] = []
