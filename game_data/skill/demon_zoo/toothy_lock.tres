@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "demon_zoo_toothy_lock"
 display_name = "Зубастый замок"
-description = "Мимик кусает одну цель и готовит два физических ответных удара."
+description = "Мимик кусает врага и огрызается в ответ на удары."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 8

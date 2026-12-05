@@ -21,6 +21,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "living_bark"
 display_name = "Живая кора"
-description = "Пень бьёт корнями и укрепляет свою физическую защиту на два ответа врагов."
+description = "Пень бьёт корнями и наращивает крепкую кору."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("heal")])

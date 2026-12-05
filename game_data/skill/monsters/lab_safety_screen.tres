@@ -11,7 +11,7 @@
 script = ExtResource("data")
 id = "monster_lab_safety_screen"
 display_name = "Защитный экран"
-description = "Восстанавливает всему отряду 20% максимального здоровья, блокирует по одной атаке и даёт +1 к физической защите на два физических попадания. Фантастический боевой экран не заменяет настоящие средства лабораторной защиты."
+description = "Защитный экран лечит союзников и прикрывает их от ударов."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("shield"), ExtResource("armor")])

@@ -8,7 +8,7 @@
 script = ExtResource("data")
 id = "lab_dough_armor"
 display_name = "Плотная оболочка"
-description = "Мутант толкает противника и на два ответа врагов укрепляет собственную физическую защиту."
+description = "Мутант толкает врага и уплотняет свою оболочку."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])

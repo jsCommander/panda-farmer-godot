@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "demon_zoo_abyss_whisper"
 display_name = "Шёпот бездны"
-description = "Ктулху лечит весь живой отряд и усиливает две следующие магические атаки каждого союзника."
+description = "Шёпот Ктулху лечит союзников и усиливает их заклинания."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 7

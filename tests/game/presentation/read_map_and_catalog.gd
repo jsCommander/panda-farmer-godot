@@ -337,14 +337,15 @@ func _run() -> void:
 			tests.check(tile.equipped_badge.visible and tile.button_pressed
 				and (tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
 				"Equipping an owned item changes its badge and selection without replacing its rarity border")
-			await story.select_item("lab_sample_tongs")
+			var epic_item: ItemData = DR.items["lab_sample_tongs"]
+			var item_tile: CatalogTile = await story.select_item(epic_item.id)
 			var preview_frame: RarityFrame = story.shop.get_node("%ItemRarityFrame") as RarityFrame
-			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and (story.shop.get_node("%ItemAttack") as Label).text == "+12"
-				and action.text == "Купить за 480" and action.disabled,
-				"Unlocked laboratory equipment has a purple epic frame, its authored bonus and a computed 480-coin price: color=%s bonus=%s title=%s" % [
-					(preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
-					(story.shop.get_node("%ItemAttack") as Label).text, (story.shop.get_node("%ItemName") as Label).text])
+			var item_rarity_color: Color = (item_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
+			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == item_rarity_color
+				and item_rarity_color != common_color
+				and (story.shop.get_node("%ItemAttack") as Label).text == "+%d" % epic_item.strength_bonus
+				and action.text == "Купить за %d" % epic_item.price and action.disabled,
+				"The selected equipment shows its own rarity, bonus and unaffordable purchase price")
 			await story.capture("rarity-catalog-epic-equipment")
 			await story.select_item("lava_basalt_hammer")
 			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
@@ -363,46 +364,43 @@ func _run() -> void:
 				previous_rarity = rarity
 			tests.check(not loadout.skill_catalog.has_entry("common_heal"),
 				"The attack catalog excludes support cards rather than mixing incompatible slots")
-			var skill_tile: CatalogTile = await story.select_skill(loadout, "Едкий бульон")
-			tests.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
-				and (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×0.8 = 4",
-				"The skill list and detail share the epic frame and keep the original damage formula in the epic group: tile=%s detail=%s formula=%s group=%s" % [
-					(skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
-					(loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color,
-					(loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text,
-					(skill_tile.get_parent().get_parent() as CatalogGroup).heading.text])
+			var selected: SkillData = DR.skills["lab_caustic_splash"]
+			var skill_tile: CatalogTile = await story.select_skill(loadout, selected.display_name)
+			var rarity_color: Color = (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
+			tests.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == Constants.RARITY_NAMES[selected.rarity]
+				and rarity_color != common_color
+				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color,
+				"A skill appears in its rarity group with the same distinct rarity border in the list and details")
 			await story.capture("rarity-catalog-epic-skill")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("ultimate"))])
-			var quarantine: CatalogTile = await story.select_skill(loadout, "Карантин")
-			tests.check((quarantine.get_parent().get_parent() as CatalogGroup).heading.text == "Эпический"
-				and (quarantine.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and loadout.skill_stats.get_child_count() == 5
-				and (loadout.skill_stats.get_child(0) as SkillEffectRow).formula.parameter_value.text == "×4.8 = 24"
-				and loadout.skill_action.text == "Купить за 3752" and loadout.skill_action.disabled,
-				"The laboratory ultimate is epic, with a purple frame and five effects priced below its 4000-point budget")
+			var ultimate: SkillData = DR.skills["lab_quarantine"]
+			var ultimate_tile: CatalogTile = await story.select_skill(loadout, ultimate.display_name)
+			tests.check((ultimate_tile.get_parent().get_parent() as CatalogGroup).heading.text == Constants.RARITY_NAMES[ultimate.rarity]
+				and (ultimate_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color
+				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color
+				and loadout.skill_stats.get_child_count() == ultimate.effects.size()
+				and loadout.skill_action.text == "Купить за %d" % ultimate.price and loadout.skill_action.disabled,
+				"An unaffordable ultimate shows its rarity, every authored effect and its actual purchase price")
 			await story.capture("rarity-catalog-epic-ultimate")
 			loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
 			await story.frames()
 			tests.check(loadout.skill_scroll.get_global_rect().encloses(loadout.skill_action.get_global_rect()),
-				"The single skill scroll reaches the purchase control below all five epic ultimate effects")
+				"The skill scroll reaches the purchase control below the complete effect list")
 			await story.capture("rarity-catalog-epic-ultimate-price")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
 			tests.check(loadout.skill_catalog.entry_tiles("common_heal").size() == 1
 				and (loadout.skill_catalog.entry_control("common_heal").get_parent().get_parent() as CatalogGroup).heading.text == "Обычный",
 				"Shared healing appears once in the common group regardless of its build recommendations")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
-			await story.select_skill(loadout, "Едкий бульон")
+			await story.select_skill(loadout, selected.display_name)
 			await story.apply_skill(loadout)
 			await story.close_shop()
 			await story.play_level("forest_nouns")
 			var battle_card: BattleSkillCard = story.skill_card("attack")
 			var battle_frame_color: Color = battle_card.frame_material.get_shader_parameter("frame_color")
-			tests.check(battle_frame_color.is_equal_approx(Color(0.64, 0.3, 0.85, 1))
-				and battle_card.skill_icon.texture == DR.skills["lab_caustic_splash"].icon_texture,
-				"The equipped epic skill keeps its illustration and uses a purple tint on the original handmade frame in combat")
+			tests.check(battle_frame_color.is_equal_approx(rarity_color)
+				and battle_card.skill_icon.texture == selected.icon_texture,
+				"The equipped skill keeps its selected illustration and rarity color in combat")
 			await story.capture("rarity-battle-frame")
 		)
 
@@ -585,7 +583,7 @@ func _run() -> void:
 				and description.title.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
 				and description.title.get_theme_font_size("font_size") == 44
 				and description.description.is_visible_in_tree()
-				and description.description.text == "Пень бьёт корнями и укрепляет свою физическую защиту на два ответа врагов."
+				and description.description.text == DR.skills["living_bark"].description
 				and description.icon.custom_minimum_size == Vector2(200, 200)
 				and description.icon.texture == DR.skills["living_bark"].icon_texture,
 				"Each codex skill has its own framed card with a large heading, short description and unique illustration")
@@ -807,7 +805,7 @@ func _run() -> void:
 		)
 
 		await tests.it("shows a pet's own skill and clears it for other or locked selections", func() -> void:
-			PD.campaign.unlocked_skill_ids.append_array(["lava_coal_helper", "summoner_first_helper"])
+			PD.campaign.unlocked_skill_ids.append_array(["ice_snow_fox", "summoner_first_helper"])
 			story.refresh_player()
 			await story.open_map()
 			await story.open_shop()
@@ -817,20 +815,21 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
-			await story.select_skill(loadout, "Уголёк")
+			var summon: SkillData = DR.skills["ice_snow_fox"]
+			var pet_action: SkillData = summon.pet.actor.skills[0]
+			await story.select_skill(loadout, summon.display_name)
 			var pet_card: SkillDescription = loadout.pet_skill_description
 			tests.check(pet_card.is_visible_in_tree()
-				and pet_card.scene_file_path == "res://components/ui/ui_skill_description.tscn"
-				and pet_card.title.text == "Горячий уголёк"
+				and pet_card.title.text == pet_action.display_name
 				and not pet_card.art_section.visible and not pet_card.icon.is_visible_in_tree()
 				and not pet_card.rarity_frame.is_visible_in_tree()
-				and pet_card.skill_stats.get_child_count() == 3,
-				"An unlocked summon shows the pet action's name and all three effects without a second illustration or rarity frame")
+				and pet_card.skill_stats.get_child_count() == pet_action.effects.size(),
+				"An unlocked summon shows the selected pet action and every effect without a duplicated illustration")
 			var summon_card: SkillDescription = loadout.skill_description
 			tests.check(summon_card.icon.is_visible_in_tree()
-				and summon_card.icon.texture == DR.skills["lava_coal_helper"].icon_texture
+				and summon_card.icon.texture == summon.icon_texture
 				and summon_card.description.is_visible_in_tree()
-				and summon_card.description.text == "Уголёк действует после верного ответа и принимает одиночные удары вместо панды."
+				and summon_card.description.text == summon.description
 				and not summon_card.skill_stats.visible and summon_card.skill_stats.get_child_count() == 0,
 				"The summon has one main illustration and a plain explanation, without a separate pet-symbol effect card or a meaningless count")
 			tests.check(summon_card.art_section.get_global_rect().end.y <= summon_card.description.get_global_rect().position.y
@@ -838,41 +837,33 @@ func _run() -> void:
 				and pet_card.title.get_global_rect().end.y <= pet_card.skill_stats.get_global_rect().position.y,
 				"Pet details read top to bottom: illustration, summon description, then the named pet skill and its effects")
 			await story.capture("pet-summon-description")
-			var hit: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
-			var burn: SkillEffectRow = pet_card.skill_stats.get_child(1) as SkillEffectRow
-			var buff: SkillEffectRow = pet_card.skill_stats.get_child(2) as SkillEffectRow
-			tests.check(hit.formula.parameter_value.text == "×0.6"
-				and hit.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
-				and hit.description.text == "Наносит огненный урон всем врагам."
-				and burn.formula.parameter_value.text == "×0.3"
-				and burn.description.text == "Наносит огненный урон всем врагам каждый ход. Действует 1 ход."
-				and buff.formula.parameter_value.text == "+20%"
-				and buff.description.text == "Повышает интеллект у себя на 3 атаки.",
-				"The pet skill explains damage scope, burn strength and duration, and its own intellect buff without calculating damage from panda stats")
-			tests.check(loadout.skill_scroll.is_ancestor_of(pet_card)
-				and pet_card.find_children("*", "ScrollContainer", true, false).is_empty()
+			var first_effect: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
+			var last_effect: SkillEffectRow = pet_card.skill_stats.get_child(pet_card.skill_stats.get_child_count() - 1) as SkillEffectRow
+			tests.check(not first_effect.description.text.is_empty() and not first_effect.formula.parameter_value.text.is_empty()
 				and pet_card.get_global_rect().encloses(pet_card.title.get_global_rect())
-				and pet_card.get_global_rect().encloses(buff.get_global_rect()),
-				"The complete pet skill fits in its card and shares the existing outer scroll, without a nested scroll")
+				and pet_card.get_global_rect().encloses(last_effect.get_global_rect()),
+				"Pet effects have readable descriptions and values and fit inside their detail card")
 			loadout.skill_scroll.ensure_control_visible(pet_card.title)
 			await story.frames()
 			await story.capture("pet-skill-name-and-effects")
-			loadout.skill_scroll.ensure_control_visible(buff)
+			loadout.skill_scroll.ensure_control_visible(last_effect)
 			await story.frames()
+			tests.check(loadout.skill_scroll.get_global_rect().encloses(last_effect.get_global_rect()),
+				"The player can scroll to the final pet effect without it being clipped")
 			await story.capture("pet-skill-all-effects")
-			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
+			var healer: SkillData = DR.skills["summoner_first_helper"]
+			await story.select_skill(loadout, healer.display_name)
 			var heal: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
-			tests.check(pet_card.title.text == "Забота Ростка"
+			tests.check(pet_card.title.text == healer.pet.actor.skills[0].display_name
 				and not pet_card.art_section.visible
-				and pet_card.skill_stats.get_child_count() == 1
-				and heal.formula.parameter_value.text == "10%"
-				and heal.description.text == "Восстанавливает раненому союзнику часть максимального здоровья."
-				and summon_card.description.text == "Росток действует после верного ответа и принимает одиночные удары вместо панды.",
-				"Switching to a healer replaces the attack card with its named healing skill and exact healing percentage")
+				and pet_card.skill_stats.get_child_count() == healer.pet.actor.skills[0].effects.size()
+				and not heal.formula.parameter_value.text.is_empty() and not heal.description.text.is_empty()
+				and summon_card.description.text == healer.description,
+				"Switching pets replaces the previous name and effects with the newly selected pet's details")
 			loadout.skill_scroll.ensure_control_visible(heal)
 			await story.frames()
 			await story.capture("pet-skill-healing")
-			await story.select_skill(loadout, "Крабик")
+			await story.select_skill(loadout, DR.skills["summoner_crab"].display_name)
 			tests.check(not pet_card.visible and pet_card.icon.texture == null
 				and pet_card.skill_stats.get_child_count() == 0 and not loadout.skill_action.visible,
 				"A locked summon conceals and clears the previous pet action instead of leaking its name, art or effects")

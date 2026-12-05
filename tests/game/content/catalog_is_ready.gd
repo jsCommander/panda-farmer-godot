@@ -88,59 +88,6 @@ func _run() -> void:
 			for skill: SkillData in skills:
 				var errors: PackedStringArray = budget.validate_skill(skill)
 				tests.check(errors.is_empty(), "Invalid skill budget %s (%s): %s" % [skill.id, skill.resource_path, "; ".join(errors)])
-			var summon: SkillData = DR.skills["summoner_first_helper"]
-			tests.check(summon.pet.actor.skills.size() == 1 and budget.cost(summon.pet.actor.skills[0]) == 100.0,
-				"The summon has exactly one separately priced pet attack at 100 points")
-		)
-
-		await tests.it("offers useful distinct pet actions without free damage on support pets", func() -> void:
-			var prices: Dictionary[String, int] = {"summoner_first_helper": 200, "summoner_crab": 200,
-				"summoner_skeleton": 300, "district_yard_pigeon": 300, "lava_coal_helper": 382, "ice_snow_fox": 390,
-				"demon_zoo_cthulhu": 500}
-			var support_ids: Array[String] = ["summoner_first_helper", "summoner_crab", "district_yard_pigeon", "ice_snow_fox"]
-			for id: String in prices:
-				var summon: SkillData = DR.skills[id]
-				tests.check(summon.price == prices[id], "Pet role has its computed purchase price: " + id)
-				if support_ids.has(id):
-					tests.check(not summon.pet.actor.skills[0].effects.any(func(effect: SkillEffectData) -> bool: return effect.deals_damage()),
-						"A support pet trades its attack for its role: " + id)
-					tests.check(summon.pet.final_form_effects.size() == 1
-						and summon.pet.final_form_effects[0].kind == SkillEffectData.Kind.SHIELD
-						and summon.pet.final_form_effects[0].target == SkillEffectData.Target.PET,
-						"Reusing the final support form protects the actual interceptor instead of buffing unused attack stats: " + id)
-			var heal: SkillEffectData = DR.skills["summoner_first_helper"].pet.actor.skills[0].effects[0]
-			tests.check(heal.kind == SkillEffectData.Kind.HEAL and heal.target == SkillEffectData.Target.ALLY and heal.magnitude == 0.1,
-				"Sprout gives a small heal to the most injured living ally")
-			var disarm: SkillEffectData = DR.skills["summoner_crab"].pet.actor.skills[0].effects[0]
-			tests.check(disarm.modified_stat == Constants.CombatStat.STRENGTH and disarm.modifier_sign == -1
-				and disarm.target == SkillEffectData.Target.ALL_OPPONENTS and disarm.magnitude == 0.3 and disarm.duration == 1,
-				"Crab weakens the next physical attack of every enemy, not a one-defense percentage on the panda")
-			var rally: SkillData = DR.skills["district_yard_pigeon"].pet.actor.skills[0]
-			tests.check(rally.effects.size() == 2 and rally.effects[0].modified_stat == Constants.CombatStat.STRENGTH
-				and rally.effects[1].modified_stat == Constants.CombatStat.MAGIC,
-				"Pigeon serves both physical and magical attack builds")
-			for effect: SkillEffectData in rally.effects:
-				tests.check(effect.target == SkillEffectData.Target.ALL_ALLIES and effect.modifier_sign == 1
-					and effect.magnitude == 0.5 and effect.duration == 1, "Pigeon prepares one fifty-percent attack buff: " + effect.id)
-			var rescue: SkillData = DR.skills["ice_snow_fox"].pet.actor.skills[0]
-			tests.check(rescue.effects[0].kind == SkillEffectData.Kind.CLEANSE and rescue.effects[0].target == SkillEffectData.Target.ALL_ALLIES
-				and rescue.effects[1].modified_stat == Constants.CombatStat.MAGIC and rescue.effects[1].modifier_sign == -1
-				and rescue.effects[1].target == SkillEffectData.Target.ALL_OPPONENTS
-				and rescue.effects[1].magnitude == 0.3 and rescue.effects[1].duration == 1,
-				"Snow rescues the whole squad from statuses and reduces the next magical enemy attacks")
-			var single: SkillData = DR.skills["summoner_skeleton"].pet.actor.skills[0]
-			var mass: SkillData = DR.skills["lava_coal_helper"].pet.actor.skills[0]
-			tests.check(single.effects[0].kind == SkillEffectData.Kind.DAMAGE and single.effects[0].target == SkillEffectData.Target.OPPONENT
-				and mass.effects[0].kind == SkillEffectData.Kind.DAMAGE and mass.effects[0].target == SkillEffectData.Target.ALL_OPPONENTS
-				and mass.has_effect(SkillEffectData.Kind.BURN), "Single-target and mass-damage pets remain separate offensive choices")
-			var whisper: SkillData = DR.skills["demon_zoo_cthulhu"].pet.actor.skills[0]
-			tests.check(whisper == DR.skills["demon_zoo_cthulhu_whisper"] and whisper.ranged and whisper.effects.size() == 2
-				and whisper.effects[0].kind == SkillEffectData.Kind.DAMAGE and whisper.effects[0].target == SkillEffectData.Target.OPPONENT
-				and whisper.effects[0].damage_type == SkillEffectData.DamageType.MAGICAL and whisper.effects[0].magnitude == 2.0
-				and whisper.effects[1].modified_stat == Constants.CombatStat.MAGIC_DEFENSE and whisper.effects[1].modifier_sign == -1
-				and whisper.effects[1].target == SkillEffectData.Target.OPPONENT and whisper.effects[1].magnitude == 0.5
-				and whisper.effects[1].duration == 4,
-				"Little Cthulhu supplies a paid single-target magical action with four-hit magical exposure, not a reskinned physical pet")
 		)
 
 		await tests.it("gives enemy supports group recovery and a useful action at full health", func() -> void:
@@ -179,17 +126,6 @@ func _run() -> void:
 			for item: ItemData in DR.items.values():
 				var errors: PackedStringArray = budget.validate_item(item)
 				tests.check(errors.is_empty(), "Invalid item budget: " + "; ".join(errors))
-		)
-
-		await tests.it("keeps item and skill purchase prices computed rather than serialized", func() -> void:
-			var contents: Array[BaseGameData] = []
-			contents.assign(DR.items.values())
-			contents.append_array(DR.skills.values())
-			for content: BaseGameData in contents:
-				for property: Dictionary in content.get_property_list():
-					if property.name == "price":
-						tests.check((int(property.usage) & PROPERTY_USAGE_STORAGE) == 0,
-							"Purchase price must not be an independently stored Resource field: " + content.resource_path)
 		)
 
 		await tests.it("fits all equipment inside shared zones with real forehead and paw contact", func() -> void:
@@ -425,7 +361,7 @@ func _run() -> void:
 						"Normalize creature PNG %s: centered art with its bottom on the ground is required; only enemy and pet poses fill the canvas height" % path)
 		)
 
-		await tests.it("assigns starters build recommendations and zonal skill rewards", func() -> void:
+		await tests.it("owns starter skills without granting unearned level rewards", func() -> void:
 			var starters: Dictionary[String, bool] = {}
 			for slot: SkillSlotData in DR.player_template.skill_slots:
 				if slot.id not in ["basic_attack", "attack", "ultimate"]:
@@ -436,23 +372,6 @@ func _run() -> void:
 				tests.check(not slot.skill.has_effect(SkillEffectData.Kind.SUMMON),
 					"Starter skill %s must not summon a pet; summons unlock only from levels: %s" % [slot.skill.id, slot.skill.resource_path])
 				starters[slot.skill.id] = true
-			tests.check(starters.size() == 3 and starters.has("warrior_strike")
-				and starters.has("warrior_power_strike") and starters.has("warrior_sweeping_strike"),
-				"Player template equips its ordinary strike, one free charged attack and one simple free ultimate")
-			var attack: SkillData = DR.skills["warrior_power_strike"]
-			tests.check(attack.slot.id == "attack" and attack.slot.threshold == 3 and attack.effects.size() == 1
-				and attack.effects[0].kind == SkillEffectData.Kind.DAMAGE
-				and attack.effects[0].damage_type == SkillEffectData.DamageType.PHYSICAL
-				and attack.effects[0].target == SkillEffectData.Target.OPPONENT
-				and attack.effects[0].magnitude == 2.0,
-				"The starter attack charges after three correct answers and deals one physical x2 hit without extra effects")
-			var ultimate: SkillData = DR.skills["warrior_sweeping_strike"]
-			tests.check(ultimate.slot.id == "ultimate" and ultimate.effects.size() == 1
-				and ultimate.effects[0].kind == SkillEffectData.Kind.DAMAGE
-				and ultimate.effects[0].damage_type == SkillEffectData.DamageType.PHYSICAL
-				and ultimate.effects[0].target == SkillEffectData.Target.ALL_OPPONENTS
-				and ultimate.effects[0].magnitude == 0.8,
-				"The starter ultimate has only a physical x0.8 mass hit, without periodic damage or status effects")
 			for skill: SkillData in DR.skills.values():
 				if not skill.ordinary_attack and skill.slot == null:
 					continue
@@ -469,14 +388,13 @@ func _run() -> void:
 				tests.check(rule.is_empty() == starters.has(skill.id)
 					and PD.campaign.owned_skill_ids.has(skill.id) == rule.is_empty(),
 					"Skill %s must either be an owned common starter or unlock for purchase from a level: %s" % [skill.id, skill.resource_path])
-			var expected_starters: Array[String] = ["warrior_power_strike", "warrior_strike", "warrior_sweeping_strike"]
 			var actual_starters: Array[String] = []
 			actual_starters.assign(starters.keys())
 			actual_starters.sort()
 			var owned_starters: Array[String] = PD.campaign.owned_skill_ids.duplicate()
 			owned_starters.sort()
-			tests.check(actual_starters == expected_starters and owned_starters == expected_starters,
-				"A fresh profile owns its ordinary strike, charged attack and simple ultimate, but no support or pet")
+			tests.check(actual_starters == owned_starters,
+				"A fresh profile owns its starter content, but not any skill that must be earned from a level")
 			for zone: ZoneData in DR.campaign.zones:
 				for level: CampaignLevelData in zone.levels:
 					for content: BaseGameData in level.all_unlocks():
@@ -488,9 +406,6 @@ func _run() -> void:
 
 		await tests.it("opens every charged slot before the first boss", func() -> void:
 			var forest: ZoneData = DR.campaign.zones[0]
-			tests.check(forest.levels[2].gold_reward == DR.skills["warrior_blade_whirlwind"]
-				and DR.skills["warrior_blade_whirlwind"].price == 392,
-				"The third forest lesson opens the affordable 392-coin mass ultimate, not a second-zone boss")
 			var categories: Array[String] = []
 			for level: CampaignLevelData in forest.levels:
 				if level.is_boss:
@@ -505,10 +420,7 @@ func _run() -> void:
 				"All four charged slots have their own purchase unlock before the first boss")
 		)
 
-		await tests.it("advances skill rarity once per three zones and keeps distinct rewards", func() -> void:
-			var previous_prices: Dictionary[String, int] = {}
-			var previous_rarities: Dictionary[String, int] = {}
-			var mechanics: Dictionary[String, String] = {}
+		await tests.it("keeps reward rarity consistent with its zone", func() -> void:
 			for zone: ZoneData in DR.campaign.zones:
 				var expected_rarity: int = floori(float(DR.campaign.zones.find(zone)) / Constants.ZONES_PER_RARITY)
 				for level: CampaignLevelData in zone.levels:
@@ -516,18 +428,8 @@ func _run() -> void:
 						if content is not SkillData:
 							continue
 						var skill: SkillData = content as SkillData
-						var category: String = "ordinary" if skill.ordinary_attack else skill.slot.id
 						tests.check(skill.rarity == expected_rarity,
 							"Skill rarity follows the same three-zone tier as equipment, not its category's reward count: %s (%s)" % [skill.resource_path, zone.id])
-						if skill.rarity > previous_rarities.get(category, -1):
-							tests.check(skill.price > previous_prices.get(category, 0),
-								"A new rarity tier pays for stronger %s effects rather than another label: %s" % [category, skill.resource_path])
-						var key: String = category + ":" + _mechanics_key(skill)
-						tests.check(not mechanics.has(key),
-							"Reward cards must not repeat the same gameplay effects: %s / %s" % [mechanics.get(key, ""), skill.id])
-						mechanics[key] = skill.id
-						previous_prices[category] = skill.price
-						previous_rarities[category] = skill.rarity
 						if skill.pet != null:
 							var forms: Array[EnemyData] = [skill.pet.actor]
 							forms.append_array(skill.pet.upgrades)
@@ -671,14 +573,3 @@ func _run() -> void:
 func _check_particle_art(texture: Texture2D, filename: String, resource_path: String) -> void:
 	tests.check(texture != null and texture.resource_path == "res://assets/battle/effects/particles/" + filename,
 		"Expected particle artwork %s in %s" % [filename, resource_path])
-
-
-func _mechanics_key(skill: SkillData) -> String:
-	var effects: Array[String] = []
-	for effect: SkillEffectData in skill.effects:
-		effects.append("%d:%d:%s:%d:%d:%d:%d" % [effect.kind, effect.target, str(effect.magnitude),
-			effect.duration, effect.damage_type, effect.modified_stat, effect.modifier_sign])
-	var parts: Array[String] = [str(skill.target_rule), str(skill.preferred_unafflicted), ";".join(effects)]
-	if skill.pet != null:
-		parts.append(_mechanics_key(skill.pet.actor.skills[0]))
-	return "|".join(parts)

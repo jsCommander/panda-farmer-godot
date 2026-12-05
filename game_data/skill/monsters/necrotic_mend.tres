@@ -11,7 +11,7 @@
 script = ExtResource("data")
 id = "necrotic_mend"
 display_name = "Подпитка тлена"
-description = "Восстанавливает всему отряду 20% максимального здоровья и повышает силу на 30% на две физические атаки."
+description = "Потусторонняя энергия залечивает раны союзников и усиливает их удары."
 ranged = true
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("strength")])

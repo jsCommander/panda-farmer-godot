@@ -6,8 +6,6 @@ class_name PetData extends BaseGameData
 @export var actor: EnemyData
 ## Second and third forms, reached by reusing the charged summon.
 @export var upgrades: Array[EnemyData] = []
-## Scales health at summoning, and strength/intellect before actions, from owner intellect.
-@export_range(0.0, 5.0) var magic_scaling: float = 1.0
 ## Reusing the summon at the final form applies these pet buffs or shields instead.
 @export var final_form_effects: Array[SkillEffectData] = [
 	preload("res://game_data/skill_effect/common/summoning_empowered_strength.tres"),
@@ -21,8 +19,6 @@ func validate() -> PackedStringArray:
 	if id.is_empty() or display_name.is_empty() or actor == null:
 		errors.append("Pet requires an id, name and actor: " + id)
 		return errors
-	if not is_finite(magic_scaling) or magic_scaling < 0.0:
-		errors.append("Invalid pet scaling: " + id)
 	if upgrades.size() != 2:
 		errors.append("Pet requires exactly three forms (actor and two upgrades): " + id)
 	if final_form_effects.is_empty():

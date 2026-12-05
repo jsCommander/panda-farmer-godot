@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "dinosaurs_horn_strike"
 display_name = "Жим рожками"
-description = "Рогатик бодает врага и ненадолго укрепляет свою физическую защиту."
+description = "Рогатик бодает врага и укрепляет свою броню."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])

@@ -21,6 +21,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "sharp_edge"
 display_name = "Острый край"
-description = "Удар скелета оставляет кровотечение на два правильных ответа."
+description = "Острый клинок скелета оставляет кровоточащую рану."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("bleeding")])

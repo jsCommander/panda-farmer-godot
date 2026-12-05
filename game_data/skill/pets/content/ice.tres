@@ -2,57 +2,39 @@
 [ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://game_data/skill/ice/fox_spark.tres" id="attack"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/ice_volley.tres" id="attack"]
 [ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/ice/form_1.png" id="art1"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/ice/form_2.png" id="art2"]
 [ext_resource type="Texture2D" path="res://assets/battle/pets/ice/form_3.png" id="art3"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/snowflake.png" id="arrival"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/pets/final_guard.tres" id="final_guard"]
 [sub_resource type="Resource" id="form1"]
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
 id = "ice_pet_form_1"
-display_name = "Снежок"
+display_name = "Неон"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art1")
-max_health = 3
-strength = 1
-magic = 1
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form2"]
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
 id = "ice_pet_form_2"
-display_name = "Лис-спасатель"
+display_name = "Неон · Пухляш"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art2")
-max_health = 4
-strength = 2
-magic = 2
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form3"]
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
 id = "ice_pet_form_3"
-display_name = "Капитан спасателей"
+display_name = "Неон · Маг льда"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art3")
-max_health = 5
-strength = 3
-magic = 3
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [resource]
 script = ExtResource("data")
 id = "ice_pet"
-display_name = "Снежок"
+display_name = "Неон"
 actor = SubResource("form1")
 upgrades = Array[ExtResource("actor_type")]([SubResource("form2"), SubResource("form3")])
-final_form_effects = Array[ExtResource("effect_type")]([ExtResource("final_guard")])

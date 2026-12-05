@@ -140,7 +140,7 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				else:
 					title = "Призыв питомца"
 					value = "1"
-					details = summon_description(skill.pet)
+					details = skill.description
 					metric = "pets"
 					meaning = "Один питомец"
 		var icon: Texture2D = effect_icon(effect)
@@ -159,10 +159,6 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 			parameter.duration_metric = "charges" if charges else "ticks"
 		result.append(parameter)
 	return result
-
-
-static func summon_description(pet: PetData) -> String:
-	return "%s действует после верного ответа и принимает одиночные удары вместо панды." % pet.display_name
 
 
 static func behavior(skill: SkillData) -> String:

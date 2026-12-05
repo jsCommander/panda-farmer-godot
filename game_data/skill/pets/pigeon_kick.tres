@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "pet_pigeon_kick"
 display_name = "Дворовая разминка"
-description = "Даёт союзникам +50% силы на следующую физическую атаку и +50% интеллекта на следующую магическую."
+description = "Дворовая разминка усиливает удары и заклинания союзников."
 ranged = true
 effect_type = 7
 pet_attack = true

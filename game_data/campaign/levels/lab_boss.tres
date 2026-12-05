@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/lab_boss.tres" id="w1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lab_boss_2.tres" id="w2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/lab_boss_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/skill/lab/quarantine.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/emergency_press.tres" id="gold_reward"]
 [resource]
 script = ExtResource("data")
 id = "lab_boss"

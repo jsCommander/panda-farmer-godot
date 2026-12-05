@@ -11,6 +11,19 @@
   not a separate script and scene for every invalid field or format.
 - Name a test after observable behavior, not an implementation class. State the
   starting situation, perform the action, and assert its specific outcome.
+- Every test and assertion must protect an identifiable player-facing outcome or
+  a necessary safety contract, such as save integrity or loadable content. If no
+  meaningful user failure can be named, omit the check. Adding tests is not a goal.
+- Do not freeze catalog inventories, per-archetype counts, current balance values,
+  display names, renamed files, asset basenames or complete descriptive prose.
+  A content addition, rename or retuning must not break unrelated behavior tests.
+- Use explicit small fixtures for shared mechanics. Numeric expectations must
+  follow those inputs and a supported rule or boundary, not copy today's catalog.
+  Keep exact values where they prove the rule, such as damage rounding, money
+  charged or the agreed stat-inheritance percentage; do not snapshot whole tables.
+- UI tests check selection, readable and reachable information, concealment and
+  the result of real controls. Do not prescribe internal scenes, hidden-status
+  representation or literal copy unless that specific formatting is the behavior.
 - Campaign and journey tests use real map/shop/dialog controls. Battle UI scenarios
   use real answer and skill controls and wait for the level's event playback to finish.
   Do not call private handlers or fabricate presentation-completion signals.

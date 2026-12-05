@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "monster_dinosaurs_tail_sweep"
 display_name = "Хвостовая тяга"
-description = "Физический урон по группе и снижение физической защиты одной цели."
+description = "Мощный взмах хвостом бьёт всех противников и сминает броню цели."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])

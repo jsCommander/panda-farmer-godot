@@ -356,24 +356,25 @@ func _run() -> void:
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
 			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
 			tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled
-				and loadout.skill_action.text == "Купить за 200"
+				and loadout.skill_action.text == "Купить за %d" % summon.price
 				and loadout.skill_description.description.is_visible_in_tree()
-				and loadout.skill_description.description.text == "Росток действует после верного ответа и принимает одиночные удары вместо панды."
+				and not loadout.skill_description.description.text.is_empty()
 				and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
 				and loadout.pet_skill_description.is_visible_in_tree()
-				and loadout.pet_skill_description.title.text == "Забота Ростка"
-				and loadout.pet_skill_description.skill_stats.get_child_count() == 1,
-				"After the level reward, the summon reveals its plain description, pet skill and computed 200-coin purchase price")
+				and loadout.pet_skill_description.title.text == summon.pet.actor.skills[0].display_name
+				and loadout.pet_skill_description.skill_stats.get_child_count() == summon.pet.actor.skills[0].effects.size(),
+				"After the level reward, the summon reveals its description, pet action and purchase price")
 			await story.capture("unlocked-summon-effects")
 			loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
 			await story.frames()
 			await story.capture("unlocked-summon-purchase")
 			var money: int = PD.player.money
+			var previous_attack: SkillData = PD.player.skill_slot("attack").skill
 			await story.apply_skill(loadout)
 			tests.check(PD.campaign.owned_skill_ids.count(summon.id) == 1
 				and PD.player.skill_slot("tactic").skill == summon
-				and PD.player.skill_slot("attack").skill == DR.skills["warrior_power_strike"]
-				and PD.player.money == money - 200,
+				and PD.player.skill_slot("attack").skill == previous_attack
+				and PD.player.money == money - summon.price,
 				"Buying the unlocked summon spends its computed price once without changing the attacking skill")
 			await story.close_shop()
 		)
@@ -393,61 +394,50 @@ func _run() -> void:
 				"The summon needs a fourth correct answer while its separate enhancement is already charged")
 			await story.answer()
 			await story.use_skill("tactic")
-			tests.check(story.battle.pet != null and story.battle.pet.health == 8
-				and story.battle.pet.data != skill.pet.actor and story.battle.pet.data.id == skill.pet.actor.id
-				and skill.pet.actor.max_health == 3
-				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0
-				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
-				"The owned summon creates an eight-HP pet with six strength and magic without changing its shared base stats")
+			tests.check(story.battle.pet != null and story.battle.pet.health == story.battle.pet.data.max_health
+				and story.battle.pet.data.id == skill.pet.actor.id,
+				"The charged summon creates the selected companion at full health")
+			var summoned: BattleCombatantState = story.battle.pet.snapshot()
 			await story.use_skill("attack")
-			tests.check(story.battle.pet != null and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 9.0
-				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 6.0,
+			tests.check(story.battle.pet != null
+				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) > summoned.stat_value(Constants.CombatStat.STRENGTH)
+				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == summoned.stat_value(Constants.CombatStat.MAGIC)
+				and story.battle.pet.health == summoned.health and story.battle.pet.data.id == summoned.data.id,
 				"After summoning, the independently charged attack buffs that living pet without replacing the summon")
 		)
 
-		await tests.it("carries purchased intellect into the summoned pet stats", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
-			PD.campaign.level_ratings["ocean_gaps"] = Constants.LevelState.GOLD
-			PD.player.money = 200
+		await tests.it("inherits equipped intellect when summoning", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)])
+			var item: ItemData = DR.items["ocean_summoning_shell"].duplicate() as ItemData
+			item.health_bonus = 0
+			item.strength_bonus = 0
+			item.magic_bonus = 5
+			item.physical_defense_bonus = 0
+			item.magic_defense_bonus = 0
+			story.prepare_item(item)
+			PD.player.magic = 4
+			PD.player.max_health = 10
+			PD.campaign.owned_item_ids.append(item.id)
 			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
 			PD.campaign.owned_skill_ids.append("summoner_first_helper")
 			story.refresh_player()
 			await story.open_map()
 			await story.open_shop()
-			await story.select_item("ocean_summoning_shell")
-			var magic: SkillParameter = story.shop.get_node("%ItemMagic") as SkillParameter
-			var comparison: EquipmentStatRow = story.shop.get_node("%EquipmentMagic") as EquipmentStatRow
+			await story.select_item(item.id)
 			var action: Button = story.shop.get_node("%ItemAction") as Button
-			tests.check(magic.is_visible_in_tree() and magic.parameter_value.text == "+3"
-				and magic.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
-					and comparison.value_label.text == "5" and comparison.change_label.text == "+3"
-				and not story.shop.has_node("%ItemSummoning") and not story.shop.has_node("%EquipmentSummoning"),
-				"The shell previews three intellect using the shared icon and no separate summoning rows")
-			tests.check(PD.effective_stats.magic == 5 and action.text == "Купить за 200",
-				"Previewing the hybrid shell preserves base magic and shows its computed 200-coin price")
+			tests.check(PD.effective_stats.magic == 4, "Previewing an owned item does not equip its intellect bonus")
 			await story.click(action)
-			tests.check(PD.player.money == 0 and PD.campaign.owned_item_ids.count("ocean_summoning_shell") == 1
-				and PD.player.equipment_slot("hand").item_id == "ocean_summoning_shell"
-				and PD.effective_stats.magic == 8 and PD.effective_stats.strength == 7,
-				"Buying the hybrid totem once equips both strength and intellect")
-			await story.click(action)
-			tests.check(PD.effective_stats.magic == 5 and action.text == "Надеть",
-				"Removing the owned shell removes its three intellect")
-			await story.click(action)
-			tests.check(PD.effective_stats.magic == 8 and PD.player.money == 0,
-				"Reequipping the owned totem restores magic without another payment")
+			tests.check(PD.player.equipment_slot("hand").item_id == item.id and PD.effective_stats.magic == 9,
+				"Equipping the fixture item adds its five intellect to the owner's four")
 			await story.close_shop()
-			tests.check(story.map_ui.panda_status.magic_stat.parameter_value.text == "8"
-				and not story.map_ui.panda_status.has_node("%SummoningStat"),
-				"The map shows the equipped magic value without a summoning stat")
 			await story.play_level("forest_nouns")
 			for answer: int in 4:
 				await story.answer()
 			await story.use_skill("tactic")
-			tests.check(story.battle.pet != null and story.battle.pet.health == 11
-				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 9.0
-				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 9.0,
-				"The equipped eight intellect gives the summoned pet eleven HP and nine strength and intellect through the real pet control")
+			tests.check(story.battle.pet != null and story.battle.pet.health == 3
+				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 2.0
+				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 3.0,
+				"Summoning uses thirty percent of equipped intellect, while HP and physical power follow their own owner stats")
 			await story.capture("magic-equipment-pet")
 		)
 

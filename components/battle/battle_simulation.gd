@@ -147,9 +147,6 @@ func _execute_player_attack(result: BattleSimulationResult) -> void:
 			_execute_action([rule.skill], Constants.BATTLE_PLAYER_SLOT, _state.enemies, _enemy_slots(), false, result)
 	var pet: BattleCombatantState = _state.player.pet
 	if pet != null and pet.health > 0 and _state.player.health > 0 and _first_alive() >= 0:
-		var before: BattleSimulationState = snapshot()
-		pet.refresh_magic_scaling(_state.player.stat_value(Constants.CombatStat.MAGIC))
-		_record_actor_changes(before, result)
 		_execute_action((pet.data as EnemyData).skills, Constants.BATTLE_PET_SLOT,
 			_state.enemies, _enemy_slots(), false, result)
 

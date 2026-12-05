@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "demon_zoo_cthulhu_whisper"
 display_name = "Шёпот бездны"
-description = "Ктулёнок шепчет одной цели, наносит магический урон и ослабляет её магическую защиту на четыре попадания."
+description = "Таинственный шёпот Ктулёнка ранит врага и ослабляет его магическую защиту."
 rarity = 3
 icon_texture = ExtResource("art")
 color = Color(0.25, 0.64, 0.58, 1)

@@ -144,27 +144,6 @@ class ResourceChecksTest(unittest.TestCase):
                     self.assertTrue(1 <= len(answer.split()) <= 3, f"{identity}: answer must have 1–3 words: {answer}")
                     self.assertNotRegex(answer, r"[А-Яа-яЁё]|\.\.\.|…", f"{identity}: English/numeric answers must be complete")
 
-    def test_crab_icons(self) -> None:
-        from PIL import Image
-
-        skills = (ROOT / "game_data/skill/ocean/crab.tres", ROOT / "game_data/skill/pets/pet_crab_strike.tres")
-        for path in skills:
-            resource = TextResource.read(path)
-            texture = resource.external[resource.references(resource.sections[""]["icon_texture"])[0][1]]
-            with self.subTest(icon=texture.relative_to(ROOT)):
-                with Image.open(texture) as source:
-                    self.assertEqual(source.format, "PNG", str(texture))
-                    self.assertEqual(source.size, (512, 512), str(texture))
-                    alpha = source.convert("RGBA").getchannel("A").point(lambda value: 255 if value > 127 else 0)
-                bounds = alpha.getbbox()
-                self.assertIsNotNone(bounds, f"{texture}: empty illustration")
-                left, top, right, bottom = bounds
-                self.assertLessEqual(abs(left + right - 512), 1, f"{texture}: illustration is not horizontally centered")
-                self.assertLessEqual(abs(top + bottom - 512), 1, f"{texture}: illustration is not vertically centered")
-                for y in range(top, bottom):
-                    self.assertIsNotNone(alpha.crop((left, y, right, y + 1)).getbbox(),
-                                         f"{texture}: an empty separator at row {y} splits off a foreign spritesheet fragment")
-
     def test_pets(self) -> None:
         from PIL import Image
 

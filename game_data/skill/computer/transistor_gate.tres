@@ -21,6 +21,6 @@ modifier_sign = 1
 script = ExtResource("data")
 id = "computer_transistor_gate"
 display_name = "Закрытый затвор"
-description = "Транзистор бьёт и усиливает физическую защиту на два попадания."
+description = "Транзистор бьёт тяжёлым контактом и укрепляет свой корпус."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([SubResource("hit"), SubResource("armor")])

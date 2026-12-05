@@ -11,7 +11,7 @@
 script = ExtResource("data")
 id = "lava_basalt_guard"
 display_name = "Базальтовая корка"
-description = "Физический удар и усиление своей физической защиты на два ответа врагов."
+description = "Базальтовая корка помогает ударить врага и защищает владельца."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("guard")])
 hit_scene = ExtResource("presentation_hit_scene")

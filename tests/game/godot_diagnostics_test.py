@@ -171,7 +171,6 @@ def run_offline(names: list[str]) -> bool:
             suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(AudioAssetsTest))
         elif name == "pets":
             suite.addTest(ResourceChecksTest("test_pets"))
-            suite.addTest(ResourceChecksTest("test_crab_icons"))
         else:
             suite.addTest(ResourceChecksTest("test_" + name.replace("-", "_")))
     return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()

@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "lab_cutlery"
 display_name = "Вилка и нож"
-description = "Хиня бьёт столовыми приборами и надолго ослабляет физическую защиту цели."
+description = "Хиня бьёт вилкой и ножом, сминая броню врага."
 rarity = 3
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)

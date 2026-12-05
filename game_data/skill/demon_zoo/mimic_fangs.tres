@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "demon_zoo_mimic_fangs"
 display_name = "Клыки мимика"
-description = "Пробивает одну цель, ослабляет её броню и усиливает следующие физические атаки панды."
+description = "Клыки мимика ранят врага, сминают его броню и усиливают удары панды."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 11

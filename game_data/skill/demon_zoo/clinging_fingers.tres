@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "demon_zoo_clinging_fingers"
 display_name = "Цепкие пальцы"
-description = "Зомби бьёт одну цель и ослабляет две её физические атаки."
+description = "Зомби цепляется за врага и ослабляет его удары."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 11

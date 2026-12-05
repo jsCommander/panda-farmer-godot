@@ -11,7 +11,7 @@
 script = ExtResource("data")
 id = "dinosaurs_pump"
 display_name = "Памп"
-description = "Бицухозавр напрягает бицепсы и временно увеличивает свою силу. Само позирование не наносит урона."
+description = "Бицухозавр красуется бицепсами и набирается сил."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
 effects = Array[ExtResource("effect")]([ExtResource("pump")])

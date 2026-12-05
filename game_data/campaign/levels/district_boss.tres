@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/skill/district/bat_swing.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/district.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/district_boss.tres" id="w1"]
@@ -12,4 +13,5 @@ display_name = "Хозяин района"
 description = "Сначала спортивка, потом голый торс, а напоследок — золотая аура. Победи три формы хозяина и его компанию, повторяя все темы Района."
 background_texture = ExtResource("background")
 is_boss = true
+gold_reward = ExtResource("gold_reward")
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])

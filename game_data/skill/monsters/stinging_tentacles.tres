@@ -17,6 +17,6 @@ hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_cast_texture")
 id = "stinging_tentacles"
 display_name = "Живительный прилив"
-description = "Восстанавливает всему отряду 20% максимального здоровья и даёт +2 к магической защите на два магических попадания."
+description = "Живительный прилив лечит союзников и укрывает их от вражеской магии."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("recovery"), ExtResource("armor")])

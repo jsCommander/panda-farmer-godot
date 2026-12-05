@@ -6,6 +6,7 @@ class_name SkillData extends BaseGameData
 @export var rarity: Constants.Rarity = Constants.Rarity.COMMON
 ## Recommended builds, not restrictions on equipment or skill assignment.
 @export var archetypes: Array[Constants.BuildArchetype] = []
+## Short plain-language flavor and action; numeric mechanics belong to effects.
 @export_multiline var description: String
 @export var icon: String
 @export var icon_texture: Texture2D

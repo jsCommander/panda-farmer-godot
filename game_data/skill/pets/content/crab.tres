@@ -18,9 +18,6 @@ display_name = "Крабик"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_1")
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
-max_health = 3
-physical_defense = 1
-magic_defense = 1
 id = "ocean_pet_form_1"
 
 [sub_resource type="Resource" id="form_2"]
@@ -30,11 +27,6 @@ id = "ocean_pet_form_2"
 display_name = "Коралловый краб"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_2")
-max_health = 4
-strength = 2
-magic = 2
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
@@ -44,11 +36,6 @@ id = "ocean_pet_form_3"
 display_name = "Панцирный титан"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_3")
-max_health = 5
-strength = 3
-magic = 3
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]

@@ -21,6 +21,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "shell_edge"
 display_name = "Прочная оболочка"
-description = "Физический удар и укрепление своей брони на два ответа врагов."
+description = "Крепкая оболочка помогает ударить врага и защищает владельца."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("armor")])

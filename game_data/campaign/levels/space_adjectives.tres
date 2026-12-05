@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bj4v2yq0py763"]
 
-[ext_resource type="Resource" path="res://game_data/skill/space/star_rain.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/skill/space/star_lance.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]

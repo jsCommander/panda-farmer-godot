@@ -13,7 +13,7 @@
 script = ExtResource("data")
 id = "monster_obsidian_barrier"
 display_name = "Обсидиановая заслонка"
-description = "Восстанавливает всему отряду 20% максимального здоровья, блокирует по одной атаке и даёт +2 к магической защите на два магических попадания."
+description = "Обсидиановая заслонка лечит союзников и прикрывает их от ударов и магии."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("shield"), ExtResource("armor")])
 ranged = true

@@ -35,10 +35,7 @@ func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int,
 	title.text = skill.display_name
 	var summoning: bool = skill.pet != null
 	description.text = ""
-	if known:
-		if summoning:
-			description.text = SkillText.summon_description(skill.pet)
-		elif show_description:
-			description.text = skill.description
+	if known and (summoning or show_description):
+		description.text = skill.description
 	description.visible = not description.text.is_empty()
 	skill_stats.configure(null if summoning else skill, caster_attack, stats, known, enemy_skill)

@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "monster_district_shoulder_bash"
 display_name = "Плечом с разбега"
-description = "Налетай плечом: крепкий удар сбивает физическую защиту цели."
+description = "Удар плечом с разбега ранит врага и сминает его броню."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])
 hit_scene = ExtResource("particles")

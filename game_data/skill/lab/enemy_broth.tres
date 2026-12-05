@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "lab_enemy_broth"
 display_name = "Едкий бульон"
-description = "Мутантский бульон магически бьёт одну цель и оставляет яд на два тика. Это фантастическая боевая способность."
+description = "Едкий мутантский бульон ранит и отравляет врага."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("poison")])

@@ -19,6 +19,6 @@ hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 id = "lunar_resonance"
 display_name = "Лунный резонанс"
-description = "Восстанавливает всему отряду 20% максимального здоровья и повышает обе защиты на 20% на два попадания соответствующего типа."
+description = "Лунный свет лечит союзников и защищает их от ударов и магии."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("hit"), ExtResource("status")])

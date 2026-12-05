@@ -18,6 +18,6 @@ hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 id = "magnetic_interference"
 display_name = "Магнитный экран"
-description = "Восстанавливает всему отряду 20% максимального здоровья и накрывает каждого щитом от одной атаки."
+description = "Магнитное поле восстанавливает силы союзников и прикрывает их щитом."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("status")])

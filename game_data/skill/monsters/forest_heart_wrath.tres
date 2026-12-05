@@ -18,6 +18,6 @@ hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 id = "forest_heart_wrath"
 display_name = "Гнев чащи"
-description = "Разгневанные корни бьют цель и оставляют яд на два правильных ответа."
+description = "Разгневанные корни хлещут врага и отравляют его."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("status")])

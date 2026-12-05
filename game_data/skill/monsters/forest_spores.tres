@@ -22,6 +22,6 @@ after_hit_scene = ExtResource("vfx_after_hit_scene")
 after_hit_texture = ExtResource("vfx_after_hit_texture")
 id = "forest_spores"
 display_name = "Целебные споры"
-description = "Восстанавливает всему отряду 30% максимального здоровья и даёт +1 к физической защите на два физических попадания."
+description = "Целебные споры залечивают раны союзников и защищают их от ударов."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("armor")])

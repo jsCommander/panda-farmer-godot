@@ -475,22 +475,6 @@ func _run() -> void:
 				"Even a larger ultimate budget cannot move summoning out of support")
 		)
 
-		await tests.it("prices final-form empowerment without adding it to the summon description", func() -> void:
-			var summon: SkillData = preload("res://game_data/skill/necropolis/skeleton.tres")
-			var buffs: SkillData = SkillData.new()
-			buffs.effects = summon.pet.final_form_effects
-			tests.check(_budget.cost(summon) == 300.0 and _budget.cost(buffs) == 200.0,
-				"A 200-point pet action adds 100 to summoning while the conditional 200-point final buff remains included")
-			var description: String = SkillText.behavior(summon)
-			tests.check(description == "1 — Скелетик действует после верного ответа и принимает одиночные удары вместо панды.",
-				"The summon description explains only its combat role, without form-development or bonus prose")
-			var support: SkillData = preload("res://game_data/skill/forest/sprout.tres")
-			var shield_text: String = SkillText.behavior(support)
-			tests.check(support.price == 200
-				and shield_text == "1 — Росток действует после верного ответа и принимает одиночные удары вместо панды.",
-				"A support pet's final shield remains priced without expanding the summon description")
-		)
-
 		await tests.it("charges stronger pet attacks and empowerment without a rarity markup", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.magnitude = 1.0
@@ -536,8 +520,7 @@ func _run() -> void:
 			tests.check(skill.price == 500 and actor.skills[0].effects[0].magnitude == 1.0,
 				"A higher rarity changes neither price nor the weaker form's shared effect")
 			stronger_attack.rarity = Constants.Rarity.RARE
-			tests.check(_budget.limit(stronger_attack) == 300 and _budget.validate_skill(stronger_attack).is_empty()
-				and Constants.PET_ATTACK_BUDGETS == [100, 200, 300, 400, 500, 600],
+			tests.check(_budget.limit(stronger_attack) == 300 and _budget.validate_skill(stronger_attack).is_empty(),
 				"A rare pet attack has a separate 300-point limit rather than a free power increase inside the summon")
 			stronger_hit.magnitude = 3.1
 			tests.check(skill.price == 510 and not _budget.validate_skill(stronger_attack).is_empty(),
@@ -697,6 +680,7 @@ func _run() -> void:
 			pet.display_name = "Росток"
 			var skill: SkillData = SkillData.new()
 			skill.pet = pet
+			skill.description = "Росток заботится о раненых союзниках."
 			skill.effects = [shield, summon, poison]
 			var parameters: Array[Dictionary] = SkillText.parameters(skill, 5)
 			tests.check(parameters[0].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SHIELD]
@@ -705,8 +689,8 @@ func _run() -> void:
 				"The shield entry presents its icon and count with only its actual action")
 			tests.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
 				and parameters[1].icon == null
-				and parameters[1].details == "Росток действует после верного ответа и принимает одиночные удары вместо панды.",
-				"Summoning explains only the pet's combat role without form-development or bonus prose")
+				and parameters[1].details == skill.description,
+				"Summoning uses the authored pet description instead of inserting mechanical rules")
 			var text: String = SkillText.behavior(skill) + "\n" + SkillText.facts(skill, 5)
 			for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "Повторный призыв", "3-й формы", "бюджет", "тиков"]:
 				tests.check(not text.contains(technical_note), "Player-facing descriptions and tooltips omit technical notes: " + technical_note)

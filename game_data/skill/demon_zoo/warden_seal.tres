@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "demon_zoo_warden_seal"
 display_name = "Печать надзирателя"
-description = "Вторая форма обжигает одну цель и оставляет короткий ожог."
+description = "Печать надзирателя обжигает врага."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 1

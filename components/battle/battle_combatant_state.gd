@@ -1,12 +1,5 @@
 class_name BattleCombatantState extends RefCounted
 
-# --- Constants ---
-
-const PET_SCALING_BUFFS: Array[SkillEffectData] = [
-	preload("res://game_data/skill_effect/common/summoning_strength.tres"),
-	preload("res://game_data/skill_effect/common/summoning_magic.tres"),
-]
-
 # --- State ---
 
 var data: CharacterData
@@ -40,38 +33,30 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 	_recalculate_effective_stats()
 
 
-func summon(content: PetData, owner_magic: float) -> void:
-	# Health is fixed at summoning; later offensive scaling must not heal or wound the pet.
+func summon(content: PetData, owner_stats: CharacterData) -> void:
+	# Prepared owner data includes equipment, but not temporary combat statuses.
 	var stats: EnemyData = content.actor.duplicate() as EnemyData
-	stats.max_health += floori(owner_magic * content.magic_scaling)
+	for stat_id: String in Constants.STAT_IDS:
+		stats.set(stat_id, roundi(owner_stats.value(stat_id) * Constants.PET_STAT_RATIO))
+	stats.max_health = maxi(1, stats.max_health)
+	stats.strength = maxi(1, stats.strength)
 	configure(stats, [stats.max_health], 0)
 	summon_data = content
-	refresh_magic_scaling(owner_magic)
-
-
-func refresh_magic_scaling(owner_magic: float) -> void:
-	if summon_data == null:
-		return
-	var bonus: int = floori(owner_magic * summon_data.magic_scaling)
-	for effect: SkillEffectData in PET_SCALING_BUFFS:
-		_set_status_power(effect, bonus)
 
 
 func can_upgrade() -> bool:
 	return summon_data != null and form < summon_data.upgrades.size()
 
 
-func upgrade(owner_magic: float) -> void:
+func upgrade() -> void:
 	assert(can_upgrade(), "Pet upgrade requires a remaining form.")
-	var previous: EnemyData = summon_data.actor if form == 0 else summon_data.upgrades[form - 1]
 	var incoming: EnemyData = summon_data.upgrades[form].duplicate() as EnemyData
-	# Keep the original summoning HP bonus and all wounds/statuses; no replacement heal.
-	incoming.max_health += data.max_health - previous.max_health
-	health += incoming.max_health - data.max_health
+	# A form changes presentation/actions, not the inherited snapshot, wounds or statuses.
+	for stat_id: String in Constants.STAT_IDS:
+		incoming.set(stat_id, data.value(stat_id))
 	data = incoming
 	form += 1
 	_recalculate_effective_stats()
-	refresh_magic_scaling(owner_magic)
 
 
 func attack_power() -> int:
@@ -269,22 +254,6 @@ func apply_snapshot(source: BattleCombatantState) -> void:
 		pet.apply_snapshot(source.pet)
 
 # --- Private ---
-
-func _set_status_power(effect: SkillEffectData, power: float) -> void:
-	for status: BattleStatusEffect in statuses.values():
-		if status.data.id != effect.id:
-			continue
-		if power <= 0.0:
-			remove_status(status.instance_id)
-		elif not is_equal_approx(status.power, power):
-			status.power = power
-			status.application_revision += 1
-			if status.data.changes_stat():
-				_recalculate_effective_stats()
-		return
-	if power > 0.0:
-		apply_status(effect, 0, power)
-
 
 func _recalculate_effective_stats() -> void:
 	_effective_stats.clear()

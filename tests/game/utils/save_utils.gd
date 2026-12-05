@@ -184,7 +184,7 @@ func _run() -> void:
 		await tests.it("takes loadout rarity from authored content", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")
-			var skill: SkillData = preload("res://game_data/skill/lab/caustic_splash.tres")
+			var skill: SkillData = preload("res://game_data/skill/lab/caustic_concentrate.tres")
 			var player: PlayerData = template.create_state()
 			var campaign: CampaignData = CampaignData.new()
 			campaign.owned_item_ids = ["lab_sample_tongs"]

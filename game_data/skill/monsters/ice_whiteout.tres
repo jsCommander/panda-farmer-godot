@@ -13,7 +13,7 @@
 script = ExtResource("data")
 id = "monster_ice_whiteout"
 display_name = "Не беспокоить"
-description = "Восстанавливает всему отряду 20% максимального здоровья, снимает негативные эффекты и даёт +2 к магической защите на два магических попадания."
+description = "Морозная тишина лечит союзников, снимает яды и ослабления, укрывает от вражеской магии."
 icon_texture = ExtResource("art")
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("cleanse"), ExtResource("armor")])

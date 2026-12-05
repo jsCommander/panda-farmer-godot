@@ -49,6 +49,9 @@
   Pass their inputs explicitly; they must not read `PD`, `SD`, `DR`, `SB` or `AM`.
 - Put shared enums and constants in `Constants`. Visual styling belongs to
   reusable themes/resources, not duplicated style construction in each dialog.
+- Keep skill and pet descriptions short and in plain language: their character
+  and what they do. Put percentages, formulas, durations and other mechanical
+  rules in structured effect details, not narrative descriptions.
 
 ## Use Unique Names and Typed Cached References
 

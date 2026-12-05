@@ -19,6 +19,6 @@ modified_stat = 4
 script = ExtResource("data")
 id = "computer_processor_cycle"
 display_name = "Рабочий цикл"
-description = "Процессор бьёт контактом и ослабляет физическую защиту цели на два попадания."
+description = "Процессор бьёт контактом и пробивает броню врага."
 icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([SubResource("hit"), SubResource("exposure")])

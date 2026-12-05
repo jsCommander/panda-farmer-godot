@@ -10,7 +10,7 @@
 script = ExtResource("data")
 id = "demon_zoo_enemy_all_seeing_eye"
 display_name = "Взгляд бездны"
-description = "Последняя форма бьёт магией весь отряд и ослабляет две магические атаки каждого противника."
+description = "Взгляд бездны поражает всех противников и ослабляет их заклинания."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 1

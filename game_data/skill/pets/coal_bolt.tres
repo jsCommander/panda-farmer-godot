@@ -10,18 +10,17 @@
 
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/pet_coal_bolt_1.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/pet_coal_bolt_2.tres" id="progression_2"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/pet_coal_bolt_3.tres" id="progression_3"]
 
 [resource]
 script = ExtResource("data")
 id = "pet_coal_bolt"
 display_name = "Горячий уголёк"
-description = "Поджигает всех врагов и усиливает три следующих магических атаки Уголька."
+description = "Уголёк осыпает всех врагов огнём и оставляет ожоги."
 pet_attack = true
 ranged = true
 effect_type = 1
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2")])
 cast_scene = ExtResource("presentation_cast_scene")
 cast_texture = ExtResource("presentation_cast_texture")
 hit_scene = ExtResource("presentation_hit_scene")

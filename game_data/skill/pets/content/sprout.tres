@@ -15,14 +15,10 @@
 script = ExtResource("actor_type")
 arrival_particle = ExtResource("arrival")
 display_name = "Росток"
-max_health = 3
-physical_defense = 1
-magic_defense = 1
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_1")
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 id = "grove_sprout"
-magic = 1
 
 [sub_resource type="Resource" id="form_2"]
 script = ExtResource("actor_type")
@@ -31,11 +27,6 @@ id = "grove_thorn"
 display_name = "Шиповик"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_2")
-max_health = 4
-strength = 2
-magic = 2
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
@@ -45,11 +36,6 @@ id = "grove_guardian"
 display_name = "Страж чащи"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_3")
-max_health = 5
-strength = 3
-magic = 3
-physical_defense = 1
-magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]
