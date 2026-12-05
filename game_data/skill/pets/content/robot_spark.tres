@@ -15,6 +15,11 @@ arrival_particle = ExtResource("arrival")
 display_name = "Искра"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_1")
+max_health = 6
+strength = 1
+magic = 1
+physical_defense = 2
+magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 id = "robots_pet_form_1"
 
@@ -25,6 +30,11 @@ id = "robots_pet_form_2"
 display_name = "Разряд"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_2")
+max_health = 7
+strength = 1
+magic = 2
+physical_defense = 2
+magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
@@ -34,6 +44,11 @@ id = "robots_pet_form_3"
 display_name = "Громовой дрон"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_3")
+max_health = 11
+strength = 1
+magic = 2
+physical_defense = 2
+magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]

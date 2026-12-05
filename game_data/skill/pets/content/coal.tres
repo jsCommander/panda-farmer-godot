@@ -15,6 +15,11 @@ id = "lava_coal_pet_actor"
 display_name = "Уголёк"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
+max_health = 18
+strength = 1
+magic = 3
+physical_defense = 1
+magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form_2"]
 script = ExtResource("actor_type")
@@ -23,6 +28,11 @@ id = "lava_coal_pet_form_2"
 display_name = "Базальтовый страж"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art_2")
+max_health = 20
+strength = 1
+magic = 4
+physical_defense = 2
+magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
@@ -32,6 +42,11 @@ id = "lava_coal_pet_form_3"
 display_name = "Обсидиановый страж"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art_3")
+max_health = 24
+strength = 1
+magic = 5
+physical_defense = 3
+magic_defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]

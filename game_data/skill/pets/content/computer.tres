@@ -17,6 +17,11 @@ display_name = "Клодик · Ученик"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art1")
 arrival_particle = ExtResource("arrival")
+max_health = 18
+strength = 1
+magic = 2
+physical_defense = 1
+magic_defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form2"]
@@ -26,6 +31,11 @@ display_name = "Клодик · Чародей"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art2")
 arrival_particle = ExtResource("arrival")
+max_health = 24
+strength = 1
+magic = 3
+physical_defense = 2
+magic_defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form3"]
@@ -35,6 +45,11 @@ display_name = "Клодик · Хранитель ядра"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art3")
 arrival_particle = ExtResource("arrival")
+max_health = 30
+strength = 1
+magic = 4
+physical_defense = 2
+magic_defense = 3
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]

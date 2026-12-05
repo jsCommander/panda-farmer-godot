@@ -33,13 +33,8 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 	_recalculate_effective_stats()
 
 
-func summon(content: PetData, owner_stats: CharacterData) -> void:
-	# Prepared owner data includes equipment, but not temporary combat statuses.
+func summon(content: PetData) -> void:
 	var stats: EnemyData = content.actor.duplicate() as EnemyData
-	for stat_id: String in Constants.STAT_IDS:
-		stats.set(stat_id, roundi(owner_stats.value(stat_id) * Constants.PET_STAT_RATIO))
-	stats.max_health = maxi(1, stats.max_health)
-	stats.strength = maxi(1, stats.strength)
 	configure(stats, [stats.max_health], 0)
 	summon_data = content
 
@@ -51,9 +46,8 @@ func can_upgrade() -> bool:
 func upgrade() -> void:
 	assert(can_upgrade(), "Pet upgrade requires a remaining form.")
 	var incoming: EnemyData = summon_data.upgrades[form].duplicate() as EnemyData
-	# A form changes presentation/actions, not the inherited snapshot, wounds or statuses.
-	for stat_id: String in Constants.STAT_IDS:
-		incoming.set(stat_id, data.value(stat_id))
+	# Maximum HP growth preserves missing HP rather than healing existing wounds.
+	health += incoming.max_health - data.max_health
 	data = incoming
 	form += 1
 	_recalculate_effective_stats()

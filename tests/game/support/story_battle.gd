@@ -39,7 +39,13 @@ static func attacking_summon(source: SkillData) -> SkillData:
 		result.pet.upgrades.append(form.duplicate() as EnemyData)
 	var forms: Array[EnemyData] = [result.pet.actor]
 	forms.append_array(result.pet.upgrades)
-	for form: EnemyData in forms:
+	for index: int in forms.size():
+		var form: EnemyData = forms[index]
+		form.max_health = 11 + index
+		form.strength = 3 + index
+		form.magic = 4 + index
+		form.physical_defense = 2
+		form.magic_defense = 1
 		form.skills = [preload("res://game_data/skill/basic_attack.tres")]
 	result.pet.final_form_effects = [
 		preload("res://game_data/skill_effect/common/summoning_empowered_strength.tres"),

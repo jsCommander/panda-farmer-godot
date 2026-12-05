@@ -15,6 +15,11 @@ display_name = "Ктулёнок"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art1")
 arrival_particle = ExtResource("arrival")
+max_health = 14
+strength = 1
+magic = 5
+physical_defense = 1
+magic_defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form2"]
 script = ExtResource("actor_type")
@@ -23,6 +28,11 @@ display_name = "Ктулюша"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art2")
 arrival_particle = ExtResource("arrival")
+max_health = 18
+strength = 1
+magic = 6
+physical_defense = 2
+magic_defense = 3
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form3"]
 script = ExtResource("actor_type")
@@ -31,6 +41,11 @@ display_name = "Хранитель бездны"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art3")
 arrival_particle = ExtResource("arrival")
+max_health = 23
+strength = 1
+magic = 8
+physical_defense = 2
+magic_defense = 3
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [resource]
 script = ExtResource("data")

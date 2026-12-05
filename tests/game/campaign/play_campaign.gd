@@ -406,19 +406,22 @@ func _run() -> void:
 				"After summoning, the independently charged attack buffs that living pet without replacing the summon")
 		)
 
-		await tests.it("inherits equipped intellect when summoning", func() -> void:
+		await tests.it("keeps pet stats independent of equipped panda stats", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)])
 			var item: ItemData = DR.items["ocean_summoning_shell"].duplicate() as ItemData
-			item.health_bonus = 0
-			item.strength_bonus = 0
+			item.health_bonus = 7
+			item.strength_bonus = 4
 			item.magic_bonus = 5
-			item.physical_defense_bonus = 0
-			item.magic_defense_bonus = 0
+			item.physical_defense_bonus = 6
+			item.magic_defense_bonus = 9
 			story.prepare_item(item)
 			PD.player.magic = 4
 			PD.player.max_health = 10
+			PD.player.strength = 5
+			PD.player.physical_defense = 2
+			PD.player.magic_defense = 3
 			PD.campaign.owned_item_ids.append(item.id)
-			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
 			PD.campaign.owned_skill_ids.append("summoner_first_helper")
 			story.refresh_player()
 			await story.open_map()
@@ -434,10 +437,12 @@ func _run() -> void:
 			for answer: int in 4:
 				await story.answer()
 			await story.use_skill("tactic")
-			tests.check(story.battle.pet != null and story.battle.pet.health == 3
-				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 2.0
-				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 3.0,
-				"Summoning uses thirty percent of equipped intellect, while HP and physical power follow their own owner stats")
+			tests.check(story.battle.pet != null and story.battle.pet.health == 11
+				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 3.0
+				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 4.0
+				and story.battle.pet.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE) == 2.0
+				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC_DEFENSE) == 1.0,
+				"Equipping bonuses to all five panda stats does not change the fixture pet's own 11/3/4/2/1 stats")
 			await story.capture("magic-equipment-pet")
 		)
 

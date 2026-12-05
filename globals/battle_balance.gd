@@ -253,7 +253,7 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 				result.enemy_summons.append(skill.enemy_summon)
 			elif caster.pet == null or caster.pet.health <= 0:
 				caster.pet = BattleCombatantState.new()
-				caster.pet.summon(skill.pet, caster.data)
+				caster.pet.summon(skill.pet)
 			elif caster.pet.summon_data == skill.pet and caster.pet.can_upgrade():
 				caster.pet.upgrade()
 			elif caster.pet.summon_data == skill.pet:

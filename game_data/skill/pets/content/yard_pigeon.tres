@@ -17,6 +17,11 @@ id = "district_pigeon_pet_actor"
 display_name = "Голубь в адидасе"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
+max_health = 14
+strength = 1
+magic = 0
+physical_defense = 3
+magic_defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form_2"]
 script = ExtResource("actor_type")
@@ -25,6 +30,11 @@ id = "district_pigeon_pet_form_2"
 display_name = "Голубь-спортсмен"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art_2")
+max_health = 18
+strength = 1
+magic = 0
+physical_defense = 4
+magic_defense = 4
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
@@ -34,6 +44,11 @@ id = "district_pigeon_pet_form_3"
 display_name = "Чемпион двора"
 rig_scene = ExtResource("rig")
 texture = ExtResource("art_3")
+max_health = 24
+strength = 1
+magic = 0
+physical_defense = 5
+magic_defense = 4
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]

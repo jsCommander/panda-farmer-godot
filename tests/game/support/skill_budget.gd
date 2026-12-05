@@ -28,6 +28,17 @@ func validate_skill(skill: SkillData) -> PackedStringArray:
 	var budget: int = limit(skill)
 	if points < 0.0 or points > budget:
 		return ["%s costs %.1f points; budget is %d." % [skill.id, points, budget]]
+	if skill.pet != null:
+		var forms: Array[EnemyData] = [skill.pet.actor]
+		forms.append_array(skill.pet.upgrades)
+		for index: int in forms.size():
+			var form: EnemyData = forms[index]
+			var stat_cost: int = ItemPricing.price(form.max_health, form.strength, form.magic,
+				form.physical_defense, form.magic_defense)
+			var stat_budget: int = roundi(Constants.PET_STAT_BUDGETS[skill.rarity] \
+				* Constants.PET_FORM_STAT_PERCENTAGES[index] / 100.0)
+			if stat_cost > stat_budget:
+				return ["%s form %s costs %d stat points; budget is %d." % [skill.id, form.id, stat_cost, stat_budget]]
 	return []
 
 

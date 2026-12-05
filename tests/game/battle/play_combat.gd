@@ -264,26 +264,26 @@ func _run() -> void:
 
 		await tests.it("routes an incoming hit to the living pet instead of the panda", func() -> void:
 			PD.player.max_health = 10
-			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
 			story.refresh_player()
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(50, 2)])]))
 			for answer: int in 4:
 				await story.answer()
 			await story.use_skill("tactic")
 			var visual: BattleFighter = story.battle.pet_visual
-			tests.check(visual.health_display.value_label.text == "3"
-				and visual.health_display.accessibility_name == "Здоровье: 3 из 3",
-				"The summoned companion displays its full inherited health visually and accessibly")
+			tests.check(visual.health_display.value_label.text == "11"
+				and visual.health_display.accessibility_name == "Здоровье: 11 из 11",
+				"The summoned companion displays its own eleven HP visually and accessibly")
 			await story.answer(false)
-			tests.check(story.battle.pet.health == 1 and story.battle.player_health == 10,
-				"The three-HP pet takes two damage with its inherited zero defense instead of the player")
-			tests.check(visual.is_visible_in_tree() and visual.health_display.value_label.text == "1"
-				and visual.health_display.accessibility_name == "Здоровье: 1 из 3"
+			tests.check(story.battle.pet.health == 10 and story.battle.player_health == 10,
+				"The eleven-HP pet takes minimum one damage through its own two defense instead of the player")
+			tests.check(visual.is_visible_in_tree() and visual.health_display.value_label.text == "10"
+				and visual.health_display.accessibility_name == "Здоровье: 10 из 11"
 				and visual.health_display.tooltip_text.is_empty(),
 				"The visible and accessible health update after interception without a hover popup")
 			await story.capture("pet-intercepted-hit")
 			var hit: BattleSimulationResult.HealthChanged = story.last_result.events[1] as BattleSimulationResult.HealthChanged
-			tests.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 2,
+			tests.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 1,
 				"The simulation's health event identifies the pet as the victim")
 		)
 
@@ -299,39 +299,39 @@ func _run() -> void:
 			boost.threshold = 1
 			PD.player.skill_slots[1] = boost
 			story.refresh_player()
-			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200, 4)])]))
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200, 6)])]))
 			await story.answer()
 			await story.use_skill("tactic")
 			var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 			var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(visual.health_display.value_label.text == "8" and rig.artwork.texture == summon.skill.pet.actor.texture,
+			tests.check(visual.health_display.value_label.text == "11" and rig.artwork.texture == summon.skill.pet.actor.texture,
 				"The summoned companion displays its health and selected artwork")
 			tests.check(not visual.status_effects.is_visible_in_tree(),
-				"Inherited stats do not clutter the display with buff badges")
+				"The pet's own base stats do not clutter the display with buff badges")
 			await story.use_skill("attack")
-			tests.check(is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 3.0)
+			tests.check(is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 4.5)
 				and visual.status_effects.is_visible_in_tree(),
-				"The pet-strength attack raises inherited pet strength by fifty percent and shows its paid buff")
+				"The pet-strength attack raises the pet's own strength by fifty percent and shows its paid buff")
 			await story.answer(false)
-			tests.check(story.battle.pet.health == 5 and visual.health_display.value_label.text == "5",
-				"The scaled pet immediately loses three HP from strength four minus its defense one")
+			tests.check(story.battle.pet.health == 7 and visual.health_display.value_label.text == "7",
+				"The pet loses four HP from strength six minus its own two defense")
 			await story.answer(false)
-			tests.check(story.battle.pet.health == 2 and visual.health_display.value_label.text == "2"
+			tests.check(story.battle.pet.health == 3 and visual.health_display.value_label.text == "3"
 				and story.battle.player_health == 27,
 				"Pet damage updates the same health display while leaving the protected player untouched")
 			await story.answer()
-			tests.check(not story.skill_card("tactic").disabled and story.battle.pet.health == 2,
+			tests.check(not story.skill_card("tactic").disabled and story.battle.pet.health == 3,
 				"Recharging the summon offers an upgrade even while the first form is wounded")
 			await story.use_skill("tactic")
 			rig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(story.battle.pet.form == 1 and story.battle.pet.health == 2
-				and visual.health_display.value_label.text == "2"
-				and visual.health_display.accessibility_name == "Здоровье: 2 из 8"
+			tests.check(story.battle.pet.form == 1 and story.battle.pet.health == 4
+				and visual.health_display.value_label.text == "4"
+				and visual.health_display.accessibility_name == "Здоровье: 4 из 12"
 				and visual.health_display.tooltip_text.is_empty()
 				and rig.artwork.texture == summon.skill.pet.upgrades[0].texture
 				and visual.status_effects.is_visible_in_tree()
-				and is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 3.0),
-				"The real upgrade control changes artwork while preserving inherited stats, exact HP, wounds and the visible strength buff")
+				and is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 6.0),
+				"The real upgrade changes artwork and form bases while preserving eight wounds and the visible buff")
 			await story.capture("pet-second-form-with-buff")
 			tests.check(story.skill_card("tactic").disabled and story.battle.charges[story.skill_card("tactic").slot] == 0,
 				"Upgrading spends the summon charge instead of offering another immediate form")
@@ -342,12 +342,12 @@ func _run() -> void:
 				"The common actor-defeat path hides the pet without transferring excess damage")
 			await story.use_skill("tactic")
 			rig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(story.battle.pet.health == 8 and rig.artwork.texture == summon.skill.pet.actor.texture
+			tests.check(story.battle.pet.health == 11 and rig.artwork.texture == summon.skill.pet.actor.texture
 				and visual.is_visible_in_tree(), "After defeat, the charged summon creates a new pet with the same authored artwork")
 			for hit: int in 3:
 				await story.answer(false)
 			await story.answer(false)
-			tests.check(story.battle.player_health == 26 and not visual.is_visible_in_tree(),
+			tests.check(story.battle.player_health == 24 and not visual.is_visible_in_tree(),
 				"The next enemy action targets the remaining player without reviving the pet visual")
 		)
 
@@ -373,7 +373,7 @@ func _run() -> void:
 			summon.threshold = 1
 			PD.player.skill_slots[4] = summon
 			story.refresh_player()
-			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(500, 2)])]))
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(500, 5)])]))
 			for form: int in 3:
 				await story.answer()
 				await story.use_skill("tactic")
