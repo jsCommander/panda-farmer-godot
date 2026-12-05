@@ -14,7 +14,7 @@ static func requirement(content: BaseGameData, campaign: CampaignData) -> Dictio
 static func source_text(content: BaseGameData, campaign: CampaignData) -> String:
 	var rule: Dictionary = requirement(content, campaign)
 	if rule.is_empty():
-		return "Сохранено из прежней коллекции" if (content is SkillData or content is ItemData) and content.legacy_only else "Доступно с начала путешествия"
+		return "Доступно с начала путешествия"
 	return "%s → %s → кубок" % [rule.zone.display_name, rule.level.display_name]
 
 

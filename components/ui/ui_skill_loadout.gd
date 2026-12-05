@@ -77,8 +77,6 @@ func select_slot(index: int) -> void:
 	for skill: SkillData in skills:
 		if not rule.accepts(skill):
 			continue
-		if skill.legacy_only and not PD.campaign.is_content_unlocked(skill) and not PD.campaign.owned_skill_ids.has(skill.id):
-			continue
 		contents.append(skill)
 	skill_catalog.configure(contents)
 	if not skill_catalog.has_entry(_selected_id) and not contents.is_empty():

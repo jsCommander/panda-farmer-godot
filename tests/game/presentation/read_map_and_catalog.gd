@@ -404,44 +404,40 @@ func _run() -> void:
 			await story.capture("rarity-battle-frame")
 		)
 
-		await tests.it("keeps archived equipment only for profiles that earned or bought it", func() -> void:
+		await tests.it("removes obsolete equipment from an old paid collection", func() -> void:
 			await story.open_map()
 			await story.open_shop()
 			var groups: BuildCatalog = story.shop.get_node("%ItemGroups") as BuildCatalog
 			tests.check(not groups.has_entry("grove_call") and not groups.has_entry("space_orbital_beacon"),
-				"A fresh shop does not offer archived equipment as free or locked starter content")
+				"A fresh shop does not offer removed equipment")
 			await story.close_shop()
 			var saved: Dictionary = PD.serialize()
 			saved.player.money = 240
 			saved.player.equipment_slots = [{"slot_id": "hand", "item_id": "grove_call"}]
-			saved.campaign.owned_item_ids = ["grove_call"]
-			saved.campaign.unlocked_item_ids = ["space_orbital_beacon"]
+			saved.campaign.owned_item_ids = ["grove_call", "lava_ember_lantern", "rootbreaker"]
+			saved.campaign.unlocked_item_ids = ["space_orbital_beacon", "lab_field_analyzer"]
 			PD.restore(saved)
 			await story.open_shop()
 			groups = story.shop.get_node("%ItemGroups") as BuildCatalog
-			tests.check(groups.has_entry("grove_call") and groups.has_entry("space_orbital_beacon")
-				and not groups.has_entry("lava_ember_lantern")
-				and PD.player.equipment_slot("hand").item_id == "grove_call"
-				and PD.player.money == 240,
-				"Restoration preserves paid equipment, earned but unbought equipment and the wallet, without revealing unrelated archived items")
-			await story.select_item("space_orbital_beacon")
+			for id: String in ["grove_call", "space_orbital_beacon", "lava_ember_lantern", "lab_field_analyzer"]:
+				tests.check(not groups.has_entry(id) and not PD.campaign.owned_item_ids.has(id)
+					and not PD.campaign.unlocked_item_ids.has(id), "Removed equipment cannot return through old ownership or unlocks: " + id)
+			tests.check(PD.player.equipment_slot("hand").item_id.is_empty() and PD.player.money == 240
+				and PD.campaign.owned_item_ids == ["rootbreaker"],
+				"Restoration empties the removed assignment without replacing it, refunding it or losing the surviving purchase")
+			await story.select_item("rootbreaker")
 			var action: Button = story.shop.get_node("%ItemAction") as Button
-			tests.check(action.is_visible_in_tree() and not action.disabled and action.text == "Купить за 240",
-				"An old earned unlock remains purchasable at its calculated price without a new level requirement")
+			tests.check(action.is_visible_in_tree() and not action.disabled and action.text == "Надеть",
+				"The surviving paid item remains available without another purchase")
 			await story.click(action)
-			await story.select_item("grove_call")
-			await story.click(action)
-			tests.check(PD.player.money == 0 and PD.player.equipment_slot("hand").item_id == "grove_call"
-				and PD.campaign.owned_item_ids == ["grove_call", "space_orbital_beacon"]
-				and ProgressionUtils.source_text(DR.items["grove_call"], DR.campaign) == "Сохранено из прежней коллекции",
-				"The old unlock can be bought once and the original item reequipped freely, without losing either purchase")
-			await story.capture("archived-owned-equipment")
+			tests.check(PD.player.money == 240 and PD.player.equipment_slot("hand").item_id == "rootbreaker"
+				and PD.campaign.owned_item_ids == ["rootbreaker"], "Reequipping the surviving purchase costs nothing")
+			await story.capture("removed-equipment-cleaned")
 			var round_trip: Dictionary = PD.serialize()
 			await story.close_shop()
 			PD.restore(round_trip)
-			tests.check(PD.player.equipment_slot("hand").item_id == "grove_call"
-				and PD.campaign.owned_item_ids == ["grove_call", "space_orbital_beacon"] and PD.player.money == 0,
-				"A second save round trip keeps both archived purchases and the current assignment")
+			tests.check(PD.serialize() == round_trip,
+				"A second save round trip does not resurrect removed equipment or lose the current assignment")
 		)
 
 		await tests.it("fits weapon and headwear on the shared preview map and battle rig", func() -> void:
@@ -700,8 +696,19 @@ func _run() -> void:
 		)
 
 		await tests.it("distinguishes effect symbols recipients and source stats", func() -> void:
-			PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_arcane_shield", "poisoner_caustic_spores",
-				"mage_fireball", "mage_tidal_wave", "mage_collapse", "mage_ice_storm", "warrior_blade_whirlwind"])
+			var guard: SkillData = StorySkills.magic_guard()
+			var poison_skill: SkillData = StorySkills.poison_volley()
+			var tide_hit: SkillEffectData = StorySkills.effect(SkillEffectData.Kind.DAMAGE, 1.0, 0, SkillEffectData.Target.ALL_OPPONENTS)
+			tide_hit.damage_type = SkillEffectData.DamageType.MAGICAL
+			tide_hit.damage_symbol = Constants.DamageSymbol.WATER
+			var tide: SkillData = StorySkills.skill("fixture_tide", [tide_hit])
+			var bleed: SkillEffectData = StorySkills.effect(SkillEffectData.Kind.POISON, 0.2, 2, SkillEffectData.Target.ALL_OPPONENTS)
+			bleed.damage_symbol = Constants.DamageSymbol.BLEEDING
+			var bleeding_skill: SkillData = StorySkills.skill("fixture_bleeding", [StorySkills.effect(SkillEffectData.Kind.DAMAGE, 0.2), bleed], "ultimate")
+			for skill: SkillData in [guard, poison_skill, tide, bleeding_skill]:
+				story.prepare_skill(skill)
+				PD.campaign.owned_skill_ids.append(skill.id)
+			PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_fireball", "mage_collapse", "mage_ice_storm"])
 			await story.open_map()
 			var status: PandaStatus = story.map_ui.panda_status
 			tests.check(status.magic_stat.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
@@ -732,7 +739,7 @@ func _run() -> void:
 				and damage.get_global_rect().end.y <= debuff.get_global_rect().position.y,
 				"Armor piercing lists damage above a shield icon and minus percentage, then explains whose defense falls and for how long")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
-			await story.select_skill(loadout, "Магический щит")
+			await story.select_skill(loadout, guard.display_name)
 			var buff: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var magic_buff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(buff.formula.parameter_value.text == "+40%"
@@ -755,7 +762,7 @@ func _run() -> void:
 				and nettle.description.text == "Наносит магический урон одному врагу."
 				and sting.description.text == "Наносит магический урон одному врагу каждый ход. Действует 2 хода.",
 				"Nettle hit and sting use their authored magical symbol above intellect calculations and distinguish immediate from periodic damage")
-			await story.select_skill(loadout, DR.skills["poisoner_caustic_spores"].display_name)
+			await story.select_skill(loadout, poison_skill.display_name)
 			var hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var poison: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(hit.description.text == "Наносит физический урон всем врагам." and hit.formula.parameter_value.text == "×0.2 = 1"
@@ -770,7 +777,7 @@ func _run() -> void:
 				"The sword and green poison drop identify effects while both lower calculations use the biceps strength stat")
 			await story.capture("skill-effect-list")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
-			await story.select_skill(loadout, "Прилив")
+			await story.select_skill(loadout, tide.display_name)
 			var water: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(water.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
 				and water.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
@@ -783,7 +790,7 @@ func _run() -> void:
 				and magic_hit.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
 				and magic_hit.description.text == "Наносит магический урон одному врагу.",
 				"Collapse distinguishes magical damage from the intellect icon used by its source calculation")
-			await story.select_skill(loadout, DR.skills["warrior_blade_whirlwind"].display_name)
+			await story.select_skill(loadout, bleeding_skill.display_name)
 			var bleeding: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(bleeding.effect_icon.texture == preload("res://assets/battle/icons/damage/bleeding.png")
 				and bleeding.effect_icon.texture != preload("res://assets/battle/icons/skills/poison.png")
@@ -876,7 +883,9 @@ func _run() -> void:
 		)
 
 		await tests.it("keeps the skill card and all five slot controls readable", func() -> void:
-			PD.campaign.owned_skill_ids.append("mage_lightning")
+			var skill: SkillData = StorySkills.lightning()
+			story.prepare_skill(skill)
+			PD.campaign.owned_skill_ids.append(skill.id)
 			await story.open_map()
 			await story.open_shop()
 			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
@@ -885,7 +894,7 @@ func _run() -> void:
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
 			await story.click(loadout.slots[attack_index])
-			await story.select_skill(loadout, DR.skills["mage_lightning"].display_name)
+			await story.select_skill(loadout, skill.display_name)
 			tests.check(loadout.skill_scroll.is_ancestor_of(loadout.skill_name)
 				and loadout.skill_scroll.is_ancestor_of(loadout.skill_icon)
 				and loadout.skill_scroll.is_ancestor_of(loadout.skill_stats)
@@ -894,7 +903,7 @@ func _run() -> void:
 				and loadout.skill_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
 				"The entire selected-skill card shares one scroll without a nested effect-list scroll")
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("attack").skill.id == "mage_lightning" and PD.player.money == 0, "Assign selects the owned skill without a purchase")
+			tests.check(PD.player.skill_slot("attack").skill == skill and PD.player.money == 0, "Assign selects the owned skill without a purchase")
 			tests.check(loadout.slots.size() == 5 and not loadout.has_node("%SkillBudget")
 				and not SkillText.behavior(DR.skills["summoner_first_helper"]).contains("бюджет"),
 				"The real loadout shows five slots without exposing internal balancing budgets in its labels or skill explanations")
@@ -938,7 +947,7 @@ func _run() -> void:
 			await story.close_shop()
 			await story.play_level("forest_nouns")
 			var card: BattleSkillCard = story.skill_card("attack")
-			tests.check(card.skill_icon.texture == DR.skills["mage_lightning"].icon_texture, "Battle shows the skill chosen in the shop")
+			tests.check(card.skill_icon.texture == skill.icon_texture, "Battle shows the skill chosen in the shop")
 		)
 
 		await tests.it("conceals retired equipment and rejects stale purchase requests", func() -> void:

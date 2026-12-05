@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/district/phase_3.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/district/phase_3_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/district/seed_husks.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/seed_husks.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="arrival"]
 [ext_resource type="Resource" path="res://game_data/cosmetic/aura/golden.tres" id="aura"]
 [resource]

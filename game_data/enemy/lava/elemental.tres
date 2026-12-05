@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/elemental.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/elemental.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/lava/slag_fist.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/slag_fist.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "lava_elemental"

@@ -38,9 +38,9 @@ func _run() -> void:
 		await tests.it("loads V11 without changing values or sharing mutable state", func() -> void:
 			var player: PlayerData = preload("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
-			var skill: SkillData = preload("res://game_data/skill/lightning.tres")
+			var skill: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
 			var saved: Dictionary = {"version": 11, "player": {"money": 123, "equipment_slots": [
-				{"slot_id": "hand", "item_id": "rootbreaker"}], "skill_slots": [{"slot_id": "attack", "skill_id": "mage_lightning"}]},
+				{"slot_id": "hand", "item_id": "rootbreaker"}], "skill_slots": [{"slot_id": "attack", "skill_id": skill.id}]},
 				"campaign": {"id": "учёба", "owned_item_ids": ["rootbreaker"], "level_ratings": {"forest_nouns": 2}}}
 			var original: Dictionary = saved.duplicate(true)
 			var migrated: Dictionary = SaveMigration.migrate_save(saved, player, CampaignData.new(), {skill.id: skill}, {item.id: item}, {})
@@ -49,45 +49,39 @@ func _run() -> void:
 			tests.check(saved == original, "Returned current save owns its nested state independently")
 		)
 
-		await tests.it("removes retired summons from both supported save versions", func() -> void:
+		await tests.it("removes absent pets and skills from both supported save versions", func() -> void:
 			var player: PlayerData = preload("res://game_data/player/player.tres")
-			var retired: SkillData = SkillData.new()
-			retired.id = "retired_pet"
-			retired.slot = player.skill_slot("tactic")
-			retired.pet = PetData.new()
-			retired.legacy_only = true
-			var unbought: SkillData = retired.duplicate() as SkillData
-			unbought.id = "retired_unbought_pet"
-			var current: SkillData = retired.duplicate() as SkillData
+			var current: SkillData = SkillData.new()
 			current.id = "current_pet"
-			current.legacy_only = false
-			var archived: SkillData = SkillData.new()
-			archived.id = "archived_attack"
-			archived.slot = player.skill_slot("attack")
-			archived.legacy_only = true
-			var skills: Dictionary[String, SkillData] = {
-				retired.id: retired, unbought.id: unbought, current.id: current, archived.id: archived}
+			current.slot = player.skill_slot("tactic")
+			current.pet = PetData.new()
+			var attack: SkillData = SkillData.new()
+			attack.id = "current_attack"
+			attack.slot = player.skill_slot("attack")
+			var skills: Dictionary[String, SkillData] = {current.id: current, attack.id: attack}
 			for version: int in [10, 11]:
 				var source: Dictionary = {"version": version, "player": {"money": 321, "skill_slots": [
-					{"slot_id": "tactic", "skill_id": retired.id}, {"slot_id": "attack", "skill_id": archived.id}],
+					{"slot_id": "tactic", "skill_id": "retired_pet"}, {"slot_id": "attack", "skill_id": attack.id},
+					{"slot_id": "basic_attack", "skill_id": "retired_attack"}, {"slot_id": "ultimate", "skill_id": "retired_ultimate"}],
 					"question_progress": {"fruit": {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}},
 					"topic_last_practiced_at": {"fruit": 123}}, "campaign": {
-					"owned_skill_ids": [retired.id, current.id, archived.id],
-					"unlocked_skill_ids": [retired.id, unbought.id, current.id, archived.id],
+					"owned_skill_ids": ["retired_pet", "retired_attack", "retired_ultimate", current.id, attack.id],
+					"unlocked_skill_ids": ["retired_pet", "retired_unbought_skill", "retired_attack", "retired_ultimate", current.id, attack.id],
 					"visited_zone_ids": ["forest"], "last_level_id": "forest_verbs"}}
 				var before: Dictionary = source.duplicate(true)
 				var migrated: Dictionary = SaveMigration.migrate_save(source, player, CampaignData.new(), skills, {}, {})
-				tests.check(migrated.campaign.owned_skill_ids == [current.id, archived.id]
-					and migrated.campaign.unlocked_skill_ids == [current.id, archived.id]
-					and SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id") == {"tactic": "", "attack": archived.id},
-					"V%d drops owned, unlocked-only and equipped retired pets while keeping current pets and archived non-pet skills" % version)
+				tests.check(migrated.campaign.owned_skill_ids == [current.id, attack.id]
+					and migrated.campaign.unlocked_skill_ids == [current.id, attack.id]
+					and SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id") == {
+						"tactic": "", "attack": attack.id, "basic_attack": "", "ultimate": ""},
+					"V%d drops absent owned, unlocked-only and equipped pets and skills while keeping current content" % version)
 				tests.check(migrated.player.money == 321 and migrated.player.question_progress == before.player.question_progress
 					and migrated.player.topic_last_practiced_at == before.player.topic_last_practiced_at
 					and migrated.campaign.visited_zone_ids == before.campaign.visited_zone_ids
 					and migrated.campaign.last_level_id == before.campaign.last_level_id,
-					"Pet cleanup neither changes money nor resets learning history, visits or map location")
+					"Content cleanup neither changes money nor resets learning history, visits or map location")
 				tests.check(source == before and SaveMigration.migrate_save(migrated, player, CampaignData.new(), skills, {}, {}) == migrated,
-					"Pet cleanup owns its data and does not resurrect removed pets on repeated loading")
+					"Content cleanup owns its data and does not resurrect removed cards on repeated loading")
 		)
 
 		await tests.it("round-trips typed level states through numeric JSON", func() -> void:
@@ -280,7 +274,7 @@ func _run() -> void:
 		await tests.it("removes missing content without refunds or replacement cards", func() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
-			var skill: SkillData = preload("res://game_data/skill/lightning.tres")
+			var skill: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
 			var enemy: EnemyData = preload("res://game_data/enemy/forest_goblin.tres")
 			var monster_action: SkillData = preload("res://game_data/skill/monsters/magic_projectile.tres")
 			var skills: Dictionary[String, SkillData] = {skill.id: skill, monster_action.id: monster_action}
@@ -288,29 +282,29 @@ func _run() -> void:
 			var enemies: Dictionary[String, EnemyData] = {enemy.id: enemy}
 			var source: Dictionary = {"version": 10, "player": {"money": 876, "equipment_slots": [
 				{"slot_id": "hand", "item_id": "rootbreaker"}, {"slot_id": "head", "item_id": "farmer_hat"}],
-				"skill_slots": [{"slot_id": "attack", "skill_id": "mage_lightning"},
+				"skill_slots": [{"slot_id": "attack", "skill_id": skill.id},
 					{"slot_id": "basic_attack", "skill_id": "mage_magic_bolt"},
 					{"slot_id": "tactic", "skill_id": "warrior_battle_cry"}, {"slot_id": "support", "skill_id": ""}],
 				"question_progress": {"apple": {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}},
 				"topic_last_practiced_at": {"forest_nouns": 123, "food": 100}}, "campaign": {
 				"id": "learning_campaign", "owned_item_ids": ["sword", "rootbreaker"],
 				"unlocked_item_ids": ["rootbreaker", "farmer_hat"],
-				"owned_skill_ids": ["mage_lightning", "mage_magic_bolt", "warrior_battle_cry", "monster_magic_projectile"],
-				"unlocked_skill_ids": ["mage_lightning", "poisoner_poison_needle"],
+				"owned_skill_ids": [skill.id, "mage_magic_bolt", "warrior_battle_cry", "monster_magic_projectile"],
+				"unlocked_skill_ids": [skill.id, "poisoner_poison_needle"],
 				"encountered_enemy_ids": ["forest_goblin", "numbers_ruler"], "visited_zone_ids": ["forest"],
 				"level_ratings": {"forest_nouns": 3}, "last_level_id": "forest_math"}}
 			var original: Dictionary = source.duplicate(true)
 			var migrated: Dictionary = SaveMigration.migrate_save(source, template, CampaignData.new(), skills, items, enemies)
 			tests.check(migrated.version == 11 and migrated.campaign.owned_item_ids == ["rootbreaker"]
 				and migrated.campaign.unlocked_item_ids == ["rootbreaker"]
-				and migrated.campaign.owned_skill_ids == ["mage_lightning"]
-				and migrated.campaign.unlocked_skill_ids == ["mage_lightning"]
+				and migrated.campaign.owned_skill_ids == [skill.id]
+				and migrated.campaign.unlocked_skill_ids == [skill.id]
 				and migrated.campaign.encountered_enemy_ids == ["forest_goblin"],
 				"V10 cleanup removes absent items, cards and enemies, and never retains a monster action as player ownership")
 			var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id")
 			tests.check(migrated.player.equipment_slots == [{"slot_id": "hand", "item_id": "rootbreaker"},
 				{"slot_id": "head", "item_id": ""}] and assignments == {
-				"attack": "mage_lightning", "basic_attack": "", "tactic": "", "support": ""},
+				"attack": skill.id, "basic_attack": "", "tactic": "", "support": ""},
 				"Removed equipment and cards leave explicitly empty slots without replacements")
 			var campaign: CampaignData = CampaignData.new()
 			campaign.owned_skill_ids = [skill.id]
@@ -366,8 +360,7 @@ func _run() -> void:
 			var player: PlayerData = preload("res://game_data/player/player.tres")
 			var weapon: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
 			var armor: ItemData = preload("res://game_data/item/forest/shepherd_hood.tres")
-			var ordinary: SkillData = preload("res://game_data/skill/forest/root_tap.tres")
-			var retired: SkillData = preload("res://game_data/skill/forest/grove_bond.tres")
+			var paid: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
 			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
 			var nouns: CampaignLevelData = CampaignLevelData.new()
 			nouns.id = "forest_nouns"
@@ -383,24 +376,24 @@ func _run() -> void:
 			zone.levels = [nouns, verbs, quiz]
 			var template: CampaignData = CampaignData.new()
 			template.zones = [zone]
-			var skills: Dictionary[String, SkillData] = {ordinary.id: ordinary, retired.id: retired, summon.id: summon}
+			var skills: Dictionary[String, SkillData] = {paid.id: paid, summon.id: summon}
 			var items: Dictionary[String, ItemData] = {weapon.id: weapon, armor.id: armor}
 			var source: Dictionary = {"version": 10, "player": {"money": 321, "skill_slots": [
-				{"slot_id": "attack", "skill_id": retired.id}]}, "campaign": {
+				{"slot_id": "attack", "skill_id": paid.id}]}, "campaign": {
 				"level_ratings": {nouns.id: 2, verbs.id: 3, quiz.id: 1},
-				"owned_skill_ids": [retired.id], "unlocked_skill_ids": [retired.id]}}
+				"owned_skill_ids": [paid.id], "unlocked_skill_ids": [paid.id]}}
 			var original: Dictionary = source.duplicate(true)
 			var result: Dictionary = SaveMigration.migrate_save(source, player, template, skills, items, {})
 			tests.check(result.version == 11 and result.campaign.level_ratings == {
 				"forest_nouns": 1, "forest_verbs": 2, "forest_quiz": 1},
 				"Old one/two-star victories stay completed; only the old ninety-percent result earns a trophy")
 			tests.check(result.campaign.unlocked_item_ids == ["rootbreaker", "shepherd_hood"]
-				and result.campaign.unlocked_skill_ids == [retired.id, summon.id]
-				and result.campaign.owned_skill_ids == [retired.id] and result.player.money == 321,
+				and result.campaign.unlocked_skill_ids == [paid.id, summon.id]
+				and result.campaign.owned_skill_ids == [paid.id] and result.player.money == 321,
 				"V10 earned unlocks survive the stricter trophy gate without free purchases or wallet changes")
 			var state: CampaignData = template.create_state()
 			state.restore(result.campaign, items, skills, PlayerData.new(), {})
-			tests.check(state.is_content_unlocked(weapon) and state.is_content_unlocked(retired)
+			tests.check(state.is_content_unlocked(weapon) and state.is_content_unlocked(paid)
 				and state.level_ratings[nouns.id] == Constants.LevelState.COMPLETED and state.is_level_unlocked(quiz.id),
 				"Restoration keeps grandfathered rewards and progression independently of gold")
 			tests.check(SaveMigration.migrate_save(result, player, template, skills, items, {}) == result and source == original,
@@ -416,16 +409,15 @@ func _run() -> void:
 			var player: PlayerData = preload("res://game_data/player/player.tres")
 			var weapon: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
 			var armor: ItemData = preload("res://game_data/item/forest/shepherd_hood.tres")
-			var ordinary: SkillData = preload("res://game_data/skill/forest/root_tap.tres")
-			var retired: SkillData = preload("res://game_data/skill/forest/grove_bond.tres")
+			var attack: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
 			var zone: ZoneData = ZoneData.new()
-			for id: String in ["forest_nouns", "forest_gaps", "forest_quiz"]:
+			for id: String in ["forest_nouns", "forest_gaps", "forest_adjectives", "forest_quiz"]:
 				var level: CampaignLevelData = CampaignLevelData.new()
 				level.id = id
 				zone.levels.append(level)
 			var campaign: CampaignData = CampaignData.new()
 			campaign.zones = [zone]
-			var skills: Dictionary[String, SkillData] = {ordinary.id: ordinary, retired.id: retired}
+			var skills: Dictionary[String, SkillData] = {attack.id: attack}
 			var items: Dictionary[String, ItemData] = {weapon.id: weapon, armor.id: armor}
 			var source: Dictionary = {"version": 10, "player": {"money": 321}, "campaign": {
 				"level_ratings": {"forest_nouns": 1, "forest_gaps": 2}}}
@@ -440,11 +432,12 @@ func _run() -> void:
 				and result.campaign.unlocked_skill_ids.is_empty(),
 				"Two-star nouns restores only the item, never its former three-star attack")
 			source.campaign.level_ratings.forest_nouns = 3
+			source.campaign.level_ratings["forest_adjectives"] = 3
 			source.campaign.level_ratings["forest_quiz"] = 3
 			result = SaveMigration.migrate_save(source, player, campaign, skills, items, {})
-			tests.check(result.campaign.unlocked_skill_ids == [ordinary.id, retired.id]
+			tests.check(result.campaign.unlocked_skill_ids == [attack.id]
 				and not result.campaign.has("owned_skill_ids") and result.player.money == 321,
-				"Three stars restore the attack and the archived quiz reward without buying them or changing money: %s" % result)
+				"Three stars restore only surviving rewards, never removed ordinary or quiz cards, without buying anything or changing money: %s" % result)
 			tests.check(SaveMigration.migrate_save(original, player, campaign, skills, items, {}).campaign.unlocked_item_ids == [armor.id]
 				and not original.campaign.has("unlocked_item_ids"),
 				"Reconstruction leaves the input and its missing lists untouched")
@@ -499,7 +492,7 @@ func _run() -> void:
 			var original_template: Dictionary = template.serialize()
 			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
 			var fireball: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
-			var shield: SkillData = preload("res://game_data/skill/common/arcane_shield.tres")
+			var shield: SkillData = preload("res://game_data/skill/lava/obsidian_barrier.tres")
 			var skills: Dictionary[String, SkillData] = {summon.id: summon, fireball.id: fireball, shield.id: shield}
 			var campaign: CampaignData = CampaignData.new()
 			campaign.owned_skill_ids = [summon.id, fireball.id, shield.id]
@@ -507,7 +500,7 @@ func _run() -> void:
 				{"slot_id": "attack", "skill_id": "summoner_first_helper"}], "question_progress": {
 				"en.apple": {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}},
 				"topic_last_practiced_at": {"fruit": 123}}, "campaign": {
-				"owned_skill_ids": ["summoner_first_helper", "mage_fireball", "mage_arcane_shield"],
+				"owned_skill_ids": [summon.id, fireball.id, shield.id],
 				"level_ratings": {"forest_math": 3}}}
 			var original: Dictionary = source.duplicate(true)
 			var saved: Dictionary = SaveMigration.migrate_save(source, template, campaign, skills, {}, {})
@@ -544,59 +537,6 @@ func _run() -> void:
 				"A saved summon cannot be relocated or granted without ownership")
 			tests.check(source == original and template.serialize() == original_template,
 				"Restoration never rewrites the input save or shared player template")
-		)
-
-		await tests.it("relocates a pet enhancement without replacing explicit assignments", func() -> void:
-			var template: PlayerData = preload("res://game_data/player/player.tres")
-			var original_template: Dictionary = template.serialize()
-			var enhancement: SkillData = preload("res://game_data/skill/space/stellar_resonance.tres")
-			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
-			var fireball: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
-			var shield: SkillData = preload("res://game_data/skill/common/arcane_shield.tres")
-			var skills: Dictionary[String, SkillData] = {
-				enhancement.id: enhancement, summon.id: summon, fireball.id: fireball, shield.id: shield}
-			var campaign: CampaignData = CampaignData.new()
-			campaign.owned_skill_ids = [enhancement.id, summon.id, fireball.id, shield.id]
-			var source: Dictionary = {"money": 876, "skill_slots": [
-				{"slot_id": "tactic", "skill_id": "summoner_stellar_resonance"}]}
-			var original: Dictionary = source.duplicate(true)
-			var player: PlayerData = template.create_state()
-			player.restore(source, campaign, {}, skills)
-			tests.check(player.skill_slot("attack").skill == enhancement and player.skill_slot("tactic").skill == null,
-				"An owned pet enhancement moves into unspecified attack without replacing the default support")
-			var round_trip: Dictionary = player.serialize()
-			var restored: PlayerData = template.create_state()
-			restored.restore(round_trip, campaign, {}, skills)
-			tests.check(restored.serialize() == round_trip and restored.money == 876 and source == original,
-				"A relocated paid pet enhancement keeps its assignment and wallet without changing the loaded source")
-			source.skill_slots.append({"slot_id": "attack", "skill_id": "mage_fireball"})
-			player = template.create_state()
-			player.restore(source, campaign, {}, skills)
-			tests.check(player.skill_slot("attack").skill == fireball and not player.is_skill_equipped(enhancement.id)
-				and campaign.owned_skill_ids.has(enhancement.id),
-				"An explicit compatible attack wins without losing the purchased enhancement")
-			source.skill_slots[1].skill_id = ""
-			player = template.create_state()
-			player.restore(source, campaign, {}, skills)
-			tests.check(player.skill_slot("attack").skill == null and campaign.owned_skill_ids.has(enhancement.id),
-				"An explicitly empty attack remains empty instead of auto-equipping the old pet enhancement")
-			var legacy: Dictionary = {"version": 10, "player": {"money": 876, "skill_slots": [
-				{"slot_id": "tactic", "skill_id": "summoner_first_helper"},
-				{"slot_id": "ultimate", "skill_id": "summoner_stellar_resonance"}]}, "campaign": {
-				"owned_skill_ids": ["summoner_first_helper", "summoner_stellar_resonance", "mage_fireball", "mage_arcane_shield"],
-				"unlocked_skill_ids": ["summoner_stellar_resonance"], "level_ratings": {"space_math": 3}}}
-			var legacy_original: Dictionary = legacy.duplicate(true)
-			var migrated: Dictionary = SaveMigration.migrate_save(legacy, template, campaign, skills, {}, {})
-			player = template.create_state()
-			player.restore(migrated.player, campaign, {}, skills)
-			tests.check(player.skill_slot("attack").skill == enhancement and player.skill_slot("tactic").skill == summon
-				and migrated.campaign.owned_skill_ids == ["summoner_first_helper", "summoner_stellar_resonance",
-					"mage_fireball", "mage_arcane_shield"]
-				and migrated.campaign.unlocked_skill_ids == ["summoner_stellar_resonance"]
-				and migrated.campaign.level_ratings == {"space_math": 2} and player.money == 876,
-				"The old summon and ultimate pet enhancement migrate into separate slots without repurchasing either skill")
-			tests.check(legacy == legacy_original and template.serialize() == original_template,
-				"Restoring pet enhancements leaves the legacy source and shared player template unchanged")
 		)
 
 	)

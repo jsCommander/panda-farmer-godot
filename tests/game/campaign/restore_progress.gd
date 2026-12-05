@@ -42,9 +42,9 @@ func _run() -> void:
 			)
 
 		else:
-			await tests.it("keeps former starters and retired rewards from an existing collection", func() -> void:
+			await tests.it("removes retired rewards while keeping current purchases from an existing collection", func() -> void:
 				var saved: Dictionary = PD.serialize()
-				var collection: Array[String] = ["warrior_strike", "mage_fireball", "common_heal",
+				var collection: Array[String] = ["warrior_strike", "mage_fireball", "common_heal", "common_frozen_time",
 					"mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]
 				saved.player.money = 1234
 				saved.player.skill_slots = [{"slot_id": "basic_attack", "skill_id": "warrior_root_tap"},
@@ -59,23 +59,26 @@ func _run() -> void:
 				SD.enabled = false
 				PD.restore(restored)
 				var expected_collection: Array[String] = collection.duplicate()
+				for id: String in ["mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]:
+					expected_collection.erase(id)
 				expected_collection.append("warrior_power_strike")
 				expected_collection.append("warrior_sweeping_strike")
 				tests.check(PD.campaign.owned_skill_ids == expected_collection and PD.player.money == 1234
-					and PD.player.skill_slot("basic_attack").skill == DR.skills["warrior_root_tap"]
+					and PD.player.skill_slot("basic_attack").skill == null
 					and PD.player.skill_slot("attack").skill == DR.skills["mage_fireball"]
 					and PD.player.skill_slot("support").skill == DR.skills["common_heal"]
-					and PD.player.skill_slot("ultimate").skill == DR.skills["mage_meteor_shower"]
+					and PD.player.skill_slot("ultimate").skill == null
 					and PD.player.skill_slot("tactic").skill == null
 					and PD.campaign.level_ratings["forest_adjectives"] == Constants.LevelState.GOLD,
-					"The free starter attack and ultimate are added without stripping old skills or replacing assignments, coins or gold")
+					"Removed rewards leave empty assignments while surviving purchases, coins and gold remain; available starters do not refill explicit empty slots")
 				await story.open_map()
 				var loadout: SkillLoadout = await story.open_skill_shop("support")
-				await story.select_skill(loadout, "Магический щит")
+				tests.check(not loadout.skill_catalog.has_entry("mage_arcane_shield"), "The deleted support card is absent even from an old paid collection")
+				await story.select_skill(loadout, DR.skills["common_frozen_time"].display_name)
 				await story.apply_skill(loadout)
-				tests.check(PD.player.skill_slot("support").skill == DR.skills["mage_arcane_shield"]
+				tests.check(PD.player.skill_slot("support").skill == DR.skills["common_frozen_time"]
 					and PD.player.money == 1234 and PD.campaign.owned_skill_ids == expected_collection,
-					"An owned former starter remains visible in the archive and can be assigned without repurchase")
+					"A surviving purchased support can still be assigned without repurchase")
 				await story.close_shop()
 			)
 

@@ -295,7 +295,7 @@ func _run() -> void:
 			summon.threshold = 1
 			PD.player.skill_slots[4] = summon
 			var boost: SkillSlotData = PD.player.skill_slot("attack").duplicate() as SkillSlotData
-			boost.skill = DR.skills["summoner_pet_strength"]
+			boost.skill = StorySkills.pet_boost_attack()
 			boost.threshold = 1
 			PD.player.skill_slots[1] = boost
 			story.refresh_player()
@@ -352,7 +352,7 @@ func _run() -> void:
 		)
 
 		await tests.it("uses a damaging enhancement without a pet or phantom recipient", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skills["summoner_grove_bond"]
+			PD.player.skill_slot("attack").skill = StorySkills.pet_boost_attack(0.8, true)
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 			for answer: int in 3:
 				await story.answer()
@@ -422,7 +422,7 @@ func _run() -> void:
 		)
 
 		await tests.it("spends a charged shield on the next complete incoming attack", func() -> void:
-			PD.player.skill_slot("support").skill = DR.skills["common_shield"]
+			PD.player.skill_slot("support").skill = StorySkills.shield()
 			await story.start_battle(StoryBattle.training())
 			for answer: int in 3:
 				await story.answer(false)

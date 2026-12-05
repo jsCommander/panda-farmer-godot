@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/dinosaurs/raptor.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/dinosaurs/raptor.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/claw_tap.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/bicep_strike.tres" id="special"]
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_raptor"

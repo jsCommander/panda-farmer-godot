@@ -6,8 +6,6 @@ class_name ItemData extends BaseGameData
 @export var rarity: Constants.Rarity = Constants.Rarity.COMMON
 ## A shared item can support several builds without granting extra attacks.
 @export var archetypes: Array[Constants.BuildArchetype] = []
-## Retained for earned unlocks and purchases, excluded from new campaigns.
-@export var legacy_only: bool = false
 @export_multiline var description: String
 @export var slot: Constants.EquipmentSlotKind
 @export var texture: Texture2D

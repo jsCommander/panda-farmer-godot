@@ -131,7 +131,7 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 			owned_skill_ids.append(slot.skill.id)
 	for skill: SkillData in skills.values():
 		if (skill.ordinary_attack or skill.slot != null) \
-				and not skill.legacy_only and ProgressionUtils.requirement(skill, self).is_empty() \
+				and ProgressionUtils.requirement(skill, self).is_empty() \
 				and not owned_skill_ids.has(skill.id):
 			owned_skill_ids.append(skill.id)
 	var defaults: Dictionary[String, Constants.LevelState] = level_ratings.duplicate()

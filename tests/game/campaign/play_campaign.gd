@@ -158,7 +158,7 @@ func _run() -> void:
 	await tests.describe("Pet progression", func() -> void:
 		await tests.it("skips a companion reward on an island without pets", func() -> void:
 			story.prepare_single_wave("computer_boss", [StoryBattle.enemy(15)])
-			var companion: SkillData = DR.skills["computer_claude"]
+			var companion_id: String = "computer_claude"
 			var gold_reward: SkillData = DR.skills["computer_backup"]
 			for level: CampaignLevelData in DR.campaign.all_levels():
 				if level.id != "computer_boss":
@@ -168,8 +168,8 @@ func _run() -> void:
 			story.refresh_player()
 			await story.open_map()
 			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
-			tests.check(not loadout.skill_catalog.has_entry(companion.id)
-				and not PD.campaign.is_content_unlocked(companion),
+			tests.check(not loadout.skill_catalog.has_entry(companion_id)
+				and not PD.campaign.unlocked_skill_ids.has(companion_id),
 				"A new collection does not offer a companion from a skipped island")
 			await story.close_shop()
 			await story.play_level("computer_boss")
@@ -179,7 +179,7 @@ func _run() -> void:
 			var result: BattleResultDialog = story.result_dialog()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
 				and PD.campaign.level_ratings["computer_boss"] == Constants.LevelState.COMPLETED
-				and not PD.campaign.is_content_unlocked(companion) and not PD.campaign.is_content_unlocked(gold_reward),
+				and not PD.campaign.unlocked_skill_ids.has(companion_id) and not PD.campaign.is_content_unlocked(gold_reward),
 				"An ordinary boss victory advances the island without opening a companion or the gold-only support")
 			tests.check(not result.achievement.visible and result.rewards_section.is_visible_in_tree()
 				and result.reward_card.is_visible_in_tree()
@@ -198,40 +198,40 @@ func _run() -> void:
 				"The map offers only the gold support, without a companion from the skipped island")
 			await story.click(story.map_ui.level_card.close_button)
 			loadout = await story.open_skill_shop("tactic")
-			tests.check(not loadout.skill_catalog.has_entry(companion.id)
-				and not PD.campaign.owned_skill_ids.has(companion.id),
+			tests.check(not loadout.skill_catalog.has_entry(companion_id)
+				and not PD.campaign.owned_skill_ids.has(companion_id),
 				"Finishing the skipped island does not add a new companion to its shop or ownership")
 			await story.close_shop()
 			PD.restore(PD.serialize())
-			tests.check(not PD.campaign.is_content_unlocked(companion) and not PD.campaign.owned_skill_ids.has(companion.id),
-				"Restoring a skipped-island victory does not turn its archived companion into a free starter")
+			tests.check(not PD.campaign.unlocked_skill_ids.has(companion_id) and not PD.campaign.owned_skill_ids.has(companion_id),
+				"Restoring a skipped-island victory does not turn its removed companion into a free starter")
 		)
 
 		await tests.it("removes a retired companion from an old save without losing current pets", func() -> void:
-			var retired: SkillData = DR.skills["district_yard_pigeon"]
+			var retired_id: String = "district_yard_pigeon"
 			var companion: SkillData = DR.skills["summoner_first_helper"]
 			var saved: Dictionary = PD.serialize()
 			saved.player.money = 321
-			saved.campaign.owned_skill_ids.append_array([retired.id, companion.id])
-			saved.campaign.unlocked_skill_ids.append_array([retired.id, companion.id])
+			saved.campaign.owned_skill_ids.append_array([retired_id, companion.id])
+			saved.campaign.unlocked_skill_ids.append_array([retired_id, companion.id])
 			saved.campaign.level_ratings = {"district_verbs": Constants.LevelState.GOLD}
 			for slot: Dictionary in saved.player.skill_slots:
 				if slot.slot_id == "tactic":
-					slot.skill_id = retired.id
+					slot.skill_id = retired_id
 			story.save_fixture()
 			tests.check(SD.save_data(saved) == OK, "Write the old paid and equipped companion only to an isolated save fixture")
 			var restored: Dictionary = SD.load_data()
 			SD.enabled = false
 			PD.restore(restored)
-			tests.check(not PD.campaign.owned_skill_ids.has(retired.id)
-				and not PD.campaign.unlocked_skill_ids.has(retired.id) and PD.player.skill_slot("tactic").skill == null,
+			tests.check(not PD.campaign.owned_skill_ids.has(retired_id)
+				and not PD.campaign.unlocked_skill_ids.has(retired_id) and PD.player.skill_slot("tactic").skill == null,
 				"Loading removes retired pet ownership, unlock and assignment even after earning gold on its former island")
 			tests.check(PD.campaign.owned_skill_ids.has(companion.id) and PD.campaign.is_content_unlocked(companion)
 				and PD.player.money == 321 and PD.campaign.level_ratings["district_verbs"] == Constants.LevelState.GOLD,
 				"Current pet purchases, money and level progress survive without granting replacement pets")
 			await story.open_map()
 			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
-			tests.check(not loadout.skill_catalog.has_entry(retired.id) and loadout.skill_catalog.has_entry(companion.id),
+			tests.check(not loadout.skill_catalog.has_entry(retired_id) and loadout.skill_catalog.has_entry(companion.id),
 				"The restored pet collection hides the retired companion but still offers the purchased current one")
 			await story.select_skill(loadout, companion.display_name)
 			await story.apply_skill(loadout)
@@ -244,7 +244,7 @@ func _run() -> void:
 			restored = SD.load_data()
 			SD.enabled = false
 			PD.restore(restored)
-			tests.check(not PD.campaign.owned_skill_ids.has(retired.id) and not PD.campaign.unlocked_skill_ids.has(retired.id)
+			tests.check(not PD.campaign.owned_skill_ids.has(retired_id) and not PD.campaign.unlocked_skill_ids.has(retired_id)
 				and PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
 				"A second disk load does not resurrect the removed pet or lose the current assignment")
 		)
@@ -396,10 +396,11 @@ func _run() -> void:
 
 		await tests.it("charges a summon independently from its pet enhancement", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
-			var skill: SkillData = DR.skills["summoner_robot_spark"]
-			PD.campaign.owned_skill_ids.append_array([skill.id, "summoner_pet_strength"])
+			var skill: SkillData = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
+			var boost: SkillData = StorySkills.pet_boost_attack()
+			PD.campaign.owned_skill_ids.append_array([skill.id, boost.id])
 			PD.player.skill_slot("tactic").skill = skill
-			PD.player.skill_slot("attack").skill = DR.skills["summoner_pet_strength"]
+			PD.player.skill_slot("attack").skill = boost
 			story.refresh_player()
 			await story.open_map()
 			await story.play_level("forest_nouns")

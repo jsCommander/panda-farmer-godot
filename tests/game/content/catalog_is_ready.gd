@@ -117,8 +117,8 @@ func _run() -> void:
 				and spores.effects[1].magnitude == 1.0 and spores.effects[1].duration == 2,
 				"Forest spores heal even a six-HP mushroom for two and protect zero-defense allies with a flat bonus")
 			tests.check(DR.enemies["lava_flame"].skills[0] != DR.skills["lava_obsidian_barrier"]
-				and DR.enemies["ice_frost_owl"].skills[0] != DR.skills["ice_whiteout"],
-				"Enemy support tuning must not change the player's purchased or archived cards")
+				and DR.enemies["ice_frost_owl"].skills[0].slot == null,
+				"Enemy support tuning must not change the player's cards")
 		)
 
 		await tests.it("fits each item's combined stat bonuses within its rarity budget", func() -> void:
@@ -295,25 +295,23 @@ func _run() -> void:
 		await tests.it("keeps elemental particle artwork and motion in authored resources", func() -> void:
 			var skills: Dictionary[String, String] = {
 				"mage_coral_surge": "water_splash.png", "mage_collapse": "void_mote.png",
-				"monster_magic_projectile": "arcane_spark.png", "dinosaurs_fern_spores": "sound_wave.png",
-				"common_shield": "barrier_spark.png", "lava_coal_helper": "flame.png",
+				"monster_magic_projectile": "arcane_spark.png", "lava_coal_helper": "flame.png",
 			}
 			for id: String in skills:
 				var skill: SkillData = DR.skills[id]
 				_check_particle_art(skill.cast_texture, skills[id], skill.resource_path)
 				if skill.hit_scene != null:
 					_check_particle_art(skill.hit_texture, skills[id], skill.resource_path)
-			var periodic: Dictionary[String, String] = {
-				"warrior_blade_whirlwind_2": "blood_drop.png", "mage_coral_surge_current": "water_splash.png",
-				"dinosaurs_fern_spores_2": "sound_wave.png",
+			var periodic: Dictionary[SkillEffectData, String] = {
+				DR.skills["warrior_blade_whirlwind"].effects[1]: "blood_drop.png",
+				DR.skills["mage_coral_surge"].effects[1]: "water_splash.png",
 			}
-			for id: String in periodic:
-				var effect: SkillEffectData = DR.skill_effects[id]
-				_check_particle_art(effect.particle_texture, periodic[id], effect.resource_path)
-				_check_particle_art(effect.tick_texture, periodic[id], effect.resource_path)
+			for effect: SkillEffectData in periodic:
+				_check_particle_art(effect.particle_texture, periodic[effect], effect.resource_path)
+				_check_particle_art(effect.tick_texture, periodic[effect], effect.resource_path)
 				tests.check(effect.tick_scene == effect.particle_scene,
 					"Application and ticks retain the same authored motion: " + effect.resource_path)
-			var bleeding: ParticleEffect = DR.skill_effects["warrior_blade_whirlwind_2"].tick_scene.instantiate() as ParticleEffect
+			var bleeding: ParticleEffect = DR.skills["warrior_blade_whirlwind"].effects[1].tick_scene.instantiate() as ParticleEffect
 			var drops: GPUParticles2D = bleeding.get_node("%Emitter") as GPUParticles2D
 			tests.check((drops.process_material as ParticleProcessMaterial).gravity.y > 0.0,
 				"Bleeding droplets fall rather than rising like poison bubbles")
@@ -326,7 +324,6 @@ func _run() -> void:
 				"Gravity fragments accelerate inward and do not select poison audio")
 			implosion.free()
 			tests.check(DR.skills["summoner_first_helper"].effect_type == Constants.SkillEffectType.RENEWAL
-				and DR.skills["common_shield"].effect_type == Constants.SkillEffectType.SHIELD
 				and DR.skills["common_frozen_time"].effect_type == Constants.SkillEffectType.SHIELD
 				and DR.skills["mage_fireball"].effect_type == Constants.SkillEffectType.THORNS,
 				"Summoning, mechanical shields, gravity and nettles retain their authored audio categories")
@@ -376,10 +373,6 @@ func _run() -> void:
 				if not skill.ordinary_attack and skill.slot == null:
 					continue
 				var rule: Dictionary = ProgressionUtils.requirement(skill, DR.campaign)
-				if skill.legacy_only:
-					tests.check(rule.is_empty() and not PD.campaign.is_content_unlocked(skill),
-						"Legacy skill must stay out of a new profile's rewards and unlocked catalog: " + skill.id)
-					continue
 				if rule.is_empty():
 					starters[skill.id] = true
 				tests.check(not skill.archetypes.is_empty(), "Player skill requires recommended build archetypes: " + skill.resource_path)
@@ -442,10 +435,6 @@ func _run() -> void:
 			var counts: Dictionary[String, Vector2i] = {}
 			for item: ItemData in DR.items.values():
 				var rule: Dictionary = ProgressionUtils.requirement(item, DR.campaign)
-				if item.legacy_only:
-					tests.check(rule.is_empty() and not PD.campaign.is_content_unlocked(item),
-						"An archived item retains its ID but cannot be earned or bought by a fresh profile: " + item.id)
-					continue
 				if not tests.check(not rule.is_empty() and rule.rating == Constants.LevelState.GOLD,
 					"Catalog item requires a gold trophy unlock: %s (%s)" % [item.id, item.resource_path]):
 					continue
@@ -531,9 +520,6 @@ func _run() -> void:
 			tests.check(simulation.snapshot().player.health > 0 and not simulation.can_use_skill(player.skill_slots.find(player.skill_slot("support"))),
 				"The starter survives three entry-level mistakes without an unearned support skill")
 			for level: CampaignLevelData in DR.campaign.all_levels():
-				for content: BaseGameData in level.all_unlocks():
-					var archived: bool = (content as SkillData).legacy_only if content is SkillData else (content as ItemData).legacy_only
-					tests.check(not archived, "A reward cannot point to archived content: " + level.id + "/" + content.id)
 				tests.check(not level.is_boss or level.waves.size() == 3,
 					"Boss level requires three real waves: %s (%s)" % [level.id, level.resource_path])
 				for wave: BattleWaveData in level.waves:

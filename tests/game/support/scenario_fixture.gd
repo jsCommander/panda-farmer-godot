@@ -25,6 +25,7 @@ var _original_time_scale: float = 1.0
 var _test_time_scale: float = FAST_TIME_SCALE
 var _original_levels: Dictionary[String, CampaignLevelData] = {}
 var _original_items: Dictionary[String, ItemData] = {}
+var _original_skills: Dictionary[String, SkillData] = {}
 
 # --- Lifecycle ---
 
@@ -172,6 +173,12 @@ func prepare_item(item: ItemData) -> void:
 	if not _original_items.has(item.id):
 		_original_items[item.id] = DR.items[item.id]
 	DR.items[item.id] = item
+
+
+func prepare_skill(skill: SkillData) -> void:
+	if not _original_skills.has(skill.id):
+		_original_skills[skill.id] = DR.skills.get(skill.id)
+	DR.skills[skill.id] = skill
 
 
 func open_map(wait_for_reveal: bool = true) -> void:
@@ -398,6 +405,12 @@ func _restore_content() -> void:
 	for item_id: String in _original_items:
 		DR.items[item_id] = _original_items[item_id]
 	_original_items.clear()
+	for skill_id: String in _original_skills:
+		if _original_skills[skill_id] == null:
+			DR.skills.erase(skill_id)
+		else:
+			DR.skills[skill_id] = _original_skills[skill_id]
+	_original_skills.clear()
 
 
 func _clear_level() -> void:

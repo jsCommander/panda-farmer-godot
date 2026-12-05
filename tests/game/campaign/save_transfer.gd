@@ -23,8 +23,8 @@ func _run() -> void:
 			PD.player.money = 135
 			PD.campaign.owned_item_ids.append("rootbreaker")
 			PD.player.equipment_slot("hand").item_id = "rootbreaker"
-			PD.campaign.owned_skill_ids.append("mage_lightning")
-			PD.player.skill_slot("attack").skill = DR.skills["mage_lightning"]
+			PD.campaign.owned_skill_ids.append("mage_fireball")
+			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
 			PD.campaign.encountered_enemy_ids.append("forest_goblin")
 			PD.campaign.last_level_id = "forest_adjectives"
@@ -77,7 +77,17 @@ func _run() -> void:
 				and PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file,
 				"An unsupported import shows a recoverable error without offering replacement or changing progress")
 			await story.capture("save-import-rejected")
-			var imported_text: String = JSON.stringify(original)
+			var imported_profile: Dictionary = original.duplicate(true)
+			imported_profile.campaign.owned_item_ids.append_array(["grove_call", "lava_ember_lantern"])
+			imported_profile.campaign.unlocked_item_ids.append_array(["space_orbital_beacon", "lab_field_analyzer"])
+			imported_profile.campaign.owned_skill_ids.append_array(["district_yard_pigeon", "mage_lightning", "common_shield"])
+			imported_profile.campaign.unlocked_skill_ids.append_array(["district_yard_pigeon", "mage_lightning", "common_shield", "mage_arcane_shield"])
+			for slot: Dictionary in imported_profile.player.skill_slots:
+				if slot.slot_id == "tactic":
+					slot.skill_id = "district_yard_pigeon"
+				elif slot.slot_id == "support":
+					slot.skill_id = "common_shield"
+			var imported_text: String = JSON.stringify(imported_profile)
 			_write_fixture(imported, imported_text)
 			await _select_file(dialog, imported, false)
 			tests.check(dialog.preview.visible and dialog.import_warning.kind == UIAlert.Kind.WARNING
@@ -130,7 +140,7 @@ func _run() -> void:
 			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, DR.items)
 			tests.check(PD.serialize() == original and PD.effective_stats.strength == expected_stats.strength
 				and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,
-				"Confirmed transfer restores every serialized field and recalculates equipment stats")
+				"Confirmed transfer removes obsolete pets and skills while restoring current purchases, money, learning history and equipment stats")
 			tests.check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(original))
 				and FileAccess.get_file_as_string(path + ".bak") == fresh_file, "Import persists V11 while retaining the target's previous progress as backup")
 			tests.check(FileAccess.get_file_as_string(imported) == imported_text and FileAccess.get_file_as_string(exported) == exported_file,

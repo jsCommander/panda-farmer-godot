@@ -290,10 +290,10 @@ func _seed_purchases() -> void:
 	PD.campaign.owned_item_ids.assign(["rootbreaker", "shepherd_hood"])
 	PD.player.equipment_slot("hand").item_id = "rootbreaker"
 	PD.player.equipment_slot("head").item_id = "shepherd_hood"
-	for id: String in ["mage_lightning", "common_shield", "common_frozen_time"]:
+	for id: String in ["mage_fireball", "common_heal", "common_frozen_time"]:
 		if not PD.campaign.owned_skill_ids.has(id):
 			PD.campaign.owned_skill_ids.append(id)
-	StateFixture.set_skills(PD.player, ["mage_lightning", "common_shield", "common_frozen_time"])
+	StateFixture.set_skills(PD.player, ["mage_fireball", "common_heal", "common_frozen_time"])
 	StateFixture.refresh_live()
 
 

@@ -209,7 +209,7 @@ func _run() -> void:
 
 		await tests.it("shield uses the same pool and finishes independently of its fighter", func() -> void:
 			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
-			support.skill = DR.skills["common_shield"]
+			support.skill = StorySkills.shield()
 			support.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
 			await story.start_battle(StoryBattle.training())
@@ -256,7 +256,7 @@ func _run() -> void:
 
 		await tests.it("restart cancels damage status and shield together", func() -> void:
 			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
-			support.skill = DR.skills["common_shield"]
+			support.skill = StorySkills.shield()
 			support.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
 			await story.start_battle(StoryBattle.training())

@@ -20,7 +20,7 @@ func _run() -> void:
 			player.skill_slot("attack").skill = DR.skills["mage_fireball"]
 			player.skill_slot("support").skill = DR.skills["common_heal"]
 			player.skill_slot("ultimate").skill = DR.skills["warrior_blade_whirlwind"]
-			tests.check(player.skill_slot("tactic").skill == null and not player.skill_slot("tactic").accepts(DR.skills["mage_arcane_shield"]),
+			tests.check(player.skill_slot("tactic").skill == null and not player.skill_slot("tactic").accepts(StorySkills.magic_guard()),
 				"The pet slot starts empty and rejects non-summoning support cards")
 			player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
 			var simulation: BattleSimulation = BattleSimulation.create(player, player.skill_slots, [StoryBattle.wave([StoryBattle.enemy(500)])])
@@ -392,8 +392,12 @@ func _run() -> void:
 			var enemy: EnemyData = StoryBattle.enemy(500)
 			enemy.physical_defense = 10
 			enemy.magic_defense = 10
+			var poison: SkillData = StorySkills.poison_volley()
+			var weakening: SkillEffectData = StorySkills.modifier(Constants.CombatStat.PHYSICAL_DEFENSE, 0.2, 2, SkillEffectData.Target.OPPONENT)
+			weakening.modifier_sign = -1
+			poison.effects.append(weakening)
 			var simulation: BattleSimulation = _battle(stats, enemy, [DR.skills["warrior_armor_piercing_strike"],
-				DR.skills["mage_starfall"], DR.skills["mage_arcane_shield"], DR.skills["poisoner_caustic_spores"]])
+				DR.skills["mage_starfall"], StorySkills.magic_guard(), poison])
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var pierced: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 			tests.check(is_equal_approx(pierced.state.enemies[0].stat_value(Constants.CombatStat.PHYSICAL_DEFENSE), 6.0)
@@ -823,7 +827,7 @@ func _run() -> void:
 		)
 
 		await tests.it("keeps wounds and statuses when upgrading a living pet", func() -> void:
-			var summon: SkillData = StoryBattle.attacking_summon(preload("res://game_data/skill/district/yard_pigeon.tres"))
+			var summon: SkillData = StoryBattle.attacking_summon(preload("res://game_data/skill/forest/sprout.tres"))
 			summon.pet.upgrades[0].physical_defense = 2
 			summon.pet.upgrades[0].magic_defense = 6
 			summon.pet.upgrades[1].physical_defense = 3
@@ -953,7 +957,7 @@ func _run() -> void:
 		)
 
 		await tests.it("heals using the health established at summoning", func() -> void:
-			var summon: SkillData = StoryBattle.attacking_summon(preload("res://game_data/skill/district/yard_pigeon.tres"))
+			var summon: SkillData = StoryBattle.attacking_summon(preload("res://game_data/skill/forest/sprout.tres"))
 			summon.pet.actor.max_health = 40
 			summon.pet.actor.physical_defense = 0
 			var heal: SkillData = _skill("heal_pet", [_effect(SkillEffectData.Kind.HEAL, 0.2, 0, SkillEffectData.Target.PET)])

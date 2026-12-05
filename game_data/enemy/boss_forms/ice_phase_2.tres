@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ice/phase_2.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/ice/phase_2_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/ice/glacier_lance.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/glacier_slide.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="arrival"]
 [resource]
 script = ExtResource("data")

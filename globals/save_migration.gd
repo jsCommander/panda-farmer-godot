@@ -78,7 +78,6 @@ const V10_REWARDS: Dictionary[String, Dictionary] = {
 }
 const LEGACY_ITEM_IDS: Dictionary[String, String] = {
 	"dinosaurs_bone_club": "lava_basalt_hammer",
-	"dinosaurs_fern_scepter": "lava_ember_lantern",
 	"district_antenna_wand": "necropolis_soul_staff",
 	"district_coil_beanie": "district_ushanka",
 	"bark_guard": "shepherd_hood",
@@ -90,10 +89,8 @@ const LEGACY_ITEM_IDS: Dictionary[String, String] = {
 	"lava_amber_crown": "lava_volcanic_hood",
 	"lava_basalt_helmet": "lava_volcanic_hood",
 	"necropolis_bone_hammer": "space_meteor_hammer",
-	"necropolis_necromancer_lantern": "space_orbital_beacon",
 	"ocean_pearl_crown": "ocean_depths_crown",
 	"ocean_tide_wand": "robots_tesla_coil",
-	"robots_drone_remote": "grove_call",
 	"robots_electro_hammer": "rootbreaker",
 	"space_astronaut_helmet": "space_navigator_helmet",
 	"space_constellation_crown": "space_navigator_helmet",
@@ -164,7 +161,7 @@ static func _remove_missing_content(source: Dictionary, player: PlayerData,
 	var saved_campaign: Dictionary = SaveUtils.dictionary(data.get("campaign"))
 	var skill_ids: Array[String] = []
 	for skill: SkillData in skills.values():
-		if (skill.ordinary_attack or skill.slot != null) and not (skill.legacy_only and skill.pet != null):
+		if skill.ordinary_attack or skill.slot != null:
 			skill_ids.append(skill.id)
 	for field: String in ["owned_item_ids", "unlocked_item_ids"]:
 		if saved_campaign.has(field):

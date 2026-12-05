@@ -53,17 +53,19 @@ func _run() -> void:
 		)
 
 		await tests.it("uses an owned attack chosen in the shop in the next battle", func() -> void:
-			PD.campaign.owned_skill_ids.append("mage_lightning")
+			var skill: SkillData = StorySkills.lightning()
+			story.prepare_skill(skill)
+			PD.campaign.owned_skill_ids.append(skill.id)
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			await story.open_map()
 			var loadout: SkillLoadout = await story.open_skill_shop("attack")
-			await story.select_skill(loadout, DR.skills["mage_lightning"].display_name)
+			await story.select_skill(loadout, skill.display_name)
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("attack").skill.id == "mage_lightning" and PD.player.money == 0,
+			tests.check(PD.player.skill_slot("attack").skill == skill and PD.player.money == 0,
 				"An owned attack is assigned without payment")
 			await story.close_shop()
 			await story.play_level("forest_nouns")
-			tests.check(story.skill_card("attack").skill_icon.texture == DR.skills["mage_lightning"].icon_texture,
+			tests.check(story.skill_card("attack").skill_icon.texture == skill.icon_texture,
 				"The next battle offers the attack chosen through the shop")
 			for answer: int in 3:
 				await story.answer()
@@ -71,7 +73,7 @@ func _run() -> void:
 			tests.check(story.battle.enemy_health[0] == 25 and story.battle.turns == 3
 				and story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
 					return (event is BattleSimulationResult.SkillUsed
-						and (event as BattleSimulationResult.SkillUsed).skill == DR.skills["mage_lightning"])),
+						and (event as BattleSimulationResult.SkillUsed).skill == skill)),
 				"The chosen attack charges from real answers and deals its ten damage without answering another question")
 		)
 
@@ -94,7 +96,7 @@ func _run() -> void:
 				and not loadout.skill_catalog.has_entry("warrior_sweeping_strike")
 				and not loadout.skill_catalog.has_entry("warrior_root_tap")
 				and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
-				"The profile can browse zonal ordinary attacks without its starter ultimate or archived rewards leaking into the catalog")
+				"The profile can browse zonal ordinary attacks without its starter ultimate or removed rewards leaking into the catalog")
 			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var guard: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Купить за 100" and not loadout.skill_action.disabled

@@ -80,6 +80,4 @@ static func is_level_unlocked(id: String, zones: Array[ZoneData], ratings: Dicti
 
 static func is_content_unlocked(content: BaseGameData, campaign: CampaignData, owned: bool) -> bool:
 	var rule: Dictionary = ProgressionUtils.requirement(content, campaign)
-	if (content is SkillData or content is ItemData) and content.legacy_only:
-		return owned
 	return owned or rule.is_empty() or campaign.level_ratings.get(rule.level.id, Constants.LevelState.UNLOCKED) >= rule.rating

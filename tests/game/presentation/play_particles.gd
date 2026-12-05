@@ -101,7 +101,7 @@ func _run() -> void:
 			var long_particles: PackedScene = PackedScene.new()
 			tests.check(long_particles.pack(template) == OK, "A local long-lived particle fixture packs without changing shared scenes")
 			template.free()
-			var buff: SkillEffectData = preload("res://game_data/skill_effect/catalog/summoner_pet_strength_1.tres").duplicate() as SkillEffectData
+			var buff: SkillEffectData = StorySkills.modifier(Constants.CombatStat.STRENGTH, 0.5, 3)
 			buff.target = SkillEffectData.Target.SELF
 			buff.modified_stat = Constants.CombatStat.PHYSICAL_DEFENSE
 			buff.magnitude = 0.3
@@ -304,7 +304,7 @@ func _run() -> void:
 		)
 
 		await tests.it("lightning particle path", func() -> void:
-			var skill: SkillData = DR.skills["mage_lightning"]
+			var skill: SkillData = StorySkills.lightning()
 			var template: ParticleEffect = skill.cast_scene.instantiate() as ParticleEffect
 			var template_emitter: GPUParticles2D = template.get_node("%Emitter") as GPUParticles2D
 			var authored_material: ShaderMaterial = template_emitter.process_material as ShaderMaterial
@@ -443,14 +443,14 @@ func _run() -> void:
 		await tests.it("separates damage and allied enhancement recipients", func() -> void:
 			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
 			PD.player.skill_slot("tactic").threshold = 1
-			PD.player.skill_slot("attack").skill = DR.skills["summoner_pet_strength"]
+			var skill: SkillData = StorySkills.pet_boost_attack()
+			PD.player.skill_slot("attack").skill = skill
 			PD.player.skill_slot("attack").threshold = 1
 			await story.start_battle(StoryBattle.training())
 			await story.answer()
 			await story.use_skill("tactic")
 			_observe_particles()
 			await story.use_skill("attack")
-			var skill: SkillData = DR.skills["summoner_pet_strength"]
 			var hits: Array[Dictionary] = _spawns_with_texture(skill.hit_texture)
 			var buffs: Array[Dictionary] = _spawns_with_texture(skill.effects[1].particle_texture)
 			tests.check(hits.size() == 1 and buffs.size() == 1,
@@ -462,7 +462,8 @@ func _run() -> void:
 		)
 
 		await tests.it("presents a pet rally on allies instead of hitting enemies", func() -> void:
-			PD.player.skill_slot("tactic").skill = DR.skills["district_yard_pigeon"]
+			var summon: SkillData = StorySkills.rally_summon()
+			PD.player.skill_slot("tactic").skill = summon
 			PD.player.skill_slot("tactic").threshold = 1
 			await story.start_battle(StoryBattle.training())
 			await story.answer()
@@ -474,10 +475,10 @@ func _run() -> void:
 				and story.last_result.state.player.stat_value(Constants.CombatStat.MAGIC) == 7.5,
 				"The panda alone deals five damage and the pet prepares both real attack buffs afterwards")
 			var rally: BattleSimulationResult.SkillUsed = story.last_result.events[2] as BattleSimulationResult.SkillUsed
-			tests.check(rally.skill.id == "pet_pigeon_kick"
+			tests.check(rally.skill == summon.pet.actor.skills[0]
 				and rally.target_slots == [Constants.BATTLE_PLAYER_SLOT, Constants.BATTLE_PET_SLOT],
 				"Pet rally playback names both allies and no hostile recipient")
-			var buffs: Array[Dictionary] = _spawns_with_texture(DR.skills["pet_pigeon_kick"].effects[1].particle_texture)
+			var buffs: Array[Dictionary] = _spawns_with_texture(rally.skill.effects[1].particle_texture)
 			tests.check(buffs.size() == 2, "Both allied recipients show the authored intellect-buff particles")
 			for spawn: Dictionary in buffs:
 				tests.check(not (spawn["position"] as Vector2).is_equal_approx(spawn["enemy_level_impact"]),

@@ -47,9 +47,7 @@ func _ready() -> void:
 	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
 	var items: Array[ItemData] = []
-	for item: ItemData in DR.items.values():
-		if not item.legacy_only or PD.campaign.is_content_unlocked(item):
-			items.append(item)
+	items.assign(DR.items.values())
 	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
 	var contents: Array[BaseGameData] = []
 	contents.assign(items)

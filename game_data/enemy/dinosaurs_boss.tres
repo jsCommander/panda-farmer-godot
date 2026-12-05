@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_1.png" id="art"]
 [ext_resource type="Texture2D" path="res://assets/battle/bosses/dinosaurs/phase_1_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/claw_tap.tres" id="special"]
+[ext_resource type="Resource" path="res://game_data/skill/monsters/bicep_strike.tres" id="special"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="arrival"]
 [resource]
 script = ExtResource("data")
