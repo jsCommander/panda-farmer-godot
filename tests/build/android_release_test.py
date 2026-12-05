@@ -251,6 +251,15 @@ if os.environ.get("FIXTURE_DIAGNOSTIC") and "--import" in args:
         self.build_fixture()
         self.assertFalse(Path(self.export_environment["GODOT_ANDROID_KEYSTORE_RELEASE_PATH"]).exists())
 
+    def test_repeated_builds_keep_only_latest_logs_without_temporary_apks(self) -> None:
+        for _ in range(2):
+            self.build_fixture()
+            review: Path = self.root / "temp/ui-review"
+            self.assertEqual({path.name for path in review.iterdir()}, {"android-release"})
+            self.assertEqual({path.name for path in (review / "android-release").iterdir()},
+                             {"import.log", "export.log"})
+            self.assertEqual(self.apk.read_bytes(), b"fixture APK")
+
     def test_debug_export_is_an_explicit_option_of_the_same_builder(self) -> None:
         self.assertEqual(self.build_fixture(debug=True), self.root / "releases/android/Panda.apk")
         self.assertEqual((self.root / "releases/android/Panda.apk").read_bytes(), b"fixture APK")
@@ -272,6 +281,9 @@ if os.environ.get("FIXTURE_DIAGNOSTIC") and "--import" in args:
             self.build_fixture(diagnostic=True)
         self.assertEqual(self.apk.read_bytes(), b"previous good release")
         self.assertFalse(self.apk.with_suffix(".apk.sha256").exists())
+        logs: Path = self.root / "temp/ui-review/android-release"
+        self.assertEqual({path.name for path in logs.iterdir()}, {"import.log"})
+        self.assertIn("fixture zero-exit diagnostic", (logs / "import.log").read_text())
 
     def test_rejected_apk_preserves_the_previous_release(self) -> None:
         self.apk.write_bytes(b"previous good release")
@@ -279,6 +291,8 @@ if os.environ.get("FIXTURE_DIAGNOSTIC") and "--import" in args:
             self.build_fixture(rejected_apk=True)
         self.assertEqual(self.apk.read_bytes(), b"previous good release")
         self.assertFalse(self.apk.with_suffix(".apk.sha256").exists())
+        self.assertEqual({path.name for path in (self.root / "temp/ui-review/android-release").iterdir()},
+                         {"import.log", "export.log"})
 
 
 if __name__ == "__main__":

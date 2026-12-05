@@ -15,7 +15,7 @@ import subprocess
 import sys
 from contextlib import contextmanager
 from pathlib import Path
-from tempfile import mkdtemp
+from tempfile import TemporaryDirectory
 from typing import Iterator, NamedTuple
 
 from build_android import load_android_environment, release_apk_path
@@ -48,9 +48,8 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     catalog_certificate: str = load_catalog_certificate(env, root)
     remote = inspect_github_destination(root, config)
 
-    with lock_publication(root / "temp/fdroid"):
+    with lock_publication(root / "temp/fdroid"), create_publication_workspace(root) as workspace:
         # 2. Get the current public catalog into a fresh, disposable workspace.
-        workspace = create_publication_workspace(root)
         prepare_public_checkout(workspace.public, root, config, remote)
         previous = read_json(workspace.public / "fdroid/repo/index-v1.json")
         previous_fingerprint = read_catalog_fingerprint(workspace.public / "fdroid/repo", env) if previous else None
@@ -66,7 +65,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         # 5. Let fdroidserver generate/sign the catalog; check continuity.
         copy_catalog_icons(root / "fdroid/icon.png", workspace.work, config["application_id"])
         index = update_fdroid_catalog(workspace.work, config, read_json(root / "fdroid/metadata.json"),
-                                      apk, version, env)
+                                      apk, version, env, workspace.output / "fdroid.log")
         fingerprint = read_catalog_fingerprint(workspace.work / "repo", env)
         verify_catalog_continuity(previous, index, previous_fingerprint, fingerprint, config["application_id"])
 
@@ -79,7 +78,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         commit_and_push_catalog(workspace.public, config, version)
         enable_github_pages(root, config)
 
-        print_publication_result(config, version, fingerprint, workspace.output)
+        print_publication_result(config, version, fingerprint, apk, workspace.output)
     return 0
 
 
@@ -155,33 +154,28 @@ def lock_publication(output: Path) -> Iterator[None]:
         yield
 
 
-def create_publication_workspace(root: Path) -> PublicationWorkspace:
+@contextmanager
+def create_publication_workspace(root: Path) -> Iterator[PublicationWorkspace]:
     output = root / "temp/fdroid"
     output.mkdir(parents=True, exist_ok=True)
     (root / "temp/.gdignore").touch()
-    folder = Path(mkdtemp(prefix="publish-", dir=output))
-    work = folder / "work"
-    work.mkdir()
-    return PublicationWorkspace(folder, folder / "public", work)
+    logs = root / "temp/ui-review/fdroid-publication"
+    logs.mkdir(parents=True, exist_ok=True)
+    for name in ("build.log", "fdroid.log"):
+        (logs / name).unlink(missing_ok=True)
+    with TemporaryDirectory(prefix="publish-", dir=output) as temporary:
+        folder = Path(temporary)
+        work = folder / "work"
+        work.mkdir()
+        yield PublicationWorkspace(logs, folder / "public", work)
 
 
 def prepare_public_checkout(site: Path, root: Path, config: dict, remote: dict | None) -> None:
     url = f"git@github.com:{config['repository']}.git"
     if remote and run_command(["git", "ls-remote", url, "HEAD"], root).strip():
-        cache = root / "temp/fdroid/catalog-cache" / (config["repository"] + ".git")
-        if cache.exists():
-            if (cache.is_symlink()
-                    or run_command(["git", "rev-parse", "--is-bare-repository"], cache).strip() != "true"
-                    or run_command(["git", "remote", "get-url", "origin"], cache).strip() != url):
-                raise RuntimeError(f"Catalog cache is not the expected bare repository: {cache}")
-            print("Updating the cached F-Droid catalog; unchanged APKs are reused locally…", flush=True)
-        else:
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            run_command(["git", "init", "--bare", str(cache)], root)
-            run_command(["git", "remote", "add", "origin", url], cache)
-            print("Downloading the F-Droid catalog into the local cache for the first time…", flush=True)
-        run_command(["git", "fetch", "--depth", "1", "origin", "refs/heads/" + config["branch"]], cache)
-        run_command(["git", "worktree", "add", "--detach", str(site), "FETCH_HEAD"], cache)
+        print("Downloading the current F-Droid catalog into a temporary checkout…", flush=True)
+        run_command(["git", "clone", "--depth", "1", "--single-branch", "--branch", config["branch"],
+                     url, str(site)], root)
     else:
         site.mkdir()
         run_command(["git", "init", "-b", config["branch"]], site)
@@ -260,13 +254,13 @@ def build_android_apk(root: Path, output: Path, env: dict[str, str]) -> Path:
 
 
 def update_fdroid_catalog(work: Path, config: dict, metadata: dict, apk: Path, version: AndroidVersion,
-                          env: dict[str, str]) -> dict:
+                          env: dict[str, str], log: Path | None = None) -> dict:
     package = config["application_id"]
     add_apk_to_catalog(work / "repo", package, apk, version.code)
     prune_old_app_versions(work / "repo", package, config["keep_versions"])
     write_app_metadata(work, package, metadata, version)
     write_fdroid_configuration(work, config, env["ANDROID_HOME"])
-    run_command_to_log(["fdroid", "update"], work, env, work / "fdroid.log")
+    run_command_to_log(["fdroid", "update"], work, env, log if log is not None else work / "fdroid.log")
     index = read_json(work / "repo/index-v1.json")
     if not any(item["versionCode"] == version.code for item in index.get("packages", {}).get(package, [])):
         raise RuntimeError("fdroid update did not include the new APK; nothing will be uploaded")
@@ -408,9 +402,9 @@ def enable_github_pages(root: Path, config: dict) -> None:
 
 
 def print_publication_result(config: dict, version: AndroidVersion, fingerprint: str,
-                             output: Path) -> None:
+                             apk: Path, logs: Path) -> None:
     link = config["url"] + "?fingerprint=" + fingerprint
-    print(f"Uploaded; wait for GitHub Pages: {version.name}\n{link}\nFiles: {output}")
+    print(f"Uploaded; wait for GitHub Pages: {version.name}\n{link}\nAPK: {apk}\nLogs: {logs}")
 
 
 def read_github_resource(root: Path, endpoint: str) -> dict | None:

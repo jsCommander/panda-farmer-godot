@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -130,13 +130,20 @@ class PublisherTest(unittest.TestCase):
             with self.subTest(flags=flags), patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
                 publisher.parse_arguments(flags)
 
-    def exercise_pipeline(self, *, failed_build: bool = False) -> list:
+    def exercise_pipeline(self, *, failed_build: bool = False, failed_upload: bool = False) -> list:
         env = dict(os.environ, ANDROID_HOME="/fixture/sdk")
         commands = []
 
         def command(argv: list[str], cwd: Path, env: dict | None = None) -> str:
             commands.append((argv, cwd))
             self.assertNotEqual(argv[:2], ["fdroid", "init"])
+            if argv[:2] == ["git", "push"]:
+                self.assertNotEqual(cwd, self.project)
+                self.assertTrue((cwd / "fdroid/repo/fixture.apk").is_file())
+                for pattern in ("*.keystore", "config.yml", "*.p12"):
+                    self.assertFalse(list(cwd.rglob(pattern)))
+                if failed_upload:
+                    raise RuntimeError("fixture push failure")
             return ""
 
         def process(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess:
@@ -177,10 +184,8 @@ class PublisherTest(unittest.TestCase):
         pushes = [(args, cwd) for args, cwd in commands if args[:2] == ["git", "push"]]
         self.assertEqual(pushes[0][0], ["git", "push", "origin", "HEAD:main"])
         self.assertNotEqual(pushes[0][1], self.project)
-        public = pushes[0][1]
-        self.assertFalse(list(public.rglob("*.keystore")))
-        self.assertFalse(list(public.rglob("config.yml")))
-        self.assertFalse(list(public.rglob("*.p12")))
+        self.assertFalse(pushes[0][1].exists(), "The published checkout must not remain on disk")
+        self.assertFalse(list((self.project / "temp/fdroid").glob("publish-*")))
 
     def test_debug_only_builds_locally_without_changing_version_or_reading_publication_settings(self) -> None:
         with patch.object(publisher.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as build, \
@@ -205,6 +210,34 @@ class PublisherTest(unittest.TestCase):
             self.exercise_pipeline(failed_build=True)
         upload.assert_not_called()
         self.assertIn('version/name="0.3.11"', (self.project / "export_presets.cfg").read_text())
+        self.assertFalse(list((self.project / "temp/fdroid").glob("publish-*")))
+        logs = self.project / "temp/ui-review/fdroid-publication"
+        self.assertIn("Fixture build failed", (logs / "build.log").read_text())
+
+    def test_failed_push_removes_the_checkout_but_keeps_the_release_apk(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "fixture push failure"):
+            self.exercise_pipeline(failed_upload=True)
+        self.assertFalse(list((self.project / "temp/fdroid").glob("publish-*")))
+        self.assertEqual(publisher.release_apk_path(self.project).read_bytes(), b"fixture APK")
+
+    def test_failed_catalog_reports_a_log_that_survives_workspace_cleanup(self) -> None:
+        apk = self.directory / "fixture.apk"
+        apk.write_bytes(b"fixture APK")
+
+        def fail(argv: list[str], cwd: Path, env: dict, log: Path) -> None:
+            log.write_text("fixture index failure")
+            raise RuntimeError(f"fdroid update failed; see {log}")
+
+        with self.assertRaisesRegex(RuntimeError, "fdroid update failed") as error:
+            with publisher.create_publication_workspace(self.project) as workspace:
+                log = workspace.output / "fdroid.log"
+                with patch.object(publisher, "run_command_to_log", side_effect=fail):
+                    publisher.update_fdroid_catalog(workspace.work, publisher.load_publication_settings(self.project),
+                                                   {}, apk, publisher.AndroidVersion(8, "0.3.11"),
+                                                   {"ANDROID_HOME": "/fixture/sdk"}, log)
+        self.assertIn(str(log), str(error.exception))
+        self.assertEqual(log.read_text(), "fixture index failure")
+        self.assertFalse(workspace.work.exists())
 
     def test_missing_signing_environment_never_generates_keys(self) -> None:
         with patch.object(publisher, "run_command") as command:
@@ -274,7 +307,36 @@ class PublisherTest(unittest.TestCase):
             publisher.verify_catalog_checkout(site)
         self.assertEqual(source.read_text(), "fixture user work")
 
-    def test_catalog_fetch_reuses_objects_and_keeps_workspaces_independent(self) -> None:
+    def test_workspace_removes_payloads_but_retains_latest_logs_on_exit(self) -> None:
+        unrelated = self.project / "temp/fdroid/unrelated.txt"
+        unrelated.parent.mkdir(parents=True)
+        unrelated.write_text("user file")
+        for error in (None, RuntimeError, KeyboardInterrupt):
+            with self.subTest(error=error):
+                def publication() -> None:
+                    with publisher.create_publication_workspace(self.project) as workspace:
+                        self.assertFalse((workspace.output / "fdroid.log").exists())
+                        self.assertFalse((workspace.output / "build.log").exists())
+                        workspace.public.mkdir()
+                        (workspace.public / "fixture.apk").write_bytes(b"public APK")
+                        (workspace.work / "fixture.apk").write_bytes(b"working APK")
+                        (workspace.output / "fdroid.log").write_text("latest catalog log")
+                        (workspace.output / "build.log").write_text("latest build log")
+                        if error:
+                            raise error("fixture interruption")
+                if error:
+                    with self.assertRaises(error):
+                        publication()
+                else:
+                    publication()
+                self.assertFalse(list(unrelated.parent.glob("publish-*")))
+                self.assertEqual(unrelated.read_text(), "user file")
+                logs = self.project / "temp/ui-review/fdroid-publication"
+                self.assertEqual({path.name for path in logs.iterdir()}, {"build.log", "fdroid.log"})
+                self.assertEqual((logs / "fdroid.log").read_text(), "latest catalog log")
+                self.assertTrue((self.project / "temp/.gdignore").is_file())
+
+    def test_catalog_is_fresh_and_its_git_objects_do_not_accumulate(self) -> None:
         origin = self.directory / "catalog-origin"
         origin.mkdir()
         publisher.run_command(["git", "init", "-b", "main"], origin)
@@ -291,8 +353,6 @@ class PublisherTest(unittest.TestCase):
 
         commit()
         config = publisher.load_publication_settings(self.project)
-        url = f"git@github.com:{config['repository']}.git"
-        first, second = self.directory / "first", self.directory / "second"
         real_command = publisher.run_command
         commands = []
 
@@ -300,37 +360,30 @@ class PublisherTest(unittest.TestCase):
             commands.append(argv)
             if argv[:2] == ["git", "ls-remote"]:
                 argv = [*argv[:2], origin.as_uri(), *argv[3:]]
-            elif argv[:5] == ["git", "fetch", "--depth", "1", "origin"]:
-                argv = [*argv[:4], origin.as_uri(), *argv[5:]]
+            elif argv[:2] == ["git", "clone"]:
+                argv = [*argv[:-2], origin.as_uri(), argv[-1]]
             return real_command(argv, cwd, env)
 
         with patch.object(publisher, "run_command", side_effect=local_transport), \
                 patch("sys.stdout", new_callable=io.StringIO):
-            publisher.prepare_public_checkout(first, self.project, config, {"default_branch": "main"})
-            cache = self.project / "temp/fdroid/catalog-cache" / (config["repository"] + ".git")
-            original_objects = {p.relative_to(cache / "objects"): p.read_bytes()
-                                for p in (cache / "objects").rglob("*") if p.is_file()}
-            self.assertTrue(original_objects)
-            (first / "fdroid/repo/index-v1.json").write_text("unfinished local publication")
+            with publisher.create_publication_workspace(self.project) as workspace:
+                first = workspace.public
+                publisher.prepare_public_checkout(first, self.project, config, {"default_branch": "main"})
+                self.assertEqual(real_command(["git", "rev-parse", "--is-shallow-repository"], first).strip(), "true")
+                (first / "fdroid/repo/index-v1.json").write_text("unfinished local publication")
+            self.assertFalse(first.exists())
             index.write_text('{"revision": 2}')
             commit()
-            publisher.prepare_public_checkout(second, self.project, config, {"default_branch": "main"})
-            self.assertEqual((second / "fdroid/repo/index-v1.json").read_text(), '{"revision": 2}')
-            self.assertEqual((first / "fdroid/repo/index-v1.json").read_text(), "unfinished local publication")
-            self.assertEqual((second / "fdroid/repo/fixture_1.apk").read_bytes(), apk.read_bytes())
-            self.assertTrue((first / ".git").is_file() and (second / ".git").is_file())
-            self.assertEqual(real_command(["git", "remote", "get-url", "origin"], cache).strip(), url)
-            for name, contents in original_objects.items():
-                self.assertEqual((cache / "objects" / name).read_bytes(), contents)
-            self.assertLess(sum(p.stat().st_size for p in (cache / "objects").rglob("*")
-                                if p.is_file() and p.relative_to(cache / "objects") not in original_objects), 16 * 1024)
-            real_command(["git", "remote", "set-url", "origin", "git@github.com:fixture/unrelated.git"], cache)
-            with self.assertRaisesRegex(RuntimeError, "not the expected bare repository"):
-                publisher.prepare_public_checkout(self.directory / "refused", self.project, config, {"default_branch": "main"})
-            self.assertFalse((self.directory / "refused").exists())
-        self.assertEqual(sum(args[:3] == ["git", "init", "--bare"] for args in commands), 1)
-        self.assertEqual(sum(args[:2] == ["git", "fetch"] for args in commands), 2)
-        self.assertFalse(any(args[:3] == ["gh", "repo", "clone"] or args[:2] == ["git", "clone"] for args in commands))
+            with publisher.create_publication_workspace(self.project) as workspace:
+                second = workspace.public
+                publisher.prepare_public_checkout(second, self.project, config, {"default_branch": "main"})
+                self.assertEqual((second / "fdroid/repo/index-v1.json").read_text(), '{"revision": 2}')
+                self.assertEqual((second / "fdroid/repo/fixture_1.apk").read_bytes(), apk.read_bytes())
+                self.assertEqual(real_command(["git", "rev-list", "--count", "HEAD"], second).strip(), "1")
+                self.assertNotEqual(first, second)
+            self.assertFalse(second.exists())
+        self.assertEqual(sum(args[:2] == ["git", "clone"] for args in commands), 2)
+        self.assertEqual(list((self.project / "temp/fdroid").iterdir()), [])
 
     def test_latest_only_prunes_this_apps_apks_without_touching_another_app(self) -> None:
         repo = self.directory / "repo"
@@ -471,7 +524,7 @@ class PublisherTest(unittest.TestCase):
             stack.enter_context(patch.object(publisher, "load_android_environment", return_value=({}, Path("/fixture/aapt"))))
             stack.enter_context(patch.object(publisher, "load_catalog_certificate", return_value="CATALOG"))
             stack.enter_context(patch.object(publisher, "inspect_github_destination", return_value=None))
-            stack.enter_context(patch.object(publisher, "create_publication_workspace", return_value=workspace))
+            stack.enter_context(patch.object(publisher, "create_publication_workspace", return_value=nullcontext(workspace)))
             stack.enter_context(patch("sys.stdout", new_callable=io.StringIO))
             for name, value in names.items():
                 mocked = stack.enter_context(patch.object(publisher, name, return_value=value))

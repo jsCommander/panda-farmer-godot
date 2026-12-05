@@ -240,7 +240,10 @@ def build(build_type: str = "release", root: Path = ROOT) -> Path:
     review: Path = root / "temp/ui-review"
     review.mkdir(parents=True, exist_ok=True)
     (root / "temp/.gdignore").touch()
-    logs: Path = Path(tempfile.mkdtemp(prefix=f"android-{build_type}.", dir=review))
+    logs: Path = review / f"android-{build_type}"
+    logs.mkdir(parents=True, exist_ok=True)
+    for name in ("import.log", "export.log"):
+        (logs / name).unlink(missing_ok=True)
     print(f"Build logs: {logs}", flush=True)
     with signing_environment(env, build_type) as configured, tempfile.TemporaryDirectory(prefix="apk-", dir=logs) as temporary:
         certificate: str = signing_certificate(configured, root, build_type)
