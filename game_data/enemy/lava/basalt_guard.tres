@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "lava_basalt_guard"
 zone_id = "lava"
-money_reward = 4
+money_reward = 8
 role = 2
 display_name = "Базальтовый страж"
 description = "Базальтовая броня слаба против магии. Каждая атака повышает его физическую защиту."

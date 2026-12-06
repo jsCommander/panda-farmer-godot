@@ -11,7 +11,7 @@
 script = ExtResource("data")
 defeated_texture = ExtResource("down")
 zone_id = "robots"
-money_reward = 1
+money_reward = 4
 id = "robot_worker"
 skills = Array[ExtResource("skill_type")]([ExtResource("special")])
 display_name = "Робот-сборщик"

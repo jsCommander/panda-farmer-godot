@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "district_garage_bruiser"
 zone_id = "district"
-money_reward = 3
+money_reward = 6
 role = 2
 display_name = "Гаражный крепыш"
 description = "Прикрывается крышкой люка: физическая защита высока, магическая слаба. Каждая атака укрепляет броню."

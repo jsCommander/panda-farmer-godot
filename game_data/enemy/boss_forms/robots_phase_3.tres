@@ -10,7 +10,7 @@
 script = ExtResource("data")
 zone_id = "robots"
 role = 3
-money_reward = 80
+money_reward = 170
 arrival_particle = ExtResource("form_transition_particle")
 id = "robots_phase_3"
 display_name = "Главный сборщик · форма 3"

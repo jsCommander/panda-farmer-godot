@@ -9,7 +9,7 @@
 script = ExtResource("data")
 defeated_texture = ExtResource("down")
 zone_id = "necropolis"
-money_reward = 2
+money_reward = 8
 id = "necropolis_skeleton"
 display_name = "Скелет"
 description = "Костяной боец с сильными ударами и слабой магической защитой. Каждая атака вызывает кровотечение."

@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "lava_flame"
 zone_id = "lava"
-money_reward = 4
+money_reward = 8
 role = 1
 display_name = "Огонёк"
 description = "Огонёк лечит весь отряд, укрывает его обсидиановым щитом и укрепляет магическую защиту."

@@ -10,7 +10,7 @@
 script = ExtResource("data")
 zone_id = "ocean"
 role = 3
-money_reward = 125
+money_reward = 330
 arrival_particle = ExtResource("form_transition_particle")
 id = "ocean_phase_3"
 display_name = "Кракен глубин · форма 3"

@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "lava_elemental"
 zone_id = "lava"
-money_reward = 4
+money_reward = 8
 display_name = "Лавовый элементаль"
 description = "Каждая атака — усиленный удар базальтовым кулаком. Магическая защита слаба."
 max_health = 32

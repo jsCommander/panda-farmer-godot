@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "district_gopnik"
 zone_id = "district"
-money_reward = 3
+money_reward = 6
 display_name = "Гопник в трениках"
 description = "Каждая атака плечом снижает физическую защиту цели. Сам слабо защищён от магии."
 max_health = 28

@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("data")
 role = 3
-money_reward = 50
+money_reward = 170
 arrival_particle = ExtResource("transition")
 zone_id = "forest"
 id = "forest_phase_3"
