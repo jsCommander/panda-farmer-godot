@@ -1,4 +1,4 @@
-extends BaseDialog
+class_name PauseDialog extends BaseDialog
 
 # --- Constants ---
 
@@ -16,8 +16,10 @@ const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.
 @onready var resume_button: Button = %ResumeButton
 @onready var restart_button: Button = %RestartButton
 @onready var map_button: Button = %MapButton
+@onready var language_button: Button = %LanguageButton
 @onready var saves_button: Button = %SavesButton
 @onready var exit_button: Button = %ExitButton
+@onready var title: Label = %Title
 
 # --- Lifecycle ---
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 	resume_button.pressed.connect(func() -> void: close_dialog({"resume": true}))
 	restart_button.pressed.connect(func() -> void: close_dialog({"restart": true}))
 	map_button.pressed.connect(func() -> void: close_dialog({"map": true}))
+	language_button.pressed.connect(func() -> void: close_dialog({"learning_language": true}))
 	saves_button.pressed.connect(func() -> void: close_dialog({"saves": true}))
 	exit_button.pressed.connect(func() -> void: close_dialog({"exit": true}))
 	resume_button.grab_focus()
@@ -54,7 +57,9 @@ func _on_volume_changed(_value: float) -> void:
 func set_data(data: Dictionary) -> void:
 	restart_button.visible = data.get("in_battle", true)
 	map_button.visible = data.get("in_battle", true)
+	language_button.visible = not data.get("in_battle", true)
 	saves_button.visible = not data.get("in_battle", true)
+	title.text = "Пауза" if data.get("in_battle", true) else "Настройки"
 
 
 # --- Private ---

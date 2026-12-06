@@ -49,3 +49,10 @@ func _on_answer_submitted(slot: int, correct: bool) -> void:
 func _on_battle_changed(battle: BattleLevel) -> void:
 	for button: Button in buttons:
 		button.disabled = battle.state != Constants.BattleState.AWAITING_ANSWER
+
+
+# --- Public ---
+
+func set_answer_font(font: Font) -> void:
+	for button: Button in buttons:
+		button.add_theme_font_override("font", font)

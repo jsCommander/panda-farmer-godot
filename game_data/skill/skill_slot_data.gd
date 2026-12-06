@@ -14,17 +14,6 @@ class_name SkillSlotData extends Resource
 
 # --- Public ---
 
-func validate() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if threshold <= 0:
-		errors.append("Slot requires a positive threshold.")
-	if not Constants.SkillKind.values().has(kind):
-		errors.append("Unknown slot kind.")
-	if not Constants.SkillTrigger.values().has(trigger):
-		errors.append("Unknown skill activation rule.")
-	return errors
-
-
 func accepts(candidate: SkillData) -> bool:
 	if candidate == null:
 		return true

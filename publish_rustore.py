@@ -20,7 +20,7 @@ from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from uuid import uuid4
 
-from build_android import android_build_tools, android_identity, release_apk_path, verify_apk
+from build_android import android_app_name, android_build_tools, android_identity, release_apk_path, verify_apk
 
 ROOT = Path(__file__).resolve().parent
 API = "https://public-api-m.rustore.ru"
@@ -199,7 +199,7 @@ def upload_release(client: RuStoreClient, path: str, args: argparse.Namespace,
     else:
         if any(entry["versionStatus"] == "DRAFT" for entry in entries):
             raise RuntimeError("An existing draft was found; it is not replaced. Use upload --version-id ID to resume it.")
-        payload: dict = {"publishType": "MANUAL", "partialValue": 100}
+        payload: dict = {"appName": android_app_name(), "publishType": "MANUAL", "partialValue": 100}
         if args.notes_file is not None:
             notes: str = args.notes_file.read_text(encoding="utf-8").strip()
             if not notes or len(notes) > 5000:

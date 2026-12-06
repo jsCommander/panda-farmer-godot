@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.lab_verbs_read"
+text = "читать"
+correct_answer = "კითხვა"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.lab_verbs_measure"
+text = "измерять"
+correct_answer = "გაზომვა"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.lab_verbs_observe"
+text = "наблюдать"
+correct_answer = "დაკვირვება"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.lab_verbs_compare"
+text = "сравнивать"
+correct_answer = "შედარება"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.lab_verbs_record_results"
+text = "записать результаты"
+correct_answer = "შედეგების ჩაწერა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.lab_verbs_check_equipment"
+text = "проверить оборудование"
+correct_answer = "აღჭურვილობის შემოწმება"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.lab_verbs_put_on_goggles"
+text = "надеть очки"
+correct_answer = "სათვალის გაკეთება"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.lab_verbs_put_on_gloves"
+text = "надеть перчатку"
+correct_answer = "ხელთათმანის ჩაცმა"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.lab_verbs_read_label"
+text = "прочитать этикетку"
+correct_answer = "ეტიკეტის წაკითხვა"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.lab_verbs_close_container"
+text = "закрыть контейнер"
+correct_answer = "კონტეინერის დახურვა"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.lab_verbs_wash_hands"
+text = "вымыть руки"
+correct_answer = "ხელების დაბანა"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.lab_verbs_call_teacher"
+text = "позвать учителя"
+correct_answer = "მასწავლებლის დაძახება"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.lab_verbs_follow_instructions"
+text = "следовать инструкциям"
+correct_answer = "ინსტრუქციების დაცვა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.lab_verbs_leave_laboratory"
+text = "выйти из комнаты"
+correct_answer = "ოთახიდან გასვლა"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.lab_verbs_keep_distance"
+text = "держаться на расстоянии"
+correct_answer = "დისტანციის დაცვა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.lab_verbs_do_not_touch_samples"
+text = "Не трогай образцы."
+correct_answer = "არ შეეხო ნიმუშებს"
+[resource]
+script = ExtResource("data")
+id = "ka_lab_verbs"
+title = "Сначала прочитай инструкцию"
+tags = Array[int]([10, 3])
+description = "Действия исследователя и безопасные указания: наблюдать, читать этикетку, надевать защиту и звать учителя. Переводи фразы целиком."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

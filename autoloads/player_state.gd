@@ -7,6 +7,8 @@ var effective_stats: CharacterData
 var campaign: CampaignData
 var selected_zone_id: String = ""
 var selected_level_id: String = ""
+var learning_language: String = Constants.DEFAULT_LEARNING_LANGUAGE
+var _language_profiles: Dictionary = {}
 
 # --- Lifecycle ---
 
@@ -23,8 +25,39 @@ func _ready() -> void:
 	SB.save_import_preview_requested.connect(_on_save_import_preview_requested)
 	SB.save_import_requested.connect(_on_save_import_requested)
 	SB.zone_reveal_completed.connect(_on_zone_reveal_completed)
+	SB.learning_language_requested.connect(_on_learning_language_requested)
 
 # --- Handlers ---
+
+func _on_learning_language_requested(language_id: String) -> void:
+	if language_id == learning_language:
+		return
+	if _loadout_locked():
+		SB.learning_language_completed.emit("Сменить язык можно только на карте.")
+		return
+	if not DR.learning_courses.has(language_id):
+		SB.learning_language_completed.emit("Этот учебный курс недоступен.")
+		return
+	var data: Dictionary = serialize()
+	var target: Dictionary = data.language_profiles.get(language_id, {})
+	if target.is_empty():
+		var fresh: Dictionary = _fresh_save()
+		target = {"player": fresh.player, "campaign": fresh.campaign}
+	data.language_profiles[learning_language] = {"player": data.player, "campaign": data.campaign}
+	data.language_profiles.erase(language_id)
+	data.learning_language = language_id
+	data.player = target.player
+	data.campaign = target.campaign
+	# Do not replace the live course until both progress slots are safely written.
+	if SD.save_data(data) != OK:
+		SB.learning_language_completed.emit("Не удалось сохранить прохождения. Проверьте свободное место и попробуйте ещё раз.")
+		return
+	restore(data)
+	selected_zone_id = ""
+	selected_level_id = ""
+	SB.player_changed.emit()
+	SB.learning_language_completed.emit("")
+
 
 func _on_zone_reveal_completed(id: String) -> void:
 	if not campaign.pending_zone_reveal_ids.has(id):
@@ -156,12 +189,12 @@ func _on_save_export_requested(path: String) -> void:
 func _on_save_import_preview_requested(path: String) -> void:
 	var result: Dictionary = SD.read_import(path)
 	if result.error.is_empty():
-		result = SaveUtils.prepare_import(result.data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
+		result = SaveUtils.prepare_import(result.data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies, DR.learning_courses)
 	SB.save_import_previewed.emit(result)
 
 
 func _on_save_import_requested(data: Dictionary) -> void:
-	var result: Dictionary = SaveUtils.prepare_import(data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies)
+	var result: Dictionary = SaveUtils.prepare_import(data, DR.player_template, DR.campaign, DR.items, DR.skills, DR.enemies, DR.learning_courses)
 	if not result.error.is_empty():
 		SB.save_import_completed.emit(result.error)
 		return
@@ -185,7 +218,8 @@ func request_next_zone_reveal() -> void:
 
 
 func serialize() -> Dictionary:
-	return {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
+	return {"version": SaveMigration.SAVE_VERSION, "learning_language": learning_language,
+		"player": player.serialize(), "campaign": campaign.serialize(), "language_profiles": _language_profiles.duplicate(true)}
 
 
 func restore(data: Dictionary) -> void:
@@ -290,15 +324,25 @@ func _loadout_locked() -> bool:
 func _fresh_save() -> Dictionary:
 	var initial: PlayerData = DR.player_template.create_state()
 	var initial_campaign: CampaignData = DR.campaign.create_state()
+	initial_campaign.learning_course = DR.learning_courses[learning_language]
 	initial_campaign.restore({}, DR.items, DR.skills, initial, DR.enemies)
 	initial.restore({}, initial_campaign, DR.items, DR.skills)
-	return {"version": SaveMigration.SAVE_VERSION, "player": initial.serialize(), "campaign": initial_campaign.serialize()}
+	return {"version": SaveMigration.SAVE_VERSION, "learning_language": learning_language,
+		"player": initial.serialize(), "campaign": initial_campaign.serialize(), "language_profiles": _language_profiles.duplicate(true)}
 
 
 func _restore_profile(data: Dictionary) -> bool:
 	player = DR.player_template.create_state()
 	campaign = DR.campaign.create_state()
 	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, DR.skills, DR.items, DR.enemies)
+	var language_id: Variant = saved.get("learning_language", Constants.DEFAULT_LEARNING_LANGUAGE)
+	learning_language = language_id if language_id is String and DR.learning_courses.has(language_id) else Constants.DEFAULT_LEARNING_LANGUAGE
+	campaign.learning_course = DR.learning_courses[learning_language]
+	_language_profiles.clear()
+	var profiles: Dictionary = SaveUtils.dictionary(saved.get("language_profiles"))
+	for id: String in profiles:
+		if id != learning_language and DR.learning_courses.has(id):
+			_language_profiles[id] = profiles[id].duplicate(true)
 	var campaign_data: Dictionary = SaveUtils.dictionary(saved.get("campaign"))
 	var player_data: Dictionary = SaveUtils.dictionary(saved.get("player"))
 	if campaign_data.get("id", campaign.id) != campaign.id:

@@ -5,6 +5,7 @@ class_name BaseLevel extends Node2D
 const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/ui_dialog_pause.tscn")
 const DEV_CONSOLE: PackedScene = preload("res://components/ui/dialog_dev_console/ui_dialog_dev_console.tscn")
 const SAVE_TRANSFER: PackedScene = preload("res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.tscn")
+const LEARNING_LANGUAGE: PackedScene = preload("res://components/ui/dialog_learning_language/ui_dialog_learning_language.tscn")
 
 # --- Exports ---
 
@@ -73,6 +74,13 @@ func open_pause() -> void:
 		SB.map_requested.emit()
 	elif result.get("exit"):
 		quit_game()
+	elif result.get("learning_language"):
+		var language: Dictionary = await open_modal(LEARNING_LANGUAGE, {
+			"learning_language": PD.learning_language, "learning_courses": DR.learning_courses})
+		if language.get("language_changed"):
+			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
+		elif language.get("back"):
+			open_pause.call_deferred()
 	elif result.get("saves"):
 		var transfer: Dictionary = await open_modal(SAVE_TRANSFER)
 		if transfer.get("imported"):

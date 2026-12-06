@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="on_screen"]
+script = ExtResource("question")
+id = "ka.phrase.on_screen"
+text = "на экране"
+correct_answer = "ეკრანზე"
+
+[sub_resource type="Resource" id="in_folder"]
+script = ExtResource("question")
+id = "ka.phrase.in_folder"
+text = "в папке"
+correct_answer = "საქაღალდეში"
+
+[sub_resource type="Resource" id="in_file"]
+script = ExtResource("question")
+id = "ka.phrase.in_file"
+text = "в файле"
+correct_answer = "ფაილში"
+
+[sub_resource type="Resource" id="by_printer"]
+script = ExtResource("question")
+id = "ka.phrase.by_printer"
+text = "у принтера"
+correct_answer = "პრინტერთან"
+
+[sub_resource type="Resource" id="under_table"]
+script = ExtResource("question")
+id = "ka.phrase.under_table"
+text = "под столом"
+correct_answer = "მაგიდის ქვეშ"
+
+[sub_resource type="Resource" id="on_key"]
+script = ExtResource("question")
+id = "ka.phrase.on_key"
+text = "на клавише"
+correct_answer = "კლავიშზე"
+
+[sub_resource type="Resource" id="in_network"]
+script = ExtResource("question")
+id = "ka.phrase.in_network"
+text = "в сети"
+correct_answer = "ქსელში"
+
+[sub_resource type="Resource" id="by_socket"]
+script = ExtResource("question")
+id = "ka.phrase.by_socket"
+text = "у розетки"
+correct_answer = "როზეტთან"
+
+[sub_resource type="Resource" id="file_saved"]
+script = ExtResource("question")
+id = "ka.phrase.file_saved"
+text = "файл сохранён"
+correct_answer = "ფაილი შენახულია"
+
+[sub_resource type="Resource" id="printer_prints"]
+script = ExtResource("question")
+id = "ka.phrase.printer_prints"
+text = "принтер печатает"
+correct_answer = "პრინტერი ბეჭდავს"
+
+[sub_resource type="Resource" id="screen_glows"]
+script = ExtResource("question")
+id = "ka.phrase.screen_glows"
+text = "экран светится"
+correct_answer = "ეკრანი ანათებს"
+
+[sub_resource type="Resource" id="program_runs"]
+script = ExtResource("question")
+id = "ka.phrase.program_runs"
+text = "программа работает"
+correct_answer = "პროგრამა მუშაობს"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_computer_phrases"
+title = "Фразы за компьютером"
+tags = Array[int]([10])
+description = "Говори о файлах, программах и рабочем месте. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("on_screen"), SubResource("in_folder"), SubResource("in_file"), SubResource("by_printer"), SubResource("under_table"), SubResource("on_key"), SubResource("in_network"), SubResource("by_socket"), SubResource("file_saved"), SubResource("printer_prints"), SubResource("screen_glows"), SubResource("program_runs")])

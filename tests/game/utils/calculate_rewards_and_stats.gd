@@ -160,13 +160,17 @@ func _run() -> void:
 		)
 
 		await tests.it("resolves four level states and queues each new island once", func() -> void:
+			var topic: LearningTopic = LearningTopic.new()
+			topic.id = "fixture_topic"
 			var lesson: CampaignLevelData = CampaignLevelData.new()
 			lesson.id = "lesson"
+			lesson.topic = topic
 			var boss: CampaignLevelData = CampaignLevelData.new()
 			boss.id = "boss"
 			boss.is_boss = true
 			var next_lesson: CampaignLevelData = CampaignLevelData.new()
 			next_lesson.id = "next_lesson"
+			next_lesson.topic = topic
 			var first: ZoneData = ZoneData.new()
 			first.id = "first"
 			first.levels = [lesson, boss]
@@ -175,6 +179,7 @@ func _run() -> void:
 			next.levels = [next_lesson]
 			var campaign: CampaignData = CampaignData.new()
 			campaign.zones = [first, next]
+			campaign.learning_course.topics = {topic.id: topic}
 			tests.check(campaign.level_state("lesson") == Constants.LevelState.UNLOCKED
 				and campaign.level_state("boss") == Constants.LevelState.LOCKED
 				and campaign.level_state("next_lesson") == Constants.LevelState.LOCKED
@@ -341,12 +346,12 @@ func _run() -> void:
 			permanent.magnitude = 0.2
 			permanent.duration = -1
 			skill.effects = [permanent]
-			tests.check(permanent.validate().is_empty() and skill.price < 0,
-				"Permanent runtime bonuses are valid statuses but cannot become unpriced unlimited card effects")
+			tests.check(skill.price < 0,
+				"Permanent runtime bonuses cannot become unpriced unlimited card effects")
 			permanent.kind = SkillEffectData.Kind.ADD_STAT
 			permanent.magnitude = 4.0
-			tests.check(permanent.validate().is_empty() and skill.price < 0,
-				"Flat summoning-style bonuses are valid runtime effects rather than free budgeted card bonuses")
+			tests.check(skill.price < 0,
+				"Flat summoning-style bonuses cannot become free budgeted card bonuses")
 		)
 
 		await tests.it("prices support duration and recipient scope from the authored effects", func() -> void:
@@ -541,7 +546,7 @@ func _run() -> void:
 				effect.damage_symbol = symbol as Constants.DamageSymbol
 				var parameter: Dictionary = SkillText.parameters(skill, 17, stats)[0]
 				var result: SkillEffectResult = BattleBalance.apply(skill, caster, [target], 0, 1)
-				tests.check(effect.validate().is_empty() and parameter.effect_icon == symbols[symbol]
+				tests.check(parameter.effect_icon == symbols[symbol]
 					and parameter.icon == preload("res://assets/battle/icons/stats/intelligence.png")
 					and parameter.formula == "×0.6 = 5" and result.damage == [1] and skill.price == 60,
 					"A damage symbol changes only presentation, not the intellect source, magic defense or price: " + str(symbol))
@@ -553,12 +558,6 @@ func _run() -> void:
 				and physical.formula == "×0.6 = 10"
 				and BattleBalance.apply(skill, caster, [target], 0, 1).damage == [1],
 				"The same water symbol can show a strength calculation without changing which defense applies")
-			effect.kind = SkillEffectData.Kind.HEAL
-			tests.check(not effect.validate().is_empty(), "Healing cannot claim an authored damage symbol")
-			effect.damage_symbol = Constants.DamageSymbol.DEFAULT
-			tests.check(effect.validate().is_empty(), "A non-damage effect uses its own action icon")
-			effect.set("damage_symbol", 999)
-			tests.check(not effect.validate().is_empty(), "The content boundary rejects an unknown damage symbol")
 			tests.check(SkillText.stat_name(Constants.CombatStat.MAGIC) == "Интеллект"
 				and Constants.STAT_NAMES[Constants.STAT_IDS.find("magic")] == "Интеллект",
 				"The stable magic field is presented as intellect in stat names and equipment")

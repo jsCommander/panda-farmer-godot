@@ -11,13 +11,6 @@ class_name CharacterData extends BaseGameData
 
 # --- Public ---
 
-func validate() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if max_health < 1 or strength < 1 or physical_defense < 0 or magic_defense < 0 or magic < 0:
-		errors.append("Character requires positive health/strength and nonnegative stats.")
-	return errors
-
-
 func value(stat_id: String) -> int:
 	match stat_id:
 		"max_health":

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.lava_quiz_lava"
+text = "Как называется расплавленная порода, вышедшая на поверхность?"
+correct_answer = "ლავა"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.lava_quiz_magma"
+text = "Как называется расплавленная порода под землёй?"
+correct_answer = "მაგმა"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.lava_quiz_crater"
+text = "Как называется чашеобразное углубление на вершине вулкана?"
+correct_answer = "კრატერი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.lava_quiz_basalt"
+text = "Какая тёмная вулканическая порода дала имя каменному стражу?"
+correct_answer = "ბაზალტი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.lava_quiz_ash"
+text = "Как называются мелкие твёрдые частицы, выброшенные вулканом?"
+correct_answer = "ფერფლი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.lava_quiz_smoke"
+text = "Что поднимается серым облаком от горящих углей?"
+correct_answer = "კვამლი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.lava_quiz_heat"
+text = "Что чувствуешь от костра даже на небольшом расстоянии?"
+correct_answer = "სიცხეს"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.lava_quiz_spark"
+text = "Как называется крошечная светящаяся частица, вылетевшая из огня?"
+correct_answer = "ნაპერწკალი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.lava_quiz_crack"
+text = "Как называется узкий разлом в каменной плите?"
+correct_answer = "ბზარი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.lava_quiz_volcano"
+text = "Из какого природного образования извергаются лава и пепел?"
+correct_answer = "ვულკანიდან"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.lava_quiz_water"
+text = "Что превращается в пар при кипении?"
+correct_answer = "წყალი"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.lava_quiz_obsidian"
+text = "Как называется природное вулканическое стекло?"
+correct_answer = "ობსიდიანი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.lava_quiz_mountain"
+text = "Как по-грузински назвать высокую гору?"
+correct_answer = "მთა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.lava_quiz_flame"
+text = "Как называется видимая горящая часть огня?"
+correct_answer = "ალი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.lava_quiz_cooling"
+text = "Какой процесс превращает расплавленную лаву в твёрдый камень?"
+correct_answer = "გაგრილება"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.lava_quiz_lantern"
+text = "Какой переносной светильник берут на тёмную тропу?"
+correct_answer = "ფარანი"
+[resource]
+script = ExtResource("topic")
+id = "ka_lava_quiz"
+title = "Тайны вулкана"
+tags = Array[int]([10, 7, 8])
+description = "Отличай магму от лавы, узнавай кратеры, базальт и вулканическое стекло. Отвечай на грузинском."
+instruction = "Выбери ответ на грузинском"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

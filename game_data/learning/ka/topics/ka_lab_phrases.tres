@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="on_table"]
+script = ExtResource("question")
+id = "ka.phrase.on_table"
+text = "на столе"
+correct_answer = "მაგიდაზე"
+
+[sub_resource type="Resource" id="in_flask"]
+script = ExtResource("question")
+id = "ka.phrase.in_flask"
+text = "в колбе"
+correct_answer = "კოლბაში"
+
+[sub_resource type="Resource" id="in_test_tube"]
+script = ExtResource("question")
+id = "ka.phrase.in_test_tube"
+text = "в пробирке"
+correct_answer = "სინჯარაში"
+
+[sub_resource type="Resource" id="by_exit"]
+script = ExtResource("question")
+id = "ka.phrase.by_exit"
+text = "у выхода"
+correct_answer = "გასასვლელთან"
+
+[sub_resource type="Resource" id="in_container"]
+script = ExtResource("question")
+id = "ka.phrase.in_container"
+text = "в контейнере"
+correct_answer = "კონტეინერში"
+
+[sub_resource type="Resource" id="on_label"]
+script = ExtResource("question")
+id = "ka.phrase.on_label"
+text = "на этикетке"
+correct_answer = "ეტიკეტზე"
+
+[sub_resource type="Resource" id="in_cupboard"]
+script = ExtResource("question")
+id = "ka.phrase.in_cupboard"
+text = "в шкафу"
+correct_answer = "კარადაში"
+
+[sub_resource type="Resource" id="door_open"]
+script = ExtResource("question")
+id = "ka.phrase.door_open"
+text = "дверь открыта"
+correct_answer = "კარი ღიაა"
+
+[sub_resource type="Resource" id="teacher_nearby"]
+script = ExtResource("question")
+id = "ka.phrase.teacher_nearby"
+text = "учитель рядом"
+correct_answer = "მასწავლებელი ახლოსაა"
+
+[sub_resource type="Resource" id="sample_ready"]
+script = ExtResource("question")
+id = "ka.phrase.sample_ready"
+text = "образец готов"
+correct_answer = "ნიმუში მზადაა"
+
+[sub_resource type="Resource" id="hands_clean"]
+script = ExtResource("question")
+id = "ka.phrase.hands_clean"
+text = "руки чистые"
+correct_answer = "ხელები სუფთაა"
+
+[sub_resource type="Resource" id="glass_broke"]
+script = ExtResource("question")
+id = "ka.phrase.glass_broke"
+text = "стекло разбилось"
+correct_answer = "მინა გატყდა"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_lab_phrases"
+title = "Фразы в лаборатории"
+tags = Array[int]([10])
+description = "Описывай рабочее место, посуду и готовность к опыту. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("on_table"), SubResource("in_flask"), SubResource("in_test_tube"), SubResource("by_exit"), SubResource("in_container"), SubResource("on_label"), SubResource("in_cupboard"), SubResource("door_open"), SubResource("teacher_nearby"), SubResource("sample_ready"), SubResource("hands_clean"), SubResource("glass_broke")])

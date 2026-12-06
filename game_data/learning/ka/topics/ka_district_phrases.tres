@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="in_yard"]
+script = ExtResource("question")
+id = "ka.phrase.in_yard"
+text = "во дворе"
+correct_answer = "ეზოში"
+
+[sub_resource type="Resource" id="by_house"]
+script = ExtResource("question")
+id = "ka.phrase.by_house"
+text = "у дома"
+correct_answer = "სახლთან"
+
+[sub_resource type="Resource" id="on_bench"]
+script = ExtResource("question")
+id = "ka.phrase.on_bench"
+text = "на скамье"
+correct_answer = "სკამზე"
+
+[sub_resource type="Resource" id="by_garage"]
+script = ExtResource("question")
+id = "ka.phrase.by_garage"
+text = "у гаража"
+correct_answer = "ავტოფარეხთან"
+
+[sub_resource type="Resource" id="behind_fence"]
+script = ExtResource("question")
+id = "ka.phrase.behind_fence"
+text = "за забором"
+correct_answer = "ღობის უკან"
+
+[sub_resource type="Resource" id="in_pocket"]
+script = ExtResource("question")
+id = "ka.phrase.in_pocket"
+text = "в кармане"
+correct_answer = "ჯიბეში"
+
+[sub_resource type="Resource" id="on_road"]
+script = ExtResource("question")
+id = "ka.phrase.on_road"
+text = "на дороге"
+correct_answer = "გზაზე"
+
+[sub_resource type="Resource" id="on_roof"]
+script = ExtResource("question")
+id = "ka.phrase.on_roof"
+text = "на крыше"
+correct_answer = "სახურავზე"
+
+[sub_resource type="Resource" id="friend_arrived"]
+script = ExtResource("question")
+id = "ka.phrase.friend_arrived"
+text = "друг пришёл"
+correct_answer = "მეგობარი მოვიდა"
+
+[sub_resource type="Resource" id="ball_rolls"]
+script = ExtResource("question")
+id = "ka.phrase.ball_rolls"
+text = "мяч катится"
+correct_answer = "ბურთი გორავს"
+
+[sub_resource type="Resource" id="pigeon_flies"]
+script = ExtResource("question")
+id = "ka.phrase.pigeon_flies"
+text = "голубь летит"
+correct_answer = "მტრედი მიფრინავს"
+
+[sub_resource type="Resource" id="tea_ready"]
+script = ExtResource("question")
+id = "ka.phrase.tea_ready"
+text = "чай готов"
+correct_answer = "ჩაი მზადაა"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_district_phrases"
+title = "Дворовые фразы"
+tags = Array[int]([10])
+description = "Рассказывай о друзьях и прогулке по двору. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("in_yard"), SubResource("by_house"), SubResource("on_bench"), SubResource("by_garage"), SubResource("behind_fence"), SubResource("in_pocket"), SubResource("on_road"), SubResource("on_roof"), SubResource("friend_arrived"), SubResource("ball_rolls"), SubResource("pigeon_flies"), SubResource("tea_ready")])

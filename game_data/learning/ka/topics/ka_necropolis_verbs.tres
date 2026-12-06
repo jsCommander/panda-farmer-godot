@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "ka.q_16011a90344deabca6ad"
+text = "светить"
+correct_answer = "ნათება"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "ka.q_47000d822efa359ccd66"
+text = "прятаться"
+correct_answer = "დამალვა"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "ka.q_362bbda66a736a09caeb"
+text = "нести"
+correct_answer = "ტარება"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "ka.q_76bec62281f2ab10bc92"
+text = "охранять"
+correct_answer = "დაცვა"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "ka.q_1361d0b2c9455c40e008"
+text = "искать"
+correct_answer = "ძებნა"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "ka.q_52e1182995899e464d58"
+text = "открывать"
+correct_answer = "გაღება"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "ka.q_557aaf8c0642d9d60377"
+text = "следовать"
+correct_answer = "გაყოლა"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "ka.q_7904978624f62dcbe3b5"
+text = "помогать"
+correct_answer = "დახმარება"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "ka.q_6762dc9d9948e8eefb52"
+text = "зажечь свечу"
+correct_answer = "სანთლის ანთება"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "ka.necropolis_verb_blow_out_candles"
+text = "потушить свечи"
+correct_answer = "სანთლების ჩაქრობა"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "ka.q_3b58744ddaaa31f12771"
+text = "подняться по лестнице"
+correct_answer = "კიბეზე ასვლა"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "ka.q_a6eebed77a5e345399d6"
+text = "перейти мост"
+correct_answer = "ხიდზე გადასვლა"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "ka.q_3a2066e3b6a80358c243"
+text = "позвонить в колокол"
+correct_answer = "ზარის დარეკვა"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "ka.q_cb174b8a531a608d7911"
+text = "сосчитать звёзды"
+correct_answer = "ვარსკვლავების დათვლა"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "ka.q_4b9427592d66ecd5fbcd"
+text = "закрыть ворота"
+correct_answer = "ჭიშკრის დახურვა"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "ka.q_30daf2dcea82de9fcb5b"
+text = "вернуться домой"
+correct_answer = "სახლში დაბრუნება"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ka_necropolis_verbs"
+title = "Хранители огня"
+tags = Array[int]([10, 3])
+description = "Учи грузинские действия: светить, прятаться, нести, охранять, искать, помогать. Выбирай грузинский перевод русского глагола."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.district_gap_buddy"
+text = "Проверенный кореш, по-грузински — ___."
+correct_answer = "ძმაკაცი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.district_gap_tracksuit"
+text = "Куртка и треники одним комплектом — это ___."
+correct_answer = "სპორტული კოსტიუმი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.district_gap_seeds"
+text = "Кореш щёлкает семки; семечки по-грузински — ___."
+correct_answer = "მზესუმზირა"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.district_gap_bench"
+text = "Не на кортах: у подъезда для сидения стоит ___."
+correct_answer = "სკამი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.district_gap_pigeon"
+text = "Серый дворовый голубь, по-грузински — ___."
+correct_answer = "მტრედი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.district_gap_sneakers"
+text = "Пацан обул кроссы; кроссовки по-грузински — ___."
+correct_answer = "ბოტასები"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.district_gap_cap"
+text = "На голове старшего кепка с козырьком — ___."
+correct_answer = "კეპი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.district_gap_garage"
+text = "Для машины за двором построен ___."
+correct_answer = "ავტოფარეხი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.district_gap_puddle"
+text = "Снег растаял, и под лавкой появилась ___."
+correct_answer = "გუბე"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.district_gap_thermos"
+text = "Чай для своих хранит горячим дорожный ___."
+correct_answer = "თერმოსი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.district_gap_share"
+text = "Не жадничай: делиться семками — по-грузински ___."
+correct_answer = "გაზიარება"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.district_gap_help"
+text = "Выручать своего, то есть помогать — ___."
+correct_answer = "დახმარება"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.district_gap_gray"
+text = "Панелька серая; серый по-грузински — ___."
+correct_answer = "ნაცრისფერი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.district_gap_wet"
+text = "После лужи кроссы мокрые; мокрый — ___."
+correct_answer = "სველი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.district_gap_ball"
+text = "Для дворового футбола нужен круглый ___."
+correct_answer = "ბურთი"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.district_gap_yard"
+text = "Своя территория между панельками — наш ___."
+correct_answer = "ეზო"
+[resource]
+script = ExtResource("topic")
+id = "ka_district_gaps"
+title = "Слова на районе"
+tags = Array[int]([10, 4])
+description = "Восстанавливай грузинские слова в дворовых фразах про корешей, семки, кроссы и гаражи."
+instruction = "Заполни пропуск грузинским словом"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

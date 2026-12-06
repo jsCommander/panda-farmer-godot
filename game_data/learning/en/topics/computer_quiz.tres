@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "computer_quiz_keyboard"
+text = "Какое устройство помогает вводить буквы в компьютер?"
+correct_answer = "A keyboard"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "computer_quiz_screen"
+text = "Где компьютер показывает изображение?"
+correct_answer = "On a screen"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "computer_quiz_processor"
+text = "Какая деталь выполняет команды программы?"
+correct_answer = "The processor"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "computer_quiz_printer"
+text = "Какое устройство печатает рисунок на бумаге?"
+correct_answer = "A printer"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "computer_quiz_bits"
+text = "В двоичной записи чисел используют только две цифры. Какие?"
+correct_answer = "0 and 1"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "computer_quiz_transistor"
+text = "Как называется маленькая электронная деталь, которая работает как переключатель?"
+correct_answer = "A transistor"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "computer_quiz_tubes"
+text = "Какие детали использовали в ранних электронных компьютерах до транзисторов?"
+correct_answer = "Vacuum tubes"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "computer_quiz_backup"
+text = "Что поможет вернуть важный файл, если основная копия потеряна?"
+correct_answer = "A backup"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "computer_quiz_password"
+text = "Как нужно хранить свой пароль, чтобы незнакомцы его не узнали?"
+correct_answer = "Keep it secret"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "computer_quiz_unknown_file"
+text = "Незнакомец прислал файл. Ты его не открываешь. У кого попросить помощи?"
+correct_answer = "An adult"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "computer_quiz_water"
+text = "Где безопаснее держать открытый стакан воды во время работы за компьютером?"
+correct_answer = "Away from electronics"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "computer_quiz_breaks"
+text = "Что полезно делать между занятиями за экраном?"
+correct_answer = "Take a break"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "computer_quiz_ai_errors"
+text = "Как проверить важный ответ ИИ — компьютерного помощника?"
+correct_answer = "Check reliable sources"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "computer_quiz_private_data"
+text = "Какую личную информацию нельзя сообщать незнакомцам в игровом чате?"
+correct_answer = "Your home address"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "computer_quiz_fantasy"
+text = "Шестирукий Клод, призывающий существ, — реальное устройство или игровая фантазия?"
+correct_answer = "Game fantasy"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "computer_quiz_hot_parts"
+text = "Компьютер сильно нагрелся. Ты не разбираешь его сам. Кого позвать на помощь?"
+correct_answer = "An adult"
+[resource]
+script = ExtResource("data")
+id = "computer_quiz"
+title = "Кодекс пользователя"
+tags = Array[int]([0, 7, 8])
+description = "Устройство компьютера, история электроники, резервные копии, безопасная работа и проверка ответов ИИ."
+instruction = "Выбери ответ на английском"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

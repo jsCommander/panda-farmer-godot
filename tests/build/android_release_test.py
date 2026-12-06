@@ -121,7 +121,7 @@ class AndroidReleaseTest(unittest.TestCase):
                 release.signing_certificate(env, self.root)
 
     def test_apk_identity_debug_mode_and_signer_are_verified(self) -> None:
-        manifest: str = "package: name='org.example.panda' versionCode='2' versionName='1.0.1'"
+        manifest: str = "package: name='org.example.panda' versionCode='2' versionName='1.0.1'\napplication-label:'Fixture game'"
         signature: str = "Signer #1 certificate DN: CN=Release\nSigner #1 certificate SHA-256 digest: aabb"
         cases: list[tuple[str, str, str | None]] = [
             (manifest, signature, None),
@@ -132,6 +132,7 @@ class AndroidReleaseTest(unittest.TestCase):
         ]
         for badging, certificates, error in cases:
             with self.subTest(error=error), patch.object(release, "android_identity", return_value=("org.example.panda", 2, "1.0.1")), \
+                    patch.object(release, "android_app_name", return_value="Fixture game"), \
                     patch.object(release, "run_tool", side_effect=[badging, certificates]), \
                     patch("sys.stdout", new_callable=io.StringIO):
                 if error:
@@ -141,16 +142,48 @@ class AndroidReleaseTest(unittest.TestCase):
                     release.verify_apk(self.apk, "AABB", Path("/sdk"))
 
     def test_debug_apk_keeps_the_existing_debug_certificate(self) -> None:
-        manifest: str = "package: name='org.example.panda' versionCode='2' versionName='1.0.1'\napplication-debuggable"
+        manifest: str = "package: name='org.example.panda' versionCode='2' versionName='1.0.1'\napplication-label:'Fixture game'\napplication-debuggable"
         signature: str = "Signer #1 certificate DN: CN=Android Debug,O=Android\nSigner #1 certificate SHA-256 digest: aabb"
         with patch.object(release, "android_identity", return_value=("org.example.panda", 2, "1.0.1")), \
+                patch.object(release, "android_app_name", return_value="Fixture game"), \
                 patch.object(release, "run_tool", side_effect=[manifest, signature]), \
                 patch("sys.stdout", new_callable=io.StringIO):
             release.verify_apk(self.apk, "AABB", Path("/sdk"), build_type="debug")
         with patch.object(release, "android_identity", return_value=("org.example.panda", 2, "1.0.1")), \
+                patch.object(release, "android_app_name", return_value="Fixture game"), \
                 patch.object(release, "run_tool", return_value=manifest.replace("\napplication-debuggable", "")):
             with self.assertRaisesRegex(RuntimeError, "Expected a debuggable APK"):
                 release.verify_apk(self.apk, "AABB", Path("/sdk"), build_type="debug")
+
+    def test_apk_installs_with_the_export_name_in_every_locale(self) -> None:
+        app_name: str = "Учимся с лисой"
+        (self.root / "export_presets.cfg").write_text(
+            '[preset.0]\nname="Android"\n[preset.0.options]\nversion/code=2\nversion/name="1.0.1"\n'
+            'package/unique_name="org.example.panda"\npackage/name=' + json.dumps(app_name, ensure_ascii=False) + '\n')
+        manifest: str = "package: name='org.example.panda' versionCode='2' versionName='1.0.1'\n"
+        labels: str = f"application-label:'{app_name}'\napplication-label-ru:'{app_name}'\napplication-label-en:'{app_name}'"
+        signature: str = "Signer #1 certificate SHA-256 digest: aabb"
+        cases: tuple[tuple[str, bool], ...] = (
+            (labels, False),
+            (labels.replace(f"application-label:'{app_name}'", "application-label:'Old name'"), True),
+            (labels.replace(f"application-label-ru:'{app_name}'", "application-label-ru:'Old name'"), True),
+            (labels.replace(f"application-label:'{app_name}'\n", ""), True),
+        )
+        for apk_labels, rejected in cases:
+            with self.subTest(labels=apk_labels), \
+                    patch.object(release, "run_tool", side_effect=[manifest + apk_labels, signature]) as tool, \
+                    patch("sys.stdout", new_callable=io.StringIO):
+                if rejected:
+                    with self.assertRaisesRegex(RuntimeError, "display name"):
+                        release.verify_apk(self.apk, "AABB", Path("/sdk"), self.root)
+                    self.assertEqual(tool.call_count, 1)
+                else:
+                    release.verify_apk(self.apk, "AABB", Path("/sdk"), self.root)
+        (self.root / "export_presets.cfg").write_text(
+            (self.root / "export_presets.cfg").read_text().replace(json.dumps(app_name, ensure_ascii=False), '""'))
+        (self.root / "project.godot").write_text(
+            'config_version=5\n[application]\nconfig/name=' + json.dumps(app_name, ensure_ascii=False) + '\n')
+        self.assertEqual(release.android_app_name(self.root), app_name)
 
     def test_android_tools_are_found_from_godot_settings_without_manual_paths(self) -> None:
         sdk: Path = self.directory / "Android SDK"

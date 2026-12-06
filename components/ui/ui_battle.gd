@@ -63,6 +63,7 @@ func _on_skill_preview_requested(slot: int) -> void:
 
 
 func _on_battle_started() -> void:
+	answers.set_answer_font(PD.campaign.learning_course.answer_font)
 	coin_flight.cancel()
 	panda_status.reset_coin_flash()
 

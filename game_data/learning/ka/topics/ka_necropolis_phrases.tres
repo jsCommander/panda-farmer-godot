@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="by_gate"]
+script = ExtResource("question")
+id = "ka.phrase.by_gate"
+text = "у ворот"
+correct_answer = "ჭიშკართან"
+
+[sub_resource type="Resource" id="in_tower"]
+script = ExtResource("question")
+id = "ka.phrase.in_tower"
+text = "в башне"
+correct_answer = "კოშკში"
+
+[sub_resource type="Resource" id="on_bridge"]
+script = ExtResource("question")
+id = "ka.phrase.on_bridge"
+text = "на мосту"
+correct_answer = "ხიდზე"
+
+[sub_resource type="Resource" id="on_stairs"]
+script = ExtResource("question")
+id = "ka.phrase.on_stairs"
+text = "на лестнице"
+correct_answer = "კიბეზე"
+
+[sub_resource type="Resource" id="in_house"]
+script = ExtResource("question")
+id = "ka.phrase.in_house"
+text = "в доме"
+correct_answer = "სახლში"
+
+[sub_resource type="Resource" id="by_lantern"]
+script = ExtResource("question")
+id = "ka.phrase.by_lantern"
+text = "у фонаря"
+correct_answer = "ფარანთან"
+
+[sub_resource type="Resource" id="in_shadow"]
+script = ExtResource("question")
+id = "ka.phrase.in_shadow"
+text = "в тени"
+correct_answer = "ჩრდილში"
+
+[sub_resource type="Resource" id="on_wall"]
+script = ExtResource("question")
+id = "ka.phrase.on_wall"
+text = "на стене"
+correct_answer = "კედელზე"
+
+[sub_resource type="Resource" id="candle_lit"]
+script = ExtResource("question")
+id = "ka.phrase.candle_lit"
+text = "свеча горит"
+correct_answer = "სანთელი ანთია"
+
+[sub_resource type="Resource" id="bell_rings"]
+script = ExtResource("question")
+id = "ka.phrase.bell_rings"
+text = "колокол звонит"
+correct_answer = "ზარი რეკავს"
+
+[sub_resource type="Resource" id="moon_shines"]
+script = ExtResource("question")
+id = "ka.phrase.moon_shines"
+text = "луна светит"
+correct_answer = "მთვარე ანათებს"
+
+[sub_resource type="Resource" id="ghost_sleeps"]
+script = ExtResource("question")
+id = "ka.phrase.ghost_sleeps"
+text = "призрак спит"
+correct_answer = "მოჩვენებას სძინავს"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_necropolis_phrases"
+title = "Фразы ночного города"
+tags = Array[int]([10])
+description = "Описывай ночной город, его места и звуки. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("by_gate"), SubResource("in_tower"), SubResource("on_bridge"), SubResource("on_stairs"), SubResource("in_house"), SubResource("by_lantern"), SubResource("in_shadow"), SubResource("on_wall"), SubResource("candle_lit"), SubResource("bell_rings"), SubResource("moon_shines"), SubResource("ghost_sleeps")])

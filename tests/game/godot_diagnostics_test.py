@@ -29,6 +29,7 @@ OFFLINE_CHECKS = ("waves", "answers", "references", "pets", "backgrounds", "cata
 USER_SCENES = (
     "tests/game/campaign/play_campaign.tscn",
     "tests/game/campaign/practice_learning.tscn",
+    "tests/game/campaign/switch_learning_language.tscn",
     "tests/game/campaign/restore_progress.tscn",
     "tests/game/campaign/save_transfer.tscn",
     "tests/game/battle/play_combat.tscn",

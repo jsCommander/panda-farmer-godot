@@ -13,24 +13,6 @@ class_name CampaignLevelData extends BaseGameData
 
 # --- Public ---
 
-func validate() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if id.is_empty() or display_name.is_empty() or background_texture == null:
-		errors.append("Level requires identity and a background.")
-	if waves.is_empty():
-		errors.append("Level requires at least one wave.")
-	for wave: BattleWaveData in waves:
-		if wave == null:
-			errors.append("Level contains a missing wave.")
-		else:
-			errors.append_array(wave.validate())
-	if is_boss and topic != null:
-		errors.append("Boss levels use their zone's topics, not a separate learning topic.")
-	elif not is_boss and topic == null:
-		errors.append("Level requires a learning topic.")
-	return errors
-
-
 func all_unlocks() -> Array[BaseGameData]:
 	var result: Array[BaseGameData] = []
 	if gold_reward != null:

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.district_verb_help"
+text = "выручать"
+correct_answer = "დახმარება"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.district_verb_share"
+text = "делиться"
+correct_answer = "გაზიარება"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.district_verb_wait"
+text = "ждать"
+correct_answer = "ლოდინი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.district_verb_come"
+text = "приходить"
+correct_answer = "მოსვლა"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.district_verb_sit"
+text = "сидеть"
+correct_answer = "ჯდომა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.district_verb_talk"
+text = "базарить"
+correct_answer = "ლაპარაკი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.district_verb_listen"
+text = "слушать"
+correct_answer = "მოსმენა"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.district_verb_run"
+text = "бежать"
+correct_answer = "სირბილი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.district_verb_walk_around_neighborhood"
+text = "гулять по району"
+correct_answer = "უბანში სეირნობა"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.district_verb_play_ball"
+text = "гонять мяч"
+correct_answer = "ბურთის თამაში"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.district_verb_count_coins"
+text = "считать мелочь"
+correct_answer = "ხურდის დათვლა"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.district_verb_buy_seeds"
+text = "купить семки"
+correct_answer = "მზესუმზირის ყიდვა"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.district_verb_drink_tea"
+text = "пить чай"
+correct_answer = "ჩაის დალევა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.district_verb_feed_pigeon"
+text = "кормить голубя"
+correct_answer = "მტრედის გამოკვება"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.district_verb_clean_sneakers"
+text = "чистить кроссы"
+correct_answer = "ბოტასების გაწმენდა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.district_verb_carry_thermos"
+text = "нести термос"
+correct_answer = "თერმოსის ტარება"
+[resource]
+script = ExtResource("topic")
+id = "ka_district_verbs"
+title = "Пацан сказал — пацан сделал"
+tags = Array[int]([10, 3])
+description = "Учи грузинские действия: выручать, делиться, базарить, гулять по району и кормить голубя. Переводи слова и фразы целиком."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

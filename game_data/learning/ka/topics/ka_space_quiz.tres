@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "ka.q_4b15628d068cd33e778f"
+text = "Вокруг чего вращается Земля?"
+correct_answer = "მზის გარშემო"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "ka.q_aa2846e366f9f86c2287"
+text = "Что такое Луна?"
+correct_answer = "დედამიწის თანამგზავრი"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "ka.q_0a977d2b0bb11f6ad265"
+text = "Какая звезда ближе всего к Земле?"
+correct_answer = "მზე"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "ka.q_c8ca30acc9b13bbb5794"
+text = "Почему на Земле сменяются день и ночь?"
+correct_answer = "დედამიწა ბრუნავს"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "ka.q_ddf6bf7019ef8111e142"
+text = "Как называют человека, летящего в космос?"
+correct_answer = "კოსმონავტი"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "ka.q_1344c5c98b0adc609b19"
+text = "Какая планета известна большими кольцами?"
+correct_answer = "სატურნი"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "ka.q_1ed1d9e1fe4d224f92a3"
+text = "Что удерживает нас на поверхности Земли?"
+correct_answer = "მიზიდულობის ძალა"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "ka.q_4a0681508db5a987a14a"
+text = "Что защищает космонавта снаружи корабля?"
+correct_answer = "სკაფანდრი"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "ka.q_a9a4ff814cc43c77df3e"
+text = "На какой планете мы живём?"
+correct_answer = "დედამიწა"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "ka.q_369b82a381a3295a32e8"
+text = "Какая планета известна как красная?"
+correct_answer = "მარსი"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "ka.q_da8a8fb01d496b24660a"
+text = "В какой прибор рассматривают далёкие звёзды?"
+correct_answer = "ტელესკოპი"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "ka.q_1104add37b84fe259816"
+text = "На чём космонавты стартуют с Земли?"
+correct_answer = "რაკეტით"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "ka.q_2b4738c2c677b0c504a7"
+text = "Что оставляет на Луне круглую впадину при падении?"
+correct_answer = "კოსმოსური ქვა"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "ka.q_fc81cbadb45e1b12452b"
+text = "Как называется путь планеты вокруг звезды?"
+correct_answer = "ორბიტა"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "ka.q_443393a3a9f4a2914e30"
+text = "Какая планета самая большая в Солнечной системе?"
+correct_answer = "იუპიტერი"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "ka.q_33a346ff41c19eaa495c"
+text = "Как называется свет, который приходит к нам от Солнца?"
+correct_answer = "მზის შუქი"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ka_space_quiz"
+title = "Тайны космоса"
+tags = Array[int]([10, 7, 8])
+description = "Узнавай о планетах, звёздах, смене дня и ночи, силе тяжести и космонавтах. Выбирай ответ на грузинском."
+instruction = "Выбери ответ на грузинском"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

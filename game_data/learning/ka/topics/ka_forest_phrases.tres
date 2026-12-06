@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="in_forest"]
+script = ExtResource("question")
+id = "ka.phrase.in_forest"
+text = "в лесу"
+correct_answer = "ტყეში"
+
+[sub_resource type="Resource" id="by_tree"]
+script = ExtResource("question")
+id = "ka.phrase.by_tree"
+text = "у дерева"
+correct_answer = "ხესთან"
+
+[sub_resource type="Resource" id="on_branch"]
+script = ExtResource("question")
+id = "ka.phrase.on_branch"
+text = "на ветке"
+correct_answer = "ტოტზე"
+
+[sub_resource type="Resource" id="under_tree"]
+script = ExtResource("question")
+id = "ka.phrase.under_tree"
+text = "под деревом"
+correct_answer = "ხის ქვეშ"
+
+[sub_resource type="Resource" id="by_river"]
+script = ExtResource("question")
+id = "ka.phrase.by_river"
+text = "у реки"
+correct_answer = "მდინარესთან"
+
+[sub_resource type="Resource" id="on_grass"]
+script = ExtResource("question")
+id = "ka.phrase.on_grass"
+text = "на траве"
+correct_answer = "ბალახზე"
+
+[sub_resource type="Resource" id="in_water"]
+script = ExtResource("question")
+id = "ka.phrase.in_water"
+text = "в воде"
+correct_answer = "წყალში"
+
+[sub_resource type="Resource" id="in_basket"]
+script = ExtResource("question")
+id = "ka.phrase.in_basket"
+text = "в корзине"
+correct_answer = "კალათაში"
+
+[sub_resource type="Resource" id="bird_sings"]
+script = ExtResource("question")
+id = "ka.phrase.bird_sings"
+text = "птица поёт"
+correct_answer = "ჩიტი მღერის"
+
+[sub_resource type="Resource" id="river_flows"]
+script = ExtResource("question")
+id = "ka.phrase.river_flows"
+text = "река течёт"
+correct_answer = "მდინარე მიედინება"
+
+[sub_resource type="Resource" id="sun_shines"]
+script = ExtResource("question")
+id = "ka.phrase.sun_shines"
+text = "солнце светит"
+correct_answer = "მზე ანათებს"
+
+[sub_resource type="Resource" id="flower_grows"]
+script = ExtResource("question")
+id = "ka.phrase.flower_grows"
+text = "цветок растёт"
+correct_answer = "ყვავილი იზრდება"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forest_phrases"
+title = "Лесные фразы"
+tags = Array[int]([10])
+description = "Говори о том, где находятся лесные обитатели и что происходит вокруг. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("in_forest"), SubResource("by_tree"), SubResource("on_branch"), SubResource("under_tree"), SubResource("by_river"), SubResource("on_grass"), SubResource("in_water"), SubResource("in_basket"), SubResource("bird_sings"), SubResource("river_flows"), SubResource("sun_shines"), SubResource("flower_grows")])

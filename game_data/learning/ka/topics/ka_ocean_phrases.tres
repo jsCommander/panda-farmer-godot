@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="in_sea"]
+script = ExtResource("question")
+id = "ka.phrase.in_sea"
+text = "в море"
+correct_answer = "ზღვაში"
+
+[sub_resource type="Resource" id="on_beach"]
+script = ExtResource("question")
+id = "ka.phrase.on_beach"
+text = "на пляже"
+correct_answer = "პლაჟზე"
+
+[sub_resource type="Resource" id="in_boat"]
+script = ExtResource("question")
+id = "ka.phrase.in_boat"
+text = "в лодке"
+correct_answer = "ნავში"
+
+[sub_resource type="Resource" id="under_water"]
+script = ExtResource("question")
+id = "ka.phrase.under_water"
+text = "под водой"
+correct_answer = "წყლის ქვეშ"
+
+[sub_resource type="Resource" id="on_sand"]
+script = ExtResource("question")
+id = "ka.phrase.on_sand"
+text = "на песке"
+correct_answer = "ქვიშაზე"
+
+[sub_resource type="Resource" id="on_island"]
+script = ExtResource("question")
+id = "ka.phrase.on_island"
+text = "на острове"
+correct_answer = "კუნძულზე"
+
+[sub_resource type="Resource" id="by_shore"]
+script = ExtResource("question")
+id = "ka.phrase.by_shore"
+text = "у берега"
+correct_answer = "ნაპირთან"
+
+[sub_resource type="Resource" id="in_shell"]
+script = ExtResource("question")
+id = "ka.phrase.in_shell"
+text = "в ракушке"
+correct_answer = "ნიჟარაში"
+
+[sub_resource type="Resource" id="fish_swims"]
+script = ExtResource("question")
+id = "ka.phrase.fish_swims"
+text = "рыба плывёт"
+correct_answer = "თევზი ცურავს"
+
+[sub_resource type="Resource" id="crab_hides"]
+script = ExtResource("question")
+id = "ka.phrase.crab_hides"
+text = "краб прячется"
+correct_answer = "კიბორჩხალა იმალება"
+
+[sub_resource type="Resource" id="dolphin_jumps"]
+script = ExtResource("question")
+id = "ka.phrase.dolphin_jumps"
+text = "дельфин прыгает"
+correct_answer = "დელფინი ხტება"
+
+[sub_resource type="Resource" id="sea_calm"]
+script = ExtResource("question")
+id = "ka.phrase.sea_calm"
+text = "море спокойное"
+correct_answer = "ზღვა მშვიდია"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_ocean_phrases"
+title = "Морские фразы"
+tags = Array[int]([10])
+description = "Говори о море, береге и морских животных. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("in_sea"), SubResource("on_beach"), SubResource("in_boat"), SubResource("under_water"), SubResource("on_sand"), SubResource("on_island"), SubResource("by_shore"), SubResource("in_shell"), SubResource("fish_swims"), SubResource("crab_hides"), SubResource("dolphin_jumps"), SubResource("sea_calm")])

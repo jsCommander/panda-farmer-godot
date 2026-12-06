@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "ka.q_0e2b2aa829cd8fa82166"
+text = "ракета"
+correct_answer = "რაკეტა"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "ka.q_cb6c3c7085fc80760c47"
+text = "звезда"
+correct_answer = "ვარსკვლავი"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "ka.moon"
+text = "луна"
+correct_answer = "მთვარე"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "ka.q_6e355c05b2fe65f99ce8"
+text = "планета"
+correct_answer = "პლანეტა"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "ka.q_70d54bce142452cedeb9"
+text = "космонавт"
+correct_answer = "კოსმონავტი"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "ka.q_b294aeff23444b743477"
+text = "Солнце"
+correct_answer = "მზე"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "ka.q_df942bee9e48ab95b1f9"
+text = "Земля"
+correct_answer = "დედამიწა"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "ka.q_2f3cd5415d6900fb2af8"
+text = "космос"
+correct_answer = "კოსმოსი"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "ka.q_3af299050e14dbe927d8"
+text = "комета"
+correct_answer = "კომეტა"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "ka.q_893c9b31bfa4722ad9cf"
+text = "спутник"
+correct_answer = "თანამგზავრი"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "ka.q_53fdf72a192021c64c69"
+text = "телескоп"
+correct_answer = "ტელესკოპი"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "ka.q_58de4483650a8e3c2e8f"
+text = "скафандр"
+correct_answer = "სკაფანდრი"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "ka.q_6c886737d0ffc0da8442"
+text = "кратер"
+correct_answer = "კრატერი"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "ka.q_157109954cadcc0da9dc"
+text = "орбита"
+correct_answer = "ორბიტა"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "ka.q_c288e0ee2b3ded81d862"
+text = "метеорит"
+correct_answer = "მეტეორიტი"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "ka.q_8aab28e4a97064bac7e3"
+text = "космический корабль"
+correct_answer = "კოსმოსური ხომალდი"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ka_space_nouns"
+title = "Космодром"
+tags = Array[int]([10, 1])
+description = "Учи грузинские названия космических объектов и участников полёта: ракета, звезда, планета, космонавт. Переводи с русского."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

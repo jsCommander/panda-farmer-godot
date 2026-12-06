@@ -42,7 +42,7 @@ text = "Перенос прогресса"
 [node name="Description" type="Label" parent="Margin/Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Сохраните прогресс в файл или загрузите его с другого устройства."
+text = "Сохраните все языковые прохождения в один файл или загрузите их с другого устройства."
 autowrap_mode = 3
 
 [node name="Actions" type="HBoxContainer" parent="Margin/Panel/Content"]

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.computer_nouns_computer"
+text = "компьютер"
+correct_answer = "კომპიუტერი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.computer_nouns_keyboard"
+text = "клавиатура"
+correct_answer = "კლავიატურა"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.computer_nouns_mouse"
+text = "мышь"
+correct_answer = "მაუსი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.computer_nouns_screen"
+text = "экран"
+correct_answer = "ეკრანი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.computer_nouns_processor"
+text = "процессор"
+correct_answer = "პროცესორი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.computer_nouns_memory"
+text = "память"
+correct_answer = "მეხსიერება"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.computer_nouns_file"
+text = "файл"
+correct_answer = "ფაილი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.computer_nouns_folder"
+text = "папка"
+correct_answer = "საქაღალდე"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.computer_nouns_cable"
+text = "кабель"
+correct_answer = "კაბელი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.computer_nouns_printer"
+text = "принтер"
+correct_answer = "პრინტერი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.computer_nouns_speaker"
+text = "динамик"
+correct_answer = "დინამიკი"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.computer_nouns_network"
+text = "сеть"
+correct_answer = "ქსელი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.computer_nouns_password"
+text = "пароль"
+correct_answer = "პაროლი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.computer_nouns_transistor"
+text = "транзистор"
+correct_answer = "ტრანზისტორი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.computer_nouns_vacuum_tube"
+text = "электронная лампа"
+correct_answer = "ელექტრონული ლამპა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.computer_nouns_program"
+text = "программа"
+correct_answer = "პროგრამა"
+[resource]
+script = ExtResource("data")
+id = "ka_computer_nouns"
+title = "Что внутри компьютера?"
+tags = Array[int]([10, 1])
+description = "Грузинские названия устройств, деталей, файлов и программ."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

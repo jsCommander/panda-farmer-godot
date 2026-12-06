@@ -63,17 +63,11 @@ func _notification(what: int) -> void:
 		layout_changed.emit()
 
 
-func _get_configuration_warnings() -> PackedStringArray:
-	return validate_points()
-
 # --- Handlers ---
 
 func _on_points_changed() -> void:
 	if not is_instance_valid(zone_label):
 		return
-	if not Engine.is_editor_hint():
-		var errors: PackedStringArray = validate_points()
-		assert(errors.is_empty(), "Map island %s: %s" % [get_path(), "; ".join(errors)])
 	for marker: LevelMarker in _markers:
 		marker.free()
 	_markers.clear()
@@ -88,29 +82,16 @@ func _on_points_changed() -> void:
 		_markers.append(marker)
 	if not Engine.is_editor_hint():
 		refresh()
-	update_configuration_warnings()
 	layout_changed.emit()
 
 # --- Public ---
-
-func validate_points() -> PackedStringArray:
-	if zone == null:
-		return ["Assign this island's ZoneData resource."]
-	if points.size() != zone.levels.size():
-		return ["Place one point for every level in this island's zone."]
-	for index: int in points.size():
-		if points[index] == null or points[index].level != zone.levels[index]:
-			return ["Island points must reference their zone's levels in campaign order."]
-		if index > 0 and points[index].position.x <= points[index - 1].position.x:
-			return ["Map island %s: level %s must be to the right of %s; place lessons left to right, with the boss last." % [
-				zone.id, points[index].level.id, points[index - 1].level.id]]
-	return []
-
 
 func points_in(canvas: CanvasItem) -> Array[MapPointData]:
 	var result: Array[MapPointData] = []
 	var transform_to_map: Transform2D = canvas.get_global_transform().affine_inverse() * get_global_transform()
 	for point: MapPointData in points:
+		if Engine.is_editor_hint() and (point == null or point.level == null):
+			continue
 		var map_point: MapPointData = MapPointData.new()
 		map_point.position = transform_to_map * point.position
 		map_point.level = point.level

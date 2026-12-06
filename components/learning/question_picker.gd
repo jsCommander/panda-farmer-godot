@@ -86,8 +86,6 @@ func _answer_options(question: LearningQuestion, source: LearningTopic) -> Array
 		if not answers.has(key):
 			answers[key] = true
 			distractors.append(candidate.correct_answer)
-	if distractors.size() < 2:
-		return []
 	distractors.assign(LearningUtils.shuffled_copy(distractors, _rng))
 	var result: Array[String] = [question.correct_answer, distractors[0], distractors[1]]
 	result.assign(LearningUtils.shuffled_copy(result, _rng))

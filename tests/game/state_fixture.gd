@@ -5,6 +5,8 @@ class_name StateFixture extends RefCounted
 var player: PlayerData
 var campaign: CampaignData
 var effective_stats: CharacterData
+var learning_language: String = Constants.DEFAULT_LEARNING_LANGUAGE
+var language_profiles: Dictionary = {}
 
 # --- Lifecycle ---
 
@@ -22,13 +24,17 @@ func restore(data: Dictionary, content: CampaignData = null, skills: Dictionary[
 	player = template.create_state()
 	campaign = source.create_state()
 	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, skill_catalog, item_catalog, DR.enemies)
+	learning_language = saved.get("learning_language", Constants.DEFAULT_LEARNING_LANGUAGE)
+	language_profiles = SaveUtils.dictionary(saved.get("language_profiles")).duplicate(true)
+	campaign.learning_course = DR.learning_courses[learning_language]
 	campaign.restore(SaveUtils.dictionary(saved.get("campaign")), item_catalog, skill_catalog, player, DR.enemies)
 	player.restore(SaveUtils.dictionary(saved.get("player")), campaign, item_catalog, skill_catalog)
 	effective_stats = CampaignBalance.effective_stats(player, item_catalog)
 
 
 func serialize() -> Dictionary:
-	return {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
+	return {"version": SaveMigration.SAVE_VERSION, "learning_language": learning_language,
+		"language_profiles": language_profiles.duplicate(true), "player": player.serialize(), "campaign": campaign.serialize()}
 
 
 static func skill_ids(data: PlayerData) -> Array[String]:

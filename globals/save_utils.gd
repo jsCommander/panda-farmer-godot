@@ -57,7 +57,7 @@ static func parse_json(text: String) -> Dictionary:
 
 static func prepare_import(data: Dictionary, player_template: PlayerData, campaign_template: CampaignData,
 		items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],
-		enemies: Dictionary[String, EnemyData]) -> Dictionary:
+		enemies: Dictionary[String, EnemyData], courses: Dictionary[String, LearningCourse] = {}) -> Dictionary:
 	var result: Dictionary = {"data": {}, "error": "", "source_version": 0}
 	if not SaveMigration.is_supported_save(data):
 		result.error = "Это сохранение не поддерживается. Проверьте файл или обновите игру."
@@ -66,19 +66,54 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 	if not _valid_structure(data):
 		result.error = "Сохранение повреждено. Выберите другую копию файла."
 		return result
-	var player: PlayerData = player_template.create_state()
-	var campaign: CampaignData = campaign_template.create_state()
-	var migrated: Dictionary = SaveMigration.migrate_save(data, player, campaign, skills, items, enemies)
-	if migrated.campaign.get("id", campaign.id) != campaign.id:
-		result.error = "Это сохранение другой кампании."
+	var profiles: Dictionary = data.language_profiles if data.version == SaveMigration.SAVE_VERSION else {}
+	for id: String in profiles:
+		var profile: Dictionary = profiles[id]
+		profile = {"version": SaveMigration.SAVE_VERSION, "player": profile.player, "campaign": profile.campaign}
+		if not _valid_structure(profile):
+			result.error = "Повреждены данные языковых прохождений."
+			return result
+	var migrated: Dictionary = SaveMigration.migrate_save(data, player_template, campaign_template, skills, items, enemies)
+	var language_id: String = migrated.learning_language
+	var language_ids: Array[String] = []
+	language_ids.assign(migrated.language_profiles.keys())
+	language_ids.append(language_id)
+	for id: String in language_ids:
+		if not courses.has(id) and id != Constants.DEFAULT_LEARNING_LANGUAGE:
+			result.error = "В сохранении есть язык, который не поддерживается этой версией игры."
+			return result
+	var active: Dictionary = _normalize_profile(migrated, player_template, campaign_template, items, skills, enemies, courses.get(language_id))
+	if not active.error.is_empty():
+		result.error = active.error
 		return result
-	campaign.restore(migrated.campaign, items, skills, player, enemies)
-	player.restore(migrated.player, campaign, items, skills)
-	result.data = {"version": SaveMigration.SAVE_VERSION, "player": player.serialize(), "campaign": campaign.serialize()}
+	var normalized: Dictionary = {}
+	for id: String in migrated.language_profiles:
+		var profile: Dictionary = _normalize_profile(migrated.language_profiles[id], player_template, campaign_template,
+			items, skills, enemies, courses.get(id))
+		if not profile.error.is_empty():
+			result.error = profile.error
+			return result
+		normalized[id] = profile.data
+	result.data = {"version": SaveMigration.SAVE_VERSION, "learning_language": language_id,
+		"player": active.data.player, "campaign": active.data.campaign, "language_profiles": normalized}
 	return result
 
 
 # --- Private ---
+
+static func _normalize_profile(data: Dictionary, player_template: PlayerData, campaign_template: CampaignData,
+		items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],
+		enemies: Dictionary[String, EnemyData], course: LearningCourse) -> Dictionary:
+	var player: PlayerData = player_template.create_state()
+	var campaign: CampaignData = campaign_template.create_state()
+	if course != null:
+		campaign.learning_course = course
+	if data.campaign.get("id", campaign.id) != campaign.id:
+		return {"data": {}, "error": "Это сохранение другой кампании."}
+	campaign.restore(data.campaign, items, skills, player, enemies)
+	player.restore(data.player, campaign, items, skills)
+	return {"data": {"player": player.serialize(), "campaign": campaign.serialize()}, "error": ""}
+
 
 static func _valid_structure(data: Dictionary) -> bool:
 	var player: Dictionary = data.player
@@ -88,7 +123,7 @@ static func _valid_structure(data: Dictionary) -> bool:
 		return false
 	if not _optional_strings(campaign, ["last_level_id"]):
 		return false
-	if not campaign.get("id") is String or not _ratings(campaign.get("level_ratings"), Constants.LevelState.GOLD if data.version == SaveMigration.SAVE_VERSION else 3):
+	if not campaign.get("id") is String or not _ratings(campaign.get("level_ratings"), 3 if data.version == 10 else Constants.LevelState.GOLD):
 		return false
 	for field: String in ["owned_item_ids", "owned_skill_ids", "visited_zone_ids", "encountered_enemy_ids", "unlocked_item_ids", "unlocked_skill_ids"]:
 		if not _string_array(campaign.get(field)):

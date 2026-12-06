@@ -35,8 +35,8 @@ func _ready() -> void:
 	SB.save_export_completed.connect(_on_export_completed)
 	SB.save_import_previewed.connect(_on_import_previewed)
 	SB.save_import_completed.connect(_on_import_completed)
-	import_warning.configure(UIAlert.Kind.WARNING, "Заменить текущий прогресс?",
-		"Чтобы оставить копию текущего прогресса, сначала сохраните его в файл.")
+	import_warning.configure(UIAlert.Kind.WARNING, "Заменить прогресс всех языков?",
+		"Файл содержит все языковые прохождения. Чтобы оставить текущие, сначала сохраните их копию.")
 	export_button.grab_focus()
 
 

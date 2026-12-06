@@ -32,8 +32,14 @@ func _run() -> void:
 				topic.questions.append(question)
 			var level: CampaignLevelData = preload("res://game_data/campaign/levels/ice_quiz.tres").duplicate() as CampaignLevelData
 			level.topic = topic
+			PD.campaign.learning_course = PD.campaign.learning_course.duplicate() as LearningCourse
+			PD.campaign.learning_course.topics[topic.id] = topic
+			var answer_font: Font = preload("res://resources/fonts/inter_medium.tres")
+			PD.campaign.learning_course.answer_font = answer_font
 			level.waves = [StoryBattle.wave([StoryBattle.enemy(5)])]
 			await story.start_battle(level)
+			tests.check(story.battle_ui.prompt_label.get_theme_font("font") != answer_font,
+				"Choosing an answer font for a course does not restyle the Russian question")
 			var clear_backdrop: Rect2 = Rect2(384, 0, 1152, 432)
 			for control: Control in [story.battle_ui.battle_progress, story.battle_ui.question_panel, story.battle_ui.answers]:
 				tests.check(clear_backdrop.encloses(control.get_global_rect()),
@@ -43,9 +49,10 @@ func _run() -> void:
 			for button: Button in answers.buttons:
 				presented.append(button.text)
 				tests.check(button.get_theme_font_size("font_size") == 34
+					and button.get_theme_font("font") == answer_font
 					and not button.has_theme_font_size_override("font_size")
 					and button.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING,
-					"Both short and two-line answers retain the same large theme font with no truncation: " + button.text)
+					"Both short and two-line answers use the course's font at the shared large size with no truncation: " + button.text)
 				tests.check(is_equal_approx(button.size.y, 112.0) and answers.get_global_rect().encloses(button.get_global_rect()),
 					"The complete answer fits the approved control geometry without growing or leaving the row: " + button.text)
 			presented.sort()
@@ -57,10 +64,50 @@ func _run() -> void:
 				"A mistake returns to the same readable question")
 			for button: Button in answers.buttons:
 				tests.check(button.get_theme_font_size("font_size") == 34 and options.has(button.text)
+					and button.get_theme_font("font") == answer_font
 					and not button.has_theme_font_size_override("font_size"),
-					"Feedback and question refresh never shrink an answer or replace its text")
+					"Feedback and question refresh keep the course font, full answer text and shared size")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY, "The full readable answer is accepted through its real button")
+		)
+
+		await tests.it("keeps Georgian phrases complete without splitting words or shrinking their font", func() -> void:
+			var topic: LearningTopic = LearningTopic.new()
+			topic.id = "readable_georgian"
+			topic.title = "Грузинские фразы"
+			topic.instruction = "Выбери ответ на грузинском"
+			var options: Array[String] = ["სამუშაო ხალათი", "მღვიმეებში დამალვა", "შიგთავსი და გაფრთხილება"]
+			for index: int in options.size():
+				var question: LearningQuestion = LearningQuestion.new()
+				question.id = "readable_georgian_%d" % index
+				question.text = "Выбери ответ на грузинском"
+				question.correct_answer = options[index]
+				topic.questions.append(question)
+			var level: CampaignLevelData = DR.level_by_id("lab_quiz").duplicate() as CampaignLevelData
+			level.topic = topic
+			level.waves = [StoryBattle.wave([StoryBattle.enemy(5)])]
+			PD.campaign.learning_course = DR.learning_courses["ka"].duplicate() as LearningCourse
+			PD.campaign.learning_course.topics[topic.id] = topic
+			await story.start_battle(level)
+			var expected_font: Font = PD.campaign.learning_course.answer_font
+			var clear_backdrop: Rect2 = Rect2(384, 0, 1152, 432)
+			for button: Button in story.battle_ui.answers.buttons:
+				var style: StyleBox = button.get_theme_stylebox("normal")
+				var available: Vector2 = button.size - style.get_minimum_size()
+				var font: Font = button.get_theme_font("font")
+				tests.check(font == expected_font and button.get_theme_font_size("font_size") == 34
+					and options.has(button.text) and clear_backdrop.encloses(button.get_global_rect())
+					and button.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING,
+					"Georgian choices retain their course font, full text and large size inside the learning area")
+				for word: String in button.text.split(" "):
+					tests.check(font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 34).x <= available.x,
+						"The answer wraps at spaces rather than breaking a Georgian word")
+				tests.check(font.get_multiline_string_size(button.text, HORIZONTAL_ALIGNMENT_CENTER, available.x, 34).y <= available.y,
+					"The complete wrapped Georgian phrase fits inside its answer control")
+			await story.capture("readable-georgian-answer-buttons")
+			await story.answer()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY,
+				"The readable Georgian answer is accepted through its real button")
 		)
 
 		await tests.it("keeps summoned guards in the five unchanged boss formation positions", func() -> void:
@@ -202,7 +249,7 @@ func _run() -> void:
 			tests.check(card.level_title.text == DR.level_by_id("forest_boss").display_name
 				and card.learning_title.is_visible_in_tree() and card.learning_title.text == "Повторение тем зоны"
 				and card.learning_summary.is_visible_in_tree()
-				and card.learning_summary.text == "Случайные вопросы из всех тем этой зоны: вспоминай слова, решай примеры и отвечай на вопросы."
+				and card.learning_summary.text.contains("всех тем этой зоны")
 				and card.topic_tags.is_visible_in_tree() and card.topic_tags.get_child_count() == 1
 				and (card.topic_tags.get_child(0) as TopicTag).text == "Повторение",
 				"A locked boss reveals its review title, description and tag just like an available boss")

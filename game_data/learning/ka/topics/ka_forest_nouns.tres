@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="tree"]
+script = ExtResource("question")
+id = "ka.tree"
+text = "дерево"
+correct_answer = "ხე"
+
+[sub_resource type="Resource" id="leaf"]
+script = ExtResource("question")
+id = "ka.leaf"
+text = "лист"
+correct_answer = "ფოთოლი"
+
+[sub_resource type="Resource" id="apple"]
+script = ExtResource("question")
+id = "ka.apple"
+text = "яблоко"
+correct_answer = "ვაშლი"
+
+[sub_resource type="Resource" id="water"]
+script = ExtResource("question")
+id = "ka.water"
+text = "вода"
+correct_answer = "წყალი"
+
+[sub_resource type="Resource" id="bird"]
+script = ExtResource("question")
+id = "ka.bird"
+text = "птица"
+correct_answer = "ჩიტი"
+
+[sub_resource type="Resource" id="rabbit"]
+script = ExtResource("question")
+id = "ka.rabbit"
+text = "кролик"
+correct_answer = "კურდღელი"
+
+[sub_resource type="Resource" id="flower"]
+script = ExtResource("question")
+id = "ka.flower"
+text = "цветок"
+correct_answer = "ყვავილი"
+
+[sub_resource type="Resource" id="grass"]
+script = ExtResource("question")
+id = "ka.grass"
+text = "трава"
+correct_answer = "ბალახი"
+
+[sub_resource type="Resource" id="branch"]
+script = ExtResource("question")
+id = "ka.branch"
+text = "ветка"
+correct_answer = "ტოტი"
+
+[sub_resource type="Resource" id="stone"]
+script = ExtResource("question")
+id = "ka.stone"
+text = "камень"
+correct_answer = "ქვა"
+
+[sub_resource type="Resource" id="mushroom"]
+script = ExtResource("question")
+id = "ka.mushroom"
+text = "гриб"
+correct_answer = "სოკო"
+
+[sub_resource type="Resource" id="forest"]
+script = ExtResource("question")
+id = "ka.forest"
+text = "лес"
+correct_answer = "ტყე"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forest_nouns"
+title = "Первые грузинские слова"
+tags = Array[int]([10, 1])
+description = "Узнавай грузинские названия деревьев, животных и предметов леса. Ответы написаны грузинскими буквами."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("tree"), SubResource("leaf"), SubResource("apple"), SubResource("water"), SubResource("bird"), SubResource("rabbit"), SubResource("flower"), SubResource("grass"), SubResource("branch"), SubResource("stone"), SubResource("mushroom"), SubResource("forest")])

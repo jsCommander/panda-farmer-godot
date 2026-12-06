@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_fast_processor"
+text = "быстрый процессор"
+correct_answer = "სწრაფი პროცესორი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_slow_computer"
+text = "медленный компьютер"
+correct_answer = "ნელი კომპიუტერი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_bright_screen"
+text = "яркий экран"
+correct_answer = "კაშკაშა ეკრანი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_dark_screen"
+text = "тёмный экран"
+correct_answer = "ბნელი ეკრანი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_wireless_mouse"
+text = "беспроводная мышь"
+correct_answer = "უსადენო მაუსი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_wired_keyboard"
+text = "проводная клавиатура"
+correct_answer = "სადენიანი კლავიატურა"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_small_file"
+text = "маленький файл"
+correct_answer = "პატარა ფაილი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_large_folder"
+text = "большая папка"
+correct_answer = "დიდი საქაღალდე"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_empty_folder"
+text = "пустая папка"
+correct_answer = "ცარიელი საქაღალდე"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_long_cable"
+text = "длинный кабель"
+correct_answer = "გრძელი კაბელი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_short_cable"
+text = "короткий кабель"
+correct_answer = "მოკლე კაბელი"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_strong_password"
+text = "надёжный пароль"
+correct_answer = "საიმედო პაროლი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_hot_chip"
+text = "горячая микросхема"
+correct_answer = "ცხელი მიკროსქემა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_quiet_fan"
+text = "тихий вентилятор"
+correct_answer = "ჩუმი ვენტილატორი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_new_program"
+text = "новая программа"
+correct_answer = "ახალი პროგრამა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.computer_adjectives_old_printer"
+text = "старый принтер"
+correct_answer = "ძველი პრინტერი"
+[resource]
+script = ExtResource("data")
+id = "ka_computer_adjectives"
+title = "Быстрый или медленный?"
+tags = Array[int]([10, 2])
+description = "Переводи целиком короткие описания компьютеров, деталей и файлов."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

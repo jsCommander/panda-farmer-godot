@@ -71,11 +71,12 @@ func _ready() -> void:
 	if _selected_id.is_empty():
 		_selected_id = _buttons.keys()[0]
 	for level: CampaignLevelData in PD.campaign.all_levels():
-		if level.topic == null or _topic_rows.has(level.topic.id):
+		var topic: LearningTopic = PD.campaign.learning_topic(level)
+		if topic == null or _topic_rows.has(topic.id):
 			continue
 		var row: LearningTopicRow = TOPIC_ROW.instantiate()
 		topic_entries.add_child(row)
-		_topic_rows[level.topic.id] = row
+		_topic_rows[topic.id] = row
 	SB.player_changed.connect(_on_player_changed)
 	_refresh()
 	close_button.grab_focus()
@@ -107,8 +108,9 @@ func _refresh() -> void:
 func _refresh_topics() -> void:
 	var available: Dictionary[String, bool] = {}
 	for level: CampaignLevelData in PD.campaign.all_levels():
-		if level.topic != null and PD.campaign.is_level_unlocked(level.id):
-			available[level.topic.id] = true
+		var topic: LearningTopic = PD.campaign.learning_topic(level)
+		if topic != null and PD.campaign.is_level_unlocked(level.id):
+			available[topic.id] = true
 	for id: String in _topic_rows:
 		_topic_rows[id].configure(DR.learning_topics[id], PD.player.question_progress, available.has(id))
 

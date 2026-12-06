@@ -11,6 +11,7 @@ var enemies: Dictionary[String, EnemyData] = {}
 var zones: Dictionary[String, ZoneData] = {}
 var levels: Dictionary[String, CampaignLevelData] = {}
 var learning_topics: Dictionary[String, LearningTopic] = {}
+var learning_courses: Dictionary[String, LearningCourse] = {}
 
 # --- Lifecycle ---
 
@@ -34,9 +35,11 @@ func _ready() -> void:
 		if entry is ZoneData:
 			zones[entry.id] = entry
 	campaign = load("res://game_data/campaign/main_campaign.tres")
-	for entry: BaseGameData in _find_game_data_in_path("res://game_data/learning/topics").values():
+	for entry: BaseGameData in _find_game_data_in_path("res://game_data/learning").values():
 		if entry is LearningTopic:
 			learning_topics[entry.id] = entry
+		elif entry is LearningCourse:
+			learning_courses[entry.id] = entry
 
 # --- Public ---
 

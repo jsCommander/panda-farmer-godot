@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[ext_resource type="Resource" path="res://game_data/learning/topics/forest_quiz.tres" id="topic"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_quiz.tres" id="topic"]
 
 [ext_resource type="Resource" path="res://game_data/skill/forest/sprout.tres" id="gold_reward"]
 

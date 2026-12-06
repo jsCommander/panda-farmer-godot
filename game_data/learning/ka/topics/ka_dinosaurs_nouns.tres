@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_dinosaur"
+text = "динозавр"
+correct_answer = "დინოზავრი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_claw"
+text = "коготь"
+correct_answer = "ბრჭყალი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_tail"
+text = "хвост"
+correct_answer = "კუდი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_horn"
+text = "рог"
+correct_answer = "რქა"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_tooth"
+text = "зуб"
+correct_answer = "კბილი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_fossil"
+text = "окаменелость"
+correct_answer = "ნამარხი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_bone"
+text = "кость"
+correct_answer = "ძვალი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_egg"
+text = "яйцо"
+correct_answer = "კვერცხი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_gym"
+text = "спортзал"
+correct_answer = "სპორტდარბაზი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_dumbbell"
+text = "гантель"
+correct_answer = "ჰანტელი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_barbell"
+text = "штанга"
+correct_answer = "შტანგა"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_muscle"
+text = "мышца"
+correct_answer = "კუნთი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_coach"
+text = "тренер"
+correct_answer = "მწვრთნელი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_whistle"
+text = "свисток"
+correct_answer = "სასტვენი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_towel"
+text = "полотенце"
+correct_answer = "პირსახოცი"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.dinosaurs_nouns_belt"
+text = "пояс"
+correct_answer = "ქამარი"
+[resource]
+script = ExtResource("data")
+id = "ka_dinosaurs_nouns"
+title = "Слова качалки и динозавров"
+tags = Array[int]([10, 1])
+description = "Грузинские названия динозавров, частей тела и спортивного инвентаря."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.computer_verbs_type"
+text = "набирать текст"
+correct_answer = "ტექსტის აკრეფა"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.computer_verbs_click"
+text = "щёлкать"
+correct_answer = "დაწკაპუნება"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.computer_verbs_save_file"
+text = "сохранить файл"
+correct_answer = "ფაილის შენახვა"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.computer_verbs_open_folder"
+text = "открыть папку"
+correct_answer = "საქაღალდის გახსნა"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.computer_verbs_close_window"
+text = "закрыть окно"
+correct_answer = "ფანჯრის დახურვა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.computer_verbs_copy_text"
+text = "скопировать текст"
+correct_answer = "ტექსტის კოპირება"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.computer_verbs_paste_text"
+text = "вставить текст"
+correct_answer = "ტექსტის ჩასმა"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.computer_verbs_delete_file"
+text = "удалить файл"
+correct_answer = "ფაილის წაშლა"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.computer_verbs_print_page"
+text = "распечатать страницу"
+correct_answer = "გვერდის დაბეჭდვა"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.computer_verbs_connect_cable"
+text = "подключить кабель"
+correct_answer = "კაბელის შეერთება"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.computer_verbs_run_program"
+text = "запустить программу"
+correct_answer = "პროგრამის გაშვება"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.computer_verbs_check_answer"
+text = "проверить ответ"
+correct_answer = "პასუხის შემოწმება"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.computer_verbs_scroll"
+text = "прокручивать"
+correct_answer = "გადახვევა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.computer_verbs_restart"
+text = "перезапустить"
+correct_answer = "გადატვირთვა"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.computer_verbs_search"
+text = "искать"
+correct_answer = "ძებნა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.computer_verbs_update"
+text = "обновить"
+correct_answer = "განახლება"
+[resource]
+script = ExtResource("data")
+id = "ka_computer_verbs"
+title = "Сохрани и запусти"
+tags = Array[int]([10, 3])
+description = "Действия за компьютером: работа с файлами, текстом и программами."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

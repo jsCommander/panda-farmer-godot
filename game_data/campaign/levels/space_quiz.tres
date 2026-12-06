@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[ext_resource type="Resource" path="res://game_data/learning/topics/space_quiz.tres" id="topic"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_quiz.tres" id="topic"]
 
 [ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="gold_reward"]
 

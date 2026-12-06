@@ -179,18 +179,31 @@ def configure_android(env: dict[str, str]) -> None:
     temporary.replace(path)
 
 
-def android_identity(root: Path = ROOT) -> tuple[str, int, str]:
+def android_options(root: Path = ROOT) -> configparser.SectionProxy:
     presets: configparser.ConfigParser = configparser.ConfigParser(interpolation=None)
     presets.read(root / "export_presets.cfg", encoding="utf-8")
     android: str = next((section for section in presets.sections()
                         if presets[section].get("name") == '"Android"'), "")
     if not android:
         raise RuntimeError("Android export preset not found in export_presets.cfg.")
-    options: configparser.SectionProxy = presets[android + ".options"]
+    return presets[android + ".options"]
+
+
+def android_identity(root: Path = ROOT) -> tuple[str, int, str]:
+    options: configparser.SectionProxy = android_options(root)
     package: str = json.loads(options["package/unique_name"])
     version: str = json.loads(options["version/name"])
     code: int = options.getint("version/code")
     return package, code, version
+
+
+def android_app_name(root: Path = ROOT) -> str:
+    name: str = json.loads(android_options(root).get("package/name", '""'))
+    if name:
+        return name
+    project: configparser.ConfigParser = configparser.ConfigParser(interpolation=None)
+    project.read_string("[godot]\n" + (root / "project.godot").read_text(encoding="utf-8"))
+    return json.loads(project["application"]["config/name"])
 
 
 def release_apk_path(root: Path = ROOT) -> Path:
@@ -208,6 +221,10 @@ def verify_apk(apk: Path, certificate: str | None, tools: Path,
     badging: str = run_tool([str(tools / "aapt"), "dump", "badging", str(apk)], "APK manifest check", env)
     if f"name='{package}' versionCode='{code}' versionName='{version}'" not in badging:
         raise RuntimeError("APK package/version does not match the Android export preset.")
+    app_name: str = android_app_name(root)
+    labels: set[str] = set(re.findall(r"^application-label(?:-[^:]+)?:'(.*)'$", badging, re.MULTILINE))
+    if f"application-label:'{app_name}'" not in badging.splitlines() or labels != {app_name}:
+        raise RuntimeError("APK display name does not match the Android export preset in every locale.")
     debuggable: bool = "application-debuggable" in badging
     if build_type == "release" and debuggable:
         raise RuntimeError("APK is debuggable; use build_android.py --release for distribution.")
@@ -220,7 +237,7 @@ def verify_apk(apk: Path, certificate: str | None, tools: Path,
         r"Signer #\d+ certificate SHA-256 digest: ([A-Fa-f0-9]+)", signatures)}
     if len(signers) != 1 or (certificate is not None and signers != {certificate}):
         raise RuntimeError(f"APK was not signed with the configured {build_type} key.")
-    print(f"Verified {build_type} APK: {package}, version {version} ({code}), debuggable={str(debuggable).lower()}.")
+    print(f"Verified {build_type} APK: {app_name}, {package}, version {version} ({code}), debuggable={str(debuggable).lower()}.")
     print(f"Signing certificate SHA-256: {next(iter(signers))}")
 
 

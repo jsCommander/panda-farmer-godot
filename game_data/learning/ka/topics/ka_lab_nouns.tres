@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.lab_nouns_laboratory"
+text = "лаборатория"
+correct_answer = "ლაბორატორია"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.lab_nouns_scientist"
+text = "учёный"
+correct_answer = "მეცნიერი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.lab_nouns_microscope"
+text = "микроскоп"
+correct_answer = "მიკროსკოპი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.lab_nouns_thermometer"
+text = "термометр"
+correct_answer = "თერმომეტრი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.lab_nouns_flask"
+text = "колба"
+correct_answer = "კოლბა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.lab_nouns_test_tube"
+text = "пробирка"
+correct_answer = "სინჯარა"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.lab_nouns_gloves"
+text = "перчатки"
+correct_answer = "ხელთათმანები"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.lab_nouns_lab_coat"
+text = "рабочий халат"
+correct_answer = "სამუშაო ხალათი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.lab_nouns_goggles"
+text = "защитные очки"
+correct_answer = "დამცავი სათვალე"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.lab_nouns_sample"
+text = "образец"
+correct_answer = "ნიმუში"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.lab_nouns_container"
+text = "контейнер"
+correct_answer = "კონტეინერი"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.lab_nouns_label"
+text = "этикетка"
+correct_answer = "ეტიკეტი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.lab_nouns_sign"
+text = "знак"
+correct_answer = "ნიშანი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.lab_nouns_door"
+text = "дверь"
+correct_answer = "კარი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.lab_nouns_button"
+text = "кнопка"
+correct_answer = "ღილაკი"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.lab_nouns_emergency_exit"
+text = "аварийный выход"
+correct_answer = "საავარიო გასასვლელი"
+[resource]
+script = ExtResource("data")
+id = "ka_lab_nouns"
+title = "Что в лаборатории?"
+tags = Array[int]([10, 1])
+description = "Грузинские названия приборов, образцов и средств защиты. Знакомься с лабораторией, не трогая подопытных."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -2,7 +2,7 @@ class_name SaveMigration extends RefCounted
 
 # --- Constants ---
 
-const SAVE_VERSION: int = 11
+const SAVE_VERSION: int = 12
 ## Historical reward IDs and their individual V10 star thresholds, before item reconciliation.
 const V10_REWARDS: Dictionary[String, Dictionary] = {
 	"forest_adjectives": {"thicket_staff": 2, "warrior_power_strike": 3},
@@ -99,15 +99,25 @@ const LEGACY_ITEM_IDS: Dictionary[String, String] = {
 # --- Public ---
 
 static func is_current_save(data: Dictionary) -> bool:
-	var version: Variant = data.get("version")
-	return (version is int or version is float) and version == SAVE_VERSION \
-		and data.get("player") is Dictionary and data.get("campaign") is Dictionary
+	return is_supported_save(data) and data.version == SAVE_VERSION
 
 
 static func is_supported_save(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
-	return (version is int or version is float) and (version == 10 or version == SAVE_VERSION) \
-		and data.get("player") is Dictionary and data.get("campaign") is Dictionary
+	if not ((version is int or version is float) and (version == 10 or version == 11 or version == SAVE_VERSION) \
+			and data.get("player") is Dictionary and data.get("campaign") is Dictionary):
+		return false
+	if version != SAVE_VERSION:
+		return true
+	if not data.get("learning_language") is String or data.learning_language.is_empty() \
+			or not data.get("language_profiles") is Dictionary or data.language_profiles.has(data.learning_language):
+		return false
+	for id: Variant in data.language_profiles:
+		var profile: Variant = data.language_profiles[id]
+		if id is not String or id.is_empty() or profile is not Dictionary \
+				or not profile.get("player") is Dictionary or not profile.get("campaign") is Dictionary:
+			return false
+	return true
 
 
 static func migrate_save(data: Dictionary, player: PlayerData, campaign: CampaignData,
@@ -115,9 +125,17 @@ static func migrate_save(data: Dictionary, player: PlayerData, campaign: Campaig
 		enemies: Dictionary[String, EnemyData]) -> Dictionary:
 	if not is_supported_save(data):
 		return {}
-	if is_current_save(data):
-		return _remove_missing_content(data, player, skills, items, enemies)
-	return migrate_v10_to_v11(data, campaign, player, skills, items, enemies)
+	var result: Dictionary = migrate_v10_to_v11(data, campaign, player, skills, items, enemies) \
+		if data.version == 10 else _remove_missing_content(data, player, skills, items, enemies)
+	if data.version != SAVE_VERSION:
+		result.version = SAVE_VERSION
+	result.learning_language = data.learning_language if data.version == SAVE_VERSION else Constants.DEFAULT_LEARNING_LANGUAGE
+	var profiles: Dictionary = data.language_profiles if data.version == SAVE_VERSION else {}
+	var cleaned: Dictionary = {}
+	for language_id: String in profiles:
+		cleaned[language_id] = _remove_missing_content(profiles[language_id], player, skills, items, enemies)
+	result.language_profiles = cleaned
+	return result
 
 
 static func migrate_v10_to_v11(source: Dictionary, campaign: CampaignData, player: PlayerData,
@@ -148,7 +166,7 @@ static func migrate_v10_to_v11(source: Dictionary, campaign: CampaignData, playe
 		saved.unlocked_item_ids = item_unlocks
 		saved.unlocked_skill_ids = skill_unlocks
 	data.campaign = saved
-	data.version = SAVE_VERSION
+	data.version = 11
 	return _remove_missing_content(data, player, skills, items, enemies)
 
 # --- Private ---

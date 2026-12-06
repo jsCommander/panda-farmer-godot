@@ -32,6 +32,11 @@ func _run() -> void:
 			progress.restore({"shown_count": 5, "correct_count": 3, "last_checked_at": 123})
 			PD.player.question_progress["forest_nouns.apple"] = progress
 			PD.player.topic_last_practiced_at["forest_nouns"] = 123
+			var other: StateFixture = StateFixture.new()
+			other.player.money = 21
+			var profiles: Dictionary = PD.serialize()
+			profiles.language_profiles["ka"] = {"player": other.player.serialize(), "campaign": other.campaign.serialize()}
+			PD.restore(profiles)
 			SD.music_volume = 0.31
 			SD.sfx_volume = 0.63
 			story.refresh_player()
@@ -142,7 +147,7 @@ func _run() -> void:
 				and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,
 				"Confirmed transfer removes obsolete pets and skills while restoring current purchases, money, learning history and equipment stats")
 			tests.check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(original))
-				and FileAccess.get_file_as_string(path + ".bak") == fresh_file, "Import persists V11 while retaining the target's previous progress as backup")
+				and FileAccess.get_file_as_string(path + ".bak") == fresh_file, "Import persists all language slots while retaining the target's previous progress as backup")
 			tests.check(FileAccess.get_file_as_string(imported) == imported_text and FileAccess.get_file_as_string(exported) == exported_file,
 				"Import leaves its source file and exported backup unchanged")
 			tests.check(is_equal_approx(SD.music_volume, 0.31) and is_equal_approx(SD.sfx_volume, 0.63), "Transfer keeps device-local audio settings")

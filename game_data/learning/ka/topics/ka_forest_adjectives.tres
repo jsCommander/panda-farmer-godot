@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="green_leaf"]
+script = ExtResource("question")
+id = "ka.green_leaf"
+text = "зелёный лист"
+correct_answer = "მწვანე ფოთოლი"
+
+[sub_resource type="Resource" id="red_apple"]
+script = ExtResource("question")
+id = "ka.red_apple"
+text = "красное яблоко"
+correct_answer = "წითელი ვაშლი"
+
+[sub_resource type="Resource" id="tall_tree"]
+script = ExtResource("question")
+id = "ka.tall_tree"
+text = "высокое дерево"
+correct_answer = "მაღალი ხე"
+
+[sub_resource type="Resource" id="small_bird"]
+script = ExtResource("question")
+id = "ka.small_bird"
+text = "маленькая птица"
+correct_answer = "პატარა ჩიტი"
+
+[sub_resource type="Resource" id="large_stone"]
+script = ExtResource("question")
+id = "ka.large_stone"
+text = "большой камень"
+correct_answer = "დიდი ქვა"
+
+[sub_resource type="Resource" id="cold_water"]
+script = ExtResource("question")
+id = "ka.cold_water"
+text = "холодная вода"
+correct_answer = "ცივი წყალი"
+
+[sub_resource type="Resource" id="yellow_flower"]
+script = ExtResource("question")
+id = "ka.yellow_flower"
+text = "жёлтый цветок"
+correct_answer = "ყვითელი ყვავილი"
+
+[sub_resource type="Resource" id="white_rabbit"]
+script = ExtResource("question")
+id = "ka.white_rabbit"
+text = "белый кролик"
+correct_answer = "თეთრი კურდღელი"
+
+[sub_resource type="Resource" id="dry_branch"]
+script = ExtResource("question")
+id = "ka.dry_branch"
+text = "сухая ветка"
+correct_answer = "მშრალი ტოტი"
+
+[sub_resource type="Resource" id="wet_grass"]
+script = ExtResource("question")
+id = "ka.wet_grass"
+text = "мокрая трава"
+correct_answer = "სველი ბალახი"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forest_adjectives"
+title = "Цвета и признаки"
+tags = Array[int]([10, 2])
+description = "Различай цвета, размеры и другие признаки. Переводи короткое описание целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("green_leaf"), SubResource("red_apple"), SubResource("tall_tree"), SubResource("small_bird"), SubResource("large_stone"), SubResource("cold_water"), SubResource("yellow_flower"), SubResource("white_rabbit"), SubResource("dry_branch"), SubResource("wet_grass")])

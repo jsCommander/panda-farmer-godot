@@ -13,28 +13,6 @@ var topic_last_practiced_at: Dictionary[String, int] = {}
 
 # --- Public ---
 
-func validate() -> PackedStringArray:
-	var errors: PackedStringArray = super.validate()
-	var ids: Dictionary[String, bool] = {}
-	if money < 0:
-		errors.append("Player money must be nonnegative.")
-	for slot: EquipmentSlotData in equipment_slots:
-		if slot == null or slot.id.is_empty() or ids.has(slot.id) or not Constants.EquipmentSlotKind.values().has(slot.kind):
-			errors.append("Player needs unique, valid equipment slots.")
-			continue
-		ids[slot.id] = true
-	ids.clear()
-	for slot: SkillSlotData in skill_slots:
-		if slot == null or slot.id.is_empty() or ids.has(slot.id):
-			errors.append("Player needs unique skill slot ids.")
-			continue
-		ids[slot.id] = true
-		errors.append_array(slot.validate())
-		if not slot.accepts(slot.skill):
-			errors.append("Skill does not fit slot: " + slot.id)
-	return errors
-
-
 func create_state() -> PlayerData:
 	var result: PlayerData = duplicate()
 	result.equipment_slots = []

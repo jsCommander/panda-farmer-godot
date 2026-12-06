@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "ka.q_5af30066f524e600b4b2"
+text = "тёмная ночь"
+correct_answer = "ბნელი ღამე"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "ka.q_d9b997da0bf4691e9434"
+text = "яркая свеча"
+correct_answer = "კაშკაშა სანთელი"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "ka.q_f1d1a8b856d3b9c5fc09"
+text = "старый ключ"
+correct_answer = "ძველი გასაღები"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "ka.q_8c1ebdb4118a312c1052"
+text = "высокая башня"
+correct_answer = "მაღალი კოშკი"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "ka.q_31d8e59d20796865e455"
+text = "тихий призрак"
+correct_answer = "ჩუმი მოჩვენება"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "ka.q_da1a72f2f3acc35ef15d"
+text = "длинная тень"
+correct_answer = "გრძელი ჩრდილი"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "ka.q_3cced01d90de03ba1231"
+text = "открытые ворота"
+correct_answer = "ღია ჭიშკარი"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "ka.q_dfe358a000778566502d"
+text = "холодный камень"
+correct_answer = "ცივი ქვა"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "ka.q_81fbbf23039397c0bc76"
+text = "яркий фонарь"
+correct_answer = "კაშკაშა ფარანი"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "ka.q_989c9630877647e790f2"
+text = "тёмный замок"
+correct_answer = "ბნელი ციხესიმაგრე"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "ka.q_aea58da552f15b745562"
+text = "длинный мост"
+correct_answer = "გრძელი ხიდი"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "ka.q_ab1534e1b8198583555c"
+text = "короткая лестница"
+correct_answer = "მოკლე კიბე"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "ka.q_8dbfd4bfcdd959ec3960"
+text = "тяжёлый колокол"
+correct_answer = "მძიმე ზარი"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "ka.q_cfa83f0ba620586a5810"
+text = "лёгкий ключ"
+correct_answer = "მსუბუქი გასაღები"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "ka.q_b66d3618e9555c8ca832"
+text = "закрытые ворота"
+correct_answer = "დახურული ჭიშკარი"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "ka.q_6b0924e24c26f1f19c50"
+text = "добрый призрак"
+correct_answer = "კეთილი მოჩვენება"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ka_necropolis_adjectives"
+title = "Свет и тени"
+tags = Array[int]([10, 2])
+description = "Учи грузинские описания света, возраста, высоты и других свойств: тёмная ночь, яркая свеча, старый ключ. Переводи с русского."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

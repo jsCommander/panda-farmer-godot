@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="in_enclosure"]
+script = ExtResource("question")
+id = "ka.phrase.in_enclosure"
+text = "в вольере"
+correct_answer = "ვოლიერში"
+
+[sub_resource type="Resource" id="behind_fence"]
+script = ExtResource("question")
+id = "ka.phrase.behind_fence"
+text = "за забором"
+correct_answer = "ღობის უკან"
+
+[sub_resource type="Resource" id="by_cave"]
+script = ExtResource("question")
+id = "ka.phrase.by_cave"
+text = "у пещеры"
+correct_answer = "მღვიმესთან"
+
+[sub_resource type="Resource" id="on_bridge"]
+script = ExtResource("question")
+id = "ka.phrase.on_bridge"
+text = "на мосту"
+correct_answer = "ხიდზე"
+
+[sub_resource type="Resource" id="in_pond"]
+script = ExtResource("question")
+id = "ka.phrase.in_pond"
+text = "в пруду"
+correct_answer = "გუბურაში"
+
+[sub_resource type="Resource" id="on_sign"]
+script = ExtResource("question")
+id = "ka.phrase.on_sign"
+text = "на табличке"
+correct_answer = "აბრაზე"
+
+[sub_resource type="Resource" id="by_gate"]
+script = ExtResource("question")
+id = "ka.phrase.by_gate"
+text = "у ворот"
+correct_answer = "ჭიშკართან"
+
+[sub_resource type="Resource" id="under_wing"]
+script = ExtResource("question")
+id = "ka.phrase.under_wing"
+text = "под крылом"
+correct_answer = "ფრთის ქვეშ"
+
+[sub_resource type="Resource" id="keeper_arrived"]
+script = ExtResource("question")
+id = "ka.phrase.keeper_arrived"
+text = "смотритель пришёл"
+correct_answer = "მომვლელი მოვიდა"
+
+[sub_resource type="Resource" id="gate_locked"]
+script = ExtResource("question")
+id = "ka.phrase.gate_locked"
+text = "ворота заперты"
+correct_answer = "ჭიშკარი ჩაკეტილია"
+
+[sub_resource type="Resource" id="demon_sleeps"]
+script = ExtResource("question")
+id = "ka.phrase.demon_sleeps"
+text = "демон спит"
+correct_answer = "დემონს სძინავს"
+
+[sub_resource type="Resource" id="mimic_hides"]
+script = ExtResource("question")
+id = "ka.phrase.mimic_hides"
+text = "мимик прячется"
+correct_answer = "მიმიკი იმალება"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_demon_zoo_phrases"
+title = "Фразы в зоопарке"
+tags = Array[int]([10])
+description = "Рассказывай о вольерах, смотрителе и сказочных обитателях. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("in_enclosure"), SubResource("behind_fence"), SubResource("by_cave"), SubResource("on_bridge"), SubResource("in_pond"), SubResource("on_sign"), SubResource("by_gate"), SubResource("under_wing"), SubResource("keeper_arrived"), SubResource("gate_locked"), SubResource("demon_sleeps"), SubResource("mimic_hides")])

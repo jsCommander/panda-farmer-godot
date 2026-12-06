@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="read"]
+script = ExtResource("question")
+id = "ka.i_read"
+text = "я читаю"
+correct_answer = "მე ვკითხულობ"
+
+[sub_resource type="Resource" id="write"]
+script = ExtResource("question")
+id = "ka.i_write"
+text = "я пишу"
+correct_answer = "მე ვწერ"
+
+[sub_resource type="Resource" id="jump"]
+script = ExtResource("question")
+id = "ka.i_jump"
+text = "я прыгаю"
+correct_answer = "მე ვხტები"
+
+[sub_resource type="Resource" id="play"]
+script = ExtResource("question")
+id = "ka.i_play"
+text = "я играю"
+correct_answer = "მე ვთამაშობ"
+
+[sub_resource type="Resource" id="draw"]
+script = ExtResource("question")
+id = "ka.i_draw"
+text = "я рисую"
+correct_answer = "მე ვხატავ"
+
+[sub_resource type="Resource" id="sing"]
+script = ExtResource("question")
+id = "ka.i_sing"
+text = "я пою"
+correct_answer = "მე ვმღერი"
+
+[sub_resource type="Resource" id="eat"]
+script = ExtResource("question")
+id = "ka.i_eat"
+text = "я ем"
+correct_answer = "მე ვჭამ"
+
+[sub_resource type="Resource" id="drink"]
+script = ExtResource("question")
+id = "ka.i_drink"
+text = "я пью"
+correct_answer = "მე ვსვამ"
+
+[sub_resource type="Resource" id="see"]
+script = ExtResource("question")
+id = "ka.i_see"
+text = "я вижу"
+correct_answer = "მე ვხედავ"
+
+[sub_resource type="Resource" id="search"]
+script = ExtResource("question")
+id = "ka.i_search"
+text = "я ищу"
+correct_answer = "მე ვეძებ"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forest_verbs"
+title = "Что я делаю"
+tags = Array[int]([10, 3])
+description = "Учись говорить по-грузински о простых действиях: читаю, играю, рисую. Переводи всю фразу."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("read"), SubResource("write"), SubResource("jump"), SubResource("play"), SubResource("draw"), SubResource("sing"), SubResource("eat"), SubResource("drink"), SubResource("see"), SubResource("search")])

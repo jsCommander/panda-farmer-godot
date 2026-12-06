@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_cold_ice"
+text = "холодный лёд"
+correct_answer = "ცივი ყინული"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_white_snow"
+text = "белый снег"
+correct_answer = "თეთრი თოვლი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_small_fox"
+text = "маленький песец"
+correct_answer = "პატარა ყარსაღი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_warm_scarf"
+text = "тёплый шарф"
+correct_answer = "თბილი შარფი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_slippery_path"
+text = "скользкая тропа"
+correct_answer = "სრიალა ბილიკი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_frozen_pool"
+text = "замёрзший бассейн"
+correct_answer = "გაყინული აუზი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_empty_lounger"
+text = "пустой лежак"
+correct_answer = "ცარიელი შეზლონგი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_wet_towel"
+text = "мокрое полотенце"
+correct_answer = "სველი პირსახოცი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_angry_tourist"
+text = "сердитый турист"
+correct_answer = "გაბრაზებული ტურისტი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_yellow_parasol"
+text = "жёлтый пляжный зонт"
+correct_answer = "ყვითელი პლაჟის ქოლგა"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_blue_slippers"
+text = "синие шлёпанцы"
+correct_answer = "ლურჯი ჩუსტები"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_big_hotel"
+text = "большой отель"
+correct_answer = "დიდი სასტუმრო"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_warm_drink"
+text = "тёплый напиток"
+correct_answer = "თბილი სასმელი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_funny_walrus"
+text = "смешной морж"
+correct_answer = "სასაცილო ლომვეშაპი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_snowy_beach"
+text = "заснеженный пляж"
+correct_answer = "დათოვლილი პლაჟი"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.ice_adjectives_bright_wristband"
+text = "яркий браслет"
+correct_answer = "კაშკაშა სამაჯური"
+[resource]
+script = ExtResource("data")
+id = "ka_ice_adjectives"
+title = "Морозный отпуск"
+tags = Array[int]([10, 2, 4])
+description = "Переводи целиком фразы о туристах, зимнем пляже и отдыхе."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

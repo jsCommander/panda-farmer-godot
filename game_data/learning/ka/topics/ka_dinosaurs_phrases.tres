@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="in_nest"]
+script = ExtResource("question")
+id = "ka.phrase.in_nest"
+text = "в гнезде"
+correct_answer = "ბუდეში"
+
+[sub_resource type="Resource" id="in_egg"]
+script = ExtResource("question")
+id = "ka.phrase.in_egg"
+text = "в яйце"
+correct_answer = "კვერცხში"
+
+[sub_resource type="Resource" id="on_cliff"]
+script = ExtResource("question")
+id = "ka.phrase.on_cliff"
+text = "на скале"
+correct_answer = "კლდეზე"
+
+[sub_resource type="Resource" id="under_leaf"]
+script = ExtResource("question")
+id = "ka.phrase.under_leaf"
+text = "под листом"
+correct_answer = "ფოთლის ქვეშ"
+
+[sub_resource type="Resource" id="by_coach"]
+script = ExtResource("question")
+id = "ka.phrase.by_coach"
+text = "у тренера"
+correct_answer = "მწვრთნელთან"
+
+[sub_resource type="Resource" id="in_hall"]
+script = ExtResource("question")
+id = "ka.phrase.in_hall"
+text = "в зале"
+correct_answer = "დარბაზში"
+
+[sub_resource type="Resource" id="on_mat"]
+script = ExtResource("question")
+id = "ka.phrase.on_mat"
+text = "на коврике"
+correct_answer = "ხალიჩაზე"
+
+[sub_resource type="Resource" id="on_bench"]
+script = ExtResource("question")
+id = "ka.phrase.on_bench"
+text = "на скамье"
+correct_answer = "სკამზე"
+
+[sub_resource type="Resource" id="dinosaur_runs"]
+script = ExtResource("question")
+id = "ka.phrase.dinosaur_runs"
+text = "динозавр бежит"
+correct_answer = "დინოზავრი გარბის"
+
+[sub_resource type="Resource" id="egg_cracks"]
+script = ExtResource("question")
+id = "ka.phrase.egg_cracks"
+text = "яйцо трескается"
+correct_answer = "კვერცხი სკდება"
+
+[sub_resource type="Resource" id="coach_waits"]
+script = ExtResource("question")
+id = "ka.phrase.coach_waits"
+text = "тренер ждёт"
+correct_answer = "მწვრთნელი ელოდება"
+
+[sub_resource type="Resource" id="dumbbell_heavy"]
+script = ExtResource("question")
+id = "ka.phrase.dumbbell_heavy"
+text = "гантель тяжёлая"
+correct_answer = "ჰანტელი მძიმეა"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_dinosaurs_phrases"
+title = "Фразы на тренировке"
+tags = Array[int]([10])
+description = "Рассказывай о динозаврах и занятиях в зале. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("in_nest"), SubResource("in_egg"), SubResource("on_cliff"), SubResource("under_leaf"), SubResource("by_coach"), SubResource("in_hall"), SubResource("on_mat"), SubResource("on_bench"), SubResource("dinosaur_runs"), SubResource("egg_cracks"), SubResource("coach_waits"), SubResource("dumbbell_heavy")])

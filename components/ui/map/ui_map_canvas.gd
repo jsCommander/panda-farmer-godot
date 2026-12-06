@@ -30,15 +30,12 @@ func _ready() -> void:
 		if child is not MapIsland:
 			continue
 		var island: MapIsland = child
-		if Engine.is_editor_hint() and (not campaign.zones.has(island.zone) or islands.has(island.zone.id)):
+		if Engine.is_editor_hint() and island.zone == null:
 			return
-		assert(campaign.zones.has(island.zone), "Map island %s: zone must belong to campaign %s." % [island.get_path(), campaign.id])
-		assert(not islands.has(island.zone.id), "Duplicate map island: %s" % island.zone.id)
 		islands[island.zone.id] = island
 	for zone: ZoneData in campaign.zones:
 		if Engine.is_editor_hint() and not islands.has(zone.id):
 			return
-		assert(islands.has(zone.id), "Missing map island: %s" % zone.id)
 		var island: MapIsland = islands[zone.id]
 		_islands.append(island)
 		_islands_by_id[zone.id] = island
@@ -53,9 +50,6 @@ func _ready() -> void:
 func _on_layout_changed() -> void:
 	points.clear()
 	for island: MapIsland in _islands:
-		if Engine.is_editor_hint() and not island.validate_points().is_empty():
-			connections.configure(points)
-			return
 		points.append_array(island.points_in(self))
 	connections.configure(points)
 

@@ -70,7 +70,7 @@ func _on_action_pressed(command: Constants.DevConsoleCommand) -> void:
 	_pending_action = command
 	match command:
 		Constants.DevConsoleCommand.RESET_PROGRESS:
-			feedback.text = "Сбросить весь прогресс и выйти на карту? Это нельзя отменить."
+			feedback.text = "Сбросить прогресс текущего языка и выйти на карту? Это нельзя отменить."
 		Constants.DevConsoleCommand.RESET_PURCHASES:
 			feedback.text = "Сбросить покупки без возврата монет и выйти на карту?"
 		Constants.DevConsoleCommand.RESET_CODEX:

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="tree"]
+script = ExtResource("question")
+id = "ka.quiz.trunk"
+text = "У какого растения есть ствол и ветви?"
+correct_answer = "ხე"
+
+[sub_resource type="Resource" id="bird"]
+script = ExtResource("question")
+id = "ka.quiz.feathers"
+text = "У какого животного есть перья?"
+correct_answer = "ჩიტი"
+
+[sub_resource type="Resource" id="water"]
+script = ExtResource("question")
+id = "ka.quiz.river"
+text = "Какая жидкость течёт в реке?"
+correct_answer = "წყალი"
+
+[sub_resource type="Resource" id="apple"]
+script = ExtResource("question")
+id = "ka.quiz.apple_tree"
+text = "Какой плод растёт на яблоне?"
+correct_answer = "ვაშლი"
+
+[sub_resource type="Resource" id="mushroom"]
+script = ExtResource("question")
+id = "ka.quiz.cap"
+text = "У какого лесного организма есть шляпка и ножка?"
+correct_answer = "სოკო"
+
+[sub_resource type="Resource" id="rabbit"]
+script = ExtResource("question")
+id = "ka.quiz.long_ears"
+text = "Какое животное с длинными ушами прыгает на задних лапах?"
+correct_answer = "კურდღელი"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forest_quiz"
+title = "Кто живёт в лесу"
+tags = Array[int]([10, 7, 8])
+description = "Отвечай на русские вопросы о природе. Выбирай знакомое грузинское слово."
+instruction = "Выбери ответ на грузинском"
+questions = Array[ExtResource("question")]([SubResource("tree"), SubResource("bird"), SubResource("water"), SubResource("apple"), SubResource("mushroom"), SubResource("rabbit")])

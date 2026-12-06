@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="on_snow"]
+script = ExtResource("question")
+id = "ka.phrase.on_snow"
+text = "на снегу"
+correct_answer = "თოვლზე"
+
+[sub_resource type="Resource" id="on_ice"]
+script = ExtResource("question")
+id = "ka.phrase.on_ice"
+text = "на льду"
+correct_answer = "ყინულზე"
+
+[sub_resource type="Resource" id="by_pool"]
+script = ExtResource("question")
+id = "ka.phrase.by_pool"
+text = "у бассейна"
+correct_answer = "აუზთან"
+
+[sub_resource type="Resource" id="in_hotel"]
+script = ExtResource("question")
+id = "ka.phrase.in_hotel"
+text = "в отеле"
+correct_answer = "სასტუმროში"
+
+[sub_resource type="Resource" id="under_umbrella"]
+script = ExtResource("question")
+id = "ka.phrase.under_umbrella"
+text = "под зонтом"
+correct_answer = "ქოლგის ქვეშ"
+
+[sub_resource type="Resource" id="on_beach"]
+script = ExtResource("question")
+id = "ka.phrase.on_beach"
+text = "на пляже"
+correct_answer = "პლაჟზე"
+
+[sub_resource type="Resource" id="by_window"]
+script = ExtResource("question")
+id = "ka.phrase.by_window"
+text = "у окна"
+correct_answer = "ფანჯარასთან"
+
+[sub_resource type="Resource" id="room_warm"]
+script = ExtResource("question")
+id = "ka.phrase.room_warm"
+text = "в номере тепло"
+correct_answer = "ოთახში თბილა"
+
+[sub_resource type="Resource" id="snow_falls"]
+script = ExtResource("question")
+id = "ka.phrase.snow_falls"
+text = "снег падает"
+correct_answer = "თოვლი მოდის"
+
+[sub_resource type="Resource" id="ice_melts"]
+script = ExtResource("question")
+id = "ka.phrase.ice_melts"
+text = "лёд тает"
+correct_answer = "ყინული დნება"
+
+[sub_resource type="Resource" id="tourist_cold"]
+script = ExtResource("question")
+id = "ka.phrase.tourist_cold"
+text = "турист мёрзнет"
+correct_answer = "ტურისტს სცივა"
+
+[sub_resource type="Resource" id="walrus_swims"]
+script = ExtResource("question")
+id = "ka.phrase.walrus_swims"
+text = "морж плавает"
+correct_answer = "ლომვეშაპი ცურავს"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_ice_phrases"
+title = "Фразы на зимнем курорте"
+tags = Array[int]([10])
+description = "Говори о погоде, отдыхе и местах на курорте. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("on_snow"), SubResource("on_ice"), SubResource("by_pool"), SubResource("in_hotel"), SubResource("under_umbrella"), SubResource("on_beach"), SubResource("by_window"), SubResource("room_warm"), SubResource("snow_falls"), SubResource("ice_melts"), SubResource("tourist_cold"), SubResource("walrus_swims")])

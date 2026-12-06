@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="by_robot"]
+script = ExtResource("question")
+id = "ka.phrase.by_robot"
+text = "рядом с роботом"
+correct_answer = "რობოტთან"
+
+[sub_resource type="Resource" id="on_table"]
+script = ExtResource("question")
+id = "ka.phrase.on_table"
+text = "на столе"
+correct_answer = "მაგიდაზე"
+
+[sub_resource type="Resource" id="under_table"]
+script = ExtResource("question")
+id = "ka.phrase.under_table"
+text = "под столом"
+correct_answer = "მაგიდის ქვეშ"
+
+[sub_resource type="Resource" id="in_box"]
+script = ExtResource("question")
+id = "ka.phrase.in_box"
+text = "в коробке"
+correct_answer = "ყუთში"
+
+[sub_resource type="Resource" id="by_door"]
+script = ExtResource("question")
+id = "ka.phrase.by_door"
+text = "у двери"
+correct_answer = "კართან"
+
+[sub_resource type="Resource" id="on_floor"]
+script = ExtResource("question")
+id = "ka.phrase.on_floor"
+text = "на полу"
+correct_answer = "იატაკზე"
+
+[sub_resource type="Resource" id="on_shelf"]
+script = ExtResource("question")
+id = "ka.phrase.on_shelf"
+text = "на полке"
+correct_answer = "თაროზე"
+
+[sub_resource type="Resource" id="in_hand"]
+script = ExtResource("question")
+id = "ka.phrase.in_hand"
+text = "в руке"
+correct_answer = "ხელში"
+
+[sub_resource type="Resource" id="lamp_on"]
+script = ExtResource("question")
+id = "ka.phrase.lamp_on"
+text = "лампа горит"
+correct_answer = "ნათურა ანთია"
+
+[sub_resource type="Resource" id="motor_runs"]
+script = ExtResource("question")
+id = "ka.phrase.motor_runs"
+text = "мотор работает"
+correct_answer = "ძრავა მუშაობს"
+
+[sub_resource type="Resource" id="wheel_turns"]
+script = ExtResource("question")
+id = "ka.phrase.wheel_turns"
+text = "колесо вращается"
+correct_answer = "ბორბალი ბრუნავს"
+
+[sub_resource type="Resource" id="robot_stands"]
+script = ExtResource("question")
+id = "ka.phrase.robot_stands"
+text = "робот стоит"
+correct_answer = "რობოტი დგას"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_robots_phrases"
+title = "Фразы в мастерской"
+tags = Array[int]([10])
+description = "Рассказывай, где лежат детали и как работает мастерская. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("by_robot"), SubResource("on_table"), SubResource("under_table"), SubResource("in_box"), SubResource("by_door"), SubResource("on_floor"), SubResource("on_shelf"), SubResource("in_hand"), SubResource("lamp_on"), SubResource("motor_runs"), SubResource("wheel_turns"), SubResource("robot_stands")])

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.lava_verb_burn"
+text = "гореть"
+correct_answer = "წვა"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.lava_verb_flow"
+text = "течь"
+correct_answer = "დენა"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.lava_verb_cool"
+text = "остывать"
+correct_answer = "გაგრილება"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.lava_verb_glow"
+text = "светиться"
+correct_answer = "ნათება"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.lava_verb_rise"
+text = "подниматься"
+correct_answer = "აწევა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.lava_verb_fall"
+text = "падать"
+correct_answer = "ვარდნა"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.lava_verb_melt"
+text = "плавиться"
+correct_answer = "დნობა"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.lava_verb_harden"
+text = "затвердевать"
+correct_answer = "გამაგრება"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.lava_verb_heat_stone"
+text = "нагревать камень"
+correct_answer = "ქვის გაცხელება"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.lava_verb_stone_cracks"
+text = "камень трескается"
+correct_answer = "ქვა სკდება"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.lava_verb_shine_in_dark"
+text = "сиять в темноте"
+correct_answer = "სიბნელეში ბრწყინვა"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.lava_verb_carry_stones"
+text = "нести камни"
+correct_answer = "ქვების ტარება"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.lava_verb_collect_coal"
+text = "собирать уголь"
+correct_answer = "ქვანახშირის შეგროვება"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.lava_verb_build_bridge"
+text = "строить мост"
+correct_answer = "ხიდის აშენება"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.lava_verb_wait_for_helpers"
+text = "ждать помощников"
+correct_answer = "დამხმარეების ლოდინი"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.lava_verb_help_friend"
+text = "помогать другу"
+correct_answer = "მეგობრის დახმარება"
+[resource]
+script = ExtResource("topic")
+id = "ka_lava_verbs"
+title = "Дела у кратера"
+tags = Array[int]([10, 3])
+description = "Учи грузинские действия: гореть, течь, остывать, собирать уголь и строить мост. Переводи слова и фразы целиком."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

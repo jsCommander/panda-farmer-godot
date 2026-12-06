@@ -11,7 +11,7 @@
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
-[ext_resource type="Resource" path="res://game_data/learning/topics/robots_nouns.tres" id="topic"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_nouns.tres" id="topic"]
 
 [resource]
 script = ExtResource("level")

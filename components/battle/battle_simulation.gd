@@ -11,14 +11,7 @@ var _opening: BattleSimulationResult
 
 static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Array[BattleWaveData]) -> BattleSimulation:
 	assert(stats != null, "BattleSimulation: player stats are missing.")
-	var stat_errors: PackedStringArray = stats.validate()
-	assert(stat_errors.is_empty(), "BattleSimulation: invalid prepared player stats: %s" % "; ".join(stat_errors))
 	assert(not slots.is_empty() and not slots.has(null), "BattleSimulation: skill slots are missing.")
-	var basic_attacks: int = 0
-	for slot: SkillSlotData in slots:
-		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER and slot.skill != null:
-			basic_attacks += 1
-	assert(basic_attacks == 1, "BattleSimulation: assign exactly one basic attack.")
 	assert(not waves.is_empty(), "BattleSimulation: waves are missing.")
 	var simulation: BattleSimulation = BattleSimulation.new()
 	simulation._state.player.configure(stats, [stats.max_health], 0)

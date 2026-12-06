@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="by_volcano"]
+script = ExtResource("question")
+id = "ka.phrase.by_volcano"
+text = "у вулкана"
+correct_answer = "ვულკანთან"
+
+[sub_resource type="Resource" id="on_mountain"]
+script = ExtResource("question")
+id = "ka.phrase.on_mountain"
+text = "на горе"
+correct_answer = "მთაზე"
+
+[sub_resource type="Resource" id="under_stone"]
+script = ExtResource("question")
+id = "ka.phrase.under_stone"
+text = "под камнем"
+correct_answer = "ქვის ქვეშ"
+
+[sub_resource type="Resource" id="by_bridge"]
+script = ExtResource("question")
+id = "ka.phrase.by_bridge"
+text = "у моста"
+correct_answer = "ხიდთან"
+
+[sub_resource type="Resource" id="in_ash"]
+script = ExtResource("question")
+id = "ka.phrase.in_ash"
+text = "в пепле"
+correct_answer = "ფერფლში"
+
+[sub_resource type="Resource" id="on_path"]
+script = ExtResource("question")
+id = "ka.phrase.on_path"
+text = "на тропе"
+correct_answer = "ბილიკზე"
+
+[sub_resource type="Resource" id="above_fire"]
+script = ExtResource("question")
+id = "ka.phrase.above_fire"
+text = "над огнём"
+correct_answer = "ცეცხლის ზემოთ"
+
+[sub_resource type="Resource" id="in_crack"]
+script = ExtResource("question")
+id = "ka.phrase.in_crack"
+text = "в трещине"
+correct_answer = "ბზარში"
+
+[sub_resource type="Resource" id="lava_flows"]
+script = ExtResource("question")
+id = "ka.phrase.lava_flows"
+text = "лава течёт"
+correct_answer = "ლავა მიედინება"
+
+[sub_resource type="Resource" id="stone_cools"]
+script = ExtResource("question")
+id = "ka.phrase.stone_cools"
+text = "камень остывает"
+correct_answer = "ქვა ცივდება"
+
+[sub_resource type="Resource" id="spark_flies"]
+script = ExtResource("question")
+id = "ka.phrase.spark_flies"
+text = "искра летит"
+correct_answer = "ნაპერწკალი მიფრინავს"
+
+[sub_resource type="Resource" id="smoke_rises"]
+script = ExtResource("question")
+id = "ka.phrase.smoke_rises"
+text = "дым поднимается"
+correct_answer = "კვამლი ადის"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_lava_phrases"
+title = "Фразы у вулкана"
+tags = Array[int]([10])
+description = "Описывай горы, камни и движение лавы. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("by_volcano"), SubResource("on_mountain"), SubResource("under_stone"), SubResource("by_bridge"), SubResource("in_ash"), SubResource("on_path"), SubResource("above_fire"), SubResource("in_crack"), SubResource("lava_flows"), SubResource("stone_cools"), SubResource("spark_flies"), SubResource("smoke_rises")])

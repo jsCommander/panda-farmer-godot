@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.district_nouns_buddy"
+text = "кореш"
+correct_answer = "ძმაკაცი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.district_nouns_tracksuit"
+text = "спортивка"
+correct_answer = "სპორტული კოსტიუმი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.district_nouns_seeds"
+text = "семки"
+correct_answer = "მზესუმზირა"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.district_nouns_bench"
+text = "лавка"
+correct_answer = "სკამი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.district_nouns_yard"
+text = "двор"
+correct_answer = "ეზო"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.district_nouns_garage"
+text = "гараж"
+correct_answer = "ავტოფარეხი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.district_nouns_entrance"
+text = "вход"
+correct_answer = "შესასვლელი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.district_nouns_cap"
+text = "кепка"
+correct_answer = "კეპი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.district_nouns_sneakers"
+text = "кроссы"
+correct_answer = "ბოტასები"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.district_nouns_pigeon"
+text = "голубь"
+correct_answer = "მტრედი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.district_nouns_puddle"
+text = "лужа"
+correct_answer = "გუბე"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.district_nouns_snow"
+text = "снег"
+correct_answer = "თოვლი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.district_nouns_fence"
+text = "забор"
+correct_answer = "ღობე"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.district_nouns_thermos"
+text = "термос"
+correct_answer = "თერმოსი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.district_nouns_radio"
+text = "радио"
+correct_answer = "რადიო"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.district_nouns_ball"
+text = "мяч"
+correct_answer = "ბურთი"
+[resource]
+script = ExtResource("topic")
+id = "ka_district_nouns"
+title = "Свой двор"
+tags = Array[int]([10, 1])
+description = "Дворовая лексика: кореш, спортивка, семки, кроссы и лавка у подъезда. Учи грузинские названия."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

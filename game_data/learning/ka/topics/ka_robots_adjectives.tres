@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "ka.q_e8382008c3f29b3ca036"
+text = "быстрый робот"
+correct_answer = "სწრაფი რობოტი"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "ka.q_f79c298ecaeb8e2ef38a"
+text = "медленный робот"
+correct_answer = "ნელი რობოტი"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "ka.q_73ed2a96e4856b93a95b"
+text = "тяжёлая коробка"
+correct_answer = "მძიმე ყუთი"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "ka.q_0bb6e0178465f3e50bfc"
+text = "лёгкая коробка"
+correct_answer = "მსუბუქი ყუთი"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "ka.q_6870ca9775877c0f84e0"
+text = "горячая вода"
+correct_answer = "ცხელი წყალი"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "ka.q_dbd00ce47b858038e732"
+text = "холодная вода"
+correct_answer = "ცივი წყალი"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "ka.q_936445eecb2d87181471"
+text = "новая дверь"
+correct_answer = "ახალი კარი"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "ka.q_20b98881db25b4a9cbcb"
+text = "старая дверь"
+correct_answer = "ძველი კარი"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "ka.q_bbaba9f83902d1ef98ba"
+text = "круглое колесо"
+correct_answer = "მრგვალი ბორბალი"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "ka.q_d14f5102f596422015eb"
+text = "квадратная коробка"
+correct_answer = "კვადრატული ყუთი"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "ka.q_1514bef39f4edf1943f8"
+text = "красная кнопка"
+correct_answer = "წითელი ღილაკი"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "ka.q_9847777f17d3db58a68a"
+text = "зелёная лампа"
+correct_answer = "მწვანე ნათურა"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "ka.q_9c7a7c5cd588775c381f"
+text = "длинный провод"
+correct_answer = "გრძელი მავთული"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "ka.q_f81c6ab6a8ad61f5f85b"
+text = "короткий винт"
+correct_answer = "მოკლე ხრახნი"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "ka.q_b94a1ccf075e2631c727"
+text = "чистый пол"
+correct_answer = "სუფთა იატაკი"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "ka.q_1f665c63719362407d88"
+text = "грязная тележка"
+correct_answer = "ჭუჭყიანი ურიკა"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ka_robots_adjectives"
+title = "Испытательный цех"
+tags = Array[int]([10, 2])
+description = "Учи грузинские слова о скорости, весе, температуре и возрасте. Переводи фразы: быстрый робот, тяжёлая коробка, новая дверь."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

@@ -111,9 +111,12 @@ headers below. Preserve declaration/initializer order within each section when r
 
 - Validate only a concrete data contract or invariant. Do not add speculative
   checks, validation-only factories or fallback paths for impossible internal states.
-- Invalid authored content and broken internal contracts must fail with `assert`
-  and an actionable resource ID/path or condition. Logging and then continuing,
-  silently returning or substituting defaults is not error handling for these bugs.
+- Check authored content only in offline Python tests under `tests/game/content/`.
+  Do not add `validate()` methods to runtime Resources, scan authored questions or
+  answers for errors in gameplay, or duplicate content-test rules at battle startup.
+- Broken internal call/lifecycle contracts must fail with `assert` and an actionable
+  condition. Do not log and continue, silently return or substitute defaults for
+  impossible internal states. These assertions are not authored-content audits.
 - Check each contract at its owning boundary. `DR` loads and indexes Resources;
   it only checks loading and registry identity invariants. Tests in
   `tests/game/content/` validate authored Resource rules and catalog consistency;
@@ -124,8 +127,6 @@ headers below. Preserve declaration/initializer order within each section when r
   Filter skill choices by slot category in the catalog; do not recheck that
   compatibility in purchase/equip handlers or battle startup. Keep save
   reconciliation at the persistence boundary.
-- A `validate()` result must be asserted by its owner or explicitly checked by
-  a test; do not collect errors that have no failing consumer.
 - Keep required initialization and state changes outside `assert` expressions:
   Godot removes assertions in release builds. Check content in development/tests
   before shipping; do not rely on release assertions to enforce gameplay rules.

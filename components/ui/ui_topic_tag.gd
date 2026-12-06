@@ -5,6 +5,7 @@ class_name TopicTag extends Label
 
 const THEMES: Dictionary[int, StringName] = {
 	Constants.LearningTag.ENGLISH: &"TopicTagEnglish",
+	Constants.LearningTag.GEORGIAN: &"TopicTagGeorgian",
 	Constants.LearningTag.NOUNS: &"TopicTagNouns",
 	Constants.LearningTag.ADJECTIVES: &"TopicTagAdjectives",
 	Constants.LearningTag.VERBS: &"TopicTagVerbs",

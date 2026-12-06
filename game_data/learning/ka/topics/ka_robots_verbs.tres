@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+id = "ka.q_519bafeff29da43dfa9c"
+text = "строить"
+correct_answer = "აშენება"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+id = "ka.q_f74aada5c544b0c46218"
+text = "двигаться"
+correct_answer = "მოძრაობა"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+id = "ka.q_1df4588d9e017f1e4025"
+text = "открыть дверь"
+correct_answer = "კარის გაღება"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+id = "ka.q_92fe11796d4027b6c208"
+text = "закрыть дверь"
+correct_answer = "კარის დახურვა"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+id = "ka.q_07dde4b0b98bcbbfdad0"
+text = "толкать"
+correct_answer = "მიწოლა"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+id = "ka.q_682b034a2d32710c2dfa"
+text = "тянуть"
+correct_answer = "მოქაჩვა"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+id = "ka.q_450e6332eb1105277175"
+text = "нажать кнопку"
+correct_answer = "ღილაკზე დაჭერა"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+id = "ka.q_89604d375c2a212af421"
+text = "остановиться"
+correct_answer = "გაჩერება"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+id = "ka.robots_verb_turn_on_lamps"
+text = "включить лампы"
+correct_answer = "ნათურების ჩართვა"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+id = "ka.robots_verb_turn_off_lamps"
+text = "выключить лампы"
+correct_answer = "ნათურების გამორთვა"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+id = "ka.q_f96d1c6b7114d656d454"
+text = "поднять коробку"
+correct_answer = "ყუთის აწევა"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+id = "ka.q_79de720da0d404e3db9d"
+text = "нести инструмент"
+correct_answer = "ხელსაწყოს ტარება"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+id = "ka.robots_verb_put_down_boxes"
+text = "поставить коробки"
+correct_answer = "ყუთების დადება"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+id = "ka.q_a4aac83dfc9d9c6cbb3c"
+text = "повернуть ключ"
+correct_answer = "გასაღების გადატრიალება"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+id = "ka.q_4cfff3e11b43c6d40475"
+text = "собрать робота"
+correct_answer = "რობოტის აწყობა"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+id = "ka.q_bb33b845a0e94ec06115"
+text = "починить колесо"
+correct_answer = "ბორბლის შეკეთება"
+
+[resource]
+script = ExtResource("topic_type")
+id = "ka_robots_verbs"
+title = "Сборочный цех"
+tags = Array[int]([10, 3])
+description = "Учи грузинские действия и команды: строить, толкать, открыть дверь, нажать кнопку. Переводи с русского на грузинский."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

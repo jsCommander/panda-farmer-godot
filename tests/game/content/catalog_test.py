@@ -7,7 +7,7 @@ from decimal import Decimal
 from PIL import Image
 
 from .authored_data import Content, catalog, constant, enum
-from .resource_checks_test import ROOT
+from .resource_checks_test import ROOT, TextResource
 
 
 class CatalogTest(unittest.TestCase):
@@ -34,11 +34,7 @@ class CatalogTest(unittest.TestCase):
                     if domain in ("item", "enemy"):
                         self.assertTrue(entry.resource.references(entry.fields["texture"]))
                     if domain == "enemy":
-                        self.assertGreater(entry.value("max_health", 1), 0)
-                        self.assertGreater(entry.value("strength", 1), 0)
-                        self.assertGreaterEqual(entry.value("magic", 1), 0)
-                        self.assertGreaterEqual(entry.value("physical_defense"), 0)
-                        self.assertGreaterEqual(entry.value("magic_defense"), 0)
+                        self.assertIn(entry.value("role"), enum("EnemyRole").values())
                         self.assertGreaterEqual(entry.value("money_reward", 3), 0)
                         self.assertEqual(len(entry.entries("skills")), 1)
                         self.assertTrue(entry.resource.references(entry.fields["rig_scene"]))
@@ -50,6 +46,50 @@ class CatalogTest(unittest.TestCase):
                     if domain == "skill":
                         self.assertTrue(entry.entries("effects"))
                         self.assertTrue(entry.resource.references(entry.fields["icon_texture"]))
+        for aura in catalog("cosmetic", "aura_data.gd"):
+            with self.subTest(aura=str(aura.resource.path.relative_to(ROOT))):
+                self.assertTrue(aura.resource.references(aura.fields["texture"]))
+
+    def test_character_stats_and_starting_slots(self) -> None:
+        player = Content.read(ROOT / "game_data/player/player.tres")
+        characters = [player] + catalog("enemy", "enemy_data.gd")
+        for pet in catalog("skill", "pet_data.gd"):
+            characters.extend(pet.entries("actor") + pet.entries("upgrades"))
+        for character in characters:
+            with self.subTest(character=character.identity):
+                self.assertGreater(character.value("max_health", 1), 0)
+                self.assertGreater(character.value("strength", 1), 0)
+                self.assertGreaterEqual(character.value("magic", 1), 0)
+                self.assertGreaterEqual(character.value("physical_defense"), 0)
+                self.assertGreaterEqual(character.value("magic_defense"), 0)
+        self.assertGreaterEqual(player.value("money"), 0)
+        self.assertEqual(sum(slot.value("trigger", enum("SkillTrigger")["CORRECT_CHARGE"])
+                             == enum("SkillTrigger")["CORRECT_ANSWER"]
+                             for slot in player.entries("skill_slots")), 1,
+                         "Correct answers need exactly one ordinary attack")
+        for field in ("equipment_slots", "skill_slots"):
+            seen: set[str] = set()
+            for slot in player.entries(field):
+                with self.subTest(slot=slot.identity):
+                    self.assertTrue(slot.identity.strip())
+                    self.assertNotIn(slot.identity, seen)
+                    seen.add(slot.identity)
+                    if field == "equipment_slots":
+                        self.assertIn(slot.value("kind"), enum("EquipmentSlotKind").values())
+                        continue
+                    self.assertIn(slot.value("kind"), enum("SkillKind").values())
+                    trigger = slot.value("trigger", enum("SkillTrigger")["CORRECT_CHARGE"])
+                    self.assertIn(trigger, enum("SkillTrigger").values())
+                    self.assertGreater(slot.value("threshold", 1), 0)
+                    skill = slot.one("skill")
+                    if trigger == enum("SkillTrigger")["CORRECT_ANSWER"]:
+                        self.assertIsNotNone(skill, "The ordinary answer action needs its starting attack")
+                        self.assertTrue(skill.value("ordinary_attack", False))
+                        self.assertIsNone(skill.one("slot"))
+                    elif skill is not None:
+                        self.assertFalse(skill.value("ordinary_attack", False) or skill.value("pet_attack", False))
+                        self.assertIsNotNone(skill.one("slot"))
+                        self.assertEqual(skill.one("slot").value("kind"), slot.value("kind"))
 
     def test_skill_categories_and_pet_forms(self) -> None:
         kinds = enum("SkillKind")
@@ -67,6 +107,7 @@ class CatalogTest(unittest.TestCase):
                 if slot is not None:
                     self.assertIn(slot.value("kind"), kinds.values())
                     self.assertGreater(slot.value("threshold", 1), 0)
+                    self.assertIn(slot.value("trigger", enum("SkillTrigger")["CORRECT_CHARGE"]), enum("SkillTrigger").values())
                     self.assertFalse(skill.value("ordinary_attack", False))
                     if slot.value("kind") in (kinds["PET"], kinds["SUPPORT"]):
                         self.assertTrue(actions.isdisjoint(damage_kinds))
@@ -74,6 +115,9 @@ class CatalogTest(unittest.TestCase):
                         self.assertEqual(actions, {effect_kinds["SUMMON"]})
                     if slot.value("kind") == kinds["ATTACK"]:
                         self.assertTrue(actions & damage_kinds)
+                    if slot.value("kind") == kinds["SUPPORT"]:
+                        self.assertTrue(actions <= {effect_kinds[name] for name in
+                                                   ("HEAL", "CLEANSE", "SHIELD", "FREEZE", "MODIFY_STAT")})
                 pet = skill.one("pet")
                 summon = skill.one("enemy_summon")
                 if effect_kinds["SUMMON"] in actions:
@@ -83,16 +127,34 @@ class CatalogTest(unittest.TestCase):
                 if summon is not None:
                     self.assertIsNone(slot)
                     self.assertFalse(skill.value("ordinary_attack", False) or skill.value("pet_attack", False))
+                    self.assertGreaterEqual(summon.value("count", 1), 0)
                     self.assertTrue(summon.entries("variants"))
+                    for variant in summon.entries("variants"):
+                        self.assertNotEqual(variant.value("role"), enum("EnemyRole")["BOSS"])
                 if pet is not None:
+                    self.assertIsNotNone(slot)
                     self.assertEqual(slot.value("kind"), kinds["PET"])
-                    self.assertEqual(len(pet.entries("upgrades")), 2, pet.identity)
-                    self.assertTrue(pet.entries("final_form_effects"), pet.identity)
-                    for form in pet.entries("actor") + pet.entries("upgrades"):
-                        self.assertTrue(form.value("display_name", ""), form.identity)
-                        self.assertGreater(form.value("max_health", 1), 0, form.identity)
-                        self.assertEqual(len(form.entries("skills")), 1, form.identity)
-                        self.assertTrue(form.entries("skills")[0].value("pet_attack", False), form.identity)
+        for pet in catalog("skill", "pet_data.gd"):
+            with self.subTest(pet=pet.identity):
+                self.assertTrue(pet.identity.strip())
+                self.assertTrue(pet.value("display_name", "").strip())
+                self.assertEqual(len(pet.entries("actor")), 1)
+                self.assertEqual(len(pet.entries("upgrades")), 2)
+                self.assertTrue(pet.entries("final_form_effects"))
+                for effect in pet.entries("final_form_effects"):
+                    self.assertEqual(effect.value("target"), enum("Target", "game_data/skill_effect/skill_effect_data.gd")["PET"])
+                    if effect.value("kind") != effect_kinds["SHIELD"]:
+                        self.assertEqual(effect.value("kind"), effect_kinds["MODIFY_STAT"])
+                        self.assertEqual(effect.value("modifier_sign", -1), 1)
+                        self.assertGreater(effect.value("duration"), 0)
+                for form in pet.entries("actor") + pet.entries("upgrades"):
+                    self.assertTrue(form.value("display_name", "").strip(), form.identity)
+                    self.assertGreaterEqual(form.value("money_reward", 3), 0, form.identity)
+                    self.assertIn(form.value("role"), enum("EnemyRole").values(), form.identity)
+                    self.assertTrue(form.resource.references(form.fields["texture"]), form.identity)
+                    self.assertTrue(form.resource.references(form.fields["rig_scene"]), form.identity)
+                    self.assertEqual(len(form.entries("skills")), 1, form.identity)
+                    self.assertTrue(form.entries("skills")[0].value("pet_attack", False), form.identity)
 
     def test_effect_contracts(self) -> None:
         script = "game_data/skill_effect/skill_effect_data.gd"
@@ -111,8 +173,10 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn(target, (targets["DISTRIBUTED_OPPONENTS"], targets["WEAKEST_OPPONENTS"]))
                 self.assertIn(effect.value("damage_type"), enum("DamageType", script).values())
                 self.assertIn(effect.value("damage_symbol"), enum("DamageSymbol").values())
+                self.assertIn(effect.value("tick_sfx", enum("Sfx")["HIT"]), enum("Sfx").values())
                 magnitude = Decimal(effect.fields.get("magnitude", "1.0"))
                 duration = effect.value("duration")
+                self.assertTrue(magnitude.is_finite())
                 self.assertGreater(magnitude, 0)
                 self.assertEqual(magnitude * 10, (magnitude * 10).to_integral_value())
                 self.assertGreaterEqual(duration, -1)
@@ -141,6 +205,82 @@ class CatalogTest(unittest.TestCase):
                     self.assertIn(kind, (kinds["POISON"], kinds["BURN"]))
                 if effect.value("damage_symbol") != enum("DamageSymbol")["DEFAULT"]:
                     self.assertIn(kind, damage)
+
+    def test_campaign_lessons_and_rewards(self) -> None:
+        campaign = Content.read(ROOT / "game_data/campaign/main_campaign.tres")
+        self.assertTrue(campaign.identity.strip())
+        self.assertTrue(campaign.value("title", "").strip())
+        self.assertTrue(campaign.entries("zones"))
+        zone_ids: set[str] = set()
+        level_ids: set[str] = set()
+        rewards: set[tuple[str, str]] = set()
+        for zone in campaign.entries("zones"):
+            with self.subTest(zone=zone.identity):
+                self.assertTrue(zone.identity.strip())
+                self.assertNotIn(zone.identity, zone_ids)
+                zone_ids.add(zone.identity)
+                self.assertTrue(zone.resource.references(zone.fields["particle_texture"]))
+                levels = zone.entries("levels")
+                self.assertTrue(levels)
+                if any(level.value("is_boss", False) for level in levels):
+                    self.assertTrue(any(not level.value("is_boss", False) for level in levels),
+                                    "Boss review needs ordinary lessons in its zone")
+                for level in levels:
+                    with self.subTest(level=level.identity):
+                        self.assertTrue(level.identity.strip())
+                        self.assertNotIn(level.identity, level_ids)
+                        level_ids.add(level.identity)
+                        self.assertTrue(level.value("display_name", "").strip())
+                        self.assertTrue(level.resource.references(level.fields["background_texture"]))
+                        self.assertTrue(level.entries("waves"))
+                        if level.value("is_boss", False):
+                            self.assertIsNone(level.one("topic"))
+                        else:
+                            self.assertIsNotNone(level.one("topic"))
+                        reward = level.one("gold_reward")
+                        if reward is not None:
+                            self.assertIn(reward.schema, ("item_data.gd", "skill_data.gd"))
+                            self.assertTrue(reward.identity.strip())
+                            key = (reward.schema, reward.identity)
+                            self.assertNotIn(key, rewards, "A reward needs one unambiguous unlock source")
+                            rewards.add(key)
+
+    def test_map_reaches_each_lesson_in_campaign_order(self) -> None:
+        from .equipment_fit_test import nodes, vector
+
+        path = ROOT / "levels/world/world_map.tscn"
+        world = TextResource.read(path)
+        external, scene_nodes = nodes(path)
+        canvas_name, canvas = next((name, fields) for name, fields in scene_nodes.items()
+                                   if fields.get("script") is not None
+                                   and external[world.references(fields["script"])[0][1]]
+                                   == ROOT / "components/ui/map/ui_map_canvas.gd")
+        campaign = Content(*world.resolve(world.references(canvas["campaign"])[0]))
+        expected_zones = {zone.identity for zone in campaign.entries("zones")}
+        seen_zones: set[str] = set()
+        for header in re.findall(r'(?m)^\[node ([^\n]+)\]', path.read_text(encoding="utf-8")):
+            if f'parent="{canvas_name}"' not in header:
+                continue
+            instance = re.search(r'instance=(ExtResource\("[^"\n]+"\))', header)
+            if instance is None:
+                continue
+            island = Content(*world.resolve(world.references(instance[1])[0]))
+            if island.schema != "ui_map_island.gd":
+                continue
+            zone = island.one("zone")
+            with self.subTest(island=str(island.resource.path.relative_to(ROOT))):
+                self.assertIsNotNone(zone)
+                self.assertIn(zone.identity, expected_zones)
+                self.assertNotIn(zone.identity, seen_zones, "An island must occur only once on the route")
+                seen_zones.add(zone.identity)
+                points = island.entries("points")
+                self.assertEqual([point.one("level").identity for point in points],
+                                 [level.identity for level in zone.entries("levels")],
+                                 "Each lesson needs a reachable marker in campaign order")
+                positions = [vector(point.fields["position"]).real for point in points]
+                self.assertTrue(all(left < right for left, right in zip(positions, positions[1:])),
+                                "The route must progress from left to right, ending at the boss")
+        self.assertEqual(seen_zones, expected_zones, "Every campaign island needs a route on the map")
 
     def test_starting_loadout_and_reward_assignments(self) -> None:
         player = Content.read(ROOT / "game_data/player/player.tres")

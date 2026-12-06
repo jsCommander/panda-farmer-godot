@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import configparser
 import hashlib
 import io
 import importlib.util
@@ -19,6 +20,8 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+import build_android as android
+
 SPEC = importlib.util.spec_from_file_location("publish_fd", ROOT / "publish_fd.py")
 publisher = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(publisher)
@@ -80,7 +83,11 @@ class PublisherTest(unittest.TestCase):
         self.assertEqual(config["repo_description"], "Android apps by jscommander")
         self.assertEqual(config["application_id"], "io.github.jscommander.panda")
         self.assertIn(f'package/unique_name="{config["application_id"]}"', (ROOT / "export_presets.cfg").read_text())
-        self.assertEqual(metadata["Name"], "Panda · Learning Battle")
+        project: configparser.ConfigParser = configparser.ConfigParser(interpolation=None)
+        project.read_string("[godot]\n" + (ROOT / "project.godot").read_text(encoding="utf-8"))
+        app_name: str = json.loads(project["application"]["config/name"])
+        self.assertEqual(metadata["Name"], app_name)
+        self.assertEqual(android.android_app_name(ROOT), app_name)
         self.assertNotIn("отладоч", metadata["Description"].lower())
         self.assertTrue((ROOT / "fdroid/.gdignore").exists())
         self.assertTrue((ROOT / "fdroid/icon.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))

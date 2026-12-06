@@ -30,6 +30,7 @@ class RuStoreTest(unittest.TestCase):
         self.path: str = "/public/v1/application/org.example.panda/version"
         self.active: dict = {"versionId": 10, "versionCode": 1, "versionStatus": "ACTIVE", "publishType": "MANUAL"}
         self.draft: dict = {"versionId": 11, "versionCode": 2, "versionStatus": "DRAFT", "publishType": "MANUAL"}
+        self.enterContext(patch.object(publisher, "android_app_name", return_value="Учимся с лисой"))
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
@@ -113,7 +114,7 @@ class RuStoreTest(unittest.TestCase):
         with patch("sys.stdout", new_callable=io.StringIO) as output:
             publisher.upload_release(client, self.path, args, [self.active], 2)
         self.assertEqual(client.request.call_args_list[0].args,
-                         ("POST", self.path, {"publishType": "MANUAL", "partialValue": 100, "moderInfo": "Обучающая игра"}))
+                         ("POST", self.path, {"appName": "Учимся с лисой", "publishType": "MANUAL", "partialValue": 100, "moderInfo": "Обучающая игра"}))
         self.assertEqual(client.request.call_args_list[1].args,
                          ("POST", self.path + "/11/apk?isMainApk=true&servicesType=Unknown"))
         self.assertEqual(client.request.call_count, 2)

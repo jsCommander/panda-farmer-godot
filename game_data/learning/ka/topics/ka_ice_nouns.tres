@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.ice_nouns_snow"
+text = "снег"
+correct_answer = "თოვლი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.ice_nouns_ice"
+text = "лёд"
+correct_answer = "ყინული"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.ice_nouns_seal"
+text = "тюлень"
+correct_answer = "სელაპი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.ice_nouns_walrus"
+text = "морж"
+correct_answer = "ლომვეშაპი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.ice_nouns_arctic_fox"
+text = "песец"
+correct_answer = "ყარსაღი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.ice_nouns_resort"
+text = "курорт"
+correct_answer = "კურორტი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.ice_nouns_hotel"
+text = "отель"
+correct_answer = "სასტუმრო"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.ice_nouns_tourist"
+text = "турист"
+correct_answer = "ტურისტი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.ice_nouns_beach"
+text = "пляж"
+correct_answer = "პლაჟი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.ice_nouns_pool"
+text = "бассейн"
+correct_answer = "აუზი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.ice_nouns_towel"
+text = "полотенце"
+correct_answer = "პირსახოცი"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.ice_nouns_sun_lounger"
+text = "лежак"
+correct_answer = "შეზლონგი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.ice_nouns_parasol"
+text = "пляжный зонт"
+correct_answer = "პლაჟის ქოლგა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.ice_nouns_slippers"
+text = "шлёпанцы"
+correct_answer = "ჩუსტები"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.ice_nouns_sunglasses"
+text = "солнцезащитные очки"
+correct_answer = "მზის სათვალე"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.ice_nouns_wristband"
+text = "браслет"
+correct_answer = "სამაჯური"
+[resource]
+script = ExtResource("data")
+id = "ka_ice_nouns"
+title = "Слова зимнего курорта"
+tags = Array[int]([10, 1])
+description = "Грузинские названия курортных вещей, северных зверей и зимней погоды."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

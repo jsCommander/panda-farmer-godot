@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.lava_nouns_volcano"
+text = "вулкан"
+correct_answer = "ვულკანი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.lava_nouns_lava"
+text = "лава"
+correct_answer = "ლავა"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.lava_nouns_magma"
+text = "магма"
+correct_answer = "მაგმა"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.lava_nouns_crater"
+text = "кратер"
+correct_answer = "კრატერი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.lava_nouns_ash"
+text = "пепел"
+correct_answer = "ფერფლი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.lava_nouns_basalt"
+text = "базальт"
+correct_answer = "ბაზალტი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.lava_nouns_coal"
+text = "уголь"
+correct_answer = "ქვანახშირი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.lava_nouns_flame"
+text = "пламя"
+correct_answer = "ალი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.lava_nouns_spark"
+text = "искра"
+correct_answer = "ნაპერწკალი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.lava_nouns_smoke"
+text = "дым"
+correct_answer = "კვამლი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.lava_nouns_stone"
+text = "камень"
+correct_answer = "ქვა"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.lava_nouns_heat"
+text = "жар"
+correct_answer = "სიცხე"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.lava_nouns_crack"
+text = "трещина"
+correct_answer = "ბზარი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.lava_nouns_mountain"
+text = "гора"
+correct_answer = "მთა"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.lava_nouns_ground"
+text = "земля"
+correct_answer = "მიწა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.lava_nouns_light"
+text = "свет"
+correct_answer = "სინათლე"
+[resource]
+script = ExtResource("topic")
+id = "ka_lava_nouns"
+title = "У подножия вулкана"
+tags = Array[int]([10, 1])
+description = "Учи грузинские названия вулканического острова: лава, магма, кратер, пепел, базальт и искры."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.district_quiz_bench"
+text = "На чём пацаны сидят у подъезда, если не на кортах?"
+correct_answer = "სკამზე"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.district_quiz_seeds"
+text = "Что кореш щёлкает из бумажного кулька?"
+correct_answer = "მზესუმზირას"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.district_quiz_pigeon"
+text = "Какая серая птица воркует и клюёт крошки во дворе?"
+correct_answer = "მტრედი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.district_quiz_thermos"
+text = "В чём чай для своих дольше остаётся горячим?"
+correct_answer = "თერმოსში"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.district_quiz_tracksuit"
+text = "Куртка и штаны для спорта вместе — это какой прикид?"
+correct_answer = "სპორტული კოსტიუმი"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.district_quiz_snow"
+text = "Что тает у панелек и превращается в воду?"
+correct_answer = "თოვლი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.district_quiz_garage"
+text = "Где кореш хранит машину за большими воротами?"
+correct_answer = "ავტოფარეხში"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.district_quiz_puddle"
+text = "Куда лучше не наступать новыми кроссами после оттепели?"
+correct_answer = "გუბეში"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.district_quiz_cap"
+text = "Какой головной убор с козырьком носит старший двора?"
+correct_answer = "კეპი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.district_quiz_ball"
+text = "Что пацаны пинают в ворота на площадке?"
+correct_answer = "ბურთს"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.district_quiz_bin"
+text = "Куда культурный пацан выбросит шелуху, а не под лавку?"
+correct_answer = "ურნაში"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.district_quiz_friend"
+text = "Как по-грузински назвать кореша, который тебя выручил?"
+correct_answer = "მეგობარი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.district_quiz_ice"
+text = "Чем становится вода в луже на сильном морозе?"
+correct_answer = "ყინულად"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.district_quiz_fence"
+text = "Что ограждает дворовую площадку по краям?"
+correct_answer = "ღობე"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.district_quiz_key"
+text = "Чем кореш открывает замок гаража?"
+correct_answer = "გასაღებით"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.district_quiz_sneakers"
+text = "Какую спортивную обувь пацаны называют кроссами?"
+correct_answer = "ბოტასები"
+[resource]
+script = ExtResource("topic")
+id = "ka_district_quiz"
+title = "Тёрки у подъезда"
+tags = Array[int]([10, 7, 8])
+description = "Дворовые вопросы про корешей, прикид, семки, голубей и зимнюю слякоть. Выбирай грузинский ответ."
+instruction = "Выбери ответ на грузинском"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

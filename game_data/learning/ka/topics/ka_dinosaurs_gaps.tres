@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_egg"
+text = "Детёныш динозавра вылупляется из ___."
+correct_answer = "კვერცხი"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_tail"
+text = "Позади тела динозавр раскачивает длинный ___."
+correct_answer = "კუდი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_horns"
+text = "На голове трицератопса растут три ___."
+correct_answer = "რქები"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_bones"
+text = "Скелет состоит из ___."
+correct_answer = "ძვლები"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_teeth"
+text = "Хищник кусает добычу острыми ___."
+correct_answer = "კბილები"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_leaves"
+text = "Травоядный динозавр объедает с веток зелёные ___."
+correct_answer = "ფოთლები"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_dumbbells"
+text = "Раптор поднимает две небольшие ___. Выбери снаряды для рук."
+correct_answer = "ჰანტელები"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_coach"
+text = "Упражнение динозаврам объясняет ___. Выбери человека, который тренирует."
+correct_answer = "მწვრთნელი"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_whistle"
+text = "Тренер дует в ___. Выбери предмет для звукового сигнала."
+correct_answer = "სასტვენი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_water"
+text = "После тренировки я пью ___. Выбери напиток без добавок."
+correct_answer = "წყალი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_shirt"
+text = "Рогатик носит чёрную ___. Выбери одежду для верхней части тела."
+correct_answer = "მაისური"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_repetitions"
+text = "Тренер считает десять ___. Выбери название повторов упражнения."
+correct_answer = "გამეორებები"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_belt"
+text = "На талии динозавр застёгивает спортивный ___."
+correct_answer = "ქამარი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_towel"
+text = "После умывания я вытираю лицо чистым ___."
+correct_answer = "პირსახოცი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_barbell"
+text = "Динозавр поднимает тяжёлую ___. Выбери длинный гриф с грузами."
+correct_answer = "შტანგა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.dinosaurs_gaps_gym_muscles"
+text = "Сильный динозавр напрягает ___. Именно они помогают ему поднимать тяжести."
+correct_answer = "კუნთები"
+[resource]
+script = ExtResource("data")
+id = "ka_dinosaurs_gaps"
+title = "Дневник качалки"
+tags = Array[int]([10, 4])
+description = "Читай русские предложения о динозаврах и тренировке. Выбирай грузинское слово для пропуска."
+instruction = "Заполни пропуск грузинским словом"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

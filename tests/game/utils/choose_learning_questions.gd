@@ -75,6 +75,7 @@ func _run() -> void:
 			var ocean: ZoneData = _zone("ocean", [sea])
 			var campaign: CampaignData = CampaignData.new()
 			campaign.zones = [forest, ocean]
+			campaign.learning_course.topics = {fruit.id: fruit, food.id: food, sea.id: sea}
 			var ordinary: Dictionary[LearningQuestion, LearningTopic] = campaign.learning_questions(forest.levels[0])
 			tests.check(ordinary.size() == 3 and ordinary.keys() == fruit.questions
 				and ordinary.values().all(func(source: LearningTopic) -> bool: return source == fruit),
@@ -106,6 +107,36 @@ func _run() -> void:
 			mixed.clear()
 			tests.check(campaign.learning_questions(boss).size() == 5 and fruit.questions.size() == 3,
 				"A returned runtime pool can be changed without mutating the authored topic resources")
+		)
+
+		await tests.it("uses course bindings without substituting untranslated lessons", func() -> void:
+			var source: LearningTopic = _topic("words_slot", ["source_a", "source_b", "source_c"])
+			var future: LearningTopic = _topic("future_slot", ["future_a", "future_b", "future_c"])
+			var english: LearningTopic = _topic("english_words", ["apple", "pear", "plum"])
+			var georgian: LearningTopic = _topic("georgian_words", ["ვაშლი", "მსხალი", "ქლიავი"])
+			var en: LearningCourse = LearningCourse.new()
+			en.id = "en"
+			en.topics = {source.id: english}
+			var ka: LearningCourse = LearningCourse.new()
+			ka.id = "ka"
+			ka.topics = {source.id: georgian}
+			var first: ZoneData = _zone("first", [source])
+			var next: ZoneData = _zone("next", [future])
+			var campaign: CampaignData = CampaignData.new()
+			campaign.zones = [first, next]
+			campaign.level_ratings[first.levels.back().id] = Constants.LevelState.COMPLETED
+			for course: LearningCourse in [en, ka]:
+				campaign.learning_course = course
+				var topic: LearningTopic = course.topics[source.id]
+				tests.check(campaign.learning_topic(first.levels[0]) == topic
+					and campaign.learning_questions(first.levels[0]).keys() == topic.questions
+					and campaign.learning_questions(first.levels.back()).keys() == topic.questions,
+					"Both a lesson and its boss use the chosen course's binding rather than the campaign's source questions")
+				tests.check(campaign.learning_topic(next.levels[0]) == null
+					and campaign.learning_questions(next.levels[0]).is_empty()
+					and not campaign.is_zone_unlocked(1)
+					and campaign.level_state(next.levels[0].id) == Constants.LevelState.LOCKED,
+					"A missing binding closes the untranslated island for any course, including English")
 		)
 
 		await tests.it("shares history by stable question ID", func() -> void:
@@ -229,6 +260,7 @@ func _run() -> void:
 			var campaign: CampaignData = CampaignData.new()
 			var zone: ZoneData = _zone("forest", [current, old])
 			campaign.zones = [zone]
+			campaign.learning_course.topics = {current.id: current, old.id: old}
 			var pool: Dictionary[LearningQuestion, LearningTopic] = campaign.learning_questions(zone.levels.back())
 			var picker: QuestionPicker = QuestionPicker.new(pool, {"question_progress": progress}, true, _rng())
 			pool.clear()
@@ -341,7 +373,9 @@ func _zone(id: String, topics: Array[LearningTopic]) -> ZoneData:
 func _pool(topic: LearningTopic) -> Dictionary[LearningQuestion, LearningTopic]:
 	var level: CampaignLevelData = CampaignLevelData.new()
 	level.topic = topic
-	return CampaignData.new().learning_questions(level)
+	var campaign: CampaignData = CampaignData.new()
+	campaign.learning_course.topics = {topic.id: topic}
+	return campaign.learning_questions(level)
 
 
 func _topic(id: String, question_ids: Array[String]) -> LearningTopic:

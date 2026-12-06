@@ -30,11 +30,12 @@ class TextResource:
             attributes = dict(re.findall(r'(\w+)="([^"\n]*)"', header))
             if header.startswith("ext_resource "):
                 external[attributes["id"]] = ROOT / attributes["path"].removeprefix("res://")
-            elif header == "resource" or header.startswith("sub_resource "):
-                key = "" if header == "resource" else attributes["id"]
+            elif header == "resource" or header.startswith("sub_resource ") \
+                    or (header.startswith("node ") and "parent" not in attributes):
+                key = attributes["id"] if header.startswith("sub_resource ") else ""
                 sections[key] = dict(re.findall(r'(?m)^(\w+) = ("(?:\\.|[^"\\])*"|[^\n]*)', body))
         if "" not in sections:
-            raise ValueError(f"{path}: missing [resource]")
+            raise ValueError(f"{path}: missing Resource or scene root")
         return cls(path, external, sections)
 
     def resolve(self, reference: tuple[str, str]) -> tuple[TextResource, dict[str, str]]:
@@ -124,10 +125,11 @@ class ResourceChecksTest(unittest.TestCase):
                                             f"{path.stem}: support needs two non-support companions")
 
     def test_answers(self) -> None:
-        from .authored_data import enum
+        from .authored_data import catalog, enum
 
         allowed_tags = enum("LearningTag")
-        paths = sorted((ROOT / "game_data/learning/topics").glob("*.tres"))
+        paths = [entry.resource.path for entry in catalog("learning", "learning_topic.gd")]
+        catalog_ids = {TextResource.read(path).sections[""]["id"] for path in paths}
         self.assertTrue(paths, "No learning topics found")
         for path in paths:
             resource = TextResource.read(path)
@@ -139,7 +141,7 @@ class ResourceChecksTest(unittest.TestCase):
             self.assertEqual(len(tags), len(set(tags)), f"{path}: duplicate tags")
             questions = resource.references(topic["questions"])
             self.assertGreaterEqual(len(questions), 3, f"{path}: insufficient questions")
-            # History is scoped by topic; the same knowledge ID may occur in another topic.
+            # A knowledge ID may recur across topics; each course owns its history.
             identities: set[str] = set()
             texts: set[str] = set()
             answers: set[str] = set()
@@ -155,12 +157,67 @@ class ResourceChecksTest(unittest.TestCase):
                     self.assertNotIn(text.lower(), texts, f"{identity}: repeated question text")
                     texts.add(text.lower())
                     if allowed_tags["WORDS_IN_CONTEXT"] in tags:
-                        self.assertNotRegex(text, "[A-Za-z]", f"{identity}: context prompt must be Russian")
+                        self.assertNotRegex(text, "[A-Za-zა-ჰ]", f"{identity}: context prompt must be Russian")
                     answer = json.loads(question["correct_answer"])
                     answers.add(answer.strip().lower())
                     self.assertTrue(1 <= len(answer.split()) <= 3, f"{identity}: answer must have 1–3 words: {answer}")
-                    self.assertNotRegex(answer, r"[А-Яа-яЁё]|\.\.\.|…", f"{identity}: English/numeric answers must be complete")
+                    self.assertNotRegex(answer, r"[А-Яа-яЁё]|\.\.\.|…", f"{identity}: course-language/numeric answers must be complete")
+                    if allowed_tags["GEORGIAN"] in tags:
+                        self.assertRegex(answer, r"[ა-ჰ]", f"{identity}: Georgian answers must use Georgian letters")
+                        self.assertNotRegex(answer, r"[A-Za-z]", f"{identity}: Georgian answers cannot fall back to English")
             self.assertGreaterEqual(len(answers), 3, f"{path}: need three distinct answer choices")
+
+        campaign = TextResource.read(ROOT / "game_data/campaign/main_campaign.tres")
+        slots: dict[str, dict[str, str]] = {}
+        for zone_reference in campaign.references(campaign.sections[""]["zones"]):
+            zone_resource, zone = campaign.resolve(zone_reference)
+            for level_reference in zone_resource.references(zone["levels"]):
+                level_resource, level = zone_resource.resolve(level_reference)
+                if level.get("is_boss") == "true":
+                    continue
+                _, topic = level_resource.resolve(level_resource.references(level["topic"])[0])
+                identity = json.loads(topic["id"])
+                slots[identity] = topic
+        course_ids: set[str] = set()
+        for entry in catalog("learning", "learning_course.gd"):
+            path = entry.resource.path
+            resource = TextResource.read(path)
+            course = resource.sections[""]
+            identity = json.loads(course["id"])
+            self.assertNotIn(identity, course_ids, f"{path}: duplicate course identity")
+            course_ids.add(identity)
+            self.assertTrue(json.loads(course["title"]).strip(), f"{path}: course needs a visible name")
+            self.assertIn("answer_font", course, f"{path}: course needs an explicit font for answer text")
+            self.assertEqual(len(resource.references(course["answer_font"])), 1,
+                             f"{path}: course needs one font Resource for answer text")
+            bindings = re.findall(r'"([^"\n]+)": (ExtResource|SubResource)\("([^"\n]+)"\)', path.read_text(encoding="utf-8"))
+            bound: set[str] = set()
+            for slot, kind, reference in bindings:
+                self.assertIn(slot, slots, f"{path}: unknown campaign lesson slot {slot}")
+                self.assertNotIn(slot, bound, f"{path}: repeated lesson binding {slot}")
+                bound.add(slot)
+                topic_resource, topic = resource.resolve((kind, reference))
+                self.assertIn(topic["id"], catalog_ids,
+                              f"{path}: bound topic must belong to the learning catalog")
+                self.assertTrue(topic_resource.path.is_relative_to(path.parent / "topics"),
+                                f"{path}: all learning content belongs beside its course")
+                tags = {int(value) for value in re.findall(r"\d+", topic["tags"])}
+                if identity == "ka":
+                    self.assertFalse(tags & {allowed_tags["MATH"], allowed_tags["COUNTING"]},
+                                     f"{path}: Georgian lessons must teach language, not arithmetic")
+                if allowed_tags["MATH"] not in tags:
+                    language_tag = {"en": "ENGLISH", "ka": "GEORGIAN"}[identity]
+                    self.assertIn(allowed_tags[language_tag], tags, f"{path}: {slot} uses the wrong language")
+                    self.assertNotIn(allowed_tags["ENGLISH" if identity == "ka" else "GEORGIAN"], tags,
+                                     f"{path}: {slot} mixes learning languages")
+                    if identity == "ka":
+                        for question_reference in topic_resource.references(topic["questions"]):
+                            question = topic_resource.resolve(question_reference)[1]
+                            self.assertNotIn("английск", json.loads(question["text"]).lower(),
+                                             f"{path}: {slot} still asks for an English word")
+            self.assertEqual(bound, set(slots), f"{path}: every island needs all lessons and complete boss review")
+        self.assertIn("en", course_ids, "Existing saves need the original English course")
+        self.assertIn("ka", course_ids, "The Georgian course must be available")
 
     def test_pets(self) -> None:
         from PIL import Image

@@ -15,48 +15,11 @@ class_name CampaignData extends BaseGameData
 @export var level_ratings: Dictionary[String, Constants.LevelState] = {}
 @export var last_level_id: String = ""
 
+# --- State ---
+
+var learning_course: LearningCourse = LearningCourse.new()
+
 # --- Public ---
-
-func validate() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if zones.is_empty():
-		errors.append("Campaign must contain zones.")
-	var ids: Dictionary[String, bool] = {}
-	var level_ids: Dictionary[String, bool] = {}
-	var unlocks: Dictionary[String, bool] = {}
-	for zone: ZoneData in zones:
-		if zone == null or zone.id.is_empty():
-			errors.append("Zone requires an id.")
-			continue
-		if ids.has(zone.id):
-			errors.append("Duplicate zone: %s" % zone.id)
-		ids[zone.id] = true
-		if zone.particle_texture == null:
-			errors.append("Zone requires a reveal particle texture: %s" % zone.id)
-		if zone.levels.is_empty():
-			errors.append("Zone requires levels: %s" % zone.id)
-		for level: CampaignLevelData in zone.levels:
-			if level == null or level.id.is_empty():
-				errors.append("Level requires an id.")
-				continue
-			if level_ids.has(level.id):
-				errors.append("Duplicate level: %s" % level.id)
-			level_ids[level.id] = true
-			if level.display_name.is_empty():
-				errors.append("Level needs a title: %s" % level.id)
-			for content: BaseGameData in level.all_unlocks():
-				if content == null or not (content is ItemData or content is SkillData) or content.id.is_empty():
-					errors.append("Level unlocks must be items or skills with an id: " + level.id)
-					continue
-				var key: String = ("item:" if content is ItemData else "skill:") + content.id
-				if unlocks.has(key):
-					errors.append("Duplicate content unlock: " + key)
-				unlocks[key] = true
-			errors.append_array(level.validate())
-			if level.is_boss and learning_questions(level).is_empty():
-				errors.append("Boss requires ordinary levels with learning topics in its zone: " + level.id)
-	return errors
-
 
 func all_levels() -> Array[CampaignLevelData]:
 	var result: Array[CampaignLevelData] = []
@@ -65,22 +28,36 @@ func all_levels() -> Array[CampaignLevelData]:
 	return result
 
 
+func learning_topic(level: CampaignLevelData) -> LearningTopic:
+	return learning_course.topic_for(level.topic)
+
+
+func has_zone_lessons(zone: ZoneData) -> bool:
+	for level: CampaignLevelData in zone.levels:
+		if not level.is_boss and learning_topic(level) == null:
+			return false
+	return true
+
+
 func learning_questions(level: CampaignLevelData) -> Dictionary[LearningQuestion, LearningTopic]:
 	var result: Dictionary[LearningQuestion, LearningTopic] = {}
 	if level == null:
 		return result
 	var topics: Array[LearningTopic] = []
 	if not level.is_boss:
-		if level.topic != null:
-			topics.append(level.topic)
+		var topic: LearningTopic = learning_topic(level)
+		if topic != null:
+			topics.append(topic)
 	else:
 		for zone: ZoneData in zones:
 			if not zone.levels.any(func(candidate: CampaignLevelData) -> bool:
 				return candidate != null and candidate.id == level.id):
 				continue
 			for source: CampaignLevelData in zone.levels:
-				if source != null and not source.is_boss and source.topic != null:
-					topics.append(source.topic)
+				if source != null and not source.is_boss:
+					var topic: LearningTopic = learning_topic(source)
+					if topic != null:
+						topics.append(topic)
 			break
 	var seen: Dictionary[String, bool] = {}
 	for topic: LearningTopic in topics:
@@ -96,6 +73,7 @@ func create_state() -> CampaignData:
 	result.id = id
 	result.title = title
 	result.zones = zones.duplicate()
+	result.learning_course = learning_course
 	result.visited_zone_ids = visited_zone_ids.duplicate()
 	result.pending_zone_reveal_ids = pending_zone_reveal_ids.duplicate()
 	result.encountered_enemy_ids = encountered_enemy_ids.duplicate()
@@ -197,7 +175,7 @@ func is_content_unlocked(content: BaseGameData) -> bool:
 
 
 func is_zone_unlocked(index: int) -> bool:
-	return CampaignBalance.is_zone_unlocked(index, zones, level_ratings)
+	return has_zone_lessons(zones[index]) and CampaignBalance.is_zone_unlocked(index, zones, level_ratings)
 
 
 func completed_levels(zone: ZoneData) -> int:
@@ -213,6 +191,10 @@ func is_level_unlocked(id_to_find: String) -> bool:
 
 
 func level_state(level_id: String) -> Constants.LevelState:
+	for zone: ZoneData in zones:
+		for level: CampaignLevelData in zone.levels:
+			if level.id == level_id and not has_zone_lessons(zone):
+				return Constants.LevelState.LOCKED
 	return CampaignBalance.level_state(level_id, zones, level_ratings)
 
 

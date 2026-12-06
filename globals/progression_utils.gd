@@ -15,7 +15,8 @@ static func source_text(content: BaseGameData, campaign: CampaignData) -> String
 	var rule: Dictionary = requirement(content, campaign)
 	if rule.is_empty():
 		return "Доступно с начала путешествия"
-	return "%s → %s → кубок" % [rule.zone.display_name, rule.level.display_name]
+	return "%s → %s → кубок" % [rule.zone.display_name,
+		LearningText.level_title(rule.level, campaign.learning_topic(rule.level))]
 
 
 static func unlock_text(content: BaseGameData, campaign: CampaignData) -> String:
@@ -23,7 +24,8 @@ static func unlock_text(content: BaseGameData, campaign: CampaignData) -> String
 	if rule.is_empty():
 		return ""
 	return "Получи кубок за «%s» (%s): не менее %s%% верных ответов и победа." % [
-		rule.level.display_name, rule.zone.display_name, percent(BattleBalance.GOLD_ACCURACY)]
+		LearningText.level_title(rule.level, campaign.learning_topic(rule.level)),
+		rule.zone.display_name, percent(BattleBalance.GOLD_ACCURACY)]
 
 
 static func zone_id(content: BaseGameData, campaign: CampaignData) -> String:

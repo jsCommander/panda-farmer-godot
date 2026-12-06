@@ -25,22 +25,3 @@ class_name ItemData extends BaseGameData
 var price: int:
 	get:
 		return ItemPricing.price(health_bonus, strength_bonus, magic_bonus, physical_defense_bonus, magic_defense_bonus)
-
-# --- Public ---
-
-func validate() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if id.is_empty() or texture == null:
-		errors.append("Item requires id and texture.")
-	if display_name.strip_edges().is_empty() or description.strip_edges().is_empty():
-		errors.append("Item requires a display name and description: " + id)
-	if not Constants.Rarity.values().has(rarity):
-		errors.append("Unknown item rarity: " + id)
-	for archetype: Constants.BuildArchetype in archetypes:
-		if not Constants.BuildArchetype.values().has(archetype) or archetypes.count(archetype) != 1:
-			errors.append("Invalid or duplicate item archetype: " + id)
-	if not Constants.EquipmentSlotKind.values().has(slot):
-		errors.append("Unknown equipment slot kind.")
-	if strength_bonus < 0 or physical_defense_bonus < 0 or magic_defense_bonus < 0 or health_bonus < 0 or magic_bonus < 0:
-		errors.append("Equipment stats and requirements must be nonnegative.")
-	return errors

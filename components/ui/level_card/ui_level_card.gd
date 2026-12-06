@@ -88,10 +88,10 @@ func _refresh() -> void:
 func _show_level() -> void:
 	var state: Constants.LevelState = PD.campaign.level_state(_level.id)
 	var unlocked: bool = state != Constants.LevelState.LOCKED
-	level_title.text = _level.display_name
+	var topic: LearningTopic = PD.campaign.learning_topic(_level)
+	level_title.text = LearningText.level_title(_level, topic)
 	learning_title.text = ""
 	learning_summary.text = ""
-	var topic: LearningTopic = _level.topic
 	var tags: Array[Constants.LearningTag] = []
 	if topic != null:
 		learning_title.text = topic.title
@@ -99,9 +99,9 @@ func _show_level() -> void:
 		tags = topic.tags
 	elif _level.is_boss:
 		learning_title.text = "Повторение тем зоны"
-		learning_summary.text = "Случайные вопросы из всех тем этой зоны: вспоминай слова, решай примеры и отвечай на вопросы."
+		learning_summary.text = "Случайные вопросы из всех тем этой зоны. Повтори пройденный материал выбранного курса."
 		tags = [Constants.LearningTag.REVIEW]
-	learning_title.visible = not learning_title.text.is_empty() and learning_title.text != _level.display_name
+	learning_title.visible = not learning_title.text.is_empty() and learning_title.text != level_title.text
 	learning_summary.visible = not learning_summary.text.is_empty()
 	topic_tags.visible = not tags.is_empty()
 	_set_tags(tags)
@@ -117,7 +117,7 @@ func _show_level() -> void:
 	var zone: ZoneData = DR.zone_for_level(_level.id)
 	var previous: CampaignLevelData = zone.levels[zone.levels.find(_level) - 1]
 	unlock_alert.configure(UIAlert.Kind.WARNING, "Уровень закрыт",
-		"Сначала пройди «%s»." % previous.display_name)
+		"Сначала пройди «%s»." % LearningText.level_title(previous, PD.campaign.learning_topic(previous)))
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
@@ -132,6 +132,10 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	rewards_section.hide()
 	play_button.hide()
 	play_button.disabled = true
+	if not PD.campaign.has_zone_lessons(zone):
+		unlock_alert.configure(UIAlert.Kind.WARNING, "Продолжение курса готовится",
+			"Для этого острова ещё нет заданий на выбранном языке. Пройденное сохранится.")
+		return
 	var prerequisite: ZoneData = PD.campaign.incomplete_zone_before(PD.campaign.zones.find(zone))
 	var requirement: String = "Пройди предыдущие зоны."
 	if prerequisite != null:

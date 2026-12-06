@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_cthulhu"
+text = "Ктулху в этой игре — реальное животное или вымышленное существо?"
+correct_answer = "გამოგონილი არსება"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_mimic"
+text = "Что есть у игрового сундука-мимика, чего нет у обычного сундука?"
+correct_answer = "კბილები და ფეხები"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_octopus"
+text = "Сколько рук у настоящего осьминога?"
+correct_answer = "რვა"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_bat"
+text = "К какой группе животных относится летучая мышь?"
+correct_answer = "ძუძუმწოვრები"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_feathers"
+text = "Чем покрыты крылья большинства птиц?"
+correct_answer = "ბუმბულით"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_snail"
+text = "Как движется улитка по поверхности?"
+correct_answer = "დაცოცავს"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_gills"
+text = "Чем большинство рыб дышит под водой?"
+correct_answer = "ლაყუჩებით"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_nocturnal"
+text = "Когда обычно активны ночные животные?"
+correct_answer = "ღამით"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_fence"
+text = "Что помогает сохранять ограда между посетителями и животными в зоопарке?"
+correct_answer = "უსაფრთხო მანძილს"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_feed"
+text = "В зоопарке есть специальный корм. При каком условии его можно дать животным?"
+correct_answer = "მხოლოდ ნებართვით"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_reach"
+text = "Что делать, если хочется протянуть руку через решётку к незнакомому животному?"
+correct_answer = "ხელები გარეთ დატოვე"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_noise"
+text = "Как лучше вести себя рядом с отдыхающими животными?"
+correct_answer = "მშვიდად და ჩუმად"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_gate"
+text = "Ты заметил открытые служебные ворота вольера. Останься подальше. Кому сообщить?"
+correct_answer = "მომვლელს"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_hands"
+text = "Что нужно сделать после разрешённого контакта с животными?"
+correct_answer = "დაიბანე ხელები"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_sign"
+text = "О правилах вольера можно спросить смотрителя. Где ещё прочитать правила?"
+correct_answer = "აბრებზე"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.demon_zoo_quiz_horns"
+text = "У каких животных в природе бывают рога: у всех или только у некоторых?"
+correct_answer = "მხოლოდ ზოგიერთს"
+[resource]
+script = ExtResource("data")
+id = "ka_demon_zoo_quiz"
+title = "Кодекс смотрителя"
+tags = Array[int]([10, 7, 8])
+description = "Отличай игровую фантазию от фактов о животных. Повторяй правила безопасного посещения настоящего зоопарка; выбирай ответ на грузинском."
+instruction = "Выбери ответ на грузинском"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

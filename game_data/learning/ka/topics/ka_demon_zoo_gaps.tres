@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_horn"
+text = "На лбу у демона один загнутый ___. Выбери часть тела."
+correct_answer = "რქა"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_tentacle"
+text = "У Ктулху из-под морды свисает длинное ___."
+correct_answer = "საცეცი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_tooth"
+text = "Во рту у мимика торчит острый ___."
+correct_answer = "კბილი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_eye"
+text = "Глазастик закрыл свой огромный центральный ___."
+correct_answer = "თვალი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_wing"
+text = "Чтобы взлететь, гаргулья расправила каменное ___."
+correct_answer = "ფრთა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_keeper"
+text = "За порядком в зоопарке следит ___. Выбери человека, который ухаживает за обитателями."
+correct_answer = "მომვლელი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_enclosure"
+text = "Для обитателя приготовили просторный огороженный ___."
+correct_answer = "ვოლიერი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_fence"
+text = "Между дорожкой и вольером стоит защитная ___."
+correct_answer = "ღობე"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_locked"
+text = "Ворота закрыты на ключ. Запертый по-грузински — ___."
+correct_answer = "ჩაკეტილი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_empty"
+text = "Из этого вольера всех переселили: он теперь ___. Выбери слово «пустой»."
+correct_answer = "ცარიელი"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_asleep"
+text = "Зомби не бодрствует, а спит. Спящий по-грузински — ___."
+correct_answer = "მძინარე"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_sharp"
+text = "Клык легко прокалывает бумагу: он ___. Выбери слово «острый»."
+correct_answer = "ბასრი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_blink"
+text = "Чтобы увлажнить глаза, глазастик часто ___. Выбери действие «моргать»."
+correct_answer = "ხამხამი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_hover"
+text = "Глазастик держится в воздухе на одном месте. Парить на месте — ___."
+correct_answer = "ლივლივი"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_guard"
+text = "Мимик стоит у ворот, чтобы ___ вход. Выбери действие «охранять»."
+correct_answer = "დაცვა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.demon_zoo_gaps_retreat"
+text = "Посетитель заметил предупреждение и решил ___. Выбери действие «отступать»."
+correct_answer = "უკან დახევა"
+[resource]
+script = ExtResource("data")
+id = "ka_demon_zoo_gaps"
+title = "Таблички бездны"
+tags = Array[int]([10, 4])
+description = "Читай русские подсказки о вольерах и обитателях. Подставляй грузинские слова о частях тела, состояниях и действиях."
+instruction = "Заполни пропуск грузинским словом"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

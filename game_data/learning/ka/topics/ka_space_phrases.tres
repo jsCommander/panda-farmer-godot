@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+
+[sub_resource type="Resource" id="on_moon"]
+script = ExtResource("question")
+id = "ka.phrase.on_moon"
+text = "на Луне"
+correct_answer = "მთვარეზე"
+
+[sub_resource type="Resource" id="on_earth"]
+script = ExtResource("question")
+id = "ka.phrase.on_earth"
+text = "на Земле"
+correct_answer = "დედამიწაზე"
+
+[sub_resource type="Resource" id="in_rocket"]
+script = ExtResource("question")
+id = "ka.phrase.in_rocket"
+text = "в ракете"
+correct_answer = "რაკეტაში"
+
+[sub_resource type="Resource" id="in_sky"]
+script = ExtResource("question")
+id = "ka.phrase.in_sky"
+text = "в небе"
+correct_answer = "ცაში"
+
+[sub_resource type="Resource" id="by_window"]
+script = ExtResource("question")
+id = "ka.phrase.by_window"
+text = "у окна"
+correct_answer = "ფანჯარასთან"
+
+[sub_resource type="Resource" id="in_orbit"]
+script = ExtResource("question")
+id = "ka.phrase.in_orbit"
+text = "на орбите"
+correct_answer = "ორბიტაზე"
+
+[sub_resource type="Resource" id="in_space"]
+script = ExtResource("question")
+id = "ka.phrase.in_space"
+text = "в космосе"
+correct_answer = "კოსმოსში"
+
+[sub_resource type="Resource" id="door_closed"]
+script = ExtResource("question")
+id = "ka.phrase.door_closed"
+text = "дверь закрыта"
+correct_answer = "კარი დაკეტილია"
+
+[sub_resource type="Resource" id="star_shines"]
+script = ExtResource("question")
+id = "ka.phrase.star_shines"
+text = "звезда сияет"
+correct_answer = "ვარსკვლავი ბრწყინავს"
+
+[sub_resource type="Resource" id="rocket_flies"]
+script = ExtResource("question")
+id = "ka.phrase.rocket_flies"
+text = "ракета летит"
+correct_answer = "რაკეტა მიფრინავს"
+
+[sub_resource type="Resource" id="earth_turns"]
+script = ExtResource("question")
+id = "ka.phrase.earth_turns"
+text = "Земля вращается"
+correct_answer = "დედამიწა ბრუნავს"
+
+[sub_resource type="Resource" id="moon_visible"]
+script = ExtResource("question")
+id = "ka.phrase.moon_visible"
+text = "Луна видна"
+correct_answer = "მთვარე ჩანს"
+
+[resource]
+script = ExtResource("topic")
+id = "ka_space_phrases"
+title = "Фразы в космосе"
+tags = Array[int]([10])
+description = "Рассказывай о полёте, планетах и звёздах. Переводи короткие фразы целиком."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("on_moon"), SubResource("on_earth"), SubResource("in_rocket"), SubResource("in_sky"), SubResource("by_window"), SubResource("in_orbit"), SubResource("in_space"), SubResource("door_closed"), SubResource("star_shines"), SubResource("rocket_flies"), SubResource("earth_turns"), SubResource("moon_visible")])

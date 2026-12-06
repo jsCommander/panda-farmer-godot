@@ -229,12 +229,7 @@ func _on_skill_preview_requested(slot: int) -> void:
 func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData]) -> void:
 	assert(data != null, "BattleLevel: assign campaign level data before starting a battle.")
 	var combat: BattleSimulation = BattleSimulation.create(stats, slots, data.waves)
-	var slot_ids: Dictionary[String, bool] = {}
-	for slot: SkillSlotData in slots:
-		assert(not slot_ids.has(slot.id), "BattleLevel %s: duplicate skill slot id: %s" % [data.id, slot.id])
-		slot_ids[slot.id] = true
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(data)
-	assert(not pool.is_empty(), "BattleLevel %s: learning question pool is empty." % data.id)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), data.is_boss)
 	level_data = data
 	level_id = data.id

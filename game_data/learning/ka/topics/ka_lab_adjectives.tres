@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_hot_flask"
+text = "горячая колба"
+correct_answer = "ცხელი კოლბა"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_cold_sample"
+text = "холодный образец"
+correct_answer = "ცივი ნიმუში"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_broken_tube"
+text = "разбитая пробирка"
+correct_answer = "გატეხილი სინჯარა"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_wet_floor"
+text = "мокрый пол"
+correct_answer = "სველი იატაკი"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_dry_gloves"
+text = "сухие перчатки"
+correct_answer = "მშრალი ხელთათმანები"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_closed_container"
+text = "закрытый контейнер"
+correct_answer = "დახურული კონტეინერი"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_open_door"
+text = "открытая дверь"
+correct_answer = "ღია კარი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_clean_goggles"
+text = "чистые защитные очки"
+correct_answer = "სუფთა დამცავი სათვალე"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_dirty_coat"
+text = "грязный халат"
+correct_answer = "ჭუჭყიანი ხალათი"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_empty_flask"
+text = "пустая колба"
+correct_answer = "ცარიელი კოლბა"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_full_container"
+text = "полный контейнер"
+correct_answer = "სავსე კონტეინერი"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_dangerous_experiment"
+text = "опасный эксперимент"
+correct_answer = "სახიფათო ექსპერიმენტი"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_safe_distance"
+text = "безопасное расстояние"
+correct_answer = "უსაფრთხო მანძილი"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_unknown_substance"
+text = "неизвестное вещество"
+correct_answer = "უცნობი ნივთიერება"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_clear_instruction"
+text = "понятная инструкция"
+correct_answer = "გასაგები ინსტრუქცია"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.lab_adjectives_loud_alarm"
+text = "громкая тревога"
+correct_answer = "ხმამაღალი განგაში"
+[resource]
+script = ExtResource("data")
+id = "ka_lab_adjectives"
+title = "Осторожно, горячее!"
+tags = Array[int]([10, 2])
+description = "Переводи целые фразы о состоянии предметов: горячая колба, мокрый пол, закрытый контейнер. Цвет не доказывает безопасность."
+instruction = "Переведи фразу на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

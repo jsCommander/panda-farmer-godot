@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_watch"
+text = "наблюдать за воротами"
+correct_answer = "ჭიშკარზე დაკვირვება"
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_blink"
+text = "моргать одним глазом"
+correct_answer = "ერთი თვალის ხამხამი"
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_roar"
+text = "реветь"
+correct_answer = "ღრიალი"
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_growl_strangers"
+text = "рычать на незнакомцев"
+correct_answer = "უცხოებზე ღრენა"
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_crawl"
+text = "ползать по камням"
+correct_answer = "ქვებზე ცოცვა"
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_slither_forward"
+text = "ползти вперёд, извиваясь"
+correct_answer = "წინ დაკლაკნით ხოხვა"
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_hover"
+text = "парить на месте"
+correct_answer = "ჰაერში ლივლივი"
+[sub_resource type="Resource" id="q8"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_guard"
+text = "охранять вольер"
+correct_answer = "ვოლიერის დაცვა"
+[sub_resource type="Resource" id="q9"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_escape"
+text = "сбежать из вольера"
+correct_answer = "ვოლიერიდან გაქცევა"
+[sub_resource type="Resource" id="q10"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_hide_caves"
+text = "прятаться в пещерах"
+correct_answer = "მღვიმეებში დამალვა"
+[sub_resource type="Resource" id="q11"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_approach"
+text = "приближаться"
+correct_answer = "მიახლოება"
+[sub_resource type="Resource" id="q12"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_retreat"
+text = "отступать"
+correct_answer = "უკან დახევა"
+[sub_resource type="Resource" id="q13"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_lock"
+text = "запирать ворота"
+correct_answer = "ჭიშკრის ჩაკეტვა"
+[sub_resource type="Resource" id="q14"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_unlock"
+text = "отпирать"
+correct_answer = "საკეტის გახსნა"
+[sub_resource type="Resource" id="q15"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_count"
+text = "считать клыки"
+correct_answer = "ეშვების დათვლა"
+[sub_resource type="Resource" id="q16"]
+script = ExtResource("question")
+id = "ka.demon_zoo_verbs_follow"
+text = "следовать за смотрителем"
+correct_answer = "მომვლელის გაყოლა"
+[resource]
+script = ExtResource("data")
+id = "ka_demon_zoo_verbs"
+title = "Не буди мимика"
+tags = Array[int]([10, 3])
+description = "Действия обитателей и смотрителя: моргать, рычать, ползать, парить, охранять и запирать."
+instruction = "Переведи на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

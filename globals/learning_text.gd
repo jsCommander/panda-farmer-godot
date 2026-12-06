@@ -2,10 +2,16 @@ class_name LearningText extends RefCounted
 
 # --- Public ---
 
+static func level_title(level: CampaignLevelData, topic: LearningTopic) -> String:
+	return topic.title if topic != null and topic != level.topic else level.display_name
+
+
 static func tag_name(tag: Constants.LearningTag) -> String:
 	match tag:
 		Constants.LearningTag.ENGLISH:
 			return "Английский"
+		Constants.LearningTag.GEORGIAN:
+			return "Грузинский"
 		Constants.LearningTag.NOUNS:
 			return "Существительные"
 		Constants.LearningTag.ADJECTIVES:

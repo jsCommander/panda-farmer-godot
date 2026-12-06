@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3 uid="uid://bi37g6xa2hrtw"]
+
+[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+
+[sub_resource type="Resource" id="question_0"]
+script = ExtResource("question_type")
+text = "Что впитывает воду из почвы?"
+correct_answer = "Roots"
+id = "q_74b8276c44c43732a3cc"
+
+[sub_resource type="Resource" id="question_1"]
+script = ExtResource("question_type")
+text = "Во что превращается гусеница?"
+correct_answer = "A butterfly"
+id = "q_c4f7a8affd6104823709"
+
+[sub_resource type="Resource" id="question_2"]
+script = ExtResource("question_type")
+text = "Что нужно растению для питья?"
+correct_answer = "Water"
+id = "q_b8c4e27313a56ab5f2ae"
+
+[sub_resource type="Resource" id="question_3"]
+script = ExtResource("question_type")
+text = "Кто вьёт гнездо?"
+correct_answer = "A bird"
+id = "q_81deab5b165bee2babe4"
+
+[sub_resource type="Resource" id="question_4"]
+script = ExtResource("question_type")
+text = "Где в дереве белка может устроить дом?"
+correct_answer = "In a hollow"
+id = "q_b434ad7306c838186b0d"
+
+[sub_resource type="Resource" id="question_5"]
+script = ExtResource("question_type")
+text = "Что вырастает из жёлудя?"
+correct_answer = "An oak tree"
+id = "q_31d62817c695061607c3"
+
+[sub_resource type="Resource" id="question_6"]
+script = ExtResource("question_type")
+text = "Кто опыляет цветы?"
+correct_answer = "A bee"
+id = "q_a2ed6332c07c3a272eb9"
+
+[sub_resource type="Resource" id="question_7"]
+script = ExtResource("question_type")
+text = "Что помогает рыбе дышать?"
+correct_answer = "Gills"
+id = "q_9dcd775d132ec7a14abf"
+
+[sub_resource type="Resource" id="question_8"]
+script = ExtResource("question_type")
+text = "Чем покрыто тело птицы?"
+correct_answer = "Feathers"
+id = "q_4f9c45b3ce47d26a77bb"
+
+[sub_resource type="Resource" id="question_9"]
+script = ExtResource("question_type")
+text = "Кто носит иголки на спине?"
+correct_answer = "A hedgehog"
+id = "q_6dc923f2ca21ec6a5d40"
+
+[sub_resource type="Resource" id="question_10"]
+script = ExtResource("question_type")
+text = "Что собирает белка на зиму?"
+correct_answer = "Nuts"
+id = "q_e69212513c7ef8f06936"
+
+[sub_resource type="Resource" id="question_11"]
+script = ExtResource("question_type")
+text = "Чем покрыт ствол дерева снаружи?"
+correct_answer = "Bark"
+id = "q_a064756b6e3df7a16078"
+
+[sub_resource type="Resource" id="question_12"]
+script = ExtResource("question_type")
+text = "Когда с деревьев опадают жёлтые листья?"
+correct_answer = "In autumn"
+id = "q_247ce7ef99c68b2b2c22"
+
+[sub_resource type="Resource" id="question_13"]
+script = ExtResource("question_type")
+text = "Что получается из снега в тепле?"
+correct_answer = "Water"
+id = "q_6b3a4b6e66f400c784d7"
+
+[sub_resource type="Resource" id="question_14"]
+script = ExtResource("question_type")
+text = "Кто плетёт паутину?"
+correct_answer = "A spider"
+id = "q_cb5225335d0d69042117"
+
+[sub_resource type="Resource" id="question_15"]
+script = ExtResource("question_type")
+text = "Чем птица машет в полёте?"
+correct_answer = "Wings"
+id = "q_62ac63c0c1bb357f128d"
+
+[resource]
+script = ExtResource("topic_type")
+title = "Секреты леса"
+tags = Array[int]([0, 7, 8])
+description = "Отвечай на вопросы о растениях и животных: как они растут, дышат и находят дом. Варианты ответов — на английском."
+instruction = "Выбери ответ на английском"
+questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+id = "forest_quiz"

@@ -81,7 +81,8 @@ func contains_world_point(point: Vector2) -> bool:
 
 func refresh() -> void:
 	state = PD.campaign.level_state(level.id)
-	accessibility_name = Constants.HIDDEN_MAP_TITLE if state == Constants.LevelState.LOCKED else level.display_name
+	accessibility_name = Constants.HIDDEN_MAP_TITLE if state == Constants.LevelState.LOCKED \
+		else LearningText.level_title(level, PD.campaign.learning_topic(level))
 	match state:
 		Constants.LevelState.LOCKED:
 			accessibility_description = "Закрыт"

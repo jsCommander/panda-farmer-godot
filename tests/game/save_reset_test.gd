@@ -32,7 +32,7 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(SaveMigration.SAVE_VERSION == 11, "All supported save formats converge on V11")
+	_check(SaveMigration.SAVE_VERSION == 12, "All supported save formats converge on the language-slot format")
 	SD.music_volume = 0.35
 	SD.sfx_volume = 0.65
 	_test_v10_migration()
@@ -84,7 +84,7 @@ func _test_v10_migration() -> void:
 		and PD.player.question_progress["english_basics.apple"].correct_count == 3
 		and PD.player.topic_last_practiced_at == {"english_basics": 123},
 		"V10 retains the empty pet slot, existing answer history and practice timestamps")
-	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes V11")
+	_check(SaveMigration.is_current_save(SD.read_progress_file(path)), "Migration immediately writes the current save format")
 	_check(FileAccess.get_file_as_string(path + ".bak") == original,
 		"Migration retains the exact pre-migration V10 file as a backup")
 	_check(not FileAccess.file_exists(path + ".tmp"), "Successful migration leaves no temporary file")
@@ -94,7 +94,7 @@ func _test_v10_migration() -> void:
 	PD._restore_saved_state()
 	_check(PD.serialize() == current and FileAccess.get_file_as_string(path) == migrated_file
 		and FileAccess.get_file_as_string(path + ".bak") == original,
-		"The next launch reads V11 without repeating migration or replacing its source backup")
+		"The next launch reads the current format without repeating migration or replacing its source backup")
 
 
 func _test_removed_content_migration() -> void:
@@ -133,7 +133,7 @@ func _test_removed_content_migration() -> void:
 	var current: Dictionary = PD.serialize()
 	_check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(current))
 		and FileAccess.get_file_as_string(path + ".bak") == original,
-		"The cleaned V11 primary is written immediately while the exact V10 source remains its backup")
+		"The cleaned primary is written immediately while the exact V10 source remains its backup")
 	PD._restore_saved_state()
 	_check(PD.serialize() == current and FileAccess.get_file_as_string(path + ".bak") == original,
 		"A second launch does not resurrect removed content or replace the migration backup")
@@ -153,7 +153,7 @@ func _test_backup_boundary() -> void:
 	var current: Dictionary = _progress(SaveMigration.SAVE_VERSION)
 	_write(path + ".bak", current)
 	PD._restore_saved_state()
-	_check(PD.serialize() == current, "A compatible V11 backup still recovers a missing primary")
+	_check(PD.serialize() == current, "A compatible backup still recovers a missing primary")
 	path = _fixture()
 	legacy.player.money = 1717
 	_write(path, legacy)
@@ -209,10 +209,10 @@ func _test_current_profile() -> void:
 	var primary_before: String = FileAccess.get_file_as_string(path)
 	var backup_before: String = FileAccess.get_file_as_string(path + ".bak")
 	PD._restore_saved_state()
-	_check(PD.serialize() == current, "A V11 primary retains money, ratings, purchases, slots, attack, codex and location")
+	_check(PD.serialize() == current, "A current primary retains money, ratings, purchases, slots, attack, codex and location")
 	_check(FileAccess.get_file_as_string(path) == primary_before
 		and FileAccess.get_file_as_string(path + ".bak") == backup_before,
-		"Loading an existing V11 save does not overwrite either save file")
+		"Loading an existing current-format save does not overwrite either save file")
 	_check_audio()
 	current.campaign.owned_skill_ids.append_array(["district_yard_pigeon", "summoner_first_helper"])
 	current.campaign.unlocked_skill_ids.append_array(["district_yard_pigeon", "computer_claude", "summoner_first_helper"])
@@ -383,7 +383,7 @@ func _check_fresh(description: String) -> void:
 	var expected_json: Dictionary = JSON.parse_string(JSON.stringify(fresh.serialize()))
 	for suffix: String in ["", ".bak"]:
 		_check(SD.read_progress_file(SD.save_path + suffix) == expected_json,
-			description + " immediately creates both files with fresh V11 state")
+			description + " immediately creates both files with fresh current-format state")
 	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "Creating fresh state leaves no temporary save behind")
 
 
