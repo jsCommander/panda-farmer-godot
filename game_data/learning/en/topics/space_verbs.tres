@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fly_9b0da0995b1f.ogg" id="voice_9b0da0995b1f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/land_e006449fd64d.ogg" id="voice_e006449fd64d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/look_f5c229610fce.ogg" id="voice_f5c229610fce"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/turn_1df46ea7c1c8.ogg" id="voice_1df46ea7c1c8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/explore_0b8bcdde3f47.ogg" id="voice_0b8bcdde3f47"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/open_the_door_2cc96cb7f72c.ogg" id="voice_2cc96cb7f72c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/look_at_stars_3671004a1f55.ogg" id="voice_3671004a1f55"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_rocket_flies_4cee5af651ac.ogg" id="voice_4cee5af651ac"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/count_stars_92b97bc6a77d.ogg" id="voice_92b97bc6a77d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/watch_the_moon_4806533f8451.ogg" id="voice_4806533f8451"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/put_on_spacesuits_76cc782628ab.ogg" id="voice_76cc782628ab"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/close_the_door_28da1f975027.ogg" id="voice_28da1f975027"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/launch_a_rocket_1cabcc070f66.ogg" id="voice_1cabcc070f66"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/return_to_earth_9fc747d08997.ogg" id="voice_9fc747d08997"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/look_for_planets_354da9cc7261.ogg" id="voice_354da9cc7261"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/photograph_the_moon_36af3d6d59d6.ogg" id="voice_36af3d6d59d6"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_f74e37310d8b56a34c61"
 text = "летать"
 correct_answer = "fly"
+pronunciation = ExtResource("voice_9b0da0995b1f")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_aec5de62207c80798de9"
 text = "приземляться"
 correct_answer = "land"
+pronunciation = ExtResource("voice_e006449fd64d")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_08f6b54d25dbc84eaf36"
 text = "смотреть"
 correct_answer = "look"
+pronunciation = ExtResource("voice_f5c229610fce")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_a2695562855abf67840a"
 text = "поворачивать"
 correct_answer = "turn"
+pronunciation = ExtResource("voice_1df46ea7c1c8")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_ae31d6e3561750066167"
 text = "исследовать"
 correct_answer = "explore"
+pronunciation = ExtResource("voice_0b8bcdde3f47")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_72c23bfcf7c6e3ac31cb"
 text = "открой дверь"
 correct_answer = "open the door"
+pronunciation = ExtResource("voice_2cc96cb7f72c")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_ddeb3edef1b19f640caf"
 text = "посмотри на звёзды"
 correct_answer = "look at stars"
+pronunciation = ExtResource("voice_3671004a1f55")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_08c8db6fcf74aadf2554"
 text = "ракета летит"
 correct_answer = "the rocket flies"
+pronunciation = ExtResource("voice_4cee5af651ac")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_48936c29ca4b26262ee2"
 text = "считать звёзды"
 correct_answer = "count stars"
+pronunciation = ExtResource("voice_92b97bc6a77d")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_476669620ba0d8e32722"
 text = "наблюдать за Луной"
 correct_answer = "watch the Moon"
+pronunciation = ExtResource("voice_4806533f8451")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "space_verb_put_on_spacesuits"
 text = "надеть скафандры"
 correct_answer = "put on spacesuits"
+pronunciation = ExtResource("voice_76cc782628ab")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_92fe11796d4027b6c208"
 text = "закрыть дверь"
 correct_answer = "close the door"
+pronunciation = ExtResource("voice_28da1f975027")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_971c93666da0ae844244"
 text = "запустить ракету"
 correct_answer = "launch a rocket"
+pronunciation = ExtResource("voice_1cabcc070f66")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_5f85f96bef65a28f234e"
 text = "вернуться на Землю"
 correct_answer = "return to Earth"
+pronunciation = ExtResource("voice_9fc747d08997")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "space_verb_look_for_planets"
 text = "искать планеты"
 correct_answer = "look for planets"
+pronunciation = ExtResource("voice_354da9cc7261")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_a09c922b43f7350c7af5"
 text = "сфотографировать Луну"
 correct_answer = "photograph the Moon"
+pronunciation = ExtResource("voice_36af3d6d59d6")
 
 [resource]
 script = ExtResource("topic_type")

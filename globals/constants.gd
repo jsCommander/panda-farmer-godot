@@ -66,7 +66,7 @@ const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
 	"physical_reflect": 80,
 	"magical_reflect": 80,
 	"shield": 200,
-	"freeze": 160,
+	"freeze": 200,
 	"summon": 200,
 	"single_cleanse": 100,
 	"mass_cleanse": 200,

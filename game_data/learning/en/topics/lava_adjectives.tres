@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hot_lava_83b1355b530c.ogg" id="voice_83b1355b530c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_cold_stone_d596178217bc.ogg" id="voice_d596178217bc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hard_basalt_02bf5622ed30.ogg" id="voice_02bf5622ed30"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/soft_ash_ea28ce094750.ogg" id="voice_ea28ce094750"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_bright_spark_3c415a859bdb.ogg" id="voice_3c415a859bdb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dark_crater_61a865345617.ogg" id="voice_61a865345617"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_heavy_hammer_4ea54de66851.ogg" id="voice_4ea54de66851"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_light_stone_9bc3bc77a1f7.ogg" id="voice_9bc3bc77a1f7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_red_flame_e2fe26204982.ogg" id="voice_e2fe26204982"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/black_coal_e9bc1237b099.ogg" id="voice_e9bc1237b099"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dry_ground_9151b0b6365b.ogg" id="voice_9151b0b6365b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_wet_stone_afd783e036ad.ogg" id="voice_afd783e036ad"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_high_mountain_cb9b09b8b068.ogg" id="voice_cb9b09b8b068"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_low_fence_a622142e7d6a.ogg" id="voice_a622142e7d6a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dangerous_path_c85a778f233c.ogg" id="voice_c85a778f233c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_safe_bridge_1bea09e318cd.ogg" id="voice_1bea09e318cd"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "lava_adj_hot_lava"
 text = "горячая лава"
 correct_answer = "hot lava"
+pronunciation = ExtResource("voice_83b1355b530c")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lava_adj_cold_stone"
 text = "холодный камень"
 correct_answer = "a cold stone"
+pronunciation = ExtResource("voice_d596178217bc")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lava_adj_hard_basalt"
 text = "твёрдый базальт"
 correct_answer = "hard basalt"
+pronunciation = ExtResource("voice_02bf5622ed30")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lava_adj_soft_ash"
 text = "мягкий пепел"
 correct_answer = "soft ash"
+pronunciation = ExtResource("voice_ea28ce094750")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "lava_adj_bright_spark"
 text = "яркая искра"
 correct_answer = "a bright spark"
+pronunciation = ExtResource("voice_3c415a859bdb")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "lava_adj_dark_crater"
 text = "тёмный кратер"
 correct_answer = "a dark crater"
+pronunciation = ExtResource("voice_61a865345617")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "lava_adj_heavy_hammer"
 text = "тяжёлый молот"
 correct_answer = "a heavy hammer"
+pronunciation = ExtResource("voice_4ea54de66851")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lava_adj_light_stone"
 text = "лёгкий камень"
 correct_answer = "a light stone"
+pronunciation = ExtResource("voice_9bc3bc77a1f7")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "lava_adj_red_flame"
 text = "красное пламя"
 correct_answer = "a red flame"
+pronunciation = ExtResource("voice_e2fe26204982")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lava_adj_black_coal"
 text = "чёрный уголь"
 correct_answer = "black coal"
+pronunciation = ExtResource("voice_e9bc1237b099")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "lava_adj_dry_ground"
 text = "сухая земля"
 correct_answer = "dry ground"
+pronunciation = ExtResource("voice_9151b0b6365b")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lava_adj_wet_stone"
 text = "мокрый камень"
 correct_answer = "a wet stone"
+pronunciation = ExtResource("voice_afd783e036ad")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lava_adj_high_mountain"
 text = "высокая гора"
 correct_answer = "a high mountain"
+pronunciation = ExtResource("voice_cb9b09b8b068")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lava_adj_low_fence"
 text = "низкий забор"
 correct_answer = "a low fence"
+pronunciation = ExtResource("voice_a622142e7d6a")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "lava_adj_dangerous_path"
 text = "опасная тропа"
 correct_answer = "a dangerous path"
+pronunciation = ExtResource("voice_c85a778f233c")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lava_adj_safe_bridge"
 text = "безопасный мост"
 correct_answer = "a safe bridge"
+pronunciation = ExtResource("voice_1bea09e318cd")
 [resource]
 script = ExtResource("topic")
 id = "lava_adjectives"

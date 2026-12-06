@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighteen_e01fdc893998.ogg" id="voice_e01fdc893998"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_seven_9ed74c4e031a.ogg" id="voice_9ed74c4e031a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_six_041b4884774a.ogg" id="voice_041b4884774a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_five_688993c1b6ae.ogg" id="voice_688993c1b6ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifty_four_6f9c86e1bc8c.ogg" id="voice_6f9c86e1bc8c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixty_three_b8dd25b47319.ogg" id="voice_b8dd25b47319"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seventy_two_9583f8cae0fa.ogg" id="voice_9583f8cae0fa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighty_one_1c702ac28c1e.ogg" id="voice_1c702ac28c1e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_eight_b40c0942d94d.ogg" id="voice_b40c0942d94d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_four_5190298ebb68.ogg" id="voice_5190298ebb68"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_two_49f80c4ad25d.ogg" id="voice_49f80c4ad25d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_07cb0274bc55.ogg" id="voice_07cb0274bc55"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifteen_f06e4893510e.ogg" id="voice_f06e4893510e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seventeen_53cb1ff62e0c.ogg" id="voice_53cb1ff62e0c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eleven_75539cb6c7ba.ogg" id="voice_75539cb6c7ba"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_2"
 text = "На каждой из 2 плат по 9 микросхем. Сколько микросхем всего?"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_3"
 text = "В каждой из 3 коробок по 9 компьютерных мышей. Сколько мышей всего?"
 correct_answer = "27"
+pronunciation = ExtResource("voice_9ed74c4e031a")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_4"
 text = "В каждом из 4 рядов по 9 клавиш. Сколько клавиш всего?"
 correct_answer = "36"
+pronunciation = ExtResource("voice_041b4884774a")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_5"
 text = "В каждой из 5 папок по 9 файлов. Сколько файлов всего?"
 correct_answer = "45"
+pronunciation = ExtResource("voice_688993c1b6ae")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_6"
 text = "На каждой из 6 полок по 9 ламп. Сколько ламп всего?"
 correct_answer = "54"
+pronunciation = ExtResource("voice_6f9c86e1bc8c")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_7"
 text = "В каждой из 7 пачек по 9 кабелей. Сколько кабелей всего?"
 correct_answer = "63"
+pronunciation = ExtResource("voice_b8dd25b47319")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_8"
 text = "В каждой из 8 коробок по 9 транзисторов. Сколько транзисторов всего?"
 correct_answer = "72"
+pronunciation = ExtResource("voice_9583f8cae0fa")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "computer_math_multiply_9_9"
 text = "В каждом из 9 классов по 9 компьютеров. Сколько компьютеров всего?"
 correct_answer = "81"
+pronunciation = ExtResource("voice_1c702ac28c1e")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "computer_math_multiply_7_4"
 text = "На каждой из 4 плат по 7 контактов. Сколько контактов всего?"
 correct_answer = "28"
+pronunciation = ExtResource("voice_b40c0942d94d")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "computer_math_multiply_8_3"
 text = "В каждом из 3 наборов по 8 деталей. Сколько деталей всего?"
 correct_answer = "24"
+pronunciation = ExtResource("voice_5190298ebb68")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "computer_math_multiply_7_6"
 text = "В каждом из 6 шкафов по 7 клавиатур. Сколько клавиатур всего?"
 correct_answer = "42"
+pronunciation = ExtResource("voice_49f80c4ad25d")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "computer_math_multiply_8_5"
 text = "В каждой из 5 папок по 8 рисунков. Сколько рисунков всего?"
 correct_answer = "40"
+pronunciation = ExtResource("voice_07cb0274bc55")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "computer_math_add_8_7"
 text = "Было 8 файлов, сохранили ещё 7. Сколько файлов стало?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "computer_math_subtract_18_6"
 text = "Было 18 неподключённых кабелей. Подключили 6. Сколько ещё не подключили?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "computer_math_add_9_8"
 text = "На столе 9 компьютерных мышей, а в коробке ещё 8. Сколько мышей всего?"
 correct_answer = "17"
+pronunciation = ExtResource("voice_53cb1ff62e0c")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "computer_math_subtract_20_9"
 text = "Были включены 20 компьютеров. Выключили 9. Сколько осталось включёнными?"
 correct_answer = "11"
+pronunciation = ExtResource("voice_75539cb6c7ba")
 [resource]
 script = ExtResource("data")
 id = "computer_math"

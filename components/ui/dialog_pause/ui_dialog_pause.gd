@@ -11,8 +11,10 @@ const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.
 
 @onready var music_slider: HSlider = %MusicSlider
 @onready var sfx_slider: HSlider = %SfxSlider
+@onready var voice_slider: HSlider = %VoiceSlider
 @onready var music_icon: TextureRect = %MusicIcon
 @onready var sfx_icon: TextureRect = %SfxIcon
+@onready var voice_icon: TextureRect = %VoiceIcon
 @onready var resume_button: Button = %ResumeButton
 @onready var restart_button: Button = %RestartButton
 @onready var map_button: Button = %MapButton
@@ -27,10 +29,13 @@ const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.
 func _ready() -> void:
 	music_slider.set_value_no_signal(SD.music_volume)
 	sfx_slider.set_value_no_signal(SD.sfx_volume)
+	voice_slider.set_value_no_signal(SD.voice_volume)
 	music_slider.value_changed.connect(AM.set_music_volume)
 	sfx_slider.value_changed.connect(AM.set_sfx_volume)
+	voice_slider.value_changed.connect(AM.set_voice_volume)
 	music_slider.value_changed.connect(_on_volume_changed)
 	sfx_slider.value_changed.connect(_on_volume_changed)
+	voice_slider.value_changed.connect(_on_volume_changed)
 	_refresh_audio_icons()
 	resume_button.pressed.connect(func() -> void: close_dialog({"resume": true}))
 	restart_button.pressed.connect(func() -> void: close_dialog({"restart": true}))
@@ -67,3 +72,4 @@ func set_data(data: Dictionary) -> void:
 func _refresh_audio_icons(_value: float = 0.0) -> void:
 	music_icon.texture = MUSIC_OFF if is_zero_approx(music_slider.value) else MUSIC_ON
 	sfx_icon.texture = SOUND_OFF if is_zero_approx(sfx_slider.value) else SOUND_ON
+	voice_icon.texture = SOUND_OFF if is_zero_approx(voice_slider.value) else SOUND_ON

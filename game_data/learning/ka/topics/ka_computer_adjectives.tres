@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_fast_processor_6cb0df7f03a2.ogg" id="voice_6cb0df7f03a2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_slow_computer_1bef9f4c7de5.ogg" id="voice_1bef9f4c7de5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_bright_screen_175e248366b8.ogg" id="voice_175e248366b8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_dark_screen_a50734142fd9.ogg" id="voice_a50734142fd9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_wireless_mouse_35cbc33b6ce5.ogg" id="voice_35cbc33b6ce5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_wired_keyboard_dc804794de20.ogg" id="voice_dc804794de20"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_small_file_4238a2fc98e9.ogg" id="voice_4238a2fc98e9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_large_folder_d3f94943fc9e.ogg" id="voice_d3f94943fc9e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_empty_folder_e61cd8d73efd.ogg" id="voice_e61cd8d73efd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_long_cable_4aff7bdbfd89.ogg" id="voice_4aff7bdbfd89"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_short_cable_ceec14e77f4d.ogg" id="voice_ceec14e77f4d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_strong_password_a83d64fc9226.ogg" id="voice_a83d64fc9226"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_hot_chip_1a4a02f7362a.ogg" id="voice_1a4a02f7362a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_quiet_fan_dbc355c0560b.ogg" id="voice_dbc355c0560b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_new_program_3acec1b5537a.ogg" id="voice_3acec1b5537a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_adjectives_old_printer_5a9eee54ef49.ogg" id="voice_5a9eee54ef49"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_fast_processor"
 text = "быстрый процессор"
 correct_answer = "სწრაფი პროცესორი"
+pronunciation = ExtResource("voice_6cb0df7f03a2")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_slow_computer"
 text = "медленный компьютер"
 correct_answer = "ნელი კომპიუტერი"
+pronunciation = ExtResource("voice_1bef9f4c7de5")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_bright_screen"
 text = "яркий экран"
 correct_answer = "კაშკაშა ეკრანი"
+pronunciation = ExtResource("voice_175e248366b8")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_dark_screen"
 text = "тёмный экран"
 correct_answer = "ბნელი ეკრანი"
+pronunciation = ExtResource("voice_a50734142fd9")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_wireless_mouse"
 text = "беспроводная мышь"
 correct_answer = "უსადენო მაუსი"
+pronunciation = ExtResource("voice_35cbc33b6ce5")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_wired_keyboard"
 text = "проводная клавиатура"
 correct_answer = "სადენიანი კლავიატურა"
+pronunciation = ExtResource("voice_dc804794de20")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_small_file"
 text = "маленький файл"
 correct_answer = "პატარა ფაილი"
+pronunciation = ExtResource("voice_4238a2fc98e9")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_large_folder"
 text = "большая папка"
 correct_answer = "დიდი საქაღალდე"
+pronunciation = ExtResource("voice_d3f94943fc9e")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_empty_folder"
 text = "пустая папка"
 correct_answer = "ცარიელი საქაღალდე"
+pronunciation = ExtResource("voice_e61cd8d73efd")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_long_cable"
 text = "длинный кабель"
 correct_answer = "გრძელი კაბელი"
+pronunciation = ExtResource("voice_4aff7bdbfd89")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_short_cable"
 text = "короткий кабель"
 correct_answer = "მოკლე კაბელი"
+pronunciation = ExtResource("voice_ceec14e77f4d")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_strong_password"
 text = "надёжный пароль"
 correct_answer = "საიმედო პაროლი"
+pronunciation = ExtResource("voice_a83d64fc9226")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_hot_chip"
 text = "горячая микросхема"
 correct_answer = "ცხელი მიკროსქემა"
+pronunciation = ExtResource("voice_1a4a02f7362a")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_quiet_fan"
 text = "тихий вентилятор"
 correct_answer = "ჩუმი ვენტილატორი"
+pronunciation = ExtResource("voice_dbc355c0560b")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_new_program"
 text = "новая программа"
 correct_answer = "ახალი პროგრამა"
+pronunciation = ExtResource("voice_3acec1b5537a")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.computer_adjectives_old_printer"
 text = "старый принтер"
 correct_answer = "ძველი პრინტერი"
+pronunciation = ExtResource("voice_5a9eee54ef49")
 [resource]
 script = ExtResource("data")
 id = "ka_computer_adjectives"

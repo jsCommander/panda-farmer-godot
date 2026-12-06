@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_nouns_snow_a7cc076b579f.ogg" id="voice_a7cc076b579f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_ice_4080b6e32f57.ogg" id="voice_4080b6e32f57"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_hotel_d18ff785ff31.ogg" id="voice_d18ff785ff31"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_gaps_gym_towel_213b262a5753.ogg" id="voice_213b262a5753"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_pool_1303c690145d.ogg" id="voice_1303c690145d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_lifeguard_389cab28d21a.ogg" id="voice_389cab28d21a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_sunglasses_92e878494684.ogg" id="voice_92e878494684"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_parasol_1e758d5914f0.ogg" id="voice_1e758d5914f0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_selfie_e4a188e564bf.ogg" id="voice_e4a188e564bf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_review_03e289aee040.ogg" id="voice_03e289aee040"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_wristband_852fe50ac329.ogg" id="voice_852fe50ac329"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_slippers_2c4817af90f7.ogg" id="voice_2c4817af90f7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_beach_25cae1d6f2f6.ogg" id="voice_25cae1d6f2f6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_walrus_4afe6a50b72d.ogg" id="voice_4afe6a50b72d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_cold_c4a7e8c34415.ogg" id="voice_c4a7e8c34415"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_warm_c5926bf83829.ogg" id="voice_c5926bf83829"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.ice_gaps_snow"
 text = "Из облаков падает белый ___. Выбери зимние осадки."
 correct_answer = "თოვლი"
+pronunciation = ExtResource("voice_a7cc076b579f")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.ice_gaps_ice"
 text = "Когда вода замерзает, она превращается в ___."
 correct_answer = "ყინული"
+pronunciation = ExtResource("voice_4080b6e32f57")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_hotel"
 text = "Туристы ночуют в номере ___. Выбери место для проживания на курорте."
 correct_answer = "სასტუმრო"
+pronunciation = ExtResource("voice_d18ff785ff31")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_towel"
 text = "После купания я вытираюсь ___."
 correct_answer = "პირსახოცი"
+pronunciation = ExtResource("voice_213b262a5753")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_pool"
 text = "Туристы плавают в тёплом ___. Выбери искусственный водоём."
 correct_answer = "აუზი"
+pronunciation = ExtResource("voice_1303c690145d")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_lifeguard"
 text = "За пловцами следит ___. Он помогает тем, кто попал в беду на воде."
 correct_answer = "მაშველი"
+pronunciation = ExtResource("voice_389cab28d21a")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_sunglasses"
 text = "От яркого солнца мои глаза защищают ___."
 correct_answer = "მზის სათვალე"
+pronunciation = ExtResource("voice_92e878494684")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_parasol"
 text = "Чтобы укрыться от солнца, тюлень раскрывает над шезлонгом ___."
 correct_answer = "პლაჟის ქოლგა"
+pronunciation = ExtResource("voice_1e758d5914f0")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_selfie"
 text = "Сова снимает на телефон ___. Выбери фото самой себя."
 correct_answer = "სელფი"
+pronunciation = ExtResource("voice_e4a188e564bf")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_review"
 text = "Сова пишет об отеле ___. В нём она делится впечатлениями и ставит оценку."
 correct_answer = "შეფასება"
+pronunciation = ExtResource("voice_03e289aee040")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_wristband"
 text = "На запястье туриста надет яркий ___."
 correct_answer = "სამაჯური"
+pronunciation = ExtResource("voice_852fe50ac329")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_slippers"
 text = "На лапы морж надевает пляжные ___."
 correct_answer = "ჩუსტები"
+pronunciation = ExtResource("voice_2c4817af90f7")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_beach"
 text = "У моря мы гуляем по песчаному ___."
 correct_answer = "პლაჟი"
+pronunciation = ExtResource("voice_25cae1d6f2f6")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_walrus"
 text = "Два длинных бивня есть у ___. Выбери морского зверя."
 correct_answer = "ლომვეშაპი"
+pronunciation = ExtResource("voice_4afe6a50b72d")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_cold"
 text = "Надень пальто: погода холодная. Холодный по-грузински — ___."
 correct_answer = "ცივი"
+pronunciation = ExtResource("voice_c4a7e8c34415")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.ice_gaps_resort_warm"
 text = "Чтобы согреться, мы пьём тёплый чай. Тёплый по-грузински — ___."
 correct_answer = "თბილი"
+pronunciation = ExtResource("voice_c5926bf83829")
 [resource]
 script = ExtResource("data")
 id = "ka_ice_gaps"

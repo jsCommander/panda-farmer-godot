@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/horn_a5bfa9edd68a.ogg" id="voice_a5bfa9edd68a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tentacle_5368d9fd02c5.ogg" id="voice_5368d9fd02c5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tooth_f724051b8e7a.ogg" id="voice_f724051b8e7a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eye_482759c8c98b.ogg" id="voice_482759c8c98b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wing_0fab5754864d.ogg" id="voice_0fab5754864d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/keeper_a3acf396e09b.ogg" id="voice_a3acf396e09b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/enclosure_e1ac68dafc71.ogg" id="voice_e1ac68dafc71"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fence_d56c8f549139.ogg" id="voice_d56c8f549139"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/locked_131c831c775f.ogg" id="voice_131c831c775f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/empty_9e3c37af2bfc.ogg" id="voice_9e3c37af2bfc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/asleep_bd02de33af41.ogg" id="voice_bd02de33af41"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sharp_8ac981fe299d.ogg" id="voice_8ac981fe299d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/blink_2732b56b050a.ogg" id="voice_2732b56b050a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hover_e6a9578c28a9.ogg" id="voice_e6a9578c28a9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/guard_6187a3d94d9a.ogg" id="voice_6187a3d94d9a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/retreat_e8a797a7aa7e.ogg" id="voice_e8a797a7aa7e"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_horn"
 text = "На лбу у демона один загнутый ___. Выбери часть тела."
 correct_answer = "horn"
+pronunciation = ExtResource("voice_a5bfa9edd68a")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_tentacle"
 text = "У Ктулху из-под морды свисает длинное ___."
 correct_answer = "tentacle"
+pronunciation = ExtResource("voice_5368d9fd02c5")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_tooth"
 text = "Во рту у мимика торчит острый ___."
 correct_answer = "tooth"
+pronunciation = ExtResource("voice_f724051b8e7a")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_eye"
 text = "Глазастик закрыл свой огромный центральный ___."
 correct_answer = "eye"
+pronunciation = ExtResource("voice_482759c8c98b")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_wing"
 text = "Чтобы взлететь, гаргулья расправила каменное ___."
 correct_answer = "wing"
+pronunciation = ExtResource("voice_0fab5754864d")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_keeper"
 text = "За порядком в зоопарке следит ___. Выбери человека, который ухаживает за обитателями."
 correct_answer = "keeper"
+pronunciation = ExtResource("voice_a3acf396e09b")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_enclosure"
 text = "Для обитателя приготовили просторный огороженный ___."
 correct_answer = "enclosure"
+pronunciation = ExtResource("voice_e1ac68dafc71")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_fence"
 text = "Между дорожкой и вольером стоит защитная ___."
 correct_answer = "fence"
+pronunciation = ExtResource("voice_d56c8f549139")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_locked"
 text = "Ворота закрыты на ключ. Запертый по-английски — ___."
 correct_answer = "locked"
+pronunciation = ExtResource("voice_131c831c775f")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_empty"
 text = "Из этого вольера всех переселили: он теперь ___. Выбери слово «пустой»."
 correct_answer = "empty"
+pronunciation = ExtResource("voice_9e3c37af2bfc")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_asleep"
 text = "Зомби не бодрствует, а спит. Спящий по-английски — ___."
 correct_answer = "asleep"
+pronunciation = ExtResource("voice_bd02de33af41")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_sharp"
 text = "Клык легко прокалывает бумагу: он ___. Выбери слово «острый»."
 correct_answer = "sharp"
+pronunciation = ExtResource("voice_8ac981fe299d")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_blink"
 text = "Чтобы увлажнить глаза, глазастик часто ___. Выбери действие «моргать»."
 correct_answer = "blink"
+pronunciation = ExtResource("voice_2732b56b050a")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_hover"
 text = "Глазастик держится в воздухе на одном месте. Парить на месте — ___."
 correct_answer = "hover"
+pronunciation = ExtResource("voice_e6a9578c28a9")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_guard"
 text = "Мимик стоит у ворот, чтобы ___ вход. Выбери действие «охранять»."
 correct_answer = "guard"
+pronunciation = ExtResource("voice_6187a3d94d9a")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_gaps_retreat"
 text = "Посетитель заметил предупреждение и решил ___. Выбери действие «отступать»."
 correct_answer = "retreat"
+pronunciation = ExtResource("voice_e8a797a7aa7e")
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_gaps"

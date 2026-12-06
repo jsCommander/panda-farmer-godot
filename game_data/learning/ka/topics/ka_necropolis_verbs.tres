@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_gap_glow_79398d1a7051.ogg" id="voice_79398d1a7051"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_47000d822efa359ccd66_53aa86ed958b.ogg" id="voice_53aa86ed958b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_362bbda66a736a09caeb_94db0f055ed4.ogg" id="voice_94db0f055ed4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_guard_0b9503da20d1.ogg" id="voice_0b9503da20d1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_verbs_search_f8e8dc5427cb.ogg" id="voice_f8e8dc5427cb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_52e1182995899e464d58_aff8bc8c0005.ogg" id="voice_aff8bc8c0005"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_557aaf8c0642d9d60377_7c37fdae0112.ogg" id="voice_7c37fdae0112"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_help_22fe8f920d2e.ogg" id="voice_22fe8f920d2e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_6762dc9d9948e8eefb52_9cf37bb967dc.ogg" id="voice_9cf37bb967dc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/necropolis_verb_blow_out_candles_f4178e8181b9.ogg" id="voice_f4178e8181b9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_3b58744ddaaa31f12771_360c048669d2.ogg" id="voice_360c048669d2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a6eebed77a5e345399d6_1d4394358add.ogg" id="voice_1d4394358add"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_3a2066e3b6a80358c243_58a36c75355f.ogg" id="voice_58a36c75355f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_cb174b8a531a608d7911_f379f93d3486.ogg" id="voice_f379f93d3486"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_4b9427592d66ecd5fbcd_10ebc9f96ec6.ogg" id="voice_10ebc9f96ec6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_30daf2dcea82de9fcb5b_1b5f2bdfcf02.ogg" id="voice_1b5f2bdfcf02"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_16011a90344deabca6ad"
 text = "светить"
 correct_answer = "ნათება"
+pronunciation = ExtResource("voice_79398d1a7051")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_47000d822efa359ccd66"
 text = "прятаться"
 correct_answer = "დამალვა"
+pronunciation = ExtResource("voice_53aa86ed958b")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_362bbda66a736a09caeb"
 text = "нести"
 correct_answer = "ტარება"
+pronunciation = ExtResource("voice_94db0f055ed4")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_76bec62281f2ab10bc92"
 text = "охранять"
 correct_answer = "დაცვა"
+pronunciation = ExtResource("voice_0b9503da20d1")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_1361d0b2c9455c40e008"
 text = "искать"
 correct_answer = "ძებნა"
+pronunciation = ExtResource("voice_f8e8dc5427cb")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_52e1182995899e464d58"
 text = "открывать"
 correct_answer = "გაღება"
+pronunciation = ExtResource("voice_aff8bc8c0005")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_557aaf8c0642d9d60377"
 text = "следовать"
 correct_answer = "გაყოლა"
+pronunciation = ExtResource("voice_7c37fdae0112")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_7904978624f62dcbe3b5"
 text = "помогать"
 correct_answer = "დახმარება"
+pronunciation = ExtResource("voice_22fe8f920d2e")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_6762dc9d9948e8eefb52"
 text = "зажечь свечу"
 correct_answer = "სანთლის ანთება"
+pronunciation = ExtResource("voice_9cf37bb967dc")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.necropolis_verb_blow_out_candles"
 text = "потушить свечи"
 correct_answer = "სანთლების ჩაქრობა"
+pronunciation = ExtResource("voice_f4178e8181b9")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_3b58744ddaaa31f12771"
 text = "подняться по лестнице"
 correct_answer = "კიბეზე ასვლა"
+pronunciation = ExtResource("voice_360c048669d2")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_a6eebed77a5e345399d6"
 text = "перейти мост"
 correct_answer = "ხიდზე გადასვლა"
+pronunciation = ExtResource("voice_1d4394358add")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_3a2066e3b6a80358c243"
 text = "позвонить в колокол"
 correct_answer = "ზარის დარეკვა"
+pronunciation = ExtResource("voice_58a36c75355f")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_cb174b8a531a608d7911"
 text = "сосчитать звёзды"
 correct_answer = "ვარსკვლავების დათვლა"
+pronunciation = ExtResource("voice_f379f93d3486")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_4b9427592d66ecd5fbcd"
 text = "закрыть ворота"
 correct_answer = "ჭიშკრის დახურვა"
+pronunciation = ExtResource("voice_10ebc9f96ec6")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_30daf2dcea82de9fcb5b"
 text = "вернуться домой"
 correct_answer = "სახლში დაბრუნება"
+pronunciation = ExtResource("voice_1b5f2bdfcf02")
 
 [resource]
 script = ExtResource("topic_type")

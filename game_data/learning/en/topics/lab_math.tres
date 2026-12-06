@@ -1,86 +1,118 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fourteen_dc15262c67ee.ogg" id="voice_dc15262c67ee"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_one_ca5f9a01e5fe.ogg" id="voice_ca5f9a01e5fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_eight_b40c0942d94d.ogg" id="voice_b40c0942d94d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_five_2b878a141369.ogg" id="voice_2b878a141369"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_two_49f80c4ad25d.ogg" id="voice_49f80c4ad25d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_nine_1c32b6a82379.ogg" id="voice_1c32b6a82379"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifty_six_281da9adc787.ogg" id="voice_281da9adc787"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixty_three_b8dd25b47319.ogg" id="voice_b8dd25b47319"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_ad7d862279a3.ogg" id="voice_ad7d862279a3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_0654a51018e8.ogg" id="voice_0654a51018e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighteen_e01fdc893998.ogg" id="voice_e01fdc893998"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_eight_17d99aa34902.ogg" id="voice_17d99aa34902"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifteen_f06e4893510e.ogg" id="voice_f06e4893510e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seven_d9bf34019d7d.ogg" id="voice_d9bf34019d7d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_2"
 text = "В двух коробках по 7 пар перчаток. Сколько пар всего?"
 correct_answer = "14"
+pronunciation = ExtResource("voice_dc15262c67ee")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_3"
 text = "На трёх полках по 7 контейнеров. Сколько контейнеров всего?"
 correct_answer = "21"
+pronunciation = ExtResource("voice_ca5f9a01e5fe")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_4"
 text = "В четырёх шкафах по 7 халатов. Сколько халатов всего?"
 correct_answer = "28"
+pronunciation = ExtResource("voice_b40c0942d94d")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_5"
 text = "На пяти листах по 7 этикеток. Сколько этикеток всего?"
 correct_answer = "35"
+pronunciation = ExtResource("voice_2b878a141369")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_6"
 text = "В шести ящиках по 7 защитных очков. Сколько очков всего?"
 correct_answer = "42"
+pronunciation = ExtResource("voice_49f80c4ad25d")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_7"
 text = "В семи штативах по 7 пробирок. Сколько пробирок всего?"
 correct_answer = "49"
+pronunciation = ExtResource("voice_1c32b6a82379")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_8"
 text = "В восьми комнатах по 7 приборов. Сколько приборов всего?"
 correct_answer = "56"
+pronunciation = ExtResource("voice_281da9adc787")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lab_math_multiply_7_9"
 text = "В девяти наборах по 7 карточек безопасности. Сколько карточек всего?"
 correct_answer = "63"
+pronunciation = ExtResource("voice_b8dd25b47319")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "lab_math_multiply_5_4"
 text = "На пяти столах по 4 штатива. Сколько штативов всего?"
 correct_answer = "20"
+pronunciation = ExtResource("voice_ad7d862279a3")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lab_math_multiply_5_6"
 text = "В пяти папках по 6 инструкций. Сколько инструкций всего?"
 correct_answer = "30"
+pronunciation = ExtResource("voice_0654a51018e8")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "lab_math_multiply_6_3"
 text = "В шести комнатах по 3 термометра. Сколько термометров всего?"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lab_math_multiply_6_8"
 text = "В шести коробках по 8 образцов. Сколько образцов всего?"
 correct_answer = "48"
+pronunciation = ExtResource("voice_17d99aa34902")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lab_math_add_labels"
 text = "Подготовили 8 этикеток, затем ещё 7. Сколько всего?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lab_math_subtract_kits"
 text = "Было 20 защитных комплектов. Выдали 13. Сколько осталось?"
 correct_answer = "7"
+pronunciation = ExtResource("voice_d9bf34019d7d")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "lab_math_add_samples"
 text = "В журнал записали 9 образцов утром и 6 вечером. Сколько всего?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lab_math_subtract_containers"
 text = "На столе было 18 пустых контейнеров. Шесть убрали в шкаф. Сколько осталось на столе?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [resource]
 script = ExtResource("data")
 id = "lab_math"

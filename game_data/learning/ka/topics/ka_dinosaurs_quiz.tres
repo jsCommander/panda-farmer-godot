@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_triceratops_f9519e83bece.ogg" id="voice_f9519e83bece"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_stegosaurus_ec5f4bf245f1.ogg" id="voice_ec5f4bf245f1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_ankylosaurus_d4f9e99d62b2.ogg" id="voice_d4f9e99d62b2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_nouns_fossil_2e75a9c8aa67.ogg" id="voice_2e75a9c8aa67"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_paleontologist_c37a0e018c13.ogg" id="voice_c37a0e018c13"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_egg_63d9e216c58e.ogg" id="voice_63d9e216c58e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_birds_820f6367a581.ogg" id="voice_820f6367a581"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_amber_1c25e0adb1ec.ogg" id="voice_1c25e0adb1ec"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_nouns_dumbbell_7740a2833cd3.ogg" id="voice_7740a2833cd3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_gaps_gym_barbell_f8b2c5c1f356.ogg" id="voice_f8b2c5c1f356"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_gaps_gym_coach_dcd6f8313fef.ogg" id="voice_dcd6f8313fef"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_warmup_ff1330865fab.ogg" id="voice_ff1330865fab"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_whistle_7bde9b012ac6.ogg" id="voice_7bde9b012ac6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_plates_b21783feceaa.ogg" id="voice_b21783feceaa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_biceps_402b28e99bcf.ogg" id="voice_402b28e99bcf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_rest_54e295c1446d.ogg" id="voice_54e295c1446d"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_triceratops"
 text = "У какого динозавра три рога на голове?"
 correct_answer = "ტრიცერატოპსი"
+pronunciation = ExtResource("voice_f9519e83bece")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_stegosaurus"
 text = "У какого динозавра на спине был ряд крупных пластин?"
 correct_answer = "სტეგოზავრი"
+pronunciation = ExtResource("voice_ec5f4bf245f1")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_ankylosaurus"
 text = "У какого бронированного динозавра была булава на хвосте?"
 correct_answer = "ანკილოზავრი"
+pronunciation = ExtResource("voice_d4f9e99d62b2")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_fossil"
 text = "Как называется сохранившийся в камне остаток древнего организма?"
 correct_answer = "ნამარხი"
+pronunciation = ExtResource("voice_2e75a9c8aa67")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_paleontologist"
 text = "Кто изучает древних животных по окаменелостям?"
 correct_answer = "პალეონტოლოგი"
+pronunciation = ExtResource("voice_c37a0e018c13")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_egg"
 text = "Из чего вылуплялись детёныши динозавров?"
 correct_answer = "კვერცხიდან"
+pronunciation = ExtResource("voice_63d9e216c58e")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_birds"
 text = "Какие современные животные происходят от динозавров?"
 correct_answer = "ფრინველები"
+pronunciation = ExtResource("voice_820f6367a581")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_amber"
 text = "Как называется окаменевшая древесная смола?"
 correct_answer = "ქარვა"
+pronunciation = ExtResource("voice_1c25e0adb1ec")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_dumbbell"
 text = "Как называется небольшой спортивный снаряд с рукоятью и двумя грузами для одной руки?"
 correct_answer = "ჰანტელი"
+pronunciation = ExtResource("voice_7740a2833cd3")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_barbell"
 text = "Как называется длинный гриф с блинами для поднятия двумя руками?"
 correct_answer = "შტანგა"
+pronunciation = ExtResource("voice_f8b2c5c1f356")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_coach"
 text = "Кто объясняет технику упражнений и составляет тренировку?"
 correct_answer = "მწვრთნელი"
+pronunciation = ExtResource("voice_dcd6f8313fef")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_warmup"
 text = "Как называется подготовка тела перед основной тренировкой?"
 correct_answer = "გახურება"
+pronunciation = ExtResource("voice_ff1330865fab")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_whistle"
 text = "Чем тренер подаёт короткий звуковой сигнал?"
 correct_answer = "სასტვენით"
+pronunciation = ExtResource("voice_7bde9b012ac6")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_plates"
 text = "Как в спортзале называют диски, которые надевают на гриф?"
 correct_answer = "დისკები"
+pronunciation = ExtResource("voice_b21783feceaa")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_biceps"
 text = "Как называется мышца спереди плеча, которую показывают при сгибании руки?"
 correct_answer = "ბიცეფსი"
+pronunciation = ExtResource("voice_402b28e99bcf")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.dinosaurs_quiz_gym_rest"
 text = "Как называется перерыв между подходами для восстановления?"
 correct_answer = "დასვენება"
+pronunciation = ExtResource("voice_54e295c1446d")
 [resource]
 script = ExtResource("data")
 id = "ka_dinosaurs_quiz"

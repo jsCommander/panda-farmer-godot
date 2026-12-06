@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_bench_fb0d83267999.ogg" id="voice_fb0d83267999"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_seeds_5254f7bdc6f2.ogg" id="voice_5254f7bdc6f2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_pigeon_94b7c45a55d1.ogg" id="voice_94b7c45a55d1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_thermos_10a1b134816a.ogg" id="voice_10a1b134816a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_tracksuit_52d54e8069e9.ogg" id="voice_52d54e8069e9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_nouns_snow_a7cc076b579f.ogg" id="voice_a7cc076b579f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_garage_1f30d564e50d.ogg" id="voice_1f30d564e50d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_puddle_39b316b3b3c1.ogg" id="voice_39b316b3b3c1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_cap_02e9635e834d.ogg" id="voice_02e9635e834d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_ball_32089e6995de.ogg" id="voice_32089e6995de"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_bin_5d830cfa2706.ogg" id="voice_5d830cfa2706"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_friend_007cf4efc8e3.ogg" id="voice_007cf4efc8e3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_ice_3bda4cb8f459.ogg" id="voice_3bda4cb8f459"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_fence_abf1ce21d166.ogg" id="voice_abf1ce21d166"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_key_76363cda537e.ogg" id="voice_76363cda537e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_sneakers_01696fb53958.ogg" id="voice_01696fb53958"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.district_quiz_bench"
 text = "На чём пацаны сидят у подъезда, если не на кортах?"
 correct_answer = "სკამზე"
+pronunciation = ExtResource("voice_fb0d83267999")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.district_quiz_seeds"
 text = "Что кореш щёлкает из бумажного кулька?"
 correct_answer = "მზესუმზირას"
+pronunciation = ExtResource("voice_5254f7bdc6f2")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.district_quiz_pigeon"
 text = "Какая серая птица воркует и клюёт крошки во дворе?"
 correct_answer = "მტრედი"
+pronunciation = ExtResource("voice_94b7c45a55d1")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.district_quiz_thermos"
 text = "В чём чай для своих дольше остаётся горячим?"
 correct_answer = "თერმოსში"
+pronunciation = ExtResource("voice_10a1b134816a")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.district_quiz_tracksuit"
 text = "Куртка и штаны для спорта вместе — это какой прикид?"
 correct_answer = "სპორტული კოსტიუმი"
+pronunciation = ExtResource("voice_52d54e8069e9")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.district_quiz_snow"
 text = "Что тает у панелек и превращается в воду?"
 correct_answer = "თოვლი"
+pronunciation = ExtResource("voice_a7cc076b579f")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.district_quiz_garage"
 text = "Где кореш хранит машину за большими воротами?"
 correct_answer = "ავტოფარეხში"
+pronunciation = ExtResource("voice_1f30d564e50d")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.district_quiz_puddle"
 text = "Куда лучше не наступать новыми кроссами после оттепели?"
 correct_answer = "გუბეში"
+pronunciation = ExtResource("voice_39b316b3b3c1")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.district_quiz_cap"
 text = "Какой головной убор с козырьком носит старший двора?"
 correct_answer = "კეპი"
+pronunciation = ExtResource("voice_02e9635e834d")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.district_quiz_ball"
 text = "Что пацаны пинают в ворота на площадке?"
 correct_answer = "ბურთს"
+pronunciation = ExtResource("voice_32089e6995de")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.district_quiz_bin"
 text = "Куда культурный пацан выбросит шелуху, а не под лавку?"
 correct_answer = "ურნაში"
+pronunciation = ExtResource("voice_5d830cfa2706")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.district_quiz_friend"
 text = "Как по-грузински назвать кореша, который тебя выручил?"
 correct_answer = "მეგობარი"
+pronunciation = ExtResource("voice_007cf4efc8e3")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.district_quiz_ice"
 text = "Чем становится вода в луже на сильном морозе?"
 correct_answer = "ყინულად"
+pronunciation = ExtResource("voice_3bda4cb8f459")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.district_quiz_fence"
 text = "Что ограждает дворовую площадку по краям?"
 correct_answer = "ღობე"
+pronunciation = ExtResource("voice_abf1ce21d166")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.district_quiz_key"
 text = "Чем кореш открывает замок гаража?"
 correct_answer = "გასაღებით"
+pronunciation = ExtResource("voice_76363cda537e")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.district_quiz_sneakers"
 text = "Какую спортивную обувь пацаны называют кроссами?"
 correct_answer = "ბოტასები"
+pronunciation = ExtResource("voice_01696fb53958")
 [resource]
 script = ExtResource("topic")
 id = "ka_district_quiz"

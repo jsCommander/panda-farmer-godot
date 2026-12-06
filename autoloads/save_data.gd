@@ -3,14 +3,16 @@ extends Node
 # --- Constants ---
 
 const SAVE_PATH: String = "user://campaign_progress.json"
+const SETTINGS_PATH: String = "user://settings.cfg"
 const MAX_SAVE_BYTES: int = SaveUtils.MAX_FILE_BYTES
 
 # --- State ---
 
 var enabled: bool = true
 var save_path: String = SAVE_PATH
-var music_volume: float = 1.0
-var sfx_volume: float = 1.0
+var music_volume: float = db_to_linear(-6.0)
+var sfx_volume: float = db_to_linear(-12.0)
+var voice_volume: float = 1.0
 var _settings: ConfigFile = ConfigFile.new()
 var _loaded_from_backup: bool = false
 
@@ -19,19 +21,23 @@ var _loaded_from_backup: bool = false
 func _ready() -> void:
 	enabled = not OS.get_cmdline_user_args().has("--test-profile")
 	if enabled:
-		_settings.load("user://settings.cfg")
-		music_volume = clampf(float(_settings.get_value("audio", "music_volume", 1.0)), 0.0, 1.0)
-		sfx_volume = clampf(float(_settings.get_value("audio", "sfx_volume", 1.0)), 0.0, 1.0)
+		_settings.load(SETTINGS_PATH)
+		music_volume = clampf(float(_settings.get_value("audio", "music_volume", music_volume)), 0.0, 1.0)
+		sfx_volume = clampf(float(_settings.get_value("audio", "sfx_volume", sfx_volume)), 0.0, 1.0)
+		voice_volume = clampf(float(_settings.get_value("audio", "voice_volume", voice_volume)), 0.0, 1.0)
 
 # --- Public ---
 
-func save_audio(music: float, sfx: float) -> void:
+func save_audio(music: float, sfx: float, voice: float) -> void:
 	music_volume = clampf(music, 0.0, 1.0)
 	sfx_volume = clampf(sfx, 0.0, 1.0)
+	voice_volume = clampf(voice, 0.0, 1.0)
 	if enabled:
 		_settings.set_value("audio", "music_volume", music_volume)
 		_settings.set_value("audio", "sfx_volume", sfx_volume)
-		_settings.save("user://settings.cfg")
+		_settings.set_value("audio", "voice_volume", voice_volume)
+		_settings.save(SETTINGS_PATH)
+
 
 func load_data() -> Dictionary:
 	_loaded_from_backup = false

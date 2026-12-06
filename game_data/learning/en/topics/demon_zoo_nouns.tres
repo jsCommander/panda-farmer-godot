@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/zoo_8e6ca60e12da.ogg" id="voice_8e6ca60e12da"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/keeper_a3acf396e09b.ogg" id="voice_a3acf396e09b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/enclosure_e1ac68dafc71.ogg" id="voice_e1ac68dafc71"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gate_0f2b483c1900.ogg" id="voice_0f2b483c1900"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fence_d56c8f549139.ogg" id="voice_d56c8f549139"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/claw_473b5a4ab46b.ogg" id="voice_473b5a4ab46b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/horn_a5bfa9edd68a.ogg" id="voice_a5bfa9edd68a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wing_0fab5754864d.ogg" id="voice_0fab5754864d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tentacle_5368d9fd02c5.ogg" id="voice_5368d9fd02c5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tooth_f724051b8e7a.ogg" id="voice_f724051b8e7a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eye_482759c8c98b.ogg" id="voice_482759c8c98b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tail_2e7e415e0845.ogg" id="voice_2e7e415e0845"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cave_75e79497bb9f.ogg" id="voice_75e79497bb9f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bridge_56bd80f6c829.ogg" id="voice_56bd80f6c829"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sign_cce061be113b.ogg" id="voice_cce061be113b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/pond_de123787d257.ogg" id="voice_de123787d257"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_zoo"
 text = "зоопарк"
 correct_answer = "zoo"
+pronunciation = ExtResource("voice_8e6ca60e12da")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_keeper"
 text = "смотритель"
 correct_answer = "keeper"
+pronunciation = ExtResource("voice_a3acf396e09b")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_enclosure"
 text = "вольер"
 correct_answer = "enclosure"
+pronunciation = ExtResource("voice_e1ac68dafc71")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_gate"
 text = "ворота"
 correct_answer = "gate"
+pronunciation = ExtResource("voice_0f2b483c1900")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_fence"
 text = "ограда"
 correct_answer = "fence"
+pronunciation = ExtResource("voice_d56c8f549139")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_claw"
 text = "коготь"
 correct_answer = "claw"
+pronunciation = ExtResource("voice_473b5a4ab46b")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_horn"
 text = "рог"
 correct_answer = "horn"
+pronunciation = ExtResource("voice_a5bfa9edd68a")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_wing"
 text = "крыло"
 correct_answer = "wing"
+pronunciation = ExtResource("voice_0fab5754864d")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_tentacle"
 text = "щупальце"
 correct_answer = "tentacle"
+pronunciation = ExtResource("voice_5368d9fd02c5")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_tooth"
 text = "зуб"
 correct_answer = "tooth"
+pronunciation = ExtResource("voice_f724051b8e7a")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_eye"
 text = "глаз"
 correct_answer = "eye"
+pronunciation = ExtResource("voice_482759c8c98b")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_tail"
 text = "хвост"
 correct_answer = "tail"
+pronunciation = ExtResource("voice_2e7e415e0845")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_cave"
 text = "пещера"
 correct_answer = "cave"
+pronunciation = ExtResource("voice_75e79497bb9f")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_bridge"
 text = "мост"
 correct_answer = "bridge"
+pronunciation = ExtResource("voice_56bd80f6c829")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_sign"
 text = "табличка"
 correct_answer = "sign"
+pronunciation = ExtResource("voice_cce061be113b")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_nouns_pond"
 text = "пруд"
 correct_answer = "pond"
+pronunciation = ExtResource("voice_de123787d257")
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_nouns"

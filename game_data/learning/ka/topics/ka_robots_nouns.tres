@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f087ec542dacd8c5d6a5_cd10b0f066ff.ogg" id="voice_cd10b0f066ff"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_963443b6db0a3816f546_ac98d0d01f2a.ogg" id="voice_ac98d0d01f2a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_door_81336acbe67f.ogg" id="voice_81336acbe67f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_button_ba7dc79577b7.ogg" id="voice_ba7dc79577b7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_61d0928e2a63e542eeb1_dbb1edb50b91.ogg" id="voice_dbb1edb50b91"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1c62f275b7f477eba18b_39fc39619239.ogg" id="voice_39fc39619239"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_d6e89cab0aa99840b8db_087fa1707a7f.ogg" id="voice_087fa1707a7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_4c2beb26329aee5f60f8_b4a47e275fdd.ogg" id="voice_b4a47e275fdd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_730da9422cb61957ced2_09f58b030efc.ogg" id="voice_09f58b030efc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_5a093a080a13f9a3e759_193eda4f45b5.ogg" id="voice_193eda4f45b5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_51be3ae80c2c992e1ace_0b27ef59b7e7.ogg" id="voice_0b27ef59b7e7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f06a565895b2b20077f9_b6b1f3fe3e4e.ogg" id="voice_b6b1f3fe3e4e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_b318193b5fa651b3076e_6bae5256384f.ogg" id="voice_6bae5256384f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_12c37645746ec3900848_1d4d5b28dec2.ogg" id="voice_1d4d5b28dec2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_18252669560c5ef719cc_2173fa485860.ogg" id="voice_2173fa485860"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_48c51987120c4bf18c68_a24d86ccc0dc.ogg" id="voice_a24d86ccc0dc"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_612acff0bfad69a39aa4"
 text = "робот"
 correct_answer = "რობოტი"
+pronunciation = ExtResource("voice_cd10b0f066ff")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_4855650d9f57bb4618e8"
 text = "колесо"
 correct_answer = "ბორბალი"
+pronunciation = ExtResource("voice_ac98d0d01f2a")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.door"
 text = "дверь"
 correct_answer = "კარი"
+pronunciation = ExtResource("voice_81336acbe67f")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_cbb7b8d39d682c2682b3"
 text = "кнопка"
 correct_answer = "ღილაკი"
+pronunciation = ExtResource("voice_ba7dc79577b7")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_804c4ca51be5a08a73a9"
 text = "коробка"
 correct_answer = "ყუთი"
+pronunciation = ExtResource("voice_dbb1edb50b91")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_03eed358bcd2a2b8cbc2"
 text = "рука"
 correct_answer = "მკლავი"
+pronunciation = ExtResource("voice_39fc39619239")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_a03123aa4cf9bdd8ce1f"
 text = "лампа"
 correct_answer = "ნათურა"
+pronunciation = ExtResource("voice_087fa1707a7f")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.key"
 text = "ключ"
 correct_answer = "გასაღები"
+pronunciation = ExtResource("voice_b4a47e275fdd")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_119e0e3d5c0a3c9fd907"
 text = "винт"
 correct_answer = "ხრახნი"
+pronunciation = ExtResource("voice_09f58b030efc")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_d3a281cf76744b8b723a"
 text = "гайка"
 correct_answer = "ქანჩი"
+pronunciation = ExtResource("voice_193eda4f45b5")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_586ea362d9cb3647f4b7"
 text = "провод"
 correct_answer = "მავთული"
+pronunciation = ExtResource("voice_0b27ef59b7e7")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_fc7e87ec4b018bac3b75"
 text = "мотор"
 correct_answer = "ძრავა"
+pronunciation = ExtResource("voice_b6b1f3fe3e4e")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_23df2e59482ce796536a"
 text = "батарейка"
 correct_answer = "ბატარეა"
+pronunciation = ExtResource("voice_6bae5256384f")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_6029d411cf28d7f29727"
 text = "шестерёнка"
 correct_answer = "კბილანა"
+pronunciation = ExtResource("voice_1d4d5b28dec2")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_1927d672789d26b21ab8"
 text = "инструмент"
 correct_answer = "ხელსაწყო"
+pronunciation = ExtResource("voice_2173fa485860")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_012705e5dd49f0bf1aaf"
 text = "тележка"
 correct_answer = "ურიკა"
+pronunciation = ExtResource("voice_a24d86ccc0dc")
 
 [resource]
 script = ExtResource("topic_type")

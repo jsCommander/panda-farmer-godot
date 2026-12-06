@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dark_night_3fe7fe1fdf42.ogg" id="voice_3fe7fe1fdf42"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_bright_candle_dcb8c52de0fc.ogg" id="voice_dcb8c52de0fc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_old_key_e7facaa0b620.ogg" id="voice_e7facaa0b620"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_tall_tower_209992176622.ogg" id="voice_209992176622"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_quiet_ghost_0a88cb28d294.ogg" id="voice_0a88cb28d294"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_long_shadow_2710bd538f11.ogg" id="voice_2710bd538f11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_open_gate_720adf1ce44a.ogg" id="voice_720adf1ce44a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_cold_stone_d596178217bc.ogg" id="voice_d596178217bc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_bright_lantern_0c72b96c0dd6.ogg" id="voice_0c72b96c0dd6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dark_castle_da49403fec1d.ogg" id="voice_da49403fec1d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_long_bridge_d0325ec81fbe.ogg" id="voice_d0325ec81fbe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_short_staircase_da631e9b8156.ogg" id="voice_da631e9b8156"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_heavy_bell_069303616266.ogg" id="voice_069303616266"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_light_key_ab567cb75198.ogg" id="voice_ab567cb75198"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_closed_gate_c9f790baf86f.ogg" id="voice_c9f790baf86f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_kind_ghost_915f19d708d8.ogg" id="voice_915f19d708d8"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_5af30066f524e600b4b2"
 text = "тёмная ночь"
 correct_answer = "a dark night"
+pronunciation = ExtResource("voice_3fe7fe1fdf42")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_d9b997da0bf4691e9434"
 text = "яркая свеча"
 correct_answer = "a bright candle"
+pronunciation = ExtResource("voice_dcb8c52de0fc")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_f1d1a8b856d3b9c5fc09"
 text = "старый ключ"
 correct_answer = "an old key"
+pronunciation = ExtResource("voice_e7facaa0b620")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_8c1ebdb4118a312c1052"
 text = "высокая башня"
 correct_answer = "a tall tower"
+pronunciation = ExtResource("voice_209992176622")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_31d8e59d20796865e455"
 text = "тихий призрак"
 correct_answer = "a quiet ghost"
+pronunciation = ExtResource("voice_0a88cb28d294")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_da1a72f2f3acc35ef15d"
 text = "длинная тень"
 correct_answer = "a long shadow"
+pronunciation = ExtResource("voice_2710bd538f11")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_3cced01d90de03ba1231"
 text = "открытые ворота"
 correct_answer = "an open gate"
+pronunciation = ExtResource("voice_720adf1ce44a")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_dfe358a000778566502d"
 text = "холодный камень"
 correct_answer = "a cold stone"
+pronunciation = ExtResource("voice_d596178217bc")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_81fbbf23039397c0bc76"
 text = "яркий фонарь"
 correct_answer = "a bright lantern"
+pronunciation = ExtResource("voice_0c72b96c0dd6")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_989c9630877647e790f2"
 text = "тёмный замок"
 correct_answer = "a dark castle"
+pronunciation = ExtResource("voice_da49403fec1d")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_aea58da552f15b745562"
 text = "длинный мост"
 correct_answer = "a long bridge"
+pronunciation = ExtResource("voice_d0325ec81fbe")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_ab1534e1b8198583555c"
 text = "короткая лестница"
 correct_answer = "a short staircase"
+pronunciation = ExtResource("voice_da631e9b8156")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_8dbfd4bfcdd959ec3960"
 text = "тяжёлый колокол"
 correct_answer = "a heavy bell"
+pronunciation = ExtResource("voice_069303616266")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_cfa83f0ba620586a5810"
 text = "лёгкий ключ"
 correct_answer = "a light key"
+pronunciation = ExtResource("voice_ab567cb75198")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_b66d3618e9555c8ca832"
 text = "закрытые ворота"
 correct_answer = "a closed gate"
+pronunciation = ExtResource("voice_c9f790baf86f")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_6b0924e24c26f1f19c50"
 text = "добрый призрак"
 correct_answer = "a kind ghost"
+pronunciation = ExtResource("voice_915f19d708d8")
 
 [resource]
 script = ExtResource("topic_type")

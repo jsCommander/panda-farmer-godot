@@ -2,78 +2,102 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_volcano_47b9bac6b1fc.ogg" id="voice_47b9bac6b1fc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_mountain_41ec11a8b6be.ogg" id="voice_41ec11a8b6be"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_stone_a4cd2efb3a2a.ogg" id="voice_a4cd2efb3a2a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_bridge_121866ccd464.ogg" id="voice_121866ccd464"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_ash_ae361f6ad1f9.ogg" id="voice_ae361f6ad1f9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_path_23d6ea8a8a87.ogg" id="voice_23d6ea8a8a87"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_above_fire_40048a412a2b.ogg" id="voice_40048a412a2b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_crack_a49c97601410.ogg" id="voice_a49c97601410"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_lava_flows_c5734ec9d388.ogg" id="voice_c5734ec9d388"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_stone_cools_b933a8c43eeb.ogg" id="voice_b933a8c43eeb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_spark_flies_38667818f7d0.ogg" id="voice_38667818f7d0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_smoke_rises_ecb6b38ee57c.ogg" id="voice_ecb6b38ee57c"]
 
 [sub_resource type="Resource" id="by_volcano"]
 script = ExtResource("question")
 id = "ka.phrase.by_volcano"
 text = "у вулкана"
 correct_answer = "ვულკანთან"
+pronunciation = ExtResource("voice_47b9bac6b1fc")
 
 [sub_resource type="Resource" id="on_mountain"]
 script = ExtResource("question")
 id = "ka.phrase.on_mountain"
 text = "на горе"
 correct_answer = "მთაზე"
+pronunciation = ExtResource("voice_41ec11a8b6be")
 
 [sub_resource type="Resource" id="under_stone"]
 script = ExtResource("question")
 id = "ka.phrase.under_stone"
 text = "под камнем"
 correct_answer = "ქვის ქვეშ"
+pronunciation = ExtResource("voice_a4cd2efb3a2a")
 
 [sub_resource type="Resource" id="by_bridge"]
 script = ExtResource("question")
 id = "ka.phrase.by_bridge"
 text = "у моста"
 correct_answer = "ხიდთან"
+pronunciation = ExtResource("voice_121866ccd464")
 
 [sub_resource type="Resource" id="in_ash"]
 script = ExtResource("question")
 id = "ka.phrase.in_ash"
 text = "в пепле"
 correct_answer = "ფერფლში"
+pronunciation = ExtResource("voice_ae361f6ad1f9")
 
 [sub_resource type="Resource" id="on_path"]
 script = ExtResource("question")
 id = "ka.phrase.on_path"
 text = "на тропе"
 correct_answer = "ბილიკზე"
+pronunciation = ExtResource("voice_23d6ea8a8a87")
 
 [sub_resource type="Resource" id="above_fire"]
 script = ExtResource("question")
 id = "ka.phrase.above_fire"
 text = "над огнём"
 correct_answer = "ცეცხლის ზემოთ"
+pronunciation = ExtResource("voice_40048a412a2b")
 
 [sub_resource type="Resource" id="in_crack"]
 script = ExtResource("question")
 id = "ka.phrase.in_crack"
 text = "в трещине"
 correct_answer = "ბზარში"
+pronunciation = ExtResource("voice_a49c97601410")
 
 [sub_resource type="Resource" id="lava_flows"]
 script = ExtResource("question")
 id = "ka.phrase.lava_flows"
 text = "лава течёт"
 correct_answer = "ლავა მიედინება"
+pronunciation = ExtResource("voice_c5734ec9d388")
 
 [sub_resource type="Resource" id="stone_cools"]
 script = ExtResource("question")
 id = "ka.phrase.stone_cools"
 text = "камень остывает"
 correct_answer = "ქვა ცივდება"
+pronunciation = ExtResource("voice_b933a8c43eeb")
 
 [sub_resource type="Resource" id="spark_flies"]
 script = ExtResource("question")
 id = "ka.phrase.spark_flies"
 text = "искра летит"
 correct_answer = "ნაპერწკალი მიფრინავს"
+pronunciation = ExtResource("voice_38667818f7d0")
 
 [sub_resource type="Resource" id="smoke_rises"]
 script = ExtResource("question")
 id = "ka.phrase.smoke_rises"
 text = "дым поднимается"
 correct_answer = "კვამლი ადის"
+pronunciation = ExtResource("voice_ecb6b38ee57c")
 
 [resource]
 script = ExtResource("topic")

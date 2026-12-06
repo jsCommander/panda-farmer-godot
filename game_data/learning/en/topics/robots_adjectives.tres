@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_fast_robot_44df98fb228f.ogg" id="voice_44df98fb228f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_slow_robot_86b94ffb2bff.ogg" id="voice_86b94ffb2bff"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_heavy_box_6afc5de767e7.ogg" id="voice_6afc5de767e7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_light_box_e7feb41e8fb2.ogg" id="voice_e7feb41e8fb2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hot_water_3d6a1a369896.ogg" id="voice_3d6a1a369896"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cold_water_73524bf60bb6.ogg" id="voice_73524bf60bb6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_new_door_2c2db66fad48.ogg" id="voice_2c2db66fad48"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_old_door_e1c0ce77c32d.ogg" id="voice_e1c0ce77c32d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_round_wheel_7222fc4ac912.ogg" id="voice_7222fc4ac912"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_square_box_81b714c515e1.ogg" id="voice_81b714c515e1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_red_button_a6c35b252806.ogg" id="voice_a6c35b252806"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_green_lamp_359fe53a80ba.ogg" id="voice_359fe53a80ba"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_long_wire_b814940e6945.ogg" id="voice_b814940e6945"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_short_screw_1ecf54cd0626.ogg" id="voice_1ecf54cd0626"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_clean_floor_b531089f3e2c.ogg" id="voice_b531089f3e2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dirty_cart_fb6e9d028992.ogg" id="voice_fb6e9d028992"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_e8382008c3f29b3ca036"
 text = "быстрый робот"
 correct_answer = "a fast robot"
+pronunciation = ExtResource("voice_44df98fb228f")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_f79c298ecaeb8e2ef38a"
 text = "медленный робот"
 correct_answer = "a slow robot"
+pronunciation = ExtResource("voice_86b94ffb2bff")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_73ed2a96e4856b93a95b"
 text = "тяжёлая коробка"
 correct_answer = "a heavy box"
+pronunciation = ExtResource("voice_6afc5de767e7")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_0bb6e0178465f3e50bfc"
 text = "лёгкая коробка"
 correct_answer = "a light box"
+pronunciation = ExtResource("voice_e7feb41e8fb2")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_6870ca9775877c0f84e0"
 text = "горячая вода"
 correct_answer = "hot water"
+pronunciation = ExtResource("voice_3d6a1a369896")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_dbd00ce47b858038e732"
 text = "холодная вода"
 correct_answer = "cold water"
+pronunciation = ExtResource("voice_73524bf60bb6")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_936445eecb2d87181471"
 text = "новая дверь"
 correct_answer = "a new door"
+pronunciation = ExtResource("voice_2c2db66fad48")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_20b98881db25b4a9cbcb"
 text = "старая дверь"
 correct_answer = "an old door"
+pronunciation = ExtResource("voice_e1c0ce77c32d")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_bbaba9f83902d1ef98ba"
 text = "круглое колесо"
 correct_answer = "a round wheel"
+pronunciation = ExtResource("voice_7222fc4ac912")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_d14f5102f596422015eb"
 text = "квадратная коробка"
 correct_answer = "a square box"
+pronunciation = ExtResource("voice_81b714c515e1")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_1514bef39f4edf1943f8"
 text = "красная кнопка"
 correct_answer = "a red button"
+pronunciation = ExtResource("voice_a6c35b252806")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_9847777f17d3db58a68a"
 text = "зелёная лампа"
 correct_answer = "a green lamp"
+pronunciation = ExtResource("voice_359fe53a80ba")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_9c7a7c5cd588775c381f"
 text = "длинный провод"
 correct_answer = "a long wire"
+pronunciation = ExtResource("voice_b814940e6945")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_f81c6ab6a8ad61f5f85b"
 text = "короткий винт"
 correct_answer = "a short screw"
+pronunciation = ExtResource("voice_1ecf54cd0626")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_b94a1ccf075e2631c727"
 text = "чистый пол"
 correct_answer = "a clean floor"
+pronunciation = ExtResource("voice_b531089f3e2c")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_1f665c63719362407d88"
 text = "грязная тележка"
 correct_answer = "a dirty cart"
+pronunciation = ExtResource("voice_fb6e9d028992")
 
 [resource]
 script = ExtResource("topic_type")

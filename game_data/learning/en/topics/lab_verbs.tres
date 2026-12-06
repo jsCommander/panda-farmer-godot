@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/read_5c2c892621d3.ogg" id="voice_5c2c892621d3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/measure_30e7cde56d0d.ogg" id="voice_30e7cde56d0d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/observe_647da78a4a35.ogg" id="voice_647da78a4a35"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/compare_f9d8f098ff08.ogg" id="voice_f9d8f098ff08"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/record_the_results_865fcad0bf75.ogg" id="voice_865fcad0bf75"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/check_the_equipment_dc73d9e343c3.ogg" id="voice_dc73d9e343c3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/put_on_goggles_2422e8aa6fd0.ogg" id="voice_2422e8aa6fd0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/put_on_gloves_1d77e396da45.ogg" id="voice_1d77e396da45"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/read_the_label_210bad82ad9c.ogg" id="voice_210bad82ad9c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/close_the_container_216055eee926.ogg" id="voice_216055eee926"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wash_your_hands_5ccdd730a4cc.ogg" id="voice_5ccdd730a4cc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/call_the_teacher_aeb8311266ce.ogg" id="voice_aeb8311266ce"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/follow_the_instructions_f625df49d1d8.ogg" id="voice_f625df49d1d8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/leave_the_laboratory_f739a03212bb.ogg" id="voice_f739a03212bb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/keep_your_distance_0fb85626e464.ogg" id="voice_0fb85626e464"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/don_t_touch_samples_0ce5f4fb0c7b.ogg" id="voice_0ce5f4fb0c7b"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "lab_verbs_read"
 text = "читать"
 correct_answer = "read"
+pronunciation = ExtResource("voice_5c2c892621d3")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lab_verbs_measure"
 text = "измерять"
 correct_answer = "measure"
+pronunciation = ExtResource("voice_30e7cde56d0d")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lab_verbs_observe"
 text = "наблюдать"
 correct_answer = "observe"
+pronunciation = ExtResource("voice_647da78a4a35")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lab_verbs_compare"
 text = "сравнивать"
 correct_answer = "compare"
+pronunciation = ExtResource("voice_f9d8f098ff08")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "lab_verbs_record_results"
 text = "записать результаты"
 correct_answer = "record the results"
+pronunciation = ExtResource("voice_865fcad0bf75")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "lab_verbs_check_equipment"
 text = "проверить оборудование"
 correct_answer = "check the equipment"
+pronunciation = ExtResource("voice_dc73d9e343c3")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "lab_verbs_put_on_goggles"
 text = "надеть защитные очки"
 correct_answer = "put on goggles"
+pronunciation = ExtResource("voice_2422e8aa6fd0")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lab_verbs_put_on_gloves"
 text = "надеть перчатки"
 correct_answer = "put on gloves"
+pronunciation = ExtResource("voice_1d77e396da45")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "lab_verbs_read_label"
 text = "прочитать этикетку"
 correct_answer = "read the label"
+pronunciation = ExtResource("voice_210bad82ad9c")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lab_verbs_close_container"
 text = "закрыть контейнер"
 correct_answer = "close the container"
+pronunciation = ExtResource("voice_216055eee926")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "lab_verbs_wash_hands"
 text = "вымыть руки"
 correct_answer = "wash your hands"
+pronunciation = ExtResource("voice_5ccdd730a4cc")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lab_verbs_call_teacher"
 text = "позвать учителя"
 correct_answer = "call the teacher"
+pronunciation = ExtResource("voice_aeb8311266ce")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lab_verbs_follow_instructions"
 text = "следовать инструкциям"
 correct_answer = "follow the instructions"
+pronunciation = ExtResource("voice_f625df49d1d8")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lab_verbs_leave_laboratory"
 text = "выйти из лаборатории"
 correct_answer = "leave the laboratory"
+pronunciation = ExtResource("voice_f739a03212bb")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "lab_verbs_keep_distance"
 text = "держаться на расстоянии"
 correct_answer = "keep your distance"
+pronunciation = ExtResource("voice_0fb85626e464")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lab_verbs_do_not_touch_samples"
 text = "Не трогай образцы."
 correct_answer = "Don't touch samples."
+pronunciation = ExtResource("voice_0ce5f4fb0c7b")
 [resource]
 script = ExtResource("data")
 id = "lab_verbs"

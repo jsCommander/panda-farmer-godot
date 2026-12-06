@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/egg_e3f124bfa9d1.ogg" id="voice_e3f124bfa9d1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tail_2e7e415e0845.ogg" id="voice_2e7e415e0845"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/horns_8a954a013670.ogg" id="voice_8a954a013670"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bones_eb2c227d1f17.ogg" id="voice_eb2c227d1f17"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/teeth_4aabef6793f4.ogg" id="voice_4aabef6793f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/leaves_3b9f5dd090f9.ogg" id="voice_3b9f5dd090f9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dumbbells_c80a4e4bf4af.ogg" id="voice_c80a4e4bf4af"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/coach_ab5cfe5586e6.ogg" id="voice_ab5cfe5586e6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/whistle_39916a39cfc8.ogg" id="voice_39916a39cfc8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/water_64351fa189db.ogg" id="voice_64351fa189db"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/t_shirt_ae57866b6e33.ogg" id="voice_ae57866b6e33"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/repetitions_6025b318a323.ogg" id="voice_6025b318a323"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/belt_8b73468abdb5.ogg" id="voice_8b73468abdb5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/towel_e1f0d8e5d3e9.ogg" id="voice_e1f0d8e5d3e9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/barbell_aef134487d6e.ogg" id="voice_aef134487d6e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/muscles_16f84e17e95e.ogg" id="voice_16f84e17e95e"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_egg"
 text = "Детёныш динозавра вылупляется из ___."
 correct_answer = "egg"
+pronunciation = ExtResource("voice_e3f124bfa9d1")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_tail"
 text = "Позади тела динозавр раскачивает длинный ___."
 correct_answer = "tail"
+pronunciation = ExtResource("voice_2e7e415e0845")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_horns"
 text = "На голове трицератопса растут три ___."
 correct_answer = "horns"
+pronunciation = ExtResource("voice_8a954a013670")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_bones"
 text = "Скелет состоит из ___."
 correct_answer = "bones"
+pronunciation = ExtResource("voice_eb2c227d1f17")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_teeth"
 text = "Хищник кусает добычу острыми ___."
 correct_answer = "teeth"
+pronunciation = ExtResource("voice_4aabef6793f4")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_leaves"
 text = "Травоядный динозавр объедает с веток зелёные ___."
 correct_answer = "leaves"
+pronunciation = ExtResource("voice_3b9f5dd090f9")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_dumbbells"
 text = "Раптор поднимает две небольшие ___. Выбери снаряды для рук."
 correct_answer = "dumbbells"
+pronunciation = ExtResource("voice_c80a4e4bf4af")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_coach"
 text = "Упражнение динозаврам объясняет ___. Выбери человека, который тренирует."
 correct_answer = "coach"
+pronunciation = ExtResource("voice_ab5cfe5586e6")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_whistle"
 text = "Тренер дует в ___. Выбери предмет для звукового сигнала."
 correct_answer = "whistle"
+pronunciation = ExtResource("voice_39916a39cfc8")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_water"
 text = "После тренировки я пью ___. Выбери напиток без добавок."
 correct_answer = "water"
+pronunciation = ExtResource("voice_64351fa189db")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_shirt"
 text = "Рогатик носит чёрную ___. Выбери одежду для верхней части тела."
 correct_answer = "T-shirt"
+pronunciation = ExtResource("voice_ae57866b6e33")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_repetitions"
 text = "Тренер считает десять ___. Выбери название повторов упражнения."
 correct_answer = "repetitions"
+pronunciation = ExtResource("voice_6025b318a323")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_belt"
 text = "На талии динозавр застёгивает спортивный ___."
 correct_answer = "belt"
+pronunciation = ExtResource("voice_8b73468abdb5")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_towel"
 text = "После умывания я вытираю лицо чистым ___."
 correct_answer = "towel"
+pronunciation = ExtResource("voice_e1f0d8e5d3e9")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_barbell"
 text = "Динозавр поднимает тяжёлую ___. Выбери длинный гриф с грузами."
 correct_answer = "barbell"
+pronunciation = ExtResource("voice_aef134487d6e")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "dinosaurs_gaps_gym_muscles"
 text = "Сильный динозавр напрягает ___. Именно они помогают ему поднимать тяжести."
 correct_answer = "muscles"
+pronunciation = ExtResource("voice_16f84e17e95e")
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_gaps"

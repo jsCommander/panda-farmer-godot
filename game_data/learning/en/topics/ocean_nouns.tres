@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fish_c5bfd29c9a36.ogg" id="voice_c5bfd29c9a36"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crab_8869ab272313.ogg" id="voice_8869ab272313"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shell_df6fc963cbeb.ogg" id="voice_df6fc963cbeb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/whale_3ae0837f9662.ogg" id="voice_3ae0837f9662"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/boat_40e235cd4db2.ogg" id="voice_40e235cd4db2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sea_c734af81c7b4.ogg" id="voice_c734af81c7b4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sand_72f31365f21a.ogg" id="voice_72f31365f21a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/octopus_8b32491c5ef1.ogg" id="voice_8b32491c5ef1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dolphin_6fec5e78574c.ogg" id="voice_6fec5e78574c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shark_42802d2e110c.ogg" id="voice_42802d2e110c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/turtle_d48703c79f84.ogg" id="voice_d48703c79f84"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/jellyfish_178e25eabac7.ogg" id="voice_178e25eabac7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/coral_0ff196aa5b55.ogg" id="voice_0ff196aa5b55"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wave_19cd6c59d80e.ogg" id="voice_19cd6c59d80e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/island_daf14ba333e3.ogg" id="voice_daf14ba333e3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/beach_a04df11846a2.ogg" id="voice_a04df11846a2"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "fish"
 text = "рыба"
 correct_answer = "fish"
+pronunciation = ExtResource("voice_c5bfd29c9a36")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_3860ac6b7306f5d9e8cc"
 text = "краб"
 correct_answer = "crab"
+pronunciation = ExtResource("voice_8869ab272313")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_3e237a2f1f401dc2df4e"
 text = "ракушка"
 correct_answer = "shell"
+pronunciation = ExtResource("voice_df6fc963cbeb")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_9821d5e988681696a440"
 text = "кит"
 correct_answer = "whale"
+pronunciation = ExtResource("voice_3ae0837f9662")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_a2e5bf31609d024fcfd8"
 text = "лодка"
 correct_answer = "boat"
+pronunciation = ExtResource("voice_40e235cd4db2")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_86728e33e4ae864acc55"
 text = "море"
 correct_answer = "sea"
+pronunciation = ExtResource("voice_c734af81c7b4")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_b96aadc48ff60a70c094"
 text = "песок"
 correct_answer = "sand"
+pronunciation = ExtResource("voice_72f31365f21a")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_7335a8cf1b81fbc1a545"
 text = "осьминог"
 correct_answer = "octopus"
+pronunciation = ExtResource("voice_8b32491c5ef1")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_52537cace21451fe87c9"
 text = "дельфин"
 correct_answer = "dolphin"
+pronunciation = ExtResource("voice_6fec5e78574c")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_6c5f0c4d532052dca877"
 text = "акула"
 correct_answer = "shark"
+pronunciation = ExtResource("voice_42802d2e110c")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_78892a30e2d2c0f945fc"
 text = "черепаха"
 correct_answer = "turtle"
+pronunciation = ExtResource("voice_d48703c79f84")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_e93703d76eeeb28ed5dd"
 text = "медуза"
 correct_answer = "jellyfish"
+pronunciation = ExtResource("voice_178e25eabac7")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_76a5689bf50914bb54be"
 text = "коралл"
 correct_answer = "coral"
+pronunciation = ExtResource("voice_0ff196aa5b55")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_21b7fc979a208a617199"
 text = "волна"
 correct_answer = "wave"
+pronunciation = ExtResource("voice_19cd6c59d80e")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_19b7c2764246575bd4f1"
 text = "остров"
 correct_answer = "island"
+pronunciation = ExtResource("voice_daf14ba333e3")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_298a4e375fdd4521fc92"
 text = "пляж"
 correct_answer = "beach"
+pronunciation = ExtResource("voice_a04df11846a2")
 
 [resource]
 script = ExtResource("topic_type")

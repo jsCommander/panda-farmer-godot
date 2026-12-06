@@ -369,9 +369,9 @@ func _run() -> void:
 			freeze.duration = 2
 			var skill: SkillData = SkillData.new()
 			skill.effects = [buff, freeze]
-			tests.check(skill.price == 380, "A 20% self buff for three uses plus two cancelled actions costs 60 + 320")
+			tests.check(skill.price == 460, "A 20% self buff for three uses plus two cancelled actions costs 60 + 400")
 			buff.target = SkillEffectData.Target.ALL_ALLIES
-			tests.check(skill.price == 440, "The same buff for the whole party costs 120 + 320 regardless of live ally count")
+			tests.check(skill.price == 520, "The same buff for the whole party costs 120 + 400 regardless of live ally count")
 			var shield: SkillEffectData = SkillEffectData.new()
 			shield.kind = SkillEffectData.Kind.SHIELD
 			shield.target = SkillEffectData.Target.SELF

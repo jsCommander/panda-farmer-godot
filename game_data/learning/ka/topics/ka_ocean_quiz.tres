@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_04652a2ef090f3ffe985_0a54e75ed522.ogg" id="voice_0a54e75ed522"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_77aca49b3e501ee647f4_0e7da4b7767d.ogg" id="voice_0e7da4b7767d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_0a886919ebafa84c5563_d4bfe13d0de1.ogg" id="voice_d4bfe13d0de1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_9b11ea0292b42de89998_c35e5d206c00.ogg" id="voice_c35e5d206c00"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_bb7400db64ff0ef7b9dc_37a46daeba3c.ogg" id="voice_37a46daeba3c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_6709529a1b93e14355f7_71d3ad177b4d.ogg" id="voice_71d3ad177b4d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_04ddbf2336b8ba2dbee3_9045a571c52c.ogg" id="voice_9045a571c52c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_beach_44548c15c171.ogg" id="voice_44548c15c171"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_8e1c91117d384fdf6bd0_7b62c0af56f8.ogg" id="voice_7b62c0af56f8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_67305f6b0274ba50180a_49a25fec18ab.ogg" id="voice_49a25fec18ab"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_2d792e4b4332fd73f8ac_70dac1cc5076.ogg" id="voice_70dac1cc5076"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_2823d7887e369b6bce42_0b4cb5ed3a56.ogg" id="voice_0b4cb5ed3a56"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_38904bb0e63257f56f26_0ba02bddec95.ogg" id="voice_0ba02bddec95"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a1462f0d733b4205e2a2_d1c56533de5d.ogg" id="voice_d1c56533de5d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_4f6ff37fbba909edd85d_4737d64ceb78.ogg" id="voice_4737d64ceb78"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_57bc78a2d439996fccc7_d8eae566cd6f.ogg" id="voice_d8eae566cd6f"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_04652a2ef090f3ffe985"
 text = "Чем дышит дельфин?"
 correct_answer = "ფილტვებით"
+pronunciation = ExtResource("voice_0a54e75ed522")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_34ed6235ba91094e8031"
 text = "Кто из этих животных — млекопитающее?"
 correct_answer = "ვეშაპი"
+pronunciation = ExtResource("voice_0e7da4b7767d")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_0a886919ebafa84c5563"
 text = "Зачем осьминог меняет окраску?"
 correct_answer = "დასამალად"
+pronunciation = ExtResource("voice_d4bfe13d0de1")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_9b11ea0292b42de89998"
 text = "Что защищает тело краба?"
 correct_answer = "ჯავშანი"
+pronunciation = ExtResource("voice_c35e5d206c00")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_bb7400db64ff0ef7b9dc"
 text = "Какая вода в океане?"
 correct_answer = "მარილიანი"
+pronunciation = ExtResource("voice_37a46daeba3c")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_6709529a1b93e14355f7"
 text = "Кто строит коралловые рифы?"
 correct_answer = "მარჯნის პოლიპები"
+pronunciation = ExtResource("voice_71d3ad177b4d")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_04ddbf2336b8ba2dbee3"
 text = "Чем рыба отталкивается от воды?"
 correct_answer = "ფარფლებით"
+pronunciation = ExtResource("voice_9045a571c52c")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_dd5a7f4938a16c2e1230"
 text = "Где морская черепаха откладывает яйца?"
 correct_answer = "პლაჟზე"
+pronunciation = ExtResource("voice_44548c15c171")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_90811460bbd072221893"
 text = "У кого восемь щупалец?"
 correct_answer = "რვაფეხა"
+pronunciation = ExtResource("voice_7b62c0af56f8")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_fc14f647e1baaedf6688"
 text = "Кто ходит боком и имеет клешни?"
 correct_answer = "კიბორჩხალა"
+pronunciation = ExtResource("voice_49a25fec18ab")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_2d792e4b4332fd73f8ac"
 text = "Кто носит панцирь на спине и плавает ластами?"
 correct_answer = "ზღვის კუ"
+pronunciation = ExtResource("voice_70dac1cc5076")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_64197f9fac73a120a2e8"
 text = "Что катится к берегу и пенится?"
 correct_answer = "ტალღა"
+pronunciation = ExtResource("voice_0b4cb5ed3a56")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_748fdb15cbc302592fdb"
 text = "Как называют сушу, со всех сторон окружённую водой?"
 correct_answer = "კუნძული"
+pronunciation = ExtResource("voice_0ba02bddec95")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_a1462f0d733b4205e2a2"
 text = "Что помогает лодке двигаться без мотора и паруса?"
 correct_answer = "ნიჩბები"
+pronunciation = ExtResource("voice_d1c56533de5d")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_4f6ff37fbba909edd85d"
 text = "Что надевают для безопасности в лодке?"
 correct_answer = "სამაშველო ჟილეტი"
+pronunciation = ExtResource("voice_4737d64ceb78")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_57bc78a2d439996fccc7"
 text = "Чем дельфин кормит детёныша?"
 correct_answer = "რძით"
+pronunciation = ExtResource("voice_d8eae566cd6f")
 
 [resource]
 script = ExtResource("topic_type")

@@ -2,78 +2,102 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_forest.ogg" id="voice_in_forest"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_tree.ogg" id="voice_by_tree"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_branch.ogg" id="voice_on_branch"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_tree.ogg" id="voice_under_tree"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_river.ogg" id="voice_by_river"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_grass.ogg" id="voice_on_grass"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_water.ogg" id="voice_in_water"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_basket.ogg" id="voice_in_basket"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_bird_sings.ogg" id="voice_bird_sings"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_river_flows.ogg" id="voice_river_flows"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_sun_shines.ogg" id="voice_sun_shines"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_flower_grows.ogg" id="voice_flower_grows"]
 
 [sub_resource type="Resource" id="in_forest"]
 script = ExtResource("question")
 id = "ka.phrase.in_forest"
 text = "в лесу"
 correct_answer = "ტყეში"
+pronunciation = ExtResource("voice_in_forest")
 
 [sub_resource type="Resource" id="by_tree"]
 script = ExtResource("question")
 id = "ka.phrase.by_tree"
 text = "у дерева"
 correct_answer = "ხესთან"
+pronunciation = ExtResource("voice_by_tree")
 
 [sub_resource type="Resource" id="on_branch"]
 script = ExtResource("question")
 id = "ka.phrase.on_branch"
 text = "на ветке"
 correct_answer = "ტოტზე"
+pronunciation = ExtResource("voice_on_branch")
 
 [sub_resource type="Resource" id="under_tree"]
 script = ExtResource("question")
 id = "ka.phrase.under_tree"
 text = "под деревом"
 correct_answer = "ხის ქვეშ"
+pronunciation = ExtResource("voice_under_tree")
 
 [sub_resource type="Resource" id="by_river"]
 script = ExtResource("question")
 id = "ka.phrase.by_river"
 text = "у реки"
 correct_answer = "მდინარესთან"
+pronunciation = ExtResource("voice_by_river")
 
 [sub_resource type="Resource" id="on_grass"]
 script = ExtResource("question")
 id = "ka.phrase.on_grass"
 text = "на траве"
 correct_answer = "ბალახზე"
+pronunciation = ExtResource("voice_on_grass")
 
 [sub_resource type="Resource" id="in_water"]
 script = ExtResource("question")
 id = "ka.phrase.in_water"
 text = "в воде"
 correct_answer = "წყალში"
+pronunciation = ExtResource("voice_in_water")
 
 [sub_resource type="Resource" id="in_basket"]
 script = ExtResource("question")
 id = "ka.phrase.in_basket"
 text = "в корзине"
 correct_answer = "კალათაში"
+pronunciation = ExtResource("voice_in_basket")
 
 [sub_resource type="Resource" id="bird_sings"]
 script = ExtResource("question")
 id = "ka.phrase.bird_sings"
 text = "птица поёт"
 correct_answer = "ჩიტი მღერის"
+pronunciation = ExtResource("voice_bird_sings")
 
 [sub_resource type="Resource" id="river_flows"]
 script = ExtResource("question")
 id = "ka.phrase.river_flows"
 text = "река течёт"
 correct_answer = "მდინარე მიედინება"
+pronunciation = ExtResource("voice_river_flows")
 
 [sub_resource type="Resource" id="sun_shines"]
 script = ExtResource("question")
 id = "ka.phrase.sun_shines"
 text = "солнце светит"
 correct_answer = "მზე ანათებს"
+pronunciation = ExtResource("voice_sun_shines")
 
 [sub_resource type="Resource" id="flower_grows"]
 script = ExtResource("question")
 id = "ka.phrase.flower_grows"
 text = "цветок растёт"
 correct_answer = "ყვავილი იზრდება"
+pronunciation = ExtResource("voice_flower_grows")
 
 [resource]
 script = ExtResource("topic")

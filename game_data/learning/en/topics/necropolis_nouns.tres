@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bone_10b52888b254.ogg" id="voice_10b52888b254"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ghost_96ba39381111.ogg" id="voice_96ba39381111"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gate_0f2b483c1900.ogg" id="voice_0f2b483c1900"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/candle_9e31f112efbb.ogg" id="voice_9e31f112efbb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/key_691793115a9c.ogg" id="voice_691793115a9c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/night_b6102212015d.ogg" id="voice_b6102212015d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tower_69936188979f.ogg" id="voice_69936188979f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shadow_97acabebed92.ogg" id="voice_97acabebed92"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lantern_ff8fa4cd76e8.ogg" id="voice_ff8fa4cd76e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/castle_80dc46dabe52.ogg" id="voice_80dc46dabe52"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/stairs_57f38ef44b24.ogg" id="voice_57f38ef44b24"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bridge_56bd80f6c829.ogg" id="voice_56bd80f6c829"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bell_7bd0608341fb.ogg" id="voice_7bd0608341fb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/moon_4ade5f841ccf.ogg" id="voice_4ade5f841ccf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bat_1648f3609aa6.ogg" id="voice_1648f3609aa6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/light_3392d281d1a2.ogg" id="voice_3392d281d1a2"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_2c7adc7a3138a1b9e88e"
 text = "кость"
 correct_answer = "bone"
+pronunciation = ExtResource("voice_10b52888b254")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_9e6513059e517214d8e6"
 text = "призрак"
 correct_answer = "ghost"
+pronunciation = ExtResource("voice_96ba39381111")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_fd9a409e391c7622b215"
 text = "ворота"
 correct_answer = "gate"
+pronunciation = ExtResource("voice_0f2b483c1900")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_824f84b15493ec74023a"
 text = "свеча"
 correct_answer = "candle"
+pronunciation = ExtResource("voice_9e31f112efbb")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "key"
 text = "ключ"
 correct_answer = "key"
+pronunciation = ExtResource("voice_691793115a9c")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_8857b6aaa837c88b6da8"
 text = "ночь"
 correct_answer = "night"
+pronunciation = ExtResource("voice_b6102212015d")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_4f8a5e2c5427beaf7ca6"
 text = "башня"
 correct_answer = "tower"
+pronunciation = ExtResource("voice_69936188979f")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_a9bb16789ed44a8f260d"
 text = "тень"
 correct_answer = "shadow"
+pronunciation = ExtResource("voice_97acabebed92")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_cd8e40b4b363e810a3d2"
 text = "фонарь"
 correct_answer = "lantern"
+pronunciation = ExtResource("voice_ff8fa4cd76e8")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_38be156e54d7ac3440f7"
 text = "замок"
 correct_answer = "castle"
+pronunciation = ExtResource("voice_80dc46dabe52")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_6287e10e3c6b02fa915c"
 text = "лестница"
 correct_answer = "stairs"
+pronunciation = ExtResource("voice_57f38ef44b24")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_a28686057771d03788bc"
 text = "мост"
 correct_answer = "bridge"
+pronunciation = ExtResource("voice_56bd80f6c829")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_f7b328bb9cf4db06b8da"
 text = "колокол"
 correct_answer = "bell"
+pronunciation = ExtResource("voice_7bd0608341fb")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "moon"
 text = "луна"
 correct_answer = "moon"
+pronunciation = ExtResource("voice_4ade5f841ccf")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_228f217402b6a72f9554"
 text = "летучая мышь"
 correct_answer = "bat"
+pronunciation = ExtResource("voice_1648f3609aa6")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_7f19420f5c176d62654b"
 text = "свет"
 correct_answer = "light"
+pronunciation = ExtResource("voice_3392d281d1a2")
 
 [resource]
 script = ExtResource("topic_type")

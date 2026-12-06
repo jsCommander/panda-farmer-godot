@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_keyboard_b6518bac73f4.ogg" id="voice_b6518bac73f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_mouse_f6587508dacd.ogg" id="voice_f6587508dacd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_screen_a7f944c52f62.ogg" id="voice_a7f944c52f62"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_processor_12d49a796efb.ogg" id="voice_12d49a796efb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_folder_03dec6b30f3a.ogg" id="voice_03dec6b30f3a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_save_daaae8a34607.ogg" id="voice_daaae8a34607"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_open_efa8210c6d0a.ogg" id="voice_efa8210c6d0a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_copy_69f88ef97082.ogg" id="voice_69f88ef97082"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_paste_067d35407fb6.ogg" id="voice_067d35407fb6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_printer_1cf437123b00.ogg" id="voice_1cf437123b00"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_password_adf3bcd01fec.ogg" id="voice_adf3bcd01fec"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_cable_d0ae049b84af.ogg" id="voice_d0ae049b84af"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_backup_205f3054a516.ogg" id="voice_205f3054a516"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_check_84694811fd07.ogg" id="voice_84694811fd07"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_fast_dfccd139516a.ogg" id="voice_dfccd139516a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_empty_2b33113d7046.ogg" id="voice_2b33113d7046"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.computer_gaps_keyboard"
 text = "Чтобы набрать текст, мне нужна ___."
 correct_answer = "კლავიატურა"
+pronunciation = ExtResource("voice_b6518bac73f4")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.computer_gaps_mouse"
 text = "Чтобы двигать стрелку на экране, я двигаю по коврику ___."
 correct_answer = "მაუსი"
+pronunciation = ExtResource("voice_f6587508dacd")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.computer_gaps_screen"
 text = "Картинку на компьютере показывает ___."
 correct_answer = "ეკრანი"
+pronunciation = ExtResource("voice_a7f944c52f62")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.computer_gaps_processor"
 text = "Команды программы выполняет ___."
 correct_answer = "პროცესორი"
+pronunciation = ExtResource("voice_12d49a796efb")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.computer_gaps_folder"
 text = "Для хранения нескольких файлов создана ___."
 correct_answer = "საქაღალდე"
+pronunciation = ExtResource("voice_03dec6b30f3a")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.computer_gaps_save"
 text = "Перед закрытием редактора нужно ___ рисунок."
 correct_answer = "შენახვა"
+pronunciation = ExtResource("voice_daaae8a34607")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.computer_gaps_open"
 text = "Чтобы прочитать готовый файл, его нужно ___."
 correct_answer = "გახსნა"
+pronunciation = ExtResource("voice_efa8210c6d0a")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.computer_gaps_copy"
 text = "Чтобы получить второй такой же текст, нужно ___ первый."
 correct_answer = "კოპირება"
+pronunciation = ExtResource("voice_69f88ef97082")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.computer_gaps_paste"
 text = "Скопированный текст можно ___ в другое место."
 correct_answer = "ჩასმა"
+pronunciation = ExtResource("voice_067d35407fb6")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.computer_gaps_printer"
 text = "Рисунок на бумаге печатает ___."
 correct_answer = "პრინტერი"
+pronunciation = ExtResource("voice_1cf437123b00")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.computer_gaps_password"
 text = "Для входа в свою учётную запись я ввожу секретный ___."
 correct_answer = "პაროლი"
+pronunciation = ExtResource("voice_adf3bcd01fec")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.computer_gaps_cable"
 text = "Компьютер и проводную мышь соединяет ___."
 correct_answer = "კაბელი"
+pronunciation = ExtResource("voice_d0ae049b84af")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.computer_gaps_backup"
 text = "Потерянный файл можно вернуть, если есть его резервная ___."
 correct_answer = "ასლი"
+pronunciation = ExtResource("voice_205f3054a516")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.computer_gaps_check"
 text = "ИИ — компьютерный помощник — может ошибаться. Его ответ нужно ___."
 correct_answer = "შემოწმება"
+pronunciation = ExtResource("voice_84694811fd07")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.computer_gaps_fast"
 text = "Этот процессор работает быстро: он ___."
 correct_answer = "სწრაფი"
+pronunciation = ExtResource("voice_dfccd139516a")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.computer_gaps_empty"
 text = "В этой папке нет файлов: она ___."
 correct_answer = "ცარიელი"
+pronunciation = ExtResource("voice_2b33113d7046")
 [resource]
 script = ExtResource("data")
 id = "ka_computer_gaps"

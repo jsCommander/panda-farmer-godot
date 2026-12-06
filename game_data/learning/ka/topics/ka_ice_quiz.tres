@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_ice_3bda4cb8f459.ogg" id="voice_3bda4cb8f459"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_melting_e3f52ee0d5fe.ogg" id="voice_e3f52ee0d5fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_walrus_50f1ec33fb93.ogg" id="voice_50f1ec33fb93"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_arctic_fox_ec809b083528.ogg" id="voice_ec809b083528"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_snowflake_7d4be01f75be.ogg" id="voice_7d4be01f75be"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_blizzard_0bcb27a21e50.ogg" id="voice_0bcb27a21e50"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_lifeguard_389cab28d21a.ogg" id="voice_389cab28d21a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_sun_lounger_300d391e0d30.ogg" id="voice_300d391e0d30"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_resort_towel_390100774e40.ogg" id="voice_390100774e40"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_resort_parasol_c516d2eae4e8.ogg" id="voice_c516d2eae4e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_hotel_d18ff785ff31.ogg" id="voice_d18ff785ff31"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_review_03e289aee040.ogg" id="voice_03e289aee040"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_resort_ring_aa2dae997a67.ogg" id="voice_aa2dae997a67"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_resort_safe_pool_032a57895c12.ogg" id="voice_032a57895c12"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_resort_warm_clothes_06f18eba9a1d.ogg" id="voice_06f18eba9a1d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_beach_25cae1d6f2f6.ogg" id="voice_25cae1d6f2f6"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.ice_quiz_freezing"
 text = "Во что превращается вода при замерзании?"
 correct_answer = "ყინულად"
+pronunciation = ExtResource("voice_3bda4cb8f459")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.ice_quiz_melting"
 text = "Как называется превращение льда в воду при нагревании?"
 correct_answer = "დნობა"
+pronunciation = ExtResource("voice_e3f52ee0d5fe")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.ice_quiz_walrus"
 text = "У какого морского зверя есть длинные клыки-бивни?"
 correct_answer = "ლომვეშაპს"
+pronunciation = ExtResource("voice_50f1ec33fb93")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.ice_quiz_fox"
 text = "Какой небольшой северный зверь меняет зимнюю белую шубку на летнюю тёмную?"
 correct_answer = "ყარსაღი"
+pronunciation = ExtResource("voice_ec809b083528")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.ice_quiz_snowflake"
 text = "Как называется маленький ледяной кристалл, падающий из облака?"
 correct_answer = "ფიფქი"
+pronunciation = ExtResource("voice_7d4be01f75be")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.ice_quiz_blizzard"
 text = "Как называется сильный ветер, который переносит снег?"
 correct_answer = "ქარბუქი"
+pronunciation = ExtResource("voice_0bcb27a21e50")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_lifeguard"
 text = "Кто дежурит у бассейна и помогает людям в воде?"
 correct_answer = "მაშველი"
+pronunciation = ExtResource("voice_389cab28d21a")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_lounger"
 text = "Как называется длинное пляжное кресло, на котором отдыхают лёжа?"
 correct_answer = "შეზლონგი"
+pronunciation = ExtResource("voice_300d391e0d30")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_towel"
 text = "Чем вытираются после купания?"
 correct_answer = "პირსახოცით"
+pronunciation = ExtResource("voice_390100774e40")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_parasol"
 text = "Что раскрывают над лежаком для защиты от солнца?"
 correct_answer = "პლაჟის ქოლგას"
+pronunciation = ExtResource("voice_c516d2eae4e8")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_hotel"
 text = "Как называется здание с номерами для проживания туристов?"
 correct_answer = "სასტუმრო"
+pronunciation = ExtResource("voice_d18ff785ff31")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_review"
 text = "Как называется оценка и описание впечатлений гостя об отеле?"
 correct_answer = "შეფასება"
+pronunciation = ExtResource("voice_03e289aee040")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_ring"
 text = "Как называется надувной предмет в форме кольца для отдыха на воде?"
 correct_answer = "საცურაო რგოლი"
+pronunciation = ExtResource("voice_aa2dae997a67")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_safe_pool"
 text = "Один бассейн открыт, и рядом дежурит спасатель. Другой закрыт и замёрз. Какой выбрать?"
 correct_answer = "ღია აუზი"
+pronunciation = ExtResource("voice_032a57895c12")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_warm_clothes"
 text = "Что надеть для прогулки по морозу: тёплую куртку или только плавки?"
 correct_answer = "თბილი ქურთუკი"
+pronunciation = ExtResource("voice_06f18eba9a1d")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.ice_quiz_resort_beach"
 text = "Как называется берег, оборудованный для отдыха у воды?"
 correct_answer = "პლაჟი"
+pronunciation = ExtResource("voice_25cae1d6f2f6")
 [resource]
 script = ExtResource("data")
 id = "ka_ice_quiz"

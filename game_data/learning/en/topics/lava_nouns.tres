@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/volcano_61f22ec7e3cb.ogg" id="voice_61f22ec7e3cb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lava_78715dc8f63f.ogg" id="voice_78715dc8f63f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/magma_92e5cb1ac26a.ogg" id="voice_92e5cb1ac26a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crater_01c7a04dee2f.ogg" id="voice_01c7a04dee2f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ash_8acb7f871930.ogg" id="voice_8acb7f871930"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/basalt_6add595217ca.ogg" id="voice_6add595217ca"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/coal_e38cde253f7c.ogg" id="voice_e38cde253f7c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/flame_cd4a84d25118.ogg" id="voice_cd4a84d25118"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/spark_ef07f77ce442.ogg" id="voice_ef07f77ce442"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/smoke_c0e408b4946f.ogg" id="voice_c0e408b4946f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/stone_ee0db5d0db29.ogg" id="voice_ee0db5d0db29"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/heat_79128995946a.ogg" id="voice_79128995946a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crack_ab62267f6e80.ogg" id="voice_ab62267f6e80"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/mountain_f92c592b9447.ogg" id="voice_f92c592b9447"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ground_8a7a1f9d670c.ogg" id="voice_8a7a1f9d670c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/light_3392d281d1a2.ogg" id="voice_3392d281d1a2"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "lava_nouns_volcano"
 text = "вулкан"
 correct_answer = "volcano"
+pronunciation = ExtResource("voice_61f22ec7e3cb")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lava_nouns_lava"
 text = "лава"
 correct_answer = "lava"
+pronunciation = ExtResource("voice_78715dc8f63f")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lava_nouns_magma"
 text = "магма"
 correct_answer = "magma"
+pronunciation = ExtResource("voice_92e5cb1ac26a")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lava_nouns_crater"
 text = "кратер"
 correct_answer = "crater"
+pronunciation = ExtResource("voice_01c7a04dee2f")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "lava_nouns_ash"
 text = "пепел"
 correct_answer = "ash"
+pronunciation = ExtResource("voice_8acb7f871930")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "lava_nouns_basalt"
 text = "базальт"
 correct_answer = "basalt"
+pronunciation = ExtResource("voice_6add595217ca")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "lava_nouns_coal"
 text = "уголь"
 correct_answer = "coal"
+pronunciation = ExtResource("voice_e38cde253f7c")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lava_nouns_flame"
 text = "пламя"
 correct_answer = "flame"
+pronunciation = ExtResource("voice_cd4a84d25118")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "lava_nouns_spark"
 text = "искра"
 correct_answer = "spark"
+pronunciation = ExtResource("voice_ef07f77ce442")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lava_nouns_smoke"
 text = "дым"
 correct_answer = "smoke"
+pronunciation = ExtResource("voice_c0e408b4946f")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "lava_nouns_stone"
 text = "камень"
 correct_answer = "stone"
+pronunciation = ExtResource("voice_ee0db5d0db29")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lava_nouns_heat"
 text = "жар"
 correct_answer = "heat"
+pronunciation = ExtResource("voice_79128995946a")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lava_nouns_crack"
 text = "трещина"
 correct_answer = "crack"
+pronunciation = ExtResource("voice_ab62267f6e80")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lava_nouns_mountain"
 text = "гора"
 correct_answer = "mountain"
+pronunciation = ExtResource("voice_f92c592b9447")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "lava_nouns_ground"
 text = "земля"
 correct_answer = "ground"
+pronunciation = ExtResource("voice_8a7a1f9d670c")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lava_nouns_light"
 text = "свет"
 correct_answer = "light"
+pronunciation = ExtResource("voice_3392d281d1a2")
 [resource]
 script = ExtResource("topic")
 id = "lava_nouns"

@@ -2,78 +2,102 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_screen_d2df32eb6935.ogg" id="voice_d2df32eb6935"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_folder_a479cbf08c13.ogg" id="voice_a479cbf08c13"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_file_604d14f5bf29.ogg" id="voice_604d14f5bf29"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_printer_1dc35c96a211.ogg" id="voice_1dc35c96a211"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_table_dc846f3078a5.ogg" id="voice_dc846f3078a5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_key_ab91ea935b75.ogg" id="voice_ab91ea935b75"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_network_21f5e6a92f55.ogg" id="voice_21f5e6a92f55"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_socket_871e47235708.ogg" id="voice_871e47235708"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_file_saved_16cbe6382412.ogg" id="voice_16cbe6382412"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_printer_prints_04a7ef3cdc5d.ogg" id="voice_04a7ef3cdc5d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_screen_glows_02fd6f4d2c8e.ogg" id="voice_02fd6f4d2c8e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_program_runs_ade8337741c5.ogg" id="voice_ade8337741c5"]
 
 [sub_resource type="Resource" id="on_screen"]
 script = ExtResource("question")
 id = "ka.phrase.on_screen"
 text = "на экране"
 correct_answer = "ეკრანზე"
+pronunciation = ExtResource("voice_d2df32eb6935")
 
 [sub_resource type="Resource" id="in_folder"]
 script = ExtResource("question")
 id = "ka.phrase.in_folder"
 text = "в папке"
 correct_answer = "საქაღალდეში"
+pronunciation = ExtResource("voice_a479cbf08c13")
 
 [sub_resource type="Resource" id="in_file"]
 script = ExtResource("question")
 id = "ka.phrase.in_file"
 text = "в файле"
 correct_answer = "ფაილში"
+pronunciation = ExtResource("voice_604d14f5bf29")
 
 [sub_resource type="Resource" id="by_printer"]
 script = ExtResource("question")
 id = "ka.phrase.by_printer"
 text = "у принтера"
 correct_answer = "პრინტერთან"
+pronunciation = ExtResource("voice_1dc35c96a211")
 
 [sub_resource type="Resource" id="under_table"]
 script = ExtResource("question")
 id = "ka.phrase.under_table"
 text = "под столом"
 correct_answer = "მაგიდის ქვეშ"
+pronunciation = ExtResource("voice_dc846f3078a5")
 
 [sub_resource type="Resource" id="on_key"]
 script = ExtResource("question")
 id = "ka.phrase.on_key"
 text = "на клавише"
 correct_answer = "კლავიშზე"
+pronunciation = ExtResource("voice_ab91ea935b75")
 
 [sub_resource type="Resource" id="in_network"]
 script = ExtResource("question")
 id = "ka.phrase.in_network"
 text = "в сети"
 correct_answer = "ქსელში"
+pronunciation = ExtResource("voice_21f5e6a92f55")
 
 [sub_resource type="Resource" id="by_socket"]
 script = ExtResource("question")
 id = "ka.phrase.by_socket"
 text = "у розетки"
 correct_answer = "როზეტთან"
+pronunciation = ExtResource("voice_871e47235708")
 
 [sub_resource type="Resource" id="file_saved"]
 script = ExtResource("question")
 id = "ka.phrase.file_saved"
 text = "файл сохранён"
 correct_answer = "ფაილი შენახულია"
+pronunciation = ExtResource("voice_16cbe6382412")
 
 [sub_resource type="Resource" id="printer_prints"]
 script = ExtResource("question")
 id = "ka.phrase.printer_prints"
 text = "принтер печатает"
 correct_answer = "პრინტერი ბეჭდავს"
+pronunciation = ExtResource("voice_04a7ef3cdc5d")
 
 [sub_resource type="Resource" id="screen_glows"]
 script = ExtResource("question")
 id = "ka.phrase.screen_glows"
 text = "экран светится"
 correct_answer = "ეკრანი ანათებს"
+pronunciation = ExtResource("voice_02fd6f4d2c8e")
 
 [sub_resource type="Resource" id="program_runs"]
 script = ExtResource("question")
 id = "ka.phrase.program_runs"
 text = "программа работает"
 correct_answer = "პროგრამა მუშაობს"
+pronunciation = ExtResource("voice_ade8337741c5")
 
 [resource]
 script = ExtResource("topic")

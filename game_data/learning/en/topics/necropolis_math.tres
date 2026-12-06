@@ -2,102 +2,130 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seventeen_53cb1ff62e0c.ogg" id="voice_53cb1ff62e0c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighteen_e01fdc893998.ogg" id="voice_e01fdc893998"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifteen_f06e4893510e.ogg" id="voice_f06e4893510e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ten_ec75e706861b.ogg" id="voice_ec75e706861b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/four_a5a7845d50eb.ogg" id="voice_a5a7845d50eb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/six_766741163ec1.ogg" id="voice_766741163ec1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eight_0ce03d1e41f4.ogg" id="voice_0ce03d1e41f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fourteen_dc15262c67ee.ogg" id="voice_dc15262c67ee"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixteen_68409736c74d.ogg" id="voice_68409736c74d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/five_78e265428f2c.ogg" id="voice_78e265428f2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_ad7d862279a3.ogg" id="voice_ad7d862279a3"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_e1836bb421e198c71f2d"
 text = "10 + 7"
 correct_answer = "17"
+pronunciation = ExtResource("voice_53cb1ff62e0c")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_0e2aca95e1697c182d65"
 text = "12 + 6"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_e0d08c10c6df55af5328"
 text = "20 − 5"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_54b98cfa9f5abbb8b22f"
 text = "19 − 9"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_ed99106bfff6f37264c9"
 text = "2 × 2"
 correct_answer = "4"
+pronunciation = ExtResource("voice_a5a7845d50eb")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_8fbff1fd9e3830cd915d"
 text = "2 × 3"
 correct_answer = "6"
+pronunciation = ExtResource("voice_766741163ec1")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_dfd93259117115cd5ea7"
 text = "2 × 4"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_9aae1f269c1e5909b5cb"
 text = "2 × 5"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_9fc8cb435c1589e47339"
 text = "2 × 6"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_1c5b2840e4335f6409e8"
 text = "2 × 7"
 correct_answer = "14"
+pronunciation = ExtResource("voice_dc15262c67ee")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_4e7b32ed77d349fb21a2"
 text = "2 × 8"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_ee924f0e5b07db78c082"
 text = "2 × 9"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_f228a44af0cd66b83329"
 text = "5 × 1"
 correct_answer = "5"
+pronunciation = ExtResource("voice_78e265428f2c")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_7b8b1d49007e9ca8e186"
 text = "5 × 2"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_fd38cae5c59c11fda450"
 text = "5 × 3"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_3bf2e6ca0e16debadd0c"
 text = "5 × 4"
 correct_answer = "20"
+pronunciation = ExtResource("voice_ad7d862279a3")
 
 [resource]
 script = ExtResource("topic_type")

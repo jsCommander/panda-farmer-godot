@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_burn_8292e5f10609.ogg" id="voice_8292e5f10609"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_gap_flow_237ef7b852f1.ogg" id="voice_237ef7b852f1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_gap_cool_f07dc2b9b884.ogg" id="voice_f07dc2b9b884"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_gap_glow_79398d1a7051.ogg" id="voice_79398d1a7051"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_rise_1adb0f2c10a4.ogg" id="voice_1adb0f2c10a4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_fall_f37e68680408.ogg" id="voice_f37e68680408"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_melting_e3f52ee0d5fe.ogg" id="voice_e3f52ee0d5fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_harden_79f48548defd.ogg" id="voice_79f48548defd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_heat_stone_715f43a534f3.ogg" id="voice_715f43a534f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_stone_cracks_257c76a5e206.ogg" id="voice_257c76a5e206"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_shine_in_dark_53cbe57c1807.ogg" id="voice_53cbe57c1807"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_carry_stones_466134ec4d96.ogg" id="voice_466134ec4d96"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_collect_coal_47892482cfda.ogg" id="voice_47892482cfda"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_build_bridge_b8e7339fc0b4.ogg" id="voice_b8e7339fc0b4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_wait_for_helpers_ec061635185f.ogg" id="voice_ec061635185f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_verb_help_friend_e18d45c994a5.ogg" id="voice_e18d45c994a5"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.lava_verb_burn"
 text = "гореть"
 correct_answer = "წვა"
+pronunciation = ExtResource("voice_8292e5f10609")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.lava_verb_flow"
 text = "течь"
 correct_answer = "დენა"
+pronunciation = ExtResource("voice_237ef7b852f1")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.lava_verb_cool"
 text = "остывать"
 correct_answer = "გაგრილება"
+pronunciation = ExtResource("voice_f07dc2b9b884")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.lava_verb_glow"
 text = "светиться"
 correct_answer = "ნათება"
+pronunciation = ExtResource("voice_79398d1a7051")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.lava_verb_rise"
 text = "подниматься"
 correct_answer = "აწევა"
+pronunciation = ExtResource("voice_1adb0f2c10a4")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.lava_verb_fall"
 text = "падать"
 correct_answer = "ვარდნა"
+pronunciation = ExtResource("voice_f37e68680408")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.lava_verb_melt"
 text = "плавиться"
 correct_answer = "დნობა"
+pronunciation = ExtResource("voice_e3f52ee0d5fe")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.lava_verb_harden"
 text = "затвердевать"
 correct_answer = "გამაგრება"
+pronunciation = ExtResource("voice_79f48548defd")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.lava_verb_heat_stone"
 text = "нагревать камень"
 correct_answer = "ქვის გაცხელება"
+pronunciation = ExtResource("voice_715f43a534f3")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.lava_verb_stone_cracks"
 text = "камень трескается"
 correct_answer = "ქვა სკდება"
+pronunciation = ExtResource("voice_257c76a5e206")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.lava_verb_shine_in_dark"
 text = "сиять в темноте"
 correct_answer = "სიბნელეში ბრწყინვა"
+pronunciation = ExtResource("voice_53cbe57c1807")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.lava_verb_carry_stones"
 text = "нести камни"
 correct_answer = "ქვების ტარება"
+pronunciation = ExtResource("voice_466134ec4d96")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.lava_verb_collect_coal"
 text = "собирать уголь"
 correct_answer = "ქვანახშირის შეგროვება"
+pronunciation = ExtResource("voice_47892482cfda")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.lava_verb_build_bridge"
 text = "строить мост"
 correct_answer = "ხიდის აშენება"
+pronunciation = ExtResource("voice_b8e7339fc0b4")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.lava_verb_wait_for_helpers"
 text = "ждать помощников"
 correct_answer = "დამხმარეების ლოდინი"
+pronunciation = ExtResource("voice_ec061635185f")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.lava_verb_help_friend"
 text = "помогать другу"
 correct_answer = "მეგობრის დახმარება"
+pronunciation = ExtResource("voice_e18d45c994a5")
 [resource]
 script = ExtResource("topic")
 id = "ka_lava_verbs"

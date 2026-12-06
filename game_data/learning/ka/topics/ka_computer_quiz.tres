@@ -1,86 +1,118 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_keyboard_b6518bac73f4.ogg" id="voice_b6518bac73f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_screen_d2df32eb6935.ogg" id="voice_d2df32eb6935"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_processor_12d49a796efb.ogg" id="voice_12d49a796efb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_printer_1cf437123b00.ogg" id="voice_1cf437123b00"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_bits_643455196881.ogg" id="voice_643455196881"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_nouns_transistor_5ec98d977bdb.ogg" id="voice_5ec98d977bdb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_tubes_fa51b48c8322.ogg" id="voice_fa51b48c8322"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_backup_e8d6aaf96de9.ogg" id="voice_e8d6aaf96de9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_password_5c5ceff86676.ogg" id="voice_5c5ceff86676"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_unknown_file_5a2c0d79e0fa.ogg" id="voice_5a2c0d79e0fa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_water_7126d03aafd3.ogg" id="voice_7126d03aafd3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_breaks_4eeb6fc919f1.ogg" id="voice_4eeb6fc919f1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_ai_errors_71ccb60c3cff.ogg" id="voice_71ccb60c3cff"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_private_data_0d37dfd74d98.ogg" id="voice_0d37dfd74d98"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_quiz_fantasy_d81bd32bc570.ogg" id="voice_d81bd32bc570"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.computer_quiz_keyboard"
 text = "Какое устройство помогает вводить буквы в компьютер?"
 correct_answer = "კლავიატურა"
+pronunciation = ExtResource("voice_b6518bac73f4")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.computer_quiz_screen"
 text = "Где компьютер показывает изображение?"
 correct_answer = "ეკრანზე"
+pronunciation = ExtResource("voice_d2df32eb6935")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.computer_quiz_processor"
 text = "Какая деталь выполняет команды программы?"
 correct_answer = "პროცესორი"
+pronunciation = ExtResource("voice_12d49a796efb")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.computer_quiz_printer"
 text = "Какое устройство печатает рисунок на бумаге?"
 correct_answer = "პრინტერი"
+pronunciation = ExtResource("voice_1cf437123b00")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.computer_quiz_bits"
 text = "В двоичной записи чисел используют только две цифры. Какие?"
 correct_answer = "ნული და ერთი"
+pronunciation = ExtResource("voice_643455196881")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.computer_quiz_transistor"
 text = "Как называется маленькая электронная деталь, которая работает как переключатель?"
 correct_answer = "ტრანზისტორი"
+pronunciation = ExtResource("voice_5ec98d977bdb")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.computer_quiz_tubes"
 text = "Какие детали использовали в ранних электронных компьютерах до транзисторов?"
 correct_answer = "ელექტრონული ლამპები"
+pronunciation = ExtResource("voice_fa51b48c8322")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.computer_quiz_backup"
 text = "Что поможет вернуть важный файл, если основная копия потеряна?"
 correct_answer = "სარეზერვო ასლი"
+pronunciation = ExtResource("voice_e8d6aaf96de9")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.computer_quiz_password"
 text = "Как нужно хранить свой пароль, чтобы незнакомцы его не узнали?"
 correct_answer = "საიდუმლოდ"
+pronunciation = ExtResource("voice_5c5ceff86676")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.computer_quiz_unknown_file"
 text = "Незнакомец прислал файл. Ты его не открываешь. У кого попросить помощи?"
 correct_answer = "უფროსს"
+pronunciation = ExtResource("voice_5a2c0d79e0fa")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.computer_quiz_water"
 text = "Где безопаснее держать открытый стакан воды во время работы за компьютером?"
 correct_answer = "ტექნიკისგან შორს"
+pronunciation = ExtResource("voice_7126d03aafd3")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.computer_quiz_breaks"
 text = "Что полезно делать между занятиями за экраном?"
 correct_answer = "შესვენება"
+pronunciation = ExtResource("voice_4eeb6fc919f1")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.computer_quiz_ai_errors"
 text = "Как проверить важный ответ ИИ — компьютерного помощника?"
 correct_answer = "სანდო წყაროებით"
+pronunciation = ExtResource("voice_71ccb60c3cff")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.computer_quiz_private_data"
 text = "Какую личную информацию нельзя сообщать незнакомцам в игровом чате?"
 correct_answer = "სახლის მისამართი"
+pronunciation = ExtResource("voice_0d37dfd74d98")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.computer_quiz_fantasy"
 text = "Шестирукий Клод, призывающий существ, — реальное устройство или игровая фантазия?"
 correct_answer = "თამაშის ფანტაზია"
+pronunciation = ExtResource("voice_d81bd32bc570")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.computer_quiz_hot_parts"
 text = "Компьютер сильно нагрелся. Ты не разбираешь его сам. Кого позвать на помощь?"
 correct_answer = "უფროსს"
+pronunciation = ExtResource("voice_5a2c0d79e0fa")
 [resource]
 script = ExtResource("data")
 id = "ka_computer_quiz"

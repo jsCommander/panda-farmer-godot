@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/help_2158eaece6e5.ogg" id="voice_2158eaece6e5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/share_8306279f8f82.ogg" id="voice_8306279f8f82"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wait_a8f921ee1552.ogg" id="voice_a8f921ee1552"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/come_d72d56059c06.ogg" id="voice_d72d56059c06"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sit_d22fa707bd9d.ogg" id="voice_d22fa707bd9d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/talk_d43f7f0af60e.ogg" id="voice_d43f7f0af60e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/listen_731381e2d859.ogg" id="voice_731381e2d859"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/run_e41165bc7143.ogg" id="voice_e41165bc7143"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/walk_the_neighborhood_d873637c5b3f.ogg" id="voice_d873637c5b3f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/play_ball_05b5b7f331ab.ogg" id="voice_05b5b7f331ab"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/count_coins_65f3f51ae64f.ogg" id="voice_65f3f51ae64f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/buy_seeds_d75ebde4b96e.ogg" id="voice_d75ebde4b96e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/drink_tea_e7daf8bd19f6.ogg" id="voice_e7daf8bd19f6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/feed_a_pigeon_88962fbd618c.ogg" id="voice_88962fbd618c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/clean_sneakers_327552b462d5.ogg" id="voice_327552b462d5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/carry_a_thermos_c4d40486adfe.ogg" id="voice_c4d40486adfe"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "district_verb_help"
 text = "выручать"
 correct_answer = "help"
+pronunciation = ExtResource("voice_2158eaece6e5")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "district_verb_share"
 text = "делиться"
 correct_answer = "share"
+pronunciation = ExtResource("voice_8306279f8f82")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "district_verb_wait"
 text = "ждать"
 correct_answer = "wait"
+pronunciation = ExtResource("voice_a8f921ee1552")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "district_verb_come"
 text = "приходить"
 correct_answer = "come"
+pronunciation = ExtResource("voice_d72d56059c06")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "district_verb_sit"
 text = "сидеть"
 correct_answer = "sit"
+pronunciation = ExtResource("voice_d22fa707bd9d")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "district_verb_talk"
 text = "базарить"
 correct_answer = "talk"
+pronunciation = ExtResource("voice_d43f7f0af60e")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "district_verb_listen"
 text = "слушать"
 correct_answer = "listen"
+pronunciation = ExtResource("voice_731381e2d859")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "district_verb_run"
 text = "бежать"
 correct_answer = "run"
+pronunciation = ExtResource("voice_e41165bc7143")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "district_verb_walk_around_neighborhood"
 text = "гулять по району"
 correct_answer = "walk the neighborhood"
+pronunciation = ExtResource("voice_d873637c5b3f")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "district_verb_play_ball"
 text = "гонять мяч"
 correct_answer = "play ball"
+pronunciation = ExtResource("voice_05b5b7f331ab")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "district_verb_count_coins"
 text = "считать мелочь"
 correct_answer = "count coins"
+pronunciation = ExtResource("voice_65f3f51ae64f")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "district_verb_buy_seeds"
 text = "купить семки"
 correct_answer = "buy seeds"
+pronunciation = ExtResource("voice_d75ebde4b96e")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "district_verb_drink_tea"
 text = "пить чай"
 correct_answer = "drink tea"
+pronunciation = ExtResource("voice_e7daf8bd19f6")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "district_verb_feed_pigeon"
 text = "кормить голубя"
 correct_answer = "feed a pigeon"
+pronunciation = ExtResource("voice_88962fbd618c")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "district_verb_clean_sneakers"
 text = "чистить кроссы"
 correct_answer = "clean sneakers"
+pronunciation = ExtResource("voice_327552b462d5")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "district_verb_carry_thermos"
 text = "нести термос"
 correct_answer = "carry a thermos"
+pronunciation = ExtResource("voice_c4d40486adfe")
 [resource]
 script = ExtResource("topic")
 id = "district_verbs"

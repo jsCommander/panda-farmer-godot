@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_teacher_1c92d95413be.ogg" id="voice_1c92d95413be"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/do_not_touch_d5b0cb79c3b6.ogg" id="voice_d5b0cb79c3b6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/contents_and_warnings_2ee362c18e3e.ogg" id="voice_2ee362c18e3e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/safety_goggles_4292efd103f1.ogg" id="voice_4292efd103f1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_thermometer_4a75dc478573.ogg" id="voice_4a75dc478573"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_microscope_8ff35e644b67.ogg" id="voice_8ff35e644b67"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dosimeter_7a1c151e6e21.ogg" id="voice_7a1c151e6e21"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/outside_the_lab_589cfc71d45d.ogg" id="voice_589cfc71d45d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wash_your_hands_5ccdd730a4cc.ogg" id="voice_5ccdd730a4cc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_instructions_34f6dea6edec.ogg" id="voice_34f6dea6edec"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/follow_the_teacher_20fbef5eee49.ogg" id="voice_20fbef5eee49"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/its_color_5ea3571b565a.ogg" id="voice_5ea3571b565a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/radiation_06fec83b54d6.ogg" id="voice_06fec83b54d6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/never_taste_them_0494de56a340.ogg" id="voice_0494de56a340"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/clear_of_objects_cdb3963ada82.ogg" id="voice_cdb3963ada82"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tie_it_back_62f89d0a86ab.ogg" id="voice_62f89d0a86ab"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "lab_quiz_spill"
 text = "В лаборатории пролилась неизвестная жидкость. Ты отошёл подальше. Кому сообщить?"
 correct_answer = "The teacher"
+pronunciation = ExtResource("voice_1c92d95413be")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lab_quiz_broken_glass"
 text = "На полу осколки пробирки. Учитель уже идёт. Как поступить с осколками?"
 correct_answer = "Do not touch"
+pronunciation = ExtResource("voice_d5b0cb79c3b6")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lab_quiz_labels"
 text = "Что указано на этикетках лабораторных контейнеров?"
 correct_answer = "Contents and warnings"
+pronunciation = ExtResource("voice_2ee362c18e3e")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lab_quiz_eye_protection"
 text = "Что надевают для защиты глаз от брызг во время опыта?"
 correct_answer = "Safety goggles"
+pronunciation = ExtResource("voice_4292efd103f1")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "lab_quiz_temperature"
 text = "Какой прибор измеряет температуру?"
 correct_answer = "A thermometer"
+pronunciation = ExtResource("voice_4a75dc478573")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "lab_quiz_microscope"
 text = "Какой прибор помогает рассмотреть очень маленькие объекты?"
 correct_answer = "A microscope"
+pronunciation = ExtResource("voice_8ff35e644b67")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "lab_quiz_dosimeter"
 text = "Как называется прибор для измерения дозы облучения?"
 correct_answer = "A dosimeter"
+pronunciation = ExtResource("voice_7a1c151e6e21")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lab_quiz_no_food"
 text = "Где можно перекусить: среди лабораторных образцов или за пределами лаборатории?"
 correct_answer = "Outside the lab"
+pronunciation = ExtResource("voice_589cfc71d45d")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "lab_quiz_wash_hands"
 text = "После лабораторной работы рядом есть вода и мыло. Что сделать с руками?"
 correct_answer = "Wash your hands"
+pronunciation = ExtResource("voice_5ccdd730a4cc")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lab_quiz_instructions"
 text = "Перед опытом ты подошёл к учителю. Что нужно вместе прочитать?"
 correct_answer = "The instructions"
+pronunciation = ExtResource("voice_34f6dea6edec")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "lab_quiz_alarm"
 text = "Сработала пожарная тревога. Не беги: учитель ведёт класс к выходу. Как действовать?"
 correct_answer = "Follow the teacher"
+pronunciation = ExtResource("voice_20fbef5eee49")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lab_quiz_radiation_color"
 text = "Какой внешний признак не показывает радиоактивность предмета?"
 correct_answer = "Its color"
+pronunciation = ExtResource("voice_5ea3571b565a")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lab_quiz_radiation_protection"
 text = "Какую опасность не устраняют обычные лабораторные перчатки и очки?"
 correct_answer = "Radiation"
+pronunciation = ExtResource("voice_06fec83b54d6")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lab_quiz_taste"
 text = "Какое правило запрещает пробовать неизвестные вещества на вкус?"
 correct_answer = "Never taste them"
+pronunciation = ExtResource("voice_0494de56a340")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "lab_quiz_exit_path"
 text = "Каким должен оставаться проход к аварийному выходу?"
 correct_answer = "Clear of objects"
+pronunciation = ExtResource("voice_cdb3963ada82")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lab_quiz_long_hair"
 text = "Что делают с длинными волосами перед лабораторной работой?"
 correct_answer = "Tie it back"
+pronunciation = ExtResource("voice_62f89d0a86ab")
 [resource]
 script = ExtResource("data")
 id = "lab_quiz"

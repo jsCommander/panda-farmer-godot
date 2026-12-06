@@ -37,6 +37,29 @@ func _run() -> void:
 			tests.check(not story.battle_ui.answers.buttons[0].disabled, "Player can continue answering after the counterattack")
 		)
 
+		await tests.it("plays the assigned voice recording after a correct answer", func() -> void:
+			var recording: AudioStream = preload("res://assets/audio/sfx/correct.wav")
+			var topic: LearningTopic = LearningTopic.new()
+			topic.id = "voice_fixture"
+			for answer: String in ["one", "two", "three"]:
+				var question: LearningQuestion = LearningQuestion.new()
+				question.id = answer
+				question.text = "Choose an answer"
+				question.correct_answer = answer
+				question.pronunciation = recording
+				topic.questions.append(question)
+			var level: CampaignLevelData = StoryBattle.training()
+			level.topic = topic
+			PD.campaign.learning_course = PD.campaign.learning_course.duplicate() as LearningCourse
+			PD.campaign.learning_course.topics[topic.id] = topic
+			await story.start_battle(level)
+			var speech: AudioStreamPlayer = AM.get_node("AnswerPronunciation") as AudioStreamPlayer
+			story.press(story.battle_ui.answers.buttons[story.battle.correct_slot])
+			tests.check(speech.playing and speech.stream == recording and speech.bus == &"Voice",
+				"A correct answer starts its assigned recording on the Voice channel")
+			await story.battle_idle()
+		)
+
 		await tests.it("refreshes one visible modifier on the panda and the enemy", func() -> void:
 			var weakness: SkillEffectData = preload("res://game_data/skill_effect/pets/enemy_strength.tres").duplicate() as SkillEffectData
 			weakness.duration = 2

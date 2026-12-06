@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_hot_flask_7a16e844309b.ogg" id="voice_7a16e844309b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_cold_sample_975a814ea4ea.ogg" id="voice_975a814ea4ea"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_broken_tube_11c5d27f8d3b.ogg" id="voice_11c5d27f8d3b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_wet_floor_988343896c8a.ogg" id="voice_988343896c8a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_dry_gloves_c11b4fddbee1.ogg" id="voice_c11b4fddbee1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_closed_container_77852ac2512c.ogg" id="voice_77852ac2512c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_open_door_eeb9344a4bf9.ogg" id="voice_eeb9344a4bf9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_clean_goggles_a7b549d94e59.ogg" id="voice_a7b549d94e59"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_dirty_coat_ffe7623b1372.ogg" id="voice_ffe7623b1372"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_empty_flask_08fd53fa49c9.ogg" id="voice_08fd53fa49c9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_full_container_cfa6f6043662.ogg" id="voice_cfa6f6043662"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_dangerous_experiment_544d7c9c1215.ogg" id="voice_544d7c9c1215"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_safe_distance_d72aa11b9dc9.ogg" id="voice_d72aa11b9dc9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_unknown_substance_a9794af9156b.ogg" id="voice_a9794af9156b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_clear_instruction_d0eaaa45a315.ogg" id="voice_d0eaaa45a315"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_adjectives_loud_alarm_c23b2898dfa3.ogg" id="voice_c23b2898dfa3"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_hot_flask"
 text = "горячая колба"
 correct_answer = "ცხელი კოლბა"
+pronunciation = ExtResource("voice_7a16e844309b")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_cold_sample"
 text = "холодный образец"
 correct_answer = "ცივი ნიმუში"
+pronunciation = ExtResource("voice_975a814ea4ea")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_broken_tube"
 text = "разбитая пробирка"
 correct_answer = "გატეხილი სინჯარა"
+pronunciation = ExtResource("voice_11c5d27f8d3b")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_wet_floor"
 text = "мокрый пол"
 correct_answer = "სველი იატაკი"
+pronunciation = ExtResource("voice_988343896c8a")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_dry_gloves"
 text = "сухие перчатки"
 correct_answer = "მშრალი ხელთათმანები"
+pronunciation = ExtResource("voice_c11b4fddbee1")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_closed_container"
 text = "закрытый контейнер"
 correct_answer = "დახურული კონტეინერი"
+pronunciation = ExtResource("voice_77852ac2512c")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_open_door"
 text = "открытая дверь"
 correct_answer = "ღია კარი"
+pronunciation = ExtResource("voice_eeb9344a4bf9")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_clean_goggles"
 text = "чистые защитные очки"
 correct_answer = "სუფთა დამცავი სათვალე"
+pronunciation = ExtResource("voice_a7b549d94e59")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_dirty_coat"
 text = "грязный халат"
 correct_answer = "ჭუჭყიანი ხალათი"
+pronunciation = ExtResource("voice_ffe7623b1372")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_empty_flask"
 text = "пустая колба"
 correct_answer = "ცარიელი კოლბა"
+pronunciation = ExtResource("voice_08fd53fa49c9")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_full_container"
 text = "полный контейнер"
 correct_answer = "სავსე კონტეინერი"
+pronunciation = ExtResource("voice_cfa6f6043662")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_dangerous_experiment"
 text = "опасный эксперимент"
 correct_answer = "სახიფათო ექსპერიმენტი"
+pronunciation = ExtResource("voice_544d7c9c1215")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_safe_distance"
 text = "безопасное расстояние"
 correct_answer = "უსაფრთხო მანძილი"
+pronunciation = ExtResource("voice_d72aa11b9dc9")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_unknown_substance"
 text = "неизвестное вещество"
 correct_answer = "უცნობი ნივთიერება"
+pronunciation = ExtResource("voice_a9794af9156b")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_clear_instruction"
 text = "понятная инструкция"
 correct_answer = "გასაგები ინსტრუქცია"
+pronunciation = ExtResource("voice_d0eaaa45a315")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.lab_adjectives_loud_alarm"
 text = "громкая тревога"
 correct_answer = "ხმამაღალი განგაში"
+pronunciation = ExtResource("voice_c23b2898dfa3")
 [resource]
 script = ExtResource("data")
 id = "ka_lab_adjectives"

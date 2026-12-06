@@ -2,78 +2,102 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_nest_abb03d0467e0.ogg" id="voice_abb03d0467e0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_egg_b71666813f4a.ogg" id="voice_b71666813f4a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_cliff_b41e7d3fa67c.ogg" id="voice_b41e7d3fa67c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_leaf_6a0ae3e6fb03.ogg" id="voice_6a0ae3e6fb03"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_coach_672bfaeb69b0.ogg" id="voice_672bfaeb69b0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_hall_5df6b288a0ef.ogg" id="voice_5df6b288a0ef"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_mat_8507b58630e2.ogg" id="voice_8507b58630e2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_bench_fb0d83267999.ogg" id="voice_fb0d83267999"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_dinosaur_runs_d70283ee21c5.ogg" id="voice_d70283ee21c5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_egg_cracks_6b9958f5ab09.ogg" id="voice_6b9958f5ab09"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_coach_waits_1532fccfa773.ogg" id="voice_1532fccfa773"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_dumbbell_heavy_93b2510089a1.ogg" id="voice_93b2510089a1"]
 
 [sub_resource type="Resource" id="in_nest"]
 script = ExtResource("question")
 id = "ka.phrase.in_nest"
 text = "в гнезде"
 correct_answer = "ბუდეში"
+pronunciation = ExtResource("voice_abb03d0467e0")
 
 [sub_resource type="Resource" id="in_egg"]
 script = ExtResource("question")
 id = "ka.phrase.in_egg"
 text = "в яйце"
 correct_answer = "კვერცხში"
+pronunciation = ExtResource("voice_b71666813f4a")
 
 [sub_resource type="Resource" id="on_cliff"]
 script = ExtResource("question")
 id = "ka.phrase.on_cliff"
 text = "на скале"
 correct_answer = "კლდეზე"
+pronunciation = ExtResource("voice_b41e7d3fa67c")
 
 [sub_resource type="Resource" id="under_leaf"]
 script = ExtResource("question")
 id = "ka.phrase.under_leaf"
 text = "под листом"
 correct_answer = "ფოთლის ქვეშ"
+pronunciation = ExtResource("voice_6a0ae3e6fb03")
 
 [sub_resource type="Resource" id="by_coach"]
 script = ExtResource("question")
 id = "ka.phrase.by_coach"
 text = "у тренера"
 correct_answer = "მწვრთნელთან"
+pronunciation = ExtResource("voice_672bfaeb69b0")
 
 [sub_resource type="Resource" id="in_hall"]
 script = ExtResource("question")
 id = "ka.phrase.in_hall"
 text = "в зале"
 correct_answer = "დარბაზში"
+pronunciation = ExtResource("voice_5df6b288a0ef")
 
 [sub_resource type="Resource" id="on_mat"]
 script = ExtResource("question")
 id = "ka.phrase.on_mat"
 text = "на коврике"
 correct_answer = "ხალიჩაზე"
+pronunciation = ExtResource("voice_8507b58630e2")
 
 [sub_resource type="Resource" id="on_bench"]
 script = ExtResource("question")
 id = "ka.phrase.on_bench"
 text = "на скамье"
 correct_answer = "სკამზე"
+pronunciation = ExtResource("voice_fb0d83267999")
 
 [sub_resource type="Resource" id="dinosaur_runs"]
 script = ExtResource("question")
 id = "ka.phrase.dinosaur_runs"
 text = "динозавр бежит"
 correct_answer = "დინოზავრი გარბის"
+pronunciation = ExtResource("voice_d70283ee21c5")
 
 [sub_resource type="Resource" id="egg_cracks"]
 script = ExtResource("question")
 id = "ka.phrase.egg_cracks"
 text = "яйцо трескается"
 correct_answer = "კვერცხი სკდება"
+pronunciation = ExtResource("voice_6b9958f5ab09")
 
 [sub_resource type="Resource" id="coach_waits"]
 script = ExtResource("question")
 id = "ka.phrase.coach_waits"
 text = "тренер ждёт"
 correct_answer = "მწვრთნელი ელოდება"
+pronunciation = ExtResource("voice_1532fccfa773")
 
 [sub_resource type="Resource" id="dumbbell_heavy"]
 script = ExtResource("question")
 id = "ka.phrase.dumbbell_heavy"
 text = "гантель тяжёлая"
 correct_answer = "ჰანტელი მძიმეა"
+pronunciation = ExtResource("voice_93b2510089a1")
 
 [resource]
 script = ExtResource("topic")

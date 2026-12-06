@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_8fe82a389816a55246c4_e8f92c598297.ogg" id="voice_e8f92c598297"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_6da63ada5c64bea7ee02_a88f2cb4552c.ogg" id="voice_a88f2cb4552c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_b318193b5fa651b3076e_6bae5256384f.ogg" id="voice_6bae5256384f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_fa877f3342eee0ee9541_2e88d777e7ba.ogg" id="voice_2e88d777e7ba"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_8d1eb6d2a018ef027af7_703fceca86fe.ogg" id="voice_703fceca86fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ef32903185d83391b117_1910389ab67c.ogg" id="voice_1910389ab67c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1e610a47ceef2355bf77_2f8226c71d0e.ogg" id="voice_2f8226c71d0e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_2895aab9ef0e5c14007b_f887c3713d93.ogg" id="voice_f887c3713d93"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a6db6c3a5998c36ee291_7967e9a9a199.ogg" id="voice_7967e9a9a199"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_gloves_4bec97453f2c.ogg" id="voice_4bec97453f2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ed6af05c9a41e2602042_b45320413fec.ogg" id="voice_b45320413fec"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_21860723b74086e1fac4_a0361c3109c4.ogg" id="voice_a0361c3109c4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_58323d4749d33171bd62_94dadca7e53a.ogg" id="voice_94dadca7e53a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_3a0903f0df979201e5f0_0ba1989b7d4a.ogg" id="voice_0ba1989b7d4a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_d5ed292b2dbf4ac34ef5_53262722245a.ogg" id="voice_53262722245a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a0c0fd98d7b9d04df04e_0a56f71ce068.ogg" id="voice_0a56f71ce068"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_8fe82a389816a55246c4"
 text = "Что притягивает железные скрепки?"
 correct_answer = "მაგნიტი"
+pronunciation = ExtResource("voice_e8f92c598297")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_6da63ada5c64bea7ee02"
 text = "Что помогает тележке катиться?"
 correct_answer = "ბორბლები"
+pronunciation = ExtResource("voice_a88f2cb4552c")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_ba9b883f3cb0c697f17b"
 text = "Что даёт лампе электрическую энергию?"
 correct_answer = "ბატარეა"
+pronunciation = ExtResource("voice_6bae5256384f")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_fa877f3342eee0ee9541"
 text = "Что передают сцепленные шестерёнки?"
 correct_answer = "ბრუნვა"
+pronunciation = ExtResource("voice_2e88d777e7ba")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_8d1eb6d2a018ef027af7"
 text = "Чем измеряют длину детали?"
 correct_answer = "სახაზავი"
+pronunciation = ExtResource("voice_703fceca86fe")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_ef32903185d83391b117"
 text = "Как называется путь электрического тока?"
 correct_answer = "ელექტრული წრედი"
+pronunciation = ExtResource("voice_1910389ab67c")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_1e610a47ceef2355bf77"
 text = "Для чего роботу нужен датчик света?"
 correct_answer = "სინათლის გასაზომად"
+pronunciation = ExtResource("voice_2f8226c71d0e")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_2895aab9ef0e5c14007b"
 text = "Что нужно сделать перед ремонтом прибора?"
 correct_answer = "გამორთე დენი"
+pronunciation = ExtResource("voice_f887c3713d93")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_a6db6c3a5998c36ee291"
 text = "Чем закручивают винт?"
 correct_answer = "სახრახნისი"
+pronunciation = ExtResource("voice_7967e9a9a199")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_e69056f2044d79495da8"
 text = "Что защищает руки во время работы?"
 correct_answer = "ხელთათმანები"
+pronunciation = ExtResource("voice_4bec97453f2c")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_ed6af05c9a41e2602042"
 text = "Какой свет светофора разрешает идти?"
 correct_answer = "მწვანე"
+pronunciation = ExtResource("voice_b45320413fec")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_21860723b74086e1fac4"
 text = "Какой свет светофора велит остановиться?"
 correct_answer = "წითელი"
+pronunciation = ExtResource("voice_a0361c3109c4")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_58323d4749d33171bd62"
 text = "Что показывает время?"
 correct_answer = "საათი"
+pronunciation = ExtResource("voice_94dadca7e53a")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_3a0903f0df979201e5f0"
 text = "Какой инструмент помогает забить гвоздь?"
 correct_answer = "ჩაქუჩი"
+pronunciation = ExtResource("voice_0ba1989b7d4a")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_d5ed292b2dbf4ac34ef5"
 text = "Чем разрезают бумагу?"
 correct_answer = "მაკრატელი"
+pronunciation = ExtResource("voice_53262722245a")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_a0c0fd98d7b9d04df04e"
 text = "Что надевают на голову для защиты на стройке?"
 correct_answer = "ჩაფხუტი"
+pronunciation = ExtResource("voice_0a56f71ce068")
 
 [resource]
 script = ExtResource("topic_type")

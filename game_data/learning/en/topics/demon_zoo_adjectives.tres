@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/horned_demon_61b2a015dab9.ogg" id="voice_61b2a015dab9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/toothy_mimic_218844abf736.ogg" id="voice_218844abf736"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/winged_gargoyle_633307afa8e2.ogg" id="voice_633307afa8e2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/slimy_tentacle_672582fc9d4b.ogg" id="voice_672582fc9d4b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/spiky_back_5548b1fdd99f.ogg" id="voice_5548b1fdd99f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/scaly_tail_ff2603dd4a44.ogg" id="voice_ff2603dd4a44"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/creepy_cave_c6b193a0d606.ogg" id="voice_c6b193a0d606"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/grumpy_keeper_7c6c1877312d.ogg" id="voice_7c6c1877312d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sleepy_zombie_b7eff2a6862b.ogg" id="voice_b7eff2a6862b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sleeping_demon_e923b7cd22cf.ogg" id="voice_e923b7cd22cf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/empty_enclosure_7c34db25dcba.ogg" id="voice_7c34db25dcba"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/locked_gate_cd5c5d098dd0.ogg" id="voice_cd5c5d098dd0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/deep_pool_0cd76b5d783e.ogg" id="voice_0cd76b5d783e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shallow_pond_8d60ac5d5ad8.ogg" id="voice_8d60ac5d5ad8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sharp_tooth_2c191b3cc165.ogg" id="voice_2c191b3cc165"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/blunt_claw_6e0777444d84.ogg" id="voice_6e0777444d84"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_horned"
 text = "рогатый демон"
 correct_answer = "horned demon"
+pronunciation = ExtResource("voice_61b2a015dab9")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_toothy"
 text = "зубастый мимик"
 correct_answer = "toothy mimic"
+pronunciation = ExtResource("voice_218844abf736")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_winged"
 text = "крылатая гаргулья"
 correct_answer = "winged gargoyle"
+pronunciation = ExtResource("voice_633307afa8e2")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_slimy"
 text = "склизкое щупальце"
 correct_answer = "slimy tentacle"
+pronunciation = ExtResource("voice_672582fc9d4b")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_spiky"
 text = "шипастая спина"
 correct_answer = "spiky back"
+pronunciation = ExtResource("voice_5548b1fdd99f")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_scaly"
 text = "чешуйчатый хвост"
 correct_answer = "scaly tail"
+pronunciation = ExtResource("voice_ff2603dd4a44")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_creepy"
 text = "жуткая пещера"
 correct_answer = "creepy cave"
+pronunciation = ExtResource("voice_c6b193a0d606")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_grumpy"
 text = "ворчливый смотритель"
 correct_answer = "grumpy keeper"
+pronunciation = ExtResource("voice_7c6c1877312d")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_sleepy"
 text = "сонный зомби"
 correct_answer = "sleepy zombie"
+pronunciation = ExtResource("voice_b7eff2a6862b")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_sleeping"
 text = "спящий демон"
 correct_answer = "sleeping demon"
+pronunciation = ExtResource("voice_e923b7cd22cf")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_empty"
 text = "пустой вольер"
 correct_answer = "empty enclosure"
+pronunciation = ExtResource("voice_7c34db25dcba")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_locked"
 text = "запертые ворота"
 correct_answer = "locked gate"
+pronunciation = ExtResource("voice_cd5c5d098dd0")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_deep"
 text = "глубокая купальня"
 correct_answer = "deep pool"
+pronunciation = ExtResource("voice_0cd76b5d783e")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_shallow"
 text = "мелкий пруд"
 correct_answer = "shallow pond"
+pronunciation = ExtResource("voice_8d60ac5d5ad8")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_sharp"
 text = "острый зуб"
 correct_answer = "sharp tooth"
+pronunciation = ExtResource("voice_2c191b3cc165")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_adjectives_blunt"
 text = "тупой коготь"
 correct_answer = "blunt claw"
+pronunciation = ExtResource("voice_6e0777444d84")
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_adjectives"

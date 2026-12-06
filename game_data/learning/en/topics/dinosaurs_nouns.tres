@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dinosaur_79f25c242f9c.ogg" id="voice_79f25c242f9c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/claw_473b5a4ab46b.ogg" id="voice_473b5a4ab46b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tail_2e7e415e0845.ogg" id="voice_2e7e415e0845"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/horn_a5bfa9edd68a.ogg" id="voice_a5bfa9edd68a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tooth_f724051b8e7a.ogg" id="voice_f724051b8e7a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fossil_f90644314b53.ogg" id="voice_f90644314b53"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bone_10b52888b254.ogg" id="voice_10b52888b254"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/egg_e3f124bfa9d1.ogg" id="voice_e3f124bfa9d1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gym_c107cc0a9a57.ogg" id="voice_c107cc0a9a57"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dumbbell_6b3ec07e21fa.ogg" id="voice_6b3ec07e21fa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/barbell_aef134487d6e.ogg" id="voice_aef134487d6e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/muscle_fdbc284edb3f.ogg" id="voice_fdbc284edb3f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/coach_ab5cfe5586e6.ogg" id="voice_ab5cfe5586e6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/whistle_39916a39cfc8.ogg" id="voice_39916a39cfc8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/towel_e1f0d8e5d3e9.ogg" id="voice_e1f0d8e5d3e9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/belt_8b73468abdb5.ogg" id="voice_8b73468abdb5"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_dinosaur"
 text = "динозавр"
 correct_answer = "dinosaur"
+pronunciation = ExtResource("voice_79f25c242f9c")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_claw"
 text = "коготь"
 correct_answer = "claw"
+pronunciation = ExtResource("voice_473b5a4ab46b")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_tail"
 text = "хвост"
 correct_answer = "tail"
+pronunciation = ExtResource("voice_2e7e415e0845")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_horn"
 text = "рог"
 correct_answer = "horn"
+pronunciation = ExtResource("voice_a5bfa9edd68a")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_tooth"
 text = "зуб"
 correct_answer = "tooth"
+pronunciation = ExtResource("voice_f724051b8e7a")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_fossil"
 text = "окаменелость"
 correct_answer = "fossil"
+pronunciation = ExtResource("voice_f90644314b53")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_bone"
 text = "кость"
 correct_answer = "bone"
+pronunciation = ExtResource("voice_10b52888b254")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_egg"
 text = "яйцо"
 correct_answer = "egg"
+pronunciation = ExtResource("voice_e3f124bfa9d1")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_gym"
 text = "спортзал"
 correct_answer = "gym"
+pronunciation = ExtResource("voice_c107cc0a9a57")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_dumbbell"
 text = "гантель"
 correct_answer = "dumbbell"
+pronunciation = ExtResource("voice_6b3ec07e21fa")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_barbell"
 text = "штанга"
 correct_answer = "barbell"
+pronunciation = ExtResource("voice_aef134487d6e")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_muscle"
 text = "мышца"
 correct_answer = "muscle"
+pronunciation = ExtResource("voice_fdbc284edb3f")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_coach"
 text = "тренер"
 correct_answer = "coach"
+pronunciation = ExtResource("voice_ab5cfe5586e6")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_whistle"
 text = "свисток"
 correct_answer = "whistle"
+pronunciation = ExtResource("voice_39916a39cfc8")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_towel"
 text = "полотенце"
 correct_answer = "towel"
+pronunciation = ExtResource("voice_e1f0d8e5d3e9")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "dinosaurs_nouns_belt"
 text = "пояс"
 correct_answer = "belt"
+pronunciation = ExtResource("voice_8b73468abdb5")
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_nouns"

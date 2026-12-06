@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_4b15628d068cd33e778f_9bda18ab94df.ogg" id="voice_9bda18ab94df"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_aa2846e366f9f86c2287_e23ed5c30986.ogg" id="voice_e23ed5c30986"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c11870a7768ad0b21d27_c5bc59348818.ogg" id="voice_c5bc59348818"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_earth_turns_d7b00a402096.ogg" id="voice_d7b00a402096"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_df90e8fa5e36aafe1b7f_e0e5b78119bb.ogg" id="voice_e0e5b78119bb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1344c5c98b0adc609b19_8d9ff8a0fd60.ogg" id="voice_8d9ff8a0fd60"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1ed1d9e1fe4d224f92a3_1e714ac8d046.ogg" id="voice_1e714ac8d046"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_137bba5bba5b42315a6e_b4671b697de6.ogg" id="voice_b4671b697de6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_af595726b10bed32c3a4_626f277c2043.ogg" id="voice_626f277c2043"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_369b82a381a3295a32e8_2ab728b9b108.ogg" id="voice_2ab728b9b108"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_209026cb784432aa0e29_836c9da03cc0.ogg" id="voice_836c9da03cc0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1104add37b84fe259816_93b015a12061.ogg" id="voice_93b015a12061"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_2b4738c2c677b0c504a7_e00e6a4f5d9a.ogg" id="voice_e00e6a4f5d9a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_90e1240029576e0d41ed_5d4668a73976.ogg" id="voice_5d4668a73976"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_443393a3a9f4a2914e30_3c15e97e946d.ogg" id="voice_3c15e97e946d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_33a346ff41c19eaa495c_22e60cab23d6.ogg" id="voice_22e60cab23d6"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_4b15628d068cd33e778f"
 text = "Вокруг чего вращается Земля?"
 correct_answer = "მზის გარშემო"
+pronunciation = ExtResource("voice_9bda18ab94df")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_aa2846e366f9f86c2287"
 text = "Что такое Луна?"
 correct_answer = "დედამიწის თანამგზავრი"
+pronunciation = ExtResource("voice_e23ed5c30986")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_0a977d2b0bb11f6ad265"
 text = "Какая звезда ближе всего к Земле?"
 correct_answer = "მზე"
+pronunciation = ExtResource("voice_c5bc59348818")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_c8ca30acc9b13bbb5794"
 text = "Почему на Земле сменяются день и ночь?"
 correct_answer = "დედამიწა ბრუნავს"
+pronunciation = ExtResource("voice_d7b00a402096")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_ddf6bf7019ef8111e142"
 text = "Как называют человека, летящего в космос?"
 correct_answer = "კოსმონავტი"
+pronunciation = ExtResource("voice_e0e5b78119bb")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_1344c5c98b0adc609b19"
 text = "Какая планета известна большими кольцами?"
 correct_answer = "სატურნი"
+pronunciation = ExtResource("voice_8d9ff8a0fd60")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_1ed1d9e1fe4d224f92a3"
 text = "Что удерживает нас на поверхности Земли?"
 correct_answer = "მიზიდულობის ძალა"
+pronunciation = ExtResource("voice_1e714ac8d046")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_4a0681508db5a987a14a"
 text = "Что защищает космонавта снаружи корабля?"
 correct_answer = "სკაფანდრი"
+pronunciation = ExtResource("voice_b4671b697de6")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_a9a4ff814cc43c77df3e"
 text = "На какой планете мы живём?"
 correct_answer = "დედამიწა"
+pronunciation = ExtResource("voice_626f277c2043")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_369b82a381a3295a32e8"
 text = "Какая планета известна как красная?"
 correct_answer = "მარსი"
+pronunciation = ExtResource("voice_2ab728b9b108")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_da8a8fb01d496b24660a"
 text = "В какой прибор рассматривают далёкие звёзды?"
 correct_answer = "ტელესკოპი"
+pronunciation = ExtResource("voice_836c9da03cc0")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_1104add37b84fe259816"
 text = "На чём космонавты стартуют с Земли?"
 correct_answer = "რაკეტით"
+pronunciation = ExtResource("voice_93b015a12061")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_2b4738c2c677b0c504a7"
 text = "Что оставляет на Луне круглую впадину при падении?"
 correct_answer = "კოსმოსური ქვა"
+pronunciation = ExtResource("voice_e00e6a4f5d9a")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_fc81cbadb45e1b12452b"
 text = "Как называется путь планеты вокруг звезды?"
 correct_answer = "ორბიტა"
+pronunciation = ExtResource("voice_5d4668a73976")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_443393a3a9f4a2914e30"
 text = "Какая планета самая большая в Солнечной системе?"
 correct_answer = "იუპიტერი"
+pronunciation = ExtResource("voice_3c15e97e946d")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_33a346ff41c19eaa495c"
 text = "Как называется свет, который приходит к нам от Солнца?"
 correct_answer = "მზის შუქი"
+pronunciation = ExtResource("voice_22e60cab23d6")
 
 [resource]
 script = ExtResource("topic_type")

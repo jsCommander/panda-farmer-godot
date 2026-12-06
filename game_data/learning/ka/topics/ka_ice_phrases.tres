@@ -2,78 +2,102 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_snow_2e6eb9949311.ogg" id="voice_2e6eb9949311"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_ice_38d2573885c7.ogg" id="voice_38d2573885c7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_pool_3e246c432e46.ogg" id="voice_3e246c432e46"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_hotel_73887bd5b5b5.ogg" id="voice_73887bd5b5b5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_umbrella_6baeda06dd7f.ogg" id="voice_6baeda06dd7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_beach_44548c15c171.ogg" id="voice_44548c15c171"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_window_0dc29d86a2ff.ogg" id="voice_0dc29d86a2ff"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_room_warm_7d2691eada9b.ogg" id="voice_7d2691eada9b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_snow_falls_1585d83f74fa.ogg" id="voice_1585d83f74fa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_ice_melts_eab919e5bc09.ogg" id="voice_eab919e5bc09"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_tourist_cold_8c29dd1f6f19.ogg" id="voice_8c29dd1f6f19"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_walrus_swims_0841d47ee12e.ogg" id="voice_0841d47ee12e"]
 
 [sub_resource type="Resource" id="on_snow"]
 script = ExtResource("question")
 id = "ka.phrase.on_snow"
 text = "на снегу"
 correct_answer = "თოვლზე"
+pronunciation = ExtResource("voice_2e6eb9949311")
 
 [sub_resource type="Resource" id="on_ice"]
 script = ExtResource("question")
 id = "ka.phrase.on_ice"
 text = "на льду"
 correct_answer = "ყინულზე"
+pronunciation = ExtResource("voice_38d2573885c7")
 
 [sub_resource type="Resource" id="by_pool"]
 script = ExtResource("question")
 id = "ka.phrase.by_pool"
 text = "у бассейна"
 correct_answer = "აუზთან"
+pronunciation = ExtResource("voice_3e246c432e46")
 
 [sub_resource type="Resource" id="in_hotel"]
 script = ExtResource("question")
 id = "ka.phrase.in_hotel"
 text = "в отеле"
 correct_answer = "სასტუმროში"
+pronunciation = ExtResource("voice_73887bd5b5b5")
 
 [sub_resource type="Resource" id="under_umbrella"]
 script = ExtResource("question")
 id = "ka.phrase.under_umbrella"
 text = "под зонтом"
 correct_answer = "ქოლგის ქვეშ"
+pronunciation = ExtResource("voice_6baeda06dd7f")
 
 [sub_resource type="Resource" id="on_beach"]
 script = ExtResource("question")
 id = "ka.phrase.on_beach"
 text = "на пляже"
 correct_answer = "პლაჟზე"
+pronunciation = ExtResource("voice_44548c15c171")
 
 [sub_resource type="Resource" id="by_window"]
 script = ExtResource("question")
 id = "ka.phrase.by_window"
 text = "у окна"
 correct_answer = "ფანჯარასთან"
+pronunciation = ExtResource("voice_0dc29d86a2ff")
 
 [sub_resource type="Resource" id="room_warm"]
 script = ExtResource("question")
 id = "ka.phrase.room_warm"
 text = "в номере тепло"
 correct_answer = "ოთახში თბილა"
+pronunciation = ExtResource("voice_7d2691eada9b")
 
 [sub_resource type="Resource" id="snow_falls"]
 script = ExtResource("question")
 id = "ka.phrase.snow_falls"
 text = "снег падает"
 correct_answer = "თოვლი მოდის"
+pronunciation = ExtResource("voice_1585d83f74fa")
 
 [sub_resource type="Resource" id="ice_melts"]
 script = ExtResource("question")
 id = "ka.phrase.ice_melts"
 text = "лёд тает"
 correct_answer = "ყინული დნება"
+pronunciation = ExtResource("voice_eab919e5bc09")
 
 [sub_resource type="Resource" id="tourist_cold"]
 script = ExtResource("question")
 id = "ka.phrase.tourist_cold"
 text = "турист мёрзнет"
 correct_answer = "ტურისტს სცივა"
+pronunciation = ExtResource("voice_8c29dd1f6f19")
 
 [sub_resource type="Resource" id="walrus_swims"]
 script = ExtResource("question")
 id = "ka.phrase.walrus_swims"
 text = "морж плавает"
 correct_answer = "ლომვეშაპი ცურავს"
+pronunciation = ExtResource("voice_0841d47ee12e")
 
 [resource]
 script = ExtResource("topic")

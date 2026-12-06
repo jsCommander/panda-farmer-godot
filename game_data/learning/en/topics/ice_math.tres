@@ -1,86 +1,114 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fourteen_dc15262c67ee.ogg" id="voice_dc15262c67ee"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eight_0ce03d1e41f4.ogg" id="voice_0ce03d1e41f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/nine_367a3ff90701.ogg" id="voice_367a3ff90701"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixteen_68409736c74d.ogg" id="voice_68409736c74d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighteen_e01fdc893998.ogg" id="voice_e01fdc893998"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_four_5190298ebb68.ogg" id="voice_5190298ebb68"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_0654a51018e8.ogg" id="voice_0654a51018e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_ad7d862279a3.ogg" id="voice_ad7d862279a3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_five_db0fc6e54077.ogg" id="voice_db0fc6e54077"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ten_ec75e706861b.ogg" id="voice_ec75e706861b"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ice_math_snowballs"
 text = "Слепили 8 снежков, потом ещё 6. Сколько всего?"
 correct_answer = "14"
+pronunciation = ExtResource("voice_dc15262c67ee")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ice_math_resort_loungers"
 text = "У бассейна 15 лежаков, 7 заняты. Сколько свободных?"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ice_math_resort_slippers"
 text = "У четырёх туристов по 2 шлёпанца. Сколько шлёпанцев?"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ice_math_resort_towels"
 text = "Было 13 полотенец, выдали 4. Сколько осталось?"
 correct_answer = "9"
+pronunciation = ExtResource("voice_367a3ff90701")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ice_math_multiply_6_2"
 text = "У шести туристов по 2 шлёпанца. Сколько шлёпанцев всего?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ice_math_multiply_4_4"
 text = "В четырёх номерах по 4 гостя. Сколько гостей всего?"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ice_math_multiply_6_3"
 text = "В шести номерах по 3 гостя. Сколько гостей всего?"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ice_math_multiply_6_4"
 text = "На шести лежаках лежит по 4 полотенца. Сколько полотенец всего?"
 correct_answer = "24"
+pronunciation = ExtResource("voice_5190298ebb68")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ice_math_resort_wristbands"
 text = "Выдали 9 браслетов утром и 7 вечером. Сколько всего?"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ice_math_multiply_6_5"
 text = "Каждый из шести туристов сделал по 5 селфи. Сколько селфи всего?"
 correct_answer = "30"
+pronunciation = ExtResource("voice_0654a51018e8")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ice_math_multiply_5_4"
 text = "В пяти рядах по 4 лежака. Сколько лежаков всего?"
 correct_answer = "20"
+pronunciation = ExtResource("voice_ad7d862279a3")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ice_math_multiply_3_3"
 text = "На трёх столах по 3 чашки. Сколько чашек всего?"
 correct_answer = "9"
+pronunciation = ExtResource("voice_367a3ff90701")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ice_math_multiply_4_3"
 text = "С четырёх пляжных зонтов свисает по 3 сосульки. Сколько сосулек всего?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ice_math_multiply_5_5"
 text = "В пяти коробках по 5 курортных браслетов. Сколько браслетов всего?"
 correct_answer = "25"
+pronunciation = ExtResource("voice_db0fc6e54077")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ice_math_multiply_3_4"
 text = "Каждый из трёх пингвинов слепил по 4 снежка. Сколько снежков всего?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ice_math_multiply_5_2"
 text = "Каждый из пяти спасателей выдал по 2 браслета. Сколько браслетов всего?"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 [resource]
 script = ExtResource("data")
 id = "ice_math"

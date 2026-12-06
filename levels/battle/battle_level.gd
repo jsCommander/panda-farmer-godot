@@ -3,7 +3,7 @@ class_name BattleLevel extends BaseLevel
 # --- Constants ---
 
 const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_result/ui_dialog_battle_result.tscn")
-const FEEDBACK: BattleFeedback = preload("res://game_data/battle/default_feedback.tres")
+const FLOATING_TEXT_THEME: Theme = preload("res://resources/floating_text_theme.tres")
 const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
 const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
@@ -64,6 +64,8 @@ var _view: BattleSimulationState
 var _active_action: BattleSimulationResult.SkillUsed
 var _active_tick_effect: SkillEffectData
 var _phased: bool = false
+var _answer_pronunciation_pending: bool = false
+var _combat_playback_finished: bool = false
 
 var question: LearningQuestion:
 	get:
@@ -128,6 +130,7 @@ func _ready() -> void:
 	for enemy: BattleFighter in enemies:
 		_home_positions.append(enemy.home_position)
 	SB.answer_selected.connect(_on_answer_selected)
+	SB.answer_pronunciation_finished.connect(_on_answer_pronunciation_finished)
 	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.map_requested.connect(_on_map_requested)
@@ -146,6 +149,13 @@ func _ready() -> void:
 		background.texture = level_data.background_texture
 		background.scale = authored_size / background.texture.get_size()
 	start(level_data, PD.effective_stats, PD.player.skill_slots)
+
+
+func _exit_tree() -> void:
+	_leaving = true
+	_answer_pronunciation_pending = false
+	AM.stop_pronunciation()
+	super._exit_tree()
 
 
 # --- Handlers ---
@@ -172,6 +182,9 @@ func _on_answer_selected(slot: int) -> void:
 	Log.log_info(name, "Answer %d: %s → %s (%s)" % [turns, question.text,
 		options[slot], "hit" if correct else "blocked"])
 	SB.answer_submitted.emit(slot, correct)
+	if correct and question.pronunciation != null:
+		_answer_pronunciation_pending = true
+		SB.answer_pronunciation_requested.emit(question.pronunciation)
 	SB.combat_started.emit(result)
 	_present_result(result)
 
@@ -201,19 +214,13 @@ func _on_turn_presented(run_id: int, token: int) -> void:
 		return
 	if state != Constants.BattleState.RESOLVING:
 		return
-	_finish_playback()
-	if is_finished() and record_learning:
-		SB.learning_progress_completed.emit(get_learning_progress())
-	_publish_state()
-	if is_finished():
-		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
-		AM.play_battle_sfx(Constants.Sfx.WIN if state == Constants.BattleState.VICTORY else Constants.Sfx.LOSE)
-		if record_rewards:
-			PD.complete_battle(self, level_id)
-		SB.battle_finished.emit(self)
-		_show_battle_dialog()
-	else:
-		SB.question_changed.emit(self)
+	_combat_playback_finished = true
+	_complete_turn_when_ready()
+
+
+func _on_answer_pronunciation_finished() -> void:
+	_answer_pronunciation_pending = false
+	_complete_turn_when_ready()
 
 
 func _on_skill_preview_requested(slot: int) -> void:
@@ -325,6 +332,8 @@ func _show_battle_dialog() -> void:
 
 
 func _reset_attempt() -> void:
+	_answer_pronunciation_pending = false
+	_combat_playback_finished = false
 	turns = 0
 	action_id = 0
 	correct_answers = 0
@@ -355,6 +364,7 @@ func _reset_attempt() -> void:
 
 func _begin_result(result: BattleSimulationResult) -> void:
 	state = Constants.BattleState.RESOLVING
+	_combat_playback_finished = false
 	action_id += 1
 	if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
 		turns += 1
@@ -366,6 +376,25 @@ func _begin_result(result: BattleSimulationResult) -> void:
 			var defeated: BattleSimulationResult.ActorDefeated = event as BattleSimulationResult.ActorDefeated
 			if defeated.enemy_source != null:
 				enemy_money_earned += defeated.enemy_source.money_reward
+
+
+func _complete_turn_when_ready() -> void:
+	if not _combat_playback_finished or _answer_pronunciation_pending or _leaving or _quitting:
+		return
+	_combat_playback_finished = false
+	_finish_playback()
+	if is_finished() and record_learning:
+		SB.learning_progress_completed.emit(get_learning_progress())
+	_publish_state()
+	if is_finished():
+		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
+		AM.play_battle_sfx(Constants.Sfx.WIN if state == Constants.BattleState.VICTORY else Constants.Sfx.LOSE)
+		if record_rewards:
+			PD.complete_battle(self, level_id)
+		SB.battle_finished.emit(self)
+		_show_battle_dialog()
+	else:
+		SB.question_changed.emit(self)
 
 
 func _finish_playback() -> void:
@@ -560,7 +589,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 			if applied:
 				_present_effect_particles(changed.status.data, changed.slot)
 			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.slot == Constants.BATTLE_PLAYER_SLOT \
-					and not changed.status.data.hidden:
+					and not changed.status.data.hidden and changed.status.data.kind != SkillEffectData.Kind.FREEZE:
 				var amount: int = roundi(changed.status.power) if changed.status.data.kind == SkillEffectData.Kind.SHIELD else changed.status.remaining
 				var text: String = "∞" if changed.status.remaining == -1 else "+%d" % amount
 				player.impact(text, _active_action.skill.color if _active_action != null else Color.GREEN,
@@ -568,7 +597,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 			_show_statuses()
 	elif event is BattleSimulationResult.DamageAbsorbed:
 		var absorbed: BattleSimulationResult.DamageAbsorbed = event as BattleSimulationResult.DamageAbsorbed
-		_fighter(absorbed.slot).impact(str(absorbed.amount), FEEDBACK.block_color,
+		_fighter(absorbed.slot).impact(str(absorbed.amount), FLOATING_TEXT_THEME.get_color(&"font_color", &"ShieldAbsorption"),
 			Constants.IMPACT_DURATION, true, SHIELD_ICON)
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 	elif event is BattleSimulationResult.EffectTicked:

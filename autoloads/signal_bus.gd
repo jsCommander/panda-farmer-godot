@@ -10,6 +10,8 @@ signal battle_started
 signal battle_changed(battle: BattleLevel)
 signal question_changed(battle: BattleLevel)
 signal answer_submitted(slot: int, correct: bool)
+signal answer_pronunciation_requested(stream: AudioStream)
+signal answer_pronunciation_finished
 signal learning_progress_completed(progress: Dictionary)
 signal learning_language_requested(language_id: String)
 signal learning_language_completed(error: String)
@@ -63,6 +65,8 @@ func _get_debug_signals() -> Array[Signal]:
 		battle_changed,
 		question_changed,
 		answer_submitted,
+		answer_pronunciation_requested,
+		answer_pronunciation_finished,
 		learning_progress_completed,
 		learning_language_requested,
 		learning_language_completed,

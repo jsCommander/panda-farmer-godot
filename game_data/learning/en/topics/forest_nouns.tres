@@ -2,101 +2,133 @@
 
 [ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tree_5bb4cd1689e0.ogg" id="voice_5bb4cd1689e0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/leaf_e79d812c3dfd.ogg" id="voice_e79d812c3dfd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/apple_b7a47eabc061.ogg" id="voice_b7a47eabc061"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/water_64351fa189db.ogg" id="voice_64351fa189db"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bird_b2dd344fdb9b.ogg" id="voice_b2dd344fdb9b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/rabbit_c5dab4a6313b.ogg" id="voice_c5dab4a6313b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/flower_8f8fdf575d7f.ogg" id="voice_8f8fdf575d7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/grass_0ff2916a3f7f.ogg" id="voice_0ff2916a3f7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/branch_9d5fde953290.ogg" id="voice_9d5fde953290"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/stone_ee0db5d0db29.ogg" id="voice_ee0db5d0db29"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/mushroom_6db3c137a281.ogg" id="voice_6db3c137a281"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bush_c8d02cfb64fd.ogg" id="voice_c8d02cfb64fd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seed_d54e10acb7ca.ogg" id="voice_d54e10acb7ca"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/root_72fc219d5a20.ogg" id="voice_72fc219d5a20"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/squirrel_e6dff41f66fa.ogg" id="voice_e6dff41f66fa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hedgehog_551350169c7c.ogg" id="voice_551350169c7c"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 text = "дерево"
 correct_answer = "tree"
+pronunciation = ExtResource("voice_5bb4cd1689e0")
 id = "tree"
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 text = "лист"
 correct_answer = "leaf"
+pronunciation = ExtResource("voice_e79d812c3dfd")
 id = "q_084d64b22fbd8148b889"
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 text = "яблоко"
 correct_answer = "apple"
+pronunciation = ExtResource("voice_b7a47eabc061")
 id = "apple"
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 text = "вода"
 correct_answer = "water"
+pronunciation = ExtResource("voice_64351fa189db")
 id = "water"
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 text = "птица"
 correct_answer = "bird"
+pronunciation = ExtResource("voice_b2dd344fdb9b")
 id = "bird"
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 text = "кролик"
 correct_answer = "rabbit"
+pronunciation = ExtResource("voice_c5dab4a6313b")
 id = "rabbit"
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 text = "цветок"
 correct_answer = "flower"
+pronunciation = ExtResource("voice_8f8fdf575d7f")
 id = "flower"
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 text = "трава"
 correct_answer = "grass"
+pronunciation = ExtResource("voice_0ff2916a3f7f")
 id = "q_4f6c7f7cdf84b2d41f4b"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 text = "ветка"
 correct_answer = "branch"
+pronunciation = ExtResource("voice_9d5fde953290")
 id = "q_963e1766f75c19a2d2c5"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 text = "камень"
 correct_answer = "stone"
+pronunciation = ExtResource("voice_ee0db5d0db29")
 id = "q_cf4381a7b3ea2cf5bc04"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 text = "гриб"
 correct_answer = "mushroom"
+pronunciation = ExtResource("voice_6db3c137a281")
 id = "q_d8359c994d977fdb353f"
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 text = "куст"
 correct_answer = "bush"
+pronunciation = ExtResource("voice_c8d02cfb64fd")
 id = "q_81bd4db0e7c4f0b839da"
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 text = "семя"
 correct_answer = "seed"
+pronunciation = ExtResource("voice_d54e10acb7ca")
 id = "q_c63f8a1b9665ca4d9409"
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 text = "корень"
 correct_answer = "root"
+pronunciation = ExtResource("voice_72fc219d5a20")
 id = "q_7b481835efe54d17462a"
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 text = "белка"
 correct_answer = "squirrel"
+pronunciation = ExtResource("voice_e6dff41f66fa")
 id = "q_aea3c21ee8083040cfc2"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 text = "ёж"
 correct_answer = "hedgehog"
+pronunciation = ExtResource("voice_551350169c7c")
 id = "q_fd101115e0aa96eda54d"
 
 [resource]

@@ -1,86 +1,118 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/keyboard_39d5d8b21827.ogg" id="voice_39d5d8b21827"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/mouse_8069dc487519.ogg" id="voice_8069dc487519"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/screen_62743f7e6ef7.ogg" id="voice_62743f7e6ef7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/processor_4ab07a0185db.ogg" id="voice_4ab07a0185db"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/folder_ce98c6abded8.ogg" id="voice_ce98c6abded8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/save_f3c60a4f8062.ogg" id="voice_f3c60a4f8062"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/open_6abe2938150a.ogg" id="voice_6abe2938150a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/copy_1dfdf86e3b4b.ogg" id="voice_1dfdf86e3b4b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/paste_6cb1110eac1c.ogg" id="voice_6cb1110eac1c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/printer_33e0248e0f9e.ogg" id="voice_33e0248e0f9e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/password_d065e3854f7b.ogg" id="voice_d065e3854f7b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cable_764800db382e.ogg" id="voice_764800db382e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/check_803cae48e13b.ogg" id="voice_803cae48e13b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fast_63e961c23f3d.ogg" id="voice_63e961c23f3d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/empty_9e3c37af2bfc.ogg" id="voice_9e3c37af2bfc"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "computer_gaps_keyboard"
 text = "Чтобы набрать текст, мне нужна ___."
 correct_answer = "keyboard"
+pronunciation = ExtResource("voice_39d5d8b21827")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "computer_gaps_mouse"
 text = "Чтобы двигать стрелку на экране, я двигаю по коврику ___."
 correct_answer = "mouse"
+pronunciation = ExtResource("voice_8069dc487519")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "computer_gaps_screen"
 text = "Картинку на компьютере показывает ___."
 correct_answer = "screen"
+pronunciation = ExtResource("voice_62743f7e6ef7")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "computer_gaps_processor"
 text = "Команды программы выполняет ___."
 correct_answer = "processor"
+pronunciation = ExtResource("voice_4ab07a0185db")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "computer_gaps_folder"
 text = "Для хранения нескольких файлов создана ___."
 correct_answer = "folder"
+pronunciation = ExtResource("voice_ce98c6abded8")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "computer_gaps_save"
 text = "Перед закрытием редактора нужно ___ рисунок."
 correct_answer = "save"
+pronunciation = ExtResource("voice_f3c60a4f8062")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "computer_gaps_open"
 text = "Чтобы прочитать готовый файл, его нужно ___."
 correct_answer = "open"
+pronunciation = ExtResource("voice_6abe2938150a")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "computer_gaps_copy"
 text = "Чтобы получить второй такой же текст, нужно ___ первый."
 correct_answer = "copy"
+pronunciation = ExtResource("voice_1dfdf86e3b4b")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "computer_gaps_paste"
 text = "Скопированный текст можно ___ в другое место."
 correct_answer = "paste"
+pronunciation = ExtResource("voice_6cb1110eac1c")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "computer_gaps_printer"
 text = "Рисунок на бумаге печатает ___."
 correct_answer = "printer"
+pronunciation = ExtResource("voice_33e0248e0f9e")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "computer_gaps_password"
 text = "Для входа в свою учётную запись я ввожу секретный ___."
 correct_answer = "password"
+pronunciation = ExtResource("voice_d065e3854f7b")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "computer_gaps_cable"
 text = "Компьютер и проводную мышь соединяет ___."
 correct_answer = "cable"
+pronunciation = ExtResource("voice_764800db382e")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "computer_gaps_backup"
 text = "Потерянный файл можно вернуть, если есть его резервная ___."
 correct_answer = "copy"
+pronunciation = ExtResource("voice_1dfdf86e3b4b")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "computer_gaps_check"
 text = "ИИ — компьютерный помощник — может ошибаться. Его ответ нужно ___."
 correct_answer = "check"
+pronunciation = ExtResource("voice_803cae48e13b")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "computer_gaps_fast"
 text = "Этот процессор работает быстро: он ___."
 correct_answer = "fast"
+pronunciation = ExtResource("voice_63e961c23f3d")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "computer_gaps_empty"
 text = "В этой папке нет файлов: она ___."
 correct_answer = "empty"
+pronunciation = ExtResource("voice_9e3c37af2bfc")
 [resource]
 script = ExtResource("data")
 id = "computer_gaps"

@@ -49,14 +49,14 @@ class AudioAssetsTest(unittest.TestCase):
         presets.read(ROOT / "export_presets.cfg")
         android = next(section for section in presets.sections() if presets[section].get("name") == '"Android"')
         excluded = presets[android]["exclude_filter"].strip('"').split(",")
-        for path in ("game_data/audio/default_audio.tres", "game_data/battle/default_feedback.tres"):
-            resources = re.findall(r'type="AudioStream"[^\n]*path="res://([^"]+)"', (ROOT / path).read_text())
-            self.assertTrue(resources, path)
-            for resource in resources:
-                self.assertEqual(Path(resource).parts[0], "assets")
-                self.assertTrue((ROOT / resource).is_file(), resource)
-                self.assertFalse(any(fnmatch.fnmatchcase(resource, pattern.strip()) for pattern in excluded),
-                                 f"Android must retain the approved runtime audio: {resource}")
+        manager = (ROOT / "autoloads/audio_manager.gd").read_text()
+        resources = re.findall(r'preload\("res://([^"]+\.(?:mp3|wav|ogg))"\)', manager)
+        self.assertTrue(resources, "AM must register the runtime audio")
+        for resource in resources:
+            self.assertEqual(Path(resource).parts[0], "assets")
+            self.assertTrue((ROOT / resource).is_file(), resource)
+            self.assertFalse(any(fnmatch.fnmatchcase(resource, pattern.strip()) for pattern in excluded),
+                             f"Android must retain the approved runtime audio: {resource}")
 
 
 if __name__ == "__main__":

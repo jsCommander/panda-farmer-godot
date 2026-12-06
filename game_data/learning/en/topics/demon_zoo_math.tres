@@ -1,86 +1,117 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixteen_68409736c74d.ogg" id="voice_68409736c74d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_four_5190298ebb68.ogg" id="voice_5190298ebb68"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_two_d8b5f297d56d.ogg" id="voice_d8b5f297d56d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_07cb0274bc55.ogg" id="voice_07cb0274bc55"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_eight_17d99aa34902.ogg" id="voice_17d99aa34902"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifty_six_281da9adc787.ogg" id="voice_281da9adc787"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixty_four_ee17c89a378e.ogg" id="voice_ee17c89a378e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seventy_two_9583f8cae0fa.ogg" id="voice_9583f8cae0fa"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_one_ca5f9a01e5fe.ogg" id="voice_ca5f9a01e5fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_two_49f80c4ad25d.ogg" id="voice_49f80c4ad25d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighteen_e01fdc893998.ogg" id="voice_e01fdc893998"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_0654a51018e8.ogg" id="voice_0654a51018e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fourteen_dc15262c67ee.ogg" id="voice_dc15262c67ee"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_2"
 text = "На двух воротах по 8 железных клыков. Сколько клыков всего?"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_3"
 text = "В трёх рядах по 8 пустых вольеров. Сколько вольеров всего?"
 correct_answer = "24"
+pronunciation = ExtResource("voice_5190298ebb68")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_4"
 text = "У четырёх фантастических существ по 8 щупалец. Сколько щупалец всего?"
 correct_answer = "32"
+pronunciation = ExtResource("voice_d8b5f297d56d")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_5"
 text = "На пяти арках по 8 каменных шипов. Сколько шипов всего?"
 correct_answer = "40"
+pronunciation = ExtResource("voice_07cb0274bc55")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_6"
 text = "В шести секциях по 8 замков. Сколько замков всего?"
 correct_answer = "48"
+pronunciation = ExtResource("voice_17d99aa34902")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_7"
 text = "На семи оградах по 8 прутьев. Сколько прутьев всего?"
 correct_answer = "56"
+pronunciation = ExtResource("voice_281da9adc787")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_8"
 text = "В восьми ящиках по 8 табличек. Сколько табличек всего?"
 correct_answer = "64"
+pronunciation = ExtResource("voice_ee17c89a378e")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "demon_zoo_math_eight_9"
 text = "В девяти альбомах по 8 рисунков чудовищ. Сколько рисунков всего?"
 correct_answer = "72"
+pronunciation = ExtResource("voice_9583f8cae0fa")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "demon_zoo_math_seven_3"
 text = "На трёх воротах по 7 заклёпок. Сколько заклёпок всего?"
 correct_answer = "21"
+pronunciation = ExtResource("voice_ca5f9a01e5fe")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_math_seven_6"
 text = "В шести связках по 7 ключей. Сколько ключей всего?"
 correct_answer = "42"
+pronunciation = ExtResource("voice_49f80c4ad25d")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_math_six_3"
 text = "У трёх нарисованных существ по 6 глаз. Сколько глаз всего?"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "demon_zoo_math_six_5"
 text = "На пяти полках по 6 журналов. Сколько журналов всего?"
 correct_answer = "30"
+pronunciation = ExtResource("voice_0654a51018e8")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "demon_zoo_math_add_9_7"
 text = "В одном вольере 9 зомби, в другом 7. Сколько зомби всего?"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "demon_zoo_math_subtract_20_8"
 text = "Было 20 пустых клеток. Восемь заняли. Сколько осталось пустых?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "demon_zoo_math_add_6_8"
 text = "Смотритель проверил 6 замков, затем ещё 8. Сколько проверил всего?"
 correct_answer = "14"
+pronunciation = ExtResource("voice_dc15262c67ee")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_math_subtract_19_7"
 text = "Из 19 табличек семь установили. Сколько осталось установить?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_math"

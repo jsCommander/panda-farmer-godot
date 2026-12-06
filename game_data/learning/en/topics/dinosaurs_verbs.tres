@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hatch_0464d5d98e48.ogg" id="voice_0464d5d98e48"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/roar_f2be049669cf.ogg" id="voice_f2be049669cf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dig_e672757a03c4.ogg" id="voice_e672757a03c4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/run_e41165bc7143.ogg" id="voice_e41165bc7143"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/swing_a_tail_3b2ce183ba54.ogg" id="voice_3b2ce183ba54"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/find_a_fossil_26e7c8c4b928.ogg" id="voice_26e7c8c4b928"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eat_leaves_4de5fab40c67.ogg" id="voice_4de5fab40c67"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/protect_the_nest_4a1a40b6e5c7.ogg" id="voice_4a1a40b6e5c7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lift_a_barbell_f119df949a8a.ogg" id="voice_f119df949a8a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/flex_your_arms_dee36717f08f.ogg" id="voice_dee36717f08f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/warm_up_d623648de0e7.ogg" id="voice_d623648de0e7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/rest_8e1ed7c539fd.ogg" id="voice_8e1ed7c539fd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/drink_water_2fa2836cfa11.ogg" id="voice_2fa2836cfa11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/count_repetitions_2b43924ff758.ogg" id="voice_2b43924ff758"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/listen_to_coaches_70e670fea78c.ogg" id="voice_70e670fea78c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tear_a_t_shirt_e5c6eb27a87f.ogg" id="voice_e5c6eb27a87f"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_hatch"
 text = "вылупляться"
 correct_answer = "hatch"
+pronunciation = ExtResource("voice_0464d5d98e48")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_roar"
 text = "рычать"
 correct_answer = "roar"
+pronunciation = ExtResource("voice_f2be049669cf")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_dig"
 text = "копать"
 correct_answer = "dig"
+pronunciation = ExtResource("voice_e672757a03c4")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_run"
 text = "бежать"
 correct_answer = "run"
+pronunciation = ExtResource("voice_e41165bc7143")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_swing"
 text = "махать хвостом"
 correct_answer = "swing a tail"
+pronunciation = ExtResource("voice_3b2ce183ba54")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_find"
 text = "найти окаменелость"
 correct_answer = "find a fossil"
+pronunciation = ExtResource("voice_26e7c8c4b928")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_eat"
 text = "есть листья"
 correct_answer = "eat leaves"
+pronunciation = ExtResource("voice_4de5fab40c67")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_protect"
 text = "защищать гнездо"
 correct_answer = "protect the nest"
+pronunciation = ExtResource("voice_4a1a40b6e5c7")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_lift_barbell"
 text = "поднять штангу"
 correct_answer = "lift a barbell"
+pronunciation = ExtResource("voice_f119df949a8a")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_flex_arms"
 text = "напрячь руки"
 correct_answer = "flex your arms"
+pronunciation = ExtResource("voice_dee36717f08f")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_warm_up"
 text = "разминаться"
 correct_answer = "warm up"
+pronunciation = ExtResource("voice_d623648de0e7")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_rest"
 text = "отдыхать"
 correct_answer = "rest"
+pronunciation = ExtResource("voice_8e1ed7c539fd")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_drink_water"
 text = "пить воду"
 correct_answer = "drink water"
+pronunciation = ExtResource("voice_2fa2836cfa11")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_count_reps"
 text = "считать повторения"
 correct_answer = "count repetitions"
+pronunciation = ExtResource("voice_2b43924ff758")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_listen_coaches"
 text = "слушать тренеров"
 correct_answer = "listen to coaches"
+pronunciation = ExtResource("voice_70e670fea78c")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "dinosaurs_verbs_tear_shirt"
 text = "разорвать футболку"
 correct_answer = "tear a T-shirt"
+pronunciation = ExtResource("voice_e5c6eb27a87f")
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_verbs"

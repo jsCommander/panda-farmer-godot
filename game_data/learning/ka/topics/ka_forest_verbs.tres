@@ -2,66 +2,86 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_read.ogg" id="voice_read"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_write.ogg" id="voice_write"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_jump.ogg" id="voice_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_play.ogg" id="voice_play"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_draw.ogg" id="voice_draw"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_sing.ogg" id="voice_sing"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_eat.ogg" id="voice_eat"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_drink.ogg" id="voice_drink"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_see.ogg" id="voice_see"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/i_search.ogg" id="voice_search"]
 
 [sub_resource type="Resource" id="read"]
 script = ExtResource("question")
 id = "ka.i_read"
 text = "я читаю"
 correct_answer = "მე ვკითხულობ"
+pronunciation = ExtResource("voice_read")
 
 [sub_resource type="Resource" id="write"]
 script = ExtResource("question")
 id = "ka.i_write"
 text = "я пишу"
 correct_answer = "მე ვწერ"
+pronunciation = ExtResource("voice_write")
 
 [sub_resource type="Resource" id="jump"]
 script = ExtResource("question")
 id = "ka.i_jump"
 text = "я прыгаю"
 correct_answer = "მე ვხტები"
+pronunciation = ExtResource("voice_jump")
 
 [sub_resource type="Resource" id="play"]
 script = ExtResource("question")
 id = "ka.i_play"
 text = "я играю"
 correct_answer = "მე ვთამაშობ"
+pronunciation = ExtResource("voice_play")
 
 [sub_resource type="Resource" id="draw"]
 script = ExtResource("question")
 id = "ka.i_draw"
 text = "я рисую"
 correct_answer = "მე ვხატავ"
+pronunciation = ExtResource("voice_draw")
 
 [sub_resource type="Resource" id="sing"]
 script = ExtResource("question")
 id = "ka.i_sing"
 text = "я пою"
 correct_answer = "მე ვმღერი"
+pronunciation = ExtResource("voice_sing")
 
 [sub_resource type="Resource" id="eat"]
 script = ExtResource("question")
 id = "ka.i_eat"
 text = "я ем"
 correct_answer = "მე ვჭამ"
+pronunciation = ExtResource("voice_eat")
 
 [sub_resource type="Resource" id="drink"]
 script = ExtResource("question")
 id = "ka.i_drink"
 text = "я пью"
 correct_answer = "მე ვსვამ"
+pronunciation = ExtResource("voice_drink")
 
 [sub_resource type="Resource" id="see"]
 script = ExtResource("question")
 id = "ka.i_see"
 text = "я вижу"
 correct_answer = "მე ვხედავ"
+pronunciation = ExtResource("voice_see")
 
 [sub_resource type="Resource" id="search"]
 script = ExtResource("question")
 id = "ka.i_search"
 text = "я ищу"
 correct_answer = "მე ვეძებ"
+pronunciation = ExtResource("voice_search")
 
 [resource]
 script = ExtResource("topic")

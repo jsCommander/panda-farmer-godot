@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_519bafeff29da43dfa9c_9d6db926097d.ogg" id="voice_9d6db926097d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f74aada5c544b0c46218_c78fb22f7c49.ogg" id="voice_c78fb22f7c49"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1df4588d9e017f1e4025_0a2b2c407f9f.ogg" id="voice_0a2b2c407f9f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_92fe11796d4027b6c208_7faa08269228.ogg" id="voice_7faa08269228"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_07dde4b0b98bcbbfdad0_b2af0216f0f6.ogg" id="voice_b2af0216f0f6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_682b034a2d32710c2dfa_72024250131f.ogg" id="voice_72024250131f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_450e6332eb1105277175_1100c9ba92c4.ogg" id="voice_1100c9ba92c4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_89604d375c2a212af421_c005d9f7630e.ogg" id="voice_c005d9f7630e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/robots_verb_turn_on_lamps_6169af8dfb7f.ogg" id="voice_6169af8dfb7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/robots_verb_turn_off_lamps_38fc8b5390ac.ogg" id="voice_38fc8b5390ac"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f96d1c6b7114d656d454_d7353e3f0599.ogg" id="voice_d7353e3f0599"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_79de720da0d404e3db9d_f12a6542216f.ogg" id="voice_f12a6542216f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/robots_verb_put_down_boxes_7256c38bebdf.ogg" id="voice_7256c38bebdf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a4aac83dfc9d9c6cbb3c_cfc8e71f71e2.ogg" id="voice_cfc8e71f71e2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_4cfff3e11b43c6d40475_c1b74519ed06.ogg" id="voice_c1b74519ed06"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_bb33b845a0e94ec06115_b2d5983e3dd8.ogg" id="voice_b2d5983e3dd8"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_519bafeff29da43dfa9c"
 text = "строить"
 correct_answer = "აშენება"
+pronunciation = ExtResource("voice_9d6db926097d")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_f74aada5c544b0c46218"
 text = "двигаться"
 correct_answer = "მოძრაობა"
+pronunciation = ExtResource("voice_c78fb22f7c49")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_1df4588d9e017f1e4025"
 text = "открыть дверь"
 correct_answer = "კარის გაღება"
+pronunciation = ExtResource("voice_0a2b2c407f9f")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_92fe11796d4027b6c208"
 text = "закрыть дверь"
 correct_answer = "კარის დახურვა"
+pronunciation = ExtResource("voice_7faa08269228")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_07dde4b0b98bcbbfdad0"
 text = "толкать"
 correct_answer = "მიწოლა"
+pronunciation = ExtResource("voice_b2af0216f0f6")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_682b034a2d32710c2dfa"
 text = "тянуть"
 correct_answer = "მოქაჩვა"
+pronunciation = ExtResource("voice_72024250131f")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_450e6332eb1105277175"
 text = "нажать кнопку"
 correct_answer = "ღილაკზე დაჭერა"
+pronunciation = ExtResource("voice_1100c9ba92c4")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_89604d375c2a212af421"
 text = "остановиться"
 correct_answer = "გაჩერება"
+pronunciation = ExtResource("voice_c005d9f7630e")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.robots_verb_turn_on_lamps"
 text = "включить лампы"
 correct_answer = "ნათურების ჩართვა"
+pronunciation = ExtResource("voice_6169af8dfb7f")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.robots_verb_turn_off_lamps"
 text = "выключить лампы"
 correct_answer = "ნათურების გამორთვა"
+pronunciation = ExtResource("voice_38fc8b5390ac")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_f96d1c6b7114d656d454"
 text = "поднять коробку"
 correct_answer = "ყუთის აწევა"
+pronunciation = ExtResource("voice_d7353e3f0599")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_79de720da0d404e3db9d"
 text = "нести инструмент"
 correct_answer = "ხელსაწყოს ტარება"
+pronunciation = ExtResource("voice_f12a6542216f")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.robots_verb_put_down_boxes"
 text = "поставить коробки"
 correct_answer = "ყუთების დადება"
+pronunciation = ExtResource("voice_7256c38bebdf")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_a4aac83dfc9d9c6cbb3c"
 text = "повернуть ключ"
 correct_answer = "გასაღების გადატრიალება"
+pronunciation = ExtResource("voice_cfc8e71f71e2")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_4cfff3e11b43c6d40475"
 text = "собрать робота"
 correct_answer = "რობოტის აწყობა"
+pronunciation = ExtResource("voice_c1b74519ed06")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_bb33b845a0e94ec06115"
 text = "починить колесо"
 correct_answer = "ბორბლის შეკეთება"
+pronunciation = ExtResource("voice_b2d5983e3dd8")
 
 [resource]
 script = ExtResource("topic_type")

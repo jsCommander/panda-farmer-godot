@@ -1,86 +1,117 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/nine_367a3ff90701.ogg" id="voice_367a3ff90701"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifteen_f06e4893510e.ogg" id="voice_f06e4893510e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixteen_68409736c74d.ogg" id="voice_68409736c74d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_four_5190298ebb68.ogg" id="voice_5190298ebb68"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eight_0ce03d1e41f4.ogg" id="voice_0ce03d1e41f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eleven_75539cb6c7ba.ogg" id="voice_75539cb6c7ba"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_ad7d862279a3.ogg" id="voice_ad7d862279a3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ten_ec75e706861b.ogg" id="voice_ec75e706861b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_five_db0fc6e54077.ogg" id="voice_db0fc6e54077"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_0654a51018e8.ogg" id="voice_0654a51018e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_five_2b878a141369.ogg" id="voice_2b878a141369"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_07cb0274bc55.ogg" id="voice_07cb0274bc55"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/forty_five_688993c1b6ae.ogg" id="voice_688993c1b6ae"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "dinosaurs_math_horns"
 text = "У трёх трицератопсов по 3 рога. Сколько рогов всего?"
 correct_answer = "9"
+pronunciation = ExtResource("voice_367a3ff90701")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_3"
 text = "В пяти ящиках по 3 гантели. Сколько гантелей всего?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_4_4"
 text = "Анкилозавр сделал 4 подхода по 4 повторения. Сколько повторений всего?"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_4_6"
 text = "В четырёх ящиках по 6 гантелей. Сколько гантелей всего?"
 correct_answer = "24"
+pronunciation = ExtResource("voice_5190298ebb68")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "dinosaurs_math_gym_dumbbells"
 text = "В качалке 8 гантелей, принесли ещё 7. Сколько стало?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "dinosaurs_math_gym_plates"
 text = "На штанге 4 блина слева и 4 справа. Сколько блинов всего?"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "dinosaurs_math_gym_reps"
 text = "Раптор сделал 6 повторений, затем ещё 5. Сколько всего?"
 correct_answer = "11"
+pronunciation = ExtResource("voice_75539cb6c7ba")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "dinosaurs_math_gym_towels"
 text = "Было 17 полотенец, выдали 8. Сколько осталось?"
 correct_answer = "9"
+pronunciation = ExtResource("voice_367a3ff90701")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "dinosaurs_math_gym_sets"
 text = "Рогатик сделал 3 подхода по 4 повторения. Сколько повторений?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_4"
 text = "Рогатик сделал 5 подходов по 4 повторения. Сколько повторений всего?"
 correct_answer = "20"
+pronunciation = ExtResource("voice_ad7d862279a3")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "dinosaurs_math_gym_pairs"
 text = "У пяти динозавров по 2 гантели. Сколько гантелей всего?"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_5"
 text = "На пяти стойках по 5 блинов для штанги. Сколько блинов всего?"
 correct_answer = "25"
+pronunciation = ExtResource("voice_db0fc6e54077")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_6"
 text = "В пяти ящиках по 6 костей. Сколько костей всего?"
 correct_answer = "30"
+pronunciation = ExtResource("voice_0654a51018e8")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_7"
 text = "Каждый из пяти рапторов сделал по 7 повторений. Сколько повторений всего?"
 correct_answer = "35"
+pronunciation = ExtResource("voice_2b878a141369")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_8"
 text = "В пять шейкеров положили по 8 ягод. Сколько ягод всего?"
 correct_answer = "40"
+pronunciation = ExtResource("voice_07cb0274bc55")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "dinosaurs_math_multiply_5_9"
 text = "Каждый из пяти трицератопсов съел по 9 листьев. Сколько листьев всего?"
 correct_answer = "45"
+pronunciation = ExtResource("voice_688993c1b6ae")
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_math"

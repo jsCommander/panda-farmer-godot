@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_zoo_61f48c9084cf.ogg" id="voice_61f48c9084cf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_keeper_f68c2b172310.ogg" id="voice_f68c2b172310"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_enclosure_216330b8e0a3.ogg" id="voice_216330b8e0a3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_gate_3d0dd0eb69a6.ogg" id="voice_3d0dd0eb69a6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_fence_abf1ce21d166.ogg" id="voice_abf1ce21d166"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_claw_5bc9470f4074.ogg" id="voice_5bc9470f4074"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_horn_64d882ffd7ef.ogg" id="voice_64d882ffd7ef"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_wing_5fac7a9fb92b.ogg" id="voice_5fac7a9fb92b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_tentacle_51e54f165cd5.ogg" id="voice_51e54f165cd5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_tooth_09172ec7dd69.ogg" id="voice_09172ec7dd69"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_eye_ccdcccdbb605.ogg" id="voice_ccdcccdbb605"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_tail_73da9025eaae.ogg" id="voice_73da9025eaae"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_cave_84532b2d7a37.ogg" id="voice_84532b2d7a37"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_bridge_b57711f3b486.ogg" id="voice_b57711f3b486"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_sign_40b9282473e2.ogg" id="voice_40b9282473e2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_pond_a31d593258e4.ogg" id="voice_a31d593258e4"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_zoo"
 text = "зоопарк"
 correct_answer = "ზოოპარკი"
+pronunciation = ExtResource("voice_61f48c9084cf")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_keeper"
 text = "смотритель"
 correct_answer = "მომვლელი"
+pronunciation = ExtResource("voice_f68c2b172310")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_enclosure"
 text = "вольер"
 correct_answer = "ვოლიერი"
+pronunciation = ExtResource("voice_216330b8e0a3")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_gate"
 text = "ворота"
 correct_answer = "ჭიშკარი"
+pronunciation = ExtResource("voice_3d0dd0eb69a6")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_fence"
 text = "ограда"
 correct_answer = "ღობე"
+pronunciation = ExtResource("voice_abf1ce21d166")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_claw"
 text = "коготь"
 correct_answer = "ბრჭყალი"
+pronunciation = ExtResource("voice_5bc9470f4074")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_horn"
 text = "рог"
 correct_answer = "რქა"
+pronunciation = ExtResource("voice_64d882ffd7ef")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_wing"
 text = "крыло"
 correct_answer = "ფრთა"
+pronunciation = ExtResource("voice_5fac7a9fb92b")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_tentacle"
 text = "щупальце"
 correct_answer = "საცეცი"
+pronunciation = ExtResource("voice_51e54f165cd5")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_tooth"
 text = "зуб"
 correct_answer = "კბილი"
+pronunciation = ExtResource("voice_09172ec7dd69")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_eye"
 text = "глаз"
 correct_answer = "თვალი"
+pronunciation = ExtResource("voice_ccdcccdbb605")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_tail"
 text = "хвост"
 correct_answer = "კუდი"
+pronunciation = ExtResource("voice_73da9025eaae")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_cave"
 text = "пещера"
 correct_answer = "გამოქვაბული"
+pronunciation = ExtResource("voice_84532b2d7a37")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_bridge"
 text = "мост"
 correct_answer = "ხიდი"
+pronunciation = ExtResource("voice_b57711f3b486")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_sign"
 text = "табличка"
 correct_answer = "აბრა"
+pronunciation = ExtResource("voice_40b9282473e2")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.demon_zoo_nouns_pond"
 text = "пруд"
 correct_answer = "გუბურა"
+pronunciation = ExtResource("voice_a31d593258e4")
 [resource]
 script = ExtResource("data")
 id = "ka_demon_zoo_nouns"

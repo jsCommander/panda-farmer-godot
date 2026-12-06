@@ -1,86 +1,115 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ten_ec75e706861b.ogg" id="voice_ec75e706861b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/six_766741163ec1.ogg" id="voice_766741163ec1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eight_0ce03d1e41f4.ogg" id="voice_0ce03d1e41f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seven_d9bf34019d7d.ogg" id="voice_d9bf34019d7d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/four_a5a7845d50eb.ogg" id="voice_a5a7845d50eb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/nine_367a3ff90701.ogg" id="voice_367a3ff90701"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifteen_f06e4893510e.ogg" id="voice_f06e4893510e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eighteen_e01fdc893998.ogg" id="voice_e01fdc893998"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_one_ca5f9a01e5fe.ogg" id="voice_ca5f9a01e5fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_four_5190298ebb68.ogg" id="voice_5190298ebb68"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_seven_9ed74c4e031a.ogg" id="voice_9ed74c4e031a"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "district_math_coins"
 text = "У кореша 7 монет, у тебя 3. Сколько монет у вас вместе?"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "district_math_change"
 text = "Было 10 монет, на семки ушло 4. Сколько осталось?"
 correct_answer = "6"
+pronunciation = ExtResource("voice_766741163ec1")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "district_math_pigeons"
 text = "У лавки 5 голубей. Прилетели ещё 3. Сколько теперь?"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "district_math_buddies"
 text = "Во дворе 9 пацанов, двое ушли домой. Сколько осталось?"
 correct_answer = "7"
+pronunciation = ExtResource("voice_d9bf34019d7d")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "district_math_shoes"
 text = "У каждого из двух корешей по 2 кроссовка. Сколько кроссовок?"
 correct_answer = "4"
+pronunciation = ExtResource("voice_a5a7845d50eb")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "district_math_seeds"
 text = "В двух кульках по 5 семечек. Сколько семечек всего?"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "district_math_multiply_2_4"
 text = "У двух корешей по 4 значка. Сколько значков всего?"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "district_math_multiply_3_2"
 text = "У трёх корешей по 2 кроссовка. Сколько кроссовок всего?"
 correct_answer = "6"
+pronunciation = ExtResource("voice_766741163ec1")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "district_math_multiply_3_3"
 text = "На трёх рукавах по 3 полоски. Сколько полосок всего?"
 correct_answer = "9"
+pronunciation = ExtResource("voice_367a3ff90701")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "district_math_multiply_3_4"
 text = "В трёх гаражах по 4 колеса. Сколько колёс всего?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "district_math_multiply_3_5"
 text = "В трёх кульках по 5 семечек. Сколько семечек всего?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "district_math_multiply_3_6"
 text = "На трёх лавках по 6 голубей. Сколько голубей всего?"
 correct_answer = "18"
+pronunciation = ExtResource("voice_e01fdc893998")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "district_math_stripes"
 text = "На каждом из двух рукавов по 3 полоски. Сколько полосок?"
 correct_answer = "6"
+pronunciation = ExtResource("voice_766741163ec1")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "district_math_multiply_3_7"
 text = "В трёх коробках по 7 кепок. Сколько кепок всего?"
 correct_answer = "21"
+pronunciation = ExtResource("voice_ca5f9a01e5fe")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "district_math_multiply_3_8"
 text = "У трёх корешей по 8 монет. Сколько монет всего?"
 correct_answer = "24"
+pronunciation = ExtResource("voice_5190298ebb68")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "district_math_multiply_3_9"
 text = "В трёх подъездах по 9 окон. Сколько окон всего?"
 correct_answer = "27"
+pronunciation = ExtResource("voice_9ed74c4e031a")
 [resource]
 script = ExtResource("topic")
 id = "district_math"

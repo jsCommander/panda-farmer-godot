@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/light_3392d281d1a2.ogg" id="voice_3392d281d1a2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/key_691793115a9c.ogg" id="voice_691793115a9c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/night_b6102212015d.ogg" id="voice_b6102212015d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bones_eb2c227d1f17.ogg" id="voice_eb2c227d1f17"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shadow_97acabebed92.ogg" id="voice_97acabebed92"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tower_69936188979f.ogg" id="voice_69936188979f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bat_1648f3609aa6.ogg" id="voice_1648f3609aa6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ghost_96ba39381111.ogg" id="voice_96ba39381111"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lantern_ff8fa4cd76e8.ogg" id="voice_ff8fa4cd76e8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/castle_80dc46dabe52.ogg" id="voice_80dc46dabe52"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/stairs_57f38ef44b24.ogg" id="voice_57f38ef44b24"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bridge_56bd80f6c829.ogg" id="voice_56bd80f6c829"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bell_7bd0608341fb.ogg" id="voice_7bd0608341fb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/moon_4ade5f841ccf.ogg" id="voice_4ade5f841ccf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gate_0f2b483c1900.ogg" id="voice_0f2b483c1900"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bone_10b52888b254.ogg" id="voice_10b52888b254"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_6151060120f9c3259f45"
 text = "Свеча горит и даёт ___ комнате."
 correct_answer = "light"
+pronunciation = ExtResource("voice_3392d281d1a2")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_4c2beb26329aee5f60f8"
 text = "Замок открывает маленький ___."
 correct_answer = "key"
+pronunciation = ExtResource("voice_691793115a9c")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_77b67f2036663173136c"
 text = "После заката наступает тёмная ___."
 correct_answer = "night"
+pronunciation = ExtResource("voice_b6102212015d")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_e886d482995843a3af50"
 text = "Скелет состоит из крепких ___."
 correct_answer = "bones"
+pronunciation = ExtResource("voice_eb2c227d1f17")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_0c2b353d697b13ab145a"
 text = "За камнем от солнца прячется его ___."
 correct_answer = "shadow"
+pronunciation = ExtResource("voice_97acabebed92")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_c3e81603cd93dff5475e"
 text = "Высоко над воротами стоит каменная ___."
 correct_answer = "tower"
+pronunciation = ExtResource("voice_69936188979f")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_c88dd6128a2823198181"
 text = "Над башней летает летучая ___."
 correct_answer = "bat"
+pronunciation = ExtResource("voice_1648f3609aa6")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_06c400b545a6ae275ff4"
 text = "Тихий прозрачный дух — это ___."
 correct_answer = "ghost"
+pronunciation = ExtResource("voice_96ba39381111")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_2b04339e6f76ba21795e"
 text = "Чтобы осветить дорогу, хранитель несёт ___."
 correct_answer = "lantern"
+pronunciation = ExtResource("voice_ff8fa4cd76e8")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_b059e177e3a8ef830715"
 text = "Крепость с башнями и воротами — это ___."
 correct_answer = "castle"
+pronunciation = ExtResource("voice_80dc46dabe52")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_5d41ee7d6fddd629b791"
 text = "Подняться на верхний этаж помогает ___."
 correct_answer = "stairs"
+pronunciation = ExtResource("voice_57f38ef44b24")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_82df7721c7e382754f20"
 text = "Через ров к воротам ведёт ___."
 correct_answer = "bridge"
+pronunciation = ExtResource("voice_56bd80f6c829")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_2a0f531e6a58f8f3b571"
 text = "На башне громко звонит ___."
 correct_answer = "bell"
+pronunciation = ExtResource("voice_7bd0608341fb")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_412dcf082ac128e61bcf"
 text = "Ночью над замком светит круглая ___."
 correct_answer = "moon"
+pronunciation = ExtResource("voice_4ade5f841ccf")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_7b4d8b60aba713a2d751"
 text = "Чтобы закрыть вход, опускают тяжёлые ___."
 correct_answer = "gate"
+pronunciation = ExtResource("voice_0f2b483c1900")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_a05275cec33491714242"
 text = "Твёрдая часть скелета — это ___."
 correct_answer = "bone"
+pronunciation = ExtResource("voice_10b52888b254")
 
 [resource]
 script = ExtResource("topic_type")

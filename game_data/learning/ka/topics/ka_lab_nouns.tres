@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_laboratory_06bb51f58172.ogg" id="voice_06bb51f58172"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_scientist_2289ad24e2dc.ogg" id="voice_2289ad24e2dc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_microscope_6a5e2b9290cd.ogg" id="voice_6a5e2b9290cd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_thermometer_3e5afad343b0.ogg" id="voice_3e5afad343b0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_flask_3bf39f2b9a57.ogg" id="voice_3bf39f2b9a57"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_test_tube_cd41ca65c383.ogg" id="voice_cd41ca65c383"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_gloves_4bec97453f2c.ogg" id="voice_4bec97453f2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_lab_coat_219cc4fe13bf.ogg" id="voice_219cc4fe13bf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_goggles_807418942a8f.ogg" id="voice_807418942a8f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_sample_411876a2f801.ogg" id="voice_411876a2f801"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_container_f3ed42b179b4.ogg" id="voice_f3ed42b179b4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_label_00d8390f7b65.ogg" id="voice_00d8390f7b65"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_sign_a2c2c5c97a67.ogg" id="voice_a2c2c5c97a67"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_door_81336acbe67f.ogg" id="voice_81336acbe67f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_button_ba7dc79577b7.ogg" id="voice_ba7dc79577b7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_emergency_exit_7acc01e850a8.ogg" id="voice_7acc01e850a8"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.lab_nouns_laboratory"
 text = "лаборатория"
 correct_answer = "ლაბორატორია"
+pronunciation = ExtResource("voice_06bb51f58172")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.lab_nouns_scientist"
 text = "учёный"
 correct_answer = "მეცნიერი"
+pronunciation = ExtResource("voice_2289ad24e2dc")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.lab_nouns_microscope"
 text = "микроскоп"
 correct_answer = "მიკროსკოპი"
+pronunciation = ExtResource("voice_6a5e2b9290cd")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.lab_nouns_thermometer"
 text = "термометр"
 correct_answer = "თერმომეტრი"
+pronunciation = ExtResource("voice_3e5afad343b0")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.lab_nouns_flask"
 text = "колба"
 correct_answer = "კოლბა"
+pronunciation = ExtResource("voice_3bf39f2b9a57")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.lab_nouns_test_tube"
 text = "пробирка"
 correct_answer = "სინჯარა"
+pronunciation = ExtResource("voice_cd41ca65c383")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.lab_nouns_gloves"
 text = "перчатки"
 correct_answer = "ხელთათმანები"
+pronunciation = ExtResource("voice_4bec97453f2c")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.lab_nouns_lab_coat"
 text = "рабочий халат"
 correct_answer = "სამუშაო ხალათი"
+pronunciation = ExtResource("voice_219cc4fe13bf")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.lab_nouns_goggles"
 text = "защитные очки"
 correct_answer = "დამცავი სათვალე"
+pronunciation = ExtResource("voice_807418942a8f")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.lab_nouns_sample"
 text = "образец"
 correct_answer = "ნიმუში"
+pronunciation = ExtResource("voice_411876a2f801")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.lab_nouns_container"
 text = "контейнер"
 correct_answer = "კონტეინერი"
+pronunciation = ExtResource("voice_f3ed42b179b4")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.lab_nouns_label"
 text = "этикетка"
 correct_answer = "ეტიკეტი"
+pronunciation = ExtResource("voice_00d8390f7b65")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.lab_nouns_sign"
 text = "знак"
 correct_answer = "ნიშანი"
+pronunciation = ExtResource("voice_a2c2c5c97a67")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.lab_nouns_door"
 text = "дверь"
 correct_answer = "კარი"
+pronunciation = ExtResource("voice_81336acbe67f")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.lab_nouns_button"
 text = "кнопка"
 correct_answer = "ღილაკი"
+pronunciation = ExtResource("voice_ba7dc79577b7")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.lab_nouns_emergency_exit"
 text = "аварийный выход"
 correct_answer = "საავარიო გასასვლელი"
+pronunciation = ExtResource("voice_7acc01e850a8")
 [resource]
 script = ExtResource("data")
 id = "ka_lab_nouns"

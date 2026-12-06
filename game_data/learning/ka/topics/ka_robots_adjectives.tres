@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_e8382008c3f29b3ca036_b8659af0f408.ogg" id="voice_b8659af0f408"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f79c298ecaeb8e2ef38a_34ba405144cf.ogg" id="voice_34ba405144cf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_73ed2a96e4856b93a95b_54a4b6f673f5.ogg" id="voice_54a4b6f673f5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_0bb6e0178465f3e50bfc_eabe9138b901.ogg" id="voice_eabe9138b901"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_6870ca9775877c0f84e0_a5c3105b0246.ogg" id="voice_a5c3105b0246"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/cold_water.ogg" id="voice_36b9c5f3c1c1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_936445eecb2d87181471_e6dd5ce0c214.ogg" id="voice_e6dd5ce0c214"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_20b98881db25b4a9cbcb_a2fe5cef8422.ogg" id="voice_a2fe5cef8422"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_bbaba9f83902d1ef98ba_deac3fc03eca.ogg" id="voice_deac3fc03eca"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_d14f5102f596422015eb_5eac13f5c4bf.ogg" id="voice_5eac13f5c4bf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1514bef39f4edf1943f8_0c91041067fc.ogg" id="voice_0c91041067fc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_9847777f17d3db58a68a_ba379ffde426.ogg" id="voice_ba379ffde426"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_9c7a7c5cd588775c381f_43266f46ebdf.ogg" id="voice_43266f46ebdf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f81c6ab6a8ad61f5f85b_fd766c0ce4a1.ogg" id="voice_fd766c0ce4a1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_b94a1ccf075e2631c727_a352efafd695.ogg" id="voice_a352efafd695"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1f665c63719362407d88_69581a948941.ogg" id="voice_69581a948941"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_e8382008c3f29b3ca036"
 text = "быстрый робот"
 correct_answer = "სწრაფი რობოტი"
+pronunciation = ExtResource("voice_b8659af0f408")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_f79c298ecaeb8e2ef38a"
 text = "медленный робот"
 correct_answer = "ნელი რობოტი"
+pronunciation = ExtResource("voice_34ba405144cf")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_73ed2a96e4856b93a95b"
 text = "тяжёлая коробка"
 correct_answer = "მძიმე ყუთი"
+pronunciation = ExtResource("voice_54a4b6f673f5")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_0bb6e0178465f3e50bfc"
 text = "лёгкая коробка"
 correct_answer = "მსუბუქი ყუთი"
+pronunciation = ExtResource("voice_eabe9138b901")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_6870ca9775877c0f84e0"
 text = "горячая вода"
 correct_answer = "ცხელი წყალი"
+pronunciation = ExtResource("voice_a5c3105b0246")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_dbd00ce47b858038e732"
 text = "холодная вода"
 correct_answer = "ცივი წყალი"
+pronunciation = ExtResource("voice_36b9c5f3c1c1")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_936445eecb2d87181471"
 text = "новая дверь"
 correct_answer = "ახალი კარი"
+pronunciation = ExtResource("voice_e6dd5ce0c214")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_20b98881db25b4a9cbcb"
 text = "старая дверь"
 correct_answer = "ძველი კარი"
+pronunciation = ExtResource("voice_a2fe5cef8422")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_bbaba9f83902d1ef98ba"
 text = "круглое колесо"
 correct_answer = "მრგვალი ბორბალი"
+pronunciation = ExtResource("voice_deac3fc03eca")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_d14f5102f596422015eb"
 text = "квадратная коробка"
 correct_answer = "კვადრატული ყუთი"
+pronunciation = ExtResource("voice_5eac13f5c4bf")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_1514bef39f4edf1943f8"
 text = "красная кнопка"
 correct_answer = "წითელი ღილაკი"
+pronunciation = ExtResource("voice_0c91041067fc")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_9847777f17d3db58a68a"
 text = "зелёная лампа"
 correct_answer = "მწვანე ნათურა"
+pronunciation = ExtResource("voice_ba379ffde426")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_9c7a7c5cd588775c381f"
 text = "длинный провод"
 correct_answer = "გრძელი მავთული"
+pronunciation = ExtResource("voice_43266f46ebdf")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_f81c6ab6a8ad61f5f85b"
 text = "короткий винт"
 correct_answer = "მოკლე ხრახნი"
+pronunciation = ExtResource("voice_fd766c0ce4a1")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_b94a1ccf075e2631c727"
 text = "чистый пол"
 correct_answer = "სუფთა იატაკი"
+pronunciation = ExtResource("voice_a352efafd695")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_1f665c63719362407d88"
 text = "грязная тележка"
 correct_answer = "ჭუჭყიანი ურიკა"
+pronunciation = ExtResource("voice_69581a948941")
 
 [resource]
 script = ExtResource("topic_type")

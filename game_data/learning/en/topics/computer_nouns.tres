@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/computer_b816ac44494a.ogg" id="voice_b816ac44494a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/keyboard_39d5d8b21827.ogg" id="voice_39d5d8b21827"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/mouse_8069dc487519.ogg" id="voice_8069dc487519"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/screen_62743f7e6ef7.ogg" id="voice_62743f7e6ef7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/processor_4ab07a0185db.ogg" id="voice_4ab07a0185db"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/memory_efebd85eca1c.ogg" id="voice_efebd85eca1c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/file_381f2e0ce974.ogg" id="voice_381f2e0ce974"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/folder_ce98c6abded8.ogg" id="voice_ce98c6abded8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cable_764800db382e.ogg" id="voice_764800db382e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/printer_33e0248e0f9e.ogg" id="voice_33e0248e0f9e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/speaker_34c896482204.ogg" id="voice_34c896482204"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/network_7aa572c72e2b.ogg" id="voice_7aa572c72e2b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/password_d065e3854f7b.ogg" id="voice_d065e3854f7b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/transistor_5c7a1a68340c.ogg" id="voice_5c7a1a68340c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/vacuum_tube_db28cc98fe6c.ogg" id="voice_db28cc98fe6c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/program_81f6fc9fc94d.ogg" id="voice_81f6fc9fc94d"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "computer_nouns_computer"
 text = "компьютер"
 correct_answer = "computer"
+pronunciation = ExtResource("voice_b816ac44494a")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "computer_nouns_keyboard"
 text = "клавиатура"
 correct_answer = "keyboard"
+pronunciation = ExtResource("voice_39d5d8b21827")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "computer_nouns_mouse"
 text = "мышь"
 correct_answer = "mouse"
+pronunciation = ExtResource("voice_8069dc487519")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "computer_nouns_screen"
 text = "экран"
 correct_answer = "screen"
+pronunciation = ExtResource("voice_62743f7e6ef7")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "computer_nouns_processor"
 text = "процессор"
 correct_answer = "processor"
+pronunciation = ExtResource("voice_4ab07a0185db")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "computer_nouns_memory"
 text = "память"
 correct_answer = "memory"
+pronunciation = ExtResource("voice_efebd85eca1c")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "computer_nouns_file"
 text = "файл"
 correct_answer = "file"
+pronunciation = ExtResource("voice_381f2e0ce974")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "computer_nouns_folder"
 text = "папка"
 correct_answer = "folder"
+pronunciation = ExtResource("voice_ce98c6abded8")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "computer_nouns_cable"
 text = "кабель"
 correct_answer = "cable"
+pronunciation = ExtResource("voice_764800db382e")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "computer_nouns_printer"
 text = "принтер"
 correct_answer = "printer"
+pronunciation = ExtResource("voice_33e0248e0f9e")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "computer_nouns_speaker"
 text = "динамик"
 correct_answer = "speaker"
+pronunciation = ExtResource("voice_34c896482204")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "computer_nouns_network"
 text = "сеть"
 correct_answer = "network"
+pronunciation = ExtResource("voice_7aa572c72e2b")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "computer_nouns_password"
 text = "пароль"
 correct_answer = "password"
+pronunciation = ExtResource("voice_d065e3854f7b")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "computer_nouns_transistor"
 text = "транзистор"
 correct_answer = "transistor"
+pronunciation = ExtResource("voice_5c7a1a68340c")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "computer_nouns_vacuum_tube"
 text = "электронная лампа"
 correct_answer = "vacuum tube"
+pronunciation = ExtResource("voice_db28cc98fe6c")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "computer_nouns_program"
 text = "программа"
 correct_answer = "program"
+pronunciation = ExtResource("voice_81f6fc9fc94d")
 [resource]
 script = ExtResource("data")
 id = "computer_nouns"

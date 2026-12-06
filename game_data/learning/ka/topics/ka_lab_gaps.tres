@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_goggles_2490fc5c290f.ogg" id="voice_2490fc5c290f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_label_00d8390f7b65.ogg" id="voice_00d8390f7b65"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_temperature_2080f14e92e3.ogg" id="voice_2080f14e92e3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_eat_6d8cad64beca.ogg" id="voice_6d8cad64beca"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_chemicals_7a5050e26f73.ogg" id="voice_7a5050e26f73"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_hands_21dae8e5795b.ogg" id="voice_21dae8e5795b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_teacher_6a074ded127c.ogg" id="voice_6a074ded127c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_microscope_6a5e2b9290cd.ogg" id="voice_6a5e2b9290cd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_gloves_4bec97453f2c.ogg" id="voice_4bec97453f2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_coat_c089066c83f3.ogg" id="voice_c089066c83f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_exit_7b8dfc044812.ogg" id="voice_7b8dfc044812"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_broken_8244f168cb47.ogg" id="voice_8244f168cb47"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_hot_a75cf17bad25.ogg" id="voice_a75cf17bad25"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_instructions_2c03cf56ef34.ogg" id="voice_2c03cf56ef34"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_results_536dbb252c2b.ogg" id="voice_536dbb252c2b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_gaps_touch_57fa0d1abd5e.ogg" id="voice_57fa0d1abd5e"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.lab_gaps_goggles"
 text = "Чтобы защитить глаза от брызг, надень защитные ___."
 correct_answer = "სათვალე"
+pronunciation = ExtResource("voice_2490fc5c290f")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.lab_gaps_label"
 text = "Название вещества написано на наклейке на контейнере. Эта наклейка — ___."
 correct_answer = "ეტიკეტი"
+pronunciation = ExtResource("voice_00d8390f7b65")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.lab_gaps_temperature"
 text = "Термометр измеряет ___."
 correct_answer = "ტემპერატურა"
+pronunciation = ExtResource("voice_2080f14e92e3")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.lab_gaps_eat"
 text = "В лаборатории нельзя ___ и пить. Выбери действие с едой."
 correct_answer = "ჭამა"
+pronunciation = ExtResource("voice_6d8cad64beca")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.lab_gaps_chemicals"
 text = "Не пробуй неизвестные ___. Эти вещества могут быть опасны."
 correct_answer = "ქიმიკატები"
+pronunciation = ExtResource("voice_7a5050e26f73")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.lab_gaps_hands"
 text = "После работы в лаборатории вымой ___ водой с мылом."
 correct_answer = "ხელები"
+pronunciation = ExtResource("voice_21dae8e5795b")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.lab_gaps_teacher"
 text = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
 correct_answer = "მასწავლებელი"
+pronunciation = ExtResource("voice_6a074ded127c")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.lab_gaps_microscope"
 text = "Чтобы рассмотреть очень маленькие объекты, используют ___."
 correct_answer = "მიკროსკოპი"
+pronunciation = ExtResource("voice_6a5e2b9290cd")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.lab_gaps_gloves"
 text = "Эти защитные ___ надевают на руки, а не на глаза."
 correct_answer = "ხელთათმანები"
+pronunciation = ExtResource("voice_4bec97453f2c")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.lab_gaps_coat"
 text = "Чтобы закрыть одежду, надень лабораторный ___."
 correct_answer = "ხალათი"
+pronunciation = ExtResource("voice_c089066c83f3")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.lab_gaps_exit"
 text = "Путь к аварийному ___ должен оставаться свободным."
 correct_answer = "გასასვლელი"
+pronunciation = ExtResource("voice_7b8dfc044812")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.lab_gaps_broken"
 text = "У этой пробирки трещина: она сломана. Сломанный по-грузински — ___."
 correct_answer = "გატეხილი"
+pronunciation = ExtResource("voice_8244f168cb47")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.lab_gaps_hot"
 text = "Колбу только что нагревали: она ещё горячая. Горячий по-грузински — ___."
 correct_answer = "ცხელი"
+pronunciation = ExtResource("voice_a75cf17bad25")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.lab_gaps_instructions"
 text = "Перед опытом прочитай ___ вместе с учителем. В них описан порядок работы."
 correct_answer = "ინსტრუქციები"
+pronunciation = ExtResource("voice_2c03cf56ef34")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.lab_gaps_results"
 text = "После измерений запиши полученные ___ в тетрадь."
 correct_answer = "შედეგები"
+pronunciation = ExtResource("voice_536dbb252c2b")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.lab_gaps_touch"
 text = "На неизвестный образец можно смотреть, но нельзя ___ его руками."
 correct_answer = "შეხება"
+pronunciation = ExtResource("voice_57fa0d1abd5e")
 [resource]
 script = ExtResource("data")
 id = "ka_lab_gaps"

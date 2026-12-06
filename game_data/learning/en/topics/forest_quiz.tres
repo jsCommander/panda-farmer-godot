@@ -2,101 +2,132 @@
 
 [ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
 [ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/roots_6679c59cec9e.ogg" id="voice_6679c59cec9e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_butterfly_62941246d0c7.ogg" id="voice_62941246d0c7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/water_64351fa189db.ogg" id="voice_64351fa189db"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_bird_8cd2094fa64d.ogg" id="voice_8cd2094fa64d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/in_a_hollow_23035ec51d7f.ogg" id="voice_23035ec51d7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_oak_tree_7a12d096579a.ogg" id="voice_7a12d096579a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_bee_7ab155d5add7.ogg" id="voice_7ab155d5add7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gills_1e39e199b34f.ogg" id="voice_1e39e199b34f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/feathers_4091bec53552.ogg" id="voice_4091bec53552"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_hedgehog_eb192164d7ed.ogg" id="voice_eb192164d7ed"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/nuts_19481a7f26e4.ogg" id="voice_19481a7f26e4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bark_9ea69a68f434.ogg" id="voice_9ea69a68f434"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/in_autumn_9c3f7bd0b5b5.ogg" id="voice_9c3f7bd0b5b5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_spider_d173c203d221.ogg" id="voice_d173c203d221"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wings_cacf883e2ebb.ogg" id="voice_cacf883e2ebb"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 text = "Что впитывает воду из почвы?"
 correct_answer = "Roots"
+pronunciation = ExtResource("voice_6679c59cec9e")
 id = "q_74b8276c44c43732a3cc"
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 text = "Во что превращается гусеница?"
 correct_answer = "A butterfly"
+pronunciation = ExtResource("voice_62941246d0c7")
 id = "q_c4f7a8affd6104823709"
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 text = "Что нужно растению для питья?"
 correct_answer = "Water"
+pronunciation = ExtResource("voice_64351fa189db")
 id = "q_b8c4e27313a56ab5f2ae"
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 text = "Кто вьёт гнездо?"
 correct_answer = "A bird"
+pronunciation = ExtResource("voice_8cd2094fa64d")
 id = "q_81deab5b165bee2babe4"
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 text = "Где в дереве белка может устроить дом?"
 correct_answer = "In a hollow"
+pronunciation = ExtResource("voice_23035ec51d7f")
 id = "q_b434ad7306c838186b0d"
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 text = "Что вырастает из жёлудя?"
 correct_answer = "An oak tree"
+pronunciation = ExtResource("voice_7a12d096579a")
 id = "q_31d62817c695061607c3"
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 text = "Кто опыляет цветы?"
 correct_answer = "A bee"
+pronunciation = ExtResource("voice_7ab155d5add7")
 id = "q_a2ed6332c07c3a272eb9"
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 text = "Что помогает рыбе дышать?"
 correct_answer = "Gills"
+pronunciation = ExtResource("voice_1e39e199b34f")
 id = "q_9dcd775d132ec7a14abf"
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 text = "Чем покрыто тело птицы?"
 correct_answer = "Feathers"
+pronunciation = ExtResource("voice_4091bec53552")
 id = "q_4f9c45b3ce47d26a77bb"
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 text = "Кто носит иголки на спине?"
 correct_answer = "A hedgehog"
+pronunciation = ExtResource("voice_eb192164d7ed")
 id = "q_6dc923f2ca21ec6a5d40"
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 text = "Что собирает белка на зиму?"
 correct_answer = "Nuts"
+pronunciation = ExtResource("voice_19481a7f26e4")
 id = "q_e69212513c7ef8f06936"
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 text = "Чем покрыт ствол дерева снаружи?"
 correct_answer = "Bark"
+pronunciation = ExtResource("voice_9ea69a68f434")
 id = "q_a064756b6e3df7a16078"
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 text = "Когда с деревьев опадают жёлтые листья?"
 correct_answer = "In autumn"
+pronunciation = ExtResource("voice_9c3f7bd0b5b5")
 id = "q_247ce7ef99c68b2b2c22"
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 text = "Что получается из снега в тепле?"
 correct_answer = "Water"
+pronunciation = ExtResource("voice_64351fa189db")
 id = "q_6b3a4b6e66f400c784d7"
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 text = "Кто плетёт паутину?"
 correct_answer = "A spider"
+pronunciation = ExtResource("voice_d173c203d221")
 id = "q_cb5225335d0d69042117"
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 text = "Чем птица машет в полёте?"
 correct_answer = "Wings"
+pronunciation = ExtResource("voice_cacf883e2ebb")
 id = "q_62ac63c0c1bb357f128d"
 
 [resource]

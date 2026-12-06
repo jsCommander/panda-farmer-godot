@@ -2,42 +2,54 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/tree.ogg" id="voice_tree"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/bird.ogg" id="voice_bird"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/water.ogg" id="voice_water"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/apple.ogg" id="voice_apple"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/mushroom.ogg" id="voice_mushroom"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/rabbit.ogg" id="voice_rabbit"]
 
 [sub_resource type="Resource" id="tree"]
 script = ExtResource("question")
 id = "ka.quiz.trunk"
 text = "У какого растения есть ствол и ветви?"
 correct_answer = "ხე"
+pronunciation = ExtResource("voice_tree")
 
 [sub_resource type="Resource" id="bird"]
 script = ExtResource("question")
 id = "ka.quiz.feathers"
 text = "У какого животного есть перья?"
 correct_answer = "ჩიტი"
+pronunciation = ExtResource("voice_bird")
 
 [sub_resource type="Resource" id="water"]
 script = ExtResource("question")
 id = "ka.quiz.river"
 text = "Какая жидкость течёт в реке?"
 correct_answer = "წყალი"
+pronunciation = ExtResource("voice_water")
 
 [sub_resource type="Resource" id="apple"]
 script = ExtResource("question")
 id = "ka.quiz.apple_tree"
 text = "Какой плод растёт на яблоне?"
 correct_answer = "ვაშლი"
+pronunciation = ExtResource("voice_apple")
 
 [sub_resource type="Resource" id="mushroom"]
 script = ExtResource("question")
 id = "ka.quiz.cap"
 text = "У какого лесного организма есть шляпка и ножка?"
 correct_answer = "სოკო"
+pronunciation = ExtResource("voice_mushroom")
 
 [sub_resource type="Resource" id="rabbit"]
 script = ExtResource("question")
 id = "ka.quiz.long_ears"
 text = "Какое животное с длинными ушами прыгает на задних лапах?"
 correct_answer = "კურდღელი"
+pronunciation = ExtResource("voice_rabbit")
 
 [resource]
 script = ExtResource("topic")

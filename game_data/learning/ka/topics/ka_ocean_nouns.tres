@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_e49b552dfcc7acddc1bd_4c51a4e2aa3a.ogg" id="voice_4c51a4e2aa3a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_67305f6b0274ba50180a_49a25fec18ab.ogg" id="voice_49a25fec18ab"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_af139f667def3457bbfa_8f45a049fc4c.ogg" id="voice_8f45a049fc4c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_77aca49b3e501ee647f4_0e7da4b7767d.ogg" id="voice_0e7da4b7767d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_42420e71cff53c79b492_d8944bd2f451.ogg" id="voice_d8944bd2f451"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1718360338555fbc427c_33d24d8bcd0c.ogg" id="voice_33d24d8bcd0c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1df943a29235b7822332_18842a489d7f.ogg" id="voice_18842a489d7f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_8e1c91117d384fdf6bd0_7b62c0af56f8.ogg" id="voice_7b62c0af56f8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_423f35ca2245f6bd2619_fd63ae3c24db.ogg" id="voice_fd63ae3c24db"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_379083293ee97c64f15e_5ee71aad6d06.ogg" id="voice_5ee71aad6d06"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_cbd4d9876af65e4484c4_6b016eaa80ca.ogg" id="voice_6b016eaa80ca"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a75a4ca03fa2b1274e93_ee4da8bf0b77.ogg" id="voice_ee4da8bf0b77"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_5fab37d386270b01dc23_b9278088727c.ogg" id="voice_b9278088727c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_2823d7887e369b6bce42_0b4cb5ed3a56.ogg" id="voice_0b4cb5ed3a56"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_38904bb0e63257f56f26_0ba02bddec95.ogg" id="voice_0ba02bddec95"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_beach_25cae1d6f2f6.ogg" id="voice_25cae1d6f2f6"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.fish"
 text = "рыба"
 correct_answer = "თევზი"
+pronunciation = ExtResource("voice_4c51a4e2aa3a")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_3860ac6b7306f5d9e8cc"
 text = "краб"
 correct_answer = "კიბორჩხალა"
+pronunciation = ExtResource("voice_49a25fec18ab")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_3e237a2f1f401dc2df4e"
 text = "ракушка"
 correct_answer = "ნიჟარა"
+pronunciation = ExtResource("voice_8f45a049fc4c")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_9821d5e988681696a440"
 text = "кит"
 correct_answer = "ვეშაპი"
+pronunciation = ExtResource("voice_0e7da4b7767d")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_a2e5bf31609d024fcfd8"
 text = "лодка"
 correct_answer = "ნავი"
+pronunciation = ExtResource("voice_d8944bd2f451")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_86728e33e4ae864acc55"
 text = "море"
 correct_answer = "ზღვა"
+pronunciation = ExtResource("voice_33d24d8bcd0c")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_b96aadc48ff60a70c094"
 text = "песок"
 correct_answer = "ქვიშა"
+pronunciation = ExtResource("voice_18842a489d7f")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_7335a8cf1b81fbc1a545"
 text = "осьминог"
 correct_answer = "რვაფეხა"
+pronunciation = ExtResource("voice_7b62c0af56f8")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_52537cace21451fe87c9"
 text = "дельфин"
 correct_answer = "დელფინი"
+pronunciation = ExtResource("voice_fd63ae3c24db")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_6c5f0c4d532052dca877"
 text = "акула"
 correct_answer = "ზვიგენი"
+pronunciation = ExtResource("voice_5ee71aad6d06")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_78892a30e2d2c0f945fc"
 text = "черепаха"
 correct_answer = "კუ"
+pronunciation = ExtResource("voice_6b016eaa80ca")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_e93703d76eeeb28ed5dd"
 text = "медуза"
 correct_answer = "მედუზა"
+pronunciation = ExtResource("voice_ee4da8bf0b77")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_76a5689bf50914bb54be"
 text = "коралл"
 correct_answer = "მარჯანი"
+pronunciation = ExtResource("voice_b9278088727c")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_21b7fc979a208a617199"
 text = "волна"
 correct_answer = "ტალღა"
+pronunciation = ExtResource("voice_0b4cb5ed3a56")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_19b7c2764246575bd4f1"
 text = "остров"
 correct_answer = "კუნძული"
+pronunciation = ExtResource("voice_0ba02bddec95")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_298a4e375fdd4521fc92"
 text = "пляж"
 correct_answer = "პლაჟი"
+pronunciation = ExtResource("voice_25cae1d6f2f6")
 
 [resource]
 script = ExtResource("topic_type")

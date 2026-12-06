@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_long_tail_21759721a919.ogg" id="voice_21759721a919"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_short_tail_1d689d4a0c05.ogg" id="voice_1d689d4a0c05"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_deep_sea_d11ac78efb60.ogg" id="voice_d11ac78efb60"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shallow_water_c45fd5339dd7.ogg" id="voice_c45fd5339dd7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_blue_sea_4c1a3f9cea2c.ogg" id="voice_4c1a3f9cea2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_small_fish_49910c2203df.ogg" id="voice_49910c2203df"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_big_whale_059506bce277.ogg" id="voice_059506bce277"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cold_water_73524bf60bb6.ogg" id="voice_73524bf60bb6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/salty_water_150a625f26ab.ogg" id="voice_150a625f26ab"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/white_sand_cf8aeda456e0.ogg" id="voice_cf8aeda456e0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_warm_sea_396dc391a8ed.ogg" id="voice_396dc391a8ed"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_fast_dolphin_4705c49aa417.ogg" id="voice_4705c49aa417"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_slow_turtle_25cca491a7b1.ogg" id="voice_25cca491a7b1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_wet_shell_ac914052d234.ogg" id="voice_ac914052d234"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dry_beach_100bff9ce339.ogg" id="voice_100bff9ce339"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_calm_sea_03e04f49962e.ogg" id="voice_03e04f49962e"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_9e2edc8e7dd31778a084"
 text = "длинный хвост"
 correct_answer = "a long tail"
+pronunciation = ExtResource("voice_21759721a919")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_ba7474ca07f65f578c6c"
 text = "короткий хвост"
 correct_answer = "a short tail"
+pronunciation = ExtResource("voice_1d689d4a0c05")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_968620c1e62343056d80"
 text = "глубокое море"
 correct_answer = "a deep sea"
+pronunciation = ExtResource("voice_d11ac78efb60")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_786948cfed490cef5c04"
 text = "мелкая вода"
 correct_answer = "shallow water"
+pronunciation = ExtResource("voice_c45fd5339dd7")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_27bacc2ddb397a89bef5"
 text = "синее море"
 correct_answer = "a blue sea"
+pronunciation = ExtResource("voice_4c1a3f9cea2c")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_942d383ba64d01b51f13"
 text = "маленькая рыба"
 correct_answer = "a small fish"
+pronunciation = ExtResource("voice_49910c2203df")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_bdfc260e1ec66d7fd985"
 text = "большой кит"
 correct_answer = "a big whale"
+pronunciation = ExtResource("voice_059506bce277")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_dbd00ce47b858038e732"
 text = "холодная вода"
 correct_answer = "cold water"
+pronunciation = ExtResource("voice_73524bf60bb6")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_f571472b2bf4b8ba2f1b"
 text = "солёная вода"
 correct_answer = "salty water"
+pronunciation = ExtResource("voice_150a625f26ab")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_e5953582d54b777174d9"
 text = "белый песок"
 correct_answer = "white sand"
+pronunciation = ExtResource("voice_cf8aeda456e0")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_cc4511f13f0bc0c3f95a"
 text = "тёплое море"
 correct_answer = "a warm sea"
+pronunciation = ExtResource("voice_396dc391a8ed")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_ddcc7e33ebe9e3d01e2f"
 text = "быстрый дельфин"
 correct_answer = "a fast dolphin"
+pronunciation = ExtResource("voice_4705c49aa417")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_c1251186baca60c9e96b"
 text = "медленная черепаха"
 correct_answer = "a slow turtle"
+pronunciation = ExtResource("voice_25cca491a7b1")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_1430cdfe6d3dd9e21727"
 text = "мокрая ракушка"
 correct_answer = "a wet shell"
+pronunciation = ExtResource("voice_ac914052d234")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_c76ed44acf1b10a51140"
 text = "сухой пляж"
 correct_answer = "a dry beach"
+pronunciation = ExtResource("voice_100bff9ce339")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_e23e52ed7a545a9cb6c7"
 text = "тихое море"
 correct_answer = "a calm sea"
+pronunciation = ExtResource("voice_03e04f49962e")
 
 [resource]
 script = ExtResource("topic_type")

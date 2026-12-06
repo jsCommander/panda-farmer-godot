@@ -1,86 +1,116 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ten_ec75e706861b.ogg" id="voice_ec75e706861b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seven_d9bf34019d7d.ogg" id="voice_d9bf34019d7d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eight_0ce03d1e41f4.ogg" id="voice_0ce03d1e41f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twelve_e3825c1581f3.ogg" id="voice_e3825c1581f3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/nine_367a3ff90701.ogg" id="voice_367a3ff90701"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sixteen_68409736c74d.ogg" id="voice_68409736c74d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_ad7d862279a3.ogg" id="voice_ad7d862279a3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_four_5190298ebb68.ogg" id="voice_5190298ebb68"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fifteen_f06e4893510e.ogg" id="voice_f06e4893510e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/twenty_eight_b40c0942d94d.ogg" id="voice_b40c0942d94d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/six_766741163ec1.ogg" id="voice_766741163ec1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_two_d8b5f297d56d.ogg" id="voice_d8b5f297d56d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thirty_six_041b4884774a.ogg" id="voice_041b4884774a"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "lava_math_coal"
 text = "Уголёк собрал 6 углей и ещё 4. Сколько всего?"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "lava_math_stones"
 text = "Было 12 камней, для мостика взяли 5. Сколько осталось?"
 correct_answer = "7"
+pronunciation = ExtResource("voice_d9bf34019d7d")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_2"
 text = "В четырёх корзинках по 2 угля. Сколько углей всего?"
 correct_answer = "8"
+pronunciation = ExtResource("voice_0ce03d1e41f4")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_3"
 text = "У четырёх стражей по 3 каменных пластины. Сколько пластин всего?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "lava_math_multiply_3_4"
 text = "В трёх фонарях по 4 кристалла. Сколько кристаллов всего?"
 correct_answer = "12"
+pronunciation = ExtResource("voice_e3825c1581f3")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "lava_math_baskets"
 text = "В двух корзинках по 5 камней. Сколько камней всего?"
 correct_answer = "10"
+pronunciation = ExtResource("voice_ec75e706861b")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "lava_math_bridge"
 text = "Для мостика нужно 15 плит, уложили 6. Сколько ещё нужно?"
 correct_answer = "9"
+pronunciation = ExtResource("voice_367a3ff90701")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_4"
 text = "На четырёх тропах по 4 фонаря. Сколько фонарей всего?"
 correct_answer = "16"
+pronunciation = ExtResource("voice_68409736c74d")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_5"
 text = "В четырёх мешках по 5 камней. Сколько камней всего?"
 correct_answer = "20"
+pronunciation = ExtResource("voice_ad7d862279a3")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_6"
 text = "В четырёх ящиках по 6 кристаллов. Сколько кристаллов всего?"
 correct_answer = "24"
+pronunciation = ExtResource("voice_5190298ebb68")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "lava_math_trail"
 text = "До лагеря 20 шагов, прошли 5. Сколько осталось?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_7"
 text = "В четырёх тележках по 7 кусков базальта. Сколько кусков всего?"
 correct_answer = "28"
+pronunciation = ExtResource("voice_b40c0942d94d")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "lava_math_guard"
 text = "У двух стражей по 3 каменных пластины. Сколько пластин?"
 correct_answer = "6"
+pronunciation = ExtResource("voice_766741163ec1")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "lava_math_bags"
 text = "В трёх мешках по 5 углей. Сколько углей всего?"
 correct_answer = "15"
+pronunciation = ExtResource("voice_f06e4893510e")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_8"
 text = "В четырёх корзинах по 8 угольков. Сколько угольков всего?"
 correct_answer = "32"
+pronunciation = ExtResource("voice_d8b5f297d56d")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "lava_math_multiply_4_9"
 text = "Для каждого из четырёх мостиков взяли по 9 плит. Сколько плит всего?"
 correct_answer = "36"
+pronunciation = ExtResource("voice_041b4884774a")
 [resource]
 script = ExtResource("topic")
 id = "lava_math"

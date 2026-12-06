@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_824f84b15493ec74023a_f1069e42dfbe.ogg" id="voice_f1069e42dfbe"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_quiz_key_76363cda537e.ogg" id="voice_76363cda537e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_821e3addb96ecd8d86f4_3d33b1402c3b.ogg" id="voice_3d33b1402c3b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c88dd6128a2823198181_03cedf580bbd.ogg" id="voice_03cedf580bbd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_0c2b353d697b13ab145a_2e9bd0ae755c.ogg" id="voice_2e9bd0ae755c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_quiz_lantern_6a97b7ba9457.ogg" id="voice_6a97b7ba9457"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_nocturnal_6f7cc6b8176a.ogg" id="voice_6f7cc6b8176a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_nouns_gate_3d0dd0eb69a6.ogg" id="voice_3d0dd0eb69a6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_8c50a355480c77527271_1b8274f98e49.ogg" id="voice_1b8274f98e49"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_bridge_0d9075200b14.ogg" id="voice_0d9075200b14"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_stairs_2f763e0ec940.ogg" id="voice_2f763e0ec940"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_2a0f531e6a58f8f3b571_453ea33ac4bd.ogg" id="voice_453ea33ac4bd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c2c866ac248bf958a78a_a204985deed1.ogg" id="voice_a204985deed1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a281ee62410cc005b570_0a0cb6559bcc.ogg" id="voice_0a0cb6559bcc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c8c37c7020b31e35d339_b2b45237008b.ogg" id="voice_b2b45237008b"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_8ade6aa60b48b48e9a30_e4b2cfaf3521.ogg" id="voice_e4b2cfaf3521"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_bdccfbd9835745bb2640"
 text = "Что сделано из воска и горит маленьким огоньком?"
 correct_answer = "სანთელი"
+pronunciation = ExtResource("voice_f1069e42dfbe")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_8cf17701ff97a23d6a48"
 text = "Чем открывают замок?"
 correct_answer = "გასაღებით"
+pronunciation = ExtResource("voice_76363cda537e")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_821e3addb96ecd8d86f4"
 text = "Какая часть скелета защищает мозг?"
 correct_answer = "თავის ქალა"
+pronunciation = ExtResource("voice_3d33b1402c3b")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_7eb34cb6b689c983c908"
 text = "Кто летает на крыльях и спит вниз головой?"
 correct_answer = "ღამურა"
+pronunciation = ExtResource("voice_03cedf580bbd")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_16a209ffe3de3c748e68"
 text = "Что появляется за предметом, закрывшим свет?"
 correct_answer = "ჩრდილი"
+pronunciation = ExtResource("voice_2e9bd0ae755c")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_626642f304bb00b3b644"
 text = "Какой переносной светильник можно нести за ручку?"
 correct_answer = "ფარანი"
+pronunciation = ExtResource("voice_6a97b7ba9457")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_83d9896b77d40b778073"
 text = "Когда на небе лучше видны звёзды?"
 correct_answer = "ღამით"
+pronunciation = ExtResource("voice_6f7cc6b8176a")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_c5bbd5b0c56eb827859c"
 text = "Что защищает вход в крепость?"
 correct_answer = "ჭიშკარი"
+pronunciation = ExtResource("voice_3d0dd0eb69a6")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_8c50a355480c77527271"
 text = "Какой прибор со стрелкой помогает найти север?"
 correct_answer = "კომპასი"
+pronunciation = ExtResource("voice_1b8274f98e49")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_ca25ac819d23a9acb542"
 text = "По чему переходят через реку или ров?"
 correct_answer = "ხიდზე"
+pronunciation = ExtResource("voice_0d9075200b14")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_63c61b0196923aa40a0e"
 text = "По чему поднимаются на верхний этаж?"
 correct_answer = "კიბეზე"
+pronunciation = ExtResource("voice_2f763e0ec940")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_5ce3c09aa51ac05e5d96"
 text = "Что звонит на башне?"
 correct_answer = "ზარი"
+pronunciation = ExtResource("voice_453ea33ac4bd")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_c2c866ac248bf958a78a"
 text = "Кто ухает и охотится ночью?"
 correct_answer = "ბუ"
+pronunciation = ExtResource("voice_a204985deed1")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_a281ee62410cc005b570"
 text = "Что зажигают в камине для тепла?"
 correct_answer = "ცეცხლს"
+pronunciation = ExtResource("voice_0a0cb6559bcc")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_c8c37c7020b31e35d339"
 text = "Что видно на ночном небе как светящиеся точки?"
 correct_answer = "ვარსკვლავები"
+pronunciation = ExtResource("voice_b2b45237008b")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_8ade6aa60b48b48e9a30"
 text = "Кто охраняет ворота замка?"
 correct_answer = "მცველი"
+pronunciation = ExtResource("voice_e4b2cfaf3521")
 
 [resource]
 script = ExtResource("topic_type")

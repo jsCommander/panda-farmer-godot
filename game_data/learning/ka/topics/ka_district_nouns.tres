@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_buddy_9f5c2197a151.ogg" id="voice_9f5c2197a151"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_tracksuit_52d54e8069e9.ogg" id="voice_52d54e8069e9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_seeds_aa54026c93f0.ogg" id="voice_aa54026c93f0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_bench_e13c7d9a1d85.ogg" id="voice_e13c7d9a1d85"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_yard_37ccfb170616.ogg" id="voice_37ccfb170616"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_garage_29af55dde71a.ogg" id="voice_29af55dde71a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_nouns_entrance_4714d8e8928f.ogg" id="voice_4714d8e8928f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_cap_02e9635e834d.ogg" id="voice_02e9635e834d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_sneakers_01696fb53958.ogg" id="voice_01696fb53958"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_pigeon_94b7c45a55d1.ogg" id="voice_94b7c45a55d1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_puddle_a5e89c951d89.ogg" id="voice_a5e89c951d89"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_nouns_snow_a7cc076b579f.ogg" id="voice_a7cc076b579f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_fence_abf1ce21d166.ogg" id="voice_abf1ce21d166"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_thermos_ce959499f852.ogg" id="voice_ce959499f852"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_nouns_radio_b2b7da3442b4.ogg" id="voice_b2b7da3442b4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_ball_8f6f3ceafe62.ogg" id="voice_8f6f3ceafe62"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.district_nouns_buddy"
 text = "кореш"
 correct_answer = "ძმაკაცი"
+pronunciation = ExtResource("voice_9f5c2197a151")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.district_nouns_tracksuit"
 text = "спортивка"
 correct_answer = "სპორტული კოსტიუმი"
+pronunciation = ExtResource("voice_52d54e8069e9")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.district_nouns_seeds"
 text = "семки"
 correct_answer = "მზესუმზირა"
+pronunciation = ExtResource("voice_aa54026c93f0")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.district_nouns_bench"
 text = "лавка"
 correct_answer = "სკამი"
+pronunciation = ExtResource("voice_e13c7d9a1d85")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.district_nouns_yard"
 text = "двор"
 correct_answer = "ეზო"
+pronunciation = ExtResource("voice_37ccfb170616")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.district_nouns_garage"
 text = "гараж"
 correct_answer = "ავტოფარეხი"
+pronunciation = ExtResource("voice_29af55dde71a")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.district_nouns_entrance"
 text = "вход"
 correct_answer = "შესასვლელი"
+pronunciation = ExtResource("voice_4714d8e8928f")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.district_nouns_cap"
 text = "кепка"
 correct_answer = "კეპი"
+pronunciation = ExtResource("voice_02e9635e834d")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.district_nouns_sneakers"
 text = "кроссы"
 correct_answer = "ბოტასები"
+pronunciation = ExtResource("voice_01696fb53958")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.district_nouns_pigeon"
 text = "голубь"
 correct_answer = "მტრედი"
+pronunciation = ExtResource("voice_94b7c45a55d1")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.district_nouns_puddle"
 text = "лужа"
 correct_answer = "გუბე"
+pronunciation = ExtResource("voice_a5e89c951d89")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.district_nouns_snow"
 text = "снег"
 correct_answer = "თოვლი"
+pronunciation = ExtResource("voice_a7cc076b579f")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.district_nouns_fence"
 text = "забор"
 correct_answer = "ღობე"
+pronunciation = ExtResource("voice_abf1ce21d166")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.district_nouns_thermos"
 text = "термос"
 correct_answer = "თერმოსი"
+pronunciation = ExtResource("voice_ce959499f852")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.district_nouns_radio"
 text = "радио"
 correct_answer = "რადიო"
+pronunciation = ExtResource("voice_b2b7da3442b4")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.district_nouns_ball"
 text = "мяч"
 correct_answer = "ბურთი"
+pronunciation = ExtResource("voice_8f6f3ceafe62")
 [resource]
 script = ExtResource("topic")
 id = "ka_district_nouns"

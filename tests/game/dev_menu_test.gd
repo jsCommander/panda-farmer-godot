@@ -207,7 +207,7 @@ func _run() -> void:
 	_seed_purchases()
 	_execute(Constants.DevConsoleCommand.REVEAL_CODEX)
 	PD.select_level(DR.campaign.all_levels()[0].id)
-	SD.save_audio(0.31, 0.63)
+	SD.save_audio(0.31, 0.63, SD.voice_volume)
 	get_tree().change_scene_to_file(Constants.BATTLE_SCENE)
 	await _layout()
 	var battle: BaseLevel = get_tree().current_scene as BaseLevel

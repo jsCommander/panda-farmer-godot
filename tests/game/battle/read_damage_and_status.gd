@@ -254,6 +254,35 @@ func _run() -> void:
 				"Every scene type returns to the same pool")
 		)
 
+		await tests.it("freeze cancels enemy actions without a bonus popup on the panda", func() -> void:
+			var original: SkillSlotData = PD.player.skill_slot("support")
+			var support: SkillSlotData = original.duplicate() as SkillSlotData
+			support.skill = StorySkills.skill("fixture_freeze_feedback", [
+				StorySkills.effect(SkillEffectData.Kind.FREEZE, 1.0, 4, SkillEffectData.Target.SELF)], "support")
+			support.threshold = 1
+			PD.player.skill_slots[PD.player.skill_slots.find(original)] = support
+			await story.start_battle(StoryBattle.training())
+			await story.answer(false)
+			_watch_feedback()
+			await story.use_skill("support")
+			tests.check(story.battle.freeze_charges == 4 and _feedback.is_empty(),
+				"Applying four cancellations does not display a misleading bonus number on the panda")
+			tests.check(not story.battle.player.status_effects.visible
+				and story.battle.enemies[0].status_effects.visible,
+				"The active cancellation remains visible on the enemy, not as a panda buff badge")
+			await story.capture("freeze-without-caster-popup")
+			await story.answer(false)
+			if tests.check(story.battle.player_health == 4 and story.battle.freeze_charges == 3
+				and _feedback.size() == 1, "A mistake still cancels the enemy action and spends one charge"):
+				tests.check(_feedback[0].node is StatusText and _feedback[0].amount.text == "0"
+					and _feedback[0].icon.texture == preload("res://assets/battle/icons/skills/ice.png"),
+					"The cancelled enemy action retains its zero and freeze icon")
+				_feedback[0].animation.custom_step(0.27)
+				await story.capture("cancelled-enemy-action")
+			_release_feedback()
+			await story.until(_feedback_returned, "Cancellation feedback returns to the pool")
+		)
+
 		await tests.it("restart cancels damage status and shield together", func() -> void:
 			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
 			support.skill = StorySkills.shield()

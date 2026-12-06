@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_watch_7c978ded48dd.ogg" id="voice_7c978ded48dd"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_blink_cf29232f3799.ogg" id="voice_cf29232f3799"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_roar_6dc3ee248a9d.ogg" id="voice_6dc3ee248a9d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_growl_strangers_d1d040c263c2.ogg" id="voice_d1d040c263c2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_crawl_99c1013abd40.ogg" id="voice_99c1013abd40"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_slither_forward_a748325448ca.ogg" id="voice_a748325448ca"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_hover_67c544f5e9f7.ogg" id="voice_67c544f5e9f7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_guard_dd14c5aeafdc.ogg" id="voice_dd14c5aeafdc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_escape_030f6bd31416.ogg" id="voice_030f6bd31416"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_hide_caves_b2f9dae37520.ogg" id="voice_b2f9dae37520"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_approach_ae4dee3907cc.ogg" id="voice_ae4dee3907cc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_retreat_7fc337d9cf4c.ogg" id="voice_7fc337d9cf4c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_lock_118ccbd3afc2.ogg" id="voice_118ccbd3afc2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_unlock_8a1b4cbf1387.ogg" id="voice_8a1b4cbf1387"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_count_cec160fdaba6.ogg" id="voice_cec160fdaba6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_follow_28286878f418.ogg" id="voice_28286878f418"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_watch"
 text = "наблюдать за воротами"
 correct_answer = "ჭიშკარზე დაკვირვება"
+pronunciation = ExtResource("voice_7c978ded48dd")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_blink"
 text = "моргать одним глазом"
 correct_answer = "ერთი თვალის ხამხამი"
+pronunciation = ExtResource("voice_cf29232f3799")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_roar"
 text = "реветь"
 correct_answer = "ღრიალი"
+pronunciation = ExtResource("voice_6dc3ee248a9d")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_growl_strangers"
 text = "рычать на незнакомцев"
 correct_answer = "უცხოებზე ღრენა"
+pronunciation = ExtResource("voice_d1d040c263c2")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_crawl"
 text = "ползать по камням"
 correct_answer = "ქვებზე ცოცვა"
+pronunciation = ExtResource("voice_99c1013abd40")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_slither_forward"
 text = "ползти вперёд, извиваясь"
 correct_answer = "წინ დაკლაკნით ხოხვა"
+pronunciation = ExtResource("voice_a748325448ca")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_hover"
 text = "парить на месте"
 correct_answer = "ჰაერში ლივლივი"
+pronunciation = ExtResource("voice_67c544f5e9f7")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_guard"
 text = "охранять вольер"
 correct_answer = "ვოლიერის დაცვა"
+pronunciation = ExtResource("voice_dd14c5aeafdc")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_escape"
 text = "сбежать из вольера"
 correct_answer = "ვოლიერიდან გაქცევა"
+pronunciation = ExtResource("voice_030f6bd31416")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_hide_caves"
 text = "прятаться в пещерах"
 correct_answer = "მღვიმეებში დამალვა"
+pronunciation = ExtResource("voice_b2f9dae37520")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_approach"
 text = "приближаться"
 correct_answer = "მიახლოება"
+pronunciation = ExtResource("voice_ae4dee3907cc")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_retreat"
 text = "отступать"
 correct_answer = "უკან დახევა"
+pronunciation = ExtResource("voice_7fc337d9cf4c")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_lock"
 text = "запирать ворота"
 correct_answer = "ჭიშკრის ჩაკეტვა"
+pronunciation = ExtResource("voice_118ccbd3afc2")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_unlock"
 text = "отпирать"
 correct_answer = "საკეტის გახსნა"
+pronunciation = ExtResource("voice_8a1b4cbf1387")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_count"
 text = "считать клыки"
 correct_answer = "ეშვების დათვლა"
+pronunciation = ExtResource("voice_cec160fdaba6")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.demon_zoo_verbs_follow"
 text = "следовать за смотрителем"
 correct_answer = "მომვლელის გაყოლა"
+pronunciation = ExtResource("voice_28286878f418")
 [resource]
 script = ExtResource("data")
 id = "ka_demon_zoo_verbs"

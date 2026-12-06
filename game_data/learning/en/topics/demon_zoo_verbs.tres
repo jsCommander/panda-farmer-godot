@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/watch_the_gate_72e257791cee.ogg" id="voice_72e257791cee"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/blink_one_eye_d6ac89613a31.ogg" id="voice_d6ac89613a31"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/roar_f2be049669cf.ogg" id="voice_f2be049669cf"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/growl_at_strangers_138e09c9ae35.ogg" id="voice_138e09c9ae35"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crawl_over_rocks_7d6a81042196.ogg" id="voice_7d6a81042196"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/slither_forward_6e4d54c6eba0.ogg" id="voice_6e4d54c6eba0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hover_e6a9578c28a9.ogg" id="voice_e6a9578c28a9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/guard_the_enclosure_db1ad10a7b5a.ogg" id="voice_db1ad10a7b5a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/escape_the_enclosure_fd7b4d4ded75.ogg" id="voice_fd7b4d4ded75"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hide_in_caves_190bf4175b8e.ogg" id="voice_190bf4175b8e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/approach_ee2320cde67f.ogg" id="voice_ee2320cde67f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/retreat_e8a797a7aa7e.ogg" id="voice_e8a797a7aa7e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lock_the_gate_66869855ef19.ogg" id="voice_66869855ef19"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/unlock_e5609f17a5f8.ogg" id="voice_e5609f17a5f8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/count_the_fangs_69f7b7633e4c.ogg" id="voice_69f7b7633e4c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/follow_the_keeper_010721d91b1d.ogg" id="voice_010721d91b1d"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_watch"
 text = "наблюдать за воротами"
 correct_answer = "watch the gate"
+pronunciation = ExtResource("voice_72e257791cee")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_blink"
 text = "моргать одним глазом"
 correct_answer = "blink one eye"
+pronunciation = ExtResource("voice_d6ac89613a31")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_roar"
 text = "реветь"
 correct_answer = "roar"
+pronunciation = ExtResource("voice_f2be049669cf")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_growl_strangers"
 text = "рычать на незнакомцев"
 correct_answer = "growl at strangers"
+pronunciation = ExtResource("voice_138e09c9ae35")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_crawl"
 text = "ползать по камням"
 correct_answer = "crawl over rocks"
+pronunciation = ExtResource("voice_7d6a81042196")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_slither_forward"
 text = "ползти вперёд, извиваясь"
 correct_answer = "slither forward"
+pronunciation = ExtResource("voice_6e4d54c6eba0")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_hover"
 text = "парить на месте"
 correct_answer = "hover"
+pronunciation = ExtResource("voice_e6a9578c28a9")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_guard"
 text = "охранять вольер"
 correct_answer = "guard the enclosure"
+pronunciation = ExtResource("voice_db1ad10a7b5a")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_escape"
 text = "сбежать из вольера"
 correct_answer = "escape the enclosure"
+pronunciation = ExtResource("voice_fd7b4d4ded75")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_hide_caves"
 text = "прятаться в пещерах"
 correct_answer = "hide in caves"
+pronunciation = ExtResource("voice_190bf4175b8e")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_approach"
 text = "приближаться"
 correct_answer = "approach"
+pronunciation = ExtResource("voice_ee2320cde67f")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_retreat"
 text = "отступать"
 correct_answer = "retreat"
+pronunciation = ExtResource("voice_e8a797a7aa7e")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_lock"
 text = "запирать ворота"
 correct_answer = "lock the gate"
+pronunciation = ExtResource("voice_66869855ef19")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_unlock"
 text = "отпирать"
 correct_answer = "unlock"
+pronunciation = ExtResource("voice_e5609f17a5f8")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_count"
 text = "считать клыки"
 correct_answer = "count the fangs"
+pronunciation = ExtResource("voice_69f7b7633e4c")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "demon_zoo_verbs_follow"
 text = "следовать за смотрителем"
 correct_answer = "follow the keeper"
+pronunciation = ExtResource("voice_010721d91b1d")
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_verbs"

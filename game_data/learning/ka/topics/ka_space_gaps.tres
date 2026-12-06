@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_feb09709639f52f72ef6_5afa3b10d18c.ogg" id="voice_5afa3b10d18c"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a1d80929f32b5e3c865d_e715f7aa23e6.ogg" id="voice_e715f7aa23e6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_412dcf082ac128e61bcf_9bcbf8471a10.ogg" id="voice_9bcbf8471a10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_9e3bb1e4fa6683d01ef7_1aa36445122e.ogg" id="voice_1aa36445122e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_df90e8fa5e36aafe1b7f_e0e5b78119bb.ogg" id="voice_e0e5b78119bb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c11870a7768ad0b21d27_c5bc59348818.ogg" id="voice_c5bc59348818"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_af595726b10bed32c3a4_626f277c2043.ogg" id="voice_626f277c2043"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_be495fddad16cfc6af8b_1b0fa6cd5c9e.ogg" id="voice_1b0fa6cd5c9e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1cc15f822060da1c3cdb_ba4a7542556d.ogg" id="voice_ba4a7542556d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_05b756d02807e74de53c_218e995da38a.ogg" id="voice_218e995da38a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_209026cb784432aa0e29_836c9da03cc0.ogg" id="voice_836c9da03cc0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_137bba5bba5b42315a6e_b4671b697de6.ogg" id="voice_b4671b697de6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lava_gap_crater_96296ed6c059.ogg" id="voice_96296ed6c059"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_90e1240029576e0d41ed_5d4668a73976.ogg" id="voice_5d4668a73976"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ab2b5bb81229d97ad934_af1fb405bedc.ogg" id="voice_af1fb405bedc"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_65858c72fda026cc4f2f_8122b1a74e42.ogg" id="voice_8122b1a74e42"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "ka.q_feb09709639f52f72ef6"
 text = "Со стартовой площадки взлетает ___."
 correct_answer = "რაკეტა"
+pronunciation = ExtResource("voice_5afa3b10d18c")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "ka.q_a1d80929f32b5e3c865d"
 text = "Ночью на небе мерцает далёкая ___."
 correct_answer = "ვარსკვლავი"
+pronunciation = ExtResource("voice_e715f7aa23e6")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "ka.q_29b3cece9f86d1f0b020"
 text = "Ближайший спутник Земли — ___."
 correct_answer = "მთვარე"
+pronunciation = ExtResource("voice_9bcbf8471a10")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "ka.q_9e3bb1e4fa6683d01ef7"
 text = "Марс — это ___, а не звезда."
 correct_answer = "პლანეტა"
+pronunciation = ExtResource("voice_1aa36445122e")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "ka.q_df90e8fa5e36aafe1b7f"
 text = "В скафандре за борт выходит ___."
 correct_answer = "კოსმონავტი"
+pronunciation = ExtResource("voice_e0e5b78119bb")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "ka.q_c11870a7768ad0b21d27"
 text = "Днём Землю освещает ___."
 correct_answer = "მზე"
+pronunciation = ExtResource("voice_c5bc59348818")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "ka.q_af595726b10bed32c3a4"
 text = "Планета, на которой мы живём, — ___."
 correct_answer = "დედამიწა"
+pronunciation = ExtResource("voice_626f277c2043")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "ka.q_be495fddad16cfc6af8b"
 text = "За пределами земной атмосферы начинается ___."
 correct_answer = "კოსმოსი"
+pronunciation = ExtResource("voice_1b0fa6cd5c9e")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "ka.q_1cc15f822060da1c3cdb"
 text = "Вокруг Солнца летит ледяная ___ с хвостом."
 correct_answer = "კომეტა"
+pronunciation = ExtResource("voice_ba4a7542556d")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "ka.q_05b756d02807e74de53c"
 text = "Искусственный ___ передаёт сигналы с орбиты."
 correct_answer = "თანამგზავრი"
+pronunciation = ExtResource("voice_218e995da38a")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "ka.q_209026cb784432aa0e29"
 text = "Рассмотреть далёкие звёзды помогает ___."
 correct_answer = "ტელესკოპი"
+pronunciation = ExtResource("voice_836c9da03cc0")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "ka.q_137bba5bba5b42315a6e"
 text = "Для выхода из корабля космонавт надевает ___."
 correct_answer = "სკაფანდრი"
+pronunciation = ExtResource("voice_b4671b697de6")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "ka.q_b2d5a615f2bb82bf11ae"
 text = "Круглая впадина на Луне — это ___."
 correct_answer = "კრატერი"
+pronunciation = ExtResource("voice_96296ed6c059")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "ka.q_90e1240029576e0d41ed"
 text = "Путь планеты вокруг звезды называется ___."
 correct_answer = "ორბიტა"
+pronunciation = ExtResource("voice_5d4668a73976")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "ka.q_ab2b5bb81229d97ad934"
 text = "Камень из космоса, упавший на Землю, — это ___."
 correct_answer = "მეტეორიტი"
+pronunciation = ExtResource("voice_af1fb405bedc")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "ka.q_65858c72fda026cc4f2f"
 text = "Космонавты живут и работают на борту: это космический ___."
 correct_answer = "ხომალდი"
+pronunciation = ExtResource("voice_8122b1a74e42")
 
 [resource]
 script = ExtResource("topic_type")

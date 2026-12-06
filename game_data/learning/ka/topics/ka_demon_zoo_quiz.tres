@@ -1,86 +1,119 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_cthulhu_acea6015ccd2.ogg" id="voice_acea6015ccd2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_mimic_669ad8969f4e.ogg" id="voice_669ad8969f4e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_octopus_4554e6cd76f6.ogg" id="voice_4554e6cd76f6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_bat_d644bb7cac0d.ogg" id="voice_d644bb7cac0d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_feathers_293f2ba976cb.ogg" id="voice_293f2ba976cb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_snail_f2c78e30feda.ogg" id="voice_f2c78e30feda"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_gills_ac711c8dc0d4.ogg" id="voice_ac711c8dc0d4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_nocturnal_6f7cc6b8176a.ogg" id="voice_6f7cc6b8176a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_fence_a01fd55f84ae.ogg" id="voice_a01fd55f84ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_feed_26184e7b5398.ogg" id="voice_26184e7b5398"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_reach_669cd5087be2.ogg" id="voice_669cd5087be2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_noise_716b1c62f7e9.ogg" id="voice_716b1c62f7e9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_gate_80ca7c161bef.ogg" id="voice_80ca7c161bef"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_hands_08c9dc53a432.ogg" id="voice_08c9dc53a432"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_sign_fa8b2dc7fc7e.ogg" id="voice_fa8b2dc7fc7e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_quiz_horns_1e8f257549e0.ogg" id="voice_1e8f257549e0"]
+
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_cthulhu"
 text = "Ктулху в этой игре — реальное животное или вымышленное существо?"
 correct_answer = "გამოგონილი არსება"
+pronunciation = ExtResource("voice_acea6015ccd2")
 [sub_resource type="Resource" id="q2"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_mimic"
 text = "Что есть у игрового сундука-мимика, чего нет у обычного сундука?"
 correct_answer = "კბილები და ფეხები"
+pronunciation = ExtResource("voice_669ad8969f4e")
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_octopus"
 text = "Сколько рук у настоящего осьминога?"
 correct_answer = "რვა"
+pronunciation = ExtResource("voice_4554e6cd76f6")
 [sub_resource type="Resource" id="q4"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_bat"
 text = "К какой группе животных относится летучая мышь?"
 correct_answer = "ძუძუმწოვრები"
+pronunciation = ExtResource("voice_d644bb7cac0d")
 [sub_resource type="Resource" id="q5"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_feathers"
 text = "Чем покрыты крылья большинства птиц?"
 correct_answer = "ბუმბულით"
+pronunciation = ExtResource("voice_293f2ba976cb")
 [sub_resource type="Resource" id="q6"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_snail"
 text = "Как движется улитка по поверхности?"
 correct_answer = "დაცოცავს"
+pronunciation = ExtResource("voice_f2c78e30feda")
 [sub_resource type="Resource" id="q7"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_gills"
 text = "Чем большинство рыб дышит под водой?"
 correct_answer = "ლაყუჩებით"
+pronunciation = ExtResource("voice_ac711c8dc0d4")
 [sub_resource type="Resource" id="q8"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_nocturnal"
 text = "Когда обычно активны ночные животные?"
 correct_answer = "ღამით"
+pronunciation = ExtResource("voice_6f7cc6b8176a")
 [sub_resource type="Resource" id="q9"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_fence"
 text = "Что помогает сохранять ограда между посетителями и животными в зоопарке?"
 correct_answer = "უსაფრთხო მანძილს"
+pronunciation = ExtResource("voice_a01fd55f84ae")
 [sub_resource type="Resource" id="q10"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_feed"
 text = "В зоопарке есть специальный корм. При каком условии его можно дать животным?"
 correct_answer = "მხოლოდ ნებართვით"
+pronunciation = ExtResource("voice_26184e7b5398")
 [sub_resource type="Resource" id="q11"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_reach"
 text = "Что делать, если хочется протянуть руку через решётку к незнакомому животному?"
 correct_answer = "ხელები გარეთ დატოვე"
+pronunciation = ExtResource("voice_669cd5087be2")
 [sub_resource type="Resource" id="q12"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_noise"
 text = "Как лучше вести себя рядом с отдыхающими животными?"
 correct_answer = "მშვიდად და ჩუმად"
+pronunciation = ExtResource("voice_716b1c62f7e9")
 [sub_resource type="Resource" id="q13"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_gate"
 text = "Ты заметил открытые служебные ворота вольера. Останься подальше. Кому сообщить?"
 correct_answer = "მომვლელს"
+pronunciation = ExtResource("voice_80ca7c161bef")
 [sub_resource type="Resource" id="q14"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_hands"
 text = "Что нужно сделать после разрешённого контакта с животными?"
 correct_answer = "დაიბანე ხელები"
+pronunciation = ExtResource("voice_08c9dc53a432")
 [sub_resource type="Resource" id="q15"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_sign"
 text = "О правилах вольера можно спросить смотрителя. Где ещё прочитать правила?"
 correct_answer = "აბრებზე"
+pronunciation = ExtResource("voice_fa8b2dc7fc7e")
 [sub_resource type="Resource" id="q16"]
 script = ExtResource("question")
 id = "ka.demon_zoo_quiz_horns"
 text = "У каких животных в природе бывают рога: у всех или только у некоторых?"
 correct_answer = "მხოლოდ ზოგიერთს"
+pronunciation = ExtResource("voice_1e8f257549e0")
 [resource]
 script = ExtResource("data")
 id = "ka_demon_zoo_quiz"

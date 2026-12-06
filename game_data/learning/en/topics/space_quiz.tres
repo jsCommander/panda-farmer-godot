@@ -2,102 +2,134 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/around_the_sun_6f185382d18e.ogg" id="voice_6f185382d18e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/earth_s_natural_satellite_7a4c6ddc3fe0.ogg" id="voice_7a4c6ddc3fe0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_sun_52057c6caffb.ogg" id="voice_52057c6caffb"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/earth_rotates_e0f24c795c3e.ogg" id="voice_e0f24c795c3e"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_astronaut_b6ed43f27048.ogg" id="voice_b6ed43f27048"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/saturn_c8f53b46c68a.ogg" id="voice_c8f53b46c68a"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gravity_cd69c750e765.ogg" id="voice_cd69c750e765"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_spacesuit_c56bda9755e2.ogg" id="voice_c56bda9755e2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/earth_868cc2c77f56.ogg" id="voice_868cc2c77f56"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/mars_02ba07998007.ogg" id="voice_02ba07998007"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_telescope_18741b308206.ogg" id="voice_18741b308206"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_rocket_2b8727a459f9.ogg" id="voice_2b8727a459f9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_space_rock_b0866328b28f.ogg" id="voice_b0866328b28f"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_orbit_5699722930c1.ogg" id="voice_5699722930c1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/jupiter_9f661d37a86d.ogg" id="voice_9f661d37a86d"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sunlight_a46d2d95b755.ogg" id="voice_a46d2d95b755"]
 
 [sub_resource type="Resource" id="question_0"]
 script = ExtResource("question_type")
 id = "q_4b15628d068cd33e778f"
 text = "Вокруг чего вращается Земля?"
 correct_answer = "Around the Sun"
+pronunciation = ExtResource("voice_6f185382d18e")
 
 [sub_resource type="Resource" id="question_1"]
 script = ExtResource("question_type")
 id = "q_aa2846e366f9f86c2287"
 text = "Что такое Луна?"
 correct_answer = "Earth's natural satellite"
+pronunciation = ExtResource("voice_7a4c6ddc3fe0")
 
 [sub_resource type="Resource" id="question_2"]
 script = ExtResource("question_type")
 id = "q_0a977d2b0bb11f6ad265"
 text = "Какая звезда ближе всего к Земле?"
 correct_answer = "The Sun"
+pronunciation = ExtResource("voice_52057c6caffb")
 
 [sub_resource type="Resource" id="question_3"]
 script = ExtResource("question_type")
 id = "q_c8ca30acc9b13bbb5794"
 text = "Почему на Земле сменяются день и ночь?"
 correct_answer = "Earth rotates"
+pronunciation = ExtResource("voice_e0f24c795c3e")
 
 [sub_resource type="Resource" id="question_4"]
 script = ExtResource("question_type")
 id = "q_ddf6bf7019ef8111e142"
 text = "Как называют человека, летящего в космос?"
 correct_answer = "An astronaut"
+pronunciation = ExtResource("voice_b6ed43f27048")
 
 [sub_resource type="Resource" id="question_5"]
 script = ExtResource("question_type")
 id = "q_1344c5c98b0adc609b19"
 text = "Какая планета известна большими кольцами?"
 correct_answer = "Saturn"
+pronunciation = ExtResource("voice_c8f53b46c68a")
 
 [sub_resource type="Resource" id="question_6"]
 script = ExtResource("question_type")
 id = "q_1ed1d9e1fe4d224f92a3"
 text = "Что удерживает нас на поверхности Земли?"
 correct_answer = "Gravity"
+pronunciation = ExtResource("voice_cd69c750e765")
 
 [sub_resource type="Resource" id="question_7"]
 script = ExtResource("question_type")
 id = "q_4a0681508db5a987a14a"
 text = "Что защищает космонавта снаружи корабля?"
 correct_answer = "A spacesuit"
+pronunciation = ExtResource("voice_c56bda9755e2")
 
 [sub_resource type="Resource" id="question_8"]
 script = ExtResource("question_type")
 id = "q_a9a4ff814cc43c77df3e"
 text = "На какой планете мы живём?"
 correct_answer = "Earth"
+pronunciation = ExtResource("voice_868cc2c77f56")
 
 [sub_resource type="Resource" id="question_9"]
 script = ExtResource("question_type")
 id = "q_369b82a381a3295a32e8"
 text = "Какая планета известна как красная?"
 correct_answer = "Mars"
+pronunciation = ExtResource("voice_02ba07998007")
 
 [sub_resource type="Resource" id="question_10"]
 script = ExtResource("question_type")
 id = "q_da8a8fb01d496b24660a"
 text = "В какой прибор рассматривают далёкие звёзды?"
 correct_answer = "A telescope"
+pronunciation = ExtResource("voice_18741b308206")
 
 [sub_resource type="Resource" id="question_11"]
 script = ExtResource("question_type")
 id = "q_1104add37b84fe259816"
 text = "На чём космонавты стартуют с Земли?"
 correct_answer = "A rocket"
+pronunciation = ExtResource("voice_2b8727a459f9")
 
 [sub_resource type="Resource" id="question_12"]
 script = ExtResource("question_type")
 id = "q_2b4738c2c677b0c504a7"
 text = "Что оставляет на Луне круглую впадину при падении?"
 correct_answer = "A space rock"
+pronunciation = ExtResource("voice_b0866328b28f")
 
 [sub_resource type="Resource" id="question_13"]
 script = ExtResource("question_type")
 id = "q_fc81cbadb45e1b12452b"
 text = "Как называется путь планеты вокруг звезды?"
 correct_answer = "An orbit"
+pronunciation = ExtResource("voice_5699722930c1")
 
 [sub_resource type="Resource" id="question_14"]
 script = ExtResource("question_type")
 id = "q_443393a3a9f4a2914e30"
 text = "Какая планета самая большая в Солнечной системе?"
 correct_answer = "Jupiter"
+pronunciation = ExtResource("voice_9f661d37a86d")
 
 [sub_resource type="Resource" id="question_15"]
 script = ExtResource("question_type")
 id = "q_33a346ff41c19eaa495c"
 text = "Как называется свет, который приходит к нам от Солнца?"
 correct_answer = "Sunlight"
+pronunciation = ExtResource("voice_a46d2d95b755")
 
 [resource]
 script = ExtResource("topic_type")

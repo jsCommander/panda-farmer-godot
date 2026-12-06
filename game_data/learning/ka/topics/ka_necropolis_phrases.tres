@@ -2,78 +2,102 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_gate_0a68ed0cb4c1.ogg" id="voice_0a68ed0cb4c1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_tower_9e7b353961a6.ogg" id="voice_9e7b353961a6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_bridge_0d9075200b14.ogg" id="voice_0d9075200b14"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_stairs_2f763e0ec940.ogg" id="voice_2f763e0ec940"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_house_d6f904bfd697.ogg" id="voice_d6f904bfd697"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_lantern_e1b606f29e72.ogg" id="voice_e1b606f29e72"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_shadow_405a317de0da.ogg" id="voice_405a317de0da"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_wall_b40df7d0cc39.ogg" id="voice_b40df7d0cc39"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_candle_lit_813327e3c5ad.ogg" id="voice_813327e3c5ad"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_bell_rings_4e277b5a9ab6.ogg" id="voice_4e277b5a9ab6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_moon_shines_4138f21a9368.ogg" id="voice_4138f21a9368"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_ghost_sleeps_1151b50961c7.ogg" id="voice_1151b50961c7"]
 
 [sub_resource type="Resource" id="by_gate"]
 script = ExtResource("question")
 id = "ka.phrase.by_gate"
 text = "у ворот"
 correct_answer = "ჭიშკართან"
+pronunciation = ExtResource("voice_0a68ed0cb4c1")
 
 [sub_resource type="Resource" id="in_tower"]
 script = ExtResource("question")
 id = "ka.phrase.in_tower"
 text = "в башне"
 correct_answer = "კოშკში"
+pronunciation = ExtResource("voice_9e7b353961a6")
 
 [sub_resource type="Resource" id="on_bridge"]
 script = ExtResource("question")
 id = "ka.phrase.on_bridge"
 text = "на мосту"
 correct_answer = "ხიდზე"
+pronunciation = ExtResource("voice_0d9075200b14")
 
 [sub_resource type="Resource" id="on_stairs"]
 script = ExtResource("question")
 id = "ka.phrase.on_stairs"
 text = "на лестнице"
 correct_answer = "კიბეზე"
+pronunciation = ExtResource("voice_2f763e0ec940")
 
 [sub_resource type="Resource" id="in_house"]
 script = ExtResource("question")
 id = "ka.phrase.in_house"
 text = "в доме"
 correct_answer = "სახლში"
+pronunciation = ExtResource("voice_d6f904bfd697")
 
 [sub_resource type="Resource" id="by_lantern"]
 script = ExtResource("question")
 id = "ka.phrase.by_lantern"
 text = "у фонаря"
 correct_answer = "ფარანთან"
+pronunciation = ExtResource("voice_e1b606f29e72")
 
 [sub_resource type="Resource" id="in_shadow"]
 script = ExtResource("question")
 id = "ka.phrase.in_shadow"
 text = "в тени"
 correct_answer = "ჩრდილში"
+pronunciation = ExtResource("voice_405a317de0da")
 
 [sub_resource type="Resource" id="on_wall"]
 script = ExtResource("question")
 id = "ka.phrase.on_wall"
 text = "на стене"
 correct_answer = "კედელზე"
+pronunciation = ExtResource("voice_b40df7d0cc39")
 
 [sub_resource type="Resource" id="candle_lit"]
 script = ExtResource("question")
 id = "ka.phrase.candle_lit"
 text = "свеча горит"
 correct_answer = "სანთელი ანთია"
+pronunciation = ExtResource("voice_813327e3c5ad")
 
 [sub_resource type="Resource" id="bell_rings"]
 script = ExtResource("question")
 id = "ka.phrase.bell_rings"
 text = "колокол звонит"
 correct_answer = "ზარი რეკავს"
+pronunciation = ExtResource("voice_4e277b5a9ab6")
 
 [sub_resource type="Resource" id="moon_shines"]
 script = ExtResource("question")
 id = "ka.phrase.moon_shines"
 text = "луна светит"
 correct_answer = "მთვარე ანათებს"
+pronunciation = ExtResource("voice_4138f21a9368")
 
 [sub_resource type="Resource" id="ghost_sleeps"]
 script = ExtResource("question")
 id = "ka.phrase.ghost_sleeps"
 text = "призрак спит"
 correct_answer = "მოჩვენებას სძინავს"
+pronunciation = ExtResource("voice_1151b50961c7")
 
 [resource]
 script = ExtResource("topic")
