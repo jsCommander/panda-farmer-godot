@@ -8,19 +8,17 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/press_hit.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/press_bleeding.tres" id="progression_2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/press_cracked_armor.tres" id="progression_3"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lab/press_cleanse.tres" id="progression_4"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/lab/press_shield.tres" id="progression_5"]
 
 [resource]
 script = ExtResource("data")
 id = "lab_quarantine"
 display_name = "Аварийный пресс"
 rarity = 3
-archetypes = Array[int]([1, 2])
-description = "Пресс сминает броню всех врагов и оставляет кровоточащие раны. Очищает союзников и прикрывает щитами."
+archetypes = Array[int]([1])
+description = "Пресс бьёт по всему отряду врагов, сминает броню и оставляет кровоточащие раны."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4"), ExtResource("progression_5")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])
 slot = ExtResource("slot")
 ranged = true
 hit_scene = ExtResource("particles")

@@ -13,10 +13,7 @@
 
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_1.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_2.tres" id="progression_2"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_dark_power_3.tres" id="progression_3"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/summoner_dark_power_4.tres" id="progression_4"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/summoner_dark_power_5.tres" id="progression_5"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/summoner_dark_power_6.tres" id="progression_6"]
 
 [resource]
 script = ExtResource("data")
@@ -29,10 +26,10 @@ after_hit_texture = ExtResource("vfx_after_hit_texture")
 display_name = "Тёмное могущество"
 rarity = 1
 archetypes = Array[int]([5])
-description = "Энергия Некрополя лечит питомца, усиливает его удары и заклинания, прикрывает от вражеских атак."
+description = "Энергия Некрополя лечит питомца и усиливает его удары и заклинания."
 icon_texture = ExtResource("3_gwou7")
 color = Color(0.58, 0.36, 0.72, 1)
 effect_type = 7
 id = "summoner_dark_power"
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4"), ExtResource("progression_5"), ExtResource("progression_6")])
+effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_5")])

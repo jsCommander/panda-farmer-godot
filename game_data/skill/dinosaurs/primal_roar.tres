@@ -8,7 +8,6 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/primal_roar_1.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/primal_roar_2.tres" id="progression_2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/primal_roar_3.tres" id="progression_3"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/dinosaurs_primal_roar_4.tres" id="progression_4"]
 
 [resource]
 script = ExtResource("data")
@@ -16,10 +15,10 @@ id = "dinosaurs_primal_roar"
 display_name = "День рук"
 rarity = 2
 archetypes = Array[int]([1])
-description = "Мощная разминка сотрясает всех врагов и сминает их броню, придаёт панде сил и прикрывает её щитом."
+description = "Мощная разминка сотрясает всех врагов, сминает их броню и придаёт панде сил."
 icon_texture = ExtResource("art")
 color = Color(0.38, 0.69, 0.25, 1)
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3")])
 slot = ExtResource("slot")
 ranged = true
 effect_type = 11

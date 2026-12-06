@@ -11,7 +11,7 @@
 script = ExtResource("data")
 defeated_texture = ExtResource("down")
 zone_id = "ocean"
-money_reward = 5
+money_reward = 4
 id = "ocean_puffer"
 display_name = "Рыба-ёж"
 description = "Рыба с ядовитыми иглами и слабой защитой. Каждая атака отравляет цель."

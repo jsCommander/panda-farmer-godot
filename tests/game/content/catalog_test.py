@@ -99,6 +99,7 @@ class CatalogTest(unittest.TestCase):
             with self.subTest(skill=skill.identity):
                 slot = skill.one("slot")
                 effects = skill.entries("effects")
+                self.assertLessEqual(len(effects), 3, "A skill may contain at most three effects")
                 actions = {effect.value("kind") for effect in effects}
                 self.assertIn(skill.value("target_rule"), enum("TargetRule").values())
                 if skill.value("pet_attack", False):

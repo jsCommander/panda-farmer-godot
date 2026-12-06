@@ -5,8 +5,6 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_1.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_2.tres" id="progression_2"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_3.tres" id="progression_3"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_4.tres" id="progression_4"]
 
 [resource]
 script = ExtResource("data")
@@ -14,8 +12,8 @@ id = "district_thermos_tea"
 display_name = "Чай из термоса"
 rarity = 1
 archetypes = Array[int]([2, 5])
-description = "Горячий чай лечит раненого союзника, снимает яды и ослабления, защищает от ударов и магии."
+description = "Горячий чай лечит раненого союзника и снимает яды и ослабления."
 slot = ExtResource("slot")
 effect_type = 3
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2"), ExtResource("progression_3"), ExtResource("progression_4")])
+effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2")])

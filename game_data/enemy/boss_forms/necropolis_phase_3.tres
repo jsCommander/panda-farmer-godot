@@ -10,7 +10,7 @@
 script = ExtResource("data")
 zone_id = "necropolis"
 role = 3
-money_reward = 360
+money_reward = 300
 arrival_particle = ExtResource("form_transition_particle")
 id = "necropolis_phase_3"
 display_name = "Владыка Некрополя · форма 3"

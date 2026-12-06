@@ -38,6 +38,7 @@ func _run() -> void:
 		)
 
 		await tests.it("plays the assigned voice recording after a correct answer", func() -> void:
+			AM.set_voice_volume(1.0)
 			var recording: AudioStream = preload("res://assets/audio/sfx/correct.wav")
 			var topic: LearningTopic = LearningTopic.new()
 			topic.id = "voice_fixture"

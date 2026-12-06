@@ -71,7 +71,7 @@ const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
 	"single_cleanse": 100,
 	"mass_cleanse": 200,
 }
-const ULTIMATE_BUDGETS: Array[int] = [1000, 2000, 3000, 4000, 5000, 6000]
+const ULTIMATE_BUDGETS: Array[int] = [400, 800, 1200, 1600, 2000, 2400]
 const ARCHETYPE_NAMES: Array[String] = [
 	"Физическая атака", "Физическая атака", "Физическая атака и защита",
 	"Магическая атака", "Магическая атака", "Магическая атака и защита",

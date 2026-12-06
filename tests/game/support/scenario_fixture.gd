@@ -111,6 +111,7 @@ func press_at(point: Vector2) -> void:
 func reset() -> void:
 	await _clear_level()
 	_restore_content()
+	AM.set_voice_volume(0.0)
 	check(not get_tree().paused and is_equal_approx(Engine.time_scale, _test_time_scale),
 		"Previous case releases its pause and hit-stop")
 	PD.restore({})
