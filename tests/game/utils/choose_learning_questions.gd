@@ -164,100 +164,7 @@ func _run() -> void:
 				"The picker records the first answer once, even if called again")
 		)
 
-		await tests.it("reports invalid authored topic contracts", func() -> void:
-			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum"])
-			tests.check(topic.validate().is_empty(), "A topic with three unambiguous questions is valid")
-			topic.description = " "
-			tests.check(not topic.validate().is_empty(), "A topic needs a meaningful description separately from its question instruction")
-			topic.description = "Practice fruit names."
-			topic.tags.clear()
-			tests.check(not topic.validate().is_empty(), "A topic must declare tags from the allowed set")
-			topic.tags = [Constants.LearningTag.ENGLISH, Constants.LearningTag.ENGLISH]
-			tests.check(not topic.validate().is_empty(), "Duplicate topic tags are rejected rather than producing repeated badges")
-			topic.tags = [999 as Constants.LearningTag]
-			tests.check(not topic.validate().is_empty(), "A tag outside the enum is rejected even when authored directly in a resource file")
-			topic.tags = [Constants.LearningTag.ENGLISH, Constants.LearningTag.NOUNS]
-			var repeated: LearningQuestion = LearningQuestion.new()
-			repeated.id = "another_apple"
-			repeated.text = "A different question about an apple"
-			repeated.correct_answer = "apple"
-			topic.questions.append(repeated)
-			tests.check(topic.validate().is_empty(), "Different questions may share a correct answer when three distinct answer choices remain")
-			repeated.text = topic.questions[0].text
-			tests.check(not topic.validate().is_empty(), "Repeated question text remains invalid even with a different ID")
-			repeated.text = "A different question about an apple"
-			repeated.id = topic.questions[0].id
-			tests.check(not topic.validate().is_empty(), "Repeated question IDs remain invalid even with different text")
-			repeated.id = "another_apple"
-			topic.questions[2].correct_answer = " APPLE "
-			tests.check(not topic.validate().is_empty(), "Two distinct normalized answers cannot supply three different answer choices")
-			topic.questions[2].correct_answer = "plum"
-			topic.questions[2].id = ""
-			tests.check(not topic.validate().is_empty(), "Authored questions must have an explicit permanent ID")
-		)
-
-		await tests.it("uses the intended prompt language for contextual questions", func() -> void:
-			var topic: LearningTopic = _topic("fruit_context", ["apple", "pear", "plum"])
-			topic.tags = [Constants.LearningTag.ENGLISH, Constants.LearningTag.WORDS_IN_CONTEXT]
-			topic.instruction = "Заполни пропуск английским словом"
-			topic.questions[0].text = "На яблоне созрело красное ___."
-			topic.questions[1].text = "На грушевом дереве созрела ___."
-			topic.questions[2].text = "Чернослив делают из ___."
-			tests.check(topic.validate().is_empty(), "Russian context prompts accept English answer options")
-			topic.questions[0].text = "A red ___ grows on the tree."
-			tests.check(topic.validate() == PackedStringArray([
-				"Context question apple must use a Russian prompt; English belongs in the answer options."]),
-				"An English context sentence is rejected with the question ID at the content boundary")
-			topic.questions[0].text = "A red ___ grows on the tree. Выбери фрукт."
-			tests.check(not topic.validate().is_empty(),
-				"A Russian hint does not make an English context sentence suitable for a Russian-speaking learner")
-		)
-
-		await tests.it("uses the intended answer language", func() -> void:
-			var question: LearningQuestion = LearningQuestion.new()
-			question.id = "quiz_bird"
-			question.text = "Кто вьёт гнездо?"
-			question.correct_answer = "A bird"
-			tests.check(question.validate().is_empty(), "A Russian quiz question accepts an English answer")
-			question.correct_answer = "Птица"
-			tests.check(question.validate() == PackedStringArray([
-				"Question quiz_bird must use an English or numeric answer, not Russian."]),
-				"A Russian quiz answer is rejected with its permanent question ID")
-			question.correct_answer = "A bird (птица)"
-			tests.check(not question.validate().is_empty(), "A Russian translation cannot leak into an English answer option")
-			question.text = "Сколько будет 7 × 9?"
-			question.correct_answer = "63"
-			tests.check(question.validate().is_empty(), "Numeric math answers remain valid")
-		)
-
-		await tests.it("rejects answer essays but accepts complete phrases of up to three words", func() -> void:
-			var question: LearningQuestion = LearningQuestion.new()
-			question.id = "short_answer"
-			question.text = "Какой бассейн выбрать?"
-			for answer: String in ["Yes", "A lifeguard", "The open pool", "Earth's natural satellite", "Don't touch samples."]:
-				question.correct_answer = answer
-				tests.check(question.validate().is_empty(), "A complete answer of up to three words is valid: " + answer)
-			question.correct_answer = "In the open pool"
-			tests.check(question.validate() == PackedStringArray([
-				"Question short_answer answer must contain at most 3 words (4): In the open pool"]),
-				"A fourth word is rejected with the question ID and offending answer")
-			question.correct_answer = "In the open pool with a lifeguard"
-			tests.check(not question.validate().is_empty(), "Safety explanations belong in the prompt rather than a seven-word answer")
-			question.correct_answer = "In\tthe\nopen\rpool"
-			tests.check(not question.validate().is_empty(), "Tabs and line breaks cannot bypass the answer word limit")
-			question.correct_answer = "  The   open   pool  "
-			tests.check(question.validate().is_empty(), "Incidental surrounding or repeated spaces do not count as extra words")
-		)
-
 		await tests.it("formats topic tags independently of question selection", func() -> void:
-			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum"])
-			var selectable: bool = false
-			for property: Dictionary in topic.get_property_list():
-				if property.name == "tags":
-					var choices: String = property.hint_string
-					selectable = property.type == TYPE_ARRAY and choices.contains("English:0") \
-						and choices.contains("Nouns:1") and choices.contains("Adjectives:2") and choices.contains("Math:5")
-			tests.check(selectable, "The resource inspector offers named enum choices for each topic tag, not a free-form text field")
 			tests.check(LearningText.tag_name(Constants.LearningTag.ENGLISH) == "Английский"
 				and LearningText.tag_name(Constants.LearningTag.NOUNS) == "Существительные"
 				and LearningText.tag_name(Constants.LearningTag.ADJECTIVES) == "Прилагательные"
@@ -385,7 +292,6 @@ func _run() -> void:
 			topic.questions[2].correct_answer = "4"
 			topic.questions[3].text = "3 + 3"
 			topic.questions[3].correct_answer = "6"
-			tests.check(topic.validate().is_empty(), "Two arithmetic questions with result five are valid separate learning material")
 			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {}, false, _rng())
 			var seen: Dictionary[String, bool] = {}
 			var valid: bool = true

@@ -124,14 +124,25 @@ class ResourceChecksTest(unittest.TestCase):
                                             f"{path.stem}: support needs two non-support companions")
 
     def test_answers(self) -> None:
+        from .authored_data import enum
+
+        allowed_tags = enum("LearningTag")
         paths = sorted((ROOT / "game_data/learning/topics").glob("*.tres"))
         self.assertTrue(paths, "No learning topics found")
         for path in paths:
             resource = TextResource.read(path)
-            questions = resource.references(resource.sections[""]["questions"])
-            self.assertTrue(questions, f"{path}: empty topic")
+            topic = resource.sections[""]
+            for field in ("id", "title", "description", "instruction"):
+                self.assertTrue(json.loads(topic[field]).strip(), f"{path}: empty {field}")
+            tags = [int(value) for value in re.findall(r"\d+", topic.get("tags", ""))]
+            self.assertTrue(tags and set(tags) <= set(allowed_tags.values()), f"{path}: missing or invalid tags")
+            self.assertEqual(len(tags), len(set(tags)), f"{path}: duplicate tags")
+            questions = resource.references(topic["questions"])
+            self.assertGreaterEqual(len(questions), 3, f"{path}: insufficient questions")
             # History is scoped by topic; the same knowledge ID may occur in another topic.
             identities: set[str] = set()
+            texts: set[str] = set()
+            answers: set[str] = set()
             for reference in questions:
                 question = resource.resolve(reference)[1]
                 identity = json.loads(question["id"])
@@ -139,10 +150,17 @@ class ResourceChecksTest(unittest.TestCase):
                     self.assertTrue(identity.strip(), str(path))
                     self.assertNotIn(identity, identities, f"Duplicate question ID: {identity}")
                     identities.add(identity)
-                    self.assertTrue(json.loads(question["text"]).strip(), identity)
+                    text = json.loads(question["text"]).strip()
+                    self.assertTrue(text, identity)
+                    self.assertNotIn(text.lower(), texts, f"{identity}: repeated question text")
+                    texts.add(text.lower())
+                    if allowed_tags["WORDS_IN_CONTEXT"] in tags:
+                        self.assertNotRegex(text, "[A-Za-z]", f"{identity}: context prompt must be Russian")
                     answer = json.loads(question["correct_answer"])
+                    answers.add(answer.strip().lower())
                     self.assertTrue(1 <= len(answer.split()) <= 3, f"{identity}: answer must have 1–3 words: {answer}")
                     self.assertNotRegex(answer, r"[А-Яа-яЁё]|\.\.\.|…", f"{identity}: English/numeric answers must be complete")
+            self.assertGreaterEqual(len(answers), 3, f"{path}: need three distinct answer choices")
 
     def test_pets(self) -> None:
         from PIL import Image

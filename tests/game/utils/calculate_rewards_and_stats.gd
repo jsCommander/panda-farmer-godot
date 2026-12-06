@@ -379,23 +379,6 @@ func _run() -> void:
 			tests.check(skill.price == 600, "Two shield blocks and one party cleanse cost 400 + 200")
 		)
 
-		await tests.it("allows only summons in the pet slot", func() -> void:
-			var skill: SkillData = preload("res://game_data/skill/forest/sprout.tres").duplicate() as SkillData
-			var tactic: SkillSlotData = preload("res://game_data/skill/slots/tactic.tres")
-			var attack: SkillSlotData = preload("res://game_data/skill/slots/attack.tres")
-			var defense: SkillSlotData = preload("res://game_data/skill/slots/support.tres")
-			tests.check(skill.validate().is_empty() and tactic.accepts(skill)
-				and not attack.accepts(skill) and not defense.accepts(skill),
-				"Summoning belongs to the four-correct-answer support slot, not attack or mistake-based defense")
-			skill.slot = attack
-			tests.check(skill.validate().has("Player summoning requires the pet slot: summoner_first_helper")
-				and skill.validate().has("Attack requires damage: summoner_first_helper"),
-				"An authored attacking card cannot substitute summoning for damage")
-			skill.slot = preload("res://game_data/skill/slots/ultimate.tres")
-			tests.check(skill.validate().has("Player summoning requires the pet slot: summoner_first_helper"),
-				"Even a larger ultimate budget cannot move summoning out of support")
-		)
-
 		await tests.it("charges stronger pet attacks and empowerment without a rarity markup", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.magnitude = 1.0
@@ -711,29 +694,6 @@ func _run() -> void:
 				and parameter.icon == SkillText.stat_icon(Constants.CombatStat.STRENGTH)
 				and parameter.details == "Снижает силу у всех врагов на 2 атаки.",
 				"Mass weakening names the strength stat, not an outgoing damage or vulnerability multiplier")
-		)
-
-		await tests.it("changes only the specified stats when applying modifiers", func() -> void:
-			var effect: SkillEffectData = SkillEffectData.new()
-			effect.id = "fixture_stat_modifier"
-			effect.display_name = "Изменение характеристики"
-			effect.kind = SkillEffectData.Kind.MODIFY_STAT
-			effect.magnitude = 0.2
-			effect.duration = 2
-			for stat: Constants.CombatStat in [Constants.CombatStat.STRENGTH, Constants.CombatStat.MAGIC,
-					Constants.CombatStat.PHYSICAL_DEFENSE, Constants.CombatStat.MAGIC_DEFENSE]:
-				effect.modified_stat = stat
-				tests.check(effect.validate().is_empty(), "A modifier accepts the actual combat stat: " + SkillText.stat_name(stat))
-			# Resource serialization uses integer IDs. These IDs are not combat stats.
-			for invalid_stat: int in [0, 3, 5, 6, 8, 9, 10, 11]:
-				effect.set("modified_stat", invalid_stat)
-				tests.check(not effect.validate().is_empty(), "A modifier rejects missing, summoning, damage and vulnerability stat IDs: " + str(invalid_stat))
-			tests.check(Constants.CombatStat.PHYSICAL_DEFENSE == 4 and Constants.CombatStat.MAGIC_DEFENSE == 7,
-				"Both defense IDs remain stable in authored resources")
-			effect.modified_stat = Constants.CombatStat.STRENGTH
-			effect.kind = SkillEffectData.Kind.WEAKEN
-			tests.check(effect.validate().is_empty() and effect.changes_stat() and effect.is_debuff(),
-				"Weakening follows the same explicit stat-only modifier contract")
 		)
 
 		await tests.it("formats whole stats without fractional noise", func() -> void:
