@@ -1,9 +1,9 @@
 # Test Rules
 
-- Keep game scenarios, fixtures and runtime asset checks in `tests/game/`.
+- Keep game scenarios, fixtures and offline content checks in `tests/game/`.
   Keep build, signing, packaging and publishing checks in `tests/build/`.
   Game-only runs must not invoke build/publishing integration tests.
-- Organize executable game scenarios in `game/content/`, `game/campaign/`,
+- Organize executable game scenarios in `game/campaign/`,
   `game/battle/`, `game/presentation/`, `game/utils/` and `game/journey/`.
   Group related checks in one directly runnable `.tscn`; recreate levels and
   reset fixture state between independent cases, not the Godot process.
@@ -48,8 +48,10 @@
   stats, summoning, evolution or effects; do not replay a purchase as their setup.
 - Do not enumerate catalog entries, dress the panda in every outfit, grow every
   pet or defeat every zone's boss to retest shared behavior. Keep cross-resource
-  catalog rules and artwork checks in `game/content/`, separate from gameplay
-  stories and utility tests. Content tests own authored Resource validation;
+  catalog rules, rarity budgets, economy audits and source artwork checks in
+  Python under `game/content/`; they must not launch Godot. Godot scenarios test
+  mechanics on small explicit fixtures, not the catalog or balance.
+  Content tests own authored Resource validation;
   runtime loading only enforces registry identity and loading invariants.
   Do not repeat catalog validation in gameplay fixtures. Keep balance/loadout sweeps out of
   regression scenes; run requested balance experiments separately under ignored `temp/`.

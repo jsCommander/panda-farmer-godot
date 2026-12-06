@@ -24,7 +24,7 @@ from time import monotonic
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
-OFFLINE_CHECKS = ("waves", "answers", "references", "pets", "backgrounds", "audio")
+OFFLINE_CHECKS = ("waves", "answers", "references", "pets", "backgrounds", "catalog", "balance", "equipment", "audio")
 # Only this explicit aggregate is run by --all. Adding a .tscn never adds a launch.
 USER_SCENES = (
     "tests/game/campaign/play_campaign.tscn",
@@ -163,12 +163,18 @@ def selected_checks(options: argparse.Namespace, parser: argparse.ArgumentParser
 def run_offline(names: list[str]) -> bool:
     # Use unittest directly, not a second framework or a copy of gameplay logic.
     from content.resource_checks_test import ResourceChecksTest
+    from content.balance_test import BalanceTest
+    from content.catalog_test import CatalogTest
+    from content.equipment_fit_test import EquipmentFitTest
     from audio_assets_test import AudioAssetsTest
 
     suite = unittest.TestSuite()
     for name in names:
         if name == "audio":
             suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(AudioAssetsTest))
+        elif name in ("catalog", "balance", "equipment"):
+            case = {"catalog": CatalogTest, "balance": BalanceTest, "equipment": EquipmentFitTest}[name]
+            suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(case))
         elif name == "pets":
             suite.addTest(ResourceChecksTest("test_pets"))
         else:

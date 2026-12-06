@@ -5,10 +5,6 @@ extends Node
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
-# --- State ---
-
-var _budget: SkillBudget = SkillBudget.new()
-
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -235,9 +231,8 @@ func _run() -> void:
 		)
 
 	)
-	await tests.describe("Equipment budgets", func() -> void:
+	await tests.describe("Equipment prices", func() -> void:
 		await tests.it("charges each of the five stats its own price in either slot", func() -> void:
-			var budget: ItemBudget = ItemBudget.new()
 			var stats: Array[String] = ["health_bonus", "strength_bonus", "physical_defense_bonus", "magic_defense_bonus", "magic_bonus"]
 			var prices: Array[int] = [8, 40, 16, 16, 40]
 			var item: ItemData = ItemData.new()
@@ -245,7 +240,7 @@ func _run() -> void:
 				item.slot = slot
 				for index: int in stats.size():
 					item.set(stats[index], 1)
-					tests.check(item.price == prices[index] and budget.cost(item) == prices[index],
+					tests.check(item.price == prices[index],
 						"One point of %s determines its computed price in either slot: %d" % [stats[index], prices[index]])
 					item.set(stats[index], 0)
 			item.health_bonus = 1
@@ -253,45 +248,14 @@ func _run() -> void:
 			item.magic_bonus = 1
 			item.physical_defense_bonus = 1
 			item.magic_defense_bonus = 1
-			tests.check(budget.cost(item) == 200 and budget.validate_item(item).is_empty(),
-				"Mixed bonuses pay 8 + 120 + 40 + 16 + 16 and exactly fit the common budget")
+			tests.check(item.price == 200, "Mixed bonuses pay 8 + 120 + 40 + 16 + 16")
 			item.physical_defense_bonus = 2
 			item.magic_defense_bonus = 0
-			tests.check(budget.cost(item) == 200 and budget.validate_item(item).is_empty(),
+			tests.check(item.price == 200,
 				"The two defenses can differ and each spends only its own priced points")
 		)
 
-		await tests.it("caps the budget by rarity while pricing only the actual bonuses", func() -> void:
-			var budget: ItemBudget = ItemBudget.new()
-			var limits: Array[int] = [200, 400, 600, 800, 1000, 1200]
-			tests.check(Constants.ITEM_BUDGETS == limits and Constants.ITEM_BUDGETS == Constants.ACTIVE_SKILL_BUDGETS,
-				"Items and active skills share one six-rarity budget scale")
-			var item: ItemData = ItemData.new()
-			item.id = "fixture_over_budget_item"
-			item.strength_bonus = 5
-			for slot: Constants.EquipmentSlotKind in [Constants.EquipmentSlotKind.HAND, Constants.EquipmentSlotKind.HEAD]:
-				item.slot = slot
-				for index: int in limits.size():
-					item.rarity = index as Constants.Rarity
-					tests.check(budget.limit(item) == limits[index], "Rarity alone selects the item budget: " + str(index))
-			item.rarity = Constants.Rarity.COMMON
-			tests.check(item.price == 200 and budget.validate_item(item).is_empty(),
-				"Five strength computes a 200-coin price and exactly fits the common budget")
-			item.health_bonus = 1
-			var errors: PackedStringArray = budget.validate_item(item)
-			tests.check(errors.size() == 1 and errors[0].contains(item.id) and errors[0].contains("208") and errors[0].contains("200"),
-				"Exceeding the budget by one HP reports the item ID and actual and permitted costs")
-			item.rarity = Constants.Rarity.UNCOMMON
-			tests.check(item.price == 208 and budget.cost(item) == 208 and budget.validate_item(item).is_empty()
-				and item.strength_bonus == 5 and item.health_bonus == 1,
-				"A higher rarity permits the same authored bonuses without scaling the price up to the unused limit")
-			item.health_bonus = 0
-			tests.check(item.price == 200 and budget.validate_item(item).is_empty(),
-				"Removing a bonus immediately lowers the computed price; unused uncommon budget is allowed")
-		)
-
 		await tests.it("charges hybrid weapons for both damage stats instead of granting a free second bonus", func() -> void:
-			var budget: ItemBudget = ItemBudget.new()
 			var physical: ItemData = ItemData.new()
 			physical.slot = Constants.EquipmentSlotKind.HAND
 			physical.rarity = Constants.Rarity.EPIC
@@ -302,40 +266,37 @@ func _run() -> void:
 			var hybrid: ItemData = physical.duplicate() as ItemData
 			hybrid.strength_bonus = 6
 			hybrid.magic_bonus = 6
-			tests.check(budget.cost(physical) == 480 and budget.cost(magical) == 480 and budget.cost(hybrid) == 480,
+			tests.check(physical.price == 480 and magical.price == 480 and hybrid.price == 480,
 				"Twelve strength, twelve intellect and six of each spend the same 480 points")
-			tests.check(budget.validate_item(physical).is_empty() and budget.validate_item(magical).is_empty()
-				and budget.validate_item(hybrid).is_empty(), "Each allocation fits the epic 800-point limit")
 			hybrid.strength_bonus = 11
 			hybrid.magic_bonus = 11
-			tests.check(budget.cost(hybrid) == 880 and not budget.validate_item(hybrid).is_empty()
+			tests.check(hybrid.price == 880
 				and hybrid.strength_bonus == 11 and hybrid.magic_bonus == 11,
-				"Eleven of each spends 880, fails the content check and is never silently normalized")
+				"Eleven of each costs 880 and is never silently normalized by the price calculation")
 		)
 	)
-	await tests.describe("Skill budgets and text", func() -> void:
+	await tests.describe("Skill prices and text", func() -> void:
 		await tests.it("prices combined effects without rewarding artificial splitting", func() -> void:
-			var budget: SkillBudget = SkillBudget.new()
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.id = "fixture_hit"
 			hit.display_name = "Hit"
 			hit.magnitude = 1.0
 			var skill: SkillData = SkillData.new()
 			skill.effects = [hit]
-			tests.check(budget.cost(skill) == 100.0, "A single direct 1.0 hit costs 1.0 × 100")
-			tests.check(budget.breakdown(skill) == [{"parameter": "single_physical_damage", "magnitude": 1.0,
+			tests.check(skill.price == 100, "A single direct 1.0 hit costs 1.0 × 100")
+			tests.check(SkillPricing.breakdown(skill.effects) == [{"parameter": "single_physical_damage", "magnitude": 1.0,
 				"unit_price": 100, "cost": 100}],
 				"A price breakdown contains only quantity, scalar unit price and their product")
 			var half: SkillEffectData = hit.duplicate() as SkillEffectData
 			half.magnitude = 0.5
 			skill.effects = [half, half]
-			tests.check(budget.cost(skill) == 100.0 and budget.breakdown(skill).size() == 1,
+			tests.check(skill.price == 100 and SkillPricing.breakdown(skill.effects).size() == 1,
 				"Splitting an identical single-target hit does not change its combined price")
 			var area: SkillEffectData = half.duplicate() as SkillEffectData
 			area.target = SkillEffectData.Target.ALL_OPPONENTS
 			area.magnitude = 0.2
 			skill.effects = [area, area]
-			tests.check(budget.cost(skill) == 100.0, "Two 0.2 mass hits cost (0.2 + 0.2) × 250 without a base charge or discount")
+			tests.check(skill.price == 100, "Two 0.2 mass hits cost (0.2 + 0.2) × 250 without a base charge or discount")
 			skill.effects = [area]
 			tests.check(skill.price == 50, "One 0.2 mass hit costs exactly half as much as two")
 			var combined: SkillEffectData = area.duplicate() as SkillEffectData
@@ -346,39 +307,30 @@ func _run() -> void:
 			noisy.modified_stat = Constants.CombatStat.MAGIC
 			noisy.modifier_sign = 1
 			skill.effects = [area, noisy]
-			tests.check(budget.cost(skill) == 100.0 and budget.breakdown(skill).size() == 1,
+			tests.check(skill.price == 100 and SkillPricing.breakdown(skill.effects).size() == 1,
 				"Unused modifier fields do not change a damage effect's unit price")
 			var dot: SkillEffectData = half.duplicate() as SkillEffectData
 			dot.kind = SkillEffectData.Kind.POISON
 			dot.magnitude = 0.3
 			dot.duration = 2
 			skill.effects = [half, dot]
-			tests.check(budget.cost(skill) == 98.0, "A 0.5 hit plus 0.3 poison over two ticks costs 50 + 48")
+			tests.check(skill.price == 98, "A 0.5 hit plus 0.3 poison over two ticks costs 50 + 48")
 			var burning: SkillEffectData = dot.duplicate() as SkillEffectData
 			burning.kind = SkillEffectData.Kind.BURN
 			skill.effects = [dot, burning]
-			tests.check(budget.cost(skill) == 96.0 and budget.breakdown(skill).size() == 1,
+			tests.check(skill.price == 96 and SkillPricing.breakdown(skill.effects).size() == 1,
 				"Periodic effects with the same damage type and recipient combine before pricing regardless of their visual name")
 			var changed_prices: Dictionary[String, int] = Constants.SKILL_EFFECT_PRICES.duplicate()
 			changed_prices["single_periodic_physical_damage"] = 90
 			tests.check(SkillPricing.cost(skill.effects, changed_prices) == 108 and skill.price == 96
-				and budget.cost(skill) == 96.0 and changed_prices["single_periodic_magical_damage"] == 80,
+				and changed_prices["single_periodic_magical_damage"] == 80,
 				"An explicitly supplied tariff changes only that calculation, not the shared purchase price")
-			var slot: SkillSlotData = SkillSlotData.new()
-			skill.slot = slot
-			skill.effects = [half]
-			tests.check(budget.validate_skill(skill).is_empty() and slot.accepts(skill),
-				"An attack below its authoring budget passes the content check and fits its category")
-			hit.magnitude = 2.1
-			skill.effects = [hit]
-			tests.check(not budget.validate_skill(skill).is_empty() and budget.cost(skill) == 210.0
-				and slot.accepts(skill) and hit.magnitude == 2.1,
-				"The test rejects an over-budget card without capping its effect or changing runtime slot compatibility")
 			hit.magnitude = 0.1
+			skill.effects = [hit]
 			tests.check(skill.price == 10, "A small 0.1 hit costs ten coins without a minimum magnitude or base price")
 			half.hidden = true
 			skill.effects = [half]
-			tests.check(budget.cost(skill) == 50.0 and SkillText.parameters(skill).is_empty() and SkillText.behavior(skill).is_empty(),
+			tests.check(skill.price == 50 and SkillText.parameters(skill).is_empty() and SkillText.behavior(skill).is_empty(),
 				"Hiding an effect removes its presented parameters and behavior but never its price")
 			var permanent: SkillEffectData = SkillEffectData.new()
 			permanent.id = "fixture_permanent"
@@ -389,43 +341,12 @@ func _run() -> void:
 			permanent.magnitude = 0.2
 			permanent.duration = -1
 			skill.effects = [permanent]
-			tests.check(permanent.validate().is_empty() and budget.cost(skill) < 0.0,
+			tests.check(permanent.validate().is_empty() and skill.price < 0,
 				"Permanent runtime bonuses are valid statuses but cannot become unpriced unlimited card effects")
 			permanent.kind = SkillEffectData.Kind.ADD_STAT
 			permanent.magnitude = 4.0
-			tests.check(permanent.validate().is_empty() and budget.cost(skill) < 0.0,
+			tests.check(permanent.validate().is_empty() and skill.price < 0,
 				"Flat summoning-style bonuses are valid runtime effects rather than free budgeted card bonuses")
-		)
-
-		await tests.it("selects budgets by rarity and slot", func() -> void:
-			tests.check(Constants.ORDINARY_ATTACK_BUDGETS == [100, 200, 300, 400, 500, 600]
-				and Constants.ACTIVE_SKILL_BUDGETS == [200, 400, 600, 800, 1000, 1200]
-				and Constants.ULTIMATE_BUDGETS == [1000, 2000, 3000, 4000, 5000, 6000],
-				"All six campaign rarities have explicit independent budgets")
-			var hit: SkillEffectData = SkillEffectData.new()
-			hit.id = "rarity_budget_hit"
-			hit.display_name = "Rarity budget hit"
-			hit.magnitude = 4.0
-			var slot: SkillSlotData = SkillSlotData.new()
-			var skill: SkillData = SkillData.new()
-			skill.slot = slot
-			skill.effects = [hit]
-			tests.check(not _budget.validate_skill(skill).is_empty() and slot.accepts(skill),
-				"A common charged card fails the 200-point authoring budget without changing its compatible slot")
-			skill.rarity = Constants.Rarity.UNCOMMON
-			tests.check(_budget.limit(skill) == 400 and _budget.validate_skill(skill).is_empty() and slot.accepts(skill)
-				and skill.price == 400 and _budget.cost(skill) == 400.0 and hit.magnitude == 4.0,
-				"An uncommon card fits its 400-point budget without changing its authored effect")
-			skill.rarity = Constants.Rarity.EPIC
-			slot.kind = Constants.SkillKind.ULTIMATE
-			tests.check(skill.price == 400 and _budget.limit(skill) == 4000 and _budget.validate_skill(skill).is_empty(),
-				"A larger ultimate rarity cap leaves the same effects at their actual 400-coin purchase price")
-			skill.rarity = Constants.Rarity.UNCOMMON
-			slot.kind = Constants.SkillKind.ATTACK
-			hit.magnitude = 4.1
-			tests.check(not _budget.validate_skill(skill).is_empty() and skill.price == 410 and _budget.cost(skill) == 410.0
-				and slot.accepts(skill),
-				"The content check rejects an uncommon card above 400 points while runtime assignment remains category-only")
 		)
 
 		await tests.it("prices support duration and recipient scope from the authored effects", func() -> void:
@@ -519,12 +440,8 @@ func _run() -> void:
 			skill.rarity = Constants.Rarity.MYTHIC
 			tests.check(skill.price == 500 and actor.skills[0].effects[0].magnitude == 1.0,
 				"A higher rarity changes neither price nor the weaker form's shared effect")
-			stronger_attack.rarity = Constants.Rarity.RARE
-			tests.check(_budget.limit(stronger_attack) == 300 and _budget.validate_skill(stronger_attack).is_empty(),
-				"A rare pet attack has a separate 300-point limit rather than a free power increase inside the summon")
 			stronger_hit.magnitude = 3.1
-			tests.check(skill.price == 510 and not _budget.validate_skill(stronger_attack).is_empty(),
-				"An over-budget pet attack still raises the purchase cost and fails its own authoring limit")
+			tests.check(skill.price == 510, "A stronger pet attack immediately raises the purchase cost")
 			stronger_hit.duration = -1
 			tests.check(skill.price == -1, "An unpriced pet attack makes the complete summon unpriced, not a free upgrade")
 		)
@@ -643,7 +560,7 @@ func _run() -> void:
 				var result: SkillEffectResult = BattleBalance.apply(skill, caster, [target], 0, 1)
 				tests.check(effect.validate().is_empty() and parameter.effect_icon == symbols[symbol]
 					and parameter.icon == preload("res://assets/battle/icons/stats/intelligence.png")
-					and parameter.formula == "×0.6 = 5" and result.damage == [1] and _budget.cost(skill) == 60.0,
+					and parameter.formula == "×0.6 = 5" and result.damage == [1] and skill.price == 60,
 					"A damage symbol changes only presentation, not the intellect source, magic defense or price: " + str(symbol))
 			effect.damage_symbol = Constants.DamageSymbol.WATER
 			effect.damage_type = SkillEffectData.DamageType.PHYSICAL

@@ -24,8 +24,9 @@ class CheckSelectionTest(unittest.TestCase):
     def test_offline_selection_never_looks_for_or_starts_godot(self) -> None:
         with patch.object(runner, "run_offline", return_value=True) as offline:
             with patch.object(runner, "run_engine") as engine, patch.object(runner.shutil, "which") as executable:
-                self.assertEqual(runner.main(["--check", "waves", "--check", "answers"]), 0)
-                offline.assert_called_once_with(["waves", "answers"])
+                self.assertEqual(runner.main(["--check", "waves", "--check", "answers", "--check", "balance",
+                                              "--check", "catalog", "--check", "equipment"]), 0)
+                offline.assert_called_once_with(["waves", "answers", "balance", "catalog", "equipment"])
                 engine.assert_not_called()
                 executable.assert_not_called()
 

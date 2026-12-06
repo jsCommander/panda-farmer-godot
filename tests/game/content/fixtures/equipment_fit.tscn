@@ -1,10 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://tests/game/content/fixtures/equipment_fit_fixture.gd" id="fixture"]
 [ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
 
 [node name="EquipmentFitFixture" type="Node2D"]
-script = ExtResource("fixture")
 
 [node name="PandaRig" parent="." instance=ExtResource("panda")]
 unique_name_in_owner = true
