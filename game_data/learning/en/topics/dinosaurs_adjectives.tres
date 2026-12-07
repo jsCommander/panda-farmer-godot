@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_big_dinosaur_bab676d8c665.ogg" id="voice_bab676d8c665"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_sharp_claw_b5f640b240ad.ogg" id="voice_b5f640b240ad"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_long_tail_21759721a919.ogg" id="voice_21759721a919"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_old_bone_9fa3a1524bfd.ogg" id="voice_9fa3a1524bfd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_fast_raptor_ed9bf640a9ab.ogg" id="voice_ed9bf640a9ab"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_young_dinosaur_d2583b49dd5f.ogg" id="voice_d2583b49dd5f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thick_armor_95e1f1e82a3d.ogg" id="voice_95e1f1e82a3d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_small_egg_6d1eb73c7be2.ogg" id="voice_6d1eb73c7be2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_heavy_dumbbell_833a83e6abb1.ogg" id="voice_833a83e6abb1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_strong_muscle_eaf765d35536.ogg" id="voice_eaf765d35536"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_tired_coach_de40c0f8056a.ogg" id="voice_de40c0f8056a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_loud_whistle_16e9d1bf4104.ogg" id="voice_16e9d1bf4104"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_black_t_shirt_a1f98f2a907f.ogg" id="voice_a1f98f2a907f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_blue_headband_1d7ee42c50e6.ogg" id="voice_1d7ee42c50e6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_clean_towel_f78cd1fdade4.ogg" id="voice_f78cd1fdade4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_wide_belt_740a84e9c4ba.ogg" id="voice_740a84e9c4ba"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_strong.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_weak.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sharp.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_blunt.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "dinosaurs_adjectives_big_dinosaur"
-text = "большой динозавр"
-correct_answer = "a big dinosaur"
-pronunciation = ExtResource("voice_bab676d8c665")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_strong_adjectives"
+text = "сильный"
+correct_answer = "strong"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "dinosaurs_adjectives_sharp_claw"
-text = "острый коготь"
-correct_answer = "a sharp claw"
-pronunciation = ExtResource("voice_b5f640b240ad")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_weak_adjectives"
+text = "слабый"
+correct_answer = "weak"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "dinosaurs_adjectives_long_tail"
-text = "длинный хвост"
-correct_answer = "a long tail"
-pronunciation = ExtResource("voice_21759721a919")
-[sub_resource type="Resource" id="q4"]
+id = "en.word_sharp_adjectives"
+text = "острый"
+correct_answer = "sharp"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "dinosaurs_adjectives_old_bone"
-text = "старая кость"
-correct_answer = "an old bone"
-pronunciation = ExtResource("voice_9fa3a1524bfd")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_fast_raptor"
-text = "быстрый раптор"
-correct_answer = "a fast raptor"
-pronunciation = ExtResource("voice_ed9bf640a9ab")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_young_dinosaur"
-text = "молодой динозавр"
-correct_answer = "a young dinosaur"
-pronunciation = ExtResource("voice_d2583b49dd5f")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_thick_armor"
-text = "толстая броня"
-correct_answer = "thick armor"
-pronunciation = ExtResource("voice_95e1f1e82a3d")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_small_egg"
-text = "маленькое яйцо"
-correct_answer = "a small egg"
-pronunciation = ExtResource("voice_6d1eb73c7be2")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_heavy_dumbbell"
-text = "тяжёлая гантель"
-correct_answer = "a heavy dumbbell"
-pronunciation = ExtResource("voice_833a83e6abb1")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_strong_muscle"
-text = "сильная мышца"
-correct_answer = "a strong muscle"
-pronunciation = ExtResource("voice_eaf765d35536")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_tired_coach"
-text = "уставший тренер"
-correct_answer = "a tired coach"
-pronunciation = ExtResource("voice_de40c0f8056a")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_loud_whistle"
-text = "громкий свисток"
-correct_answer = "a loud whistle"
-pronunciation = ExtResource("voice_16e9d1bf4104")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_black_shirt"
-text = "чёрная футболка"
-correct_answer = "a black T-shirt"
-pronunciation = ExtResource("voice_a1f98f2a907f")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_blue_headband"
-text = "синяя повязка"
-correct_answer = "a blue headband"
-pronunciation = ExtResource("voice_1d7ee42c50e6")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_clean_towel"
-text = "чистое полотенце"
-correct_answer = "a clean towel"
-pronunciation = ExtResource("voice_f78cd1fdade4")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "dinosaurs_adjectives_wide_belt"
-text = "широкий пояс"
-correct_answer = "a wide belt"
-pronunciation = ExtResource("voice_740a84e9c4ba")
+id = "en.word_blunt_adjectives"
+text = "тупой"
+correct_answer = "blunt"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "dinosaurs_adjectives"
 title = "Бицепсы, рога и штанги"
 tags = Array[int]([0, 2, 4])
-description = "Переводи целиком короткие фразы о динозаврах и качалке."
-instruction = "Выбери перевод на английский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

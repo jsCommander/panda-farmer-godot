@@ -24,7 +24,10 @@ from time import monotonic
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
-OFFLINE_CHECKS = ("waves", "answers", "references", "pets", "backgrounds", "catalog", "balance", "equipment", "audio")
+OFFLINE_CHECKS = (
+    "waves", "answers", "georgian-progression", "english-progression", "references", "pets", "backgrounds",
+    "catalog", "balance", "equipment", "audio",
+)
 # Only this explicit aggregate is run by --all. Adding a .tscn never adds a launch.
 USER_SCENES = (
     "tests/game/campaign/play_campaign.tscn",

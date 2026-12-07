@@ -1,124 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/buddy_a729eb505f4d.ogg" id="voice_a729eb505f4d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tracksuit_f6cb14e1bb91.ogg" id="voice_f6cb14e1bb91"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/seeds_9540dfc0593d.ogg" id="voice_9540dfc0593d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bench_55d139db2f6e.ogg" id="voice_55d139db2f6e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/pigeon_7394565a727a.ogg" id="voice_7394565a727a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sneakers_e264d7704fce.ogg" id="voice_e264d7704fce"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cap_6f6e1335d873.ogg" id="voice_6f6e1335d873"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/garage_da440a57e956.ogg" id="voice_da440a57e956"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/puddle_34aaf19c8536.ogg" id="voice_34aaf19c8536"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/thermos_ad770fcc9516.ogg" id="voice_ad770fcc9516"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/share_8306279f8f82.ogg" id="voice_8306279f8f82"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/help_2158eaece6e5.ogg" id="voice_2158eaece6e5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gray_a9830e55b194.ogg" id="voice_a9830e55b194"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wet_8c29c3b14e78.ogg" id="voice_8c29c3b14e78"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ball_143b0b382a29.ogg" id="voice_143b0b382a29"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/yard_7af4a7ebfabe.ogg" id="voice_7af4a7ebfabe"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_old_garage.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_new_cap.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_clean_tracksuit.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dirty_sneakers.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_gray_bench.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_calm_buddy.ogg" id="voice_5"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "district_gap_buddy"
-text = "Проверенный кореш, по-английски — ___."
-correct_answer = "buddy"
-pronunciation = ExtResource("voice_a729eb505f4d")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_old_garage_gaps"
+text = "старый гараж"
+correct_answer = "old garage"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "district_gap_tracksuit"
-text = "Куртка и треники одним комплектом — это ___."
-correct_answer = "tracksuit"
-pronunciation = ExtResource("voice_f6cb14e1bb91")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_new_cap_gaps"
+text = "новая кепка"
+correct_answer = "new cap"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "district_gap_seeds"
-text = "Кореш щёлкает семки; семечки по-английски — ___."
-correct_answer = "seeds"
-pronunciation = ExtResource("voice_9540dfc0593d")
-[sub_resource type="Resource" id="q4"]
+id = "en.word_clean_tracksuit_gaps"
+text = "чистая спортивка"
+correct_answer = "clean tracksuit"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "district_gap_bench"
-text = "Не на кортах: у подъезда для сидения стоит ___."
-correct_answer = "bench"
-pronunciation = ExtResource("voice_55d139db2f6e")
-[sub_resource type="Resource" id="q5"]
+id = "en.word_dirty_sneakers_gaps"
+text = "грязные кроссы"
+correct_answer = "dirty sneakers"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "district_gap_pigeon"
-text = "Серый дворовый голубь, по-английски — ___."
-correct_answer = "pigeon"
-pronunciation = ExtResource("voice_7394565a727a")
-[sub_resource type="Resource" id="q6"]
+id = "en.word_gray_bench_gaps"
+text = "серая лавка"
+correct_answer = "gray bench"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "district_gap_sneakers"
-text = "Пацан обул кроссы; кроссовки по-английски — ___."
-correct_answer = "sneakers"
-pronunciation = ExtResource("voice_e264d7704fce")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "district_gap_cap"
-text = "На голове старшего кепка с козырьком — ___."
-correct_answer = "cap"
-pronunciation = ExtResource("voice_6f6e1335d873")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "district_gap_garage"
-text = "Для машины за двором построен ___."
-correct_answer = "garage"
-pronunciation = ExtResource("voice_da440a57e956")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "district_gap_puddle"
-text = "Снег растаял, и под лавкой появилась ___."
-correct_answer = "puddle"
-pronunciation = ExtResource("voice_34aaf19c8536")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "district_gap_thermos"
-text = "Чай для своих хранит горячим дорожный ___."
-correct_answer = "thermos"
-pronunciation = ExtResource("voice_ad770fcc9516")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "district_gap_share"
-text = "Не жадничай: делиться семками — по-английски ___."
-correct_answer = "share"
-pronunciation = ExtResource("voice_8306279f8f82")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "district_gap_help"
-text = "Выручать своего, то есть помогать — ___."
-correct_answer = "help"
-pronunciation = ExtResource("voice_2158eaece6e5")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "district_gap_gray"
-text = "Панелька серая; серый по-английски — ___."
-correct_answer = "gray"
-pronunciation = ExtResource("voice_a9830e55b194")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "district_gap_wet"
-text = "После лужи кроссы мокрые; мокрый — ___."
-correct_answer = "wet"
-pronunciation = ExtResource("voice_8c29c3b14e78")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "district_gap_ball"
-text = "Для дворового футбола нужен круглый ___."
-correct_answer = "ball"
-pronunciation = ExtResource("voice_143b0b382a29")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "district_gap_yard"
-text = "Своя территория между панельками — наш ___."
-correct_answer = "yard"
-pronunciation = ExtResource("voice_7af4a7ebfabe")
+id = "en.word_calm_buddy_gaps"
+text = "спокойный кореш"
+correct_answer = "calm buddy"
+pronunciation = ExtResource("voice_5")
+
 [resource]
 script = ExtResource("topic")
 id = "district_gaps"
-title = "Слова на районе"
-tags = Array[int]([0, 4])
-description = "Восстанавливай английские слова в дворовых фразах про корешей, семки, кроссы и гаражи."
-instruction = "Заполни пропуск английским словом"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+title = "Район: знакомые сочетания"
+tags = Array[int]([0])
+description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
+instruction = "Переведи сочетание на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

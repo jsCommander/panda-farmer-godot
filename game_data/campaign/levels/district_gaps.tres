@@ -13,8 +13,8 @@
 [resource]
 script = ExtResource("level")
 id = "district_gaps"
-display_name = "Слова на районе"
-description = "Верни английские слова в разговоры про пацанов, семки, треники и гаражи."
+display_name = "Район: знакомые сочетания"
+description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])

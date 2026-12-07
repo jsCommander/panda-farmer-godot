@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_cold_ice_b1fa880149d9.ogg" id="voice_b1fa880149d9"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_white_snow_ec71e86cbd0c.ogg" id="voice_ec71e86cbd0c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_small_fox_32c163bced20.ogg" id="voice_32c163bced20"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_warm_scarf_b6385d6f89fd.ogg" id="voice_b6385d6f89fd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_slippery_path_7db38e194ecf.ogg" id="voice_7db38e194ecf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_frozen_pool_05f4ee430702.ogg" id="voice_05f4ee430702"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_empty_lounger_33e6a600fa6a.ogg" id="voice_33e6a600fa6a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_wet_towel_ea30347ca3b6.ogg" id="voice_ea30347ca3b6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_angry_tourist_b3b35870a09f.ogg" id="voice_b3b35870a09f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_yellow_parasol_6929011a2e02.ogg" id="voice_6929011a2e02"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_blue_slippers_f437f650cfc3.ogg" id="voice_f437f650cfc3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_big_hotel_b9c27e6df447.ogg" id="voice_b9c27e6df447"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_warm_drink_5e3464969c0e.ogg" id="voice_5e3464969c0e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_funny_walrus_8a4a86ef4da6.ogg" id="voice_8a4a86ef4da6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_snowy_beach_367f30da9a56.ogg" id="voice_367f30da9a56"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_adjectives_bright_wristband_ac46e9f061fc.ogg" id="voice_ac46e9f061fc"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_slippery.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_frozen.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_empty.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_full.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.ice_adjectives_cold_ice"
-text = "холодный лёд"
-correct_answer = "ცივი ყინული"
-pronunciation = ExtResource("voice_b1fa880149d9")
-[sub_resource type="Resource" id="q2"]
+id = "ka.word_5ddd13cc74d56401b863"
+text = "скользкий"
+correct_answer = "სრიალა"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.ice_adjectives_white_snow"
-text = "белый снег"
-correct_answer = "თეთრი თოვლი"
-pronunciation = ExtResource("voice_ec71e86cbd0c")
-[sub_resource type="Resource" id="q3"]
+id = "ka.word_19d8aa94e37e2bc47df9"
+text = "замёрзший"
+correct_answer = "გაყინული"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.ice_adjectives_small_fox"
-text = "маленький песец"
-correct_answer = "პატარა ყარსაღი"
-pronunciation = ExtResource("voice_32c163bced20")
-[sub_resource type="Resource" id="q4"]
+id = "ka.word_1e6c029e8e5002ed2baa"
+text = "пустой"
+correct_answer = "ცარიელი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.ice_adjectives_warm_scarf"
-text = "тёплый шарф"
-correct_answer = "თბილი შარფი"
-pronunciation = ExtResource("voice_b6385d6f89fd")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_slippery_path"
-text = "скользкая тропа"
-correct_answer = "სრიალა ბილიკი"
-pronunciation = ExtResource("voice_7db38e194ecf")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_frozen_pool"
-text = "замёрзший бассейн"
-correct_answer = "გაყინული აუზი"
-pronunciation = ExtResource("voice_05f4ee430702")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_empty_lounger"
-text = "пустой лежак"
-correct_answer = "ცარიელი შეზლონგი"
-pronunciation = ExtResource("voice_33e6a600fa6a")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_wet_towel"
-text = "мокрое полотенце"
-correct_answer = "სველი პირსახოცი"
-pronunciation = ExtResource("voice_ea30347ca3b6")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_angry_tourist"
-text = "сердитый турист"
-correct_answer = "გაბრაზებული ტურისტი"
-pronunciation = ExtResource("voice_b3b35870a09f")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_yellow_parasol"
-text = "жёлтый пляжный зонт"
-correct_answer = "ყვითელი პლაჟის ქოლგა"
-pronunciation = ExtResource("voice_6929011a2e02")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_blue_slippers"
-text = "синие шлёпанцы"
-correct_answer = "ლურჯი ჩუსტები"
-pronunciation = ExtResource("voice_f437f650cfc3")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_big_hotel"
-text = "большой отель"
-correct_answer = "დიდი სასტუმრო"
-pronunciation = ExtResource("voice_b9c27e6df447")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_warm_drink"
-text = "тёплый напиток"
-correct_answer = "თბილი სასმელი"
-pronunciation = ExtResource("voice_5e3464969c0e")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_funny_walrus"
-text = "смешной морж"
-correct_answer = "სასაცილო ლომვეშაპი"
-pronunciation = ExtResource("voice_8a4a86ef4da6")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_snowy_beach"
-text = "заснеженный пляж"
-correct_answer = "დათოვლილი პლაჟი"
-pronunciation = ExtResource("voice_367f30da9a56")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.ice_adjectives_bright_wristband"
-text = "яркий браслет"
-correct_answer = "კაშკაშა სამაჯური"
-pronunciation = ExtResource("voice_ac46e9f061fc")
+id = "ka.word_7addf354aebeba81faa5"
+text = "полный"
+correct_answer = "სავსე"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_ice_adjectives"
-title = "Морозный отпуск"
+title = "Курорт: признаки"
 tags = Array[int]([10, 2, 4])
-description = "Переводи целиком фразы о туристах, зимнем пляже и отдыхе."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

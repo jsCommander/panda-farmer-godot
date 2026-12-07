@@ -2,108 +2,60 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_moon_c96a8f345716.ogg" id="voice_c96a8f345716"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_earth_c9c068f9603c.ogg" id="voice_c9c068f9603c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_rocket_4ef6e0f3d369.ogg" id="voice_4ef6e0f3d369"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_sky_d2551f90ff06.ogg" id="voice_d2551f90ff06"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_window_0dc29d86a2ff.ogg" id="voice_0dc29d86a2ff"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_orbit_6554fa8a0571.ogg" id="voice_6554fa8a0571"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_space_3e0c38b4b718.ogg" id="voice_3e0c38b4b718"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_door_closed_16d45731536e.ogg" id="voice_16d45731536e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_star_shines_bfc45ae82508.ogg" id="voice_bfc45ae82508"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_rocket_flies_bee059d63e23.ogg" id="voice_bee059d63e23"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_earth_turns_d7b00a402096.ogg" id="voice_d7b00a402096"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_moon_visible_2cbccf5d5283.ogg" id="voice_2cbccf5d5283"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_bright_star.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_distant_planet.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold_moon.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_big_rocket.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_red_planet.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_white_spacesuit.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="on_moon"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.phrase.on_moon"
-text = "на Луне"
-correct_answer = "მთვარეზე"
-pronunciation = ExtResource("voice_c96a8f345716")
+id = "ka.q_c4d59ae887b87f4caf59"
+text = "яркая звезда"
+correct_answer = "კაშკაშა ვარსკვლავი"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="on_earth"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.phrase.on_earth"
-text = "на Земле"
-correct_answer = "დედამიწაზე"
-pronunciation = ExtResource("voice_c9c068f9603c")
+id = "ka.q_2df4c716586389be73b5"
+text = "далёкая планета"
+correct_answer = "შორეული პლანეტა"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="in_rocket"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.phrase.in_rocket"
-text = "в ракете"
-correct_answer = "რაკეტაში"
-pronunciation = ExtResource("voice_4ef6e0f3d369")
+id = "ka.q_599348832b3f2fa3c5d6"
+text = "холодная луна"
+correct_answer = "ცივი მთვარე"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="in_sky"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.phrase.in_sky"
-text = "в небе"
-correct_answer = "ცაში"
-pronunciation = ExtResource("voice_d2551f90ff06")
+id = "ka.q_7ebbc28c25c71e5bb2df"
+text = "большая ракета"
+correct_answer = "დიდი რაკეტა"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="by_window"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.phrase.by_window"
-text = "у окна"
-correct_answer = "ფანჯარასთან"
-pronunciation = ExtResource("voice_0dc29d86a2ff")
+id = "ka.q_f64c56d781f0131fc027"
+text = "красная планета"
+correct_answer = "წითელი პლანეტა"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="in_orbit"]
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "ka.phrase.in_orbit"
-text = "на орбите"
-correct_answer = "ორბიტაზე"
-pronunciation = ExtResource("voice_6554fa8a0571")
-
-[sub_resource type="Resource" id="in_space"]
-script = ExtResource("question")
-id = "ka.phrase.in_space"
-text = "в космосе"
-correct_answer = "კოსმოსში"
-pronunciation = ExtResource("voice_3e0c38b4b718")
-
-[sub_resource type="Resource" id="door_closed"]
-script = ExtResource("question")
-id = "ka.phrase.door_closed"
-text = "дверь закрыта"
-correct_answer = "კარი დაკეტილია"
-pronunciation = ExtResource("voice_16d45731536e")
-
-[sub_resource type="Resource" id="star_shines"]
-script = ExtResource("question")
-id = "ka.phrase.star_shines"
-text = "звезда сияет"
-correct_answer = "ვარსკვლავი ბრწყინავს"
-pronunciation = ExtResource("voice_bfc45ae82508")
-
-[sub_resource type="Resource" id="rocket_flies"]
-script = ExtResource("question")
-id = "ka.phrase.rocket_flies"
-text = "ракета летит"
-correct_answer = "რაკეტა მიფრინავს"
-pronunciation = ExtResource("voice_bee059d63e23")
-
-[sub_resource type="Resource" id="earth_turns"]
-script = ExtResource("question")
-id = "ka.phrase.earth_turns"
-text = "Земля вращается"
-correct_answer = "დედამიწა ბრუნავს"
-pronunciation = ExtResource("voice_d7b00a402096")
-
-[sub_resource type="Resource" id="moon_visible"]
-script = ExtResource("question")
-id = "ka.phrase.moon_visible"
-text = "Луна видна"
-correct_answer = "მთვარე ჩანს"
-pronunciation = ExtResource("voice_2cbccf5d5283")
+id = "ka.q_09955c195e1d1cc7b53a"
+text = "белый скафандр"
+correct_answer = "თეთრი სკაფანდრი"
+pronunciation = ExtResource("voice_5")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_space_phrases"
-title = "Фразы в космосе"
+title = "Космос: знакомые сочетания"
 tags = Array[int]([10])
-description = "Рассказывай о полёте, планетах и звёздах. Переводи короткие фразы целиком."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("on_moon"), SubResource("on_earth"), SubResource("in_rocket"), SubResource("in_sky"), SubResource("by_window"), SubResource("in_orbit"), SubResource("in_space"), SubResource("door_closed"), SubResource("star_shines"), SubResource("rocket_flies"), SubResource("earth_turns"), SubResource("moon_visible")])
+description = "Соединяй слова из предыдущих уроков: сначала признак, затем название. Оба слова сохраняют знакомую форму."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

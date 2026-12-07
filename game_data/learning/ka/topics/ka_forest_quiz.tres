@@ -2,60 +2,60 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/tree.ogg" id="voice_tree"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/bird.ogg" id="voice_bird"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/water.ogg" id="voice_water"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/apple.ogg" id="voice_apple"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/mushroom.ogg" id="voice_mushroom"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/rabbit.ogg" id="voice_rabbit"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tree.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_bird.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_water.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_apple.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_rabbit.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_stone.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="tree"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.quiz.trunk"
 text = "У какого растения есть ствол и ветви?"
 correct_answer = "ხე"
-pronunciation = ExtResource("voice_tree")
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="bird"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "ka.quiz.feathers"
 text = "У какого животного есть перья?"
 correct_answer = "ჩიტი"
-pronunciation = ExtResource("voice_bird")
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="water"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.quiz.river"
-text = "Какая жидкость течёт в реке?"
+id = "ka.word_19dfe2be554e7fb168a6"
+text = "Как называется жидкость, которую мы пьём?"
 correct_answer = "წყალი"
-pronunciation = ExtResource("voice_water")
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="apple"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
 id = "ka.quiz.apple_tree"
 text = "Какой плод растёт на яблоне?"
 correct_answer = "ვაშლი"
-pronunciation = ExtResource("voice_apple")
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="mushroom"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.quiz.cap"
-text = "У какого лесного организма есть шляпка и ножка?"
-correct_answer = "სოკო"
-pronunciation = ExtResource("voice_mushroom")
-
-[sub_resource type="Resource" id="rabbit"]
-script = ExtResource("question")
-id = "ka.quiz.long_ears"
-text = "Какое животное с длинными ушами прыгает на задних лапах?"
+id = "ka.word_72c09ea70b2f628fccae"
+text = "Какое животное с длинными ушами любит морковку?"
 correct_answer = "კურდღელი"
-pronunciation = ExtResource("voice_rabbit")
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka.word_0673ecfd48a93d80e506"
+text = "Что твёрдое: камень или лист? Выбери название предмета."
+correct_answer = "ქვა"
+pronunciation = ExtResource("voice_5")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_forest_quiz"
-title = "Кто живёт в лесу"
+title = "Лес: вопросы"
 tags = Array[int]([10, 7, 8])
-description = "Отвечай на русские вопросы о природе. Выбирай знакомое грузинское слово."
+description = "Отвечай на русские вопросы по теме острова. Все грузинские слова уже встречались в предыдущих уроках."
 instruction = "Выбери ответ на грузинском"
-questions = Array[ExtResource("question")]([SubResource("tree"), SubResource("bird"), SubResource("water"), SubResource("apple"), SubResource("mushroom"), SubResource("rabbit")])
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

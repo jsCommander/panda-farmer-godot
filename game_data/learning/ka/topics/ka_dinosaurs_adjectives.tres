@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_big_dinosaur_d91c8bb41405.ogg" id="voice_d91c8bb41405"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_sharp_claw_ef335bec9761.ogg" id="voice_ef335bec9761"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_long_tail_04d201d8c5a1.ogg" id="voice_04d201d8c5a1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_old_bone_3d4913ca6b59.ogg" id="voice_3d4913ca6b59"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_fast_raptor_552f8d5e86ea.ogg" id="voice_552f8d5e86ea"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_young_dinosaur_722c334130a7.ogg" id="voice_722c334130a7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_thick_armor_2c90f8828f09.ogg" id="voice_2c90f8828f09"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_small_egg_410b66f031e7.ogg" id="voice_410b66f031e7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_heavy_dumbbell_dab65822e2b0.ogg" id="voice_dab65822e2b0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_strong_muscle_1b3ea012ab90.ogg" id="voice_1b3ea012ab90"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_tired_coach_d1e869f09dfa.ogg" id="voice_d1e869f09dfa"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_loud_whistle_615ace45c2f9.ogg" id="voice_615ace45c2f9"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_black_shirt_c7ee312f276d.ogg" id="voice_c7ee312f276d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_blue_headband_4c4ab1a5ae19.ogg" id="voice_4c4ab1a5ae19"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_clean_towel_94c27011cba3.ogg" id="voice_94c27011cba3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_wide_belt_5f1ef77ad657.ogg" id="voice_5f1ef77ad657"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_long.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_short.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_strong.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_sharp.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_big_dinosaur"
-text = "большой динозавр"
-correct_answer = "დიდი დინოზავრი"
-pronunciation = ExtResource("voice_d91c8bb41405")
-[sub_resource type="Resource" id="q2"]
+id = "ka.word_c343a0184da7a6186308"
+text = "длинный"
+correct_answer = "გრძელი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_sharp_claw"
-text = "острый коготь"
-correct_answer = "ბასრი ბრჭყალი"
-pronunciation = ExtResource("voice_ef335bec9761")
-[sub_resource type="Resource" id="q3"]
+id = "ka.word_ed3b916b6ae12d92ebaa"
+text = "короткий"
+correct_answer = "მოკლე"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_long_tail"
-text = "длинный хвост"
-correct_answer = "გრძელი კუდი"
-pronunciation = ExtResource("voice_04d201d8c5a1")
-[sub_resource type="Resource" id="q4"]
+id = "ka.word_c7b44b707b7b6ca08386"
+text = "сильный"
+correct_answer = "ძლიერი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_old_bone"
-text = "старая кость"
-correct_answer = "ძველი ძვალი"
-pronunciation = ExtResource("voice_3d4913ca6b59")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_fast_raptor"
-text = "быстрый раптор"
-correct_answer = "სწრაფი რაპტორი"
-pronunciation = ExtResource("voice_552f8d5e86ea")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_young_dinosaur"
-text = "молодой динозавр"
-correct_answer = "ახალგაზრდა დინოზავრი"
-pronunciation = ExtResource("voice_722c334130a7")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_thick_armor"
-text = "толстая броня"
-correct_answer = "სქელი ჯავშანი"
-pronunciation = ExtResource("voice_2c90f8828f09")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_small_egg"
-text = "маленькое яйцо"
-correct_answer = "პატარა კვერცხი"
-pronunciation = ExtResource("voice_410b66f031e7")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_heavy_dumbbell"
-text = "тяжёлая гантель"
-correct_answer = "მძიმე ჰანტელი"
-pronunciation = ExtResource("voice_dab65822e2b0")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_strong_muscle"
-text = "сильная мышца"
-correct_answer = "ძლიერი კუნთი"
-pronunciation = ExtResource("voice_1b3ea012ab90")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_tired_coach"
-text = "уставший тренер"
-correct_answer = "დაღლილი მწვრთნელი"
-pronunciation = ExtResource("voice_d1e869f09dfa")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_loud_whistle"
-text = "громкий свисток"
-correct_answer = "ხმამაღალი სასტვენი"
-pronunciation = ExtResource("voice_615ace45c2f9")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_black_shirt"
-text = "чёрная футболка"
-correct_answer = "შავი მაისური"
-pronunciation = ExtResource("voice_c7ee312f276d")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_blue_headband"
-text = "синяя повязка"
-correct_answer = "ლურჯი თავსაკრავი"
-pronunciation = ExtResource("voice_4c4ab1a5ae19")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_clean_towel"
-text = "чистое полотенце"
-correct_answer = "სუფთა პირსახოცი"
-pronunciation = ExtResource("voice_94c27011cba3")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.dinosaurs_adjectives_wide_belt"
-text = "широкий пояс"
-correct_answer = "ფართო ქამარი"
-pronunciation = ExtResource("voice_5f1ef77ad657")
+id = "ka.word_4da2eeda7083777a4a59"
+text = "острый"
+correct_answer = "ბასრი"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_dinosaurs_adjectives"
-title = "Бицепсы, рога и штанги"
+title = "Динозавры: признаки"
 tags = Array[int]([10, 2, 4])
-description = "Переводи целиком короткие фразы о динозаврах и качалке."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

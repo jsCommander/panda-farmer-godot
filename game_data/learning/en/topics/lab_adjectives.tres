@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_hot_flask_504da3d2582f.ogg" id="voice_504da3d2582f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_cold_sample_9ad09e1cb39b.ogg" id="voice_9ad09e1cb39b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/broken_test_tube_4eea3353a3b3.ogg" id="voice_4eea3353a3b3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_wet_floor_fad1a03a4aef.ogg" id="voice_fad1a03a4aef"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dry_gloves_a76c629a1717.ogg" id="voice_a76c629a1717"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_closed_container_9e17a94f859b.ogg" id="voice_9e17a94f859b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_open_door_6209215f665a.ogg" id="voice_6209215f665a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/clean_safety_goggles_9b2e6c2ddcba.ogg" id="voice_9b2e6c2ddcba"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dirty_lab_coat_a98cb178fad4.ogg" id="voice_a98cb178fad4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_empty_flask_d320c0f0cc2c.ogg" id="voice_d320c0f0cc2c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_full_container_08b2544dc0ae.ogg" id="voice_08b2544dc0ae"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dangerous_experiment_f13d7ce2960c.ogg" id="voice_f13d7ce2960c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_safe_distance_4398b23833b5.ogg" id="voice_4398b23833b5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_unknown_substance_449ef9343cc4.ogg" id="voice_449ef9343cc4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_clear_instruction_4dcb3c7ac119.ogg" id="voice_4dcb3c7ac119"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_loud_alarm_d176c48f0b49.ogg" id="voice_d176c48f0b49"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_open.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_closed.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_safe.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dangerous.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "lab_adjectives_hot_flask"
-text = "горячая колба"
-correct_answer = "a hot flask"
-pronunciation = ExtResource("voice_504da3d2582f")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_open_adjectives"
+text = "открытый"
+correct_answer = "open"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "lab_adjectives_cold_sample"
-text = "холодный образец"
-correct_answer = "a cold sample"
-pronunciation = ExtResource("voice_9ad09e1cb39b")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_closed_adjectives"
+text = "закрытый"
+correct_answer = "closed"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "lab_adjectives_broken_tube"
-text = "разбитая пробирка"
-correct_answer = "broken test tube"
-pronunciation = ExtResource("voice_4eea3353a3b3")
-[sub_resource type="Resource" id="q4"]
+id = "en.word_safe_adjectives"
+text = "безопасный"
+correct_answer = "safe"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "lab_adjectives_wet_floor"
-text = "мокрый пол"
-correct_answer = "a wet floor"
-pronunciation = ExtResource("voice_fad1a03a4aef")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "lab_adjectives_dry_gloves"
-text = "сухие перчатки"
-correct_answer = "dry gloves"
-pronunciation = ExtResource("voice_a76c629a1717")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "lab_adjectives_closed_container"
-text = "закрытый контейнер"
-correct_answer = "a closed container"
-pronunciation = ExtResource("voice_9e17a94f859b")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "lab_adjectives_open_door"
-text = "открытая дверь"
-correct_answer = "an open door"
-pronunciation = ExtResource("voice_6209215f665a")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "lab_adjectives_clean_goggles"
-text = "чистые защитные очки"
-correct_answer = "clean safety goggles"
-pronunciation = ExtResource("voice_9b2e6c2ddcba")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "lab_adjectives_dirty_coat"
-text = "грязный халат"
-correct_answer = "dirty lab coat"
-pronunciation = ExtResource("voice_a98cb178fad4")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "lab_adjectives_empty_flask"
-text = "пустая колба"
-correct_answer = "an empty flask"
-pronunciation = ExtResource("voice_d320c0f0cc2c")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "lab_adjectives_full_container"
-text = "полный контейнер"
-correct_answer = "a full container"
-pronunciation = ExtResource("voice_08b2544dc0ae")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "lab_adjectives_dangerous_experiment"
-text = "опасный эксперимент"
-correct_answer = "a dangerous experiment"
-pronunciation = ExtResource("voice_f13d7ce2960c")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "lab_adjectives_safe_distance"
-text = "безопасное расстояние"
-correct_answer = "a safe distance"
-pronunciation = ExtResource("voice_4398b23833b5")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "lab_adjectives_unknown_substance"
-text = "неизвестное вещество"
-correct_answer = "an unknown substance"
-pronunciation = ExtResource("voice_449ef9343cc4")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "lab_adjectives_clear_instruction"
-text = "понятная инструкция"
-correct_answer = "a clear instruction"
-pronunciation = ExtResource("voice_4dcb3c7ac119")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "lab_adjectives_loud_alarm"
-text = "громкая тревога"
-correct_answer = "a loud alarm"
-pronunciation = ExtResource("voice_d176c48f0b49")
+id = "en.word_dangerous_adjectives"
+text = "опасный"
+correct_answer = "dangerous"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "lab_adjectives"
 title = "Осторожно, горячее!"
 tags = Array[int]([0, 2])
-description = "Переводи целые фразы о состоянии предметов: горячая колба, мокрый пол, закрытый контейнер. Цвет не доказывает безопасность."
-instruction = "Переведи всю фразу на английский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

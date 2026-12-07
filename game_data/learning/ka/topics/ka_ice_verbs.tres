@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_freeze_66b9903e49d5.ogg" id="voice_66b9903e49d5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_quiz_melting_e3f52ee0d5fe.ogg" id="voice_e3f52ee0d5fe"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_shiver_8cd205ab7702.ogg" id="voice_8cd205ab7702"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_slide_5793eedfb44c.ogg" id="voice_5793eedfb44c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_drink_9d628a605f98.ogg" id="voice_9d628a605f98"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_take_selfie_b426512dd794.ogg" id="voice_b426512dd794"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_book_room_e4654ab55a7a.ogg" id="voice_e4654ab55a7a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_pack_bag_41e7e4404700.ogg" id="voice_41e7e4404700"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_wear_sunglasses_7854e63260fc.ogg" id="voice_7854e63260fc"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_carry_towel_d46f73a0e72f.ogg" id="voice_d46f73a0e72f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_open_parasol_685ed23eb857.ogg" id="voice_685ed23eb857"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_write_review_d8035d3b84cb.ogg" id="voice_d8035d3b84cb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_rest_pool_126aaf0ed6c6.ogg" id="voice_126aaf0ed6c6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_call_lifeguard_0ff45871e6ce.ogg" id="voice_0ff45871e6ce"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_walk_beach_d8c44f1336ce.ogg" id="voice_d8c44f1336ce"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_verbs_visit_hotel_d1879de87fd3.ogg" id="voice_d1879de87fd3"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_freeze.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_melt.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_shiver.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_slide.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.ice_verbs_freeze"
 text = "замерзать"
 correct_answer = "გაყინვა"
-pronunciation = ExtResource("voice_66b9903e49d5")
-[sub_resource type="Resource" id="q2"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "ka.ice_verbs_melt"
 text = "таять"
 correct_answer = "დნობა"
-pronunciation = ExtResource("voice_e3f52ee0d5fe")
-[sub_resource type="Resource" id="q3"]
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "ka.ice_verbs_shiver"
 text = "дрожать"
 correct_answer = "კანკალი"
-pronunciation = ExtResource("voice_8cd205ab7702")
-[sub_resource type="Resource" id="q4"]
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
 id = "ka.ice_verbs_slide"
 text = "скользить"
 correct_answer = "სრიალი"
-pronunciation = ExtResource("voice_5793eedfb44c")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.ice_verbs_drink"
-text = "пить тёплый чай"
-correct_answer = "თბილი ჩაის დალევა"
-pronunciation = ExtResource("voice_9d628a605f98")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.ice_verbs_take_selfie"
-text = "сделать селфи"
-correct_answer = "სელფის გადაღება"
-pronunciation = ExtResource("voice_b426512dd794")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.ice_verbs_book_room"
-text = "забронировать номер"
-correct_answer = "ნომრის დაჯავშნა"
-pronunciation = ExtResource("voice_e4654ab55a7a")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.ice_verbs_pack_bag"
-text = "собрать сумку"
-correct_answer = "ჩანთის ჩალაგება"
-pronunciation = ExtResource("voice_41e7e4404700")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.ice_verbs_wear_sunglasses"
-text = "надеть солнцезащитные очки"
-correct_answer = "მზის სათვალის გაკეთება"
-pronunciation = ExtResource("voice_7854e63260fc")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.ice_verbs_carry_towel"
-text = "нести полотенце"
-correct_answer = "პირსახოცის ტარება"
-pronunciation = ExtResource("voice_d46f73a0e72f")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.ice_verbs_open_parasol"
-text = "раскрыть пляжный зонт"
-correct_answer = "პლაჟის ქოლგის გაშლა"
-pronunciation = ExtResource("voice_685ed23eb857")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.ice_verbs_write_review"
-text = "написать отзыв"
-correct_answer = "შეფასების დაწერა"
-pronunciation = ExtResource("voice_d8035d3b84cb")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.ice_verbs_rest_pool"
-text = "отдыхать у бассейна"
-correct_answer = "აუზთან დასვენება"
-pronunciation = ExtResource("voice_126aaf0ed6c6")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.ice_verbs_call_lifeguard"
-text = "позвать спасателя"
-correct_answer = "მაშველის დაძახება"
-pronunciation = ExtResource("voice_0ff45871e6ce")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.ice_verbs_walk_beach"
-text = "гулять по пляжу"
-correct_answer = "პლაჟზე სეირნობა"
-pronunciation = ExtResource("voice_d8c44f1336ce")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.ice_verbs_visit_hotel"
-text = "посетить отель"
-correct_answer = "სასტუმროს მონახულება"
-pronunciation = ExtResource("voice_d1879de87fd3")
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_ice_verbs"
-title = "Отдыхаем на льду"
+title = "Курорт: действия"
 tags = Array[int]([10, 3, 4])
-description = "Переводи действия отдыхающих и короткие фразы о зимнем отпуске."
-instruction = "Переведи на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова для действий. Переводи одно действие, без местоимений, команд и предложений."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

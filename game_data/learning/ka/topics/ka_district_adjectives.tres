@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_calm_guy_e19206e7a137.ogg" id="voice_e19206e7a137"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_local_buddy_aac55df8efdb.ogg" id="voice_aac55df8efdb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_cool_outfit_7ff2bc0ff751.ogg" id="voice_7ff2bc0ff751"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_quick_buddy_6b14fb593e40.ogg" id="voice_6b14fb593e40"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_strong_guy_681428c499c8.ogg" id="voice_681428c499c8"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_noisy_group_84befc78332e.ogg" id="voice_84befc78332e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_quiet_yard_275920633c20.ogg" id="voice_275920633c20"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_gray_house_f0fe80514c03.ogg" id="voice_f0fe80514c03"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_cold_bench_5699e130b483.ogg" id="voice_5699e130b483"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_wet_sneakers_97af5601608d.ogg" id="voice_97af5601608d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_dirty_sweatpants_4e485482d8bd.ogg" id="voice_4e485482d8bd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_clean_tracksuit_6f5cd7b2d326.ogg" id="voice_6f5cd7b2d326"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_old_garage_045f7972c5f6.ogg" id="voice_045f7972c5f6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_new_cap_4e9da180e890.ogg" id="voice_4e9da180e890"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_warm_earflap_hat_6f328238fd50.ogg" id="voice_6f328238fd50"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_adj_slippery_path_7db38e194ecf.ogg" id="voice_7db38e194ecf"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_gray.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_clean.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dirty.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_calm.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.district_adj_calm_guy"
-text = "спокойный пацан"
-correct_answer = "მშვიდი ბიჭი"
-pronunciation = ExtResource("voice_e19206e7a137")
-[sub_resource type="Resource" id="q2"]
+id = "ka.word_6bd36d69a4e47938af69"
+text = "серый"
+correct_answer = "ნაცრისფერი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.district_adj_local_buddy"
-text = "местный кореш"
-correct_answer = "ადგილობრივი ძმაკაცი"
-pronunciation = ExtResource("voice_aac55df8efdb")
-[sub_resource type="Resource" id="q3"]
+id = "ka.word_9c48de5c3ab46f604c41"
+text = "чистый"
+correct_answer = "სუფთა"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.district_adj_cool_outfit"
-text = "крутой прикид"
-correct_answer = "მაგარი ჩაცმულობა"
-pronunciation = ExtResource("voice_7ff2bc0ff751")
-[sub_resource type="Resource" id="q4"]
+id = "ka.word_c42e39b7be6e9a763bfb"
+text = "грязный"
+correct_answer = "ჭუჭყიანი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.district_adj_quick_buddy"
-text = "шустрый кореш"
-correct_answer = "სწრაფი ძმაკაცი"
-pronunciation = ExtResource("voice_6b14fb593e40")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.district_adj_strong_guy"
-text = "крепкий пацан"
-correct_answer = "ძლიერი ბიჭი"
-pronunciation = ExtResource("voice_681428c499c8")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.district_adj_noisy_group"
-text = "шумная компания"
-correct_answer = "ხმაურიანი კომპანია"
-pronunciation = ExtResource("voice_84befc78332e")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.district_adj_quiet_yard"
-text = "тихий двор"
-correct_answer = "წყნარი ეზო"
-pronunciation = ExtResource("voice_275920633c20")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.district_adj_gray_house"
-text = "серый дом"
-correct_answer = "ნაცრისფერი სახლი"
-pronunciation = ExtResource("voice_f0fe80514c03")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.district_adj_cold_bench"
-text = "холодная лавка"
-correct_answer = "ცივი სკამი"
-pronunciation = ExtResource("voice_5699e130b483")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.district_adj_wet_sneakers"
-text = "мокрые кроссы"
-correct_answer = "სველი ბოტასები"
-pronunciation = ExtResource("voice_97af5601608d")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.district_adj_dirty_sweatpants"
-text = "грязные штаны"
-correct_answer = "ჭუჭყიანი შარვალი"
-pronunciation = ExtResource("voice_4e485482d8bd")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.district_adj_clean_tracksuit"
-text = "чистый костюм"
-correct_answer = "სუფთა კოსტიუმი"
-pronunciation = ExtResource("voice_6f5cd7b2d326")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.district_adj_old_garage"
-text = "старый гараж"
-correct_answer = "ძველი ავტოფარეხი"
-pronunciation = ExtResource("voice_045f7972c5f6")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.district_adj_new_cap"
-text = "новая кепка"
-correct_answer = "ახალი კეპი"
-pronunciation = ExtResource("voice_4e9da180e890")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.district_adj_warm_earflap_hat"
-text = "тёплая ушанка"
-correct_answer = "თბილი ყურებიანი ქუდი"
-pronunciation = ExtResource("voice_6f328238fd50")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.district_adj_slippery_path"
-text = "скользкая дорожка"
-correct_answer = "სრიალა ბილიკი"
-pronunciation = ExtResource("voice_7db38e194ecf")
+id = "ka.word_0b3ca6cf0bb925a494fb"
+text = "спокойный"
+correct_answer = "მშვიდი"
+pronunciation = ExtResource("voice_3")
+
 [resource]
 script = ExtResource("topic")
 id = "ka_district_adjectives"
-title = "Ровный разговор"
+title = "Район: признаки"
 tags = Array[int]([10, 2])
-description = "Переводи целые фразы о дворе и компании: спокойный пацан, крутой прикид, мокрые кроссы и тёплая ушанка."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

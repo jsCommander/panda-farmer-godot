@@ -1,141 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_adjectives_long_tail_04d201d8c5a1.ogg" id="voice_04d201d8c5a1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ba7474ca07f65f578c6c_aaa00562f631.ogg" id="voice_aaa00562f631"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_968620c1e62343056d80_ddc3199ba568.ogg" id="voice_ddc3199ba568"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_786948cfed490cef5c04_cb947f9eb8c6.ogg" id="voice_cb947f9eb8c6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_27bacc2ddb397a89bef5_7a560d0aaccc.ogg" id="voice_7a560d0aaccc"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_942d383ba64d01b51f13_eb93fa4b48ff.ogg" id="voice_eb93fa4b48ff"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_bdfc260e1ec66d7fd985_8f7de5f9f7b2.ogg" id="voice_8f7de5f9f7b2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/cold_water.ogg" id="voice_36b9c5f3c1c1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f571472b2bf4b8ba2f1b_d528485728e0.ogg" id="voice_d528485728e0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_e5953582d54b777174d9_91caf7f4d9b5.ogg" id="voice_91caf7f4d9b5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_cc4511f13f0bc0c3f95a_1aeba0068a57.ogg" id="voice_1aeba0068a57"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ddcc7e33ebe9e3d01e2f_2d61927f4b8e.ogg" id="voice_2d61927f4b8e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c1251186baca60c9e96b_82ac5b5326f1.ogg" id="voice_82ac5b5326f1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1430cdfe6d3dd9e21727_986c67488307.ogg" id="voice_986c67488307"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_c76ed44acf1b10a51140_b2b97762ec84.ogg" id="voice_b2b97762ec84"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_e23e52ed7a545a9cb6c7_c467a8e25f34.ogg" id="voice_c467a8e25f34"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_blue.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_white.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_warm.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold.ogg" id="voice_3"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
-id = "ka.q_9e2edc8e7dd31778a084"
-text = "длинный хвост"
-correct_answer = "გრძელი კუდი"
-pronunciation = ExtResource("voice_04d201d8c5a1")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka.word_5d2d1169c33b73353438"
+text = "синий"
+correct_answer = "ლურჯი"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
-id = "ka.q_ba7474ca07f65f578c6c"
-text = "короткий хвост"
-correct_answer = "მოკლე კუდი"
-pronunciation = ExtResource("voice_aaa00562f631")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka.word_70c0a4bf8860a8f8cc29"
+text = "белый"
+correct_answer = "თეთრი"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
-id = "ka.q_968620c1e62343056d80"
-text = "глубокое море"
-correct_answer = "ღრმა ზღვა"
-pronunciation = ExtResource("voice_ddc3199ba568")
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka.word_03a7d88c3599f5db2c95"
+text = "тёплый"
+correct_answer = "თბილი"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
-id = "ka.q_786948cfed490cef5c04"
-text = "мелкая вода"
-correct_answer = "მარჩხი წყალი"
-pronunciation = ExtResource("voice_cb947f9eb8c6")
-
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-id = "ka.q_27bacc2ddb397a89bef5"
-text = "синее море"
-correct_answer = "ლურჯი ზღვა"
-pronunciation = ExtResource("voice_7a560d0aaccc")
-
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-id = "ka.q_942d383ba64d01b51f13"
-text = "маленькая рыба"
-correct_answer = "პატარა თევზი"
-pronunciation = ExtResource("voice_eb93fa4b48ff")
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-id = "ka.q_bdfc260e1ec66d7fd985"
-text = "большой кит"
-correct_answer = "დიდი ვეშაპი"
-pronunciation = ExtResource("voice_8f7de5f9f7b2")
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-id = "ka.q_dbd00ce47b858038e732"
-text = "холодная вода"
-correct_answer = "ცივი წყალი"
-pronunciation = ExtResource("voice_36b9c5f3c1c1")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "ka.q_f571472b2bf4b8ba2f1b"
-text = "солёная вода"
-correct_answer = "მარილიანი წყალი"
-pronunciation = ExtResource("voice_d528485728e0")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "ka.q_e5953582d54b777174d9"
-text = "белый песок"
-correct_answer = "თეთრი ქვიშა"
-pronunciation = ExtResource("voice_91caf7f4d9b5")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "ka.q_cc4511f13f0bc0c3f95a"
-text = "тёплое море"
-correct_answer = "თბილი ზღვა"
-pronunciation = ExtResource("voice_1aeba0068a57")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-id = "ka.q_ddcc7e33ebe9e3d01e2f"
-text = "быстрый дельфин"
-correct_answer = "სწრაფი დელფინი"
-pronunciation = ExtResource("voice_2d61927f4b8e")
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "ka.q_c1251186baca60c9e96b"
-text = "медленная черепаха"
-correct_answer = "ნელი კუ"
-pronunciation = ExtResource("voice_82ac5b5326f1")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "ka.q_1430cdfe6d3dd9e21727"
-text = "мокрая ракушка"
-correct_answer = "სველი ნიჟარა"
-pronunciation = ExtResource("voice_986c67488307")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "ka.q_c76ed44acf1b10a51140"
-text = "сухой пляж"
-correct_answer = "მშრალი პლაჟი"
-pronunciation = ExtResource("voice_b2b97762ec84")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "ka.q_e23e52ed7a545a9cb6c7"
-text = "тихое море"
-correct_answer = "მშვიდი ზღვა"
-pronunciation = ExtResource("voice_c467a8e25f34")
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka.word_930900ec0f18963446fa"
+text = "холодный"
+correct_answer = "ცივი"
+pronunciation = ExtResource("voice_3")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "ka_ocean_adjectives"
-title = "В глубине"
+title = "Море: признаки"
 tags = Array[int]([10, 2])
-description = "Учи грузинские описания длины, глубины, размера и температуры: длинный хвост, глубокое море, холодная вода. Переводи с русского."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

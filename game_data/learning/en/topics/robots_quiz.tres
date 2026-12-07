@@ -1,141 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_magnet_40dd777e6401.ogg" id="voice_40dd777e6401"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wheels_20a3acf7bed9.ogg" id="voice_20a3acf7bed9"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_battery_e1553904955a.ogg" id="voice_e1553904955a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/rotation_0207de536179.ogg" id="voice_0207de536179"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_ruler_9fb0eece70bd.ogg" id="voice_9fb0eece70bd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_electric_circuit_f50ef7d56d13.ogg" id="voice_f50ef7d56d13"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/to_measure_light_17b6766a2b9c.ogg" id="voice_17b6766a2b9c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/turn_off_power_889f0ce53c6b.ogg" id="voice_889f0ce53c6b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_screwdriver_e054f4c13a83.ogg" id="voice_e054f4c13a83"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gloves_75034ecaa9ec.ogg" id="voice_75034ecaa9ec"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/green_7a9341455f9e.ogg" id="voice_7a9341455f9e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/red_c9f12e7078e2.ogg" id="voice_c9f12e7078e2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_clock_06d8e202a6ba.ogg" id="voice_06d8e202a6ba"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_hammer_5bb575af9f3c.ogg" id="voice_5bb575af9f3c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/scissors_399f07c8733d.ogg" id="voice_399f07c8733d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_helmet_45b458fa47ff.ogg" id="voice_45b458fa47ff"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_robot.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_wheel.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_button.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_box.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_lamp.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_key.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
-id = "q_8fe82a389816a55246c4"
-text = "Что притягивает железные скрепки?"
-correct_answer = "A magnet"
-pronunciation = ExtResource("voice_40dd777e6401")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "en.word_robot_quiz"
+text = "Кто собирает детали вместо человека?"
+correct_answer = "robot"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
-id = "q_6da63ada5c64bea7ee02"
-text = "Что помогает тележке катиться?"
-correct_answer = "Wheels"
-pronunciation = ExtResource("voice_20a3acf7bed9")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "en.word_wheel_quiz"
+text = "Какая круглая деталь помогает тележке катиться?"
+correct_answer = "wheel"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
-id = "q_ba9b883f3cb0c697f17b"
-text = "Что даёт лампе электрическую энергию?"
-correct_answer = "A battery"
-pronunciation = ExtResource("voice_e1553904955a")
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "en.word_button_quiz"
+text = "Что нажимают для запуска машины?"
+correct_answer = "button"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
-id = "q_fa877f3342eee0ee9541"
-text = "Что передают сцепленные шестерёнки?"
-correct_answer = "Rotation"
-pronunciation = ExtResource("voice_0207de536179")
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "en.word_box_quiz"
+text = "В каком предмете хранят детали?"
+correct_answer = "box"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-id = "q_8d1eb6d2a018ef027af7"
-text = "Чем измеряют длину детали?"
-correct_answer = "A ruler"
-pronunciation = ExtResource("voice_9fb0eece70bd")
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "en.word_lamp_quiz"
+text = "Какой предмет освещает тёмную мастерскую?"
+correct_answer = "lamp"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-id = "q_ef32903185d83391b117"
-text = "Как называется путь электрического тока?"
-correct_answer = "An electric circuit"
-pronunciation = ExtResource("voice_f50ef7d56d13")
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-id = "q_1e610a47ceef2355bf77"
-text = "Для чего роботу нужен датчик света?"
-correct_answer = "To measure light"
-pronunciation = ExtResource("voice_17b6766a2b9c")
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-id = "q_2895aab9ef0e5c14007b"
-text = "Что нужно сделать перед ремонтом прибора?"
-correct_answer = "Turn off power"
-pronunciation = ExtResource("voice_889f0ce53c6b")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "q_a6db6c3a5998c36ee291"
-text = "Чем закручивают винт?"
-correct_answer = "A screwdriver"
-pronunciation = ExtResource("voice_e054f4c13a83")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "q_e69056f2044d79495da8"
-text = "Что защищает руки во время работы?"
-correct_answer = "Gloves"
-pronunciation = ExtResource("voice_75034ecaa9ec")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "q_ed6af05c9a41e2602042"
-text = "Какой свет светофора разрешает идти?"
-correct_answer = "Green"
-pronunciation = ExtResource("voice_7a9341455f9e")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-id = "q_21860723b74086e1fac4"
-text = "Какой свет светофора велит остановиться?"
-correct_answer = "Red"
-pronunciation = ExtResource("voice_c9f12e7078e2")
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "q_58323d4749d33171bd62"
-text = "Что показывает время?"
-correct_answer = "A clock"
-pronunciation = ExtResource("voice_06d8e202a6ba")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "q_3a0903f0df979201e5f0"
-text = "Какой инструмент помогает забить гвоздь?"
-correct_answer = "A hammer"
-pronunciation = ExtResource("voice_5bb575af9f3c")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "q_d5ed292b2dbf4ac34ef5"
-text = "Чем разрезают бумагу?"
-correct_answer = "Scissors"
-pronunciation = ExtResource("voice_399f07c8733d")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "q_a0c0fd98d7b9d04df04e"
-text = "Что надевают на голову для защиты на стройке?"
-correct_answer = "A helmet"
-pronunciation = ExtResource("voice_45b458fa47ff")
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "en.word_key_quiz"
+text = "Как называется предмет, которым открывают замок?"
+correct_answer = "key"
+pronunciation = ExtResource("voice_5")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "robots_quiz"
 title = "Как это работает"
 tags = Array[int]([0, 7, 8])
-description = "Узнавай, как работают магниты, колёса, шестерёнки и электрические приборы. Выбирай ответ на английском."
-instruction = "Выбери ответ на английском"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+description = "Отвечай на русские вопросы знакомыми английскими словами из предыдущих уроков. Новых слов и форм здесь нет."
+instruction = "Выбери знакомое английское слово"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

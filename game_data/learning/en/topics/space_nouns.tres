@@ -1,141 +1,77 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/rocket_d1a7f7c2c9b0.ogg" id="voice_d1a7f7c2c9b0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/star_0e85715454b1.ogg" id="voice_0e85715454b1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/moon_4ade5f841ccf.ogg" id="voice_4ade5f841ccf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/planet_04432fb454e8.ogg" id="voice_04432fb454e8"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/astronaut_30483e6ad1cc.ogg" id="voice_30483e6ad1cc"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sun_37be339b7445.ogg" id="voice_37be339b7445"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/earth_868cc2c77f56.ogg" id="voice_868cc2c77f56"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/space_86870984c583.ogg" id="voice_86870984c583"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/comet_516e870f10b7.ogg" id="voice_516e870f10b7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/satellite_02550dacd060.ogg" id="voice_02550dacd060"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/telescope_7ebb9e8f0c55.ogg" id="voice_7ebb9e8f0c55"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/spacesuit_199e5e0c4bcf.ogg" id="voice_199e5e0c4bcf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crater_01c7a04dee2f.ogg" id="voice_01c7a04dee2f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/orbit_7b73092155a0.ogg" id="voice_7b73092155a0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/meteorite_41fa16078dfa.ogg" id="voice_41fa16078dfa"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/spaceship_d3db084e6574.ogg" id="voice_d3db084e6574"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_rocket.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_star.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_moon.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_planet.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sun.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_earth.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_spacesuit.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_telescope.ogg" id="voice_7"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
 id = "q_0e2b2aa829cd8fa82166"
 text = "ракета"
 correct_answer = "rocket"
-pronunciation = ExtResource("voice_d1a7f7c2c9b0")
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
 id = "q_cb6c3c7085fc80760c47"
 text = "звезда"
 correct_answer = "star"
-pronunciation = ExtResource("voice_0e85715454b1")
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
 id = "moon"
 text = "луна"
 correct_answer = "moon"
-pronunciation = ExtResource("voice_4ade5f841ccf")
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
 id = "q_6e355c05b2fe65f99ce8"
 text = "планета"
 correct_answer = "planet"
-pronunciation = ExtResource("voice_04432fb454e8")
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-id = "q_70d54bce142452cedeb9"
-text = "космонавт"
-correct_answer = "astronaut"
-pronunciation = ExtResource("voice_30483e6ad1cc")
-
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
 id = "q_b294aeff23444b743477"
 text = "Солнце"
 correct_answer = "Sun"
-pronunciation = ExtResource("voice_37be339b7445")
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
 id = "q_df942bee9e48ab95b1f9"
 text = "Земля"
 correct_answer = "Earth"
-pronunciation = ExtResource("voice_868cc2c77f56")
+pronunciation = ExtResource("voice_5")
 
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-id = "q_2f3cd5415d6900fb2af8"
-text = "космос"
-correct_answer = "space"
-pronunciation = ExtResource("voice_86870984c583")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "q_3af299050e14dbe927d8"
-text = "комета"
-correct_answer = "comet"
-pronunciation = ExtResource("voice_516e870f10b7")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "q_893c9b31bfa4722ad9cf"
-text = "спутник"
-correct_answer = "satellite"
-pronunciation = ExtResource("voice_02550dacd060")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "q_53fdf72a192021c64c69"
-text = "телескоп"
-correct_answer = "telescope"
-pronunciation = ExtResource("voice_7ebb9e8f0c55")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
 id = "q_58de4483650a8e3c2e8f"
 text = "скафандр"
 correct_answer = "spacesuit"
-pronunciation = ExtResource("voice_199e5e0c4bcf")
+pronunciation = ExtResource("voice_6")
 
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "q_6c886737d0ffc0da8442"
-text = "кратер"
-correct_answer = "crater"
-pronunciation = ExtResource("voice_01c7a04dee2f")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "q_157109954cadcc0da9dc"
-text = "орбита"
-correct_answer = "orbit"
-pronunciation = ExtResource("voice_7b73092155a0")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "q_c288e0ee2b3ded81d862"
-text = "метеорит"
-correct_answer = "meteorite"
-pronunciation = ExtResource("voice_41fa16078dfa")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "q_8aab28e4a97064bac7e3"
-text = "космический корабль"
-correct_answer = "spaceship"
-pronunciation = ExtResource("voice_d3db084e6574")
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "q_53fdf72a192021c64c69"
+text = "телескоп"
+correct_answer = "telescope"
+pronunciation = ExtResource("voice_7")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "space_nouns"
 title = "Космодром"
 tags = Array[int]([0, 1])
-description = "Учи английские названия космических объектов и участников полёта: ракета, звезда, планета, космонавт. Переводи с русского."
-instruction = "Найди перевод"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+description = "Учи небольшой набор названий. Эти слова понадобятся в следующих уроках; каждый ответ — одно слово."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

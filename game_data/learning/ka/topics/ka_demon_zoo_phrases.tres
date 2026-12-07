@@ -2,108 +2,60 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_enclosure_d77f7b226e2b.ogg" id="voice_d77f7b226e2b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_behind_fence_af2a65dce9bc.ogg" id="voice_af2a65dce9bc"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_cave_4c443080e5c3.ogg" id="voice_4c443080e5c3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_bridge_0d9075200b14.ogg" id="voice_0d9075200b14"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_pond_35e523c86303.ogg" id="voice_35e523c86303"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_sign_174262e89b5d.ogg" id="voice_174262e89b5d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_gate_0a68ed0cb4c1.ogg" id="voice_0a68ed0cb4c1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_wing_6805c216bcbe.ogg" id="voice_6805c216bcbe"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_keeper_arrived_e0c74578db20.ogg" id="voice_e0c74578db20"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_gate_locked_4adcd04010c6.ogg" id="voice_4adcd04010c6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_demon_sleeps_0a8883689159.ogg" id="voice_0a8883689159"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_mimic_hides_6c9291aec252.ogg" id="voice_6c9291aec252"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_horned_dinosaur.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_toothy_dinosaur.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_winged_bird.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_sleeping_keeper.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_long_tentacle.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_sharp_tooth.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="in_enclosure"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.phrase.in_enclosure"
-text = "в вольере"
-correct_answer = "ვოლიერში"
-pronunciation = ExtResource("voice_d77f7b226e2b")
+id = "ka.word_c7ef050384b51d0939b9"
+text = "рогатый динозавр"
+correct_answer = "რქიანი დინოზავრი"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="behind_fence"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.phrase.behind_fence"
-text = "за забором"
-correct_answer = "ღობის უკან"
-pronunciation = ExtResource("voice_af2a65dce9bc")
+id = "ka.word_a7605c9be8b0537e3523"
+text = "зубастый динозавр"
+correct_answer = "კბილებიანი დინოზავრი"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="by_cave"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.phrase.by_cave"
-text = "у пещеры"
-correct_answer = "მღვიმესთან"
-pronunciation = ExtResource("voice_4c443080e5c3")
+id = "ka.word_6459c593390a3b507055"
+text = "крылатая птица"
+correct_answer = "ფრთიანი ჩიტი"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="on_bridge"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.phrase.on_bridge"
-text = "на мосту"
-correct_answer = "ხიდზე"
-pronunciation = ExtResource("voice_0d9075200b14")
+id = "ka.word_ea59629999122e1cadae"
+text = "спящий смотритель"
+correct_answer = "მძინარე მომვლელი"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="in_pond"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.phrase.in_pond"
-text = "в пруду"
-correct_answer = "გუბურაში"
-pronunciation = ExtResource("voice_35e523c86303")
+id = "ka.word_8dc66d5033f78100d4b7"
+text = "длинное щупальце"
+correct_answer = "გრძელი საცეცი"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="on_sign"]
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "ka.phrase.on_sign"
-text = "на табличке"
-correct_answer = "აბრაზე"
-pronunciation = ExtResource("voice_174262e89b5d")
-
-[sub_resource type="Resource" id="by_gate"]
-script = ExtResource("question")
-id = "ka.phrase.by_gate"
-text = "у ворот"
-correct_answer = "ჭიშკართან"
-pronunciation = ExtResource("voice_0a68ed0cb4c1")
-
-[sub_resource type="Resource" id="under_wing"]
-script = ExtResource("question")
-id = "ka.phrase.under_wing"
-text = "под крылом"
-correct_answer = "ფრთის ქვეშ"
-pronunciation = ExtResource("voice_6805c216bcbe")
-
-[sub_resource type="Resource" id="keeper_arrived"]
-script = ExtResource("question")
-id = "ka.phrase.keeper_arrived"
-text = "смотритель пришёл"
-correct_answer = "მომვლელი მოვიდა"
-pronunciation = ExtResource("voice_e0c74578db20")
-
-[sub_resource type="Resource" id="gate_locked"]
-script = ExtResource("question")
-id = "ka.phrase.gate_locked"
-text = "ворота заперты"
-correct_answer = "ჭიშკარი ჩაკეტილია"
-pronunciation = ExtResource("voice_4adcd04010c6")
-
-[sub_resource type="Resource" id="demon_sleeps"]
-script = ExtResource("question")
-id = "ka.phrase.demon_sleeps"
-text = "демон спит"
-correct_answer = "დემონს სძინავს"
-pronunciation = ExtResource("voice_0a8883689159")
-
-[sub_resource type="Resource" id="mimic_hides"]
-script = ExtResource("question")
-id = "ka.phrase.mimic_hides"
-text = "мимик прячется"
-correct_answer = "მიმიკი იმალება"
-pronunciation = ExtResource("voice_6c9291aec252")
+id = "ka.demon_zoo_adjectives_sharp"
+text = "острый зуб"
+correct_answer = "ბასრი კბილი"
+pronunciation = ExtResource("voice_5")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_demon_zoo_phrases"
-title = "Фразы в зоопарке"
+title = "Зоопарк: знакомые сочетания"
 tags = Array[int]([10])
-description = "Рассказывай о вольерах, смотрителе и сказочных обитателях. Переводи короткие фразы целиком."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("in_enclosure"), SubResource("behind_fence"), SubResource("by_cave"), SubResource("on_bridge"), SubResource("in_pond"), SubResource("on_sign"), SubResource("by_gate"), SubResource("under_wing"), SubResource("keeper_arrived"), SubResource("gate_locked"), SubResource("demon_sleeps"), SubResource("mimic_hides")])
+description = "Соединяй слова из предыдущих уроков: сначала признак, затем название. Оба слова сохраняют знакомую форму."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

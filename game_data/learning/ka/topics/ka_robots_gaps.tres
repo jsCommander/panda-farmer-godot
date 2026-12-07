@@ -1,141 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f087ec542dacd8c5d6a5_cd10b0f066ff.ogg" id="voice_cd10b0f066ff"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_963443b6db0a3816f546_ac98d0d01f2a.ogg" id="voice_ac98d0d01f2a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_door_81336acbe67f.ogg" id="voice_81336acbe67f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_nouns_button_ba7dc79577b7.ogg" id="voice_ba7dc79577b7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_61d0928e2a63e542eeb1_dbb1edb50b91.ogg" id="voice_dbb1edb50b91"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_1c62f275b7f477eba18b_39fc39619239.ogg" id="voice_39fc39619239"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_d6e89cab0aa99840b8db_087fa1707a7f.ogg" id="voice_087fa1707a7f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_4c2beb26329aee5f60f8_b4a47e275fdd.ogg" id="voice_b4a47e275fdd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_730da9422cb61957ced2_09f58b030efc.ogg" id="voice_09f58b030efc"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_5a093a080a13f9a3e759_193eda4f45b5.ogg" id="voice_193eda4f45b5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_51be3ae80c2c992e1ace_0b27ef59b7e7.ogg" id="voice_0b27ef59b7e7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f06a565895b2b20077f9_b6b1f3fe3e4e.ogg" id="voice_b6b1f3fe3e4e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_b318193b5fa651b3076e_6bae5256384f.ogg" id="voice_6bae5256384f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_12c37645746ec3900848_1d4d5b28dec2.ogg" id="voice_1d4d5b28dec2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_18252669560c5ef719cc_2173fa485860.ogg" id="voice_2173fa485860"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_48c51987120c4bf18c68_a24d86ccc0dc.ogg" id="voice_a24d86ccc0dc"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_wheel.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_button.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_box.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_door.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_lamp.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_robot.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka.word_aeaba3f1238c60cb96d7"
+text = "У машины крутится круглое ___."
+correct_answer = "ბორბალი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka.word_62fe6253e9102b53613f"
+text = "Для запуска на пульте есть красная ___."
+correct_answer = "ღილაკი"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka.word_e79e50398d8ac2d17508"
+text = "Детали лежат внутри картонной ___."
+correct_answer = "ყუთი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka.word_297fba47e45b1cccea1f"
+text = "Между комнатой и коридором есть ___."
+correct_answer = "კარი"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka.word_86ef26c2a48fd3a64aa8"
+text = "На потолке светит яркая ___."
+correct_answer = "ნათურა"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
 id = "ka.q_f087ec542dacd8c5d6a5"
 text = "Вместо человека детали собирает ___."
 correct_answer = "რობოტი"
-pronunciation = ExtResource("voice_cd10b0f066ff")
-
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
-id = "ka.q_963443b6db0a3816f546"
-text = "Чтобы тележка ехала, ей нужно круглое ___."
-correct_answer = "ბორბალი"
-pronunciation = ExtResource("voice_ac98d0d01f2a")
-
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
-id = "ka.q_7b64ca5c1e5873979c98"
-text = "В комнату входят через ___."
-correct_answer = "კარი"
-pronunciation = ExtResource("voice_81336acbe67f")
-
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
-id = "ka.q_2ea958d382ccbabcff16"
-text = "Для запуска нажми красную ___."
-correct_answer = "ღილაკი"
-pronunciation = ExtResource("voice_ba7dc79577b7")
-
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-id = "ka.q_61d0928e2a63e542eeb1"
-text = "Детали хранятся в картонной ___."
-correct_answer = "ყუთი"
-pronunciation = ExtResource("voice_dbb1edb50b91")
-
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-id = "ka.q_1c62f275b7f477eba18b"
-text = "Детали хватает механическая ___."
-correct_answer = "მკლავი"
-pronunciation = ExtResource("voice_39fc39619239")
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-id = "ka.q_d6e89cab0aa99840b8db"
-text = "В тёмном цехе светит ___."
-correct_answer = "ნათურა"
-pronunciation = ExtResource("voice_087fa1707a7f")
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-id = "ka.q_64e07736c4841df0f081"
-text = "Замок открывает подходящий ___."
-correct_answer = "გასაღები"
-pronunciation = ExtResource("voice_b4a47e275fdd")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "ka.q_730da9422cb61957ced2"
-text = "Детали скрепляет маленький ___ с резьбой."
-correct_answer = "ხრახნი"
-pronunciation = ExtResource("voice_09f58b030efc")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "ka.q_5a093a080a13f9a3e759"
-text = "На болт накручивается металлическая ___."
-correct_answer = "ქანჩი"
-pronunciation = ExtResource("voice_193eda4f45b5")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "ka.q_51be3ae80c2c992e1ace"
-text = "Электрический ток к лампе идёт через ___."
-correct_answer = "მავთული"
-pronunciation = ExtResource("voice_0b27ef59b7e7")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-id = "ka.q_f06a565895b2b20077f9"
-text = "В движение машину приводит ___."
-correct_answer = "ძრავა"
-pronunciation = ExtResource("voice_b6b1f3fe3e4e")
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "ka.q_b318193b5fa651b3076e"
-text = "В пульте села маленькая ___."
-correct_answer = "ბატარეა"
-pronunciation = ExtResource("voice_6bae5256384f")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "ka.q_12c37645746ec3900848"
-text = "Зубчатое колесо в механизме — это ___."
-correct_answer = "კბილანა"
-pronunciation = ExtResource("voice_1d4d5b28dec2")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "ka.q_18252669560c5ef719cc"
-text = "Отвёртка — это полезный ___."
-correct_answer = "ხელსაწყო"
-pronunciation = ExtResource("voice_2173fa485860")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "ka.q_48c51987120c4bf18c68"
-text = "Коробки на колёсах перевозит ___."
-correct_answer = "ურიკა"
-pronunciation = ExtResource("voice_a24d86ccc0dc")
+pronunciation = ExtResource("voice_5")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "ka_robots_gaps"
-title = "Пробел в инструкции"
+title = "Роботы: слова в контексте"
 tags = Array[int]([10, 4])
-description = "Находи пропущенное название робота, детали или предмета по смыслу предложения. Выбирай нужное грузинское слово."
+description = "Заполняй пропуски в русских предложениях словами из предыдущих уроков. Новых грузинских слов и форм здесь нет."
 instruction = "Заполни пропуск грузинским словом"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

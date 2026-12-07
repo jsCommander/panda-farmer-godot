@@ -1,124 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_horn_64d882ffd7ef.ogg" id="voice_64d882ffd7ef"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_tentacle_51e54f165cd5.ogg" id="voice_51e54f165cd5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_tooth_09172ec7dd69.ogg" id="voice_09172ec7dd69"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_eye_ccdcccdbb605.ogg" id="voice_ccdcccdbb605"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_wing_5fac7a9fb92b.ogg" id="voice_5fac7a9fb92b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_keeper_f68c2b172310.ogg" id="voice_f68c2b172310"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_enclosure_216330b8e0a3.ogg" id="voice_216330b8e0a3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_fence_abf1ce21d166.ogg" id="voice_abf1ce21d166"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_locked_9686bbcf196e.ogg" id="voice_9686bbcf196e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/computer_gaps_empty_2b33113d7046.ogg" id="voice_2b33113d7046"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_asleep_0453f2a7f4b5.ogg" id="voice_0453f2a7f4b5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_sharp_6b9abf8d73aa.ogg" id="voice_6b9abf8d73aa"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_blink_bf5ae28cc575.ogg" id="voice_bf5ae28cc575"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_hover_8d298110e121.ogg" id="voice_8d298110e121"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_guard_0b9503da20d1.ogg" id="voice_0b9503da20d1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_gaps_retreat_7fc337d9cf4c.ogg" id="voice_7fc337d9cf4c"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_horn.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tentacle.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tooth.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_wing.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_keeper.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_fence.ogg" id="voice_5"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.demon_zoo_gaps_horn"
-text = "На лбу у демона один загнутый ___. Выбери часть тела."
+id = "ka.word_b8fe3b059810e40b6391"
+text = "На голове у сказочного зверя загнутый ___."
 correct_answer = "რქა"
-pronunciation = ExtResource("voice_64d882ffd7ef")
-[sub_resource type="Resource" id="q2"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.demon_zoo_gaps_tentacle"
-text = "У Ктулху из-под морды свисает длинное ___."
+id = "ka.word_53db00dd1ef118063336"
+text = "У игрового Ктулху из-под морды свисает длинное ___."
 correct_answer = "საცეცი"
-pronunciation = ExtResource("voice_51e54f165cd5")
-[sub_resource type="Resource" id="q3"]
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "ka.demon_zoo_gaps_tooth"
 text = "Во рту у мимика торчит острый ___."
 correct_answer = "კბილი"
-pronunciation = ExtResource("voice_09172ec7dd69")
-[sub_resource type="Resource" id="q4"]
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.demon_zoo_gaps_eye"
-text = "Глазастик закрыл свой огромный центральный ___."
-correct_answer = "თვალი"
-pronunciation = ExtResource("voice_ccdcccdbb605")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_wing"
-text = "Чтобы взлететь, гаргулья расправила каменное ___."
+id = "ka.word_dd7c7b620da3c5772fc6"
+text = "Чтобы взлететь, птица расправила ___."
 correct_answer = "ფრთა"
-pronunciation = ExtResource("voice_5fac7a9fb92b")
-[sub_resource type="Resource" id="q6"]
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.demon_zoo_gaps_keeper"
-text = "За порядком в зоопарке следит ___. Выбери человека, который ухаживает за обитателями."
+id = "ka.word_b2e94a599c2a77740e43"
+text = "За животными в зоопарке ухаживает ___."
 correct_answer = "მომვლელი"
-pronunciation = ExtResource("voice_f68c2b172310")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_enclosure"
-text = "Для обитателя приготовили просторный огороженный ___."
-correct_answer = "ვოლიერი"
-pronunciation = ExtResource("voice_216330b8e0a3")
-[sub_resource type="Resource" id="q8"]
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
 id = "ka.demon_zoo_gaps_fence"
 text = "Между дорожкой и вольером стоит защитная ___."
 correct_answer = "ღობე"
-pronunciation = ExtResource("voice_abf1ce21d166")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_locked"
-text = "Ворота закрыты на ключ. Запертый по-грузински — ___."
-correct_answer = "ჩაკეტილი"
-pronunciation = ExtResource("voice_9686bbcf196e")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_empty"
-text = "Из этого вольера всех переселили: он теперь ___. Выбери слово «пустой»."
-correct_answer = "ცარიელი"
-pronunciation = ExtResource("voice_2b33113d7046")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_asleep"
-text = "Зомби не бодрствует, а спит. Спящий по-грузински — ___."
-correct_answer = "მძინარე"
-pronunciation = ExtResource("voice_0453f2a7f4b5")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_sharp"
-text = "Клык легко прокалывает бумагу: он ___. Выбери слово «острый»."
-correct_answer = "ბასრი"
-pronunciation = ExtResource("voice_6b9abf8d73aa")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_blink"
-text = "Чтобы увлажнить глаза, глазастик часто ___. Выбери действие «моргать»."
-correct_answer = "ხამხამი"
-pronunciation = ExtResource("voice_bf5ae28cc575")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_hover"
-text = "Глазастик держится в воздухе на одном месте. Парить на месте — ___."
-correct_answer = "ლივლივი"
-pronunciation = ExtResource("voice_8d298110e121")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_guard"
-text = "Мимик стоит у ворот, чтобы ___ вход. Выбери действие «охранять»."
-correct_answer = "დაცვა"
-pronunciation = ExtResource("voice_0b9503da20d1")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.demon_zoo_gaps_retreat"
-text = "Посетитель заметил предупреждение и решил ___. Выбери действие «отступать»."
-correct_answer = "უკან დახევა"
-pronunciation = ExtResource("voice_7fc337d9cf4c")
+pronunciation = ExtResource("voice_5")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_demon_zoo_gaps"
-title = "Таблички бездны"
+title = "Зоопарк: слова в контексте"
 tags = Array[int]([10, 4])
-description = "Читай русские подсказки о вольерах и обитателях. Подставляй грузинские слова о частях тела, состояниях и действиях."
+description = "Заполняй пропуски в русских предложениях словами из предыдущих уроков. Новых грузинских слов и форм здесь нет."
 instruction = "Заполни пропуск грузинским словом"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

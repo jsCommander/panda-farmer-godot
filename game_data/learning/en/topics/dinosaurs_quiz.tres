@@ -1,124 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_triceratops_e7f0bde86ebe.ogg" id="voice_e7f0bde86ebe"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_stegosaurus_7501ce9ff774.ogg" id="voice_7501ce9ff774"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_ankylosaurus_de9bfa2dfc95.ogg" id="voice_de9bfa2dfc95"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_fossil_f3358648adef.ogg" id="voice_f3358648adef"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_paleontologist_9db4b00661f5.ogg" id="voice_9db4b00661f5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/from_an_egg_e275c4d48b2e.ogg" id="voice_e275c4d48b2e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/birds_54c2ebc81a15.ogg" id="voice_54c2ebc81a15"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/amber_f0e4d5e59a4d.ogg" id="voice_f0e4d5e59a4d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dumbbell_e68f75daa9bf.ogg" id="voice_e68f75daa9bf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_barbell_46a05778a0c7.ogg" id="voice_46a05778a0c7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_coach_cdea03b761ee.ogg" id="voice_cdea03b761ee"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_warm_up_7b9ba1250908.ogg" id="voice_7b9ba1250908"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/with_a_whistle_4f9b7f28e2d5.ogg" id="voice_4f9b7f28e2d5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/weight_plates_bb86b0ded7c6.ogg" id="voice_bb86b0ded7c6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_biceps_71e50178101a.ogg" id="voice_71e50178101a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/rest_8e1ed7c539fd.ogg" id="voice_8e1ed7c539fd"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_egg.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_tail.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dumbbell.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_barbell.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_coach.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_muscle.ogg" id="voice_5"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "dinosaurs_quiz_triceratops"
-text = "У какого динозавра три рога на голове?"
-correct_answer = "A triceratops"
-pronunciation = ExtResource("voice_e7f0bde86ebe")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_egg_quiz"
+text = "Из чего вылупляется детёныш динозавра?"
+correct_answer = "egg"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "dinosaurs_quiz_stegosaurus"
-text = "У какого динозавра на спине был ряд крупных пластин?"
-correct_answer = "A stegosaurus"
-pronunciation = ExtResource("voice_7501ce9ff774")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_tail_quiz"
+text = "Как называется длинная часть тела позади туловища динозавра?"
+correct_answer = "tail"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "dinosaurs_quiz_ankylosaurus"
-text = "У какого бронированного динозавра была булава на хвосте?"
-correct_answer = "An ankylosaurus"
-pronunciation = ExtResource("voice_de9bfa2dfc95")
-[sub_resource type="Resource" id="q4"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_fossil"
-text = "Как называется сохранившийся в камне остаток древнего организма?"
-correct_answer = "A fossil"
-pronunciation = ExtResource("voice_f3358648adef")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_paleontologist"
-text = "Кто изучает древних животных по окаменелостям?"
-correct_answer = "A paleontologist"
-pronunciation = ExtResource("voice_9db4b00661f5")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_egg"
-text = "Из чего вылуплялись детёныши динозавров?"
-correct_answer = "From an egg"
-pronunciation = ExtResource("voice_e275c4d48b2e")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_birds"
-text = "Какие современные животные происходят от динозавров?"
-correct_answer = "Birds"
-pronunciation = ExtResource("voice_54c2ebc81a15")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_amber"
-text = "Как называется окаменевшая древесная смола?"
-correct_answer = "Amber"
-pronunciation = ExtResource("voice_f0e4d5e59a4d")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_gym_dumbbell"
+id = "en.word_dumbbell_quiz"
 text = "Как называется небольшой спортивный снаряд с рукоятью и двумя грузами для одной руки?"
-correct_answer = "A dumbbell"
-pronunciation = ExtResource("voice_e68f75daa9bf")
-[sub_resource type="Resource" id="q10"]
+correct_answer = "dumbbell"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "dinosaurs_quiz_gym_barbell"
+id = "en.word_barbell_quiz"
 text = "Как называется длинный гриф с блинами для поднятия двумя руками?"
-correct_answer = "A barbell"
-pronunciation = ExtResource("voice_46a05778a0c7")
-[sub_resource type="Resource" id="q11"]
+correct_answer = "barbell"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "dinosaurs_quiz_gym_coach"
+id = "en.word_coach_quiz"
 text = "Кто объясняет технику упражнений и составляет тренировку?"
-correct_answer = "A coach"
-pronunciation = ExtResource("voice_cdea03b761ee")
-[sub_resource type="Resource" id="q12"]
+correct_answer = "coach"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "dinosaurs_quiz_gym_warmup"
-text = "Как называется подготовка тела перед основной тренировкой?"
-correct_answer = "A warm-up"
-pronunciation = ExtResource("voice_7b9ba1250908")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_gym_whistle"
-text = "Чем тренер подаёт короткий звуковой сигнал?"
-correct_answer = "With a whistle"
-pronunciation = ExtResource("voice_4f9b7f28e2d5")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_gym_plates"
-text = "Как в спортзале называют диски, которые надевают на гриф?"
-correct_answer = "Weight plates"
-pronunciation = ExtResource("voice_bb86b0ded7c6")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_gym_biceps"
-text = "Как называется мышца спереди плеча, которую показывают при сгибании руки?"
-correct_answer = "The biceps"
-pronunciation = ExtResource("voice_71e50178101a")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "dinosaurs_quiz_gym_rest"
-text = "Как называется перерыв между подходами для восстановления?"
-correct_answer = "Rest"
-pronunciation = ExtResource("voice_8e1ed7c539fd")
+id = "en.word_muscle_quiz"
+text = "Как называется часть тела, которая сокращается и помогает двигаться?"
+correct_answer = "muscle"
+pronunciation = ExtResource("voice_5")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "dinosaurs_quiz"
 title = "Динозавры и спорт"
 tags = Array[int]([0, 7, 8])
-description = "Узнавай настоящих динозавров и простой спортивный инвентарь. Читай вопросы по-русски и выбирай ответ на английском."
-instruction = "Выбери ответ на английском"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Отвечай на русские вопросы знакомыми английскими словами из предыдущих уроков. Новых слов и форм здесь нет."
+instruction = "Выбери знакомое английское слово"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

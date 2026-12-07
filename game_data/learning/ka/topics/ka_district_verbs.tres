@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_help_22fe8f920d2e.ogg" id="voice_22fe8f920d2e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_gap_share_f593f06b2d3c.ogg" id="voice_f593f06b2d3c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_wait_93f4f7ccc8af.ogg" id="voice_93f4f7ccc8af"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_come_b5249a643792.ogg" id="voice_b5249a643792"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_sit_862f9009b9a7.ogg" id="voice_862f9009b9a7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_talk_3765df6bf9d3.ogg" id="voice_3765df6bf9d3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_listen_8bd2f4b6acba.ogg" id="voice_8bd2f4b6acba"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_run_b50422f51086.ogg" id="voice_b50422f51086"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_walk_around_neighborhood_60b92a364477.ogg" id="voice_60b92a364477"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_play_ball_6be8e40de269.ogg" id="voice_6be8e40de269"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_count_coins_ab99b608c931.ogg" id="voice_ab99b608c931"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_buy_seeds_55a3994b6523.ogg" id="voice_55a3994b6523"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_drink_tea_e3628871319c.ogg" id="voice_e3628871319c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_feed_pigeon_32e346354afd.ogg" id="voice_32e346354afd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_clean_sneakers_9a96e92c7f4f.ogg" id="voice_9a96e92c7f4f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_verb_carry_thermos_da7ff290f3ce.ogg" id="voice_da7ff290f3ce"]
 
-[sub_resource type="Resource" id="q1"]
-script = ExtResource("question")
-id = "ka.district_verb_help"
-text = "выручать"
-correct_answer = "დახმარება"
-pronunciation = ExtResource("voice_22fe8f920d2e")
-[sub_resource type="Resource" id="q2"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_share.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_wait.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_sit.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_talk.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.district_verb_share"
 text = "делиться"
 correct_answer = "გაზიარება"
-pronunciation = ExtResource("voice_f593f06b2d3c")
-[sub_resource type="Resource" id="q3"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "ka.district_verb_wait"
 text = "ждать"
 correct_answer = "ლოდინი"
-pronunciation = ExtResource("voice_93f4f7ccc8af")
-[sub_resource type="Resource" id="q4"]
-script = ExtResource("question")
-id = "ka.district_verb_come"
-text = "приходить"
-correct_answer = "მოსვლა"
-pronunciation = ExtResource("voice_b5249a643792")
-[sub_resource type="Resource" id="q5"]
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "ka.district_verb_sit"
 text = "сидеть"
 correct_answer = "ჯდომა"
-pronunciation = ExtResource("voice_862f9009b9a7")
-[sub_resource type="Resource" id="q6"]
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
 id = "ka.district_verb_talk"
 text = "базарить"
 correct_answer = "ლაპარაკი"
-pronunciation = ExtResource("voice_3765df6bf9d3")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.district_verb_listen"
-text = "слушать"
-correct_answer = "მოსმენა"
-pronunciation = ExtResource("voice_8bd2f4b6acba")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.district_verb_run"
-text = "бежать"
-correct_answer = "სირბილი"
-pronunciation = ExtResource("voice_b50422f51086")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.district_verb_walk_around_neighborhood"
-text = "гулять по району"
-correct_answer = "უბანში სეირნობა"
-pronunciation = ExtResource("voice_60b92a364477")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.district_verb_play_ball"
-text = "гонять мяч"
-correct_answer = "ბურთის თამაში"
-pronunciation = ExtResource("voice_6be8e40de269")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.district_verb_count_coins"
-text = "считать мелочь"
-correct_answer = "ხურდის დათვლა"
-pronunciation = ExtResource("voice_ab99b608c931")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.district_verb_buy_seeds"
-text = "купить семки"
-correct_answer = "მზესუმზირის ყიდვა"
-pronunciation = ExtResource("voice_55a3994b6523")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.district_verb_drink_tea"
-text = "пить чай"
-correct_answer = "ჩაის დალევა"
-pronunciation = ExtResource("voice_e3628871319c")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.district_verb_feed_pigeon"
-text = "кормить голубя"
-correct_answer = "მტრედის გამოკვება"
-pronunciation = ExtResource("voice_32e346354afd")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.district_verb_clean_sneakers"
-text = "чистить кроссы"
-correct_answer = "ბოტასების გაწმენდა"
-pronunciation = ExtResource("voice_9a96e92c7f4f")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.district_verb_carry_thermos"
-text = "нести термос"
-correct_answer = "თერმოსის ტარება"
-pronunciation = ExtResource("voice_da7ff290f3ce")
+pronunciation = ExtResource("voice_3")
+
 [resource]
 script = ExtResource("topic")
 id = "ka_district_verbs"
-title = "Пацан сказал — пацан сделал"
+title = "Район: действия"
 tags = Array[int]([10, 3])
-description = "Учи грузинские действия: выручать, делиться, базарить, гулять по району и кормить голубя. Переводи слова и фразы целиком."
-instruction = "Переведи на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова для действий. Переводи одно действие, без местоимений, команд и предложений."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

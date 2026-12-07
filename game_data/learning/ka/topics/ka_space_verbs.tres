@@ -1,141 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_f74e37310d8b56a34c61_01d08e8ff153.ogg" id="voice_01d08e8ff153"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_aec5de62207c80798de9_5db1a54e1aa9.ogg" id="voice_5db1a54e1aa9"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_08f6b54d25dbc84eaf36_6a5fcae38a7a.ogg" id="voice_6a5fcae38a7a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a2695562855abf67840a_5168f9403cdf.ogg" id="voice_5168f9403cdf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ae31d6e3561750066167_9219e20b0f75.ogg" id="voice_9219e20b0f75"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_72c23bfcf7c6e3ac31cb_8ccd04897090.ogg" id="voice_8ccd04897090"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_ddeb3edef1b19f640caf_23f18e311964.ogg" id="voice_23f18e311964"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_08c8db6fcf74aadf2554_c151c6b84d48.ogg" id="voice_c151c6b84d48"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_cb174b8a531a608d7911_f379f93d3486.ogg" id="voice_f379f93d3486"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_476669620ba0d8e32722_12892042ee28.ogg" id="voice_12892042ee28"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/space_verb_put_on_spacesuits_38fc48a6f1f0.ogg" id="voice_38fc48a6f1f0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_92fe11796d4027b6c208_7faa08269228.ogg" id="voice_7faa08269228"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_971c93666da0ae844244_784c628663c7.ogg" id="voice_784c628663c7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_5f85f96bef65a28f234e_5bc022f0ab2a.ogg" id="voice_5bc022f0ab2a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/space_verb_look_for_planets_b29a51a2f8ff.ogg" id="voice_b29a51a2f8ff"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/q_a09c922b43f7350c7af5_1e6457e9f495.ogg" id="voice_1e6457e9f495"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_fly.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_land.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_look.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_explore.ogg" id="voice_3"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
 id = "ka.q_f74e37310d8b56a34c61"
 text = "летать"
 correct_answer = "ფრენა"
-pronunciation = ExtResource("voice_01d08e8ff153")
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
 id = "ka.q_aec5de62207c80798de9"
 text = "приземляться"
 correct_answer = "დაშვება"
-pronunciation = ExtResource("voice_5db1a54e1aa9")
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
 id = "ka.q_08f6b54d25dbc84eaf36"
 text = "смотреть"
 correct_answer = "შეხედვა"
-pronunciation = ExtResource("voice_6a5fcae38a7a")
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
-id = "ka.q_a2695562855abf67840a"
-text = "поворачивать"
-correct_answer = "მობრუნება"
-pronunciation = ExtResource("voice_5168f9403cdf")
-
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
 id = "ka.q_ae31d6e3561750066167"
 text = "исследовать"
 correct_answer = "გამოკვლევა"
-pronunciation = ExtResource("voice_9219e20b0f75")
-
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-id = "ka.q_72c23bfcf7c6e3ac31cb"
-text = "открой дверь"
-correct_answer = "გააღე კარი"
-pronunciation = ExtResource("voice_8ccd04897090")
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-id = "ka.q_ddeb3edef1b19f640caf"
-text = "посмотри на звёзды"
-correct_answer = "შეხედე ვარსკვლავებს"
-pronunciation = ExtResource("voice_23f18e311964")
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-id = "ka.q_08c8db6fcf74aadf2554"
-text = "ракета летит"
-correct_answer = "რაკეტა დაფრინავს"
-pronunciation = ExtResource("voice_c151c6b84d48")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "ka.q_48936c29ca4b26262ee2"
-text = "считать звёзды"
-correct_answer = "ვარსკვლავების დათვლა"
-pronunciation = ExtResource("voice_f379f93d3486")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "ka.q_476669620ba0d8e32722"
-text = "наблюдать за Луной"
-correct_answer = "მთვარეზე დაკვირვება"
-pronunciation = ExtResource("voice_12892042ee28")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "ka.space_verb_put_on_spacesuits"
-text = "надеть скафандры"
-correct_answer = "სკაფანდრების ჩაცმა"
-pronunciation = ExtResource("voice_38fc48a6f1f0")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-id = "ka.q_92fe11796d4027b6c208"
-text = "закрыть дверь"
-correct_answer = "კარის დახურვა"
-pronunciation = ExtResource("voice_7faa08269228")
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "ka.q_971c93666da0ae844244"
-text = "запустить ракету"
-correct_answer = "რაკეტის გაშვება"
-pronunciation = ExtResource("voice_784c628663c7")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "ka.q_5f85f96bef65a28f234e"
-text = "вернуться на Землю"
-correct_answer = "დედამიწაზე დაბრუნება"
-pronunciation = ExtResource("voice_5bc022f0ab2a")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "ka.space_verb_look_for_planets"
-text = "искать планеты"
-correct_answer = "პლანეტების ძებნა"
-pronunciation = ExtResource("voice_b29a51a2f8ff")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "ka.q_a09c922b43f7350c7af5"
-text = "сфотографировать Луну"
-correct_answer = "მთვარის გადაღება"
-pronunciation = ExtResource("voice_1e6457e9f495")
+pronunciation = ExtResource("voice_3")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "ka_space_verbs"
-title = "Полёт"
+title = "Космос: действия"
 tags = Array[int]([10, 3])
-description = "Учи грузинские действия и команды в космосе: летать, приземляться, исследовать, посмотри на звёзды. Переводи с русского."
-instruction = "Переведи на грузинский"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+description = "Учи отдельные слова для действий. Переводи одно действие, без местоимений, команд и предложений."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fast_processor_917149d81e73.ogg" id="voice_917149d81e73"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/slow_computer_58847ab17c06.ogg" id="voice_58847ab17c06"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/bright_screen_013b2c86c82e.ogg" id="voice_013b2c86c82e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dark_screen_0efb95b8a0f1.ogg" id="voice_0efb95b8a0f1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wireless_mouse_ee0df6c12715.ogg" id="voice_ee0df6c12715"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wired_keyboard_6fec90a5d0fe.ogg" id="voice_6fec90a5d0fe"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/small_file_f2720f5ad9bf.ogg" id="voice_f2720f5ad9bf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/large_folder_9096cf4d766e.ogg" id="voice_9096cf4d766e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/empty_folder_22feaa479b56.ogg" id="voice_22feaa479b56"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/long_cable_4f265106cd07.ogg" id="voice_4f265106cd07"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/short_cable_2fe2bf1b8448.ogg" id="voice_2fe2bf1b8448"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/strong_password_83a9c9c4aee6.ogg" id="voice_83a9c9c4aee6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hot_chip_82d9ae38999c.ogg" id="voice_82d9ae38999c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/quiet_fan_b26b68c5e707.ogg" id="voice_b26b68c5e707"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/new_program_4f644a085592.ogg" id="voice_4f644a085592"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/old_printer_86b5fb1c264c.ogg" id="voice_86b5fb1c264c"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_wireless.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_wired.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_reliable.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_empty.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "computer_adjectives_fast_processor"
-text = "быстрый процессор"
-correct_answer = "fast processor"
-pronunciation = ExtResource("voice_917149d81e73")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_wireless_adjectives"
+text = "беспроводной"
+correct_answer = "wireless"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "computer_adjectives_slow_computer"
-text = "медленный компьютер"
-correct_answer = "slow computer"
-pronunciation = ExtResource("voice_58847ab17c06")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_wired_adjectives"
+text = "проводной"
+correct_answer = "wired"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "computer_adjectives_bright_screen"
-text = "яркий экран"
-correct_answer = "bright screen"
-pronunciation = ExtResource("voice_013b2c86c82e")
-[sub_resource type="Resource" id="q4"]
+id = "en.word_reliable_adjectives"
+text = "надёжный"
+correct_answer = "reliable"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "computer_adjectives_dark_screen"
-text = "тёмный экран"
-correct_answer = "dark screen"
-pronunciation = ExtResource("voice_0efb95b8a0f1")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "computer_adjectives_wireless_mouse"
-text = "беспроводная мышь"
-correct_answer = "wireless mouse"
-pronunciation = ExtResource("voice_ee0df6c12715")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "computer_adjectives_wired_keyboard"
-text = "проводная клавиатура"
-correct_answer = "wired keyboard"
-pronunciation = ExtResource("voice_6fec90a5d0fe")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "computer_adjectives_small_file"
-text = "маленький файл"
-correct_answer = "small file"
-pronunciation = ExtResource("voice_f2720f5ad9bf")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "computer_adjectives_large_folder"
-text = "большая папка"
-correct_answer = "large folder"
-pronunciation = ExtResource("voice_9096cf4d766e")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "computer_adjectives_empty_folder"
-text = "пустая папка"
-correct_answer = "empty folder"
-pronunciation = ExtResource("voice_22feaa479b56")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "computer_adjectives_long_cable"
-text = "длинный кабель"
-correct_answer = "long cable"
-pronunciation = ExtResource("voice_4f265106cd07")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "computer_adjectives_short_cable"
-text = "короткий кабель"
-correct_answer = "short cable"
-pronunciation = ExtResource("voice_2fe2bf1b8448")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "computer_adjectives_strong_password"
-text = "надёжный пароль"
-correct_answer = "strong password"
-pronunciation = ExtResource("voice_83a9c9c4aee6")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "computer_adjectives_hot_chip"
-text = "горячая микросхема"
-correct_answer = "hot chip"
-pronunciation = ExtResource("voice_82d9ae38999c")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "computer_adjectives_quiet_fan"
-text = "тихий вентилятор"
-correct_answer = "quiet fan"
-pronunciation = ExtResource("voice_b26b68c5e707")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "computer_adjectives_new_program"
-text = "новая программа"
-correct_answer = "new program"
-pronunciation = ExtResource("voice_4f644a085592")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "computer_adjectives_old_printer"
-text = "старый принтер"
-correct_answer = "old printer"
-pronunciation = ExtResource("voice_86b5fb1c264c")
+id = "en.word_empty_adjectives"
+text = "пустой"
+correct_answer = "empty"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "computer_adjectives"
 title = "Быстрый или медленный?"
 tags = Array[int]([0, 2])
-description = "Переводи целиком короткие описания компьютеров, деталей и файлов."
-instruction = "Выбери перевод на английский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

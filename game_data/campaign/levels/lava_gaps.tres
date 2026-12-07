@@ -13,8 +13,8 @@
 [resource]
 script = ExtResource("level")
 id = "lava_gaps"
-display_name = "Пропавшие искры"
-description = "Заполни пропуски в фразах о лаве, кратерах, пепле и огоньках."
+display_name = "Вулканы: знакомые сочетания"
+description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])

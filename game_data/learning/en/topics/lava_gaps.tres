@@ -1,124 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lava_78715dc8f63f.ogg" id="voice_78715dc8f63f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/magma_92e5cb1ac26a.ogg" id="voice_92e5cb1ac26a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crater_01c7a04dee2f.ogg" id="voice_01c7a04dee2f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/ash_8acb7f871930.ogg" id="voice_8acb7f871930"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/basalt_6add595217ca.ogg" id="voice_6add595217ca"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/coal_e38cde253f7c.ogg" id="voice_e38cde253f7c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/spark_ef07f77ce442.ogg" id="voice_ef07f77ce442"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/smoke_c0e408b4946f.ogg" id="voice_c0e408b4946f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crack_ab62267f6e80.ogg" id="voice_ab62267f6e80"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/heat_79128995946a.ogg" id="voice_79128995946a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hot_b3bdc0b1dd2f.ogg" id="voice_b3bdc0b1dd2f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/hard_9cabbb182053.ogg" id="voice_9cabbb182053"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/flow_38b04dd47654.ogg" id="voice_38b04dd47654"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cool_77fa74b3e658.ogg" id="voice_77fa74b3e658"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/glow_14d787226f3f.ogg" id="voice_14d787226f3f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/flame_cd4a84d25118.ogg" id="voice_cd4a84d25118"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hot_lava.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_cold_stone.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hard_basalt.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_soft_ash.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dry_ash.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_gray_smoke.ogg" id="voice_5"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "lava_gap_lava"
-text = "По склону вулкана течёт расплавленная ___."
-correct_answer = "lava"
-pronunciation = ExtResource("voice_78715dc8f63f")
-[sub_resource type="Resource" id="q2"]
+id = "lava_adj_hot_lava"
+text = "горячая лава"
+correct_answer = "hot lava"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "lava_gap_magma"
-text = "Пока расплавленная порода под землёй, она называется ___."
-correct_answer = "magma"
-pronunciation = ExtResource("voice_92e5cb1ac26a")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_cold_stone_gaps"
+text = "холодный камень"
+correct_answer = "cold stone"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "lava_gap_crater"
-text = "На вершине вулкана находится чашеобразный ___."
-correct_answer = "crater"
-pronunciation = ExtResource("voice_01c7a04dee2f")
-[sub_resource type="Resource" id="q4"]
+id = "lava_adj_hard_basalt"
+text = "твёрдый базальт"
+correct_answer = "hard basalt"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "lava_gap_ash"
-text = "Серой пылью после извержения ложится вулканический ___."
-correct_answer = "ash"
-pronunciation = ExtResource("voice_8acb7f871930")
-[sub_resource type="Resource" id="q5"]
+id = "lava_adj_soft_ash"
+text = "мягкий пепел"
+correct_answer = "soft ash"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "lava_gap_basalt"
-text = "Страж сложен из тёмной вулканической породы — это ___."
-correct_answer = "basalt"
-pronunciation = ExtResource("voice_6add595217ca")
-[sub_resource type="Resource" id="q6"]
+id = "en.word_dry_ash_gaps"
+text = "сухой пепел"
+correct_answer = "dry ash"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "lava_gap_coal"
-text = "Чёрное топливо для печи — каменный ___."
-correct_answer = "coal"
-pronunciation = ExtResource("voice_e38cde253f7c")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "lava_gap_spark"
-text = "Из костра вылетела маленькая светящаяся ___."
-correct_answer = "spark"
-pronunciation = ExtResource("voice_ef07f77ce442")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "lava_gap_smoke"
-text = "Над горящими углями поднимается серый ___."
-correct_answer = "smoke"
-pronunciation = ExtResource("voice_c0e408b4946f")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "lava_gap_crack"
-text = "Каменная плита раскололась, и в ней появилась ___."
-correct_answer = "crack"
-pronunciation = ExtResource("voice_ab62267f6e80")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "lava_gap_heat"
-text = "От раскалённой лавы идёт сильный ___."
-correct_answer = "heat"
-pronunciation = ExtResource("voice_79128995946a")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "lava_gap_hot"
-text = "Не трогай свежую лаву: она горячая, по-английски ___."
-correct_answer = "hot"
-pronunciation = ExtResource("voice_b3bdc0b1dd2f")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "lava_gap_hard"
-text = "Остывший камень твёрдый, по-английски ___."
-correct_answer = "hard"
-pronunciation = ExtResource("voice_9cabbb182053")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "lava_gap_flow"
-text = "Лава может течь; течь по-английски — ___."
-correct_answer = "flow"
-pronunciation = ExtResource("voice_38b04dd47654")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "lava_gap_cool"
-text = "Вдали от жара камни начинают остывать — ___."
-correct_answer = "cool"
-pronunciation = ExtResource("voice_77fa74b3e658")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "lava_gap_glow"
-text = "В темноте угли могут светиться; светиться — ___."
-correct_answer = "glow"
-pronunciation = ExtResource("voice_14d787226f3f")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "lava_gap_flame"
-text = "Видимая горящая часть огня — это ___."
-correct_answer = "flame"
-pronunciation = ExtResource("voice_cd4a84d25118")
+id = "en.word_gray_smoke_gaps"
+text = "серый дым"
+correct_answer = "gray smoke"
+pronunciation = ExtResource("voice_5")
+
 [resource]
 script = ExtResource("topic")
 id = "lava_gaps"
-title = "Пропавшие искры"
-tags = Array[int]([0, 4])
-description = "Восстанавливай английские слова в фразах о вулканах, лаве, пепле и огоньках."
-instruction = "Заполни пропуск английским словом"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+title = "Вулканы: знакомые сочетания"
+tags = Array[int]([0])
+description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
+instruction = "Переведи сочетание на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

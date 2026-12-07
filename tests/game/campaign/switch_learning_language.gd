@@ -195,7 +195,7 @@ func _run() -> void:
 			await story.capture("georgian-second-island")
 		)
 
-		await tests.it("practices Georgian phrases where the English course teaches arithmetic", func() -> void:
+		await tests.it("practices familiar Georgian words where the English course teaches arithmetic", func() -> void:
 			var prepared: Dictionary = PD.serialize()
 			for id: String in ["forest_nouns", "forest_adjectives", "forest_verbs"]:
 				prepared.campaign.level_ratings[id] = Constants.LevelState.COMPLETED
@@ -209,37 +209,38 @@ func _run() -> void:
 			await story.open_map()
 			await story.select_level("forest_quiz")
 			var lesson: CampaignLevelData = DR.level_by_id("forest_math")
-			var phrases: LearningTopic = PD.campaign.learning_topic(lesson)
-			tests.check(story.map_ui.level_card.unlock_alert.message.contains(phrases.title),
-				"The locked next lesson names its Georgian phrase prerequisite, not a math lesson")
+			var practice: LearningTopic = PD.campaign.learning_topic(lesson)
+			tests.check(story.map_ui.level_card.unlock_alert.message.contains(practice.title),
+				"The locked next lesson names its Georgian word-practice prerequisite, not a math lesson")
 			await story.click(story.map_ui.level_card.close_button)
 			await story.select_level("forest_math")
-			tests.check(story.map_ui.level_card.level_title.text == phrases.title
-				and story.map_ui.level_card.learning_summary.text == phrases.description
+			tests.check(story.map_ui.level_card.level_title.text == practice.title
+				and story.map_ui.level_card.learning_summary.text == practice.description
 				and story.map_ui.level_card.play_button.is_visible_in_tree()
-				and story.marker(lesson.id).accessibility_name == phrases.title,
+				and story.marker(lesson.id).accessibility_name == practice.title,
 				"The same map encounter presents Georgian language practice with its own title and description")
-			await story.capture("georgian-phrases-card")
+			await story.capture("georgian-word-practice-card")
 			await story.play_selected()
 			var question_id: String = story.battle.question.id
-			tests.check(story.battle.question_topic() == phrases
+			tests.check(story.battle.question_topic() == practice
 				and story.battle_ui.prompt_label.text == story.battle.question.text
-				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == story.battle.question.correct_answer,
-				"Starting the encounter asks for a Georgian phrase rather than a numeric answer")
-			await story.capture("georgian-phrases-battle")
+				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == story.battle.question.correct_answer
+				and story.battle.question.correct_answer.split(" ", false).size() == 1,
+				"The first island repeats one Georgian word at a time rather than introducing a phrase or number")
+			await story.capture("georgian-word-practice-battle")
 			await story.answer()
 			tests.check(PD.player.question_progress[question_id].correct_count == 1
-				and PD.player.topic_last_practiced_at.has(phrases.id)
+				and PD.player.topic_last_practiced_at.has(practice.id)
 				and PD.campaign.level_state(lesson.id) == Constants.LevelState.GOLD
 				and PD.campaign.is_level_unlocked("forest_quiz")
 				and PD.campaign.is_content_unlocked(lesson.gold_reward),
-				"The phrase answer records Georgian practice, earns the existing trophy reward and opens the next lesson")
+				"The word answer records Georgian practice, earns the existing trophy reward and opens the next lesson")
 			await story.return_to_map()
 			await _choose_language("en")
 			tests.check(PD.campaign.learning_topic(lesson) == lesson.topic
 				and PD.campaign.learning_topic(lesson).tags.has(Constants.LearningTag.MATH)
 				and not PD.player.question_progress.has(question_id),
-				"English retains its original arithmetic lesson and never inherits Georgian phrase history")
+				"English retains its original arithmetic lesson and never inherits Georgian word history")
 			await story.select_level(lesson.id)
 			tests.check(story.map_ui.level_card.level_title.text == lesson.display_name
 				and story.map_ui.level_card.learning_summary.text == lesson.topic.description,

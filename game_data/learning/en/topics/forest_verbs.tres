@@ -1,141 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3 uid="uid://pwjl0iynas76"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/run_e41165bc7143.ogg" id="voice_e41165bc7143"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/jump_25110a34a6c0.ogg" id="voice_25110a34a6c0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/eat_84281669c399.ogg" id="voice_84281669c399"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/drink_3d23ac1e7503.ogg" id="voice_3d23ac1e7503"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sleep_283d99f1c79b.ogg" id="voice_283d99f1c79b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/grow_a9959e9bae47.ogg" id="voice_a9959e9bae47"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/look_f5c229610fce.ogg" id="voice_f5c229610fce"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/play_0db2eb8d5211.ogg" id="voice_0db2eb8d5211"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/walk_f694965c1fa2.ogg" id="voice_f694965c1fa2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fly_9b0da0995b1f.ogg" id="voice_9b0da0995b1f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/swim_f8f20cafaaa7.ogg" id="voice_f8f20cafaaa7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sit_d22fa707bd9d.ogg" id="voice_d22fa707bd9d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/stand_014e19b40c3d.ogg" id="voice_014e19b40c3d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sing_19f4370c01aa.ogg" id="voice_19f4370c01aa"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/read_5c2c892621d3.ogg" id="voice_5c2c892621d3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/listen_731381e2d859.ogg" id="voice_731381e2d859"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_eat.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_drink.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_run.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_jump.ogg" id="voice_3"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
-text = "бегать"
-correct_answer = "run"
-pronunciation = ExtResource("voice_e41165bc7143")
-id = "q_012110d606622105baac"
-
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
-text = "прыгать"
-correct_answer = "jump"
-pronunciation = ExtResource("voice_25110a34a6c0")
-id = "q_b8927c64884666725765"
-
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "q_e94e0975dedf9309be95"
 text = "есть"
 correct_answer = "eat"
-pronunciation = ExtResource("voice_84281669c399")
-id = "q_e94e0975dedf9309be95"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "q_bcd1dbfb259d7fd4bd15"
 text = "пить"
 correct_answer = "drink"
-pronunciation = ExtResource("voice_3d23ac1e7503")
-id = "q_bcd1dbfb259d7fd4bd15"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-text = "спать"
-correct_answer = "sleep"
-pronunciation = ExtResource("voice_283d99f1c79b")
-id = "q_60b7b734c7dfe7b8b30d"
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "q_012110d606622105baac"
+text = "бегать"
+correct_answer = "run"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-text = "расти"
-correct_answer = "grow"
-pronunciation = ExtResource("voice_a9959e9bae47")
-id = "q_4ddfea8755e52236c3d0"
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-text = "смотреть"
-correct_answer = "look"
-pronunciation = ExtResource("voice_f5c229610fce")
-id = "q_08f6b54d25dbc84eaf36"
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-text = "играть"
-correct_answer = "play"
-pronunciation = ExtResource("voice_0db2eb8d5211")
-id = "q_5d50f795e0203bf5e0a3"
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-text = "ходить"
-correct_answer = "walk"
-pronunciation = ExtResource("voice_f694965c1fa2")
-id = "q_59dcd1388a05f5f218f3"
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-text = "летать"
-correct_answer = "fly"
-pronunciation = ExtResource("voice_9b0da0995b1f")
-id = "q_f74e37310d8b56a34c61"
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-text = "плавать"
-correct_answer = "swim"
-pronunciation = ExtResource("voice_f8f20cafaaa7")
-id = "q_30bbd42def473a5130d3"
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-text = "сидеть"
-correct_answer = "sit"
-pronunciation = ExtResource("voice_d22fa707bd9d")
-id = "q_109cf49e38d293279e6d"
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-text = "стоять"
-correct_answer = "stand"
-pronunciation = ExtResource("voice_014e19b40c3d")
-id = "q_08f257a11cf6bbf4c3c3"
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-text = "петь"
-correct_answer = "sing"
-pronunciation = ExtResource("voice_19f4370c01aa")
-id = "q_dff995ebd601df99febc"
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-text = "читать"
-correct_answer = "read"
-pronunciation = ExtResource("voice_5c2c892621d3")
-id = "q_723c90e8857916c3d8f0"
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-text = "слушать"
-correct_answer = "listen"
-pronunciation = ExtResource("voice_731381e2d859")
-id = "q_c37d4a78a1c28d3d4032"
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "q_b8927c64884666725765"
+text = "прыгать"
+correct_answer = "jump"
+pronunciation = ExtResource("voice_3")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
+id = "forest_verbs"
 title = "Кто что делает"
 tags = Array[int]([0, 3])
-description = "Учи английские названия действий: бегать, прыгать, есть, пить, спать. Выбирай английский перевод русского глагола."
-instruction = "Найди перевод действия"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
-id = "forest_verbs"
+description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+instruction = "Переведи действие на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

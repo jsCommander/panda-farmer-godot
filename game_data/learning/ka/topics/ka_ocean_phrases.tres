@@ -2,108 +2,60 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_sea_05c0c3f84590.ogg" id="voice_05c0c3f84590"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_beach_44548c15c171.ogg" id="voice_44548c15c171"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_boat_b1fad6258338.ogg" id="voice_b1fad6258338"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_water_a69d0f181672.ogg" id="voice_a69d0f181672"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_sand_15d2cf4bfbe1.ogg" id="voice_15d2cf4bfbe1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_island_cf705cd75d22.ogg" id="voice_cf705cd75d22"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_shore_e0f89ba7fb43.ogg" id="voice_e0f89ba7fb43"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_shell_fcbeca85072e.ogg" id="voice_fcbeca85072e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_fish_swims_8784202aa528.ogg" id="voice_8784202aa528"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_crab_hides_df9721cd63a4.ogg" id="voice_df9721cd63a4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_dolphin_jumps_b3319f2f0520.ogg" id="voice_b3319f2f0520"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_sea_calm_10b6a1528d44.ogg" id="voice_10b6a1528d44"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_blue_sea.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_small_fish.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_big_whale.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold_water.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_white_sand.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_warm_sea.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="in_sea"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.phrase.in_sea"
-text = "в море"
-correct_answer = "ზღვაში"
-pronunciation = ExtResource("voice_05c0c3f84590")
+id = "ka.q_27bacc2ddb397a89bef5"
+text = "синее море"
+correct_answer = "ლურჯი ზღვა"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="on_beach"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.phrase.on_beach"
-text = "на пляже"
-correct_answer = "პლაჟზე"
-pronunciation = ExtResource("voice_44548c15c171")
+id = "ka.q_942d383ba64d01b51f13"
+text = "маленькая рыба"
+correct_answer = "პატარა თევზი"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="in_boat"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.phrase.in_boat"
-text = "в лодке"
-correct_answer = "ნავში"
-pronunciation = ExtResource("voice_b1fad6258338")
+id = "ka.q_bdfc260e1ec66d7fd985"
+text = "большой кит"
+correct_answer = "დიდი ვეშაპი"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="under_water"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.phrase.under_water"
-text = "под водой"
-correct_answer = "წყლის ქვეშ"
-pronunciation = ExtResource("voice_a69d0f181672")
+id = "ka.cold_water"
+text = "холодная вода"
+correct_answer = "ცივი წყალი"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="on_sand"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.phrase.on_sand"
-text = "на песке"
-correct_answer = "ქვიშაზე"
-pronunciation = ExtResource("voice_15d2cf4bfbe1")
+id = "ka.q_e5953582d54b777174d9"
+text = "белый песок"
+correct_answer = "თეთრი ქვიშა"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="on_island"]
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "ka.phrase.on_island"
-text = "на острове"
-correct_answer = "კუნძულზე"
-pronunciation = ExtResource("voice_cf705cd75d22")
-
-[sub_resource type="Resource" id="by_shore"]
-script = ExtResource("question")
-id = "ka.phrase.by_shore"
-text = "у берега"
-correct_answer = "ნაპირთან"
-pronunciation = ExtResource("voice_e0f89ba7fb43")
-
-[sub_resource type="Resource" id="in_shell"]
-script = ExtResource("question")
-id = "ka.phrase.in_shell"
-text = "в ракушке"
-correct_answer = "ნიჟარაში"
-pronunciation = ExtResource("voice_fcbeca85072e")
-
-[sub_resource type="Resource" id="fish_swims"]
-script = ExtResource("question")
-id = "ka.phrase.fish_swims"
-text = "рыба плывёт"
-correct_answer = "თევზი ცურავს"
-pronunciation = ExtResource("voice_8784202aa528")
-
-[sub_resource type="Resource" id="crab_hides"]
-script = ExtResource("question")
-id = "ka.phrase.crab_hides"
-text = "краб прячется"
-correct_answer = "კიბორჩხალა იმალება"
-pronunciation = ExtResource("voice_df9721cd63a4")
-
-[sub_resource type="Resource" id="dolphin_jumps"]
-script = ExtResource("question")
-id = "ka.phrase.dolphin_jumps"
-text = "дельфин прыгает"
-correct_answer = "დელფინი ხტება"
-pronunciation = ExtResource("voice_b3319f2f0520")
-
-[sub_resource type="Resource" id="sea_calm"]
-script = ExtResource("question")
-id = "ka.phrase.sea_calm"
-text = "море спокойное"
-correct_answer = "ზღვა მშვიდია"
-pronunciation = ExtResource("voice_10b6a1528d44")
+id = "ka.q_cc4511f13f0bc0c3f95a"
+text = "тёплое море"
+correct_answer = "თბილი ზღვა"
+pronunciation = ExtResource("voice_5")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_ocean_phrases"
-title = "Морские фразы"
+title = "Море: знакомые сочетания"
 tags = Array[int]([10])
-description = "Говори о море, береге и морских животных. Переводи короткие фразы целиком."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("in_sea"), SubResource("on_beach"), SubResource("in_boat"), SubResource("under_water"), SubResource("on_sand"), SubResource("on_island"), SubResource("by_shore"), SubResource("in_shell"), SubResource("fish_swims"), SubResource("crab_hides"), SubResource("dolphin_jumps"), SubResource("sea_calm")])
+description = "Соединяй слова из предыдущих уроков: сначала признак, затем название. Оба слова сохраняют знакомую форму."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_hatch_71e3bb55b84e.ogg" id="voice_71e3bb55b84e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_verbs_roar_6dc3ee248a9d.ogg" id="voice_6dc3ee248a9d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_dig_7680e67de977.ogg" id="voice_7680e67de977"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_run_b50422f51086.ogg" id="voice_b50422f51086"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_swing_8afbab4f7962.ogg" id="voice_8afbab4f7962"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_find_8c449b68d034.ogg" id="voice_8c449b68d034"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_eat_6ab35d5e76e2.ogg" id="voice_6ab35d5e76e2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_protect_dc0a655d69eb.ogg" id="voice_dc0a655d69eb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_lift_barbell_a39c565700a0.ogg" id="voice_a39c565700a0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_flex_arms_380236a89faf.ogg" id="voice_380236a89faf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_warmup_ff1330865fab.ogg" id="voice_ff1330865fab"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_quiz_gym_rest_54e295c1446d.ogg" id="voice_54e295c1446d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_drink_water_c92d8394c65a.ogg" id="voice_c92d8394c65a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_count_reps_748e815aea5a.ogg" id="voice_748e815aea5a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_listen_coaches_5c7e25dbd550.ogg" id="voice_5c7e25dbd550"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_verbs_tear_shirt_bd54dcab813f.ogg" id="voice_bd54dcab813f"]
 
-[sub_resource type="Resource" id="q1"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_hatch"
-text = "вылупляться"
-correct_answer = "გამოჩეკა"
-pronunciation = ExtResource("voice_71e3bb55b84e")
-[sub_resource type="Resource" id="q2"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_roar"
-text = "рычать"
-correct_answer = "ღრიალი"
-pronunciation = ExtResource("voice_6dc3ee248a9d")
-[sub_resource type="Resource" id="q3"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_dig"
-text = "копать"
-correct_answer = "თხრა"
-pronunciation = ExtResource("voice_7680e67de977")
-[sub_resource type="Resource" id="q4"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_run.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_dig.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_rest.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_lift.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.dinosaurs_verbs_run"
 text = "бежать"
 correct_answer = "სირბილი"
-pronunciation = ExtResource("voice_b50422f51086")
-[sub_resource type="Resource" id="q5"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.dinosaurs_verbs_swing"
-text = "махать хвостом"
-correct_answer = "კუდის ქნევა"
-pronunciation = ExtResource("voice_8afbab4f7962")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_find"
-text = "найти окаменелость"
-correct_answer = "ნამარხის პოვნა"
-pronunciation = ExtResource("voice_8c449b68d034")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_eat"
-text = "есть листья"
-correct_answer = "ფოთლების ჭამა"
-pronunciation = ExtResource("voice_6ab35d5e76e2")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_protect"
-text = "защищать гнездо"
-correct_answer = "ბუდის დაცვა"
-pronunciation = ExtResource("voice_dc0a655d69eb")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_lift_barbell"
-text = "поднять штангу"
-correct_answer = "შტანგის აწევა"
-pronunciation = ExtResource("voice_a39c565700a0")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_flex_arms"
-text = "напрячь руки"
-correct_answer = "მკლავების დაჭიმვა"
-pronunciation = ExtResource("voice_380236a89faf")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_warm_up"
-text = "разминаться"
-correct_answer = "გახურება"
-pronunciation = ExtResource("voice_ff1330865fab")
-[sub_resource type="Resource" id="q12"]
+id = "ka.dinosaurs_verbs_dig"
+text = "копать"
+correct_answer = "თხრა"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "ka.dinosaurs_verbs_rest"
 text = "отдыхать"
 correct_answer = "დასვენება"
-pronunciation = ExtResource("voice_54e295c1446d")
-[sub_resource type="Resource" id="q13"]
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.dinosaurs_verbs_drink_water"
-text = "пить воду"
-correct_answer = "წყლის დალევა"
-pronunciation = ExtResource("voice_c92d8394c65a")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_count_reps"
-text = "считать повторения"
-correct_answer = "გამეორებების დათვლა"
-pronunciation = ExtResource("voice_748e815aea5a")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_listen_coaches"
-text = "слушать тренеров"
-correct_answer = "მწვრთნელების მოსმენა"
-pronunciation = ExtResource("voice_5c7e25dbd550")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.dinosaurs_verbs_tear_shirt"
-text = "разорвать футболку"
-correct_answer = "მაისურის გახევა"
-pronunciation = ExtResource("voice_bd54dcab813f")
+id = "ka.word_66c46b2a56f3158b3357"
+text = "поднимать"
+correct_answer = "აწევა"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_dinosaurs_verbs"
-title = "Тренировка раптора"
+title = "Динозавры: действия"
 tags = Array[int]([10, 3, 4])
-description = "Переводи действия динозавров и короткие фразы о тренировке."
-instruction = "Переведи на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова для действий. Переводи одно действие, без местоимений, команд и предложений."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

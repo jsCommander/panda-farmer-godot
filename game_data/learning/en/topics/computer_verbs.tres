@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/type_text_8cdbed2554d4.ogg" id="voice_8cdbed2554d4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/click_b5d533294771.ogg" id="voice_b5d533294771"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/save_a_file_2c7a45fffb76.ogg" id="voice_2c7a45fffb76"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/open_a_folder_8ad9b07ea462.ogg" id="voice_8ad9b07ea462"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/close_a_window_74b34f44b91a.ogg" id="voice_74b34f44b91a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/copy_text_e6dc450f37f3.ogg" id="voice_e6dc450f37f3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/paste_text_c99d3efd3fc8.ogg" id="voice_c99d3efd3fc8"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/delete_a_file_b39f02e1cb62.ogg" id="voice_b39f02e1cb62"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/print_a_page_4262bde2f692.ogg" id="voice_4262bde2f692"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/connect_a_cable_893890ced610.ogg" id="voice_893890ced610"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/run_a_program_464deed1bfbf.ogg" id="voice_464deed1bfbf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/check_an_answer_bc93ae099d6c.ogg" id="voice_bc93ae099d6c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/scroll_31d2dd9a6617.ogg" id="voice_31d2dd9a6617"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/restart_c7fa7eeb133b.ogg" id="voice_c7fa7eeb133b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/search_397479ec6c36.ogg" id="voice_397479ec6c36"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/update_bf5cf4766e59.ogg" id="voice_bf5cf4766e59"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_save.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_copy.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_check.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_type.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "computer_verbs_type"
-text = "набирать текст"
-correct_answer = "type text"
-pronunciation = ExtResource("voice_8cdbed2554d4")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_save_verbs"
+text = "сохранять"
+correct_answer = "save"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "computer_verbs_click"
-text = "щёлкать"
-correct_answer = "click"
-pronunciation = ExtResource("voice_b5d533294771")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_copy_verbs"
+text = "копировать"
+correct_answer = "copy"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "computer_verbs_save_file"
-text = "сохранить файл"
-correct_answer = "save a file"
-pronunciation = ExtResource("voice_2c7a45fffb76")
-[sub_resource type="Resource" id="q4"]
+id = "en.word_check_verbs"
+text = "проверять"
+correct_answer = "check"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "computer_verbs_open_folder"
-text = "открыть папку"
-correct_answer = "open a folder"
-pronunciation = ExtResource("voice_8ad9b07ea462")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "computer_verbs_close_window"
-text = "закрыть окно"
-correct_answer = "close a window"
-pronunciation = ExtResource("voice_74b34f44b91a")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "computer_verbs_copy_text"
-text = "скопировать текст"
-correct_answer = "copy text"
-pronunciation = ExtResource("voice_e6dc450f37f3")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "computer_verbs_paste_text"
-text = "вставить текст"
-correct_answer = "paste text"
-pronunciation = ExtResource("voice_c99d3efd3fc8")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "computer_verbs_delete_file"
-text = "удалить файл"
-correct_answer = "delete a file"
-pronunciation = ExtResource("voice_b39f02e1cb62")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "computer_verbs_print_page"
-text = "распечатать страницу"
-correct_answer = "print a page"
-pronunciation = ExtResource("voice_4262bde2f692")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "computer_verbs_connect_cable"
-text = "подключить кабель"
-correct_answer = "connect a cable"
-pronunciation = ExtResource("voice_893890ced610")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "computer_verbs_run_program"
-text = "запустить программу"
-correct_answer = "run a program"
-pronunciation = ExtResource("voice_464deed1bfbf")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "computer_verbs_check_answer"
-text = "проверить ответ"
-correct_answer = "check an answer"
-pronunciation = ExtResource("voice_bc93ae099d6c")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "computer_verbs_scroll"
-text = "прокручивать"
-correct_answer = "scroll"
-pronunciation = ExtResource("voice_31d2dd9a6617")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "computer_verbs_restart"
-text = "перезапустить"
-correct_answer = "restart"
-pronunciation = ExtResource("voice_c7fa7eeb133b")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "computer_verbs_search"
-text = "искать"
-correct_answer = "search"
-pronunciation = ExtResource("voice_397479ec6c36")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "computer_verbs_update"
-text = "обновить"
-correct_answer = "update"
-pronunciation = ExtResource("voice_bf5cf4766e59")
+id = "en.word_type_verbs"
+text = "набирать"
+correct_answer = "type"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "computer_verbs"
 title = "Сохрани и запусти"
 tags = Array[int]([0, 3])
-description = "Действия за компьютером: работа с файлами, текстом и программами."
-instruction = "Выбери перевод на английский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+instruction = "Переведи действие на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

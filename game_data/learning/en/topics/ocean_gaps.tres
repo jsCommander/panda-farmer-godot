@@ -1,141 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fish_c5bfd29c9a36.ogg" id="voice_c5bfd29c9a36"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/crab_8869ab272313.ogg" id="voice_8869ab272313"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shell_df6fc963cbeb.ogg" id="voice_df6fc963cbeb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/whale_3ae0837f9662.ogg" id="voice_3ae0837f9662"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/boat_40e235cd4db2.ogg" id="voice_40e235cd4db2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sea_c734af81c7b4.ogg" id="voice_c734af81c7b4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/sand_72f31365f21a.ogg" id="voice_72f31365f21a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/octopus_8b32491c5ef1.ogg" id="voice_8b32491c5ef1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/dolphin_6fec5e78574c.ogg" id="voice_6fec5e78574c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shark_42802d2e110c.ogg" id="voice_42802d2e110c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/turtle_d48703c79f84.ogg" id="voice_d48703c79f84"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/jellyfish_178e25eabac7.ogg" id="voice_178e25eabac7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/coral_0ff196aa5b55.ogg" id="voice_0ff196aa5b55"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wave_19cd6c59d80e.ogg" id="voice_19cd6c59d80e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/island_daf14ba333e3.ogg" id="voice_daf14ba333e3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/beach_a04df11846a2.ogg" id="voice_a04df11846a2"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_blue_sea.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small_fish.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_big_whale.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_white_sand.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_long_boat.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_red_crab.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
-id = "q_e49b552dfcc7acddc1bd"
-text = "Жабрами под водой дышит ___."
-correct_answer = "fish"
-pronunciation = ExtResource("voice_c5bfd29c9a36")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "en.word_blue_sea_gaps"
+text = "синее море"
+correct_answer = "blue sea"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
-id = "q_67305f6b0274ba50180a"
-text = "Боком по дну ходит ___ с клешнями."
-correct_answer = "crab"
-pronunciation = ExtResource("voice_8869ab272313")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "en.word_small_fish_gaps"
+text = "маленькая рыба"
+correct_answer = "small fish"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
-id = "q_af139f667def3457bbfa"
-text = "На берегу лежит пустая морская ___."
-correct_answer = "shell"
-pronunciation = ExtResource("voice_df6fc963cbeb")
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "en.word_big_whale_gaps"
+text = "большой кит"
+correct_answer = "big whale"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
-id = "q_77aca49b3e501ee647f4"
-text = "Фонтан брызг выпускает огромный ___."
-correct_answer = "whale"
-pronunciation = ExtResource("voice_3ae0837f9662")
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "q_e5953582d54b777174d9"
+text = "белый песок"
+correct_answer = "white sand"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-id = "q_42420e71cff53c79b492"
-text = "По воде на вёслах плывёт ___."
-correct_answer = "boat"
-pronunciation = ExtResource("voice_40e235cd4db2")
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "en.word_long_boat_gaps"
+text = "длинная лодка"
+correct_answer = "long boat"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-id = "q_1718360338555fbc427c"
-text = "За пляжем до горизонта тянется синее ___."
-correct_answer = "sea"
-pronunciation = ExtResource("voice_c734af81c7b4")
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-id = "q_1df943a29235b7822332"
-text = "Под ногами на пляже шуршит ___."
-correct_answer = "sand"
-pronunciation = ExtResource("voice_72f31365f21a")
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-id = "q_8e1c91117d384fdf6bd0"
-text = "Восемь щупалец есть у ___."
-correct_answer = "octopus"
-pronunciation = ExtResource("voice_8b32491c5ef1")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "q_423f35ca2245f6bd2619"
-text = "Умный морской зверь, похожий на рыбу, — это ___."
-correct_answer = "dolphin"
-pronunciation = ExtResource("voice_6fec5e78574c")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "q_379083293ee97c64f15e"
-text = "В море охотится хищная рыба с острыми зубами — ___."
-correct_answer = "shark"
-pronunciation = ExtResource("voice_42802d2e110c")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "q_cbd4d9876af65e4484c4"
-text = "Панцирь на спине носит морская ___."
-correct_answer = "turtle"
-pronunciation = ExtResource("voice_d48703c79f84")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-id = "q_a75a4ca03fa2b1274e93"
-text = "Прозрачный зонтик со щупальцами — это ___."
-correct_answer = "jellyfish"
-pronunciation = ExtResource("voice_178e25eabac7")
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "q_5fab37d386270b01dc23"
-text = "В тёплом море риф строит ___."
-correct_answer = "coral"
-pronunciation = ExtResource("voice_0ff196aa5b55")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "q_2823d7887e369b6bce42"
-text = "К берегу с белой пеной катится ___."
-correct_answer = "wave"
-pronunciation = ExtResource("voice_19cd6c59d80e")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "q_38904bb0e63257f56f26"
-text = "Участок суши, окружённый водой, — это ___."
-correct_answer = "island"
-pronunciation = ExtResource("voice_daf14ba333e3")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "q_2f031a45d933dea466aa"
-text = "На берегу люди загорают и купаются: это ___."
-correct_answer = "beach"
-pronunciation = ExtResource("voice_a04df11846a2")
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "en.word_red_crab_gaps"
+text = "красный краб"
+correct_answer = "red crab"
+pronunciation = ExtResource("voice_5")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "ocean_gaps"
-title = "Послание с глубины"
-tags = Array[int]([0, 4])
-description = "Узнавай морских обитателей и предметы по описанию в предложении. Заполняй пропуск подходящим английским названием."
-instruction = "Заполни пропуск английским словом"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+title = "Море: знакомые сочетания"
+tags = Array[int]([0])
+description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
+instruction = "Переведи сочетание на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

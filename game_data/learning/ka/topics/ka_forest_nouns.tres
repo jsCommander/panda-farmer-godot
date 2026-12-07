@@ -2,102 +2,62 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/tree.ogg" id="voice_tree"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/leaf.ogg" id="voice_leaf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/apple.ogg" id="voice_apple"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/water.ogg" id="voice_water"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/bird.ogg" id="voice_bird"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/rabbit.ogg" id="voice_rabbit"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/flower.ogg" id="voice_flower"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/grass.ogg" id="voice_grass"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/branch.ogg" id="voice_branch"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/stone.ogg" id="voice_stone"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/mushroom.ogg" id="voice_mushroom"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/forest.ogg" id="voice_forest"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tree.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_leaf.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_apple.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_water.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_bird.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_rabbit.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_stone.ogg" id="voice_6"]
 
-[sub_resource type="Resource" id="tree"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.tree"
 text = "дерево"
 correct_answer = "ხე"
-pronunciation = ExtResource("voice_tree")
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="leaf"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "ka.leaf"
 text = "лист"
 correct_answer = "ფოთოლი"
-pronunciation = ExtResource("voice_leaf")
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="apple"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "ka.apple"
 text = "яблоко"
 correct_answer = "ვაშლი"
-pronunciation = ExtResource("voice_apple")
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="water"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
 id = "ka.water"
 text = "вода"
 correct_answer = "წყალი"
-pronunciation = ExtResource("voice_water")
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="bird"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
 id = "ka.bird"
 text = "птица"
 correct_answer = "ჩიტი"
-pronunciation = ExtResource("voice_bird")
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="rabbit"]
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
 id = "ka.rabbit"
 text = "кролик"
 correct_answer = "კურდღელი"
-pronunciation = ExtResource("voice_rabbit")
+pronunciation = ExtResource("voice_5")
 
-[sub_resource type="Resource" id="flower"]
-script = ExtResource("question")
-id = "ka.flower"
-text = "цветок"
-correct_answer = "ყვავილი"
-pronunciation = ExtResource("voice_flower")
-
-[sub_resource type="Resource" id="grass"]
-script = ExtResource("question")
-id = "ka.grass"
-text = "трава"
-correct_answer = "ბალახი"
-pronunciation = ExtResource("voice_grass")
-
-[sub_resource type="Resource" id="branch"]
-script = ExtResource("question")
-id = "ka.branch"
-text = "ветка"
-correct_answer = "ტოტი"
-pronunciation = ExtResource("voice_branch")
-
-[sub_resource type="Resource" id="stone"]
+[sub_resource type="Resource" id="q_6"]
 script = ExtResource("question")
 id = "ka.stone"
 text = "камень"
 correct_answer = "ქვა"
-pronunciation = ExtResource("voice_stone")
-
-[sub_resource type="Resource" id="mushroom"]
-script = ExtResource("question")
-id = "ka.mushroom"
-text = "гриб"
-correct_answer = "სოკო"
-pronunciation = ExtResource("voice_mushroom")
-
-[sub_resource type="Resource" id="forest"]
-script = ExtResource("question")
-id = "ka.forest"
-text = "лес"
-correct_answer = "ტყე"
-pronunciation = ExtResource("voice_forest")
+pronunciation = ExtResource("voice_6")
 
 [resource]
 script = ExtResource("topic")
@@ -106,4 +66,4 @@ title = "Первые грузинские слова"
 tags = Array[int]([10, 1])
 description = "Узнавай грузинские названия деревьев, животных и предметов леса. Ответы написаны грузинскими буквами."
 instruction = "Переведи слово на грузинский"
-questions = Array[ExtResource("question")]([SubResource("tree"), SubResource("leaf"), SubResource("apple"), SubResource("water"), SubResource("bird"), SubResource("rabbit"), SubResource("flower"), SubResource("grass"), SubResource("branch"), SubResource("stone"), SubResource("mushroom"), SubResource("forest")])
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6")])

@@ -201,6 +201,39 @@ func _run() -> void:
 
 	)
 	await tests.describe("Topic practice", func() -> void:
+		await tests.it("starts English with individual words and later combines familiar vocabulary", func() -> void:
+			var prepared: Dictionary = PD.serialize()
+			for id: String in ["forest_nouns", "forest_adjectives", "forest_verbs", "forest_math",
+				"forest_quiz", "forest_gaps", "forest_boss", "robots_nouns", "robots_adjectives",
+				"robots_verbs", "robots_math", "robots_quiz"]:
+				prepared.campaign.level_ratings[id] = Constants.LevelState.COMPLETED
+			PD.restore(prepared)
+			for id: String in ["forest_adjectives", "robots_gaps"]:
+				story.prepare_single_wave(id, [StoryBattle.enemy(1)])
+			await story.open_map()
+			await story.play_level("forest_adjectives")
+			for button: Button in story.battle_ui.answers.buttons:
+				tests.check(button.text.split(" ", false).size() == 1,
+					"The first English island asks for one word, not a combination containing unknown words")
+			await story.capture("english-individual-words")
+			await story.answer()
+			await story.return_to_map()
+			await story.select_level("robots_gaps")
+			var topic: LearningTopic = DR.level_by_id("robots_gaps").topic
+			tests.check(story.map_ui.level_card.level_title.text == topic.title
+				and story.map_ui.level_card.learning_summary.text == topic.description,
+				"The combination lesson's card describes its actual learning task")
+			await story.capture("english-familiar-combinations-card")
+			await story.play_selected()
+			for button: Button in story.battle_ui.answers.buttons:
+				tests.check(button.text.split(" ", false).size() == 2,
+					"The later English lesson combines a familiar adjective and noun")
+			await story.capture("english-familiar-combinations")
+			await story.answer()
+			tests.check(PD.campaign.level_state("robots_gaps") == Constants.LevelState.GOLD,
+				"The real combination answer completes the lesson and preserves its normal trophy progression")
+		)
+
 		await tests.it("shows practice feedback on the selected topic card", func() -> void:
 			var topic: LearningTopic = DR.learning_topics["forest_nouns"]
 			var now: int = int(Time.get_unix_time_from_system())

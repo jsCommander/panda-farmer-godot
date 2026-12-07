@@ -1,141 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3 uid="uid://5iajeor4covc"]
 
-[ext_resource type="Script" uid="uid://mx4llq2hp10s" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="Script" uid="uid://dwscvgxl1f5ne" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_big_tree_72c8a1ed8424.ogg" id="voice_72c8a1ed8424"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_small_rabbit_86dfbc65048a.ogg" id="voice_86dfbc65048a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_tall_tree_75ddb790c7d3.ogg" id="voice_75ddb790c7d3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_short_branch_18c25f6e175c.ogg" id="voice_18c25f6e175c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_green_leaf_b59840206a39.ogg" id="voice_b59840206a39"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_red_apple_5e83961e8143.ogg" id="voice_5e83961e8143"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/soft_grass_946c97bd86f7.ogg" id="voice_946c97bd86f7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_hard_stone_70d291a45154.ogg" id="voice_70d291a45154"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_long_branch_701b66118398.ogg" id="voice_701b66118398"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_yellow_leaf_4e9bc01cfa0b.ogg" id="voice_4e9bc01cfa0b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_blue_sky_348d989d7633.ogg" id="voice_348d989d7633"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_white_flower_2a5bcb7fab93.ogg" id="voice_2a5bcb7fab93"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cold_water_73524bf60bb6.ogg" id="voice_73524bf60bb6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_warm_day_c04d094efe1a.ogg" id="voice_c04d094efe1a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wet_grass_41e0c1560314.ogg" id="voice_41e0c1560314"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_dry_leaf_8e28a81c5079.ogg" id="voice_8e28a81c5079"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_big.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_green.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_red.ogg" id="voice_3"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
-text = "большое дерево"
-correct_answer = "a big tree"
-pronunciation = ExtResource("voice_72c8a1ed8424")
-id = "q_f10488df64a45a16f399"
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "en.word_big_adjectives"
+text = "большой"
+correct_answer = "big"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
-text = "маленький кролик"
-correct_answer = "a small rabbit"
-pronunciation = ExtResource("voice_86dfbc65048a")
-id = "q_c3ada7f4eb1f1705e153"
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "en.word_small_adjectives"
+text = "маленький"
+correct_answer = "small"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
-text = "высокое дерево"
-correct_answer = "a tall tree"
-pronunciation = ExtResource("voice_75ddb790c7d3")
-id = "q_e4b7e8b138758864d872"
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "en.word_green_adjectives"
+text = "зелёный"
+correct_answer = "green"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
-text = "короткая ветка"
-correct_answer = "a short branch"
-pronunciation = ExtResource("voice_18c25f6e175c")
-id = "q_8ba90c2bc03681271997"
-
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
-text = "зелёный лист"
-correct_answer = "a green leaf"
-pronunciation = ExtResource("voice_b59840206a39")
-id = "q_be4c43d7149eed36a827"
-
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-text = "красное яблоко"
-correct_answer = "a red apple"
-pronunciation = ExtResource("voice_5e83961e8143")
-id = "q_cd2e70fb52e0fe444c4b"
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
-text = "мягкая трава"
-correct_answer = "soft grass"
-pronunciation = ExtResource("voice_946c97bd86f7")
-id = "q_61cf21e012c47731cd5c"
-
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
-text = "твёрдый камень"
-correct_answer = "a hard stone"
-pronunciation = ExtResource("voice_70d291a45154")
-id = "q_e0b2553a2a61824b7d86"
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-text = "длинная ветка"
-correct_answer = "a long branch"
-pronunciation = ExtResource("voice_701b66118398")
-id = "q_e0126519b2e2b5273c87"
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-text = "жёлтый лист"
-correct_answer = "a yellow leaf"
-pronunciation = ExtResource("voice_4e9bc01cfa0b")
-id = "q_93ab10476836cf65c9e9"
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-text = "синее небо"
-correct_answer = "a blue sky"
-pronunciation = ExtResource("voice_348d989d7633")
-id = "q_819568ee7cb8e04072a5"
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-text = "белый цветок"
-correct_answer = "a white flower"
-pronunciation = ExtResource("voice_2a5bcb7fab93")
-id = "q_d3332f7ad243f7a61b00"
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-text = "холодная вода"
-correct_answer = "cold water"
-pronunciation = ExtResource("voice_73524bf60bb6")
-id = "q_dbd00ce47b858038e732"
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-text = "тёплый день"
-correct_answer = "a warm day"
-pronunciation = ExtResource("voice_c04d094efe1a")
-id = "q_e131f72cb0e3f54212fc"
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-text = "мокрая трава"
-correct_answer = "wet grass"
-pronunciation = ExtResource("voice_41e0c1560314")
-id = "q_29a7cd9cf30e0a720fc9"
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-text = "сухой лист"
-correct_answer = "a dry leaf"
-pronunciation = ExtResource("voice_8e28a81c5079")
-id = "q_6d8dce6f173b37ad8bf4"
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "en.word_red_adjectives"
+text = "красный"
+correct_answer = "red"
+pronunciation = ExtResource("voice_3")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
+id = "forest_adjectives"
 title = "Большие и маленькие"
 tags = Array[int]([0, 2])
-description = "Учи английские слова о размере, цвете и свойствах. Переводи фразы: большое дерево, зелёный лист, мягкая трава."
-instruction = "Найди перевод"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
-id = "forest_adjectives"
+description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cold_ice_d7f85cdaff21.ogg" id="voice_d7f85cdaff21"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/white_snow_68746db74e1f.ogg" id="voice_68746db74e1f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/small_arctic_fox_dc9003d65627.ogg" id="voice_dc9003d65627"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_warm_scarf_d8550920b46f.ogg" id="voice_d8550920b46f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_slippery_path_b51856a5d24a.ogg" id="voice_b51856a5d24a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_frozen_pool_d734e15ae5a0.ogg" id="voice_d734e15ae5a0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/empty_sun_lounger_d7d25368252a.ogg" id="voice_d7d25368252a"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_wet_towel_65678a067cc7.ogg" id="voice_65678a067cc7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_angry_tourist_ae25a7261426.ogg" id="voice_ae25a7261426"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_yellow_parasol_ac6159e484dc.ogg" id="voice_ac6159e484dc"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/blue_slippers_9a1531afed9b.ogg" id="voice_9a1531afed9b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_big_hotel_ccd7b8e17ab7.ogg" id="voice_ccd7b8e17ab7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_warm_drink_7244c791a3f2.ogg" id="voice_7244c791a3f2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_funny_walrus_576ab0c4fe39.ogg" id="voice_576ab0c4fe39"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_snowy_beach_1a5b74996257.ogg" id="voice_1a5b74996257"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_bright_wristband_6a677cfa2091.ogg" id="voice_6a677cfa2091"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_warm.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_slippery.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_frozen.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_empty.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ice_adjectives_cold_ice"
-text = "холодный лёд"
-correct_answer = "cold ice"
-pronunciation = ExtResource("voice_d7f85cdaff21")
-[sub_resource type="Resource" id="q2"]
+id = "en.word_warm_adjectives"
+text = "тёплый"
+correct_answer = "warm"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ice_adjectives_white_snow"
-text = "белый снег"
-correct_answer = "white snow"
-pronunciation = ExtResource("voice_68746db74e1f")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_slippery_adjectives"
+text = "скользкий"
+correct_answer = "slippery"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ice_adjectives_small_fox"
-text = "маленький песец"
-correct_answer = "small Arctic fox"
-pronunciation = ExtResource("voice_dc9003d65627")
-[sub_resource type="Resource" id="q4"]
+id = "en.word_frozen_adjectives"
+text = "замёрзший"
+correct_answer = "frozen"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ice_adjectives_warm_scarf"
-text = "тёплый шарф"
-correct_answer = "a warm scarf"
-pronunciation = ExtResource("voice_d8550920b46f")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ice_adjectives_slippery_path"
-text = "скользкая тропа"
-correct_answer = "a slippery path"
-pronunciation = ExtResource("voice_b51856a5d24a")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ice_adjectives_frozen_pool"
-text = "замёрзший бассейн"
-correct_answer = "a frozen pool"
-pronunciation = ExtResource("voice_d734e15ae5a0")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ice_adjectives_empty_lounger"
-text = "пустой лежак"
-correct_answer = "empty sun lounger"
-pronunciation = ExtResource("voice_d7d25368252a")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ice_adjectives_wet_towel"
-text = "мокрое полотенце"
-correct_answer = "a wet towel"
-pronunciation = ExtResource("voice_65678a067cc7")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ice_adjectives_angry_tourist"
-text = "сердитый турист"
-correct_answer = "an angry tourist"
-pronunciation = ExtResource("voice_ae25a7261426")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ice_adjectives_yellow_parasol"
-text = "жёлтый пляжный зонт"
-correct_answer = "a yellow parasol"
-pronunciation = ExtResource("voice_ac6159e484dc")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ice_adjectives_blue_slippers"
-text = "синие шлёпанцы"
-correct_answer = "blue slippers"
-pronunciation = ExtResource("voice_9a1531afed9b")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ice_adjectives_big_hotel"
-text = "большой отель"
-correct_answer = "a big hotel"
-pronunciation = ExtResource("voice_ccd7b8e17ab7")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ice_adjectives_warm_drink"
-text = "тёплый напиток"
-correct_answer = "a warm drink"
-pronunciation = ExtResource("voice_7244c791a3f2")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ice_adjectives_funny_walrus"
-text = "смешной морж"
-correct_answer = "a funny walrus"
-pronunciation = ExtResource("voice_576ab0c4fe39")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ice_adjectives_snowy_beach"
-text = "заснеженный пляж"
-correct_answer = "a snowy beach"
-pronunciation = ExtResource("voice_1a5b74996257")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ice_adjectives_bright_wristband"
-text = "яркий браслет"
-correct_answer = "a bright wristband"
-pronunciation = ExtResource("voice_6a677cfa2091")
+id = "en.word_empty_adjectives"
+text = "пустой"
+correct_answer = "empty"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ice_adjectives"
 title = "Морозный отпуск"
 tags = Array[int]([0, 2, 4])
-description = "Переводи целиком фразы о туристах, зимнем пляже и отдыхе."
-instruction = "Выбери перевод на английский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/burn_5984041120d0.ogg" id="voice_5984041120d0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/flow_38b04dd47654.ogg" id="voice_38b04dd47654"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cool_77fa74b3e658.ogg" id="voice_77fa74b3e658"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/glow_14d787226f3f.ogg" id="voice_14d787226f3f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/rise_6844cac93484.ogg" id="voice_6844cac93484"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/fall_b334d0962191.ogg" id="voice_b334d0962191"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/melt_a6182a130bd2.ogg" id="voice_a6182a130bd2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/harden_354b7b7d822b.ogg" id="voice_354b7b7d822b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/heat_a_stone_7f17f299ca1b.ogg" id="voice_7f17f299ca1b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_stone_cracks_e211c8bbae65.ogg" id="voice_e211c8bbae65"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/shine_in_darkness_ae922d07a06e.ogg" id="voice_ae922d07a06e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/carry_stones_2ed8e3bc91d5.ogg" id="voice_2ed8e3bc91d5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/collect_coal_7ad2b6ad4881.ogg" id="voice_7ad2b6ad4881"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/build_a_bridge_a9a06dfd65db.ogg" id="voice_a9a06dfd65db"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wait_for_helpers_d843c297d366.ogg" id="voice_d843c297d366"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/help_a_friend_ab27f5a77d2d.ogg" id="voice_ab27f5a77d2d"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_burn.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_flow.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_cool.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_melt.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "lava_verb_burn"
 text = "гореть"
 correct_answer = "burn"
-pronunciation = ExtResource("voice_5984041120d0")
-[sub_resource type="Resource" id="q2"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "lava_verb_flow"
 text = "течь"
 correct_answer = "flow"
-pronunciation = ExtResource("voice_38b04dd47654")
-[sub_resource type="Resource" id="q3"]
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "lava_verb_cool"
 text = "остывать"
 correct_answer = "cool"
-pronunciation = ExtResource("voice_77fa74b3e658")
-[sub_resource type="Resource" id="q4"]
-script = ExtResource("question")
-id = "lava_verb_glow"
-text = "светиться"
-correct_answer = "glow"
-pronunciation = ExtResource("voice_14d787226f3f")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "lava_verb_rise"
-text = "подниматься"
-correct_answer = "rise"
-pronunciation = ExtResource("voice_6844cac93484")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "lava_verb_fall"
-text = "падать"
-correct_answer = "fall"
-pronunciation = ExtResource("voice_b334d0962191")
-[sub_resource type="Resource" id="q7"]
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
 id = "lava_verb_melt"
 text = "плавиться"
 correct_answer = "melt"
-pronunciation = ExtResource("voice_a6182a130bd2")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "lava_verb_harden"
-text = "затвердевать"
-correct_answer = "harden"
-pronunciation = ExtResource("voice_354b7b7d822b")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "lava_verb_heat_stone"
-text = "нагревать камень"
-correct_answer = "heat a stone"
-pronunciation = ExtResource("voice_7f17f299ca1b")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "lava_verb_stone_cracks"
-text = "камень трескается"
-correct_answer = "the stone cracks"
-pronunciation = ExtResource("voice_e211c8bbae65")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "lava_verb_shine_in_dark"
-text = "сиять в темноте"
-correct_answer = "shine in darkness"
-pronunciation = ExtResource("voice_ae922d07a06e")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "lava_verb_carry_stones"
-text = "нести камни"
-correct_answer = "carry stones"
-pronunciation = ExtResource("voice_2ed8e3bc91d5")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "lava_verb_collect_coal"
-text = "собирать уголь"
-correct_answer = "collect coal"
-pronunciation = ExtResource("voice_7ad2b6ad4881")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "lava_verb_build_bridge"
-text = "строить мост"
-correct_answer = "build a bridge"
-pronunciation = ExtResource("voice_a9a06dfd65db")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "lava_verb_wait_for_helpers"
-text = "ждать помощников"
-correct_answer = "wait for helpers"
-pronunciation = ExtResource("voice_d843c297d366")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "lava_verb_help_friend"
-text = "помогать другу"
-correct_answer = "help a friend"
-pronunciation = ExtResource("voice_ab27f5a77d2d")
+pronunciation = ExtResource("voice_3")
+
 [resource]
 script = ExtResource("topic")
 id = "lava_verbs"
 title = "Дела у кратера"
 tags = Array[int]([0, 3])
-description = "Учи английские действия: гореть, течь, остывать, собирать уголь и строить мост. Переводи слова и фразы целиком."
-instruction = "Найди перевод действия"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+instruction = "Переведи действие на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

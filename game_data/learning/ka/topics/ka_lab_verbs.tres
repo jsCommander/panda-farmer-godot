@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_read_ecc3621181f4.ogg" id="voice_ecc3621181f4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_measure_66dba9727b03.ogg" id="voice_66dba9727b03"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_observe_e5b1c9c5e952.ogg" id="voice_e5b1c9c5e952"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_compare_6ace4432ece7.ogg" id="voice_6ace4432ece7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_record_results_913f56077ff7.ogg" id="voice_913f56077ff7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_check_equipment_c28487f09728.ogg" id="voice_c28487f09728"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_put_on_goggles_c53893c1cea4.ogg" id="voice_c53893c1cea4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_put_on_gloves_94289f6088f6.ogg" id="voice_94289f6088f6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_read_label_31d3a83505ee.ogg" id="voice_31d3a83505ee"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_close_container_0a7e5c42cddd.ogg" id="voice_0a7e5c42cddd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_wash_hands_7ecb5bccb965.ogg" id="voice_7ecb5bccb965"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_call_teacher_e996b88d4199.ogg" id="voice_e996b88d4199"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_follow_instructions_affe1c702a91.ogg" id="voice_affe1c702a91"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_leave_laboratory_faf2d84ea1d1.ogg" id="voice_faf2d84ea1d1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_keep_distance_555de843c2a4.ogg" id="voice_555de843c2a4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/lab_verbs_do_not_touch_samples_bbe4d724dab0.ogg" id="voice_bbe4d724dab0"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_read.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_measure.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_wash.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_to_touch.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.lab_verbs_read"
 text = "читать"
 correct_answer = "კითხვა"
-pronunciation = ExtResource("voice_ecc3621181f4")
-[sub_resource type="Resource" id="q2"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "ka.lab_verbs_measure"
 text = "измерять"
 correct_answer = "გაზომვა"
-pronunciation = ExtResource("voice_66dba9727b03")
-[sub_resource type="Resource" id="q3"]
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.lab_verbs_observe"
-text = "наблюдать"
-correct_answer = "დაკვირვება"
-pronunciation = ExtResource("voice_e5b1c9c5e952")
-[sub_resource type="Resource" id="q4"]
+id = "ka.word_0019ad24ed1bd1b85fbc"
+text = "мыть"
+correct_answer = "დაბანა"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.lab_verbs_compare"
-text = "сравнивать"
-correct_answer = "შედარება"
-pronunciation = ExtResource("voice_6ace4432ece7")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.lab_verbs_record_results"
-text = "записать результаты"
-correct_answer = "შედეგების ჩაწერა"
-pronunciation = ExtResource("voice_913f56077ff7")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.lab_verbs_check_equipment"
-text = "проверить оборудование"
-correct_answer = "აღჭურვილობის შემოწმება"
-pronunciation = ExtResource("voice_c28487f09728")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.lab_verbs_put_on_goggles"
-text = "надеть очки"
-correct_answer = "სათვალის გაკეთება"
-pronunciation = ExtResource("voice_c53893c1cea4")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.lab_verbs_put_on_gloves"
-text = "надеть перчатку"
-correct_answer = "ხელთათმანის ჩაცმა"
-pronunciation = ExtResource("voice_94289f6088f6")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.lab_verbs_read_label"
-text = "прочитать этикетку"
-correct_answer = "ეტიკეტის წაკითხვა"
-pronunciation = ExtResource("voice_31d3a83505ee")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.lab_verbs_close_container"
-text = "закрыть контейнер"
-correct_answer = "კონტეინერის დახურვა"
-pronunciation = ExtResource("voice_0a7e5c42cddd")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.lab_verbs_wash_hands"
-text = "вымыть руки"
-correct_answer = "ხელების დაბანა"
-pronunciation = ExtResource("voice_7ecb5bccb965")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.lab_verbs_call_teacher"
-text = "позвать учителя"
-correct_answer = "მასწავლებლის დაძახება"
-pronunciation = ExtResource("voice_e996b88d4199")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.lab_verbs_follow_instructions"
-text = "следовать инструкциям"
-correct_answer = "ინსტრუქციების დაცვა"
-pronunciation = ExtResource("voice_affe1c702a91")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.lab_verbs_leave_laboratory"
-text = "выйти из комнаты"
-correct_answer = "ოთახიდან გასვლა"
-pronunciation = ExtResource("voice_faf2d84ea1d1")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.lab_verbs_keep_distance"
-text = "держаться на расстоянии"
-correct_answer = "დისტანციის დაცვა"
-pronunciation = ExtResource("voice_555de843c2a4")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.lab_verbs_do_not_touch_samples"
-text = "Не трогай образцы."
-correct_answer = "არ შეეხო ნიმუშებს"
-pronunciation = ExtResource("voice_bbe4d724dab0")
+id = "ka.word_a34c84995b48738e3b58"
+text = "трогать"
+correct_answer = "შეხება"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_lab_verbs"
-title = "Сначала прочитай инструкцию"
+title = "Лаборатория: действия"
 tags = Array[int]([10, 3])
-description = "Действия исследователя и безопасные указания: наблюдать, читать этикетку, надевать защиту и звать учителя. Переводи фразы целиком."
-instruction = "Переведи на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова для действий. Переводи одно действие, без местоимений, команд и предложений."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

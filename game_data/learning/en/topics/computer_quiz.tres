@@ -1,123 +1,61 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_keyboard_d059dd5d32d8.ogg" id="voice_d059dd5d32d8"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/on_a_screen_73cb75ff8143.ogg" id="voice_73cb75ff8143"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/the_processor_0539e035b21f.ogg" id="voice_0539e035b21f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_printer_6a63e8ee231b.ogg" id="voice_6a63e8ee231b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/0_and_1_47c1fbf8c7b3.ogg" id="voice_47c1fbf8c7b3"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_transistor_0e07b8126449.ogg" id="voice_0e07b8126449"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/vacuum_tubes_df12023c08ab.ogg" id="voice_df12023c08ab"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/a_backup_309626cc9afb.ogg" id="voice_309626cc9afb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/keep_it_secret_d09dd8e6b9ba.ogg" id="voice_d09dd8e6b9ba"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/an_adult_3faeb132785b.ogg" id="voice_3faeb132785b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/away_from_electronics_57e48a47aa64.ogg" id="voice_57e48a47aa64"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/take_a_break_5adc302c406c.ogg" id="voice_5adc302c406c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/check_reliable_sources_58e3c001209b.ogg" id="voice_58e3c001209b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/your_home_address_053e6d8c6fba.ogg" id="voice_053e6d8c6fba"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/game_fantasy_ffdd366b2539.ogg" id="voice_ffdd366b2539"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_keyboard.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_screen.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_printer.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_password.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_save.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_check.ogg" id="voice_5"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "computer_quiz_keyboard"
+id = "en.word_keyboard_quiz"
 text = "Какое устройство помогает вводить буквы в компьютер?"
-correct_answer = "A keyboard"
-pronunciation = ExtResource("voice_d059dd5d32d8")
-[sub_resource type="Resource" id="q2"]
+correct_answer = "keyboard"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "computer_quiz_screen"
-text = "Где компьютер показывает изображение?"
-correct_answer = "On a screen"
-pronunciation = ExtResource("voice_73cb75ff8143")
-[sub_resource type="Resource" id="q3"]
+id = "en.word_screen_quiz"
+text = "Как называется часть компьютера, которая показывает изображение?"
+correct_answer = "screen"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "computer_quiz_processor"
-text = "Какая деталь выполняет команды программы?"
-correct_answer = "The processor"
-pronunciation = ExtResource("voice_0539e035b21f")
-[sub_resource type="Resource" id="q4"]
-script = ExtResource("question")
-id = "computer_quiz_printer"
+id = "en.word_printer_quiz"
 text = "Какое устройство печатает рисунок на бумаге?"
-correct_answer = "A printer"
-pronunciation = ExtResource("voice_6a63e8ee231b")
-[sub_resource type="Resource" id="q5"]
+correct_answer = "printer"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "computer_quiz_bits"
-text = "В двоичной записи чисел используют только две цифры. Какие?"
-correct_answer = "0 and 1"
-pronunciation = ExtResource("voice_47c1fbf8c7b3")
-[sub_resource type="Resource" id="q6"]
+id = "en.word_password_quiz"
+text = "Как называется секретное слово для входа в свою учётную запись?"
+correct_answer = "password"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "computer_quiz_transistor"
-text = "Как называется маленькая электронная деталь, которая работает как переключатель?"
-correct_answer = "A transistor"
-pronunciation = ExtResource("voice_0e07b8126449")
-[sub_resource type="Resource" id="q7"]
+id = "en.word_save_quiz"
+text = "Чтобы не потерять рисунок перед закрытием редактора, его сохраняют. Выбери действие «сохранять»."
+correct_answer = "save"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "computer_quiz_tubes"
-text = "Какие детали использовали в ранних электронных компьютерах до транзисторов?"
-correct_answer = "Vacuum tubes"
-pronunciation = ExtResource("voice_df12023c08ab")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "computer_quiz_backup"
-text = "Что поможет вернуть важный файл, если основная копия потеряна?"
-correct_answer = "A backup"
-pronunciation = ExtResource("voice_309626cc9afb")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "computer_quiz_password"
-text = "Как нужно хранить свой пароль, чтобы незнакомцы его не узнали?"
-correct_answer = "Keep it secret"
-pronunciation = ExtResource("voice_d09dd8e6b9ba")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "computer_quiz_unknown_file"
-text = "Незнакомец прислал файл. Ты его не открываешь. У кого попросить помощи?"
-correct_answer = "An adult"
-pronunciation = ExtResource("voice_3faeb132785b")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "computer_quiz_water"
-text = "Где безопаснее держать открытый стакан воды во время работы за компьютером?"
-correct_answer = "Away from electronics"
-pronunciation = ExtResource("voice_57e48a47aa64")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "computer_quiz_breaks"
-text = "Что полезно делать между занятиями за экраном?"
-correct_answer = "Take a break"
-pronunciation = ExtResource("voice_5adc302c406c")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "computer_quiz_ai_errors"
-text = "Как проверить важный ответ ИИ — компьютерного помощника?"
-correct_answer = "Check reliable sources"
-pronunciation = ExtResource("voice_58e3c001209b")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "computer_quiz_private_data"
-text = "Какую личную информацию нельзя сообщать незнакомцам в игровом чате?"
-correct_answer = "Your home address"
-pronunciation = ExtResource("voice_053e6d8c6fba")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "computer_quiz_fantasy"
-text = "Шестирукий Клод, призывающий существ, — реальное устройство или игровая фантазия?"
-correct_answer = "Game fantasy"
-pronunciation = ExtResource("voice_ffdd366b2539")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "computer_quiz_hot_parts"
-text = "Компьютер сильно нагрелся. Ты не разбираешь его сам. Кого позвать на помощь?"
-correct_answer = "An adult"
-pronunciation = ExtResource("voice_3faeb132785b")
+id = "en.word_check_quiz"
+text = "Важный ответ ИИ сверяют с надёжными источниками. Выбери действие «проверять»."
+correct_answer = "check"
+pronunciation = ExtResource("voice_5")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "computer_quiz"
 title = "Кодекс пользователя"
 tags = Array[int]([0, 7, 8])
-description = "Устройство компьютера, история электроники, резервные копии, безопасная работа и проверка ответов ИИ."
-instruction = "Выбери ответ на английском"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Отвечай на русские вопросы знакомыми английскими словами из предыдущих уроков. Новых слов и форм здесь нет."
+instruction = "Выбери знакомое английское слово"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

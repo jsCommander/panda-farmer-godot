@@ -1,141 +1,77 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
 
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic_type"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question_type"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/robot_991b88d3e06c.ogg" id="voice_991b88d3e06c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wheel_c1a40fd33b1f.ogg" id="voice_c1a40fd33b1f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/door_c724b849bea2.ogg" id="voice_c724b849bea2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/button_4d28f008151c.ogg" id="voice_4d28f008151c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/box_3ee6133c3bd2.ogg" id="voice_3ee6133c3bd2"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/arm_ab0d7cd305ec.ogg" id="voice_ab0d7cd305ec"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/lamp_32ec49705604.ogg" id="voice_32ec49705604"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/key_691793115a9c.ogg" id="voice_691793115a9c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/screw_6afb60a4195c.ogg" id="voice_6afb60a4195c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/nut_3fe5c6f67533.ogg" id="voice_3fe5c6f67533"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/wire_7eca92007c34.ogg" id="voice_7eca92007c34"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/motor_f12e3c05be5c.ogg" id="voice_f12e3c05be5c"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/battery_848604bf9ee4.ogg" id="voice_848604bf9ee4"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/gear_ca2737e4cb98.ogg" id="voice_ca2737e4cb98"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/tool_a6fec35a3821.ogg" id="voice_a6fec35a3821"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/cart_82642a1262af.ogg" id="voice_82642a1262af"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_robot.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_wheel.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_door.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_button.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_box.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_lamp.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_arm.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_key.ogg" id="voice_7"]
 
-[sub_resource type="Resource" id="question_0"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
 id = "q_612acff0bfad69a39aa4"
 text = "робот"
 correct_answer = "robot"
-pronunciation = ExtResource("voice_991b88d3e06c")
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="question_1"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
 id = "q_4855650d9f57bb4618e8"
 text = "колесо"
 correct_answer = "wheel"
-pronunciation = ExtResource("voice_c1a40fd33b1f")
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="question_2"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
 id = "door"
 text = "дверь"
 correct_answer = "door"
-pronunciation = ExtResource("voice_c724b849bea2")
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="question_3"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
 id = "q_cbb7b8d39d682c2682b3"
 text = "кнопка"
 correct_answer = "button"
-pronunciation = ExtResource("voice_4d28f008151c")
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="question_4"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
 id = "q_804c4ca51be5a08a73a9"
 text = "коробка"
 correct_answer = "box"
-pronunciation = ExtResource("voice_3ee6133c3bd2")
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="question_5"]
-script = ExtResource("question_type")
-id = "q_03eed358bcd2a2b8cbc2"
-text = "рука"
-correct_answer = "arm"
-pronunciation = ExtResource("voice_ab0d7cd305ec")
-
-[sub_resource type="Resource" id="question_6"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
 id = "q_a03123aa4cf9bdd8ce1f"
 text = "лампа"
 correct_answer = "lamp"
-pronunciation = ExtResource("voice_32ec49705604")
+pronunciation = ExtResource("voice_5")
 
-[sub_resource type="Resource" id="question_7"]
-script = ExtResource("question_type")
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "q_03eed358bcd2a2b8cbc2"
+text = "рука"
+correct_answer = "arm"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
 id = "key"
 text = "ключ"
 correct_answer = "key"
-pronunciation = ExtResource("voice_691793115a9c")
-
-[sub_resource type="Resource" id="question_8"]
-script = ExtResource("question_type")
-id = "q_119e0e3d5c0a3c9fd907"
-text = "винт"
-correct_answer = "screw"
-pronunciation = ExtResource("voice_6afb60a4195c")
-
-[sub_resource type="Resource" id="question_9"]
-script = ExtResource("question_type")
-id = "q_d3a281cf76744b8b723a"
-text = "гайка"
-correct_answer = "nut"
-pronunciation = ExtResource("voice_3fe5c6f67533")
-
-[sub_resource type="Resource" id="question_10"]
-script = ExtResource("question_type")
-id = "q_586ea362d9cb3647f4b7"
-text = "провод"
-correct_answer = "wire"
-pronunciation = ExtResource("voice_7eca92007c34")
-
-[sub_resource type="Resource" id="question_11"]
-script = ExtResource("question_type")
-id = "q_fc7e87ec4b018bac3b75"
-text = "мотор"
-correct_answer = "motor"
-pronunciation = ExtResource("voice_f12e3c05be5c")
-
-[sub_resource type="Resource" id="question_12"]
-script = ExtResource("question_type")
-id = "q_23df2e59482ce796536a"
-text = "батарейка"
-correct_answer = "battery"
-pronunciation = ExtResource("voice_848604bf9ee4")
-
-[sub_resource type="Resource" id="question_13"]
-script = ExtResource("question_type")
-id = "q_6029d411cf28d7f29727"
-text = "шестерёнка"
-correct_answer = "gear"
-pronunciation = ExtResource("voice_ca2737e4cb98")
-
-[sub_resource type="Resource" id="question_14"]
-script = ExtResource("question_type")
-id = "q_1927d672789d26b21ab8"
-text = "инструмент"
-correct_answer = "tool"
-pronunciation = ExtResource("voice_a6fec35a3821")
-
-[sub_resource type="Resource" id="question_15"]
-script = ExtResource("question_type")
-id = "q_012705e5dd49f0bf1aaf"
-text = "тележка"
-correct_answer = "cart"
-pronunciation = ExtResource("voice_82642a1262af")
+pronunciation = ExtResource("voice_7")
 
 [resource]
-script = ExtResource("topic_type")
+script = ExtResource("topic")
 id = "robots_nouns"
 title = "Склад деталей"
 tags = Array[int]([0, 1])
-description = "Учи английские названия роботов и деталей: колесо, кнопка, коробка, лампа. Переводи с русского на английский."
-instruction = "Найди перевод"
-questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])
+description = "Учи небольшой набор названий. Эти слова понадобятся в следующих уроках; каждый ответ — одно слово."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

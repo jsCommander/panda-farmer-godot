@@ -2,108 +2,60 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_gate_0a68ed0cb4c1.ogg" id="voice_0a68ed0cb4c1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_tower_9e7b353961a6.ogg" id="voice_9e7b353961a6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_bridge_0d9075200b14.ogg" id="voice_0d9075200b14"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_stairs_2f763e0ec940.ogg" id="voice_2f763e0ec940"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_house_d6f904bfd697.ogg" id="voice_d6f904bfd697"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_lantern_e1b606f29e72.ogg" id="voice_e1b606f29e72"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_shadow_405a317de0da.ogg" id="voice_405a317de0da"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_wall_b40df7d0cc39.ogg" id="voice_b40df7d0cc39"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_candle_lit_813327e3c5ad.ogg" id="voice_813327e3c5ad"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_bell_rings_4e277b5a9ab6.ogg" id="voice_4e277b5a9ab6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_moon_shines_4138f21a9368.ogg" id="voice_4138f21a9368"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_ghost_sleeps_1151b50961c7.ogg" id="voice_1151b50961c7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dark_night.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_bright_candle.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_old_key.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tall_tower.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold_stone.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_light_key.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="by_gate"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.phrase.by_gate"
-text = "у ворот"
-correct_answer = "ჭიშკართან"
-pronunciation = ExtResource("voice_0a68ed0cb4c1")
+id = "ka.q_5af30066f524e600b4b2"
+text = "тёмная ночь"
+correct_answer = "ბნელი ღამე"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="in_tower"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.phrase.in_tower"
-text = "в башне"
-correct_answer = "კოშკში"
-pronunciation = ExtResource("voice_9e7b353961a6")
+id = "ka.q_d9b997da0bf4691e9434"
+text = "яркая свеча"
+correct_answer = "კაშკაშა სანთელი"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="on_bridge"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.phrase.on_bridge"
-text = "на мосту"
-correct_answer = "ხიდზე"
-pronunciation = ExtResource("voice_0d9075200b14")
+id = "ka.q_f1d1a8b856d3b9c5fc09"
+text = "старый ключ"
+correct_answer = "ძველი გასაღები"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="on_stairs"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.phrase.on_stairs"
-text = "на лестнице"
-correct_answer = "კიბეზე"
-pronunciation = ExtResource("voice_2f763e0ec940")
+id = "ka.q_8c1ebdb4118a312c1052"
+text = "высокая башня"
+correct_answer = "მაღალი კოშკი"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="in_house"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.phrase.in_house"
-text = "в доме"
-correct_answer = "სახლში"
-pronunciation = ExtResource("voice_d6f904bfd697")
+id = "ka.q_dfe358a000778566502d"
+text = "холодный камень"
+correct_answer = "ცივი ქვა"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="by_lantern"]
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "ka.phrase.by_lantern"
-text = "у фонаря"
-correct_answer = "ფარანთან"
-pronunciation = ExtResource("voice_e1b606f29e72")
-
-[sub_resource type="Resource" id="in_shadow"]
-script = ExtResource("question")
-id = "ka.phrase.in_shadow"
-text = "в тени"
-correct_answer = "ჩრდილში"
-pronunciation = ExtResource("voice_405a317de0da")
-
-[sub_resource type="Resource" id="on_wall"]
-script = ExtResource("question")
-id = "ka.phrase.on_wall"
-text = "на стене"
-correct_answer = "კედელზე"
-pronunciation = ExtResource("voice_b40df7d0cc39")
-
-[sub_resource type="Resource" id="candle_lit"]
-script = ExtResource("question")
-id = "ka.phrase.candle_lit"
-text = "свеча горит"
-correct_answer = "სანთელი ანთია"
-pronunciation = ExtResource("voice_813327e3c5ad")
-
-[sub_resource type="Resource" id="bell_rings"]
-script = ExtResource("question")
-id = "ka.phrase.bell_rings"
-text = "колокол звонит"
-correct_answer = "ზარი რეკავს"
-pronunciation = ExtResource("voice_4e277b5a9ab6")
-
-[sub_resource type="Resource" id="moon_shines"]
-script = ExtResource("question")
-id = "ka.phrase.moon_shines"
-text = "луна светит"
-correct_answer = "მთვარე ანათებს"
-pronunciation = ExtResource("voice_4138f21a9368")
-
-[sub_resource type="Resource" id="ghost_sleeps"]
-script = ExtResource("question")
-id = "ka.phrase.ghost_sleeps"
-text = "призрак спит"
-correct_answer = "მოჩვენებას სძინავს"
-pronunciation = ExtResource("voice_1151b50961c7")
+id = "ka.q_cfa83f0ba620586a5810"
+text = "лёгкий ключ"
+correct_answer = "მსუბუქი გასაღები"
+pronunciation = ExtResource("voice_5")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_necropolis_phrases"
-title = "Фразы ночного города"
+title = "Замок: знакомые сочетания"
 tags = Array[int]([10])
-description = "Описывай ночной город, его места и звуки. Переводи короткие фразы целиком."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("by_gate"), SubResource("in_tower"), SubResource("on_bridge"), SubResource("on_stairs"), SubResource("in_house"), SubResource("by_lantern"), SubResource("in_shadow"), SubResource("on_wall"), SubResource("candle_lit"), SubResource("bell_rings"), SubResource("moon_shines"), SubResource("ghost_sleeps")])
+description = "Соединяй слова из предыдущих уроков: сначала признак, затем название. Оба слова сохраняют знакомую форму."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

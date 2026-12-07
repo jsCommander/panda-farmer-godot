@@ -16,8 +16,8 @@
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
-display_name = "Космический сигнал"
-description = "В сигнале экспедиции потерялись слова. Прочитай русскую фразу и выбери английское слово для пропуска."
+display_name = "Космос: знакомые сочетания"
+description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

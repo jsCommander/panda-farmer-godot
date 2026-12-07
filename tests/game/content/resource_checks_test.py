@@ -219,6 +219,81 @@ class ResourceChecksTest(unittest.TestCase):
         self.assertIn("en", course_ids, "Existing saves need the original English course")
         self.assertIn("ka", course_ids, "The Georgian course must be available")
 
+    def test_georgian_progression(self) -> None:
+        self._check_word_progression("ka")
+
+    def test_english_progression(self) -> None:
+        self._check_word_progression("en")
+
+    def _check_word_progression(self, language: str) -> None:
+        from .authored_data import Content, catalog, enum
+
+        tags: dict[str, int] = enum("LearningTag")
+        course: TextResource = next(
+            entry.resource for entry in catalog("learning", "learning_course.gd") if entry.identity == language)
+        bindings: dict[str, Content] = {
+            slot: Content(*course.resolve((kind, reference)))
+            for slot, kind, reference in re.findall(
+                r'"([^"\n]+)": (ExtResource|SubResource)\("([^"\n]+)"\)',
+                course.path.read_text(encoding="utf-8"))
+        }
+        vocabulary: set[str] = set()
+        nouns: set[str] = set()
+        adjectives: set[str] = set()
+        voices: dict[str, Path] = {}
+        knowledge: dict[str, tuple[str, str]] = {}
+        campaign: Content = Content.read(ROOT / "game_data/campaign/main_campaign.tres")
+        for zone_index, zone in enumerate(campaign.entries("zones")):
+            for level in zone.entries("levels"):
+                if level.value("is_boss", False):
+                    continue
+                topic: Content = bindings[level.one("topic").identity]
+                topic_tags: set[int] = {
+                    int(value) for value in re.findall(r"\d+", topic.fields["tags"])
+                }
+                introductory: bool = bool(topic_tags & {tags["NOUNS"], tags["ADJECTIVES"], tags["VERBS"]})
+                mathematical: bool = tags["MATH"] in topic_tags
+                combination: bool = not introductory and not topic_tags & {
+                    tags["QUIZ"], tags["WORDS_IN_CONTEXT"], tags["REVIEW"]
+                }
+                new_words: set[str] = set()
+                for entry in topic.entries("questions"):
+                    answer: str = entry.value("correct_answer")
+                    words: list[str] = answer.split()
+                    with self.subTest(course=language, zone=zone.identity, lesson=topic.identity, question=entry.identity):
+                        if introductory or zone_index == 0:
+                            self.assertEqual(len(words), 1,
+                                             "Introduce words separately; the first island has no combinations")
+                        if introductory:
+                            new_words.add(answer)
+                        elif not mathematical:
+                            self.assertFalse(set(words) - vocabulary,
+                                             f"{entry.identity}: practice uses words/forms not introduced earlier: "
+                                             f"{set(words) - vocabulary}")
+                            if combination:
+                                self.assertEqual(len(words), 2, "Combine one familiar adjective and one familiar noun")
+                                self.assertIn(words[0], adjectives, "Introduce the adjective before combining it")
+                                self.assertIn(words[1], nouns, "Introduce the noun before combining it")
+                            else:
+                                self.assertEqual(len(words), 1, "Quizzes and gaps reinforce individual familiar words")
+                        pronunciation: Path = entry.resource.external[
+                            entry.resource.references(entry.fields["pronunciation"])[0][1]]
+                        self.assertTrue(pronunciation.is_file(), f"{entry.identity}: missing pronunciation")
+                        self.assertRegex(pronunciation.stem, "^" + language + r"_[a-z]+(?:_[a-z]+)*$",
+                                         "Pronunciation filenames start with the language and describe the spoken word")
+                        self.assertEqual(voices.setdefault(answer, pronunciation), pronunciation,
+                                         "The same spoken answer reuses one recording")
+                        meaning: tuple[str, str] = (entry.value("text"), answer)
+                        self.assertEqual(knowledge.setdefault(entry.identity, meaning), meaning,
+                                         "A knowledge ID cannot inherit history from a different task")
+                self.assertLessEqual(len(new_words - vocabulary), 8,
+                                     f"{topic.identity}: introduce at most eight new words in one lesson")
+                vocabulary.update(new_words)
+                if tags["NOUNS"] in topic_tags:
+                    nouns.update(new_words)
+                if tags["ADJECTIVES"] in topic_tags:
+                    adjectives.update(new_words)
+
     def test_pets(self) -> None:
         from PIL import Image
 

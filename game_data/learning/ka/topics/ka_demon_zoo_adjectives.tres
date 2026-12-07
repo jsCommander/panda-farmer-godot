@@ -1,124 +1,45 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_horned_5270e1bda8fa.ogg" id="voice_5270e1bda8fa"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_toothy_ea7c41a7039e.ogg" id="voice_ea7c41a7039e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_winged_46c48d1ad23d.ogg" id="voice_46c48d1ad23d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_slimy_f3027c0c3543.ogg" id="voice_f3027c0c3543"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_spiky_12d1417eb143.ogg" id="voice_12d1417eb143"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_scaly_13bd05ac39fe.ogg" id="voice_13bd05ac39fe"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_creepy_b91fd0d819fb.ogg" id="voice_b91fd0d819fb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_grumpy_ce461fa8b6b6.ogg" id="voice_ce461fa8b6b6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_sleepy_6760842100c7.ogg" id="voice_6760842100c7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_sleeping_0f1fbaeee056.ogg" id="voice_0f1fbaeee056"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_empty_fa1ec6574bc1.ogg" id="voice_fa1ec6574bc1"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_locked_b7da54379dc7.ogg" id="voice_b7da54379dc7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_deep_c5a27fa45434.ogg" id="voice_c5a27fa45434"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_shallow_0343addcbddd.ogg" id="voice_0343addcbddd"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_sharp_d0b2b463f0e5.ogg" id="voice_d0b2b463f0e5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/demon_zoo_adjectives_blunt_cefdf1d5e77d.ogg" id="voice_cefdf1d5e77d"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_horned.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_toothy.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_winged.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_sleeping.ogg" id="voice_3"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_horned"
-text = "рогатый демон"
-correct_answer = "რქიანი დემონი"
-pronunciation = ExtResource("voice_5270e1bda8fa")
-[sub_resource type="Resource" id="q2"]
+id = "ka.word_4d022859b5de332185f6"
+text = "рогатый"
+correct_answer = "რქიანი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_toothy"
-text = "зубастый мимик"
-correct_answer = "კბილებიანი მიმიკი"
-pronunciation = ExtResource("voice_ea7c41a7039e")
-[sub_resource type="Resource" id="q3"]
+id = "ka.word_4035901f8868a95f95e3"
+text = "зубастый"
+correct_answer = "კბილებიანი"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_winged"
-text = "крылатая гаргулья"
-correct_answer = "ფრთიანი გარგულია"
-pronunciation = ExtResource("voice_46c48d1ad23d")
-[sub_resource type="Resource" id="q4"]
+id = "ka.word_9542ec053a9062d13b6d"
+text = "крылатый"
+correct_answer = "ფრთიანი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_slimy"
-text = "склизкое щупальце"
-correct_answer = "ლორწოვანი საცეცი"
-pronunciation = ExtResource("voice_f3027c0c3543")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_spiky"
-text = "шипастая спина"
-correct_answer = "ეკლიანი ზურგი"
-pronunciation = ExtResource("voice_12d1417eb143")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_scaly"
-text = "чешуйчатый хвост"
-correct_answer = "ქერცლიანი კუდი"
-pronunciation = ExtResource("voice_13bd05ac39fe")
-[sub_resource type="Resource" id="q7"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_creepy"
-text = "жуткая пещера"
-correct_answer = "საშიში გამოქვაბული"
-pronunciation = ExtResource("voice_b91fd0d819fb")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_grumpy"
-text = "ворчливый смотритель"
-correct_answer = "ბუზღუნა მომვლელი"
-pronunciation = ExtResource("voice_ce461fa8b6b6")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_sleepy"
-text = "сонный зомби"
-correct_answer = "ძილმორეული ზომბი"
-pronunciation = ExtResource("voice_6760842100c7")
-[sub_resource type="Resource" id="q10"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_sleeping"
-text = "спящий демон"
-correct_answer = "მძინარე დემონი"
-pronunciation = ExtResource("voice_0f1fbaeee056")
-[sub_resource type="Resource" id="q11"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_empty"
-text = "пустой вольер"
-correct_answer = "ცარიელი ვოლიერი"
-pronunciation = ExtResource("voice_fa1ec6574bc1")
-[sub_resource type="Resource" id="q12"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_locked"
-text = "запертые ворота"
-correct_answer = "ჩაკეტილი ჭიშკარი"
-pronunciation = ExtResource("voice_b7da54379dc7")
-[sub_resource type="Resource" id="q13"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_deep"
-text = "глубокая купальня"
-correct_answer = "ღრმა აუზი"
-pronunciation = ExtResource("voice_c5a27fa45434")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_shallow"
-text = "мелкий пруд"
-correct_answer = "მარჩხი გუბურა"
-pronunciation = ExtResource("voice_0343addcbddd")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_sharp"
-text = "острый зуб"
-correct_answer = "ბასრი კბილი"
-pronunciation = ExtResource("voice_d0b2b463f0e5")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.demon_zoo_adjectives_blunt"
-text = "тупой коготь"
-correct_answer = "ბლაგვი ბრჭყალი"
-pronunciation = ExtResource("voice_cefdf1d5e77d")
+id = "ka.word_e4da0b9cf82304536794"
+text = "спящий"
+correct_answer = "მძინარე"
+pronunciation = ExtResource("voice_3")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_demon_zoo_adjectives"
-title = "Рогатый и зубастый"
+title = "Зоопарк: признаки"
 tags = Array[int]([10, 2])
-description = "Переводи короткие описания целиком: рогатый демон, крылатая гаргулья, сонный зомби и пустой вольер."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

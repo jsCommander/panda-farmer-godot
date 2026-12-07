@@ -1,124 +1,77 @@
 [gd_resource type="Resource" script_class="LearningTopic" format=3]
-[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/district_nouns_snow_a7cc076b579f.ogg" id="voice_a7cc076b579f"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_ice_4080b6e32f57.ogg" id="voice_4080b6e32f57"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_seal_ae840e07b03b.ogg" id="voice_ae840e07b03b"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_walrus_4afe6a50b72d.ogg" id="voice_4afe6a50b72d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_arctic_fox_ec809b083528.ogg" id="voice_ec809b083528"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_resort_d3aa9fe738cb.ogg" id="voice_d3aa9fe738cb"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_hotel_d18ff785ff31.ogg" id="voice_d18ff785ff31"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_tourist_c4651a19a6c9.ogg" id="voice_c4651a19a6c9"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_beach_25cae1d6f2f6.ogg" id="voice_25cae1d6f2f6"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_pool_1303c690145d.ogg" id="voice_1303c690145d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dinosaurs_gaps_gym_towel_213b262a5753.ogg" id="voice_213b262a5753"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_nouns_sun_lounger_300d391e0d30.ogg" id="voice_300d391e0d30"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_parasol_1e758d5914f0.ogg" id="voice_1e758d5914f0"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_slippers_2c4817af90f7.ogg" id="voice_2c4817af90f7"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_sunglasses_92e878494684.ogg" id="voice_92e878494684"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ice_gaps_resort_wristband_852fe50ac329.ogg" id="voice_852fe50ac329"]
 
-[sub_resource type="Resource" id="q1"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_snow.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_ice.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_walrus.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hotel.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_pool.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_towel.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_umbrella.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_lifeguard.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
 id = "ka.ice_nouns_snow"
 text = "снег"
 correct_answer = "თოვლი"
-pronunciation = ExtResource("voice_a7cc076b579f")
-[sub_resource type="Resource" id="q2"]
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
 id = "ka.ice_nouns_ice"
 text = "лёд"
 correct_answer = "ყინული"
-pronunciation = ExtResource("voice_4080b6e32f57")
-[sub_resource type="Resource" id="q3"]
-script = ExtResource("question")
-id = "ka.ice_nouns_seal"
-text = "тюлень"
-correct_answer = "სელაპი"
-pronunciation = ExtResource("voice_ae840e07b03b")
-[sub_resource type="Resource" id="q4"]
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
 id = "ka.ice_nouns_walrus"
 text = "морж"
 correct_answer = "ლომვეშაპი"
-pronunciation = ExtResource("voice_4afe6a50b72d")
-[sub_resource type="Resource" id="q5"]
-script = ExtResource("question")
-id = "ka.ice_nouns_arctic_fox"
-text = "песец"
-correct_answer = "ყარსაღი"
-pronunciation = ExtResource("voice_ec809b083528")
-[sub_resource type="Resource" id="q6"]
-script = ExtResource("question")
-id = "ka.ice_nouns_resort"
-text = "курорт"
-correct_answer = "კურორტი"
-pronunciation = ExtResource("voice_d3aa9fe738cb")
-[sub_resource type="Resource" id="q7"]
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
 id = "ka.ice_nouns_hotel"
 text = "отель"
 correct_answer = "სასტუმრო"
-pronunciation = ExtResource("voice_d18ff785ff31")
-[sub_resource type="Resource" id="q8"]
-script = ExtResource("question")
-id = "ka.ice_nouns_tourist"
-text = "турист"
-correct_answer = "ტურისტი"
-pronunciation = ExtResource("voice_c4651a19a6c9")
-[sub_resource type="Resource" id="q9"]
-script = ExtResource("question")
-id = "ka.ice_nouns_beach"
-text = "пляж"
-correct_answer = "პლაჟი"
-pronunciation = ExtResource("voice_25cae1d6f2f6")
-[sub_resource type="Resource" id="q10"]
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
 id = "ka.ice_nouns_pool"
 text = "бассейн"
 correct_answer = "აუზი"
-pronunciation = ExtResource("voice_1303c690145d")
-[sub_resource type="Resource" id="q11"]
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
 id = "ka.ice_nouns_towel"
 text = "полотенце"
 correct_answer = "პირსახოცი"
-pronunciation = ExtResource("voice_213b262a5753")
-[sub_resource type="Resource" id="q12"]
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
 script = ExtResource("question")
-id = "ka.ice_nouns_sun_lounger"
-text = "лежак"
-correct_answer = "შეზლონგი"
-pronunciation = ExtResource("voice_300d391e0d30")
-[sub_resource type="Resource" id="q13"]
+id = "ka.word_933acd31a1f4e9dda05c"
+text = "зонт"
+correct_answer = "ქოლგა"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
 script = ExtResource("question")
-id = "ka.ice_nouns_parasol"
-text = "пляжный зонт"
-correct_answer = "პლაჟის ქოლგა"
-pronunciation = ExtResource("voice_1e758d5914f0")
-[sub_resource type="Resource" id="q14"]
-script = ExtResource("question")
-id = "ka.ice_nouns_slippers"
-text = "шлёпанцы"
-correct_answer = "ჩუსტები"
-pronunciation = ExtResource("voice_2c4817af90f7")
-[sub_resource type="Resource" id="q15"]
-script = ExtResource("question")
-id = "ka.ice_nouns_sunglasses"
-text = "солнцезащитные очки"
-correct_answer = "მზის სათვალე"
-pronunciation = ExtResource("voice_92e878494684")
-[sub_resource type="Resource" id="q16"]
-script = ExtResource("question")
-id = "ka.ice_nouns_wristband"
-text = "браслет"
-correct_answer = "სამაჯური"
-pronunciation = ExtResource("voice_852fe50ac329")
+id = "ka.word_43ec5fa7724f70b4a22c"
+text = "спасатель"
+correct_answer = "მაშველი"
+pronunciation = ExtResource("voice_7")
+
 [resource]
-script = ExtResource("data")
+script = ExtResource("topic")
 id = "ka_ice_nouns"
-title = "Слова зимнего курорта"
+title = "Курорт: названия"
 tags = Array[int]([10, 1])
-description = "Грузинские названия курортных вещей, северных зверей и зимней погоды."
+description = "Учи отдельные названия по теме острова. Эти же слова встретятся в сочетаниях, викторине и заданиях с пропусками."
 instruction = "Переведи слово на грузинский"
-questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

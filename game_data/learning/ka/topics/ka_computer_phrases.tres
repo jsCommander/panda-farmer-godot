@@ -2,108 +2,60 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_screen_d2df32eb6935.ogg" id="voice_d2df32eb6935"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_folder_a479cbf08c13.ogg" id="voice_a479cbf08c13"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_file_604d14f5bf29.ogg" id="voice_604d14f5bf29"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_printer_1dc35c96a211.ogg" id="voice_1dc35c96a211"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_under_table_dc846f3078a5.ogg" id="voice_dc846f3078a5"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_on_key_ab91ea935b75.ogg" id="voice_ab91ea935b75"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_in_network_21f5e6a92f55.ogg" id="voice_21f5e6a92f55"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_by_socket_871e47235708.ogg" id="voice_871e47235708"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_file_saved_16cbe6382412.ogg" id="voice_16cbe6382412"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_printer_prints_04a7ef3cdc5d.ogg" id="voice_04a7ef3cdc5d"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_screen_glows_02fd6f4d2c8e.ogg" id="voice_02fd6f4d2c8e"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/phrase_program_runs_ade8337741c5.ogg" id="voice_ade8337741c5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_wireless_mouse.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_wired_keyboard.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_reliable_password.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_empty_folder.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_big_file.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_old_computer.ogg" id="voice_5"]
 
-[sub_resource type="Resource" id="on_screen"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.phrase.on_screen"
-text = "на экране"
-correct_answer = "ეკრანზე"
-pronunciation = ExtResource("voice_d2df32eb6935")
+id = "ka.computer_adjectives_wireless_mouse"
+text = "беспроводная мышь"
+correct_answer = "უსადენო მაუსი"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="in_folder"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.phrase.in_folder"
-text = "в папке"
-correct_answer = "საქაღალდეში"
-pronunciation = ExtResource("voice_a479cbf08c13")
+id = "ka.computer_adjectives_wired_keyboard"
+text = "проводная клавиатура"
+correct_answer = "სადენიანი კლავიატურა"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="in_file"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.phrase.in_file"
-text = "в файле"
-correct_answer = "ფაილში"
-pronunciation = ExtResource("voice_604d14f5bf29")
+id = "ka.computer_adjectives_strong_password"
+text = "надёжный пароль"
+correct_answer = "საიმედო პაროლი"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="by_printer"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.phrase.by_printer"
-text = "у принтера"
-correct_answer = "პრინტერთან"
-pronunciation = ExtResource("voice_1dc35c96a211")
+id = "ka.computer_adjectives_empty_folder"
+text = "пустая папка"
+correct_answer = "ცარიელი საქაღალდე"
+pronunciation = ExtResource("voice_3")
 
-[sub_resource type="Resource" id="under_table"]
+[sub_resource type="Resource" id="q_4"]
 script = ExtResource("question")
-id = "ka.phrase.under_table"
-text = "под столом"
-correct_answer = "მაგიდის ქვეშ"
-pronunciation = ExtResource("voice_dc846f3078a5")
+id = "ka.word_84985d10662d4bc3fb56"
+text = "большой файл"
+correct_answer = "დიდი ფაილი"
+pronunciation = ExtResource("voice_4")
 
-[sub_resource type="Resource" id="on_key"]
+[sub_resource type="Resource" id="q_5"]
 script = ExtResource("question")
-id = "ka.phrase.on_key"
-text = "на клавише"
-correct_answer = "კლავიშზე"
-pronunciation = ExtResource("voice_ab91ea935b75")
-
-[sub_resource type="Resource" id="in_network"]
-script = ExtResource("question")
-id = "ka.phrase.in_network"
-text = "в сети"
-correct_answer = "ქსელში"
-pronunciation = ExtResource("voice_21f5e6a92f55")
-
-[sub_resource type="Resource" id="by_socket"]
-script = ExtResource("question")
-id = "ka.phrase.by_socket"
-text = "у розетки"
-correct_answer = "როზეტთან"
-pronunciation = ExtResource("voice_871e47235708")
-
-[sub_resource type="Resource" id="file_saved"]
-script = ExtResource("question")
-id = "ka.phrase.file_saved"
-text = "файл сохранён"
-correct_answer = "ფაილი შენახულია"
-pronunciation = ExtResource("voice_16cbe6382412")
-
-[sub_resource type="Resource" id="printer_prints"]
-script = ExtResource("question")
-id = "ka.phrase.printer_prints"
-text = "принтер печатает"
-correct_answer = "პრინტერი ბეჭდავს"
-pronunciation = ExtResource("voice_04a7ef3cdc5d")
-
-[sub_resource type="Resource" id="screen_glows"]
-script = ExtResource("question")
-id = "ka.phrase.screen_glows"
-text = "экран светится"
-correct_answer = "ეკრანი ანათებს"
-pronunciation = ExtResource("voice_02fd6f4d2c8e")
-
-[sub_resource type="Resource" id="program_runs"]
-script = ExtResource("question")
-id = "ka.phrase.program_runs"
-text = "программа работает"
-correct_answer = "პროგრამა მუშაობს"
-pronunciation = ExtResource("voice_ade8337741c5")
+id = "ka.word_4283764a44e64ca0a638"
+text = "старый компьютер"
+correct_answer = "ძველი კომპიუტერი"
+pronunciation = ExtResource("voice_5")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_computer_phrases"
-title = "Фразы за компьютером"
+title = "Компьютеры: знакомые сочетания"
 tags = Array[int]([10])
-description = "Говори о файлах, программах и рабочем месте. Переводи короткие фразы целиком."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("on_screen"), SubResource("in_folder"), SubResource("in_file"), SubResource("by_printer"), SubResource("under_table"), SubResource("on_key"), SubResource("in_network"), SubResource("by_socket"), SubResource("file_saved"), SubResource("printer_prints"), SubResource("screen_glows"), SubResource("program_runs")])
+description = "Соединяй слова из предыдущих уроков: сначала признак, затем название. Оба слова сохраняют знакомую форму."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

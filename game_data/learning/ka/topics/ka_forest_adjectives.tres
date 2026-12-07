@@ -2,92 +2,44 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/green_leaf.ogg" id="voice_green_leaf"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/red_apple.ogg" id="voice_red_apple"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/tall_tree.ogg" id="voice_tall_tree"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/small_bird.ogg" id="voice_small_bird"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/large_stone.ogg" id="voice_large_stone"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/cold_water.ogg" id="voice_cold_water"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/yellow_flower.ogg" id="voice_yellow_flower"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/white_rabbit.ogg" id="voice_white_rabbit"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/dry_branch.ogg" id="voice_dry_branch"]
-[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/wet_grass.ogg" id="voice_wet_grass"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_green.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_red.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_big.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_small.ogg" id="voice_3"]
 
-[sub_resource type="Resource" id="green_leaf"]
+[sub_resource type="Resource" id="q_0"]
 script = ExtResource("question")
-id = "ka.green_leaf"
-text = "зелёный лист"
-correct_answer = "მწვანე ფოთოლი"
-pronunciation = ExtResource("voice_green_leaf")
+id = "ka.word_ba9d1c0ad970b67cdf5a"
+text = "зелёный"
+correct_answer = "მწვანე"
+pronunciation = ExtResource("voice_0")
 
-[sub_resource type="Resource" id="red_apple"]
+[sub_resource type="Resource" id="q_1"]
 script = ExtResource("question")
-id = "ka.red_apple"
-text = "красное яблоко"
-correct_answer = "წითელი ვაშლი"
-pronunciation = ExtResource("voice_red_apple")
+id = "ka.word_caa4908b7938d5fc9eec"
+text = "красный"
+correct_answer = "წითელი"
+pronunciation = ExtResource("voice_1")
 
-[sub_resource type="Resource" id="tall_tree"]
+[sub_resource type="Resource" id="q_2"]
 script = ExtResource("question")
-id = "ka.tall_tree"
-text = "высокое дерево"
-correct_answer = "მაღალი ხე"
-pronunciation = ExtResource("voice_tall_tree")
+id = "ka.word_c0e044a8096d21e9df5e"
+text = "большой"
+correct_answer = "დიდი"
+pronunciation = ExtResource("voice_2")
 
-[sub_resource type="Resource" id="small_bird"]
+[sub_resource type="Resource" id="q_3"]
 script = ExtResource("question")
-id = "ka.small_bird"
-text = "маленькая птица"
-correct_answer = "პატარა ჩიტი"
-pronunciation = ExtResource("voice_small_bird")
-
-[sub_resource type="Resource" id="large_stone"]
-script = ExtResource("question")
-id = "ka.large_stone"
-text = "большой камень"
-correct_answer = "დიდი ქვა"
-pronunciation = ExtResource("voice_large_stone")
-
-[sub_resource type="Resource" id="cold_water"]
-script = ExtResource("question")
-id = "ka.cold_water"
-text = "холодная вода"
-correct_answer = "ცივი წყალი"
-pronunciation = ExtResource("voice_cold_water")
-
-[sub_resource type="Resource" id="yellow_flower"]
-script = ExtResource("question")
-id = "ka.yellow_flower"
-text = "жёлтый цветок"
-correct_answer = "ყვითელი ყვავილი"
-pronunciation = ExtResource("voice_yellow_flower")
-
-[sub_resource type="Resource" id="white_rabbit"]
-script = ExtResource("question")
-id = "ka.white_rabbit"
-text = "белый кролик"
-correct_answer = "თეთრი კურდღელი"
-pronunciation = ExtResource("voice_white_rabbit")
-
-[sub_resource type="Resource" id="dry_branch"]
-script = ExtResource("question")
-id = "ka.dry_branch"
-text = "сухая ветка"
-correct_answer = "მშრალი ტოტი"
-pronunciation = ExtResource("voice_dry_branch")
-
-[sub_resource type="Resource" id="wet_grass"]
-script = ExtResource("question")
-id = "ka.wet_grass"
-text = "мокрая трава"
-correct_answer = "სველი ბალახი"
-pronunciation = ExtResource("voice_wet_grass")
+id = "ka.word_0eaf094f40c31573e666"
+text = "маленький"
+correct_answer = "პატარა"
+pronunciation = ExtResource("voice_3")
 
 [resource]
 script = ExtResource("topic")
 id = "ka_forest_adjectives"
-title = "Цвета и признаки"
+title = "Лес: признаки"
 tags = Array[int]([10, 2])
-description = "Различай цвета, размеры и другие признаки. Переводи короткое описание целиком."
-instruction = "Переведи фразу на грузинский"
-questions = Array[ExtResource("question")]([SubResource("green_leaf"), SubResource("red_apple"), SubResource("tall_tree"), SubResource("small_bird"), SubResource("large_stone"), SubResource("cold_water"), SubResource("yellow_flower"), SubResource("white_rabbit"), SubResource("dry_branch"), SubResource("wet_grass")])
+description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])
