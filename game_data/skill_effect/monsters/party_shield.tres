@@ -8,4 +8,4 @@ id = "monster_party_shield"
 display_name = "Щит отряда"
 kind = 2
 target = 6
-magnitude = 1.0
+shield_hp = 8

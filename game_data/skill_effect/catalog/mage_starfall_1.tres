@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "mage_starfall_1"
 display_name = "Ожог"
-magnitude = 0.2
+damage_multiplier = 0.2
 duration = 3
 kind = 4
 target = 1

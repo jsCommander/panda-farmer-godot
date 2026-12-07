@@ -6,4 +6,3 @@ id = "demon_zoo_cthulhu_summon"
 display_name = "Призыв"
 kind = 10
 target = 2
-magnitude = 1.0

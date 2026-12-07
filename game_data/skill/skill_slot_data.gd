@@ -17,8 +17,6 @@ class_name SkillSlotData extends Resource
 func accepts(candidate: SkillData) -> bool:
 	if candidate == null:
 		return true
-	if candidate.pet_attack:
-		return false
 	if trigger == Constants.SkillTrigger.CORRECT_ANSWER:
 		return candidate.ordinary_attack and candidate.slot == null
 	return not candidate.ordinary_attack and candidate.slot != null and candidate.slot.kind == kind

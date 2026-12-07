@@ -9,7 +9,6 @@ script = ExtResource("data")
 id = "common_frozen_time_1"
 display_name = "Гравитационный захват"
 icon_texture = ExtResource("texture")
-magnitude = 1.0
 duration = 2
 kind = 6
 target = 2

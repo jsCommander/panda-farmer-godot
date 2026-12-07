@@ -4,16 +4,16 @@ class_name SkillData extends BaseGameData
 
 @export var display_name: String
 @export var rarity: Constants.Rarity = Constants.Rarity.COMMON
-## Recommended builds, not restrictions on equipment or skill assignment.
+## Рекомендуемые сборки, не ограничения на назначение навыка.
 @export var archetypes: Array[Constants.BuildArchetype] = []
-## Short plain-language flavor and action; numeric mechanics belong to effects.
+## Краткое описание характера и действия; числовые правила задаются эффектами.
 @export_multiline var description: String
 @export var icon: String
 @export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
-## Audio category; particle appearance is configured independently below.
+## Категория звука; оформление частиц настраивается отдельно ниже.
 @export var effect_type: Constants.SkillEffectType = Constants.SkillEffectType.IMPACT
-## Ranged actions keep the actor at home instead of approaching the recipient.
+## При дальнем действии боец не подходит к получателю.
 @export var ranged: bool = false
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
@@ -22,22 +22,20 @@ class_name SkillData extends BaseGameData
 @export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
 @export var preferred_unafflicted: SkillEffectData.Kind = SkillEffectData.Kind.POISON
 @export var ordinary_attack: bool = false
-## Shared immutable pet content.
+## Общий неизменяемый ресурс питомца.
 @export var pet: PetData
-## Unequippable summon action for any enemy, including bosses.
+## Неназначаемый навык призыва для врагов, включая боссов.
 @export var enemy_summon: EnemySummonData
-## Unequippable pet action; may deal damage, heal, buff or weaken instead.
-@export var pet_attack: bool = false
 
-@export_group("Cast particles", "cast_")
+@export_group("Частицы применения", "cast_")
 @export var cast_scene: PackedScene
 @export var cast_texture: Texture2D
 
-@export_group("Hit particles", "hit_")
+@export_group("Частицы попадания", "hit_")
 @export var hit_scene: PackedScene
 @export var hit_texture: Texture2D
 
-@export_group("After-hit particles", "after_hit_")
+@export_group("Частицы после попадания", "after_hit_")
 @export var after_hit_scene: PackedScene
 @export var after_hit_texture: Texture2D
 
@@ -54,14 +52,6 @@ func has_effect(kind: SkillEffectData.Kind) -> bool:
 		if effect != null and effect.kind == kind:
 			return true
 	return false
-
-
-func effect_power(kind: SkillEffectData.Kind) -> float:
-	var total: float = 0.0
-	for effect: SkillEffectData in effects:
-		if effect != null and effect.kind == kind:
-			total += effect.magnitude
-	return total
 
 
 func effect_duration(kind: SkillEffectData.Kind) -> int:

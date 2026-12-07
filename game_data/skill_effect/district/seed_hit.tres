@@ -4,5 +4,5 @@
 script = ExtResource("data")
 id = "district_seed_hit"
 display_name = "Магический удар"
-magnitude = 1.4
+damage_multiplier = 1.4
 damage_type = 1

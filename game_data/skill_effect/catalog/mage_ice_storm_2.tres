@@ -9,7 +9,6 @@ script = ExtResource("data")
 id = "mage_ice_storm_2"
 display_name = "Бурное течение"
 icon_texture = ExtResource("texture")
-magnitude = 1.0
 duration = 1
 kind = 6
 target = 2

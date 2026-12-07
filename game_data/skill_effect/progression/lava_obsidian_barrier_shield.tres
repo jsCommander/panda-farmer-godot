@@ -8,4 +8,4 @@ id = "progression_lava_obsidian_barrier_shield"
 display_name = "Щит союзника"
 kind = 2
 target = 7
-magnitude = 2.0
+shield_hp = 16

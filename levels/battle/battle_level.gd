@@ -3,8 +3,6 @@ class_name BattleLevel extends BaseLevel
 # --- Constants ---
 
 const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_result/ui_dialog_battle_result.tscn")
-const FLOATING_TEXT_THEME: Theme = preload("res://resources/floating_text_theme.tres")
-const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
 const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
 const IMPACT_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/impact.png")
@@ -589,16 +587,15 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 			if applied:
 				_present_effect_particles(changed.status.data, changed.slot)
 			if changed.type == Constants.BattleEventType.STATUS_APPLIED and changed.slot == Constants.BATTLE_PLAYER_SLOT \
-					and not changed.status.data.hidden and changed.status.data.kind != SkillEffectData.Kind.FREEZE:
-				var amount: int = roundi(changed.status.power) if changed.status.data.kind == SkillEffectData.Kind.SHIELD else changed.status.remaining
+					and not changed.status.data.hidden and changed.status.data.kind not in [SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.SHIELD]:
+				var amount: int = changed.status.remaining
 				var text: String = "∞" if changed.status.remaining == -1 else "+%d" % amount
 				player.impact(text, _active_action.skill.color if _active_action != null else Color.GREEN,
 					Constants.IMPACT_DURATION, false, _active_action.skill.icon_texture if _active_action != null else null)
 			_show_statuses()
 	elif event is BattleSimulationResult.DamageAbsorbed:
 		var absorbed: BattleSimulationResult.DamageAbsorbed = event as BattleSimulationResult.DamageAbsorbed
-		_fighter(absorbed.slot).impact(str(absorbed.amount), FLOATING_TEXT_THEME.get_color(&"font_color", &"ShieldAbsorption"),
-			Constants.IMPACT_DURATION, true, SHIELD_ICON)
+		_fighter(absorbed.slot).show_shield_absorption(Constants.IMPACT_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.BLOCK)
 	elif event is BattleSimulationResult.EffectTicked:
 		_active_action = null
@@ -763,19 +760,20 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 func _show_statuses() -> void:
 	var actor: BattleCombatantState = _view.player
 	player.show_statuses(actor.shield_amount(false), 0, actor.status_turns(SkillEffectData.Kind.REFLECT, false),
-		actor.status_turns(SkillEffectData.Kind.BURN, false), actor.status_turns(SkillEffectData.Kind.POISON, false))
+		actor.status_turns(SkillEffectData.Kind.BURN, false), actor.status_turns(SkillEffectData.Kind.POISON, false), actor.shield_capacity(false))
 	player.show_timed_statuses(actor.timed_statuses())
 	if actor.pet != null:
 		pet_visual.show_statuses(actor.pet.shield_amount(false), actor.pet.status_turns(SkillEffectData.Kind.FREEZE, false),
 			actor.pet.status_turns(SkillEffectData.Kind.REFLECT, false),
-			actor.pet.status_turns(SkillEffectData.Kind.BURN, false), actor.pet.status_turns(SkillEffectData.Kind.POISON, false))
+			actor.pet.status_turns(SkillEffectData.Kind.BURN, false), actor.pet.status_turns(SkillEffectData.Kind.POISON, false), actor.pet.shield_capacity(false))
 		pet_visual.show_timed_statuses(actor.pet.timed_statuses())
 	for slot: int in enemies.size():
 		var enemy: BattleCombatantState = _view.enemies[slot]
 		if enemy.data == null:
 			continue
-		enemies[slot].show_statuses(0, actor.status_turns(SkillEffectData.Kind.FREEZE, false), 0,
-			enemy.status_turns(SkillEffectData.Kind.BURN, false), enemy.status_turns(SkillEffectData.Kind.POISON, false))
+		enemies[slot].show_statuses(enemy.shield_amount(false), actor.status_turns(SkillEffectData.Kind.FREEZE, false),
+			enemy.status_turns(SkillEffectData.Kind.REFLECT, false), enemy.status_turns(SkillEffectData.Kind.BURN, false),
+			enemy.status_turns(SkillEffectData.Kind.POISON, false), enemy.shield_capacity(false))
 		enemies[slot].show_timed_statuses(enemy.timed_statuses())
 
 

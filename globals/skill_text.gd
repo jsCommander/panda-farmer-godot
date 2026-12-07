@@ -5,7 +5,7 @@ class_name SkillText extends RefCounted
 const EFFECT_ICONS: Dictionary[int, Texture2D] = {
 	SkillEffectData.Kind.DAMAGE: preload("res://assets/battle/icons/rough/attack.png"),
 	SkillEffectData.Kind.HEAL: preload("res://assets/battle/icons/rough/heart.png"),
-	SkillEffectData.Kind.SHIELD: preload("res://assets/battle/icons/effects/block.png"),
+	SkillEffectData.Kind.SHIELD: preload("res://assets/battle/icons/skills/shield.png"),
 	SkillEffectData.Kind.POISON: preload("res://assets/battle/icons/skills/poison.png"),
 	SkillEffectData.Kind.BURN: preload("res://assets/battle/icons/skills/fireball.png"),
 	SkillEffectData.Kind.WEAKEN: preload("res://assets/battle/icons/rough/attack.png"),
@@ -60,7 +60,7 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 	for effect: SkillEffectData in skill.effects:
 		if effect.hidden:
 			continue
-		var value: String = ("%.1f" % effect.magnitude).trim_suffix(".0")
+		var value: String = ""
 		var meaning: String = ""
 		var title: String = effect.display_name
 		var formula: String = ""
@@ -71,10 +71,10 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				var damage_term: String = DAMAGE_TERMS[effect.resolved_damage_symbol()]
 				var stat: Constants.CombatStat = Constants.CombatStat.MAGIC if effect.damage_type == SkillEffectData.DamageType.MAGICAL else Constants.CombatStat.STRENGTH
 				var base: int = stats.get(stat, caster_attack if stat == Constants.CombatStat.STRENGTH else -1)
-				value = "×" + value
+				value = "×" + ("%.1f" % effect.damage_multiplier).trim_suffix(".0")
 				formula = value
 				if base >= 0:
-					formula += " = " + str(maxi(1, roundi(base * effect.magnitude)) if base > 0 else 0)
+					formula += " = " + str(maxi(1, roundi(base * effect.damage_multiplier)) if base > 0 else 0)
 				title = damage_term.left(1).to_upper() + damage_term.substr(1)
 				meaning = "%s %s" % [stat_name(stat), formula]
 				if effect.is_periodic():
@@ -94,15 +94,15 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 					details = "Наносит %s %s." % [damage_term, _recipient(effect, enemy_skill)]
 			SkillEffectData.Kind.HEAL:
 				title = "Лечение"
-				value = "%d%%" % roundi(effect.magnitude * 100.0)
-				details = "Восстанавливает %s %s." % [_recipient(effect, enemy_skill),
-					"всё здоровье" if is_equal_approx(effect.magnitude, 1.0) else "часть максимального здоровья"]
+				value = "%d HP + %d%%" % [Constants.BASE_HEAL_AMOUNT, roundi(effect.heal_fraction * 100.0)]
+				details = "Восстанавливает %s %d HP и долю максимального здоровья. Не больше недостающего здоровья." % [
+					_recipient(effect, enemy_skill), Constants.BASE_HEAL_AMOUNT]
 				meaning = "Лечение: " + value
 			SkillEffectData.Kind.SHIELD:
-				title = "Блок атаки"
-				value = str(roundi(effect.magnitude))
-				details = "Блокирует следующую атаку." if roundi(effect.magnitude) == 1 else "Блокирует следующие атаки."
-				meaning = "Щит · полностью блокирует атак: " + value
+				title = "Щит"
+				value = "%d HP" % effect.shield_hp
+				details = "Даёт %s запас щита. Урон сначала расходует щит, остаток снимает здоровье." % _recipient(effect, enemy_skill)
+				meaning = "Щит: " + value
 			SkillEffectData.Kind.CLEANSE:
 				title = "Очищение"
 				value = "Все"
@@ -110,12 +110,12 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				meaning = "Снятие негативных эффектов"
 			SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN:
 				title = ("Ослабление: " if effect.is_debuff() else "Усиление: ") + stat_name(effect.modified_stat).to_lower()
-				value = "%s%d%%" % ["+" if effect.modifier_sign > 0 else "−", roundi(effect.magnitude * 100.0)]
+				value = "%s%d%%" % ["+" if effect.modifier_sign > 0 else "−", roundi(effect.stat_change_fraction * 100.0)]
 				meaning = stat_name(effect.modified_stat) + ": " + value
 				details = _modifier_description(effect, enemy_skill)
 			SkillEffectData.Kind.ADD_STAT:
 				title = ("Ослабление: " if effect.is_debuff() else "Усиление: ") + stat_name(effect.modified_stat).to_lower()
-				value = "%s%d" % ["+" if effect.modifier_sign > 0 else "−", roundi(effect.magnitude)]
+				value = "%s%d" % ["+" if effect.modifier_sign > 0 else "−", effect.stat_change_points]
 				meaning = stat_name(effect.modified_stat) + ": " + value
 				details = _modifier_description(effect, enemy_skill)
 			SkillEffectData.Kind.FREEZE:

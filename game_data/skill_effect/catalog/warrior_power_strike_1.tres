@@ -6,7 +6,7 @@
 script = ExtResource("data")
 id = "warrior_power_strike_1"
 display_name = "Физический урон"
-magnitude = 2.0
+damage_multiplier = 2.0
 kind = 0
 target = 0
 damage_type = 0

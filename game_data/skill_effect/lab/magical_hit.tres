@@ -5,5 +5,5 @@ script = ExtResource("data")
 id = "lab_magical_hit"
 display_name = "Урон"
 kind = 0
-magnitude = 0.8
+damage_multiplier = 0.8
 damage_type = 1

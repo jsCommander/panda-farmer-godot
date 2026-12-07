@@ -6,4 +6,4 @@ id = "common_ally_shield"
 display_name = "Щит союзнику"
 kind = 2
 target = 7
-magnitude = 1.0
+shield_hp = 8

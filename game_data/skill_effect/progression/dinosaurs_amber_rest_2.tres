@@ -8,7 +8,6 @@ id = "progression_dinosaurs_amber_rest_2"
 display_name = "Очищение"
 kind = 12
 target = 6
-magnitude = 1.0
 duration = 0
 damage_type = 0
 modified_stat = 0

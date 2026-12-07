@@ -6,12 +6,14 @@ from decimal import Decimal
 
 from PIL import Image
 
-from .authored_data import Content, catalog, constant, enum
+from .authored_data import Content, catalog, constant, enum, pet_action_ids
 from .resource_checks_test import ROOT, TextResource
 
 
 class CatalogTest(unittest.TestCase):
     def test_resource_identity_and_required_fields(self) -> None:
+        skill_fields = {"script", "id"} | set(re.findall(
+            r"(?m)^@export[^\n]*\bvar (\w+):", (ROOT / "game_data/skill/skill_data.gd").read_text()))
         domains = (("skill", "skill_data.gd"), ("skill_effect", "skill_effect_data.gd"),
                    ("item", "item_data.gd"), ("enemy", "enemy_data.gd"))
         for domain, schema in domains:
@@ -44,6 +46,7 @@ class CatalogTest(unittest.TestCase):
                         for stat in constant("ITEM_STAT_PRICES"):
                             self.assertGreaterEqual(entry.value(stat), 0)
                     if domain == "skill":
+                        self.assertFalse(set(entry.fields) - skill_fields, "Unknown skill fields")
                         self.assertTrue(entry.entries("effects"))
                         self.assertTrue(entry.resource.references(entry.fields["icon_texture"]))
         for aura in catalog("cosmetic", "aura_data.gd"):
@@ -87,7 +90,7 @@ class CatalogTest(unittest.TestCase):
                         self.assertTrue(skill.value("ordinary_attack", False))
                         self.assertIsNone(skill.one("slot"))
                     elif skill is not None:
-                        self.assertFalse(skill.value("ordinary_attack", False) or skill.value("pet_attack", False))
+                        self.assertFalse(skill.value("ordinary_attack", False))
                         self.assertIsNotNone(skill.one("slot"))
                         self.assertEqual(skill.one("slot").value("kind"), slot.value("kind"))
 
@@ -102,9 +105,6 @@ class CatalogTest(unittest.TestCase):
                 self.assertLessEqual(len(effects), 3, "A skill may contain at most three effects")
                 actions = {effect.value("kind") for effect in effects}
                 self.assertIn(skill.value("target_rule"), enum("TargetRule").values())
-                if skill.value("pet_attack", False):
-                    self.assertIsNone(slot)
-                    self.assertFalse(skill.value("ordinary_attack", False))
                 if slot is not None:
                     self.assertIn(slot.value("kind"), kinds.values())
                     self.assertGreater(slot.value("threshold", 1), 0)
@@ -127,7 +127,7 @@ class CatalogTest(unittest.TestCase):
                     self.assertIsNone(summon)
                 if summon is not None:
                     self.assertIsNone(slot)
-                    self.assertFalse(skill.value("ordinary_attack", False) or skill.value("pet_attack", False))
+                    self.assertFalse(skill.value("ordinary_attack", False))
                     self.assertGreaterEqual(summon.value("count", 1), 0)
                     self.assertTrue(summon.entries("variants"))
                     for variant in summon.entries("variants"):
@@ -155,7 +155,10 @@ class CatalogTest(unittest.TestCase):
                     self.assertTrue(form.resource.references(form.fields["texture"]), form.identity)
                     self.assertTrue(form.resource.references(form.fields["rig_scene"]), form.identity)
                     self.assertEqual(len(form.entries("skills")), 1, form.identity)
-                    self.assertTrue(form.entries("skills")[0].value("pet_attack", False), form.identity)
+                    for action in form.entries("skills"):
+                        self.assertIsNone(action.one("slot"), action.identity)
+                        self.assertFalse(action.value("ordinary_attack", False), action.identity)
+                        self.assertIsNone(action.one("enemy_summon"), action.identity)
 
     def test_effect_contracts(self) -> None:
         script = "game_data/skill_effect/skill_effect_data.gd"
@@ -163,6 +166,10 @@ class CatalogTest(unittest.TestCase):
         changes = {kinds[name] for name in ("MODIFY_STAT", "ADD_STAT", "WEAKEN")}
         lasting = changes | {kinds[name] for name in ("POISON", "BURN", "FREEZE", "REFLECT")}
         damage = {kinds[name] for name in ("DAMAGE", "POISON", "BURN", "REFLECT")}
+        value_fields = {"damage_multiplier", "heal_fraction", "shield_hp",
+                        "stat_change_fraction", "stat_change_points"}
+        schema_fields = {"script", "id"} | set(re.findall(
+            r"(?m)^@export[^\n]*\bvar (\w+):", (ROOT / script).read_text()))
         effects = catalog("skill_effect", "skill_effect_data.gd")
         for skill in catalog("skill", "skill_data.gd"):
             effects.extend(skill.entries("effects"))
@@ -175,11 +182,19 @@ class CatalogTest(unittest.TestCase):
                 self.assertIn(effect.value("damage_type"), enum("DamageType", script).values())
                 self.assertIn(effect.value("damage_symbol"), enum("DamageSymbol").values())
                 self.assertIn(effect.value("tick_sfx", enum("Sfx")["HIT"]), enum("Sfx").values())
-                magnitude = Decimal(effect.fields.get("magnitude", "1.0"))
+                self.assertFalse(set(effect.fields) - schema_fields, "Unknown effect fields")
+                field = ("damage_multiplier" if kind in damage else
+                         {kinds["HEAL"]: "heal_fraction", kinds["SHIELD"]: "shield_hp",
+                          kinds["MODIFY_STAT"]: "stat_change_fraction", kinds["WEAKEN"]: "stat_change_fraction",
+                          kinds["ADD_STAT"]: "stat_change_points"}.get(kind))
+                self.assertFalse((set(effect.fields) & value_fields) - {field},
+                                 "An effect must use only the value field matching its kind")
+                if field:
+                    quantity = Decimal(effect.fields.get(field, "1.0") if kind in damage else effect.fields[field])
+                    self.assertTrue(quantity.is_finite())
+                    self.assertGreater(quantity, 0)
+                    self.assertEqual(quantity * 10, (quantity * 10).to_integral_value())
                 duration = effect.value("duration")
-                self.assertTrue(magnitude.is_finite())
-                self.assertGreater(magnitude, 0)
-                self.assertEqual(magnitude * 10, (magnitude * 10).to_integral_value())
                 self.assertGreaterEqual(duration, -1)
                 if kind in lasting:
                     self.assertNotEqual(duration, 0)
@@ -193,15 +208,14 @@ class CatalogTest(unittest.TestCase):
                     self.assertIn(effect.value("modified_stat"), [value for name, value in enum("CombatStat").items() if name != "NONE"])
                     self.assertIn(effect.value("modifier_sign", -1), (-1, 1))
                 if kind in (kinds["MODIFY_STAT"], kinds["WEAKEN"]):
-                    self.assertLessEqual(magnitude, Decimal(str(constant("MAX_STAT_MODIFIER"))))
+                    self.assertLessEqual(quantity, Decimal(str(constant("MAX_STAT_MODIFIER"))))
                 if kind == kinds["WEAKEN"]:
                     self.assertEqual(effect.value("modifier_sign", -1), -1)
-                if kind in (kinds["ADD_STAT"], kinds["SHIELD"], kinds["SUMMON"]):
-                    self.assertEqual(magnitude, magnitude.to_integral_value())
-                if kind == kinds["SUMMON"]:
-                    self.assertEqual(magnitude, 1)
+                if kind in (kinds["ADD_STAT"], kinds["SHIELD"]):
+                    self.assertEqual(quantity, quantity.to_integral_value())
+                    self.assertIsInstance(effect.value(field), int)
                 if kind == kinds["HEAL"]:
-                    self.assertLessEqual(magnitude, 1)
+                    self.assertLessEqual(quantity, 1)
                 if effect.fields.get("tick_scene", "null") != "null":
                     self.assertIn(kind, (kinds["POISON"], kinds["BURN"]))
                 if effect.value("damage_symbol") != enum("DamageSymbol")["DEFAULT"]:
@@ -295,7 +309,15 @@ class CatalogTest(unittest.TestCase):
                 reward = level.one("gold_reward")
                 if reward is not None:
                     rewarded.add(reward.identity)
-        self.assertTrue(starter_ids.isdisjoint(rewarded))
+        self.assertTrue(starter_ids.isdisjoint(rewarded), "A level reward must offer an alternative to the free starting loadout")
+        support = next(slot for slot in player.entries("skill_slots")
+                       if slot.value("kind") == enum("SkillKind")["SUPPORT"])
+        self.assertIsNotNone(support.one("skill"), "The starting loadout needs defensive support")
+        self.assertTrue(any(effect.value("kind") == enum("Kind", "game_data/skill_effect/skill_effect_data.gd")["HEAL"]
+                            and effect.value("target") in {enum("Target", "game_data/skill_effect/skill_effect_data.gd")[name]
+                                                          for name in ("SELF", "ALLY", "ALL_ALLIES")}
+                            for effect in support.one("skill").entries("effects")),
+                        "Starting support must be able to heal the panda")
         for skill in catalog("skill", "skill_data.gd"):
             if skill.one("slot") is not None or skill.value("ordinary_attack", False):
                 self.assertIn(skill.identity, rewarded | starter_ids)
@@ -335,10 +357,11 @@ class CatalogTest(unittest.TestCase):
 
     def test_card_art_and_creature_source_canvases(self) -> None:
         owners: dict[str, str] = {}
+        pet_actions = pet_action_ids()
         for skill in catalog("skill", "skill_data.gd"):
             path = skill.resource.external[skill.resource.references(skill.fields["icon_texture"])[0][1]]
             self.assertTrue(path.is_relative_to(ROOT / "assets/battle/icons/skills/cards"), skill.identity)
-            if skill.value("ordinary_attack", False) or skill.value("pet_attack", False) or skill.one("slot") is not None:
+            if skill.value("ordinary_attack", False) or skill.identity in pet_actions or skill.one("slot") is not None:
                 self.assertNotIn(str(path), owners, f"Shared illustration: {skill.identity} / {owners.get(str(path))}")
                 owners[str(path)] = skill.identity
             for field in ("cast_texture", "hit_texture", "after_hit_texture"):

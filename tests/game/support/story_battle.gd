@@ -58,7 +58,7 @@ static func poison_attack() -> SkillData:
 	var result: SkillData = preload("res://game_data/skill/monsters/poison_spines.tres").duplicate() as SkillData
 	result.ranged = true
 	var poison: SkillEffectData = result.effects[1].duplicate() as SkillEffectData
-	poison.magnitude = 1.0
+	poison.damage_multiplier = 1.0
 	poison.particle_scene = preload("res://components/effects/particles/rising_particles.tscn")
 	poison.particle_texture = preload("res://assets/battle/effects/particles/poison_bubble.png")
 	result.effects = [result.effects[0], poison]

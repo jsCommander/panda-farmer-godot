@@ -8,7 +8,7 @@
 script = ExtResource("data")
 id = "warrior_armor_piercing_strike_2"
 display_name = "Ослабление"
-magnitude = 0.3
+stat_change_fraction = 0.3
 duration = 2
 modifier_sign = -1
 modified_stat = 4

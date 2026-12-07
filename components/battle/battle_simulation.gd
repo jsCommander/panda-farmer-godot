@@ -207,7 +207,7 @@ func _shield_available(effect: SkillEffectData) -> bool:
 			recipients = allies
 	for recipient: BattleCombatantState in recipients:
 		if recipient != null and recipient.health > 0 \
-				and recipient.shield_amount() < mini(roundi(effect.magnitude), Constants.MAX_SHIELD):
+				and recipient.shield_amount() < effect.shield_hp:
 			return true
 	return false
 
@@ -242,9 +242,9 @@ func _execute_action(skills: Array[SkillData], source: int, opponents: Array[Bat
 		for index: int in allies.size():
 			if allies[index] != caster:
 				allies[index].apply_snapshot(resolved.allies[index])
-		# The player snapshot owns a pet snapshot too. Apply its state first, then
-		# the separately resolved pet recipient, so a protected player's unchanged
-		# snapshot cannot restore the pet's pre-hit HP or erase its new statuses.
+		# Снимок панды содержит и питомца. Применяем его первым, затем отдельный
+		# результат для питомца, чтобы прежний снимок не восстановил его HP
+		# до удара и не затёр новые эффекты.
 		for index: int in range(opponents.size() - 1, -1, -1):
 			opponents[index].apply_snapshot(resolved.opponents[index])
 		result.events.append(BattleSimulationResult.SkillUsed.new(source, skill,
@@ -261,7 +261,7 @@ func _block_frozen_action(source: int, opponents: Array[BattleCombatantState], o
 	if target < 0:
 		return false
 	var protector: BattleCombatantState = opponents[target]
-	# A player's freeze also protects their pet from an enemy action.
+	# Заморозка панды защищает от действия врага и её питомца.
 	if source >= 0 and opponent_slots[target] == Constants.BATTLE_PET_SLOT \
 			and _state.player.status_turns(SkillEffectData.Kind.FREEZE) > 0:
 		protector = _state.player
@@ -339,7 +339,9 @@ func _record_status_changes(slot: int, before: BattleCombatantState, after: Batt
 			result.events.append(BattleSimulationResult.StatusChanged.new(Constants.BattleEventType.STATUS_APPLIED, slot, status))
 		else:
 			var previous: BattleStatusEffect = before.statuses[id]
-			if status.remaining != previous.remaining or status.power != previous.power \
+			if status.remaining != previous.remaining or status.damage != previous.damage \
+					or status.shield_hp != previous.shield_hp or status.shield_capacity != previous.shield_capacity \
+					or status.stat_change_fraction != previous.stat_change_fraction or status.stat_change_points != previous.stat_change_points \
 					or status.application_revision != previous.application_revision:
 				result.events.append(BattleSimulationResult.StatusChanged.new(Constants.BattleEventType.STATUS_CHANGED, slot, status))
 	for id: int in before.statuses:
@@ -372,7 +374,7 @@ func _tick_effects(type: Constants.BattleTurnType, previous: Dictionary[int, Dic
 				continue
 			if actor.health <= 0 or not _has_tick(actor, statuses, kind):
 				continue
-			# Periodic instances keep their own damage symbol, particles and sound.
+			# Каждое наложение сохраняет свой символ урона, частицы и звук.
 			for status: BattleStatusEffect in statuses.values():
 				if status.data.kind != kind or not _can_tick(actor, status):
 					continue

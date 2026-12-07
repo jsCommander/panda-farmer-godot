@@ -8,7 +8,7 @@
 script = ExtResource("effect")
 id = "computer_clock_hit"
 display_name = "Удар клавишей"
-magnitude = 2.0
+damage_multiplier = 2.0
 damage_type = 0
 damage_symbol = 1
 [sub_resource type="Resource" id="buff"]
@@ -17,7 +17,7 @@ id = "computer_clock_magic"
 display_name = "Разгон силы"
 kind = 9
 target = 2
-magnitude = 0.5
+stat_change_fraction = 0.5
 duration = 4
 modified_stat = 1
 modifier_sign = 1

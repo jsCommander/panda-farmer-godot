@@ -6,7 +6,7 @@
 script = ExtResource("data")
 id = "mage_collapse_1"
 display_name = "Магический урон"
-magnitude = 4.0
+damage_multiplier = 4.0
 kind = 0
 target = 0
 damage_type = 1

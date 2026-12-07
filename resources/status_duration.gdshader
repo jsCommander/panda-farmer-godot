@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
 uniform float progress : hint_range(0.0, 1.0) = 1.0;
+uniform float inner_radius : hint_range(0.0, 0.49) = 0.0;
 uniform vec4 remaining_color : source_color = vec4(1.0);
 uniform vec4 spent_color : source_color = vec4(0.48, 0.48, 0.48, 1.0);
 
@@ -9,6 +10,9 @@ void fragment() {
 	float radius = length(center);
 	float feather = max(fwidth(radius), 0.001);
 	float circle = 1.0 - smoothstep(0.5 - feather, 0.5, radius);
+	if (inner_radius > 0.0) {
+		circle *= smoothstep(inner_radius - feather, inner_radius + feather, radius);
+	}
 	// Only the circular backing changes. The original PNG is a separate child.
 	float angle = mod(atan(center.x, -center.y) + TAU, TAU) / TAU;
 	float spent = 1.0 - progress;

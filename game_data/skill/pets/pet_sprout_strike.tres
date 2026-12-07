@@ -17,6 +17,5 @@ description = "Росток заботливо залечивает раны с�
 effect_type = 3
 ranged = true
 icon_texture = ExtResource("pet_icon")
-pet_attack = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
 rarity = 0

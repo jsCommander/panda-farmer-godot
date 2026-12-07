@@ -6,13 +6,13 @@
 script = ExtResource("effect")
 id = "computer_cycle_hit"
 display_name = "Удар контактом"
-magnitude = 1.1
+damage_multiplier = 1.1
 [sub_resource type="Resource" id="exposure"]
 script = ExtResource("effect")
 id = "computer_cycle_exposure"
 display_name = "Сбой защиты"
 kind = 9
-magnitude = 0.2
+stat_change_fraction = 0.2
 duration = 2
 modified_stat = 4
 [resource]

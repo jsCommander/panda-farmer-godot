@@ -6,7 +6,6 @@ id = "ice_snow_fox_1"
 display_name = "Призыв"
 kind = 10
 target = 2
-magnitude = 1.0
 duration = 0
 damage_type = 0
 modified_stat = 0

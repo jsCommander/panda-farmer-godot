@@ -6,4 +6,4 @@
 script = ExtResource("data")
 id = "ice_dad_slap"
 display_name = "Батина оплеуха"
-magnitude = 1.2
+damage_multiplier = 1.2

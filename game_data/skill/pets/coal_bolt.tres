@@ -16,7 +16,6 @@ script = ExtResource("data")
 id = "pet_coal_bolt"
 display_name = "Горячий уголёк"
 description = "Уголёк осыпает всех врагов огнём и оставляет ожоги."
-pet_attack = true
 ranged = true
 effect_type = 1
 icon_texture = ExtResource("art")

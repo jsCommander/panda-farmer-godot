@@ -9,7 +9,7 @@
 script = ExtResource("data")
 id = "mage_fireball_2"
 display_name = "Жжение крапивы"
-magnitude = 0.5
+damage_multiplier = 0.5
 duration = 2
 kind = 4
 target = 0

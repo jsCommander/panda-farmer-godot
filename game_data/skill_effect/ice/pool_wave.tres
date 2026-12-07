@@ -7,6 +7,6 @@ script = ExtResource("data")
 id = "ice_pool_wave"
 display_name = "Ледяная волна"
 target = 1
-magnitude = 0.5
+damage_multiplier = 0.5
 damage_type = 1
 damage_symbol = 6

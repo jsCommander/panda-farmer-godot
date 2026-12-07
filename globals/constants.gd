@@ -16,7 +16,7 @@ enum EnemyRole { DAMAGE, SUPPORT, TANK, BOSS }
 enum SkillEffectType { LIGHTNING, FIREBALL, SHIELD, HEAL, ICE, DRAIN, METEOR, RENEWAL, THORNS, CHAIN, POISON, IMPACT }
 enum SkillKind { ATTACK, SUPPORT, ULTIMATE, PET }
 enum SkillTrigger { CORRECT_ANSWER, CORRECT_CHARGE, MISTAKE_CHARGE, COMBO_CHARGE }
-# Explicit values keep authored Resource stat IDs stable.
+# Явные значения сохраняют ID характеристик в авторских ресурсах.
 enum CombatStat { NONE, STRENGTH, MAGIC, PHYSICAL_DEFENSE = 4, MAGIC_DEFENSE = 7 }
 enum DamageSymbol { DEFAULT, PHYSICAL, MAGICAL, POISON, FIRE, BLEEDING, WATER, LIGHTNING, WIND }
 enum TargetRule { FIRST_ALIVE, HIGHEST_HEALTH, LOWEST_HEALTH, UNAFFLICTED }
@@ -30,6 +30,7 @@ enum LearningTag {
 # --- Constants ---
 
 const SECONDS_PER_DAY: int = 86_400
+const BASE_HEAL_AMOUNT: int = 5
 const DEFAULT_LEARNING_LANGUAGE: String = "en"
 const LEARNING_CONFIDENT_MIN_ANSWERS: int = 3
 const LEARNING_CONFIDENT_ACCURACY: float = 80.0
@@ -38,16 +39,16 @@ const RARITY_NAMES: Array[String] = ["Обычный", "Необычный", "Р
 const ORDINARY_ATTACK_BUDGETS: Array[int] = [100, 200, 300, 400, 500, 600]
 const ACTIVE_SKILL_BUDGETS: Array[int] = [200, 400, 600, 800, 1000, 1200]
 const ITEM_BUDGETS: Array[int] = ACTIVE_SKILL_BUDGETS
-const PET_ATTACK_BUDGETS: Array[int] = ORDINARY_ATTACK_BUDGETS
+const PET_ACTION_BUDGETS: Array[int] = ORDINARY_ATTACK_BUDGETS
 const PET_STAT_BUDGETS: Array[int] = [160, 240, 320, 400, 480, 560]
 const PET_FORM_STAT_PERCENTAGES: Array[int] = [100, 130, 160]
-const SUMMON_INCLUDED_ATTACK_COST: int = 100
+const SUMMON_INCLUDED_ACTION_COST: int = 100
 const SUMMON_INCLUDED_EMPOWERMENT_COST: int = 200
 const ITEM_STAT_PRICES: Dictionary[String, int] = {
 	"health_bonus": 8, "strength_bonus": 40, "magic_bonus": 40,
 	"physical_defense_bonus": 16, "magic_defense_bonus": 16,
 }
-# Price per 1.0 magnitude, or per action for count-based effects.
+# Цена за множитель урона, долю здоровья/характеристики, HP щита или действие.
 const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
 	"single_physical_damage": 100,
 	"single_magical_damage": 100,
@@ -65,7 +66,7 @@ const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
 	"mass_debuff": 300,
 	"physical_reflect": 80,
 	"magical_reflect": 80,
-	"shield": 200,
+	"shield": 25,
 	"freeze": 200,
 	"summon": 200,
 	"single_cleanse": 100,
@@ -86,7 +87,6 @@ const BATTLE_PLAYER_SLOT: int = -1
 const BATTLE_PET_SLOT: int = -2
 const BATTLE_NO_SLOT: int = -3
 const PET_FORM_HEIGHTS: Array[float] = [120.0, 160.0, 200.0]
-const MAX_SHIELD: int = 5
 const MAX_STAT_MODIFIER: float = 0.5
 const MISTAKE_DAMAGE: int = 1
 const MAX_MONEY: int = 2_000_000_000
@@ -109,7 +109,7 @@ const STAT_NAMES: Array[String] = ["Здоровье", "Сила", "Физиче
 # --- Public ---
 
 static func is_dev_console_enabled() -> bool:
-	# Debug exports are not editor runs; custom feature tags cannot enable this in a template.
+	# Отладочный экспорт — не запуск из редактора; теги не включают консоль в шаблоне экспорта.
 	return OS.has_feature("editor_runtime") and not OS.has_feature("template") and not Engine.is_editor_hint()
 
 

@@ -4,7 +4,7 @@ class_name FighterStatus extends Node2D
 
 const BADGE: PackedScene = preload("res://components/ui/fighter_status/ui_status_badge.tscn")
 const STATUS_ICONS: Array[Texture2D] = [
-	preload("res://assets/battle/icons/effects/block.png"),
+	preload("res://assets/battle/icons/skills/shield.png"),
 	preload("res://assets/battle/icons/skills/ice.png"),
 	preload("res://assets/battle/icons/skills/thorns.png"),
 	preload("res://assets/battle/icons/stats/periodic_magical_damage.png"),
@@ -30,7 +30,7 @@ func _ready() -> void:
 	for icon: Texture2D in STATUS_ICONS:
 		var badge: StatusBadge = BADGE.instantiate()
 		statuses.add_child(badge)
-		badge.configure(icon)
+		badge.configure(icon, null, icon == STATUS_ICONS[0])
 		_badges.append(badge)
 	statuses.resized.connect(_on_statuses_resized)
 	_refresh()
@@ -51,10 +51,12 @@ func _on_badge_expired(badge: StatusBadge) -> void:
 # --- Public ---
 
 func display(shield_amount: int, freeze_amount: int, reflect_amount: int,
-		burn_turns: int = 0, poison_turns: int = 0) -> void:
+		burn_turns: int = 0, poison_turns: int = 0, shield_capacity: int = 0) -> void:
+	assert(shield_capacity >= shield_amount, "Shield presentation requires its applied capacity and remaining HP.")
 	_amounts.assign([shield_amount, freeze_amount, reflect_amount, burn_turns, poison_turns])
 	for index: int in _amounts.size():
 		_totals[index] = maxi(_totals[index], _amounts[index]) if _amounts[index] > 0 else 0
+	_totals[0] = shield_capacity
 	_refresh()
 
 
@@ -113,6 +115,8 @@ func _refresh() -> void:
 			_badges[kind].reset()
 		else:
 			_badges[kind].display(_amounts[kind], _totals[kind])
+			if kind == 0:
+				_badges[kind].accessibility_name = "Щит: %d из %d HP" % [_amounts[kind], _totals[kind]]
 	visible = _badges.any(func(badge: StatusBadge) -> bool: return badge.visible) \
 		or not _timed_badges.is_empty() or not _retiring_badges.is_empty()
 	if is_node_ready():

@@ -6,14 +6,14 @@
 script = ExtResource("effect")
 id = "computer_gate_hit"
 display_name = "Тяжёлый контакт"
-magnitude = 0.7
+damage_multiplier = 0.7
 [sub_resource type="Resource" id="armor"]
 script = ExtResource("effect")
 id = "computer_gate_armor"
 display_name = "Закрытый затвор"
 kind = 9
 target = 2
-magnitude = 0.5
+stat_change_fraction = 0.5
 duration = 2
 modified_stat = 4
 modifier_sign = 1

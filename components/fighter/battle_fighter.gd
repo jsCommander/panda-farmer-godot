@@ -19,6 +19,7 @@ const FLOATING_TEXT_OFFSETS: Array[Vector2] = [Vector2.ZERO, Vector2(34, -30), V
 const DAMAGE_TEXT: PackedScene = preload("res://components/ui/effects/ui_damage_text.tscn")
 const STATUS_TEXT: PackedScene = preload("res://components/ui/effects/ui_status_text.tscn")
 const SPRITE_EFFECT: PackedScene = preload("res://components/effects/sprite_effect.tscn")
+const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 
 # --- Signals ---
 
@@ -243,8 +244,8 @@ func show_defeated() -> void:
 
 
 func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
-		reflect_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0) -> void:
-	status_effects.display(shield_amount, freeze_amount, reflect_amount, burn_turns, poison_turns)
+		reflect_amount: int = 0, burn_turns: int = 0, poison_turns: int = 0, shield_capacity: int = 0) -> void:
+	status_effects.display(shield_amount, freeze_amount, reflect_amount, burn_turns, poison_turns, shield_capacity)
 	if _health <= 0:
 		status_effects.hide()
 
@@ -297,13 +298,12 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	data.icon = icon
 	_show_floating_text(STATUS_TEXT, data)
 	if blocked:
-		var block: SpriteEffectData = SpriteEffectData.new()
-		block.texture = icon
-		block.color = Color(1, 1, 1, 0.72)
-		block.duration = maxf(duration * 2.0, 0.45)
-		block.size *= global_scale
-		_show_effect(to_global(_impact_offset), SPRITE_EFFECT, block)
+		_show_impact_icon(icon, duration)
 	_animate_fighter_reaction(color, duration, hit)
+
+
+func show_shield_absorption(duration: float) -> void:
+	_show_impact_icon(SHIELD_ICON, duration)
 
 
 func impact_damage(data: DamageTextData, duration: float) -> void:
@@ -328,6 +328,15 @@ func arrive(duration: float = 0.22) -> void:
 	_spawn.tween_property(visual, "modulate:a", 1.0, duration)
 
 # --- Private ---
+
+func _show_impact_icon(icon: Texture2D, duration: float) -> void:
+	var data: SpriteEffectData = SpriteEffectData.new()
+	data.texture = icon
+	data.color = Color(1, 1, 1, 0.72)
+	data.duration = maxf(duration * 2.0, 0.45)
+	data.size *= global_scale
+	_show_effect(to_global(_impact_offset), SPRITE_EFFECT, data)
+
 
 static func _size_kind(data: EnemyData, slot: int) -> SizeKind:
 	if slot == Constants.BATTLE_PET_SLOT:

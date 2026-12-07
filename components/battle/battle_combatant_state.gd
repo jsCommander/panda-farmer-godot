@@ -3,7 +3,7 @@ class_name BattleCombatantState extends RefCounted
 # --- State ---
 
 var data: CharacterData
-# Read-only to callers; status changes go through this object's methods.
+# Снаружи — только чтение; эффекты меняются через методы этого объекта.
 var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattleCombatantState
 var summon_data: PetData
@@ -46,7 +46,7 @@ func can_upgrade() -> bool:
 func upgrade() -> void:
 	assert(can_upgrade(), "Pet upgrade requires a remaining form.")
 	var incoming: EnemyData = summon_data.upgrades[form].duplicate() as EnemyData
-	# Maximum HP growth preserves missing HP rather than healing existing wounds.
+	# Рост максимального HP сохраняет недостающее здоровье, а не лечит раны.
 	health += incoming.max_health - data.max_health
 	data = incoming
 	form += 1
@@ -62,15 +62,21 @@ func stat_value(stat: Constants.CombatStat) -> float:
 
 
 func shield_amount(include_hidden: bool = true) -> int:
-	return roundi(status_power(SkillEffectData.Kind.SHIELD, include_hidden))
+	var status: BattleStatusEffect = first_status(SkillEffectData.Kind.SHIELD)
+	return status.shield_hp if status != null and (include_hidden or not status.data.hidden) else 0
 
 
-func gain_shield(effect: SkillEffectData, power: int, turn: int) -> int:
-	var incoming: int = clampi(power, 0, Constants.MAX_SHIELD)
+func shield_capacity(include_hidden: bool = true) -> int:
+	var status: BattleStatusEffect = first_status(SkillEffectData.Kind.SHIELD)
+	return status.shield_capacity if status != null and (include_hidden or not status.data.hidden) else 0
+
+
+func gain_shield(effect: SkillEffectData, turn: int) -> int:
+	var incoming: int = effect.shield_hp
 	var gained: int = maxi(0, incoming - shield_amount())
 	if gained == 0:
 		return 0
-	apply_status(effect, turn, incoming)
+	apply_status(effect, turn)
 	return gained
 
 
@@ -78,19 +84,12 @@ func absorb_damage(amount: int) -> int:
 	for status: BattleStatusEffect in statuses.values():
 		if status.data.kind != SkillEffectData.Kind.SHIELD or amount <= 0:
 			continue
-		status.power -= 1.0
-		if status.power <= 0.0:
+		var absorbed: int = mini(amount, status.shield_hp)
+		status.shield_hp -= absorbed
+		if status.shield_hp <= 0:
 			statuses.erase(status.instance_id)
-		return amount
+		return absorbed
 	return 0
-
-
-func status_power(kind: SkillEffectData.Kind, include_hidden: bool = true) -> float:
-	var total: float = 0.0
-	for status: BattleStatusEffect in statuses.values():
-		if status.is_active() and status.data.kind == kind and (include_hidden or not status.data.hidden):
-			total += status.power
-	return total
 
 
 func status_turns(kind: SkillEffectData.Kind, include_hidden: bool = true) -> int:
@@ -128,9 +127,9 @@ func timed_statuses() -> Array[BattleStatusEffect]:
 	return result
 
 
-func apply_status(effect: SkillEffectData, turn: int, resolved_power: float = -1.0) -> void:
+func apply_status(effect: SkillEffectData, turn: int, damage: float = 0.0) -> void:
 	var status: BattleStatusEffect
-	# Only periodic damage stacks. Other effects share one slot per status key.
+	# Складываются только наложения периодического урона; прочие используют один слот на ключ.
 	if not effect.is_periodic():
 		for existing: BattleStatusEffect in statuses.values():
 			if existing.is_active() and existing.data.status_key() == effect.status_key():
@@ -141,10 +140,26 @@ func apply_status(effect: SkillEffectData, turn: int, resolved_power: float = -1
 		_next_status_id += 1
 		status.instance_id = _next_status_id
 		statuses[status.instance_id] = status
-	var incoming: float = resolved_power if resolved_power >= 0.0 else effect.magnitude
-	if status.data == null or incoming >= status.power:
-		status.data = effect
-	status.power = maxf(status.power, incoming)
+	match effect.kind:
+		SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.REFLECT:
+			if status.data == null or damage >= status.damage:
+				status.data = effect
+			status.damage = maxf(status.damage, damage)
+		SkillEffectData.Kind.SHIELD:
+			if status.data == null or effect.shield_hp >= status.shield_hp:
+				status.data = effect
+			status.shield_hp = maxi(status.shield_hp, effect.shield_hp)
+			status.shield_capacity = status.shield_hp
+		SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN:
+			if status.data == null or effect.stat_change_fraction >= status.stat_change_fraction:
+				status.data = effect
+			status.stat_change_fraction = maxf(status.stat_change_fraction, effect.stat_change_fraction)
+		SkillEffectData.Kind.ADD_STAT:
+			if status.data == null or effect.stat_change_points >= status.stat_change_points:
+				status.data = effect
+			status.stat_change_points = maxi(status.stat_change_points, effect.stat_change_points)
+		SkillEffectData.Kind.FREEZE:
+			status.data = effect
 	status.remaining = -1 if status.remaining == -1 or effect.duration == -1 else maxi(status.remaining, effect.duration)
 	if effect.kind == SkillEffectData.Kind.SHIELD:
 		status.remaining = 1
@@ -160,7 +175,8 @@ func apply_status_snapshot(source: BattleStatusEffect) -> void:
 		remove_status(source.instance_id)
 		return
 	var previous: BattleStatusEffect = statuses.get(source.instance_id)
-	var modifier_changed: bool = previous == null or previous.data != source.data or previous.power != source.power
+	var modifier_changed: bool = previous == null or previous.data != source.data \
+		or previous.stat_change_fraction != source.stat_change_fraction or previous.stat_change_points != source.stat_change_points
 	statuses[source.instance_id] = source.snapshot()
 	_next_status_id = maxi(_next_status_id, source.instance_id)
 	if modifier_changed and (source.data.changes_stat() or previous != null and previous.data.changes_stat()):
@@ -259,11 +275,11 @@ func _recalculate_effective_stats() -> void:
 			continue
 		var stat: Constants.CombatStat = status.data.modified_stat
 		if status.data.kind == SkillEffectData.Kind.ADD_STAT:
-			bonuses[stat] = bonuses.get(stat, 0.0) + status.power * status.data.modifier_sign
+			bonuses[stat] = bonuses.get(stat, 0.0) + status.stat_change_points * status.data.modifier_sign
 		elif status.data.modifier_sign > 0:
-			increases[stat] = increases.get(stat, 0.0) + status.power
+			increases[stat] = increases.get(stat, 0.0) + status.stat_change_fraction
 		else:
-			decreases[stat] = decreases.get(stat, 0.0) + status.power
+			decreases[stat] = decreases.get(stat, 0.0) + status.stat_change_fraction
 	for stat: Constants.CombatStat in Constants.CombatStat.values():
 		var modifier: float = minf(increases.get(stat, 0.0), Constants.MAX_STAT_MODIFIER) \
 			- minf(decreases.get(stat, 0.0), Constants.MAX_STAT_MODIFIER)

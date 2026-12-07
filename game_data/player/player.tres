@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dfleluhwvthjk" path="res://assets/battle/icons/skills/ultimate.png" id="ultimate_art"]
 [ext_resource type="Resource" path="res://game_data/skill/common/basic_ultimate.tres" id="starter_ultimate"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="starter_attack"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/forest_balm.tres" id="starter_support"]
 
 [sub_resource type="Resource" id="head"]
 script = ExtResource("equipment")
@@ -40,6 +41,7 @@ threshold = 3
 [sub_resource type="Resource" id="support"]
 script = ExtResource("slot_type")
 id = "support"
+skill = ExtResource("starter_support")
 kind = 1
 trigger = 2
 display_name = "Поддержка"
@@ -71,7 +73,7 @@ threshold = 4
 script = ExtResource("player")
 equipment_slots = Array[ExtResource("equipment")]([SubResource("head"), SubResource("hand")])
 skill_slots = Array[ExtResource("slot_type")]([SubResource("basic"), SubResource("attack"), SubResource("support"), SubResource("ultimate"), SubResource("tactic")])
-max_health = 5
+max_health = 10
 strength = 5
 magic = 5
 id = "panda"

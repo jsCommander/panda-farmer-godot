@@ -8,7 +8,7 @@
 script = ExtResource("data")
 id = "common_party_heal_1"
 display_name = "Лечение"
-magnitude = 0.1
+heal_fraction = 0.1
 kind = 1
 target = 6
 damage_type = 0

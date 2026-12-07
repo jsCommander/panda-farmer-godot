@@ -4,4 +4,4 @@
 script = ExtResource("data")
 id = "monster_heavy_hit"
 display_name = "Тяжёлый удар"
-magnitude = 1.5
+damage_multiplier = 1.5

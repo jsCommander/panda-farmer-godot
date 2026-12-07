@@ -6,7 +6,7 @@
 script = ExtResource("data")
 id = "pet_skeleton_strike_1"
 display_name = "Физический урон"
-magnitude = 0.8
+damage_multiplier = 0.8
 kind = 0
 target = 0
 damage_type = 0

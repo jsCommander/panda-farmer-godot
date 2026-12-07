@@ -82,6 +82,12 @@ var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTur
 наложениями эффектов и готовыми эффективными характеристиками.
 `stat_value()` возвращает актуальное значение с учётом действующих эффектов.
 Внешний код изменяет статусы через API участника, а не напрямую в коллекции.
+Снимок `BattleStatusEffect` сохраняет значения в единицах своего эффекта:
+`damage` — урон тика или ответного удара до вычета брони,
+`stat_change_fraction` — процентное изменение характеристики,
+`stat_change_points` — её изменение в целых очках.
+Для щита `shield_hp` хранит остаток, `shield_capacity` — полный запас последнего
+наложения; `shield_amount()` и `shield_capacity()` предоставляют их представлению.
 
 Питомец находится в `player.pet` и доступен через `actor(BATTLE_PET_SLOT)`.
 `summon_data` хранит его описание, `form` — индекс текущей формы от 0 до 2.
@@ -101,7 +107,7 @@ var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTur
 |---|---|
 | `SKILL_USED` | Слот источника, `SkillData`, слоты целей |
 | `HEALTH_CHANGED` | Слот, прежнее и новое HP, причина |
-| `DAMAGE_ABSORBED` | Слот и поглощение щитом |
+| `DAMAGE_ABSORBED` | Слот и количество HP урона, поглощённого щитом |
 | `EFFECT_TICKED` | Слот, вид эффекта и конкретный `SkillEffectData` для периодического урона |
 | `STATUS_APPLIED`, `STATUS_CHANGED`, `STATUS_REMOVED` | Слот и снимок конкретного наложения |
 | `ACTION_BLOCKED` | Источник, получатель и причина отмены |

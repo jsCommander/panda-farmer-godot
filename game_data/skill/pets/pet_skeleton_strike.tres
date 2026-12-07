@@ -25,6 +25,5 @@ id = "pet_skeleton_strike"
 display_name = "Костяной удар Скелетика"
 description = "Скелетик бьёт врага дубинкой и разбивает его броню."
 icon_texture = ExtResource("pet_icon")
-pet_attack = true
 effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2")])
 rarity = 1

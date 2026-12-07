@@ -11,7 +11,7 @@ id = "computer_backup_heal"
 display_name = "Восстановление копии"
 kind = 1
 target = 6
-magnitude = 0.3
+heal_fraction = 0.3
 [sub_resource type="Resource" id="cleanse"]
 script = ExtResource("effect")
 id = "computer_backup_cleanse"

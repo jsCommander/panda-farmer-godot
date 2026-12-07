@@ -9,14 +9,14 @@ script = ExtResource("effect")
 id = "district_bat_swing_hit"
 display_name = "Физический урон"
 target = 1
-magnitude = 0.6
+damage_multiplier = 0.6
 [sub_resource type="Resource" id="guard"]
 script = ExtResource("effect")
 id = "district_bat_swing_guard"
 display_name = "Прикрытие битой"
 kind = 9
 target = 2
-magnitude = 0.2
+stat_change_fraction = 0.2
 duration = 2
 modified_stat = 4
 modifier_sign = 1

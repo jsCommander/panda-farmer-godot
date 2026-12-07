@@ -10,5 +10,6 @@ id = "pet_final_guard"
 display_name = "Прикрытие помощника"
 kind = 2
 target = 5
+shield_hp = 8
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")

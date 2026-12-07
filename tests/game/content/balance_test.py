@@ -49,7 +49,16 @@ def effect_points(effects: list[Content]) -> int:
             parameter = scope + ("debuff" if kind == kinds["WEAKEN"] or effect.value("modifier_sign", -1) < 0 else "buff")
         else:
             parameter = scope + {kinds["HEAL"]: "heal", kinds["CLEANSE"]: "cleanse"}[kind]
-        quantity = Decimal(effect.fields.get("magnitude", "1.0"))
+        if kind in (kinds["DAMAGE"], kinds["POISON"], kinds["BURN"], kinds["REFLECT"]):
+            quantity = Decimal(effect.fields.get("damage_multiplier", "1.0"))
+        elif kind == kinds["HEAL"]:
+            quantity = Decimal(effect.fields["heal_fraction"])
+        elif kind == kinds["SHIELD"]:
+            quantity = Decimal(effect.fields["shield_hp"])
+        elif kind in (kinds["MODIFY_STAT"], kinds["WEAKEN"]):
+            quantity = Decimal(effect.fields["stat_change_fraction"])
+        else:
+            quantity = Decimal(1)
         if kind == kinds["FREEZE"]:
             quantity = Decimal(duration)
         elif kind in (kinds["POISON"], kinds["BURN"], kinds["MODIFY_STAT"], kinds["WEAKEN"], kinds["REFLECT"]):
@@ -67,9 +76,9 @@ def purchase_points(content: Content) -> int:
     pet = content.one("pet")
     if pet is not None:
         forms = pet.entries("actor") + pet.entries("upgrades")
-        attack = max(effect_points(action.entries("effects")) for form in forms for action in form.entries("skills"))
+        action_cost = max(effect_points(action.entries("effects")) for form in forms for action in form.entries("skills"))
         empowerment = effect_points(pet.entries("final_form_effects"))
-        total += max(0, attack - constant("SUMMON_INCLUDED_ATTACK_COST"))
+        total += max(0, action_cost - constant("SUMMON_INCLUDED_ACTION_COST"))
         total += max(0, empowerment - constant("SUMMON_INCLUDED_EMPOWERMENT_COST"))
     return total
 
@@ -90,7 +99,6 @@ class BalanceTest(unittest.TestCase):
         for skill in catalog("skill", "skill_data.gd"):
             slot = skill.one("slot")
             table = ("ORDINARY_ATTACK_BUDGETS" if skill.value("ordinary_attack", False) else
-                     "PET_ATTACK_BUDGETS" if skill.value("pet_attack", False) else
                      "ULTIMATE_BUDGETS" if slot is not None and slot.value("kind") == kinds["ULTIMATE"] else
                      "ACTIVE_SKILL_BUDGETS" if slot is not None else "")
             if not table:
@@ -104,8 +112,10 @@ class BalanceTest(unittest.TestCase):
                     for form, percentage in zip(forms, constant("PET_FORM_STAT_PERCENTAGES"), strict=True):
                         self.assertLessEqual(stat_points(form, actor=True),
                                              round(constant("PET_STAT_BUDGETS")[rarity] * percentage / 100), form.identity)
-                        for attack in form.entries("skills"):
-                            self.assertEqual(attack.value("rarity"), rarity, attack.identity)
+                        for action in form.entries("skills"):
+                            self.assertEqual(action.value("rarity"), rarity, action.identity)
+                            self.assertLessEqual(effect_points(action.entries("effects")),
+                                                 constant("PET_ACTION_BUDGETS")[rarity], action.identity)
 
     def test_reward_catalogs(self) -> None:
         campaign = Content.read(ROOT / "game_data/campaign/main_campaign.tres")
@@ -151,7 +161,7 @@ class BalanceTest(unittest.TestCase):
                 effects = skill.entries("effects")
                 self.assertTrue(all(effect.value("target") == targets["ALL_ALLIES"] for effect in effects))
                 self.assertTrue(all(effect.value("kind") not in (kinds["DAMAGE"], kinds["BURN"], kinds["POISON"], kinds["REFLECT"]) for effect in effects))
-                self.assertGreaterEqual(sum(Decimal(effect.fields.get("magnitude", "1.0")) for effect in effects
+                self.assertGreaterEqual(sum(Decimal(effect.fields["heal_fraction"]) for effect in effects
                                             if effect.value("kind") == kinds["HEAL"]), Decimal("0.2"))
                 self.assertTrue(any(effect.value("kind") == kinds["SHIELD"] or
                                     effect.value("kind") in (kinds["MODIFY_STAT"], kinds["ADD_STAT"]) and

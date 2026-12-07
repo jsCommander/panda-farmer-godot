@@ -31,11 +31,11 @@ func _run() -> void:
 				"Ordinary completion changes the marker to its green-rimmed result")
 			var goal: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
 			tests.check(goal.reward_name.text == DR.level_by_id("forest_adjectives").gold_reward.display_name
-				and goal.artwork.material == LevelReward.CONCEALED
+				and goal.artwork.material != LevelReward.CONCEALED
 				and goal.get_child_count() == 2 and not goal.requirement.visible
 				and not story.map_ui.level_card.best_result.visible
 				and not story.map_ui.level_card.unlock_alert.visible,
-				"An available but unplayed lesson keeps its reward concealed and shows Play without a warning")
+				"An available lesson reveals the already-owned starting support and shows Play without a warning")
 			tests.check(goal.tooltip_text.is_empty() and story.map_ui.shop_button.tooltip_text.is_empty()
 				and story.map_ui.codex_button.tooltip_text.is_empty()
 				and story.map_ui.level_card.close_button.tooltip_text.is_empty(),
@@ -48,7 +48,7 @@ func _run() -> void:
 			tests.check(story.battle.level_id == "forest_adjectives", "Play starts the selected lesson rather than the default lesson")
 			tests.check(story.battle_ui.prompt_label.text == story.battle.question.text
 				and not story.battle_ui.prompt_label.text.is_empty(), "Battle presents its actual learning question")
-			tests.check(story.battle.player_health == 5 and story.battle.hit_damage() == 5, "Battle starts with the prepared player's stats")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.hit_damage() == 5, "Battle starts with the prepared player's stats")
 			tests.check(story.battle_ui.answers.buttons.size() == 3 and not story.battle_ui.answers.buttons[0].disabled, "Player can answer using the three visible controls")
 		)
 
@@ -105,7 +105,7 @@ func _run() -> void:
 			tests.check(PD.campaign.owned_item_ids.count("rootbreaker") == 1
 				and PD.player.equipment_slot("hand").item_id == "rootbreaker", "Purchased weapon is owned once and immediately equipped")
 			tests.check(action.text == "Снять" and tile.equipped_badge.visible, "Catalog updates to the equipped state")
-			tests.check(PD.effective_stats.strength == 8 and PD.effective_stats.max_health == 5, "The warrior weapon adds strength, not health or free defense")
+			tests.check(PD.effective_stats.strength == 8 and PD.effective_stats.max_health == PD.player.max_health, "The warrior weapon adds strength, not health or free defense")
 			await story.close_shop()
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 			tests.check(panda.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Bought weapon remains visible on the map panda")
@@ -254,10 +254,11 @@ func _run() -> void:
 			PD.player.money = 198
 			var summon: SkillData = DR.skills["summoner_first_helper"]
 			tests.check(PD.player.skill_slot("tactic").skill == null
-				and PD.campaign.owned_skill_ids == ["warrior_strike", "warrior_power_strike", "warrior_sweeping_strike"]
+				and PD.player.skill_slot("support").skill == DR.skills["common_heal"]
+				and PD.campaign.owned_skill_ids.has("common_heal")
 				and not PD.campaign.owned_skill_ids.has(summon.id)
 				and not PD.campaign.is_content_unlocked(summon),
-				"The new profile has its strike, charged attack and simple ultimate, but no pet ownership or assignment")
+				"The new profile has its starting healing support but no pet ownership or assignment")
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
 			PD.campaign.level_ratings["forest_adjectives"] = Constants.LevelState.GOLD
 			PD.campaign.level_ratings["forest_verbs"] = Constants.LevelState.COMPLETED
@@ -273,7 +274,7 @@ func _run() -> void:
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
 			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
-				"The earned but unbought forest support shows its real healing effect")
+				"The owned starting support shows its real healing effect")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
 			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
 			tests.check(not loadout.skill_action.is_visible_in_tree()

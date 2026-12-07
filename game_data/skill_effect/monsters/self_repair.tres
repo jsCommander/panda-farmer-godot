@@ -6,4 +6,4 @@ id = "monster_self_repair"
 display_name = "Ремонт"
 kind = 1
 target = 2
-magnitude = 0.1
+heal_fraction = 0.1

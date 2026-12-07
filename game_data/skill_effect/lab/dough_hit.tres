@@ -5,4 +5,4 @@ script = ExtResource("data")
 id = "lab_dough_hit"
 display_name = "Урон"
 kind = 0
-magnitude = 0.6
+damage_multiplier = 0.6

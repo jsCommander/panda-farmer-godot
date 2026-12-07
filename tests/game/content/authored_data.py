@@ -92,3 +92,10 @@ def catalog(domain: str, schema: str) -> list[Content]:
     if not entries:
         raise ValueError(f"No {schema} Resources found in game_data/{domain}")
     return entries
+
+
+def pet_action_ids() -> set[str]:
+    """Принадлежность действия определяется ссылкой из формы питомца."""
+    return {action.identity for pet in catalog("skill", "pet_data.gd")
+            for form in pet.entries("actor") + pet.entries("upgrades")
+            for action in form.entries("skills")}

@@ -8,7 +8,7 @@
 script = ExtResource("effect")
 id = "computer_mini_hit"
 display_name = "Малая искра"
-magnitude = 0.7
+damage_multiplier = 0.7
 damage_type = 1
 damage_symbol = 7
 [resource]

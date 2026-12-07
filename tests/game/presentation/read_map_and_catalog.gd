@@ -198,12 +198,12 @@ func _run() -> void:
 				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
 				tests.check(reward.reward_name.text == DR.skills["common_heal"].display_name
 					and reward.artwork.texture == DR.skills["common_heal"].icon_texture
-					and reward.artwork.material == LevelReward.CONCEALED
+					and reward.artwork.material != LevelReward.CONCEALED
 					and reward.artwork.custom_minimum_size == Vector2(192, 192)
 					and reward.reward_name.get_theme_font_size("font_size") == 40
 					and reward.get_child_count() == 2 and not reward.requirement.visible
 					and reward.accessibility_name == DR.skills["common_heal"].display_name,
-					"The unearned skill shows only a black silhouette and its name, without price, shop or requirement text")
+					"The already-owned starting support stays revealed even on a locked lesson, without price, shop or requirement text")
 				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
 					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
 					"The reward illustration and name fit inside the locked lesson card")
@@ -228,7 +228,7 @@ func _run() -> void:
 					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
 					"A long equipment name fits beside its illustration inside the locked lesson card")
 			await story.capture("locked-level-equipment-reward")
-			tests.check(PD.serialize() == before and not PD.campaign.is_content_unlocked(DR.skills["common_heal"])
+			tests.check(PD.serialize() == before and PD.campaign.is_content_unlocked(DR.skills["common_heal"])
 				and not PD.campaign.is_content_unlocked(DR.items["shepherd_hood"]),
 				"Browsing locked lesson rewards changes neither progress, wallet, ownership nor shop availability")
 			await story.click(card.close_button)
@@ -745,17 +745,21 @@ func _run() -> void:
 		await tests.it("distinguishes effect symbols recipients and source stats", func() -> void:
 			var guard: SkillData = StorySkills.magic_guard()
 			var poison_skill: SkillData = StorySkills.poison_volley()
-			var tide_hit: SkillEffectData = StorySkills.effect(SkillEffectData.Kind.DAMAGE, 1.0, 0, SkillEffectData.Target.ALL_OPPONENTS)
+			var tide_hit: SkillEffectData = StorySkills.damage(1.0, SkillEffectData.Kind.DAMAGE, 0, SkillEffectData.Target.ALL_OPPONENTS)
 			tide_hit.damage_type = SkillEffectData.DamageType.MAGICAL
 			tide_hit.damage_symbol = Constants.DamageSymbol.WATER
 			var tide: SkillData = StorySkills.skill("fixture_tide", [tide_hit])
-			var bleed: SkillEffectData = StorySkills.effect(SkillEffectData.Kind.POISON, 0.2, 2, SkillEffectData.Target.ALL_OPPONENTS)
+			var bleed: SkillEffectData = StorySkills.damage(0.2, SkillEffectData.Kind.POISON, 2, SkillEffectData.Target.ALL_OPPONENTS)
 			bleed.damage_symbol = Constants.DamageSymbol.BLEEDING
-			var bleeding_skill: SkillData = StorySkills.skill("fixture_bleeding", [StorySkills.effect(SkillEffectData.Kind.DAMAGE, 0.2), bleed], "ultimate")
-			for skill: SkillData in [guard, poison_skill, tide, bleeding_skill]:
+			var bleeding_skill: SkillData = StorySkills.skill("fixture_bleeding", [StorySkills.damage(0.2), bleed], "ultimate")
+			var whirlpool: SkillData = DR.skills["mage_ice_storm"].duplicate() as SkillData
+			var cancellation: SkillEffectData = whirlpool.effects[1].duplicate() as SkillEffectData
+			cancellation.duration = 2
+			whirlpool.effects = [whirlpool.effects[0], cancellation]
+			for skill: SkillData in [guard, poison_skill, tide, bleeding_skill, whirlpool]:
 				story.prepare_skill(skill)
 				PD.campaign.owned_skill_ids.append(skill.id)
-			PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_fireball", "mage_collapse", "mage_ice_storm"])
+			PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_fireball", "mage_collapse"])
 			await story.open_map()
 			var status: PandaStatus = story.map_ui.panda_status
 			tests.check(status.magic_stat.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
@@ -850,6 +854,7 @@ func _run() -> void:
 			tests.check(wave.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
 				and freeze.effect_icon.texture == preload("res://assets/battle/effects/particles/water_splash.png")
 				and not freeze.formula.icon.visible
+				and freeze.formula.parameter_value.text == "2"
 				and freeze.description.text == "Отменяет следующие атаки врагов.",
 				"The whirlpool uses water for damage and its authored current icon for cancellation without fake stat scaling")
 			tests.check(absf(freeze.formula.parameter_value.get_global_rect().get_center().x
@@ -921,6 +926,11 @@ func _run() -> void:
 			tests.check(not pet_card.visible and pet_card.icon.texture == null
 				and pet_card.skill_stats.get_child_count() == 0 and not loadout.skill_action.visible,
 				"A locked summon conceals and clears the previous pet action instead of leaking its name, art or effects")
+			for index: int in loadout.slots.size():
+				await story.click(loadout.slots[index])
+				tests.check(not loadout.skill_catalog.has_entry(pet_action.id)
+					and not loadout.skill_catalog.has_entry(healer.pet.actor.skills[0].id),
+					"Neither the pet's attack nor its healing action is sold or assigned in a panda slot")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("basic_attack"))])
 			tests.check(not pet_card.visible and pet_card.skill_stats.get_child_count() == 0
 				and loadout.skill_name.text == "Удар" and not summon_card.description.visible

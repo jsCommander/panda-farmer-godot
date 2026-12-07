@@ -10,6 +10,6 @@ id = "monster_forest_mend"
 display_name = "Лечение отряда"
 kind = 1
 target = 6
-magnitude = 0.3
+heal_fraction = 0.3
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")

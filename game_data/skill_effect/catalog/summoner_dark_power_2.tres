@@ -8,7 +8,7 @@
 script = ExtResource("data")
 id = "summoner_dark_power_2"
 display_name = "Усиление"
-magnitude = 0.5
+stat_change_fraction = 0.5
 duration = 4
 modifier_sign = 1
 modified_stat = 2

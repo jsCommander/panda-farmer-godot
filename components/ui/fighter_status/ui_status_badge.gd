@@ -3,6 +3,7 @@ class_name StatusBadge extends Control
 # --- Constants ---
 
 const DURATION_MATERIAL: ShaderMaterial = preload("res://resources/status_duration.tres")
+const SHIELD_MATERIAL: ShaderMaterial = preload("res://resources/status_shield.tres")
 const TICK_DURATION: float = 0.18
 
 # --- Signals ---
@@ -31,10 +32,13 @@ func _ready() -> void:
 
 # --- Public ---
 
-func configure(texture: Texture2D, modifier: Texture2D = null) -> void:
+func configure(texture: Texture2D, modifier: Texture2D = null, shield_ring: bool = false) -> void:
 	icon.texture = texture
 	modifier_icon.texture = modifier
 	modifier_icon.visible = modifier != null
+	if shield_ring:
+		duration_material = SHIELD_MATERIAL.duplicate()
+		background.material = duration_material
 
 
 func display(value: int, total: int) -> void:

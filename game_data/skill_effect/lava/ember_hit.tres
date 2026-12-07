@@ -4,6 +4,6 @@
 script = ExtResource("data")
 id = "lava_ember_hit"
 display_name = "Огненный удар"
-magnitude = 0.8
+damage_multiplier = 0.8
 damage_type = 1
 damage_symbol = 4

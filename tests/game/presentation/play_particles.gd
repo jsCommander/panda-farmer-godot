@@ -104,7 +104,7 @@ func _run() -> void:
 			var buff: SkillEffectData = StorySkills.modifier(Constants.CombatStat.STRENGTH, 0.5, 3)
 			buff.target = SkillEffectData.Target.SELF
 			buff.modified_stat = Constants.CombatStat.PHYSICAL_DEFENSE
-			buff.magnitude = 0.3
+			buff.stat_change_fraction = 0.3
 			buff.particle_scene = long_particles
 			buff.particle_texture = TEST_TEXTURE
 			var skill: SkillData = StoryBattle.poison_attack()
@@ -490,7 +490,7 @@ func _run() -> void:
 			await _prepare_particle_skill(DR.skills["district_thermos_tea"], "support")
 			await story.use_skill("support")
 			tests.check(_spawns_with_texture(DR.skills["district_thermos_tea"].effects[0].particle_texture).size() == 1
-				and story.battle.player_health == 5,
+				and story.battle.player_health == PD.effective_stats.max_health,
 				"Thermos tea presents its authored healing particles even without skill-stage emitters")
 		)
 

@@ -8,7 +8,7 @@
 script = ExtResource("data")
 id = "pet_skeleton_strike_2"
 display_name = "Ослабление"
-magnitude = 0.2
+stat_change_fraction = 0.2
 duration = 1
 modifier_sign = -1
 modified_stat = 4

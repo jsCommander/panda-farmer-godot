@@ -65,7 +65,7 @@ func _run() -> void:
 		await tests.it("subtracts the recipient's defense from damage", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.kind = SkillEffectData.Kind.DAMAGE
-			hit.magnitude = 8.0
+			hit.damage_multiplier = 8.0
 			var skill: SkillData = SkillData.new()
 			skill.effects = [hit]
 			var target: BattleCombatantState = StoryBattle.actor(20, 1, 3)
@@ -79,7 +79,7 @@ func _run() -> void:
 			result = BattleBalance.apply(skill, StoryBattle.actor(20, 1), [target], 0, 1)
 			tests.check(result.damage == [7], "A magical hit subtracts only the matching magic defense")
 			hit.damage_type = SkillEffectData.DamageType.PHYSICAL
-			hit.magnitude = 1.0
+			hit.damage_multiplier = 1.0
 			result = BattleBalance.apply(skill, StoryBattle.actor(20, 1), [target], 0, 1)
 			tests.check(result.damage == [1], "Defense above a positive hit leaves the one-HP damage floor")
 		)
@@ -90,13 +90,13 @@ func _run() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
 			var skill: SkillData = SkillData.new()
 			skill.effects = [hit]
-			var magnitudes: Array[float] = [0.1, 1.4, 1.5, 1.6]
+			var multipliers: Array[float] = [0.1, 1.4, 1.5, 1.6]
 			var damages: Array[int] = [1, 1, 2, 2]
-			for index: int in magnitudes.size():
-				hit.magnitude = magnitudes[index]
+			for index: int in multipliers.size():
+				hit.damage_multiplier = multipliers[index]
 				var result: SkillEffectResult = BattleBalance.apply(skill, caster, [target], 0, 1)
 				tests.check(result.damage == [damages[index]] and result.opponents[0].health == 20 - damages[index],
-					"Positive damage rounds to the nearest whole HP with a minimum of one: " + str(magnitudes[index]))
+					"Positive damage rounds to the nearest whole HP with a minimum of one: " + str(multipliers[index]))
 			var stats: CharacterData = CharacterData.new()
 			stats.max_health = 20
 			stats.magic = 0
@@ -109,23 +109,24 @@ func _run() -> void:
 			heal.kind = SkillEffectData.Kind.HEAL
 			heal.target = SkillEffectData.Target.SELF
 			skill.effects = [heal]
-			var patient: BattleCombatantState = StoryBattle.actor(7, 1)
+			var patient: BattleCombatantState = StoryBattle.actor(15, 1)
 			patient.health = 1
 			var fractions: Array[float] = [0.1, 0.2, 0.3]
-			var healing: Array[int] = [1, 1, 2]
+			var healing: Array[int] = [7, 8, 10]
 			for index: int in fractions.size():
-				heal.magnitude = fractions[index]
+				heal.heal_fraction = fractions[index]
 				var result: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
 				tests.check(result.healing == healing[index] and result.caster.health == 1 + healing[index],
-					"Percentage healing rounds its own result to whole HP without a stored remainder: " + str(fractions[index]))
-			patient = StoryBattle.actor(3, 1)
+					"Healing adds five HP and rounds the percentage to whole HP without a stored remainder: " + str(fractions[index]))
+			patient = StoryBattle.actor(10, 1)
 			patient.health = 1
-			heal.magnitude = 0.1
+			heal.heal_fraction = 0.01
 			var small: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
-			tests.check(small.healing == 1 and small.caster.health == 2,
-				"A positive heal below half an HP still restores one HP immediately")
+			tests.check(small.healing == 5 and small.caster.health == 6,
+				"A percentage below half an HP rounds to zero but still grants the five-HP base")
+			patient = StoryBattle.actor(3, 1)
 			patient.health = 2
-			heal.magnitude = 1.0
+			heal.heal_fraction = 1.0
 			var capped: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
 			tests.check(capped.healing == 1 and capped.caster.health == 3,
 				"Whole-HP healing never raises the recipient above maximum health")
@@ -134,20 +135,60 @@ func _run() -> void:
 				"Healing a full-health actor restores zero instead of an artificial minimum HP")
 		)
 
+		await tests.it("adds five HP to percentage healing without overhealing or reviving", func() -> void:
+			var heal: SkillEffectData = SkillEffectData.new()
+			heal.kind = SkillEffectData.Kind.HEAL
+			heal.target = SkillEffectData.Target.SELF
+			heal.heal_fraction = 0.2
+			var skill: SkillData = SkillData.new()
+			skill.effects = [heal]
+			var patient: BattleCombatantState = StoryBattle.actor(10, 1)
+			patient.health = 1
+			var small: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
+			tests.check(small.healing == 7 and small.caster.health == 8 and patient.health == 1,
+				"A twenty-percent heal adds five HP to two percent-based HP without changing its input")
+			patient = StoryBattle.actor(40, 1)
+			patient.health = 1
+			var scaled: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
+			tests.check(scaled.healing == 13 and scaled.caster.health == 14,
+				"A larger forty-HP recipient receives five HP plus eight percentage-based HP")
+			patient.health = 39
+			var capped: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
+			tests.check(capped.healing == 1 and capped.caster.health == 40,
+				"The base and percentage together cannot restore more HP than the recipient is missing")
+			var full: SkillEffectResult = BattleBalance.apply(skill, capped.caster, [], -1, 1)
+			tests.check(full.healing == 0 and full.caster.health == 40,
+				"The healing base never adds health to an already full recipient")
+			patient.health = 0
+			var defeated: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
+			tests.check(defeated.healing == 0 and defeated.caster.health == 0,
+				"The healing base does not revive a defeated actor")
+		)
+
 		await tests.it("applies shields after defense", func() -> void:
 			var target: BattleCombatantState = StoryBattle.actor(20, 1, 3)
 			var shield: SkillEffectData = SkillEffectData.new()
 			shield.kind = SkillEffectData.Kind.SHIELD
-			target.gain_shield(shield, 1, 0)
+			shield.shield_hp = 8
+			target.gain_shield(shield, 0)
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.kind = SkillEffectData.Kind.DAMAGE
-			hit.magnitude = 80.0
+			hit.damage_multiplier = 8.0
 			var skill: SkillData = SkillData.new()
 			skill.effects = [hit]
 			var result: SkillEffectResult = BattleBalance.apply(skill, StoryBattle.actor(20, 1), [target], 0, 1)
-			tests.check(result.damage == [0] and result.opponents[0].health == 20, "One shield blocks an arbitrarily powerful physical attack completely")
-			tests.check(result.opponents[0].shield_amount() == 0 and result.opponents[0].data.physical_defense == 3, "Shield is spent, permanent defense is not")
-			tests.check(target.health == 20 and target.shield_amount() == 1, "Live inputs remain unchanged until their owner applies the result")
+			tests.check(result.damage == [0] and result.opponents[0].health == 20 and result.absorbed == 5
+				and result.opponents[0].shield_amount() == 3,
+				"Eight raw damage minus three defense spends five of eight shield HP, not one block")
+			var pierced: SkillEffectResult = BattleBalance.apply(skill, StoryBattle.actor(20, 1), result.opponents, 0, 2)
+			tests.check(pierced.damage == [2] and pierced.opponents[0].health == 18 and pierced.absorbed == 3
+				and pierced.opponents[0].shield_amount() == 0 and pierced.opponents[0].data.physical_defense == 3,
+				"The next five damage spends the three remaining shield HP and carries two through to health")
+			hit.damage_multiplier = 80.0
+			var lethal: SkillEffectResult = BattleBalance.apply(skill, StoryBattle.actor(20, 1), [target], 0, 3)
+			tests.check(lethal.opponents[0].health == 0 and lethal.absorbed == 8 and lethal.damage == [20],
+				"A strong hit can exhaust the shield and kill its owner in the same attack")
+			tests.check(target.health == 20 and target.shield_amount() == 8, "Live inputs remain unchanged until their owner applies the result")
 		)
 
 	)
@@ -281,31 +322,48 @@ func _run() -> void:
 		)
 	)
 	await tests.describe("Skill prices and text", func() -> void:
+		await tests.it("includes the common healing base in the percentage tariff", func() -> void:
+			var heal: SkillEffectData = SkillEffectData.new()
+			heal.kind = SkillEffectData.Kind.HEAL
+			heal.target = SkillEffectData.Target.SELF
+			heal.heal_fraction = 0.1
+			var tariffs: Dictionary[String, int] = {"single_heal": 1000, "mass_heal": 2000}
+			tests.check(SkillPricing.cost([heal], tariffs) == 100,
+				"The common five-HP base is included in a ten-percent single heal's tariff, without a separate minimum or flat charge")
+			heal.heal_fraction = 0.3
+			tests.check(SkillPricing.cost([heal], tariffs) == 300,
+				"A stronger percentage pays proportionally without charging the shared base again")
+			heal.target = SkillEffectData.Target.ALL_ALLIES
+			heal.heal_fraction = 0.1
+			tests.check(SkillPricing.cost([heal], tariffs) == 200,
+				"A party heal pays its percentage's mass tariff without multiplying it by the number of living allies")
+		)
+
 		await tests.it("prices combined effects without rewarding artificial splitting", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.id = "fixture_hit"
 			hit.display_name = "Hit"
-			hit.magnitude = 1.0
+			hit.damage_multiplier = 1.0
 			var skill: SkillData = SkillData.new()
 			skill.effects = [hit]
 			tests.check(skill.price == 100, "A single direct 1.0 hit costs 1.0 × 100")
-			tests.check(SkillPricing.breakdown(skill.effects) == [{"parameter": "single_physical_damage", "magnitude": 1.0,
+			tests.check(SkillPricing.breakdown(skill.effects) == [{"parameter": "single_physical_damage", "quantity": 1.0,
 				"unit_price": 100, "cost": 100}],
 				"A price breakdown contains only quantity, scalar unit price and their product")
 			var half: SkillEffectData = hit.duplicate() as SkillEffectData
-			half.magnitude = 0.5
+			half.damage_multiplier = 0.5
 			skill.effects = [half, half]
 			tests.check(skill.price == 100 and SkillPricing.breakdown(skill.effects).size() == 1,
 				"Splitting an identical single-target hit does not change its combined price")
 			var area: SkillEffectData = half.duplicate() as SkillEffectData
 			area.target = SkillEffectData.Target.ALL_OPPONENTS
-			area.magnitude = 0.2
+			area.damage_multiplier = 0.2
 			skill.effects = [area, area]
 			tests.check(skill.price == 100, "Two 0.2 mass hits cost (0.2 + 0.2) × 250 without a base charge or discount")
 			skill.effects = [area]
 			tests.check(skill.price == 50, "One 0.2 mass hit costs exactly half as much as two")
 			var combined: SkillEffectData = area.duplicate() as SkillEffectData
-			combined.magnitude = 0.4
+			combined.damage_multiplier = 0.4
 			skill.effects = [combined]
 			tests.check(skill.price == 100, "A combined 0.4 mass hit costs the same as two 0.2 records")
 			var noisy: SkillEffectData = area.duplicate() as SkillEffectData
@@ -316,7 +374,7 @@ func _run() -> void:
 				"Unused modifier fields do not change a damage effect's unit price")
 			var dot: SkillEffectData = half.duplicate() as SkillEffectData
 			dot.kind = SkillEffectData.Kind.POISON
-			dot.magnitude = 0.3
+			dot.damage_multiplier = 0.3
 			dot.duration = 2
 			skill.effects = [half, dot]
 			tests.check(skill.price == 98, "A 0.5 hit plus 0.3 poison over two ticks costs 50 + 48")
@@ -330,9 +388,9 @@ func _run() -> void:
 			tests.check(SkillPricing.cost(skill.effects, changed_prices) == 108 and skill.price == 96
 				and changed_prices["single_periodic_magical_damage"] == 80,
 				"An explicitly supplied tariff changes only that calculation, not the shared purchase price")
-			hit.magnitude = 0.1
+			hit.damage_multiplier = 0.1
 			skill.effects = [hit]
-			tests.check(skill.price == 10, "A small 0.1 hit costs ten coins without a minimum magnitude or base price")
+			tests.check(skill.price == 10, "A small 0.1 hit costs ten coins without a minimum multiplier or base price")
 			half.hidden = true
 			skill.effects = [half]
 			tests.check(skill.price == 50 and SkillText.parameters(skill).is_empty() and SkillText.behavior(skill).is_empty(),
@@ -343,13 +401,13 @@ func _run() -> void:
 			permanent.kind = SkillEffectData.Kind.MODIFY_STAT
 			permanent.modified_stat = Constants.CombatStat.MAGIC
 			permanent.modifier_sign = 1
-			permanent.magnitude = 0.2
+			permanent.stat_change_fraction = 0.2
 			permanent.duration = -1
 			skill.effects = [permanent]
 			tests.check(skill.price < 0,
 				"Permanent runtime bonuses cannot become unpriced unlimited card effects")
 			permanent.kind = SkillEffectData.Kind.ADD_STAT
-			permanent.magnitude = 4.0
+			permanent.stat_change_points = 4
 			tests.check(skill.price < 0,
 				"Flat summoning-style bonuses cannot become free budgeted card bonuses")
 		)
@@ -360,12 +418,11 @@ func _run() -> void:
 			buff.target = SkillEffectData.Target.SELF
 			buff.modified_stat = Constants.CombatStat.MAGIC
 			buff.modifier_sign = 1
-			buff.magnitude = 0.2
+			buff.stat_change_fraction = 0.2
 			buff.duration = 3
 			var freeze: SkillEffectData = SkillEffectData.new()
 			freeze.kind = SkillEffectData.Kind.FREEZE
 			freeze.target = SkillEffectData.Target.SELF
-			freeze.magnitude = 1.0
 			freeze.duration = 2
 			var skill: SkillData = SkillData.new()
 			skill.effects = [buff, freeze]
@@ -375,20 +432,18 @@ func _run() -> void:
 			var shield: SkillEffectData = SkillEffectData.new()
 			shield.kind = SkillEffectData.Kind.SHIELD
 			shield.target = SkillEffectData.Target.SELF
-			shield.magnitude = 2.0
+			shield.shield_hp = 8
 			var cleanse: SkillEffectData = SkillEffectData.new()
 			cleanse.kind = SkillEffectData.Kind.CLEANSE
 			cleanse.target = SkillEffectData.Target.ALL_ALLIES
-			cleanse.magnitude = 1.0
 			skill.effects = [shield, cleanse]
-			tests.check(skill.price == 600, "Two shield blocks and one party cleanse cost 400 + 200")
+			tests.check(skill.price == 400, "Eight shield HP and one party cleanse cost 200 + 200")
 		)
 
 		await tests.it("charges stronger pet attacks and empowerment without a rarity markup", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
-			hit.magnitude = 1.0
+			hit.damage_multiplier = 1.0
 			var attack: SkillData = SkillData.new()
-			attack.pet_attack = true
 			attack.effects = [hit]
 			var actor: EnemyData = EnemyData.new()
 			actor.skills = [attack]
@@ -397,7 +452,7 @@ func _run() -> void:
 			strength.target = SkillEffectData.Target.PET
 			strength.modified_stat = Constants.CombatStat.STRENGTH
 			strength.modifier_sign = 1
-			strength.magnitude = 0.5
+			strength.stat_change_fraction = 0.5
 			strength.duration = 2
 			var intellect: SkillEffectData = strength.duplicate() as SkillEffectData
 			intellect.modified_stat = Constants.CombatStat.MAGIC
@@ -414,7 +469,7 @@ func _run() -> void:
 			tests.check(skill.price == 200,
 				"The base summon includes a 100-point attack and conditional 200-point empowerment, not three attack payments")
 			var stronger_hit: SkillEffectData = hit.duplicate() as SkillEffectData
-			stronger_hit.magnitude = 3.0
+			stronger_hit.damage_multiplier = 3.0
 			var stronger_attack: SkillData = attack.duplicate() as SkillData
 			stronger_attack.effects = [stronger_hit]
 			var final_form: EnemyData = actor.duplicate() as EnemyData
@@ -426,9 +481,9 @@ func _run() -> void:
 			tests.check(skill.price == 500,
 				"Extended final-form empowerment adds its 100-point excess: 200 + 200 + (300 − 200)")
 			skill.rarity = Constants.Rarity.MYTHIC
-			tests.check(skill.price == 500 and actor.skills[0].effects[0].magnitude == 1.0,
+			tests.check(skill.price == 500 and actor.skills[0].effects[0].damage_multiplier == 1.0,
 				"A higher rarity changes neither price nor the weaker form's shared effect")
-			stronger_hit.magnitude = 3.1
+			stronger_hit.damage_multiplier = 3.1
 			tests.check(skill.price == 510, "A stronger pet attack immediately raises the purchase cost")
 			stronger_hit.duration = -1
 			tests.check(skill.price == -1, "An unpriced pet attack makes the complete summon unpriced, not a free upgrade")
@@ -436,7 +491,7 @@ func _run() -> void:
 
 		await tests.it("derives damage multipliers from authored effects", func() -> void:
 			var effect: SkillEffectData = SkillEffectData.new()
-			effect.magnitude = 1.2
+			effect.damage_multiplier = 1.2
 			var skill: SkillData = SkillData.new()
 			skill.effects = [effect]
 			var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: 5, Constants.CombatStat.MAGIC: 9}
@@ -455,12 +510,12 @@ func _run() -> void:
 			tests.check(SkillText.parameters(skill, 0)[0].formula == "×1.2 = 0"
 				and SkillText.parameters(skill, 10)[0].formula == "×1.2 = 12",
 				"The displayed result follows current strength and preserves zero source damage")
-			effect.magnitude = 2.0
+			effect.damage_multiplier = 2.0
 			parameters = SkillText.parameters(skill, 5, stats)
 			tests.check(parameters[0].value == "×2" and parameters[0].meaning.contains("Сила ×2 = 10"),
 				"Whole multipliers and displayed results do not contain a redundant decimal zero")
 			effect.damage_type = SkillEffectData.DamageType.MAGICAL
-			effect.magnitude = 0.8
+			effect.damage_multiplier = 0.8
 			parameters = SkillText.parameters(skill, 5, stats)
 			tests.check(parameters[0].value == "×0.8" and parameters[0].icon == SkillText.stat_icon(Constants.CombatStat.MAGIC)
 				and parameters[0].icon != parameters[0].effect_icon
@@ -472,7 +527,7 @@ func _run() -> void:
 			effect.kind = SkillEffectData.Kind.POISON
 			effect.display_name = "Яд"
 			effect.damage_type = SkillEffectData.DamageType.PHYSICAL
-			effect.magnitude = 0.3
+			effect.damage_multiplier = 0.3
 			effect.duration = 3
 			parameters = SkillText.parameters(skill, 5, stats)
 			tests.check(parameters.size() == 1 and parameters[0].value == "×0.3" and parameters[0].meaning.contains("за ход")
@@ -493,7 +548,7 @@ func _run() -> void:
 				"Magical periodic damage has its own consistent icon while the formula still identifies magic as its source")
 			effect.kind = SkillEffectData.Kind.REFLECT
 			effect.damage_type = SkillEffectData.DamageType.MAGICAL
-			effect.magnitude = 0.4
+			effect.damage_multiplier = 0.4
 			effect.duration = 2
 			parameters = SkillText.parameters(skill, 5, stats)
 			tests.check(parameters.size() == 1 and parameters[0].value == "×0.4" and parameters[0].meaning.contains("Отражение")
@@ -502,20 +557,21 @@ func _run() -> void:
 				"Reflection shows its damage multiplier separately from its response charges")
 			effect.kind = SkillEffectData.Kind.HEAL
 			effect.target = SkillEffectData.Target.SELF
-			effect.magnitude = 0.2
+			effect.heal_fraction = 0.2
 			parameters = SkillText.parameters(skill, 5, stats)
-			tests.check(parameters[0].value == "20%" and parameters[0].details == "Восстанавливает себе часть максимального здоровья.",
-				"Healing remains a fraction of recipient maximum health, not a strength or magic multiplier")
-			effect.magnitude = 1.0
-			tests.check(SkillText.parameters(skill)[0].details == "Восстанавливает себе всё здоровье.",
-				"Full healing is described as restoring all health rather than a partial heal")
+			tests.check(parameters[0].value == "5 HP + 20%"
+				and parameters[0].details.contains("недостающего здоровья"),
+				"Healing details reveal the five-HP base plus recipient-maximum percentage without promising overhealing")
+			effect.heal_fraction = 1.0
+			tests.check(SkillText.parameters(skill)[0].value == "5 HP + 100%",
+				"Full healing uses the same base-plus-percentage rule as every other heal")
 		)
 
 		await tests.it("distinguishes damage elements by their symbols", func() -> void:
 			var effect: SkillEffectData = SkillEffectData.new()
 			effect.id = "fixture_damage_symbol"
 			effect.display_name = "Урон"
-			effect.magnitude = 0.6
+			effect.damage_multiplier = 0.6
 			effect.damage_type = SkillEffectData.DamageType.MAGICAL
 			var skill: SkillData = SkillData.new()
 			skill.effects = [effect]
@@ -567,13 +623,14 @@ func _run() -> void:
 			var shield: SkillEffectData = SkillEffectData.new()
 			shield.kind = SkillEffectData.Kind.SHIELD
 			shield.target = SkillEffectData.Target.SELF
+			shield.shield_hp = 1
 			var summon: SkillEffectData = SkillEffectData.new()
 			summon.kind = SkillEffectData.Kind.SUMMON
 			summon.target = SkillEffectData.Target.SELF
 			var poison: SkillEffectData = SkillEffectData.new()
 			poison.kind = SkillEffectData.Kind.POISON
 			poison.display_name = "Яд"
-			poison.magnitude = 0.3
+			poison.damage_multiplier = 0.3
 			poison.duration = 2
 			var pet: PetData = PetData.new()
 			pet.display_name = "Росток"
@@ -583,9 +640,9 @@ func _run() -> void:
 			skill.effects = [shield, summon, poison]
 			var parameters: Array[Dictionary] = SkillText.parameters(skill, 5)
 			tests.check(parameters[0].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SHIELD]
-				and parameters[0].icon == null and parameters[0].formula == "1"
-				and parameters[0].details == "Блокирует следующую атаку.",
-				"The shield entry presents its icon and count with only its actual action")
+				and parameters[0].icon == null and parameters[0].formula == "1 HP"
+				and parameters[0].details.contains("остаток снимает здоровье"),
+				"The shield entry presents an HP capacity and explains that excess damage reaches health")
 			tests.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
 				and parameters[1].icon == null
 				and parameters[1].details == skill.description,
@@ -601,11 +658,11 @@ func _run() -> void:
 
 		await tests.it("describes enemy skills from their actual effects", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
-			hit.magnitude = 1.2
+			hit.damage_multiplier = 1.2
 			var weakness: SkillEffectData = SkillEffectData.new()
 			weakness.kind = SkillEffectData.Kind.MODIFY_STAT
 			weakness.modified_stat = Constants.CombatStat.STRENGTH
-			weakness.magnitude = 0.3
+			weakness.stat_change_fraction = 0.3
 			weakness.duration = 2
 			var skill: SkillData = SkillData.new()
 			skill.effects = [hit, weakness]
@@ -662,7 +719,7 @@ func _run() -> void:
 			effect.kind = SkillEffectData.Kind.MODIFY_STAT
 			effect.modified_stat = Constants.CombatStat.PHYSICAL_DEFENSE
 			effect.modifier_sign = -1
-			effect.magnitude = 0.3
+			effect.stat_change_fraction = 0.3
 			effect.duration = 2
 			effect.target = SkillEffectData.Target.OPPONENT
 			var skill: SkillData = SkillData.new()

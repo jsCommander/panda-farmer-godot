@@ -12,7 +12,7 @@
 script = ExtResource("effect")
 id = "monster_frost_hit"
 display_name = "Магический урон"
-magnitude = 0.8
+damage_multiplier = 0.8
 damage_type = 1
 
 [sub_resource type="Resource" id="debuff"]
@@ -20,7 +20,7 @@ script = ExtResource("effect")
 id = "monster_frost_erosion"
 display_name = "Ослабление магической защиты"
 kind = 9
-magnitude = 0.2
+stat_change_fraction = 0.2
 duration = 1
 modified_stat = 7
 modifier_sign = -1

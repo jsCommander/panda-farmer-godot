@@ -10,7 +10,7 @@ script = ExtResource("effect")
 id = "computer_parallel_hit"
 display_name = "Параллельный разряд"
 target = 1
-magnitude = 2.0
+damage_multiplier = 2.0
 damage_type = 1
 damage_symbol = 7
 [sub_resource type="Resource" id="exposure"]
@@ -19,7 +19,7 @@ id = "computer_parallel_exposure"
 display_name = "Сбой изоляции"
 kind = 9
 target = 1
-magnitude = 0.3
+stat_change_fraction = 0.3
 duration = 3
 modified_stat = 7
 [resource]

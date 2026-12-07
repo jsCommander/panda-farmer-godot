@@ -10,14 +10,14 @@ id = "computer_tube_heal"
 display_name = "Ламповый ремонт"
 kind = 1
 target = 6
-magnitude = 0.2
+heal_fraction = 0.2
 [sub_resource type="Resource" id="armor"]
 script = ExtResource("effect")
 id = "computer_tube_armor"
 display_name = "Изоляция цепи"
 kind = 11
 target = 6
-magnitude = 2.0
+stat_change_points = 2
 duration = 2
 modified_stat = 7
 modifier_sign = 1

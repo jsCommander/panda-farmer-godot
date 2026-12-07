@@ -15,7 +15,6 @@ description = "Неон атакует всех врагов льдинками 
 icon_texture = ExtResource("art")
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("damage"), ExtResource("exposure")])
-pet_attack = true
 ranged = true
 effect_type = 4
 hit_scene = ExtResource("particles")

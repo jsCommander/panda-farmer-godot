@@ -6,6 +6,6 @@
 script = ExtResource("data")
 id = "mage_spark_bolt_hit"
 display_name = "Искровой импульс"
-magnitude = 0.8
+damage_multiplier = 0.8
 damage_type = 1
 damage_symbol = 7

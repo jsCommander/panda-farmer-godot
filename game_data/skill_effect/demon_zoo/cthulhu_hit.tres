@@ -6,5 +6,5 @@ id = "demon_zoo_cthulhu_hit"
 display_name = "Магический урон"
 kind = 0
 target = 0
-magnitude = 2.0
+damage_multiplier = 2.0
 damage_type = 1

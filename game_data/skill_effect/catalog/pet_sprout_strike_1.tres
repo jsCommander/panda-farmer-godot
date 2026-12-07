@@ -6,7 +6,7 @@
 script = ExtResource("data")
 id = "pet_sprout_strike_1"
 display_name = "Физический урон"
-magnitude = 0.6
+damage_multiplier = 0.6
 kind = 0
 target = 0
 damage_type = 0

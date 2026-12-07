@@ -127,7 +127,7 @@ func _run() -> void:
 			if not tests.check(_feedback.size() == 1, "The actual magical attack creates one damage presentation"):
 				return
 			var feedback: TextSample = _feedback[0]
-			tests.check(story.battle.player_health == 4 and feedback.amount.text == "−1"
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and feedback.amount.text == "−1"
 				and feedback.icon.texture == SkillText.DAMAGE_ICONS[Constants.DamageSymbol.WATER]
 				and feedback.amount.theme_type_variation == &"WaterDamage",
 				"Magical damage passes the actual HP lost and its authored water symbol to the scene")
@@ -171,7 +171,7 @@ func _run() -> void:
 					bleeding = feedback
 			tests.check(_feedback.size() == 2 and bleeding != null and bleeding.amount.text == "−1"
 				and bleeding.icon.texture == SkillText.DAMAGE_ICONS[Constants.DamageSymbol.BLEEDING]
-				and story.battle.player_health == 3,
+				and story.battle.player_health == PD.effective_stats.max_health - 2,
 				"A later periodic tick preserves the status's authored bleeding symbol instead of guessing from its kind")
 			_release_feedback()
 			await story.until(_feedback_returned, "Reused direct and periodic damage finish independently")
@@ -189,7 +189,7 @@ func _run() -> void:
 			if not tests.check(_feedback.size() == 2, "A real wound followed by the heal card creates two feedback effects"):
 				return
 			var healing: TextSample = _feedback[1]
-			tests.check(healing.node is StatusText and story.battle.player_health == 5 and healing.amount.text == "+1" and healing.icon.visible
+			tests.check(healing.node is StatusText and story.battle.player_health == PD.effective_stats.max_health and healing.amount.text == "+1" and healing.icon.visible
 				and healing.icon.texture == preload("res://assets/battle/icons/skills/heal.png"),
 				"Healing displays the actual restored HP with a plus sign and healing icon")
 			_check_readability(healing)
@@ -216,49 +216,82 @@ func _run() -> void:
 			_watch_feedback()
 			await story.answer(false)
 			await story.use_skill("support")
+			tests.check(_feedback.size() == 1 and _feedback[0].node is DamageText,
+				"Applying the shield adds no bonus number or status text to the preceding wound")
 			_release_feedback()
-			await story.until(_feedback_returned, "The wound and applied shield status return before the next action")
+			await story.until(_feedback_returned, "The wound returns before the next action")
 			_feedback.clear()
 			_origins.clear()
 			await story.answer(false)
-			if not tests.check(_shields.size() == 1 and _feedback.size() == 1,
-				"A real absorbed attack shows a shield effect and a separate status number"):
+			if not tests.check(_shields.size() == 1 and _feedback.is_empty(),
+				"A fully absorbed attack shows only the shield icon, with no damage or status text"):
 				return
 			var shield: SpriteEffect = _shields[0]
-			await story.until(_particles_returned, "Block particles return without cancelling the paused shield or text")
-			tests.check(story.battle.player_health == 4 and story.battle.shield == 0
-				and _feedback[0].node is StatusText and _feedback[0].amount.text == "1"
-				and _feedback[0].icon.texture == preload("res://assets/battle/icons/skills/shield.png"),
-				"The blocked attack consumes the shield, preserves HP and displays the absorbed amount")
+			await story.until(_particles_returned, "Block particles return without cancelling the paused shield icon")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.shield == 0,
+				"The absorbed attack consumes the shield and preserves health without displaying its amount")
 			tests.check(shield.get_parent() == story.battle and shield.visible
 				and shield.global_position.is_equal_approx(story.battle.player.to_global(Vector2(0, -120)))
 				and shield.artwork.texture == preload("res://assets/battle/icons/skills/shield.png")
 				and (shield.artwork.scale * shield.artwork.texture.get_size()).is_equal_approx(Vector2(148, 170) * story.battle.player.global_scale)
 				and get_tree().get_nodes_in_group("effect_pool").size() == 1
-				and story.battle.effect_pool.active_count == 2,
-				"The shield is level-owned at its recipient and shares the one pool with status text")
-			_feedback[0].animation.custom_step(0.27)
-			await story.capture("shield-and-blocked-amount")
+				and story.battle.effect_pool.active_count == 1,
+				"Only the shield icon remains active in the shared level-owned pool")
+			await story.capture("shield-icon-without-text")
 			await story.answer()
-			tests.check(shield.visible and _feedback.size() == 2 and _feedback[1].node is DamageText,
+			tests.check(shield.visible and _feedback.size() == 1 and _feedback[0].node is DamageText,
 				"A subsequent real punch does not hide or cancel the independently playing shield")
 			shield._motion.play()
 			await story.until(func() -> bool: return not shield.visible, "The shield returns when its own presentation finishes")
 			tests.check(is_instance_valid(shield) and shield.process_mode == Node.PROCESS_MODE_DISABLED
 				and shield._motion == null, "The completed shield stays hidden and reusable, without a fighter-owned cleanup Tween")
 			_release_feedback()
-			await story.until(_feedback_returned, "Damage and status finish independently of the shield")
+			await story.until(_feedback_returned, "Damage finishes independently of the shield")
 			await story.until(_particles_returned, "The subsequent punch's particles also return to the pool")
 			tests.check(story.battle.effect_pool.active_count == 0
 				and story.battle.effect_pool.available_count == _stored_effect_count(),
 				"Every scene type returns to the same pool")
 		)
 
+		await tests.it("a pierced enemy shield shows only health damage beside its icon", func() -> void:
+			var enemy: EnemyData = StoryBattle.enemy(30)
+			enemy.skills = [StorySkills.skill("fixture_enemy_guard", [
+				StorySkills.shield_effect(8, SkillEffectData.Target.SELF)])]
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
+			_watch_feedback()
+			await story.answer(false)
+			tests.check(_feedback.is_empty() and story.battle.enemies[0].status_effects.is_visible_in_tree(),
+				"An enemy applying its shield shows its persistent badge without a status number")
+			await story.answer()
+			if not tests.check(_shields.size() == 1 and _feedback.is_empty() and story.battle.enemy_health[0] == 30,
+				"A fully absorbed punch on an enemy shows only the shield icon"):
+				return
+			var shield: SpriteEffect = _shields[0]
+			tests.check(shield.global_position.is_equal_approx(story.battle.enemies[0].to_global(Vector2(0, -80))),
+				"The shield flash belongs to the protected enemy rather than the panda")
+			await story.capture("enemy-shield-icon-without-text")
+			shield._motion.play()
+			await story.until(func() -> bool: return not shield.visible, "The first shield flash finishes before the next punch")
+			await story.answer()
+			if not tests.check(_shields.size() == 2 and _feedback.size() == 1,
+				"Piercing the remaining shield creates one health number and one shield flash, never an absorbed-amount popup"):
+				return
+			tests.check(story.battle.enemy_health[0] == 28 and _feedback[0].node is DamageText
+				and _feedback[0].amount.text == "−2" and not story.battle.enemies[0].status_effects.visible,
+				"Five damage spends three shield HP and displays only the two HP actually lost")
+			_feedback[0].animation.custom_step(0.27)
+			await story.capture("enemy-shield-pierced-health-only")
+			_shields[1]._motion.play()
+			_release_feedback()
+			await story.until(_feedback_returned, "The real health-damage popup finishes")
+			await story.until(func() -> bool: return not _shields[1].visible, "The second shield icon finishes independently")
+		)
+
 		await tests.it("freeze cancels enemy actions without a bonus popup on the panda", func() -> void:
 			var original: SkillSlotData = PD.player.skill_slot("support")
 			var support: SkillSlotData = original.duplicate() as SkillSlotData
 			support.skill = StorySkills.skill("fixture_freeze_feedback", [
-				StorySkills.effect(SkillEffectData.Kind.FREEZE, 1.0, 4, SkillEffectData.Target.SELF)], "support")
+				StorySkills.effect(SkillEffectData.Kind.FREEZE, 4, SkillEffectData.Target.SELF)], "support")
 			support.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(original)] = support
 			await story.start_battle(StoryBattle.training())
@@ -272,7 +305,7 @@ func _run() -> void:
 				"The active cancellation remains visible on the enemy, not as a panda buff badge")
 			await story.capture("freeze-without-caster-popup")
 			await story.answer(false)
-			if tests.check(story.battle.player_health == 4 and story.battle.freeze_charges == 3
+			if tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.freeze_charges == 3
 				and _feedback.size() == 1, "A mistake still cancels the enemy action and spends one charge"):
 				tests.check(_feedback[0].node is StatusText and _feedback[0].amount.text == "0"
 					and _feedback[0].icon.texture == preload("res://assets/battle/icons/skills/ice.png"),
@@ -285,7 +318,9 @@ func _run() -> void:
 
 		await tests.it("restart cancels damage status and shield together", func() -> void:
 			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
-			support.skill = StorySkills.shield()
+			support.skill = StorySkills.skill("fixture_shield_and_buff", [
+				StorySkills.shield_effect(1, SkillEffectData.Target.SELF),
+				StorySkills.modifier(Constants.CombatStat.STRENGTH, 0.2, 2, SkillEffectData.Target.SELF)], "support")
 			support.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
 			await story.start_battle(StoryBattle.training())
@@ -294,9 +329,9 @@ func _run() -> void:
 			await story.use_skill("support")
 			await story.answer(false)
 			await story.until(_particles_returned, "Only paused texts and the PNG remain active before the restart")
-			if not tests.check(_feedback.size() == 3 and _shields.size() == 1
-				and story.battle.effect_pool.active_count == 4,
-				"The wound, shield application, blocked amount and shield remain independently active"):
+			if not tests.check(_feedback.size() == 2 and _shields.size() == 1
+				and story.battle.effect_pool.active_count == 3,
+				"The wound, strength buff and shield icon remain active without shield text"):
 				return
 			var damage: TextSample = _feedback[0]
 			var status: TextSample = _feedback[1]
@@ -520,7 +555,7 @@ func _party_status_skill() -> SkillData:
 		effect.target = SkillEffectData.Target.ALL_ALLIES
 		effect.modified_stat = stats[index % stats.size()]
 		effect.modifier_sign = 1 if index < 3 else -1
-		effect.magnitude = 0.1
+		effect.stat_change_fraction = 0.1
 		effect.duration = 8
 		skill.effects.append(effect)
 	return skill

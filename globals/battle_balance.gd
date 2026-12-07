@@ -91,12 +91,10 @@ static func select_target(skill: SkillData, opponents: Array[BattleCombatantStat
 	return chosen
 
 
-static func power(effect: SkillEffectData, caster: BattleCombatantState) -> float:
-	if not effect.deals_damage():
-		return effect.magnitude
+static func damage(effect: SkillEffectData, caster: BattleCombatantState) -> float:
 	var magical: bool = effect.damage_type == SkillEffectData.DamageType.MAGICAL
 	var stat: Constants.CombatStat = Constants.CombatStat.MAGIC if magical else Constants.CombatStat.STRENGTH
-	return caster.stat_value(stat) * effect.magnitude
+	return caster.stat_value(stat) * effect.damage_multiplier
 
 
 static func select_ally(caster: BattleCombatantState, allies: Array[BattleCombatantState]) -> BattleCombatantState:
@@ -120,7 +118,7 @@ static func tick(actor: BattleCombatantState, kind: SkillEffectData.Kind,
 				or not working.statuses.has(status.instance_id):
 			continue
 		if working.health > 0 and kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
-			result.damage[0] += _take_damage(working, status.power, status.data).x
+			result.damage[0] += _take_damage(working, status.damage, status.data).x
 		working.consume_status_instance(status.instance_id)
 	result.caster = working
 	return result
@@ -146,23 +144,18 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 	if skill == null or caster.health <= 0:
 		return result
 	target = select_target(skill, opponents, target)
-	var blocked: Dictionary[int, bool] = {}
 	var incoming: Array[int] = []
 	var caster_statuses: Dictionary[int, BattleStatusEffect] = caster.snapshot_statuses()
 	var target_statuses: Array[Dictionary] = []
 	for opponent: BattleCombatantState in opponents:
 		target_statuses.append(opponent.snapshot_statuses())
 	var ally_target: BattleCombatantState = select_ally(caster, allies)
-	# A shield covers this attack's whole direct hit, not just its first damage record.
+	# Заряды отражения и защиты расходуются на атаку, а не на каждую запись урона.
 	for index: int in opponents.size():
 		for effect: SkillEffectData in skill.effects:
 			if effect.kind == SkillEffectData.Kind.DAMAGE and opponents[index].health > 0 and (effect.target == SkillEffectData.Target.ALL_OPPONENTS or
 					(effect.target == SkillEffectData.Target.OPPONENT and index == target)):
 				incoming.append(index)
-				if opponents[index].shield_amount() > 0:
-					opponents[index].absorb_damage(1)
-					blocked[index] = true
-					result.absorbed += 1
 				break
 	for effect: SkillEffectData in skill.effects:
 		if caster.health <= 0:
@@ -193,16 +186,14 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 				if caster.health <= 0:
 					break
 				if effect.target == SkillEffectData.Target.ALL_OPPONENTS or index == target:
-					if effect.kind == SkillEffectData.Kind.DAMAGE and blocked.has(index):
-						continue
 					_apply_to(effect, skill, caster, opponents[index], index, turn, result)
-	# One response per incoming attack, irrespective of damage-record splitting.
-	# A shield prevents damage, not the attack itself or its paid response.
+	# Один ответ на входящую атаку, независимо от числа записей урона.
+	# Щит поглощает урон, не отменяя атаку и оплаченный ответ на неё.
 	for index: int in incoming:
 		var recipient: BattleCombatantState = opponents[index]
 		if recipient.status_turns(SkillEffectData.Kind.REFLECT) > 0:
 			var reflection: BattleStatusEffect = recipient.first_status(SkillEffectData.Kind.REFLECT)
-			var response: Vector2i = _take_damage(caster, reflection.power, reflection.data)
+			var response: Vector2i = _take_damage(caster, reflection.damage, reflection.data)
 			result.reflected += response.x
 			result.absorbed += response.y
 			recipient.consume_status(SkillEffectData.Kind.REFLECT)
@@ -216,17 +207,16 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 			attack_stats.append(attack_stat)
 	caster.consume_modifier_charges(attack_stats, caster_statuses)
 	for index: int in incoming:
-		if not blocked.has(index):
-			var defense_stats: Array[Constants.CombatStat] = []
-			for effect: SkillEffectData in skill.effects:
-				if effect.kind != SkillEffectData.Kind.DAMAGE or (effect.target != SkillEffectData.Target.ALL_OPPONENTS and index != target):
-					continue
-				var stat: Constants.CombatStat = Constants.CombatStat.MAGIC_DEFENSE if effect.damage_type == SkillEffectData.DamageType.MAGICAL else Constants.CombatStat.PHYSICAL_DEFENSE
-				if not defense_stats.has(stat):
-					defense_stats.append(stat)
-			var previous: Dictionary[int, BattleStatusEffect] = {}
-			previous.assign(target_statuses[index])
-			opponents[index].consume_modifier_charges(defense_stats, previous)
+		var defense_stats: Array[Constants.CombatStat] = []
+		for effect: SkillEffectData in skill.effects:
+			if effect.kind != SkillEffectData.Kind.DAMAGE or (effect.target != SkillEffectData.Target.ALL_OPPONENTS and index != target):
+				continue
+			var stat: Constants.CombatStat = Constants.CombatStat.MAGIC_DEFENSE if effect.damage_type == SkillEffectData.DamageType.MAGICAL else Constants.CombatStat.PHYSICAL_DEFENSE
+			if not defense_stats.has(stat):
+				defense_stats.append(stat)
+		var previous: Dictionary[int, BattleStatusEffect] = {}
+		previous.assign(target_statuses[index])
+		opponents[index].consume_modifier_charges(defense_stats, previous)
 	return result
 
 
@@ -238,14 +228,14 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 		result.applied[index][effect.kind] = true
 	match effect.kind:
 		SkillEffectData.Kind.DAMAGE:
-			_hit(effect, caster, target, index, power(effect, caster), result)
+			_hit(effect, caster, target, index, damage(effect, caster), result)
 		SkillEffectData.Kind.HEAL:
-			var amount: int = maxi(1, roundi(target.data.max_health * effect.magnitude)) if effect.magnitude > 0.0 else 0
+			var amount: int = Constants.BASE_HEAL_AMOUNT + roundi(target.data.max_health * effect.heal_fraction)
 			var healed: int = mini(amount, maxi(0, target.data.max_health - target.health))
 			target.health += healed
 			result.healing += healed
 		SkillEffectData.Kind.SHIELD:
-			result.shielding += target.gain_shield(effect, roundi(effect.magnitude), turn)
+			result.shielding += target.gain_shield(effect, turn)
 		SkillEffectData.Kind.CLEANSE:
 			target.cleanse()
 		SkillEffectData.Kind.SUMMON:
@@ -259,8 +249,10 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 			elif caster.pet.summon_data == skill.pet:
 				for bonus: SkillEffectData in skill.pet.final_form_effects:
 					_apply_to(bonus, skill, caster, caster.pet, -1, turn, result)
-		_:
-			target.apply_status(effect, turn, power(effect, caster))
+		SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.REFLECT:
+			target.apply_status(effect, turn, damage(effect, caster))
+		SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.ADD_STAT, SkillEffectData.Kind.FREEZE:
+			target.apply_status(effect, turn)
 
 
 static func _hit(effect: SkillEffectData, caster: BattleCombatantState,
@@ -274,12 +266,10 @@ static func _hit(effect: SkillEffectData, caster: BattleCombatantState,
 static func _take_damage(target: BattleCombatantState, raw: float, effect: SkillEffectData) -> Vector2i:
 	if raw <= 0 or target.health <= 0:
 		return Vector2i.ZERO
-	if effect.kind == SkillEffectData.Kind.REFLECT and target.shield_amount() > 0:
-		target.absorb_damage(1)
-		return Vector2i(0, 1)
 	var magical: bool = effect.damage_type == SkillEffectData.DamageType.MAGICAL
 	var defense: float = target.stat_value(Constants.CombatStat.MAGIC_DEFENSE if magical else Constants.CombatStat.PHYSICAL_DEFENSE)
 	var damage: int = maxi(1, roundi(raw - defense))
-	var lost: int = mini(target.health, damage)
+	var absorbed: int = target.absorb_damage(damage)
+	var lost: int = mini(target.health, damage - absorbed)
 	target.health -= lost
-	return Vector2i(lost, 0)
+	return Vector2i(lost, absorbed)
