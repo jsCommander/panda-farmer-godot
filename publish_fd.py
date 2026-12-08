@@ -19,6 +19,7 @@ from tempfile import TemporaryDirectory
 from typing import Iterator, NamedTuple
 
 from build_android import load_android_environment, release_apk_path
+from scripts.project_env import project_settings
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = (".nojekyll", "README.md", "index.html", "metadata", "fdroid")
@@ -44,15 +45,21 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     # 1. Read release settings and check tools/destination.
     config = load_publication_settings(root)
     check_required_tools()
-    env, _ = load_android_environment(root)
-    catalog_certificate: str = load_catalog_certificate(env, root)
+    build_env, _ = load_android_environment(root)
+    names: tuple[str, ...] = ("FDROID_KEYSTORE", "FDROID_KEY_ALIAS", "FDROID_KEYSTORE_PASSWORD", "FDROID_KEY_PASSWORD")
+    for name in names:
+        build_env.pop(name, None)
+    catalog_env: dict[str, str] = {name: value for name, value in build_env.items()
+                                   if name not in ("ANDROID_RELEASE_KEY", "ANDROID_DEBUG_KEY")}
+    catalog_env.update(project_settings(*names, root=root))
+    catalog_certificate: str = load_catalog_certificate(catalog_env, root)
     remote = inspect_github_destination(root, config)
 
     with lock_publication(root / "temp/fdroid"), create_publication_workspace(root) as workspace:
         # 2. Get the current public catalog into a fresh, disposable workspace.
         prepare_public_checkout(workspace.public, root, config, remote)
         previous = read_json(workspace.public / "fdroid/repo/index-v1.json")
-        previous_fingerprint = read_catalog_fingerprint(workspace.public / "fdroid/repo", env) if previous else None
+        previous_fingerprint = read_catalog_fingerprint(workspace.public / "fdroid/repo", catalog_env) if previous else None
         copy_existing_catalog(workspace.public, workspace.work)
 
         # 3. Keep the catalog's trust anchor; APK signing uses ANDROID_RELEASE_KEY.
@@ -60,13 +67,13 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
 
         # 4. Reserve the next version, then use the existing Android builder.
         version = reserve_android_version(root, config["application_id"], previous)
-        apk = build_android_apk(root, workspace.output, env)
+        apk = build_android_apk(root, workspace.output, build_env)
 
         # 5. Let fdroidserver generate/sign the catalog; check continuity.
         copy_catalog_icons(root / "fdroid/icon.png", workspace.work, config["application_id"])
         index = update_fdroid_catalog(workspace.work, config, read_json(root / "fdroid/metadata.json"),
-                                      apk, version, env, workspace.output / "fdroid.log")
-        fingerprint = read_catalog_fingerprint(workspace.work / "repo", env)
+                                      apk, version, catalog_env, workspace.output / "fdroid.log")
+        fingerprint = read_catalog_fingerprint(workspace.work / "repo", catalog_env)
         verify_catalog_continuity(previous, index, previous_fingerprint, fingerprint, config["application_id"])
 
         # 6. Assemble only public files, never the working config or keys.

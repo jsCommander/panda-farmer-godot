@@ -11,7 +11,7 @@ WebSocket API. `scripts/audio/openai_voice.py` получает текст и п
 ## Запуск
 
 Нужны Python 3.11+, пакеты `aiohttp`, `certifi` и `soundfile` с поддержкой OGG Vorbis.
-API-ключ передаётся только переменной окружения `OPENAI_API_KEY`.
+Укажите `OPENAI_API_KEY` в [проектном `.env`](PROJECT_ENV.ru.md).
 
 ```bash
 python3 -m pip install aiohttp certifi 'soundfile>=0.13'

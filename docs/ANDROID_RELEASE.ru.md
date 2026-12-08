@@ -41,11 +41,12 @@
 Требуются Python 3.11+, Godot с Android export templates, JDK 17 и Android SDK
 с `platform-tools`, `aapt` и `apksigner`. Godot задаётся через `GODOT_BIN`,
 JDK — через `JAVA_HOME`, SDK — через `ANDROID_HOME` или `ANDROID_SDK_ROOT`.
+Пути и ключи задаются в [проектном `.env`](PROJECT_ENV.ru.md).
 Сборщик также использует настройки SDK/JDK из Godot и стандартные каталоги SDK;
 на macOS JDK 17 может определяться через `java_home`. Настройка путей Godot
 и временная подготовка ключа выполняются внутри `build_android.py`.
 
-Для Android-подписи используются только два секрета окружения:
+Для Android-подписи предусмотрены два секрета:
 
 | Переменная | Сборка |
 |---|---|

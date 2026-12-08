@@ -79,6 +79,9 @@ import tempfile
 import time
 from typing import BinaryIO
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from project_env import project_settings
+
 
 MODELS = ("acestep-v15-turbo", "acestep-v15-xl-turbo")
 FORMATS = (".wav", ".flac", ".mp3")
@@ -115,7 +118,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         sub.add_argument("--lora-alpha", type=lambda value: bounded_float(value, 0.0001, 4096), help="Required with --lora: explicit alpha, not inferable from bare A/B weights. alpha=rank gives normalization 1.")
         sub.add_argument("--lora-scale", type=lambda value: bounded_float(value, 0, 2), help="Adapter multiplier, 0..2 (default: 1 with --lora); distinct from cover --strength.")
         sub.add_argument("--out", type=Path, required=True, help="New .wav, .flac or .mp3; existing files are never overwritten.")
-        sub.add_argument("--ace-root", type=Path, default=Path(os.environ.get("ACESTEP_ROOT", "~/coding/ace")), help="ACE-Step checkout containing .venv and checkpoints.")
+        sub.add_argument("--ace-root", type=Path, help="ACE-Step checkout containing .venv and checkpoints. Defaults to ACESTEP_ROOT in .env or ~/coding/ace.")
         sub.add_argument("--model", choices=MODELS, default=MODELS[0])
         sub.add_argument("--duration", type=lambda value: bounded_float(value, 10, 600), help="Seconds; default 20 (or shorter source). Cover input is actually trimmed. Above 30 requires --allow-heavy.")
         sub.add_argument("--allow-heavy", action="store_true", help="Explicitly allow >30 seconds or XL: high unified-memory use, may cause swapping. Do not run other GPU-heavy tasks.")
@@ -603,6 +606,8 @@ def worker_main(stage: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
+        if args.ace_root is None:
+            args.ace_root = Path(project_settings("ACESTEP_ROOT").get("ACESTEP_ROOT") or "~/coding/ace")
         run(args)
     except KeyboardInterrupt:
         print("Interrupted; worker stopped. Inspect the metadata/log before retrying.", file=sys.stderr)

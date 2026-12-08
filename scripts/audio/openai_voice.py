@@ -10,7 +10,6 @@ import base64
 from decimal import Decimal
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import ssl
@@ -18,6 +17,9 @@ import sys
 from typing import Any, BinaryIO
 import unicodedata
 from urllib.parse import urlencode
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from project_env import project_settings
 
 
 MODEL = "gpt-realtime-2.1-mini"
@@ -55,8 +57,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def redact(message: str) -> str:
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
+def redact(message: str, key: str) -> str:
     if key:
         message = message.replace(key, "[REDACTED]")
     return re.sub(r"\bsk-[A-Za-z0-9_.*-]+", "[REDACTED]", message)
@@ -133,7 +134,7 @@ async def record_pcm(text: str, key: str, report: dict[str, Any]) -> bytes:
                     elif kind == "response.output_audio_transcript.done":
                         report["transcript"] = event["transcript"]
                     elif kind == "error":
-                        raise VoiceError("API error: " + redact(json.dumps(event["error"], ensure_ascii=False)))
+                        raise VoiceError("API error: " + redact(json.dumps(event["error"], ensure_ascii=False), key))
                     elif kind == "response.done":
                         response = event["response"]
                         report["response_id"] = response["id"]
@@ -183,7 +184,7 @@ def write_ogg(pcm: bytes, handle: BinaryIO) -> None:
                     compression_level=OGG_COMPRESSION_LEVEL)
 
 
-async def generate(text: str, output: Path) -> None:
+async def generate(text: str, output: Path, key: str) -> None:
     text = text.strip()
     output = output.expanduser().absolute()
     if not 0 < len(text) <= MAX_TEXT_CHARACTERS:
@@ -192,9 +193,8 @@ async def generate(text: str, output: Path) -> None:
         raise VoiceError("--out must end in .ogg.")
     if output.exists() or output.is_symlink():
         raise VoiceError(f"Refusing to overwrite {output}.")
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not key:
-        raise VoiceError("Set OPENAI_API_KEY in the environment, never in arguments or source files.")
+        raise VoiceError("Set OPENAI_API_KEY in the project's .env, never in arguments or source files.")
     # Check dependencies before reserving files or sending a paid request.
     try:
         import aiohttp  # noqa: F401
@@ -226,7 +226,7 @@ async def generate(text: str, output: Path) -> None:
                 report["status"] = "succeeded"
                 saved = True
             except BaseException as exc:
-                report["error"] = redact(str(exc))
+                report["error"] = redact(str(exc), key)
                 raise
             finally:
                 # The caller can retain usage without extra files beside the requested OGG.
@@ -238,13 +238,15 @@ async def generate(text: str, output: Path) -> None:
 
 def main() -> int:
     args = parse_args()
+    key: str = ""
     try:
-        asyncio.run(generate(args.text, args.out))
+        key = project_settings("OPENAI_API_KEY").get("OPENAI_API_KEY", "").strip()
+        asyncio.run(generate(args.text, args.out, key))
     except KeyboardInterrupt:
         print("Interrupted. A submitted request may still be billed; check its usage before retrying.", file=sys.stderr)
         return 130
     except Exception as exc:
-        print("Error: " + redact(str(exc)) + " No automatic retry was made.", file=sys.stderr)
+        print("Error: " + redact(str(exc), key) + " No automatic retry was made.", file=sys.stderr)
         return 1
     return 0
 

@@ -205,6 +205,27 @@ class AndroidReleaseTest(unittest.TestCase):
         self.assertEqual(env["PATH"].split(os.pathsep)[0], "/fixture/Java SDK/bin")
         self.assertEqual(aapt, sdk / "build-tools/36.0.0/aapt")
 
+    def test_project_env_selects_local_signing_key_and_ignores_shell_keys(self) -> None:
+        sdk: Path = self.directory / "Android SDK"
+        tools: Path = sdk / "build-tools/36.0.0"
+        tools.mkdir(parents=True)
+        (tools / "aapt").touch()
+        (tools / "apksigner").touch()
+        (self.root / ".env").write_text(
+            f'# Local build settings\nANDROID_HOME="{sdk}"\nJAVA_HOME=/fixture/jdk\n'
+            "ANDROID_RELEASE_KEY=project-bundle==\nANDROID_DEBUG_KEY=\nOPENAI_API_KEY=unrelated\n"
+        )
+        ambient: dict[str, str] = {"ANDROID_HOME": "/wrong/sdk", "ANDROID_RELEASE_KEY": "shell-bundle",
+                                  "ANDROID_DEBUG_KEY": "shell-debug-bundle"}
+        with patch.dict(os.environ, ambient, clear=True), \
+                patch.object(release, "run_tool", return_value="4.7.2.stable.official.fixture"):
+            env, aapt = release.load_android_environment(self.root)
+            self.assertEqual(dict(os.environ), ambient)
+        self.assertEqual(aapt, tools / "aapt")
+        self.assertEqual(env["ANDROID_RELEASE_KEY"], "project-bundle==")
+        self.assertNotIn("ANDROID_DEBUG_KEY", env)
+        self.assertNotIn("OPENAI_API_KEY", env)
+
     def test_android_configuration_preserves_other_editor_settings(self) -> None:
         settings: Path = self.directory / "editor_settings.tres"
         settings.write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\n'

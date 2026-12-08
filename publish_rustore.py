@@ -11,7 +11,7 @@ import json
 import os
 import ssl
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -21,6 +21,7 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 from uuid import uuid4
 
 from build_android import android_app_name, android_build_tools, android_identity, release_apk_path, verify_apk
+from scripts.project_env import project_settings
 
 ROOT = Path(__file__).resolve().parent
 API = "https://public-api-m.rustore.ru"
@@ -33,9 +34,9 @@ class NoRedirects(HTTPRedirectHandler):
         return None
 
 
-def rustore_tls_context() -> ssl.SSLContext:
+def rustore_tls_context(ca_cert: str | None = None) -> ssl.SSLContext:
     context: ssl.SSLContext = ssl.create_default_context()
-    encoded: str = os.environ.get("RUSTORE_CA_CERT", "").strip()
+    encoded: str = (os.environ.get("RUSTORE_CA_CERT", "") if ca_cert is None else ca_cert).strip()
     if encoded:
         try:
             pem: str = base64.b64decode("".join(encoded.split()), validate=True).decode("ascii")
@@ -64,10 +65,12 @@ def authentication_payload(key_id: str, private_key: str) -> dict[str, str]:
 
 
 class RuStoreClient:
-    def __init__(self) -> None:
+    def __init__(self, settings: dict[str, str] | None = None) -> None:
+        source: Mapping[str, str] = os.environ if settings is None else settings
         self.token: str = ""
-        self.private_key: str = os.environ.get("RUSTORE_API_KEY", "")
-        self.opener = build_opener(NoRedirects(), HTTPSHandler(context=rustore_tls_context()))
+        self.private_key: str = source.get("RUSTORE_API_KEY", "")
+        self.key_id: str = source.get("RUSTORE_API_KEY_ID", "").strip()
+        self.opener = build_opener(NoRedirects(), HTTPSHandler(context=rustore_tls_context(source.get("RUSTORE_CA_CERT", ""))))
 
     def request(self, method: str, path: str, payload: dict | None = None,
                 apk: Path | None = None) -> Any:
@@ -126,9 +129,9 @@ class RuStoreClient:
         return message
 
     def authenticate(self) -> None:
-        key_id: str = os.environ.get("RUSTORE_API_KEY_ID", "").strip()
+        key_id: str = self.key_id
         if not key_id or not self.private_key:
-            raise RuntimeError("Set RUSTORE_API_KEY_ID and RUSTORE_API_KEY; credentials are read only from the environment.")
+            raise RuntimeError("Set RUSTORE_API_KEY_ID and RUSTORE_API_KEY in the project's .env.")
         body: Any = self.request("POST", "/public/auth/", authentication_payload(key_id, self.private_key))
         if not isinstance(body, dict) or not isinstance(body.get("jwe"), str) or not body["jwe"]:
             raise RuntimeError("RuStore authorization returned no access token.")
@@ -222,14 +225,20 @@ def upload_release(client: RuStoreClient, path: str, args: argparse.Namespace,
 
 def main(argv: list[str] | None = None) -> int:
     args: argparse.Namespace = parse_arguments(argv)
+    settings: dict[str, str] = project_settings("ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME",
+                                                "RUSTORE_API_KEY_ID", "RUSTORE_API_KEY", "RUSTORE_CA_CERT")
     package, code, _ = android_identity()
     if args.action == "upload":
         args.apk = (args.apk or release_apk_path()).expanduser().resolve()
-        verify_apk(args.apk, None, android_build_tools())
+        env: dict[str, str] = dict(os.environ)
+        env.pop("JAVA_HOME", None)
+        if settings.get("JAVA_HOME"):
+            env["JAVA_HOME"] = settings["JAVA_HOME"]
+        verify_apk(args.apk, None, android_build_tools(settings), env=env)
         with args.apk.open("rb") as stream:
             digest: str = hashlib.file_digest(stream, "sha256").hexdigest()
         print(f"APK SHA-256: {digest}")
-    client: RuStoreClient = RuStoreClient()
+    client: RuStoreClient = RuStoreClient(settings)
     client.authenticate()
     path: str = f"/public/v1/application/{package}/version"
     entries: list[dict] = client.versions(path, args.version_id if args.action != "upload" else None)

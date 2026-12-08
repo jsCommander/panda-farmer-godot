@@ -10,12 +10,14 @@ from datetime import datetime, timezone
 import hashlib
 from http.client import HTTPException
 import json
-import os
 from pathlib import Path
 import re
 import sys
 import time
 from urllib import error, request
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from project_env import project_settings
 
 
 API_BASE = "https://api.openai.com/v1"
@@ -192,14 +194,13 @@ def write_record(handle, record: dict) -> None:
     handle.flush()
 
 
-def run(args: argparse.Namespace) -> None:
+def run(args: argparse.Namespace, key: str) -> None:
     payload, record, output, metadata = prepare(args)
     if args.dry_run:
         print(json.dumps(record, ensure_ascii=False, indent=2))
         return
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not key:
-        raise ImageError("Set OPENAI_API_KEY in the environment. Do not put the key in prompts or command-line arguments.")
+        raise ImageError("Set OPENAI_API_KEY in the project's .env. Do not put the key in prompts or command-line arguments.")
     output.parent.mkdir(parents=True, exist_ok=True)
     # Reserve both names and check write access BEFORE the paid request.
     image_file = output.open("xb")
@@ -263,13 +264,16 @@ def run(args: argparse.Namespace) -> None:
 
 def main() -> int:
     args = parse_args()
+    key: str = ""
     try:
-        run(args)
+        if not args.dry_run:
+            key = project_settings("OPENAI_API_KEY").get("OPENAI_API_KEY", "").strip()
+        run(args, key)
     except KeyboardInterrupt:
         print("Interrupted. A submitted request may still be billed; inspect the metadata before retrying.", file=sys.stderr)
         return 130
     except (ImageError, OSError, ValueError) as exc:
-        print("Error: " + redact(str(exc), os.environ.get("OPENAI_API_KEY", "").strip()), file=sys.stderr)
+        print("Error: " + redact(str(exc), key), file=sys.stderr)
         return 1
     return 0
 

@@ -19,6 +19,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from scripts.project_env import project_settings
+
 ROOT = Path(__file__).resolve().parent
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 DIAGNOSTICS = re.compile(
@@ -132,26 +134,29 @@ def android_build_tools(env: dict[str, str] | None = None) -> Path:
 
 
 def load_android_environment(root: Path = ROOT) -> tuple[dict[str, str], Path]:
-    godot: str = os.environ.get("GODOT_BIN") or shutil.which("godot") or "/Applications/Godot.app/Contents/MacOS/Godot"
+    names: tuple[str, ...] = ("GODOT_BIN", "GODOT_EDITOR_SETTINGS_FILE", "JAVA_HOME", "ANDROID_HOME",
+                              "ANDROID_SDK_ROOT", "ANDROID_RELEASE_KEY", "ANDROID_DEBUG_KEY")
+    env: dict[str, str] = {name: value for name, value in os.environ.items() if name not in names}
+    env.update(project_settings(*names, root=root))
+    godot: str = env.get("GODOT_BIN") or shutil.which("godot") or "/Applications/Godot.app/Contents/MacOS/Godot"
     version: str = ".".join(run_tool([godot, "--version"], "Godot version").strip().split(".")[:2])
     settings_dir: Path = (Path.home() / "Library/Application Support/Godot" if sys.platform == "darwin"
                           else Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "godot")
-    settings_path: Path = Path(os.environ.get("GODOT_EDITOR_SETTINGS_FILE", settings_dir / f"editor_settings-{version}.tres"))
+    settings_path: Path = Path(env.get("GODOT_EDITOR_SETTINGS_FILE", settings_dir / f"editor_settings-{version}.tres"))
     settings: str = settings_path.read_text() if settings_path.exists() else ""
 
     def setting(name: str) -> str:
         match: re.Match[str] | None = re.search(r"^export/android/" + name + r' = (".*")$', settings, re.MULTILINE)
         return json.loads(match[1]) if match else ""
 
-    java: str = os.environ.get("JAVA_HOME") or setting("java_sdk_path")
+    java: str = env.get("JAVA_HOME") or setting("java_sdk_path")
     if not java and sys.platform == "darwin":
         result: subprocess.CompletedProcess[str] = subprocess.run(["/usr/libexec/java_home", "-v", "17"], capture_output=True, text=True)
         if result.returncode == 0:
             java = result.stdout.strip()
     if not java:
         raise RuntimeError("Configure Godot's Java SDK or set JAVA_HOME to JDK 17.")
-    env: dict[str, str] = dict(os.environ, GODOT_BIN=godot, JAVA_HOME=java, NO_COLOR="1",
-                               GODOT_EDITOR_SETTINGS_FILE=str(settings_path))
+    env.update(GODOT_BIN=godot, JAVA_HOME=java, NO_COLOR="1", GODOT_EDITOR_SETTINGS_FILE=str(settings_path))
     sdk: str = env.get("ANDROID_HOME") or env.get("ANDROID_SDK_ROOT") or setting("android_sdk_path")
     if sdk:
         env["ANDROID_HOME"] = sdk
