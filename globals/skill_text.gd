@@ -94,9 +94,8 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 					details = "Наносит %s %s." % [damage_term, _recipient(effect, enemy_skill)]
 			SkillEffectData.Kind.HEAL:
 				title = "Лечение"
-				value = "%d HP + %d%%" % [Constants.BASE_HEAL_AMOUNT, roundi(effect.heal_fraction * 100.0)]
-				details = "Восстанавливает %s %d HP и долю максимального здоровья. Не больше недостающего здоровья." % [
-					_recipient(effect, enemy_skill), Constants.BASE_HEAL_AMOUNT]
+				value = "%d%%" % roundi(effect.heal_fraction * 100.0)
+				details = "Восстанавливает %s долю максимального здоровья. Не больше недостающего здоровья." % _recipient(effect, enemy_skill)
 				meaning = "Лечение: " + value
 			SkillEffectData.Kind.SHIELD:
 				title = "Щит"

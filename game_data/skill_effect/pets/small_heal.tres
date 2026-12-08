@@ -10,6 +10,6 @@ id = "pet_small_heal"
 display_name = "Забота Ростка"
 kind = 1
 target = 7
-heal_fraction = 0.1
+heal_fraction = 0.05
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")

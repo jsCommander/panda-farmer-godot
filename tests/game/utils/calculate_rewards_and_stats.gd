@@ -112,18 +112,18 @@ func _run() -> void:
 			var patient: BattleCombatantState = StoryBattle.actor(15, 1)
 			patient.health = 1
 			var fractions: Array[float] = [0.1, 0.2, 0.3]
-			var healing: Array[int] = [7, 8, 10]
+			var healing: Array[int] = [2, 3, 5]
 			for index: int in fractions.size():
 				heal.heal_fraction = fractions[index]
 				var result: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
 				tests.check(result.healing == healing[index] and result.caster.health == 1 + healing[index],
-					"Healing adds five HP and rounds the percentage to whole HP without a stored remainder: " + str(fractions[index]))
+					"Healing rounds the recipient-maximum percentage to whole HP without a stored remainder: " + str(fractions[index]))
 			patient = StoryBattle.actor(10, 1)
 			patient.health = 1
 			heal.heal_fraction = 0.01
 			var small: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
-			tests.check(small.healing == 5 and small.caster.health == 6,
-				"A percentage below half an HP rounds to zero but still grants the five-HP base")
+			tests.check(small.healing == 0 and small.caster.health == 1,
+				"A percentage below half an HP rounds to zero without a flat bonus or minimum")
 			patient = StoryBattle.actor(3, 1)
 			patient.health = 2
 			heal.heal_fraction = 1.0
@@ -135,7 +135,7 @@ func _run() -> void:
 				"Healing a full-health actor restores zero instead of an artificial minimum HP")
 		)
 
-		await tests.it("adds five HP to percentage healing without overhealing or reviving", func() -> void:
+		await tests.it("heals only the recipient-maximum percentage without overhealing or reviving", func() -> void:
 			var heal: SkillEffectData = SkillEffectData.new()
 			heal.kind = SkillEffectData.Kind.HEAL
 			heal.target = SkillEffectData.Target.SELF
@@ -145,24 +145,24 @@ func _run() -> void:
 			var patient: BattleCombatantState = StoryBattle.actor(10, 1)
 			patient.health = 1
 			var small: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
-			tests.check(small.healing == 7 and small.caster.health == 8 and patient.health == 1,
-				"A twenty-percent heal adds five HP to two percent-based HP without changing its input")
+			tests.check(small.healing == 2 and small.caster.health == 3 and patient.health == 1,
+				"A twenty-percent heal restores two of ten maximum HP without changing its input")
 			patient = StoryBattle.actor(40, 1)
 			patient.health = 1
 			var scaled: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
-			tests.check(scaled.healing == 13 and scaled.caster.health == 14,
-				"A larger forty-HP recipient receives five HP plus eight percentage-based HP")
+			tests.check(scaled.healing == 8 and scaled.caster.health == 9,
+				"A larger forty-HP recipient receives eight HP from the same twenty-percent heal")
 			patient.health = 39
 			var capped: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
 			tests.check(capped.healing == 1 and capped.caster.health == 40,
-				"The base and percentage together cannot restore more HP than the recipient is missing")
+				"Percentage healing cannot restore more HP than the recipient is missing")
 			var full: SkillEffectResult = BattleBalance.apply(skill, capped.caster, [], -1, 1)
 			tests.check(full.healing == 0 and full.caster.health == 40,
-				"The healing base never adds health to an already full recipient")
+				"Healing never adds health to an already full recipient")
 			patient.health = 0
 			var defeated: SkillEffectResult = BattleBalance.apply(skill, patient, [], -1, 1)
 			tests.check(defeated.healing == 0 and defeated.caster.health == 0,
-				"The healing base does not revive a defeated actor")
+				"Healing does not revive a defeated actor")
 		)
 
 		await tests.it("applies shields after defense", func() -> void:
@@ -322,17 +322,17 @@ func _run() -> void:
 		)
 	)
 	await tests.describe("Skill prices and text", func() -> void:
-		await tests.it("includes the common healing base in the percentage tariff", func() -> void:
+		await tests.it("prices healing by its percentage and scope", func() -> void:
 			var heal: SkillEffectData = SkillEffectData.new()
 			heal.kind = SkillEffectData.Kind.HEAL
 			heal.target = SkillEffectData.Target.SELF
 			heal.heal_fraction = 0.1
 			var tariffs: Dictionary[String, int] = {"single_heal": 1000, "mass_heal": 2000}
 			tests.check(SkillPricing.cost([heal], tariffs) == 100,
-				"The common five-HP base is included in a ten-percent single heal's tariff, without a separate minimum or flat charge")
+				"A ten-percent single heal pays its fraction's tariff without a minimum or flat charge")
 			heal.heal_fraction = 0.3
 			tests.check(SkillPricing.cost([heal], tariffs) == 300,
-				"A stronger percentage pays proportionally without charging the shared base again")
+				"A stronger percentage pays proportionally")
 			heal.target = SkillEffectData.Target.ALL_ALLIES
 			heal.heal_fraction = 0.1
 			tests.check(SkillPricing.cost([heal], tariffs) == 200,
@@ -559,12 +559,12 @@ func _run() -> void:
 			effect.target = SkillEffectData.Target.SELF
 			effect.heal_fraction = 0.2
 			parameters = SkillText.parameters(skill, 5, stats)
-			tests.check(parameters[0].value == "5 HP + 20%"
+			tests.check(parameters[0].value == "20%"
 				and parameters[0].details.contains("недостающего здоровья"),
-				"Healing details reveal the five-HP base plus recipient-maximum percentage without promising overhealing")
+				"Healing details reveal only the recipient-maximum percentage without promising overhealing")
 			effect.heal_fraction = 1.0
-			tests.check(SkillText.parameters(skill)[0].value == "5 HP + 100%",
-				"Full healing uses the same base-plus-percentage rule as every other heal")
+			tests.check(SkillText.parameters(skill)[0].value == "100%",
+				"Full healing uses the same percentage rule as every other heal")
 		)
 
 		await tests.it("distinguishes damage elements by their symbols", func() -> void:

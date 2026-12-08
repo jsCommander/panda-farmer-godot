@@ -19,6 +19,6 @@ topic = ExtResource("topic")
 display_name = "Лесные запасы"
 description = "Помоги собрать запасы: складываем и вычитаем в пределах десяти."
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave2"), ExtResource("wave4"), ExtResource("wave3"), ExtResource("wave5"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave6"), ExtResource("wave5")])
+waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6")])
 gold_reward = ExtResource("gold_reward")
 id = "forest_math"

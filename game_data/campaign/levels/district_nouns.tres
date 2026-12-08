@@ -14,8 +14,8 @@
 script = ExtResource("level")
 id = "district_nouns"
 display_name = "Свой двор"
-description = "Знакомимся с пацанами: треники, семки, кеды, гаражи и голуби. Переводи дворовые слова на английский."
+description = "Знакомься с двором: кореш, спортивка, семки, лавка, гараж, кепка и кроссы."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

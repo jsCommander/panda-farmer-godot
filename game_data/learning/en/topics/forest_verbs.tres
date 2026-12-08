@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "forest_verbs"
 title = "Кто что делает"
 tags = Array[int]([0, 3])
-description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+description = "Есть, пить, бегать и прыгать: учи английские названия действий."
 instruction = "Переведи действие на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

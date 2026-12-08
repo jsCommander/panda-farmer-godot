@@ -230,7 +230,7 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 		SkillEffectData.Kind.DAMAGE:
 			_hit(effect, caster, target, index, damage(effect, caster), result)
 		SkillEffectData.Kind.HEAL:
-			var amount: int = Constants.BASE_HEAL_AMOUNT + roundi(target.data.max_health * effect.heal_fraction)
+			var amount: int = roundi(target.data.max_health * effect.heal_fraction)
 			var healed: int = mini(amount, maxi(0, target.data.max_health - target.health))
 			target.health += healed
 			result.healing += healed

@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Skill loadout", func() -> void:
-		await tests.it("starts with ten HP and free healing that saves the wounded panda", func() -> void:
+		await tests.it("starts with ten HP and free twenty-percent healing", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50, 3)])
 			await story.open_map()
 			await story.play_level("forest_nouns")
@@ -31,14 +31,14 @@ func _run() -> void:
 				"Three three-damage mistakes leave the panda alive at one HP and ready its starting support")
 			var question: LearningQuestion = story.battle.question
 			await story.use_skill("support")
-			tests.check(story.battle.player_health == 8 and story.battle_ui.panda_data.health == 8
+			tests.check(story.battle.player_health == 3 and story.battle_ui.panda_data.health == 3
 				and story.battle.charges[support.slot] == 0 and support.disabled
 				and story.battle.question == question and story.battle.turns == 3 and PD.player.money == 0,
-				"The starter heals five plus twenty percent of ten HP, spends only its charge and leaves the current question and wallet unchanged")
-			await story.capture("starter-heal-restores-seven-hp")
+				"The starter restores two of ten maximum HP, spends only its charge and leaves the current question and wallet unchanged")
+			await story.capture("starter-heal-restores-two-hp")
 			await story.answer(false)
-			tests.check(story.battle.player_health == 5 and story.battle.state == Constants.BattleState.AWAITING_ANSWER,
-				"After healing, the panda survives the next three-damage mistake that would otherwise have ended the attempt")
+			tests.check(story.battle.player_health == 0 and story.battle.state == Constants.BattleState.DEFEAT,
+				"Two restored HP do not prevent a lethal three-damage mistake at three HP")
 		)
 
 		await tests.it("offers starter healing for free without replacing an old empty support assignment", func() -> void:
@@ -57,11 +57,10 @@ func _run() -> void:
 			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
 			var healing: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled
-				and healing.formula.parameter_value.text.contains("20%")
-				and healing.formula.parameter_value.text.contains("5 HP +")
+				and healing.formula.parameter_value.text == "20%"
 				and healing.get_global_rect().encloses(healing.formula.get_global_rect())
 				and healing.get_global_rect().encloses(healing.description.get_global_rect()),
-				"The shop clearly shows the five-HP base plus percentage and offers assignment without a price or trophy requirement")
+				"The shop clearly shows only the healing percentage and offers assignment without a price or trophy requirement")
 			await story.capture("starter-heal-details")
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("support").skill == DR.skills["common_heal"] and PD.player.money == 0,

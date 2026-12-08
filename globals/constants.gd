@@ -30,7 +30,6 @@ enum LearningTag {
 # --- Constants ---
 
 const SECONDS_PER_DAY: int = 86_400
-const BASE_HEAL_AMOUNT: int = 5
 const DEFAULT_LEARNING_LANGUAGE: String = "en"
 const LEARNING_CONFIDENT_MIN_ANSWERS: int = 3
 const LEARNING_CONFIDENT_ACCURACY: float = 80.0

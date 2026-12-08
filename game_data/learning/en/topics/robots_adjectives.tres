@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "robots_adjectives"
 title = "Испытательный цех"
 tags = Array[int]([0, 2])
-description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+description = "Описывай роботов по-английски: быстрый, медленный, новый и старый."
 instruction = "Переведи слово на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

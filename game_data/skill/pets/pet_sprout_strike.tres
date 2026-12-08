@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/pets/small_heal.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/sprout_strength.tres" id="strength"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/pet_sprout_strike.png" id="pet_icon"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
@@ -13,9 +14,9 @@ cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
 id = "pet_sprout_strike"
 display_name = "Забота Ростка"
-description = "Росток заботливо залечивает раны союзника."
+description = "Росток залечивает раны союзника и придаёт отряду сил для следующего удара."
 effect_type = 3
 ranged = true
 icon_texture = ExtResource("pet_icon")
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("strength")])
 rarity = 0

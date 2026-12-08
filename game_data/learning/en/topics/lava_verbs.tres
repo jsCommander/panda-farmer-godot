@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "lava_verbs"
 title = "Дела у кратера"
 tags = Array[int]([0, 3])
-description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+description = "Гореть, течь, остывать и плавиться: учи английские названия действий вулканического острова."
 instruction = "Переведи действие на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

@@ -168,8 +168,12 @@ class CatalogTest(unittest.TestCase):
         damage = {kinds[name] for name in ("DAMAGE", "POISON", "BURN", "REFLECT")}
         value_fields = {"damage_multiplier", "heal_fraction", "shield_hp",
                         "stat_change_fraction", "stat_change_points"}
-        schema_fields = {"script", "id"} | set(re.findall(
-            r"(?m)^@export[^\n]*\bvar (\w+):", (ROOT / script).read_text()))
+        schema = (ROOT / script).read_text()
+        schema_fields = {"script", "id"} | set(re.findall(r"(?m)^@export[^\n]*\bvar (\w+):", schema))
+        steps: dict[str, Decimal] = {
+            field: Decimal(arguments.split(",")[2].strip() if len(arguments.split(",")) > 2 else "1")
+            for arguments, field in re.findall(r"@export_range\(([^)]+)\) var (\w+):", schema)
+        }
         effects = catalog("skill_effect", "skill_effect_data.gd")
         for skill in catalog("skill", "skill_data.gd"):
             effects.extend(skill.entries("effects"))
@@ -193,7 +197,8 @@ class CatalogTest(unittest.TestCase):
                     quantity = Decimal(effect.fields.get(field, "1.0") if kind in damage else effect.fields[field])
                     self.assertTrue(quantity.is_finite())
                     self.assertGreater(quantity, 0)
-                    self.assertEqual(quantity * 10, (quantity * 10).to_integral_value())
+                    units = quantity / steps[field]
+                    self.assertEqual(units, units.to_integral_value(), f"{field} must follow its authored step")
                 duration = effect.value("duration")
                 self.assertGreaterEqual(duration, -1)
                 if kind in lasting:

@@ -114,6 +114,6 @@ script = ExtResource("data")
 id = "ice_math"
 title = "Счёт у бассейна"
 tags = Array[int]([5, 6])
-description = "Повторяй умножение на два, три, четыре и пять. На шесть умножай только числа от двух до пяти; ответы — до тридцати. Сложение и вычитание — в пределах двадцати."
+description = "Считай курортные запасы: складывай, вычитай и повторяй таблицу умножения до шести."
 instruction = "Посчитай и выбери число"
 questions = Array[ExtResource("question")]([SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7"), SubResource("q8"), SubResource("q9"), SubResource("q10"), SubResource("q11"), SubResource("q12"), SubResource("q13"), SubResource("q14"), SubResource("q15"), SubResource("q16")])

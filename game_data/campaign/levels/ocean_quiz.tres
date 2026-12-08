@@ -21,5 +21,5 @@ topic = ExtResource("topic")
 display_name = "Кто живёт в океане"
 description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w3"), ExtResource("w6"), ExtResource("w4"), ExtResource("w5")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 id = "ocean_quiz"

@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "ice_adjectives"
 title = "Морозный отпуск"
 tags = Array[int]([0, 2, 4])
-description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+description = "Описывай зимний курорт по-английски: тёплый, скользкий, замёрзший и пустой."
 instruction = "Переведи слово на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

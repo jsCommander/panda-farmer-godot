@@ -17,5 +17,5 @@ display_name = "Скидываемся на семки"
 description = "Умножай на три и повторяй на два в задачах про семки, монеты и голубей. Сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

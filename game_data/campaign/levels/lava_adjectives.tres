@@ -14,8 +14,8 @@
 script = ExtResource("level")
 id = "lava_adjectives"
 display_name = "Жарко и твёрдо"
-description = "Описываем лаву и камни: горячий, твёрдый, яркий, тёмный и тяжёлый."
+description = "Описываем камни и пепел: твёрдый, мягкий, сухой и мокрый."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

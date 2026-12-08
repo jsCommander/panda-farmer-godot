@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "ocean_adjectives"
 title = "В глубине"
 tags = Array[int]([0, 2])
-description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+description = "Описывай морские находки по-английски: длинный, короткий, синий и белый."
 instruction = "Переведи слово на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

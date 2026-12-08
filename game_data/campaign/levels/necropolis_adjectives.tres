@@ -17,8 +17,8 @@
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Свет и тени"
-description = "Описываем Некрополь: тёмный, яркий, старый, тихий и холодный."
+description = "Описываем башни и находки Некрополя: высокий, низкий, тяжёлый и лёгкий."
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")
 id = "necropolis_adjectives"

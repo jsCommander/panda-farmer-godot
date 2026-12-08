@@ -14,8 +14,8 @@
 script = ExtResource("level")
 id = "district_verbs"
 display_name = "Пацан сказал — пацан сделал"
-description = "Подтянись к лавке, поделись семками, выручи своего. Учи английские глаголы на дворовых делах."
+description = "Делись семками, жди кореша, сиди на лавке и базарь. Учи английские названия дворовых действий."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w1"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

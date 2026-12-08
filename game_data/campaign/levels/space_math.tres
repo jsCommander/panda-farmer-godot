@@ -19,6 +19,6 @@ topic = ExtResource("topic")
 display_name = "Грузовые ракеты"
 description = "Считаем груз в пределах двадцати и знакомимся с умножением на два. В каждом примере одно действие."
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w3"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")
 id = "space_math"

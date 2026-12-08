@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "demon_zoo_verbs"
 title = "Не буди мимика"
 tags = Array[int]([0, 3])
-description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+description = "Наблюдать, моргать, рычать и следовать: учи английские названия действий обитателей зоопарка."
 instruction = "Переведи действие на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

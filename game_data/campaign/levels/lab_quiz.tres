@@ -19,4 +19,4 @@ display_name = "Лабораторный кодекс"
 description = "Настоящие правила безопасности и назначение приборов. Мутанты — фантазия, а осторожность пригодится в жизни."
 background_texture = ExtResource("background")
 topic = ExtResource("topic")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w3"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

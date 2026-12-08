@@ -14,8 +14,8 @@
 script = ExtResource("data")
 id = "demon_zoo_gaps"
 display_name = "Зоопарк: знакомые сочетания"
-description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
+description = "Описывай обитателей зоопарка короткими английскими сочетаниями."
 background_texture = ExtResource("background")
 gold_reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5"), ExtResource("w4")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

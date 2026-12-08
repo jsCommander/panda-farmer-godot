@@ -19,6 +19,6 @@ topic = ExtResource("topic")
 display_name = "У костяных ворот"
 description = "Знакомимся с Некрополем: кости, свечи, башни и дружелюбные призраки."
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w3"), ExtResource("w4"), ExtResource("w4"), ExtResource("w5"), ExtResource("w5"), ExtResource("w6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")
 id = "necropolis_nouns"

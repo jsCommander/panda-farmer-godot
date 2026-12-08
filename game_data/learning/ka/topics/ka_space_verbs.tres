@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "ka_space_verbs"
 title = "Космос: действия"
 tags = Array[int]([10, 3])
-description = "Учи отдельные слова для действий. Переводи одно действие, без местоимений, команд и предложений."
+description = "Летать, приземляться, смотреть и исследовать: учи грузинские названия действий экспедиции."
 instruction = "Переведи слово на грузинский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

@@ -14,8 +14,8 @@
 script = ExtResource("level")
 id = "district_adjectives"
 display_name = "Ровный разговор"
-description = "Кто тут свой, кто шустрый, а кто шумный? Описываем дворовую компанию и серую оттепель по-английски."
+description = "Описывай двор и его компанию: спокойный, серый, чистый и грязный."
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
 gold_reward = ExtResource("gold_reward")

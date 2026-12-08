@@ -56,6 +56,6 @@ script = ExtResource("topic")
 id = "ka_district_phrases"
 title = "Район: знакомые сочетания"
 tags = Array[int]([10])
-description = "Соединяй слова из предыдущих уроков: сначала признак, затем название. Оба слова сохраняют знакомую форму."
+description = "Описывай двор и его компанию короткими грузинскими сочетаниями."
 instruction = "Переведи сочетание на грузинский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

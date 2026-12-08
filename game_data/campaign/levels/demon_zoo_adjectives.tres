@@ -14,8 +14,8 @@
 script = ExtResource("data")
 id = "demon_zoo_adjectives"
 display_name = "Рогатый и зубастый"
-description = "Переводи короткие описания целиком: рогатый демон, крылатая гаргулья, сонный зомби и пустой вольер."
+description = "Описывай обитателей зоопарка: рогатый, зубастый, крылатый и спящий."
 background_texture = ExtResource("background")
 gold_reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w4"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

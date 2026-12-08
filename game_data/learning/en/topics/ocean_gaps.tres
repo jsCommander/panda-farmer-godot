@@ -56,6 +56,6 @@ script = ExtResource("topic")
 id = "ocean_gaps"
 title = "Море: знакомые сочетания"
 tags = Array[int]([0])
-description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
+description = "Описывай море и его обитателей короткими английскими сочетаниями."
 instruction = "Переведи сочетание на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

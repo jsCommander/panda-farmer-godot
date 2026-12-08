@@ -177,18 +177,18 @@ func _run() -> void:
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-			tests.check(healed.state.player.health == 95, "Healing returns five HP plus 20% of recipient max HP, not a fraction of strength or missing HP")
+			tests.check(healed.state.player.health == 90, "Healing returns only 20% of recipient max HP, not a fraction of strength or missing HP")
 			var caster: BattleCombatantState = StoryBattle.actor(100, 10)
 			var ally: BattleCombatantState = StoryBattle.actor(40, 10)
 			caster.health = 50
 			ally.health = 10
 			var heal: SkillData = _skill("party_heal", [StorySkills.healing(0.1, SkillEffectData.Target.ALL_ALLIES)])
 			var result: SkillEffectResult = BattleBalance.apply(heal, caster, [], -1, 1, [caster, ally])
-			tests.check(result.caster.health == 65 and result.allies[1].health == 19 and caster.health == 50 and ally.health == 10,
-				"An enemy party heal adds five HP to each ally's own maximum-HP percentage and returns detached runtime state")
+			tests.check(result.caster.health == 60 and result.allies[1].health == 14 and caster.health == 50 and ally.health == 10,
+				"An enemy party heal restores each ally's own maximum-HP percentage and returns detached runtime state")
 			var single: SkillData = _skill("ally_heal", [StorySkills.healing(0.1, SkillEffectData.Target.ALLY)])
 			var one: SkillEffectResult = BattleBalance.apply(single, caster, [], -1, 1, [caster, ally])
-			tests.check(one.caster.health == 50 and one.allies[1].health == 19 and one.ally_targets == [1],
+			tests.check(one.caster.health == 50 and one.allies[1].health == 14 and one.ally_targets == [1],
 				"A single allied heal chooses only the most injured ally by HP fraction and identifies that exact playback recipient")
 			var enemies: Array[EnemyData] = [StoryBattle.enemy(100, 10), StoryBattle.enemy(40, 10)]
 			enemies[0].skills = [heal]
@@ -235,7 +235,7 @@ func _run() -> void:
 			var allied: SkillData = _skill("allied_recovery", [StorySkills.healing(0.5, SkillEffectData.Target.ALLY),
 				StorySkills.effect(SkillEffectData.Kind.CLEANSE, 0, SkillEffectData.Target.ALLY)])
 			var result: SkillEffectResult = BattleBalance.apply(allied, caster, [], -1, 1, [caster, ally])
-			tests.check(result.caster.health == 60 and result.allies[1].health == 35 and not result.allies[1].has_debuff()
+			tests.check(result.caster.health == 60 and result.allies[1].health == 30 and not result.allies[1].has_debuff()
 				and result.ally_targets == [1] and ally.has_debuff(),
 				"Healing and cleansing keep the same chosen ally even after healing changes the lowest-health ordering")
 		)
@@ -258,7 +258,7 @@ func _run() -> void:
 			tests.check(simulation.can_use_skill(2) and simulation.snapshot().player.health == 100,
 				"A wounded poisoned pet makes allied recovery available even while its owner is healthy")
 			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
-			tests.check(healed.state.player.health == 100 and healed.state.player.pet.health == 51
+			tests.check(healed.state.player.health == 100 and healed.state.player.pet.health == 46
 				and not healed.state.player.pet.has_debuff()
 				and (healed.events[0] as BattleSimulationResult.SkillUsed).target_slots == [Constants.BATTLE_PET_SLOT],
 				"Allied recovery heals and cleanses the actual pet and names it as the playback recipient")
@@ -269,7 +269,7 @@ func _run() -> void:
 			tests.check(not simulation.can_use_skill(3) and simulation.is_skill_ready(3),
 				"A shielded chosen ally preserves the recharged shield card even if the owner has no shield")
 			var blocked: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(blocked.state.player.pet.health == 51 and blocked.state.player.pet.shield_amount() == 5
+			tests.check(blocked.state.player.pet.health == 46 and blocked.state.player.pet.shield_amount() == 5
 				and simulation.can_use_skill(3), "Absorbing twenty damage leaves five shield HP and makes protection available again")
 		)
 
@@ -746,7 +746,7 @@ func _run() -> void:
 			var pet_healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			tests.check(pet_healed.state.player.health == 100 and pet_healed.state.player.pet.health == 50
 				and pet_healed.state.enemies[0].health == 170,
-				"After intercepting four damage the healer restores HP using the five-HP base plus ten percent of its own maximum, capped at full HP")
+				"After intercepting four damage the healer restores ten percent of its own maximum, capped at full HP")
 		)
 
 		await tests.it("uses a pet buff for one real attack instead of dealing pet damage", func() -> void:
@@ -1006,10 +1006,10 @@ func _run() -> void:
 				"An injured pet enables healing but never free replacement by another summon")
 			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
 			var change: BattleSimulationResult.HealthChanged = healed.events[1] as BattleSimulationResult.HealthChanged
-			tests.check(healed.state.player.pet.health == 33 and healed.state.player.pet.data.max_health == 40
-				and change.slot == Constants.BATTLE_PET_SLOT and change.previous_health == 20 and change.health == 33
+			tests.check(healed.state.player.pet.health == 28 and healed.state.player.pet.data.max_health == 40
+				and change.slot == Constants.BATTLE_PET_SLOT and change.previous_health == 20 and change.health == 28
 				and change.cause == SkillEffectData.Kind.HEAL,
-				"Pet healing restores five plus eight HP from its own forty-HP maximum, including playback")
+				"Pet healing restores eight HP from its own forty-HP maximum, including playback")
 			var full: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
 			tests.check(full.state.player.pet.health == 40 and full.state.player.health == 100
 				and hurt.state.player.pet.health == 20 and summon.pet.actor.max_health == 40,

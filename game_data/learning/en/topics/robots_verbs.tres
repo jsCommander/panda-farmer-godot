@@ -56,6 +56,6 @@ script = ExtResource("topic")
 id = "robots_verbs"
 title = "Сборочный цех"
 tags = Array[int]([0, 3])
-description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+description = "Строить, двигаться, открывать и закрывать: учи английские названия действий на фабрике."
 instruction = "Переведи действие на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5")])

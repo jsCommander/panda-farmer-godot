@@ -19,6 +19,6 @@ topic = ExtResource("topic")
 display_name = "Пропавшие слова"
 description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
 background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave1"), ExtResource("wave3"), ExtResource("wave2"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6")])
+waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6")])
 gold_reward = ExtResource("gold_reward")
 id = "forest_gaps"

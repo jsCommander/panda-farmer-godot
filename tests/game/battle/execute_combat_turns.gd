@@ -711,8 +711,8 @@ func _run() -> void:
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			var used: BattleSimulationResult.SkillUsed = healed.events[0] as BattleSimulationResult.SkillUsed
-			tests.check(used.source_slot == 1 and used.skill.id == "fixture_ally_mend" and healed.state.enemies[0].health == 6,
-				"A queued rear healer adds five HP plus its percentage and caps its wounded ally at six HP")
+			tests.check(used.source_slot == 1 and used.skill.id == "fixture_ally_mend" and healed.state.enemies[0].health == 3,
+				"A queued rear healer restores one HP from ten percent of its wounded ally's six-HP maximum")
 		)
 
 		await tests.it("protects healthy allies then heals the whole living squad without stacking armor", func() -> void:
@@ -742,10 +742,10 @@ func _run() -> void:
 			var healed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			used = healed.events[0] as BattleSimulationResult.SkillUsed
 			tests.check(used.source_slot == 0 and used.target_slots == [0, 1]
-				and healed.state.enemies[0].health == 20 and healed.state.enemies[1].health == 30
+				and healed.state.enemies[0].health == 19 and healed.state.enemies[1].health == 30
 				and healed.state.enemies[2].health == 0 and healed.state.enemies[2].statuses.is_empty()
 				and _types(healed).count(Constants.BattleEventType.HEALTH_CHANGED) == 2,
-				"The next support turn adds the base plus each ally's percentage, caps both at full HP and neither heals nor revives the defeated member")
+				"The next support turn restores each ally's own maximum-HP percentage without overhealing or reviving the defeated member")
 			for index: int in 2:
 				var actor: BattleCombatantState = healed.state.enemies[index]
 				tests.check(actor.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE) == 1.0

@@ -132,6 +132,6 @@ script = ExtResource("topic_type")
 id = "necropolis_math"
 title = "Счёт хранителя"
 tags = Array[int]([5, 6])
-description = "Повторяй сложение и вычитание в пределах 20 и лёгкие примеры на умножение на 2 и 5. Без деления и цепочек действий."
+description = "Считай находки Некрополя: складывай и вычитай в пределах двадцати, умножай на два и пять."
 instruction = "Реши пример"
 questions = Array[ExtResource("question_type")]([SubResource("question_0"), SubResource("question_1"), SubResource("question_2"), SubResource("question_3"), SubResource("question_4"), SubResource("question_5"), SubResource("question_6"), SubResource("question_7"), SubResource("question_8"), SubResource("question_9"), SubResource("question_10"), SubResource("question_11"), SubResource("question_12"), SubResource("question_13"), SubResource("question_14"), SubResource("question_15")])

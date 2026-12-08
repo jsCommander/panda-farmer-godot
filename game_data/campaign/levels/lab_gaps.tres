@@ -14,8 +14,8 @@
 script = ExtResource("data")
 id = "lab_gaps"
 display_name = "Лаборатория: знакомые сочетания"
-description = "Соединяй знакомые признаки и названия: сначала признак, затем предмет. Это словарные сочетания, не полные предложения."
+description = "Описывай лабораторные вещи короткими английскими сочетаниями."
 background_texture = ExtResource("background")
 topic = ExtResource("topic")
 gold_reward = ExtResource("gold_reward")
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w3"), ExtResource("w2"), ExtResource("w3"), ExtResource("w5"), ExtResource("w4"), ExtResource("w6"), ExtResource("w5"), ExtResource("w4")])
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

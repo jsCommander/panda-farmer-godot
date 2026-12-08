@@ -72,6 +72,6 @@ script = ExtResource("topic")
 id = "lab_nouns"
 title = "Что в лаборатории?"
 tags = Array[int]([0, 1])
-description = "Учи небольшой набор названий. Эти слова понадобятся в следующих уроках; каждый ответ — одно слово."
+description = "Знакомься с английскими названиями лабораторных приборов и средств защиты."
 instruction = "Переведи слово на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

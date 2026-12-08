@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "ice_verbs"
 title = "Отдыхаем на льду"
 tags = Array[int]([0, 3, 4])
-description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+description = "Замерзать, таять, дрожать и скользить: учи английские названия зимних действий."
 instruction = "Переведи действие на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

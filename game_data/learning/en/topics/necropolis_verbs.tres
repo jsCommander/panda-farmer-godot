@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "necropolis_verbs"
 title = "Хранители огня"
 tags = Array[int]([0, 3])
-description = "Учи отдельные слова для действий в начальной форме. Без предложений, артиклей и зависимых слов."
+description = "Светить, прятаться, нести и охранять: учи английские названия действий Некрополя."
 instruction = "Переведи действие на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

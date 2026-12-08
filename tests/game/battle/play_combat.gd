@@ -281,9 +281,18 @@ func _run() -> void:
 			await story.capture("summoned-pet")
 			await story.answer()
 			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 25
-				and story.last_result.state.enemies[0].status_turns(SkillEffectData.Kind.POISON) == 0,
-				"Next correct answer deals only five player damage and the pet heals the injured panda instead of attacking")
+				and story.last_result.state.enemies[0].status_turns(SkillEffectData.Kind.POISON) == 0
+				and story.last_result.state.player.stat_value(Constants.CombatStat.STRENGTH) > PD.effective_stats.strength,
+				"Next correct answer deals only player damage while the pet heals the injured panda and prepares stronger attacks")
 			await story.capture("healer-pet-helped-panda")
+			var before: int = story.battle.enemy_health[0]
+			await story.answer()
+			var boosted: int = roundi(story.last_result.state.player.stat_value(Constants.CombatStat.STRENGTH))
+			tests.check(story.battle.enemy_health[0] == before - boosted
+				and story.battle.player_health == PD.effective_stats.max_health
+				and story.last_result.state.player.modifier_turns(Constants.CombatStat.STRENGTH, 1) == 1,
+				"At full HP the pet still helps: the next real answer hits harder and the pet renews one buff charge")
+			await story.capture("healer-pet-buffs-healthy-panda")
 		)
 
 		await tests.it("routes an incoming hit to the living pet instead of the panda", func() -> void:

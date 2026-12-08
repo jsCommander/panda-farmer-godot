@@ -40,6 +40,6 @@ script = ExtResource("topic")
 id = "lava_adjectives"
 title = "Жарко и твёрдо"
 tags = Array[int]([0, 2])
-description = "Учи отдельные слова о признаках: без сочетаний и новых существительных. Каждое слово переводится отдельно."
+description = "Описывай камни и пепел по-английски: твёрдый, мягкий, сухой и мокрый."
 instruction = "Переведи слово на английский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3")])

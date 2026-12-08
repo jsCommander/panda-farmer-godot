@@ -154,6 +154,9 @@ func _run() -> void:
 		)
 
 		await tests.it("shows full locked lesson details with a prerequisite instead of Play", func() -> void:
+			var owned_reward: SkillData = DR.level_by_id("forest_adjectives").gold_reward as SkillData
+			PD.campaign.owned_skill_ids.append(owned_reward.id)
+			story.refresh_player()
 			await story.open_map()
 			var before: Dictionary = PD.serialize()
 			await story.select_level("forest_adjectives")
@@ -196,14 +199,14 @@ func _run() -> void:
 					and card.rewards_section.get_global_rect().encloses(rewards_title.get_global_rect()),
 					"A distinct Rewards section has its heading after the description and above the reward, before the lock alert")
 				var reward: LevelReward = card.rewards.get_child(0) as LevelReward
-				tests.check(reward.reward_name.text == DR.skills["common_heal"].display_name
-					and reward.artwork.texture == DR.skills["common_heal"].icon_texture
+				tests.check(reward.reward_name.text == owned_reward.display_name
+					and reward.artwork.texture == owned_reward.icon_texture
 					and reward.artwork.material != LevelReward.CONCEALED
 					and reward.artwork.custom_minimum_size == Vector2(192, 192)
 					and reward.reward_name.get_theme_font_size("font_size") == 40
 					and reward.get_child_count() == 2 and not reward.requirement.visible
-					and reward.accessibility_name == DR.skills["common_heal"].display_name,
-					"The already-owned starting support stays revealed even on a locked lesson, without price, shop or requirement text")
+					and reward.accessibility_name == owned_reward.display_name,
+					"An already-owned reward stays revealed even on a locked lesson, without price, shop or requirement text")
 				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
 					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
 					"The reward illustration and name fit inside the locked lesson card")
@@ -922,6 +925,13 @@ func _run() -> void:
 			loadout.skill_scroll.ensure_control_visible(heal)
 			await story.frames()
 			await story.capture("pet-skill-healing")
+			var buff: SkillEffectRow = pet_card.skill_stats.get_child(pet_card.skill_stats.get_child_count() - 1) as SkillEffectRow
+			loadout.skill_scroll.ensure_control_visible(buff)
+			await story.frames()
+			tests.check(not buff.description.text.is_empty() and not buff.formula.parameter_value.text.is_empty()
+				and loadout.skill_scroll.get_global_rect().encloses(buff.get_global_rect()),
+				"The healing pet's final strengthening effect is readable and reachable by scrolling")
+			await story.capture("pet-skill-strengthening")
 			await story.select_skill(loadout, DR.skills["summoner_crab"].display_name)
 			tests.check(not pet_card.visible and pet_card.icon.texture == null
 				and pet_card.skill_stats.get_child_count() == 0 and not loadout.skill_action.visible,

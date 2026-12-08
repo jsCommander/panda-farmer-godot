@@ -128,6 +128,6 @@ script = ExtResource("topic")
 id = "ka_forest_phrases"
 title = "Повторяем первые слова"
 tags = Array[int]([10, 9])
-description = "Закрепляй названия, признаки и действия из предыдущих уроков. В каждом ответе только одно знакомое слово."
+description = "Вспоминай грузинские названия лесных находок, признаки и действия."
 instruction = "Переведи слово на грузинский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14")])

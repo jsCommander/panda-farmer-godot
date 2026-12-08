@@ -72,6 +72,6 @@ script = ExtResource("topic")
 id = "ka_district_nouns"
 title = "Район: названия"
 tags = Array[int]([10, 1])
-description = "Учи отдельные названия по теме острова. Эти же слова встретятся в сочетаниях, викторине и заданиях с пропусками."
+description = "Знакомься с грузинскими названиями дворовых вещей: лавка, гараж, кепка и мяч."
 instruction = "Переведи слово на грузинский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

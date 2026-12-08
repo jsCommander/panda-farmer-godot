@@ -25,7 +25,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
 OFFLINE_CHECKS = (
-    "waves", "answers", "georgian-progression", "english-progression", "references", "pets", "backgrounds",
+    "waves", "player-text", "answers", "georgian-progression", "english-progression", "references", "pets", "backgrounds",
     "catalog", "balance", "equipment", "audio",
 )
 # Only this explicit aggregate is run by --all. Adding a .tscn never adds a launch.

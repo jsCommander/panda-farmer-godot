@@ -22,12 +22,12 @@ enum DamageType { PHYSICAL, MAGICAL }
 @export var target: Target = Target.OPPONENT
 ## DAMAGE, POISON, BURN, REFLECT: множитель силы или интеллекта владельца.
 @export_range(0.1, 100.0, 0.1) var damage_multiplier: float = 1.0
-## HEAL: доля максимального здоровья получателя, добавляемая к общим 5 HP лечения.
-@export_range(0.0, 1.0, 0.1) var heal_fraction: float = 0.0
+## HEAL: доля максимального здоровья получателя.
+@export_range(0.0, 1.0, 0.01) var heal_fraction: float = 0.0
 ## SHIELD: защитные HP, которые расходуются раньше здоровья.
 @export_range(0, 100) var shield_hp: int = 0
 ## MODIFY_STAT, WEAKEN: доля изменения силы, интеллекта или защиты; 0.2 = 20%.
-@export_range(0.0, 1.0, 0.1) var stat_change_fraction: float = 0.0
+@export_range(0.0, 1.0, 0.01) var stat_change_fraction: float = 0.0
 ## ADD_STAT: изменение силы, интеллекта или защиты в целых очках, не процентах.
 @export_range(0, 100) var stat_change_points: int = 0
 ## -1 — постоянное изменение характеристики; положительное число — тики или заряды.

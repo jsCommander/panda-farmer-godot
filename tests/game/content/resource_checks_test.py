@@ -124,6 +124,36 @@ class ResourceChecksTest(unittest.TestCase):
                     self.assertGreaterEqual(sum(role != "SUPPORT" for role in wave_roles), 2,
                                             f"{path.stem}: support needs two non-support companions")
 
+        campaign = TextResource.read(ROOT / "game_data/campaign/main_campaign.tres")
+        for zone_reference in campaign.references(campaign.sections[""]["zones"]):
+            zone_resource, zone = campaign.resolve(zone_reference)
+            for level_reference in zone_resource.references(zone["levels"]):
+                level_resource, level = zone_resource.resolve(level_reference)
+                if level.get("is_boss") == "true":
+                    continue
+                with self.subTest(level=level_resource.path.stem):
+                    waves = [level_resource.resolve(ref) for ref in level_resource.references(level["waves"])]
+                    counts = [len(resource.references(wave["enemies"])) for resource, wave in waves]
+                    self.assertEqual(len(counts), 9, "Ordinary lessons retain nine waves")
+                    expected = list(range(2, max_enemies))
+                    expected.extend([max_enemies] * (len(counts) - len(expected)))
+                    self.assertEqual(counts, expected,
+                                     "Ordinary lessons add one enemy per wave, then retain full formations")
+
+    def test_player_text(self) -> None:
+        author_notes = re.compile(
+            r"новых (?:грузинских )?слов и форм здесь нет"
+            r"|контекст задачи|требования задачи|по тз|\bTODO\b|\bplaceholder\b",
+            re.IGNORECASE,
+        )
+        for path in sorted((ROOT / "game_data").rglob("*.tres")):
+            for section, fields in TextResource.read(path).sections.items():
+                for field in ("title", "display_name", "description", "instruction", "text"):
+                    if field in fields:
+                        with self.subTest(resource=path.relative_to(ROOT), section=section, field=field):
+                            self.assertNotRegex(json.loads(fields[field]), author_notes,
+                                                "Player-facing text must not contain authoring notes")
+
     def test_answers(self) -> None:
         from .authored_data import catalog, enum
 

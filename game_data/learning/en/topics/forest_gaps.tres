@@ -72,6 +72,6 @@ script = ExtResource("topic")
 id = "forest_gaps"
 title = "Пропавшие слова"
 tags = Array[int]([0, 4])
-description = "Закрепляй первые английские названия в русских предложениях с пропусками. В каждом ответе одно знакомое слово."
+description = "Выбирай английские слова для пропусков в лесных историях."
 instruction = "Заполни пропуск английским словом"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

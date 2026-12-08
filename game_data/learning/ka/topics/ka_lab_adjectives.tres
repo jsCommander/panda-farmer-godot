@@ -48,6 +48,6 @@ script = ExtResource("topic")
 id = "ka_lab_adjectives"
 title = "Лаборатория: признаки"
 tags = Array[int]([10, 2])
-description = "Учи отдельные слова о цвете, размере и других признаках. Каждое слово переводится отдельно, без сочетаний."
+description = "Описывай лабораторию по-грузински: открытый, закрытый, опасный, безопасный и разбитый."
 instruction = "Переведи слово на грузинский"
 questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4")])

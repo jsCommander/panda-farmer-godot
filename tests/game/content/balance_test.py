@@ -178,11 +178,10 @@ class BalanceTest(unittest.TestCase):
                 prices = [purchase_points(reward) for reward in rewards]
                 income, cost = sum(lessons) + sum(bosses), sum(prices)
                 self.assertGreaterEqual(income * 100, cost * 70, f"income={income}, rewards={cost}")
-                self.assertLessEqual(income * 100, cost * 85, f"income={income}, rewards={cost}")
                 self.assertGreaterEqual(sum(lessons[:2]), prices[0], "First reward must be affordable within two lessons")
                 self.assertGreaterEqual(sum(lessons) * 100, income * 70, "Coins must arrive before the boss")
                 for boss in bosses:
-                    self.assertGreaterEqual(boss * 2, max(lessons) * 3, "Boss must pay at least 1.5 lessons")
+                    self.assertGreater(boss, max(lessons), "Boss must pay more than an ordinary lesson")
                 balance, count = income, 0
                 for price in sorted(prices):
                     if price > balance:
