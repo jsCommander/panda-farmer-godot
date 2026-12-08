@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/dunes/phase_3.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/dunes/phase_3_weakened.png" id="defeated"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/iris_3.tres" id="action"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="arrival"]
+
+[resource]
+script = ExtResource("data")
+id = "dunes_boss_3"
+zone_id = "dunes"
+display_name = "Инопланетный маяк"
+description = "Парящая машина раскрывает глаз-диафрагму и сканирует весь отряд."
+role = 3
+max_health = 158
+strength = 12
+magic = 17
+physical_defense = 9
+magic_defense = 12
+money_reward = 850
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("defeated")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+arrival_particle = ExtResource("arrival")

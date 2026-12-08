@@ -1,0 +1,139 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty_four.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirty_six.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_forty_eight.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixty_three.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirty.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_fourteen.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixteen.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirteen.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_eleven.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_fifty.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixty.ogg" id="voice_11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_seventy.ogg" id="voice_12"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_eighty.ogg" id="voice_13"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "dunes_math_palms"
+text = "У каждого из трёх ручьёв растёт по 8 пальм. Сколько пальм всего?"
+correct_answer = "24"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "dunes_math_bottles"
+text = "Странник сложил по 9 фляг в 4 ящика. Сколько фляг в ящиках?"
+correct_answer = "36"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "dunes_math_ruins"
+text = "У 6 древних ворот стоит по 8 плит. Сколько плит всего?"
+correct_answer = "48"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "dunes_math_tiles"
+text = "На 7 полках лежит по 9 табличек. Сколько табличек на всех полках?"
+correct_answer = "63"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "dunes_math_shade"
+text = "У каждой из 5 палаток лежит по 6 ковриков. Сколько ковриков лежит у палаток?"
+correct_answer = "30"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "dunes_math_signs"
+text = "На каждой из 5 развилок стоят по 4 указателя. Сколько указателей всего?"
+correct_answer = "20"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "dunes_math_stones"
+text = "Вдоль двух троп лежит по 7 камней. Сколько камней вдоль обеих троп?"
+correct_answer = "14"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "dunes_math_cacti"
+text = "В 4 рядах растёт по 4 кактуса. Сколько кактусов во всех рядах?"
+correct_answer = "16"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "dunes_math_pots"
+text = "Панда нашла 9 горшков у руин и ещё 7 у оазиса. Сколько горшков она нашла?"
+correct_answer = "16"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "dunes_math_seeds"
+text = "У странника было 18 семян. Он посадил 5. Сколько семян осталось?"
+correct_answer = "13"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "dunes_math_shells"
+text = "На одной стороне острова нашли 8 ракушек, а на другой — 6. Сколько нашли всего?"
+correct_answer = "14"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "dunes_math_ropes"
+text = "Путники взяли 20 верёвок и раздали 9. Сколько верёвок осталось?"
+correct_answer = "11"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "dunes_math_camp"
+text = "В лагере 5 палаток, у каждой по 10 колышков. Сколько колышков у всех палаток?"
+correct_answer = "50"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "dunes_math_jars"
+text = "В 6 нишах стоит по 10 кувшинов. Сколько кувшинов в нишах?"
+correct_answer = "60"
+pronunciation = ExtResource("voice_11")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "dunes_math_tokens"
+text = "Странник положил по 10 жетонов в 7 мешков. Сколько жетонов в мешках?"
+correct_answer = "70"
+pronunciation = ExtResource("voice_12")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "dunes_math_bricks"
+text = "В каждом из 8 рядов руин по 10 кирпичей. Сколько кирпичей в этих рядах?"
+correct_answer = "80"
+pronunciation = ExtResource("voice_13")
+
+[resource]
+script = ExtResource("topic")
+id = "dunes_math"
+title = "Считаем припасы"
+tags = Array[int]([5, 6])
+description = "Задачи о припасах, тропах и находках в руинах."
+instruction = "Реши задачу"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])

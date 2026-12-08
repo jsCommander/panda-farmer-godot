@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/iris.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/dunes/machine_ray.tres" id="effect_0"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/dunes/machine_shield.tres" id="effect_1"]
+
+[resource]
+script = ExtResource("data")
+id = "dunes_iris_2"
+display_name = "Импульс ядра"
+description = "Каменная оболочка разошлась. Механизм стреляет и поднимает защитное поле."
+icon_texture = ExtResource("icon")
+effect_type = 0
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("effect_0"), ExtResource("effect_1")])
+hit_scene = ExtResource("scene")
+hit_texture = ExtResource("particle")

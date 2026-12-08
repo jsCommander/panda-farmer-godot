@@ -81,6 +81,12 @@
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_math.tres" id="forge_math"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_quiz.tres" id="forge_quiz"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_gaps.tres" id="forge_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_nouns.tres" id="dunes_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_adjectives.tres" id="dunes_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_verbs.tres" id="dunes_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_math.tres" id="dunes_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_quiz.tres" id="dunes_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_gaps.tres" id="dunes_gaps"]
 
 [resource]
 script = ExtResource("course")
@@ -165,5 +171,11 @@ topics = Dictionary[String, ExtResource("topic")]({
 "forge_verbs": ExtResource("forge_verbs"),
 "forge_math": ExtResource("forge_math"),
 "forge_quiz": ExtResource("forge_quiz"),
-"forge_gaps": ExtResource("forge_gaps")
+"forge_gaps": ExtResource("forge_gaps"),
+"dunes_nouns": ExtResource("dunes_nouns"),
+"dunes_adjectives": ExtResource("dunes_adjectives"),
+"dunes_verbs": ExtResource("dunes_verbs"),
+"dunes_math": ExtResource("dunes_math"),
+"dunes_quiz": ExtResource("dunes_quiz"),
+"dunes_gaps": ExtResource("dunes_gaps")
 })

@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_desert.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_sand.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_dune.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_oasis.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_scorpion.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_cactus.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_shadow.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_pyramid.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dry.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hot.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_spiky.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_yellow.ogg" id="voice_11"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_desert"
+text = "Местность, где дождь бывает редко, — это ___."
+correct_answer = "უდაბნო"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_sand"
+text = "Ветер переносит мелкие песчинки. Вместе они образуют ___."
+correct_answer = "ქვიშა"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_dune"
+text = "На пути вырос высокий холм из песка — ___."
+correct_answer = "დიუნა"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_oasis"
+text = "У источника в пустыне растут пальмы: это ___."
+correct_answer = "ოაზისი"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_scorpion"
+text = "Под камнем сидит ___ с клешнями и жалом."
+correct_answer = "მორიელი"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_cactus"
+text = "Среди камней растёт колючий ___ с толстым стеблем."
+correct_answer = "კაქტუსი"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_shadow"
+text = "Панда нашла прохладное место, куда не попадает солнце: это ___."
+correct_answer = "ჩრდილი"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_pyramid"
+text = "Вдали видна ___ с широким основанием и острой вершиной."
+correct_answer = "პირამიდა"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_dry"
+text = "Песок давно не намокал, поэтому он ___."
+correct_answer = "მშრალი"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_hot"
+text = "Песок раскалился на солнце — он ___."
+correct_answer = "ცხელი"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_spiky"
+text = "Кактус весь в иголках, значит, он ___."
+correct_answer = "ეკლიანი"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka_dunes_gaps_yellow"
+text = "Какой песок по цвету, если он похож на лимон? Он ___."
+correct_answer = "ყვითელი"
+pronunciation = ExtResource("voice_11")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_dunes_gaps"
+title = "Заполни пропуски о пустыне"
+tags = Array[int]([10, 4])
+description = "Подставляй знакомые слова о пустыне в короткие описания."
+instruction = "Заполни пропуск грузинским словом"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11")])

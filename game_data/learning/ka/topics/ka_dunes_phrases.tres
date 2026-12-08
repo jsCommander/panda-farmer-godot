@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_dry_sand.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_hot_desert.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_round_cactus.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_spiky_cactus.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_tall_dune.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_small_oasis.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_yellow_sand.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_dark_shadow.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_small_scorpion.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_tall_pyramid.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_hot_sand.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_dunes_dry_desert.ogg" id="voice_11"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_dry_sand"
+text = "сухой песок"
+correct_answer = "მშრალი ქვიშა"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_hot_desert"
+text = "жаркая пустыня"
+correct_answer = "ცხელი უდაბნო"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_round_cactus"
+text = "круглый кактус"
+correct_answer = "მრგვალი კაქტუსი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_spiky_cactus"
+text = "колючий кактус"
+correct_answer = "ეკლიანი კაქტუსი"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_tall_dune"
+text = "высокий бархан"
+correct_answer = "მაღალი დიუნა"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_small_oasis"
+text = "маленький оазис"
+correct_answer = "პატარა ოაზისი"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_yellow_sand"
+text = "жёлтый песок"
+correct_answer = "ყვითელი ქვიშა"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_dark_shadow"
+text = "тёмная тень"
+correct_answer = "ბნელი ჩრდილი"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_small_scorpion"
+text = "маленький скорпион"
+correct_answer = "პატარა მორიელი"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_tall_pyramid"
+text = "высокая пирамида"
+correct_answer = "მაღალი პირამიდა"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_hot_sand"
+text = "горячий песок"
+correct_answer = "ცხელი ქვიშა"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka_dunes_phrases_dry_desert"
+text = "сухая пустыня"
+correct_answer = "მშრალი უდაბნო"
+pronunciation = ExtResource("voice_11")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_dunes_phrases"
+title = "Короткие описания пустыни"
+tags = Array[int]([10])
+description = "Соединяй знакомые признаки и названия пустынных мест и обитателей."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11")])

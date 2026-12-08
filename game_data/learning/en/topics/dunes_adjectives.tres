@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dry.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hot.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_round.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_spiky.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_tall.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_yellow.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dark.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "dunes_adjectives_dry"
+text = "сухой"
+correct_answer = "dry"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "dunes_adjectives_hot"
+text = "горячий"
+correct_answer = "hot"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "dunes_adjectives_round"
+text = "круглый"
+correct_answer = "round"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "dunes_adjectives_spiky"
+text = "колючий"
+correct_answer = "spiky"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "dunes_adjectives_tall"
+text = "высокий"
+correct_answer = "tall"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "dunes_adjectives_small"
+text = "маленький"
+correct_answer = "small"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "dunes_adjectives_yellow"
+text = "жёлтый"
+correct_answer = "yellow"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "dunes_adjectives_dark"
+text = "тёмный"
+correct_answer = "dark"
+pronunciation = ExtResource("voice_7")
+
+[resource]
+script = ExtResource("topic")
+id = "dunes_adjectives"
+title = "Какие бывают дюны?"
+tags = Array[int]([0, 2])
+description = "Признаки песка, растений и пустынных руин."
+instruction = "Переведи на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

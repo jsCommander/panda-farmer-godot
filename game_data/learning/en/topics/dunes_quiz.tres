@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_desert.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sand.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_dune.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_oasis.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_scorpion.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_cactus.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_shadow.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dunes_pyramid.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "dunes_quiz_rain"
+text = "Как называется область, где выпадает очень мало осадков?"
+correct_answer = "desert"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "dunes_quiz_grains"
+text = "Из чего состоят барханы?"
+correct_answer = "sand"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "dunes_quiz_wind"
+text = "Как называется песчаный холм, который насыпал ветер?"
+correct_answer = "dune"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "dunes_quiz_water"
+text = "Как называется место в пустыне, где есть вода и растут растения?"
+correct_answer = "oasis"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "dunes_quiz_stinger"
+text = "У кого есть клешни и жало на конце гибкого хвоста?"
+correct_answer = "scorpion"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "dunes_quiz_plant"
+text = "Какое колючее растение может хранить воду в толстом стебле?"
+correct_answer = "cactus"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "dunes_quiz_shade"
+text = "Что появляется на песке, когда скала заслоняет солнечный свет?"
+correct_answer = "shadow"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "dunes_quiz_building"
+text = "Как называется сооружение с широким основанием и гранями, сходящимися к вершине?"
+correct_answer = "pyramid"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "dunes_quiz_desert_climate"
+text = "Как называют местность, которая может быть и холодной, если осадков очень мало?"
+correct_answer = "desert"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "dunes_quiz_spines"
+text = "У какого растения в этом уроке вместо обычных листьев видны колючки?"
+correct_answer = "cactus"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "dunes_quiz_not_insect"
+text = "Кто из изученных обитателей пустыни относится к паукообразным?"
+correct_answer = "scorpion"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "dunes_quiz_near_spring"
+text = "Что может образоваться в пустыне вокруг источника воды?"
+correct_answer = "oasis"
+pronunciation = ExtResource("voice_3")
+
+[resource]
+script = ExtResource("topic")
+id = "dunes_quiz"
+title = "Что ты знаешь о пустыне?"
+tags = Array[int]([0, 7, 8])
+description = "Почему растут барханы и чем оазис отличается от окружающей пустыни."
+instruction = "Выбери верное слово"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11")])

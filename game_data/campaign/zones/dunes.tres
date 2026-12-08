@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_nouns.tres" id="nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_adjectives.tres" id="adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_verbs.tres" id="verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_math.tres" id="math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_quiz.tres" id="quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_boss.tres" id="boss"]
+
+[resource]
+script = ExtResource("data")
+id = "dunes"
+display_name = "Шепчущие дюны"
+color = Color(0.87, 0.66, 0.34, 1)
+particle_texture = ExtResource("particle")
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])

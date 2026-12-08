@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+id = "dunes_beacon_break"
+display_name = "Резонанс маяка"
+target = 1
+kind = 9
+modified_stat = 7
+stat_change_fraction = 0.4
+duration = 4
