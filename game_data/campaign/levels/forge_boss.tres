@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forge.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/firelord.tres" id="reward"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_boss_1.tres" id="wave_1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_boss_2.tres" id="wave_2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_boss_3.tres" id="wave_3"]
+
+[resource]
+script = ExtResource("data")
+id = "forge_boss"
+display_name = "Хозяйка горна"
+description = "Божья коровка раскрывает пылающую кузницу внутри себя и становится владычицей пламени. Повторение шести тем острова."
+background_texture = ExtResource("background")
+gold_reward = ExtResource("reward")
+is_boss = true
+waves = Array[ExtResource("wave")]([ExtResource("wave_1"), ExtResource("wave_2"), ExtResource("wave_3")])

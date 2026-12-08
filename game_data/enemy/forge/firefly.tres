@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/forge/firefly.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/forge/firefly.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/firefly_light.tres" id="action"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="arrival"]
+
+[resource]
+script = ExtResource("data")
+id = "forge_firefly"
+zone_id = "forge"
+display_name = "Светляк — смотритель горна"
+description = "Ворчливый светляк с мехами. Согревает товарищей и укрывает их светом."
+role = 1
+max_health = 46
+strength = 1
+magic = 15
+physical_defense = 3
+magic_defense = 14
+money_reward = 14
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+arrival_particle = ExtResource("arrival")

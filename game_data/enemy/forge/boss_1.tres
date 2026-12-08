@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/forge/phase_1.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/forge/phase_1_weakened.png" id="down"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/boss_cold_hammer.tres" id="action"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="arrival"]
+
+[resource]
+script = ExtResource("data")
+id = "forge_boss_1"
+zone_id = "forge"
+display_name = "Божья коровка · Хозяйка горна"
+description = "Сердитая хозяйка кузницы с тяжёлым молотом."
+role = 3
+max_health = 113
+strength = 10
+magic = 6
+physical_defense = 8
+magic_defense = 8
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("down")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+arrival_particle = ExtResource("arrival")

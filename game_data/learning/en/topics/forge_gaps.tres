@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hot_forge.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_cold_anvil.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_heavy_hammer.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_light_beetle.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_red_ladybug.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small_firefly.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hard_horn.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_big_beetle.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_cold_tongs.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_heavy_anvil.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small_hammer.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_big_forge.ogg" id="voice_11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_red_hammer.ogg" id="voice_12"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_light_tongs.ogg" id="voice_13"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hot_anvil.ogg" id="voice_14"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small_horn.ogg" id="voice_15"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "forge_gaps_hot_forge"
+text = "горячая кузница"
+correct_answer = "hot forge"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "forge_gaps_cold_anvil"
+text = "холодная наковальня"
+correct_answer = "cold anvil"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "forge_gaps_heavy_hammer"
+text = "тяжёлый молот"
+correct_answer = "heavy hammer"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "forge_gaps_light_beetle"
+text = "лёгкий жук"
+correct_answer = "light beetle"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "forge_gaps_red_ladybug"
+text = "красная божья коровка"
+correct_answer = "red ladybug"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "forge_gaps_small_firefly"
+text = "маленький светляк"
+correct_answer = "small firefly"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "forge_gaps_hard_horn"
+text = "твёрдый рог"
+correct_answer = "hard horn"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "forge_gaps_big_beetle"
+text = "большой жук"
+correct_answer = "big beetle"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "forge_gaps_cold_tongs"
+text = "холодные клещи"
+correct_answer = "cold tongs"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "forge_gaps_heavy_anvil"
+text = "тяжёлая наковальня"
+correct_answer = "heavy anvil"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "forge_gaps_small_hammer"
+text = "маленький молот"
+correct_answer = "small hammer"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "forge_gaps_big_forge"
+text = "большая кузница"
+correct_answer = "big forge"
+pronunciation = ExtResource("voice_11")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "forge_gaps_red_hammer"
+text = "красный молот"
+correct_answer = "red hammer"
+pronunciation = ExtResource("voice_12")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "forge_gaps_light_tongs"
+text = "лёгкие клещи"
+correct_answer = "light tongs"
+pronunciation = ExtResource("voice_13")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "forge_gaps_hot_anvil"
+text = "горячая наковальня"
+correct_answer = "hot anvil"
+pronunciation = ExtResource("voice_14")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "forge_gaps_small_horn"
+text = "маленький рог"
+correct_answer = "small horn"
+pronunciation = ExtResource("voice_15")
+
+[resource]
+script = ExtResource("topic")
+id = "forge_gaps"
+title = "Кузница: короткие описания"
+tags = Array[int]([0])
+description = "Соединяй знакомые признаки и названия в короткие английские сочетания."
+instruction = "Переведи сочетание на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])

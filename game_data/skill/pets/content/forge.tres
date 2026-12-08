@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="PetData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/helper_light.tres" id="action"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="empower_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/forge/helper_empower.tres" id="empower"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="arrival"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/forge/form_1.png" id="art_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/forge/form_2.png" id="art_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/forge/form_3.png" id="art_3"]
+
+[sub_resource type="Resource" id="form_1"]
+script = ExtResource("actor_type")
+id = "forge_helper_form_1"
+display_name = "Искрик"
+role = 1
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art_1")
+arrival_particle = ExtResource("arrival")
+max_health = 40
+strength = 1
+magic = 1
+physical_defense = 2
+magic_defense = 3
+skills = Array[ExtResource("skill_type")]([ExtResource("action")])
+
+[sub_resource type="Resource" id="form_2"]
+script = ExtResource("actor_type")
+id = "forge_helper_form_2"
+display_name = "Искрик-подмастерье"
+role = 1
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art_2")
+arrival_particle = ExtResource("arrival")
+max_health = 50
+strength = 1
+magic = 1
+physical_defense = 4
+magic_defense = 5
+skills = Array[ExtResource("skill_type")]([ExtResource("action")])
+
+[sub_resource type="Resource" id="form_3"]
+script = ExtResource("actor_type")
+id = "forge_helper_form_3"
+display_name = "Искрик — хранитель света"
+role = 1
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art_3")
+arrival_particle = ExtResource("arrival")
+max_health = 60
+strength = 1
+magic = 1
+physical_defense = 6
+magic_defense = 7
+skills = Array[ExtResource("skill_type")]([ExtResource("action")])
+
+[resource]
+script = ExtResource("data")
+id = "forge_helper_pet"
+display_name = "Искрик"
+actor = SubResource("form_1")
+upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])
+final_form_effects = Array[ExtResource("empower_type")]([ExtResource("empower")])

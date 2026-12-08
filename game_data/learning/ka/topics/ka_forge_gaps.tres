@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hammer.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tongs.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_anvil.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_forge.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_ladybug.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_firefly.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_horn.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hot.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold.ogg" id="voice_8"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka.forge_gaps_hammer_hits"
+text = "На верстаке лежит ___: им кузнец бьёт по заготовке."
+correct_answer = "ჩაქუჩი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka.forge_gaps_tongs_grab"
+text = "Чтобы взять горячий металл, нужны ___, а не голые руки."
+correct_answer = "მაშა"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka.forge_gaps_anvil_below"
+text = "Под заготовкой стоит ___ — тяжёлая металлическая опора."
+correct_answer = "გრდემლი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka.forge_gaps_forge_home"
+text = "Мастерская кузнеца — это ___."
+correct_answer = "სამჭედლო"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka.forge_gaps_ladybug_red"
+text = "Красный жук с чёрными точками — ___."
+correct_answer = "ჭიამაია"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka.forge_gaps_firefly_glows"
+text = "Вечером светится маленький жук — ___."
+correct_answer = "ციცინათელა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka.forge_gaps_horn_head"
+text = "На голове жука-носорога растёт твёрдый ___."
+correct_answer = "რქა"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka.forge_gaps_hammer_heavy"
+text = "Тяжёлая головка и рукоятка: это кузнечный ___."
+correct_answer = "ჩაქუჩი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka.forge_gaps_tongs_handles"
+text = "Две рукоятки соединены шарниром и захватывают металл: это ___."
+correct_answer = "მაშა"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka.forge_gaps_anvil_solid"
+text = "Массивный блок под ударами молота — ___."
+correct_answer = "გრდემლი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka.forge_gaps_forge_work"
+text = "Место, где кузнец куёт инструменты, — ___."
+correct_answer = "სამჭედლო"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka.forge_gaps_ladybug_aphids"
+text = "Тлю в саду часто поедает красная пятнистая ___."
+correct_answer = "ჭიამაია"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "ka.forge_gaps_firefly_lantern"
+text = "Собственный «фонарик» на брюшке есть у жука, который называется ___."
+correct_answer = "ციცინათელა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "ka.forge_gaps_horn_growth"
+text = "Крепкий вырост на голове, не похожий на тонкий усик, — ___."
+correct_answer = "რქა"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "ka.forge_gaps_hot_metal"
+text = "Металл нагрелся в пламени: теперь он ___."
+correct_answer = "ცხელი"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "ka.forge_gaps_cold_tool"
+text = "Инструмент долго лежал на морозе: теперь он ___."
+correct_answer = "ცივი"
+pronunciation = ExtResource("voice_8")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forge_gaps"
+title = "Слова в кузнице"
+tags = Array[int]([10, 4])
+description = "Вспоминай знакомые слова о жуках, инструментах и свойствах металла."
+instruction = "Заполни пропуск грузинским словом"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])

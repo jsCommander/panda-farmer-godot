@@ -75,6 +75,12 @@
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_math.tres" id="computer_math"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_quiz.tres" id="computer_quiz"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_gaps.tres" id="computer_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_nouns.tres" id="forge_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_adjectives.tres" id="forge_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_verbs.tres" id="forge_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_math.tres" id="forge_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_quiz.tres" id="forge_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_gaps.tres" id="forge_gaps"]
 
 [resource]
 script = ExtResource("course")
@@ -153,5 +159,11 @@ topics = Dictionary[String, ExtResource("topic")]({
 "computer_verbs": ExtResource("computer_verbs"),
 "computer_math": ExtResource("computer_math"),
 "computer_quiz": ExtResource("computer_quiz"),
-"computer_gaps": ExtResource("computer_gaps")
+"computer_gaps": ExtResource("computer_gaps"),
+"forge_nouns": ExtResource("forge_nouns"),
+"forge_adjectives": ExtResource("forge_adjectives"),
+"forge_verbs": ExtResource("forge_verbs"),
+"forge_math": ExtResource("forge_math"),
+"forge_quiz": ExtResource("forge_quiz"),
+"forge_gaps": ExtResource("forge_gaps")
 })

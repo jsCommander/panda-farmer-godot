@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hot_forge.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold_anvil.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_heavy_hammer.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_light_beetle.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_red_ladybug.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_small_firefly.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hard_horn.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_big_beetle.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold_tongs.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_heavy_anvil.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_small_hammer.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_big_forge.ogg" id="voice_11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_red_hammer.ogg" id="voice_12"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_light_tongs.ogg" id="voice_13"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hot_anvil.ogg" id="voice_14"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_small_horn.ogg" id="voice_15"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka.forge_phrases_hot_forge"
+text = "горячая кузница"
+correct_answer = "ცხელი სამჭედლო"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka.forge_phrases_cold_anvil"
+text = "холодная наковальня"
+correct_answer = "ცივი გრდემლი"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka.forge_phrases_heavy_hammer"
+text = "тяжёлый молот"
+correct_answer = "მძიმე ჩაქუჩი"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka.forge_phrases_light_beetle"
+text = "лёгкий жук"
+correct_answer = "მსუბუქი ხოჭო"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka.forge_phrases_red_ladybug"
+text = "красная божья коровка"
+correct_answer = "წითელი ჭიამაია"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka.forge_phrases_small_firefly"
+text = "маленький светляк"
+correct_answer = "პატარა ციცინათელა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka.forge_phrases_hard_horn"
+text = "твёрдый рог"
+correct_answer = "მყარი რქა"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka.forge_phrases_big_beetle"
+text = "большой жук"
+correct_answer = "დიდი ხოჭო"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka.forge_phrases_cold_tongs"
+text = "холодные клещи"
+correct_answer = "ცივი მაშა"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka.forge_phrases_heavy_anvil"
+text = "тяжёлая наковальня"
+correct_answer = "მძიმე გრდემლი"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka.forge_phrases_small_hammer"
+text = "маленький молот"
+correct_answer = "პატარა ჩაქუჩი"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka.forge_phrases_big_forge"
+text = "большая кузница"
+correct_answer = "დიდი სამჭედლო"
+pronunciation = ExtResource("voice_11")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "ka.forge_phrases_red_hammer"
+text = "красный молот"
+correct_answer = "წითელი ჩაქუჩი"
+pronunciation = ExtResource("voice_12")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "ka.forge_phrases_light_tongs"
+text = "лёгкие клещи"
+correct_answer = "მსუბუქი მაშა"
+pronunciation = ExtResource("voice_13")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "ka.forge_phrases_hot_anvil"
+text = "горячая наковальня"
+correct_answer = "ცხელი გრდემლი"
+pronunciation = ExtResource("voice_14")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "ka.forge_phrases_small_horn"
+text = "маленький рог"
+correct_answer = "პატარა რქა"
+pronunciation = ExtResource("voice_15")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forge_phrases"
+title = "Кузница: знакомые сочетания"
+tags = Array[int]([10])
+description = "Соединяй знакомые признаки и названия в короткие грузинские сочетания."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])

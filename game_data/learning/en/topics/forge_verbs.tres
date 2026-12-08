@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_forge.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_strike.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_heat.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_cool.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_melt.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_hold.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_squeeze.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_to_repair.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "forge_verbs_forge"
+text = "ковать"
+correct_answer = "forge"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "forge_verbs_strike"
+text = "ударять"
+correct_answer = "strike"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "forge_verbs_heat"
+text = "нагревать"
+correct_answer = "heat"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "forge_verbs_cool"
+text = "охлаждать"
+correct_answer = "cool"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "forge_verbs_melt"
+text = "плавиться"
+correct_answer = "melt"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "forge_verbs_hold"
+text = "держать"
+correct_answer = "hold"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "forge_verbs_squeeze"
+text = "сжимать"
+correct_answer = "squeeze"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "forge_verbs_repair"
+text = "чинить"
+correct_answer = "repair"
+pronunciation = ExtResource("voice_7")
+
+[resource]
+script = ExtResource("topic")
+id = "forge_verbs"
+title = "Что делает кузнец?"
+tags = Array[int]([0, 3])
+description = "Слова о жуках, металле и работе в кузнице."
+instruction = "Переведи слово на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

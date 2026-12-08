@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_hammer.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_tongs.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_anvil.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_forge.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_ladybug.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_firefly.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_horn.ogg" id="voice_6"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "forge_quiz_hammer_strikes"
+text = "Каким инструментом кузнец наносит удары по заготовке?"
+correct_answer = "hammer"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "forge_quiz_tongs_hot_metal"
+text = "Чем кузнец удерживает раскалённую заготовку, не касаясь её руками?"
+correct_answer = "tongs"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "forge_quiz_anvil_support"
+text = "На какой тяжёлой металлической опоре кузнец куёт заготовку?"
+correct_answer = "anvil"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "forge_quiz_forge_workshop"
+text = "Как называется мастерская, где кузнец работает с нагретым металлом?"
+correct_answer = "forge"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "forge_quiz_ladybug_spots"
+text = "Как называется небольшой красный жук с чёрными точками?"
+correct_answer = "ladybug"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "forge_quiz_firefly_light"
+text = "У какого жука светится часть брюшка?"
+correct_answer = "firefly"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "forge_quiz_rhino_horn"
+text = "Как называется твёрдый вырост на голове жука-носорога?"
+correct_answer = "horn"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "forge_quiz_hammer_handle"
+text = "У какого ударного инструмента есть тяжёлая головка и рукоятка?"
+correct_answer = "hammer"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "forge_quiz_tongs_jaws"
+text = "У какого инструмента две рукоятки и губки для захвата горячего металла?"
+correct_answer = "tongs"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "forge_quiz_anvil_block"
+text = "Как называется массивный металлический блок под кузнечным молотом?"
+correct_answer = "anvil"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "forge_quiz_forge_place"
+text = "Куда кузнец приходит ковать инструменты: как называется его мастерская?"
+correct_answer = "forge"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "forge_quiz_ladybug_garden"
+text = "Как называется красный пятнистый жук, который часто поедает тлю?"
+correct_answer = "ladybug"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "forge_quiz_firefly_evening"
+text = "Как называется жук, заметный вечером благодаря собственному свету?"
+correct_answer = "firefly"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "forge_quiz_horn_not_antenna"
+text = "Как называется крепкий вырост жука-носорога, а не его тонкий усик?"
+correct_answer = "horn"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "forge_quiz_tongs_safety"
+text = "Каким инструментом берут раскалённую заготовку вместо голых рук?"
+correct_answer = "tongs"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "forge_quiz_anvil_under_work"
+text = "Что кузнец ставит под заготовку, чтобы удар молота пришёлся на твёрдую опору?"
+correct_answer = "anvil"
+pronunciation = ExtResource("voice_2")
+
+[resource]
+script = ExtResource("topic")
+id = "forge_quiz"
+title = "Жуки и кузница: викторина"
+tags = Array[int]([0, 7, 8])
+description = "Вспоминай названия жуков, инструменты кузнеца и безопасную работу с горячим металлом."
+instruction = "Выбери ответ на английском"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])

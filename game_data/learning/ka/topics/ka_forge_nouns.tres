@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_beetle.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_ladybug.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_firefly.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_horn.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_hammer.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_tongs.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_anvil.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_forge.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka.forge_nouns_beetle"
+text = "жук"
+correct_answer = "ხოჭო"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka.forge_nouns_ladybug"
+text = "божья коровка"
+correct_answer = "ჭიამაია"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka.forge_nouns_firefly"
+text = "светляк"
+correct_answer = "ციცინათელა"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka.forge_nouns_horn"
+text = "рог"
+correct_answer = "რქა"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka.forge_nouns_hammer"
+text = "молот"
+correct_answer = "ჩაქუჩი"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka.forge_nouns_tongs"
+text = "клещи"
+correct_answer = "მაშა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka.forge_nouns_anvil"
+text = "наковальня"
+correct_answer = "გრდემლი"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka.forge_nouns_forge"
+text = "кузница"
+correct_answer = "სამჭედლო"
+pronunciation = ExtResource("voice_7")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_forge_nouns"
+title = "Жуки и кузнечные инструменты"
+tags = Array[int]([10, 1])
+description = "Слова о жуках, металле и работе в кузнице."
+instruction = "Переведи слово на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

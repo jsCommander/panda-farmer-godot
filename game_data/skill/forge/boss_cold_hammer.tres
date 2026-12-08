@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/rivet_strike.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/forge/boss_hammer_hit.tres" id="effect_0"]
+
+[resource]
+script = ExtResource("data")
+id = "forge_boss_cold_hammer"
+display_name = "Молот хозяйки"
+description = "Хозяйка горна проверяет противника тяжёлым молотом."
+icon_texture = ExtResource("art")
+effect_type = 11
+ranged = false
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_0")])
+hit_scene = ExtResource("particles")
+hit_texture = ExtResource("particle")

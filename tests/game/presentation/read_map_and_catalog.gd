@@ -278,7 +278,9 @@ func _run() -> void:
 			await story.open_map()
 			var forest: MapIsland = story.map_canvas.get_node("Forest") as MapIsland
 			var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			var final_island: MapIsland = story.map_canvas.get_node("Computer") as MapIsland
+			var final_zone: ZoneData = DR.campaign.zones[-1]
+			var final_level: CampaignLevelData = final_zone.levels[-1]
+			var final_island: MapIsland = story.map_canvas.island_for_zone(final_zone.id)
 			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 			tests.check(story.marker("forest_boss").state == Constants.LevelState.COMPLETED
@@ -312,14 +314,14 @@ func _run() -> void:
 				and sea.get_global_rect().has_point(to_world * visible.position)
 				and sea.get_global_rect().has_point(to_world * visible.end),
 				"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
-			await story.select_level("computer_boss")
-			tests.check(PD.selected_level_id == "computer_boss" and PD.campaign.last_level_id == "computer_boss"
-				and story.map_ui.level_card.level_title.text == DR.level_by_id("computer_boss").display_name,
+			await story.select_level(final_level.id)
+			tests.check(PD.selected_level_id == final_level.id and PD.campaign.last_level_id == final_level.id
+				and story.map_ui.level_card.level_title.text == final_level.display_name,
 				"The final island remains selectable after a long horizontal scroll")
 			await story.click(story.map_ui.level_card.close_button)
-			await story.capture("map-computer-arrival")
+			await story.capture("map-final-arrival")
 			await _pan_map_to(final_island.get_global_rect().get_center())
-			await story.capture("map-computer-overview")
+			await story.capture("map-final-overview")
 		)
 
 		await tests.it("follows the authored sea route in both directions", func() -> void:

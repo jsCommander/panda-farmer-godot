@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirty.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_forty.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_fifty.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixty.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_seventy.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_eighty.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_ninety.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty_four.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirty_six.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_forty_eight.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixty_three.ogg" id="voice_11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixteen.ogg" id="voice_12"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirteen.ogg" id="voice_13"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_fourteen.ogg" id="voice_14"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_eleven.ogg" id="voice_15"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "forge_math_ten_times_2"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 2 одинаковых коробках?"
+correct_answer = "20"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "forge_math_ten_times_3"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 3 одинаковых коробках?"
+correct_answer = "30"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "forge_math_ten_times_4"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 4 одинаковых коробках?"
+correct_answer = "40"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "forge_math_ten_times_5"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 5 одинаковых коробках?"
+correct_answer = "50"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "forge_math_ten_times_6"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 6 одинаковых коробках?"
+correct_answer = "60"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "forge_math_ten_times_7"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 7 одинаковых коробках?"
+correct_answer = "70"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "forge_math_ten_times_8"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 8 одинаковых коробках?"
+correct_answer = "80"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "forge_math_ten_times_9"
+text = "Жук-кузнец кладёт по 10 гвоздей в коробку. Сколько гвоздей в 9 одинаковых коробках?"
+correct_answer = "90"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "forge_math_eight_times_three"
+text = "В трёх ящиках лежит по 8 заготовок. Сколько заготовок всего?"
+correct_answer = "24"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "forge_math_nine_times_four"
+text = "В четырёх связках по 9 прутьев. Сколько прутьев всего?"
+correct_answer = "36"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "forge_math_eight_times_six"
+text = "На шести полках стоит по 8 молотов. Сколько молотов всего?"
+correct_answer = "48"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "forge_math_nine_times_seven"
+text = "В семи коробках по 9 заклёпок. Сколько заклёпок всего?"
+correct_answer = "63"
+pronunciation = ExtResource("voice_11")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "forge_math_nine_plus_seven"
+text = "У кузнеца было 9 гвоздей. Он сделал ещё 7. Сколько гвоздей стало?"
+correct_answer = "16"
+pronunciation = ExtResource("voice_12")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "forge_math_eighteen_minus_five"
+text = "В ящике было 18 заготовок. Кузнец взял 5. Сколько осталось?"
+correct_answer = "13"
+pronunciation = ExtResource("voice_13")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "forge_math_eight_plus_six"
+text = "Светляк принёс 8 угольков, затем ещё 6. Сколько угольков он принёс?"
+correct_answer = "14"
+pronunciation = ExtResource("voice_14")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "forge_math_twenty_minus_nine"
+text = "У мастера было 20 заклёпок. Он использовал 9. Сколько осталось?"
+correct_answer = "11"
+pronunciation = ExtResource("voice_15")
+
+[resource]
+script = ExtResource("topic")
+id = "forge_math"
+title = "Считаем в кузнице"
+tags = Array[int]([5, 6])
+description = "Таблица умножения на десять, повторение знакомых таблиц, сложение и вычитание."
+instruction = "Реши задачу"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])
