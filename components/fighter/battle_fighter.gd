@@ -313,6 +313,7 @@ func impact_damage(data: DamageTextData, duration: float) -> void:
 
 func reset_effects() -> void:
 	_cancel_effects()
+	status_effects.clear()
 
 
 func set_formation(point: Vector2) -> void:

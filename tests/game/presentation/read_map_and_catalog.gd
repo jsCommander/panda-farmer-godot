@@ -358,6 +358,26 @@ func _run() -> void:
 				path.reverse()
 		)
 
+		await tests.it("scrolls equipment skills pets and enemies directly on their tiles", func() -> void:
+			await story.open_map()
+			await story.open_shop()
+			await _check_catalog_scroll(story.shop.catalog_scroll, "Equipment")
+			var tabs: TabBar = (story.shop.get_node("%Tabs") as TabContainer).get_tab_bar()
+			await story.click_at(tabs.get_global_transform_with_canvas() * tabs.get_tab_rect(1).get_center())
+			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await _check_catalog_scroll(loadout.catalog_scroll, "Skills")
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+			await _check_catalog_scroll(loadout.catalog_scroll, "Pets")
+			await story.capture("pet-catalog-after-swipe")
+			await story.close_shop()
+			await story.click(story.map_ui.codex_button)
+			var codex: BaseDialog = story.map.dialog_manager.current_dialog
+			if not tests.check(codex != null and codex.has_node("%Catalog"), "Enemy codex opens"):
+				return
+			await _check_catalog_scroll(codex.get_node("%Catalog") as ScrollContainer, "Enemies")
+		)
+
 		await tests.it("shows rarity consistently in catalog details and combat", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			PD.campaign.owned_item_ids.append("rootbreaker")
@@ -1119,6 +1139,76 @@ func _run() -> void:
 		)
 	)
 	await tests.finish()
+
+
+func _check_catalog_scroll(scroll: ScrollContainer, catalog: String) -> void:
+	scroll.scroll_vertical = 0
+	await story.frames()
+	var viewport_rect: Rect2 = scroll.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, scroll.size)
+	var tile: CatalogTile
+	var point: Vector2
+	for node: Node in scroll.find_children("*", "Button", true, false):
+		var candidate: CatalogTile = node as CatalogTile
+		if candidate == null or not candidate.is_visible_in_tree() or candidate.button_pressed:
+			continue
+		var center: Vector2 = candidate.get_global_transform_with_canvas() * (candidate.size * 0.5)
+		if viewport_rect.grow(-8.0).has_point(center):
+			tile = candidate
+			point = center
+			break
+	if not tests.check(tile != null and scroll.get_v_scroll_bar().max_value > scroll.get_v_scroll_bar().page,
+			catalog + " has an unselected visible tile and more content below"):
+		return
+	var viewport: Viewport = get_viewport()
+	var wheel: InputEventMouseButton = InputEventMouseButton.new()
+	wheel.position = point
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	wheel.pressed = true
+	viewport.push_input(wheel, true)
+	var wheel_release: InputEventMouseButton = wheel.duplicate() as InputEventMouseButton
+	wheel_release.pressed = false
+	viewport.push_input(wheel_release, true)
+	tests.check(scroll.scroll_vertical > 0, catalog + " scrolls with the wheel over the tile")
+	scroll.scroll_vertical = 0
+	await story.frames()
+
+	var pan: InputEventPanGesture = InputEventPanGesture.new()
+	pan.position = point
+	pan.delta = Vector2(0, 2)
+	viewport.push_input(pan, true)
+	tests.check(scroll.scroll_vertical > 0, catalog + " scrolls with a trackpad gesture over the tile")
+	scroll.scroll_vertical = 0
+	await story.frames()
+
+	# This engine scrolls touch lists via the emulated mouse events emitted on mobile.
+	var emulate_touch: bool = Input.emulate_touch_from_mouse
+	Input.emulate_touch_from_mouse = true
+	var hover: InputEventMouseMotion = InputEventMouseMotion.new()
+	hover.position = point
+	viewport.push_input(hover, true)
+	var press_tile: InputEventMouseButton = InputEventMouseButton.new()
+	press_tile.button_index = MOUSE_BUTTON_LEFT
+	press_tile.position = point
+	press_tile.pressed = true
+	viewport.push_input(press_tile, true)
+	var drag: InputEventMouseMotion = InputEventMouseMotion.new()
+	drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+	drag.relative = Vector2(0, -minf(72.0, point.y - viewport_rect.position.y - 4.0))
+	drag.position = point + drag.relative
+	viewport.push_input(drag, true)
+	var release: InputEventMouseButton = InputEventMouseButton.new()
+	release.button_index = MOUSE_BUTTON_LEFT
+	release.position = drag.position
+	viewport.push_input(release, true)
+	Input.emulate_touch_from_mouse = emulate_touch
+	await story.frames()
+	tests.check(scroll.scroll_vertical > 0, catalog + " can start a swipe on a tile")
+	tests.check(not tile.button_pressed, catalog + " does not select a tile when swiping")
+
+	scroll.scroll_vertical = 0
+	await story.frames()
+	await story.click_at(point)
+	tests.check(tile.button_pressed, catalog + " still selects the tile on a tap")
 
 
 func _pan_map_to(point: Vector2) -> void:

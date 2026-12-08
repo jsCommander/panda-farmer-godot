@@ -55,6 +55,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 496)
 layout_mode = 2
 size_flags_vertical = 3
+scroll_deadzone = 8
 horizontal_scroll_mode = 0
 
 [node name="Features" type="GridContainer" parent="Margin/Panel/Content/Scroll"]
@@ -78,6 +79,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 1
 text = "Сбросить прогресс"
 
 [node name="ResourceDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
@@ -92,6 +94,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 1
 text = "Выдать ресурсы"
 
 [node name="ResetPurchasesDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
@@ -107,6 +110,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 1
 text = "Сбросить покупки"
 
 [node name="RevealCodexDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
@@ -122,6 +126,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 1
 text = "Открыть весь кодекс"
 
 [node name="ResetCodexDescription" type="Label" parent="Margin/Panel/Content/Scroll/Features"]
@@ -137,6 +142,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 1
 text = "Сбросить кодекс"
 
 [node name="Feedback" type="Label" parent="Margin/Panel/Content"]

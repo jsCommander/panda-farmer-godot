@@ -759,7 +759,8 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 
 func _show_statuses() -> void:
 	var actor: BattleCombatantState = _view.player
-	player.show_statuses(actor.shield_amount(false), 0, actor.status_turns(SkillEffectData.Kind.REFLECT, false),
+	player.show_statuses(actor.shield_amount(false), actor.status_turns(SkillEffectData.Kind.FREEZE, false),
+		actor.status_turns(SkillEffectData.Kind.REFLECT, false),
 		actor.status_turns(SkillEffectData.Kind.BURN, false), actor.status_turns(SkillEffectData.Kind.POISON, false), actor.shield_capacity(false))
 	player.show_timed_statuses(actor.timed_statuses())
 	if actor.pet != null:
@@ -771,7 +772,7 @@ func _show_statuses() -> void:
 		var enemy: BattleCombatantState = _view.enemies[slot]
 		if enemy.data == null:
 			continue
-		enemies[slot].show_statuses(enemy.shield_amount(false), actor.status_turns(SkillEffectData.Kind.FREEZE, false),
+		enemies[slot].show_statuses(enemy.shield_amount(false), enemy.status_turns(SkillEffectData.Kind.FREEZE, false),
 			enemy.status_turns(SkillEffectData.Kind.REFLECT, false), enemy.status_turns(SkillEffectData.Kind.BURN, false),
 			enemy.status_turns(SkillEffectData.Kind.POISON, false), enemy.shield_capacity(false))
 		enemies[slot].show_timed_statuses(enemy.timed_statuses())

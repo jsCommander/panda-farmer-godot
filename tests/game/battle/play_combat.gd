@@ -763,6 +763,41 @@ func _run() -> void:
 				"Later ordinary player attacks have no poison damage")
 		)
 
+		await tests.it("restarts with clean enemies after applying debuffs", func() -> void:
+			PD.player.skill_slot("attack").threshold = 1
+			PD.player.skill_slot("attack").skill = StorySkills.skill("fixture_restart_debuffs", [
+				StorySkills.damage(1.0, SkillEffectData.Kind.POISON, 4),
+				StorySkills.effect(SkillEffectData.Kind.FREEZE, 2, SkillEffectData.Target.SELF)])
+			await story.start_battle(StoryBattle.level([
+				StoryBattle.wave([StoryBattle.enemy(10)]), StoryBattle.wave([StoryBattle.enemy(20)])]))
+			await story.answer()
+			await story.use_skill("attack")
+			var enemy: BattleFighter = story.battle.enemies[0]
+			var ice: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+			tests.check(enemy.status_effects.is_visible_in_tree()
+				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.POISON) == 4,
+				"The first enemy is visibly poisoned before restarting")
+			tests.check(_player_status_badge(ice) != null and _status_badge(enemy, ice) == null,
+				"The panda's protective freeze is shown on the panda, not on the enemy")
+			await story.click(story.battle_ui.menu_button)
+			var pause: BaseDialog = story.battle.dialog_manager.current_dialog
+			if not tests.check(pause != null, "Pause menu opens in the middle of the poisoned round"):
+				return
+			await story.click(pause.get_node("%RestartButton") as Button)
+			await story.battle_idle()
+			tests.check(story.battle.wave_index == 0 and story.battle.enemy_health[0] == 10
+				and not story.battle.enemies[0].status_effects.is_visible_in_tree() and _player_status_badge(ice) == null,
+				"The restarted wave shows full HP and no badges carried from the previous attempt")
+			await story.answer()
+			tests.check(story.battle.wave_index == 0 and story.battle.enemy_health[0] == 5,
+				"The first hit after restart does not also trigger the discarded poison")
+			await story.answer()
+			tests.check(story.battle.wave_index == 1 and story.battle.enemy_health[0] == 20
+				and not story.battle.enemies[0].status_effects.is_visible_in_tree(),
+				"The following wave also starts with a clean enemy")
+			await story.capture("restart-clears-enemy-debuffs")
+		)
+
 		await tests.it("cancels playback when restarting through the pause menu", func() -> void:
 			await story.start_battle(StoryBattle.training())
 			var attempt: BattleSimulation = story.battle.simulation
