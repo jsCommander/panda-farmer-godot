@@ -145,18 +145,23 @@ func _run() -> void:
 			var player: PlayerData = PlayerData.new()
 			player.question_progress = {"pear": _history(10, 10, 50), "plum": _history(10, 10, 50)}
 			var first: QuestionPicker = QuestionPicker.new(_pool(first_topic), player.learning_snapshot(), false, _rng())
-			tests.check(first.get_next_question().question.id == "apple", "The first topic offers its untested apple question")
+			for index: int in first_topic.questions.size():
+				if first.get_next_question().question.id == "apple":
+					break
 			first.record_answer(true, 100)
 			tests.check(not player.question_progress.has("apple") and player.topic_last_practiced_at.is_empty(),
 				"The picker owns the only changing history until its result is applied")
 			player.set_learning_progress(first.get_progress())
 			var second: QuestionPicker = QuestionPicker.new(_pool(second_topic), player.learning_snapshot(), false, _rng())
-			tests.check(second.get_next_question().question.id == "apple", "The second topic prefers the shared question with fewer answers")
+			for index: int in second_topic.questions.size():
+				if second.get_next_question().question.id == "apple":
+					break
 			second.record_answer(false, 200)
 			player.set_learning_progress(second.get_progress())
 			tests.check(first_topic.questions[0] != second_topic.questions[2]
 				and player.question_progress.size() == 3 and player.question_progress["apple"].shown_count == 2
 				and player.question_progress["apple"].correct_count == 1
+				and player.question_progress["apple"].correct_streak == 0
 				and player.question_progress["apple"].last_checked_at == 200,
 				"Distinct embedded questions with the same ID update one shared history")
 			tests.check(player.topic_last_practiced_at == {"fruit": 100, "food": 200},
@@ -165,6 +170,7 @@ func _run() -> void:
 			player.set_learning_progress(second.get_progress())
 			tests.check(player.question_progress["apple"].shown_count == 2
 				and player.question_progress["apple"].correct_count == 1
+				and player.question_progress["apple"].correct_streak == 0
 				and player.question_progress["apple"].last_checked_at == 200
 				and player.topic_last_practiced_at["food"] == 300,
 				"Retrying the current question is practice, not another knowledge check")
@@ -191,7 +197,8 @@ func _run() -> void:
 			picker.record_answer(true, 500)
 			picker.record_answer(true, 600)
 			history = picker.get_progress().question_progress[correct]
-			tests.check(history.shown_count == 1 and history.correct_count == 1 and history.last_checked_at == 500,
+			tests.check(history.shown_count == 1 and history.correct_count == 1 and history.correct_streak == 1
+				and history.last_checked_at == 500,
 				"The picker records the first answer once, even if called again")
 		)
 
@@ -212,44 +219,46 @@ func _run() -> void:
 
 	)
 	await tests.describe("Question selection", func() -> void:
-		await tests.it("offers unseen questions before repeated practice", func() -> void:
-			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum"])
-			var progress: Dictionary[String, QuestionProgress] = {"apple": _history(10, 0, 100)}
+		await tests.it("finishes the lesson pool in shuffled batches regardless of answers", func() -> void:
+			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum", "cherry", "peach"])
+			var progress: Dictionary[String, QuestionProgress] = {
+				"apple": _history(10, 0, 100), "pear": _history(10, 10, 100)}
 			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {"question_progress": progress}, false, _rng())
-			var first: LearningQuestion = picker.get_next_question().question
-			picker.record_answer(true, 101)
-			var second: LearningQuestion = picker.get_next_question().question
-			tests.check(first.id != "apple" and second.id != "apple" and second != first,
-				"Both unseen questions are offered before a previously missed question")
-			tests.check(progress.size() == 1 and progress["apple"].shown_count == 10,
+			var fresh: QuestionPicker = QuestionPicker.new(_pool(topic), {}, false, _rng())
+			var previous: String = ""
+			for cycle: int in 2:
+				var seen: Dictionary[String, bool] = {}
+				for draw: int in topic.questions.size():
+					var id: String = picker.get_next_question().question.id
+					tests.check(id == fresh.get_next_question().question.id,
+						"Different histories and answers do not change the order for the same shuffle")
+					tests.check(not seen.has(id) and id != previous,
+						"The next batch uses unshown questions, including the last two in a five-question pool")
+					seen[id] = true
+					previous = id
+					picker.record_answer(false, 101)
+					picker.record_answer(true, 101)
+					fresh.record_answer(true, 101)
+			tests.check(progress.size() == 2 and progress["apple"].shown_count == 10,
 				"Question selection and local answers do not mutate player-owned progress")
-			var previous: String = second.id
-			var repeated: bool = false
-			for index: int in 200:
-				var question: LearningQuestion = picker.get_next_question().question
-				repeated = repeated or question.id == previous
-				picker.record_answer(true, 102 + index)
-				previous = question.id
-			tests.check(not repeated, "A question never immediately repeats while another is available")
 		)
 
-		await tests.it("weights practice toward questions needing reinforcement", func() -> void:
-			var topic: LearningTopic = _topic("fruit", ["weak", "confident", "perfect"])
+		await tests.it("shuffles the whole boss pool in each bag regardless of history", func() -> void:
+			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum", "cherry"])
 			var progress: Dictionary[String, QuestionProgress] = {
-				"weak": _history(10, 2, 100), "confident": _history(10, 8, 100), "perfect": _history(10, 10, 100)}
-			var weak: int = 0
-			var perfect: int = 0
-			var rng: RandomNumberGenerator = _rng()
-			for sample: int in 5000:
-				var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {"question_progress": progress}, false, rng)
-				var question: LearningQuestion = picker.get_next_question().question
-				weak += int(question.id == "weak")
-				perfect += int(question.id == "perfect")
-			tests.check(weak > 3800 and weak < 4150 and perfect > 15 and perfect < 90,
-				"Weights 80, 20 and 1 favor mistakes and still allow a perfect question to return")
-			progress = {"weak": _history(10, 8, 100), "confident": _history(5, 4, 100), "perfect": _history(20, 16, 100)}
-			var tied: QuestionPicker = QuestionPicker.new(_pool(topic), {"question_progress": progress}, false, _rng())
-			tests.check(tied.get_next_question().question.id == "confident", "Equal percentages favor the question with fewer answered appearances")
+				"apple": _history(100, 0, 100), "pear": _history(100, 0, 100),
+				"plum": _history(100, 100, 100), "cherry": _history(100, 100, 100)}
+			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {"question_progress": progress}, true, _rng())
+			var previous: String = ""
+			for cycle: int in 3:
+				var seen: Dictionary[String, bool] = {}
+				for draw: int in topic.questions.size():
+					var id: String = picker.get_next_question().question.id
+					tests.check(not seen.has(id) and id != previous,
+						"A boss shows each question once per bag and does not immediately repeat across bags")
+					seen[id] = true
+					previous = id
+					picker.record_answer(id in ["plum", "cherry"], 101)
 		)
 
 		await tests.it("mixes boss questions and builds their options", func() -> void:
@@ -324,7 +333,7 @@ func _run() -> void:
 			topic.questions[2].correct_answer = "4"
 			topic.questions[3].text = "3 + 3"
 			topic.questions[3].correct_answer = "6"
-			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {}, false, _rng())
+			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {}, true, _rng())
 			var seen: Dictionary[String, bool] = {}
 			var valid: bool = true
 			for index: int in 4:
@@ -336,7 +345,7 @@ func _run() -> void:
 				picker.record_answer(result.question.id != "difference_five", 100 + index)
 			var progress: Dictionary = picker.get_progress().question_progress
 			tests.check(valid and seen.size() == 4 and progress.size() == 4,
-				"Every unseen example is selected once and its three displayed numeric options stay distinct")
+				"Each example in the bag keeps three distinct displayed numeric options")
 			tests.check(progress.sum_five.shown_count == 1 and progress.sum_five.correct_count == 1
 				and progress.difference_five.shown_count == 1 and progress.difference_five.correct_count == 0,
 				"Equal results never merge the answer history of different arithmetic question IDs")

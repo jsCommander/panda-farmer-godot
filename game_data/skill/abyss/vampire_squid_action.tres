@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/acid.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/squid_hit.tres" id="effect_0"]
+
+[resource]
+script = ExtResource("data")
+id = "abyss_vampire_squid_action"
+display_name = "Взмах перепонки"
+description = "Кальмар раскрывает перепонку и обдаёт противника холодной водой."
+icon_texture = ExtResource("icon")
+effect_type = 11
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("effect_0")])
+hit_scene = ExtResource("scene")
+hit_texture = ExtResource("particle")

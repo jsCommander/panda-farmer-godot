@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_deep.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_light.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_darkness.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_fish.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_jellyfish.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_spider.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_squid.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_fin.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_cold.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_deep_adj.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_long.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_red.ogg" id="voice_11"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_deep"
+text = "Расстояние от поверхности воды до дна — это ___."
+correct_answer = "სიღრმე"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_light"
+text = "В тёмной воде приманка удильщика даёт ___."
+correct_answer = "სინათლე"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_darkness"
+text = "Там, где солнечные лучи исчезают, царит ___."
+correct_answer = "სიბნელე"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_fish"
+text = "Удильщик дышит жабрами: это ___."
+correct_answer = "თევზი"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_jellyfish"
+text = "В воде плывёт мягкий купол со щупальцами — ___."
+correct_answer = "მედუზა"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_spider"
+text = "По дну шагает морской ___ на тонких суставчатых ногах."
+correct_answer = "ობობა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_squid"
+text = "___-вампир раскрывает перепонку между своими руками."
+correct_answer = "კალმარი"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_fin"
+text = "Чтобы повернуть, рыба двигает частью тела, которая называется ___."
+correct_answer = "ფარფლი"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_cold"
+text = "Вдали от горячего источника придонная вода обычно ___."
+correct_answer = "ცივი"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_deep_adj"
+text = "Какой разлом уходит далеко вниз? Он ___."
+correct_answer = "ღრმა"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_long"
+text = "Плавник вытянут от головы к хвосту: он ___."
+correct_answer = "გრძელი"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka_abyss_gaps_red"
+text = "Какого цвета купол медузы на острове, если он похож на спелую вишню? Он ___."
+correct_answer = "წითელი"
+pronunciation = ExtResource("voice_11")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_abyss_gaps"
+title = "Слова из глубины"
+tags = Array[int]([10, 4])
+description = "Подставляй знакомые слова о глубине в короткие описания."
+instruction = "Заполни пропуск грузинским словом"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11")])

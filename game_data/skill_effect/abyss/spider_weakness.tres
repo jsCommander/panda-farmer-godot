@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+id = "abyss_spider_weakness"
+display_name = "Открытая брешь"
+kind = 9
+modified_stat = 4
+stat_change_fraction = 0.2
+duration = 2

@@ -141,10 +141,10 @@ func _run() -> void:
 			tests.check(not card.disabled and story.battle.enemy_health.slice(0, 3) == [15, 50, 50],
 				"Five consecutive real answers charge the starter ultimate without buying or unlocking anything")
 			await story.use_skill("ultimate")
-			tests.check(story.battle.enemy_health.slice(0, 3) == [11, 46, 46]
+			tests.check(story.battle.enemy_health.slice(0, 3) == [9, 44, 44]
 				and story.battle.charges[card.slot] == 0 and card.disabled
 				and story.battle.turns == 5 and PD.player.money == 0,
-				"The free ultimate deals one four-damage physical hit to each enemy, spends its charge and does not answer or spend coins")
+				"The free ultimate deals one six-damage physical hit to each enemy, spends its charge and does not answer or spend coins")
 			var state: BattleSimulationState = story.battle.simulation.snapshot()
 			tests.check(state.player.statuses.is_empty() and state.enemies.slice(0, 3).all(
 				func(enemy: BattleCombatantState) -> bool: return enemy.statuses.is_empty()),

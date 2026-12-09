@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+id = "abyss_pet_empower"
+display_name = "Свет маяка"
+kind = 9
+target = 5
+modified_stat = 2
+modifier_sign = 1
+stat_change_fraction = 0.4
+duration = 4

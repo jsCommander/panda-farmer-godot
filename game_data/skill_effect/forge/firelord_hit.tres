@@ -7,6 +7,6 @@ script = ExtResource("data")
 id = "forge_firelord_hit"
 display_name = "Удар пламенем"
 target = 1
-damage_multiplier = 5.0
+damage_multiplier = 4.0
 damage_type = 1
 damage_symbol = 5

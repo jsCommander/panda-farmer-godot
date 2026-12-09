@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty_one.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirty_six.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_forty_eight.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixty_three.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_fifty.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixty.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_seventy.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_eighty.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty_four.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirty.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_twenty.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_sixteen.ogg" id="voice_11"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_thirteen.ogg" id="voice_12"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_fourteen.ogg" id="voice_13"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_eleven.ogg" id="voice_14"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "abyss_math_feet"
+text = "У каждого из трёх изоподов по 7 пар ног. Сколько пар ног у них вместе?"
+correct_answer = "21"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "abyss_math_lamps"
+text = "На каждой из 4 станций по 9 ламп. Сколько ламп всего?"
+correct_answer = "36"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "abyss_math_tracks"
+text = "Морской паук оставил по 8 следов на каждой из 6 площадок. Сколько следов всего?"
+correct_answer = "48"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "abyss_math_eggs"
+text = "В каждом из 7 отсеков по 9 икринок. Сколько икринок в отсеках?"
+correct_answer = "63"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "abyss_math_samples"
+text = "Робот собрал по 10 проб на 5 участках дна. Сколько проб он собрал?"
+correct_answer = "50"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "abyss_math_stones"
+text = "В каждом из 6 отсеков по 10 камешков. Сколько камешков там всего?"
+correct_answer = "60"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "abyss_math_lines"
+text = "На каждой из 7 панелей светятся по 10 полосок. Сколько полосок светится?"
+correct_answer = "70"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "abyss_math_frames"
+text = "Камера сделала по 10 кадров в 8 местах. Сколько кадров она сделала?"
+correct_answer = "80"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "abyss_math_plate"
+text = "Робот посетил 3 скалы и у каждой нашёл 8 раковин. Сколько раковин он нашёл?"
+correct_answer = "24"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "abyss_math_rock"
+text = "На каждой из 5 скал по 6 трещин. Сколько трещин на этих скалах?"
+correct_answer = "30"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "abyss_math_case"
+text = "В каждом из 5 ящиков по 4 фонаря. Сколько фонарей в ящиках?"
+correct_answer = "20"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "abyss_math_beam"
+text = "По 4 огонька светятся на каждой из 4 стенок. Сколько огоньков светится?"
+correct_answer = "16"
+pronunciation = ExtResource("voice_11")
+
+[sub_resource type="Resource" id="q_12"]
+script = ExtResource("question")
+id = "abyss_math_coins"
+text = "Панда нашла 9 жетонов, а потом ещё 7. Сколько жетонов у неё стало?"
+correct_answer = "16"
+pronunciation = ExtResource("voice_11")
+
+[sub_resource type="Resource" id="q_13"]
+script = ExtResource("question")
+id = "abyss_math_drop"
+text = "Из 18 отснятых кадров удалили 5. Сколько кадров осталось?"
+correct_answer = "13"
+pronunciation = ExtResource("voice_12")
+
+[sub_resource type="Resource" id="q_14"]
+script = ExtResource("question")
+id = "abyss_math_shell"
+text = "В одном углу было 8 пустых раковин, а в другом — 6. Сколько их было всего?"
+correct_answer = "14"
+pronunciation = ExtResource("voice_13")
+
+[sub_resource type="Resource" id="q_15"]
+script = ExtResource("question")
+id = "abyss_math_bait"
+text = "На складе было 20 ламп. Унесли 9. Сколько ламп осталось?"
+correct_answer = "11"
+pronunciation = ExtResource("voice_14")
+
+[resource]
+script = ExtResource("topic")
+id = "abyss_math"
+title = "Считаем на глубине"
+tags = Array[int]([5, 6])
+description = "Считай фонари, находки и кадры подводной камеры."
+instruction = "Реши задачу"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11"), SubResource("q_12"), SubResource("q_13"), SubResource("q_14"), SubResource("q_15")])

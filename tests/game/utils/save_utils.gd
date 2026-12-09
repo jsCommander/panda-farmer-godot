@@ -259,7 +259,9 @@ func _run() -> void:
 
 		await tests.it("preserves independent learning history and sanitizes invalid counters", func() -> void:
 			var history: QuestionProgress = QuestionProgress.new()
-			history.restore({"shown_count": 10, "correct_count": 8, "last_checked_at": 123})
+			history.restore({"shown_count": 8, "correct_count": 6})
+			history.record(true, 122)
+			history.record(true, 123)
 			var player: PlayerData = PlayerData.new()
 			player.question_progress["en.apple"] = history
 			player.topic_last_practiced_at["fruit"] = 123
@@ -267,12 +269,15 @@ func _run() -> void:
 			var restored: PlayerData = PlayerData.new()
 			restored.restore(saved, CampaignData.new(), {}, {})
 			tests.check(restored.question_progress["en.apple"].serialize() == {
-				"shown_count": 10, "correct_count": 8, "last_checked_at": 123}
-				and restored.topic_last_practiced_at == {"fruit": 123}, "Learning counters and practice times survive a save round trip")
+				"shown_count": 10, "correct_count": 8, "last_checked_at": 123, "correct_streak": 2}
+				and restored.topic_last_practiced_at == {"fruit": 123}, "Learning counters, streaks and practice times survive a save round trip")
 			var independent: PlayerData = player.create_state()
 			independent.question_progress["en.apple"].record(false, 456)
 			independent.topic_last_practiced_at["fruit"] = 456
-			tests.check(player.question_progress["en.apple"].shown_count == 10 and player.topic_last_practiced_at["fruit"] == 123,
+			tests.check(player.question_progress["en.apple"].shown_count == 10
+				and player.question_progress["en.apple"].correct_streak == 2
+				and independent.question_progress["en.apple"].correct_streak == 0
+				and player.topic_last_practiced_at["fruit"] == 123,
 				"A live player copy owns independent learning counters and dates")
 			restored.restore({"question_progress": {"broken": "not an object", "negative": {
 				"shown_count": -10, "correct_count": 20, "last_checked_at": -1}, "too_many_correct": {
@@ -280,7 +285,8 @@ func _run() -> void:
 				"shown_count": "10", "correct_count": INF, "last_checked_at": NAN}, 42: {}},
 				"topic_last_practiced_at": {"fruit": -2, "invalid": "yesterday", 42: 7}}, CampaignData.new(), {}, {})
 			tests.check(not restored.question_progress.has("broken") and not restored.question_progress.has("42")
-				and restored.question_progress["negative"].serialize() == {"shown_count": 0, "correct_count": 0, "last_checked_at": 0},
+				and restored.question_progress["negative"].serialize() == {
+					"shown_count": 0, "correct_count": 0, "last_checked_at": 0, "correct_streak": 0},
 				"Malformed history is ignored and negative counts cannot create fictitious answers")
 			tests.check(restored.question_progress["too_many_correct"].correct_count == 3
 				and restored.question_progress["wrong_types"].shown_count == 0
@@ -533,7 +539,8 @@ func _run() -> void:
 			tests.check(player.skill_slot("tactic").skill == summon and player.skill_slot("attack").skill == null
 				and campaign.owned_skill_ids.has(fireball.id),
 				"A saved summon moves from attack to the unspecified pet slot without auto-equipping another owned attack")
-			tests.check(player.money == 876 and player.serialize().question_progress == source.player.question_progress
+			tests.check(player.money == 876 and player.question_progress["en.apple"].serialize() == {
+					"shown_count": 5, "correct_count": 3, "last_checked_at": 123, "correct_streak": 0}
 				and player.topic_last_practiced_at == {"fruit": 123}
 				and saved.campaign.owned_skill_ids == original.campaign.owned_skill_ids
 				and saved.campaign.level_ratings == {"forest_math": 2},

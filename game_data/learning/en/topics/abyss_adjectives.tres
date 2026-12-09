@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_abyss_deep_adj.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_dark.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_cold.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_small.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_big.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_red.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_long.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/en/en_soft.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "abyss_adjectives_deep_adj"
+text = "глубокий"
+correct_answer = "deep"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "abyss_adjectives_dark"
+text = "тёмный"
+correct_answer = "dark"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "abyss_adjectives_cold"
+text = "холодный"
+correct_answer = "cold"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "abyss_adjectives_small"
+text = "маленький"
+correct_answer = "small"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "abyss_adjectives_big"
+text = "большой"
+correct_answer = "big"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "abyss_adjectives_red"
+text = "красный"
+correct_answer = "red"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "abyss_adjectives_long"
+text = "длинный"
+correct_answer = "long"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "abyss_adjectives_soft"
+text = "мягкий"
+correct_answer = "soft"
+pronunciation = ExtResource("voice_7")
+
+[resource]
+script = ExtResource("topic")
+id = "abyss_adjectives"
+title = "Какая она, Бездна?"
+tags = Array[int]([0, 2])
+description = "Как описать глубоководных обитателей."
+instruction = "Переведи на английский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_toad.tres" id="sea_toad"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/vampire_squid.tres" id="vampire_squid"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/jelly.tres" id="jelly"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_2.tres" id="boss"]
+
+[resource]
+script = ExtResource("data")
+enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("sea_toad"), ExtResource("vampire_squid"), ExtResource("jelly")])

@@ -87,6 +87,12 @@
 [ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_phrases.tres" id="dunes_math"]
 [ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_quiz.tres" id="dunes_quiz"]
 [ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_gaps.tres" id="dunes_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_nouns.tres" id="abyss_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_adjectives.tres" id="abyss_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_verbs.tres" id="abyss_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_phrases.tres" id="abyss_math"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_quiz.tres" id="abyss_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_gaps.tres" id="abyss_gaps"]
 
 [resource]
 script = ExtResource("course")
@@ -177,5 +183,11 @@ topics = Dictionary[String, ExtResource("topic")]({
 "dunes_verbs": ExtResource("dunes_verbs"),
 "dunes_math": ExtResource("dunes_math"),
 "dunes_quiz": ExtResource("dunes_quiz"),
-"dunes_gaps": ExtResource("dunes_gaps")
+"dunes_gaps": ExtResource("dunes_gaps"),
+"abyss_nouns": ExtResource("abyss_nouns"),
+"abyss_adjectives": ExtResource("abyss_adjectives"),
+"abyss_verbs": ExtResource("abyss_verbs"),
+"abyss_math": ExtResource("abyss_math"),
+"abyss_quiz": ExtResource("abyss_quiz"),
+"abyss_gaps": ExtResource("abyss_gaps")
 })

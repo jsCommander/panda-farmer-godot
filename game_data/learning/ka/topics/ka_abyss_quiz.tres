@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_deep.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_light.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_darkness.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_fish.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_jellyfish.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_spider.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_squid.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_fin.ogg" id="voice_7"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_depth"
+text = "Какая величина показывает расстояние от поверхности воды до дна?"
+correct_answer = "სიღრმე"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_lure"
+text = "Что испускает приманка удильщика, чтобы привлечь добычу?"
+correct_answer = "სინათლე"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_sun"
+text = "Что окружает животных глубоко под водой, куда не доходят солнечные лучи?"
+correct_answer = "სიბნელე"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_angler"
+text = "К какой группе животных относится удильщик?"
+correct_answer = "თევზი"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_bell"
+text = "У кого мягкое тело в форме купола и длинные щупальца?"
+correct_answer = "მედუზა"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_walking"
+text = "Кого на этом острове можно узнать по длинным суставчатым ногам: морского ...?"
+correct_answer = "ობობა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_vampire"
+text = "Что за существо в игре раскрывает перепонку между руками и зовётся вампиром?"
+correct_answer = "კალმარი"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_turn"
+text = "Какая часть тела помогает рыбе поворачивать и держать равновесие?"
+correct_answer = "ფარფლი"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_angler_mouth"
+text = "Кто морская жаба на самом деле, несмотря на название?"
+correct_answer = "თევზი"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_own_light"
+text = "Что вырабатывают некоторые глубоководные животные вместо того, чтобы ждать солнца?"
+correct_answer = "სინათლე"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_jelly"
+text = "Как называется животное, похожее на прозрачный зонтик?"
+correct_answer = "მედუზა"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka_abyss_quiz_water"
+text = "Что есть и у маленькой рыбы, и у большого удильщика: часть тела для движения в воде?"
+correct_answer = "ფარფლი"
+pronunciation = ExtResource("voice_7")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_abyss_quiz"
+title = "Тайны глубины"
+tags = Array[int]([10, 7, 8])
+description = "Какие животные живут на глубине и зачем им свет."
+instruction = "Выбери верное слово"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11")])

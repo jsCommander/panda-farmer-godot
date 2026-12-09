@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_nouns.tres" id="nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_adjectives.tres" id="adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_verbs.tres" id="verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_math.tres" id="math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_quiz.tres" id="quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_boss.tres" id="boss"]
+
+[resource]
+script = ExtResource("data")
+id = "abyss"
+display_name = "Бездна"
+color = Color(0.24, 0.44, 0.52, 1)
+particle_texture = ExtResource("particle")
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])

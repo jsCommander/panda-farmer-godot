@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_small_fish.ogg" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_big_fish.ogg" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_red_jellyfish.ogg" id="voice_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_small_jellyfish.ogg" id="voice_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_big_spider.ogg" id="voice_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_small_spider.ogg" id="voice_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_red_squid.ogg" id="voice_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_small_squid.ogg" id="voice_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_long_fin.ogg" id="voice_8"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_soft_fin.ogg" id="voice_9"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_dark_fish.ogg" id="voice_10"]
+[ext_resource type="AudioStream" path="res://assets/audio/pronunciation/ka/ka_abyss_big_squid.ogg" id="voice_11"]
+
+[sub_resource type="Resource" id="q_0"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_small_fish"
+text = "маленькая рыба"
+correct_answer = "პატარა თევზი"
+pronunciation = ExtResource("voice_0")
+
+[sub_resource type="Resource" id="q_1"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_big_fish"
+text = "большая рыба"
+correct_answer = "დიდი თევზი"
+pronunciation = ExtResource("voice_1")
+
+[sub_resource type="Resource" id="q_2"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_red_jellyfish"
+text = "красная медуза"
+correct_answer = "წითელი მედუზა"
+pronunciation = ExtResource("voice_2")
+
+[sub_resource type="Resource" id="q_3"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_small_jellyfish"
+text = "маленькая медуза"
+correct_answer = "პატარა მედუზა"
+pronunciation = ExtResource("voice_3")
+
+[sub_resource type="Resource" id="q_4"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_big_spider"
+text = "большой паук"
+correct_answer = "დიდი ობობა"
+pronunciation = ExtResource("voice_4")
+
+[sub_resource type="Resource" id="q_5"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_small_spider"
+text = "маленький паук"
+correct_answer = "პატარა ობობა"
+pronunciation = ExtResource("voice_5")
+
+[sub_resource type="Resource" id="q_6"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_red_squid"
+text = "красный кальмар"
+correct_answer = "წითელი კალმარი"
+pronunciation = ExtResource("voice_6")
+
+[sub_resource type="Resource" id="q_7"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_small_squid"
+text = "маленький кальмар"
+correct_answer = "პატარა კალმარი"
+pronunciation = ExtResource("voice_7")
+
+[sub_resource type="Resource" id="q_8"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_long_fin"
+text = "длинный плавник"
+correct_answer = "გრძელი ფარფლი"
+pronunciation = ExtResource("voice_8")
+
+[sub_resource type="Resource" id="q_9"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_soft_fin"
+text = "мягкий плавник"
+correct_answer = "რბილი ფარფლი"
+pronunciation = ExtResource("voice_9")
+
+[sub_resource type="Resource" id="q_10"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_dark_fish"
+text = "тёмная рыба"
+correct_answer = "ბნელი თევზი"
+pronunciation = ExtResource("voice_10")
+
+[sub_resource type="Resource" id="q_11"]
+script = ExtResource("question")
+id = "ka_abyss_phrases_big_squid"
+text = "большой кальмар"
+correct_answer = "დიდი კალმარი"
+pronunciation = ExtResource("voice_11")
+
+[resource]
+script = ExtResource("topic")
+id = "ka_abyss_phrases"
+title = "Записки ныряльщика"
+tags = Array[int]([10])
+description = "Соединяй знакомые признаки и названия Бездны."
+instruction = "Переведи сочетание на грузинский"
+questions = Array[ExtResource("question")]([SubResource("q_0"), SubResource("q_1"), SubResource("q_2"), SubResource("q_3"), SubResource("q_4"), SubResource("q_5"), SubResource("q_6"), SubResource("q_7"), SubResource("q_8"), SubResource("q_9"), SubResource("q_10"), SubResource("q_11")])

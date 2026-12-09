@@ -8,4 +8,4 @@ id = "dunes_beacon_hit"
 display_name = "Волна маяка"
 target = 1
 damage_type = 1
-damage_multiplier = 5.5
+damage_multiplier = 4.0

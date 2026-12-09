@@ -8,26 +8,31 @@ class Result extends RefCounted:
 	var correct_slot: int = -1
 	var topic: LearningTopic
 
+# --- Constants ---
+
+const LESSON_BATCH_SIZE: int = 3
+
 # --- State ---
 
 var _questions: Array[LearningQuestion] = []
+var _batch: Array[LearningQuestion] = []
+var _remaining: Array[LearningQuestion] = []
 var _source_topics: Dictionary[LearningQuestion, LearningTopic] = {}
-var _random_questions: bool = false
+var _batch_size: int
 var _rng: RandomNumberGenerator
 var _progress: Dictionary[String, QuestionProgress] = {}
 var _topic_last_practiced_at: Dictionary[String, int] = {}
-var _presented: Dictionary[String, bool] = {}
 var _previous_id: String = ""
 var _current_question: LearningQuestion
 var _question_answered: bool = false
 
 # --- Lifecycle ---
 
-func _init(pool: Dictionary[LearningQuestion, LearningTopic], progress: Dictionary = {}, random_questions: bool = false,
+func _init(pool: Dictionary[LearningQuestion, LearningTopic], progress: Dictionary = {}, whole_pool_batch: bool = false,
 		rng: RandomNumberGenerator = null) -> void:
 	_questions.assign(pool.keys())
 	_source_topics = pool.duplicate()
-	_random_questions = random_questions
+	_batch_size = _questions.size() if whole_pool_batch else LESSON_BATCH_SIZE
 	_rng = rng
 	if _rng == null:
 		_rng = RandomNumberGenerator.new()
@@ -43,12 +48,11 @@ func _init(pool: Dictionary[LearningQuestion, LearningTopic], progress: Dictiona
 func get_next_question() -> Result:
 	if _questions.is_empty():
 		return null
-	var selected: LearningQuestion = _next_current()
+	if _batch.is_empty():
+		_fill_batch()
+	var selected: LearningQuestion = _batch.pop_front()
 	_current_question = selected
 	_question_answered = false
-	if selected == null:
-		return null
-	_presented[selected.id] = true
 	_previous_id = selected.id
 	var result: Result = Result.new()
 	result.question = selected
@@ -67,7 +71,7 @@ func record_answer(is_correct: bool, checked_at: int = -1) -> void:
 		if not _progress.has(question_id):
 			_progress[question_id] = QuestionProgress.new()
 		_progress[question_id].record(is_correct, now)
-	_question_answered = true
+		_question_answered = true
 
 
 func get_progress() -> Dictionary:
@@ -92,46 +96,13 @@ func _answer_options(question: LearningQuestion, source: LearningTopic) -> Array
 	return result
 
 
-func _next_current() -> LearningQuestion:
-	var candidates: Array[LearningQuestion] = []
-	if not _random_questions:
-		for question: LearningQuestion in _questions:
-			var progress: QuestionProgress = _progress.get(question.id)
-			if (progress == null or progress.shown_count == 0) and not _presented.has(question.id):
-				candidates.append(question)
-	if candidates.is_empty():
-		candidates.assign(_questions)
-	if candidates.size() > 1:
-		candidates = candidates.filter(func(question: LearningQuestion) -> bool: return question.id != _previous_id)
-	if candidates.is_empty():
-		return null
-	if _random_questions:
-		return candidates[_rng.randi_range(0, candidates.size() - 1)]
-	var least_shown: Dictionary[float, int] = {}
-	for question: LearningQuestion in candidates:
-		var weight: float = _weight(question)
-		var shown: int = _shown_count(question)
-		least_shown[weight] = mini(least_shown.get(weight, shown), shown)
-	var eligible: Array[LearningQuestion] = []
-	var total_weight: float = 0.0
-	for question: LearningQuestion in candidates:
-		var weight: float = _weight(question)
-		if _shown_count(question) == least_shown[weight]:
-			eligible.append(question)
-			total_weight += weight
-	var roll: float = _rng.randf() * total_weight
-	for question: LearningQuestion in eligible:
-		roll -= _weight(question)
-		if roll <= 0.0:
-			return question
-	return eligible.back()
-
-
-func _weight(question: LearningQuestion) -> float:
-	var progress: QuestionProgress = _progress.get(question.id)
-	return maxf(1.0, 100.0 - progress.accuracy_percent()) if progress != null else 100.0
-
-
-func _shown_count(question: LearningQuestion) -> int:
-	var progress: QuestionProgress = _progress.get(question.id)
-	return progress.shown_count if progress != null else 0
+func _fill_batch() -> void:
+	if _remaining.is_empty():
+		_remaining.assign(LearningUtils.shuffled_copy(_questions, _rng))
+		if _remaining.size() > 1 and _remaining[0].id == _previous_id:
+			var other: int = _rng.randi_range(1, _remaining.size() - 1)
+			var first: LearningQuestion = _remaining[0]
+			_remaining[0] = _remaining[other]
+			_remaining[other] = first
+	for index: int in mini(_batch_size, _remaining.size()):
+		_batch.append(_remaining.pop_front())

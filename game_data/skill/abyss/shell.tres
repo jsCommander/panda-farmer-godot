@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/shell.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/shell_heal.tres" id="effect_0"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/shell_shield.tres" id="effect_1"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+
+[resource]
+script = ExtResource("data")
+id = "abyss_shell"
+display_name = "Панцирь Бездны"
+description = "Мягкий свет лечит раненого союзника и укрывает его панцирем."
+icon_texture = ExtResource("icon")
+effect_type = 2
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("effect_0"), ExtResource("effect_1")])
+hit_scene = ExtResource("scene")
+hit_texture = ExtResource("particle")
+rarity = 4
+archetypes = Array[int]([2, 5])
+slot = ExtResource("slot")

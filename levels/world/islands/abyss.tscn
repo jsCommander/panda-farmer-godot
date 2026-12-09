@@ -1,0 +1,91 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://components/ui/map/ui_map_island.gd" id="island"]
+[ext_resource type="Resource" path="res://game_data/campaign/zones/abyss.tres" id="zone"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/abyss.png" id="art"]
+[ext_resource type="Material" path="res://resources/island_reveal.tres" id="reveal_material"]
+[ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_world_backplate.tscn" id="label"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_nouns.tres" id="nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_adjectives.tres" id="adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_verbs.tres" id="verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_math.tres" id="math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_quiz.tres" id="quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_gaps.tres" id="gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_boss.tres" id="boss"]
+
+[sub_resource type="Resource" id="Point_Nouns"]
+script = ExtResource("point")
+position = Vector2(220, 605)
+level = ExtResource("nouns")
+
+[sub_resource type="Resource" id="Point_Adjectives"]
+script = ExtResource("point")
+position = Vector2(420, 652)
+level = ExtResource("adjectives")
+
+[sub_resource type="Resource" id="Point_Verbs"]
+script = ExtResource("point")
+position = Vector2(620, 702)
+level = ExtResource("verbs")
+
+[sub_resource type="Resource" id="Point_Math"]
+script = ExtResource("point")
+position = Vector2(820, 715)
+level = ExtResource("math")
+
+[sub_resource type="Resource" id="Point_Quiz"]
+script = ExtResource("point")
+position = Vector2(1020, 691)
+level = ExtResource("quiz")
+
+[sub_resource type="Resource" id="Point_Gaps"]
+script = ExtResource("point")
+position = Vector2(1220, 654)
+level = ExtResource("gaps")
+
+[sub_resource type="Resource" id="Point_Boss"]
+script = ExtResource("point")
+position = Vector2(1420, 600)
+level = ExtResource("boss")
+
+[node name="Abyss" type="Control"]
+offset_right = 1640.0
+offset_bottom = 1092.0
+mouse_filter = 2
+script = ExtResource("island")
+zone = ExtResource("zone")
+points = Array[ExtResource("point")]([SubResource("Point_Nouns"), SubResource("Point_Adjectives"), SubResource("Point_Verbs"), SubResource("Point_Math"), SubResource("Point_Quiz"), SubResource("Point_Gaps"), SubResource("Point_Boss")])
+
+[node name="IslandVisual" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = ExtResource("reveal_material")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("art")
+expand_mode = 1
+
+[node name="ZoneName" parent="." instance=ExtResource("label")]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = -80.0
+offset_bottom = -10.0
+grow_horizontal = 2
+mouse_filter = 2
+content_padding = Vector2(24, 8)
+
+[node name="Name" type="Label" parent="ZoneName"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.05, 0.07, 0.1, 1)
+text = "Бездна"
+horizontal_alignment = 1

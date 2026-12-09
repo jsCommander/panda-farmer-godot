@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillEffectData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+id = "abyss_shell_shield"
+display_name = "Панцирь Бездны"
+target = 7
+kind = 2
+shield_hp = 16

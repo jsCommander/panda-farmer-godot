@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_spider.tres" id="sea_spider"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_toad.tres" id="sea_toad"]
+
+[resource]
+script = ExtResource("data")
+enemies = Array[ExtResource("enemy")]([ExtResource("sea_spider"), ExtResource("sea_toad")])
