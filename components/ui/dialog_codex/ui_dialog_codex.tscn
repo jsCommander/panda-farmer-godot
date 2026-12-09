@@ -97,6 +97,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
 follow_focus = true
 
 [node name="EntryColumn" type="VBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll"]
@@ -109,7 +110,6 @@ theme_override_constants/separation = 18
 [node name="EntrySection" type="HBoxContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_constants/separation = 18
 
 [node name="EnemyVisuals" type="PanelContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection"]
@@ -125,11 +125,11 @@ theme_override_constants/separation = 18
 [node name="EnemyArtSection" type="MarginContainer" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
 
 [node name="EnemyPortrait" type="TextureRect" parent="Book/Content/Tabs/Enemies/EntryScroll/EntryColumn/EntrySection/EnemyVisuals/Content/EnemyArtSection"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 140)
+custom_minimum_size = Vector2(360, 230)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1

@@ -68,6 +68,7 @@ theme_type_variation = &"CatalogSection"
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
 follow_focus = true
 
 [node name="SkillContent" type="VBoxContainer" parent="Right/SkillSection/SkillScroll"]
@@ -80,7 +81,6 @@ theme_override_constants/separation = 18
 [node name="SkillDescription" parent="Right/SkillSection/SkillScroll/SkillContent" instance=ExtResource("description")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
 theme_type_variation = &"SkillDescriptionContent"
 
 [node name="PetSkillDescription" parent="Right/SkillSection/SkillScroll/SkillContent" instance=ExtResource("description")]

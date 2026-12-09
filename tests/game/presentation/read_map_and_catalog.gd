@@ -582,6 +582,8 @@ func _run() -> void:
 		await tests.it("fits all five bonuses in either slot and conceals locked item details", func() -> void:
 			for id: String in ["rootbreaker", "robots_capacitor_crown"]:
 				var prepared: ItemData = DR.items[id].duplicate() as ItemData
+				if id == "robots_capacitor_crown":
+					prepared.display_name = "Корона смотрителя грозовой башни и хранителя заряженных кристаллов"
 				prepared.health_bonus = 4
 				prepared.strength_bonus = 1
 				prepared.magic_bonus = 2
@@ -603,6 +605,8 @@ func _run() -> void:
 			var physical_defense: Label = story.shop.get_node("%ItemDefense") as Label
 			var magic: SkillParameter = story.shop.get_node("%ItemMagic") as SkillParameter
 			var defense: SkillParameter = story.shop.get_node("%ItemMagicDefense") as SkillParameter
+			await story.select_item("rootbreaker")
+			var preview_size: Vector2 = icon.size
 			for id: String in ["rootbreaker", "robots_capacitor_crown"]:
 				await story.select_item(id)
 				var item: ItemData = DR.items[id]
@@ -613,6 +617,8 @@ func _run() -> void:
 				tests.check(icon.get_global_rect().end.y <= stats.get_global_rect().position.y
 					and stats.get_global_rect().end.y <= details.get_global_rect().position.y,
 					"Item details read top to bottom: artwork, horizontal stats, then description")
+				tests.check(icon.size.is_equal_approx(preview_size),
+					"Item artwork keeps its size even when the name wraps")
 				tests.check(health.is_visible_in_tree() and health.text == "+4"
 					and strength.is_visible_in_tree() and strength.text == "+1"
 					and physical_defense.is_visible_in_tree() and physical_defense.text == "+2"
@@ -624,6 +630,8 @@ func _run() -> void:
 			var locked: Label = story.shop.get_node("%ItemDescription") as Label
 			tests.check(locked.text.contains("кубок") and locked.text.contains("90%") and not locked.text.contains(DR.items["dinosaurs_amber_crown"].description),
 				"A locked item's requirement replaces the description rather than leaking hidden content")
+			tests.check(icon.size.is_equal_approx(preview_size),
+				"The locked item's preview has the same size as the owned item's preview")
 			_check_item_stats_row(story.shop.get_node("%ItemStats") as HBoxContainer,
 				story.shop.get_node("%ItemSection") as Control)
 			await story.capture("item-details-locked")
@@ -638,6 +646,8 @@ func _run() -> void:
 			var codex: BaseDialog = story.map.dialog_manager.current_dialog
 			if not tests.check(codex != null, "The real codex control opens the encountered enemy's entry"):
 				return
+			var portrait: TextureRect = codex.get_node("%EnemyPortrait") as TextureRect
+			var portrait_size: Vector2 = portrait.size
 			var skills: VBoxContainer = codex.get_node("%Skills") as VBoxContainer
 			if not tests.check(skills.get_child_count() == 1, "The encountered stump lists its one combined skill"):
 				return
@@ -725,6 +735,9 @@ func _run() -> void:
 				tests.check((codex.get_node("%EnemyName") as Label).text == "???" and skills.get_child_count() == 0
 					and (codex.get_node("%UnknownSkillsSection") as Control).is_visible_in_tree(),
 					"Selecting an unknown enemy clears all real skill descriptions instead of leaking names, artwork or calculations")
+				tests.check(portrait.size.is_equal_approx(portrait_size),
+					"The unknown enemy's silhouette has the same portrait area as the encountered enemy")
+				await story.capture("codex-unknown-portrait")
 			await story.click(codex.get_node("%CloseButton") as Button)
 			tests.check(PD.serialize() == before, "Reading known and unknown enemy skills never changes purchases, loadout or campaign progress")
 		)
@@ -910,6 +923,7 @@ func _run() -> void:
 				and pet_card.skill_stats.get_child_count() == pet_action.effects.size(),
 				"An unlocked summon shows the selected pet action and every effect without a duplicated illustration")
 			var summon_card: SkillDescription = loadout.skill_description
+			var preview_size: Vector2 = summon_card.icon.size
 			tests.check(summon_card.icon.is_visible_in_tree()
 				and summon_card.icon.texture == summon.icon_texture
 				and summon_card.description.is_visible_in_tree()
@@ -958,6 +972,11 @@ func _run() -> void:
 			tests.check(not pet_card.visible and pet_card.icon.texture == null
 				and pet_card.skill_stats.get_child_count() == 0 and not loadout.skill_action.visible,
 				"A locked summon conceals and clears the previous pet action instead of leaking its name, art or effects")
+			tests.check(summon_card.icon.is_visible_in_tree()
+				and summon_card.icon.size.is_equal_approx(preview_size)
+				and summon_card.rarity_frame.size.is_equal_approx(preview_size),
+				"The locked pet preview and its frame stay the same size as the unlocked preview")
+			await story.capture("pet-locked-preview")
 			for index: int in loadout.slots.size():
 				await story.click(loadout.slots[index])
 				tests.check(not loadout.skill_catalog.has_entry(pet_action.id)

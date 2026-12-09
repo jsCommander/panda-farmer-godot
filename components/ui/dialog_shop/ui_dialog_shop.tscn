@@ -192,7 +192,6 @@ theme_override_constants/separation = 18
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="Content" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals"]
 layout_mode = 2
@@ -209,13 +208,11 @@ autowrap_mode = 3
 [node name="ItemArtSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="ItemIcon" type="TextureRect" parent="Panel/Content/Tabs/Equipment/Right/ItemSection/ItemContent/ItemVisuals/Content/ItemArtSection"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 140)
+custom_minimum_size = Vector2(360, 174)
 layout_mode = 2
-size_flags_vertical = 3
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
