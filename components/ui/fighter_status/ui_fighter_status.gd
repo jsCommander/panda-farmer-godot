@@ -117,6 +117,8 @@ func _refresh() -> void:
 			_badges[kind].display(_amounts[kind], _totals[kind])
 			if kind == 0:
 				_badges[kind].accessibility_name = "Щит: %d из %d HP" % [_amounts[kind], _totals[kind]]
+			elif kind == 1:
+				_badges[kind].accessibility_name = "Заморозка. Пропуски: %d" % _amounts[kind]
 	visible = _badges.any(func(badge: StatusBadge) -> bool: return badge.visible) \
 		or not _timed_badges.is_empty() or not _retiring_badges.is_empty()
 	if is_node_ready():

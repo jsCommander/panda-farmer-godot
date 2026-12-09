@@ -96,13 +96,19 @@ class CatalogTest(unittest.TestCase):
 
     def test_skill_categories_and_pet_forms(self) -> None:
         kinds = enum("SkillKind")
-        effect_kinds = enum("Kind", "game_data/skill_effect/skill_effect_data.gd")
+        effect_script = "game_data/skill_effect/skill_effect_data.gd"
+        effect_kinds = enum("Kind", effect_script)
+        targets = enum("Target", effect_script)
+        mass_targets = {targets["ALL_OPPONENTS"], targets["ALL_ALLIES"]}
         damage_kinds = {effect_kinds[name] for name in ("DAMAGE", "POISON", "BURN", "REFLECT")}
         for skill in catalog("skill", "skill_data.gd"):
             with self.subTest(skill=skill.identity):
                 slot = skill.one("slot")
                 effects = skill.entries("effects")
                 self.assertLessEqual(len(effects), 3, "A skill may contain at most three effects")
+                scopes = {effect.value("target") in mass_targets for effect in effects
+                          if effect.value("target") != targets["SELF"]}
+                self.assertLessEqual(len(scopes), 1, "A skill must not mix single-target and mass effects")
                 actions = {effect.value("kind") for effect in effects}
                 self.assertIn(skill.value("target_rule"), enum("TargetRule").values())
                 if slot is not None:
@@ -205,8 +211,10 @@ class CatalogTest(unittest.TestCase):
                     self.assertNotEqual(duration, 0)
                 if duration == -1:
                     self.assertIn(kind, changes)
-                if kind in (kinds["SUMMON"], kinds["FREEZE"], kinds["REFLECT"]):
+                if kind in (kinds["SUMMON"], kinds["REFLECT"]):
                     self.assertEqual(target, targets["SELF"])
+                if kind == kinds["FREEZE"]:
+                    self.assertIn(target, (targets["OPPONENT"], targets["ALL_OPPONENTS"]))
                 if kind in (kinds["SHIELD"], kinds["CLEANSE"]):
                     self.assertIn(target, [targets[name] for name in ("SELF", "PET", "ALL_ALLIES", "ALLY")])
                 if kind in changes:

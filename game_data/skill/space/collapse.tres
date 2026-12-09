@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_collapse_1.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_collapse_2.tres" id="effect_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
@@ -21,10 +20,10 @@ hit_texture = ExtResource("vfx_hit_texture")
 display_name = "Коллапс"
 rarity = 1
 archetypes = Array[int]([3, 4])
-description = "Гравитационный провал обрушивается на цель и задевает весь вражеский отряд."
+description = "Гравитация сминает весь вражеский отряд."
 icon_texture = ExtResource("5_fn6xl")
 color = Color(0.62, 0.45, 0.86, 1)
 effect_type = 6
 id = "mage_collapse"
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])
+effects = Array[ExtResource("effect_type")]([ExtResource("effect_2")])

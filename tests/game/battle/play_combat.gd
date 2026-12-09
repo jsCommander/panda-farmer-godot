@@ -529,18 +529,58 @@ func _run() -> void:
 			await story.capture("enemy-shields-reapplied")
 		)
 
-		await tests.it("spends freeze on the next enemy action without taking damage", func() -> void:
+		await tests.it("freezes one enemy without stopping the others", func() -> void:
 			PD.player.skill_slot("support").skill = DR.skills["common_frozen_time"]
-			await story.start_battle(StoryBattle.training())
+			await story.start_battle(StoryBattle.level([
+				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
 			for mistake: int in 3:
 				await story.answer(false)
 			await story.use_skill("support")
-			tests.check(story.battle.freeze_charges == 2, "The assigned uncommon freeze card prepares two paid cancelled actions")
+			var badge: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+			tests.check(_status_badge(story.battle.enemies[0], badge) != null
+				and _status_badge(story.battle.enemies[1], badge) == null and _player_status_badge(badge) == null,
+				"The trap places the freeze badge only on its selected enemy")
+			await story.capture("single-enemy-freeze")
+			var health: int = story.battle.player_health
 			await story.answer(false)
-			tests.check(story.battle.player_health == PD.effective_stats.max_health - 3 and story.battle.freeze_charges == 1, "Freeze cancels the next counterattack and spends exactly one of its two charges")
+			tests.check(story.battle.player_health == health - 1
+				and _status_badge(story.battle.enemies[0], badge) != null,
+				"The other enemy can attack without spending the frozen enemy's skips")
+			await story.answer(false)
 			var blocked: BattleSimulationResult.ActionBlocked = story.last_result.events[0] as BattleSimulationResult.ActionBlocked
-			tests.check(blocked != null and blocked.cause == SkillEffectData.Kind.FREEZE,
-				"The level receives a frozen-action event from the simulation")
+			tests.check(story.battle.player_health == health - 1 and blocked != null and blocked.source_slot == 0
+				and _status_badge(story.battle.enemies[0], badge) == null,
+				"The frozen enemy skips its own action and its one-charge freeze expires")
+		)
+
+		await tests.it("mass freeze marks each enemy and stops each next action", func() -> void:
+			PD.player.skill_slot("ultimate").skill = DR.skills["demon_zoo_all_seeing_eye"]
+			await story.start_battle(StoryBattle.level([
+				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
+			for answer_index: int in PD.player.skill_slot("ultimate").threshold:
+				await story.answer()
+			var enemy_health: Array[int] = story.battle.enemy_health
+			await story.use_skill("ultimate")
+			var ice: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+			tests.check(_status_badge(story.battle.enemies[0], ice) != null
+				and _status_badge(story.battle.enemies[1], ice) != null and _player_status_badge(ice) == null,
+				"The ultimate shows freeze on both monsters and never on the panda")
+			tests.check(story.battle.enemy_health[0] < enemy_health[0] and story.battle.enemy_health[1] < enemy_health[1],
+				"The ultimate still damages both enemies")
+			var state: BattleSimulationState = story.battle.simulation.snapshot()
+			tests.check(state.enemies[0].status_turns(SkillEffectData.Kind.BURN) > 0
+				and state.enemies[1].status_turns(SkillEffectData.Kind.BURN) > 0,
+				"The same two enemies are also burned")
+			await story.capture("mass-enemy-freeze")
+			var health: int = story.battle.player_health
+			for index: int in 2:
+				await story.answer(false)
+				var blocked: BattleSimulationResult.ActionBlocked = story.last_result.events[0] as BattleSimulationResult.ActionBlocked
+				tests.check(blocked != null and blocked.source_slot == index and story.battle.player_health == health
+					and _status_badge(story.battle.enemies[index], ice) == null,
+					"Each enemy skips its own action and loses its badge independently")
+			await story.answer(false)
+			tests.check(story.battle.player_health == health - 1, "Enemies resume attacking after their own freeze expires")
 		)
 
 		await tests.it("opens the next wave with fresh enemies and the same player wounds", func() -> void:
@@ -767,7 +807,7 @@ func _run() -> void:
 			PD.player.skill_slot("attack").threshold = 1
 			PD.player.skill_slot("attack").skill = StorySkills.skill("fixture_restart_debuffs", [
 				StorySkills.damage(1.0, SkillEffectData.Kind.POISON, 4),
-				StorySkills.effect(SkillEffectData.Kind.FREEZE, 2, SkillEffectData.Target.SELF)])
+				StorySkills.effect(SkillEffectData.Kind.FREEZE, 2)])
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([StoryBattle.enemy(10)]), StoryBattle.wave([StoryBattle.enemy(20)])]))
 			await story.answer()
@@ -777,8 +817,8 @@ func _run() -> void:
 			tests.check(enemy.status_effects.is_visible_in_tree()
 				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.POISON) == 4,
 				"The first enemy is visibly poisoned before restarting")
-			tests.check(_player_status_badge(ice) != null and _status_badge(enemy, ice) == null,
-				"The panda's protective freeze is shown on the panda, not on the enemy")
+			tests.check(_player_status_badge(ice) == null and _status_badge(enemy, ice) != null,
+				"The freeze badge is visible on the frozen enemy before restarting")
 			await story.click(story.battle_ui.menu_button)
 			var pause: BaseDialog = story.battle.dialog_manager.current_dialog
 			if not tests.check(pause != null, "Pause menu opens in the middle of the poisoned round"):

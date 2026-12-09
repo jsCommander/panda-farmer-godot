@@ -104,9 +104,6 @@ var defense: float:
 var magic_defense: float:
 	get:
 		return _combat.player.stat_value(Constants.CombatStat.MAGIC_DEFENSE)
-var freeze_charges: int:
-	get:
-		return _combat.player.status_turns(SkillEffectData.Kind.FREEZE)
 var player_poison_turns: int:
 	get:
 		return _combat.player.status_turns(SkillEffectData.Kind.POISON, false)
@@ -530,18 +527,6 @@ func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bo
 
 
 func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[int]:
-	for effect: SkillEffectData in used.skill.effects:
-		if effect.particles_on_opponents:
-			var opponents: Array[int] = []
-			if used.source_slot < 0:
-				for slot: int in _view.enemies.size():
-					if _view.enemies[slot].health > 0:
-						opponents.append(slot)
-			else:
-				opponents.append(Constants.BATTLE_PLAYER_SLOT)
-				if _view.player.pet != null:
-					opponents.append(Constants.BATTLE_PET_SLOT)
-			return opponents
 	if used.skill.has_effect(SkillEffectData.Kind.DAMAGE):
 		var opponents: Array[int] = []
 		for slot: int in used.target_slots:
@@ -675,22 +660,9 @@ func _damage_symbol(change: BattleSimulationResult.HealthChanged) -> Constants.D
 func _present_effect_particles(effect: SkillEffectData, recipient: int) -> void:
 	if effect.hidden or effect.particle_scene == null:
 		return
-	var slots: Array[int] = []
-	if not effect.particles_on_opponents:
-		slots.append(recipient)
-	elif recipient < 0:
-		for slot: int in _view.enemies.size():
-			if _view.enemies[slot].health > 0:
-				slots.append(slot)
-	else:
-		slots.append(Constants.BATTLE_PLAYER_SLOT)
-		if _view.player.pet != null:
-			slots.append(Constants.BATTLE_PET_SLOT)
-	for slot: int in slots:
-		var actor: BattleCombatantState = _view.actor(slot)
-		if actor == null or actor.health <= 0:
-			continue
-		_show_particles(effect.particle_scene, effect.particle_texture, _effect_position(slot))
+	var actor: BattleCombatantState = _view.actor(recipient)
+	if actor != null and actor.health > 0:
+		_show_particles(effect.particle_scene, effect.particle_texture, _effect_position(recipient))
 
 
 func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:

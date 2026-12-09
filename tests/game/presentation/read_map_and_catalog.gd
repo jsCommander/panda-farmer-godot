@@ -877,7 +877,7 @@ func _run() -> void:
 			var magic_hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(magic_hit.effect_icon.texture == preload("res://assets/battle/icons/stats/magical_damage.png")
 				and magic_hit.formula.icon.texture == preload("res://assets/battle/icons/stats/intelligence.png")
-				and magic_hit.description.text == "Наносит магический урон одному врагу.",
+				and magic_hit.description.text == "Наносит магический урон всем врагам.",
 				"Collapse distinguishes magical damage from the intellect icon used by its source calculation")
 			await story.select_skill(loadout, bleeding_skill.display_name)
 			var bleeding: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
@@ -890,14 +890,17 @@ func _run() -> void:
 			var wave: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var freeze: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
 			tests.check(wave.effect_icon.texture == preload("res://assets/battle/icons/damage/water.png")
+				and wave.description.text == "Наносит урон водой одному врагу."
 				and freeze.effect_icon.texture == preload("res://assets/battle/effects/particles/water_splash.png")
 				and not freeze.formula.icon.visible
 				and freeze.formula.parameter_value.text == "2"
-				and freeze.description.text == "Отменяет следующие атаки врагов.",
-				"The whirlpool uses water for damage and its authored current icon for cancellation without fake stat scaling")
+				and freeze.description.text == "Один враг пропускает 2 действия.",
+				"The whirlpool shows water damage and a single-target skip without a damage formula for the skip")
 			tests.check(absf(freeze.formula.parameter_value.get_global_rect().get_center().x
 				- freeze.get_global_rect().get_center().x) <= 1.0,
 				"An unscaled effect also centers its calculation when there is no source-stat icon")
+			loadout.skill_scroll.ensure_control_visible(freeze)
+			await story.frames()
 			await story.capture("damage-symbols-freeze")
 		)
 

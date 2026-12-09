@@ -36,7 +36,7 @@ def effect_points(effects: list[Content]) -> int:
         target = effect.value("target", targets["OPPONENT"])
         scope = "mass_" if target in (targets["ALL_OPPONENTS"], targets["ALL_ALLIES"]) else "single_"
         damage = "magical" if effect.value("damage_type") else "physical"
-        fixed = {kinds["SHIELD"]: "shield", kinds["FREEZE"]: "freeze", kinds["SUMMON"]: "summon"}
+        fixed = {kinds["SHIELD"]: "shield", kinds["SUMMON"]: "summon"}
         if kind in fixed:
             parameter = fixed[kind]
         elif kind == kinds["DAMAGE"]:
@@ -48,7 +48,7 @@ def effect_points(effects: list[Content]) -> int:
         elif kind in (kinds["MODIFY_STAT"], kinds["WEAKEN"]):
             parameter = scope + ("debuff" if kind == kinds["WEAKEN"] or effect.value("modifier_sign", -1) < 0 else "buff")
         else:
-            parameter = scope + {kinds["HEAL"]: "heal", kinds["CLEANSE"]: "cleanse"}[kind]
+            parameter = scope + {kinds["HEAL"]: "heal", kinds["CLEANSE"]: "cleanse", kinds["FREEZE"]: "freeze"}[kind]
         if kind in (kinds["DAMAGE"], kinds["POISON"], kinds["BURN"], kinds["REFLECT"]):
             quantity = Decimal(effect.fields.get("damage_multiplier", "1.0"))
         elif kind == kinds["HEAL"]:

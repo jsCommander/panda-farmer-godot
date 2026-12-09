@@ -137,11 +137,11 @@ func _update_combo_and_charges(type: Constants.BattleTurnType) -> void:
 func _execute_player_attack(result: BattleSimulationResult) -> void:
 	for rule: SkillSlotData in _state.skill_slots:
 		if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER and rule.skill != null:
-			_execute_action([rule.skill], Constants.BATTLE_PLAYER_SLOT, _state.enemies, _enemy_slots(), false, result)
+			_execute_action([rule.skill], Constants.BATTLE_PLAYER_SLOT, _state.enemies, _enemy_slots(), result)
 	var pet: BattleCombatantState = _state.player.pet
 	if pet != null and pet.health > 0 and _state.player.health > 0 and _first_alive() >= 0:
 		_execute_action((pet.data as EnemyData).skills, Constants.BATTLE_PET_SLOT,
-			_state.enemies, _enemy_slots(), false, result)
+			_state.enemies, _enemy_slots(), result)
 
 
 func _execute_enemy_attack(result: BattleSimulationResult) -> void:
@@ -156,7 +156,7 @@ func _execute_enemy_attack(result: BattleSimulationResult) -> void:
 		opponents.append(_state.player)
 		slots.append(Constants.BATTLE_PLAYER_SLOT)
 	var enemy: EnemyData = _state.enemies[source].data as EnemyData
-	_execute_action(enemy.skills, source, opponents, slots, false, result)
+	_execute_action(enemy.skills, source, opponents, slots, result)
 
 
 func _summon_enemies(summon: EnemySummonData, source: int, result: BattleSimulationResult) -> void:
@@ -215,14 +215,19 @@ func _shield_available(effect: SkillEffectData) -> bool:
 func _execute_player_skill(slot: int, result: BattleSimulationResult) -> void:
 	_state.charges[slot] = 0
 	_execute_action([_state.skill_slots[slot].skill], Constants.BATTLE_PLAYER_SLOT,
-		_state.enemies, _enemy_slots(), true, result)
+		_state.enemies, _enemy_slots(), result)
 
 
 func _execute_action(skills: Array[SkillData], source: int, opponents: Array[BattleCombatantState],
-		opponent_slots: Array[int], direct_skill: bool, result: BattleSimulationResult) -> void:
+		opponent_slots: Array[int], result: BattleSimulationResult) -> void:
 	var caster: BattleCombatantState = _state.actor(source)
 	var target: int = _first_alive() if source < 0 else 0
-	if not direct_skill and _block_frozen_action(source, opponents, opponent_slots, target, result):
+	if caster.status_turns(SkillEffectData.Kind.FREEZE) > 0:
+		var before: BattleSimulationState = snapshot()
+		caster.consume_status(SkillEffectData.Kind.FREEZE)
+		var target_slot: int = opponent_slots[target] if target >= 0 else Constants.BATTLE_NO_SLOT
+		result.events.append(BattleSimulationResult.ActionBlocked.new(source, target_slot, SkillEffectData.Kind.FREEZE))
+		_record_actor_changes(before, result)
 		return
 	for skill: SkillData in skills:
 		if caster.health <= 0:
@@ -254,24 +259,6 @@ func _execute_action(skills: Array[SkillData], source: int, opponents: Array[Bat
 		if caster.health > 0 and _state.player.health > 0:
 			for summon: EnemySummonData in resolved.enemy_summons:
 				_summon_enemies(summon, source, result)
-
-
-func _block_frozen_action(source: int, opponents: Array[BattleCombatantState], opponent_slots: Array[int],
-		target: int, result: BattleSimulationResult) -> bool:
-	if target < 0:
-		return false
-	var protector: BattleCombatantState = opponents[target]
-	# Заморозка панды защищает от действия врага и её питомца.
-	if source >= 0 and opponent_slots[target] == Constants.BATTLE_PET_SLOT \
-			and _state.player.status_turns(SkillEffectData.Kind.FREEZE) > 0:
-		protector = _state.player
-	if protector.status_turns(SkillEffectData.Kind.FREEZE) <= 0:
-		return false
-	var before: BattleSimulationState = snapshot()
-	protector.consume_status(SkillEffectData.Kind.FREEZE)
-	result.events.append(BattleSimulationResult.ActionBlocked.new(source, opponent_slots[target], SkillEffectData.Kind.FREEZE))
-	_record_actor_changes(before, result)
-	return true
 
 
 func _action_targets(skill: SkillData, source: int, opponent_slots: Array[int], target: int,

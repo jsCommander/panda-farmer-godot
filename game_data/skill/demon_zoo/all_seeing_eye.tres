@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "demon_zoo_all_seeing_eye"
 display_name = "Всевидящее око"
-description = "Око обрушивает огонь на весь отряд врагов, оставляет ожоги и мешает атаковать."
+description = "Око обжигает и сковывает весь вражеский отряд."
 icon_texture = ExtResource("art")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 1

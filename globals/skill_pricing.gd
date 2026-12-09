@@ -82,7 +82,7 @@ static func _parameter_id(effect: SkillEffectData) -> String:
 		SkillEffectData.Kind.SHIELD:
 			return "shield"
 		SkillEffectData.Kind.FREEZE:
-			return "freeze"
+			return scope + "freeze"
 		SkillEffectData.Kind.SUMMON:
 			return "summon"
 		SkillEffectData.Kind.CLEANSE:

@@ -15,7 +15,6 @@ enum DamageType { PHYSICAL, MAGICAL }
 @export var icon_texture: Texture2D
 @export var particle_scene: PackedScene
 @export var particle_texture: Texture2D
-@export var particles_on_opponents: bool = false
 ## Скрывает описание, значок статуса и частицы, не меняя действие эффекта.
 @export var hidden: bool = false
 @export var kind: Kind = Kind.DAMAGE

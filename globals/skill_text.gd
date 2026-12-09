@@ -118,13 +118,17 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				meaning = stat_name(effect.modified_stat) + ": " + value
 				details = _modifier_description(effect, enemy_skill)
 			SkillEffectData.Kind.FREEZE:
-				title = "Отмена атак"
+				var mass: bool = effect.is_mass()
+				title = "Массовая заморозка" if mass else "Заморозка"
 				value = str(effect.duration)
-				details = "Отменяет следующую атаку врага." if effect.duration == 1 else "Отменяет следующие атаки врагов."
+				var skips: String = "Каждый враг пропускает" if mass else "Один враг пропускает"
 				if enemy_skill:
-					details = "Отменяет следующую атаку панды или питомца." if effect.duration == 1 else "Отменяет следующие атаки панды или питомца."
+					skips = "Панда и питомец пропускают" if mass else "Панда или питомец пропускает"
+				var actions: String = "следующее действие" if effect.duration == 1 else \
+					_counted(effect.duration, "действие", "действия", "действий")
+				details = "%s %s." % [skips, actions]
 				metric = "blocked_attacks"
-				meaning = "Отмена атак: " + value
+				meaning = title + ": " + value
 			SkillEffectData.Kind.SUMMON:
 				if skill.enemy_summon != null:
 					title = "Призыв союзников"
@@ -241,7 +245,7 @@ static func _modifier_description(effect: SkillEffectData, enemy_skill: bool) ->
 		SkillEffectData.Target.ALL_ALLIES:
 			owner = "у себя и союзников"
 		SkillEffectData.Target.ALLY:
-			owner = "у раненого союзника"
+			owner = "у выбранного союзника"
 	var attacks: bool = effect.modified_stat in [Constants.CombatStat.STRENGTH, Constants.CombatStat.MAGIC]
 	var count: String = _counted(effect.duration, "атаку", "атаки", "атак") if attacks else _counted(effect.duration, "входящее попадание", "входящих попадания", "входящих попаданий")
 	var duration: String = "до конца боя" if effect.duration == -1 else "на " + count

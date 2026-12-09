@@ -236,7 +236,7 @@ func _run() -> void:
 
 		await tests.it("resolves shield freeze and reflection in attack order", func() -> void:
 			var shield: SkillSlotData = _slot(_skill("barrier", [StorySkills.shield_effect(4, SkillEffectData.Target.SELF)]))
-			var freeze: SkillSlotData = _slot(_skill("freeze", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1, SkillEffectData.Target.SELF)]))
+			var freeze: SkillSlotData = _slot(_skill("freeze", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1)]))
 			var reflect: SkillSlotData = _slot(_skill("reflect", [StorySkills.damage(1.5, SkillEffectData.Kind.REFLECT, 1, SkillEffectData.Target.SELF)]))
 			var simulation: BattleSimulation = _start([StoryBattle.enemy(30, 4)], [shield, freeze, reflect], 20, 2)
 			if simulation == null:
@@ -253,7 +253,7 @@ func _run() -> void:
 				"Shield playback receives the actual four HP of absorbed damage")
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
 			blocked = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(blocked.state.player.health == 20 and blocked.state.player.status_turns(SkillEffectData.Kind.FREEZE) == 0
+			tests.check(blocked.state.player.health == 20 and blocked.state.enemies[0].status_turns(SkillEffectData.Kind.FREEZE) == 0
 				and _types(blocked) == [Constants.BattleEventType.ACTION_BLOCKED, Constants.BattleEventType.STATUS_REMOVED],
 				"Freeze cancels the entire enemy action and reports only the block and consumed status")
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
@@ -318,7 +318,7 @@ func _run() -> void:
 			tests.check(result.state.player.health == 16 and result.state.player.shield_amount() == 0
 				and result.state.player.status_turns(SkillEffectData.Kind.BURN) == 0,
 				"The final two-damage burn tick spends two shield HP instead of health and then expires")
-			var freeze: SkillSlotData = _slot(_skill("cancel_sequence", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1, SkillEffectData.Target.SELF)]))
+			var freeze: SkillSlotData = _slot(_skill("cancel_sequence", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1)]))
 			simulation = _start([enemy], [freeze])
 			if simulation == null:
 				return
@@ -334,7 +334,7 @@ func _run() -> void:
 				"After a cancelled response the enemy repeats its one skill, including its hit and burn")
 		)
 
-		await tests.it("separates an area hit from a targeted debuff", func() -> void:
+		await tests.it("applies an area hit and its debuff to both opponents", func() -> void:
 			var wave_maker: EnemyData = StoryBattle.enemy(100, 3)
 			wave_maker.magic = 8
 			wave_maker.skills = [preload("res://game_data/skill/ice/pool_wave.tres")]
@@ -351,9 +351,9 @@ func _run() -> void:
 				and used.target_slots.has(Constants.BATTLE_PLAYER_SLOT) and used.target_slots.has(Constants.BATTLE_PET_SLOT)
 				and splashed.state.player.health == 16 and splashed.state.player.pet.health == 8,
 				"The pool wave independently damages both panda and living pet, respecting the pet's physical-independent magic defense")
-			tests.check(splashed.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 3
-				and splashed.state.player.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 0,
-				"Pool water weakens one automatically selected opponent, not every recipient of its area damage")
+			tests.check(splashed.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 1
+				and splashed.state.player.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 1,
+				"Pool water weakens both opponents it hit")
 		)
 
 		await tests.it("combines enemy effects into one action", func() -> void:
@@ -384,7 +384,7 @@ func _run() -> void:
 			pet.actor = StoryBattle.enemy(10, 4)
 			var summon: SkillData = _skill("summon", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
 			summon.pet = pet
-			var freeze: SkillSlotData = _slot(_skill("pet_freeze", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1, SkillEffectData.Target.SELF)]))
+			var freeze: SkillSlotData = _slot(_skill("pet_freeze", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1)]))
 			var simulation: BattleSimulation = _start([StoryBattle.enemy(40, 5)], [_slot(summon), freeze])
 			if simulation == null:
 				return
@@ -927,18 +927,18 @@ func _run() -> void:
 			var summoner: EnemyData = StoryBattle.enemy(30)
 			summoner.skills = [_summon_skill([StoryBattle.enemy(2)], 5)]
 			var freeze: SkillSlotData = _slot(_skill("summon_freeze",
-				[StorySkills.effect(SkillEffectData.Kind.FREEZE, 1, SkillEffectData.Target.SELF)]))
+				[StorySkills.effect(SkillEffectData.Kind.FREEZE, 1)]))
 			var simulation: BattleSimulation = _start([summoner], [freeze])
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var cast: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 			tests.check(not _types(cast).has(Constants.BattleEventType.ACTOR_SPAWNED),
 				"Charging and casting a player skill never executes an enemy's summon")
 			var result: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(result.state.player.health == 20 and result.state.player.status_turns(SkillEffectData.Kind.FREEZE) == 0
+			tests.check(result.state.player.health == 20 and result.state.enemies[0].status_turns(SkillEffectData.Kind.FREEZE) == 0
 				and _types(result).count(Constants.BattleEventType.ACTION_BLOCKED) == 1
 				and not _types(result).has(Constants.BattleEventType.SKILL_USED)
 				and not _types(result).has(Constants.BattleEventType.ACTOR_SPAWNED),
-				"Freeze cancels the whole summon action and consumes the protection normally")
+				"The frozen summoner skips the whole summon action and spends its freeze charge")
 			var next: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			tests.check(_types(next).count(Constants.BattleEventType.ACTOR_SPAWNED) == 5
 				and next.state.player.health == 20,

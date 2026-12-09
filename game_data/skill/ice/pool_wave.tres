@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "ice_pool_wave"
 display_name = "Ледяная волна"
-description = "Батина бомбочка окатывает панду и питомца ледяной водой и ослабляет магическую защиту одного из них."
+description = "Батина бомбочка окатывает панду и питомца ледяной водой и ослабляет их магическую защиту."
 icon_texture = ExtResource("art")
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("wave"), ExtResource("weakness")])

@@ -40,8 +40,8 @@ static func action(skills: Array[SkillData], caster: BattleCombatantState,
 	var targets: Array[BattleCombatantState] = _copy_actors(opponents)
 	var result: SkillEffectResult = SkillEffectResult.new(targets.size())
 	if working.health > 0 and target >= 0 and target < targets.size():
-		if targets[target].status_turns(SkillEffectData.Kind.FREEZE) > 0:
-			targets[target].consume_status(SkillEffectData.Kind.FREEZE)
+		if working.status_turns(SkillEffectData.Kind.FREEZE) > 0:
+			working.consume_status(SkillEffectData.Kind.FREEZE)
 			result.frozen = true
 		else:
 			for skill: SkillData in skills:

@@ -340,8 +340,8 @@ func _run() -> void:
 				and (_particle_spawns[1]["position"] as Vector2).is_equal_approx(_particle_spawns[1]["enemy_level_impact"])
 				and _particle_spawns[3]["texture"] == skill.effects[0].particle_texture
 				and (_particle_spawns[3]["position"] as Vector2).is_equal_approx(_particle_spawns[3]["enemy_level_impact"])
-				and story.battle.freeze_charges == 2,
-				"A self-protecting cancellation keeps its mechanics while placing gravity particles on opponents, not the caster")
+				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FREEZE) > 0,
+				"The hit and status particles both land on the enemy caught by the trap")
 		)
 
 		await tests.it("independent particle settings", func() -> void:

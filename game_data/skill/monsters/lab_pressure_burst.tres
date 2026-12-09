@@ -12,7 +12,7 @@
 script = ExtResource("data")
 id = "monster_lab_pressure_burst"
 display_name = "Сброс давления"
-description = "Паровой хлопок физически бьёт всех противников и ослабляет броню одной цели."
+description = "Паровой хлопок бьёт всех противников и ослабляет их броню."
 icon_texture = ExtResource("art")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("debuff")])
