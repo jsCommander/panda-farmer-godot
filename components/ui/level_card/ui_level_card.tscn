@@ -93,9 +93,10 @@ theme_override_constants/separation = 20
 
 [node name="PlayButton" type="Button" parent="LevelCard/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 112)
+custom_minimum_size = Vector2(300, 112)
 layout_mode = 2
-theme_type_variation = &"Primary"
+size_flags_horizontal = 4
+theme_type_variation = &"GreenAction"
 theme_override_font_sizes/font_size = 40
 text = "Играть"
 icon = ExtResource("play")
