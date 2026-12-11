@@ -17,5 +17,6 @@ icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("strength")])
 cast_scene = ExtResource("flight")
 cast_texture = ExtResource("mote")
+cast_forward_degrees = 125.0
 hit_scene = ExtResource("impact")
 hit_texture = ExtResource("mote")

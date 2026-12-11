@@ -98,6 +98,7 @@ static func lightning() -> SkillData:
 	var result: SkillData = skill("fixture_lightning", [hit])
 	result.cast_scene = preload("res://components/effects/particles/lightning_particles.tscn")
 	result.cast_texture = preload("res://assets/battle/effects/particles/lightning.png")
+	result.cast_forward_degrees = 123.0
 	return result
 
 

@@ -19,6 +19,7 @@ script = ExtResource("script")
 unique_name_in_owner = true
 
 [node name="Layout" type="CenterContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,17 +47,7 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 
-[node name="TitleRow" type="HBoxContainer" parent="Layout/Panel/Content/Heading"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="ResultAchievement" parent="Layout/Panel/Content/Heading/TitleRow" instance=ExtResource("achievement")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 4
-icon_size = 96
-
-[node name="ResultTitle" type="Label" parent="Layout/Panel/Content/Heading/TitleRow"]
+[node name="ResultTitle" type="Label" parent="Layout/Panel/Content/Heading"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
@@ -70,11 +61,59 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="AnswersTitle" type="Label" parent="Layout/Panel/Content/AnswersSection"]
+[node name="AccuracyMeter" type="Control" parent="Layout/Panel/Content/AnswersSection"]
 unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 92)
 layout_mode = 2
-theme_type_variation = &"ResultSectionTitle"
-text = "Верные ответы"
+mouse_filter = 2
+
+[node name="AccuracyBar" type="ProgressBar" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 44.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_type_variation = &"ResultAccuracy"
+max_value = 1.0
+step = 0.0
+show_percentage = false
+accessibility_name = "Доля верных ответов"
+
+[node name="GoldMarker" type="Control" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="ThresholdLine" type="ColorRect" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 44.0
+offset_right = 42.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.67, 0.54, 0.26, 1)
+
+[node name="ResultAchievement" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker" instance=ExtResource("achievement")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_right = 70.0
+offset_bottom = 60.0
+pivot_offset = Vector2(30, 30)
+icon_size = 60
+
+[node name="GoldThreshold" type="Label" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 68.0
+theme_type_variation = &"ResultThreshold"
+horizontal_alignment = 1
 
 [node name="AnswerStats" type="Label" parent="Layout/Panel/Content/AnswersSection"]
 unique_name_in_owner = true

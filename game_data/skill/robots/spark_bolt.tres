@@ -22,3 +22,4 @@ ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("debuff")])
 cast_scene = ExtResource("cast_scene")
 cast_texture = ExtResource("cast_texture")
+cast_forward_degrees = 123.0

@@ -25,6 +25,7 @@ slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_hit_texture")
+cast_forward_degrees = -45.0
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 after_hit_scene = ExtResource("vfx_after_hit_scene")

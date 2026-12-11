@@ -14,6 +14,7 @@ script = ExtResource("data")
 ranged = true
 cast_scene = ExtResource("vfx_cast_scene")
 cast_texture = ExtResource("vfx_cast_texture")
+cast_forward_degrees = 123.0
 hit_scene = ExtResource("vfx_hit_scene")
 hit_texture = ExtResource("vfx_hit_texture")
 id = "magnetic_interference"

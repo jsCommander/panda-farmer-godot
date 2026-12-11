@@ -88,10 +88,10 @@ func stop_music() -> void:
 	Log.log_info(name, "Stopping music")
 
 
-func play_sfx(id: int, pitch_variance: float = 0.0, volume: float = 1.0) -> void:
+func play_sfx(id: int, pitch_variance: float = 0.0, volume: float = 1.0, base_pitch: float = 1.0) -> void:
 	assert(_sfx_registry.has(id), "SFX id not registered: %d" % id)
 	var stream: AudioStream = _sfx_registry[id]
-	var pitch: float = maxf(0.01, randf_range(1.0 - pitch_variance, 1.0 + pitch_variance))
+	var pitch: float = maxf(0.01, base_pitch * randf_range(1.0 - pitch_variance, 1.0 + pitch_variance))
 	var vol_db: float = linear_to_db(volume)
 	if _sfx_available_players.size() > 0:
 		var player: AudioStreamPlayer = _sfx_available_players.pop_front()

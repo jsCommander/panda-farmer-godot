@@ -11,6 +11,10 @@ const ART_SCALES: Array[float] = [1.0 / 3.0, 1.0 / 3.0, 1.0]
 const AURA_FRAMES: Array[Vector2] = [Vector2(260, 190), Vector2(220, 170), Vector2(600, 520)]
 const HEALTH_SCALES: Array[float] = [0.68, 0.6, 0.8]
 const SHADOW_SCALES: Array[Vector2] = [Vector2(0.7, 0.17), Vector2(0.45, 0.11), Vector2(1.8, 0.35)]
+const PLAYER_SHADOW_SCALE: Vector2 = Vector2(0.83, 0.2)
+const SHADOW_DIAMETER: float = 240.0
+const PLAYER_SHADOW_OVERLAP: float = 12.0
+const MAX_SHADOW_OVERLAP: float = 16.0
 const STATUS_SCALE: float = 0.68
 const OVERHEAD_GAP: float = 12.0
 const HEALTH_OFFSET: Vector2 = Vector2(0, 10)
@@ -41,6 +45,7 @@ signal selected(slot: int)
 @onready var overhead: Node2D = %Overhead
 @onready var status_effects: FighterStatus = %StatusEffects
 @onready var shadow: Polygon2D = %Shadow
+@onready var _ground_shadow_color: Color = shadow.color
 @onready var click_shape: CollisionShape2D = %ClickShape
 @onready var aura: FighterAura = %Aura
 
@@ -63,6 +68,8 @@ var _illustrated_rig: IllustratedRig
 var _frame: Vector2
 var _art_scale: float = 1.0
 var _aura_frame: Vector2 = Vector2(300, 400)
+var _resting_shadow_scale: Vector2
+var _defeated_pose: bool = false
 
 # --- Lifecycle ---
 
@@ -109,8 +116,9 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 	_tint = data.tint
 	_slot = slot
 	scale = Vector2.ONE
-	shadow.color = Color(0.24, 0.35, 0.2, 0.13) if slot == Constants.BATTLE_PLAYER_SLOT else Color(0.08, 0.1, 0.08, 0.4)
-	shadow.scale = SHADOW_SCALES[size_kind] * form_scale
+	_resting_shadow_scale = SHADOW_SCALES[size_kind] * form_scale
+	_reset_ground_shadow()
+	_defeated_pose = false
 	health_anchor.position = HEALTH_OFFSET
 	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
 	status_effects.scale = Vector2.ONE * STATUS_SCALE
@@ -133,6 +141,7 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 	_illustrated_rig = rig as IllustratedRig
 	if _illustrated_rig != null:
 		_illustrated_rig.configure(data.texture, _frame, _art_scale)
+		_fit_illustrated_shadow(false)
 	status_effects.clear()
 	show_statuses()
 	name_label.text = data.display_name if slot < 0 else ""
@@ -163,8 +172,9 @@ func configure_player(stats: CharacterData) -> void:
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
-	shadow.color = Color(0.24, 0.35, 0.2, 0.13)
-	shadow.scale = Vector2(1, 0.25)
+	_resting_shadow_scale = PLAYER_SHADOW_SCALE
+	_reset_ground_shadow()
+	_defeated_pose = false
 	health_anchor.position = Vector2(0, 22)
 	health_anchor.scale = Vector2.ONE
 	status_effects.scale = Vector2.ONE
@@ -173,9 +183,10 @@ func configure_player(stats: CharacterData) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	var rig: Node2D = preload("res://components/rigs/panda_rig.tscn").instantiate()
+	var rig: PandaRig = preload("res://components/rigs/panda_rig.tscn").instantiate()
 	visual.add_child(rig)
 	visual.prepare(rig)
+	shadow.position = rig.transform * rig.standing_point() - Vector2(0.0, PLAYER_SHADOW_OVERLAP)
 	_illustrated_rig = null
 	status_effects.clear()
 	show_statuses()
@@ -215,7 +226,7 @@ func mark_answer(color: Color) -> void:
 
 
 func highlight_target(active: bool) -> void:
-	shadow.color = Color(0.94, 0.71, 0.18, 0.8) if active else Color(0.08, 0.1, 0.08, 0.4)
+	shadow.color = Color(0.94, 0.71, 0.18, 0.8) if active else _ground_shadow_color
 	health_display.modulate = Color(1.0, 0.85, 0.32) if active else Color.WHITE
 
 
@@ -224,7 +235,7 @@ func show_health(current: int) -> void:
 	health_display.display(current, _maximum_health)
 	health_display.visible = current > 0
 	if _illustrated_rig != null:
-		_illustrated_rig.configure(_data.defeated_texture if current == 0 and _data.defeated_texture != null else _data.texture, _frame, _art_scale)
+		_update_ground_pose(current == 0 and _data.defeated_texture != null)
 	if current == 0:
 		aura.clear()
 		status_effects.hide()
@@ -329,6 +340,29 @@ func arrive(duration: float = 0.22) -> void:
 	_spawn.tween_property(visual, "modulate:a", 1.0, duration)
 
 # --- Private ---
+
+func _update_ground_pose(defeated: bool) -> void:
+	if defeated == _defeated_pose:
+		return
+	_defeated_pose = defeated
+	_illustrated_rig.configure(_data.defeated_texture if defeated else _data.texture, _frame, _art_scale)
+	_fit_illustrated_shadow(defeated)
+
+
+func _fit_illustrated_shadow(defeated: bool) -> void:
+	var footprint: Rect2 = _illustrated_rig.ground_contact(defeated)
+	var overlap: float = minf(footprint.size.y * 0.5, MAX_SHADOW_OVERLAP)
+	shadow.position = Vector2(footprint.get_center().x, footprint.end.y - overlap)
+	var width: float = footprint.size.x / SHADOW_DIAMETER
+	shadow.scale = Vector2(width, _resting_shadow_scale.y * 0.8) if defeated \
+		else Vector2(maxf(width, _resting_shadow_scale.x), _resting_shadow_scale.y)
+
+
+func _reset_ground_shadow() -> void:
+	shadow.color = _ground_shadow_color
+	shadow.position = Vector2.ZERO
+	shadow.scale = _resting_shadow_scale
+
 
 func _show_impact_icon(icon: Texture2D, duration: float) -> void:
 	var data: SpriteEffectData = SpriteEffectData.new()

@@ -146,7 +146,8 @@ func stop_battle_sfx() -> void:
 	for id: int in [Constants.Sfx.HIT, Constants.Sfx.BLOCK, Constants.Sfx.COUNTER,
 		Constants.Sfx.WIN, Constants.Sfx.LOSE, Constants.Sfx.COIN, Constants.Sfx.DASH,
 		Constants.Sfx.SPAWN, Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT, Constants.Sfx.ULTIMATE,
-		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE, Constants.Sfx.CORRECT]:
+		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE, Constants.Sfx.CORRECT,
+		Constants.Sfx.RESULT_TICK, Constants.Sfx.RESULT_SETTLE, Constants.Sfx.RESULT_REVEAL]:
 		stop_sfx(id)
 	for player: AudioStreamPlayer in _sfx_available_players:
 		player.stream = null
@@ -195,6 +196,9 @@ func _register_audio() -> void:
 		register_sfx(id, preload("res://assets/audio/sfx/complete.wav"))
 	register_sfx(Constants.Sfx.LOSE, preload("res://assets/audio/sfx/incorrect.wav"))
 	register_sfx(Constants.Sfx.COIN, preload("res://assets/audio/sfx/reward.wav"))
+	register_sfx(Constants.Sfx.RESULT_TICK, preload("res://assets/audio/sfx/ui_hover.wav"))
+	register_sfx(Constants.Sfx.RESULT_SETTLE, preload("res://assets/audio/sfx/ui_back.wav"))
+	register_sfx(Constants.Sfx.RESULT_REVEAL, preload("res://assets/audio/sfx/reward.wav"))
 
 
 func _apply_volume(bus_name: String, value: float) -> void:

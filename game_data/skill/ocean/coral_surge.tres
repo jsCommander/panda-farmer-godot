@@ -23,5 +23,6 @@ ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2")])
 cast_scene = ExtResource("cast_scene")
 cast_texture = ExtResource("cast_texture")
+cast_forward_degrees = -65.0
 hit_scene = ExtResource("presentation_hit_scene")
 hit_texture = ExtResource("cast_texture")

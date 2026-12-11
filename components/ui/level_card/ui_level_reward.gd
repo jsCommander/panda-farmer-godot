@@ -3,6 +3,7 @@ class_name LevelReward extends HBoxContainer
 # --- Constants ---
 
 const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
+const REVEAL_SHADER: Shader = preload("res://resources/reward_reveal.gdshader")
 
 # --- @onready ---
 
@@ -31,3 +32,17 @@ func configure(content: BaseGameData, unlocked: bool, unlock_requirement: String
 	accessibility_name = reward_name.text
 	if requirement.visible:
 		accessibility_name += ". " + unlock_requirement
+
+
+func prepare_reveal() -> void:
+	var effect: ShaderMaterial = ShaderMaterial.new()
+	effect.shader = REVEAL_SHADER
+	artwork.material = effect
+
+
+func reveal_artwork(duration: float) -> void:
+	var effect: ShaderMaterial = artwork.material as ShaderMaterial
+	assert(effect != null and effect.shader == REVEAL_SHADER, "Prepare the reward silhouette before revealing it.")
+	var animation: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	animation.tween_method(func(amount: float) -> void: effect.set_shader_parameter(&"reveal", amount), 0.0, 1.0, duration)
+	animation.tween_callback(func() -> void: artwork.material = null)

@@ -40,6 +40,8 @@ func _on_particle_visibility_changed(particles: ParticleEffect) -> void:
 		"rotation": emitter.rotation, "local_coords": emitter.local_coords,
 		"shader_origin": flight.get_shader_parameter("origin") if flight != null else null,
 		"shader_target": flight.get_shader_parameter("target") if flight != null else null,
+		"artwork_forward": flight.get_shader_parameter("artwork_forward") if flight != null else null,
+		"flight_time": flight.get_shader_parameter("flight_time") if flight != null else null,
 		"presented_enemy_health": int(story.battle.enemies[0].health_display.value_label.text),
 		"player_impact": story.battle.player.effect_position(),
 		"enemy_impact": story.battle.enemies[0].effect_position(),
@@ -253,7 +255,17 @@ func _run() -> void:
 			next_form.arrival_particle = OTHER_TEXTURE
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([boss]), StoryBattle.wave([next_form, helper])]))
 			_observe_particles()
-			await story.answer()
+			await story.capture("standing-boss-shadow")
+			story.press(story.battle_ui.answers.buttons[story.battle.correct_slot])
+			if DisplayServer.get_name() != "headless":
+				var fighter: BattleFighter = story.battle.enemies[Constants.FORM_ACTOR_SLOT]
+				await story.until(func() -> bool:
+					var pose: IllustratedRig = fighter.visual.get_child(0) as IllustratedRig
+					return pose.artwork.texture == boss.defeated_texture,
+					"The fallen boss pose is visible before the next form")
+				await get_tree().create_timer(0.17, true, false, true).timeout
+				await story.capture("defeated-boss-shadow")
+			await story.battle_idle()
 			var form_count: int = 0
 			var flight_count: int = 0
 			for spawn: Dictionary in _particle_spawns:
@@ -328,6 +340,65 @@ func _run() -> void:
 			tests.check(motion != authored_material and authored_material.get_shader_parameter("target") == authored_target,
 				"Placing lightning never writes actor positions back into the authored material")
 			template.free()
+		)
+
+		await tests.it("sends a splash and a bolt toward their victims and grounds the fallen fighter", func() -> void:
+			var bolt: SkillData = DR.skills["mage_spark_bolt"]
+			var splash: SkillData = DR.skills["deep_pressure"]
+			var jelly: EnemyData = DR.enemies["ocean_jelly"].duplicate() as EnemyData
+			jelly.max_health = 4
+			jelly.magic_defense = 0
+			jelly.skills = [splash]
+			PD.player.skill_slot("basic_attack").skill = bolt
+			PD.player.magic = 6
+			story.refresh_player()
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([jelly, StoryBattle.enemy()])]))
+			_observe_particles()
+			var panda: PandaRig = story.battle.player.visual.get_child(0) as PandaRig
+			var panda_feet: Vector2 = panda.transform * panda.standing_point()
+			var panda_shadow: Polygon2D = story.battle.player.shadow
+			tests.check(is_equal_approx(panda_shadow.position.x, panda_feet.x)
+				and panda_shadow.position.y < panda_feet.y
+				and panda_feet.y < panda_shadow.position.y + 120.0 * panda_shadow.scale.y,
+				"The panda's feet overlap the shadow instead of sitting above or off-center from it")
+			story.press(story.battle_ui.answers.buttons[(story.battle.correct_slot + 1) % story.battle.options.size()])
+			await _capture_flight(splash.cast_texture, "splash-toward-panda")
+			await story.battle_idle()
+			var splashes: Array[Dictionary] = _spawns_with_texture(splash.cast_texture)
+			if not tests.check(not splashes.is_empty(), "A wrong answer shows the creature's splash projectile"):
+				return
+			var incoming: Dictionary = splashes[0]
+			tests.check((incoming["shader_origin"] as Vector2).is_equal_approx(incoming["enemy_impact"])
+				and (incoming["shader_target"] as Vector2).is_equal_approx(incoming["player_impact"])
+				and is_equal_approx(incoming["artwork_forward"], deg_to_rad(splash.cast_forward_degrees))
+				and is_equal_approx(incoming["flight_time"], (Constants.APPROACH_DURATION + Constants.IMPACT_DURATION) * 0.45),
+				"The splash aims left with its artwork leading and reaches the panda at the counterattack impact")
+			story.press(story.battle_ui.answers.buttons[story.battle.correct_slot])
+			await _capture_flight(bolt.cast_texture, "bolt-toward-enemy")
+			await story.battle_idle()
+			var bolts: Array[Dictionary] = _spawns_with_texture(bolt.cast_texture)
+			if not tests.check(not bolts.is_empty(), "A correct answer shows the panda's bolt"):
+				return
+			var outgoing: Dictionary = bolts[0]
+			tests.check((outgoing["shader_origin"] as Vector2).is_equal_approx(outgoing["player_impact"])
+				and (outgoing["shader_target"] as Vector2).is_equal_approx(outgoing["enemy_impact"])
+				and is_equal_approx(outgoing["artwork_forward"], deg_to_rad(bolt.cast_forward_degrees)),
+				"The bolt reverses the path and its tip points toward the enemy")
+			var fallen: BattleFighter = story.battle.enemies[0]
+			var rig: IllustratedRig = fallen.visual.get_child(0) as IllustratedRig
+			if tests.check(story.battle.enemy_health[0] == 0 and rig.artwork.texture == jelly.defeated_texture,
+				"The same strike leaves the defeated pose visible beside the surviving creature"):
+				var bottom: float = rig.artwork.position.y + rig.artwork.texture.get_image().get_used_rect().end.y * rig.artwork.scale.y
+				tests.check(is_zero_approx(bottom) and fallen.shadow.position.y < bottom
+					and bottom < fallen.shadow.position.y + 120.0 * fallen.shadow.scale.y
+					and fallen.shadow.scale.y < story.battle.enemies[1].shadow.scale.y
+					and story.battle.player.shadow.color == fallen.shadow.color
+					and fallen.shadow.color == story.battle.enemies[1].shadow.color,
+					"Panda and enemies share one shadow tone; the defeated artwork rests on its flatter contact shadow")
+			if DisplayServer.get_name() != "headless":
+				await story.until(_particles_returned, "Impact particles clear the defeated pose for the shadow screenshot")
+				await get_tree().create_timer(0.35).timeout
+				await story.capture("defeated-fighter-shadow")
 		)
 
 		await tests.it("freeze particle targets", func() -> void:
@@ -514,6 +585,16 @@ func _observe_particles() -> void:
 	for child: Node in story.battle.get_children():
 		if child is ParticleEffect:
 			_on_particle_spawned(child)
+
+
+func _capture_flight(texture: Texture2D, label: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if await story.until(func() -> bool: return not _spawns_with_texture(texture).is_empty(),
+		"The projectile starts in the live battle before the screenshot"):
+		await get_tree().create_timer(0.045).timeout
+		RenderingServer.force_draw(false, 0.065)
+		await story.capture(label)
 
 
 func _spawns_with_texture(texture: Texture2D) -> Array[Dictionary]:

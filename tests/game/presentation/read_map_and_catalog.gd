@@ -324,6 +324,110 @@ func _run() -> void:
 			await story.capture("map-final-overview")
 		)
 
+		await tests.it("zooms out to browse nearby islands and still lets the player choose a lesson", func() -> void:
+			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+			PD.campaign.last_level_id = "forest_boss"
+			story.refresh_player()
+			await story.open_map()
+			var camera: MapCamera = story.map.camera
+			var ui: MapUI = story.map_ui
+			var forest: MapIsland = story.map_canvas.island_for_zone("forest")
+			var robots: MapIsland = story.map_canvas.island_for_zone("robots")
+			var viewport: Rect2 = get_viewport().get_visible_rect()
+			await _pan_map_to((forest.get_global_rect().get_center() + robots.get_global_rect().get_center()) * 0.5)
+			var original: Dictionary = PD.serialize()
+			await story.capture("map-zoom-100")
+			for step: int in 6:
+				await story.click(ui.zoom_out_button)
+			var transform: Transform2D = story.map_canvas.get_canvas_transform()
+			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.5)
+				and ui.zoom_out_button.disabled and not ui.zoom_in_button.disabled
+				and viewport.encloses(transform * forest.get_global_rect())
+				and viewport.encloses(transform * robots.get_global_rect()),
+				"At the zoom-out limit both neighboring islands fit together in the viewport")
+			tests.check(PD.serialize() == original and not ui.is_level_preview_visible(),
+				"Zooming only browses the map; it does not select a lesson")
+			await story.capture("map-zoom-50")
+
+			var wheel: InputEventMouseButton = InputEventMouseButton.new()
+			wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+			wheel.position = viewport.get_center() + Vector2(220, -110)
+			wheel.pressed = true
+			wheel.ctrl_pressed = true
+			wheel.factor = 1.0
+			var under_pointer: Vector2 = transform.affine_inverse() * wheel.position
+			get_viewport().push_input(wheel, true)
+			await story.frames()
+			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.6)
+				and (story.map_canvas.get_canvas_transform() * under_pointer).distance_to(wheel.position) < 1.0,
+				"With Ctrl-scroll the map stays anchored at the pointer")
+			var pinch: InputEventMagnifyGesture = InputEventMagnifyGesture.new()
+			pinch.position = wheel.position
+			pinch.factor = 0.75
+			get_viewport().push_input(pinch, true)
+			await story.frames()
+			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.5) and ui.zoom_out_button.disabled,
+				"A trackpad zoom gesture stays within the same zoom limits")
+			await story.select_level("robots_nouns")
+			tests.check(PD.campaign.last_level_id == "robots_nouns" and ui.is_level_preview_visible()
+				and camera.zoom.is_equal_approx(Vector2.ONE * 0.5),
+				"A tap still selects the correct lesson and travel preserves the overview zoom")
+			await story.click(ui.level_card.close_button)
+			await _pan_map_to(camera.world_size * 2.0)
+			var sea: TextureRect = story.map.get_node("Sea") as TextureRect
+			transform = story.map_canvas.get_canvas_transform()
+			tests.check(sea.get_global_rect().grow(0.5).encloses(transform.affine_inverse() * viewport),
+				"At the world edge the sea still fills the viewport at the widest zoom")
+			for step: int in 6:
+				await story.click(ui.zoom_in_button)
+			tests.check(camera.zoom.is_equal_approx(Vector2.ONE) and ui.zoom_in_button.disabled,
+				"The player can return to the original view but cannot zoom beyond it")
+		)
+
+		await tests.it("pinches the map on touch without selecting a lesson until the next tap", func() -> void:
+			await story.open_map()
+			var camera: MapCamera = story.map.camera
+			var level: LevelMarker = story.marker("forest_nouns")
+			var first: Vector2 = level.get_global_transform_with_canvas() * (level.size * 0.5)
+			var second: Vector2 = first + Vector2(240.0, 0.0)
+			var original: Dictionary = PD.serialize()
+			var emulated: InputEventMouseButton = InputEventMouseButton.new()
+			emulated.device = InputEvent.DEVICE_ID_EMULATION
+			emulated.button_index = MOUSE_BUTTON_LEFT
+			emulated.position = first
+			emulated.pressed = true
+			_map_touch(0, first, true)
+			get_viewport().push_input(emulated, true)
+			_map_touch(1, second, true)
+			var drag: InputEventScreenDrag = InputEventScreenDrag.new()
+			drag.index = 1
+			drag.position = first.lerp(second, 0.5)
+			get_viewport().push_input(drag, true)
+			await story.frames()
+			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.5) and story.map_ui.zoom_out_button.disabled,
+				"Moving two touches closer together zooms out to the same limit as the button")
+			drag.position = second
+			get_viewport().push_input(drag, true)
+			await story.frames()
+			tests.check(camera.zoom.is_equal_approx(Vector2.ONE) and story.map_ui.zoom_in_button.disabled,
+				"Spreading the two touches returns to the original zoom")
+			_map_touch(1, second, false)
+			emulated.pressed = false
+			get_viewport().push_input(emulated, true)
+			_map_touch(0, first, false)
+			await story.frames()
+			tests.check(PD.serialize() == original and not story.map_ui.is_level_preview_visible(),
+				"Releasing the pinch over the first lesson does not select it")
+			_map_touch(0, first, true)
+			emulated.pressed = true
+			get_viewport().push_input(emulated, true)
+			emulated.pressed = false
+			get_viewport().push_input(emulated, true)
+			_map_touch(0, first, false)
+			await story.until(story.map_ui.is_level_preview_visible, "The next single-finger tap still opens the level preview")
+		)
+
 		await tests.it("follows the authored sea route in both directions", func() -> void:
 			for level: CampaignLevelData in DR.campaign.all_levels():
 				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
@@ -628,7 +732,7 @@ func _run() -> void:
 				await story.capture("item-details-" + id)
 			await story.select_item("dinosaurs_amber_crown")
 			var locked: Label = story.shop.get_node("%ItemDescription") as Label
-			tests.check(locked.text.contains("кубок") and locked.text.contains("90%") and not locked.text.contains(DR.items["dinosaurs_amber_crown"].description),
+			tests.check(locked.text.contains("кубок") and locked.text.contains("85%") and not locked.text.contains(DR.items["dinosaurs_amber_crown"].description),
 				"A locked item's requirement replaces the description rather than leaking hidden content")
 			tests.check(icon.size.is_equal_approx(preview_size),
 				"The locked item's preview has the same size as the owned item's preview")
@@ -1240,6 +1344,14 @@ func _pan_map_to(point: Vector2) -> void:
 	event.delta = (point - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
 	get_viewport().push_input(event, true)
 	await story.frames()
+
+
+func _map_touch(index: int, point: Vector2, pressed: bool) -> void:
+	var event: InputEventScreenTouch = InputEventScreenTouch.new()
+	event.index = index
+	event.position = point
+	event.pressed = pressed
+	get_viewport().push_input(event, true)
 
 
 func _check_equipment_pose(rig: PandaRig, hand_id: String, head_id: String, grip: Vector2, expected: Vector2, expected_top: Vector2 = Vector2.RIGHT) -> void:

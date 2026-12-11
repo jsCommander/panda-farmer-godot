@@ -30,6 +30,8 @@ class_name SkillData extends BaseGameData
 @export_group("Частицы применения", "cast_")
 @export var cast_scene: PackedScene
 @export var cast_texture: Texture2D
+## Куда направлен передний край PNG: 0 — вправо, 90 — вниз.
+@export_range(-180.0, 180.0) var cast_forward_degrees: float = 0.0
 
 @export_group("Частицы попадания", "hit_")
 @export var hit_scene: PackedScene

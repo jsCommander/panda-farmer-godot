@@ -747,6 +747,7 @@ func _run() -> void:
 			await story.capture("defeat")
 			var attempt: BattleSimulation = story.battle.simulation
 			var result: BattleResultDialog = story.result_dialog()
+			tests.check(not result.accuracy_meter.is_visible_in_tree(), "Defeat does not play the victory meter")
 			await story.click(result.retry_button)
 			await story.battle_idle()
 			tests.check(story.battle.simulation != attempt and story.battle.player_health == PD.effective_stats.max_health, "Retry starts a new simulation at full initial health")

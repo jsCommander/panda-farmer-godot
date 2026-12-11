@@ -78,6 +78,8 @@ func _run() -> void:
 			await story.play_level("forest_adjectives")
 			await story.answer()
 			var result: BattleResultDialog = story.result_dialog()
+			await story.until(func() -> bool: return result.reward.artwork.material == null,
+				"The new support illustration is revealed after the victory sequence")
 			tests.check(result.reward.reward_name.text == reward.display_name
 				and result.reward.artwork.texture == reward.icon_texture and result.reward.artwork.material == null
 				and PD.campaign.is_content_unlocked(reward) and not PD.campaign.owned_skill_ids.has(reward.id),

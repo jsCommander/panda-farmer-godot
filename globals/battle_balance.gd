@@ -2,7 +2,7 @@ class_name BattleBalance extends RefCounted
 
 # --- Constants ---
 
-const GOLD_ACCURACY: float = 0.9
+const GOLD_ACCURACY: float = 0.85
 
 # --- Public ---
 

@@ -3,4 +3,5 @@
 [node name="GroundShadow" type="Polygon2D"]
 scale = Vector2(1, 0.25)
 polygon = PackedVector2Array(-120, 0, -104, -60, -60, -104, 0, -120, 60, -104, 104, -60, 120, 0, 104, 60, 60, 104, 0, 120, -60, 104, -104, 60)
-color = Color(0.24, 0.35, 0.2, 0.13)
+color = Color(0.08, 0.1, 0.08, 0.34)
+antialiased = true

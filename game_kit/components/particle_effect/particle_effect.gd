@@ -18,6 +18,8 @@ var _playing: bool = false
 var _lifetime: Tween
 var _authored_origin: Vector2
 var _authored_target: Vector2
+var _authored_forward: float
+var _authored_flight_time: float
 
 # --- Lifecycle ---
 
@@ -27,6 +29,8 @@ func _ready() -> void:
 	if _flight != null:
 		_authored_origin = _flight.get_shader_parameter(&"origin")
 		_authored_target = _flight.get_shader_parameter(&"target")
+		_authored_forward = _flight.get_shader_parameter(&"artwork_forward")
+		_authored_flight_time = _flight.get_shader_parameter(&"flight_time")
 
 
 func _exit_tree() -> void:
@@ -53,6 +57,9 @@ func play(data: EffectData) -> void:
 	emitter.texture = particles.texture if particles.texture != null else _authored_texture
 	emitter.transform = global_transform.affine_inverse() * particles.emission_space * _authored_transform
 	var to_space: Transform2D = particles.emission_space.affine_inverse()
+	if _flight != null:
+		_flight.set_shader_parameter(&"artwork_forward", particles.artwork_forward if particles.texture != null else _authored_forward)
+		_flight.set_shader_parameter(&"flight_time", particles.flight_time if particles.flight_time > 0.0 else _authored_flight_time)
 	_place(to_space * global_position, to_space * particles.target)
 	_playing = true
 	emitter.restart()
@@ -78,6 +85,8 @@ func cancel() -> void:
 	if _flight != null:
 		_flight.set_shader_parameter(&"origin", _authored_origin)
 		_flight.set_shader_parameter(&"target", _authored_target)
+		_flight.set_shader_parameter(&"artwork_forward", _authored_forward)
+		_flight.set_shader_parameter(&"flight_time", _authored_flight_time)
 	hide()
 	process_mode = Node.PROCESS_MODE_DISABLED
 

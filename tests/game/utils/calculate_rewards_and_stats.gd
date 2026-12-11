@@ -249,11 +249,11 @@ func _run() -> void:
 			tests.check(campaign.pending_zone_reveal_ids.is_empty(), "A replay cannot requeue an already revealed island")
 		)
 
-		await tests.it("awards gold at ninety percent only on victory", func() -> void:
-			var reward: BattleReward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 9)
-			tests.check(reward.rating == Constants.LevelState.GOLD, "Exactly ninety percent earns a trophy")
-			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 100, 89)
-			tests.check(reward.rating == Constants.LevelState.COMPLETED, "Eighty-nine percent completes a level without a trophy")
+		await tests.it("awards gold at eighty-five percent only on victory", func() -> void:
+			var reward: BattleReward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 20, 17)
+			tests.check(reward.rating == Constants.LevelState.GOLD, "Exactly eighty-five percent earns a trophy")
+			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 100, 84)
+			tests.check(reward.rating == Constants.LevelState.COMPLETED, "Eighty-four percent completes a level without a trophy")
 			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 7)
 			tests.check(reward.rating == Constants.LevelState.COMPLETED, "Seventy percent gives ordinary completion")
 			reward = BattleBalance.reward(Constants.BattleOutcome.VICTORY, 10, 6)

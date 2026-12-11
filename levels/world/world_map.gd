@@ -40,8 +40,10 @@ func _ready() -> void:
 	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(CODEX))
 	map_ui.level_preview_closed.connect(_on_selection_dismissed)
 	map_ui.level_play_requested.connect(_on_level_play_requested)
+	map_ui.zoom_requested.connect(camera.step_zoom)
 	camera.tapped.connect(_on_map_tapped)
 	camera.browsing_started.connect(_on_selection_dismissed)
+	camera.zoom_availability_changed.connect(map_ui.set_zoom_availability)
 	map_canvas.level_selected.connect(_on_level_selected)
 	panda_anchor.arrived.connect(_on_panda_arrived)
 	panda_anchor.stepped.connect(_on_panda_stepped)
@@ -75,12 +77,11 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if dialog_manager.is_open or _leaving:
-		camera.cancel_pointer()
+		camera.cancel_input()
 		return
-	if event is InputEventMouseButton or event is InputEventMouseMotion or event is InputEventPanGesture:
-		if not camera.pointer_down and map_ui.contains_pointer(event.position):
-			return
-		camera.handle_input(event)
+	if event is InputEventMouse or event is InputEventGesture \
+			or event is InputEventScreenTouch or event is InputEventScreenDrag:
+		camera.handle_input(event, map_ui.contains_pointer(event.position))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -100,7 +101,7 @@ func _on_zone_reveal_requested(zone: ZoneData) -> void:
 	if _revealing_island or _leaving or dialog_manager.is_open:
 		return
 	_revealing_island = true
-	camera.cancel_pointer()
+	camera.cancel_input()
 	_clear_selection()
 	map_ui.set_cinematic_active(true)
 	var original_position: Vector2 = camera.global_position
@@ -135,7 +136,7 @@ func _on_map_dialog_requested(scene: PackedScene) -> void:
 	if _revealing_island or _leaving or dialog_manager.is_open:
 		return
 	_clear_selection()
-	camera.cancel_pointer()
+	camera.cancel_input()
 	await open_modal(scene)
 
 

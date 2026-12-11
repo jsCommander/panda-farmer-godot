@@ -298,7 +298,7 @@ func get_learning_progress() -> Dictionary:
 
 # --- Private ---
 
-func _show_battle_dialog() -> void:
+func _show_battle_dialog(data: Dictionary) -> void:
 	var current: int = battle_id
 	if _dialog_battle_id == current:
 		return
@@ -310,8 +310,8 @@ func _show_battle_dialog() -> void:
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
-		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
 		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
+		data["animate_victory"] = false
 		if current != battle_id or _leaving or _quitting:
 			return
 		if result.get("pause", false):
@@ -383,11 +383,14 @@ func _complete_turn_when_ready() -> void:
 	_publish_state()
 	if is_finished():
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
-		AM.play_battle_sfx(Constants.Sfx.WIN if state == Constants.BattleState.VICTORY else Constants.Sfx.LOSE)
+		if state == Constants.BattleState.DEFEAT:
+			AM.play_battle_sfx(Constants.Sfx.LOSE)
+		# Capture prior reward visibility before the campaign records this result.
+		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
 		if record_rewards:
 			PD.complete_battle(self, level_id)
 		SB.battle_finished.emit(self)
-		_show_battle_dialog()
+		_show_battle_dialog(data)
 	else:
 		SB.question_changed.emit(self)
 
@@ -445,12 +448,13 @@ func _present_result(result: BattleSimulationResult) -> void:
 			var target: int = used.target_slots[0] if not used.target_slots.is_empty() else used.source_slot
 			var melee: bool = (used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type != Constants.BattleTurnType.PLAYER_SKILL \
 				or used.source_slot >= 0 and target < 0) and not used.skill.ranged
-			_sequence.tween_callback(_start_skill.bind(used))
 			var duration: float = _skill_duration(used)
+			var windup: float = Constants.APPROACH_DURATION if melee else duration * 0.45
+			_sequence.tween_callback(_start_skill.bind(used, windup))
 			if melee:
 				_sequence.tween_method(_move_attack.bind(used.source_slot, target, false), 0.0, 1.0, Constants.APPROACH_DURATION)
 			else:
-				_sequence.tween_interval(duration * 0.45)
+				_sequence.tween_interval(windup)
 			_sequence.tween_callback(_present_skill_particles.bind(used, true))
 			index += 1
 			while index < result.events.size() and _is_consequence(result.events[index]):
@@ -491,10 +495,10 @@ func _skill_duration(used: BattleSimulationResult.SkillUsed) -> float:
 	return Constants.APPROACH_DURATION + Constants.IMPACT_DURATION
 
 
-func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
+func _start_skill(used: BattleSimulationResult.SkillUsed, windup: float) -> void:
 	_active_action = used
 	_active_tick_effect = null
-	_present_skill_particles(used, false)
+	_present_skill_particles(used, false, windup)
 	if used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type == Constants.BattleTurnType.PLAYER_SKILL:
 		var sound: Constants.Sfx = [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT,
 			Constants.Sfx.ULTIMATE, Constants.Sfx.SKILL_SUPPORT][used.skill.slot.kind]
@@ -513,13 +517,13 @@ func _start_skill(used: BattleSimulationResult.SkillUsed) -> void:
 			AM.play_battle_sfx(Constants.Sfx.DASH)
 
 
-func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bool) -> void:
+func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bool, windup: float = 0.0) -> void:
 	var skill: SkillData = used.skill
 	var source: Vector2 = _fighter(used.source_slot).effect_position()
 	for slot: int in _skill_particle_targets(used):
 		var target: Vector2 = _fighter(slot).effect_position()
 		if not impact:
-			_show_particles(skill.cast_scene, skill.cast_texture, source, target)
+			_show_particles(skill.cast_scene, skill.cast_texture, source, target, deg_to_rad(skill.cast_forward_degrees), windup)
 		else:
 			var outward: Vector2 = target + (target - source)
 			_show_particles(skill.hit_scene, skill.hit_texture, target, outward)
@@ -537,12 +541,14 @@ func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[in
 
 
 func _show_particles(scene: PackedScene, texture: Texture2D, origin: Vector2,
-		target: Vector2 = Vector2.ZERO) -> void:
+		target: Vector2 = Vector2.INF, artwork_forward: float = 0.0, flight_time: float = 0.0) -> void:
 	if scene == null:
 		return
 	var data: ParticleEffectData = ParticleEffectData.new()
 	data.texture = texture
-	data.target = arena.to_global(target)
+	data.target = arena.to_global(origin if target == Vector2.INF else target)
+	data.artwork_forward = artwork_forward
+	data.flight_time = flight_time
 	data.emission_space = arena.global_transform
 	effect_pool.show(arena.to_global(origin), scene, data)
 

@@ -9,17 +9,20 @@ static func result(battle: BattleLevel, campaign: CampaignData, level_id: String
 		if level.id == level_id:
 			reward = level.gold_reward
 			break
-	var unlocked: bool = CampaignBalance.best_rating(battle.reward.rating,
-		campaign.level_ratings.get(level_id, Constants.LevelState.UNLOCKED)) == Constants.LevelState.GOLD
+	var gold: bool = battle.reward.rating == Constants.LevelState.GOLD
+	var previously_unlocked: bool = campaign.level_ratings.get(level_id, Constants.LevelState.UNLOCKED) == Constants.LevelState.GOLD
 	if reward != null:
-		unlocked = unlocked or campaign.is_content_unlocked(reward)
+		previously_unlocked = previously_unlocked or campaign.is_content_unlocked(reward)
+	var accuracy: float = float(battle.correct_answers) / maxi(1, battle.turns)
 	return {
 		"title": "Победа!" if won else "Попробуем ещё?",
-		"stats": "%d из %d · %s%%" % [battle.correct_answers, battle.turns,
-			ProgressionUtils.percent(float(battle.correct_answers) / maxi(1, battle.turns))],
+		"stats": "Верные ответы: %d из %d" % [battle.correct_answers, battle.turns],
+		"accuracy": accuracy,
+		"won": won,
 		"rating": battle.reward.rating,
 		"reward": reward,
-		"reward_unlocked": unlocked,
+		"reward_unlocked": gold or previously_unlocked,
+		"reward_new": gold and not previously_unlocked,
 	}
 
 

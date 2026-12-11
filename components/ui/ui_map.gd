@@ -6,6 +6,7 @@ signal shop_requested
 signal codex_requested
 signal level_preview_closed
 signal level_play_requested(level_id: String)
+signal zoom_requested(direction: int)
 
 # --- @onready ---
 
@@ -17,6 +18,9 @@ signal level_play_requested(level_id: String)
 @onready var preview_layout: CenterContainer = %PreviewLayout
 @onready var panda_slot: Control = %PandaSlot
 @onready var level_card: MapLevelCard = %LevelPreview
+@onready var zoom_controls: HBoxContainer = %ZoomControls
+@onready var zoom_out_button: Button = %ZoomOutButton
+@onready var zoom_in_button: Button = %ZoomInButton
 
 # --- State ---
 
@@ -28,6 +32,8 @@ func _ready() -> void:
 	super._ready()
 	shop_button.pressed.connect(shop_requested.emit)
 	codex_button.pressed.connect(codex_requested.emit)
+	zoom_out_button.pressed.connect(func() -> void: zoom_requested.emit(-1))
+	zoom_in_button.pressed.connect(func() -> void: zoom_requested.emit(1))
 	panda_status.data = panda_data
 	SB.player_changed.connect(_on_player_changed)
 	SB.save_failed.connect(_on_save_failed)
@@ -53,8 +59,14 @@ func _on_save_failed(reason: String) -> void:
 func set_cinematic_active(active: bool) -> void:
 	actions.visible = not active
 	panda_status.visible = not active
+	zoom_controls.visible = not active
 	if active:
 		get_viewport().gui_release_focus()
+
+
+func set_zoom_availability(can_zoom_out: bool, can_zoom_in: bool) -> void:
+	zoom_out_button.disabled = not can_zoom_out
+	zoom_in_button.disabled = not can_zoom_in
 
 
 func is_level_preview_visible() -> bool:
@@ -79,7 +91,8 @@ func hide_level_preview() -> void:
 func contains_pointer(point: Vector2) -> bool:
 	if super.contains_pointer(point):
 		return true
-	return _contains_pointer(panda_status, point) or _contains_pointer(save_error_plate, point) or _contains_pointer(level_card, point)
+	return _contains_pointer(panda_status, point) or _contains_pointer(save_error_plate, point) \
+		or _contains_pointer(level_card, point) or _contains_pointer(zoom_controls, point)
 
 
 # --- Private ---

@@ -120,7 +120,7 @@ func _run() -> void:
 			var action: Button = story.shop.get_node("%ItemAction") as Button
 			var explanation: Label = story.shop.get_node("%ItemDescription") as Label
 			tests.check(not action.is_visible_in_tree(), "Locked item offers no purchase action even with enough money")
-			tests.check(explanation.text.contains("кубок") and explanation.text.contains("90%") and explanation.text.contains("Лесная тропинка"), "Shop explains the exact trophy requirement")
+			tests.check(explanation.text.contains("кубок") and explanation.text.contains("85%") and explanation.text.contains("Лесная тропинка"), "Shop explains the exact trophy requirement")
 			tests.check(PD.serialize() == before, "Inspecting locked equipment changes neither wallet nor ownership")
 		)
 
@@ -181,7 +181,7 @@ func _run() -> void:
 				and PD.campaign.level_ratings["computer_boss"] == Constants.LevelState.COMPLETED
 				and not PD.campaign.unlocked_skill_ids.has(companion_id) and not PD.campaign.is_content_unlocked(gold_reward),
 				"An ordinary boss victory advances the island without opening a companion or the gold-only support")
-			tests.check(not result.achievement.visible and result.rewards_section.is_visible_in_tree()
+			tests.check(result.achievement.modulate != Color.WHITE and result.rewards_section.is_visible_in_tree()
 				and result.reward_card.is_visible_in_tree()
 				and result.reward.reward_name.text == gold_reward.display_name
 				and result.reward.artwork.material == LevelReward.CONCEALED and result.reward.requirement.visible,
@@ -279,7 +279,7 @@ func _run() -> void:
 			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
 			tests.check(not loadout.skill_action.is_visible_in_tree()
 				and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
-				and loadout.skill_behavior.text.contains("кубок") and loadout.skill_behavior.text.contains("90%")
+				and loadout.skill_behavior.text.contains("кубок") and loadout.skill_behavior.text.contains("85%")
 				and loadout.skill_behavior.text.contains("Секреты леса")
 				and PD.serialize() == before,
 				"The locked summon shows its level requirement without an effects block or placeholder")
@@ -295,19 +295,19 @@ func _run() -> void:
 				await story.answer()
 			tests.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
 				"Three correct answers after one mistake finish the short lesson without gold")
-			tests.check(not story.result_dialog().achievement.visible
-				and story.result_dialog().reward.artwork.material == LevelReward.CONCEALED
-				and not story.result_dialog().has_node("%AnswersAlert")
-				and story.result_dialog().answer_stats.text == "3 из 4 · 75%"
-				and (story.result_dialog().get_node("%AnswersTitle") as Label).text == "Верные ответы"
-				and (story.result_dialog().get_node("%AnswersTitle") as Label).get_theme_font_size("font_size")
-					== (story.result_dialog().get_node("%RewardsTitle") as Label).get_theme_font_size("font_size")
-				and not story.result_dialog().has_node("%RewardLabel")
-				and (story.result_dialog().get_node("%RewardsTitle") as Label).text == "Награды"
-				and story.result_dialog().reward.requirement.visible
-				and story.result_dialog().reward.requirement_label.text == "Победи с точностью от 90%"
-				and is_equal_approx(story.result_dialog().panel.size.x, 760.0),
-				"An ordinary victory uses level-card sizing with separate accuracy and reward blocks, and no empty trophy")
+			var ordinary: BattleResultDialog = story.result_dialog()
+			await story.until(func() -> bool: return is_equal_approx(ordinary.accuracy_bar.value, 0.75),
+				"The victory meter stops at the actual accuracy")
+			tests.check(ordinary.achievement.modulate != Color.WHITE
+				and ordinary.reward.artwork.material == LevelReward.CONCEALED
+				and ordinary.answer_stats.text == "Верные ответы: 3 из 4"
+				and ordinary.answer_stats.get_global_rect().position.y >= ordinary.accuracy_bar.get_global_rect().end.y
+				and ordinary.gold_threshold.text == "85%"
+				and (ordinary.get_node("%RewardsTitle") as Label).text == "Награды"
+				and ordinary.reward.requirement.visible
+				and ordinary.reward.requirement_label.text == "Нужен кубок"
+				and is_equal_approx(ordinary.panel.size.x, 760.0),
+				"An ordinary victory keeps the trophy dim and the reward concealed")
 			await story.capture("ordinary-victory")
 			await story.return_to_map()
 			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.COMPLETED
@@ -323,20 +323,26 @@ func _run() -> void:
 			await story.play_selected()
 			for answer: int in 3:
 				await story.answer()
-			tests.check(story.result_dialog().achievement.trophy.is_visible_in_tree()
-				and story.result_dialog().reward_card.get_child_count() == 1,
-				"A clean replay shows the ruby trophy and exactly one content reward")
 			var result: BattleResultDialog = story.result_dialog()
 			var reward_card: LevelReward = result.reward
-			tests.check(result.achievement.icon_size == 96 and not result.achievement.show_text
-				and not result.has_node("%AnswersAlert")
-				and result.answer_stats.text == "3 из 3 · 100%"
+			await story.until(func() -> bool:
+				return result.accuracy_bar.value > 0.0 and result.accuracy_bar.value < BattleBalance.GOLD_ACCURACY,
+				"The meter visibly fills before reaching the trophy")
+			tests.check(result.achievement.modulate != Color.WHITE and reward_card.artwork.material != null,
+				"Before the threshold the trophy is dim and the newly earned reward is a silhouette")
+			await story.capture("victory-meter-filling")
+			await story.until(func() -> bool: return result.achievement.modulate.r > 1.0,
+				"Crossing the gold mark lights the trophy")
+			tests.check(result.accuracy_bar.value >= BattleBalance.GOLD_ACCURACY and reward_card.artwork.material != null,
+				"The trophy lights at the threshold before the new reward is revealed")
+			await story.capture("victory-trophy-flash")
+			await story.until(func() -> bool: return reward_card.artwork.material == null,
+				"The newly earned reward resolves to its full-color illustration")
+			tests.check(result.answer_stats.text == "Верные ответы: 3 из 3"
+				and is_equal_approx(result.accuracy_bar.value, 1.0)
+				and result.achievement.trophy.is_visible_in_tree() and result.achievement.modulate == Color.WHITE
 				and not reward_card.requirement.visible
-				and not result.has_node("%RewardLabel")
-				and result.achievement.get_global_rect().end.x < result.title_label.get_global_rect().position.x
 				and reward_card.reward_name.text == DR.skills["summoner_first_helper"].display_name
-				and reward_card.artwork.material == null
-				and reward_card.get_child_count() == 2
 				and reward_card.tooltip_text.is_empty() and result.achievement.tooltip_text.is_empty(),
 				"Victory shows the ruby trophy, actual answer result and a reward illustration with its name, without shop text")
 			tests.check(result.reward_card.get_global_rect().encloses(reward_card.get_global_rect())

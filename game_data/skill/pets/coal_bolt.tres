@@ -22,6 +22,7 @@ icon_texture = ExtResource("art")
 effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2")])
 cast_scene = ExtResource("presentation_cast_scene")
 cast_texture = ExtResource("presentation_cast_texture")
+cast_forward_degrees = 90.0
 hit_scene = ExtResource("presentation_hit_scene")
 hit_texture = ExtResource("presentation_cast_texture")
 after_hit_scene = ExtResource("presentation_after_hit_scene")
