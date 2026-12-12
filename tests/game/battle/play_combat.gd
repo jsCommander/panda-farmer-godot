@@ -62,8 +62,9 @@ func _run() -> void:
 		)
 
 		await tests.it("refreshes one visible modifier on the panda and the enemy", func() -> void:
-			var weakness: SkillEffectData = preload("res://game_data/skill_effect/pets/enemy_strength.tres").duplicate() as SkillEffectData
-			weakness.duration = 2
+			var weakness: SkillEffectData = StorySkills.modifier(
+				Constants.CombatStat.STRENGTH, 0.3, 2, SkillEffectData.Target.OPPONENT)
+			weakness.modifier_sign = -1
 			var buff: SkillEffectData = weakness.duplicate() as SkillEffectData
 			buff.target = SkillEffectData.Target.SELF
 			buff.modifier_sign = 1
