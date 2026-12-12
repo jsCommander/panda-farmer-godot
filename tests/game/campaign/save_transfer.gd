@@ -94,6 +94,10 @@ func _run() -> void:
 					slot.skill_id = "common_shield"
 			var imported_text: String = JSON.stringify(imported_profile)
 			_write_fixture(imported, imported_text)
+			var expected: Dictionary = original.duplicate(true)
+			for slot: Dictionary in expected.player.skill_slots:
+				if slot.slot_id == "support":
+					slot.skill_id = ""
 			await _select_file(dialog, imported, false)
 			tests.check(dialog.preview.visible and dialog.import_warning.kind == UIAlert.Kind.WARNING
 				and dialog.import_warning.is_visible_in_tree() and not dialog.has_node("%Summary")
@@ -132,7 +136,7 @@ func _run() -> void:
 				and dialog.feedback.title == "Прогресс загружен" and not dialog.preview.visible
 				and not dialog.actions.visible and dialog.back_button.has_focus()
 				and (dialog.back_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color == Color.WHITE
-				and get_tree().current_scene == story.map and PD.serialize() == original,
+				and get_tree().current_scene == story.map and PD.serialize() == expected,
 				"Import success is visible until the player chooses to return to the map")
 			_check_layout(dialog)
 			await story.capture("save-import-complete")
@@ -143,10 +147,10 @@ func _run() -> void:
 			tests.check(story.map != null and not story.map.dialog_manager.is_open and not get_tree().paused
 				and PD.selected_level_id.is_empty(), "Imported progress opens a playable map without stale modal or level selection")
 			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, DR.items)
-			tests.check(PD.serialize() == original and PD.effective_stats.strength == expected_stats.strength
+			tests.check(PD.serialize() == expected and PD.effective_stats.strength == expected_stats.strength
 				and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,
-				"Confirmed transfer removes obsolete pets and skills while restoring current purchases, money, learning history and equipment stats")
-			tests.check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(original))
+				"Confirmed transfer clears retired skill assignments and preserves current purchases, money, learning history and equipment stats")
+			tests.check(SD.read_progress_file(path) == JSON.parse_string(JSON.stringify(expected))
 				and FileAccess.get_file_as_string(path + ".bak") == fresh_file, "Import persists all language slots while retaining the target's previous progress as backup")
 			tests.check(FileAccess.get_file_as_string(imported) == imported_text and FileAccess.get_file_as_string(exported) == exported_file,
 				"Import leaves its source file and exported backup unchanged")
