@@ -10,6 +10,8 @@ class_name PlayerData extends CharacterData
 
 var question_progress: Dictionary[String, QuestionProgress] = {}
 var topic_last_practiced_at: Dictionary[String, int] = {}
+var equipment_experience: Dictionary[String, int] = {}
+var skill_experience: Dictionary[String, int] = {}
 
 # --- Public ---
 
@@ -18,6 +20,8 @@ func create_state() -> PlayerData:
 	result.equipment_slots = []
 	result.skill_slots = []
 	result.set_learning_progress(learning_snapshot())
+	result.equipment_experience = equipment_experience.duplicate()
+	result.skill_experience = skill_experience.duplicate()
 	for slot: EquipmentSlotData in equipment_slots:
 		result.equipment_slots.append(slot.duplicate())
 	for slot: SkillSlotData in skill_slots:
@@ -69,6 +73,16 @@ func is_skill_equipped(id: String) -> bool:
 	return false
 
 
+func equipment_level(id: String) -> int:
+	@warning_ignore("integer_division")
+	return 1 + equipment_experience.get(id, 0) / Constants.EQUIPMENT_LEVEL_XP
+
+
+func skill_level(skill: SkillData) -> int:
+	@warning_ignore("integer_division")
+	return 1 + skill_experience.get(skill.id, 0) / skill.experience_per_level()
+
+
 func serialize() -> Dictionary:
 	var equipment: Array[Dictionary] = []
 	for slot: EquipmentSlotData in equipment_slots:
@@ -79,8 +93,13 @@ func serialize() -> Dictionary:
 	var saved_questions: Dictionary = {}
 	for question_id: String in question_progress:
 		saved_questions[question_id] = question_progress[question_id].serialize()
-	return {"money": money, "equipment_slots": equipment, "skill_slots": skills,
+	var result: Dictionary = {"money": money, "equipment_slots": equipment, "skill_slots": skills,
 		"question_progress": saved_questions, "topic_last_practiced_at": topic_last_practiced_at.duplicate()}
+	if not equipment_experience.is_empty():
+		result["equipment_experience"] = equipment_experience.duplicate()
+	if not skill_experience.is_empty():
+		result["skill_experience"] = skill_experience.duplicate()
+	return result
 
 
 func learning_snapshot() -> Dictionary:
@@ -106,6 +125,17 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String,
 		skills: Dictionary[String, SkillData]) -> void:
 	money = SaveUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
 	_restore_learning(data)
+	var library: Dictionary = SaveUtils.dictionary(data.get("time_library"))
+	equipment_experience.clear()
+	var experience: Dictionary = SaveUtils.dictionary(data.get("equipment_experience", library.get("equipment_experience")))
+	for id: Variant in experience:
+		if id is String and items.has(id) and campaign.owned_item_ids.has(id) and items[id].earns_experience:
+			equipment_experience[id] = SaveUtils.safe_int(experience[id], 0, 0, Constants.MAX_PROGRESSION_COUNTER)
+	skill_experience.clear()
+	experience = SaveUtils.dictionary(data.get("skill_experience", library.get("skill_experience")))
+	for id: Variant in experience:
+		if id is String and skills.has(id) and campaign.owned_skill_ids.has(id) and skills[id].can_upgrade:
+			skill_experience[id] = SaveUtils.safe_int(experience[id], 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(data.get("equipment_slots"), "item_id")
 	for slot: EquipmentSlotData in equipment_slots:
 		var id: String = assignments.get(slot.id, slot.item_id)

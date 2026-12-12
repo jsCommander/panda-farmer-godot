@@ -141,7 +141,7 @@ func _run() -> void:
 			story.map = get_tree().current_scene as WorldMap
 			await story.frames()
 			tests.check(story.map != null and not story.map.dialog_manager.is_open and not get_tree().paused
-				and PD.selected_level_id.is_empty() and PD.selected_zone_id.is_empty(), "Imported progress opens a playable map without stale modal or level selection")
+				and PD.selected_level_id.is_empty(), "Imported progress opens a playable map without stale modal or level selection")
 			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, DR.items)
 			tests.check(PD.serialize() == original and PD.effective_stats.strength == expected_stats.strength
 				and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,

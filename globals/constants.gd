@@ -24,11 +24,16 @@ enum DevConsoleCommand { RESET_PROGRESS, GRANT_RESOURCES, RESET_PURCHASES, REVEA
 enum LearningTag {
 	ENGLISH = 0, NOUNS = 1, ADJECTIVES = 2, VERBS = 3, WORDS_IN_CONTEXT = 4,
 	MATH = 5, COUNTING = 6, WORLD = 7, QUIZ = 8, REVIEW = 9,
-	GEORGIAN = 10,
+	GEORGIAN = 10, READING = 11,
 }
 
 # --- Constants ---
 
+const EQUIPMENT_LEVEL_XP: int = 10
+const MAX_PROGRESSION_COUNTER: int = 2_000_000_000
+const MAX_COMBAT_SCALING: float = 1_000_000.0
+const SKILL_LEVEL_XP: int = 10
+const ORDINARY_ATTACK_LEVEL_XP: int = 40
 const SECONDS_PER_DAY: int = 86_400
 const DEFAULT_LEARNING_LANGUAGE: String = "en"
 const LEARNING_CONFIDENT_MIN_ANSWERS: int = 3
@@ -73,10 +78,6 @@ const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
 	"mass_cleanse": 200,
 }
 const ULTIMATE_BUDGETS: Array[int] = [400, 800, 1200, 1600, 2000, 2400]
-const ARCHETYPE_NAMES: Array[String] = [
-	"Физическая атака", "Физическая атака", "Физическая атака и защита",
-	"Магическая атака", "Магическая атака", "Магическая атака и защита",
-]
 
 const MAP_SCENE: String = "res://levels/world/world_map.tscn"
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"

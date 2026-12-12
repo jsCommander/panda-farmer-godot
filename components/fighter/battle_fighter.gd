@@ -51,6 +51,7 @@ signal selected(slot: int)
 
 # --- State ---
 
+var _panda_rig: PandaRig
 var home_position: Vector2
 var _data: EnemyData
 var _maximum_health: int = 1
@@ -183,10 +184,10 @@ func configure_player(stats: CharacterData) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	var rig: PandaRig = preload("res://components/rigs/panda_rig.tscn").instantiate()
-	visual.add_child(rig)
-	visual.prepare(rig)
-	shadow.position = rig.transform * rig.standing_point() - Vector2(0.0, PLAYER_SHADOW_OVERLAP)
+	_panda_rig = preload("res://components/rigs/panda_rig.tscn").instantiate() as PandaRig
+	visual.add_child(_panda_rig)
+	visual.prepare(_panda_rig)
+	shadow.position = _panda_rig.transform * _panda_rig.standing_point() - Vector2(0.0, PLAYER_SHADOW_OVERLAP)
 	_illustrated_rig = null
 	status_effects.clear()
 	show_statuses()

@@ -19,5 +19,5 @@ description = "Знакомимся с лесом: деревья, животн�
 topic = ExtResource("topic")
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6")])
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "forest_nouns"

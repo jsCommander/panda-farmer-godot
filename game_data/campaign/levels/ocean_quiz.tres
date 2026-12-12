@@ -16,7 +16,7 @@
 
 [resource]
 script = ExtResource("level")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
 display_name = "Кто живёт в океане"
 description = "Исследуем морских животных: дыхание, защита и жизнь под водой."

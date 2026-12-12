@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_binding.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/jelly_heal.tres" id="e0"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/jelly_shield.tres" id="e1"]
+
+[resource]
+script = ExtResource("data")
+id = "library_binding"
+display_name = "Печатный лист"
+description = "Переплёт укрывает раненого союзника."
+icon_texture = ExtResource("icon")
+effect_type = 2
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("e0"), ExtResource("e1")])
+hit_scene = ExtResource("scene")
+hit_texture = ExtResource("particle")
+rarity = 5

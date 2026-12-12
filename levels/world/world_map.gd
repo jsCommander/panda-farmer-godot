@@ -31,6 +31,7 @@ var _revealing_island: bool = false
 func _ready() -> void:
 	super._ready()
 	AM.play_map_music()
+	PD.ensure_library()
 	SB.level_requested.connect(_on_level_requested)
 	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
 	SB.player_changed.connect(_on_player_changed)
@@ -48,20 +49,12 @@ func _ready() -> void:
 	panda_anchor.arrived.connect(_on_panda_arrived)
 	panda_anchor.stepped.connect(_on_panda_stepped)
 	panda_anchor.landed.connect(_on_panda_landed)
-	_points = map_canvas.points
+	map_canvas.refresh()
+	_rebuild_route()
 	if _points.is_empty():
 		return
-	for point: MapPointData in _points:
-		_point_route_indices.append(_route_points.size())
-		_route_points.append(point.position)
-		for bend: Vector2 in point.route_to_next:
-			_route_points.append(bend)
-	var saved_index: int = _point_index(PD.campaign.last_level_id)
-	if saved_index >= 0 and PD.campaign.is_level_unlocked(PD.campaign.last_level_id):
-		_at_index = saved_index
-	panda_anchor.place(_points[_at_index].position)
+	_place_at_saved_level()
 	PD.visit_level(_points[_at_index].level.id)
-	_refresh()
 	camera.snap_to_target()
 	PD.request_next_zone_reveal()
 
@@ -147,7 +140,7 @@ func _on_map_tapped(point: Vector2) -> void:
 		_on_level_selected(level.id)
 		return
 	var zone: ZoneData = map_canvas.zone_at(point)
-	if zone != null and not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
+	if zone != null and not PD.campaign.is_zone_available(zone):
 		_show_zone_gate(zone)
 		return
 	_clear_selection()
@@ -161,8 +154,8 @@ func _on_level_selected(id: String) -> void:
 		return
 	var destination: CampaignLevelData = _points[to].level
 	_clear_selection()
-	var zone: ZoneData = DR.zone_for_level(id)
-	if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
+	var zone: ZoneData = PD.campaign.zone_for_level(id)
+	if not PD.campaign.is_zone_available(zone):
 		_show_zone_gate(zone)
 		return
 	_selected = destination
@@ -196,7 +189,9 @@ func _on_panda_landed() -> void:
 
 
 func _on_level_requested(id: String) -> void:
-	if _revealing_island or _leaving or _travelling or dialog_manager.is_open or not PD.select_level(id):
+	if _revealing_island or _leaving or _travelling or dialog_manager.is_open:
+		return
+	if not PD.select_level(id):
 		return
 	_leaving = true
 	_clear_selection()
@@ -210,6 +205,23 @@ func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
 	return await super.open_modal(scene, data)
 
 # --- Private ---
+
+func _rebuild_route() -> void:
+	_points = map_canvas.points
+	_route_points.clear()
+	_point_route_indices.clear()
+	for point: MapPointData in _points:
+		_point_route_indices.append(_route_points.size())
+		_route_points.append(point.position)
+		_route_points.append_array(point.route_to_next)
+
+
+func _place_at_saved_level() -> void:
+	var id: String = PD.campaign.last_level_id
+	var index: int = _point_index(id)
+	_at_index = index if index >= 0 and PD.campaign.is_level_unlocked(id) else 0
+	panda_anchor.place(_points[_at_index].position)
+
 
 func _point_index(id: String) -> int:
 	for index: int in _points.size():
@@ -247,8 +259,8 @@ func _path_to(to: int) -> Array[Vector2]:
 func _show_card() -> void:
 	if _selected == null or _leaving or dialog_manager.is_open:
 		return
-	var zone: ZoneData = DR.zone_for_level(_selected.id)
-	if not PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
+	var zone: ZoneData = PD.campaign.zone_for_level(_selected.id)
+	if not PD.campaign.is_zone_available(zone):
 		_show_zone_gate(zone)
 		return
 	map_ui.show_level_preview(_selected)
@@ -272,4 +284,9 @@ func _clear_selection() -> void:
 
 
 func _refresh() -> void:
-	map_canvas.refresh()
+	if map_canvas.refresh():
+		_clear_selection()
+		_rebuild_route()
+		_travelling = false
+		_place_at_saved_level()
+		camera.snap_to_target()

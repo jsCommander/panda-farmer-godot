@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+
+[sub_resource type="Resource" id="q0"]
+script = ExtResource("question")
+id = "en_library_3_1"
+text = "The fox gives the book to the owl. The owl gives it to the panda. У кого теперь книга?"
+correct_answer = "the panda"
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "en_library_3_2"
+text = "The bear takes the key from the wolf. The wolf takes it back. У кого теперь ключ?"
+correct_answer = "the wolf"
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "en_library_3_3"
+text = "The spider is at the desk. Then the fox comes in. Кто уже был у стола, когда пришла лиса?"
+correct_answer = "the spider"
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "en_library_3_4"
+text = "The keeper puts the clock on the shelf. The crab takes it. Время отматывается до того, как краб взял часы. Кто последним держал часы?"
+correct_answer = "the keeper"
+
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "en_library_3_5"
+text = "The owl gives the map to the fox. The fox gives it back. У кого теперь карта?"
+correct_answer = "the owl"
+
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "en_library_3_6"
+text = "The panda gives the fox two books. The fox gives one book to the crab. Кто получил от лисы одну книгу?"
+correct_answer = "the crab"
+
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "en_library_3_7"
+text = "The bear closes the door. The fox opens it. Хранитель отменяет последнее действие. Кто последним трогал дверь после перемотки?"
+correct_answer = "the bear"
+
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "en_library_3_8"
+text = "The wolf gives a coin to the fox. The fox sees the owl. Время остановилось до того, как лиса передала монету. У кого монета?"
+correct_answer = "the fox"
+
+[resource]
+script = ExtResource("data")
+id = "en_library_3"
+title = "Короткие сцены и перемотка"
+description = "Проследи за предметами и порядком событий, в том числе после перемотки."
+instruction = "Прочитай и выбери ответ"
+tags = Array[int]([0, 11, 9])
+questions = Array[ExtResource("question")]([SubResource("q0"), SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7")])

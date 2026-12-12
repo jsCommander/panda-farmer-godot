@@ -20,5 +20,5 @@ display_name = "Сборочный цех"
 description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "robots_verbs"

@@ -181,7 +181,7 @@ func _run() -> void:
 			new_level.id = "appended_lesson"
 			new_level.topic = topic
 			var reward: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
-			new_level.gold_reward = reward
+			new_level.reward = reward
 			appended.levels = [new_level]
 			template.zones = [previous, appended]
 			var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")
@@ -209,7 +209,7 @@ func _run() -> void:
 			trophy.id = "boss_trophy_reward"
 			var boss: CampaignLevelData = CampaignLevelData.new()
 			boss.id = "boss"
-			boss.gold_reward = trophy
+			boss.reward = trophy
 			var zone: ZoneData = ZoneData.new()
 			zone.id = "island"
 			zone.levels = [boss]
@@ -391,15 +391,15 @@ func _run() -> void:
 			var nouns: CampaignLevelData = CampaignLevelData.new()
 			nouns.id = "forest_nouns"
 			nouns.topic = topic
-			nouns.gold_reward = weapon
+			nouns.reward = weapon
 			var verbs: CampaignLevelData = CampaignLevelData.new()
 			verbs.id = "forest_verbs"
 			verbs.topic = topic
-			verbs.gold_reward = summon
+			verbs.reward = summon
 			var quiz: CampaignLevelData = CampaignLevelData.new()
 			quiz.id = "forest_quiz"
 			quiz.topic = topic
-			quiz.gold_reward = armor
+			quiz.reward = armor
 			var zone: ZoneData = ZoneData.new()
 			zone.id = "forest"
 			zone.levels = [nouns, verbs, quiz]
@@ -484,10 +484,10 @@ func _run() -> void:
 				owned.id: owned, owned_attack.id: owned_attack, ordinary.id: ordinary}
 			var level: CampaignLevelData = CampaignLevelData.new()
 			level.id = "upgrade"
-			level.gold_reward = owned
+			level.reward = owned
 			var attack_level: CampaignLevelData = CampaignLevelData.new()
 			attack_level.id = "attack_upgrade"
-			attack_level.gold_reward = owned_attack
+			attack_level.reward = owned_attack
 			var zone: ZoneData = ZoneData.new()
 			zone.id = "fixture"
 			zone.levels = [level, attack_level]

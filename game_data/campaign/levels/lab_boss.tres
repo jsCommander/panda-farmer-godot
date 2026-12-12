@@ -14,4 +14,4 @@ description = "Подопытный → Раздуло → Критическа�
 background_texture = ExtResource("background")
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")

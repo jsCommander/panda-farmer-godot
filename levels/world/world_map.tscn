@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 [ext_resource type="Script" path="res://levels/world/world_map.gd" id="level"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/main_campaign.tres" id="campaign"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://levels/world/islands/forge.tscn" id="forge"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/dunes.tscn" id="dunes"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/abyss.tscn" id="abyss"]
+[ext_resource type="PackedScene" path="res://levels/world/islands/time_library.tscn" id="library"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/sea.png" id="sea"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_route.gd" id="route"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_canvas.gd" id="canvas"]
@@ -32,7 +33,7 @@ script = ExtResource("level")
 texture_repeat = 2
 offset_left = -1920.0
 offset_top = -1440.0
-offset_right = 29380.0
+offset_right = 31300.0
 offset_bottom = 3340.0
 mouse_filter = 2
 texture = ExtResource("sea")
@@ -41,7 +42,7 @@ stretch_mode = 1
 
 [node name="MapWorld" type="TextureRect" parent="."]
 unique_name_in_owner = true
-offset_right = 27460.0
+offset_right = 29380.0
 offset_bottom = 1900.0
 mouse_filter = 2
 expand_mode = 1
@@ -138,6 +139,12 @@ offset_top = 570.0
 offset_right = 27170.0
 offset_bottom = 1662.0
 
+[node name="TimeLibraryIsland" parent="MapWorld" instance=ExtResource("library")]
+offset_left = 27450.0
+offset_top = 570.0
+offset_right = 29090.0
+offset_bottom = 1662.0
+
 [node name="Connections" type="Node2D" parent="MapWorld"]
 unique_name_in_owner = true
 z_index = 1
@@ -151,7 +158,7 @@ position = Vector2(170, 415)
 unique_name_in_owner = true
 position = Vector2(960, 830)
 script = ExtResource("camera")
-world_size = Vector2(27460, 1900)
+world_size = Vector2(29380, 1900)
 smoothing = 7.0
 follow_target_offset = Vector2(420, -148)
 

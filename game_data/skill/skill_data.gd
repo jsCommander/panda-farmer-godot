@@ -22,6 +22,7 @@ class_name SkillData extends BaseGameData
 @export var target_rule: Constants.TargetRule = Constants.TargetRule.FIRST_ALIVE
 @export var preferred_unafflicted: SkillEffectData.Kind = SkillEffectData.Kind.POISON
 @export var ordinary_attack: bool = false
+@export var can_upgrade: bool = false
 ## Общий неизменяемый ресурс питомца.
 @export var pet: PetData
 ## Неназначаемый навык призыва для врагов, включая боссов.
@@ -48,6 +49,24 @@ var price: int:
 		return SkillPricing.purchase_price(effects, pet)
 
 # --- Public ---
+
+func experience_per_level() -> int:
+	return Constants.ORDINARY_ATTACK_LEVEL_XP if ordinary_attack else Constants.SKILL_LEVEL_XP
+
+
+func at_level(level: int) -> SkillData:
+	if not can_upgrade or level <= 1:
+		return self
+	var scaled: SkillData = duplicate()
+	scaled.effects = effects.duplicate()
+	var multiplier: float = minf(pow(1.08, level - 1), Constants.MAX_COMBAT_SCALING)
+	for index: int in effects.size():
+		if effects[index].kind == SkillEffectData.Kind.DAMAGE:
+			var effect: SkillEffectData = effects[index].duplicate()
+			effect.damage_multiplier *= multiplier
+			scaled.effects[index] = effect
+	return scaled
+
 
 func has_effect(kind: SkillEffectData.Kind) -> bool:
 	for effect: SkillEffectData in effects:

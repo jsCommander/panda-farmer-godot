@@ -13,5 +13,5 @@ display_name = "Хозяин района"
 description = "Сначала спортивка, потом голый торс, а напоследок — золотая аура. Победи три формы хозяина и его компанию, повторяя все темы Района."
 background_texture = ExtResource("background")
 is_boss = true
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])

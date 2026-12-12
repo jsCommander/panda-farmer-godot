@@ -233,7 +233,7 @@ func _run() -> void:
 				and PD.player.topic_last_practiced_at.has(practice.id)
 				and PD.campaign.level_state(lesson.id) == Constants.LevelState.GOLD
 				and PD.campaign.is_level_unlocked("forest_quiz")
-				and PD.campaign.is_content_unlocked(lesson.gold_reward),
+				and PD.campaign.is_content_unlocked(lesson.reward),
 				"The word answer records Georgian practice, earns the existing trophy reward and opens the next lesson")
 			await story.return_to_map()
 			await _choose_language("en")

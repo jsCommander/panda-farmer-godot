@@ -362,9 +362,9 @@ class ResourceChecksTest(unittest.TestCase):
                 companions: list[str] = []
                 for level_reference in zone_resource.references(zone["levels"]):
                     level_resource, level = zone_resource.resolve(level_reference)
-                    if "gold_reward" not in level or level["gold_reward"] == "null":
+                    if "reward" not in level or level["reward"] == "null":
                         continue
-                    _, reward = level_resource.resolve(level_resource.references(level["gold_reward"])[0])
+                    _, reward = level_resource.resolve(level_resource.references(level["reward"])[0])
                     if reward.get("pet", "null") != "null":
                         companions.append(json.loads(reward["id"]))
                 self.assertEqual(len(companions), 1 if index % 2 == 0 else 0,

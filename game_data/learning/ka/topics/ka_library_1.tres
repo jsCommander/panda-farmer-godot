@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+
+[sub_resource type="Resource" id="q0"]
+script = ExtResource("question")
+id = "ka_library_1_1"
+text = "ბუ კართანაა. Кто у двери?"
+correct_answer = "ბუ"
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka_library_1_2"
+text = "პანდა კითხულობს. Кто читает?"
+correct_answer = "პანდა"
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka_library_1_3"
+text = "Как по-грузински назвать лису?"
+correct_answer = "მელა"
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka_library_1_4"
+text = "დათვს სძინავს. Кто спит?"
+correct_answer = "დათვი"
+
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka_library_1_5"
+text = "Как по-грузински называется волк?"
+correct_answer = "მგელი"
+
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka_library_1_6"
+text = "Как по-грузински называют краба?"
+correct_answer = "კიბორჩხალა"
+
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka_library_1_7"
+text = "მედუზა ანათებს. Кто светится?"
+correct_answer = "მედუზა"
+
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka_library_1_8"
+text = "Кого из этих животных называют пауком?"
+correct_answer = "ობობა"
+
+[resource]
+script = ExtResource("data")
+id = "ka_library_1"
+title = "Знакомые слова и короткие фразы"
+description = "Узнай знакомые слова и определи, кто действует в короткой фразе."
+instruction = "Прочитай и выбери ответ"
+tags = Array[int]([10, 11, 9])
+questions = Array[ExtResource("question")]([SubResource("q0"), SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7")])

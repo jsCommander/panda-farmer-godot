@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="PetData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_clockwork_fox_action.tres" id="action"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/common/summoning_empowered_strength.tres" id="empower"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/clockwork_fox_1.png" id="art1"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/clockwork_fox_2.png" id="art2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/clockwork_fox_3.png" id="art3"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="spark"]
+
+[sub_resource type="Resource" id="form1"]
+script = ExtResource("actor")
+id = "library_clockwork_fox_1"
+display_name = "Лис-разведчик"
+role = 0
+max_health = 32
+strength = 5
+magic = 1
+physical_defense = 2
+magic_defense = 2
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art1")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+
+[sub_resource type="Resource" id="form2"]
+script = ExtResource("actor")
+id = "library_clockwork_fox_2"
+display_name = "Лис-часовой"
+role = 0
+max_health = 40
+strength = 7
+magic = 1
+physical_defense = 3
+magic_defense = 2
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art2")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+
+[sub_resource type="Resource" id="form3"]
+script = ExtResource("actor")
+id = "library_clockwork_fox_3"
+display_name = "Лис-хранитель"
+role = 0
+max_health = 48
+strength = 9
+magic = 1
+physical_defense = 4
+magic_defense = 3
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art3")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+
+[resource]
+script = ExtResource("data")
+id = "library_clockwork_fox_pet"
+display_name = "Часовой лис"
+actor = SubResource("form1")
+upgrades = Array[ExtResource("actor")]([SubResource("form2"), SubResource("form3")])
+final_form_effects = Array[ExtResource("effect")]([ExtResource("empower")])

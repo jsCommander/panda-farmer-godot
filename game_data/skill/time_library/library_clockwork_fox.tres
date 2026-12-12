@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_clockwork_fox.png" id="icon"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/time_library/fox_summon.tres" id="summon"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/library_clockwork_fox.tres" id="pet"]
+
+[resource]
+script = ExtResource("data")
+id = "library_clockwork_fox"
+display_name = "Часовой лис"
+description = "Заводной лис бросается на врага и прикрывается подвижной бронёй."
+icon_texture = ExtResource("icon")
+effect_type = 2
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("summon")])
+archetypes = Array[int]([2, 5])
+slot = ExtResource("slot")
+rarity = 5
+pet = ExtResource("pet")

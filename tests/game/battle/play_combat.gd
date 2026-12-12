@@ -61,6 +61,36 @@ func _run() -> void:
 			await story.battle_idle()
 		)
 
+		await tests.it("boosts the matching attack stat on both the panda and the pet", func() -> void:
+			var blessings: Dictionary[Constants.CombatStat, String] = {
+				Constants.CombatStat.STRENGTH: "library_cover",
+				Constants.CombatStat.MAGIC: "library_seal",
+			}
+			for stat: Constants.CombatStat in blessings:
+				PD.player.skill_slot("support").skill = DR.skills[blessings[stat]]
+				PD.player.skill_slot("tactic").skill = DR.skills["library_clockwork_fox"]
+				await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
+				for answer: int in 4:
+					await story.answer()
+				await story.use_skill("tactic")
+				for mistake: int in 3:
+					await story.answer(false)
+				var before: BattleSimulationState = story.battle.simulation.snapshot()
+				if not tests.check(before.player.pet != null, "The pet is on the field before the blessing"):
+					return
+				await story.use_skill("support")
+				var after: BattleSimulationState = story.battle.simulation.snapshot()
+				var other: Constants.CombatStat = Constants.CombatStat.MAGIC if stat == Constants.CombatStat.STRENGTH \
+					else Constants.CombatStat.STRENGTH
+				tests.check(after.player.stat_value(stat) > before.player.stat_value(stat)
+					and after.player.pet.stat_value(stat) > before.player.pet.stat_value(stat)
+					and after.player.stat_value(other) == before.player.stat_value(other)
+					and after.player.pet.stat_value(other) == before.player.pet.stat_value(other),
+					"The blessing boosts the selected attack stat on both allies without changing the other")
+				await story.capture("solar-blessing" if stat == Constants.CombatStat.STRENGTH else "lunar-blessing")
+				await story.reset()
+		)
+
 		await tests.it("refreshes one visible modifier on the panda and the enemy", func() -> void:
 			var weakness: SkillEffectData = StorySkills.modifier(
 				Constants.CombatStat.STRENGTH, 0.3, 2, SkillEffectData.Target.OPPONENT)

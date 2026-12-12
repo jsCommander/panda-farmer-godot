@@ -110,7 +110,7 @@ static func _normalize_profile(data: Dictionary, player_template: PlayerData, ca
 		campaign.learning_course = course
 	if data.campaign.get("id", campaign.id) != campaign.id:
 		return {"data": {}, "error": "Это сохранение другой кампании."}
-	campaign.restore(data.campaign, items, skills, player, enemies)
+	campaign.restore(data.campaign, items, skills, player, enemies, dictionary(data.player.get("time_library")))
 	player.restore(data.player, campaign, items, skills)
 	return {"data": {"player": player.serialize(), "campaign": campaign.serialize()}, "error": ""}
 

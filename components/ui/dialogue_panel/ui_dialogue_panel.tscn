@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialogue_panel/ui_dialogue_panel.gd" id="script"]
+[ext_resource type="StyleBox" path="res://resources/reward_card_style.tres" id="panel"]
+
+[sub_resource type="StyleBoxFlat" id="medallion"]
+bg_color = Color(0.19, 0.13, 0.27, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.78, 0.62, 0.41, 1)
+corner_radius_top_left = 230
+corner_radius_top_right = 230
+corner_radius_bottom_right = 230
+corner_radius_bottom_left = 230
+corner_detail = 24
+
+[node name="DialoguePanel" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Dialogue" type="Panel" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -320.0
+theme_override_styles/panel = ExtResource("panel")
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Dialogue"]
+unique_name_in_owner = true
+offset_left = 60.0
+offset_top = 39.0
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(0.26, 0.13, 0.34, 1)
+
+[node name="Message" type="RichTextLabel" parent="Dialogue"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 119.0
+offset_right = -430.0
+offset_bottom = -45.0
+theme_override_font_sizes/normal_font_size = 43
+theme_override_colors/default_color = Color(0.17, 0.12, 0.22, 1)
+scroll_active = false
+mouse_filter = 2
+
+[node name="Medallion" type="Panel" parent="Dialogue"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -398.0
+offset_right = 62.0
+offset_top = -64.0
+offset_bottom = 396.0
+theme_override_styles/panel = SubResource("medallion")
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Dialogue/Medallion"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 25.0
+offset_right = -80.0
+offset_bottom = -103.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2

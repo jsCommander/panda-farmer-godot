@@ -16,6 +16,6 @@ id = "demon_zoo_verbs"
 display_name = "Не буди мимика"
 description = "Наблюдай за обитателями зоопарка: моргай, рычи и следуй за смотрителем."
 background_texture = ExtResource("background")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

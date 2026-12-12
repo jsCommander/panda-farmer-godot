@@ -20,5 +20,5 @@ display_name = "Замок: знакомые сочетания"
 description = "Описывай башни, свечи и находки Некрополя короткими английскими сочетаниями."
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "necropolis_gaps"

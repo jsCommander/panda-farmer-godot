@@ -3,6 +3,11 @@ class_name BattleLevel extends BaseLevel
 # --- Constants ---
 
 const RESULT_DIALOG: PackedScene = preload("res://components/ui/dialog_battle_result/ui_dialog_battle_result.tscn")
+const DIALOGUE_PANEL: PackedScene = preload("res://components/ui/dialogue_panel/ui_dialogue_panel.tscn")
+const KEEPER_NAME: String = "Хранитель"
+const KEEPER_PORTRAIT: Texture2D = preload("res://assets/battle/bosses/time_library/portrait.png")
+const KEEPER_SMUG: Texture2D = preload("res://assets/battle/bosses/time_library/portrait_smug.png")
+const KEEPER_FIERCE: Texture2D = preload("res://assets/battle/bosses/time_library/portrait_fierce.png")
 const HEAL_ICON: Texture2D = preload("res://assets/battle/icons/skills/heal.png")
 const ICE_ICON: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
 const IMPACT_PARTICLE: Texture2D = preload("res://assets/battle/effects/particles/impact.png")
@@ -19,7 +24,7 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
 @export_group("Shared particle motions")
 @export var radial_particles: PackedScene
 @export var rising_particles: PackedScene
-@export var projectile_particles: PackedScene
+@export var knowledge_particles: PackedScene
 
 # --- @onready ---
 
@@ -64,6 +69,10 @@ var _active_tick_effect: SkillEffectData
 var _phased: bool = false
 var _answer_pronunciation_pending: bool = false
 var _combat_playback_finished: bool = false
+var _in_library: bool
+var _skill_uses: Dictionary[String, int] = {}
+var _base_skill_slots: Array[SkillSlotData] = []
+var _library_rewound: bool = false
 
 var question: LearningQuestion:
 	get:
@@ -156,6 +165,8 @@ func _exit_tree() -> void:
 # --- Handlers ---
 
 func _on_map_requested() -> void:
+	if _leaving:
+		return
 	_leaving = true
 	dialog_manager.close_dialog()
 	AM.stop_battle_sfx()
@@ -200,8 +211,11 @@ func _on_skill_use_requested(slot: int) -> void:
 
 
 func _on_restart_requested() -> void:
+	if _library_rewound:
+		_on_map_requested()
+		return
 	if level_data != null and not _leaving:
-		start(level_data, player_stats, skill_slots)
+		start(level_data, player_stats, _base_skill_slots)
 
 
 func _on_turn_presented(run_id: int, token: int) -> void:
@@ -230,13 +244,25 @@ func _on_skill_preview_requested(slot: int) -> void:
 
 func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData]) -> void:
 	assert(data != null, "BattleLevel: assign campaign level data before starting a battle.")
-	var combat: BattleSimulation = BattleSimulation.create(stats, slots, data.waves)
+	_in_library = PD.campaign.library_zone != null and PD.campaign.library_zone.levels.has(data)
+	_base_skill_slots = slots
+	var battle_slots: Array[SkillSlotData] = []
+	for slot: SkillSlotData in slots:
+		var battle_slot: SkillSlotData = slot.duplicate()
+		if slot.skill != null:
+			var level: int = PD.player.skill_level(slot.skill)
+			battle_slot.skill = slot.skill.at_level(level)
+			if _in_library:
+				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
+		battle_slots.append(battle_slot)
+	var combat: BattleSimulation = BattleSimulation.create(stats, battle_slots, data.waves,
+		data.enemy_health_multiplier, data.enemy_attack_multiplier)
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(data)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), data.is_boss)
 	level_data = data
 	level_id = data.id
 	player_stats = stats
-	skill_slots = slots
+	skill_slots = battle_slots
 	waves = data.waves
 	battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
@@ -288,6 +314,10 @@ func is_finished() -> bool:
 	return state in [Constants.BattleState.VICTORY, Constants.BattleState.DEFEAT]
 
 
+func uses_loadout(slots: Array[SkillSlotData]) -> bool:
+	return is_same(_base_skill_slots, slots)
+
+
 func question_topic() -> LearningTopic:
 	return _current_question.topic
 
@@ -310,6 +340,7 @@ func _show_battle_dialog(data: Dictionary) -> void:
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
+		data["can_retry"] = not _library_rewound
 		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
 		data["animate_victory"] = false
 		if current != battle_id or _leaving or _quitting:
@@ -327,6 +358,7 @@ func _show_battle_dialog(data: Dictionary) -> void:
 
 
 func _reset_attempt() -> void:
+	_skill_uses.clear()
 	_answer_pronunciation_pending = false
 	_combat_playback_finished = false
 	turns = 0
@@ -367,9 +399,13 @@ func _begin_result(result: BattleSimulationResult) -> void:
 	_view = _combat.snapshot()
 	_combat = result.state.snapshot()
 	for event: BattleSimulationResult.Event in result.events:
-		if event is BattleSimulationResult.ActorDefeated:
+		if event is BattleSimulationResult.SkillUsed:
+			var used: BattleSimulationResult.SkillUsed = event as BattleSimulationResult.SkillUsed
+			if used.source_slot == Constants.BATTLE_PLAYER_SLOT and used.skill.can_upgrade:
+				_skill_uses[used.skill.id] = _skill_uses.get(used.skill.id, 0) + 1
+		elif event is BattleSimulationResult.ActorDefeated:
 			var defeated: BattleSimulationResult.ActorDefeated = event as BattleSimulationResult.ActorDefeated
-			if defeated.enemy_source != null:
+			if defeated.enemy_source != null and not _in_library:
 				enemy_money_earned += defeated.enemy_source.money_reward
 
 
@@ -380,6 +416,13 @@ func _complete_turn_when_ready() -> void:
 	_finish_playback()
 	if is_finished() and record_learning:
 		SB.learning_progress_completed.emit(get_learning_progress())
+	if _opening and level_id == CampaignData.LIBRARY_KEEPER_ID:
+		await open_modal(DIALOGUE_PANEL, {"lines": [
+			DialoguePanel.Line.new(KEEPER_NAME, "Ха-ха-ха! Думаешь, ты обрёл какие-то знания?", KEEPER_SMUG),
+			DialoguePanel.Line.new(KEEPER_NAME, "Твои знания — ничто. Я покажу тебе силу знаний!", KEEPER_FIERCE),
+		]})
+		if _leaving or _quitting:
+			return
 	_publish_state()
 	if is_finished():
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
@@ -387,9 +430,18 @@ func _complete_turn_when_ready() -> void:
 			AM.play_battle_sfx(Constants.Sfx.LOSE)
 		# Capture prior reward visibility before the campaign records this result.
 		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
-		if record_rewards:
+		if record_rewards and state == Constants.BattleState.VICTORY:
+			var before: Dictionary[BaseGameData, int] = _experience_snapshot()
+			var completed: bool = PD.complete_battle(self, level_id, _skill_uses)
+			data["experience_gains"] = _experience_gains(before)
+			_library_rewound = completed and level_id == CampaignData.LIBRARY_KEEPER_ID
+		elif record_rewards and not _in_library:
 			PD.complete_battle(self, level_id)
 		SB.battle_finished.emit(self)
+		if _library_rewound:
+			await _play_keeper_rewind()
+			if _leaving or _quitting:
+				return
 		_show_battle_dialog(data)
 	else:
 		SB.question_changed.emit(self)
@@ -417,7 +469,7 @@ func _finish_playback() -> void:
 
 
 func _publish_state() -> void:
-	if record_rewards:
+	if record_rewards and not _in_library:
 		PD.record_encounters(self, level_id)
 		PD.claim_enemy_money(self, level_id)
 	SB.battle_changed.emit(self)
@@ -480,7 +532,10 @@ func _present_result(result: BattleSimulationResult) -> void:
 			if event is BattleSimulationResult.ActionBlocked:
 				_sequence.tween_interval(Constants.IMPACT_DURATION)
 		index += 1
-	_sequence.tween_interval(Constants.FEEDBACK_DURATION)
+	var feedback: float = Constants.FEEDBACK_DURATION
+	if _in_library and level_id != CampaignData.LIBRARY_KEEPER_ID and result.state.outcome == Constants.BattleOutcome.VICTORY:
+		feedback = KnowledgeParticles.DURATION
+	_sequence.tween_interval(feedback)
 	_sequence.tween_callback(_on_turn_presented.bind(battle_id, action_id))
 
 
@@ -692,6 +747,8 @@ func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 	if incoming.arrival_particle != null:
 		_show_particles(rising_particles, incoming.arrival_particle,
 			BattleFighter.boss_arrival_position(FORM_FORMATION[change.slot]))
+	if _is_keeper(incoming) and not _opening:
+		_shake_arena(8.0)
 	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
 
 
@@ -727,12 +784,64 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 	if defeated.slot == Constants.BATTLE_PLAYER_SLOT:
 		return
 	var fighter: BattleFighter = _fighter(defeated.slot)
+	if _is_keeper(defeated.enemy_source):
+		return
 	if defeated.enemy_source != null:
 		_show_particles(radial_particles, IMPACT_PARTICLE, fighter.effect_position())
-		if defeated.enemy_source.money_reward > 0:
+		if _in_library:
+			_show_particles(knowledge_particles, null, fighter.effect_position(), player.effect_position())
+		elif defeated.enemy_source.money_reward > 0:
 			SB.coin_pickup_presented.emit(arena.to_global(fighter.effect_position()), defeated.enemy_source.money_reward)
 			AM.play_battle_sfx(Constants.Sfx.COIN)
 	fighter.show_defeated()
+
+
+func _is_keeper(enemy: EnemyData) -> bool:
+	return _in_library and level_id == CampaignData.LIBRARY_KEEPER_ID \
+		and enemy != null and enemy.role == Constants.EnemyRole.BOSS
+
+
+func _play_keeper_rewind() -> void:
+	var keeper: EnemyData = _combat.enemies[Constants.FORM_ACTOR_SLOT].data as EnemyData
+	var fighter: BattleFighter = _fighter(Constants.FORM_ACTOR_SLOT)
+	fighter.health_display.hide()
+	await open_modal(DIALOGUE_PANEL, {"lines": [
+		DialoguePanel.Line.new(KEEPER_NAME, "Тише. Ты думал, что всё кончено?", KEEPER_PORTRAIT),
+		DialoguePanel.Line.new(KEEPER_NAME, "Я — само время. Начнём сначала.", KEEPER_FIERCE),
+	]})
+	if _leaving or _quitting:
+		return
+	fighter.show_defeated()
+	_show_particles(radial_particles, keeper.arrival_particle, fighter.effect_position())
+	_shake_arena(1.0)
+	await get_tree().create_timer(0.35, false).timeout
+
+
+func _experience_snapshot() -> Dictionary[BaseGameData, int]:
+	var result: Dictionary[BaseGameData, int] = {}
+	for id: String in PD.campaign.owned_item_ids:
+		var item: ItemData = DR.items[id]
+		if item.earns_experience:
+			result[item] = PD.player.equipment_experience.get(id, 0)
+	for id: String in _skill_uses:
+		result[DR.skills[id]] = PD.player.skill_experience.get(id, 0)
+	return result
+
+
+func _experience_gains(before: Dictionary[BaseGameData, int]) -> Dictionary[BaseGameData, Vector2i]:
+	var result: Dictionary[BaseGameData, Vector2i] = {}
+	var after: Dictionary[BaseGameData, int] = _experience_snapshot()
+	var has_equipment: bool = false
+	for content: BaseGameData in after:
+		var previous: int = before.get(content, after[content])
+		if content is ItemData:
+			has_equipment = true
+			result[content] = Vector2i(previous, after[content])
+		elif after[content] > previous:
+			result[content] = Vector2i(previous, after[content])
+	if not has_equipment:
+		result.clear()
+	return result
 
 
 func _show_statuses() -> void:

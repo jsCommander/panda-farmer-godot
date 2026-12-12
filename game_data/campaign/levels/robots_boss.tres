@@ -15,5 +15,5 @@ description = "Главный сборщик усиливает реактор �
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "robots_boss"

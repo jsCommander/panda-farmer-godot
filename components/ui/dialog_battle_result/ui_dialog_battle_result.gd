@@ -22,6 +22,7 @@ const TROPHY_FLASH: Color = Color(1.85, 1.52, 0.75)
 @onready var rewards_section: VBoxContainer = %Rewards
 @onready var reward_card: PanelContainer = %RewardCard
 @onready var reward: LevelReward = %Reward
+@onready var level_gains: LevelGains = %LevelGains
 @onready var continue_button: Button = %ContinueButton
 @onready var retry_button: Button = %RetryButton
 @onready var pause_button: Button = %PauseButton
@@ -79,14 +80,17 @@ func set_data(data: Dictionary) -> void:
 	achievement.value = Constants.LevelState.GOLD
 	_set_trophy(gold and not animate)
 	var content: BaseGameData = data["reward"]
-	rewards_section.visible = content != null
 	var reveal: bool = false
+	reward.visible = content != null
+	rewards_section.visible = reward.visible
+	var gains: Dictionary[BaseGameData, Vector2i] = {}
+	gains.assign(data.get("experience_gains", {}))
+	level_gains.configure(gains, animate)
+	retry_button.visible = data.get("can_retry", true)
 	if content != null:
-		var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
-			else PD.campaign.owned_skill_ids.has(content.id)
 		var requirement: String = "Нужен кубок" if won else BattleText.reward_unlock_requirement()
-		reward.configure(content, owned or data["reward_unlocked"], requirement)
-		reveal = animate and not owned and data["reward_new"]
+		reward.configure(content, data["reward_unlocked"], requirement)
+		reveal = animate and data["reward_new"]
 		if reveal:
 			reward.prepare_reveal()
 	if animate:
@@ -113,6 +117,8 @@ func _play_victory(accuracy: float, gold: bool, reveal: bool) -> void:
 	if reveal:
 		_victory_sequence.tween_interval(0.22)
 		_victory_sequence.tween_callback(_reveal_reward)
+	if level_gains.visible:
+		_victory_sequence.tween_callback(level_gains.animate_progress)
 
 
 func _fill_accuracy(value: float) -> void:

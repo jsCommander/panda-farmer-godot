@@ -58,6 +58,289 @@ func _run() -> void:
 		)
 		await tests.finish()
 		return
+	await tests.describe("Time Library", func() -> void:
+		await tests.it("unlocks the Keeper and earns experience by winning the last hall", func() -> void:
+			var path: String = story.save_fixture()
+			var ratings: Dictionary[String, Constants.LevelState] = {}
+			for level: CampaignLevelData in PD.campaign.all_levels():
+				ratings[level.id] = Constants.LevelState.COMPLETED
+			story.prepare_profile(0, ratings)
+			var basic_attack: SkillData = DR.skills["library_paladin_attack"]
+			PD.campaign.owned_skill_ids.append(basic_attack.id)
+			PD.player.skill_slot("basic_attack").skill = basic_attack
+			PD.player.skill_experience[basic_attack.id] = 39
+			var unused: SkillData = DR.skills["library_seal_break"]
+			var unassigned: SkillData = DR.skills["library_mage_attack"]
+			PD.campaign.owned_skill_ids.append(unused.id)
+			PD.campaign.owned_skill_ids.append(unassigned.id)
+			PD.player.skill_slot("attack").skill = unused
+			var item: ItemData = DR.items["library_scythe"]
+			PD.campaign.owned_item_ids.append(item.id)
+			PD.player.equipment_slot("hand").item_id = item.id
+			PD.player.equipment_experience[item.id] = 9
+			PD.player.strength = 30
+			story.refresh_player()
+			PD.ensure_library()
+			var halls: Array[CampaignLevelData] = PD.campaign.library_zone.levels.slice(0, -1)
+			for level: CampaignLevelData in halls.slice(0, -1):
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+			var hall_id: String = halls.back().id
+			PD.campaign.level_by_id(hall_id).waves = [StoryBattle.wave([StoryBattle.enemy(8), StoryBattle.enemy(8)])]
+			PD.visit_level(CampaignData.LIBRARY_ENTRY_ID)
+			await story.open_map()
+			await story.select_level(CampaignData.LIBRARY_KEEPER_ID)
+			var locked: LevelMarker = story.marker(CampaignData.LIBRARY_KEEPER_ID)
+			tests.check(locked.state == Constants.LevelState.LOCKED and not story.map_ui.level_card.play_button.visible,
+				"The Keeper cannot be challenged before the last hall is cleared")
+			await story.click(story.map_ui.level_card.close_button)
+			var boss_id: String = PD.campaign.library_boss_ids().back()
+			var original: CampaignLevelData = DR.level_by_id(boss_id)
+			await story.select_level(hall_id)
+			tests.check(story.map_ui.level_card.learning_title.text.contains(PD.campaign.zone_for_level(boss_id).display_name),
+				"The hall previews the island whose material the player will review")
+			await story.play_selected()
+			var first_hall: BattleLevel = story.battle
+			if not is_instance_valid(first_hall):
+				return
+			tests.check(first_hall.question_pool == PD.campaign.learning_questions(original),
+				"The hall reuses the boss's original questions and topics")
+			await story.answer(false)
+			await story.answer()
+			tests.check(PD.player.equipment_experience[item.id] == 9,
+				"Defeating one enemy does not grant equipment XP before the battle is won")
+			await story.answer()
+			var ordinary: BattleResultDialog = first_hall.dialog_manager.current_dialog as BattleResultDialog
+			if not tests.check(ordinary != null and ordinary.title_label.text == "Победа!" and not ordinary.reward.visible,
+					"A hall victory does not grant a Keeper item"):
+				return
+			tests.check(ordinary.level_gains.is_visible_in_tree() and ordinary.level_gains.entries.get_child_count() == 2,
+				"Victory shows experience for equipment and the used card")
+			var without_gold: Dictionary = SD.read_progress_file(path)
+			var reloaded: PlayerData = DR.player_template.create_state()
+			var restored_campaign: CampaignData = DR.campaign.create_state()
+			restored_campaign.learning_course = PD.campaign.learning_course
+			restored_campaign.restore(without_gold.campaign, DR.items, DR.skills, reloaded, DR.enemies)
+			reloaded.restore(without_gold.player, restored_campaign, DR.items, DR.skills)
+			tests.check(restored_campaign.level_state(hall_id) == Constants.LevelState.COMPLETED
+				and reloaded.equipment_experience.get(item.id, 0) == 10 and reloaded.equipment_level(item.id) == 2,
+				"Winning the hall saves exactly one equipment XP across both enemy defeats and levels the item")
+			tests.check(restored_campaign.last_level_id == hall_id and not without_gold.campaign.level_ratings.has(hall_id),
+				"The shared map selection is restored with the hall result stored in the Library section")
+			tests.check(reloaded.skill_experience.get(basic_attack.id, 0) == 41 and reloaded.skill_level(basic_attack) == 2,
+				"Ordinary attacks also earn experience from correct answers and level up at their own threshold")
+			tests.check(reloaded.skill_experience.get(unused.id, 0) == 0
+				and reloaded.skill_experience.get(unassigned.id, 0) == 0,
+				"Neither an unused equipped card nor an unequipped card gains XP")
+			var equipment_gain: ExperienceGain = ordinary.level_gains.entries.get_child(0) as ExperienceGain
+			if not await story.until(func() -> bool:
+				return equipment_gain.level_label.text == "LVL 2 · 0/10" and equipment_gain.progress.value == 0.0,
+				"The experience bar fills and rolls over to the next item level"):
+				return
+			story.capture("time-library-hall-experience")
+			await story.click(ordinary.continue_button)
+			if not await story.until(func() -> bool: return get_tree().current_scene is WorldMap, "Ordinary victory returns to the island"):
+				return
+			story.map = get_tree().current_scene as WorldMap
+			story.map_ui = story.map.map_ui
+			story.map_canvas = story.map.map_canvas
+			tests.check(story.marker(CampaignData.LIBRARY_KEEPER_ID).state == Constants.LevelState.UNLOCKED,
+				"Clearing the last hall unlocks the Keeper even without gold")
+		)
+		await tests.it("unlocks one shop item without gold after defeating the Keeper and rewinding", func() -> void:
+			var path: String = story.save_fixture()
+			var ratings: Dictionary[String, Constants.LevelState] = {}
+			for level: CampaignLevelData in PD.campaign.all_levels():
+				ratings[level.id] = Constants.LevelState.COMPLETED
+			var balance_before: int = 10000
+			story.prepare_profile(balance_before, ratings)
+			PD.campaign.library_difficulty = 10
+			var equipped: ItemData = DR.items["library_scythe"]
+			PD.campaign.owned_item_ids.append(equipped.id)
+			PD.player.equipment_slot("hand").item_id = equipped.id
+			PD.player.equipment_experience[equipped.id] = 4
+			var attack: SkillData = DR.skills["library_paladin_attack"]
+			PD.campaign.owned_skill_ids.append(attack.id)
+			PD.player.skill_slot("basic_attack").skill = attack
+			PD.player.skill_experience[attack.id] = 25
+			var owned_before: Array[String] = PD.campaign.owned_item_ids.duplicate()
+			PD.player.strength = 900
+			PD.player.max_health = 900
+			story.refresh_player()
+			var unlocked_before: Array[String] = PD.campaign.unlocked_item_ids.duplicate()
+			PD.ensure_library()
+			var first_bosses: Array[String] = PD.campaign.library_boss_ids()
+			for level: CampaignLevelData in PD.campaign.library_zone.levels.slice(0, -1):
+				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
+			PD.visit_level(CampaignData.LIBRARY_ENTRY_ID)
+			await story.open_map()
+			await story.select_level(CampaignData.LIBRARY_KEEPER_ID)
+			if not tests.check(story.map_ui.level_card.play_button.visible,
+					"The player can challenge the Keeper from the island"):
+				return
+			var preview: MapLevelCard = story.map_ui.level_card
+			var keeper_level: CampaignLevelData = PD.campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID)
+			var preview_topic: LearningTopic = keeper_level.topic
+			tests.check(preview.learning_summary.is_visible_in_tree() and preview.learning_summary.text == preview_topic.description
+				and preview.topic_tags.is_visible_in_tree(),
+				"The Keeper's level card shows the current question format and its tags")
+			var planned: ItemData = keeper_level.reward as ItemData
+			var saved_before: Dictionary = SD.read_progress_file(path)
+			var reloaded: PlayerData = DR.player_template.create_state()
+			var restored_campaign: CampaignData = DR.campaign.create_state()
+			restored_campaign.learning_course = PD.campaign.learning_course
+			restored_campaign.restore(saved_before.campaign, DR.items, DR.skills, reloaded, DR.enemies)
+			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == planned
+				and restored_campaign.library_boss_ids() == first_bosses and not unlocked_before.has(planned.id),
+				"The cycle's locked reward is already fixed in the saved profile before combat")
+			var legacy_campaign: Dictionary = saved_before.campaign.duplicate(true)
+			legacy_campaign.erase("time_library")
+			restored_campaign.restore(legacy_campaign, DR.items, DR.skills, reloaded, DR.enemies,
+				{"difficulty": 10, "bosses": first_bosses, "keeper_reward_id": planned.id,
+					"cleared": first_bosses, "gold": first_bosses})
+			tests.check(restored_campaign.level_state(CampaignData.LIBRARY_KEEPER_ID) == Constants.LevelState.UNLOCKED
+				and restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == planned,
+				"Older saves keep the unlocked Keeper and the same reward when their Library zone is rebuilt")
+			if not tests.check(preview.rewards.is_visible_in_tree() and preview.rewards.get_child_count() == 1,
+					"The Keeper's level card shows one hidden reward"):
+				return
+			var hidden_reward: LevelReward = preview.rewards.get_child(0) as LevelReward
+			tests.check(hidden_reward.artwork.material == LevelReward.CONCEALED
+				and hidden_reward.artwork.texture == planned.texture and hidden_reward.reward_name.text == planned.display_name,
+				"The preview uses the campaign format: a concealed silhouette with the item name")
+			await story.play_selected()
+			var battle: BattleLevel = story.battle
+			if not is_instance_valid(battle):
+				return
+			var greeting: BaseDialog = battle.dialog_manager.current_dialog
+			if not tests.check(greeting != null and (greeting.get_node("%Message") as RichTextLabel).text.begins_with("Ха-ха-ха!"),
+					"The Keeper speaks before the first question"):
+				return
+			var greeting_portrait: Texture2D = (greeting.get_node("%Portrait") as TextureRect).texture
+			var greeting_text: RichTextLabel = greeting.get_node("%Message") as RichTextLabel
+			tests.check(greeting_text.visible_characters >= 0
+				and greeting_text.visible_characters < greeting_text.get_total_character_count(),
+				"The first line begins partially hidden")
+			if not await story.until(func() -> bool: return greeting_text.visible_characters == -1,
+					"The greeting types itself out without additional input"):
+				return
+			story.capture("time-library-keeper-greeting")
+			await story.click_at(Vector2(100, 100))
+			tests.check(greeting_text.text.contains("силу знаний")
+				and (greeting.get_node("%Portrait") as TextureRect).texture != greeting_portrait,
+				"The next line changes the Keeper's expression")
+			var touch: InputEventScreenTouch = InputEventScreenTouch.new()
+			touch.position = Vector2(100, 100)
+			touch.pressed = true
+			get_viewport().push_input(touch, true)
+			var emulated_click: InputEventMouseButton = InputEventMouseButton.new()
+			emulated_click.device = InputEvent.DEVICE_ID_EMULATION
+			emulated_click.position = touch.position
+			emulated_click.button_index = MOUSE_BUTTON_LEFT
+			emulated_click.pressed = true
+			get_viewport().push_input(emulated_click, true)
+			touch.pressed = false
+			get_viewport().push_input(touch, true)
+			emulated_click.pressed = false
+			get_viewport().push_input(emulated_click, true)
+			tests.check(greeting_text.visible_characters == -1 and battle.dialog_manager.current_dialog == greeting,
+				"A tap during typing reveals the line once, even with an emulated click")
+			await story.frames()
+			story.capture("time-library-keeper-challenge")
+			var enter: InputEventKey = InputEventKey.new()
+			enter.keycode = KEY_ENTER
+			enter.pressed = true
+			enter.echo = true
+			get_viewport().push_input(enter, true)
+			tests.check(battle.dialog_manager.current_dialog == greeting and get_tree().paused,
+				"Held Enter does not dismiss the last line or resume combat")
+			enter.echo = false
+			get_viewport().push_input(enter, true)
+			enter.pressed = false
+			get_viewport().push_input(enter, true)
+			await story.frames()
+			tests.check(not battle.dialog_manager.is_open and not get_tree().paused,
+				"A fresh Enter press dismisses the last line and resumes combat")
+			tests.check(battle.question_topic() == preview_topic, "The battle uses the topic shown on the Keeper's card")
+			story.capture("time-library-keeper-battle")
+			var boss_slot: int = Constants.FORM_ACTOR_SLOT
+			var form_art: Array[Texture2D] = [battle.enemy_data(boss_slot).texture]
+			await story.answer(false)
+			for turn: int in 10:
+				if battle.dialog_manager.is_open:
+					break
+				await story.answer()
+				var phase: int = story.last_result.state.wave_index
+				if phase == form_art.size():
+					var art: Texture2D = battle.enemy_data(boss_slot).texture
+					tests.check(not form_art.has(art), "The Keeper takes on a new look in the next phase")
+					form_art.append(art)
+					tests.check(battle.state == Constants.BattleState.AWAITING_ANSWER
+						and not battle.dialog_manager.is_open and PD.campaign.owned_item_ids == owned_before
+						and not PD.campaign.is_content_unlocked(planned)
+						and PD.campaign.library_difficulty == 10,
+						"The next form enters combat without paying out or rewinding")
+					story.capture("time-library-keeper-phase-%d" % (phase + 1))
+			tests.check(form_art.size() == 3, "The player fights three Keeper forms before the rewind")
+			var rewind: BaseDialog = battle.dialog_manager.current_dialog
+			if not tests.check(rewind != null and (rewind.get_node("%Message") as RichTextLabel).text.begins_with("Тише."),
+					"Breaking the Keeper's defense opens his rewind dialogue"):
+				return
+			var rewind_text: RichTextLabel = rewind.get_node("%Message") as RichTextLabel
+			if not await story.until(func() -> bool: return rewind_text.visible_characters == -1,
+					"The Keeper's first rewind line types itself out"):
+				return
+			story.capture("time-library-keeper-hush")
+			await story.click_at(Vector2(100, 100))
+			await story.click_at(Vector2(100, 100))
+			tests.check(rewind_text.text.contains("Я — само время.") and rewind_text.visible_characters == -1,
+				"The Keeper reveals his last line before the rewind")
+			story.capture("time-library-rewind")
+			var saved: Dictionary = SD.read_progress_file(path)
+			var new_unlocks: Array[String] = PD.campaign.unlocked_item_ids.filter(
+				func(id: String) -> bool: return not unlocked_before.has(id))
+			if not tests.check(new_unlocks == [planned.id] and planned.id in saved.campaign.unlocked_item_ids
+					and PD.campaign.owned_item_ids == owned_before and planned.id not in saved.campaign.owned_item_ids
+					and PD.player.money == balance_before and saved.campaign.time_library.difficulty == 11,
+					"An ordinary Keeper victory saves exactly one shop unlock and the rewind without granting or charging for the item"):
+				return
+			tests.check(saved.campaign.time_library.level_ratings.is_empty()
+				and PD.campaign.library_boss_ids().any(
+				func(id: String) -> bool: return not first_bosses.has(id)), "Rewind resets the island and changes its boss roster")
+			tests.check(not PD.campaign.is_content_unlocked(PD.campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward),
+				"The next cycle selects a different reward while any item is still locked")
+			await story.click_at(Vector2(100, 100))
+			if not await story.until(func() -> bool:
+				return battle.dialog_manager.current_dialog is BattleResultDialog, "The rewind leads to the standard victory screen"):
+				return
+			var result: BattleResultDialog = battle.dialog_manager.current_dialog as BattleResultDialog
+			tests.check(battle.reward.rating == Constants.LevelState.COMPLETED and result.reward.visible
+				and result.reward.artwork.texture == planned.texture and not result.retry_button.visible,
+				"The victory screen reveals the exact item chosen at the start of the cycle")
+			if not tests.check(result.level_gains.entries.get_child_count() == 2,
+					"Progression lists the equipped item and used skill, without listing the unlocked item as owned"):
+				return
+			var equipment_gain: ExperienceGain = result.level_gains.entries.get_child(0) as ExperienceGain
+			var skill_gain: ExperienceGain = result.level_gains.entries.get_child(1) as ExperienceGain
+			if not await story.until(func() -> bool:
+				return equipment_gain.progress.value == 5.0 and equipment_gain.previous_progress.value == 4.0 \
+					and result.reward.artwork.material == null \
+					and skill_gain.progress.value == PD.player.skill_experience[attack.id] % attack.experience_per_level(),
+				"The item is revealed and both experience bars fill to the earned totals"):
+				return
+			story.capture("time-library-keeper-reward")
+			await story.click(result.continue_button)
+			if not await story.until(func() -> bool: return get_tree().current_scene is WorldMap, "The rewind returns the panda to the map"):
+				return
+			story.map = get_tree().current_scene as WorldMap
+			story.map_ui = story.map.map_ui
+			tests.check(PD.campaign.last_level_id == CampaignData.LIBRARY_ENTRY_ID, "The Keeper sends the panda off the island")
+			await story.buy_item(planned.id)
+			tests.check(PD.campaign.owned_item_ids.has(planned.id)
+				and PD.player.money == balance_before - planned.price
+				and PD.player.equipment_level(planned.id) == 1,
+				"Buying the unlocked item grants it at level one and charges its normal price")
+		)
+	)
 	await tests.describe("Learning history", func() -> void:
 		await tests.it("records the first mistake but not its correction and survives defeat", func() -> void:
 			var path: String = story.save_fixture()
@@ -247,7 +530,7 @@ func _run() -> void:
 				"The card shows the level's assigned lesson instead of a generic zone label")
 			tests.check(card.level_title.text == prepared.title and not card.learning_title.visible,
 				"A topic matching the level title appears once in the heading, not again in a separate topic line")
-			tests.check(_card_tags() == PackedStringArray(["Английский", "Существительные"]),
+			tests.check(_card_tags() == PackedStringArray(["Существительные"]),
 				"The prepared noun topic has separate subject and part-of-speech badges")
 			tests.check(card.best_result.value == Constants.LevelState.COMPLETED, "Learning history does not turn an ordinary completion into a trophy")
 			await story.capture("learning-topic-progress")
@@ -256,7 +539,7 @@ func _run() -> void:
 			var adjectives: LearningTopic = DR.level_by_id("forest_adjectives").topic
 			tests.check(_card_topic() == adjectives.title and card.learning_summary.text == adjectives.description,
 				"Choosing the adjective level switches the card to that level's own topic")
-			tests.check(_card_tags() == PackedStringArray(["Английский", "Прилагательные"]),
+			tests.check(_card_tags() == PackedStringArray(["Прилагательные"]),
 				"The adjective level shows adjective badges rather than the previous noun topic's badges")
 			_check_card_layout()
 			await story.capture("learning-topic-card")
@@ -269,7 +552,7 @@ func _run() -> void:
 			var verbs: LearningTopic = DR.level_by_id("forest_verbs").topic
 			tests.check(card.learning_summary.is_visible_in_tree() and card.learning_summary.text == verbs.description
 				and _card_topic() == verbs.title
-				and card.topic_tags.is_visible_in_tree() and _card_tags() == PackedStringArray(["Английский", "Глаголы"])
+				and card.topic_tags.is_visible_in_tree() and _card_tags() == PackedStringArray(["Глаголы"])
 				and not card.play_button.is_visible_in_tree() and card.unlock_alert.is_visible_in_tree(),
 				"A locked lesson retains its full topic details and badges, replacing only Play with its prerequisite")
 		)

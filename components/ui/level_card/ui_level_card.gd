@@ -73,13 +73,17 @@ func _refresh() -> void:
 	if not is_node_ready():
 		return
 	if _level != null:
-		var zone: ZoneData = DR.zone_for_level(_level.id)
-		if PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)):
+		_level = PD.campaign.level_by_id(_level.id)
+		if _level == null:
+			close_requested.emit()
+			return
+		var zone: ZoneData = PD.campaign.zone_for_level(_level.id)
+		if PD.campaign.is_zone_available(zone):
 			_show_level()
 		else:
 			_show_zone_gate(zone)
 	elif _zone != null:
-		if PD.campaign.is_zone_unlocked(PD.campaign.zones.find(_zone)):
+		if PD.campaign.is_zone_available(_zone):
 			close_requested.emit()
 			return
 		_show_zone_gate(_zone)
@@ -93,29 +97,34 @@ func _show_level() -> void:
 	learning_title.text = ""
 	learning_summary.text = ""
 	var tags: Array[Constants.LearningTag] = []
+	var review_zone: ZoneData = PD.campaign.review_zone_for_hall(_level)
 	if topic != null:
 		learning_title.text = topic.title
 		learning_summary.text = topic.description
 		tags = topic.tags
+	elif review_zone != null:
+		learning_title.text = "Повторение: " + review_zone.display_name
 	elif _level.is_boss:
 		learning_title.text = "Повторение тем зоны"
 		learning_summary.text = "Случайные вопросы из всех тем этой зоны. Повтори пройденный материал выбранного курса."
 		tags = [Constants.LearningTag.REVIEW]
 	learning_title.visible = not learning_title.text.is_empty() and learning_title.text != level_title.text
 	learning_summary.visible = not learning_summary.text.is_empty()
-	topic_tags.visible = not tags.is_empty()
 	_set_tags(tags)
 	best_result.value = state
-	best_result.visible = state >= Constants.LevelState.COMPLETED
-	rewards_section.visible = not _level.all_unlocks().is_empty()
+	best_result.visible = state == Constants.LevelState.GOLD
 	_refresh_rewards()
 	play_button.visible = unlocked
 	play_button.disabled = not unlocked
 	unlock_alert.visible = not unlocked
 	if unlocked:
 		return
-	var zone: ZoneData = DR.zone_for_level(_level.id)
-	var previous: CampaignLevelData = zone.levels[zone.levels.find(_level) - 1]
+	var zone: ZoneData = PD.campaign.zone_for_level(_level.id)
+	var index: int = zone.levels.find(_level)
+	if zone == PD.campaign.library_zone:
+		unlock_alert.configure(UIAlert.Kind.WARNING, "Уровень закрыт", "Сначала пройди зал %d." % index)
+		return
+	var previous: CampaignLevelData = zone.levels[index - 1]
 	unlock_alert.configure(UIAlert.Kind.WARNING, "Уровень закрыт",
 		"Сначала пройди «%s»." % LearningText.level_title(previous, PD.campaign.learning_topic(previous)))
 
@@ -126,7 +135,6 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	learning_title.hide()
 	learning_summary.text = ""
 	learning_summary.hide()
-	topic_tags.hide()
 	_set_tags([])
 	best_result.hide()
 	rewards_section.hide()
@@ -155,20 +163,25 @@ func _set_tags(tags: Array[Constants.LearningTag]) -> void:
 		topic_tags.remove_child(child)
 		child.queue_free()
 	for value: Constants.LearningTag in tags:
+		if value in [Constants.LearningTag.ENGLISH, Constants.LearningTag.GEORGIAN]:
+			continue
 		var tag: TopicTag = TAG.instantiate()
 		topic_tags.add_child(tag)
 		tag.configure(value)
+	topic_tags.visible = topic_tags.get_child_count() > 0
 
 
 func _refresh_rewards() -> void:
 	for child: Node in rewards.get_children():
 		rewards.remove_child(child)
 		child.queue_free()
-	if not rewards_section.visible:
+	var content: BaseGameData = _level.reward
+	rewards.visible = content != null
+	rewards_section.visible = rewards.visible
+	if content == null:
 		return
-	for content: BaseGameData in _level.all_unlocks():
-		var icon: LevelReward = REWARD.instantiate()
-		rewards.add_child(icon)
-		var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
-			else PD.campaign.owned_skill_ids.has(content.id)
-		icon.configure(content, owned or PD.campaign.is_content_unlocked(content))
+	var icon: LevelReward = REWARD.instantiate()
+	rewards.add_child(icon)
+	var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
+		else PD.campaign.owned_skill_ids.has(content.id)
+	icon.configure(content, owned or PD.campaign.is_content_unlocked(content))

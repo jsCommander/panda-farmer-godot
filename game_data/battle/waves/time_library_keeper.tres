@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BattleWaveData" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper.tres" id="keeper"]
+
+[resource]
+script = ExtResource("data")
+enemies = Array[ExtResource("enemy")]([ExtResource("keeper")])

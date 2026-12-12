@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+
+[sub_resource type="Resource" id="q0"]
+script = ExtResource("question")
+id = "en_library_1_1"
+text = "The owl reads. Кто читает?"
+correct_answer = "the owl"
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "en_library_1_2"
+text = "Как по-английски назвать чёрно-белого медведя, который ест бамбук?"
+correct_answer = "the panda"
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "en_library_1_3"
+text = "The fox waits. Кто ждёт?"
+correct_answer = "the fox"
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "en_library_1_4"
+text = "The bear sleeps. Кто спит?"
+correct_answer = "the bear"
+
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "en_library_1_5"
+text = "Как по-английски назвать волка?"
+correct_answer = "the wolf"
+
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "en_library_1_6"
+text = "The crab hides. Кто прячется?"
+correct_answer = "the crab"
+
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "en_library_1_7"
+text = "У кого мягкое тело, похожее на зонтик: у медузы, краба или паука?"
+correct_answer = "the jellyfish"
+
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "en_library_1_8"
+text = "Как по-английски называют животное, которое плетёт паутину?"
+correct_answer = "the spider"
+
+[resource]
+script = ExtResource("data")
+id = "en_library_1"
+title = "Знакомые слова и короткие фразы"
+description = "Узнай знакомые слова и определи, кто действует в короткой фразе."
+instruction = "Прочитай и выбери ответ"
+tags = Array[int]([0, 11, 9])
+questions = Array[ExtResource("question")]([SubResource("q0"), SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7")])

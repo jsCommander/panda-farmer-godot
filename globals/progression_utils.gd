@@ -2,16 +2,30 @@ class_name ProgressionUtils extends RefCounted
 
 # --- Public ---
 
+static func level_label(level: int) -> String:
+	return "LVL %d" % level
+
+
+static func experience_label(level: int, experience: int, threshold: int) -> String:
+	return "%s · %d/%d" % [level_label(level), experience, threshold]
+
+
 static func requirement(content: BaseGameData, campaign: CampaignData) -> Dictionary:
+	if content == null:
+		return {}
 	for zone: ZoneData in campaign.zones:
 		for level: CampaignLevelData in zone.levels:
-			var rating: Constants.LevelState = level.unlock_rating(content)
-			if rating >= Constants.LevelState.COMPLETED:
-				return {"zone": zone, "level": level, "rating": rating}
+			var reward: BaseGameData = level.reward
+			if reward != null and reward.id == content.id and reward.get_script() == content.get_script():
+				return {"zone": zone, "level": level, "rating": Constants.LevelState.GOLD}
 	return {}
 
 
 static func source_text(content: BaseGameData, campaign: CampaignData) -> String:
+	if content is ItemData and campaign.is_keeper_reward(content.id):
+		return "Разрушенная библиотека времени · награда Хранителя"
+	if content is SkillData and campaign.is_library_shop_reward(content.id):
+		return "Разрушенная библиотека времени · магазин"
 	var rule: Dictionary = requirement(content, campaign)
 	if rule.is_empty():
 		return "Доступно с начала путешествия"
@@ -20,6 +34,10 @@ static func source_text(content: BaseGameData, campaign: CampaignData) -> String
 
 
 static func unlock_text(content: BaseGameData, campaign: CampaignData) -> String:
+	if content is ItemData and campaign.is_keeper_reward(content.id):
+		return "Победи Хранителя Библиотеки времени."
+	if content is SkillData and campaign.is_library_shop_reward(content.id):
+		return "Победи Хозяина Бездны, чтобы открыть Библиотеку времени."
 	var rule: Dictionary = requirement(content, campaign)
 	if rule.is_empty():
 		return ""

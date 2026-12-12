@@ -44,9 +44,7 @@ func _refresh() -> void:
 			caption.text = "Закрыт"
 		Constants.LevelState.UNLOCKED:
 			caption.text = "Не пройден"
-		Constants.LevelState.COMPLETED:
+		Constants.LevelState.COMPLETED, Constants.LevelState.GOLD:
 			caption.text = "Пройден"
-		Constants.LevelState.GOLD:
-			caption.text = "Пройден на золото"
-	caption.visible = show_text
-	accessibility_name = caption.text
+	caption.visible = show_text and value != Constants.LevelState.GOLD
+	accessibility_name = "Пройден на золото" if value == Constants.LevelState.GOLD else caption.text

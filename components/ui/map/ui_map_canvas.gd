@@ -25,20 +25,26 @@ func _ready() -> void:
 	if campaign == null and Engine.is_editor_hint():
 		return
 	assert(campaign != null, "MapCanvas %s: assign a CampaignData resource." % get_path())
-	var islands: Dictionary[String, MapIsland] = {}
+	var generated: Array[MapIsland] = []
 	for child: Node in get_children():
 		if child is not MapIsland:
 			continue
 		var island: MapIsland = child
-		if Engine.is_editor_hint() and island.zone == null:
+		var id: String = island.generated_zone_id
+		if id.is_empty() and island.zone != null:
+			id = island.zone.id
+		if Engine.is_editor_hint() and id.is_empty():
 			return
-		islands[island.zone.id] = island
+		assert(not id.is_empty() and not _islands_by_id.has(id), "Map islands need unique zone IDs: " + id)
+		_islands_by_id[id] = island
+		if not island.generated_zone_id.is_empty():
+			generated.append(island)
 	for zone: ZoneData in campaign.zones:
-		if Engine.is_editor_hint() and not islands.has(zone.id):
+		if Engine.is_editor_hint() and not _islands_by_id.has(zone.id):
 			return
-		var island: MapIsland = islands[zone.id]
-		_islands.append(island)
-		_islands_by_id[zone.id] = island
+		_islands.append(_islands_by_id[zone.id])
+	_islands.append_array(generated)
+	for island: MapIsland in _islands:
 		island.level_selected.connect(level_selected.emit)
 		if Engine.is_editor_hint():
 			island.item_rect_changed.connect(_on_layout_changed)
@@ -69,7 +75,7 @@ func level_at(point: Vector2) -> CampaignLevelData:
 
 func zone_at(point: Vector2) -> ZoneData:
 	for island: MapIsland in _islands:
-		if island.get_global_rect().has_point(point):
+		if island.zone != null and island.get_global_rect().has_point(point):
 			return island.zone
 	return null
 
@@ -79,6 +85,16 @@ func set_selected(level: CampaignLevelData) -> void:
 		island.set_selected(level)
 
 
-func refresh() -> void:
+func refresh() -> bool:
+	var changed: bool = false
 	for island: MapIsland in _islands:
+		if not island.generated_zone_id.is_empty():
+			var zone: ZoneData = PD.campaign.zone_by_id(island.generated_zone_id)
+			if island.zone != zone:
+				island.bind_zone(zone)
+				changed = true
+				continue
 		island.refresh()
+	if changed:
+		_on_layout_changed()
+	return changed

@@ -163,6 +163,19 @@ tests/       isolated game regressions and build/publishing checks
   with the approved style references for missing art; do not hand-author SVG
   substitutes or rasterize them and call that generation. Preserve original
   user-authored artwork, including the existing application icon.
+- Use a clear three-quarter view for new creature sprites (including every
+  boss, pet and defeated form) and worn equipment art. Enemies face screen
+  left; pets face screen right; equipment follows the panda rig. Include an
+  approved pose reference and check the rendered result for a visible front
+  and near side before accepting it. When both eyes are expected, the farther
+  one should be visibly foreshortened. Reject profiles and straight-on views.
+- Draw headwear as a front overlay on the panda rig. Hide the rear rim,
+  underside, and any strap segment that the panda's head would cover. Check
+  the equipped sprite on the rig before accepting it.
+- Use the original user-drawn artwork as the primary visual reference when
+  generating creatures. For revisions, also attach the approved design to
+  preserve its silhouette and character. Describe any real-animal features
+  in the prompt rather than attaching wildlife photos.
 - Dev-console entry and command execution must both reject exported debug and
   release templates. Only editor-runtime testing may enable them.
 - Do not overwrite unfamiliar user changes or copy another project's game logic.

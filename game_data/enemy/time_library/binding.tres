@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/time_library/binding.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="spark"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_binding.tres" id="action"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
+
+[resource]
+script = ExtResource("data")
+id = "time_library_binding"
+display_name = "Одноглазая пирамида"
+description = "Каменный страж Хранителя прикрывает союзников."
+zone_id = "time_library"
+role = 1
+max_health = 62
+strength = 12
+magic = 20
+physical_defense = 12
+magic_defense = 12
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("art")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])

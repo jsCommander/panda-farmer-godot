@@ -43,7 +43,6 @@ func _ready() -> void:
 			_output = argument.trim_prefix("--output=")
 	PD.restore({})
 	PD.selected_level_id = ""
-	PD.selected_zone_id = ""
 	SB.combat_started.connect(_on_combat_started)
 	tests.timeout_seconds = 300.0 if _test_time_scale == 1.0 else 45.0
 	tests.suite_name = str(get_parent().name)
@@ -116,7 +115,6 @@ func reset() -> void:
 		"Previous case releases its pause and hit-stop")
 	PD.restore({})
 	PD.selected_level_id = ""
-	PD.selected_zone_id = ""
 	last_result = null
 	skill_activations = 0
 

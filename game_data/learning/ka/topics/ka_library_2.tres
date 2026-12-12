@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+
+[sub_resource type="Resource" id="q0"]
+script = ExtResource("question")
+id = "ka_library_2_1"
+text = "პანდა დილით კითხულობს, ბუ კი საღამოს. Когда читает панда?"
+correct_answer = "დილით"
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka_library_2_2"
+text = "ბუ ღამით მოვიდა, მელა კი დილით. Когда пришла сова?"
+correct_answer = "ღამით"
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka_library_2_3"
+text = "მგელი შუადღისას წავიდა. დათვი საღამოს მოვიდა. Когда ушёл волк?"
+correct_answer = "შუადღისას"
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka_library_2_4"
+text = "გუშინ პანდამ წიგნი იპოვა. დღეს ბუმ რუკა იპოვა. Когда панда нашла книгу?"
+correct_answer = "გუშინ"
+
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka_library_2_5"
+text = "ბუ დღეს წავიდა. მელა ხვალ მოვა. Когда придёт лиса?"
+correct_answer = "ხვალ"
+
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka_library_2_6"
+text = "დათვი საღამოს დაბრუნდა, მგელი კი ღამით. Когда вернулся медведь?"
+correct_answer = "საღამოს"
+
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka_library_2_7"
+text = "გუშინ ბუ აქ იყო, დღეს კი პანდაა. Когда здесь панда?"
+correct_answer = "დღეს"
+
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka_library_2_8"
+text = "პანდა წიგნს ახლა კითხულობს. მელა ხვალ წაიკითხავს. Когда читает панда?"
+correct_answer = "ახლა"
+
+[resource]
+script = ExtResource("data")
+id = "ka_library_2"
+title = "Действия и время"
+description = "Сравни две короткие фразы и найди, когда произошло нужное действие."
+instruction = "Прочитай и выбери ответ"
+tags = Array[int]([10, 11, 9])
+questions = Array[ExtResource("question")]([SubResource("q0"), SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7")])

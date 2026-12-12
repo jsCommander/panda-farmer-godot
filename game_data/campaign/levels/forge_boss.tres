@@ -14,6 +14,6 @@ id = "forge_boss"
 display_name = "Хозяйка горна"
 description = "Божья коровка раскрывает пылающую кузницу внутри себя и становится владычицей пламени. Повторение шести тем острова."
 background_texture = ExtResource("background")
-gold_reward = ExtResource("reward")
+reward = ExtResource("reward")
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("wave_1"), ExtResource("wave_2"), ExtResource("wave_3")])

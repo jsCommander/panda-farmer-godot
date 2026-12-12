@@ -16,7 +16,7 @@
 
 [resource]
 script = ExtResource("level")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
 display_name = "Секреты ночи"
 description = "Разгадываем тайны света, теней и ночных обитателей. Ответы — на английском."

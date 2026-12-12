@@ -17,5 +17,5 @@ display_name = "Динозавры: знакомые сочетания"
 background_texture = ExtResource("background")
 description = "Описывай динозавров и спортивный инвентарь короткими английскими сочетаниями."
 topic = ExtResource("topic")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

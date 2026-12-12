@@ -13,11 +13,12 @@ static func effective_stats(player: PlayerData, items: Dictionary[String, ItemDa
 	for slot: EquipmentSlotData in player.equipment_slots:
 		var item: ItemData = items.get(slot.item_id)
 		if item != null and item.slot == slot.kind:
-			result.max_health += item.health_bonus
-			result.strength += item.strength_bonus
-			result.physical_defense += item.physical_defense_bonus
-			result.magic_defense += item.magic_defense_bonus
-			result.magic += item.magic_bonus
+			var item_level: int = player.equipment_level(item.id)
+			result.max_health += item.health_at_level(item_level)
+			result.strength += item.strength_bonus + item.growth_bonus(Constants.CombatStat.STRENGTH, item_level)
+			result.physical_defense += item.physical_defense_bonus + item.growth_bonus(Constants.CombatStat.PHYSICAL_DEFENSE, item_level)
+			result.magic_defense += item.magic_defense_bonus + item.growth_bonus(Constants.CombatStat.MAGIC_DEFENSE, item_level)
+			result.magic += item.magic_bonus + item.growth_bonus(Constants.CombatStat.MAGIC, item_level)
 	return result
 
 
@@ -56,28 +57,24 @@ static func is_zone_unlocked(index: int, zones: Array[ZoneData], ratings: Dictio
 	return index >= 0 and index < zones.size() and incomplete_zone_before(index, zones, ratings) == null
 
 
-static func level_state(id: String, zones: Array[ZoneData], ratings: Dictionary[String, Constants.LevelState]) -> Constants.LevelState:
-	for zone_index: int in zones.size():
-		var zone: ZoneData = zones[zone_index]
-		for level_index: int in zone.levels.size():
-			var level: CampaignLevelData = zone.levels[level_index]
-			if level.id == id:
-				if not is_zone_unlocked(zone_index, zones, ratings):
-					return Constants.LevelState.LOCKED
-				var result: Constants.LevelState = ratings.get(level.id, Constants.LevelState.UNLOCKED)
-				if result >= Constants.LevelState.COMPLETED:
-					return result
-				if level_index == 0 or ratings.get(zone.levels[level_index - 1].id,
-						Constants.LevelState.UNLOCKED) >= Constants.LevelState.COMPLETED:
-					return Constants.LevelState.UNLOCKED
-				return Constants.LevelState.LOCKED
+static func level_state(id: String, zone: ZoneData, ratings: Dictionary[String, Constants.LevelState]) -> Constants.LevelState:
+	for index: int in zone.levels.size():
+		if zone.levels[index].id != id:
+			continue
+		var result: Constants.LevelState = ratings.get(id, Constants.LevelState.UNLOCKED)
+		if result >= Constants.LevelState.COMPLETED:
+			return result
+		if index == 0 or ratings.get(zone.levels[index - 1].id,
+				Constants.LevelState.UNLOCKED) >= Constants.LevelState.COMPLETED:
+			return Constants.LevelState.UNLOCKED
+		break
 	return Constants.LevelState.LOCKED
 
 
-static func is_level_unlocked(id: String, zones: Array[ZoneData], ratings: Dictionary[String, Constants.LevelState]) -> bool:
-	return level_state(id, zones, ratings) != Constants.LevelState.LOCKED
-
-
 static func is_content_unlocked(content: BaseGameData, campaign: CampaignData, owned: bool) -> bool:
+	if content is ItemData and campaign.is_keeper_reward(content.id):
+		return owned or campaign.unlocked_item_ids.has(content.id)
+	if content is SkillData and campaign.is_library_shop_reward(content.id):
+		return owned or campaign.is_library_available()
 	var rule: Dictionary = ProgressionUtils.requirement(content, campaign)
 	return owned or rule.is_empty() or campaign.level_ratings.get(rule.level.id, Constants.LevelState.UNLOCKED) >= rule.rating

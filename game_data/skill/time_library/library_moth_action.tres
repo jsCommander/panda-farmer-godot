@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_moth_action.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/time_library/moth_poison.tres" id="e0"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/time_library/pet_magic_wave.tres" id="hit"]
+
+[resource]
+script = ExtResource("data")
+id = "library_moth_action"
+display_name = "Облако пыльцы"
+description = "Моль атакует магией и оставляет на врагах ядовитую пыль."
+icon_texture = ExtResource("icon")
+effect_type = 11
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("e0")])
+hit_scene = ExtResource("scene")
+hit_texture = ExtResource("particle")
+rarity = 5

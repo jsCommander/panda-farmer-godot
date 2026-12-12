@@ -10,6 +10,9 @@ class_name ShopDialog extends BaseDialog
 @onready var tabs: TabContainer = %Tabs
 @onready var loadout: SkillLoadout = %LoadoutPanel
 @onready var item_action: Button = %ItemAction
+@onready var item_growth: HBoxContainer = %ItemGrowth
+@onready var item_level_title: Label = %ItemLevel
+@onready var item_experience_bar: ProgressBar = %ItemExperienceBar
 @onready var item_groups: BuildCatalog = %ItemGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
 @onready var shop_money: Label = %ShopMoney
@@ -46,6 +49,7 @@ func _ready() -> void:
 	tabs.set_tab_icon(0, preload("res://assets/battle/icons/rough/wardrobe.png"))
 	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
+	item_experience_bar.max_value = Constants.EQUIPMENT_LEVEL_XP
 	var items: Array[ItemData] = []
 	items.assign(DR.items.values())
 	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
@@ -91,6 +95,7 @@ func _on_item_action_pressed() -> void:
 	else:
 		SB.item_equip_requested.emit(item.id, slot.id)
 
+
 # --- Public ---
 
 func select_tab(index: int) -> void:
@@ -131,22 +136,25 @@ func _refresh() -> void:
 	item_icon.texture = selected.texture
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
 	item_rarity_frame.configure(selected.rarity, unlocked)
-	var build_names: PackedStringArray = []
-	for archetype: Constants.BuildArchetype in selected.archetypes:
-		var build_name: String = Constants.ARCHETYPE_NAMES[archetype]
-		if not build_names.has(build_name):
-			build_names.append(build_name)
-	item_description.text = (" · ".join(build_names) + "\n" + selected.description) if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
+	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
+	var item_level: int = PD.player.equipment_level(selected.id)
+	_refresh_growth(selected.id, item_level, selected.earns_experience and owned)
+	var health: int = selected.health_at_level(item_level)
+	var strength: int = selected.strength_bonus + selected.growth_bonus(Constants.CombatStat.STRENGTH, item_level)
+	var defense: int = selected.physical_defense_bonus + selected.growth_bonus(Constants.CombatStat.PHYSICAL_DEFENSE, item_level)
+	var magic_defense: int = selected.magic_defense_bonus + selected.growth_bonus(Constants.CombatStat.MAGIC_DEFENSE, item_level)
+	var magic: int = selected.magic_bonus + selected.growth_bonus(Constants.CombatStat.MAGIC, item_level)
 	item_description.visible = not item_description.text.is_empty()
-	_show_bonus(item_health_stat, item_health, selected.health_bonus, unlocked, "Здоровье")
-	_show_bonus(item_attack_stat, item_attack, selected.strength_bonus, unlocked, "Сила")
-	_show_bonus(item_defense_stat, item_defense, selected.physical_defense_bonus, unlocked, "Физическая защита")
-	_show_secondary_bonus(item_magic_defense, Constants.CombatStat.MAGIC_DEFENSE, selected.magic_defense_bonus, unlocked)
-	_show_secondary_bonus(item_magic, Constants.CombatStat.MAGIC, selected.magic_bonus, unlocked)
-	item_action.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % selected.price
+	_show_bonus(item_health_stat, item_health, health, unlocked, "Здоровье")
+	_show_bonus(item_attack_stat, item_attack, strength, unlocked, "Сила")
+	_show_bonus(item_defense_stat, item_defense, defense, unlocked, "Физическая защита")
+	_show_secondary_bonus(item_magic_defense, Constants.CombatStat.MAGIC_DEFENSE, magic_defense, unlocked)
+	_show_secondary_bonus(item_magic, Constants.CombatStat.MAGIC, magic, unlocked)
+	var price: int = selected.price
+	item_action.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % price
 	item_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
-	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % selected.price
-	var missing_money: int = maxi(0, selected.price - PD.player.money)
+	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % price
+	var missing_money: int = maxi(0, price - PD.player.money)
 	item_action.visible = unlocked
 	item_action.accessibility_description = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
 	var target: EquipmentSlotData = PD.player.equipment_slot_for_kind(selected.slot)
@@ -158,9 +166,16 @@ func _refresh() -> void:
 	var current: Vector3i = Vector3i(stats.value("max_health"), stats.value("strength"), stats.value("physical_defense"))
 	var previous: ItemData = DR.items.get(target.item_id) if target != null else null
 	var delta: Vector3i = Vector3i.ZERO
-	delta = Vector3i(selected.health_bonus, selected.strength_bonus, selected.physical_defense_bonus)
+	delta = Vector3i(health, strength, defense)
+	var previous_magic: int = 0
+	var previous_magic_defense: int = 0
 	if previous != null:
-		delta -= Vector3i(previous.health_bonus, previous.strength_bonus, previous.physical_defense_bonus)
+		var previous_level: int = PD.player.equipment_level(previous.id)
+		delta -= Vector3i(previous.health_at_level(previous_level),
+			previous.strength_bonus + previous.growth_bonus(Constants.CombatStat.STRENGTH, previous_level),
+			previous.physical_defense_bonus + previous.growth_bonus(Constants.CombatStat.PHYSICAL_DEFENSE, previous_level))
+		previous_magic = previous.magic_bonus + previous.growth_bonus(Constants.CombatStat.MAGIC, previous_level)
+		previous_magic_defense = previous.magic_defense_bonus + previous.growth_bonus(Constants.CombatStat.MAGIC_DEFENSE, previous_level)
 	equipment_health_stat.configure("Здоровье", preload("res://assets/battle/icons/rough/heart.png"),
 		current.x, delta.x, unlocked)
 	equipment_attack_stat.configure("Сила", SkillText.stat_icon(Constants.CombatStat.STRENGTH),
@@ -168,10 +183,21 @@ func _refresh() -> void:
 	equipment_defense_stat.configure("Физическая защита", preload("res://assets/battle/icons/rough/defense.png"),
 		current.z, delta.z, unlocked)
 	equipment_magic_defense.configure("Магическая защита", SkillText.stat_icon(Constants.CombatStat.MAGIC_DEFENSE),
-		stats.magic_defense, selected.magic_defense_bonus - (previous.magic_defense_bonus if previous != null else 0), unlocked)
+		stats.magic_defense, magic_defense - previous_magic_defense, unlocked)
 	equipment_magic.configure("Интеллект", SkillText.stat_icon(Constants.CombatStat.MAGIC),
 		stats.value("magic"),
-		selected.magic_bonus - (previous.magic_bonus if previous != null else 0), unlocked)
+		magic - previous_magic, unlocked)
+
+
+func _refresh_growth(id: String, level: int, show_progress: bool) -> void:
+	item_growth.visible = show_progress
+	if not show_progress:
+		return
+	var experience: int = PD.player.equipment_experience.get(id, 0)
+	var progress: int = experience % Constants.EQUIPMENT_LEVEL_XP
+	item_level_title.text = ProgressionUtils.experience_label(level, progress, Constants.EQUIPMENT_LEVEL_XP)
+	item_experience_bar.value = progress
+	item_experience_bar.accessibility_name = "Прогресс до следующего уровня"
 
 
 func _show_secondary_bonus(row: SkillParameter, stat: Constants.CombatStat, bonus: int, known: bool = true) -> void:

@@ -20,6 +20,8 @@ static func tag_name(tag: Constants.LearningTag) -> String:
 			return "Глаголы"
 		Constants.LearningTag.WORDS_IN_CONTEXT:
 			return "Слова в контексте"
+		Constants.LearningTag.READING:
+			return "Чтение"
 		Constants.LearningTag.MATH:
 			return "Математика"
 		Constants.LearningTag.COUNTING:

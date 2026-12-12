@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/time_library/phase_3.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/bosses/time_library/rewind.png" id="pose"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_keeper_rupture.tres" id="action"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="spark"]
+
+[resource]
+script = ExtResource("data")
+id = "time_library_keeper_phase_3"
+display_name = "Разбитый час"
+description = "Оболочка Хранителя разлетается, выпуская искажённое время."
+zone_id = "time_library"
+role = 3
+max_health = 80
+strength = 24
+magic = 27
+physical_defense = 13
+magic_defense = 19
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+defeated_texture = ExtResource("pose")
+arrival_particle = ExtResource("spark")
+arrival_duration = 0.9
+skills = Array[ExtResource("skill")]([ExtResource("action")])

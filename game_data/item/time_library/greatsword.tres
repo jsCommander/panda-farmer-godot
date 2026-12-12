@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/greatsword.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="spark"]
+
+[resource]
+script = ExtResource("data")
+id = "library_scythe"
+display_name = "Меч полуденного солнца"
+description = "Широкий клинок паладина сверкает на солнце."
+rarity = 5
+archetypes = Array[int]([0, 1])
+slot = 1
+texture = ExtResource("art")
+offset = Vector2(-17, -90.6)
+item_scale = Vector2(1, 1)
+rotation_degrees = -10.86
+growth_stat = 1
+particle_texture = ExtResource("spark")
+particle_spread = Rect2(0.50, 0.08, 0.055, 0.47)
+health_bonus = 8
+strength_bonus = 24
+magic_defense_bonus = 4

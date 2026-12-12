@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+
+[sub_resource type="Resource" id="q0"]
+script = ExtResource("question")
+id = "ka_library_3_1"
+text = "მელამ წიგნი ბუს მისცა. ბუმ წიგნი პანდას მისცა. У кого теперь книга?"
+correct_answer = "პანდასთან"
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "ka_library_3_2"
+text = "მგელმა გასაღები დათვს მისცა. დათვმა გასაღები მგელს დაუბრუნა. У кого теперь ключ?"
+correct_answer = "მგელთან"
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "ka_library_3_3"
+text = "პანდა კართანაა. ბუ კართან არ არის, ის მაგიდასთან ზის. Где сидит сова?"
+correct_answer = "მაგიდასთან"
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "ka_library_3_4"
+text = "ბუმ რუკა პანდას მისცა. პანდამ რუკა მელას მისცა. У кого теперь карта?"
+correct_answer = "მელასთან"
+
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "ka_library_3_5"
+text = "მელამ მონეტა იპოვა. მან მონეტა კიბორჩხალას მისცა. У кого теперь монета?"
+correct_answer = "კიბორჩხალასთან"
+
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "ka_library_3_6"
+text = "წიგნი მაგიდაზე იყო. პანდამ წიგნი თაროზე დადო. Где теперь книга?"
+correct_answer = "თაროზე"
+
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "ka_library_3_7"
+text = "დათვი კართან იდგა. მელა მოვიდა, დათვი კი წავიდა. Где теперь лиса?"
+correct_answer = "კართან"
+
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "ka_library_3_8"
+text = "ბუმ გასაღები აიღო. პანდამ გასაღები სთხოვა, მაგრამ ბუმ არ მისცა. У кого остался ключ?"
+correct_answer = "ბუსთან"
+
+[resource]
+script = ExtResource("data")
+id = "ka_library_3"
+title = "Короткие сцены"
+description = "Проследи, куда переместились предметы и кто появился или ушёл."
+instruction = "Прочитай и выбери ответ"
+tags = Array[int]([10, 11, 9])
+questions = Array[ExtResource("question")]([SubResource("q0"), SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7")])

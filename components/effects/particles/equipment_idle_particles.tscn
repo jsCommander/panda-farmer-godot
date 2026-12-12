@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/effects/particles/equipment_idle_particles.gd" id="script"]
+
+[node name="EquipmentIdleParticles" type="Node2D"]
+z_index = 1
+script = ExtResource("script")

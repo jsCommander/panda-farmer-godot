@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_keeper.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="radial"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="impact"]
+
+[sub_resource type="Resource" id="crush"]
+script = ExtResource("effect")
+id = "library_keeper_crush"
+display_name = "Удар косой"
+damage_multiplier = 1.2
+
+[sub_resource type="Resource" id="weaken"]
+script = ExtResource("effect")
+id = "library_keeper_weaken"
+display_name = "Срез силы"
+kind = 5
+modified_stat = 1
+stat_change_fraction = 0.25
+duration = 2
+
+[resource]
+script = ExtResource("data")
+id = "library_keeper_grasp"
+display_name = "Коса последней секунды"
+description = "Удар пылающей косой ослабляет силу одной цели."
+icon_texture = ExtResource("icon")
+effects = Array[ExtResource("effect")]([SubResource("crush"), SubResource("weaken")])
+hit_scene = ExtResource("radial")
+hit_texture = ExtResource("impact")
+rarity = 5

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_level_gains.gd" id="script"]
+[node name="LevelGains" type="VBoxContainer"]
+visible = false
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("script")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"ResultSectionTitle"
+text = "Прокачка"
+
+[node name="Entries" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2

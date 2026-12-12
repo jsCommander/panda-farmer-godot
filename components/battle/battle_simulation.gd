@@ -6,14 +6,19 @@ var _state: BattleSimulationState = BattleSimulationState.new()
 var _waves: Array[BattleWaveData] = []
 var _defeated: Array[bool] = []
 var _opening: BattleSimulationResult
+var _enemy_health_multiplier: float = 1.0
+var _enemy_attack_multiplier: float = 1.0
 
 # --- Public ---
 
-static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Array[BattleWaveData]) -> BattleSimulation:
+static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Array[BattleWaveData],
+		enemy_health_multiplier: float = 1.0, enemy_attack_multiplier: float = 1.0) -> BattleSimulation:
 	assert(stats != null, "BattleSimulation: player stats are missing.")
 	assert(not slots.is_empty() and not slots.has(null), "BattleSimulation: skill slots are missing.")
 	assert(not waves.is_empty(), "BattleSimulation: waves are missing.")
 	var simulation: BattleSimulation = BattleSimulation.new()
+	simulation._enemy_health_multiplier = enemy_health_multiplier
+	simulation._enemy_attack_multiplier = enemy_attack_multiplier
 	simulation._state.player.configure(stats, [stats.max_health], 0)
 	simulation._state.skill_slots = slots.duplicate()
 	simulation._state.charges.resize(slots.size())
@@ -447,6 +452,11 @@ func _spawn_wave(result: BattleSimulationResult) -> void:
 func _spawn_enemy(enemy: EnemyData, slot: int, result: BattleSimulationResult,
 		source_slot: int = Constants.BATTLE_NO_SLOT) -> void:
 	assert(slot >= 0, "BattleSimulation: no free enemy slot for %s in wave %d (source slot %d)." % [enemy.id, _state.wave_index, source_slot])
+	if not is_equal_approx(_enemy_health_multiplier, 1.0) or not is_equal_approx(_enemy_attack_multiplier, 1.0):
+		enemy = enemy.duplicate()
+		enemy.max_health = maxi(1, roundi(enemy.max_health * _enemy_health_multiplier))
+		enemy.strength = roundi(enemy.strength * _enemy_attack_multiplier)
+		enemy.magic = roundi(enemy.magic * _enemy_attack_multiplier)
 	_state.enemies[slot].configure(enemy, [enemy.max_health], 0)
 	_defeated[slot] = false
 	result.events.append(BattleSimulationResult.ActorChanged.new(slot, _state.enemies[slot], source_slot))

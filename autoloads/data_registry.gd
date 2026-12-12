@@ -72,11 +72,3 @@ func zone_by_id(id: String) -> ZoneData:
 
 func level_by_id(id: String) -> CampaignLevelData:
 	return levels.get(id)
-
-
-func zone_for_level(id: String) -> ZoneData:
-	for zone: ZoneData in campaign.zones:
-		for level: CampaignLevelData in zone.levels:
-			if level.id == id:
-				return zone
-	return null

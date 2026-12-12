@@ -13,7 +13,7 @@
 
 [resource]
 script = ExtResource("level")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "lava_quiz"
 display_name = "Тайны вулкана"
 description = "Узнаём, чем магма отличается от лавы и что происходит с камнями при остывании. Ответы — на английском."

@@ -16,6 +16,6 @@ id = "computer_math"
 display_name = "Девять контактов"
 description = "Таблица умножения на девять, повторение ×7 и ×8, сложение и вычитание."
 background_texture = ExtResource("background")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

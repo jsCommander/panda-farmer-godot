@@ -14,6 +14,8 @@ signal level_selected(id: String)
 # --- Exports ---
 
 @export var zone: ZoneData
+## An island whose authored points receive levels from a generated campaign zone.
+@export var generated_zone_id: String
 @export var points: Array[MapPointData] = []:
 	set(value):
 		for point: MapPointData in points:
@@ -86,11 +88,23 @@ func _on_points_changed() -> void:
 
 # --- Public ---
 
+func bind_zone(value: ZoneData) -> void:
+	assert(value == null or value.levels.size() == points.size(),
+		"Map island %s needs one map point per generated level." % name)
+	zone = value
+	var layout: Array[MapPointData] = []
+	for index: int in points.size():
+		var point: MapPointData = points[index].duplicate()
+		point.level = value.levels[index] if value != null else null
+		layout.append(point)
+	points = layout
+
+
 func points_in(canvas: CanvasItem) -> Array[MapPointData]:
 	var result: Array[MapPointData] = []
 	var transform_to_map: Transform2D = canvas.get_global_transform().affine_inverse() * get_global_transform()
 	for point: MapPointData in points:
-		if Engine.is_editor_hint() and (point == null or point.level == null):
+		if point == null or point.level == null:
 			continue
 		var map_point: MapPointData = MapPointData.new()
 		map_point.position = transform_to_map * point.position
@@ -116,10 +130,13 @@ func set_selected(level: CampaignLevelData) -> void:
 func refresh() -> void:
 	if _presenting_reveal:
 		return
-	var unlocked: bool = PD.campaign.is_zone_unlocked(PD.campaign.zones.find(zone)) \
+	var unlocked: bool = PD.campaign.is_zone_available(zone) \
 		and not PD.campaign.pending_zone_reveal_ids.has(zone.id)
-	# Only the alpha silhouette remains: no art details or enemy/level spoilers.
-	_set_reveal_progress(1.0 if unlocked else 0.0)
+	if reveal_material != null:
+		# Islands with reveal art keep a silhouette while locked.
+		_set_reveal_progress(1.0 if unlocked else 0.0)
+	else:
+		visible = unlocked
 	for marker: LevelMarker in _markers:
 		marker.visible = unlocked
 		marker.refresh()
@@ -128,6 +145,7 @@ func refresh() -> void:
 
 
 func reveal() -> void:
+	assert(reveal_material != null, "Map island %s needs a reveal material for its unlock animation." % name)
 	_presenting_reveal = true
 	_shake_time = 0.0
 	island_visual.pivot_offset = size * 0.5

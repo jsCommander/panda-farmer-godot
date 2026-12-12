@@ -13,7 +13,7 @@
 
 [resource]
 script = ExtResource("data")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "dinosaurs_quiz"
 display_name = "Динозавры и спорт"
 background_texture = ExtResource("background")

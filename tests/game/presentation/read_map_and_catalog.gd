@@ -154,7 +154,7 @@ func _run() -> void:
 		)
 
 		await tests.it("shows full locked lesson details with a prerequisite instead of Play", func() -> void:
-			var owned_reward: SkillData = DR.level_by_id("forest_adjectives").gold_reward as SkillData
+			var owned_reward: SkillData = DR.level_by_id("forest_adjectives").reward as SkillData
 			PD.campaign.owned_skill_ids.append(owned_reward.id)
 			story.refresh_player()
 			await story.open_map()
@@ -181,8 +181,8 @@ func _run() -> void:
 			tests.check(card.learning_summary.is_visible_in_tree() and card.learning_summary.text == topic.description
 				and card.learning_title.text == topic.title
 				and card.learning_title.visible == (topic.title != card.level_title.text)
-				and card.topic_tags.is_visible_in_tree() and tags == PackedStringArray(["Английский", "Прилагательные"]),
-				"The locked preview retains the same topic title, description and badges as an available lesson")
+				and card.topic_tags.is_visible_in_tree() and tags == PackedStringArray(["Прилагательные"]),
+				"The locked preview retains the topic title, description and topic badge without repeating the course language")
 			tests.check(card.get_global_rect().encloses(card.learning_summary.get_global_rect())
 				and card.get_global_rect().encloses(card.topic_tags.get_global_rect())
 				and story.map_ui.preview_layout.get_global_rect().encloses(card.get_global_rect())
@@ -207,9 +207,10 @@ func _run() -> void:
 					and reward.get_child_count() == 2 and not reward.requirement.visible
 					and reward.accessibility_name == owned_reward.display_name,
 					"An already-owned reward stays revealed even on a locked lesson, without price, shop or requirement text")
-				tests.check(card.get_global_rect().encloses(reward.get_global_rect())
+				var reward_panel: PanelContainer = card.get_node("%RewardCard") as PanelContainer
+				tests.check(reward_panel.get_global_rect().encloses(reward.get_global_rect())
 					and reward.get_global_rect().encloses(reward.reward_name.get_global_rect()),
-					"The reward illustration and name fit inside the locked lesson card")
+					"The reward illustration and name fit together within the rewards subcard")
 			await story.capture("locked-level-skill-reward")
 			await story.click(card.close_button)
 			await story.select_level("forest_math")

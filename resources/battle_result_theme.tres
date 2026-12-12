@@ -3,8 +3,6 @@
 [ext_resource type="FontVariation" path="res://resources/fonts/caveat_bold.tres" id="heading"]
 [ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="semibold"]
 
-[sub_resource type="StyleBoxEmpty" id="row"]
-
 [sub_resource type="StyleBoxFlat" id="accuracy_track"]
 bg_color = Color(0.89, 0.93, 0.86, 1)
 corner_radius_top_left = 12
@@ -31,11 +29,6 @@ ResultThreshold/base_type = &"Label"
 ResultThreshold/colors/font_color = Color(0.37, 0.44, 0.36, 1)
 ResultThreshold/font_sizes/font_size = 22
 ResultThreshold/fonts/font = ExtResource("semibold")
-ResultRow/base_type = &"PanelContainer"
-ResultRow/styles/panel = SubResource("row")
 ResultSectionTitle/base_type = &"Label"
 ResultSectionTitle/font_sizes/font_size = 64
 ResultSectionTitle/fonts/font = ExtResource("heading")
-ResultStats/base_type = &"Label"
-ResultStats/font_sizes/font_size = 28
-ResultStats/fonts/font = ExtResource("semibold")

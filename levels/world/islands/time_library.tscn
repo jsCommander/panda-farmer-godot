@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/map/ui_map_island.gd" id="script"]
+[ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
+[ext_resource type="Texture2D" path="res://assets/battle/world_map/time_library.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_world_backplate.tscn" id="board"]
+
+[sub_resource type="Resource" id="Point_1"]
+script = ExtResource("point")
+position = Vector2(220, 638)
+
+[sub_resource type="Resource" id="Point_2"]
+script = ExtResource("point")
+position = Vector2(435, 684)
+
+[sub_resource type="Resource" id="Point_3"]
+script = ExtResource("point")
+position = Vector2(650, 699)
+
+[sub_resource type="Resource" id="Point_4"]
+script = ExtResource("point")
+position = Vector2(865, 689)
+
+[sub_resource type="Resource" id="Point_5"]
+script = ExtResource("point")
+position = Vector2(1080, 661)
+
+[sub_resource type="Resource" id="Point_Keeper"]
+script = ExtResource("point")
+position = Vector2(1340, 618)
+
+[node name="TimeLibrary" type="Control"]
+offset_right = 1640.0
+offset_bottom = 1092.0
+mouse_filter = 2
+script = ExtResource("script")
+generated_zone_id = "time_library"
+points = Array[ExtResource("point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3"), SubResource("Point_4"), SubResource("Point_5"), SubResource("Point_Keeper")])
+
+[node name="IslandVisual" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("art")
+expand_mode = 1
+
+[node name="ZoneName" parent="." instance=ExtResource("board")]
+unique_name_in_owner = true
+offset_left = 430.0
+offset_top = 18.0
+offset_right = 1210.0
+offset_bottom = 126.0
+mouse_filter = 2
+content_padding = Vector2(24, 8)
+
+[node name="Text" type="VBoxContainer" parent="ZoneName"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="ZoneName/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 39
+text = "Разрушенная библиотека времени"
+horizontal_alignment = 1

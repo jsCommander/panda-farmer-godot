@@ -16,6 +16,6 @@ id = "demon_zoo_math"
 display_name = "Перепись клыков"
 description = "Умножай на восемь, повторяй таблицы на шесть и семь. Сложение и вычитание — в пределах двадцати."
 background_texture = ExtResource("background")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 topic = ExtResource("topic")
 waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

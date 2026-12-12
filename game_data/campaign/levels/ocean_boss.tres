@@ -15,5 +15,5 @@ description = "Победи кракена, повторяя слова о по�
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
 is_boss = true
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "ocean_boss"

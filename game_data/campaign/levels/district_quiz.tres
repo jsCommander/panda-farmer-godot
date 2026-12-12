@@ -13,7 +13,7 @@
 
 [resource]
 script = ExtResource("level")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "district_quiz"
 display_name = "Тёрки у подъезда"
 description = "Разбираемся, где чья лавка, зачем термос и откуда лужи. Отвечай на дворовые вопросы по-английски."

@@ -265,7 +265,7 @@ class CatalogTest(unittest.TestCase):
                             self.assertIsNone(level.one("topic"))
                         else:
                             self.assertIsNotNone(level.one("topic"))
-                        reward = level.one("gold_reward")
+                        reward = level.one("reward")
                         if reward is not None:
                             self.assertIn(reward.schema, ("item_data.gd", "skill_data.gd"))
                             self.assertTrue(reward.identity.strip())
@@ -297,14 +297,19 @@ class CatalogTest(unittest.TestCase):
                 continue
             zone = island.one("zone")
             with self.subTest(island=str(island.resource.path.relative_to(ROOT))):
-                self.assertIsNotNone(zone)
-                self.assertIn(zone.identity, expected_zones)
-                self.assertNotIn(zone.identity, seen_zones, "An island must occur only once on the route")
-                seen_zones.add(zone.identity)
                 points = island.entries("points")
-                self.assertEqual([point.one("level").identity for point in points],
-                                 [level.identity for level in zone.entries("levels")],
-                                 "Each lesson needs a reachable marker in campaign order")
+                if island.fields.get("generated_zone_id"):
+                    self.assertIsNone(zone)
+                    self.assertTrue(points and all(point.one("level") is None for point in points),
+                                    "Generated islands bind their levels to authored points at runtime")
+                else:
+                    self.assertIsNotNone(zone)
+                    self.assertIn(zone.identity, expected_zones)
+                    self.assertNotIn(zone.identity, seen_zones, "An island must occur only once on the route")
+                    seen_zones.add(zone.identity)
+                    self.assertEqual([point.one("level").identity for point in points],
+                                     [level.identity for level in zone.entries("levels")],
+                                     "Each lesson needs a reachable marker in campaign order")
                 positions = [vector(point.fields["position"]).real for point in points]
                 self.assertTrue(all(left < right for left, right in zip(positions, positions[1:])),
                                 "The route must progress from left to right, ending at the boss")
@@ -319,7 +324,7 @@ class CatalogTest(unittest.TestCase):
         rewarded: set[str] = set()
         for zone in campaign.entries("zones"):
             for level in zone.entries("levels"):
-                reward = level.one("gold_reward")
+                reward = level.one("reward")
                 if reward is not None:
                     rewarded.add(reward.identity)
         self.assertTrue(starter_ids.isdisjoint(rewarded), "A level reward must offer an alternative to the free starting loadout")
@@ -331,11 +336,21 @@ class CatalogTest(unittest.TestCase):
                                                           for name in ("SELF", "ALLY", "ALL_ALLIES")}
                             for effect in support.one("skill").entries("effects")),
                         "Starting support must be able to heal the panda")
-        for skill in catalog("skill", "skill_data.gd"):
-            if skill.one("slot") is not None or skill.value("ordinary_attack", False):
+        skills = catalog("skill", "skill_data.gd")
+        library = Content.read(ROOT / "game_data/campaign/time_library.tres")
+        library_ids = [card.identity for card in library.entries("skill_rewards")]
+        self.assertEqual(len(set(library_ids)), len(library_ids))
+        self.assertTrue(set(library_ids) <= {skill.identity for skill in skills})
+        for skill in skills:
+            equippable = skill.one("slot") is not None or skill.value("ordinary_attack", False)
+            if skill.identity in library_ids:
+                self.assertTrue(equippable, "Library skills must be equippable")
+                self.assertEqual(skill.value("rarity"), enum("Rarity")["MYTHIC"])
+                self.assertNotIn(skill.identity, rewarded | starter_ids)
+            elif equippable:
                 self.assertIn(skill.identity, rewarded | starter_ids)
-                if skill.identity in starter_ids:
-                    self.assertEqual(skill.value("rarity"), enum("Rarity")["COMMON"])
+            if skill.identity in starter_ids:
+                self.assertEqual(skill.value("rarity"), enum("Rarity")["COMMON"])
         for slot in player.entries("equipment_slots"):
             self.assertFalse(slot.value("item_id", ""))
 

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/cowl.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="spark"]
+
+[resource]
+script = ExtResource("data")
+id = "library_cowl"
+display_name = "Лунный капюшон"
+description = "Серебряная застёжка защищает панду и усиливает её магию."
+rarity = 5
+archetypes = Array[int]([3, 4, 5])
+slot = 0
+texture = ExtResource("art")
+offset = Vector2(19, -44.5)
+item_scale = Vector2(1, 1)
+rotation_degrees = 0
+growth_stat = 7
+particle_texture = ExtResource("spark")
+particle_spread = Rect2(0.74, 0.66, 0.055, 0.14)
+health_bonus = 38
+magic_bonus = 5
+physical_defense_bonus = 15
+magic_defense_bonus = 27

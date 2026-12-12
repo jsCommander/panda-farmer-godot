@@ -113,7 +113,7 @@ func _run() -> void:
 	_check(_console().feedback.visible and _console().feedback.text == "Готово",
 		"Success is acknowledged without an unrelated profile-statistics footer")
 	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.level_ratings.size() == DR.campaign.all_levels().size(),
-		"The grant gives a million coins and sets a rating for every campaign level")
+		"The grant gives a million coins and rates every campaign level")
 	for level: CampaignLevelData in DR.campaign.all_levels():
 		_check(PD.campaign.level_ratings[level.id] == Constants.LevelState.GOLD and PD.campaign.is_level_unlocked(level.id),
 			"The grant unlocks every level and boss through real progression: " + level.id)
@@ -238,7 +238,7 @@ func _run() -> void:
 	await _layout()
 	var map_start: Dictionary = fresh.serialize()
 	map_start.campaign.visited_zone_ids = [DR.campaign.zones[0].id]
-	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty() and PD.selected_zone_id.is_empty(),
+	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty(),
 		"Full reset restores the entire initial profile and clears pending campaign selection")
 	var fresh_map: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(not is_instance_valid(battle) and fresh_map != null and not fresh_map.in_battle

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_keeper.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/boss_surge.tres" id="e0"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/boss_surge_poison.tres" id="e1"]
+[ext_resource type="Script" path="res://game_data/skill/enemy_summon_data.gd" id="summon"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/binding.tres" id="pyramid"]
+
+[sub_resource type="Resource" id="summon_effect"]
+script = ExtResource("effect")
+id = "library_keeper_call_pyramids"
+display_name = "Призыв пирамид"
+kind = 10
+target = 2
+
+[sub_resource type="Resource" id="pyramids"]
+script = ExtResource("summon")
+variants = Array[ExtResource("enemy")]([ExtResource("pyramid")])
+count = 2
+
+[resource]
+script = ExtResource("data")
+id = "library_keeper"
+display_name = "Взмах Хранителя"
+description = "Взмах косы задевает весь отряд и пробуждает каменных стражей."
+icon_texture = ExtResource("icon")
+effect_type = 10
+ranged = true
+effects = Array[ExtResource("effect")]([ExtResource("e0"), ExtResource("e1"), SubResource("summon_effect")])
+enemy_summon = SubResource("pyramids")
+hit_scene = ExtResource("scene")
+hit_texture = ExtResource("particle")
+rarity = 5

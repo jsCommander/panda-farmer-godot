@@ -1,18 +1,14 @@
 @tool
 class_name PandaRig extends Node2D
 
-# --- Constants ---
-
-const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
-
 # --- Exports ---
 
 @export var follow_profile: bool = true
 
 # --- @onready ---
 
-@onready var head_item: Sprite2D = %HeadItem
-@onready var hand_item: Sprite2D = %HandItem
+@onready var head_item: EquippedItem = %HeadItem
+@onready var hand_item: EquippedItem = %HandItem
 @onready var left_ear: Sprite2D = %LeftEar
 @onready var right_ear: Sprite2D = %RightEar
 @onready var left_leg: Sprite2D = %LeftLeg
@@ -41,26 +37,15 @@ func standing_point() -> Vector2:
 
 
 func apply_items(items: Dictionary[int, String]) -> void:
-	head_item.texture = null
-	hand_item.texture = null
-	left_ear.show()
-	right_ear.show()
-	for slot: int in items:
-		var item: ItemData = DR.items.get(items[slot])
-		if item == null:
-			continue
-		var sprite: Sprite2D = head_item if slot == Constants.EquipmentSlotKind.HEAD else hand_item
-		sprite.texture = item.texture
-		sprite.offset = item.offset
-		sprite.scale = item.item_scale
-		sprite.rotation_degrees = item.rotation_degrees
-		if slot == Constants.EquipmentSlotKind.HEAD:
-			left_ear.visible = not item.hide_ears
-			right_ear.visible = not item.hide_ears
+	var head: ItemData = DR.items.get(items.get(Constants.EquipmentSlotKind.HEAD, ""))
+	var hand: ItemData = DR.items.get(items.get(Constants.EquipmentSlotKind.HAND, ""))
+	head_item.equip(head)
+	hand_item.equip(hand)
+	left_ear.visible = head == null or not head.hide_ears
+	right_ear.visible = left_ear.visible
+	set_concealed_slot()
 
 
 func set_concealed_slot(slot: int = -1) -> void:
-	head_item.self_modulate = Color.BLACK if slot == Constants.EquipmentSlotKind.HEAD else Color.WHITE
-	hand_item.self_modulate = Color.BLACK if slot == Constants.EquipmentSlotKind.HAND else Color.WHITE
-	head_item.material = CONCEALED if slot == Constants.EquipmentSlotKind.HEAD else null
-	hand_item.material = CONCEALED if slot == Constants.EquipmentSlotKind.HAND else null
+	head_item.set_concealed(slot == Constants.EquipmentSlotKind.HEAD)
+	hand_item.set_concealed(slot == Constants.EquipmentSlotKind.HAND)

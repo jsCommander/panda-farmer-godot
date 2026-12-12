@@ -15,6 +15,7 @@ const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_butt
 @onready var skill_name: Label = skill_description.title
 @onready var skill_icon: TextureRect = skill_description.icon
 @onready var skill_behavior: Label = %SkillBehavior
+@onready var skill_level_label: Label = %SkillLevel
 @onready var skill_stats: SkillParameters = skill_description.skill_stats
 @onready var pet_skill_description: SkillDescription = %PetSkillDescription
 @onready var ordinary_button: SkillSlotButton = %OrdinaryButton
@@ -142,6 +143,7 @@ func _refresh() -> void:
 		skill_catalog.refresh_entry(id, known, PD.player.is_skill_equipped(id), skill_owned)
 	skill_catalog.select_entry(_selected_id)
 	var selected: SkillData = DR.skills.get(_selected_id)
+	skill_level_label.hide()
 	if selected == null:
 		skill_action.hide()
 		skill_behavior.text = ""
@@ -158,15 +160,24 @@ func _refresh() -> void:
 	var attack: int = player.value("strength")
 	var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: attack,
 		Constants.CombatStat.MAGIC: player.value("magic")}
-	skill_description.configure(selected, attack, stats, unlocked)
+	var skill_level: int = PD.player.skill_level(selected)
+	if owned and selected.can_upgrade:
+		var experience: int = PD.player.skill_experience.get(selected.id, 0)
+		var level_xp: int = selected.experience_per_level()
+		skill_level_label.text = ProgressionUtils.level_label(skill_level)
+		skill_level_label.show()
+		skill_behavior.text = "Опыт %d/%d" % [experience % level_xp, level_xp]
+		skill_behavior.show()
+	skill_description.configure(selected.at_level(skill_level), attack, stats, unlocked)
 	pet_skill_description.visible = unlocked and selected.pet != null
 	pet_skill_description.configure(selected.pet.actor.skills[0] if pet_skill_description.visible else null)
 	var assigned: SkillData = PD.player.skill_slots[_selected_slot].skill
 	var equipped: bool = assigned != null and assigned.id == _selected_id
-	skill_action.text = "Назначить" if owned else ("Взять" if selected.price == 0 else "Купить за %d" % selected.price)
+	var price: int = selected.price
+	skill_action.text = "Назначить" if owned else ("Взять" if price == 0 else "Купить за %d" % price)
 	skill_action.visible = unlocked and not equipped
 	skill_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
-	skill_action.accessibility_name = skill_action.text if owned else "Купить за %d монет" % selected.price
-	var missing_money: int = maxi(0, selected.price - PD.player.money)
+	skill_action.accessibility_name = skill_action.text if owned else "Купить за %d монет" % price
+	var missing_money: int = maxi(0, price - PD.player.money)
 	skill_action.accessibility_description = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
 	skill_action.disabled = equipped or (not owned and (missing_money > 0 or not unlocked))

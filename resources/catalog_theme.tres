@@ -2,6 +2,13 @@
 
 [ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="semibold"]
 
+[sub_resource type="StyleBoxFlat" id="progress_track"]
+bg_color = Color(0.89, 0.91, 0.87, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [sub_resource type="StyleBoxFlat" id="action_disabled"]
 content_margin_left = 26.0
 content_margin_top = 14.0
@@ -299,6 +306,7 @@ EquipmentStatRow/base_type = &"HBoxContainer"
 EquipmentStatRow/colors/decrease = Color(0.7, 0.24, 0.2, 1)
 EquipmentStatRow/colors/increase = Color(0.2, 0.48, 0.27, 1)
 EquipmentStatRow/colors/unchanged = Color(0.4, 0.49, 0.4, 1)
+ProgressBar/styles/background = SubResource("progress_track")
 SkillEffectCard/base_type = &"PanelContainer"
 SkillEffectCard/styles/panel = SubResource("skill_effect")
 SkillDescriptionContent/base_type = &"PanelContainer"

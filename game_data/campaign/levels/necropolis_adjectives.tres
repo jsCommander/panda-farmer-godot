@@ -20,5 +20,5 @@ display_name = "Свет и тени"
 description = "Описываем башни и находки Некрополя: высокий, низкий, тяжёлый и лёгкий."
 background_texture = ExtResource("background")
 waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "necropolis_adjectives"

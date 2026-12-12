@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_experience_gain.gd" id="script"]
+[ext_resource type="Theme" path="res://resources/progression_label_theme.tres" id="progression_label"]
+[ext_resource type="StyleBox" path="res://resources/reward_card_style.tres" id="card"]
+
+[node name="ExperienceGain" type="PanelContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("card")
+script = ExtResource("script")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Artwork" type="TextureRect" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Progress" type="ProgressBar" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("progression_label")
+theme_type_variation = &"ExperienceEarned"
+step = 0.0
+show_percentage = false
+
+[node name="PreviousProgress" type="ProgressBar" parent="Row/Progress"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"ExperiencePrevious"
+step = 0.0
+show_percentage = false
+
+[node name="Level" type="Label" parent="Row/Progress"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("progression_label")
+theme_type_variation = &"ExperienceText"
+horizontal_alignment = 1
+vertical_alignment = 1

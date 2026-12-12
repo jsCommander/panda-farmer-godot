@@ -10,6 +10,7 @@ const THEMES: Dictionary[int, StringName] = {
 	Constants.LearningTag.ADJECTIVES: &"TopicTagAdjectives",
 	Constants.LearningTag.VERBS: &"TopicTagVerbs",
 	Constants.LearningTag.WORDS_IN_CONTEXT: &"TopicTagContext",
+	Constants.LearningTag.READING: &"TopicTagContext",
 	Constants.LearningTag.MATH: &"TopicTagMath",
 	Constants.LearningTag.COUNTING: &"TopicTagCounting",
 	Constants.LearningTag.WORLD: &"TopicTagWorld",

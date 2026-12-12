@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/crown.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="spark"]
+
+[resource]
+script = ExtResource("data")
+id = "library_crown"
+display_name = "Солнечный венец"
+description = "Золотой венец защищает панду и придаёт ей силы."
+rarity = 5
+archetypes = Array[int]([0, 1, 2])
+slot = 0
+texture = ExtResource("art")
+offset = Vector2(19, -63.5)
+item_scale = Vector2(1, 1)
+rotation_degrees = 0
+growth_stat = 4
+particle_texture = ExtResource("spark")
+particle_spread = Rect2(0.68, 0.49, 0.06, 0.17)
+health_bonus = 40
+strength_bonus = 4
+physical_defense_bonus = 27
+magic_defense_bonus = 16

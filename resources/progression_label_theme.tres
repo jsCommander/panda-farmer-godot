@@ -1,0 +1,57 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="font"]
+[ext_resource type="FontVariation" path="res://resources/fonts/inter_black.tres" id="heavy"]
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.92, 0.88, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.36, 0.28, 0.46, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="progress"]
+bg_color = Color(0.58, 0.40, 0.79, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="earned"]
+bg_color = Color(0.76, 0.48, 0.91, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxEmpty" id="transparent"]
+
+[resource]
+Label/colors/font_color = Color(0.34, 0.22, 0.50, 1)
+Label/font_sizes/font_size = 24
+Label/fonts/font = ExtResource("font")
+Label/styles/normal = SubResource("badge")
+ExperienceText/base_type = &"Label"
+ExperienceText/colors/font_color = Color(1, 1, 1, 1)
+ExperienceText/colors/font_outline_color = Color(0.17, 0.09, 0.27, 1)
+ExperienceText/constants/outline_size = 5
+ExperienceText/font_sizes/font_size = 28
+ExperienceText/fonts/font = ExtResource("heavy")
+ExperienceText/styles/normal = SubResource("transparent")
+ProgressBar/styles/background = SubResource("track")
+ProgressBar/styles/fill = SubResource("progress")
+ExperienceEarned/base_type = &"ProgressBar"
+ExperienceEarned/styles/fill = SubResource("earned")
+ExperiencePrevious/base_type = &"ProgressBar"
+ExperiencePrevious/styles/background = SubResource("transparent")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_battle_result/ui_dialog_battle_result.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="retry"]
 [ext_resource type="Theme" path="res://resources/battle_result_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://components/ui/level_card/ui_level_reward.tscn" id="reward"]
+[ext_resource type="StyleBox" path="res://resources/reward_card_style.tres" id="reward_card"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_level_gains.tscn" id="level_gains"]
 
 [node name="BattleResultDialog" type="Control"]
 anchors_preset = 15
@@ -61,10 +63,15 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 8
 
+[node name="AnswerStats" type="Label" parent="Layout/Panel/Content/AnswersSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ResultSectionTitle"
+
 [node name="AccuracyMeter" type="Control" parent="Layout/Panel/Content/AnswersSection"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(0, 92)
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 mouse_filter = 2
 
@@ -73,7 +80,7 @@ unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 offset_top = 44.0
-offset_bottom = 68.0
+offset_bottom = 90.0
 mouse_filter = 2
 theme_type_variation = &"ResultAccuracy"
 max_value = 1.0
@@ -86,7 +93,7 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = -40.0
 offset_right = 40.0
-offset_bottom = 92.0
+offset_bottom = 112.0
 mouse_filter = 2
 
 [node name="ThresholdLine" type="ColorRect" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker"]
@@ -94,7 +101,7 @@ layout_mode = 0
 offset_left = 38.0
 offset_top = 44.0
 offset_right = 42.0
-offset_bottom = 68.0
+offset_bottom = 90.0
 mouse_filter = 2
 color = Color(0.67, 0.54, 0.26, 1)
 
@@ -111,14 +118,9 @@ icon_size = 60
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
-offset_top = 68.0
+offset_top = 90.0
 theme_type_variation = &"ResultThreshold"
 horizontal_alignment = 1
-
-[node name="AnswerStats" type="Label" parent="Layout/Panel/Content/AnswersSection"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"ResultStats"
 
 [node name="Rewards" type="VBoxContainer" parent="Layout/Panel/Content"]
 unique_name_in_owner = true
@@ -134,12 +136,16 @@ text = "Награды"
 [node name="RewardCard" type="PanelContainer" parent="Layout/Panel/Content/Rewards"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"ResultRow"
+theme_override_styles/panel = ExtResource("reward_card")
 
 [node name="Reward" parent="Layout/Panel/Content/Rewards/RewardCard" instance=ExtResource("reward")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
+
+[node name="LevelGains" parent="Layout/Panel/Content" instance=ExtResource("level_gains")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Actions" type="HBoxContainer" parent="Layout/Panel/Content"]
 layout_mode = 2

@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_loadout.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_slot_button.tscn" id="slot"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_description.tscn" id="description"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
+[ext_resource type="Theme" path="res://resources/progression_label_theme.tres" id="progression_label"]
 
 [node name="SkillLoadout" type="HBoxContainer"]
 size_flags_vertical = 3
@@ -98,6 +99,13 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="SkillLevel" type="Label" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection/SkillDetails"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("progression_label")
 
 [node name="SkillBehavior" type="Label" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection/SkillDetails"]
 unique_name_in_owner = true

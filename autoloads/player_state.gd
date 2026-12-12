@@ -5,7 +5,6 @@ extends Node
 var player: PlayerData
 var effective_stats: CharacterData
 var campaign: CampaignData
-var selected_zone_id: String = ""
 var selected_level_id: String = ""
 var learning_language: String = Constants.DEFAULT_LEARNING_LANGUAGE
 var _language_profiles: Dictionary = {}
@@ -53,7 +52,6 @@ func _on_learning_language_requested(language_id: String) -> void:
 		SB.learning_language_completed.emit("Не удалось сохранить прохождения. Проверьте свободное место и попробуйте ещё раз.")
 		return
 	restore(data)
-	selected_zone_id = ""
 	selected_level_id = ""
 	SB.player_changed.emit()
 	SB.learning_language_completed.emit("")
@@ -170,7 +168,6 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 	if error == OK:
 		restore(data)
 		if command == Constants.DevConsoleCommand.RESET_PROGRESS:
-			selected_zone_id = ""
 			selected_level_id = ""
 		SB.player_changed.emit()
 	SB.dev_console_command_executed.emit(command, error)
@@ -205,7 +202,6 @@ func _on_save_import_requested(data: Dictionary) -> void:
 		return
 	restore(result.data)
 	selected_level_id = ""
-	selected_zone_id = ""
 	SB.player_changed.emit()
 	SB.save_import_completed.emit("")
 
@@ -227,11 +223,10 @@ func restore(data: Dictionary) -> void:
 
 
 func select_level(id: String) -> bool:
-	var zone: ZoneData = DR.zone_for_level(id)
+	var zone: ZoneData = campaign.zone_for_level(id)
 	if zone == null or not campaign.is_level_unlocked(id):
 		return false
 	selected_level_id = id
-	selected_zone_id = zone.id
 	campaign.last_level_id = id
 	_enter_zone(zone)
 	_commit()
@@ -239,7 +234,7 @@ func select_level(id: String) -> bool:
 
 
 func visit_level(id: String) -> void:
-	var zone: ZoneData = DR.zone_for_level(id)
+	var zone: ZoneData = campaign.zone_for_level(id)
 	if zone == null or not campaign.is_level_unlocked(id):
 		return
 	var moved: bool = campaign.last_level_id != id
@@ -249,11 +244,12 @@ func visit_level(id: String) -> void:
 
 
 func selected_level() -> CampaignLevelData:
-	return DR.level_by_id(selected_level_id)
+	return _battle_level(selected_level_id)
 
 
-func selected_zone() -> ZoneData:
-	return DR.zone_by_id(selected_zone_id)
+func ensure_library() -> void:
+	if campaign.ensure_library(player.question_progress, DR.items):
+		_commit()
 
 
 func record_encounters(battle: BattleLevel, level_id: String) -> void:
@@ -271,22 +267,29 @@ func record_encounters(battle: BattleLevel, level_id: String) -> void:
 		_commit()
 
 
-func complete_battle(battle: BattleLevel, level_id: String) -> bool:
-	var level: CampaignLevelData = DR.level_by_id(level_id)
+func complete_battle(battle: BattleLevel, level_id: String, skill_uses: Dictionary[String, int] = {}) -> bool:
+	var level: CampaignLevelData = _battle_level(level_id)
 	if level == null or battle.reward == null or battle.reward.claimed or not battle.is_finished():
 		return false
 	if not _matches_level(battle, level_id):
 		return false
 	claim_enemy_money(battle, level_id)
 	battle.reward.claimed = true
+	if battle.state == Constants.BattleState.VICTORY:
+		_apply_equipment_experience()
+		_apply_skill_experience(skill_uses)
 	campaign.record_level_result(level_id, battle.reward.rating)
+	if battle.state == Constants.BattleState.VICTORY and level_id == CampaignData.LIBRARY_KEEPER_ID:
+		campaign.finish_library_cycle(player.question_progress, DR.items)
+	elif level_id == CampaignData.LIBRARY_ENTRY_ID:
+		campaign.ensure_library(player.question_progress, DR.items)
 	campaign.refresh_unlocks(DR.items, DR.skills)
-	_commit()
+	_commit(true)
 	return true
 
 
 func claim_enemy_money(battle: BattleLevel, level_id: String) -> int:
-	var level: CampaignLevelData = DR.level_by_id(level_id)
+	var level: CampaignLevelData = _battle_level(level_id)
 	if level == null or not _matches_level(battle, level_id) or battle.state == Constants.BattleState.RESOLVING:
 		return 0
 	var amount: int = battle.enemy_money_earned - battle.enemy_money_claimed
@@ -299,6 +302,21 @@ func claim_enemy_money(battle: BattleLevel, level_id: String) -> int:
 
 # --- Private ---
 
+func _apply_skill_experience(skill_uses: Dictionary[String, int]) -> void:
+	for id: String in skill_uses:
+		if campaign.owned_skill_ids.has(id):
+			var total: int = player.skill_experience.get(id, 0) + skill_uses[id]
+			player.skill_experience[id] = mini(total, Constants.MAX_PROGRESSION_COUNTER)
+
+
+func _apply_equipment_experience() -> void:
+	for slot: EquipmentSlotData in player.equipment_slots:
+		var item: ItemData = DR.items.get(slot.item_id)
+		if item != null and item.earns_experience:
+			player.equipment_experience[item.id] = mini(Constants.MAX_PROGRESSION_COUNTER,
+				player.equipment_experience.get(item.id, 0) + 1)
+
+
 func _enter_zone(zone: ZoneData) -> bool:
 	var changed: bool = false
 	if not campaign.visited_zone_ids.has(zone.id):
@@ -308,12 +326,17 @@ func _enter_zone(zone: ZoneData) -> bool:
 
 
 func _matches_level(battle: BattleLevel, level_id: String) -> bool:
-	var level: CampaignLevelData = DR.level_by_id(level_id)
+	var level: CampaignLevelData = _battle_level(level_id)
 	return battle != null and level != null and campaign.is_level_unlocked(level_id) \
 		and battle.question_pool == campaign.learning_questions(level) \
 		and battle.level_id == level.id and is_same(battle.waves, level.waves) \
 		and battle.player_stats == effective_stats \
-		and is_same(battle.skill_slots, player.skill_slots)
+		and battle.uses_loadout(player.skill_slots)
+
+
+func _battle_level(id: String) -> CampaignLevelData:
+	var authored: CampaignLevelData = DR.level_by_id(id)
+	return authored if authored != null else campaign.level_by_id(id)
 
 
 func _loadout_locked() -> bool:
@@ -349,10 +372,12 @@ func _restore_profile(data: Dictionary) -> bool:
 		Log.log_warn(name, "Saved campaign id does not match the loaded campaign.")
 		campaign_data = {}
 		player_data = {}
-	campaign.restore(campaign_data, DR.items, DR.skills, player, DR.enemies)
+	campaign.restore(campaign_data, DR.items, DR.skills, player, DR.enemies,
+		SaveUtils.dictionary(player_data.get("time_library")))
 	player.restore(player_data, campaign, DR.items, DR.skills)
 	effective_stats = CampaignBalance.effective_stats(player, DR.items)
-	return saved != data
+	return saved != data or player_data.has("time_library") \
+		or campaign_data.get("time_library") != campaign.serialize().get("time_library")
 
 
 func _restore_saved_state() -> void:

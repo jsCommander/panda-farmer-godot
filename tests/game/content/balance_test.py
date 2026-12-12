@@ -138,7 +138,7 @@ class BalanceTest(unittest.TestCase):
             early_categories: set[int] = set()
             with self.subTest(zone=zone.identity):
                 for level in zone.entries("levels"):
-                    reward = level.one("gold_reward")
+                    reward = level.one("reward")
                     if reward is None:
                         continue
                     self.assertNotIn(reward.identity, rewarded, f"Duplicate reward in {level.identity}")
@@ -155,7 +155,19 @@ class BalanceTest(unittest.TestCase):
                 self.assertEqual(slots, set(enum("EquipmentSlotKind").values()), "Rewards must offer both equipment slots")
                 if index == 0:
                     self.assertEqual(early_categories, set(kinds.values()), "All charged categories open before the first boss")
-        self.assertTrue({item.identity for item in catalog("item", "item_data.gd")} <= rewarded)
+        items = catalog("item", "item_data.gd")
+        library = Content.read(ROOT / "game_data/campaign/time_library.tres")
+        keeper_rewards = [item.identity for item in library.entries("equipment_rewards")]
+        self.assertTrue(keeper_rewards)
+        self.assertEqual(len(set(keeper_rewards)), len(keeper_rewards))
+        self.assertTrue(set(keeper_rewards) <= {item.identity for item in items})
+        for item in items:
+            if item.identity in keeper_rewards:
+                self.assertEqual(item.value("rarity"), enum("Rarity")["MYTHIC"])
+                self.assertIn(item.value("growth_stat"), set(enum("CombatStat").values()) - {enum("CombatStat")["NONE"]})
+                self.assertNotIn(item.identity, rewarded)
+            else:
+                self.assertIn(item.identity, rewarded)
 
     def test_enemy_support_content(self) -> None:
         support = enum("EnemyRole")["SUPPORT"]
@@ -186,7 +198,7 @@ class BalanceTest(unittest.TestCase):
                 levels = zone.entries("levels")
                 lessons = [level_income(level) for level in levels if not level.value("is_boss", False)]
                 bosses = [level_income(level) for level in levels if level.value("is_boss", False)]
-                rewards = [reward for level in levels for reward in level.entries("gold_reward")]
+                rewards = [reward for level in levels for reward in level.entries("reward")]
                 prices = [purchase_points(reward) for reward in rewards]
                 income, cost = sum(lessons) + sum(bosses), sum(prices)
                 self.assertGreaterEqual(income * 100, cost * 70, f"income={income}, rewards={cost}")

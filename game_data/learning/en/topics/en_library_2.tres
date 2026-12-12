@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LearningTopic" format=3]
+
+[ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/learning/learning_question.gd" id="question"]
+
+[sub_resource type="Resource" id="q0"]
+script = ExtResource("question")
+id = "en_library_2_1"
+text = "The owl reads before lunch. The fox reads after lunch. Когда читает сова?"
+correct_answer = "before lunch"
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("question")
+id = "en_library_2_2"
+text = "The fox reads at noon. The panda reads after sunset. Когда читает панда?"
+correct_answer = "after sunset"
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("question")
+id = "en_library_2_3"
+text = "The keeper leaves at noon. The owl comes at midnight. Когда уходит Хранитель?"
+correct_answer = "at noon"
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("question")
+id = "en_library_2_4"
+text = "The bear sleeps before sunrise. The owl comes after sunrise. Когда приходит сова?"
+correct_answer = "after sunrise"
+
+[sub_resource type="Resource" id="q4"]
+script = ExtResource("question")
+id = "en_library_2_5"
+text = "The panda reads at dawn. The wolf reads at dusk. Когда читает волк?"
+correct_answer = "at dusk"
+
+[sub_resource type="Resource" id="q5"]
+script = ExtResource("question")
+id = "en_library_2_6"
+text = "The crab rings the bell at midnight. The wolf opens the door at dawn. Когда звонит краб?"
+correct_answer = "at midnight"
+
+[sub_resource type="Resource" id="q6"]
+script = ExtResource("question")
+id = "en_library_2_7"
+text = "The keeper leaves before sunset. The panda comes after sunset. Когда уходит Хранитель?"
+correct_answer = "before sunset"
+
+[sub_resource type="Resource" id="q7"]
+script = ExtResource("question")
+id = "en_library_2_8"
+text = "The fox opens the door before dawn. The panda finds the book at dawn. Когда панда находит книгу?"
+correct_answer = "at dawn"
+
+[resource]
+script = ExtResource("data")
+id = "en_library_2"
+title = "Действия и время"
+description = "Сравни две короткие фразы и найди, когда произошло нужное действие."
+instruction = "Прочитай и выбери ответ"
+tags = Array[int]([0, 11, 9])
+questions = Array[ExtResource("question")]([SubResource("q0"), SubResource("q1"), SubResource("q2"), SubResource("q3"), SubResource("q4"), SubResource("q5"), SubResource("q6"), SubResource("q7")])

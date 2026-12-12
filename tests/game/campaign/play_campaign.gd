@@ -30,7 +30,7 @@ func _run() -> void:
 				and story.marker("forest_nouns").accessibility_description == "Пройден",
 				"Ordinary completion changes the marker to its green-rimmed result")
 			var goal: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
-			tests.check(goal.reward_name.text == DR.level_by_id("forest_adjectives").gold_reward.display_name
+			tests.check(goal.reward_name.text == DR.level_by_id("forest_adjectives").reward.display_name
 				and goal.artwork.material != LevelReward.CONCEALED
 				and goal.get_child_count() == 2 and not goal.requirement.visible
 				and not story.map_ui.level_card.best_result.visible
@@ -186,6 +186,8 @@ func _run() -> void:
 				and result.reward.reward_name.text == gold_reward.display_name
 				and result.reward.artwork.material == LevelReward.CONCEALED and result.reward.requirement.visible,
 				"The result has no companion row and keeps the separate gold support concealed")
+			tests.check(not result.level_gains.is_visible_in_tree(),
+				"Without Library equipment, the result has rewards but no progression section")
 			tests.check(result.panel.get_global_rect().encloses(result.reward.get_global_rect())
 				and result.panel.get_global_rect().encloses(result.continue_button.get_global_rect()),
 				"The single reward and continue control fit inside the result card")
@@ -301,7 +303,7 @@ func _run() -> void:
 			tests.check(ordinary.achievement.modulate != Color.WHITE
 				and ordinary.reward.artwork.material == LevelReward.CONCEALED
 				and ordinary.answer_stats.text == "Верные ответы: 3 из 4"
-				and ordinary.answer_stats.get_global_rect().position.y >= ordinary.accuracy_bar.get_global_rect().end.y
+				and ordinary.answer_stats.get_global_rect().end.y <= ordinary.accuracy_bar.get_global_rect().position.y
 				and ordinary.gold_threshold.text == "85%"
 				and (ordinary.get_node("%RewardsTitle") as Label).text == "Награды"
 				and ordinary.reward.requirement.visible
@@ -316,9 +318,9 @@ func _run() -> void:
 				"An ordinary victory opens the next lesson and gives its marker a green rim, but keeps the reward locked")
 			await story.capture("ordinary-completion-green")
 			await story.select_level("forest_quiz")
-			tests.check(story.map_ui.level_card.best_result.caption.text == "Пройден"
+			tests.check(not story.map_ui.level_card.best_result.is_visible_in_tree()
 				and (story.map_ui.level_card.rewards.get_child(0) as LevelReward).artwork.material == LevelReward.CONCEALED,
-				"An ordinary completion is labelled as completed but keeps the unearned reward concealed")
+				"An ordinary completion keeps the reward concealed without a completion badge on the card")
 			await story.capture("ordinary-completion-concealed-reward")
 			await story.play_selected()
 			for answer: int in 3:
@@ -359,7 +361,7 @@ func _run() -> void:
 				and story.marker("forest_quiz").accessibility_description == "Пройден на золото",
 				"Gold replaces the green map rim with gold and unlocks only the lesson's summon, without ownership")
 			await story.select_level("forest_quiz")
-			tests.check(story.map_ui.level_card.best_result.caption.text == "Пройден на золото",
+			tests.check(not story.map_ui.level_card.best_result.caption.visible and story.map_ui.level_card.best_result.trophy.visible,
 				"The level card names gold explicitly, independently of the icon's colors")
 			reward_card = story.map_ui.level_card.rewards.get_child(0) as LevelReward
 			tests.check(reward_card.reward_name.text == DR.skills["summoner_first_helper"].display_name

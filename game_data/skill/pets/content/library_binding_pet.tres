@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="PetData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor"]
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_binding_pet_action.tres" id="action"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/pet_empower.tres" id="empower"]
+[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/binding_pet.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="spark"]
+
+[sub_resource type="Resource" id="form1"]
+script = ExtResource("actor")
+id = "library_binding_pet_1"
+display_name = "Живой переплёт"
+role = 1
+max_health = 29
+strength = 1
+magic = 4
+physical_defense = 2
+magic_defense = 2
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+
+[sub_resource type="Resource" id="form2"]
+script = ExtResource("actor")
+id = "library_binding_pet_2"
+display_name = "Живой переплёт · форма 2"
+role = 1
+max_health = 36
+strength = 1
+magic = 6
+physical_defense = 3
+magic_defense = 3
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+
+[sub_resource type="Resource" id="form3"]
+script = ExtResource("actor")
+id = "library_binding_pet_3"
+display_name = "Живой переплёт · форма 3"
+role = 1
+max_health = 43
+strength = 1
+magic = 8
+physical_defense = 4
+magic_defense = 4
+money_reward = 0
+rig_scene = ExtResource("rig")
+texture = ExtResource("art")
+arrival_particle = ExtResource("spark")
+skills = Array[ExtResource("skill")]([ExtResource("action")])
+
+[resource]
+script = ExtResource("data")
+id = "library_binding_pet_pet"
+display_name = "Живой переплёт"
+actor = SubResource("form1")
+upgrades = Array[ExtResource("actor")]([SubResource("form2"), SubResource("form3")])
+final_form_effects = Array[ExtResource("effect")]([ExtResource("empower")])

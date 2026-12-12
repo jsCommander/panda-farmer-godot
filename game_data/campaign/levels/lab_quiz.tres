@@ -13,7 +13,7 @@
 
 [resource]
 script = ExtResource("data")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 id = "lab_quiz"
 display_name = "Лабораторный кодекс"
 description = "Настоящие правила безопасности и назначение приборов. Мутанты — фантазия, а осторожность пригодится в жизни."

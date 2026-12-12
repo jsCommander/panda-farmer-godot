@@ -94,6 +94,10 @@
 [ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_quiz.tres" id="abyss_quiz"]
 [ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_gaps.tres" id="abyss_gaps"]
 
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_library_1.tres" id="library_1"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_library_2.tres" id="library_2"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_library_3.tres" id="library_3"]
+
 [resource]
 script = ExtResource("course")
 id = "ka"
@@ -189,5 +193,8 @@ topics = Dictionary[String, ExtResource("topic")]({
 "abyss_verbs": ExtResource("abyss_verbs"),
 "abyss_math": ExtResource("abyss_math"),
 "abyss_quiz": ExtResource("abyss_quiz"),
-"abyss_gaps": ExtResource("abyss_gaps")
+"abyss_gaps": ExtResource("abyss_gaps"),
+"ka_library_1": ExtResource("library_1"),
+"ka_library_2": ExtResource("library_2"),
+"ka_library_3": ExtResource("library_3")
 })

@@ -68,7 +68,7 @@ func _run() -> void:
 		)
 
 		await tests.it("earns a support alternative without losing the free starting heal", func() -> void:
-			var reward: SkillData = DR.level_by_id("forest_adjectives").gold_reward as SkillData
+			var reward: SkillData = DR.level_by_id("forest_adjectives").reward as SkillData
 			story.prepare_single_wave("forest_adjectives", [StoryBattle.enemy(5)])
 			story.prepare_profile(reward.price, {"forest_nouns": Constants.LevelState.COMPLETED})
 			tests.check(not PD.campaign.is_content_unlocked(reward) and not PD.campaign.owned_skill_ids.has(reward.id)

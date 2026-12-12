@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_seal_break.png" id="icon"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="radial"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="void"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="spark"]
+
+[sub_resource type="Resource" id="surge"]
+script = ExtResource("effect")
+id = "library_keeper_unbound_surge"
+display_name = "Выброс времени"
+target = 1
+damage_type = 1
+damage_multiplier = 1.2
+
+[resource]
+script = ExtResource("data")
+id = "library_keeper_rupture"
+display_name = "Разрыв времени"
+description = "Хранитель теряет контроль над своей формой. Выброс магии накрывает весь отряд."
+icon_texture = ExtResource("icon")
+effect_type = 0
+ranged = true
+effects = Array[ExtResource("effect")]([SubResource("surge")])
+cast_scene = ExtResource("radial")
+cast_texture = ExtResource("void")
+hit_scene = ExtResource("radial")
+hit_texture = ExtResource("spark")
+rarity = 5

@@ -14,4 +14,4 @@ background_texture = ExtResource("background")
 description = "Три фазы босса с охраной повторяют все шесть тем зоны «Курорт «Дубак»»."
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")

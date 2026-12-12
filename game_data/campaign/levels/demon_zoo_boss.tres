@@ -12,6 +12,6 @@ id = "demon_zoo_boss"
 display_name = "Глазастик"
 description = "Наблюдатель → Пробуждённая печать → Око бездны. Три формы с охраной повторяют все шесть тем зоопарка."
 background_texture = ExtResource("background")
-gold_reward = ExtResource("gold_reward")
+reward = ExtResource("gold_reward")
 is_boss = true
 waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
