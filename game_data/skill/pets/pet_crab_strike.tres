@@ -3,20 +3,23 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/pet_crab_strike.png" id="pet_icon"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="hit_texture"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/pets/crab_armor_break.tres" id="exposure"]
 
-[ext_resource type="Resource" path="res://game_data/skill_effect/pets/enemy_strength.tres" id="guard"]
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("effect_type")
+id = "pet_crab_hit"
+display_name = "Удар клешнёй"
+damage_multiplier = 0.7
 
 [resource]
 script = ExtResource("data")
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
 id = "pet_crab_strike"
 display_name = "Клешни-замок"
-description = "Крабик сжимает клешни и ослабляет удары всех врагов."
-effect_type = 2
-ranged = true
+description = "Крабик ударяет клешнёй и ослабляет броню врага."
 icon_texture = ExtResource("pet_icon")
-effects = Array[ExtResource("effect_type")]([ExtResource("guard")])
+effects = Array[ExtResource("effect_type")]([SubResource("hit"), ExtResource("exposure")])
 rarity = 0
+hit_scene = ExtResource("hit_scene")
+hit_texture = ExtResource("hit_texture")

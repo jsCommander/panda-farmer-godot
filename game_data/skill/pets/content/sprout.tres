@@ -33,10 +33,10 @@ display_name = "Шиповик"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_2")
 max_health = 12
-strength = 1
+strength = 2
 magic = 0
-physical_defense = 2
-magic_defense = 2
+physical_defense = 1
+magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
@@ -46,11 +46,11 @@ id = "grove_guardian"
 display_name = "Страж чащи"
 rig_scene = ExtResource("pet_rig")
 texture = ExtResource("pet_art_3")
-max_health = 16
-strength = 1
+max_health = 13
+strength = 3
 magic = 0
-physical_defense = 3
-magic_defense = 2
+physical_defense = 1
+magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [resource]

@@ -8,4 +8,4 @@ id = "forge_helper_shield"
 display_name = "Огонёк защиты"
 kind = 2
 target = 7
-shield_hp = 8
+shield_hp = 6

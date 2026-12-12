@@ -10,6 +10,8 @@ class_name EnemyData extends CharacterData
 @export var texture: Texture2D
 ## Intact resting pose; required for active campaign enemies by the content tests.
 @export var defeated_texture: Texture2D
+## Uniform scale of the defeated pose relative to the standing artwork.
+@export_range(0.5, 2.0, 0.001) var defeated_scale: float = 1.0
 @export var tint: Color = Color.WHITE
 @export var aura: AuraData
 @export var skills: Array[SkillData] = []

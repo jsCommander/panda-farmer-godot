@@ -2,21 +2,24 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/pets/small_heal.tres" id="effect_1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/pets/sprout_strength.tres" id="strength"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/pet_sprout_strike.png" id="pet_icon"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="vfx_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="hit_texture"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("effect_type")
+id = "pet_sprout_hit"
+display_name = "Удар побегом"
+damage_multiplier = 0.5
 
 [resource]
 script = ExtResource("data")
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
 id = "pet_sprout_strike"
 display_name = "Забота Ростка"
-description = "Росток лечит одного союзника и усиливает его удар."
-effect_type = 3
-ranged = true
+description = "Росток хлещет врага побегом и лечит самого раненого союзника."
 icon_texture = ExtResource("pet_icon")
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("strength")])
+effects = Array[ExtResource("effect_type")]([SubResource("hit"), ExtResource("effect_1")])
 rarity = 0
+hit_scene = ExtResource("hit_scene")
+hit_texture = ExtResource("hit_texture")

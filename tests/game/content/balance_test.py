@@ -96,6 +96,11 @@ class BalanceTest(unittest.TestCase):
             with self.subTest(item=str(item.resource.path.relative_to(ROOT))):
                 self.assertLessEqual(stat_points(item), constant("ITEM_BUDGETS")[item.value("rarity")])
         kinds = enum("SkillKind")
+        effect_schema = "game_data/skill_effect/skill_effect_data.gd"
+        damage_kind = enum("Kind", effect_schema)["DAMAGE"]
+        effect_targets = enum("Target", effect_schema)
+        opponent_targets = {effect_targets[name] for name in ("OPPONENT", "ALL_OPPONENTS")}
+        magical = enum("DamageType", effect_schema)["MAGICAL"]
         for skill in catalog("skill", "skill_data.gd"):
             slot = skill.one("slot")
             table = ("ORDINARY_ATTACK_BUDGETS" if skill.value("ordinary_attack", False) else
@@ -116,6 +121,13 @@ class BalanceTest(unittest.TestCase):
                             self.assertEqual(action.value("rarity"), rarity, action.identity)
                             self.assertLessEqual(effect_points(action.entries("effects")),
                                                  constant("PET_ACTION_BUDGETS")[rarity], action.identity)
+                            self.assertTrue(any(
+                                effect.value("kind") == damage_kind
+                                and effect.value("target") in opponent_targets
+                                and effect.value("damage_multiplier", 1.0) > 0
+                                and form.value("magic" if effect.value("damage_type") == magical else "strength", 1) > 0
+                                for effect in action.entries("effects")
+                            ), f"{form.identity}: {action.identity} must deal direct damage to an enemy")
 
     def test_reward_catalogs(self) -> None:
         campaign = Content.read(ROOT / "game_data/campaign/main_campaign.tres")

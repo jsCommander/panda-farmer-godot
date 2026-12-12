@@ -11,6 +11,7 @@
 script = ExtResource("data")
 role = 2
 defeated_texture = ExtResource("down")
+defeated_scale = 0.903
 zone_id = "space"
 money_reward = 7
 id = "space_rover"

@@ -21,4 +21,5 @@ money_reward = 15
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("down")
+defeated_scale = 1.137
 skills = Array[ExtResource("skill")]([ExtResource("action")])

@@ -1058,23 +1058,23 @@ func _run() -> void:
 			await story.capture("pet-skill-all-effects")
 			var healer: SkillData = DR.skills["summoner_first_helper"]
 			await story.select_skill(loadout, healer.display_name)
-			var heal: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
+			var strike: SkillEffectRow = pet_card.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(pet_card.title.text == healer.pet.actor.skills[0].display_name
 				and not pet_card.art_section.visible
 				and pet_card.skill_stats.get_child_count() == healer.pet.actor.skills[0].effects.size()
-				and not heal.formula.parameter_value.text.is_empty() and not heal.description.text.is_empty()
+				and not strike.formula.parameter_value.text.is_empty() and not strike.description.text.is_empty()
 				and summon_card.description.text == healer.description,
 				"Switching pets replaces the previous name and effects with the newly selected pet's details")
+			loadout.skill_scroll.ensure_control_visible(strike)
+			await story.frames()
+			await story.capture("pet-healer-strike")
+			var heal: SkillEffectRow = pet_card.skill_stats.get_child(pet_card.skill_stats.get_child_count() - 1) as SkillEffectRow
 			loadout.skill_scroll.ensure_control_visible(heal)
 			await story.frames()
+			tests.check(not heal.description.text.is_empty() and not heal.formula.parameter_value.text.is_empty()
+				and loadout.skill_scroll.get_global_rect().encloses(heal.get_global_rect()),
+				"The pet's healing effect is readable and reachable below its attack")
 			await story.capture("pet-skill-healing")
-			var buff: SkillEffectRow = pet_card.skill_stats.get_child(pet_card.skill_stats.get_child_count() - 1) as SkillEffectRow
-			loadout.skill_scroll.ensure_control_visible(buff)
-			await story.frames()
-			tests.check(not buff.description.text.is_empty() and not buff.formula.parameter_value.text.is_empty()
-				and loadout.skill_scroll.get_global_rect().encloses(buff.get_global_rect()),
-				"The healing pet's final strengthening effect is readable and reachable by scrolling")
-			await story.capture("pet-skill-strengthening")
 			await story.select_skill(loadout, DR.skills["summoner_crab"].display_name)
 			tests.check(not pet_card.visible and pet_card.icon.texture == null
 				and pet_card.skill_stats.get_child_count() == 0 and not loadout.skill_action.visible,

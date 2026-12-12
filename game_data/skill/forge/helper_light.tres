@@ -4,19 +4,26 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/warm_light.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="particle"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/forge/helper_heal.tres" id="effect_0"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/forge/helper_shield.tres" id="effect_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="particle"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/forge/helper_shield.tres" id="shield"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("effect_type")
+id = "forge_helper_light_hit"
+display_name = "Вспышка Искрика"
+damage_type = 1
+damage_multiplier = 1.5
+damage_symbol = 6
 
 [resource]
 script = ExtResource("data")
 id = "forge_helper_light"
 rarity = 4
 display_name = "Тёплый фонарик"
-description = "Искрик лечит раненого союзника и прикрывает его светом."
+description = "Искрик бьёт врага вспышкой и укрывает союзника щитом."
 icon_texture = ExtResource("art")
-effect_type = 3
+effect_type = 11
 ranged = true
-effects = Array[ExtResource("effect_type")]([ExtResource("effect_0"), ExtResource("effect_1")])
+effects = Array[ExtResource("effect_type")]([SubResource("hit"), ExtResource("shield")])
 hit_scene = ExtResource("particles")
 hit_texture = ExtResource("particle")

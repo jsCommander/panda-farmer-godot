@@ -262,16 +262,16 @@ func _run() -> void:
 				"Using the pet card consumes its charge and summons the pet")
 		)
 
-		await tests.it("summons a charged healer that helps on the next correct answer", func() -> void:
+		await tests.it("summons a healer that strikes after each correct answer and heals", func() -> void:
 			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
 			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
 			await story.start_battle(StoryBattle.training())
 			for answer: int in 3:
 				await story.answer()
 			tests.check(story.skill_card("tactic").disabled and not story.skill_card("attack").disabled,
-				"Three correct answers ready the attacking card but leave summoning in support one answer short")
+				"Three correct answers ready the attacking card but leave the pet summon one answer short")
 			await story.answer()
-			tests.check(not story.skill_card("tactic").disabled, "The fourth correct answer readies the support summon")
+			tests.check(not story.skill_card("tactic").disabled, "The fourth correct answer readies the pet summon")
 			await story.answer(false)
 			await story.use_skill("tactic")
 			tests.check(story.battle.pet != null and story.battle.pet.health == story.battle.pet.data.max_health,
@@ -280,19 +280,15 @@ func _run() -> void:
 			tests.check(visual.visible, "Summoned pet is actually displayed on the battlefield")
 			await story.capture("summoned-pet")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 25
-				and story.last_result.state.enemies[0].status_turns(SkillEffectData.Kind.POISON) == 0
-				and story.last_result.state.player.stat_value(Constants.CombatStat.STRENGTH) > PD.effective_stats.strength,
-				"Next correct answer deals only player damage while the pet heals the injured panda and prepares stronger attacks")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 24,
+				"The first answer after summoning deals five panda damage plus one pet damage and heals the injured panda")
 			await story.capture("healer-pet-helped-panda")
 			var before: int = story.battle.enemy_health[0]
 			await story.answer()
-			var boosted: int = roundi(story.last_result.state.player.stat_value(Constants.CombatStat.STRENGTH))
-			tests.check(story.battle.enemy_health[0] == before - boosted
-				and story.battle.player_health == PD.effective_stats.max_health
-				and story.last_result.state.player.modifier_turns(Constants.CombatStat.STRENGTH, 1) == 1,
-				"At full HP the pet still helps: the next real answer hits harder and the pet renews one buff charge")
-			await story.capture("healer-pet-buffs-healthy-panda")
+			tests.check(story.battle.enemy_health[0] == before - 6
+				and story.battle.player_health == PD.effective_stats.max_health,
+				"The pet still strikes after the next answer when the panda is already at full HP")
+			await story.capture("healer-pet-strikes-at-full-health")
 		)
 
 		await tests.it("routes an incoming hit to the living pet instead of the panda", func() -> void:

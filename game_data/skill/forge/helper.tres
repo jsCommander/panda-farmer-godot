@@ -13,7 +13,7 @@
 script = ExtResource("data")
 id = "forge_helper"
 display_name = "Искрик"
-description = "Маленький светляк-кузнец лечит товарищей и прикрывает их светом."
+description = "Светляк-кузнец бьёт врага вспышкой и укрывает союзника щитом."
 icon_texture = ExtResource("art")
 effect_type = 3
 ranged = true

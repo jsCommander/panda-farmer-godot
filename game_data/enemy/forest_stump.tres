@@ -11,6 +11,7 @@
 script = ExtResource("data")
 role = 2
 defeated_texture = ExtResource("down")
+defeated_scale = 0.922
 display_name = "Пень-леший"
 description = "Крепкая кора защищает от ударов, но не от магии. Каждая атака повышает его физическую защиту."
 zone_id = "forest"

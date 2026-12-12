@@ -6,13 +6,12 @@
 
 [resource]
 script = ExtResource("data")
-id = "pet_enemy_strength"
-display_name = "Клешни-замок"
+id = "pet_crab_armor_break"
+display_name = "Трещина в броне"
 kind = 9
-target = 1
 stat_change_fraction = 0.3
 duration = 1
-modified_stat = 1
+modified_stat = 4
 modifier_sign = -1
 particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")

@@ -345,7 +345,9 @@ func _update_ground_pose(defeated: bool) -> void:
 	if defeated == _defeated_pose:
 		return
 	_defeated_pose = defeated
-	_illustrated_rig.configure(_data.defeated_texture if defeated else _data.texture, _frame, _art_scale)
+	var pose_scale: float = _data.defeated_scale if defeated else 1.0
+	_illustrated_rig.configure(_data.defeated_texture if defeated else _data.texture,
+		_frame * pose_scale, _art_scale * pose_scale)
 	_fit_illustrated_shadow(defeated)
 
 

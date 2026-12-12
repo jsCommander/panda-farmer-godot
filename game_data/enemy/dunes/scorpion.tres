@@ -24,5 +24,6 @@ money_reward = 15
 rig_scene = ExtResource("rig")
 texture = ExtResource("art")
 defeated_texture = ExtResource("defeated")
+defeated_scale = 0.715
 skills = Array[ExtResource("skill")]([ExtResource("action")])
 arrival_particle = ExtResource("arrival")
