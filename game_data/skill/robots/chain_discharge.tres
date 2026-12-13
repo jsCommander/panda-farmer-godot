@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Resource" path="res://game_data/skill_effect/robots/chain_discharge_hit.tres" id="hit"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/mage_lightning.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="cast"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="impact"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="lightning"]
+
+[resource]
+script = ExtResource("data")
+id = "robots_chain_discharge"
+display_name = "Цепной разряд"
+archetypes = Array[int]([4])
+description = "Катушка посылает разряд по всему вражескому отряду."
+icon_texture = ExtResource("art")
+color = Color(0.93, 0.76, 0.24, 1)
+slot = ExtResource("slot")
+ranged = true
+effects = Array[ExtResource("effect_type")]([ExtResource("hit")])
+cast_scene = ExtResource("cast")
+cast_texture = ExtResource("lightning")
+cast_forward_degrees = 123.0
+hit_scene = ExtResource("impact")
+hit_texture = ExtResource("lightning")

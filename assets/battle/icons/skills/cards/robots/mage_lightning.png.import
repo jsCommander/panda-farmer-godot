@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ejkcn5ryqsqx"
-path="res://.godot/imported/binding_pet.png-724011dfdbc841eb18806ecbdec8f59c.ctex"
+uid="uid://collvx1yekva"
+path="res://.godot/imported/mage_lightning.png-1de199847871df2876bd2c22c5d955d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/pets/time_library/binding_pet.png"
-dest_files=["res://.godot/imported/binding_pet.png-724011dfdbc841eb18806ecbdec8f59c.ctex"]
+source_file="res://assets/battle/icons/skills/cards/robots/mage_lightning.png"
+dest_files=["res://.godot/imported/mage_lightning.png-1de199847871df2876bd2c22c5d955d2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.95
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

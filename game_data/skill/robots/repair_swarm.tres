@@ -5,29 +5,34 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/repair_swarm.png" id="3_1lulo"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_after_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="lightning"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="vfx_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="vfx_hit_texture"]
-
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/common_party_heal_1.tres" id="progression_1"]
+[sub_resource type="Resource" id="exposure"]
+script = ExtResource("effect_type")
+id = "robots_swarm_exposure"
+display_name = "Магические помехи"
+kind = 9
+target = 1
+stat_change_fraction = 0.33
+duration = 2
+modified_stat = 7
 
 [resource]
 script = ExtResource("data")
 cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
+cast_texture = ExtResource("lightning")
 hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
+hit_texture = ExtResource("lightning")
 after_hit_scene = ExtResource("vfx_after_hit_scene")
-after_hit_texture = ExtResource("vfx_after_hit_texture")
-display_name = "Ремонтный рой"
+after_hit_texture = ExtResource("lightning")
+display_name = "Рой помех"
 rarity = 0
-archetypes = Array[int]([2, 5])
-description = "Маленькие ремонтные дроны залечивают раны панды и питомца."
+archetypes = Array[int]([3, 4, 5])
+description = "Дроны глушат магическую защиту всего вражеского отряда."
 icon_texture = ExtResource("3_1lulo")
 color = Color(0.22, 0.64, 0.82, 1)
-effect_type = 7
+effect_type = 0
 id = "common_party_heal"
 slot = ExtResource("slot")
-effects = Array[ExtResource("effect_type")]([ExtResource("progression_1")])
+effects = Array[ExtResource("effect_type")]([SubResource("exposure")])

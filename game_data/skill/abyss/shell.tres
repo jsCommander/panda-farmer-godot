@@ -2,24 +2,46 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/shell.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="particle"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/shell_heal.tres" id="effect_0"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/abyss/shell_shield.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/shell.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="spark"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="pressure"]
+
+[sub_resource type="Resource" id="intellect"]
+script = ExtResource("effect")
+id = "abyss_shell_intellect"
+display_name = "Ясность глубин"
+kind = 9
+target = 6
+stat_change_fraction = 0.5
+duration = 4
+modified_stat = 2
+modifier_sign = 1
+particle_scene = ExtResource("particles")
+particle_texture = ExtResource("spark")
+
+[sub_resource type="Resource" id="exposure"]
+script = ExtResource("effect")
+id = "abyss_shell_exposure"
+display_name = "Давление глубин"
+kind = 9
+target = 1
+stat_change_fraction = 0.5
+duration = 4
+modified_stat = 7
+particle_scene = ExtResource("particles")
+particle_texture = ExtResource("pressure")
 
 [resource]
 script = ExtResource("data")
 id = "abyss_shell"
-display_name = "Панцирь Бездны"
-description = "Мягкий свет лечит раненого союзника и укрывает его панцирем."
-icon_texture = ExtResource("icon")
-effect_type = 2
-ranged = true
-effects = Array[ExtResource("effect")]([ExtResource("effect_0"), ExtResource("effect_1")])
-hit_scene = ExtResource("scene")
-hit_texture = ExtResource("particle")
+display_name = "Давление Бездны"
+description = "Раковина усиливает магию панды и питомца и подавляет магическую защиту врагов."
 rarity = 4
-archetypes = Array[int]([2, 5])
+archetypes = Array[int]([3, 4, 5])
 slot = ExtResource("slot")
+icon_texture = ExtResource("art")
+color = Color(0.37, 0.52, 0.73, 1)
+ranged = true
+effects = Array[ExtResource("effect")]([SubResource("intellect"), SubResource("exposure")])

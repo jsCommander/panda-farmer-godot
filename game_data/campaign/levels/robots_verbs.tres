@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dm6ef78bksm8w"]
 
-[ext_resource type="Resource" path="res://game_data/item/robots/grounded_helmet.tres" id="gold_reward"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/chain_discharge.tres" id="gold_reward"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
 [ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/robots_1.tres" id="w1"]

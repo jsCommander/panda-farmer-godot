@@ -179,6 +179,48 @@ func _run() -> void:
 				"The chosen attack charges from real answers and deals its ten damage without answering another question")
 		)
 
+		await tests.it("earns a mass magic ultimate for purchase in the Assembly Shop", func() -> void:
+			var discharge: SkillData = DR.skills["robots_chain_discharge"]
+			var ratings: Dictionary[String, Constants.LevelState] = {
+				"robots_nouns": Constants.LevelState.COMPLETED,
+				"robots_adjectives": Constants.LevelState.COMPLETED,
+			}
+			for zone: ZoneData in PD.campaign.zones:
+				if zone.id == "robots":
+					break
+				for level: CampaignLevelData in zone.levels:
+					ratings[level.id] = Constants.LevelState.COMPLETED
+			story.prepare_profile(discharge.price, ratings)
+			tests.check(not PD.campaign.is_content_unlocked(discharge), "Entering the Factory does not open the ultimate")
+			story.prepare_single_wave("robots_verbs", [StoryBattle.enemy(1)])
+			story.prepare_single_wave("robots_math", [StoryBattle.enemy(200), StoryBattle.enemy(200)])
+			await story.open_map()
+			await story.play_level("robots_verbs")
+			await story.answer()
+			var result: BattleResultDialog = story.result_dialog()
+			if not tests.check(result != null and PD.campaign.level_ratings["robots_verbs"] == Constants.LevelState.GOLD,
+					"Winning the Assembly Shop with a correct answer earns its trophy"):
+				return
+			await story.return_to_map()
+			var loadout: SkillLoadout = await story.open_skill_shop("ultimate")
+			await story.select_skill(loadout, discharge.display_name)
+			tests.check(not loadout.skill_action.disabled and not PD.campaign.owned_skill_ids.has(discharge.id),
+				"The Assembly Shop trophy opens the purchase without granting the card")
+			await story.capture("robot-chain-discharge-available")
+			var balance: int = PD.player.money
+			await story.apply_skill(loadout)
+			tests.check(PD.player.money == balance - discharge.price and PD.campaign.owned_skill_ids.has(discharge.id)
+				and PD.player.skill_slot("ultimate").skill == discharge, "The shop sells and equips the ultimate")
+			await story.close_shop()
+			await story.play_level("robots_math")
+			for answer: int in PD.player.skill_slot("ultimate").threshold:
+				await story.answer()
+			var before: Array[int] = story.battle.enemy_health.duplicate()
+			await story.use_skill("ultimate")
+			tests.check(story.battle.enemy_health[0] < before[0] and story.battle.enemy_health[1] < before[1],
+				"One cast damages both enemies")
+		)
+
 		await tests.it("buys a zonal ordinary attack without replacing other skills", func() -> void:
 			var owned_before: Array[String] = PD.campaign.owned_skill_ids.duplicate()
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])

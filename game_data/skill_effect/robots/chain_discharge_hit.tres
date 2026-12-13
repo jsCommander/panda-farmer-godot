@@ -4,10 +4,9 @@
 
 [resource]
 script = ExtResource("data")
-id = "library_moth_poison"
-display_name = "Ядовитая пыль"
-kind = 3
+id = "robots_chain_discharge_hit"
+display_name = "Магический урон"
+damage_multiplier = 1.5
 target = 1
 damage_type = 1
-damage_multiplier = 1.7
-duration = 1
+damage_symbol = 7

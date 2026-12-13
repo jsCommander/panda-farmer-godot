@@ -23,6 +23,8 @@ func _run() -> void:
 			PD.player.money = 135
 			PD.campaign.owned_item_ids.append("rootbreaker")
 			PD.player.equipment_slot("hand").item_id = "rootbreaker"
+			PD.campaign.owned_item_ids.append("robots_grounded_helmet")
+			PD.player.equipment_slot("head").item_id = "robots_grounded_helmet"
 			PD.campaign.owned_skill_ids.append("mage_fireball")
 			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
@@ -83,13 +85,22 @@ func _run() -> void:
 				"An unsupported import shows a recoverable error without offering replacement or changing progress")
 			await story.capture("save-import-rejected")
 			var imported_profile: Dictionary = original.duplicate(true)
+			for field: String in ["owned_item_ids", "unlocked_item_ids"]:
+				var collection: Array = imported_profile.campaign[field]
+				collection[collection.find("robots_grounded_helmet")] = "robots_operator_helmet"
+			for slot: Dictionary in imported_profile.player.equipment_slots:
+				if slot.slot_id == "head":
+					slot.item_id = "robots_operator_helmet"
 			imported_profile.campaign.owned_item_ids.append_array(["grove_call", "lava_ember_lantern"])
 			imported_profile.campaign.unlocked_item_ids.append_array(["space_orbital_beacon", "lab_field_analyzer"])
-			imported_profile.campaign.owned_skill_ids.append_array(["district_yard_pigeon", "mage_lightning", "common_shield"])
-			imported_profile.campaign.unlocked_skill_ids.append_array(["district_yard_pigeon", "mage_lightning", "common_shield", "mage_arcane_shield"])
+			var retired_skills: Array[String] = [
+				"library_clockwork_fox", "library_moth", "library_binding_pet", "common_shield",
+			]
+			imported_profile.campaign.owned_skill_ids.append_array(retired_skills)
+			imported_profile.campaign.unlocked_skill_ids.append_array(retired_skills)
 			for slot: Dictionary in imported_profile.player.skill_slots:
 				if slot.slot_id == "tactic":
-					slot.skill_id = "district_yard_pigeon"
+					slot.skill_id = "library_clockwork_fox"
 				elif slot.slot_id == "support":
 					slot.skill_id = "common_shield"
 			var imported_text: String = JSON.stringify(imported_profile)

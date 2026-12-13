@@ -1,25 +1,34 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
+
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="texture"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/amber_rest_1.tres" id="progression_1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/dinosaurs_amber_rest_2.tres" id="progression_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png" id="art"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="streak"]
+
+[sub_resource type="Resource" id="strength"]
+script = ExtResource("effect")
+id = "dinosaurs_shake_strength"
+display_name = "Сила после тренировки"
+kind = 9
+target = 6
+stat_change_fraction = 0.5
+duration = 6
+modified_stat = 1
+modifier_sign = 1
 
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_amber_rest"
 display_name = "Банановый шейк"
+description = "Густой шейк придаёт сил панде и питомцу."
 rarity = 2
-archetypes = Array[int]([2, 5])
-description = "Банановый шейк лечит союзников и снимает яды и ослабления."
-icon_texture = ExtResource("art")
-color = Color(0.38, 0.69, 0.25, 1)
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2")])
+archetypes = Array[int]([0, 1, 2])
 slot = ExtResource("slot")
+icon_texture = ExtResource("art")
+color = Color(0.72, 0.61, 0.24, 1)
 ranged = true
-effect_type = 3
+effects = Array[ExtResource("effect")]([SubResource("strength")])
 hit_scene = ExtResource("particles")
-hit_texture = ExtResource("texture")
+hit_texture = ExtResource("streak")

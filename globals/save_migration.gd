@@ -92,6 +92,7 @@ const LEGACY_ITEM_IDS: Dictionary[String, String] = {
 	"ocean_pearl_crown": "ocean_depths_crown",
 	"ocean_tide_wand": "robots_tesla_coil",
 	"robots_electro_hammer": "rootbreaker",
+	"robots_operator_helmet": "robots_grounded_helmet",
 	"space_astronaut_helmet": "space_navigator_helmet",
 	"space_constellation_crown": "space_navigator_helmet",
 }

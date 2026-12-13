@@ -19,9 +19,6 @@
 [ext_resource type="Resource" path="res://game_data/skill/time_library/library_ink.tres" id="lunar_ultimate"]
 [ext_resource type="Resource" path="res://game_data/skill/time_library/library_bookmark.tres" id="solar_neon"]
 [ext_resource type="Resource" path="res://game_data/skill/time_library/library_owl.tres" id="lunar_neon"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_clockwork_fox.tres" id="fox"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_moth.tres" id="moth"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_binding_pet.tres" id="binding"]
 
 [resource]
 script = ExtResource("zone")
@@ -29,4 +26,4 @@ id = "time_library"
 display_name = "Разрушенная библиотека времени"
 levels = Array[ExtResource("level")]([ExtResource("keeper")])
 equipment_rewards = Array[ExtResource("item")]([ExtResource("cowl"), ExtResource("crown"), ExtResource("sword"), ExtResource("staff")])
-skill_rewards = Array[ExtResource("skill")]([ExtResource("solar_basic"), ExtResource("solar_attack"), ExtResource("solar_support"), ExtResource("solar_ultimate"), ExtResource("lunar_basic"), ExtResource("lunar_attack"), ExtResource("lunar_support"), ExtResource("lunar_ultimate"), ExtResource("solar_neon"), ExtResource("lunar_neon"), ExtResource("fox"), ExtResource("moth"), ExtResource("binding")])
+skill_rewards = Array[ExtResource("skill")]([ExtResource("solar_basic"), ExtResource("solar_attack"), ExtResource("solar_support"), ExtResource("solar_ultimate"), ExtResource("lunar_basic"), ExtResource("lunar_attack"), ExtResource("lunar_support"), ExtResource("lunar_ultimate"), ExtResource("solar_neon"), ExtResource("lunar_neon")])

@@ -63,12 +63,12 @@ func _run() -> void:
 
 		await tests.it("boosts the matching attack stat on both the panda and the pet", func() -> void:
 			var blessings: Dictionary[Constants.CombatStat, String] = {
-				Constants.CombatStat.STRENGTH: "library_cover",
-				Constants.CombatStat.MAGIC: "library_seal",
+				Constants.CombatStat.STRENGTH: "district_thermos_tea",
+				Constants.CombatStat.MAGIC: "computer_backup",
 			}
 			for stat: Constants.CombatStat in blessings:
 				PD.player.skill_slot("support").skill = DR.skills[blessings[stat]]
-				PD.player.skill_slot("tactic").skill = DR.skills["library_clockwork_fox"]
+				PD.player.skill_slot("tactic").skill = DR.skills["library_bookmark"]
 				await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 				for answer: int in 4:
 					await story.answer()
@@ -87,8 +87,61 @@ func _run() -> void:
 					and after.player.stat_value(other) == before.player.stat_value(other)
 					and after.player.pet.stat_value(other) == before.player.pet.stat_value(other),
 					"The blessing boosts the selected attack stat on both allies without changing the other")
-				await story.capture("solar-blessing" if stat == Constants.CombatStat.STRENGTH else "lunar-blessing")
+				await story.capture("party-strength-buff" if stat == Constants.CombatStat.STRENGTH else "party-intellect-buff")
 				await story.reset()
+			)
+
+		await tests.it("lowers the matching defense of the whole enemy group", func() -> void:
+			var counters: Dictionary[Constants.CombatStat, String] = {
+				Constants.CombatStat.MAGIC_DEFENSE: "common_party_heal",
+				Constants.CombatStat.PHYSICAL_DEFENSE: "common_frozen_time",
+			}
+			for stat: Constants.CombatStat in counters:
+				PD.player.skill_slot("support").skill = DR.skills[counters[stat]]
+				var enemy: EnemyData = StoryBattle.enemy(200)
+				enemy.physical_defense = 10
+				enemy.magic_defense = 10
+				await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy, enemy])]))
+				for mistake: int in 3:
+					await story.answer(false)
+				var before: BattleSimulationState = story.battle.simulation.snapshot()
+				await story.use_skill("support")
+				var state: BattleSimulationState = story.battle.simulation.snapshot()
+				var other: Constants.CombatStat = Constants.CombatStat.PHYSICAL_DEFENSE \
+					if stat == Constants.CombatStat.MAGIC_DEFENSE else Constants.CombatStat.MAGIC_DEFENSE
+				tests.check(state.enemies[0].stat_value(stat) < 10 and state.enemies[1].stat_value(stat) < 10
+					and state.enemies[0].stat_value(other) == 10 and state.enemies[1].stat_value(other) == 10,
+					"Both enemies lose the matching defense and keep their other defense")
+				tests.check(state.player.stat_value(stat) == before.player.stat_value(stat),
+					"The debuff leaves the panda's own defense alone")
+				await story.capture("robot-magic-defense-debuff" if stat == Constants.CombatStat.MAGIC_DEFENSE else "space-physical-defense-debuff")
+				await story.reset()
+		)
+
+		await tests.it("boosts both allies and weakens every enemy with one support cast", func() -> void:
+			PD.player.skill_slot("support").skill = DR.skills["abyss_shell"]
+			PD.player.skill_slot("tactic").skill = DR.skills["library_owl"]
+			var enemy: EnemyData = StoryBattle.enemy(200)
+			enemy.magic_defense = 10
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy, enemy])]))
+			for answer: int in 4:
+				await story.answer()
+			await story.use_skill("tactic")
+			for mistake: int in 3:
+				await story.answer(false)
+			var before: BattleSimulationState = story.battle.simulation.snapshot()
+			if not tests.check(before.player.pet != null, "The pet joins the panda before support is cast"):
+				return
+			await story.use_skill("support")
+			var after: BattleSimulationState = story.battle.simulation.snapshot()
+			tests.check(after.player.stat_value(Constants.CombatStat.MAGIC) > before.player.stat_value(Constants.CombatStat.MAGIC)
+				and after.player.pet.stat_value(Constants.CombatStat.MAGIC) > before.player.pet.stat_value(Constants.CombatStat.MAGIC),
+				"The same cast increases both allies' intellect")
+			for index: int in 2:
+				tests.check(after.enemies[index].stat_value(Constants.CombatStat.MAGIC_DEFENSE)
+					< before.enemies[index].stat_value(Constants.CombatStat.MAGIC_DEFENSE),
+					"The same cast lowers each enemy's magic defense")
+			await story.capture("abyss-pressure-battle")
 		)
 
 		await tests.it("refreshes one visible modifier on the panda and the enemy", func() -> void:
@@ -557,25 +610,29 @@ func _run() -> void:
 		)
 
 		await tests.it("freezes one enemy without stopping the others", func() -> void:
-			PD.player.skill_slot("support").skill = DR.skills["common_frozen_time"]
+			PD.player.skill_slot("ultimate").skill = DR.skills["mage_ice_storm"]
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
-			for mistake: int in 3:
-				await story.answer(false)
-			await story.use_skill("support")
+			for answer_index: int in PD.player.skill_slot("ultimate").threshold:
+				await story.answer()
+			await story.use_skill("ultimate")
 			var badge: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
 			tests.check(_status_badge(story.battle.enemies[0], badge) != null
 				and _status_badge(story.battle.enemies[1], badge) == null and _player_status_badge(badge) == null,
-				"The trap places the freeze badge only on its selected enemy")
+				"The whirlpool places the freeze badge only on its selected enemy")
 			await story.capture("single-enemy-freeze")
 			var health: int = story.battle.player_health
+			var retaliation: Array[BattleSimulationResult.Event] = []
 			await story.answer(false)
-			tests.check(story.battle.player_health == health - 1
-				and _status_badge(story.battle.enemies[0], badge) != null,
-				"The other enemy can attack without spending the frozen enemy's skips")
+			retaliation.append_array(story.last_result.events)
 			await story.answer(false)
-			var blocked: BattleSimulationResult.ActionBlocked = story.last_result.events[0] as BattleSimulationResult.ActionBlocked
-			tests.check(story.battle.player_health == health - 1 and blocked != null and blocked.source_slot == 0
+			retaliation.append_array(story.last_result.events)
+			tests.check(retaliation.any(func(event: BattleSimulationResult.Event) -> bool:
+				return event is BattleSimulationResult.SkillUsed and (event as BattleSimulationResult.SkillUsed).source_slot == 1
+			) and story.battle.player_health == health - 1, "The other enemy still attacks the panda")
+			tests.check(retaliation.any(func(event: BattleSimulationResult.Event) -> bool:
+				return event is BattleSimulationResult.ActionBlocked and (event as BattleSimulationResult.ActionBlocked).source_slot == 0
+			)
 				and _status_badge(story.battle.enemies[0], badge) == null,
 				"The frozen enemy skips its own action and its one-charge freeze expires")
 		)

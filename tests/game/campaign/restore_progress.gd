@@ -45,10 +45,10 @@ func _run() -> void:
 			await tests.it("removes retired rewards while keeping current purchases from an existing collection", func() -> void:
 				var saved: Dictionary = PD.serialize()
 				var collection: Array[String] = ["warrior_strike", "mage_fireball", "common_heal", "common_frozen_time",
-					"mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]
+					"abyss_shell", "mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]
 				saved.player.money = 1234
 				saved.player.skill_slots = [{"slot_id": "basic_attack", "skill_id": "warrior_root_tap"},
-					{"slot_id": "attack", "skill_id": "mage_fireball"}, {"slot_id": "support", "skill_id": "common_heal"},
+					{"slot_id": "attack", "skill_id": "mage_fireball"}, {"slot_id": "support", "skill_id": "abyss_shell"},
 					{"slot_id": "ultimate", "skill_id": "mage_meteor_shower"}, {"slot_id": "tactic", "skill_id": ""}]
 				saved.campaign.owned_skill_ids = collection.duplicate()
 				saved.campaign.unlocked_skill_ids = collection.duplicate()
@@ -66,7 +66,7 @@ func _run() -> void:
 				tests.check(PD.campaign.owned_skill_ids == expected_collection and PD.player.money == 1234
 					and PD.player.skill_slot("basic_attack").skill == null
 					and PD.player.skill_slot("attack").skill == DR.skills["mage_fireball"]
-					and PD.player.skill_slot("support").skill == DR.skills["common_heal"]
+					and PD.player.skill_slot("support").skill == DR.skills["abyss_shell"]
 					and PD.player.skill_slot("ultimate").skill == null
 					and PD.player.skill_slot("tactic").skill == null
 					and PD.campaign.level_ratings["forest_adjectives"] == Constants.LevelState.GOLD,
@@ -74,6 +74,8 @@ func _run() -> void:
 				await story.open_map()
 				var loadout: SkillLoadout = await story.open_skill_shop("support")
 				tests.check(not loadout.skill_catalog.has_entry("mage_arcane_shield"), "The deleted support card is absent even from an old paid collection")
+				await story.select_skill(loadout, DR.skills["abyss_shell"].display_name)
+				await story.capture("support-shop-abyss-pressure")
 				await story.select_skill(loadout, DR.skills["common_frozen_time"].display_name)
 				await story.apply_skill(loadout)
 				tests.check(PD.player.skill_slot("support").skill == DR.skills["common_frozen_time"]

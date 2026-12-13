@@ -402,17 +402,17 @@ func _run() -> void:
 		)
 
 		await tests.it("freeze particle targets", func() -> void:
-			var skill: SkillData = DR.skills["common_frozen_time"]
-			await _prepare_particle_skill(skill, "support")
-			await story.use_skill("support")
+			var skill: SkillData = DR.skills["mage_ice_storm"]
+			await _prepare_particle_skill(skill, "ultimate")
+			await story.use_skill("ultimate")
 			if not tests.check(_particle_spawns.size() == 4, "Freeze presents three skill stages and its status through shared motions"):
 				return
 			tests.check(_particle_spawns[1]["texture"] == skill.hit_texture
 				and (_particle_spawns[1]["position"] as Vector2).is_equal_approx(_particle_spawns[1]["enemy_level_impact"])
-				and _particle_spawns[3]["texture"] == skill.effects[0].particle_texture
+				and _particle_spawns[3]["texture"] == skill.effects[1].particle_texture
 				and (_particle_spawns[3]["position"] as Vector2).is_equal_approx(_particle_spawns[3]["enemy_level_impact"])
 				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FREEZE) > 0,
-				"The hit and status particles both land on the enemy caught by the trap")
+				"The hit and status particles both land on the enemy caught by the whirlpool")
 		)
 
 		await tests.it("independent particle settings", func() -> void:
@@ -559,10 +559,11 @@ func _run() -> void:
 
 		await tests.it("plays effect-level particles without skill-stage emitters", func() -> void:
 			await _prepare_particle_skill(DR.skills["district_thermos_tea"], "support")
+			var strength_before: float = story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.STRENGTH)
 			await story.use_skill("support")
 			tests.check(_spawns_with_texture(DR.skills["district_thermos_tea"].effects[0].particle_texture).size() == 1
-				and story.battle.player_health == PD.effective_stats.max_health,
-				"Thermos tea presents its authored healing particles even without skill-stage emitters")
+				and story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.STRENGTH) > strength_before,
+				"Thermos tea presents its authored strength buff particles even without skill-stage emitters")
 		)
 
 	)

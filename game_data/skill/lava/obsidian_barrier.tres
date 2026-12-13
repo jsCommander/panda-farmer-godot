@@ -1,24 +1,33 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
+
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_obsidian_barrier_shield.tres" id="shield"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_obsidian_barrier_physical.tres" id="physical"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_obsidian_barrier_magic.tres" id="magic"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="presentation_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="flame"]
+
+[sub_resource type="Resource" id="exposure"]
+script = ExtResource("effect")
+id = "lava_obsidian_exposure"
+display_name = "Трещины в защите"
+kind = 9
+target = 1
+stat_change_fraction = 0.5
+duration = 4
+modified_stat = 7
 
 [resource]
 script = ExtResource("data")
 id = "lava_obsidian_barrier"
-display_name = "Обсидиановая заслонка"
+display_name = "Обсидиановый резонанс"
+description = "Горячий обсидиан раскалывает магическую защиту всех врагов."
 rarity = 2
-archetypes = Array[int]([2, 5])
-description = "Обсидиановая заслонка прикрывает раненого союзника от ударов и магии."
+archetypes = Array[int]([3, 4, 5])
 slot = ExtResource("slot")
-effect_type = 2
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("shield"), ExtResource("physical"), ExtResource("magic")])
-hit_scene = ExtResource("presentation_hit_scene")
-hit_texture = ExtResource("presentation_hit_texture")
+color = Color(0.94, 0.4, 0.14, 1)
+ranged = true
+effects = Array[ExtResource("effect")]([SubResource("exposure")])
+hit_scene = ExtResource("particles")
+hit_texture = ExtResource("flame")

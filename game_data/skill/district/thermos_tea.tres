@@ -3,17 +3,30 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="art"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_1.tres" id="progression_1"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/progression/district_thermos_tea_2.tres" id="progression_2"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="steam"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="texture"]
+
+[sub_resource type="Resource" id="strength"]
+script = ExtResource("effect")
+id = "district_thermos_strength"
+display_name = "Бодрость"
+kind = 9
+target = 6
+stat_change_fraction = 0.4
+duration = 4
+modified_stat = 1
+modifier_sign = 1
+particle_scene = ExtResource("steam")
+particle_texture = ExtResource("texture")
 
 [resource]
 script = ExtResource("data")
 id = "district_thermos_tea"
 display_name = "Чай из термоса"
 rarity = 1
-archetypes = Array[int]([2, 5])
-description = "Горячий чай лечит раненого союзника и снимает яды и ослабления."
+archetypes = Array[int]([0, 1, 2])
+description = "Горячий чай придаёт сил панде и питомцу."
 slot = ExtResource("slot")
-effect_type = 3
+effect_type = 2
 icon_texture = ExtResource("art")
-effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2")])
+effects = Array[ExtResource("effect")]([SubResource("strength")])

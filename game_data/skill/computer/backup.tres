@@ -4,32 +4,31 @@
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/backup.png" id="art"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="texture"]
-[sub_resource type="Resource" id="heal"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="texture"]
+
+[sub_resource type="Resource" id="intellect"]
 script = ExtResource("effect")
-id = "computer_backup_heal"
-display_name = "Восстановление копии"
-kind = 1
+id = "computer_overclock_intellect"
+display_name = "Ускоренные вычисления"
+kind = 9
 target = 6
-heal_fraction = 0.3
-[sub_resource type="Resource" id="cleanse"]
-script = ExtResource("effect")
-id = "computer_backup_cleanse"
-display_name = "Чистая копия"
-kind = 12
-target = 6
+stat_change_fraction = 0.5
+duration = 8
+modified_stat = 2
+modifier_sign = 1
+
 [resource]
 script = ExtResource("data")
 id = "computer_backup"
-display_name = "Резервная копия"
-description = "Резервная копия возвращает силы панде и питомцу, избавляя их от ядов, ожогов и ослаблений."
+display_name = "Разгон процессора"
+description = "Разгон усиливает магические атаки панды и питомца."
 rarity = 3
-archetypes = Array[int]([2, 5])
+archetypes = Array[int]([3, 4, 5])
 slot = ExtResource("slot")
 icon_texture = ExtResource("art")
 color = Color(0.35, 0.66, 0.3, 1)
-effect_type = 3
+effect_type = 2
 ranged = true
-effects = Array[ExtResource("effect")]([SubResource("heal"), SubResource("cleanse")])
+effects = Array[ExtResource("effect")]([SubResource("intellect")])
 hit_scene = ExtResource("particles")
 hit_texture = ExtResource("texture")
