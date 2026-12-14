@@ -1,30 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://bos3wes57oukh"]
 
-[ext_resource type="FontVariation" path="res://resources/fonts/caveat_bold.tres" id="heading"]
-[ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="semibold"]
-
-[sub_resource type="StyleBoxFlat" id="accuracy_track"]
-bg_color = Color(0.89, 0.93, 0.86, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-
-[sub_resource type="StyleBoxFlat" id="accuracy_fill"]
-bg_color = Color(0.36, 0.63, 0.33, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
+[ext_resource type="FontVariation" path="res://game_kit/fonts/caveat_bold.tres" id="heading"]
+[ext_resource type="FontVariation" path="res://game_kit/fonts/inter_semibold.tres" id="semibold"]
 
 [resource]
-LevelReward/constants/artwork_size = 144
-LevelRewardName/base_type = &"Label"
-LevelRewardName/font_sizes/font_size = 32
-LevelRewardName/fonts/font = ExtResource("semibold")
-ResultAccuracy/base_type = &"ProgressBar"
-ResultAccuracy/styles/background = SubResource("accuracy_track")
-ResultAccuracy/styles/fill = SubResource("accuracy_fill")
 ResultThreshold/base_type = &"Label"
 ResultThreshold/colors/font_color = Color(0.37, 0.44, 0.36, 1)
 ResultThreshold/font_sizes/font_size = 22

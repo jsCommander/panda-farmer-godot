@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="restart"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/map.png" id="map"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
 [node name="PauseDialog" type="CenterContainer"]
 anchors_preset = 15
@@ -112,7 +112,7 @@ accessibility_name = "Озвучка"
 [node name="ResumeButton" type="Button" parent="Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Primary"
+theme_type_variation = &"PrimaryAction"
 text = "Продолжить"
 icon = ExtResource("play")
 expand_icon = false
@@ -142,7 +142,7 @@ text = "Изучаемый язык"
 [node name="SavesButton" type="Button" parent="Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Импорт / экспорт"
+text = "Сохранения"
 
 [node name="ExitButton" type="Button" parent="Panel/Content"]
 unique_name_in_owner = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_health_display.tscn" id="2"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://components/effects/hit_flash.tscn" id="flash"]
 [ext_resource type="PackedScene" path="res://components/effects/ground_shadow.tscn" id="shadow"]
 [ext_resource type="PackedScene" path="res://components/effects/fighter_aura/fighter_aura.tscn" id="aura"]
+[ext_resource type="Theme" path="res://resources/battle_answer_theme.tres" id="answer_theme"]
 
 [sub_resource type="Gradient" id="shadow_gradient"]
 colors = PackedColorArray(0.2, 0.3, 0.18, 0.18, 0.2, 0.3, 0.18, 0)
@@ -43,6 +44,7 @@ offset_right = 150.0
 offset_bottom = -216.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
+theme = ExtResource("answer_theme")
 theme_type_variation = &"Answer"
 text = "apple"
 shortcut_in_tooltip = false
@@ -54,7 +56,6 @@ offset_left = -170.0
 offset_top = 24.0
 offset_right = 170.0
 offset_bottom = 60.0
-theme_type_variation = &"OverlayText"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 

@@ -142,7 +142,7 @@ def selected_checks(options: argparse.Namespace, parser: argparse.ArgumentParser
         if not path.is_relative_to(ROOT) or not path.is_file() or path.suffix != ".tscn":
             parser.error(f"Missing project scenario: {relative}")
         legacy = {"shutdown_test": "Shutdown", "logger_test": "Logger",
-                  "save_reset_test": "Save reset", "dev_menu_test": "Dev menu"}
+                  "save_reset_test": "Save persistence", "dev_menu_test": "Dev menu"}
         if path.stem in legacy and (named_tests or options.list_tests):
             parser.error(f"{path.name} does not support named stories")
         for test in dict.fromkeys(options.test or [""]):

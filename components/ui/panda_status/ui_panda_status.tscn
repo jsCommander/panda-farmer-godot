@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Script" path="res://components/ui/panda_status/ui_panda_status.gd" id="script"]
 [ext_resource type="Script" path="res://components/ui/panda_status/ui_panda_status_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]

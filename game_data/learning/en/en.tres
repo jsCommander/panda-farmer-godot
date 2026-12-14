@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_data/learning/learning_course.gd" id="course"]
 [ext_resource type="Script" path="res://game_data/learning/learning_topic.gd" id="topic"]
-[ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="font"]
+[ext_resource type="FontVariation" path="res://game_kit/fonts/inter_semibold.tres" id="font"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_nouns.tres" id="forest_nouns"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_adjectives.tres" id="forest_adjectives"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_verbs.tres" id="forest_verbs"]

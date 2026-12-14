@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://components/ui/ui_check_badge.gd" id="script"]
+[ext_resource type="Script" path="res://game_kit/components/ui/badge/ui_check_badge.gd" id="script"]
 
 [sub_resource type="StyleBoxFlat" id="badge"]
 bg_color = Color(1, 1, 1, 1)

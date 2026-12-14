@@ -34,7 +34,7 @@ func _run() -> void:
 			level.topic = topic
 			PD.campaign.learning_course = PD.campaign.learning_course.duplicate() as LearningCourse
 			PD.campaign.learning_course.topics[topic.id] = topic
-			var answer_font: Font = preload("res://resources/fonts/inter_medium.tres")
+			var answer_font: Font = preload("res://game_kit/fonts/inter_medium.tres")
 			PD.campaign.learning_course.answer_font = answer_font
 			level.waves = [StoryBattle.wave([StoryBattle.enemy(5)])]
 			await story.start_battle(level)

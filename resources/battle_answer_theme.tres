@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="StyleBox" path="res://game_kit/resources/ui_button_surface.tres" id="button"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[resource]
+Answer/base_type = &"Button"
+Answer/font_sizes/font_size = 34
+Answer/styles/focus = SubResource("empty")
+Answer/styles/hover = ExtResource("button")

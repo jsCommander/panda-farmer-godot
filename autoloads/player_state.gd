@@ -174,6 +174,9 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 
 
 func _on_save_export_requested(path: String) -> void:
+	if SD.is_write_blocked():
+		SB.save_export_completed.emit("Сохранение не загрузилось. Выберите резервную копию или загрузите сохранение из файла.")
+		return
 	var error: Error = SD.export_data(path, serialize())
 	var message: String = ""
 	if error == ERR_INVALID_PARAMETER:
@@ -196,7 +199,7 @@ func _on_save_import_requested(data: Dictionary) -> void:
 		SB.save_import_completed.emit(result.error)
 		return
 	# Persist first: a failed write must leave the live profile untouched.
-	var error: Error = SD.save_data(result.data)
+	var error: Error = SD.import_progress(result.data)
 	if error != OK:
 		SB.save_import_completed.emit("Не удалось применить сохранение. Проверьте свободное место и попробуйте ещё раз.")
 		return
@@ -381,12 +384,12 @@ func _restore_profile(data: Dictionary) -> bool:
 
 
 func _restore_saved_state() -> void:
-	var data: Dictionary = SD.load_data()
+	var data: Dictionary = SD.load_data(DR.campaign.id)
 	var reconciled: bool = _restore_profile(data)
-	if not SD.enabled:
+	if not SD.enabled or SD.is_write_blocked():
 		return
 	if data.is_empty():
-		if SD.replace_progress(serialize()) == OK:
+		if SD.save_data(serialize()) == OK:
 			Log.log_info(name, "Created player and campaign save V%d" % SaveMigration.SAVE_VERSION)
 	elif reconciled:
 		if SD.save_data(serialize()) == OK:

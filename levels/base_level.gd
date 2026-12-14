@@ -82,7 +82,7 @@ func open_pause() -> void:
 		elif language.get("back"):
 			open_pause.call_deferred()
 	elif result.get("saves"):
-		var transfer: Dictionary = await open_modal(SAVE_TRANSFER)
+		var transfer: Dictionary = await open_modal(SAVE_TRANSFER, {"backups": SD.backup_entries()})
 		if transfer.get("imported"):
 			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
 		elif transfer.get("back"):

@@ -67,7 +67,7 @@ func _on_layout_resized() -> void:
 func set_data(data: Dictionary) -> void:
 	title_label.text = data["title"]
 	var won: bool = data["won"]
-	continue_button.theme_type_variation = &"GreenAction" if won else &"Primary"
+	continue_button.theme_type_variation = &"PrimaryAction" if won else &"SecondaryAction"
 	var gold: bool = data["rating"] == Constants.LevelState.GOLD
 	var animate: bool = won and data.get("animate_victory", true)
 	var accuracy: float = data["accuracy"]

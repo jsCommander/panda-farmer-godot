@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_card/ui_level_card.gd" id="script"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
@@ -106,7 +106,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 112)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_type_variation = &"GreenAction"
+theme_type_variation = &"PrimaryAction"
 theme_override_font_sizes/font_size = 40
 text = "Играть"
 icon = ExtResource("play")

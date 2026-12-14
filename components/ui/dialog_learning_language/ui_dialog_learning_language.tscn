@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_learning_language/ui_dialog_learning_language.gd" id="script"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/alert/ui_alert.tscn" id="alert"]
 
 [node name="LearningLanguageDialog" type="CenterContainer"]

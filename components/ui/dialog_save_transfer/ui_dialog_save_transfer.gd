@@ -6,8 +6,13 @@ class_name SaveTransferDialog extends BaseDialog
 @onready var import_button: Button = %ImportButton
 @onready var back_button: Button = %BackButton
 @onready var file_dialog: FileDialog = %FileDialog
+@onready var title: Label = %Title
 @onready var description: Label = %Description
-@onready var actions: HBoxContainer = %Actions
+@onready var footer: HBoxContainer = %Footer
+@onready var backups: VBoxContainer = %Backups
+@onready var backup_choices: OptionButton = %BackupChoices
+@onready var backup_details: Label = %BackupDetails
+@onready var restore_button: Button = %RestoreButton
 @onready var preview: VBoxContainer = %Preview
 @onready var import_warning: UIAlert = %ImportWarning
 @onready var feedback: UIAlert = %Feedback
@@ -16,7 +21,9 @@ class_name SaveTransferDialog extends BaseDialog
 
 # --- State ---
 
+var _selected_backup: Dictionary = {}
 var _pending: Dictionary = {}
+var _previewing_backup: bool = false
 var _exporting: bool = false
 var _imported: bool = false
 
@@ -28,6 +35,8 @@ func _ready() -> void:
 		file_dialog.current_dir = documents
 	export_button.pressed.connect(_on_export_pressed)
 	import_button.pressed.connect(_on_import_pressed)
+	backup_choices.item_selected.connect(_on_backup_selected)
+	restore_button.pressed.connect(_on_restore_pressed)
 	back_button.pressed.connect(_on_back_pressed)
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
@@ -35,23 +44,17 @@ func _ready() -> void:
 	SB.save_export_completed.connect(_on_export_completed)
 	SB.save_import_previewed.connect(_on_import_previewed)
 	SB.save_import_completed.connect(_on_import_completed)
-	import_warning.configure(UIAlert.Kind.WARNING, "Заменить прогресс всех языков?",
-		"Файл содержит все языковые прохождения. Чтобы оставить текущие, сначала сохраните их копию.")
-	export_button.grab_focus()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
 		get_viewport().set_input_as_handled()
-		if preview.visible:
-			_on_cancel_pressed()
-		else:
-			_on_back_pressed()
+		_on_back_pressed()
 
 # --- Handlers ---
 
 func _on_export_pressed() -> void:
-	_on_cancel_pressed()
+	feedback.hide()
 	_exporting = true
 	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	file_dialog.title = "Сохранить прогресс в файл"
@@ -60,7 +63,7 @@ func _on_export_pressed() -> void:
 
 
 func _on_import_pressed() -> void:
-	_on_cancel_pressed()
+	feedback.hide()
 	_exporting = false
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	file_dialog.title = "Выбрать сохранение"
@@ -75,6 +78,17 @@ func _on_file_selected(path: String) -> void:
 		SB.save_import_preview_requested.emit(path)
 
 
+func _on_backup_selected(index: int) -> void:
+	var path: String = backup_choices.get_item_metadata(index)
+	_previewing_backup = true
+	SB.save_import_preview_requested.emit(path)
+	_previewing_backup = false
+
+
+func _on_restore_pressed() -> void:
+	_show_confirmation(_selected_backup, true)
+
+
 func _on_export_completed(error: String) -> void:
 	if error.is_empty():
 		feedback.configure(UIAlert.Kind.SUCCESS, "Прогресс сохранён в файл")
@@ -84,17 +98,21 @@ func _on_export_completed(error: String) -> void:
 
 
 func _on_import_previewed(result: Dictionary) -> void:
-	_pending = {}
-	preview.hide()
+	if _previewing_backup:
+		_selected_backup = result.data
+		restore_button.visible = not _selected_backup.is_empty()
+		backup_details.text = "" if _selected_backup.is_empty() \
+			else SaveUtils.backup_summary(_selected_backup.player, _selected_backup.campaign)
 	if not result.error.is_empty():
 		feedback.configure(UIAlert.Kind.ERROR, "Не удалось загрузить сохранение", result.error)
-		import_button.grab_focus()
+		if _previewing_backup:
+			backup_choices.grab_focus()
+		else:
+			import_button.grab_focus()
 		return
-	_pending = result.data.duplicate(true)
 	feedback.hide()
-	actions.hide()
-	preview.show()
-	cancel_button.grab_focus()
+	if not _previewing_backup:
+		_show_confirmation(result.data, false)
 
 
 func _on_confirm_pressed() -> void:
@@ -106,8 +124,7 @@ func _on_cancel_pressed() -> void:
 	_pending = {}
 	preview.hide()
 	feedback.hide()
-	actions.show()
-	import_button.grab_focus()
+	_show_backups()
 
 
 func _on_import_completed(error: String) -> void:
@@ -115,14 +132,80 @@ func _on_import_completed(error: String) -> void:
 		_imported = true
 		_pending = {}
 		preview.hide()
-		actions.hide()
+		backups.hide()
+		import_button.hide()
+		export_button.hide()
+		restore_button.hide()
+		title.text = "Сохранения"
 		description.hide()
 		feedback.configure(UIAlert.Kind.SUCCESS, "Прогресс загружен")
+		footer.show()
 		back_button.text = "На карту"
+		back_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		back_button.theme_type_variation = &"PrimaryAction"
 		back_button.grab_focus()
 	else:
 		feedback.configure(UIAlert.Kind.ERROR, "Не удалось загрузить прогресс", error)
 
 
 func _on_back_pressed() -> void:
+	if preview.visible:
+		_on_cancel_pressed()
+		return
 	close_dialog({"imported": true} if _imported else {"back": true})
+
+# --- Public ---
+
+func set_data(data: Dictionary) -> void:
+	var entries: Array[Dictionary] = []
+	entries.assign(data.get("backups", []))
+	for entry: Dictionary in entries:
+		var local_date: String = entry.date
+		var day: String = local_date.get_slice("T", 0)
+		var time: String = local_date.get_slice("T", 1).replace("-", ":")
+		var date_label: String = "%s.%s.%s, %s" % [day.get_slice("-", 2), day.get_slice("-", 1),
+			day.get_slice("-", 0), time]
+		if backup_choices.item_count == 0:
+			date_label += "   ·   Последняя копия"
+		backup_choices.add_item(date_label)
+		backup_choices.set_item_metadata(backup_choices.item_count - 1, entry.path)
+	_show_backups()
+	if not entries.is_empty():
+		backup_choices.select(0)
+		_on_backup_selected(0)
+
+# --- Private ---
+
+func _show_backups() -> void:
+	title.text = "Резервные копии"
+	var has_backups: bool = backup_choices.item_count > 0
+	description.text = "Резервных копий пока нет."
+	description.visible = not has_backups
+	backups.visible = has_backups
+	backup_choices.show()
+	restore_button.visible = not _selected_backup.is_empty()
+	footer.show()
+	if has_backups:
+		backup_choices.grab_focus()
+	else:
+		import_button.grab_focus()
+
+
+func _show_confirmation(profile: Dictionary, from_backup: bool) -> void:
+	_pending = profile
+	if from_backup:
+		title.text = "Восстановление копии"
+		description.text = backup_choices.get_item_text(backup_choices.selected)
+		description.show()
+		backup_choices.hide()
+		confirm_button.text = "Восстановить"
+	else:
+		title.text = "Импорт из файла"
+		description.hide()
+		backups.hide()
+		confirm_button.text = "Заменить прогресс"
+	import_warning.configure(UIAlert.Kind.WARNING, "Заменить текущий прогресс?",
+		"Прохождения, покупки и монеты всех языков будут перезаписаны. Перед этим игра сохранит текущую копию.")
+	footer.hide()
+	preview.show()
+	cancel_button.grab_focus()

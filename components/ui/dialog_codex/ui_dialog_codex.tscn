@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/stats/strength.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
 

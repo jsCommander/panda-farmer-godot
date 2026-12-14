@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://components/ui/map/ui_map_island.gd" id="script"]
 [ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="Texture2D" path="res://assets/battle/world_map/time_library.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_world_backplate.tscn" id="board"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_world_backplate.tscn" id="board"]
 
 [sub_resource type="Resource" id="Point_1"]
 script = ExtResource("point")

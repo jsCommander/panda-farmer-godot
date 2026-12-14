@@ -39,12 +39,14 @@ func _run() -> void:
 	_test_removed_content_migration()
 	await _test_map_after_migration()
 	_test_backup_boundary()
+	_test_periodic_archives()
 	_test_new_install()
 	_test_current_profile()
 	_test_reassigned_skill_rewards()
 	_test_disabled_saves()
 	if OS.get_cmdline_user_args().has("--failure-paths"):
 		_test_invalid_saves()
+		_test_unreadable_profile_is_never_replaced()
 	_cleanup()
 	_check(not SD.enabled and SD.save_path == _original_path,
 		"Persistence checks restore the disabled real-save boundary")
@@ -54,7 +56,7 @@ func _run() -> void:
 	while not _playback_released(playback) and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 	_check(_playback_released(playback), "Shutdown releases the map's MP3 playback before exiting")
-	print("Save reset: %d checks, %d failures" % [_checks, _failures])
+	print("Save persistence: %d checks, %d failures" % [_checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
@@ -127,7 +129,10 @@ func _test_removed_content_migration() -> void:
 		"No removed resource survives in restored ownership, unlocks or encountered enemies")
 	_check(PD.player.money == 1717 and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD
 		and PD.campaign.last_level_id == "forest_math"
-		and PD.player.serialize().question_progress == legacy.player.question_progress
+		and PD.player.question_progress["apple"].shown_count == 5
+		and PD.player.question_progress["apple"].correct_count == 3
+		and PD.player.question_progress["apple"].last_checked_at == 123
+		and PD.player.question_progress["apple"].correct_streak == 0
 		and PD.player.topic_last_practiced_at == {"food": 123},
 		"Content deletion neither refunds purchases nor resets money, progress or learning history")
 	var current: Dictionary = PD.serialize()
@@ -162,6 +167,32 @@ func _test_backup_boundary() -> void:
 	_check(PD.player.money == 1717 and SaveMigration.is_current_save(SD.read_progress_file(path))
 		and SD.read_progress_file(path + ".bak").player.money == 1717,
 		"A readable legacy primary takes priority over the backup and migrates without a reset")
+
+
+func _test_periodic_archives() -> void:
+	var path: String = _fixture()
+	var saved: Dictionary = _progress(SaveMigration.SAVE_VERSION)
+	_check(SD.save_data(saved) == OK, "Write a progressed profile")
+	saved.player.money = 500
+	_check(SD.save_data(saved) == OK, "Write more progress and create the first checkpoint")
+	var paths: Array[String] = SD.backup_paths()
+	_check(paths.size() == 1 and SD.read_progress_file(paths[0]).player.money == 424242,
+		"The first checkpoint archives the original progressed save")
+	saved.player.money = 600
+	_check(SD.save_data(saved) == OK and SD.backup_paths() == paths,
+		"Frequent writes use the rolling backup between archived checkpoints")
+	SD._checkpoint_at -= SD.BACKUP_INTERVAL_MS
+	saved.player.money = 700
+	_check(SD.save_data(saved) == OK and SD.backup_paths().size() == 2,
+		"The next save after the checkpoint interval adds a second file")
+	if SD.backup_paths().size() == 2:
+		_check(SD.read_progress_file(SD.backup_paths()[0]).player.money == 600
+			and SD.read_progress_file(paths[0]).player.money == 424242,
+			"Both old checkpoints remain readable, newest first")
+	DirAccess.remove_absolute(path)
+	DirAccess.remove_absolute(path + ".bak")
+	PD._restore_saved_state()
+	_check(PD.player.money == 600, "Startup recovers the newest archive when the main and rolling copies are gone")
 
 
 func _test_map_after_migration() -> void:
@@ -335,9 +366,31 @@ func _test_invalid_saves() -> void:
 			"Rejecting an invalid primary does not rewrite either save file")
 
 
+func _test_unreadable_profile_is_never_replaced() -> void:
+	var path: String = _fixture()
+	_write(path, _progress(8))
+	_write(path + ".bak", _progress(9))
+	var primary: String = FileAccess.get_file_as_string(path)
+	var backup: String = FileAccess.get_file_as_string(path + ".bak")
+	PD._restore_saved_state()
+	_check(SD.is_write_blocked() and SD.save_data(PD.serialize()) == ERR_FILE_CORRUPT
+		and FileAccess.get_file_as_string(path) == primary
+		and FileAccess.get_file_as_string(path + ".bak") == backup,
+		"An unrecognized save blocks new game writes and leaves both files intact")
+	_check(SD.import_progress(_progress(SaveMigration.SAVE_VERSION)) == OK
+		and not SD.is_write_blocked(), "A confirmed import can resume writes")
+	var preserved: Array[String] = []
+	for archived: String in SD._archive_paths():
+		preserved.append(FileAccess.get_file_as_string(archived))
+	_check(preserved.has(primary) and preserved.has(backup),
+		"Confirmed recovery leaves exact copies of both original files in the archive")
+
+
 func _fixture() -> String:
 	SD.enabled = false
-	var path: String = "user://save_reset_test_%d_%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
+	var directory: String = ProjectSettings.globalize_path("res://temp/ui-review/save-reset-fixtures")
+	DirAccess.make_dir_recursive_absolute(directory)
+	var path: String = directory.path_join("save_reset_test_%d_%d.json" % [OS.get_process_id(), Time.get_ticks_usec()])
 	_check(not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"),
 		"Each persistence case selects a new isolated fixture before enabling writes")
 	_fixtures.append(path)
@@ -381,9 +434,9 @@ func _check_fresh(description: String) -> void:
 	# Compare disk JSON with JSON: parsed numbers/empty arrays have different
 	# Variant types from the typed runtime profile, even when the values match.
 	var expected_json: Dictionary = JSON.parse_string(JSON.stringify(fresh.serialize()))
-	for suffix: String in ["", ".bak"]:
-		_check(SD.read_progress_file(SD.save_path + suffix) == expected_json,
-			description + " immediately creates both files with fresh current-format state")
+	_check(SD.read_progress_file(SD.save_path) == expected_json
+		and not FileAccess.file_exists(SD.save_path + ".bak"),
+		description + " creates the first save with no previous file to back up")
 	_check(not FileAccess.file_exists(SD.save_path + ".tmp"), "Creating fresh state leaves no temporary save behind")
 
 
@@ -399,9 +452,14 @@ func _cleanup() -> void:
 	SD.music_volume = _original_music
 	SD.sfx_volume = _original_sfx
 	for path: String in _fixtures:
-		for suffix: String in ["", ".bak", ".tmp"]:
+		for suffix: String in ["", ".bak", ".bak.copy", ".tmp"]:
 			if FileAccess.file_exists(path + suffix):
 				_check(DirAccess.remove_absolute(path + suffix) == OK, "Only the explicitly selected fixture is removed")
+		var directory: String = path.get_base_dir().path_join(SD.BACKUP_DIRECTORY)
+		if DirAccess.dir_exists_absolute(directory):
+			for file: String in DirAccess.get_files_at(directory):
+				if file.begins_with(path.get_file() + "_"):
+					_check(DirAccess.remove_absolute(directory.path_join(file)) == OK, "Only this fixture's archive is removed")
 
 
 func _check(condition: bool, description: String) -> void:

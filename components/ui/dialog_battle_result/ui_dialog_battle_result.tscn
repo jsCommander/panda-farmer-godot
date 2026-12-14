@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_battle_result/ui_dialog_battle_result.gd" id="script"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_dialog_pause_button.tscn" id="pause"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="retry"]
@@ -82,7 +82,6 @@ anchor_right = 1.0
 offset_top = 44.0
 offset_bottom = 90.0
 mouse_filter = 2
-theme_type_variation = &"ResultAccuracy"
 max_value = 1.0
 step = 0.0
 show_percentage = false
@@ -142,6 +141,8 @@ theme_override_styles/panel = ExtResource("reward_card")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
+artwork_size = 144
+name_font_size = 32
 
 [node name="LevelGains" parent="Layout/Panel/Content" instance=ExtResource("level_gains")]
 unique_name_in_owner = true
@@ -166,6 +167,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"Primary"
+theme_type_variation = &"SecondaryAction"
 theme_override_font_sizes/font_size = 32
 text = "На карту"

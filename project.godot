@@ -51,7 +51,7 @@ window/stretch/mode="canvas_items"
 
 [gui]
 
-theme/custom="res://resources/learning_theme.tres"
+theme/custom="res://game_kit/resources/ui_theme.tres"
 
 [layer_names]
 

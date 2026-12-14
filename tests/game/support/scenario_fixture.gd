@@ -387,9 +387,14 @@ func _cleanup_case() -> void:
 	SD.enabled = false
 	SD.save_path = SD.SAVE_PATH
 	if not _save_fixture.is_empty():
-		for suffix: String in ["", ".bak", ".tmp"]:
+		for suffix: String in ["", ".bak", ".bak.copy", ".tmp"]:
 			if FileAccess.file_exists(_save_fixture + suffix):
 				check(DirAccess.remove_absolute(_save_fixture + suffix) == OK, "Remove only this story's persistence fixture")
+		var archive: String = _save_fixture.get_base_dir().path_join(SD.BACKUP_DIRECTORY)
+		if DirAccess.dir_exists_absolute(archive):
+			for file: String in DirAccess.get_files_at(archive):
+				if file.begins_with(_save_fixture.get_file() + "_"):
+					check(DirAccess.remove_absolute(archive.path_join(file)) == OK, "Remove only this story's backup file")
 		_save_fixture = ""
 	await _clear_level()
 	_restore_content()

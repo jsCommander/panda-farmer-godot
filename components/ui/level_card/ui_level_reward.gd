@@ -5,6 +5,11 @@ class_name LevelReward extends HBoxContainer
 const CONCEALED: ShaderMaterial = preload("res://resources/concealed_art.tres")
 const REVEAL_SHADER: Shader = preload("res://resources/reward_reveal.gdshader")
 
+# --- Exports ---
+
+@export var artwork_size: int = 96
+@export var name_font_size: int = 40
+
 # --- @onready ---
 
 @onready var artwork: TextureRect = %Artwork
@@ -15,7 +20,8 @@ const REVEAL_SHADER: Shader = preload("res://resources/reward_reveal.gdshader")
 # --- Lifecycle ---
 
 func _ready() -> void:
-	artwork.custom_minimum_size = Vector2.ONE * get_theme_constant(&"artwork_size", &"LevelReward")
+	artwork.custom_minimum_size = Vector2.ONE * artwork_size
+	reward_name.add_theme_font_size_override(&"font_size", name_font_size)
 
 # --- Public ---
 

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
-[ext_resource type="PackedScene" path="res://components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
 [node name="ChoiceCard" instance=ExtResource("backplate")]
 custom_minimum_size = Vector2(280, 292)

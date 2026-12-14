@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://oh4rko48bbv1"]
 
-[ext_resource type="FontVariation" path="res://resources/fonts/inter_semibold.tres" id="font"]
+[ext_resource type="FontVariation" path="res://game_kit/fonts/inter_semibold.tres" id="font"]
 
 [sub_resource type="StyleBoxFlat" id="adjectives"]
 content_margin_left = 18.0

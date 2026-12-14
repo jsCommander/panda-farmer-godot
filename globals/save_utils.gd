@@ -40,6 +40,22 @@ static func export_json(data: Dictionary) -> String:
 	return JSON.stringify(data, "\t", true, true) + "\n"
 
 
+static func backup_summary(player: Dictionary, campaign: Dictionary) -> String:
+	var ratings: Dictionary = campaign.level_ratings.duplicate()
+	var library: Dictionary = dictionary(campaign.get("time_library"))
+	ratings.merge(dictionary(library.get("level_ratings")))
+	var completed: int = 0
+	for rating: int in ratings.values():
+		if rating >= Constants.LevelState.COMPLETED:
+			completed += 1
+	return "%s, %s, открыто: %s, %s" % [
+		_ru_count(completed, "уровень", "уровня", "уровней"),
+		_ru_count(int(player.money), "монета", "монеты", "монет"),
+		_ru_count(campaign.unlocked_skill_ids.size(), "навык", "навыка", "навыков"),
+		_ru_count(campaign.unlocked_item_ids.size(), "вещь", "вещи", "вещей"),
+	]
+
+
 static func parse_json(text: String) -> Dictionary:
 	var result: Dictionary = {"data": {}, "error": "", "source_version": 0}
 	if text.to_utf8_buffer().size() > MAX_FILE_BYTES:
@@ -100,6 +116,18 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 
 
 # --- Private ---
+
+static func _ru_count(value: int, one: String, few: String, many: String) -> String:
+	var last_digit: int = value % 10
+	var last_two_digits: int = value % 100
+	var noun: String = many
+	if last_two_digits < 11 or last_two_digits > 14:
+		if last_digit == 1:
+			noun = one
+		elif last_digit >= 2 and last_digit <= 4:
+			noun = few
+	return "%d %s" % [value, noun]
+
 
 static func _normalize_profile(data: Dictionary, player_template: PlayerData, campaign_template: CampaignData,
 		items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],

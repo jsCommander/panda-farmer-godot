@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_catalog_tile.gd" id="script"]
-[ext_resource type="PackedScene" path="res://components/ui/ui_check_badge.tscn" id="badge"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/badge/ui_check_badge.tscn" id="badge"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_rarity_frame.tscn" id="rarity"]
 
 [node name="CatalogTile" type="Button"]

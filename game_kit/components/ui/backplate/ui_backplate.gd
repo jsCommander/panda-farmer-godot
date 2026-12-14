@@ -3,7 +3,7 @@ class_name Backplate extends PanelContainer
 
 # --- Constants ---
 
-const STYLE: StyleBoxFlat = preload("res://resources/ui_backplate.tres")
+const STYLE: StyleBoxFlat = preload("res://game_kit/resources/ui_backplate.tres")
 
 # --- Exports ---
 

@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="FontVariation" path="res://resources/fonts/inter_medium.tres" id="font"]
-[ext_resource type="FontVariation" path="res://resources/fonts/caveat_bold.tres" id="heading"]
+[ext_resource type="FontVariation" path="res://game_kit/fonts/inter_medium.tres" id="font"]
+[ext_resource type="FontVariation" path="res://game_kit/fonts/caveat_bold.tres" id="heading"]
 
 [sub_resource type="StyleBoxFlat" id="warning"]
 content_margin_left = 24.0

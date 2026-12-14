@@ -7,6 +7,20 @@
 - Reuse the existing dialog, audio, data-registry and signal-bus infrastructure.
   Do not build parallel managers or add an autoload for scene-local behavior.
 
+## Design UI Around the Player
+
+- Start with what the player needs to know or do on this screen. Show only
+  information that helps them decide, act, or understand the result. Say it once,
+  in plain player-facing language.
+- Make the main action easy to spot. State what a destructive action replaces
+  before asking for confirmation. Show errors next to the action and explain
+  what the player can do next.
+- Use buttons for in-game navigation and actions. Put Back in the bottom
+  action row.
+- Reuse the shared UI kit and theme. Use `ItemList` for a visible list and
+  `OptionButton` for a compact single choice; keep new reusable controls in the
+  kit. Check changed screens in-game with the `stop-ui-slop` review criteria.
+
 ## Find Everything Through Groups
 
 - Find independent entities through groups, not autoload-held node references
