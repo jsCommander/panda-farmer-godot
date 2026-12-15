@@ -11,7 +11,7 @@ const ATTACK_GROWTH: float = 1.05
 # --- Public ---
 
 static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[CampaignLevelData],
-		reward: ItemData, difficulty: int, course: LearningCourse) -> ZoneData:
+		reward: BaseGameData, difficulty: int, course: LearningCourse) -> ZoneData:
 	var zone: ZoneData = template.duplicate()
 	var keeper_template: CampaignLevelData = template.levels.back()
 	zone.levels = []
@@ -33,13 +33,6 @@ static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[Ca
 	_scale_level(keeper, keeper_template.waves, guardian, difficulty, true)
 	zone.levels.append(keeper)
 	return zone
-
-
-static func choose_reward(rewards: Array[ItemData], unlocked: Array[String], rng: RandomNumberGenerator) -> ItemData:
-	var locked: Array[ItemData] = rewards.filter(
-		func(item: ItemData) -> bool: return not unlocked.has(item.id))
-	var choices: Array[ItemData] = rewards if locked.is_empty() else locked
-	return choices[rng.randi_range(0, choices.size() - 1)]
 
 
 static func scale_pet_skill(skill: SkillData, difficulty: int) -> SkillData:

@@ -146,13 +146,22 @@ func _run() -> void:
 			tests.check(story.marker(CampaignData.LIBRARY_KEEPER_ID).state == Constants.LevelState.UNLOCKED,
 				"Clearing the last hall unlocks the Keeper even without gold")
 		)
-		await tests.it("unlocks one shop item without gold after defeating the Keeper and rewinding", func() -> void:
+		await tests.it("unlocks only one hidden reward after defeating the Keeper without gold", func() -> void:
 			var path: String = story.save_fixture()
 			var ratings: Dictionary[String, Constants.LevelState] = {}
 			for level: CampaignLevelData in PD.campaign.all_levels():
 				ratings[level.id] = Constants.LevelState.COMPLETED
 			var balance_before: int = 10000
 			story.prepare_profile(balance_before, ratings)
+			var lunar: SkillData = DR.skills["library_owl"]
+			var solar: SkillData = DR.skills["library_bookmark"]
+			tests.check(not PD.campaign.is_content_unlocked(lunar) and not PD.campaign.is_content_unlocked(solar),
+				"Opening the Library leaves both pets locked")
+			for item: ItemData in CampaignData.LIBRARY_TEMPLATE.equipment_rewards:
+				PD.campaign.unlocked_item_ids.append(item.id)
+			for skill: SkillData in CampaignData.LIBRARY_TEMPLATE.skill_rewards:
+				if skill != lunar and skill != solar:
+					PD.campaign.unlocked_skill_ids.append(skill.id)
 			PD.campaign.library_difficulty = 10
 			var equipped: ItemData = DR.items["library_scythe"]
 			PD.campaign.owned_item_ids.append(equipped.id)
@@ -163,10 +172,12 @@ func _run() -> void:
 			PD.player.skill_slot("basic_attack").skill = attack
 			PD.player.skill_experience[attack.id] = 25
 			var owned_before: Array[String] = PD.campaign.owned_item_ids.duplicate()
+			var owned_skills_before: Array[String] = PD.campaign.owned_skill_ids.duplicate()
 			PD.player.strength = 900
 			PD.player.max_health = 900
 			story.refresh_player()
 			var unlocked_before: Array[String] = PD.campaign.unlocked_item_ids.duplicate()
+			var unlocked_skills_before: Array[String] = PD.campaign.unlocked_skill_ids.duplicate()
 			PD.ensure_library()
 			var first_bosses: Array[String] = PD.campaign.library_boss_ids()
 			for level: CampaignLevelData in PD.campaign.library_zone.levels.slice(0, -1):
@@ -183,14 +194,17 @@ func _run() -> void:
 			tests.check(preview.learning_summary.is_visible_in_tree() and preview.learning_summary.text == preview_topic.description
 				and preview.topic_tags.is_visible_in_tree(),
 				"The Keeper's level card shows the current question format and its tags")
-			var planned: ItemData = keeper_level.reward as ItemData
+			var planned: SkillData = keeper_level.reward as SkillData
+			if not tests.check(planned == lunar or planned == solar, "The Keeper can offer one of the still-locked pets"):
+				return
+			var remaining: SkillData = solar if planned == lunar else lunar
 			var saved_before: Dictionary = SD.read_progress_file(path)
 			var reloaded: PlayerData = DR.player_template.create_state()
 			var restored_campaign: CampaignData = DR.campaign.create_state()
 			restored_campaign.learning_course = PD.campaign.learning_course
 			restored_campaign.restore(saved_before.campaign, DR.items, DR.skills, reloaded, DR.enemies)
 			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == planned
-				and restored_campaign.library_boss_ids() == first_bosses and not unlocked_before.has(planned.id),
+				and restored_campaign.library_boss_ids() == first_bosses and not unlocked_skills_before.has(planned.id),
 				"The cycle's locked reward is already fixed in the saved profile before combat")
 			var legacy_campaign: Dictionary = saved_before.campaign.duplicate(true)
 			legacy_campaign.erase("time_library")
@@ -199,14 +213,15 @@ func _run() -> void:
 					"cleared": first_bosses, "gold": first_bosses})
 			tests.check(restored_campaign.level_state(CampaignData.LIBRARY_KEEPER_ID) == Constants.LevelState.UNLOCKED
 				and restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == planned,
-				"Older saves keep the unlocked Keeper and the same reward when their Library zone is rebuilt")
+				"Older saves keep their hall progress and planned reward")
 			if not tests.check(preview.rewards.is_visible_in_tree() and preview.rewards.get_child_count() == 1,
 					"The Keeper's level card shows one hidden reward"):
 				return
 			var hidden_reward: LevelReward = preview.rewards.get_child(0) as LevelReward
 			tests.check(hidden_reward.artwork.material == LevelReward.CONCEALED
-				and hidden_reward.artwork.texture == planned.texture and hidden_reward.reward_name.text == planned.display_name,
-				"The preview uses the campaign format: a concealed silhouette with the item name")
+				and hidden_reward.artwork.texture == planned.icon_texture and hidden_reward.reward_name.text == planned.display_name,
+				"The Keeper previews a silhouette and name like other campaign rewards")
+			await story.capture("time-library-hidden-reward")
 			await story.play_selected()
 			var battle: BattleLevel = story.battle
 			if not is_instance_valid(battle):
@@ -296,26 +311,30 @@ func _run() -> void:
 				"The Keeper reveals his last line before the rewind")
 			story.capture("time-library-rewind")
 			var saved: Dictionary = SD.read_progress_file(path)
-			var new_unlocks: Array[String] = PD.campaign.unlocked_item_ids.filter(
-				func(id: String) -> bool: return not unlocked_before.has(id))
-			if not tests.check(new_unlocks == [planned.id] and planned.id in saved.campaign.unlocked_item_ids
-					and PD.campaign.owned_item_ids == owned_before and planned.id not in saved.campaign.owned_item_ids
+			var new_unlocks: Array[String] = PD.campaign.unlocked_skill_ids.filter(
+				func(id: String) -> bool: return not unlocked_skills_before.has(id))
+			if not tests.check(new_unlocks == [planned.id] and planned.id in saved.campaign.unlocked_skill_ids
+					and PD.campaign.unlocked_item_ids == unlocked_before and PD.campaign.owned_item_ids == owned_before
+					and PD.campaign.owned_skill_ids == owned_skills_before
 					and PD.player.money == balance_before and saved.campaign.time_library.difficulty == 11,
-					"An ordinary Keeper victory saves exactly one shop unlock and the rewind without granting or charging for the item"):
+					"An ordinary Keeper victory saves exactly one shop unlock without granting or charging for the reward"):
 				return
 			tests.check(saved.campaign.time_library.level_ratings.is_empty()
 				and PD.campaign.library_boss_ids().any(
 				func(id: String) -> bool: return not first_bosses.has(id)), "Rewind resets the island and changes its boss roster")
-			tests.check(not PD.campaign.is_content_unlocked(PD.campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward),
-				"The next cycle selects a different reward while any item is still locked")
+			var reloaded_save: Dictionary = SaveMigration.migrate_save(saved, reloaded, restored_campaign, DR.skills, DR.items, DR.enemies)
+			restored_campaign.restore(reloaded_save.campaign, DR.items, DR.skills, reloaded, DR.enemies)
+			tests.check(restored_campaign.is_content_unlocked(planned) and not restored_campaign.is_content_unlocked(remaining)
+				and restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == remaining,
+				"The earned unlock survives reload and the next cycle offers the remaining reward")
 			await story.click_at(Vector2(100, 100))
 			if not await story.until(func() -> bool:
 				return battle.dialog_manager.current_dialog is BattleResultDialog, "The rewind leads to the standard victory screen"):
 				return
 			var result: BattleResultDialog = battle.dialog_manager.current_dialog as BattleResultDialog
 			tests.check(battle.reward.rating == Constants.LevelState.COMPLETED and result.reward.visible
-				and result.reward.artwork.texture == planned.texture and not result.retry_button.visible,
-				"The victory screen reveals the exact item chosen at the start of the cycle")
+				and result.reward.artwork.texture == planned.icon_texture and result.reward.reward_name.text == planned.display_name
+				and not result.retry_button.visible, "The victory screen reveals the exact pet chosen at the start of the cycle")
 			if not tests.check(result.level_gains.entries.get_child_count() == 2,
 					"Progression lists the equipped item and used skill, without listing the unlocked item as owned"):
 				return
@@ -334,11 +353,22 @@ func _run() -> void:
 			story.map = get_tree().current_scene as WorldMap
 			story.map_ui = story.map.map_ui
 			tests.check(PD.campaign.last_level_id == CampaignData.LIBRARY_ENTRY_ID, "The Keeper sends the panda off the island")
-			await story.buy_item(planned.id)
-			tests.check(PD.campaign.owned_item_ids.has(planned.id)
-				and PD.player.money == balance_before - planned.price
-				and PD.player.equipment_level(planned.id) == 1,
-				"Buying the unlocked item grants it at level one and charges its normal price")
+			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			await story.frames()
+			await story.select_skill(loadout, planned.display_name)
+			if not tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled,
+					"The revealed pet has a purchase button in the shop"):
+				return
+			await story.capture("time-library-revealed-pet-shop")
+			await story.apply_skill(loadout)
+			tests.check(PD.campaign.owned_skill_ids.has(planned.id) and PD.player.is_skill_equipped(planned.id)
+				and PD.player.money == balance_before - planned.price, "Buying the unlocked pet equips it at its normal price")
+			var completed_collection: Dictionary = saved.campaign.duplicate(true)
+			completed_collection.unlocked_skill_ids.append(remaining.id)
+			restored_campaign.restore(completed_collection, DR.items, DR.skills, reloaded, DR.enemies)
+			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == null
+				and restored_campaign.serialize().time_library.keeper_reward_id.is_empty(),
+				"The Keeper has no repeat reward once the whole collection is unlocked")
 		)
 	)
 	await tests.describe("Learning history", func() -> void:

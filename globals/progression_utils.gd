@@ -22,10 +22,9 @@ static func requirement(content: BaseGameData, campaign: CampaignData) -> Dictio
 
 
 static func source_text(content: BaseGameData, campaign: CampaignData) -> String:
-	if content is ItemData and campaign.is_keeper_reward(content.id):
+	if (content is ItemData and campaign.is_keeper_reward(content.id)) \
+			or (content is SkillData and campaign.is_library_shop_reward(content.id)):
 		return "Разрушенная библиотека времени · награда Хранителя"
-	if content is SkillData and campaign.is_library_shop_reward(content.id):
-		return "Разрушенная библиотека времени · магазин"
 	var rule: Dictionary = requirement(content, campaign)
 	if rule.is_empty():
 		return "Доступно с начала путешествия"
@@ -34,10 +33,9 @@ static func source_text(content: BaseGameData, campaign: CampaignData) -> String
 
 
 static func unlock_text(content: BaseGameData, campaign: CampaignData) -> String:
-	if content is ItemData and campaign.is_keeper_reward(content.id):
+	if (content is ItemData and campaign.is_keeper_reward(content.id)) \
+			or (content is SkillData and campaign.is_library_shop_reward(content.id)):
 		return "Победи Хранителя Библиотеки времени."
-	if content is SkillData and campaign.is_library_shop_reward(content.id):
-		return "Победи Хозяина Бездны, чтобы открыть Библиотеку времени."
 	var rule: Dictionary = requirement(content, campaign)
 	if rule.is_empty():
 		return ""

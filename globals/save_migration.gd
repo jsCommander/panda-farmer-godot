@@ -2,7 +2,8 @@ class_name SaveMigration extends RefCounted
 
 # --- Constants ---
 
-const SAVE_VERSION: int = 12
+const LANGUAGE_PROFILES_VERSION: int = 12
+const SAVE_VERSION: int = 13
 ## Historical reward IDs and their individual V10 star thresholds, before item reconciliation.
 const V10_REWARDS: Dictionary[String, Dictionary] = {
 	"forest_adjectives": {"thicket_staff": 2, "warrior_power_strike": 3},
@@ -105,10 +106,11 @@ static func is_current_save(data: Dictionary) -> bool:
 
 static func is_supported_save(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
-	if not ((version is int or version is float) and (version == 10 or version == 11 or version == SAVE_VERSION) \
+	if not ((version is int or version is float) \
+			and (version == 10 or version == 11 or version == LANGUAGE_PROFILES_VERSION or version == SAVE_VERSION) \
 			and data.get("player") is Dictionary and data.get("campaign") is Dictionary):
 		return false
-	if version != SAVE_VERSION:
+	if version < LANGUAGE_PROFILES_VERSION:
 		return true
 	if not data.get("learning_language") is String or data.learning_language.is_empty() \
 			or not data.get("language_profiles") is Dictionary or data.language_profiles.has(data.learning_language):
@@ -126,15 +128,32 @@ static func migrate_save(data: Dictionary, player: PlayerData, campaign: Campaig
 		enemies: Dictionary[String, EnemyData]) -> Dictionary:
 	if not is_supported_save(data):
 		return {}
+	var reset_library: bool = data.version < 13
+	if reset_library:
+		# Use the existing ownership/unlock/slot cleanup with Library rewards excluded.
+		items = items.duplicate()
+		skills = skills.duplicate()
+		for item: ItemData in CampaignData.LIBRARY_TEMPLATE.equipment_rewards:
+			items.erase(item.id)
+		for skill: SkillData in CampaignData.LIBRARY_TEMPLATE.skill_rewards:
+			skills.erase(skill.id)
 	var result: Dictionary = migrate_v10_to_v11(data, campaign, player, skills, items, enemies) \
 		if data.version == 10 else _remove_missing_content(data, player, skills, items, enemies)
 	if data.version != SAVE_VERSION:
 		result.version = SAVE_VERSION
-	result.learning_language = data.learning_language if data.version == SAVE_VERSION else Constants.DEFAULT_LEARNING_LANGUAGE
-	var profiles: Dictionary = data.language_profiles if data.version == SAVE_VERSION else {}
+	var has_language_profiles: bool = data.version >= LANGUAGE_PROFILES_VERSION
+	result.learning_language = data.learning_language if has_language_profiles else Constants.DEFAULT_LEARNING_LANGUAGE
+	var profiles: Dictionary = data.language_profiles if has_language_profiles else {}
 	var cleaned: Dictionary = {}
 	for language_id: String in profiles:
-		cleaned[language_id] = _remove_missing_content(profiles[language_id], player, skills, items, enemies)
+		var profile: Dictionary = _remove_missing_content(profiles[language_id], player, skills, items, enemies)
+		if reset_library:
+			_refund_library_purchases(profiles[language_id].campaign, profile.player, player.money)
+			_reset_library_experience(profile.player)
+		cleaned[language_id] = profile
+	if reset_library:
+		_refund_library_purchases(data.campaign, result.player, player.money)
+		_reset_library_experience(result.player)
 	result.language_profiles = cleaned
 	return result
 
@@ -171,6 +190,33 @@ static func migrate_v10_to_v11(source: Dictionary, campaign: CampaignData, playe
 	return _remove_missing_content(data, player, skills, items, enemies)
 
 # --- Private ---
+
+static func _refund_library_purchases(old_campaign: Dictionary, saved_player: Dictionary, default_money: int) -> void:
+	# Save files record ownership, not the price paid. Refund the catalog price once per owned reward.
+	var owned_items: Variant = old_campaign.get("owned_item_ids")
+	var owned_skills: Variant = old_campaign.get("owned_skill_ids")
+	var refund: int = 0
+	for item: ItemData in CampaignData.LIBRARY_TEMPLATE.equipment_rewards:
+		if owned_items is Array and owned_items.has(item.id):
+			refund += item.price
+	for skill: SkillData in CampaignData.LIBRARY_TEMPLATE.skill_rewards:
+		if owned_skills is Array and owned_skills.has(skill.id):
+			refund += skill.price
+	if refund > 0:
+		var money: int = SaveUtils.safe_int(saved_player.get("money"), default_money, 0, Constants.MAX_MONEY)
+		saved_player.money = CampaignBalance.money_after_reward(money, refund)
+
+
+static func _reset_library_experience(saved_player: Dictionary) -> void:
+	var legacy_library: Dictionary = SaveUtils.dictionary(saved_player.get("time_library"))
+	for state: Dictionary in [saved_player, legacy_library]:
+		var equipment_experience: Dictionary = SaveUtils.dictionary(state.get("equipment_experience"))
+		for item: ItemData in CampaignData.LIBRARY_TEMPLATE.equipment_rewards:
+			equipment_experience.erase(item.id)
+		var skill_experience: Dictionary = SaveUtils.dictionary(state.get("skill_experience"))
+		for skill: SkillData in CampaignData.LIBRARY_TEMPLATE.skill_rewards:
+			skill_experience.erase(skill.id)
+
 
 static func _remove_missing_content(source: Dictionary, player: PlayerData,
 		skills: Dictionary[String, SkillData], items: Dictionary[String, ItemData],

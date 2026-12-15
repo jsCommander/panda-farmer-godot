@@ -75,6 +75,6 @@ static func is_content_unlocked(content: BaseGameData, campaign: CampaignData, o
 	if content is ItemData and campaign.is_keeper_reward(content.id):
 		return owned or campaign.unlocked_item_ids.has(content.id)
 	if content is SkillData and campaign.is_library_shop_reward(content.id):
-		return owned or campaign.is_library_available()
+		return owned or campaign.unlocked_skill_ids.has(content.id)
 	var rule: Dictionary = ProgressionUtils.requirement(content, campaign)
 	return owned or rule.is_empty() or campaign.level_ratings.get(rule.level.id, Constants.LevelState.UNLOCKED) >= rule.rating

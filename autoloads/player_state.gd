@@ -251,7 +251,7 @@ func selected_level() -> CampaignLevelData:
 
 
 func ensure_library() -> void:
-	if campaign.ensure_library(player.question_progress, DR.items):
+	if campaign.ensure_library(player.question_progress):
 		_commit()
 
 
@@ -283,9 +283,9 @@ func complete_battle(battle: BattleLevel, level_id: String, skill_uses: Dictiona
 		_apply_skill_experience(skill_uses)
 	campaign.record_level_result(level_id, battle.reward.rating)
 	if battle.state == Constants.BattleState.VICTORY and level_id == CampaignData.LIBRARY_KEEPER_ID:
-		campaign.finish_library_cycle(player.question_progress, DR.items)
+		campaign.finish_library_cycle(player.question_progress)
 	elif level_id == CampaignData.LIBRARY_ENTRY_ID:
-		campaign.ensure_library(player.question_progress, DR.items)
+		campaign.ensure_library(player.question_progress)
 	campaign.refresh_unlocks(DR.items, DR.skills)
 	_commit(true)
 	return true

@@ -32,11 +32,11 @@ func _ready() -> void:
 # --- Private ---
 
 func _run() -> void:
-	_check(SaveMigration.SAVE_VERSION == 12, "All supported save formats converge on the language-slot format")
 	SD.music_volume = 0.35
 	SD.sfx_volume = 0.65
 	_test_v10_migration()
 	_test_removed_content_migration()
+	_test_library_reward_migration()
 	await _test_map_after_migration()
 	_test_backup_boundary()
 	_test_periodic_archives()
@@ -142,6 +142,60 @@ func _test_removed_content_migration() -> void:
 	PD._restore_saved_state()
 	_check(PD.serialize() == current and FileAccess.get_file_as_string(path + ".bak") == original,
 		"A second launch does not resurrect removed content or replace the migration backup")
+
+
+func _test_library_reward_migration() -> void:
+	var path: String = _fixture()
+	var legacy: Dictionary = _progress(12)
+	var item_id: String = "library_crown"
+	var skill_id: String = "library_paladin_attack"
+	var pet_id: String = "library_owl"
+	var refund: int = DR.items[item_id].price + DR.skills[skill_id].price
+	legacy.campaign.owned_item_ids.append_array([item_id, item_id])
+	legacy.campaign.unlocked_item_ids.append(item_id)
+	legacy.campaign.owned_skill_ids.append(skill_id)
+	legacy.campaign.unlocked_skill_ids.append_array([skill_id, pet_id])
+	legacy.player.equipment_slots = [{"slot_id": "head", "item_id": item_id}, {"slot_id": "hand", "item_id": "rootbreaker"}]
+	legacy.player.skill_slots = [{"slot_id": "basic_attack", "skill_id": skill_id}, {"slot_id": "attack", "skill_id": "mage_fireball"}]
+	legacy.player.equipment_experience = {item_id: 7}
+	legacy.player.skill_experience = {skill_id: 25}
+	var other_course: Dictionary = {"player": legacy.player.duplicate(true), "campaign": legacy.campaign.duplicate(true)}
+	other_course.player.money = 317
+	other_course.campaign.owned_skill_ids.append(pet_id)
+	other_course.player.skill_slots.append({"slot_id": "tactic", "skill_id": pet_id})
+	other_course.campaign.time_library = {"difficulty": 7, "level_ratings": {"time_library_hall_1": Constants.LevelState.COMPLETED}}
+	legacy.language_profiles = {"ka": other_course}
+	_write(path, legacy)
+	var original: String = FileAccess.get_file_as_string(path)
+	PD._restore_saved_state()
+	var migrated: Dictionary = SD.read_progress_file(path)
+	_check(SaveMigration.is_current_save(migrated) and FileAccess.get_file_as_string(path + ".bak") == original,
+		"V12 is rewritten as V13 and the original file remains available as a backup")
+	_check(not PD.campaign.owned_item_ids.has(item_id) and not PD.campaign.is_content_unlocked(DR.items[item_id])
+		and not PD.campaign.owned_skill_ids.has(skill_id) and not PD.campaign.is_content_unlocked(DR.skills[skill_id])
+		and not PD.campaign.is_content_unlocked(DR.skills[pet_id])
+		and PD.player.equipment_slot("head").item_id.is_empty() and not PD.player.is_skill_equipped(skill_id)
+		and not PD.player.equipment_experience.has(item_id) and not PD.player.skill_experience.has(skill_id),
+		"V13 closes previously unlocked Library rewards and removes their purchases, assignments and experience")
+	_check(PD.player.money == legacy.player.money + refund and PD.player.equipment_slot("hand").item_id == "rootbreaker"
+		and PD.player.skill_slot("attack").skill.id == "mage_fireball"
+		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD,
+		"V13 refunds the purchased Library gear and skill once, excluding the unbought pet and other purchases")
+	var archived: Dictionary = migrated.language_profiles.ka
+	_check(archived.player.money == 317 + refund + DR.skills[pet_id].price and archived.campaign.time_library.difficulty == 7
+		and archived.campaign.time_library.level_ratings.time_library_hall_1 == Constants.LevelState.COMPLETED,
+		"V13 refunds the purchased pet to the inactive course's wallet and keeps its cleared halls and difficulty")
+	_check(not item_id in archived.campaign.owned_item_ids and not pet_id in archived.campaign.unlocked_skill_ids
+		and not pet_id in archived.campaign.owned_skill_ids
+		and SaveUtils.slot_assignments(archived.player.equipment_slots, "item_id").get("head") == ""
+		and SaveUtils.slot_assignments(archived.player.skill_slots, "skill_id").get("basic_attack") == ""
+		and SaveUtils.slot_assignments(archived.player.skill_slots, "skill_id").get("tactic") == ""
+		and archived.player.equipment_experience.is_empty() and archived.player.skill_experience.is_empty(),
+		"V13 also resets Library rewards and their assignments and experience in the inactive course")
+	var current_file: String = FileAccess.get_file_as_string(path)
+	PD._restore_saved_state()
+	_check(FileAccess.get_file_as_string(path) == current_file and PD.player.money == legacy.player.money + refund,
+		"Reloading V13 leaves the refunded wallet intact without paying again")
 
 
 func _test_backup_boundary() -> void:

@@ -60,7 +60,7 @@ func _run() -> void:
 			attack.id = "current_attack"
 			attack.slot = player.skill_slot("attack")
 			var skills: Dictionary[String, SkillData] = {current.id: current, attack.id: attack}
-			for version: int in [10, 11, SaveMigration.SAVE_VERSION]:
+			for version: int in [10, 11, SaveMigration.LANGUAGE_PROFILES_VERSION, SaveMigration.SAVE_VERSION]:
 				var source: Dictionary = {"version": version, "player": {"money": 321, "skill_slots": [
 					{"slot_id": "tactic", "skill_id": "retired_pet"}, {"slot_id": "attack", "skill_id": attack.id},
 					{"slot_id": "basic_attack", "skill_id": "retired_attack"}, {"slot_id": "ultimate", "skill_id": "retired_ultimate"}],
@@ -70,7 +70,7 @@ func _run() -> void:
 					"unlocked_skill_ids": ["retired_pet", "retired_unbought_skill", "retired_attack", "retired_ultimate", current.id, attack.id],
 					"visited_zone_ids": ["forest"], "last_level_id": "forest_verbs"}}
 				var before: Dictionary = source.duplicate(true)
-				if version == SaveMigration.SAVE_VERSION:
+				if version >= SaveMigration.LANGUAGE_PROFILES_VERSION:
 					source.learning_language = "en"
 					source.language_profiles = {}
 					before = source.duplicate(true)
@@ -656,7 +656,12 @@ func _run() -> void:
 			tests.check(prepared.error.is_empty() and prepared.data == migrated
 				and prepared.data.player.money == 123 and prepared.data.language_profiles.ka.player.money == 17,
 				"JSON export and import preserve both wallets and independent answer counters in one file")
-			var corrupt: Dictionary = migrated.duplicate(true)
+			var v12: Dictionary = migrated.duplicate(true)
+			v12.version = 12
+			prepared = SaveUtils.prepare_import(v12, player, campaign, {}, {}, {}, courses)
+			tests.check(prepared.error.is_empty() and prepared.source_version == 12 and prepared.data == migrated,
+				"Import upgrades V12 with both language profiles intact")
+			var corrupt: Dictionary = v12.duplicate(true)
 			corrupt.language_profiles.ka.player.money = -1
 			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, {}, courses).error.is_empty(),
 				"A corrupt inactive slot cannot silently replace the player's multi-language save")

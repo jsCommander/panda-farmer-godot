@@ -82,7 +82,7 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 	if not _valid_structure(data):
 		result.error = "Сохранение повреждено. Выберите другую копию файла."
 		return result
-	var profiles: Dictionary = data.language_profiles if data.version == SaveMigration.SAVE_VERSION else {}
+	var profiles: Dictionary = data.language_profiles if data.version >= SaveMigration.LANGUAGE_PROFILES_VERSION else {}
 	for id: String in profiles:
 		var profile: Dictionary = profiles[id]
 		profile = {"version": SaveMigration.SAVE_VERSION, "player": profile.player, "campaign": profile.campaign}
