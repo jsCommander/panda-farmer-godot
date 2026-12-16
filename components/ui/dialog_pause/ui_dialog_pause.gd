@@ -64,6 +64,7 @@ func set_data(data: Dictionary) -> void:
 	map_button.visible = data.get("in_battle", true)
 	language_button.visible = not data.get("in_battle", true)
 	saves_button.visible = not data.get("in_battle", true)
+	exit_button.visible = data.get("allow_exit", true)
 	title.text = "Пауза" if data.get("in_battle", true) else "Настройки"
 
 

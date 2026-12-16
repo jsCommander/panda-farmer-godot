@@ -56,6 +56,18 @@ func configure(battle: BattleLevel) -> void:
 			card.configure(rule.skill, rule, battle.charges[card.slot], battle.can_use_skill(card.slot))
 
 
+func configure_shared_charge(slots: Array[SkillSlotData], charge: int, usable: Array[bool],
+		display_order: Array[int]) -> void:
+	for index: int in CARD_DISPLAY_ORDER.size():
+		var card: BattleSkillCard = cards[CARD_DISPLAY_ORDER[index]]
+		card.visible = index < display_order.size()
+		if card.visible:
+			var slot: int = display_order[index]
+			card.slot = slot
+			var rule: SkillSlotData = slots[slot]
+			card.configure(rule.skill, rule, charge, usable[slot])
+
+
 func lock(charges: Array[int]) -> void:
 	for card: BattleSkillCard in cards:
 		card.z_index = CARD_DISPLAY_ORDER.find(cards.find(card))

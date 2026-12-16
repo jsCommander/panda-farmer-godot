@@ -1,5 +1,9 @@
 class_name BattleUI extends LevelUI
 
+# --- Exports ---
+
+@export var standalone: bool = false
+
 # --- @onready ---
 
 # Only actionable learning content and a compact player status stay on the battlefield.
@@ -20,6 +24,9 @@ var panda_data: PandaStatusData = PandaStatusData.new()
 
 func _ready() -> void:
 	super._ready()
+	if standalone:
+		return
+	answers.connect_campaign()
 	panda_status.data = panda_data
 	SB.player_changed.connect(_on_player_changed)
 	SB.battle_started.connect(_on_battle_started)
@@ -69,9 +76,7 @@ func _on_battle_started() -> void:
 
 
 func _on_question_changed(battle: BattleLevel) -> void:
-	prompt_label.text = battle.question.text
-	var length: int = prompt_label.text.length()
-	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
+	set_prompt(battle.question.text)
 
 
 func _on_battle_changed(battle: BattleLevel) -> void:
@@ -93,6 +98,14 @@ func _on_combat_started(result: BattleSimulationResult) -> void:
 
 func _on_skill_presented(slot: int) -> void:
 	skill_hand.flash(slot)
+
+
+# --- Public ---
+
+func set_prompt(text: String) -> void:
+	prompt_label.text = text
+	var length: int = text.length()
+	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
 
 
 # --- Private ---
