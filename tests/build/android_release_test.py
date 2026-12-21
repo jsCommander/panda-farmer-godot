@@ -251,7 +251,7 @@ class AndroidReleaseTest(unittest.TestCase):
         godot.write_text('''#!/usr/bin/env python3
 import json, os, pathlib, sys
 args = sys.argv[1:]
-assert pathlib.Path.cwd() == pathlib.Path(os.environ["FIXTURE_PROJECT"]), "Build from the project root"
+assert pathlib.Path.cwd() == pathlib.Path(args[args.index("--path") + 1]), "Build from the selected project"
 with open(os.environ["FIXTURE_COMMANDS"], "a") as output:
     output.write(json.dumps(args) + "\\n")
 if "--export-release" in args or "--export-debug" in args:
@@ -265,18 +265,25 @@ if os.environ.get("FIXTURE_DIAGNOSTIC") and "--import" in args:
 ''')
         godot.chmod(0o755)
         env: dict[str, str] = dict(os.environ, GODOT_BIN=str(godot), FIXTURE_COMMANDS=str(self.directory / "commands.jsonl"),
-                                   FIXTURE_PROJECT=str(self.root), GODOT_EDITOR_SETTINGS_FILE=str(settings),
+                                   GODOT_EDITOR_SETTINGS_FILE=str(settings),
                                    JAVA_HOME="/fixture/jdk", ANDROID_HOME="/fixture/sdk",
                                    ANDROID_RELEASE_KEY=release.encode_signing_key(b"release key", "release", "fixture-secret"),
                                    ANDROID_DEBUG_KEY=release.encode_signing_key(b"debug key", "debug", "fixture-secret"))
         if diagnostic:
             env["FIXTURE_DIAGNOSTIC"] = "1"
+
+        def stage_shell(root: Path, target: Path) -> None:
+            target.mkdir()
+            (target / "project.godot").write_text('[gui]\ntheme/custom="res://ui_theme.tres"\n')
+
         with patch.object(release, "load_android_environment", return_value=(env, Path("/fixture/sdk/build-tools/36/aapt"))), \
                 patch.object(release, "signing_certificate", return_value="AABB"), \
+                patch.object(release, "prepare_shell", side_effect=stage_shell) as stage, \
                 patch.object(release, "verify_apk", side_effect=RuntimeError("Rejected APK") if rejected_apk else None) as verify, \
                 patch("sys.stdout", new_callable=io.StringIO):
             output: Path = release.build("debug" if debug else "release", self.root)
         self.export_environment: dict[str, str] = verify.call_args.args[4]
+        self.assertEqual(stage.call_count, 0 if debug else 1)
         self.assertEqual(verify.call_args.args[5], "debug" if debug else "release")
         self.assertIn("interface/editor/fixture = true", settings.read_text())
         self.assertNotIn("fixture-secret", settings.read_text())

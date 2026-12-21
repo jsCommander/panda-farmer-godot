@@ -33,7 +33,7 @@ func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int,
 	rarity_frame.configure(skill.rarity, known)
 	icon.material = null if known else CatalogTile.CONCEALED
 	title.text = skill.display_name
-	var summoning: bool = skill.pet != null
+	var summoning: bool = skill.has_pet()
 	description.text = ""
 	if known and (summoning or show_description):
 		description.text = skill.description

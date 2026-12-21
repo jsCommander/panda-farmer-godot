@@ -6,11 +6,6 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill/time_library/library_owl_action.tres" id="action"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/common/summoning_empowered_magic.tres" id="empower"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/lunar_neon.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/lunar_neon_form_2.png" id="art2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/lunar_neon_form_3.png" id="art3"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="spark"]
 
 [sub_resource type="Resource" id="form1"]
 script = ExtResource("actor")
@@ -23,9 +18,9 @@ magic = 5
 physical_defense = 2
 magic_defense = 2
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
-arrival_particle = ExtResource("spark")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/time_library/lunar_neon.png"
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 skills = Array[ExtResource("skill")]([ExtResource("action")])
 
 [sub_resource type="Resource" id="form2"]
@@ -39,9 +34,9 @@ magic = 7
 physical_defense = 3
 magic_defense = 3
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art2")
-arrival_particle = ExtResource("spark")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/time_library/lunar_neon_form_2.png"
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 skills = Array[ExtResource("skill")]([ExtResource("action")])
 
 [sub_resource type="Resource" id="form3"]
@@ -55,9 +50,9 @@ magic = 9
 physical_defense = 4
 magic_defense = 4
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art3")
-arrival_particle = ExtResource("spark")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/time_library/lunar_neon_form_3.png"
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 skills = Array[ExtResource("skill")]([ExtResource("action")])
 
 [resource]

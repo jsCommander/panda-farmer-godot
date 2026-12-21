@@ -14,13 +14,25 @@ static func safe_int(value: Variant, fallback: int, minimum: int, maximum: int) 
 	return fallback
 
 
-static func known_ids(value: Variant, valid_ids: Array) -> Array[String]:
+## valid_ids может быть списком ID или словарём, индексированным по ID.
+static func known_ids(value: Variant, valid_ids: Variant) -> Array[String]:
 	var result: Array[String] = []
 	if value is Array:
 		for id: Variant in value:
 			if id is String and valid_ids.has(id) and not result.has(id):
 				result.append(id)
 	return result
+
+
+static func known_skill_ids(value: Variant, skills: Dictionary) -> Array[String]:
+	return known_ids(value, skills).filter(func(id: String) -> bool: return has_player_skill(skills, id))
+
+
+static func has_player_skill(skills: Dictionary, id: String) -> bool:
+	var entry: Variant = skills.get(id)
+	if entry is String:
+		return true # Индекс путей включает только навыки игрока.
+	return entry is SkillData and entry.is_equippable()
 
 
 static func slot_assignments(value: Variant, key: String) -> Dictionary[String, String]:
@@ -72,8 +84,7 @@ static func parse_json(text: String) -> Dictionary:
 
 
 static func prepare_import(data: Dictionary, player_template: PlayerData, campaign_template: CampaignData,
-		items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],
-		enemies: Dictionary[String, EnemyData], courses: Dictionary[String, LearningCourse] = {}) -> Dictionary:
+		items: Dictionary, skills: Dictionary, enemy_ids: Array[String], courses: Dictionary = {}) -> Dictionary:
 	var result: Dictionary = {"data": {}, "error": "", "source_version": 0}
 	if not SaveMigration.is_supported_save(data):
 		result.error = "Это сохранение не поддерживается. Проверьте файл или обновите игру."
@@ -89,7 +100,7 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 		if not _valid_structure(profile):
 			result.error = "Повреждены данные языковых прохождений."
 			return result
-	var migrated: Dictionary = SaveMigration.migrate_save(data, player_template, campaign_template, skills, items, enemies)
+	var migrated: Dictionary = SaveMigration.migrate_save(data, player_template, campaign_template, skills, items, enemy_ids)
 	var language_id: String = migrated.learning_language
 	var language_ids: Array[String] = []
 	language_ids.assign(migrated.language_profiles.keys())
@@ -98,14 +109,16 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 		if not courses.has(id) and id != Constants.DEFAULT_LEARNING_LANGUAGE:
 			result.error = "В сохранении есть язык, который не поддерживается этой версией игры."
 			return result
-	var active: Dictionary = _normalize_profile(migrated, player_template, campaign_template, items, skills, enemies, courses.get(language_id))
+	var course: LearningCourse = GameContentCatalog.resolve(courses, language_id) as LearningCourse
+	var active: Dictionary = _normalize_profile(migrated, player_template, campaign_template, items, skills, enemy_ids, course)
 	if not active.error.is_empty():
 		result.error = active.error
 		return result
 	var normalized: Dictionary = {}
 	for id: String in migrated.language_profiles:
+		course = GameContentCatalog.resolve(courses, id) as LearningCourse
 		var profile: Dictionary = _normalize_profile(migrated.language_profiles[id], player_template, campaign_template,
-			items, skills, enemies, courses.get(id))
+			items, skills, enemy_ids, course)
 		if not profile.error.is_empty():
 			result.error = profile.error
 			return result
@@ -130,15 +143,14 @@ static func _ru_count(value: int, one: String, few: String, many: String) -> Str
 
 
 static func _normalize_profile(data: Dictionary, player_template: PlayerData, campaign_template: CampaignData,
-		items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],
-		enemies: Dictionary[String, EnemyData], course: LearningCourse) -> Dictionary:
+		items: Dictionary, skills: Dictionary, enemy_ids: Array[String], course: LearningCourse) -> Dictionary:
 	var player: PlayerData = player_template.create_state()
 	var campaign: CampaignData = campaign_template.create_state()
 	if course != null:
 		campaign.learning_course = course
 	if data.campaign.get("id", campaign.id) != campaign.id:
 		return {"data": {}, "error": "Это сохранение другой кампании."}
-	campaign.restore(data.campaign, items, skills, player, enemies, dictionary(data.player.get("time_library")))
+	campaign.restore(data.campaign, items, skills, player, enemy_ids, dictionary(data.player.get("time_library")))
 	player.restore(data.player, campaign, items, skills)
 	return {"data": {"player": player.serialize(), "campaign": campaign.serialize()}, "error": ""}
 

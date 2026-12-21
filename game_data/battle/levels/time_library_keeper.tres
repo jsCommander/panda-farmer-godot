@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleContent" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_content.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/time_library.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/time_library_keeper.tres" id="first"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/time_library_keeper_2.tres" id="second"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/time_library_keeper_3.tres" id="third"]
+
+[resource]
+script = ExtResource("content")
+background_texture = ExtResource("background")
+waves = Array[ExtResource("wave")]([ExtResource("first"), ExtResource("second"), ExtResource("third")])

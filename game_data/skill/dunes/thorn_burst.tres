@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/thorns.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/thorn.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dunes/thorn_burst_hit.tres" id="effect_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dunes/thorn_armor.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
@@ -14,12 +11,12 @@ script = ExtResource("data")
 id = "dunes_thorn_burst"
 display_name = "Веер шипов"
 description = "Шипы разлетаются веером и ослабляют защиту отряда."
-icon_texture = ExtResource("icon")
+icon_texture_path = "res://assets/battle/icons/skills/cards/dunes/thorns.png"
 effect_type = 8
 ranged = true
 effects = Array[ExtResource("effect")]([ExtResource("effect_0"), ExtResource("effect_1")])
-hit_scene = ExtResource("scene")
-hit_texture = ExtResource("particle")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/thorn.png"
 rarity = 4
 archetypes = Array[int]([1])
 slot = ExtResource("slot")

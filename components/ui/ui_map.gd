@@ -10,6 +10,8 @@ signal zoom_requested(direction: int)
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var panda_status: PandaStatus = %PandaStatus
 @onready var shop_button: Button = %ShopButton
 @onready var codex_button: Button = %CodexButton

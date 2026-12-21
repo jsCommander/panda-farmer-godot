@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_0m22o"]
-[ext_resource type="Texture2D" path="res://assets/images/items/space/meteor_hammer.png" id="2_c2b1v"]
 
 [resource]
 script = ExtResource("1_0m22o")
@@ -10,7 +9,7 @@ rarity = 1
 archetypes = Array[int]([0, 1])
 description = "Кусок метеорита на рукояти — веский довод в любом споре. Повышает силу обычных ударов и физических навыков."
 slot = 1
-texture = ExtResource("2_c2b1v")
+texture_path = "res://assets/images/items/space/meteor_hammer.png"
 offset = Vector2(48, 13.5)
 item_scale = Vector2(0.56, 0.56)
 rotation_degrees = -2.86328

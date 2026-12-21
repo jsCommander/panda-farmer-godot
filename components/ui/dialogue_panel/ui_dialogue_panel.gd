@@ -19,6 +19,7 @@ class Line:
 
 # --- @onready ---
 
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var heading: Label = %Heading
 @onready var message: RichTextLabel = %Message
 @onready var medallion: Panel = %Medallion

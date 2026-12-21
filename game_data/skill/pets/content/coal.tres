@@ -3,18 +3,13 @@
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/coal_bolt.tres" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/coal.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/form_2.png" id="art_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/form_3.png" id="art_3"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="arrival"]
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("arrival")
+arrival_particle_path = "res://assets/battle/effects/particles/flame.png"
 id = "lava_coal_pet_actor"
 display_name = "Уголёк"
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/lava/coal.png"
 max_health = 18
 strength = 1
 magic = 3
@@ -23,11 +18,11 @@ magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 [sub_resource type="Resource" id="form_2"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("arrival")
+arrival_particle_path = "res://assets/battle/effects/particles/flame.png"
 id = "lava_coal_pet_form_2"
 display_name = "Базальтовый страж"
-rig_scene = ExtResource("rig")
-texture = ExtResource("art_2")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/lava/form_2.png"
 max_health = 20
 strength = 1
 magic = 4
@@ -37,11 +32,11 @@ skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("arrival")
+arrival_particle_path = "res://assets/battle/effects/particles/flame.png"
 id = "lava_coal_pet_form_3"
 display_name = "Обсидиановый страж"
-rig_scene = ExtResource("rig")
-texture = ExtResource("art_3")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/lava/form_3.png"
 max_health = 24
 strength = 1
 magic = 5

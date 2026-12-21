@@ -78,15 +78,15 @@ func is_library_available() -> bool:
 
 
 func is_keeper_reward(item_id: String) -> bool:
-	return LIBRARY_TEMPLATE.equipment_rewards.any(func(item: ItemData) -> bool: return item.id == item_id)
+	return LIBRARY_TEMPLATE.equipment_reward_ids.has(item_id)
 
 
 func is_library_shop_reward(skill_id: String) -> bool:
-	return LIBRARY_TEMPLATE.skill_rewards.any(func(card: SkillData) -> bool: return card.id == skill_id)
+	return LIBRARY_TEMPLATE.skill_reward_ids.has(skill_id)
 
 
 func scale_library_pet(skill: SkillData) -> SkillData:
-	if library_difficulty <= 1 or skill.pet == null or not is_library_shop_reward(skill.id):
+	if library_difficulty <= 1 or not skill.has_pet() or not is_library_shop_reward(skill.id):
 		return skill
 	return LIBRARY_GENERATOR.scale_pet_skill(skill, library_difficulty)
 
@@ -107,26 +107,23 @@ func review_zone_for_hall(level: CampaignLevelData) -> ZoneData:
 	return zone_for_level(_library_bosses[index].id)
 
 
-func ensure_library(progress: Dictionary[String, QuestionProgress]) -> bool:
+func ensure_library(progress: Dictionary[String, QuestionProgress], items: Dictionary, skills: Dictionary) -> bool:
 	if library_zone != null or not is_library_available():
 		return false
 	var source_zones: Array[ZoneData] = _library_source_zones()
 	if source_zones.size() < LIBRARY_GENERATOR.HALL_COUNT:
 		return false
-	_generate_library(source_zones, progress)
+	_generate_library(source_zones, progress, items, skills)
 	return true
 
 
-func finish_library_cycle(progress: Dictionary[String, QuestionProgress]) -> void:
+func finish_library_cycle(progress: Dictionary[String, QuestionProgress], items: Dictionary, skills: Dictionary) -> void:
 	assert(library_zone != null, "A Library cycle must exist before it can rewind.")
 	var keeper: CampaignLevelData = library_zone.levels.back()
 	assert(keeper.id == LIBRARY_KEEPER_ID, "The generated Library must end with the Keeper.")
-	var reward: BaseGameData = keeper.reward
-	if reward != null and not is_content_unlocked(reward):
-		var unlocks: Array[String] = unlocked_item_ids if reward is ItemData else unlocked_skill_ids
-		unlocks.append(reward.id)
+	unlock_reward(keeper.reward)
 	library_difficulty = mini(library_difficulty + 1, Constants.MAX_PROGRESSION_COUNTER)
-	_generate_library(_library_source_zones(), progress)
+	_generate_library(_library_source_zones(), progress, items, skills)
 	last_level_id = LIBRARY_ENTRY_ID
 
 
@@ -186,31 +183,26 @@ func create_state() -> CampaignData:
 	return result
 
 
-func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData],
-		player: PlayerData, enemies: Dictionary[String, EnemyData], legacy_library: Dictionary = {}) -> void:
+func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
+		player: PlayerData, enemy_ids: Array[String], legacy_library: Dictionary = {}) -> void:
 	var zone_ids: Array[String] = []
 	for zone: ZoneData in zones:
 		zone_ids.append(zone.id)
-	var skill_ids: Array[String] = []
-	for skill: SkillData in skills.values():
-		if skill.slot != null or skill.ordinary_attack:
-			skill_ids.append(skill.id)
-	encountered_enemy_ids = SaveUtils.known_ids(data.get("encountered_enemy_ids", encountered_enemy_ids), enemies.keys())
-	unlocked_item_ids = SaveUtils.known_ids(data.get("unlocked_item_ids", unlocked_item_ids), items.keys())
-	owned_item_ids = SaveUtils.known_ids(data.get("owned_item_ids", owned_item_ids), items.keys())
-	unlocked_skill_ids = SaveUtils.known_ids(data.get("unlocked_skill_ids", unlocked_skill_ids), skill_ids)
-	owned_skill_ids = SaveUtils.known_ids(data.get("owned_skill_ids", owned_skill_ids), skill_ids)
+	encountered_enemy_ids = SaveUtils.known_ids(data.get("encountered_enemy_ids", encountered_enemy_ids), enemy_ids)
+	unlocked_item_ids = SaveUtils.known_ids(data.get("unlocked_item_ids", unlocked_item_ids), items)
+	owned_item_ids = SaveUtils.known_ids(data.get("owned_item_ids", owned_item_ids), items)
+	unlocked_skill_ids = SaveUtils.known_skill_ids(data.get("unlocked_skill_ids", unlocked_skill_ids), skills)
+	owned_skill_ids = SaveUtils.known_skill_ids(data.get("owned_skill_ids", owned_skill_ids), skills)
 	for slot: EquipmentSlotData in player.equipment_slots:
-		if items.has(slot.item_id) and items[slot.item_id].slot == slot.kind and not owned_item_ids.has(slot.item_id):
+		var item: ItemData = GameContentCatalog.resolve(items, slot.item_id) as ItemData
+		if item != null and item.slot == slot.kind and not owned_item_ids.has(slot.item_id):
 			owned_item_ids.append(slot.item_id)
 	for slot: SkillSlotData in player.skill_slots:
-		if slot.skill != null and slot.accepts(slot.skill) and not owned_skill_ids.has(slot.skill.id):
+		if slot.skill == null or not slot.accepts(slot.skill):
+			continue
+		unlock_reward(slot.skill)
+		if not owned_skill_ids.has(slot.skill.id):
 			owned_skill_ids.append(slot.skill.id)
-	for skill: SkillData in skills.values():
-		if not is_library_shop_reward(skill.id) and (skill.ordinary_attack or skill.slot != null) \
-				and ProgressionUtils.requirement(skill, self).is_empty() \
-				and not owned_skill_ids.has(skill.id):
-			owned_skill_ids.append(skill.id)
 	var defaults: Dictionary[String, Constants.LevelState] = level_ratings.duplicate()
 	var ratings: Dictionary = SaveUtils.dictionary(data.get("level_ratings", defaults))
 	level_ratings.clear()
@@ -218,12 +210,11 @@ func restore(data: Dictionary, items: Dictionary[String, ItemData], skills: Dict
 		level_ratings[level.id] = SaveUtils.safe_int(ratings.get(level.id),
 			defaults.get(level.id, Constants.LevelState.UNLOCKED),
 			Constants.LevelState.UNLOCKED, Constants.LevelState.GOLD) as Constants.LevelState
-	_restore_library(SaveUtils.dictionary(data.get("time_library", legacy_library)))
+	_restore_library(SaveUtils.dictionary(data.get("time_library", legacy_library)), items, skills)
 	var visitable_zones: Array[String] = zone_ids.duplicate()
 	if library_zone != null:
 		visitable_zones.append(library_zone.id)
 	visited_zone_ids = SaveUtils.known_ids(data.get("visited_zone_ids", visited_zone_ids), visitable_zones)
-	refresh_unlocks(items, skills)
 	# Optional in older saves: only newly earned unlocks need a presentation.
 	pending_zone_reveal_ids = SaveUtils.known_ids(data.get("pending_zone_reveal_ids", []), zone_ids)
 	pending_zone_reveal_ids = pending_zone_reveal_ids.filter(func(zone_id: String) -> bool:
@@ -248,9 +239,8 @@ func serialize() -> Dictionary:
 			if ratings.has(level.id):
 				library_ratings[level.id] = ratings[level.id]
 				ratings.erase(level.id)
-		var reward: BaseGameData = library_zone.levels.back().reward
 		data["time_library"] = {"difficulty": library_difficulty, "bosses": library_boss_ids(),
-			"keeper_reward_id": reward.id if reward != null else "", "level_ratings": library_ratings}
+			"keeper_reward_id": library_zone.levels.back().reward_id, "level_ratings": library_ratings}
 	return data
 
 
@@ -267,22 +257,19 @@ func record_level_result(level_id: String, rating: Constants.LevelState) -> void
 			pending_zone_reveal_ids.append(zones[index].id)
 
 
-func refresh_unlocks(items: Dictionary[String, ItemData], skills: Dictionary[String, SkillData]) -> void:
-	for item: ItemData in items.values():
-		if CampaignBalance.is_content_unlocked(item, self, owned_item_ids.has(item.id)) and not unlocked_item_ids.has(item.id):
-			unlocked_item_ids.append(item.id)
-	for skill: SkillData in skills.values():
-		if skill.slot == null and not skill.ordinary_attack:
-			continue
-		if CampaignBalance.is_content_unlocked(skill, self, owned_skill_ids.has(skill.id)) and not unlocked_skill_ids.has(skill.id):
-			unlocked_skill_ids.append(skill.id)
+func unlock_reward(reward: BaseGameData) -> void:
+	if reward == null:
+		return
+	var unlocks: Array[String] = unlocked_item_ids if reward is ItemData else unlocked_skill_ids
+	if not unlocks.has(reward.id):
+		unlocks.append(reward.id)
 
 
 func is_content_unlocked(content: BaseGameData) -> bool:
 	if content is ItemData:
-		return unlocked_item_ids.has(content.id)
+		return unlocked_item_ids.has(content.id) or owned_item_ids.has(content.id)
 	if content is SkillData:
-		return unlocked_skill_ids.has(content.id)
+		return unlocked_skill_ids.has(content.id) or owned_skill_ids.has(content.id)
 	return false
 
 
@@ -324,33 +311,36 @@ func _library_source_zones() -> Array[ZoneData]:
 	return zones.filter(func(zone: ZoneData) -> bool: return is_zone_completed(zone) and has_zone_lessons(zone))
 
 
-func _generate_library(source_zones: Array[ZoneData], progress: Dictionary[String, QuestionProgress]) -> void:
+func _generate_library(source_zones: Array[ZoneData], progress: Dictionary[String, QuestionProgress],
+		items: Dictionary, skills: Dictionary) -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
 	_library_bosses = LIBRARY_GENERATOR.draw_bosses(
 		source_zones, learning_course, progress, rng, library_boss_ids())
-	var reward: BaseGameData = _choose_keeper_reward(rng)
+	var reward: BaseGameData = _choose_keeper_reward(rng, items, skills)
 	library_zone = LIBRARY_GENERATOR.build_zone(LIBRARY_TEMPLATE, LIBRARY_GUARDIAN, _library_bosses, reward,
 		library_difficulty, learning_course)
 	for level: CampaignLevelData in library_zone.levels:
 		level_ratings.erase(level.id)
 
 
-func _choose_keeper_reward(rng: RandomNumberGenerator, saved_id: String = "") -> BaseGameData:
-	var locked: Array[BaseGameData] = []
-	for item: ItemData in LIBRARY_TEMPLATE.equipment_rewards:
-		if not CampaignBalance.is_content_unlocked(item, self, owned_item_ids.has(item.id)):
-			locked.append(item)
-	for skill: SkillData in LIBRARY_TEMPLATE.skill_rewards:
-		if not CampaignBalance.is_content_unlocked(skill, self, owned_skill_ids.has(skill.id)):
-			locked.append(skill)
-	for reward: BaseGameData in locked:
-		if reward.id == saved_id:
-			return reward
-	return null if locked.is_empty() else locked[rng.randi_range(0, locked.size() - 1)]
+func _choose_keeper_reward(rng: RandomNumberGenerator, items: Dictionary, skills: Dictionary,
+		saved_id: String = "") -> BaseGameData:
+	var locked: Array[String] = []
+	for item_id: String in LIBRARY_TEMPLATE.equipment_reward_ids:
+		if items.has(item_id) and not unlocked_item_ids.has(item_id) and not owned_item_ids.has(item_id):
+			locked.append(item_id)
+	for skill_id: String in LIBRARY_TEMPLATE.skill_reward_ids:
+		if skills.has(skill_id) and not unlocked_skill_ids.has(skill_id) and not owned_skill_ids.has(skill_id):
+			locked.append(skill_id)
+	if locked.is_empty():
+		return null
+	var chosen_id: String = saved_id if locked.has(saved_id) else locked[rng.randi_range(0, locked.size() - 1)]
+	var catalog: Dictionary = items if is_keeper_reward(chosen_id) else skills
+	return GameContentCatalog.resolve(catalog, chosen_id) as BaseGameData
 
 
-func _restore_library(data: Dictionary) -> void:
+func _restore_library(data: Dictionary, items: Dictionary, skills: Dictionary) -> void:
 	library_zone = null
 	_library_bosses.clear()
 	library_difficulty = SaveUtils.safe_int(data.get("difficulty"), 1, 1, Constants.MAX_PROGRESSION_COUNTER)
@@ -367,7 +357,7 @@ func _restore_library(data: Dictionary) -> void:
 	for id: String in ids:
 		_library_bosses.append(level_by_id(id))
 	var reward_id: Variant = data.get("keeper_reward_id")
-	var reward: BaseGameData = _choose_keeper_reward(RandomNumberGenerator.new(),
+	var reward: BaseGameData = _choose_keeper_reward(RandomNumberGenerator.new(), items, skills,
 		reward_id if reward_id is String else "")
 	library_zone = LIBRARY_GENERATOR.build_zone(LIBRARY_TEMPLATE, LIBRARY_GUARDIAN, _library_bosses, reward,
 		library_difficulty, learning_course)

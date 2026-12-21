@@ -6,6 +6,11 @@ const FAST_TIME_SCALE: float = 40.0
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var tests: TestSuite = %Tests
 
 # --- State ---
@@ -23,9 +28,8 @@ var _output: String = ""
 var _save_fixture: String = ""
 var _original_time_scale: float = 1.0
 var _test_time_scale: float = FAST_TIME_SCALE
-var _original_levels: Dictionary[String, CampaignLevelData] = {}
-var _original_items: Dictionary[String, ItemData] = {}
-var _original_skills: Dictionary[String, SkillData] = {}
+var _original_paths: Dictionary[Callable, Dictionary] = {}
+var _prepared_content: Dictionary[String, Resource] = {}
 
 # --- Lifecycle ---
 
@@ -122,6 +126,9 @@ func reset() -> void:
 func prepare_profile(money: int, ratings: Dictionary[String, Constants.LevelState]) -> void:
 	PD.player.money = money
 	PD.campaign.level_ratings.merge(ratings, true)
+	for id: String in ratings:
+		if ratings[id] == Constants.LevelState.GOLD:
+			PD.campaign.unlock_reward(PD.campaign.level_by_id(id).reward)
 	refresh_player()
 
 
@@ -153,31 +160,24 @@ func apply_skill(loadout: SkillLoadout) -> void:
 
 
 func refresh_player() -> void:
-	PD.campaign.refresh_unlocks(DR.items, DR.skills)
-	PD.effective_stats = CampaignBalance.effective_stats(PD.player, DR.items)
+	PD.effective_stats = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.item_paths()))
 	SB.player_changed.emit()
 
 
 func prepare_single_wave(level_id: String, enemies: Array[EnemyData]) -> void:
 	var original: CampaignLevelData = DR.level_by_id(level_id)
-	if not _original_levels.has(level_id):
-		_original_levels[level_id] = original
 	# Replace only the test process's registry entry, never the shared authored Resource.
 	var prepared: CampaignLevelData = original.duplicate() as CampaignLevelData
-	prepared.waves = [StoryBattle.wave(enemies)]
-	DR.levels[level_id] = prepared
+	StoryBattle.set_waves(prepared, [StoryBattle.wave(enemies)])
+	_prepare_resource(DR.level_paths, prepared)
 
 
 func prepare_item(item: ItemData) -> void:
-	if not _original_items.has(item.id):
-		_original_items[item.id] = DR.items[item.id]
-	DR.items[item.id] = item
+	_prepare_resource(DR.item_paths, item)
 
 
 func prepare_skill(skill: SkillData) -> void:
-	if not _original_skills.has(skill.id):
-		_original_skills[skill.id] = DR.skills.get(skill.id)
-	DR.skills[skill.id] = skill
+	_prepare_resource(DR.skill_paths, skill)
 
 
 func open_map(wait_for_reveal: bool = true) -> void:
@@ -252,7 +252,7 @@ func select_skill(loadout: SkillLoadout, title: String) -> CatalogTile:
 
 
 func select_item(id: String) -> CatalogTile:
-	return await select_catalog_entry(shop.item_groups, shop.catalog_scroll, DR.items[id].display_name)
+	return await select_catalog_entry(shop.item_groups, shop.catalog_scroll, DR.item_by_id(id).display_name)
 
 
 func close_shop() -> void:
@@ -403,18 +403,28 @@ func _cleanup_case() -> void:
 
 
 func _restore_content() -> void:
-	for level_id: String in _original_levels:
-		DR.levels[level_id] = _original_levels[level_id]
-	_original_levels.clear()
-	for item_id: String in _original_items:
-		DR.items[item_id] = _original_items[item_id]
-	_original_items.clear()
-	for skill_id: String in _original_skills:
-		if _original_skills[skill_id] == null:
-			DR.skills.erase(skill_id)
-		else:
-			DR.skills[skill_id] = _original_skills[skill_id]
-	_original_skills.clear()
+	for path_lookup: Callable in _original_paths:
+		var paths: Dictionary[String, String] = path_lookup.call()
+		var originals: Dictionary = _original_paths[path_lookup]
+		for id: String in originals:
+			if originals[id].is_empty():
+				paths.erase(id)
+			else:
+				paths[id] = originals[id]
+	_original_paths.clear()
+	_prepared_content.clear()
+
+
+func _prepare_resource(path_lookup: Callable, resource: BaseGameData) -> void:
+	var paths: Dictionary[String, String] = path_lookup.call()
+	var originals: Dictionary = _original_paths.get_or_add(path_lookup, {})
+	if not originals.has(resource.id):
+		originals[resource.id] = paths.get(resource.id, "")
+	# Only this fixture owns the substitute; the registry can resolve its path through Godot.
+	var path: String = "res://temp/fixture-content/%s/%s.tres" % [path_lookup.get_method(), resource.id]
+	resource.take_over_path(path)
+	paths[resource.id] = path
+	_prepared_content[path] = resource
 
 
 func _clear_level() -> void:

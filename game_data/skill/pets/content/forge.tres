@@ -6,11 +6,6 @@
 [ext_resource type="Resource" path="res://game_data/skill/forge/helper_light.tres" id="action"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="empower_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/helper_empower.tres" id="empower"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="arrival"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/forge/form_1.png" id="art_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/forge/form_2.png" id="art_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/forge/form_3.png" id="art_3"]
 
 [sub_resource type="Resource" id="form_1"]
 script = ExtResource("actor_type")
@@ -18,9 +13,9 @@ id = "forge_helper_form_1"
 display_name = "Искрик"
 role = 1
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art_1")
-arrival_particle = ExtResource("arrival")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/forge/form_1.png"
+arrival_particle_path = "res://assets/battle/effects/particles/heal_sparkle.png"
 max_health = 27
 strength = 1
 magic = 4
@@ -34,9 +29,9 @@ id = "forge_helper_form_2"
 display_name = "Искрик-подмастерье"
 role = 1
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art_2")
-arrival_particle = ExtResource("arrival")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/forge/form_2.png"
+arrival_particle_path = "res://assets/battle/effects/particles/heal_sparkle.png"
 max_health = 33
 strength = 1
 magic = 6
@@ -50,9 +45,9 @@ id = "forge_helper_form_3"
 display_name = "Искрик — хранитель света"
 role = 1
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art_3")
-arrival_particle = ExtResource("arrival")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/forge/form_3.png"
+arrival_particle_path = "res://assets/battle/effects/particles/heal_sparkle.png"
 max_health = 39
 strength = 1
 magic = 8

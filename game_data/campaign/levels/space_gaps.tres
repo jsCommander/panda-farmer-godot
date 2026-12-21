@@ -1,16 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://qi40ijhq6slt"]
 
-[ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="gold_reward"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/space_gaps.tres" id="topic"]
 
 [resource]
@@ -18,7 +8,7 @@ script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Космос: знакомые сочетания"
 description = "Описывай звёзды, планеты и ракеты короткими английскими сочетаниями."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
-reward = ExtResource("gold_reward")
+battle_path = "res://game_data/battle/levels/space_gaps.tres"
+reward_id = "space_navigator_helmet"
+reward_path = "res://game_data/item/space/navigator_helmet.tres"
 id = "space_gaps"

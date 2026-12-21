@@ -12,6 +12,8 @@ signal play_requested(level_id: String)
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var close_button: Button = %CloseButton
 @onready var play_button: Button = %PlayButton
 @onready var topic_tags: HFlowContainer = %TopicTags

@@ -2,6 +2,9 @@ extends Node
 
 # --- @onready ---
 
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -67,8 +70,8 @@ func _run() -> void:
 				Constants.CombatStat.MAGIC: "computer_backup",
 			}
 			for stat: Constants.CombatStat in blessings:
-				PD.player.skill_slot("support").skill = DR.skills[blessings[stat]]
-				PD.player.skill_slot("tactic").skill = DR.skills["library_bookmark"]
+				PD.player.skill_slot("support").skill = DR.skill_by_id(blessings[stat])
+				PD.player.skill_slot("tactic").skill = DR.skill_by_id("library_bookmark")
 				await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 				for answer: int in 4:
 					await story.answer()
@@ -97,7 +100,7 @@ func _run() -> void:
 				Constants.CombatStat.PHYSICAL_DEFENSE: "common_frozen_time",
 			}
 			for stat: Constants.CombatStat in counters:
-				PD.player.skill_slot("support").skill = DR.skills[counters[stat]]
+				PD.player.skill_slot("support").skill = DR.skill_by_id(counters[stat])
 				var enemy: EnemyData = StoryBattle.enemy(200)
 				enemy.physical_defense = 10
 				enemy.magic_defense = 10
@@ -119,8 +122,8 @@ func _run() -> void:
 		)
 
 		await tests.it("boosts both allies and weakens every enemy with one support cast", func() -> void:
-			PD.player.skill_slot("support").skill = DR.skills["abyss_shell"]
-			PD.player.skill_slot("tactic").skill = DR.skills["library_owl"]
+			PD.player.skill_slot("support").skill = DR.skill_by_id("abyss_shell")
+			PD.player.skill_slot("tactic").skill = DR.skill_by_id("library_owl")
 			var enemy: EnemyData = StoryBattle.enemy(200)
 			enemy.magic_defense = 10
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy, enemy])]))
@@ -151,7 +154,7 @@ func _run() -> void:
 			var buff: SkillEffectData = weakness.duplicate() as SkillEffectData
 			buff.target = SkillEffectData.Target.SELF
 			buff.modifier_sign = 1
-			var skill: SkillData = DR.skills["warrior_strike"].duplicate() as SkillData
+			var skill: SkillData = DR.skill_by_id("warrior_strike").duplicate() as SkillData
 			skill.ordinary_attack = false
 			skill.ranged = true
 			skill.effects = [weakness, buff]
@@ -201,7 +204,7 @@ func _run() -> void:
 			basic.skill.effects = [hit]
 			PD.player.skill_slots[0] = basic
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([
-				DR.enemies["forest_mushroom_round"], DR.enemies["forest_goblin"], DR.enemies["forest_stump"]])]))
+				DR.enemy_by_id("forest_mushroom_round"), DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_stump")])]))
 			await story.answer(false)
 			tests.check(story.battle.player_health == PD.effective_stats.max_health
 				and story.last_result.events.filter(func(event: BattleSimulationResult.Event) -> bool:
@@ -230,9 +233,9 @@ func _run() -> void:
 		)
 
 		await tests.it("shows independent statuses for a full ordinary enemy party", func() -> void:
-			var authored: Array[EnemyData] = [DR.enemies["forest_goblin"], DR.enemies["forest_goblin"],
-				DR.enemies["district_gopnik"], DR.enemies["district_gopnik"],
-				DR.enemies["ocean_crab"], DR.enemies["ocean_crab"]]
+			var authored: Array[EnemyData] = [DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_goblin"),
+				DR.enemy_by_id("district_gopnik"), DR.enemy_by_id("district_gopnik"),
+				DR.enemy_by_id("ocean_crab"), DR.enemy_by_id("ocean_crab")]
 			var pack: Array[EnemyData] = []
 			for source: EnemyData in authored:
 				var actor: EnemyData = source.duplicate() as EnemyData
@@ -255,7 +258,7 @@ func _run() -> void:
 
 		await tests.it("keeps defeated poses until retry restores the actors", func() -> void:
 			var glowing: EnemyData = StoryBattle.enemy(5)
-			glowing.aura = DR.enemies["district_phase_3"].aura
+			glowing.aura_path = DR.enemy_by_id("district_phase_3").aura_path
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([glowing, StoryBattle.enemy(10)])]))
 			var first: BattleFighter = story.battle.get_node("%Enemy1") as BattleFighter
@@ -270,14 +273,14 @@ func _run() -> void:
 			var rig: IllustratedRig = first.visual.get_child(0) as IllustratedRig
 			tests.check(first.is_visible_in_tree() and not first.health_display.is_visible_in_tree()
 				and not first.clickable.input_pickable and is_equal_approx(first.visual.modulate.a, 1.0)
-				and rig.artwork.texture == DR.enemies["forest_goblin"].defeated_texture,
+				and rig.artwork.texture == DR.enemy_by_id("forest_goblin").defeated_texture,
 				"A defeated enemy remains opaque in its authored resting pose, with no HP or input")
 			tests.check(not first.aura.visible, "Defeating a glowing mob removes its aura with its HP display")
 			tests.check(second.is_visible_in_tree() and is_equal_approx(second.visual.modulate.a, 1.0),
 				"The living enemy stays fully visible")
 			await story.answer()
 			tests.check(story.battle.enemy_health[1] == 5 and first.is_visible_in_tree()
-				and rig.artwork.texture == DR.enemies["forest_goblin"].defeated_texture,
+				and rig.artwork.texture == DR.enemy_by_id("forest_goblin").defeated_texture,
 				"The next attack targets the survivor without restoring the defeated enemy's live pose")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
@@ -295,7 +298,7 @@ func _run() -> void:
 		)
 
 		await tests.it("charges an attack then spends it without answering the question", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
+			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
 			await story.start_battle(StoryBattle.training())
 			var card: BattleSkillCard = story.skill_card("attack")
 			tests.check(card.disabled, "A fresh attack card cannot be used before charging")
@@ -313,10 +316,10 @@ func _run() -> void:
 		)
 
 		await tests.it("keeps accumulated summon charge after a mistake", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
-			PD.player.skill_slot("support").skill = DR.skills["common_heal"]
-			PD.player.skill_slot("ultimate").skill = DR.skills["warrior_blade_whirlwind"]
-			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
+			PD.player.skill_slot("support").skill = DR.skill_by_id("common_heal")
+			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("warrior_blade_whirlwind")
+			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
 			await story.start_battle(StoryBattle.training())
 			tests.check(story.battle_ui.skill_hand.cards.size() == 4, "The hand contains all four skill cards")
 			for card: BattleSkillCard in story.battle_ui.skill_hand.cards:
@@ -347,8 +350,8 @@ func _run() -> void:
 		)
 
 		await tests.it("summons a healer that strikes after each correct answer and heals", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
-			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
+			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
 			await story.start_battle(StoryBattle.training())
 			for answer: int in 3:
 				await story.answer()
@@ -377,7 +380,7 @@ func _run() -> void:
 
 		await tests.it("routes an incoming hit to the living pet instead of the panda", func() -> void:
 			PD.player.max_health = 10
-			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
+			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			story.refresh_player()
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(50, 2)])]))
 			for answer: int in 4:
@@ -404,7 +407,7 @@ func _run() -> void:
 			PD.player.max_health = 27
 			PD.player.physical_defense = 3
 			var summon: SkillSlotData = PD.player.skill_slot("tactic").duplicate() as SkillSlotData
-			summon.skill = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
+			summon.skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			summon.threshold = 1
 			PD.player.skill_slots[4] = summon
 			var boost: SkillSlotData = PD.player.skill_slot("attack").duplicate() as SkillSlotData
@@ -482,7 +485,7 @@ func _run() -> void:
 		await tests.it("protects a wounded final support form without replacing or healing it", func() -> void:
 			PD.player.max_health = 30
 			var summon: SkillSlotData = PD.player.skill_slot("tactic").duplicate() as SkillSlotData
-			summon.skill = DR.skills["summoner_first_helper"]
+			summon.skill = DR.skill_by_id("summoner_first_helper")
 			summon.threshold = 1
 			PD.player.skill_slots[4] = summon
 			story.refresh_player()
@@ -539,7 +542,7 @@ func _run() -> void:
 		)
 
 		await tests.it("spends shield HP and carries excess damage through to visible health", func() -> void:
-			var shield: SkillData = DR.skills["forest_ward"].duplicate() as SkillData
+			var shield: SkillData = DR.skill_by_id("forest_ward").duplicate() as SkillData
 			shield.effects = [StorySkills.shield_effect(8, SkillEffectData.Target.SELF)]
 			PD.player.skill_slot("support").skill = shield
 			PD.player.max_health = 20
@@ -610,7 +613,7 @@ func _run() -> void:
 		)
 
 		await tests.it("freezes one enemy without stopping the others", func() -> void:
-			PD.player.skill_slot("ultimate").skill = DR.skills["mage_ice_storm"]
+			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("mage_ice_storm")
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
 			for answer_index: int in PD.player.skill_slot("ultimate").threshold:
@@ -638,7 +641,7 @@ func _run() -> void:
 		)
 
 		await tests.it("mass freeze marks each enemy and stops each next action", func() -> void:
-			PD.player.skill_slot("ultimate").skill = DR.skills["demon_zoo_all_seeing_eye"]
+			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("demon_zoo_all_seeing_eye")
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
 			for answer_index: int in PD.player.skill_slot("ultimate").threshold:
@@ -685,20 +688,20 @@ func _run() -> void:
 		await tests.it("starts with subagents and refills a defeated position only on the boss's turn", func() -> void:
 			PD.player.max_health = 30
 			story.refresh_player()
-			var boss: EnemyData = DR.enemies["computer_boss_1"].duplicate() as EnemyData
+			var boss: EnemyData = DR.enemy_by_id("computer_boss_1").duplicate() as EnemyData
 			boss.max_health = 100
-			var mini: EnemyData = DR.enemies["computer_mini_claude_2"].duplicate() as EnemyData
+			var mini: EnemyData = DR.enemy_by_id("computer_mini_claude_2").duplicate() as EnemyData
 			mini.max_health = 5
 			mini.physical_defense = 0
 			mini.strength = 1
-			mini.skills = [DR.skills["warrior_strike"]]
+			mini.skills = [DR.skill_by_id("warrior_strike")]
 			var summon: SkillData = boss.skills[0].duplicate() as SkillData
 			summon.enemy_summon = EnemySummonData.new()
 			summon.enemy_summon.variants = [mini]
 			summon.enemy_summon.count = 4
 			boss.skills = [summon]
 			var data: CampaignLevelData = DR.level_by_id("computer_boss").duplicate() as CampaignLevelData
-			data.waves = [StoryBattle.wave([boss, mini, mini, mini, mini])]
+			StoryBattle.set_waves(data, [StoryBattle.wave([boss, mini, mini, mini, mini])])
 			await story.start_battle(data)
 			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_data(0) == mini
 				and story.battle.enemy_data(3) == mini and story.battle.enemy_data(4) == boss,
@@ -742,15 +745,15 @@ func _run() -> void:
 		)
 
 		await tests.it("presents the next boss form instead of a premature victory", func() -> void:
-			var boss: EnemyData = DR.enemies["forest_boss"].duplicate() as EnemyData
-			var second: EnemyData = DR.enemies["forest_phase_2"].duplicate() as EnemyData
-			var third: EnemyData = DR.enemies["forest_phase_3"].duplicate() as EnemyData
-			second.aura = DR.enemies["district_phase_3"].aura
+			var boss: EnemyData = DR.enemy_by_id("forest_boss").duplicate() as EnemyData
+			var second: EnemyData = DR.enemy_by_id("forest_phase_2").duplicate() as EnemyData
+			var third: EnemyData = DR.enemy_by_id("forest_phase_3").duplicate() as EnemyData
+			second.aura_path = DR.enemy_by_id("district_phase_3").aura_path
 			for form: EnemyData in [boss, second, third]:
 				form.max_health = 5
 				form.physical_defense = 0
 				form.strength = 1
-				form.skills = [DR.skills["warrior_strike"]]
+				form.skills = [DR.skill_by_id("warrior_strike")]
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([boss]), StoryBattle.wave([second]), StoryBattle.wave([third])]))
 			tests.check(story.battle_ui.battle_progress.total == 3, "The boss HUD displays three real wave marks")
@@ -787,7 +790,7 @@ func _run() -> void:
 		)
 
 		await tests.it("keeps boss and guard statuses independent", func() -> void:
-			var authored: CampaignLevelData = DR.level_by_id("forest_boss")
+			var authored: BattleContent = DR.level_by_id("forest_boss").load_battle()
 			tests.check(authored.waves.size() == 3 and authored.waves[0].enemies.size() == 3,
 				"The authored boss encounter has three phases and opens with two ordinary guards")
 			var pack: Array[EnemyData] = []
@@ -842,7 +845,7 @@ func _run() -> void:
 
 		await tests.it("does not tick statuses when using a charged skill", func() -> void:
 			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
-			support.skill = DR.skills["common_heal"]
+			support.skill = DR.skill_by_id("common_heal")
 			support.threshold = 1
 			PD.player.skill_slots[2] = support
 			var enemy: EnemyData = StoryBattle.enemy()
@@ -977,7 +980,7 @@ func _check_shield_ring(badge: StatusBadge, expected: float) -> void:
 
 
 func _party_status_skill(periodic: bool) -> SkillData:
-	var skill: SkillData = DR.skills["warrior_strike"].duplicate() as SkillData
+	var skill: SkillData = DR.skill_by_id("warrior_strike").duplicate() as SkillData
 	skill.id = "fixture_party_periodic" if periodic else "fixture_party_modifiers"
 	skill.ordinary_attack = false
 	skill.ranged = true

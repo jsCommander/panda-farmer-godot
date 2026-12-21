@@ -7,6 +7,8 @@ const OTHER_TEXTURE: Texture2D = preload("res://assets/battle/effects/particles/
 
 # --- @onready ---
 
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -163,8 +165,8 @@ func _run() -> void:
 				and _particle_spawns[0]["count"] == 10 and _particle_spawns[1]["count"] == 10
 				and _particle_spawns[2]["count"] == 10 and fragments != null,
 				"Approach and fragments reuse one saved cone scene; the hit reuses the radial scene")
-			tests.check(_particle_spawns[1]["texture"] == DR.skills["warrior_strike"].hit_texture
-				and _particle_spawns[2]["texture"] == DR.skills["warrior_strike"].after_hit_texture,
+			tests.check(_particle_spawns[1]["texture"] == DR.skill_by_id("warrior_strike").hit_texture
+				and _particle_spawns[2]["texture"] == DR.skill_by_id("warrior_strike").after_hit_texture,
 				"A plain hit passes the supplied contact and residual artwork to their scenes")
 			var player_contact: Vector2 = _particle_spawns[2]["player_impact"]
 			var enemy_contact: Vector2 = _particle_spawns[2]["enemy_impact"]
@@ -173,7 +175,7 @@ func _run() -> void:
 				and (_particle_spawns[2]["position"] as Vector2).is_equal_approx(_particle_spawns[2]["enemy_level_impact"])
 				and player_contact.x > story.battle.player.home_effect_position().x,
 				"The flash and fragments start at the victim only after the attacker reaches contact")
-			var ordinary: SkillData = DR.skills["warrior_strike"]
+			var ordinary: SkillData = DR.skill_by_id("warrior_strike")
 			var authored_fragments: ParticleEffect = ordinary.after_hit_scene.instantiate() as ParticleEffect
 			var authored_emitter: GPUParticles2D = authored_fragments.get_node("%Emitter") as GPUParticles2D
 			tests.check(fragments != authored_emitter.process_material
@@ -243,16 +245,16 @@ func _run() -> void:
 		)
 
 		await tests.it("phase particle scenes", func() -> void:
-			var boss: EnemyData = DR.enemies["forest_boss"].duplicate() as EnemyData
-			var next_form: EnemyData = DR.enemies["forest_phase_2"].duplicate() as EnemyData
+			var boss: EnemyData = DR.enemy_by_id("forest_boss").duplicate() as EnemyData
+			var next_form: EnemyData = DR.enemy_by_id("forest_phase_2").duplicate() as EnemyData
 			var helper: EnemyData = StoryBattle.enemy(10)
 			boss.max_health = 5
 			next_form.max_health = 20
-			boss.skills = [DR.skills["warrior_strike"]]
+			boss.skills = [DR.skill_by_id("warrior_strike")]
 			boss.physical_defense = 0
-			boss.arrival_particle = TEST_TEXTURE
-			next_form.skills = [DR.skills["warrior_strike"]]
-			next_form.arrival_particle = OTHER_TEXTURE
+			boss.arrival_particle_path = TEST_TEXTURE.resource_path
+			next_form.skills = [DR.skill_by_id("warrior_strike")]
+			next_form.arrival_particle_path = OTHER_TEXTURE.resource_path
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([boss]), StoryBattle.wave([next_form, helper])]))
 			_observe_particles()
 			await story.capture("standing-boss-shadow")
@@ -286,7 +288,7 @@ func _run() -> void:
 		)
 
 		await tests.it("skill particle stages", func() -> void:
-			var skill: SkillData = DR.skills["mage_fireball"]
+			var skill: SkillData = DR.skill_by_id("mage_fireball")
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			if not tests.check(_particle_spawns.size() == 4, "Nettles present three skill stages and one actual periodic sting application"):
@@ -343,9 +345,9 @@ func _run() -> void:
 		)
 
 		await tests.it("sends a splash and a bolt toward their victims and grounds the fallen fighter", func() -> void:
-			var bolt: SkillData = DR.skills["mage_spark_bolt"]
-			var splash: SkillData = DR.skills["deep_pressure"]
-			var jelly: EnemyData = DR.enemies["ocean_jelly"].duplicate() as EnemyData
+			var bolt: SkillData = DR.skill_by_id("mage_spark_bolt")
+			var splash: SkillData = preload("res://game_data/skill/monsters/deep_pressure.tres")
+			var jelly: EnemyData = DR.enemy_by_id("ocean_jelly").duplicate() as EnemyData
 			jelly.max_health = 4
 			jelly.magic_defense = 0
 			jelly.skills = [splash]
@@ -402,7 +404,7 @@ func _run() -> void:
 		)
 
 		await tests.it("freeze particle targets", func() -> void:
-			var skill: SkillData = DR.skills["mage_ice_storm"]
+			var skill: SkillData = DR.skill_by_id("mage_ice_storm")
 			await _prepare_particle_skill(skill, "ultimate")
 			await story.use_skill("ultimate")
 			if not tests.check(_particle_spawns.size() == 4, "Freeze presents three skill stages and its status through shared motions"):
@@ -416,17 +418,17 @@ func _run() -> void:
 		)
 
 		await tests.it("independent particle settings", func() -> void:
-			var skill: SkillData = DR.skills["mage_fireball"].duplicate() as SkillData
+			var skill: SkillData = DR.skill_by_id("mage_fireball").duplicate() as SkillData
 			var scene: PackedScene = load("res://components/effects/particles/radial_particles.tscn") as PackedScene
 			var template: ParticleEffect = scene.instantiate() as ParticleEffect
 			var template_emitter: GPUParticles2D = template.get_node("%Emitter") as GPUParticles2D
 			var material: ParticleProcessMaterial = template_emitter.process_material as ParticleProcessMaterial
-			skill.cast_scene = scene
-			skill.hit_scene = scene
-			skill.after_hit_scene = scene
-			skill.cast_texture = TEST_TEXTURE
-			skill.hit_texture = TEST_TEXTURE
-			skill.after_hit_texture = OTHER_TEXTURE
+			skill.cast_scene_path = scene.resource_path
+			skill.hit_scene_path = scene.resource_path
+			skill.after_hit_scene_path = scene.resource_path
+			skill.cast_texture_path = TEST_TEXTURE.resource_path
+			skill.hit_texture_path = TEST_TEXTURE.resource_path
+			skill.after_hit_texture_path = OTHER_TEXTURE.resource_path
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			if not tests.check(_particle_spawns.size() == 4, "All three stages reuse one saved scene; burn retains its separate application"):
@@ -450,14 +452,14 @@ func _run() -> void:
 		)
 
 		await tests.it("disabled particle stages", func() -> void:
-			var skill: SkillData = DR.skills["mage_fireball"].duplicate() as SkillData
-			skill.cast_scene = null
-			skill.after_hit_scene = null
+			var skill: SkillData = DR.skill_by_id("mage_fireball").duplicate() as SkillData
+			skill.cast_scene_path = ""
+			skill.after_hit_scene_path = ""
 			var template: ParticleEffect = skill.hit_scene.instantiate() as ParticleEffect
 			var template_emitter: GPUParticles2D = template.get_node("%Emitter") as GPUParticles2D
 			var default_texture: Texture2D = template_emitter.texture
 			template.free()
-			skill.hit_texture = null
+			skill.hit_texture_path = ""
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			tests.check(_particle_spawns.size() == 2 and _particle_spawns[0]["texture"] == default_texture
@@ -469,7 +471,7 @@ func _run() -> void:
 		)
 
 		await tests.it("residual outlives action", func() -> void:
-			var skill: SkillData = DR.skills["mage_fireball"].duplicate() as SkillData
+			var skill: SkillData = DR.skill_by_id("mage_fireball").duplicate() as SkillData
 			var template: ParticleEffect = load("res://components/effects/particles/rising_particles.tscn").instantiate() as ParticleEffect
 			# Leave a clear margin for the fixture's accelerated frames after playback.
 			# This is authored once into a local scene before the action, not at launch.
@@ -478,8 +480,9 @@ func _run() -> void:
 			var residual: PackedScene = PackedScene.new()
 			tests.check(residual.pack(template) == OK, "A local residual scene packs without editing shared effect settings")
 			template.free()
-			skill.after_hit_scene = residual
-			skill.after_hit_texture = TEST_TEXTURE
+			residual.take_over_path("res://tests/game/presentation/residual_particle_fixture.tscn")
+			skill.after_hit_scene_path = residual.resource_path
+			skill.after_hit_texture_path = TEST_TEXTURE.resource_path
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			if not tests.check(_particle_spawns.size() == 4, "A skill can select a longer residual fixture without changing burn application"):
@@ -494,9 +497,9 @@ func _run() -> void:
 		)
 
 		await tests.it("keeps simultaneous periodic effects visually independent", func() -> void:
-			var mixed: SkillData = DR.skills["poison_spines"].duplicate() as SkillData
-			var poison: SkillEffectData = DR.skill_effects["monster_poison"].duplicate() as SkillEffectData
-			var bleeding: SkillEffectData = DR.skill_effects["monster_bleeding"].duplicate() as SkillEffectData
+			var mixed: SkillData = preload("res://game_data/skill/monsters/poison_spines.tres").duplicate() as SkillData
+			var poison: SkillEffectData = preload("res://game_data/skill_effect/monsters/poison.tres").duplicate() as SkillEffectData
+			var bleeding: SkillEffectData = preload("res://game_data/skill_effect/monsters/bleeding.tres").duplicate() as SkillEffectData
 			poison.tick_texture = TEST_TEXTURE
 			bleeding.tick_texture = OTHER_TEXTURE
 			mixed.effects = [mixed.effects[0], poison, bleeding]
@@ -512,7 +515,7 @@ func _run() -> void:
 		)
 
 		await tests.it("separates damage and allied enhancement recipients", func() -> void:
-			PD.player.skill_slot("tactic").skill = DR.skills["summoner_first_helper"]
+			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
 			PD.player.skill_slot("tactic").threshold = 1
 			var skill: SkillData = StorySkills.pet_boost_attack()
 			PD.player.skill_slot("attack").skill = skill
@@ -558,10 +561,10 @@ func _run() -> void:
 		)
 
 		await tests.it("plays effect-level particles without skill-stage emitters", func() -> void:
-			await _prepare_particle_skill(DR.skills["district_thermos_tea"], "support")
+			await _prepare_particle_skill(DR.skill_by_id("district_thermos_tea"), "support")
 			var strength_before: float = story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.STRENGTH)
 			await story.use_skill("support")
-			tests.check(_spawns_with_texture(DR.skills["district_thermos_tea"].effects[0].particle_texture).size() == 1
+			tests.check(_spawns_with_texture(DR.skill_by_id("district_thermos_tea").effects[0].particle_texture).size() == 1
 				and story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.STRENGTH) > strength_before,
 				"Thermos tea presents its authored strength buff particles even without skill-stage emitters")
 		)
@@ -628,7 +631,7 @@ func _check_rendered_hit_directions() -> void:
 		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(viewport)
 		views.append(viewport)
-		var particles: ParticleEffect = DR.skills["warrior_strike"].after_hit_scene.instantiate() as ParticleEffect
+		var particles: ParticleEffect = DR.skill_by_id("warrior_strike").after_hit_scene.instantiate() as ParticleEffect
 		viewport.add_child(particles)
 		particles.emitter.speed_scale = 1.0 / Engine.time_scale
 		particles.global_position = Vector2(384, 256)

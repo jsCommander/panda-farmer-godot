@@ -11,6 +11,7 @@ signal level_selected(id: String)
 
 # --- @onready ---
 
+@onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var connections: MapRoute = %Connections
 
 # --- State ---

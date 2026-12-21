@@ -1,5 +1,9 @@
 extends Node
 
+# --- @onready ---
+
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+
 # --- State ---
 
 var _checks: int = 0

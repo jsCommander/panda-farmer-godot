@@ -3,19 +3,16 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dinosaurs/pump.tres" id="pump"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/pump.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="texture"]
 
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_pump"
 display_name = "Памп"
 description = "Бицухозавр красуется бицепсами и набирается сил."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/dinosaurs/pump.png"
 color = Color(0.38, 0.69, 0.25, 1)
 effects = Array[ExtResource("effect")]([ExtResource("pump")])
 ranged = true
 effect_type = 11
-cast_scene = ExtResource("particles")
-cast_texture = ExtResource("texture")
+cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/impact.png"

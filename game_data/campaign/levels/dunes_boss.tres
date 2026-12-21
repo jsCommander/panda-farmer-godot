@@ -1,19 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/dunes.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dunes_boss_1.tres" id="wave_1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dunes_boss_2.tres" id="wave_2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dunes_boss_3.tres" id="wave_3"]
-[ext_resource type="Resource" path="res://game_data/skill/dunes/beacon.tres" id="reward"]
 
 [resource]
 script = ExtResource("data")
 id = "dunes_boss"
 display_name = "Инопланетный маяк"
 description = "В песках оживает пирамида. Повторение всех шести тем острова."
-background_texture = ExtResource("background")
-reward = ExtResource("reward")
+battle_path = "res://game_data/battle/levels/dunes_boss.tres"
+reward_id = "dunes_beacon"
+reward_path = "res://game_data/skill/dunes/beacon.tres"
 is_boss = true
-waves = Array[ExtResource("wave")]([ExtResource("wave_1"), ExtResource("wave_2"), ExtResource("wave_3")])

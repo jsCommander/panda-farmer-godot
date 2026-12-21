@@ -2,6 +2,10 @@ extends Node
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -92,10 +96,10 @@ func _run() -> void:
 			var english: Dictionary = {"player": PD.player.serialize(), "campaign": PD.campaign.serialize()}
 			await _choose_language("ka", true)
 			tests.check(PD.learning_language == "ka" and PD.player.question_progress.is_empty()
-				and PD.player.money == DR.player_template.money and PD.player.equipment_slot("hand").item_id.is_empty()
+				and PD.player.money == GamePlayerState.player_template().money and PD.player.equipment_slot("hand").item_id.is_empty()
 				and PD.campaign.level_state("forest_nouns") == Constants.LevelState.UNLOCKED,
 				"Choosing Georgian loads a fresh panda and learning history instead of borrowing the English progression")
-			tests.check(is_same(PD.campaign.zones[0], DR.campaign.zones[0])
+			tests.check(is_same(PD.campaign.zones[0], DR.campaign_template().zones[0])
 				and PD.campaign.learning_topic(DR.level_by_id("forest_nouns")).tags.has(Constants.LearningTag.GEORGIAN),
 				"The new course uses the same authored island with its Georgian learning topic")
 			await story.play_level("forest_nouns")
@@ -170,7 +174,7 @@ func _run() -> void:
 		await tests.it("unlocks the next Georgian island after its first boss", func() -> void:
 			var prepared: Dictionary = PD.serialize()
 			prepared.learning_language = "ka"
-			for level: CampaignLevelData in DR.campaign.zones[0].levels:
+			for level: CampaignLevelData in DR.campaign_template().zones[0].levels:
 				if not level.is_boss:
 					prepared.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			prepared.campaign.last_level_id = "forest_boss"
@@ -255,7 +259,7 @@ func _run() -> void:
 		await tests.it("plays the final island in Georgian and records its learning history", func() -> void:
 			var prepared: Dictionary = PD.serialize()
 			prepared.learning_language = "ka"
-			for level: CampaignLevelData in DR.campaign.all_levels():
+			for level: CampaignLevelData in DR.campaign_template().all_levels():
 				if level.id != "computer_quiz":
 					prepared.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			prepared.campaign.last_level_id = "computer_quiz"

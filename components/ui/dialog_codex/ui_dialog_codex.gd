@@ -8,6 +8,9 @@ const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/ui_lear
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var close_button: Button = %CloseButton
 @onready var tabs: TabContainer = %Tabs
 @onready var topic_entries: VBoxContainer = %TopicEntries
@@ -27,7 +30,7 @@ const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/ui_lear
 # --- State ---
 
 var _buttons: Dictionary[String, CatalogTile] = {}
-var _portraits: Dictionary[String, AtlasTexture] = {}
+var _portraits: Dictionary[String, Texture2D] = {}
 var _zone_labels: Array[Label] = []
 var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
@@ -40,7 +43,8 @@ func _ready() -> void:
 	close_button.pressed.connect(func() -> void: close_dialog({}))
 	tabs.set_tab_title(0, "Противники")
 	tabs.set_tab_title(1, "Темы")
-	for zone: ZoneData in DR.campaign.zones:
+	var enemies: Dictionary[String, EnemyCatalogEntry] = DR.enemy_entries()
+	for zone: ZoneData in PD.campaign.zones:
 		var group: VBoxContainer = VBoxContainer.new()
 		group.add_theme_constant_override("separation", 6)
 		entries.add_child(group)
@@ -54,20 +58,19 @@ func _ready() -> void:
 		grid.columns = 7
 		grid.add_theme_constant_override("h_separation", 8)
 		group.add_child(grid)
-		for enemy: EnemyData in DR.zone_enemies(zone):
-			# Battle PNGs retain category-sized transparent canvases; catalog art fits the silhouette.
-			var portrait: AtlasTexture = AtlasTexture.new()
-			portrait.atlas = enemy.texture
-			portrait.region = Rect2(enemy.texture.get_image().get_used_rect())
-			_portraits[enemy.id] = portrait
+		for enemy_id: String in enemies:
+			var enemy: EnemyCatalogEntry = enemies[enemy_id]
+			if enemy.zone_id != zone.id:
+				continue
+			_portraits[enemy_id] = load(enemy.portrait_path) as Texture2D
 			var button: CatalogTile = TILE.instantiate()
 			button.custom_minimum_size = Vector2(82, 82)
 			button.button_group = _selection
 			grid.add_child(button)
-			button.pressed.connect(_on_entry_pressed.bind(enemy.id))
-			_buttons[enemy.id] = button
-			if _selected_id.is_empty() and PD.campaign.encountered_enemy_ids.has(enemy.id):
-				_selected_id = enemy.id
+			button.pressed.connect(_on_entry_pressed.bind(enemy_id))
+			_buttons[enemy_id] = button
+			if _selected_id.is_empty() and PD.campaign.encountered_enemy_ids.has(enemy_id):
+				_selected_id = enemy_id
 	if _selected_id.is_empty():
 		_selected_id = _buttons.keys()[0]
 	for level: CampaignLevelData in PD.campaign.all_levels():
@@ -95,11 +98,12 @@ func _on_entry_pressed(id: String) -> void:
 # --- Private ---
 
 func _refresh() -> void:
-	for index: int in DR.campaign.zones.size():
-		var zone: ZoneData = DR.campaign.zones[index]
+	for index: int in PD.campaign.zones.size():
+		var zone: ZoneData = PD.campaign.zones[index]
 		_zone_labels[index].text = zone.display_name if PD.campaign.is_zone_unlocked(index) else "???"
+	var enemies: Dictionary[String, EnemyCatalogEntry] = DR.enemy_entries()
 	for id: String in _buttons:
-		var enemy: EnemyData = DR.enemies[id]
+		var enemy: EnemyCatalogEntry = enemies[id]
 		_buttons[id].configure(_portraits[id], enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 	_refresh_topics()
@@ -112,13 +116,13 @@ func _refresh_topics() -> void:
 		if topic != null and PD.campaign.is_level_unlocked(level.id):
 			available[topic.id] = true
 	for id: String in _topic_rows:
-		_topic_rows[id].configure(DR.learning_topics[id], PD.player.question_progress, available.has(id))
+		_topic_rows[id].configure(DR.topic_by_id(id), PD.player.question_progress, available.has(id))
 
 
 func _show_entry(id: String) -> void:
 	_selected_id = id
-	var enemy: EnemyData = DR.enemies[id]
 	var discovered: bool = PD.campaign.encountered_enemy_ids.has(id)
+	var enemy: EnemyData = DR.enemy_by_id(id) if discovered else null
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
 	enemy_portrait.texture = _portraits[id]
@@ -126,8 +130,8 @@ func _show_entry(id: String) -> void:
 	health.text = str(enemy.max_health) if discovered else "???"
 	attack.text = str(enemy.strength) if discovered else "???"
 	defense.text = str(enemy.physical_defense) if discovered else "???"
-	_show_stat(magic, Constants.CombatStat.MAGIC, enemy.magic, discovered)
-	_show_stat(magic_defense, Constants.CombatStat.MAGIC_DEFENSE, enemy.magic_defense, discovered)
+	_show_stat(magic, Constants.CombatStat.MAGIC, enemy.magic if discovered else 0, discovered)
+	_show_stat(magic_defense, Constants.CombatStat.MAGIC_DEFENSE, enemy.magic_defense if discovered else 0, discovered)
 	health.accessibility_name = "Здоровье: " + health.text
 	attack.accessibility_name = "Сила: " + attack.text
 	defense.accessibility_name = "Физическая защита: " + defense.text

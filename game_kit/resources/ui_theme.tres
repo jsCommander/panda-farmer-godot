@@ -134,6 +134,29 @@ corner_radius_top_right = 7
 corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
 
+[sub_resource type="StyleBoxFlat" id="dark_progress_frame"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.094, 0.16, 0.12, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="dark_progress_fill"]
+bg_color = Color(0.192, 0.42, 0.251, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [sub_resource type="StyleBoxFlat" id="danger_action"]
 content_margin_left = 24.0
 content_margin_top = 14.0
@@ -352,6 +375,18 @@ PrimaryAction/styles/normal = SubResource("green_action")
 PrimaryAction/styles/pressed = SubResource("green_action_pressed")
 ProgressBar/styles/background = SubResource("bar_background")
 ProgressBar/styles/fill = SubResource("bar_fill")
+DarkProgress/base_type = &"ProgressBar"
+DarkProgress/styles/background = SubResource("empty")
+DarkProgress/styles/fill = SubResource("dark_progress_fill")
+DarkProgressFrame/base_type = &"PanelContainer"
+DarkProgressFrame/styles/panel = SubResource("dark_progress_frame")
+ProgressText/base_type = &"Label"
+ProgressText/colors/font_color = Color(1, 1, 1, 1)
+ProgressText/font_sizes/font_size = 34
+ProgressText/fonts/font = ExtResource("semibold")
+ProgressMetrics/base_type = &"ProgressText"
+ProgressMetrics/font_sizes/font_size = 30
+ProgressMetrics/fonts/font = ExtResource("font")
 ItemList/colors/font_color = Color(0.16, 0.25, 0.2, 1)
 ItemList/colors/font_hovered_color = Color(0.16, 0.25, 0.2, 1)
 ItemList/colors/font_hovered_selected_color = Color(0.16, 0.25, 0.2, 1)

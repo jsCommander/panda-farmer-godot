@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3]
+
+[ext_resource type="FontVariation" path="res://game_kit/fonts/inter_black.tres" id="display_font"]
+
+[resource]
+font = ExtResource("display_font")
+font_size = 180
+font_color = Color(0.99, 0.94, 0.69, 1)
+outline_size = 36
+outline_color = Color(0.025, 0.09, 0.02, 1)

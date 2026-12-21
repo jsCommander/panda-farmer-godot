@@ -2,6 +2,10 @@ extends Node
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -26,8 +30,10 @@ func _run() -> void:
 			PD.campaign.owned_item_ids.append("robots_grounded_helmet")
 			PD.player.equipment_slot("head").item_id = "robots_grounded_helmet"
 			PD.campaign.owned_skill_ids.append("mage_fireball")
-			PD.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
+			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
+			PD.campaign.unlocked_item_ids.assign(["rootbreaker", "robots_grounded_helmet"])
+			PD.campaign.unlocked_skill_ids.append("mage_fireball")
 			PD.campaign.encountered_enemy_ids.append("forest_goblin")
 			PD.campaign.last_level_id = "forest_adjectives"
 			var progress: QuestionProgress = QuestionProgress.new()
@@ -163,7 +169,7 @@ func _run() -> void:
 			await story.frames()
 			tests.check(story.map != null and not story.map.dialog_manager.is_open and not get_tree().paused
 				and PD.selected_level_id.is_empty(), "Imported progress opens a playable map without stale modal or level selection")
-			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, DR.items)
+			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.item_paths()))
 			tests.check(PD.serialize() == expected and PD.effective_stats.strength == expected_stats.strength
 				and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,
 				"Confirmed transfer clears retired skill assignments and preserves current purchases, money, learning history and equipment stats")

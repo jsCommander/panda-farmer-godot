@@ -2,6 +2,10 @@ extends Node
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -30,10 +34,11 @@ func _run() -> void:
 				var fixture_path_argument: String = restore_fixture_path
 				var fixture_topic_id_argument: String = restore_topic_id
 				var fixture_question_id_argument: String = restore_question_id
+				var topic: LearningTopic = DR.topic_by_id(fixture_topic_id_argument)
 				var allowed: String = ProjectSettings.globalize_path("res://temp/ui-review/save-fixtures/")
 				if not tests.check(fixture_path_argument.begins_with(allowed) and fixture_path_argument.get_file().begins_with("story_")
-					and fixture_path_argument.simplify_path() == fixture_path_argument and DR.learning_topics.has(fixture_topic_id_argument)
-					and DR.learning_topics[fixture_topic_id_argument].has_question(fixture_question_id_argument), "Child reads only an explicit isolated learning fixture"):
+					and fixture_path_argument.simplify_path() == fixture_path_argument and topic != null
+					and topic.has_question(fixture_question_id_argument), "Child reads only an explicit isolated learning fixture"):
 					return
 				PD.restore(SD.read_progress_file(fixture_path_argument))
 				tests.check(PD.player.question_progress.has(fixture_question_id_argument) and PD.player.question_progress[fixture_question_id_argument].shown_count == 1
@@ -65,16 +70,16 @@ func _run() -> void:
 			for level: CampaignLevelData in PD.campaign.all_levels():
 				ratings[level.id] = Constants.LevelState.COMPLETED
 			story.prepare_profile(0, ratings)
-			var basic_attack: SkillData = DR.skills["library_paladin_attack"]
+			var basic_attack: SkillData = DR.skill_by_id("library_paladin_attack")
 			PD.campaign.owned_skill_ids.append(basic_attack.id)
 			PD.player.skill_slot("basic_attack").skill = basic_attack
 			PD.player.skill_experience[basic_attack.id] = 39
-			var unused: SkillData = DR.skills["library_seal_break"]
-			var unassigned: SkillData = DR.skills["library_mage_attack"]
+			var unused: SkillData = DR.skill_by_id("library_seal_break")
+			var unassigned: SkillData = DR.skill_by_id("library_mage_attack")
 			PD.campaign.owned_skill_ids.append(unused.id)
 			PD.campaign.owned_skill_ids.append(unassigned.id)
 			PD.player.skill_slot("attack").skill = unused
-			var item: ItemData = DR.items["library_scythe"]
+			var item: ItemData = DR.item_by_id("library_scythe")
 			PD.campaign.owned_item_ids.append(item.id)
 			PD.player.equipment_slot("hand").item_id = item.id
 			PD.player.equipment_experience[item.id] = 9
@@ -85,7 +90,8 @@ func _run() -> void:
 			for level: CampaignLevelData in halls.slice(0, -1):
 				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			var hall_id: String = halls.back().id
-			PD.campaign.level_by_id(hall_id).waves = [StoryBattle.wave([StoryBattle.enemy(8), StoryBattle.enemy(8)])]
+			StoryBattle.set_waves(PD.campaign.level_by_id(hall_id),
+				[StoryBattle.wave([StoryBattle.enemy(8), StoryBattle.enemy(8)])])
 			PD.visit_level(CampaignData.LIBRARY_ENTRY_ID)
 			await story.open_map()
 			await story.select_level(CampaignData.LIBRARY_KEEPER_ID)
@@ -116,11 +122,11 @@ func _run() -> void:
 			tests.check(ordinary.level_gains.is_visible_in_tree() and ordinary.level_gains.entries.get_child_count() == 2,
 				"Victory shows experience for equipment and the used card")
 			var without_gold: Dictionary = SD.read_progress_file(path)
-			var reloaded: PlayerData = DR.player_template.create_state()
-			var restored_campaign: CampaignData = DR.campaign.create_state()
+			var reloaded: PlayerData = GamePlayerState.player_template().create_state()
+			var restored_campaign: CampaignData = DR.campaign_template().create_state()
 			restored_campaign.learning_course = PD.campaign.learning_course
-			restored_campaign.restore(without_gold.campaign, DR.items, DR.skills, reloaded, DR.enemies)
-			reloaded.restore(without_gold.player, restored_campaign, DR.items, DR.skills)
+			restored_campaign.restore(without_gold.campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
+			reloaded.restore(without_gold.player, restored_campaign, DR.item_paths(), DR.skill_paths())
 			tests.check(restored_campaign.level_state(hall_id) == Constants.LevelState.COMPLETED
 				and reloaded.equipment_experience.get(item.id, 0) == 10 and reloaded.equipment_level(item.id) == 2,
 				"Winning the hall saves exactly one equipment XP across both enemy defeats and levels the item")
@@ -153,21 +159,21 @@ func _run() -> void:
 				ratings[level.id] = Constants.LevelState.COMPLETED
 			var balance_before: int = 10000
 			story.prepare_profile(balance_before, ratings)
-			var lunar: SkillData = DR.skills["library_owl"]
-			var solar: SkillData = DR.skills["library_bookmark"]
+			var lunar: SkillData = DR.skill_by_id("library_owl")
+			var solar: SkillData = DR.skill_by_id("library_bookmark")
 			tests.check(not PD.campaign.is_content_unlocked(lunar) and not PD.campaign.is_content_unlocked(solar),
 				"Opening the Library leaves both pets locked")
-			for item: ItemData in CampaignData.LIBRARY_TEMPLATE.equipment_rewards:
-				PD.campaign.unlocked_item_ids.append(item.id)
-			for skill: SkillData in CampaignData.LIBRARY_TEMPLATE.skill_rewards:
-				if skill != lunar and skill != solar:
-					PD.campaign.unlocked_skill_ids.append(skill.id)
+			for id: String in CampaignData.LIBRARY_TEMPLATE.equipment_reward_ids:
+				PD.campaign.unlocked_item_ids.append(id)
+			for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids:
+				if id != lunar.id and id != solar.id:
+					PD.campaign.unlocked_skill_ids.append(id)
 			PD.campaign.library_difficulty = 10
-			var equipped: ItemData = DR.items["library_scythe"]
+			var equipped: ItemData = DR.item_by_id("library_scythe")
 			PD.campaign.owned_item_ids.append(equipped.id)
 			PD.player.equipment_slot("hand").item_id = equipped.id
 			PD.player.equipment_experience[equipped.id] = 4
-			var attack: SkillData = DR.skills["library_paladin_attack"]
+			var attack: SkillData = DR.skill_by_id("library_paladin_attack")
 			PD.campaign.owned_skill_ids.append(attack.id)
 			PD.player.skill_slot("basic_attack").skill = attack
 			PD.player.skill_experience[attack.id] = 25
@@ -199,16 +205,16 @@ func _run() -> void:
 				return
 			var remaining: SkillData = solar if planned == lunar else lunar
 			var saved_before: Dictionary = SD.read_progress_file(path)
-			var reloaded: PlayerData = DR.player_template.create_state()
-			var restored_campaign: CampaignData = DR.campaign.create_state()
+			var reloaded: PlayerData = GamePlayerState.player_template().create_state()
+			var restored_campaign: CampaignData = DR.campaign_template().create_state()
 			restored_campaign.learning_course = PD.campaign.learning_course
-			restored_campaign.restore(saved_before.campaign, DR.items, DR.skills, reloaded, DR.enemies)
+			restored_campaign.restore(saved_before.campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
 			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == planned
 				and restored_campaign.library_boss_ids() == first_bosses and not unlocked_skills_before.has(planned.id),
 				"The cycle's locked reward is already fixed in the saved profile before combat")
 			var legacy_campaign: Dictionary = saved_before.campaign.duplicate(true)
 			legacy_campaign.erase("time_library")
-			restored_campaign.restore(legacy_campaign, DR.items, DR.skills, reloaded, DR.enemies,
+			restored_campaign.restore(legacy_campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids(),
 				{"difficulty": 10, "bosses": first_bosses, "keeper_reward_id": planned.id,
 					"cleared": first_bosses, "gold": first_bosses})
 			tests.check(restored_campaign.level_state(CampaignData.LIBRARY_KEEPER_ID) == Constants.LevelState.UNLOCKED
@@ -322,8 +328,9 @@ func _run() -> void:
 			tests.check(saved.campaign.time_library.level_ratings.is_empty()
 				and PD.campaign.library_boss_ids().any(
 				func(id: String) -> bool: return not first_bosses.has(id)), "Rewind resets the island and changes its boss roster")
-			var reloaded_save: Dictionary = SaveMigration.migrate_save(saved, reloaded, restored_campaign, DR.skills, DR.items, DR.enemies)
-			restored_campaign.restore(reloaded_save.campaign, DR.items, DR.skills, reloaded, DR.enemies)
+			var reloaded_save: Dictionary = SaveMigration.migrate_save(saved, reloaded, restored_campaign,
+				DR.skill_paths(), DR.item_paths(), DR.enemy_ids())
+			restored_campaign.restore(reloaded_save.campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
 			tests.check(restored_campaign.is_content_unlocked(planned) and not restored_campaign.is_content_unlocked(remaining)
 				and restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == remaining,
 				"The earned unlock survives reload and the next cycle offers the remaining reward")
@@ -365,7 +372,7 @@ func _run() -> void:
 				and PD.player.money == balance_before - planned.price, "Buying the unlocked pet equips it at its normal price")
 			var completed_collection: Dictionary = saved.campaign.duplicate(true)
 			completed_collection.unlocked_skill_ids.append(remaining.id)
-			restored_campaign.restore(completed_collection, DR.items, DR.skills, reloaded, DR.enemies)
+			restored_campaign.restore(completed_collection, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
 			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == null
 				and restored_campaign.serialize().time_library.keeper_reward_id.is_empty(),
 				"The Keeper has no repeat reward once the whole collection is unlocked")
@@ -375,7 +382,7 @@ func _run() -> void:
 		await tests.it("records the first mistake but not its correction and survives defeat", func() -> void:
 			var path: String = story.save_fixture()
 			var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
-			tests.check(prepared == DR.learning_topics["forest_nouns"],
+			tests.check(prepared == DR.topic_by_id("forest_nouns"),
 				"The noun level explicitly assigns its learning topic in its resource")
 			await story.open_map()
 			await story.select_level("forest_nouns")
@@ -446,7 +453,7 @@ func _run() -> void:
 				and not SD.read_progress_file(path).campaign.has("current_zone_id"),
 				"Fixed topic assignments require no next-topic or current-zone fields in the save")
 			var restored: PlayerData = PlayerData.new()
-			restored.restore(SD.read_progress_file(path).player, PD.campaign, DR.items, DR.skills)
+			restored.restore(SD.read_progress_file(path).player, PD.campaign, DR.item_paths(), DR.skill_paths())
 			tests.check(restored.serialize().question_progress == PD.player.serialize().question_progress
 				and restored.topic_last_practiced_at == PD.player.topic_last_practiced_at,
 				"The saved final history restores with exactly the same counters and practice dates")
@@ -469,7 +476,7 @@ func _run() -> void:
 
 		await tests.it("preserves correct answer history after victory", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(10)])
-			var other: LearningTopic = DR.learning_topics["space_nouns"]
+			var other: LearningTopic = DR.topic_by_id("space_nouns")
 			_seed(other, other.questions[0], 10, 8, 100)
 			await story.open_map()
 			await story.play_level("forest_nouns")
@@ -548,7 +555,7 @@ func _run() -> void:
 		)
 
 		await tests.it("shows practice feedback on the selected topic card", func() -> void:
-			var topic: LearningTopic = DR.learning_topics["forest_nouns"]
+			var topic: LearningTopic = DR.topic_by_id("forest_nouns")
 			var now: int = int(Time.get_unix_time_from_system())
 			_seed(topic, topic.questions[0], 10, 8, now - 8 * 86400)
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
@@ -588,11 +595,11 @@ func _run() -> void:
 		)
 
 		await tests.it("shows topic progress in the codex without changing it", func() -> void:
-			var topic: LearningTopic = DR.learning_topics["forest_nouns"]
-			var untouched: LearningTopic = DR.learning_topics["forest_adjectives"]
-			var started: LearningTopic = DR.learning_topics["forest_verbs"]
-			var single: LearningTopic = DR.learning_topics["forest_math"]
-			var locked: LearningTopic = DR.learning_topics["ocean_nouns"]
+			var topic: LearningTopic = DR.topic_by_id("forest_nouns")
+			var untouched: LearningTopic = DR.topic_by_id("forest_adjectives")
+			var started: LearningTopic = DR.topic_by_id("forest_verbs")
+			var single: LearningTopic = DR.topic_by_id("forest_math")
+			var locked: LearningTopic = DR.topic_by_id("ocean_nouns")
 			var now: int = int(Time.get_unix_time_from_system())
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
 			PD.campaign.level_ratings["forest_adjectives"] = Constants.LevelState.COMPLETED
@@ -716,7 +723,7 @@ func _run() -> void:
 
 		await tests.it("repeats the current island material in its boss battle", func() -> void:
 			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)])
-			var forest: ZoneData = DR.zones["forest"]
+			var forest: ZoneData = DR.zone_by_id("forest")
 			for level: CampaignLevelData in forest.levels:
 				if not level.is_boss:
 					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
@@ -765,8 +772,8 @@ func _run() -> void:
 		)
 
 		await tests.it("replays a learned lesson using its own topic", func() -> void:
-			var forest: ZoneData = DR.zones["forest"]
-			var robots: ZoneData = DR.zones["robots"]
+			var forest: ZoneData = DR.zone_by_id("forest")
+			var robots: ZoneData = DR.zone_by_id("robots")
 			for level: CampaignLevelData in forest.levels:
 				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
 			PD.campaign.visited_zone_ids = [forest.id, robots.id]
@@ -799,7 +806,7 @@ func _run() -> void:
 			var level_id: String = "lab_math"
 			var prompt: String = "В девяти наборах по 7 карточек безопасности. Сколько карточек всего?"
 			var product: String = "63"
-			for previous: CampaignLevelData in DR.campaign.all_levels():
+			for previous: CampaignLevelData in DR.campaign_template().all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
@@ -840,7 +847,7 @@ func _run() -> void:
 			var level_id: String = "lab_gaps"
 			var question_id: String = "lab_gaps_teacher"
 			var prompt: String = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
-			for previous: CampaignLevelData in DR.campaign.all_levels():
+			for previous: CampaignLevelData in DR.campaign_template().all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
@@ -877,7 +884,7 @@ func _run() -> void:
 			var question_id: String = "lab_quiz_radiation_protection"
 			var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
 			var answer: String = "No"
-			for previous: CampaignLevelData in DR.campaign.all_levels():
+			for previous: CampaignLevelData in DR.campaign_template().all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED

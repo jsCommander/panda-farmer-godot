@@ -1,16 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dhst6i5ieai8w"]
 
-[ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_splinter.tres" id="gold_reward"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/necropolis.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_1.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_4.tres" id="w4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_5.tres" id="w5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/necropolis_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_nouns.tres" id="topic"]
 
 [resource]
@@ -18,7 +8,7 @@ script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "У костяных ворот"
 description = "Знакомимся с Некрополем: кости, свечи, башни и дружелюбные призраки."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
-reward = ExtResource("gold_reward")
+battle_path = "res://game_data/battle/levels/necropolis_nouns.tres"
+reward_id = "poisoner_bone_splinter"
+reward_path = "res://game_data/skill/necropolis/bone_splinter.tres"
 id = "necropolis_nouns"

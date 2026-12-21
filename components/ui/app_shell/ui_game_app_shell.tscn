@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/app_shell/ui_game_app_shell.gd" id="shell"]
+[ext_resource type="Texture2D" path="res://assets/application/boot_splash.png" id="artwork"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/app_shell/ui_startup_progress_view.tscn" id="progress"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/app_shell/ui_startup_log_view.tscn" id="log"]
+[ext_resource type="LabelSettings" path="res://resources/loading_title_label.tres" id="title_style"]
+[ext_resource type="Script" path="res://game_kit/components/ui/app_shell/ui_loading_title.gd" id="title_script"]
+
+[node name="GameAppShell" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("shell")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.11, 0.055, 1)
+
+[node name="Artwork" type="TextureRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("artwork")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameTitle" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.105
+anchor_top = 0.015
+anchor_right = 0.895
+anchor_bottom = 0.205
+mouse_filter = 2
+text = "Learning Battle"
+label_settings = ExtResource("title_style")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+script = ExtResource("title_script")
+
+[node name="StartupUI" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -478.0
+offset_top = -38.0
+offset_right = 478.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="LogView" parent="StartupUI" instance=ExtResource("log")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ProgressView" parent="StartupUI" instance=ExtResource("progress")]
+unique_name_in_owner = true
+layout_mode = 2

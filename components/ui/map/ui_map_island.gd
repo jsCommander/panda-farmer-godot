@@ -29,6 +29,8 @@ signal level_selected(id: String)
 
 # --- @onready ---
 
+@onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var zone_name: Backplate = %ZoneName
 @onready var zone_label: Label = %Name
 @onready var island_visual: TextureRect = %IslandVisual

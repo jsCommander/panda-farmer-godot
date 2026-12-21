@@ -6,6 +6,8 @@ const OPTION: PackedScene = preload("res://components/ui/dialog_learning_languag
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
 @onready var choices: VBoxContainer = %Choices
 @onready var feedback: UIAlert = %Feedback
 @onready var back_button: Button = %BackButton
@@ -53,12 +55,11 @@ func _on_back_pressed() -> void:
 
 func set_data(data: Dictionary) -> void:
 	_selected_language = data["learning_language"]
-	var courses: Dictionary[String, LearningCourse] = {}
-	courses.assign(data["learning_courses"])
-	var language_ids: Array[String] = courses.keys()
+	var language_ids: Array[String] = []
+	language_ids.assign(data["course_ids"])
 	language_ids.sort()
 	for id: String in language_ids:
-		var course: LearningCourse = courses[id]
+		var course: LearningCourse = DR.course_by_id(id)
 		var button: LearningLanguageOption = OPTION.instantiate()
 		button.button_group = _selection
 		choices.add_child(button)

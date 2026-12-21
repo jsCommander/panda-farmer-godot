@@ -1,19 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dprthi3l5v1vp"]
 
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_boss.tres" id="wave"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_boss_2.tres" id="wave2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_boss_3.tres" id="wave3"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/item/forest/thicket_staff.tres" id="gold_reward"]
 
 [resource]
 script = ExtResource("level")
 display_name = "Злой древень"
 description = "Три формы разгневанного древня и его лесные помощники. Повторяй знакомые английские слова."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
+battle_path = "res://game_data/battle/levels/forest_boss.tres"
 is_boss = true
-reward = ExtResource("gold_reward")
+reward_id = "thicket_staff"
+reward_path = "res://game_data/item/forest/thicket_staff.tres"
 id = "forest_boss"

@@ -2,9 +2,10 @@ class_name WorldMap extends BaseLevel
 
 # --- Constants ---
 
-const SHOP: PackedScene = preload("res://components/ui/dialog_shop/ui_dialog_shop.tscn")
-const LOADOUT: PackedScene = preload("res://components/ui/dialog_loadout/ui_dialog_loadout.tscn")
-const CODEX: PackedScene = preload("res://components/ui/dialog_codex/ui_dialog_codex.tscn")
+const SHOP: String = "res://components/ui/dialog_shop/ui_dialog_shop.tscn"
+const LOADOUT: String = "res://components/ui/dialog_loadout/ui_dialog_loadout.tscn"
+const CODEX: String = "res://components/ui/dialog_codex/ui_dialog_codex.tscn"
+const BATTLE_LOADING: String = "res://components/ui/dialog_battle_loading/ui_dialog_battle_loading.tscn"
 
 # --- @onready ---
 
@@ -78,6 +79,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if _leaving:
+		return
 	if _revealing_island:
 		get_viewport().set_input_as_handled()
 		return
@@ -125,12 +128,12 @@ func _on_player_changed() -> void:
 		_refresh()
 
 
-func _on_map_dialog_requested(scene: PackedScene) -> void:
+func _on_map_dialog_requested(scene_path: String) -> void:
 	if _revealing_island or _leaving or dialog_manager.is_open:
 		return
 	_clear_selection()
 	camera.cancel_input()
-	await open_modal(scene)
+	await open_modal(load(scene_path) as PackedScene)
 
 
 
@@ -194,8 +197,24 @@ func _on_level_requested(id: String) -> void:
 	if not PD.select_level(id):
 		return
 	_leaving = true
+	camera.cancel_input()
+	var level: CampaignLevelData = PD.selected_level()
+	var slots: Array[SkillSlotData] = PD.player.skill_slots.duplicate()
+	var result: Dictionary = await dialog_manager.open_dialog(load(BATTLE_LOADING) as PackedScene, {
+		"level": level,
+		"title": LearningText.level_title(level, PD.campaign.learning_topic(level)),
+		"slots": slots,
+	})
+	if not is_inside_tree() or _quitting:
+		return
+	var scene: PackedScene = result.get("scene")
+	if scene == null:
+		_leaving = false
+		return
+	var battle: BattleLevel = scene.instantiate() as BattleLevel
+	battle.configure_entry(level, PD.effective_stats, slots, result["content"], result["visuals"])
 	_clear_selection()
-	get_tree().change_scene_to_file.call_deferred(Constants.BATTLE_SCENE)
+	get_tree().change_scene_to_node.call_deferred(battle)
 
 # --- Public ---
 

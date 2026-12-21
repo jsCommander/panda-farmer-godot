@@ -1,16 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bpefcruonm2g3"]
 
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_1.tres" id="wave1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_2.tres" id="wave2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_3.tres" id="wave3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/forest_ward.tres" id="gold_reward"]
-
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_adjectives.tres" id="topic"]
 
 [resource]
@@ -18,7 +8,7 @@ script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Большие и маленькие"
 description = "Учимся описывать лес: большой, маленький, зелёный и красный."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6")])
-reward = ExtResource("gold_reward")
+battle_path = "res://game_data/battle/levels/forest_adjectives.tres"
+reward_id = "forest_ward"
+reward_path = "res://game_data/skill/forest/forest_ward.tres"
 id = "forest_adjectives"

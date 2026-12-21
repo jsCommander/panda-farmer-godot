@@ -1,24 +1,19 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/magnetic_interference.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_shield.tres" id="status"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")
 ranged = true
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
+cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/lightning.png"
 cast_forward_degrees = 123.0
-hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/lightning.png"
 id = "magnetic_interference"
 display_name = "Магнитный экран"
 description = "Магнитное поле восстанавливает силы союзников и прикрывает их щитом."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/robots/magnetic_interference.png"
 effects = Array[ExtResource("effect_type")]([ExtResource("heal"), ExtResource("status")])

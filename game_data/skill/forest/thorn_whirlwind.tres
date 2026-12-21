@@ -4,28 +4,21 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/warrior_blade_whirlwind_hit.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/warrior_blade_whirlwind_bleeding.tres" id="effect_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="cast_physical_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="cast_physical_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_physical_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/thorn.png" id="hit_physical_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="after_hit_physical_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="after_hit_physical_texture"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/thorn_whirlwind.png" id="3_je6fj"]
 
 [resource]
 script = ExtResource("data")
-cast_scene = ExtResource("cast_physical_scene")
-cast_texture = ExtResource("cast_physical_texture")
-hit_scene = ExtResource("hit_physical_scene")
-hit_texture = ExtResource("hit_physical_texture")
-after_hit_scene = ExtResource("after_hit_physical_scene")
-after_hit_texture = ExtResource("after_hit_physical_texture")
+cast_scene_path = "res://components/effects/particles/directional_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/thorn.png"
+after_hit_scene_path = "res://components/effects/particles/directional_particles.tscn"
+after_hit_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
 display_name = "Вихрь колючек"
 rarity = 0
 archetypes = Array[int]([1])
 description = "Вихрь листьев и колючих лоз ранит весь вражеский отряд и оставляет кровотечение."
-icon_texture = ExtResource("3_je6fj")
+icon_texture_path = "res://assets/battle/icons/skills/cards/forest/thorn_whirlwind.png"
 color = Color(0.4, 0.66, 0.22, 1)
 id = "warrior_blade_whirlwind"
 slot = ExtResource("slot")

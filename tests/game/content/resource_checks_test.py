@@ -51,6 +51,12 @@ class TextResource:
             raise ValueError(f"{self.path}: expected concrete Resource references: {value}")
         return REFERENCE.findall(entries)
 
+    def battle_content(self) -> TextResource:
+        path: str = json.loads(self.sections[""]["battle_path"])
+        if not path.startswith("res://") or not path.endswith(".tres"):
+            raise ValueError(f"{self.path}: expected a res:// battle Resource path")
+        return TextResource.read(ROOT / path.removeprefix("res://"))
+
 
 class ResourceChecksTest(unittest.TestCase):
     def test_backgrounds(self) -> None:
@@ -59,7 +65,7 @@ class ResourceChecksTest(unittest.TestCase):
 
         backgrounds: dict[Path, list[str]] = {}
         for path in sorted((ROOT / "game_data/campaign/levels").glob("*.tres")):
-            resource = TextResource.read(path)
+            resource = TextResource.read(path).battle_content()
             reference = resource.references(resource.sections[""]["background_texture"])
             self.assertEqual(len(reference), 1, f"{path}: requires one background texture")
             texture = resource.external[reference[0][1]]
@@ -100,8 +106,18 @@ class ResourceChecksTest(unittest.TestCase):
         self.assertTrue(paths, "No authored Resources found")
         for path in paths:
             with self.subTest(resource=path.relative_to(ROOT)):
-                for target in TextResource.read(path).external.values():
+                resource = TextResource.read(path)
+                for target in resource.external.values():
                     self.assertTrue(target.is_file(), f"{path.relative_to(ROOT)}: missing {target.relative_to(ROOT)}")
+                for section in resource.sections.values():
+                    for field, literal in section.items():
+                        if field.endswith("_path"):
+                            target = json.loads(literal)
+                            if target:
+                                self.assertTrue(target.startswith("res://"), f"{field}: {target}")
+                                self.assertTrue((ROOT / target.removeprefix("res://")).is_file(), f"{field}: {target}")
+        keeper = TextResource.read(ROOT / "game_data/campaign/time_library_keeper.tres").battle_content()
+        self.assertTrue(keeper.references(keeper.sections[""]["waves"]))
 
     def test_waves(self) -> None:
         constants = (ROOT / "globals/constants.gd").read_text(encoding="utf-8")
@@ -132,7 +148,8 @@ class ResourceChecksTest(unittest.TestCase):
                 if level.get("is_boss") == "true":
                     continue
                 with self.subTest(level=level_resource.path.stem):
-                    waves = [level_resource.resolve(ref) for ref in level_resource.references(level["waves"])]
+                    battle = level_resource.battle_content()
+                    waves = [battle.resolve(ref) for ref in battle.references(battle.sections[""]["waves"])]
                     counts = [len(resource.references(wave["enemies"])) for resource, wave in waves]
                     self.assertEqual(len(counts), 9, "Ordinary lessons retain nine waves")
                     expected = list(range(2, max_enemies))
@@ -341,7 +358,7 @@ class ResourceChecksTest(unittest.TestCase):
                 previous_footprint, previous_area = 0.0, 0.0
                 for index, reference in enumerate(forms):
                     owner, form = resource.resolve(reference)
-                    texture = owner.external[owner.references(form["texture"])[0][1]]
+                    texture = ROOT / json.loads(form["texture_path"]).removeprefix("res://")
                     with Image.open(texture) as image:
                         self.assertEqual(image.format, "PNG", str(texture))
                         alpha = image.convert("RGBA").getchannel("A").point(lambda value: 255 if value > 127 else 0)
@@ -362,10 +379,11 @@ class ResourceChecksTest(unittest.TestCase):
                 companions: list[str] = []
                 for level_reference in zone_resource.references(zone["levels"]):
                     level_resource, level = zone_resource.resolve(level_reference)
-                    if "reward" not in level or level["reward"] == "null":
+                    if "reward_path" not in level:
                         continue
-                    _, reward = level_resource.resolve(level_resource.references(level["reward"])[0])
-                    if reward.get("pet", "null") != "null":
+                    reward_path = ROOT / json.loads(level["reward_path"]).removeprefix("res://")
+                    reward = TextResource.read(reward_path).sections[""]
+                    if json.loads(reward.get("pet_path", '""')):
                         companions.append(json.loads(reward["id"]))
                 self.assertEqual(len(companions), 1 if index % 2 == 0 else 0,
                                  f"{zone_resource.path}: one companion on alternating islands starting with the forest; found {companions}")

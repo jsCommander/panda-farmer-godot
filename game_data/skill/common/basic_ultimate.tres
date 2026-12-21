@@ -4,11 +4,6 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/common/basic_ultimate_hit.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/warrior_sweeping_strike.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="hit_texture"]
 
 [resource]
 script = ExtResource("data")
@@ -18,9 +13,9 @@ rarity = 0
 archetypes = Array[int]([0, 1, 2, 3, 4, 5])
 description = "Широкий взмах задевает всех врагов."
 slot = ExtResource("slot")
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/common/warrior_sweeping_strike.png"
 effects = Array[ExtResource("effect_type")]([ExtResource("hit")])
-cast_scene = ExtResource("cast_scene")
-cast_texture = ExtResource("cast_texture")
-hit_scene = ExtResource("hit_scene")
-hit_texture = ExtResource("hit_texture")
+cast_scene_path = "res://components/effects/particles/directional_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/speed_streak.png"
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/impact.png"

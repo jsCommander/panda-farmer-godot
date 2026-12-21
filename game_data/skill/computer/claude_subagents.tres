@@ -2,9 +2,6 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill/computer/subagents.tres" id="summons"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/parallel_burst.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="texture"]
 [sub_resource type="Resource" id="summon"]
 script = ExtResource("effect")
 id = "computer_subagents_summon"
@@ -16,9 +13,9 @@ script = ExtResource("data")
 id = "computer_claude_subagents"
 display_name = "Призыв сабагентов"
 description = "Клод зовёт на помощь мини-Клодов."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/computer/parallel_burst.png"
 ranged = true
 enemy_summon = ExtResource("summons")
 effects = Array[ExtResource("effect")]([SubResource("summon")])
-cast_scene = ExtResource("particles")
-cast_texture = ExtResource("texture")
+cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/arcane_spark.png"

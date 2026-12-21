@@ -7,6 +7,9 @@ class_name PandaRig extends Node2D
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var head_item: EquippedItem = %HeadItem
 @onready var hand_item: EquippedItem = %HandItem
 @onready var left_ear: Sprite2D = %LeftEar
@@ -37,8 +40,8 @@ func standing_point() -> Vector2:
 
 
 func apply_items(items: Dictionary[int, String]) -> void:
-	var head: ItemData = DR.items.get(items.get(Constants.EquipmentSlotKind.HEAD, ""))
-	var hand: ItemData = DR.items.get(items.get(Constants.EquipmentSlotKind.HAND, ""))
+	var head: ItemData = DR.item_by_id(items.get(Constants.EquipmentSlotKind.HEAD, ""))
+	var hand: ItemData = DR.item_by_id(items.get(Constants.EquipmentSlotKind.HAND, ""))
 	head_item.equip(head)
 	hand_item.equip(hand)
 	left_ear.visible = head == null or not head.hide_ears

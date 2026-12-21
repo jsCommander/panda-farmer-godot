@@ -5,14 +5,13 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_shield.tres" id="shield"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_flat_armor.tres" id="armor"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/safety_screen.png" id="art"]
 
 [resource]
 script = ExtResource("data")
 id = "monster_lab_safety_screen"
 display_name = "Защитный экран"
 description = "Защитный экран лечит союзников и прикрывает их от ударов."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/lab/safety_screen.png"
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("shield"), ExtResource("armor")])
 ranged = true

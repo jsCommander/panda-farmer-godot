@@ -53,12 +53,6 @@ func _on_instance_finished(instance: BasePooledEffect) -> void:
 
 # --- Public ---
 
-## Use a scene-owned presentation space when effects must share a separate canvas.
-func set_presentation_host(host: Node2D) -> void:
-	assert(_scenes.is_empty(), "Set the presentation host before creating pooled effects.")
-	_level = host
-
-
 func show(position: Vector2, scene: PackedScene, data: EffectData) -> void:
 	assert(scene != null, "EffectPool.show requires a presentation scene.")
 	if not _find_level():

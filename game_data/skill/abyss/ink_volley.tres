@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+
+[sub_resource type="Resource" id="ink_hit"]
+script = ExtResource("effect")
+id = "abyss_ink_volley_hit"
+display_name = "Чернильный залп"
+damage_multiplier = 3.2
+damage_type = 1
+
+[sub_resource type="Resource" id="ink_weakness"]
+script = ExtResource("effect")
+id = "abyss_ink_volley_weakness"
+display_name = "Ослабленная сила"
+kind = 9
+stat_change_fraction = 0.4
+duration = 3
+modified_stat = 1
+
+[resource]
+script = ExtResource("data")
+id = "abyss_ink_volley"
+display_name = "Чернильный залп"
+rarity = 4
+archetypes = Array[int]([3, 5])
+description = "Бьёт одного врага чернилами и ослабляет его физические атаки."
+slot = ExtResource("slot")
+icon_texture_path = "res://assets/battle/icons/skills/cards/abyss/ink_volley.png"
+color = Color(0.44, 0.28, 0.68, 1)
+effect_type = 11
+ranged = true
+effects = Array[ExtResource("effect")]([SubResource("ink_hit"), SubResource("ink_weakness")])
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/void_mote.png"

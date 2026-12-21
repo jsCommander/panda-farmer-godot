@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://game_kit/resources/ui_theme.tres" id="1"]
+[ext_resource type="Script" path="res://game_kit/components/ui/app_shell/ui_startup_progress_view.gd" id="2"]
+
+[node name="StartupProgressView" type="VBoxContainer"]
+mouse_filter = 2
+theme = ExtResource("1")
+theme_override_constants/separation = 13
+script = ExtResource("2")
+
+[node name="ProgressFrame" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DarkProgressFrame"
+
+[node name="Progress" type="ProgressBar" parent="ProgressFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DarkProgress"
+step = 0.0
+show_percentage = false
+
+[node name="TextInset" type="MarginContainer" parent="ProgressFrame/Progress"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="StatusRow" type="HBoxContainer" parent="ProgressFrame/Progress/TextInset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Status" type="Label" parent="ProgressFrame/Progress/TextInset/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ProgressText"
+vertical_alignment = 1
+
+[node name="Amount" type="Label" parent="ProgressFrame/Progress/TextInset/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ProgressMetrics"
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"PrimaryAction"
+text = "Повторить"

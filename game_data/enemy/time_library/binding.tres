@@ -1,11 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/time_library/binding.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="spark"]
 [ext_resource type="Resource" path="res://game_data/skill/time_library/library_binding.tres" id="action"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="PackedScene" path="res://components/rigs/illustrated_rig.tscn" id="rig"]
 
 [resource]
 script = ExtResource("data")
@@ -20,8 +17,8 @@ magic = 20
 physical_defense = 12
 magic_defense = 12
 money_reward = 0
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
-defeated_texture = ExtResource("art")
-arrival_particle = ExtResource("spark")
+rig_scene_path = "res://components/rigs/illustrated_rig.tscn"
+texture_path = "res://assets/battle/enemies/time_library/binding.png"
+defeated_texture_path = "res://assets/battle/enemies/time_library/binding.png"
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 skills = Array[ExtResource("skill")]([ExtResource("action")])

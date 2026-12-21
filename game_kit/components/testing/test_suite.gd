@@ -40,7 +40,7 @@ var before_each: Callable
 var after_each: Callable
 var before_finish: Callable
 var _groups: Array[String] = []
-var _filter: String = ""
+var _requested_tests: Dictionary[String, bool] = {}
 var _list_only: bool = false
 var _listed: int = 0
 var _case: String = ""
@@ -62,7 +62,7 @@ func _ready() -> void:
 	OS.add_logger(_error_log)
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--test="):
-			_filter = argument.trim_prefix("--test=")
+			_requested_tests[argument.trim_prefix("--test=")] = false
 		elif argument == "--list-tests":
 			_list_only = true
 
@@ -99,8 +99,10 @@ func it(description: String, body: Callable) -> void:
 	assert(not _groups.is_empty(), "Call describe() before declaring an it() test.")
 	assert(_case.is_empty(), "An it() body cannot declare another test: " + description)
 	var full_name: String = " > ".join(_groups) + " > " + description
-	if not _filter.is_empty() and _filter != full_name:
-		return
+	if not _requested_tests.is_empty():
+		if not _requested_tests.has(full_name):
+			return
+		_requested_tests[full_name] = true
 	if _list_only:
 		_listed += 1
 		print("TEST " + full_name)
@@ -138,8 +140,12 @@ func finish() -> void:
 		return
 	_finishing = true
 	_record_engine_errors()
-	if _case.is_empty() and ((_list_only and _listed == 0) or (not _list_only and tests == 0)):
-		check(false, "No tests matched" + (": " + _filter if not _filter.is_empty() else ""))
+	if _case.is_empty():
+		for test_name: String in _requested_tests:
+			if not _requested_tests[test_name]:
+				check(false, "No tests matched: " + test_name)
+		if _requested_tests.is_empty() and ((_list_only and _listed == 0) or (not _list_only and tests == 0)):
+			check(false, "No tests matched")
 	if not _case.is_empty():
 		if after_each.is_valid():
 			await after_each.call()

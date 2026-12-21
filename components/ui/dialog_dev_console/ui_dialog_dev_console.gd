@@ -2,6 +2,7 @@ class_name DevConsoleDialog extends BaseDialog
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
 @onready var close_button: Button = %CloseButton
 @onready var reset_save_button: Button = %ResetSaveButton
 @onready var resources_button: Button = %ResourcesButton

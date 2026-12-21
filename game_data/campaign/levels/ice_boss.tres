@@ -1,17 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ice.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/ice_boss.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/ice_boss_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/ice_boss_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/skill/ice/avalanche.tres" id="gold_reward"]
+
 [resource]
 script = ExtResource("data")
 id = "ice_boss"
 display_name = "Морж-батя"
-background_texture = ExtResource("background")
+battle_path = "res://game_data/battle/levels/ice_boss.tres"
 description = "Три фазы босса с охраной повторяют все шесть тем зоны «Курорт «Дубак»»."
 is_boss = true
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
-reward = ExtResource("gold_reward")
+reward_id = "ice_avalanche"
+reward_path = "res://game_data/skill/ice/avalanche.tres"

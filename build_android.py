@@ -19,15 +19,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from scripts.game_content import prepare_shell
+from scripts.godot_build import import_staged_project, run_godot
 from scripts.project_env import project_settings
 
 ROOT = Path(__file__).resolve().parent
-ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
-DIAGNOSTICS = re.compile(
-    r"^\s*(?:(?:SCRIPT|USER|SHADER)\s+)?(?:ERROR|WARNING):"
-    r"|\[(?:WARN|WARNING|ERROR)\]|(?:Parse|Parser|Compile) Error:"
-    r"|Leaked instance:|Resource still in use:", re.MULTILINE,
-)
 
 
 def encode_signing_key(keystore: bytes, alias: str, password: str) -> str:
@@ -246,16 +242,6 @@ def verify_apk(apk: Path, certificate: str | None, tools: Path,
     print(f"Signing certificate SHA-256: {next(iter(signers))}")
 
 
-def run_godot(arguments: list[str], root: Path, env: dict[str, str], log: Path) -> None:
-    with log.open("w") as stream:
-        result: subprocess.CompletedProcess = subprocess.run(
-            [env["GODOT_BIN"], "--headless", "--path", str(root), *arguments, "--", "--test-profile"],
-            cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT,
-        )
-    if result.returncode or DIAGNOSTICS.search(ANSI.sub("", log.read_text(errors="replace"))):
-        raise RuntimeError(f"Godot build failed; see {log}")
-
-
 def build(build_type: str = "release", root: Path = ROOT) -> Path:
     env, aapt = load_android_environment(root)
     output: Path = release_apk_path(root) if build_type == "release" else root / "releases/android/Panda.apk"
@@ -270,11 +256,17 @@ def build(build_type: str = "release", root: Path = ROOT) -> Path:
     with signing_environment(env, build_type) as configured, tempfile.TemporaryDirectory(prefix="apk-", dir=logs) as temporary:
         certificate: str = signing_certificate(configured, root, build_type)
         configure_android(configured)
-        run_godot(["--editor", "--import", "--quit"], root, configured, logs / "import.log")
-        for index in (root / ".godot/exported").glob("*/file_cache"):
+        export_root: Path = root
+        if build_type == "release":
+            export_root = Path(temporary) / "shell"
+            prepare_shell(root, export_root)
+            import_staged_project(export_root, configured, logs / "import.log")
+        else:
+            run_godot(["--editor", "--import", "--quit"], export_root, configured, logs / "import.log")
+        for index in (export_root / ".godot/exported").glob("*/file_cache"):
             index.unlink()  # Godot's generated cache misses changed script property defaults.
         apk: Path = Path(temporary) / "Panda.apk"
-        run_godot(["--export-" + build_type, "Android", str(apk)], root, configured, logs / "export.log")
+        run_godot(["--export-" + build_type, "Android", str(apk)], export_root, configured, logs / "export.log")
         verify_apk(apk, certificate, aapt.parent, root, configured, build_type)
         output.parent.mkdir(parents=True, exist_ok=True)
         apk.replace(output)

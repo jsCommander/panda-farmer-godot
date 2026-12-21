@@ -1,16 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-[ext_resource type="PackedScene" path="res://components/rigs/rough_monster_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/ocean_crab.png" id="art"]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ocean_crab.png" id="down"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/shell_edge.tres" id="special"]
 [resource]
 script = ExtResource("data")
 role = 2
-defeated_texture = ExtResource("down")
+defeated_texture_path = "res://assets/battle/enemies/defeated/ocean_crab.png"
 zone_id = "ocean"
 money_reward = 4
 id = "ocean_crab"
@@ -22,5 +19,5 @@ strength = 3
 magic = 1
 physical_defense = 2
 magic_defense = 1
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
+rig_scene_path = "res://components/rigs/rough_monster_rig.tscn"
+texture_path = "res://assets/battle/enemies/ocean_crab.png"

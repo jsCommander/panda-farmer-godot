@@ -4,24 +4,19 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_collapse_2.tres" id="effect_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_collapse.png" id="5_fn6xl"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/implosion_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")
 ranged = true
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
-hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
+cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/void_mote.png"
+hit_scene_path = "res://components/effects/particles/implosion_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/void_mote.png"
 display_name = "Коллапс"
 rarity = 1
 archetypes = Array[int]([3, 4])
 description = "Гравитация сминает весь вражеский отряд."
-icon_texture = ExtResource("5_fn6xl")
+icon_texture_path = "res://assets/battle/icons/skills/cards/space/mage_collapse.png"
 color = Color(0.62, 0.45, 0.86, 1)
 effect_type = 6
 id = "mage_collapse"

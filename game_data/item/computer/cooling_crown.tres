@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/computer/cooling_crown.png" id="art"]
 [resource]
 script = ExtResource("data")
 id = "computer_cooling_crown"
@@ -9,7 +8,7 @@ description = "Венец с короткими рёбрами радиатор�
 rarity = 3
 archetypes = Array[int]([2, 5])
 slot = 0
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/computer/cooling_crown.png"
 health_bonus = 24
 physical_defense_bonus = 12
 magic_defense_bonus = 12

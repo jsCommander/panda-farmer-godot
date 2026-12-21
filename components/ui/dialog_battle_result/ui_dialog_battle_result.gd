@@ -10,6 +10,7 @@ const TROPHY_FLASH: Color = Color(1.85, 1.52, 0.75)
 
 # --- @onready ---
 
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var title_label: Label = %ResultTitle
 @onready var layout: CenterContainer = %Layout
 @onready var panel: Backplate = %Panel

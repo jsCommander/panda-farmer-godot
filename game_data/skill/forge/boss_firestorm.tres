@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/firelord.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/boss_fire_hit.tres" id="effect_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/boss_fire_burn.tres" id="effect_1"]
 
@@ -13,9 +10,9 @@ script = ExtResource("data")
 id = "forge_boss_firestorm"
 display_name = "Пылающая кузница"
 description = "Владычица горна обдаёт весь вражеский отряд пламенем."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/forge/firelord.png"
 effect_type = 1
 ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_0"), ExtResource("effect_1")])
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("particle")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/flame.png"

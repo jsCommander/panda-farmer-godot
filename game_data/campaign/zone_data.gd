@@ -8,8 +8,8 @@ class_name ZoneData extends BaseGameData
 @export var particle_texture: Texture2D
 
 @export_group("Награды")
-@export var equipment_rewards: Array[ItemData] = []
-@export var skill_rewards: Array[SkillData] = []
+@export var equipment_reward_ids: Array[String] = []
+@export var skill_reward_ids: Array[String] = []
 
 # --- Public ---
 

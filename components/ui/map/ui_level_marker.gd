@@ -30,6 +30,10 @@ signal level_selected(id: String)
 		state = value
 		queue_redraw()
 
+# --- @onready ---
+
+@onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+
 # --- State ---
 
 var _selected: bool = false

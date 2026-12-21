@@ -49,7 +49,7 @@ class AudioAssetsTest(unittest.TestCase):
         presets.read(ROOT / "export_presets.cfg")
         android = next(section for section in presets.sections() if presets[section].get("name") == '"Android"')
         excluded = presets[android]["exclude_filter"].strip('"').split(",")
-        manager = (ROOT / "autoloads/audio_manager.gd").read_text()
+        manager = (ROOT / "autoloads/game_audio_manager.gd").read_text()
         resources = re.findall(r'preload\("res://([^"]+\.(?:mp3|wav|ogg))"\)', manager)
         self.assertTrue(resources, "AM must register the runtime audio")
         for resource in resources:

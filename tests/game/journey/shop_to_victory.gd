@@ -2,6 +2,8 @@ extends Node
 
 # --- @onready ---
 
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -33,7 +35,7 @@ func _run() -> void:
 				and story.battle.enemy_money_claimed == 121
 				and story.battle.reward.claimed,
 				"Defeating the enemy pays exactly its 121-coin fixture bounty, without a completion bonus")
-			tests.check(PD.campaign.is_content_unlocked(DR.items["rootbreaker"])
+			tests.check(PD.campaign.is_content_unlocked(DR.item_by_id("rootbreaker"))
 				and not PD.campaign.owned_item_ids.has("rootbreaker"),
 				"The victory opens the weapon for purchase without granting ownership")
 			var duplicate_payment: int = PD.claim_enemy_money(story.battle, "forest_nouns")

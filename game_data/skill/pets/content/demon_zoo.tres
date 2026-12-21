@@ -3,18 +3,13 @@
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/demon_zoo/cthulhu_whisper.tres" id="attack"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/demon_zoo/form_1.png" id="art1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/demon_zoo/form_2.png" id="art2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/demon_zoo/form_3.png" id="art3"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="arrival"]
 [sub_resource type="Resource" id="form1"]
 script = ExtResource("actor_type")
 id = "demon_zoo_pet_form_1"
 display_name = "Ктулёнок"
-rig_scene = ExtResource("rig")
-texture = ExtResource("art1")
-arrival_particle = ExtResource("arrival")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/demon_zoo/form_1.png"
+arrival_particle_path = "res://assets/battle/effects/particles/void_mote.png"
 max_health = 14
 strength = 1
 magic = 5
@@ -25,9 +20,9 @@ skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 script = ExtResource("actor_type")
 id = "demon_zoo_pet_form_2"
 display_name = "Ктулюша"
-rig_scene = ExtResource("rig")
-texture = ExtResource("art2")
-arrival_particle = ExtResource("arrival")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/demon_zoo/form_2.png"
+arrival_particle_path = "res://assets/battle/effects/particles/void_mote.png"
 max_health = 18
 strength = 1
 magic = 6
@@ -38,9 +33,9 @@ skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 script = ExtResource("actor_type")
 id = "demon_zoo_pet_form_3"
 display_name = "Хранитель бездны"
-rig_scene = ExtResource("rig")
-texture = ExtResource("art3")
-arrival_particle = ExtResource("arrival")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/demon_zoo/form_3.png"
+arrival_particle_path = "res://assets/battle/effects/particles/void_mote.png"
 max_health = 23
 strength = 1
 magic = 8

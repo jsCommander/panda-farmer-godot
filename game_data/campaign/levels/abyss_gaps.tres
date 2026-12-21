@@ -1,13 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/abyss.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/abyss_2.tres" id="wave_2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/abyss_3.tres" id="wave_3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/abyss_4.tres" id="wave_4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/abyss_5.tres" id="wave_5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/abyss_6.tres" id="wave_6"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_gaps.tres" id="topic"]
 
 [resource]
@@ -15,6 +8,7 @@ script = ExtResource("data")
 id = "abyss_gaps"
 display_name = "Записки ныряльщика"
 description = "Знакомые слова в коротких описаниях Бездны."
-background_texture = ExtResource("background")
+battle_path = "res://game_data/battle/levels/abyss_gaps.tres"
 topic = ExtResource("topic")
-waves = Array[ExtResource("wave")]([ExtResource("wave_2"), ExtResource("wave_3"), ExtResource("wave_4"), ExtResource("wave_5"), ExtResource("wave_6"), ExtResource("wave_6"), ExtResource("wave_6"), ExtResource("wave_6"), ExtResource("wave_6")])
+reward_id = "abyss_ink_volley"
+reward_path = "res://game_data/skill/abyss/ink_volley.tres"

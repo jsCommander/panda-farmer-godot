@@ -1,16 +1,12 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/forest/phase_2.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/forest/phase_2_weakened.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/forest_lord_spores.tres" id="skill"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="transition"]
 [resource]
 script = ExtResource("data")
 role = 3
 money_reward = 0
-arrival_particle = ExtResource("transition")
+arrival_particle_path = "res://assets/battle/effects/particles/heal_leaf.png"
 zone_id = "forest"
 id = "forest_phase_2"
 display_name = "Древень чащи"
@@ -21,6 +17,6 @@ magic = 3
 physical_defense = 0
 magic_defense = 2
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
-defeated_texture = ExtResource("down")
+rig_scene_path = "res://components/rigs/large_monster_rig.tscn"
+texture_path = "res://assets/battle/bosses/forest/phase_2.png"
+defeated_texture_path = "res://assets/battle/bosses/forest/phase_2_weakened.png"

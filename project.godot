@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Учим английский с пандой"
-run/main_scene="res://levels/world/world_map.tscn"
+run/main_scene="res://components/ui/app_shell/ui_game_app_shell.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/Panda · Learning Battle"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -31,11 +31,7 @@ buses/default_bus_layout="res://game_kit/resources/default_audio_bus_layout.tres
 
 [autoload]
 
-SB="*res://autoloads/signal_bus.gd"
-DR="*res://autoloads/data_registry.gd"
-SD="*res://autoloads/save_data.gd"
-PD="*res://autoloads/player_state.gd"
-AM="*res://autoloads/audio_manager.gd"
+Services="*res://autoloads/game_services.gd"
 
 [debug]
 

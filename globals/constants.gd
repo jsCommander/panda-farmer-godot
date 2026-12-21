@@ -29,6 +29,12 @@ enum LearningTag {
 
 # --- Constants ---
 
+const SERVICE_SIGNAL_BUS: StringName = &"SB"
+const SERVICE_DATA_REGISTRY: StringName = &"DR"
+const SERVICE_SAVE_DATA: StringName = &"SD"
+const SERVICE_PLAYER_STATE: StringName = &"PD"
+const SERVICE_AUDIO: StringName = &"AM"
+
 const EQUIPMENT_LEVEL_XP: int = 10
 const MAX_PROGRESSION_COUNTER: int = 2_000_000_000
 const MAX_COMBAT_SCALING: float = 1_000_000.0

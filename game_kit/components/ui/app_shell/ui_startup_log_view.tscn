@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game_kit/components/ui/app_shell/ui_startup_log_view.gd" id="1"]
+[ext_resource type="StyleBox" path="res://game_kit/resources/ui_inset_surface.tres" id="2"]
+[ext_resource type="Theme" path="res://game_kit/resources/ui_theme.tres" id="3"]
+
+[node name="StartupLogView" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 168)
+theme = ExtResource("3")
+theme_override_styles/panel = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Lines" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+scroll_following = true

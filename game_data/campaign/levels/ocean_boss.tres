@@ -1,19 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://b6x7tad78e081"]
 
-[ext_resource type="Resource" path="res://game_data/skill/ocean/whirlpool.tres" id="gold_reward"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/ocean_seabed.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss.tres" id="wave"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss_2.tres" id="wave2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/ocean_boss_3.tres" id="wave3"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [resource]
 script = ExtResource("level")
 display_name = "Кракен глубин"
 description = "Победи кракена, повторяя слова о подводном мире."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
+battle_path = "res://game_data/battle/levels/ocean_boss.tres"
 is_boss = true
-reward = ExtResource("gold_reward")
+reward_id = "mage_ice_storm"
+reward_path = "res://game_data/skill/ocean/whirlpool.tres"
 id = "ocean_boss"

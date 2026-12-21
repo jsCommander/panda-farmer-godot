@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/lava/volcanic_hood.png" id="art"]
 [resource]
 script = ExtResource("data")
 id = "lava_volcanic_hood"
@@ -8,7 +7,7 @@ display_name = "Капюшон пепельного странника"
 rarity = 2
 archetypes = Array[int]([2, 5])
 description = "Капюшон для троп среди пепла и лавы. Укрепляет здоровье и защищает от ударов и магии."
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/lava/volcanic_hood.png"
 offset = Vector2(37.245, -28.838)
 item_scale = Vector2(0.698077, 0.485889)
 hide_ears = true

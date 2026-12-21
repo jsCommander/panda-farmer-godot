@@ -1,5 +1,13 @@
 extends Node
 
+# --- @onready ---
+
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
+
 # --- State ---
 
 var _checks: int = 0
@@ -39,7 +47,7 @@ func _run() -> void:
 	_check(not ProjectSettings.has_setting("autoload/DEV") and not get_tree().root.has_node("DEV"),
 		"The dev console adds no autoload or independent overlay manager")
 	var fresh: StateFixture = StateFixture.new()
-	fresh.restore({}, DR.campaign, DR.skills, DR.items)
+	fresh.restore({}, DR.campaign_template(), DR.skill_paths(), DR.item_paths())
 	PD.restore(fresh.serialize())
 	SB.dev_console_requested.emit()
 	_check(not get_tree().paused and get_tree().get_nodes_in_group("level").is_empty(), "The request does not create an orphan console without a level")
@@ -112,9 +120,9 @@ func _run() -> void:
 		and _profile_changes == changes_before + 1, "Activation communicates with PD through the command and completion signals")
 	_check(_console().feedback.visible and _console().feedback.text == "Готово",
 		"Success is acknowledged without an unrelated profile-statistics footer")
-	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.level_ratings.size() == DR.campaign.all_levels().size(),
+	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.level_ratings.size() == DR.campaign_template().all_levels().size(),
 		"The grant gives a million coins and rates every campaign level")
-	for level: CampaignLevelData in DR.campaign.all_levels():
+	for level: CampaignLevelData in DR.campaign_template().all_levels():
 		_check(PD.campaign.level_ratings[level.id] == Constants.LevelState.GOLD and PD.campaign.is_level_unlocked(level.id),
 			"The grant unlocks every level and boss through real progression: " + level.id)
 	_check(PD.campaign.owned_item_ids == fresh.campaign.owned_item_ids and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids
@@ -124,8 +132,9 @@ func _run() -> void:
 	await _click(_console().get_node("%ResourcesButton"))
 	_check(PD.serialize() == rich, "Repeated grants are idempotent and never remove an already larger wallet")
 	await _click(_console().get_node("%RevealCodexButton"))
-	_check(PD.campaign.encountered_enemy_ids.size() == DR.enemies.size(), "Reveal opens every species including bosses")
-	for id: String in DR.enemies:
+	var enemy_ids: Array[String] = DR.enemy_ids()
+	_check(PD.campaign.encountered_enemy_ids.size() == enemy_ids.size(), "Reveal opens every species including bosses")
+	for id: String in enemy_ids:
 		_check(PD.campaign.encountered_enemy_ids.has(id), "The revealed codex uses the real species id: " + id)
 	var revealed: Dictionary = PD.serialize()
 	await _click(_console().get_node("%RevealCodexButton"))
@@ -182,7 +191,7 @@ func _run() -> void:
 		and _results.back().error == ERR_INVALID_PARAMETER and PD.serialize() == before_invalid,
 		"Unknown command ids are rejected without mutation")
 	_seed_purchases()
-	_check(PD.select_level(DR.campaign.all_levels().back().id), "The grant permits selecting the last campaign level")
+	_check(PD.select_level(DR.campaign_template().all_levels().back().id), "The grant permits selecting the last campaign level")
 	var bought: Dictionary = PD.serialize()
 	await _key(KEY_QUOTELEFT)
 	await _click(_console().get_node("%ResetPurchasesButton"))
@@ -206,7 +215,7 @@ func _run() -> void:
 	_check(not get_tree().paused and not restored_map.dialog_manager.is_open, "The shared close button resumes the new map")
 	_seed_purchases()
 	_execute(Constants.DevConsoleCommand.REVEAL_CODEX)
-	PD.select_level(DR.campaign.all_levels()[0].id)
+	PD.select_level(DR.campaign_template().all_levels()[0].id)
 	SD.save_audio(0.31, 0.63, SD.voice_volume)
 	get_tree().change_scene_to_file(Constants.BATTLE_SCENE)
 	await _layout()
@@ -237,7 +246,7 @@ func _run() -> void:
 	await _click(_console().get_node("%ConfirmButton"))
 	await _layout()
 	var map_start: Dictionary = fresh.serialize()
-	map_start.campaign.visited_zone_ids = [DR.campaign.zones[0].id]
+	map_start.campaign.visited_zone_ids = [DR.campaign_template().zones[0].id]
 	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty(),
 		"Full reset restores the entire initial profile and clears pending campaign selection")
 	var fresh_map: BaseLevel = get_tree().current_scene as BaseLevel
@@ -359,12 +368,12 @@ func _check_persistence(fresh: StateFixture) -> void:
 	SD.enabled = true
 	var old: Dictionary = fresh.serialize()
 	old.player.money = 424242
-	old.campaign.encountered_enemy_ids.append(DR.enemies.keys()[0])
+	old.campaign.encountered_enemy_ids.append(DR.enemy_ids()[0])
 	_check(SD.save_data(old) == OK and SD.save_data(old) == OK, "Persistence checks use only a new isolated fixture, never user saves")
 	_check(_execute(Constants.DevConsoleCommand.RESET_PROGRESS) == OK, "Full reset persists through the normal atomic writer")
 	for candidate: String in [path, path + ".bak"]:
 		var loaded: StateFixture = StateFixture.new()
-		loaded.restore(SD.read_progress_file(candidate), DR.campaign, DR.skills, DR.items)
+		loaded.restore(SD.read_progress_file(candidate), DR.campaign_template(), DR.skill_paths(), DR.item_paths())
 		_check(loaded.serialize() == fresh.serialize(), "Both main save and backup contain the reset state")
 	if OS.get_cmdline_user_args().has("--failure-paths"):
 		await _check_persistence_failure_paths(path, directory, fresh)
@@ -380,7 +389,7 @@ func _check_persistence_failure_paths(path: String, directory: String, fresh: St
 	broken.store_string("broken fixture")
 	broken.close()
 	var fallback: StateFixture = StateFixture.new()
-	fallback.restore(SD.load_data(), DR.campaign, DR.skills, DR.items)
+	fallback.restore(SD.load_data(), DR.campaign_template(), DR.skill_paths(), DR.item_paths())
 	_check(fallback.serialize() == fresh.serialize(), "Backup recovery cannot resurrect old progress after a deliberate reset")
 	var before: Dictionary = PD.serialize()
 	SD.save_path = directory.path_join("missing-%d/progress.json" % Time.get_ticks_usec())
@@ -398,7 +407,9 @@ func _check_persistence_failure_paths(path: String, directory: String, fresh: St
 func _test_detached_dialogs(map: BaseLevel) -> void:
 	for request: StringName in [&"shop_requested", &"loadout_requested"]:
 		SB.emit_signal(request)
-		var dialog: BaseDialog = map.dialog_manager.current_dialog
+		var dialog: ShopDialog = map.dialog_manager.current_dialog as ShopDialog
+		dialog.select_tab(1)
+		await _layout()
 		var loadout: SkillLoadout = dialog.get_node("%LoadoutPanel")
 		var parameters: SkillParameters = loadout.skill_stats
 		var rows: Array[Node] = parameters.get_children()

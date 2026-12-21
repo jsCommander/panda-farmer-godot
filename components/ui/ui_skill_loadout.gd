@@ -6,6 +6,9 @@ const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_butt
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var slot_list: VBoxContainer = %Slots
 @onready var skill_action: Button = %SkillAction
 @onready var skill_catalog: BuildCatalog = %SkillGroups
@@ -35,10 +38,20 @@ func _ready() -> void:
 	ordinary_button.pressed.connect(_on_ordinary_pressed)
 	skill_action.pressed.connect(_on_action_pressed)
 	SB.player_changed.connect(_on_player_changed)
-	select_slot(0)
+	visibility_changed.connect(_on_visibility_changed)
+	_on_visibility_changed()
 
 
 # --- Handlers ---
+
+func _on_visibility_changed() -> void:
+	if not is_visible_in_tree():
+		return
+	if _selected_slot < 0:
+		select_slot(0)
+	else:
+		_refresh()
+
 
 func _on_ordinary_pressed() -> void:
 	for index: int in PD.player.skill_slots.size():
@@ -48,7 +61,7 @@ func _on_ordinary_pressed() -> void:
 
 
 func _on_player_changed() -> void:
-	if is_inside_tree():
+	if is_visible_in_tree() and _selected_slot >= 0:
 		if slots.size() != PD.player.skill_slots.size():
 			_build_slots()
 			select_slot(0)
@@ -71,17 +84,14 @@ func select_slot(index: int) -> void:
 	_selected_slot = index
 	var rule: SkillSlotData = PD.player.skill_slots[index]
 	_selected_id = rule.skill.id if rule.skill != null else ""
-	var skills: Array[SkillData] = DR.ordinary_attacks() if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else DR.loadout_skills()
-	skills.sort_custom(func(a: SkillData, b: SkillData) -> bool:
-		return a.display_name.naturalnocasecmp_to(b.display_name) < 0 if a.price == b.price else a.price < b.price)
-	var contents: Array[BaseGameData] = []
-	for skill: SkillData in skills:
-		if not rule.accepts(skill):
-			continue
-		contents.append(skill)
-	skill_catalog.configure(contents)
-	if not skill_catalog.has_entry(_selected_id) and not contents.is_empty():
-		_selected_id = contents[0].id
+	var entries: Array[BuildCatalog.Entry] = []
+	for skill: SkillData in DR.find_skills(rule.accepts):
+		entries.append(BuildCatalog.entry_from(skill))
+	entries.sort_custom(func(a: BuildCatalog.Entry, b: BuildCatalog.Entry) -> bool:
+		return a.title.naturalnocasecmp_to(b.title) < 0 if a.price == b.price else a.price < b.price)
+	skill_catalog.configure(entries)
+	if not skill_catalog.has_entry(_selected_id) and not entries.is_empty():
+		_selected_id = entries[0].id
 	_refresh()
 	skill_scroll.scroll_vertical = 0
 	_scroll_to_selection.call_deferred()
@@ -137,12 +147,11 @@ func _refresh() -> void:
 		slots[index].configure(rule.skill, null if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else rule)
 		slots[index].set_pressed_no_signal(index == _selected_slot)
 	for id: String in skill_catalog.entry_ids():
-		var skill: SkillData = DR.skills[id]
 		var skill_owned: bool = PD.campaign.owned_skill_ids.has(id)
-		var known: bool = skill_owned or PD.campaign.is_content_unlocked(skill)
+		var known: bool = skill_owned or PD.campaign.unlocked_skill_ids.has(id)
 		skill_catalog.refresh_entry(id, known, PD.player.is_skill_equipped(id), skill_owned)
 	skill_catalog.select_entry(_selected_id)
-	var selected: SkillData = DR.skills.get(_selected_id)
+	var selected: SkillData = DR.skill_by_id(_selected_id)
 	skill_level_label.hide()
 	if selected == null:
 		skill_action.hide()
@@ -155,7 +164,7 @@ func _refresh() -> void:
 	var owned: bool = PD.campaign.owned_skill_ids.has(_selected_id)
 	var unlocked: bool = owned or PD.campaign.is_content_unlocked(selected)
 	var player: CharacterData = PD.effective_stats
-	skill_behavior.text = "" if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
+	skill_behavior.text = "" if unlocked else ProgressionUtils.unlock_text(selected, PD.campaign)
 	skill_behavior.visible = not skill_behavior.text.is_empty()
 	var attack: int = player.value("strength")
 	var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: attack,
@@ -169,8 +178,9 @@ func _refresh() -> void:
 		skill_behavior.text = "Опыт %d/%d" % [experience % level_xp, level_xp]
 		skill_behavior.show()
 	skill_description.configure(selected.at_level(skill_level), attack, stats, unlocked)
-	pet_skill_description.visible = unlocked and selected.pet != null
-	pet_skill_description.configure(selected.pet.actor.skills[0] if pet_skill_description.visible else null)
+	var pet: PetData = selected.pet if unlocked else null
+	pet_skill_description.visible = pet != null
+	pet_skill_description.configure(pet.actor.skills[0] if pet != null else null)
 	var assigned: SkillData = PD.player.skill_slots[_selected_slot].skill
 	var equipped: bool = assigned != null and assigned.id == _selected_id
 	var price: int = selected.price

@@ -8,6 +8,11 @@ const DOT_INNER_RADIUS: float = 4.5
 const DOT_SPACING: float = 22.0
 const MARKER_GAP: float = 4.0
 
+# --- @onready ---
+
+@onready var SB: GameSignalBus = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+
 # --- State ---
 var _points: Array[MapPointData] = []
 

@@ -2,6 +2,7 @@ class_name SaveTransferDialog extends BaseDialog
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
 @onready var export_button: Button = %ExportButton
 @onready var import_button: Button = %ImportButton
 @onready var back_button: Button = %BackButton

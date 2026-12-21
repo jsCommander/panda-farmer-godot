@@ -4,6 +4,10 @@ class_name BattleAnswers extends HBoxContainer
 
 signal selected(slot: int)
 
+# --- @onready ---
+
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+
 # --- State ---
 
 var buttons: Array[Button] = []

@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/demon_zoo/warden_wand.png" id="art"]
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_warden_wand"
@@ -9,7 +8,7 @@ description = "Рогатый жезл с красным кристаллом. �
 rarity = 3
 archetypes = Array[int]([3, 4])
 slot = 1
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/demon_zoo/warden_wand.png"
 magic_bonus = 13
 offset = Vector2(3, -24.538)
 item_scale = Vector2(0.65, 0.65)

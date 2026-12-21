@@ -1,17 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/dinosaurs.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_boss.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_boss_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_boss_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/primal_roar.tres" id="gold_reward"]
+
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_boss"
 display_name = "Бицухозавр"
-background_texture = ExtResource("background")
+battle_path = "res://game_data/battle/levels/dinosaurs_boss.tres"
 description = "Три фазы босса с охраной повторяют все шесть тем зоны «Остров бицухозавров»."
 is_boss = true
-waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
-reward = ExtResource("gold_reward")
+reward_id = "dinosaurs_primal_roar"
+reward_path = "res://game_data/skill/dinosaurs/primal_roar.tres"

@@ -1,21 +1,14 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_math.tres" id="topic"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/lava.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/item/lava/volcanic_hood.tres" id="gold_reward"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/lava_1.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/lava_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/lava_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/lava_4.tres" id="w4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/lava_5.tres" id="w5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/lava_6.tres" id="w6"]
+
 [resource]
 script = ExtResource("level")
 id = "lava_math"
 display_name = "Счёт угольщика"
 description = "Умножай на четыре, повторяй на два и три. Считай угли, камни и фонари; сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
-reward = ExtResource("gold_reward")
+battle_path = "res://game_data/battle/levels/lava_math.tres"
+reward_id = "lava_volcanic_hood"
+reward_path = "res://game_data/item/lava/volcanic_hood.tres"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleContent" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_content.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/dinosaurs.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_5.tres" id="w5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_6.tres" id="w6"]
+
+[resource]
+script = ExtResource("content")
+background_texture = ExtResource("background")
+waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])

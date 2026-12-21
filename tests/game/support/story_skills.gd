@@ -63,8 +63,8 @@ static func skill(id: String, effects: Array[SkillEffectData], slot: String = "a
 	result.display_name = id
 	result.effects = effects
 	result.slot = preload("res://game_data/player/player.tres").skill_slot(slot)
-	result.cast_scene = null
-	result.after_hit_scene = null
+	result.cast_scene_path = ""
+	result.after_hit_scene_path = ""
 	result.ranged = true
 	return result
 
@@ -96,8 +96,8 @@ static func lightning() -> SkillData:
 	hit.damage_type = SkillEffectData.DamageType.MAGICAL
 	hit.damage_symbol = Constants.DamageSymbol.LIGHTNING
 	var result: SkillData = skill("fixture_lightning", [hit])
-	result.cast_scene = preload("res://components/effects/particles/lightning_particles.tscn")
-	result.cast_texture = preload("res://assets/battle/effects/particles/lightning.png")
+	result.cast_scene_path = "res://components/effects/particles/lightning_particles.tscn"
+	result.cast_texture_path = "res://assets/battle/effects/particles/lightning.png"
 	result.cast_forward_degrees = 123.0
 	return result
 
@@ -110,8 +110,8 @@ static func rally_summon() -> SkillData:
 		modifier(Constants.CombatStat.MAGIC, 0.5, 1, SkillEffectData.Target.ALL_ALLIES)])
 	rally.effects[0].particle_texture = preload("res://assets/battle/effects/particles/speed_streak.png")
 	rally.slot = null
-	rally.hit_scene = null
-	rally.cast_scene = preload("res://components/effects/particles/rising_particles.tscn")
-	rally.cast_texture = preload("res://assets/battle/effects/particles/speed_streak.png")
+	rally.hit_scene_path = ""
+	rally.cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
+	rally.cast_texture_path = "res://assets/battle/effects/particles/speed_streak.png"
 	result.pet.actor.skills = [rally]
 	return result

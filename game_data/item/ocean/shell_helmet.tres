@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_so76n"]
-[ext_resource type="Texture2D" path="res://assets/images/items/ocean/shell_helmet.png" id="2_liuke"]
 
 [resource]
 script = ExtResource("1_so76n")
@@ -9,7 +8,7 @@ display_name = "Панцирный шлем"
 rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Крепкая ракушка служит шлемом. Укрепляет физическую и магическую защиту, немного прибавляя здоровья."
-texture = ExtResource("2_liuke")
+texture_path = "res://assets/images/items/ocean/shell_helmet.png"
 offset = Vector2(37.245, -24.576)
 item_scale = Vector2(0.698077, 0.471428)
 hide_ears = true

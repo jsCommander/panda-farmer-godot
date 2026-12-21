@@ -34,18 +34,16 @@ func _on_tile_pressed(id: String, tile: CatalogTile) -> void:
 
 # --- Public ---
 
-func configure(contents: Array[BaseGameData]) -> void:
+func configure(entries: Array[Entry]) -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 	_entries.clear()
 	_active_tile = null
 	_active_id = ""
-	var ordered: Array[Entry] = []
-	for content: BaseGameData in contents:
-		var entry: Entry = _make_entry(content)
+	var ordered: Array[Entry] = entries.duplicate()
+	for entry: Entry in ordered:
 		_entries[entry.id] = entry
-		ordered.append(entry)
 	ordered.sort_custom(func(a: Entry, b: Entry) -> bool:
 		if a.rarity != b.rarity:
 			return a.rarity < b.rarity
@@ -99,9 +97,7 @@ func entry_ids() -> Array[String]:
 func entry_tiles(id: String) -> Array[CatalogTile]:
 	return _entries[id].tiles.duplicate()
 
-# --- Private ---
-
-func _make_entry(content: BaseGameData) -> Entry:
+static func entry_from(content: BaseGameData) -> Entry:
 	assert(content is ItemData or content is SkillData, "Build catalog requires an item or player skill: " + content.resource_path)
 	var entry: Entry = Entry.new()
 	entry.id = content.id

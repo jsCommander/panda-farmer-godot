@@ -1,8 +1,5 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/ice/ice_golem.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ice/ice_golem.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
 [ext_resource type="Resource" path="res://game_data/skill/ice/ice_armor.tres" id="special"]
 [resource]
@@ -18,7 +15,7 @@ magic = 3
 physical_defense = 3
 magic_defense = 3
 money_reward = 10
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
-defeated_texture = ExtResource("down")
+rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
+texture_path = "res://assets/battle/enemies/ice/ice_golem.png"
+defeated_texture_path = "res://assets/battle/enemies/defeated/ice/ice_golem.png"
 skills = Array[ExtResource("skill")]([ExtResource("special")])

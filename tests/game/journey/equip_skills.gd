@@ -2,6 +2,8 @@ extends Node
 
 # --- @onready ---
 
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -21,7 +23,7 @@ func _run() -> void:
 			await story.play_level("forest_nouns")
 			var support: BattleSkillCard = story.skill_card("support")
 			tests.check(story.battle.player_health == 10 and story.battle_ui.panda_data.health == 10
-				and PD.player.money == 0 and PD.player.skill_slot("support").skill == DR.skills["common_heal"]
+				and PD.player.money == 0 and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
 				and PD.campaign.owned_skill_ids.has("common_heal") and support.is_visible_in_tree() and support.disabled,
 				"A fresh profile enters its first lesson with ten HP and an equipped, free but uncharged healing card")
 			await story.capture("starter-health-and-healing")
@@ -54,7 +56,7 @@ func _run() -> void:
 				"An old profile receives the new base health and free starter ownership without overwriting an explicitly empty support slot")
 			await story.open_map()
 			var loadout: SkillLoadout = await story.open_skill_shop("support")
-			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
+			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			var healing: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled
 				and healing.formula.parameter_value.text == "20%"
@@ -63,7 +65,7 @@ func _run() -> void:
 				"The shop clearly shows only the healing percentage and offers assignment without a price or trophy requirement")
 			await story.capture("starter-heal-details")
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("support").skill == DR.skills["common_heal"] and PD.player.money == 0,
+			tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal") and PD.player.money == 0,
 				"An existing player can equip the starter heal without paying or replaying a lesson")
 		)
 
@@ -107,11 +109,11 @@ func _run() -> void:
 			tests.check(PD.player.money == money - reward.price and PD.campaign.owned_skill_ids.has(reward.id)
 				and PD.player.skill_slot("support").skill == reward and PD.campaign.owned_skill_ids.has("common_heal"),
 				"Buying the shield equips it and charges its price without removing free healing ownership")
-			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
+			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled,
 				"The starting heal remains a free alternative after buying the shield")
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("support").skill == DR.skills["common_heal"]
+			tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
 				and PD.player.money == money - reward.price and PD.campaign.owned_skill_ids.has(reward.id),
 				"Switching back to the heal costs nothing and keeps the purchased shield")
 		)
@@ -122,8 +124,8 @@ func _run() -> void:
 			await story.play_level("forest_nouns")
 			var card: BattleSkillCard = story.skill_card("ultimate")
 			var attack: BattleSkillCard = story.skill_card("attack")
-			tests.check(PD.player.money == 0 and PD.player.skill_slot("ultimate").skill == DR.skills["warrior_sweeping_strike"]
-				and PD.player.skill_slot("attack").skill == DR.skills["warrior_power_strike"]
+			tests.check(PD.player.money == 0 and PD.player.skill_slot("ultimate").skill == DR.skill_by_id("warrior_sweeping_strike")
+				and PD.player.skill_slot("attack").skill == DR.skill_by_id("warrior_power_strike")
 				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("attack").skill.id)
 				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("ultimate").skill.id)
 				and card.is_visible_in_tree() and card.disabled and attack.is_visible_in_tree() and attack.disabled,
@@ -180,7 +182,7 @@ func _run() -> void:
 		)
 
 		await tests.it("earns a mass magic ultimate for purchase in the Assembly Shop", func() -> void:
-			var discharge: SkillData = DR.skills["robots_chain_discharge"]
+			var discharge: SkillData = DR.skill_by_id("robots_chain_discharge")
 			var ratings: Dictionary[String, Constants.LevelState] = {
 				"robots_nouns": Constants.LevelState.COMPLETED,
 				"robots_adjectives": Constants.LevelState.COMPLETED,
@@ -224,9 +226,7 @@ func _run() -> void:
 		await tests.it("buys a zonal ordinary attack without replacing other skills", func() -> void:
 			var owned_before: Array[String] = PD.campaign.owned_skill_ids.duplicate()
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
-			PD.campaign.level_ratings["robots_math"] = Constants.LevelState.GOLD
-			PD.player.money = 100
-			story.refresh_player()
+			story.prepare_profile(100, {"robots_math": Constants.LevelState.GOLD})
 			await story.open_map()
 			await story.open_shop()
 			var tabs: TabContainer = story.shop.tabs
@@ -255,10 +255,10 @@ func _run() -> void:
 				"The ordinary reward has its own illustration distinct from damage, debuff and source-stat symbols")
 			await story.apply_skill(loadout)
 			tests.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("mage_spark_bolt") == 1
-				and PD.player.skill_slot("basic_attack").skill == DR.skills["mage_spark_bolt"]
-				and PD.player.skill_slot("attack").skill == DR.skills["warrior_power_strike"]
-				and PD.player.skill_slot("support").skill == DR.skills["common_heal"]
-				and PD.player.skill_slot("ultimate").skill == DR.skills["warrior_sweeping_strike"]
+				and PD.player.skill_slot("basic_attack").skill == DR.skill_by_id("mage_spark_bolt")
+				and PD.player.skill_slot("attack").skill == DR.skill_by_id("warrior_power_strike")
+				and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
+				and PD.player.skill_slot("ultimate").skill == DR.skill_by_id("warrior_sweeping_strike")
 				and PD.player.skill_slot("tactic").skill == null
 				and PD.campaign.owned_skill_ids.has("warrior_strike")
 				and PD.campaign.owned_skill_ids.size() == owned_before.size() + 1,
@@ -269,13 +269,13 @@ func _run() -> void:
 			tests.check(story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
 				return (event is BattleSimulationResult.SkillUsed
 					and (event as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PLAYER_SLOT
-					and (event as BattleSimulationResult.SkillUsed).skill == DR.skills["mage_spark_bolt"])),
+					and (event as BattleSimulationResult.SkillUsed).skill == DR.skill_by_id("mage_spark_bolt"))),
 				"One correct answer immediately uses the purchased ordinary attack without charging a skill card first")
 		)
 
 		await tests.it("evolves a charged pet through three visibly larger forms", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
-			var summon: SkillData = DR.skills["demon_zoo_cthulhu"]
+			var summon: SkillData = DR.skill_by_id("demon_zoo_cthulhu")
 			PD.campaign.owned_skill_ids.append(summon.id)
 			PD.player.skill_slot("tactic").skill = summon
 			story.refresh_player()

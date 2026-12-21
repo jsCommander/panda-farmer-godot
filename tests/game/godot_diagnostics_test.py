@@ -1,8 +1,9 @@
 """Run only explicitly selected checks; no arguments list the available choices.
 
---check waves runs Python only. --scene selects a Godot scene; --test selects
-one exact story within it. Import is separate (--import). --all explicitly runs
-offline checks, import and user stories, never the technical Godot suites.
+--check waves runs Python only. --scene selects a Godot scene; repeat --test
+to select exact stories in the same process. Import is separate (--import).
+--all explicitly runs offline checks, import and user stories, never the
+technical Godot suites.
 Scenes also remain directly runnable without this optional wrapper.
 """
 
@@ -102,7 +103,8 @@ def argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--check", action="append", default=[], choices=OFFLINE_CHECKS,
                         help="Run only this offline Python check (repeatable; no Godot)")
     parser.add_argument("--scene", action="append", default=[], help="Run only this .tscn (repeatable)")
-    parser.add_argument("--test", action="append", default=[], help="Exact full story name; requires one --scene (repeatable)")
+    parser.add_argument("--test", action="append", default=[],
+                        help="Exact full story name; repeat to run more stories in the same scene process")
     parser.add_argument("--list-tests", action="store_true", help="List names in one --scene without running story bodies")
     parser.add_argument("--import", dest="import_assets", action="store_true", help="Explicitly check headless editor import")
     parser.add_argument("--all", action="store_true", help="Explicitly run offline checks, import and all user-story scenes")
@@ -122,16 +124,15 @@ def selected_checks(options: argparse.Namespace, parser: argparse.ArgumentParser
         parser.error("--user-arg requires an explicit --scene")
     if options.list_tests and (options.check or options.import_assets or options.test):
         parser.error("--list-tests only lists the selected scene; do not combine it with other checks")
-    if options.test and any(argument.startswith("--test=") for argument in options.user_arg):
+    user_test_names = [argument.removeprefix("--test=") for argument in options.user_arg
+                       if argument.startswith("--test=")]
+    if options.test and user_test_names:
         parser.error("Choose --test or --user-arg=--test=..., not both")
     if any(argument == "--list-tests" for argument in options.user_arg):
         parser.error("Use --list-tests directly")
-    named_tests = options.test + [argument.removeprefix("--test=") for argument in options.user_arg
-                                  if argument.startswith("--test=")]
+    named_tests = list(dict.fromkeys(options.test or user_test_names))
     if any(not name.strip() for name in named_tests):
         parser.error("--test requires a nonempty exact story name")
-    if sum(argument.startswith("--test=") for argument in options.user_arg) > 1:
-        parser.error("Use repeated --test options to run multiple named stories independently")
 
     offline = list(dict.fromkeys(OFFLINE_CHECKS if options.all else options.check))
     checks: list[EngineCheck] = []
@@ -145,22 +146,19 @@ def selected_checks(options: argparse.Namespace, parser: argparse.ArgumentParser
                   "save_reset_test": "Save persistence", "dev_menu_test": "Dev menu"}
         if path.stem in legacy and (named_tests or options.list_tests):
             parser.error(f"{path.name} does not support named stories")
-        for test in dict.fromkeys(options.test or [""]):
-            user_arguments = list(options.user_arg)
-            if test:
-                user_arguments.append("--test=" + test)
-            if options.list_tests:
-                user_arguments.append("--list-tests")
-            if options.list_tests:
-                summary = rf"LIST {re.escape(path.stem)}: [1-9]\d* tests"
-            elif path.stem in legacy:
-                summary = rf"{legacy[path.stem]}: [1-9]\d* checks, 0 failures"
-            else:
-                count = "1" if named_tests else r"[1-9]\d*"
-                summary = rf"PASS {re.escape(path.stem)}: {count} tests, 0 failed; [1-9]\d* assertions, 0 failures"
-            name = f"{len(checks) + 1:02d}-{path.parent.name}-{path.stem}"
-            checks.append(EngineCheck(name, ("res://" + path.relative_to(ROOT).as_posix(),),
-                                      tuple(user_arguments), summary))
+        user_arguments = [argument for argument in options.user_arg if not argument.startswith("--test=")]
+        user_arguments.extend("--test=" + test for test in named_tests)
+        count = str(len(named_tests)) if named_tests else r"[1-9]\d*"
+        if options.list_tests:
+            user_arguments.append("--list-tests")
+            summary = rf"LIST {re.escape(path.stem)}: {count} tests"
+        elif path.stem in legacy:
+            summary = rf"{legacy[path.stem]}: [1-9]\d* checks, 0 failures"
+        else:
+            summary = rf"PASS {re.escape(path.stem)}: {count} tests, 0 failed; [1-9]\d* assertions, 0 failures"
+        name = f"{len(checks) + 1:02d}-{path.parent.name}-{path.stem}"
+        checks.append(EngineCheck(name, ("res://" + path.relative_to(ROOT).as_posix(),),
+                                  tuple(user_arguments), summary))
     return offline, checks
 
 

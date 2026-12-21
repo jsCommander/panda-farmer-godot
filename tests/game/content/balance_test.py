@@ -73,7 +73,7 @@ def purchase_points(content: Content) -> int:
     if content.schema == "item_data.gd":
         return stat_points(content)
     total = effect_points(content.entries("effects"))
-    pet = content.one("pet")
+    pet = content.at_path("pet_path")
     if pet is not None:
         forms = pet.entries("actor") + pet.entries("upgrades")
         action_cost = max(effect_points(action.entries("effects")) for form in forms for action in form.entries("skills"))
@@ -84,7 +84,8 @@ def purchase_points(content: Content) -> int:
 
 
 def level_income(level: Content) -> int:
-    return sum(enemy.value("money_reward", 3) for wave in level.entries("waves") for enemy in wave.entries("enemies"))
+    return sum(enemy.value("money_reward", 3)
+               for wave in level.battle_content().entries("waves") for enemy in wave.entries("enemies"))
 
 
 class BalanceTest(unittest.TestCase):
@@ -111,7 +112,7 @@ class BalanceTest(unittest.TestCase):
             with self.subTest(skill=str(skill.resource.path.relative_to(ROOT))):
                 rarity = skill.value("rarity")
                 self.assertLessEqual(purchase_points(skill), constant(table)[rarity], skill.identity)
-                pet = skill.one("pet")
+                pet = skill.at_path("pet_path")
                 if pet is not None:
                     forms = pet.entries("actor") + pet.entries("upgrades")
                     for form, percentage in zip(forms, constant("PET_FORM_STAT_PERCENTAGES"), strict=True):
@@ -138,7 +139,7 @@ class BalanceTest(unittest.TestCase):
             early_categories: set[int] = set()
             with self.subTest(zone=zone.identity):
                 for level in zone.entries("levels"):
-                    reward = level.one("reward")
+                    reward = level.at_path("reward_path")
                     if reward is None:
                         continue
                     self.assertNotIn(reward.identity, rewarded, f"Duplicate reward in {level.identity}")
@@ -157,7 +158,7 @@ class BalanceTest(unittest.TestCase):
                     self.assertEqual(early_categories, set(kinds.values()), "All charged categories open before the first boss")
         items = catalog("item", "item_data.gd")
         library = Content.read(ROOT / "game_data/campaign/time_library.tres")
-        keeper_rewards = [item.identity for item in library.entries("equipment_rewards")]
+        keeper_rewards = library.string_array("equipment_reward_ids")
         self.assertTrue(keeper_rewards)
         self.assertEqual(len(set(keeper_rewards)), len(keeper_rewards))
         self.assertTrue(set(keeper_rewards) <= {item.identity for item in items})
@@ -198,7 +199,7 @@ class BalanceTest(unittest.TestCase):
                 levels = zone.entries("levels")
                 lessons = [level_income(level) for level in levels if not level.value("is_boss", False)]
                 bosses = [level_income(level) for level in levels if level.value("is_boss", False)]
-                rewards = [reward for level in levels for reward in level.entries("reward")]
+                rewards = [reward for level in levels if (reward := level.at_path("reward_path")) is not None]
                 prices = [purchase_points(reward) for reward in rewards]
                 income, cost = sum(lessons) + sum(bosses), sum(prices)
                 self.assertGreaterEqual(income * 100, cost * 70, f"income={income}, rewards={cost}")

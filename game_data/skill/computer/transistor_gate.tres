@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/clock_pulse.png" id="art"]
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("effect")
 id = "computer_gate_hit"
@@ -22,5 +21,5 @@ script = ExtResource("data")
 id = "computer_transistor_gate"
 display_name = "Закрытый затвор"
 description = "Транзистор бьёт тяжёлым контактом и укрепляет свой корпус."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/computer/clock_pulse.png"
 effects = Array[ExtResource("effect")]([SubResource("hit"), SubResource("armor")])

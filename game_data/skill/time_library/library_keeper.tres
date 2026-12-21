@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_keeper.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/abyss/boss_surge.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/abyss/boss_surge_poison.tres" id="e1"]
 [ext_resource type="Script" path="res://game_data/skill/enemy_summon_data.gd" id="summon"]
@@ -28,11 +25,11 @@ script = ExtResource("data")
 id = "library_keeper"
 display_name = "Взмах Хранителя"
 description = "Взмах косы задевает весь отряд и пробуждает каменных стражей."
-icon_texture = ExtResource("icon")
+icon_texture_path = "res://assets/battle/icons/skills/cards/time_library/library_keeper.png"
 effect_type = 10
 ranged = true
 effects = Array[ExtResource("effect")]([ExtResource("e0"), ExtResource("e1"), SubResource("summon_effect")])
 enemy_summon = SubResource("pyramids")
-hit_scene = ExtResource("scene")
-hit_texture = ExtResource("particle")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/barrier_spark.png"
 rarity = 5

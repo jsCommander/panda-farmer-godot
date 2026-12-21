@@ -15,8 +15,7 @@ static func requirement(content: BaseGameData, campaign: CampaignData) -> Dictio
 		return {}
 	for zone: ZoneData in campaign.zones:
 		for level: CampaignLevelData in zone.levels:
-			var reward: BaseGameData = level.reward
-			if reward != null and reward.id == content.id and reward.get_script() == content.get_script():
+			if level.reward_id == content.id:
 				return {"zone": zone, "level": level, "rating": Constants.LevelState.GOLD}
 	return {}
 

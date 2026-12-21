@@ -3,24 +3,20 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_skeleton_1.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
-[ext_resource type="Resource" path="res://game_data/skill/pets/content/skeleton.tres" id="pet"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/summoner_skeleton.png" id="10_vpxrp"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="vfx_cast_texture"]
 
 [resource]
 script = ExtResource("data")
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
+cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/arcane_spark.png"
 display_name = "Скелетик"
 rarity = 1
 archetypes = Array[int]([0, 3])
 description = "Дружелюбный скелетик бьёт врага дубинкой и разбивает его броню."
-icon_texture = ExtResource("10_vpxrp")
+icon_texture_path = "res://assets/battle/icons/skills/cards/necropolis/summoner_skeleton.png"
 color = Color(0.58, 0.36, 0.72, 1)
 effect_type = 7
 id = "summoner_skeleton"
 slot = ExtResource("slot")
-pet = ExtResource("pet")
+pet_path = "res://game_data/skill/pets/content/skeleton.tres"
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

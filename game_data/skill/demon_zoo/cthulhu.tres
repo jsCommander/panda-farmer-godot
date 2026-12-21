@@ -2,11 +2,7 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/cthulhu_summon.tres" id="summon"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/cthulhu.png" id="art"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
-[ext_resource type="Resource" path="res://game_data/skill/pets/content/demon_zoo.tres" id="pet"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="texture"]
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_cthulhu"
@@ -14,12 +10,12 @@ display_name = "Ктулёнок"
 description = "Добрый малыш Ктулху ранит врага магическим шёпотом и ослабляет его магическую защиту."
 rarity = 3
 archetypes = Array[int]([3, 4, 5])
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/demon_zoo/cthulhu.png"
 color = Color(0.25, 0.64, 0.58, 1)
 effects = Array[ExtResource("effect")]([ExtResource("summon")])
 slot = ExtResource("slot")
-pet = ExtResource("pet")
+pet_path = "res://game_data/skill/pets/content/demon_zoo.tres"
 ranged = true
 effect_type = 7
-cast_scene = ExtResource("particles")
-cast_texture = ExtResource("texture")
+cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/void_mote.png"

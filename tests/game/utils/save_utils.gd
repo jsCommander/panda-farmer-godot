@@ -44,7 +44,7 @@ func _run() -> void:
 				{"slot_id": "hand", "item_id": "rootbreaker"}], "skill_slots": [{"slot_id": "attack", "skill_id": skill.id}]},
 				"campaign": {"id": "учёба", "owned_item_ids": ["rootbreaker"], "level_ratings": {"forest_nouns": 2}}}
 			var original: Dictionary = saved.duplicate(true)
-			var migrated: Dictionary = SaveMigration.migrate_save(saved, player, CampaignData.new(), {skill.id: skill}, {item.id: item}, {})
+			var migrated: Dictionary = SaveMigration.migrate_save(saved, player, CampaignData.new(), {skill.id: skill}, {item.id: item}, [])
 			tests.check(migrated == original, "Current save does not need migration")
 			migrated.player.money = 0
 			tests.check(saved == original, "Returned current save owns its nested state independently")
@@ -74,7 +74,7 @@ func _run() -> void:
 					source.learning_language = "en"
 					source.language_profiles = {}
 					before = source.duplicate(true)
-				var migrated: Dictionary = SaveMigration.migrate_save(source, player, CampaignData.new(), skills, {}, {})
+				var migrated: Dictionary = SaveMigration.migrate_save(source, player, CampaignData.new(), skills, {}, [])
 				tests.check(migrated.campaign.owned_skill_ids == [current.id, attack.id]
 					and migrated.campaign.unlocked_skill_ids == [current.id, attack.id]
 					and SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id") == {
@@ -85,7 +85,7 @@ func _run() -> void:
 					and migrated.campaign.visited_zone_ids == before.campaign.visited_zone_ids
 					and migrated.campaign.last_level_id == before.campaign.last_level_id,
 					"Content cleanup neither changes money nor resets learning history, visits or map location")
-				tests.check(source == before and SaveMigration.migrate_save(migrated, player, CampaignData.new(), skills, {}, {}) == migrated,
+				tests.check(source == before and SaveMigration.migrate_save(migrated, player, CampaignData.new(), skills, {}, []) == migrated,
 					"Content cleanup owns its data and does not resurrect removed cards on repeated loading")
 		)
 
@@ -108,7 +108,7 @@ func _run() -> void:
 			tests.check(saved.level_ratings == JSON.parse_string('{"unlocked":0,"locked":0,"completed":1,"gold":2}'),
 				"Enum results retain the numeric ID-to-result JSON save schema")
 			var restored: CampaignData = template.create_state()
-			restored.restore(saved, {}, {}, PlayerData.new(), {})
+			restored.restore(saved, {}, {}, PlayerData.new(), [])
 			var gold: Constants.LevelState = restored.level_ratings["gold"]
 			tests.check(restored.level_ratings == state.level_ratings and gold == Constants.LevelState.GOLD,
 				"JSON numbers restore all three campaign results into the enum-typed dictionary")
@@ -144,11 +144,11 @@ func _run() -> void:
 			var source: Dictionary = {"level_ratings": {"first_boss": 1},
 				"pending_zone_reveal_ids": ["next", "next", "first", "removed"]}
 			var state: CampaignData = template.create_state()
-			state.restore(source, {}, {}, PlayerData.new(), {})
+			state.restore(source, {}, {}, PlayerData.new(), [])
 			tests.check(state.pending_zone_reveal_ids == ["next"],
 				"Restoration keeps only distinct, unlocked, nonstarter islands awaiting their appearance")
 			var restored: CampaignData = template.create_state()
-			restored.restore(state.serialize(), {}, {}, PlayerData.new(), {})
+			restored.restore(state.serialize(), {}, {}, PlayerData.new(), [])
 			tests.check(restored.pending_zone_reveal_ids == ["next"],
 				"An unacknowledged island appearance survives a save round trip")
 			var copied: CampaignData = state.create_state()
@@ -157,9 +157,9 @@ func _run() -> void:
 				and source.pending_zone_reveal_ids.size() == 4,
 				"Runtime appearance queues do not mutate templates, copies or parsed save data")
 			state = template.create_state()
-			state.restore({"pending_zone_reveal_ids": ["next"], "level_ratings": {}}, {}, {}, PlayerData.new(), {})
+			state.restore({"pending_zone_reveal_ids": ["next"], "level_ratings": {}}, {}, {}, PlayerData.new(), [])
 			tests.check(state.pending_zone_reveal_ids.is_empty(), "A locked island cannot acquire an appearance from corrupt saved data")
-			state.restore({"level_ratings": {"first_boss": 1}}, {}, {}, PlayerData.new(), {})
+			state.restore({"level_ratings": {"first_boss": 1}}, {}, {}, PlayerData.new(), [])
 			tests.check(state.is_zone_unlocked(1) and state.pending_zone_reveal_ids.is_empty(),
 				"Older saves without an appearance queue retain unlocked islands without replaying their discovery")
 		)
@@ -191,7 +191,7 @@ func _run() -> void:
 			var state: CampaignData = template.create_state()
 			var player: PlayerData = PlayerData.new()
 			player.money = 876
-			state.restore(saved, {item.id: item, reward.id: reward}, {}, player, {})
+			state.restore(saved, {item.id: item, reward.id: reward}, {}, player, [])
 			tests.check(state.level_state("previous_boss") == Constants.LevelState.GOLD
 				and state.level_state("appended_lesson") == Constants.LevelState.UNLOCKED
 				and state.is_zone_unlocked(1),
@@ -204,7 +204,7 @@ func _run() -> void:
 				"Reconciliation neither rewrites the input save nor mutates the content template")
 		)
 
-		await tests.it("opens a new gold reward only from a saved trophy", func() -> void:
+		await tests.it("restores recorded reward access without deriving it from a trophy", func() -> void:
 			var trophy: ItemData = ItemData.new()
 			trophy.id = "boss_trophy_reward"
 			var boss: CampaignLevelData = CampaignLevelData.new()
@@ -215,21 +215,22 @@ func _run() -> void:
 			zone.levels = [boss]
 			var template: CampaignData = CampaignData.new()
 			template.zones = [zone]
-			var saved: Dictionary = {"level_ratings": {"boss": 1}, "unlocked_item_ids": []}
+			var saved: Dictionary = {"level_ratings": {"boss": 2}, "unlocked_item_ids": []}
 			var original: Dictionary = saved.duplicate(true)
 			var player: PlayerData = PlayerData.new()
 			player.money = 123
 			var restored: CampaignData = template.create_state()
-			restored.restore(saved, {trophy.id: trophy}, {}, player, {})
+			restored.restore(saved, {trophy.id: trophy}, {}, player, [])
 			tests.check(not restored.is_content_unlocked(trophy)
-				and restored.level_ratings["boss"] == Constants.LevelState.COMPLETED,
-				"An ordinary saved victory neither opens a new gold reward nor upgrades its result to gold")
-			var gold: Dictionary = saved.duplicate(true)
-			gold.level_ratings["boss"] = 2
-			restored.restore(gold, {trophy.id: trophy}, {}, player, {})
+				and restored.level_ratings["boss"] == Constants.LevelState.GOLD,
+				"A saved trophy survives without unlocking an unrecorded reward")
+			var recorded: Dictionary = saved.duplicate(true)
+			recorded.level_ratings["boss"] = 1
+			recorded.unlocked_item_ids = [trophy.id]
+			restored.restore(recorded, {trophy.id: trophy}, {}, player, [])
 			tests.check(restored.is_content_unlocked(trophy) and restored.owned_item_ids.is_empty()
 				and player.money == 123 and player.equipment_slots.is_empty(),
-				"A saved trophy opens the new reward without buying, equipping or charging for it")
+				"Recorded access survives without a trophy, purchase or change to the wallet")
 			tests.check(saved == original and template.unlocked_item_ids.is_empty(),
 				"Restoring a gold reward leaves the source save and content template unchanged")
 		)
@@ -299,11 +300,10 @@ func _run() -> void:
 			var template: PlayerData = preload("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
 			var skill: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
-			var enemy: EnemyData = preload("res://game_data/enemy/forest_goblin.tres")
 			var monster_action: SkillData = preload("res://game_data/skill/monsters/magic_projectile.tres")
 			var skills: Dictionary[String, SkillData] = {skill.id: skill, monster_action.id: monster_action}
 			var items: Dictionary[String, ItemData] = {item.id: item}
-			var enemies: Dictionary[String, EnemyData] = {enemy.id: enemy}
+			var enemy_ids: Array[String] = ["forest_goblin"]
 			var source: Dictionary = {"version": 10, "player": {"money": 876, "equipment_slots": [
 				{"slot_id": "hand", "item_id": "rootbreaker"}, {"slot_id": "head", "item_id": "farmer_hat"}],
 				"skill_slots": [{"slot_id": "attack", "skill_id": skill.id},
@@ -318,7 +318,7 @@ func _run() -> void:
 				"encountered_enemy_ids": ["forest_goblin", "numbers_ruler"], "visited_zone_ids": ["forest"],
 				"level_ratings": {"forest_nouns": 3}, "last_level_id": "forest_math"}}
 			var original: Dictionary = source.duplicate(true)
-			var migrated: Dictionary = SaveMigration.migrate_save(source, template, CampaignData.new(), skills, items, enemies)
+			var migrated: Dictionary = SaveMigration.migrate_save(source, template, CampaignData.new(), skills, items, enemy_ids)
 			tests.check(migrated.version == SaveMigration.SAVE_VERSION and migrated.campaign.owned_item_ids == ["rootbreaker"]
 				and migrated.campaign.unlocked_item_ids == ["rootbreaker"]
 				and migrated.campaign.owned_skill_ids == [skill.id]
@@ -345,7 +345,7 @@ func _run() -> void:
 				and migrated.campaign.level_ratings == {"forest_nouns": 2}
 				and migrated.campaign.last_level_id == original.campaign.last_level_id and source == original,
 				"Cleanup keeps the wallet without refunds, progression and all learning history without mutating its source")
-			tests.check(SaveMigration.migrate_save(migrated, template, campaign, skills, items, enemies) == migrated,
+			tests.check(SaveMigration.migrate_save(migrated, template, campaign, skills, items, enemy_ids) == migrated,
 				"Repeating current-format cleanup is idempotent")
 		)
 
@@ -360,7 +360,7 @@ func _run() -> void:
 					"unlocked_item_ids": ["robots_electro_hammer", "rootbreaker", "bark_guard"],
 					"level_ratings": {"ocean_math": 2}}}
 			var before: Dictionary = saved.duplicate(true)
-			var migrated: Dictionary = SaveMigration.migrate_save(saved, player, CampaignData.new(), {}, items, {})
+			var migrated: Dictionary = SaveMigration.migrate_save(saved, player, CampaignData.new(), {}, items, [])
 			tests.check(migrated.campaign.owned_item_ids == ["rootbreaker", "shepherd_hood"]
 				and migrated.campaign.unlocked_item_ids == ["rootbreaker", "shepherd_hood"],
 				"Paid duplicates merge into the same rarity/build without charging again or losing ownership")
@@ -368,11 +368,11 @@ func _run() -> void:
 				{"slot_id": "head", "item_id": "shepherd_hood"}] and migrated.player.money == 1234
 				and migrated.campaign.level_ratings == {"ocean_math": 1},
 				"Retired gear retains paid replacements while an old two-star lesson becomes ordinary completion")
-			tests.check(saved == before and SaveMigration.migrate_save(migrated, player, CampaignData.new(), {}, items, {}) == migrated,
+			tests.check(saved == before and SaveMigration.migrate_save(migrated, player, CampaignData.new(), {}, items, []) == migrated,
 				"Equipment reconciliation owns its data and is stable on the next load")
 			var restored: PlayerData = player.create_state()
 			var campaign: CampaignData = CampaignData.new()
-			campaign.restore(migrated.campaign, items, {}, restored, {})
+			campaign.restore(migrated.campaign, items, {}, restored, [])
 			restored.restore(migrated.player, campaign, items, {})
 			tests.check(restored.equipment_slot("hand").item_id == "rootbreaker"
 				and restored.equipment_slot("head").item_id == "shepherd_hood" and restored.money == 1234
@@ -413,7 +413,7 @@ func _run() -> void:
 				"level_ratings": {nouns.id: 2, verbs.id: 3, quiz.id: 1},
 				"owned_skill_ids": [paid.id], "unlocked_skill_ids": [paid.id]}}
 			var original: Dictionary = source.duplicate(true)
-			var result: Dictionary = SaveMigration.migrate_save(source, player, template, skills, items, {})
+			var result: Dictionary = SaveMigration.migrate_save(source, player, template, skills, items, [])
 			tests.check(result.version == SaveMigration.SAVE_VERSION and result.campaign.level_ratings == {
 				"forest_nouns": 1, "forest_verbs": 2, "forest_quiz": 1},
 				"Old one/two-star victories stay completed; only the old ninety-percent result earns a trophy")
@@ -422,16 +422,16 @@ func _run() -> void:
 				and result.campaign.owned_skill_ids == [paid.id] and result.player.money == 321,
 				"V10 earned unlocks survive the stricter trophy gate without free purchases or wallet changes")
 			var state: CampaignData = template.create_state()
-			state.restore(result.campaign, items, skills, PlayerData.new(), {})
+			state.restore(result.campaign, items, skills, PlayerData.new(), [])
 			tests.check(state.is_content_unlocked(weapon) and state.is_content_unlocked(paid)
 				and state.level_ratings[nouns.id] == Constants.LevelState.COMPLETED and state.is_level_unlocked(quiz.id),
 				"Restoration keeps grandfathered rewards and progression independently of gold")
-			tests.check(SaveMigration.migrate_save(result, player, template, skills, items, {}) == result and source == original,
+			tests.check(SaveMigration.migrate_save(result, player, template, skills, items, []) == result and source == original,
 				"Gold migration is independent of its source and idempotent")
 			var imported: Dictionary = {"version": 11, "player": PlayerData.new().serialize(), "campaign": template.serialize()}
 			imported.campaign.id = template.id
 			imported.campaign.level_ratings = {"forest_nouns": 3}
-			tests.check(not SaveUtils.prepare_import(imported, player, template, items, skills, {}).error.is_empty(),
+			tests.check(not SaveUtils.prepare_import(imported, player, template, items, skills, []).error.is_empty(),
 				"Current-format imports reject the removed third rating rather than silently inventing an achievement")
 		)
 
@@ -452,23 +452,23 @@ func _run() -> void:
 			var source: Dictionary = {"version": 10, "player": {"money": 321}, "campaign": {
 				"level_ratings": {"forest_nouns": 1, "forest_gaps": 2}}}
 			var original: Dictionary = source.duplicate(true)
-			var result: Dictionary = SaveMigration.migrate_save(source, player, campaign, skills, items, {})
+			var result: Dictionary = SaveMigration.migrate_save(source, player, campaign, skills, items, [])
 			tests.check(result.campaign.unlocked_item_ids == [armor.id]
 				and result.campaign.unlocked_skill_ids.is_empty(),
 				"Two-star gaps restores the old wreath as its reconciled item, not an unearned skill; one star grants nothing")
 			source.campaign.level_ratings.forest_nouns = 2
-			result = SaveMigration.migrate_save(source, player, campaign, skills, items, {})
+			result = SaveMigration.migrate_save(source, player, campaign, skills, items, [])
 			tests.check(result.campaign.unlocked_item_ids == [weapon.id, armor.id]
 				and result.campaign.unlocked_skill_ids.is_empty(),
 				"Two-star nouns restores only the item, never its former three-star attack")
 			source.campaign.level_ratings.forest_nouns = 3
 			source.campaign.level_ratings["forest_adjectives"] = 3
 			source.campaign.level_ratings["forest_quiz"] = 3
-			result = SaveMigration.migrate_save(source, player, campaign, skills, items, {})
+			result = SaveMigration.migrate_save(source, player, campaign, skills, items, [])
 			tests.check(result.campaign.unlocked_skill_ids == [attack.id]
 				and not result.campaign.has("owned_skill_ids") and result.player.money == 321,
 				"Three stars restore only surviving rewards, never removed ordinary or quiz cards, without buying anything or changing money: %s" % result)
-			tests.check(SaveMigration.migrate_save(original, player, campaign, skills, items, {}).campaign.unlocked_item_ids == [armor.id]
+			tests.check(SaveMigration.migrate_save(original, player, campaign, skills, items, []).campaign.unlocked_item_ids == [armor.id]
 				and not original.campaign.has("unlocked_item_ids"),
 				"Reconstruction leaves the input and its missing lists untouched")
 		)
@@ -494,7 +494,7 @@ func _run() -> void:
 			var campaign: CampaignData = CampaignData.new()
 			campaign.zones = [zone]
 			var player: PlayerData = template.create_state()
-			campaign.restore({"owned_skill_ids": [owned.id, owned_attack.id]}, {}, skills, player, {})
+			campaign.restore({"owned_skill_ids": [owned.id, owned_attack.id]}, {}, skills, player, [])
 			player.restore({"money": 321, "skill_slots": [{"slot_id": "ultimate", "skill_id": owned.id},
 				{"slot_id": "attack", "skill_id": owned_attack.id}]}, campaign, {}, skills)
 			tests.check(player.skill_slot("ultimate").skill == owned and player.skill_slot("attack").skill == owned_attack
@@ -533,7 +533,7 @@ func _run() -> void:
 				"owned_skill_ids": [summon.id, fireball.id, shield.id],
 				"level_ratings": {"forest_math": 3}}}
 			var original: Dictionary = source.duplicate(true)
-			var saved: Dictionary = SaveMigration.migrate_save(source, template, campaign, skills, {}, {})
+			var saved: Dictionary = SaveMigration.migrate_save(source, template, campaign, skills, {}, [])
 			var player: PlayerData = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
 			tests.check(player.skill_slot("tactic").skill == summon and player.skill_slot("attack").skill == null
@@ -581,12 +581,12 @@ func _run() -> void:
 			for version: int in range(5, 10):
 				var obsolete: Dictionary = {"version": version, "player": {}, "campaign": {}}
 				tests.check(not SaveMigration.is_supported_save(obsolete)
-					and SaveMigration.migrate_save(obsolete, PlayerData.new(), CampaignData.new(), {}, {}, {}).is_empty(),
+					and SaveMigration.migrate_save(obsolete, PlayerData.new(), CampaignData.new(), {}, {}, []).is_empty(),
 					"Obsolete V%d cannot enter the V10 migration path" % version)
 			for saved: Dictionary in [{}, {"version": 12}, {"version": "11"}, {"version": 10.5},
 				{"version": INF}, {"version": 10, "player": []}, {"version": 11, "player": {}, "campaign": []}]:
 				tests.check(not SaveMigration.is_supported_save(saved)
-					and SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {}, {}, {}).is_empty(),
+					and SaveMigration.migrate_save(saved, PlayerData.new(), CampaignData.new(), {}, {}, []).is_empty(),
 					"Unsupported versions and malformed sections cannot be migrated: " + str(saved))
 		)
 
@@ -602,31 +602,31 @@ func _run() -> void:
 			for text: String in ["{broken", "[]", " ".repeat(SaveUtils.MAX_FILE_BYTES + 1)]:
 				var invalid: Dictionary = SaveUtils.parse_json(text)
 				tests.check(not invalid.error.is_empty() and invalid.data.is_empty(), "Invalid JSON, non-object roots and oversized input report recoverable import errors")
-			var prepared: Dictionary = SaveUtils.prepare_import(parsed.data, player, campaign, {}, {}, {})
+			var prepared: Dictionary = SaveUtils.prepare_import(parsed.data, player, campaign, {}, {}, [])
 			tests.check(prepared.error.is_empty() and prepared.data == source and prepared.source_version == SaveMigration.SAVE_VERSION,
 				"A current transfer normalizes without changing its wallet or format")
 			var v10: Dictionary = source.duplicate(true)
 			v10.version = 10
-			prepared = SaveUtils.prepare_import(v10, player, campaign, {}, {}, {})
+			prepared = SaveUtils.prepare_import(v10, player, campaign, {}, {}, [])
 			tests.check(prepared.error.is_empty() and prepared.source_version == 10 and prepared.data == source,
 				"The external import boundary upgrades V10 without changing the wallet or current assignments")
 			var obsolete: Dictionary = source.duplicate(true)
 			obsolete.version = 9
-			prepared = SaveUtils.prepare_import(obsolete, player, campaign, {}, {}, {})
+			prepared = SaveUtils.prepare_import(obsolete, player, campaign, {}, {}, [])
 			tests.check(not prepared.error.is_empty() and prepared.data.is_empty() and obsolete.player.money == 123,
 				"Obsolete imports return a recoverable unsupported-version error without replacing progress")
 			var invalid: Dictionary = source.duplicate(true)
 			invalid.player.money = -1
-			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.is_empty(), "A corrupt wallet cannot replace progress through import")
+			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, []).error.is_empty(), "A corrupt wallet cannot replace progress through import")
 			invalid = source.duplicate(true)
 			invalid.player.skill_slots = [{"slot_id": "attack", "skill_id": ""}, {"slot_id": "attack", "skill_id": ""}]
-			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.is_empty(), "Duplicate slot assignments are rejected at the import boundary")
+			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, []).error.is_empty(), "Duplicate slot assignments are rejected at the import boundary")
 			invalid = source.duplicate(true)
 			invalid.campaign.id = "another_campaign"
-			tests.check(SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.contains("другой кампании"), "A different campaign requires rejection, not a silent progress reset")
+			tests.check(SaveUtils.prepare_import(invalid, player, campaign, {}, {}, []).error.contains("другой кампании"), "A different campaign requires rejection, not a silent progress reset")
 			invalid = source.duplicate(true)
 			invalid.player.question_progress = []
-			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, {}).error.is_empty(), "Import does not silently discard a malformed learning-history section")
+			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, []).error.is_empty(), "Import does not silently discard a malformed learning-history section")
 			tests.check(source.player.money == 123 and source.player.skill_slots.is_empty(), "Transfer validation leaves its source unchanged")
 		)
 
@@ -636,7 +636,7 @@ func _run() -> void:
 			var campaign: CampaignData = CampaignData.new()
 			campaign.id = "language_transfer"
 			var old: Dictionary = {"version": 11, "player": player.serialize(), "campaign": campaign.serialize()}
-			var migrated: Dictionary = SaveMigration.migrate_save(old, player, campaign, {}, {}, {})
+			var migrated: Dictionary = SaveMigration.migrate_save(old, player, campaign, {}, {}, [])
 			tests.check(migrated.learning_language == "en" and migrated.language_profiles.is_empty()
 				and migrated.player == old.player and migrated.campaign == old.campaign and not old.has("learning_language"),
 				"A pre-language save becomes the English slot without resetting its progress or changing the source")
@@ -652,31 +652,31 @@ func _run() -> void:
 			ka.id = "ka"
 			var courses: Dictionary[String, LearningCourse] = {"en": en, "ka": ka}
 			var parsed: Dictionary = SaveUtils.parse_json(SaveUtils.export_json(migrated))
-			var prepared: Dictionary = SaveUtils.prepare_import(parsed.data, PlayerData.new(), campaign, {}, {}, {}, courses)
+			var prepared: Dictionary = SaveUtils.prepare_import(parsed.data, PlayerData.new(), campaign, {}, {}, [], courses)
 			tests.check(prepared.error.is_empty() and prepared.data == migrated
 				and prepared.data.player.money == 123 and prepared.data.language_profiles.ka.player.money == 17,
 				"JSON export and import preserve both wallets and independent answer counters in one file")
 			var v12: Dictionary = migrated.duplicate(true)
 			v12.version = 12
-			prepared = SaveUtils.prepare_import(v12, player, campaign, {}, {}, {}, courses)
+			prepared = SaveUtils.prepare_import(v12, player, campaign, {}, {}, [], courses)
 			tests.check(prepared.error.is_empty() and prepared.source_version == 12 and prepared.data == migrated,
 				"Import upgrades V12 with both language profiles intact")
 			var corrupt: Dictionary = v12.duplicate(true)
 			corrupt.language_profiles.ka.player.money = -1
-			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, {}, courses).error.is_empty(),
+			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, [], courses).error.is_empty(),
 				"A corrupt inactive slot cannot silently replace the player's multi-language save")
 			corrupt = migrated.duplicate(true)
 			corrupt.language_profiles.ka.player.skill_slots = [{"slot_id": "attack", "skill_id": ""},
 				{"slot_id": "attack", "skill_id": ""}]
-			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, {}, courses).error.is_empty(),
+			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, [], courses).error.is_empty(),
 				"An inactive slot is validated before reconciliation can hide duplicate assignments")
 			corrupt = migrated.duplicate(true)
 			corrupt.language_profiles.en = {"player": player.serialize(), "campaign": campaign.serialize()}
-			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, {}, courses).error.is_empty(),
+			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, [], courses).error.is_empty(),
 				"Two conflicting copies of the active language are rejected instead of losing one progression")
 			corrupt = migrated.duplicate(true)
 			corrupt.learning_language = "unsupported_course"
-			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, {}, courses).error.is_empty(),
+			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, [], courses).error.is_empty(),
 				"An unsupported course is rejected without relabeling its learning history as English")
 		)
 

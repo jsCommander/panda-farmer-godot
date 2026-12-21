@@ -5,29 +5,22 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_ice_storm_2.tres" id="effect_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/whirlpool.png" id="4_888yk"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_after_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="vfx_after_hit_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="vfx_cast_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="vfx_cast_texture"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="vfx_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="vfx_hit_texture"]
 
 [resource]
 script = ExtResource("data")
 ranged = true
-cast_scene = ExtResource("vfx_cast_scene")
-cast_texture = ExtResource("vfx_cast_texture")
+cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/water_splash.png"
 cast_forward_degrees = -65.0
-hit_scene = ExtResource("vfx_hit_scene")
-hit_texture = ExtResource("vfx_hit_texture")
-after_hit_scene = ExtResource("vfx_after_hit_scene")
-after_hit_texture = ExtResource("vfx_after_hit_texture")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/water_splash.png"
+after_hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+after_hit_texture_path = "res://assets/battle/effects/particles/water_splash.png"
 display_name = "Водоворот"
 rarity = 0
 archetypes = Array[int]([4])
 description = "Водоворот ранит и сковывает одного врага."
-icon_texture = ExtResource("4_888yk")
+icon_texture_path = "res://assets/battle/icons/skills/cards/ocean/whirlpool.png"
 color = Color(0.22, 0.64, 0.82, 1)
 id = "mage_ice_storm"
 slot = ExtResource("slot")

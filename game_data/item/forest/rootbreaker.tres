@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://db358wvomtyry"]
 
-[ext_resource type="Texture2D" uid="uid://dtsf0xcm0x75e" path="res://assets/images/items/forest/rootbreaker.png" id="art"]
 [ext_resource type="Script" uid="uid://bdaaq3bwfslwd" path="res://game_data/item/item_data.gd" id="data"]
 
 [resource]
@@ -10,7 +9,7 @@ rarity = 0
 archetypes = Array[int]([0, 1])
 description = "Крепкая дубинка из упрямого корня. Добавляет силы, чтобы обычные удары и физические навыки били больнее."
 slot = 1
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/forest/rootbreaker.png"
 offset = Vector2(21.1538, 24.0769)
 item_scale = Vector2(0.52, 0.52)
 rotation_degrees = -2.86328

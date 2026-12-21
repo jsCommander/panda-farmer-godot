@@ -3,16 +3,13 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/armor.tres" id="guard"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/basalt_guard.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="presentation_hit_texture"]
 
 [resource]
 script = ExtResource("data")
 id = "lava_basalt_guard"
 display_name = "Базальтовая корка"
 description = "Базальтовая корка помогает ударить врага и защищает владельца."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/lava/basalt_guard.png"
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("guard")])
-hit_scene = ExtResource("presentation_hit_scene")
-hit_texture = ExtResource("presentation_hit_texture")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/impact.png"

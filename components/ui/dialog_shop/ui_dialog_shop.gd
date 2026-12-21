@@ -6,6 +6,9 @@ class_name ShopDialog extends BaseDialog
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var close_button: Button = %CloseButton
 @onready var tabs: TabContainer = %Tabs
 @onready var loadout: SkillLoadout = %LoadoutPanel
@@ -50,30 +53,12 @@ func _ready() -> void:
 	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
 	item_experience_bar.max_value = Constants.EQUIPMENT_LEVEL_XP
-	var items: Array[ItemData] = []
-	items.assign(DR.items.values())
-	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
-	var contents: Array[BaseGameData] = []
-	contents.assign(items)
-	item_groups.configure(contents)
 	item_groups.entry_selected.connect(select_item)
-	_selected_id = items[0].id
-	for item: ItemData in items:
-		if PD.campaign.owned_item_ids.has(item.id):
-			_selected_id = item.id
-			break
-	# Prefer the hand item, preserving the catalog's initial selection.
-	for kind: int in [Constants.EquipmentSlotKind.HAND, Constants.EquipmentSlotKind.HEAD]:
-		var slot: EquipmentSlotData = PD.player.equipment_slot_for_kind(kind)
-		var equipped_id: String = slot.item_id if slot != null else ""
-		if item_groups.has_entry(equipped_id):
-			_selected_id = equipped_id
-			break
 	SB.player_changed.connect(_on_player_changed)
 	select_tab(initial_tab)
-	_refresh()
+	tabs.tab_changed.connect(_on_tab_changed)
+	_on_tab_changed(tabs.current_tab)
 	close_button.grab_focus()
-	_scroll_to_selection.call_deferred()
 
 
 # --- Handlers ---
@@ -83,8 +68,15 @@ func _on_player_changed() -> void:
 		_refresh()
 
 
+func _on_tab_changed(index: int) -> void:
+	if index == 0 and _selected_id.is_empty():
+		_build_item_catalog()
+		_scroll_to_selection.call_deferred()
+	_refresh()
+
+
 func _on_item_action_pressed() -> void:
-	var item: ItemData = DR.items[_selected_id]
+	var item: ItemData = DR.item_by_id(_selected_id)
 	var slot: EquipmentSlotData = PD.player.equipment_slot_for_kind(item.slot)
 	if slot == null:
 		return
@@ -110,6 +102,26 @@ func select_item(id: String) -> void:
 
 # --- Private ---
 
+func _build_item_catalog() -> void:
+	var entries: Array[BuildCatalog.Entry] = []
+	for id: String in DR.item_ids():
+		entries.append(BuildCatalog.entry_from(DR.item_by_id(id)))
+	entries.sort_custom(func(a: BuildCatalog.Entry, b: BuildCatalog.Entry) -> bool: return a.price < b.price)
+	item_groups.configure(entries)
+	_selected_id = entries[0].id
+	for entry: BuildCatalog.Entry in entries:
+		if PD.campaign.owned_item_ids.has(entry.id):
+			_selected_id = entry.id
+			break
+	# Prefer the hand item, preserving the catalog's initial selection.
+	for kind: int in [Constants.EquipmentSlotKind.HAND, Constants.EquipmentSlotKind.HEAD]:
+		var slot: EquipmentSlotData = PD.player.equipment_slot_for_kind(kind)
+		var equipped_id: String = slot.item_id if slot != null else ""
+		if item_groups.has_entry(equipped_id):
+			_selected_id = equipped_id
+			break
+
+
 func _scroll_to_selection() -> void:
 	for frame: int in 2:
 		if not is_inside_tree():
@@ -122,13 +134,14 @@ func _scroll_to_selection() -> void:
 
 func _refresh() -> void:
 	shop_money.text = str(PD.player.money)
+	if tabs.current_tab != 0 or _selected_id.is_empty():
+		return
 	for id: String in item_groups.entry_ids():
-		var item: ItemData = DR.items[id]
 		var item_owned: bool = PD.campaign.owned_item_ids.has(id)
-		var item_known: bool = item_owned or PD.campaign.is_content_unlocked(item)
+		var item_known: bool = item_owned or PD.campaign.unlocked_item_ids.has(id)
 		item_groups.refresh_entry(id, item_known, PD.player.is_item_equipped(id), item_owned)
 	item_groups.select_entry(_selected_id)
-	var selected: ItemData = DR.items[_selected_id]
+	var selected: ItemData = DR.item_by_id(_selected_id)
 	var owned: bool = PD.campaign.owned_item_ids.has(_selected_id)
 	var equipped: bool = PD.player.is_item_equipped(_selected_id)
 	var unlocked: bool = owned or PD.campaign.is_content_unlocked(selected)
@@ -136,7 +149,7 @@ func _refresh() -> void:
 	item_icon.texture = selected.texture
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
 	item_rarity_frame.configure(selected.rarity, unlocked)
-	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, DR.campaign)
+	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, PD.campaign)
 	var item_level: int = PD.player.equipment_level(selected.id)
 	_refresh_growth(selected.id, item_level, selected.earns_experience and owned)
 	var health: int = selected.health_at_level(item_level)
@@ -164,7 +177,7 @@ func _refresh() -> void:
 	panda_preview.configure(preview_items, -1 if unlocked else selected.slot)
 	var stats: CharacterData = PD.effective_stats
 	var current: Vector3i = Vector3i(stats.value("max_health"), stats.value("strength"), stats.value("physical_defense"))
-	var previous: ItemData = DR.items.get(target.item_id) if target != null else null
+	var previous: ItemData = DR.item_by_id(target.item_id) if target != null else null
 	var delta: Vector3i = Vector3i.ZERO
 	delta = Vector3i(health, strength, defense)
 	var previous_magic: int = 0

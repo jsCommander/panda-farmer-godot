@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_still_second.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="spark"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/time_library/still_second_hit.tres" id="hit"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/abyss/barb_expose.tres" id="exposure"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
@@ -14,12 +11,12 @@ script = ExtResource("data")
 id = "library_still_second"
 display_name = "Лунный пробой"
 description = "Бьёт магией по одному врагу и ослабляет его магическую защиту."
-icon_texture = ExtResource("icon")
+icon_texture_path = "res://assets/battle/icons/skills/cards/time_library/library_still_second.png"
 effect_type = 11
 ranged = true
 effects = Array[ExtResource("effect")]([ExtResource("hit"), ExtResource("exposure")])
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("spark")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/arcane_spark.png"
 archetypes = Array[int]([3, 5])
 can_upgrade = true
 slot = ExtResource("slot")

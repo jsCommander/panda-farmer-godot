@@ -1,8 +1,5 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/district/garage_bruiser.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/district/garage_bruiser.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
 [ext_resource type="Resource" path="res://game_data/skill/district/manhole_guard.tres" id="special"]
 [resource]
@@ -18,7 +15,7 @@ strength = 5
 magic = 2
 physical_defense = 3
 magic_defense = 1
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
-defeated_texture = ExtResource("down")
+rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
+texture_path = "res://assets/battle/enemies/district/garage_bruiser.png"
+defeated_texture_path = "res://assets/battle/enemies/defeated/district/garage_bruiser.png"
 skills = Array[ExtResource("skill")]([ExtResource("special")])

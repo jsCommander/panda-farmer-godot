@@ -6,6 +6,7 @@ const EXPERIENCE_ROW: PackedScene = preload("res://components/ui/ui_experience_g
 
 # --- @onready ---
 
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var entries: GridContainer = %Entries
 
 # --- State ---

@@ -1,5 +1,12 @@
 extends Node
 
+# --- @onready ---
+
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
+
 # --- State ---
 
 var _checks: int = 0
@@ -150,7 +157,7 @@ func _test_library_reward_migration() -> void:
 	var item_id: String = "library_crown"
 	var skill_id: String = "library_paladin_attack"
 	var pet_id: String = "library_owl"
-	var refund: int = DR.items[item_id].price + DR.skills[skill_id].price
+	var refund: int = DR.item_by_id(item_id).price + DR.skill_by_id(skill_id).price
 	legacy.campaign.owned_item_ids.append_array([item_id, item_id])
 	legacy.campaign.unlocked_item_ids.append(item_id)
 	legacy.campaign.owned_skill_ids.append(skill_id)
@@ -171,9 +178,9 @@ func _test_library_reward_migration() -> void:
 	var migrated: Dictionary = SD.read_progress_file(path)
 	_check(SaveMigration.is_current_save(migrated) and FileAccess.get_file_as_string(path + ".bak") == original,
 		"V12 is rewritten as V13 and the original file remains available as a backup")
-	_check(not PD.campaign.owned_item_ids.has(item_id) and not PD.campaign.is_content_unlocked(DR.items[item_id])
-		and not PD.campaign.owned_skill_ids.has(skill_id) and not PD.campaign.is_content_unlocked(DR.skills[skill_id])
-		and not PD.campaign.is_content_unlocked(DR.skills[pet_id])
+	_check(not PD.campaign.owned_item_ids.has(item_id) and not PD.campaign.is_content_unlocked(DR.item_by_id(item_id))
+		and not PD.campaign.owned_skill_ids.has(skill_id) and not PD.campaign.is_content_unlocked(DR.skill_by_id(skill_id))
+		and not PD.campaign.is_content_unlocked(DR.skill_by_id(pet_id))
 		and PD.player.equipment_slot("head").item_id.is_empty() and not PD.player.is_skill_equipped(skill_id)
 		and not PD.player.equipment_experience.has(item_id) and not PD.player.skill_experience.has(skill_id),
 		"V13 closes previously unlocked Library rewards and removes their purchases, assignments and experience")
@@ -182,7 +189,7 @@ func _test_library_reward_migration() -> void:
 		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD,
 		"V13 refunds the purchased Library gear and skill once, excluding the unbought pet and other purchases")
 	var archived: Dictionary = migrated.language_profiles.ka
-	_check(archived.player.money == 317 + refund + DR.skills[pet_id].price and archived.campaign.time_library.difficulty == 7
+	_check(archived.player.money == 317 + refund + DR.skill_by_id(pet_id).price and archived.campaign.time_library.difficulty == 7
 		and archived.campaign.time_library.level_ratings.time_library_hall_1 == Constants.LevelState.COMPLETED,
 		"V13 refunds the purchased pet to the inactive course's wallet and keeps its cleared halls and difficulty")
 	_check(not item_id in archived.campaign.owned_item_ids and not pet_id in archived.campaign.unlocked_skill_ids
@@ -264,9 +271,9 @@ func _test_map_after_migration() -> void:
 		and not status.has_node("WalletPanel/Wallet/Stars"),
 		"The actual map renders the migrated wallet without an accumulated-star counter")
 	var unlocked: int = 0
-	for level: CampaignLevelData in DR.campaign.all_levels():
+	for level: CampaignLevelData in DR.campaign_template().all_levels():
 		unlocked += int(PD.campaign.is_level_unlocked(level.id))
-	_check(unlocked == 2 and PD.campaign.is_level_unlocked(DR.campaign.zones[0].levels[1].id)
+	_check(unlocked == 2 and PD.campaign.is_level_unlocked(DR.campaign_template().zones[0].levels[1].id)
 		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD,
 		"The migrated first-level result still opens the next lesson")
 	_check(not map.map_ui.save_error_plate.visible and not map.dialog_manager.is_open,
@@ -348,11 +355,11 @@ func _test_reassigned_skill_rewards() -> void:
 	profile.restore(_progress(SaveMigration.SAVE_VERSION))
 	profile.campaign.owned_skill_ids.erase("mage_spark_bolt")
 	profile.campaign.unlocked_skill_ids.erase("mage_spark_bolt")
-	profile.player.skill_slot("basic_attack").skill = DR.skills["warrior_strike"]
+	profile.player.skill_slot("basic_attack").skill = DR.skill_by_id("warrior_strike")
 	profile.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_collapse"])
 	profile.campaign.unlocked_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_collapse", "mage_starfall"])
-	profile.player.skill_slot("attack").skill = DR.skills["warrior_armor_piercing_strike"]
-	profile.player.skill_slot("ultimate").skill = DR.skills["mage_collapse"]
+	profile.player.skill_slot("attack").skill = DR.skill_by_id("warrior_armor_piercing_strike")
+	profile.player.skill_slot("ultimate").skill = DR.skill_by_id("mage_collapse")
 	var question: QuestionProgress = QuestionProgress.new()
 	question.restore({"shown_count": 5, "correct_count": 3, "last_checked_at": 123})
 	profile.player.question_progress["forest_nouns.apple"] = question
@@ -366,11 +373,11 @@ func _test_reassigned_skill_rewards() -> void:
 		and PD.campaign.level_ratings["space_nouns"] == Constants.LevelState.UNLOCKED
 		and PD.campaign.level_ratings["ocean_boss"] == Constants.LevelState.UNLOCKED,
 		"Existing active skills keep purchases and compatible assignments without requiring gold again")
-	_check(PD.campaign.is_content_unlocked(DR.skills["mage_starfall"])
+	_check(PD.campaign.is_content_unlocked(DR.skill_by_id("mage_starfall"))
 		and not PD.campaign.owned_skill_ids.has("mage_starfall")
 		and PD.campaign.level_ratings["necropolis_nouns"] == Constants.LevelState.UNLOCKED,
 		"An already unlocked but unbought skill remains available after moving to another zone")
-	_check(not PD.campaign.is_content_unlocked(DR.skills["mage_spark_bolt"])
+	_check(not PD.campaign.is_content_unlocked(DR.skill_by_id("mage_spark_bolt"))
 		and not PD.campaign.owned_skill_ids.has("mage_spark_bolt")
 		and PD.player.money == 424242 and PD.player.equipment_slot("hand").item_id == "rootbreaker"
 		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD
@@ -460,12 +467,12 @@ func _progress(version: int) -> Dictionary:
 	profile.campaign.owned_item_ids.append("rootbreaker")
 	profile.player.equipment_slot("hand").item_id = "rootbreaker"
 	profile.campaign.owned_skill_ids.append_array(["mage_fireball", "mage_spark_bolt"])
-	profile.player.skill_slot("attack").skill = DR.skills["mage_fireball"]
-	profile.player.skill_slot("basic_attack").skill = DR.skills["mage_spark_bolt"]
+	profile.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
+	profile.player.skill_slot("basic_attack").skill = DR.skill_by_id("mage_spark_bolt")
 	profile.campaign.last_level_id = "forest_math"
 	profile.campaign.visited_zone_ids = ["forest"]
-	profile.campaign.encountered_enemy_ids.append(DR.enemies.keys()[0])
-	profile.campaign.refresh_unlocks(DR.items, DR.skills)
+	profile.campaign.encountered_enemy_ids.append(DR.enemy_ids()[0])
+	profile.campaign.unlock_reward(DR.item_by_id("rootbreaker"))
 	var data: Dictionary = profile.serialize()
 	data.version = version
 	if version == 10:

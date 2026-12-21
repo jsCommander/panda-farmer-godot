@@ -22,6 +22,8 @@ class TextSample extends RefCounted:
 
 # --- @onready ---
 
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -179,7 +181,7 @@ func _run() -> void:
 
 		await tests.it("healing is readable and restart clears feedback", func() -> void:
 			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
-			support.skill = DR.skills["common_heal"]
+			support.skill = DR.skill_by_id("common_heal")
 			support.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
 			await story.start_battle(StoryBattle.training())
@@ -393,14 +395,14 @@ func _run() -> void:
 			var fixture_boss_argument: bool = false
 			var original: SkillSlotData = PD.player.skill_slot("ultimate")
 			var ultimate: SkillSlotData = original.duplicate() as SkillSlotData
-			ultimate.skill = DR.skills["warrior_blade_whirlwind"]
+			ultimate.skill = DR.skill_by_id("warrior_blade_whirlwind")
 			ultimate.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(original)] = ultimate
-			var sources: Array[EnemyData] = [DR.enemies["forest_goblin"], DR.enemies["forest_goblin"],
-				DR.enemies["district_gopnik"], DR.enemies["district_gopnik"],
-				DR.enemies["ocean_crab"], DR.enemies["ocean_crab"]]
+			var sources: Array[EnemyData] = [DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_goblin"),
+				DR.enemy_by_id("district_gopnik"), DR.enemy_by_id("district_gopnik"),
+				DR.enemy_by_id("ocean_crab"), DR.enemy_by_id("ocean_crab")]
 			if fixture_boss_argument:
-				sources = [DR.enemies["forest_goblin"], DR.enemies["forest_stump"], DR.enemies["forest_boss"]]
+				sources = [DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_stump"), DR.enemy_by_id("forest_boss")]
 			var pack: Array[EnemyData] = []
 			for source: EnemyData in sources:
 				var actor: EnemyData = source.duplicate() as EnemyData
@@ -449,14 +451,14 @@ func _run() -> void:
 			var fixture_boss_argument: bool = true
 			var original: SkillSlotData = PD.player.skill_slot("ultimate")
 			var ultimate: SkillSlotData = original.duplicate() as SkillSlotData
-			ultimate.skill = DR.skills["warrior_blade_whirlwind"]
+			ultimate.skill = DR.skill_by_id("warrior_blade_whirlwind")
 			ultimate.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(original)] = ultimate
-			var sources: Array[EnemyData] = [DR.enemies["forest_goblin"], DR.enemies["forest_goblin"],
-				DR.enemies["district_gopnik"], DR.enemies["district_gopnik"],
-				DR.enemies["ocean_crab"], DR.enemies["ocean_crab"]]
+			var sources: Array[EnemyData] = [DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_goblin"),
+				DR.enemy_by_id("district_gopnik"), DR.enemy_by_id("district_gopnik"),
+				DR.enemy_by_id("ocean_crab"), DR.enemy_by_id("ocean_crab")]
 			if fixture_boss_argument:
-				sources = [DR.enemies["forest_goblin"], DR.enemies["forest_stump"], DR.enemies["forest_boss"]]
+				sources = [DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_stump"), DR.enemy_by_id("forest_boss")]
 			var pack: Array[EnemyData] = []
 			for source: EnemyData in sources:
 				var actor: EnemyData = source.duplicate() as EnemyData
@@ -542,7 +544,7 @@ func _check_readability(feedback: TextSample) -> void:
 
 
 func _party_status_skill() -> SkillData:
-	var skill: SkillData = DR.skills["warrior_strike"].duplicate() as SkillData
+	var skill: SkillData = DR.skill_by_id("warrior_strike").duplicate() as SkillData
 	skill.id = "fixture_feedback_party_statuses"
 	skill.ordinary_attack = false
 	skill.ranged = true

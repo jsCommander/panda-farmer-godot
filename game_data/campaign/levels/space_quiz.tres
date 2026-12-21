@@ -1,25 +1,14 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://82iwn1258hor"]
 
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/space_plain.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_1.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_4.tres" id="w4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_5.tres" id="w5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/space_6.tres" id="w6"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/space_quiz.tres" id="topic"]
-
-[ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="gold_reward"]
 
 [resource]
 script = ExtResource("level")
-reward = ExtResource("gold_reward")
+reward_id = "space_stellar_staff"
+reward_path = "res://game_data/item/space/stellar_staff.tres"
 topic = ExtResource("topic")
 display_name = "Тайны космоса"
 description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
+battle_path = "res://game_data/battle/levels/space_quiz.tres"
 id = "space_quiz"

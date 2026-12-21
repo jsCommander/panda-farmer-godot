@@ -4,17 +4,12 @@
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/pet_skeleton_strike.tres" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_1.png" id="pet_art_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_2.png" id="pet_art_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/necropolis/form_3.png" id="pet_art_3"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="pet_rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="arrival"]
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("arrival")
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 display_name = "Скелетик"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_1")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/necropolis/form_1.png"
 max_health = 9
 strength = 3
 magic = 0
@@ -25,11 +20,11 @@ id = "necropolis_pet_form_1"
 
 [sub_resource type="Resource" id="form_2"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("arrival")
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 id = "necropolis_pet_form_2"
 display_name = "Костяной страж"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_2")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/necropolis/form_2.png"
 max_health = 13
 strength = 4
 magic = 0
@@ -39,11 +34,11 @@ skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 
 [sub_resource type="Resource" id="form_3"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("arrival")
+arrival_particle_path = "res://assets/battle/effects/particles/arcane_spark.png"
 id = "necropolis_pet_form_3"
 display_name = "Костяной рыцарь"
-rig_scene = ExtResource("pet_rig")
-texture = ExtResource("pet_art_3")
+rig_scene_path = "res://components/rigs/grounded_illustrated_rig.tscn"
+texture_path = "res://assets/battle/pets/necropolis/form_3.png"
 max_health = 15
 strength = 5
 magic = 0

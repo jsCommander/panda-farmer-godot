@@ -22,8 +22,14 @@ static func wave(enemies: Array[EnemyData]) -> BattleWaveData:
 
 static func level(waves: Array[BattleWaveData]) -> CampaignLevelData:
 	var result: CampaignLevelData = preload("res://game_data/campaign/levels/forest_nouns.tres").duplicate() as CampaignLevelData
-	result.waves = waves
+	set_waves(result, waves)
 	return result
+
+
+static func set_waves(level: CampaignLevelData, waves: Array[BattleWaveData]) -> void:
+	var battle: BattleContent = level.load_battle().duplicate() as BattleContent
+	battle.waves = waves
+	level.battle_override = battle
 
 
 static func training() -> CampaignLevelData:
@@ -62,10 +68,10 @@ static func poison_attack() -> SkillData:
 	poison.particle_scene = preload("res://components/effects/particles/rising_particles.tscn")
 	poison.particle_texture = preload("res://assets/battle/effects/particles/poison_bubble.png")
 	result.effects = [result.effects[0], poison]
-	result.cast_scene = preload("res://components/effects/particles/projectile_particles.tscn")
-	result.cast_texture = poison.particle_texture
-	result.hit_texture = poison.particle_texture
-	result.after_hit_scene = null
+	result.cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
+	result.cast_texture_path = poison.particle_texture.resource_path
+	result.hit_texture_path = poison.particle_texture.resource_path
+	result.after_hit_scene_path = ""
 	return result
 
 

@@ -121,25 +121,40 @@ func set_learning_progress(progress: Dictionary) -> void:
 	topic_last_practiced_at = practiced_at
 
 
-func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String, ItemData],
-		skills: Dictionary[String, SkillData]) -> void:
+func equipped_resources(items: Dictionary) -> Dictionary[String, ItemData]:
+	var result: Dictionary[String, ItemData] = {}
+	for slot: EquipmentSlotData in equipment_slots:
+		var item: ItemData = GameContentCatalog.resolve(items, slot.item_id) as ItemData
+		if item != null:
+			result[item.id] = item
+	return result
+
+
+func restore(data: Dictionary, campaign: CampaignData, items: Dictionary, skills: Dictionary) -> void:
 	money = SaveUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
 	_restore_learning(data)
 	var library: Dictionary = SaveUtils.dictionary(data.get("time_library"))
 	equipment_experience.clear()
 	var experience: Dictionary = SaveUtils.dictionary(data.get("equipment_experience", library.get("equipment_experience")))
 	for id: Variant in experience:
-		if id is String and items.has(id) and campaign.owned_item_ids.has(id) and items[id].earns_experience:
+		if id is not String or not campaign.owned_item_ids.has(id):
+			continue
+		var item: ItemData = GameContentCatalog.resolve(items, id) as ItemData
+		if item != null and item.earns_experience:
 			equipment_experience[id] = SaveUtils.safe_int(experience[id], 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	skill_experience.clear()
 	experience = SaveUtils.dictionary(data.get("skill_experience", library.get("skill_experience")))
 	for id: Variant in experience:
-		if id is String and skills.has(id) and campaign.owned_skill_ids.has(id) and skills[id].can_upgrade:
+		if id is not String or not campaign.owned_skill_ids.has(id):
+			continue
+		var skill: SkillData = GameContentCatalog.resolve(skills, id) as SkillData
+		if skill != null and skill.can_upgrade:
 			skill_experience[id] = SaveUtils.safe_int(experience[id], 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(data.get("equipment_slots"), "item_id")
 	for slot: EquipmentSlotData in equipment_slots:
 		var id: String = assignments.get(slot.id, slot.item_id)
-		slot.item_id = id if items.has(id) and campaign.owned_item_ids.has(id) and items[id].slot == slot.kind else ""
+		var item: ItemData = GameContentCatalog.resolve(items, id) as ItemData if campaign.owned_item_ids.has(id) else null
+		slot.item_id = id if item != null and item.slot == slot.kind else ""
 	assignments = SaveUtils.slot_assignments(data.get("skill_slots"), "skill_id")
 	var moved: Array[SkillData] = []
 	for slot: SkillSlotData in skill_slots:
@@ -148,11 +163,12 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary[String,
 		if id.is_empty():
 			slot.skill = null
 			continue
-		if skills.has(id) and campaign.owned_skill_ids.has(id):
-			if slot.accepts(skills[id]):
-				slot.skill = skills[id]
+		var skill: SkillData = GameContentCatalog.resolve(skills, id) as SkillData if campaign.owned_skill_ids.has(id) else null
+		if skill != null:
+			if slot.accepts(skill):
+				slot.skill = skill
 				continue
-			moved.append(skills[id])
+			moved.append(skill)
 		if slot.skill != null and (not campaign.owned_skill_ids.has(slot.skill.id) or not slot.accepts(slot.skill)):
 			slot.skill = null
 	# Keep explicit assignments, including empty slots; only fill unspecified slots.

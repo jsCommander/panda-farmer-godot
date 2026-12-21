@@ -1,16 +1,10 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/time_library.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/time_library_keeper.tres" id="first"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/time_library_keeper_2.tres" id="second"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/time_library_keeper_3.tres" id="third"]
 
 [resource]
 script = ExtResource("level")
 id = "time_library_keeper"
 display_name = "Хранитель"
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave")]([ExtResource("first"), ExtResource("second"), ExtResource("third")])
+battle_path = "res://game_data/battle/levels/time_library_keeper.tres"
 is_boss = true

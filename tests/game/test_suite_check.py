@@ -79,6 +79,21 @@ class TestSuiteTest(unittest.TestCase):
                 self.assertIn("No tests matched: missing", result.stdout)
                 self.assertNotIn("CLEANUP ", result.stdout)
 
+    def test_multiple_exact_selections_share_a_process_and_report_missing_names(self) -> None:
+        first = "Reporting > runs a synchronous body"
+        second = "Reporting > Isolation > runs an asynchronous body with fresh state"
+        result = self.run_fixture("batch", "--test=" + second, "--test=" + first)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(diagnostics(result.stdout), [])
+        self.assertEqual(re.findall(r"(?m)^RUN (.+)$", result.stdout), [first, second])
+        self.assertIn("2 tests, 0 failed; 3 assertions, 0 failures", result.stdout)
+        self.assertEqual(result.stdout.count("CLEANUP "), 2)
+
+        mixed = self.run_fixture("batch-missing", "--test=" + first, "--test=missing")
+        self.assertEqual(mixed.returncode, 1, mixed.stdout)
+        self.assertEqual(re.findall(r"(?m)^RUN (.+)$", mixed.stdout), [first])
+        self.assertIn("No tests matched: missing", mixed.stdout)
+
     def test_empty_suite_fails(self) -> None:
         result = self.run_fixture("empty-suite", "--empty-suite")
         self.assertEqual(result.returncode, 1, result.stdout)

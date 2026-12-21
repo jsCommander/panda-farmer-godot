@@ -2,6 +2,11 @@ extends Node
 
 # --- @onready ---
 
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -80,7 +85,7 @@ func _run() -> void:
 				"The populated shop owns modal input while browsing")
 			await story.select_item("rootbreaker")
 			var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
-			tests.check(preview.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Fitting shows the selected club on the preview panda")
+			tests.check(preview.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Fitting shows the selected club on the preview panda")
 			tests.check((story.shop.get_node("%ItemAttack") as Label).text == "+3", "Fitting shows the warrior weapon's strength bonus")
 			tests.check(PD.serialize() == before, "Fitting neither spends money nor buys or equips the weapon")
 			await story.capture("equipment-separate-defenses")
@@ -98,7 +103,7 @@ func _run() -> void:
 			var tile: CatalogTile = await story.select_item("rootbreaker")
 			var action: Button = story.shop.get_node("%ItemAction") as Button
 			var description: Label = story.shop.get_node("%ItemDescription") as Label
-			tests.check(description.is_visible_in_tree() and description.text.ends_with(DR.items["rootbreaker"].description),
+			tests.check(description.is_visible_in_tree() and description.text.ends_with(DR.item_by_id("rootbreaker").description),
 				"An unlocked item shows its description before purchase, not only after ownership")
 			await story.click(action)
 			tests.check(PD.player.money == 40, "Buying the computed 120-coin club from 160 coins leaves 40")
@@ -108,7 +113,7 @@ func _run() -> void:
 			tests.check(PD.effective_stats.strength == 8 and PD.effective_stats.max_health == PD.player.max_health, "The warrior weapon adds strength, not health or free defense")
 			await story.close_shop()
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-			tests.check(panda.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Bought weapon remains visible on the map panda")
+			tests.check(panda.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Bought weapon remains visible on the map panda")
 		)
 
 		await tests.it("does not sell a locked reward even with enough coins", func() -> void:
@@ -159,11 +164,11 @@ func _run() -> void:
 		await tests.it("skips a companion reward on an island without pets", func() -> void:
 			story.prepare_single_wave("computer_boss", [StoryBattle.enemy(15)])
 			var companion_id: String = "computer_claude"
-			var gold_reward: SkillData = DR.skills["computer_backup"]
-			for level: CampaignLevelData in DR.campaign.all_levels():
+			var gold_reward: SkillData = DR.skill_by_id("computer_backup")
+			for level: CampaignLevelData in DR.campaign_template().all_levels():
 				if level.id != "computer_boss":
 					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
-			PD.campaign.visited_zone_ids.assign(DR.zones.keys())
+			PD.campaign.visited_zone_ids = DR.zone_ids()
 			PD.campaign.pending_zone_reveal_ids.clear()
 			story.refresh_player()
 			await story.open_map()
@@ -211,7 +216,7 @@ func _run() -> void:
 
 		await tests.it("removes a retired companion from an old save without losing current pets", func() -> void:
 			var retired_id: String = "district_yard_pigeon"
-			var companion: SkillData = DR.skills["summoner_first_helper"]
+			var companion: SkillData = DR.skill_by_id("summoner_first_helper")
 			var saved: Dictionary = PD.serialize()
 			saved.player.money = 321
 			saved.campaign.owned_skill_ids.append_array([retired_id, companion.id])
@@ -254,9 +259,9 @@ func _run() -> void:
 		await tests.it("advances on ordinary victory and opens the first pet only after gold", func() -> void:
 			story.prepare_single_wave("forest_quiz", [StoryBattle.enemy(15)])
 			PD.player.money = 198
-			var summon: SkillData = DR.skills["summoner_first_helper"]
+			var summon: SkillData = DR.skill_by_id("summoner_first_helper")
 			tests.check(PD.player.skill_slot("tactic").skill == null
-				and PD.player.skill_slot("support").skill == DR.skills["common_heal"]
+				and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
 				and PD.campaign.owned_skill_ids.has("common_heal")
 				and not PD.campaign.owned_skill_ids.has(summon.id)
 				and not PD.campaign.is_content_unlocked(summon),
@@ -274,11 +279,11 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
-			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
+			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"The owned starting support shows its real healing effect")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
-			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
+			await story.select_skill(loadout, DR.skill_by_id("summoner_first_helper").display_name)
 			tests.check(not loadout.skill_action.is_visible_in_tree()
 				and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
 				and loadout.skill_behavior.text.contains("кубок") and loadout.skill_behavior.text.contains("85%")
@@ -287,7 +292,7 @@ func _run() -> void:
 				"The locked summon shows its level requirement without an effects block or placeholder")
 			await story.capture("locked-summon-without-effects")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
-			await story.select_skill(loadout, DR.skills["common_heal"].display_name)
+			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"Returning to an available skill restores its effect cards after the locked selection")
 			await story.close_shop()
@@ -344,7 +349,7 @@ func _run() -> void:
 				and is_equal_approx(result.accuracy_bar.value, 1.0)
 				and result.achievement.trophy.is_visible_in_tree() and result.achievement.modulate == Color.WHITE
 				and not reward_card.requirement.visible
-				and reward_card.reward_name.text == DR.skills["summoner_first_helper"].display_name
+				and reward_card.reward_name.text == DR.skill_by_id("summoner_first_helper").display_name
 				and reward_card.tooltip_text.is_empty() and result.achievement.tooltip_text.is_empty(),
 				"Victory shows the ruby trophy, actual answer result and a reward illustration with its name, without shop text")
 			tests.check(result.reward_card.get_global_rect().encloses(reward_card.get_global_rect())
@@ -354,7 +359,7 @@ func _run() -> void:
 			await story.return_to_map()
 			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.GOLD
 				and PD.campaign.is_content_unlocked(summon)
-				and not PD.campaign.is_content_unlocked(DR.items["shepherd_hood"])
+				and not PD.campaign.is_content_unlocked(DR.item_by_id("shepherd_hood"))
 				and not PD.campaign.owned_skill_ids.has(summon.id)
 				and PD.player.skill_slot("tactic").skill == null
 				and story.marker("forest_quiz").state == Constants.LevelState.GOLD
@@ -364,7 +369,7 @@ func _run() -> void:
 			tests.check(not story.map_ui.level_card.best_result.caption.visible and story.map_ui.level_card.best_result.trophy.visible,
 				"The level card names gold explicitly, independently of the icon's colors")
 			reward_card = story.map_ui.level_card.rewards.get_child(0) as LevelReward
-			tests.check(reward_card.reward_name.text == DR.skills["summoner_first_helper"].display_name
+			tests.check(reward_card.reward_name.text == DR.skill_by_id("summoner_first_helper").display_name
 				and reward_card.artwork.material == null
 				and reward_card.get_child_count() == 2
 				and story.marker("forest_quiz").get_child_count() == 0,
@@ -378,7 +383,7 @@ func _run() -> void:
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			loadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
-			await story.select_skill(loadout, DR.skills["summoner_first_helper"].display_name)
+			await story.select_skill(loadout, DR.skill_by_id("summoner_first_helper").display_name)
 			tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled
 				and loadout.skill_action.text == "Купить за %d" % summon.price
 				and loadout.skill_description.description.is_visible_in_tree()
@@ -405,7 +410,7 @@ func _run() -> void:
 
 		await tests.it("charges a summon independently from its pet enhancement", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
-			var skill: SkillData = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
+			var skill: SkillData = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			var boost: SkillData = StorySkills.pet_boost_attack()
 			PD.campaign.owned_skill_ids.append_array([skill.id, boost.id])
 			PD.player.skill_slot("tactic").skill = skill
@@ -433,7 +438,7 @@ func _run() -> void:
 
 		await tests.it("keeps pet stats independent of equipped panda stats", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(200)])
-			var item: ItemData = DR.items["ocean_summoning_shell"].duplicate() as ItemData
+			var item: ItemData = DR.item_by_id("ocean_summoning_shell").duplicate() as ItemData
 			item.health_bonus = 7
 			item.strength_bonus = 4
 			item.magic_bonus = 5
@@ -446,7 +451,7 @@ func _run() -> void:
 			PD.player.physical_defense = 2
 			PD.player.magic_defense = 3
 			PD.campaign.owned_item_ids.append(item.id)
-			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skills["summoner_first_helper"])
+			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			PD.campaign.owned_skill_ids.append("summoner_first_helper")
 			story.refresh_player()
 			await story.open_map()
@@ -477,7 +482,7 @@ func _run() -> void:
 			var requested_zones: Array[String] = []
 			var record_request: Callable = func(zone: ZoneData) -> void: requested_zones.append(zone.id)
 			SB.zone_reveal_requested.connect(record_request)
-			for level: CampaignLevelData in DR.zones["forest"].levels:
+			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
 				if not level.is_boss:
 					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)])
@@ -536,7 +541,7 @@ func _run() -> void:
 		)
 
 		await tests.it("resumes an interrupted appearance without granting rewards again", func() -> void:
-			for level: CampaignLevelData in DR.zones["forest"].levels:
+			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
 				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
 			PD.campaign.pending_zone_reveal_ids.assign(["robots"])
 			story.refresh_player()

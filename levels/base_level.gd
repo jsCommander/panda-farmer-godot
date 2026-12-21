@@ -2,16 +2,22 @@ class_name BaseLevel extends Node2D
 
 # --- Constants ---
 
-const PAUSE: PackedScene = preload("res://components/ui/dialog_pause/ui_dialog_pause.tscn")
-const DEV_CONSOLE: PackedScene = preload("res://components/ui/dialog_dev_console/ui_dialog_dev_console.tscn")
-const SAVE_TRANSFER: PackedScene = preload("res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.tscn")
-const LEARNING_LANGUAGE: PackedScene = preload("res://components/ui/dialog_learning_language/ui_dialog_learning_language.tscn")
+const PAUSE: String = "res://components/ui/dialog_pause/ui_dialog_pause.tscn"
+const DEV_CONSOLE: String = "res://components/ui/dialog_dev_console/ui_dialog_dev_console.tscn"
+const SAVE_TRANSFER: String = "res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.tscn"
+const LEARNING_LANGUAGE: String = "res://components/ui/dialog_learning_language/ui_dialog_learning_language.tscn"
 
 # --- Exports ---
 
 @export var in_battle: bool = false
 
 # --- @onready ---
+
+@onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var ui: LevelUI = %UI
 @onready var dialog_manager: DialogManager = ui.dialog_manager
 @onready var menu_button: Button = ui.menu_button
@@ -60,14 +66,14 @@ func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
 func open_dev_console() -> void:
 	if not Constants.is_dev_console_enabled() or dialog_manager.is_open:
 		return
-	var result: Dictionary = await open_modal(DEV_CONSOLE)
+	var result: Dictionary = await open_modal(load(DEV_CONSOLE) as PackedScene)
 	if result.get("map"):
 		AM.stop_battle_sfx()
 		get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
 
 
 func open_pause() -> void:
-	var result: Dictionary = await open_modal(PAUSE, {"in_battle": in_battle})
+	var result: Dictionary = await open_modal(load(PAUSE) as PackedScene, {"in_battle": in_battle})
 	if result.get("restart"):
 		SB.restart_requested.emit()
 	elif result.get("map"):
@@ -75,14 +81,14 @@ func open_pause() -> void:
 	elif result.get("exit"):
 		quit_game()
 	elif result.get("learning_language"):
-		var language: Dictionary = await open_modal(LEARNING_LANGUAGE, {
-			"learning_language": PD.learning_language, "learning_courses": DR.learning_courses})
+		var language: Dictionary = await open_modal(load(LEARNING_LANGUAGE) as PackedScene, {
+			"learning_language": PD.learning_language, "course_ids": DR.course_ids()})
 		if language.get("language_changed"):
 			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
 		elif language.get("back"):
 			open_pause.call_deferred()
 	elif result.get("saves"):
-		var transfer: Dictionary = await open_modal(SAVE_TRANSFER, {"backups": SD.backup_entries()})
+		var transfer: Dictionary = await open_modal(load(SAVE_TRANSFER) as PackedScene, {"backups": SD.backup_entries()})
 		if transfer.get("imported"):
 			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
 		elif transfer.get("back"):

@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/acid.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/abyss/boss_surge.tres" id="effect_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/abyss/boss_surge_poison.tres" id="effect_1"]
 
@@ -13,9 +10,9 @@ script = ExtResource("data")
 id = "abyss_angler_3"
 display_name = "Кислотный прибой"
 description = "Жабры и плавники светятся от кислоты. Удильщик выплёскивает её на весь отряд."
-icon_texture = ExtResource("icon")
+icon_texture_path = "res://assets/battle/icons/skills/cards/abyss/acid.png"
 effect_type = 10
 ranged = true
 effects = Array[ExtResource("effect")]([ExtResource("effect_0"), ExtResource("effect_1")])
-hit_scene = ExtResource("scene")
-hit_texture = ExtResource("particle")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/poison_drop.png"

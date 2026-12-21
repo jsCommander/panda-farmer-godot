@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/ice/ice_helmet.png" id="art"]
 [resource]
 script = ExtResource("data")
 id = "ice_ice_helmet"
@@ -9,7 +8,7 @@ rarity = 2
 archetypes = Array[int]([2, 5])
 description = "Ледяной шлем крепок даже в разгар курортной драки. Укрепляет физическую и магическую защиту, немного прибавляя здоровья."
 slot = 0
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/ice/ice_helmet.png"
 health_bonus = 18
 physical_defense_bonus = 10
 magic_defense_bonus = 10

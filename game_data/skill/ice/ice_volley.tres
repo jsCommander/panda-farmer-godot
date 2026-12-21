@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/ice_volley.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="texture"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/ice_volley_hit.tres" id="damage"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/ice_volley_exposure.tres" id="exposure"]
 
@@ -12,11 +9,11 @@ script = ExtResource("data")
 id = "ice_fox_spark"
 display_name = "Ледяной залп"
 description = "Неон атакует всех врагов льдинками и снижает их магическую защиту."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/ice/ice_volley.png"
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("damage"), ExtResource("exposure")])
 ranged = true
 effect_type = 4
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("texture")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/ice_shard.png"
 rarity = 2

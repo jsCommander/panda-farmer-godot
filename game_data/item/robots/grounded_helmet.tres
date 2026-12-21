@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_b5wo5"]
-[ext_resource type="Texture2D" path="res://assets/images/items/robots/grounded_helmet.png" id="2_olx4j"]
 
 [resource]
 script = ExtResource("1_b5wo5")
@@ -9,7 +8,7 @@ display_name = "Шлем заземления"
 rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Шлем с заземлением для опасной работы. Укрепляет физическую и магическую защиту, немного прибавляя здоровья."
-texture = ExtResource("2_olx4j")
+texture_path = "res://assets/images/items/robots/grounded_helmet.png"
 offset = Vector2(19.805, -2.251)
 item_scale = Vector2(0.761538, 0.54)
 rotation_degrees = 4

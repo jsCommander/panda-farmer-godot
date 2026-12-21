@@ -21,16 +21,18 @@ static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[Ca
 		hall.id = "time_library_hall_%d" % (index + 1)
 		hall.display_name = source.display_name
 		hall.is_boss = true
-		hall.background_texture = keeper_template.background_texture
+		hall.battle_path = source.battle_path
+		hall.battle_builder = _scale_battle.bind(guardian, difficulty, keeper_template.battle_path)
 		hall.enemy_health_multiplier = source.enemy_health_multiplier
 		hall.enemy_attack_multiplier = source.enemy_attack_multiplier
-		_scale_level(hall, source.waves, guardian, difficulty, false)
+		_scale_level(hall, difficulty)
 		zone.levels.append(hall)
 	var keeper: CampaignLevelData = keeper_template.duplicate()
 	var tier: int = 1 if difficulty <= 3 else (2 if difficulty <= 7 else 3)
 	keeper.topic = course.topics["%s_library_%d" % [course.id, tier]]
 	keeper.reward = reward
-	_scale_level(keeper, keeper_template.waves, guardian, difficulty, true)
+	keeper.battle_builder = _scale_battle.bind(guardian, difficulty, "")
+	_scale_level(keeper, difficulty)
 	zone.levels.append(keeper)
 	return zone
 
@@ -84,13 +86,20 @@ static func draw_bosses(zones: Array[ZoneData], course: LearningCourse, progress
 
 # --- Private ---
 
-static func _scale_level(data: CampaignLevelData, waves: Array[BattleWaveData],
-		guardian: EnemyData, difficulty: int, keeper: bool) -> void:
+static func _scale_level(data: CampaignLevelData, difficulty: int) -> void:
 	data.enemy_health_multiplier *= INITIAL_HEALTH_MULTIPLIER * _cycle_multiplier(HEALTH_GROWTH, difficulty)
 	data.enemy_attack_multiplier *= _cycle_multiplier(ATTACK_GROWTH, difficulty)
-	data.waves = []
-	for index: int in waves.size():
-		data.waves.append(_scaled_wave(waves[index], keeper, guardian, index, difficulty))
+
+
+static func _scale_battle(source: BattleContent, guardian: EnemyData, difficulty: int, keeper_path: String) -> BattleContent:
+	var keeper: bool = keeper_path.is_empty()
+	var battle: BattleContent = BattleContent.new()
+	var library_battle: BattleContent = source if keeper else load(keeper_path) as BattleContent
+	assert(library_battle != null, "The Library needs the Keeper's authored battle background.")
+	battle.background_texture = library_battle.background_texture
+	for index: int in source.waves.size():
+		battle.waves.append(_scaled_wave(source.waves[index], keeper, guardian, index, difficulty))
+	return battle
 
 
 static func _cycle_multiplier(rate: float, difficulty: int) -> float:

@@ -9,7 +9,7 @@ class_name SkillData extends BaseGameData
 ## Краткое описание характера и действия; числовые правила задаются эффектами.
 @export_multiline var description: String
 @export var icon: String
-@export var icon_texture: Texture2D
+@export_file("*.png") var icon_texture_path: String
 @export var color: Color = Color.WHITE
 ## Категория звука; оформление частиц настраивается отдельно ниже.
 @export var effect_type: Constants.SkillEffectType = Constants.SkillEffectType.IMPACT
@@ -23,32 +23,75 @@ class_name SkillData extends BaseGameData
 @export var preferred_unafflicted: SkillEffectData.Kind = SkillEffectData.Kind.POISON
 @export var ordinary_attack: bool = false
 @export var can_upgrade: bool = false
-## Общий неизменяемый ресурс питомца.
-@export var pet: PetData
+## Путь к общему неизменяемому ресурсу питомца.
+@export_file("*.tres") var pet_path: String
 ## Неназначаемый навык призыва для врагов, включая боссов.
 @export var enemy_summon: EnemySummonData
 
 @export_group("Частицы применения", "cast_")
-@export var cast_scene: PackedScene
-@export var cast_texture: Texture2D
+@export_file("*.tscn") var cast_scene_path: String
+@export_file("*.png") var cast_texture_path: String
 ## Куда направлен передний край PNG: 0 — вправо, 90 — вниз.
 @export_range(-180.0, 180.0) var cast_forward_degrees: float = 0.0
 
 @export_group("Частицы попадания", "hit_")
-@export var hit_scene: PackedScene
-@export var hit_texture: Texture2D
+@export_file("*.tscn") var hit_scene_path: String
+@export_file("*.png") var hit_texture_path: String
 
 @export_group("Частицы после попадания", "after_hit_")
-@export var after_hit_scene: PackedScene
-@export var after_hit_texture: Texture2D
+@export_file("*.tscn") var after_hit_scene_path: String
+@export_file("*.png") var after_hit_texture_path: String
+
+## Копируется вместе с навыком, когда бой подставляет изменённые данные питомца.
+@export_storage var _pet_override: PetData
 
 # --- State ---
+
+var pet: PetData:
+	get:
+		if _pet_override != null or pet_path.is_empty():
+			return _pet_override
+		var content: PetData = load(pet_path) as PetData
+		assert(content != null, "Skill '%s' needs a PetData resource at '%s'." % [id, pet_path])
+		return content
+	set(value):
+		pet_path = ""
+		_pet_override = value
 
 var price: int:
 	get:
 		return SkillPricing.purchase_price(effects, pet)
+var icon_texture: Texture2D:
+	get:
+		return load(icon_texture_path) as Texture2D if not icon_texture_path.is_empty() else null
+var cast_scene: PackedScene:
+	get:
+		return load(cast_scene_path) as PackedScene if not cast_scene_path.is_empty() else null
+var cast_texture: Texture2D:
+	get:
+		return load(cast_texture_path) as Texture2D if not cast_texture_path.is_empty() else null
+var hit_scene: PackedScene:
+	get:
+		return load(hit_scene_path) as PackedScene if not hit_scene_path.is_empty() else null
+var hit_texture: Texture2D:
+	get:
+		return load(hit_texture_path) as Texture2D if not hit_texture_path.is_empty() else null
+var after_hit_scene: PackedScene:
+	get:
+		return load(after_hit_scene_path) as PackedScene if not after_hit_scene_path.is_empty() else null
+var after_hit_texture: Texture2D:
+	get:
+		return load(after_hit_texture_path) as Texture2D if not after_hit_texture_path.is_empty() else null
 
 # --- Public ---
+
+func has_pet() -> bool:
+	return _pet_override != null or not pet_path.is_empty()
+
+
+func is_equippable() -> bool:
+	return ordinary_attack or slot != null
+
 
 func experience_per_level() -> int:
 	return Constants.ORDINARY_ATTACK_LEVEL_XP if ordinary_attack else Constants.SKILL_LEVEL_XP

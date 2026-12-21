@@ -3,19 +3,16 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/time_library/paladin_attack.tres" id="hit"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_paladin_attack.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="burst"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="spark"]
 
 [resource]
 script = ExtResource("data")
 id = "library_paladin_attack"
 display_name = "Солнечный разрез"
 description = "Быстрый взмах клинком поражает одного врага."
-icon_texture = ExtResource("icon")
+icon_texture_path = "res://assets/battle/icons/skills/cards/time_library/library_paladin_attack.png"
 effects = Array[ExtResource("effect")]([ExtResource("hit")])
-hit_scene = ExtResource("burst")
-hit_texture = ExtResource("spark")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/library_spark.png"
 archetypes = Array[int]([0, 1, 2])
 ordinary_attack = true
 can_upgrade = true

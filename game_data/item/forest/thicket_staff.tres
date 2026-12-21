@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dghchjhgkwyc6"]
 
-[ext_resource type="Texture2D" uid="uid://b30tlk525jb6v" path="res://assets/images/items/forest/thicket_staff.png" id="art"]
 [ext_resource type="Script" uid="uid://bdaaq3bwfslwd" path="res://game_data/item/item_data.gd" id="data"]
 
 [resource]
@@ -10,7 +9,7 @@ rarity = 0
 archetypes = Array[int]([3, 4])
 description = "Ветви этого посоха помнят шёпот старого леса. Повышает интеллект, усиливая заклинания и призванного помощника."
 slot = 1
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/forest/thicket_staff.png"
 offset = Vector2(33, 0.193548)
 item_scale = Vector2(0.62, 0.62)
 rotation_degrees = -2.86328

@@ -9,6 +9,8 @@ const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.
 
 # --- @onready ---
 
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var music_slider: HSlider = %MusicSlider
 @onready var sfx_slider: HSlider = %SfxSlider
 @onready var voice_slider: HSlider = %VoiceSlider
@@ -64,7 +66,6 @@ func set_data(data: Dictionary) -> void:
 	map_button.visible = data.get("in_battle", true)
 	language_button.visible = not data.get("in_battle", true)
 	saves_button.visible = not data.get("in_battle", true)
-	exit_button.visible = data.get("allow_exit", true)
 	title.text = "Пауза" if data.get("in_battle", true) else "Настройки"
 
 

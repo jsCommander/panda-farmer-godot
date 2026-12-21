@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleContent" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_content.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forge.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_2.tres" id="wave_2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_3.tres" id="wave_3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_4.tres" id="wave_4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_5.tres" id="wave_5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forge_6.tres" id="wave_6"]
+
+[resource]
+script = ExtResource("content")
+background_texture = ExtResource("background")
+waves = Array[ExtResource("wave")]([ExtResource("wave_2"), ExtResource("wave_3"), ExtResource("wave_4"), ExtResource("wave_5"), ExtResource("wave_6"), ExtResource("wave_6"), ExtResource("wave_6"), ExtResource("wave_6"), ExtResource("wave_6")])

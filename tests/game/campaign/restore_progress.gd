@@ -2,6 +2,9 @@ extends Node
 
 # --- @onready ---
 
+@onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+@onready var SD: GameSaveData = Services.require(Constants.SERVICE_SAVE_DATA) as GameSaveData
+@onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
@@ -38,10 +41,26 @@ func _run() -> void:
 				tests.check(PD.campaign.level_ratings.get("forest_nouns") == Constants.LevelState.GOLD
 					and PD.campaign.last_level_id == "forest_adjectives", "Fresh process retains completion and last location")
 				var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-				tests.check(panda.rig.hand_item.texture == DR.items["rootbreaker"].texture, "Restored map renders the purchased weapon")
+				tests.check(panda.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Restored map renders the purchased weapon")
 			)
 
 		else:
+			await tests.it("restores recorded shop rewards without opening others from saved trophies", func() -> void:
+				var saved: Dictionary = PD.serialize()
+				saved.player.money = 10000
+				saved.campaign.level_ratings = {"forest_nouns": Constants.LevelState.GOLD}
+				saved.campaign.unlocked_item_ids = ["shepherd_hood"]
+				PD.restore(saved)
+				await story.open_map()
+				await story.open_shop()
+				await story.select_item("rootbreaker")
+				tests.check(not story.shop.item_action.visible,
+					"A trophy with no recorded reward does not make the reward purchasable after restore")
+				await story.select_item("shepherd_hood")
+				tests.check(story.shop.item_action.visible and not story.shop.item_action.disabled,
+					"A recorded reward remains purchasable independently of the saved level rating")
+			)
+
 			await tests.it("removes retired rewards while keeping current purchases from an existing collection", func() -> void:
 				var saved: Dictionary = PD.serialize()
 				var collection: Array[String] = ["warrior_strike", "mage_fireball", "common_heal", "common_frozen_time",
@@ -65,8 +84,8 @@ func _run() -> void:
 				expected_collection.append("warrior_sweeping_strike")
 				tests.check(PD.campaign.owned_skill_ids == expected_collection and PD.player.money == 1234
 					and PD.player.skill_slot("basic_attack").skill == null
-					and PD.player.skill_slot("attack").skill == DR.skills["mage_fireball"]
-					and PD.player.skill_slot("support").skill == DR.skills["abyss_shell"]
+					and PD.player.skill_slot("attack").skill == DR.skill_by_id("mage_fireball")
+					and PD.player.skill_slot("support").skill == DR.skill_by_id("abyss_shell")
 					and PD.player.skill_slot("ultimate").skill == null
 					and PD.player.skill_slot("tactic").skill == null
 					and PD.campaign.level_ratings["forest_adjectives"] == Constants.LevelState.GOLD,
@@ -74,11 +93,11 @@ func _run() -> void:
 				await story.open_map()
 				var loadout: SkillLoadout = await story.open_skill_shop("support")
 				tests.check(not loadout.skill_catalog.has_entry("mage_arcane_shield"), "The deleted support card is absent even from an old paid collection")
-				await story.select_skill(loadout, DR.skills["abyss_shell"].display_name)
+				await story.select_skill(loadout, DR.skill_by_id("abyss_shell").display_name)
 				await story.capture("support-shop-abyss-pressure")
-				await story.select_skill(loadout, DR.skills["common_frozen_time"].display_name)
+				await story.select_skill(loadout, DR.skill_by_id("common_frozen_time").display_name)
 				await story.apply_skill(loadout)
-				tests.check(PD.player.skill_slot("support").skill == DR.skills["common_frozen_time"]
+				tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_frozen_time")
 					and PD.player.money == 1234 and PD.campaign.owned_skill_ids == expected_collection,
 					"A surviving purchased support can still be assigned without repurchase")
 				await story.close_shop()
@@ -86,10 +105,8 @@ func _run() -> void:
 
 			await tests.it("preserves a real purchase after restarting the game", func() -> void:
 				# A completed lesson is setup; this story proves that a real purchase survives a fresh process.
-				PD.player.money = 160
-				PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
+				story.prepare_profile(160, {"forest_nouns": Constants.LevelState.GOLD})
 				PD.campaign.last_level_id = "forest_adjectives"
-				story.refresh_player()
 				var path: String = story.save_fixture()
 				await story.open_map()
 				await story.buy_item("rootbreaker")

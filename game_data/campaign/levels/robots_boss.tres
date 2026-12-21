@@ -1,19 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://fxihr2cklt5m"]
 
-[ext_resource type="Resource" path="res://game_data/skill/robots/repair_swarm.tres" id="gold_reward"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/robots_yard.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/robots_boss.tres" id="wave"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/robots_boss_2.tres" id="wave2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/robots_boss_3.tres" id="wave3"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 
 [resource]
 script = ExtResource("level")
 display_name = "Главный сборщик"
 description = "Главный сборщик усиливает реактор в трёх формах. В каждой форме ему помогают роботы фабрики."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave"), ExtResource("wave2"), ExtResource("wave3")])
+battle_path = "res://game_data/battle/levels/robots_boss.tres"
 is_boss = true
-reward = ExtResource("gold_reward")
+reward_id = "common_party_heal"
+reward_path = "res://game_data/skill/robots/repair_swarm.tres"
 id = "robots_boss"

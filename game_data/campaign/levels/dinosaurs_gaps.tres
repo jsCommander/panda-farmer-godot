@@ -1,21 +1,14 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/dinosaurs.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_gaps.tres" id="topic"]
-[ext_resource type="Resource" path="res://game_data/item/dinosaurs/jungle_hood.tres" id="gold_reward"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_1.tres" id="w1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_2.tres" id="w2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_3.tres" id="w3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_4.tres" id="w4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_5.tres" id="w5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/dinosaurs_6.tres" id="w6"]
+
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_gaps"
 display_name = "Динозавры: знакомые сочетания"
-background_texture = ExtResource("background")
+battle_path = "res://game_data/battle/levels/dinosaurs_gaps.tres"
 description = "Описывай динозавров и спортивный инвентарь короткими английскими сочетаниями."
 topic = ExtResource("topic")
-reward = ExtResource("gold_reward")
-waves = Array[ExtResource("wave")]([ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6"), ExtResource("w6")])
+reward_id = "dinosaurs_jungle_hood"
+reward_path = "res://game_data/item/dinosaurs/jungle_hood.tres"

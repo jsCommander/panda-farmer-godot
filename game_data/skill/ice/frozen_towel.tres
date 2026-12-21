@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/frozen_towel.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="texture"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/frozen_towel_hit.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/frozen_towel_strength.tres" id="progression_2"]
 
@@ -14,11 +11,11 @@ display_name = "Тут занято!"
 rarity = 2
 archetypes = Array[int]([1])
 description = "Замёрзшее полотенце хлещет всех врагов и усиливает удары панды."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/ice/frozen_towel.png"
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("progression_1"), ExtResource("progression_2")])
 ordinary_attack = true
 ranged = false
 effect_type = 11
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("texture")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/ice_shard.png"

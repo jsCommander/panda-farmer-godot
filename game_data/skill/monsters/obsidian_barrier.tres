@@ -5,18 +5,15 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_shield.tres" id="shield"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_flat_magic_armor.tres" id="armor"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="texture"]
 
 [resource]
 script = ExtResource("data")
 id = "monster_obsidian_barrier"
 display_name = "Обсидиановая заслонка"
 description = "Обсидиановая заслонка лечит союзников и прикрывает их от ударов и магии."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png"
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("shield"), ExtResource("armor")])
 ranged = true
 effect_type = 2
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("texture")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/barrier_spark.png"

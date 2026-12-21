@@ -37,6 +37,7 @@ class CheckSelectionTest(unittest.TestCase):
         self.assertEqual(len(checks), 1)
         self.assertEqual(checks[0].arguments, ("res://" + runner.USER_SCENES[0],))
         command = checks[0].command("godot")
+        self.assertIn("--headless", command)
         self.assertEqual(command[command.index("--") + 1:], ["--test-profile", "--test=" + name])
         self.assertIn("1 tests, 0 failed", checks[0].summary)
 
@@ -49,9 +50,15 @@ class CheckSelectionTest(unittest.TestCase):
         offline, scenes = self.select("--scene", runner.USER_SCENES[0], "--scene", runner.USER_SCENES[-1])
         self.assertEqual(offline, [])
         self.assertEqual([scene.arguments for scene in scenes], [("res://" + runner.USER_SCENES[0],),
-                                                               ("res://" + runner.USER_SCENES[-1],)])
-        _, stories = self.select("--scene", runner.USER_SCENES[0], "--test", "first story", "--test", "second story")
-        self.assertEqual([story.user_arguments for story in stories], [("--test=first story",), ("--test=second story",)])
+                                                                ("res://" + runner.USER_SCENES[-1],)])
+
+    def test_multiple_stories_share_one_headless_scene_launch(self) -> None:
+        offline, checks = self.select("--scene", runner.USER_SCENES[0], "--test", "first story",
+                                      "--test", "second story", "--test", "first story")
+        self.assertEqual(offline, [])
+        self.assertEqual(len(checks), 1)
+        self.assertEqual(checks[0].user_arguments, ("--test=first story", "--test=second story"))
+        self.assertIn("2 tests, 0 failed", checks[0].summary)
 
     def test_invalid_selection_does_not_fall_back_to_running_everything(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()):

@@ -2,25 +2,21 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/helper.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/helper_summon.tres" id="effect_0"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
-[ext_resource type="Resource" path="res://game_data/skill/pets/content/forge.tres" id="pet"]
 
 [resource]
 script = ExtResource("data")
 id = "forge_helper"
 display_name = "Искрик"
 description = "Светляк-кузнец бьёт врага вспышкой и укрывает союзника щитом."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/forge/helper.png"
 effect_type = 3
 ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_0")])
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("particle")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/heal_sparkle.png"
 rarity = 4
 archetypes = Array[int]([2, 5])
 slot = ExtResource("slot")
-pet = ExtResource("pet")
+pet_path = "res://game_data/skill/pets/content/forge.tres"

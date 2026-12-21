@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleContent" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_content.gd" id="content"]
+[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/lava.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/lava_boss.tres" id="w1"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/lava_boss_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/lava_boss_3.tres" id="w3"]
+
+[resource]
+script = ExtResource("content")
+background_texture = ExtResource("background")
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])

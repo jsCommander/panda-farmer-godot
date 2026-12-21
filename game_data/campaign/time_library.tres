@@ -1,29 +1,13 @@
 [gd_resource type="Resource" script_class="ZoneData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="zone"]
-[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="item"]
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/campaign/time_library_keeper.tres" id="keeper"]
-[ext_resource type="Resource" path="res://game_data/item/time_library/cowl.tres" id="cowl"]
-[ext_resource type="Resource" path="res://game_data/item/time_library/crown.tres" id="crown"]
-[ext_resource type="Resource" path="res://game_data/item/time_library/greatsword.tres" id="sword"]
-[ext_resource type="Resource" path="res://game_data/item/time_library/staff.tres" id="staff"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_paladin_attack.tres" id="solar_basic"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_seal_break.tres" id="solar_attack"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_cover.tres" id="solar_support"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_sweep.tres" id="solar_ultimate"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_mage_attack.tres" id="lunar_basic"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_still_second.tres" id="lunar_attack"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_seal.tres" id="lunar_support"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_ink.tres" id="lunar_ultimate"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_bookmark.tres" id="solar_neon"]
-[ext_resource type="Resource" path="res://game_data/skill/time_library/library_owl.tres" id="lunar_neon"]
 
 [resource]
 script = ExtResource("zone")
 id = "time_library"
 display_name = "Разрушенная библиотека времени"
 levels = Array[ExtResource("level")]([ExtResource("keeper")])
-equipment_rewards = Array[ExtResource("item")]([ExtResource("cowl"), ExtResource("crown"), ExtResource("sword"), ExtResource("staff")])
-skill_rewards = Array[ExtResource("skill")]([ExtResource("solar_basic"), ExtResource("solar_attack"), ExtResource("solar_support"), ExtResource("solar_ultimate"), ExtResource("lunar_basic"), ExtResource("lunar_attack"), ExtResource("lunar_support"), ExtResource("lunar_ultimate"), ExtResource("solar_neon"), ExtResource("lunar_neon")])
+equipment_reward_ids = Array[String](["library_cowl", "library_crown", "library_scythe", "library_staff"])
+skill_reward_ids = Array[String](["library_paladin_attack", "library_seal_break", "library_cover", "library_sweep", "library_mage_attack", "library_still_second", "library_seal", "library_ink", "library_bookmark", "library_owl"])

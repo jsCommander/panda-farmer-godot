@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
+
+[sub_resource type="Resource" id="oasis_heal"]
+script = ExtResource("effect")
+id = "dunes_oasis_sip_heal"
+display_name = "Вода из оазиса"
+kind = 1
+target = 2
+heal_fraction = 0.45
+
+[sub_resource type="Resource" id="oasis_cleanse"]
+script = ExtResource("effect")
+id = "dunes_oasis_sip_cleanse"
+display_name = "Очищение"
+kind = 12
+target = 2
+
+[resource]
+script = ExtResource("data")
+id = "dunes_oasis_sip"
+display_name = "Глоток из фляги"
+rarity = 4
+archetypes = Array[int]([2, 5])
+description = "Прохладная вода из оазиса лечит панду и снимает вредные эффекты."
+slot = ExtResource("slot")
+icon_texture_path = "res://assets/battle/icons/skills/cards/dunes/oasis_sip.png"
+color = Color(0.27, 0.61, 0.79, 1)
+effect_type = 3
+effects = Array[ExtResource("effect")]([SubResource("oasis_heal"), SubResource("oasis_cleanse")])
+cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
+cast_texture_path = "res://assets/battle/effects/particles/heal_sparkle.png"
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/water_splash.png"

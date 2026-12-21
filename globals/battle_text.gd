@@ -10,12 +10,8 @@ static func result(battle: BattleLevel, campaign: CampaignData, level_id: String
 	if level != null and (not keeper or won):
 		reward = level.reward
 	var gold: bool = battle.reward.rating == Constants.LevelState.GOLD
-	var unlock_earned: bool = won if keeper else gold
-	var previously_unlocked: bool = campaign.level_ratings.get(level_id, Constants.LevelState.UNLOCKED) == Constants.LevelState.GOLD
-	if reward != null:
-		var owned: bool = campaign.owned_item_ids.has(reward.id) if reward is ItemData \
-			else campaign.owned_skill_ids.has(reward.id)
-		previously_unlocked = previously_unlocked or owned or campaign.is_content_unlocked(reward)
+	var unlock_earned: bool = reward != null and (won if keeper else gold)
+	var previously_unlocked: bool = campaign.is_content_unlocked(reward)
 	var accuracy: float = float(battle.correct_answers) / maxi(1, battle.turns)
 	return {
 		"title": "Победа!" if won else "Попробуем ещё?",

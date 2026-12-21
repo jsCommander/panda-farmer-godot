@@ -2,25 +2,21 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/solar_neon.png" id="icon"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="scene"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/abyss/pet_summon.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
-[ext_resource type="Resource" path="res://game_data/skill/pets/content/library_bookmark.tres" id="pet"]
 
 [resource]
 script = ExtResource("data")
 id = "library_bookmark"
 display_name = "Солнечный Неон"
 description = "Неон в золотой броне бьёт одного врага и ослабляет его физическую защиту."
-icon_texture = ExtResource("icon")
+icon_texture_path = "res://assets/battle/icons/skills/cards/time_library/solar_neon.png"
 effect_type = 2
 ranged = true
 effects = Array[ExtResource("effect")]([ExtResource("e0")])
-hit_scene = ExtResource("scene")
-hit_texture = ExtResource("particle")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/library_spark.png"
 archetypes = Array[int]([0, 1, 2])
 slot = ExtResource("slot")
 rarity = 5
-pet = ExtResource("pet")
+pet_path = "res://game_data/skill/pets/content/library_bookmark.tres"

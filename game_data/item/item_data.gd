@@ -8,7 +8,7 @@ class_name ItemData extends BaseGameData
 @export var archetypes: Array[Constants.BuildArchetype] = []
 @export_multiline var description: String
 @export var slot: Constants.EquipmentSlotKind
-@export var texture: Texture2D
+@export_file("*.png") var texture_path: String
 @export var offset: Vector2 = Vector2.ZERO
 @export var item_scale: Vector2 = Vector2.ONE
 @export var rotation_degrees: float = 0.0
@@ -22,11 +22,18 @@ class_name ItemData extends BaseGameData
 @export var growth_stat: Constants.CombatStat = Constants.CombatStat.NONE
 
 @export_group("Эффекты экипировки")
-@export var particle_texture: Texture2D
+@export_file("*.png") var particle_texture_path: String
 ## Область разлёта на картинке предмета, в координатах от 0 до 1.
 @export var particle_spread: Rect2 = Rect2(0.4, 0.4, 0.2, 0.2)
 
 # --- State ---
+
+var texture: Texture2D:
+	get:
+		return load(texture_path) as Texture2D if not texture_path.is_empty() else null
+var particle_texture: Texture2D:
+	get:
+		return load(particle_texture_path) as Texture2D if not particle_texture_path.is_empty() else null
 
 var price: int:
 	get:

@@ -1,25 +1,14 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://m482cmy2xi10"]
 
-[ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_1.tres" id="wave1"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_2.tres" id="wave2"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_3.tres" id="wave3"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
-[ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_quiz.tres" id="topic"]
-
-[ext_resource type="Resource" path="res://game_data/skill/forest/sprout.tres" id="gold_reward"]
 
 [resource]
 script = ExtResource("level")
-reward = ExtResource("gold_reward")
+reward_id = "summoner_first_helper"
+reward_path = "res://game_data/skill/forest/sprout.tres"
 topic = ExtResource("topic")
 display_name = "Секреты леса"
 description = "Узнай, как живут растения и животные и что помогает им расти."
-background_texture = ExtResource("background")
-waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6")])
+battle_path = "res://game_data/battle/levels/forest_quiz.tres"
 id = "forest_quiz"

@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/images/items/abyss/probe.png" id="art"]
 
 [resource]
 script = ExtResource("data")
@@ -11,7 +10,7 @@ description = "Глубоководный зонд усиливает магию
 rarity = 4
 archetypes = Array[int]([0, 1, 2, 3, 4, 5])
 slot = 1
-texture = ExtResource("art")
+texture_path = "res://assets/images/items/abyss/probe.png"
 strength_bonus = 8
 magic_bonus = 15
 offset = Vector2(0, 0)

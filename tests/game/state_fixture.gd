@@ -15,21 +15,23 @@ func _init() -> void:
 
 # --- Public ---
 
-func restore(data: Dictionary, content: CampaignData = null, skills: Dictionary[String, SkillData] = {},
-		items: Dictionary[String, ItemData] = {}, initial: PlayerData = null) -> void:
-	var source: CampaignData = content if content != null else DR.campaign
-	var template: PlayerData = initial if initial != null else DR.player_template
-	var skill_catalog: Dictionary[String, SkillData] = skills if not skills.is_empty() else DR.skills
-	var item_catalog: Dictionary[String, ItemData] = items if not items.is_empty() else DR.items
+func restore(data: Dictionary, content: CampaignData = null, skills: Dictionary = {},
+		items: Dictionary = {}, initial: PlayerData = null) -> void:
+	var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+	var source: CampaignData = content if content != null else DR.campaign_template()
+	var template: PlayerData = initial if initial != null else GamePlayerState.player_template()
+	var skill_catalog: Dictionary = skills if not skills.is_empty() else DR.skill_paths()
+	var item_catalog: Dictionary = items if not items.is_empty() else DR.item_paths()
+	var enemy_ids: Array[String] = DR.enemy_ids()
 	player = template.create_state()
 	campaign = source.create_state()
-	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, skill_catalog, item_catalog, DR.enemies)
+	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, skill_catalog, item_catalog, enemy_ids)
 	learning_language = saved.get("learning_language", Constants.DEFAULT_LEARNING_LANGUAGE)
 	language_profiles = SaveUtils.dictionary(saved.get("language_profiles")).duplicate(true)
-	campaign.learning_course = DR.learning_courses[learning_language]
-	campaign.restore(SaveUtils.dictionary(saved.get("campaign")), item_catalog, skill_catalog, player, DR.enemies)
+	campaign.learning_course = DR.course_by_id(learning_language)
+	campaign.restore(SaveUtils.dictionary(saved.get("campaign")), item_catalog, skill_catalog, player, enemy_ids)
 	player.restore(SaveUtils.dictionary(saved.get("player")), campaign, item_catalog, skill_catalog)
-	effective_stats = CampaignBalance.effective_stats(player, item_catalog)
+	effective_stats = CampaignBalance.effective_stats(player, player.equipped_resources(item_catalog))
 
 
 func serialize() -> Dictionary:
@@ -46,17 +48,20 @@ static func skill_ids(data: PlayerData) -> Array[String]:
 
 
 static func set_skills(data: PlayerData, ids: Array[String]) -> void:
+	var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
 	var index: int = 0
 	for slot: SkillSlotData in data.skill_slots:
 		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
 			continue
 		if index < ids.size():
-			slot.skill = DR.skills.get(ids[index])
+			slot.skill = DR.skill_by_id(ids[index])
 		index += 1
 
 
 static func refresh_live() -> void:
-	# Direct fixture edits bypass normal PD transactions, so update their derived values explicitly.
-	PD.campaign.refresh_unlocks(DR.items, DR.skills)
-	PD.effective_stats = CampaignBalance.effective_stats(PD.player, DR.items)
+	# Direct fixture edits bypass normal PD transactions, so update the equipped stats explicitly.
+	var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
+	var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+	var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+	PD.effective_stats = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.item_paths()))
 	SB.player_changed.emit()

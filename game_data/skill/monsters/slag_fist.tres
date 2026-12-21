@@ -2,9 +2,6 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_power_strike_1.tres" id="hit"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/slag_fist.png" id="art"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="spark"]
 [resource]
 script = ExtResource("data")
 id = "monster_slag_fist"
@@ -12,7 +9,7 @@ display_name = "Шлаковый кулак"
 rarity = 2
 archetypes = Array[int]([0])
 description = "Тяжёлый базальтовый кулак наносит усиленный физический удар."
-icon_texture = ExtResource("art")
+icon_texture_path = "res://assets/battle/icons/skills/cards/lava/slag_fist.png"
 effects = Array[ExtResource("effect")]([ExtResource("hit")])
-hit_scene = ExtResource("particles")
-hit_texture = ExtResource("spark")
+hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
+hit_texture_path = "res://assets/battle/effects/particles/impact.png"

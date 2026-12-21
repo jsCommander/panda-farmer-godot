@@ -1,8 +1,5 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="rig"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/district/seed_eater.png" id="art"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/district/seed_eater.png" id="down"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/district_thermos_tea.tres" id="special"]
 [resource]
@@ -17,7 +14,7 @@ max_health = 22
 strength = 1
 magic = 8
 magic_defense = 4
-rig_scene = ExtResource("rig")
-texture = ExtResource("art")
-defeated_texture = ExtResource("down")
+rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
+texture_path = "res://assets/battle/enemies/district/seed_eater.png"
+defeated_texture_path = "res://assets/battle/enemies/defeated/district/seed_eater.png"
 skills = Array[ExtResource("skill")]([ExtResource("special")])

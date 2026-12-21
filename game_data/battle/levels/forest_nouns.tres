@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleContent" format=3]
+
+[ext_resource type="Script" path="res://game_data/battle/battle_content.gd" id="content"]
+[ext_resource type="Texture2D" uid="uid://ovynx6txmpat" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_2.tres" id="wave2"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_3.tres" id="wave3"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_4.tres" id="wave4"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_5.tres" id="wave5"]
+[ext_resource type="Resource" path="res://game_data/battle/waves/forest_6.tres" id="wave6"]
+[ext_resource type="Script" uid="uid://dngdqx405jpdp" path="res://game_data/battle/battle_wave_data.gd" id="wave_type"]
+
+[resource]
+script = ExtResource("content")
+background_texture = ExtResource("background")
+waves = Array[ExtResource("wave_type")]([ExtResource("wave2"), ExtResource("wave3"), ExtResource("wave4"), ExtResource("wave5"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6"), ExtResource("wave6")])
