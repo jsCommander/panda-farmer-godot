@@ -11,17 +11,28 @@ static func equipped_skills(slots: Array[SkillSlotData]) -> Array[SkillData]:
 
 
 static func paths_for(waves: Array[BattleWaveData], skills: Array[SkillData]) -> Array[String]:
+	var groups: PathGroups = grouped_paths_for(waves, skills)
+	groups.enemies.append_array(groups.player_skills)
+	return groups.enemies
+
+
+static func grouped_paths_for(waves: Array[BattleWaveData], skills: Array[SkillData]) -> PathGroups:
+	var groups: PathGroups = PathGroups.new()
 	var paths: Dictionary[String, bool] = {}
 	var visited: Dictionary[Resource, bool] = {}
 	for wave: BattleWaveData in waves:
 		for enemy: EnemyData in wave.enemies:
 			_collect_actor(enemy, paths, visited)
+	paths.erase("")
+	groups.enemies.assign(paths.keys())
+	paths.clear()
 	for skill: SkillData in skills:
 		_collect_skill(skill, paths, visited)
 	paths.erase("")
-	var result: Array[String] = []
-	result.assign(paths.keys())
-	return result
+	for path: String in groups.enemies:
+		paths.erase(path)
+	groups.player_skills.assign(paths.keys())
+	return groups
 
 
 static func load_all(paths: Array[String]) -> Array[Resource]:
@@ -71,3 +82,10 @@ static func _collect_skill(skill: SkillData, paths: Dictionary[String, bool],
 		_collect_actor(pet.actor, paths, visited)
 		for form: EnemyData in pet.upgrades:
 			_collect_actor(form, paths, visited)
+
+
+class PathGroups extends RefCounted:
+	# --- State ---
+
+	var enemies: Array[String] = []
+	var player_skills: Array[String] = []

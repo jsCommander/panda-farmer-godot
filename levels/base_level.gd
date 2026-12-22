@@ -5,7 +5,9 @@ class_name BaseLevel extends Node2D
 const PAUSE: String = "res://components/ui/dialog_pause/ui_dialog_pause.tscn"
 const DEV_CONSOLE: String = "res://components/ui/dialog_dev_console/ui_dialog_dev_console.tscn"
 const SAVE_TRANSFER: String = "res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.tscn"
+const SESSION_LOGS: String = "res://components/ui/dialog_session_logs/ui_dialog_session_logs.tscn"
 const LEARNING_LANGUAGE: String = "res://components/ui/dialog_learning_language/ui_dialog_learning_language.tscn"
+const SCENE_LOADING: PackedScene = preload("res://components/ui/dialog_scene_loading/ui_dialog_scene_loading.tscn")
 
 # --- Exports ---
 
@@ -51,6 +53,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		open_pause()
 
+# --- Handlers ---
+
+func _on_scene_load_finished(result: GameSceneLoader.Result) -> void:
+	if result.error == OK:
+		return
+	await get_tree().create_timer(3.0, true, false, true).timeout
+	quit_game(result.error)
 
 # --- Public ---
 
@@ -63,13 +72,39 @@ func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
 	return result
 
 
+func open_loading(title: String, failure_message: String, request_load: Callable) -> GameSceneLoader.Result:
+	if _quitting or dialog_manager.is_open:
+		return null
+	var loader: GameSceneLoader = GameSceneLoader.new()
+	loader.finished.connect(_on_scene_load_finished)
+	var response: Dictionary = await dialog_manager.open_dialog(SCENE_LOADING, {
+		"title": title,
+		"failure_message": failure_message + " Игра закроется.",
+		"loader": loader,
+		"request_load": request_load.bind(loader),
+	}, true)
+	if _quitting:
+		get_tree().paused = true
+		return null
+	return response["result"] as GameSceneLoader.Result
+
+
+func open_map() -> void:
+	var result: GameSceneLoader.Result = await open_loading("Карта", "Не удалось загрузить карту.",
+		func(loader: GameSceneLoader) -> void: loader.load_map())
+	if result != null:
+		get_tree().change_scene_to_packed.call_deferred(result.scene)
+
+
 func open_dev_console() -> void:
 	if not Constants.is_dev_console_enabled() or dialog_manager.is_open:
 		return
 	var result: Dictionary = await open_modal(load(DEV_CONSOLE) as PackedScene)
 	if result.get("map"):
-		AM.stop_battle_sfx()
-		get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
+		if in_battle:
+			SB.map_requested.emit()
+		else:
+			await open_map()
 
 
 func open_pause() -> void:
@@ -84,18 +119,22 @@ func open_pause() -> void:
 		var language: Dictionary = await open_modal(load(LEARNING_LANGUAGE) as PackedScene, {
 			"learning_language": PD.learning_language, "course_ids": DR.course_ids()})
 		if language.get("language_changed"):
-			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
+			await open_map()
 		elif language.get("back"):
 			open_pause.call_deferred()
 	elif result.get("saves"):
 		var transfer: Dictionary = await open_modal(load(SAVE_TRANSFER) as PackedScene, {"backups": SD.backup_entries()})
 		if transfer.get("imported"):
-			get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
+			await open_map()
 		elif transfer.get("back"):
+			open_pause.call_deferred()
+	elif result.get("logs"):
+		var logs: Dictionary = await open_modal(load(SESSION_LOGS) as PackedScene)
+		if logs.get("back"):
 			open_pause.call_deferred()
 
 
-func quit_game() -> void:
+func quit_game(exit_code: int = 0) -> void:
 	if _quitting:
 		return
 	_quitting = true
@@ -105,4 +144,4 @@ func quit_game() -> void:
 	# MP3 stop requests need an audio/update cycle before the tree is destroyed.
 	# A nonblocking, real-time grace period also works when exiting a paused game.
 	await get_tree().create_timer(0.1, true, false, true).timeout
-	get_tree().quit()
+	get_tree().quit(exit_code)

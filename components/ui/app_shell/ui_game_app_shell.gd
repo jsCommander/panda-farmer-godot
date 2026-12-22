@@ -24,7 +24,6 @@ var _game_startup: RefCounted
 
 func _ready() -> void:
 	progress_changed.connect(progress_view.present_progress)
-	progress_view.retry_requested.connect(retry_failed_step)
 	log_added.connect(_on_log_added)
 	startup_failed.connect(_on_startup_failed)
 	startup_completed.connect(_on_startup_completed)
@@ -49,8 +48,11 @@ func _on_log_added(entry: StartupLogEntry) -> void:
 		log_view.append_entry(entry)
 
 
-func _on_startup_failed(_step_id: StringName, _error: Error) -> void:
-	progress_view.show_failure("Не удалось открыть игру.")
+func _on_startup_failed(_step_id: StringName, error: Error) -> void:
+	progress_view.show_failure("Не удалось открыть игру. Игра закроется.")
+	progress_view.retry_button.hide()
+	await get_tree().create_timer(3.0, true, false, true).timeout
+	get_tree().quit(error)
 
 
 func _on_startup_completed() -> void:
@@ -120,6 +122,8 @@ class ContentPatchLoader extends Node:
 	const MANIFEST_LIMIT: int = 32768
 	const CACHE_MANIFEST: String = "current.json"
 	const MAX_REDIRECTS: int = 4
+	const VERIFY_BLOCK_BYTES: int = 256 * 1024
+	const VERIFY_FRAME_BUDGET_USEC: int = 4000
 
 	# --- Signals ---
 
@@ -193,7 +197,7 @@ class ContentPatchLoader extends Node:
 
 
 	func check() -> String:
-		_cached = _read_cache()
+		_cached = await _read_cache()
 		await _fetch(_releases_url + "/latest/download/latest.json", "", MANIFEST_LIMIT, 5.0)
 		if _result != HTTPRequest.RESULT_SUCCESS or _status != HTTPClient.RESPONSE_OK:
 			return "Не удалось проверить обновления. Используем установленную игру."
@@ -217,13 +221,14 @@ class ContentPatchLoader extends Node:
 		var missing: Array[Dictionary] = []
 		var total: int = 0
 		for pack: Dictionary in _packs(_offer):
-			if not _has_pack(pack):
+			if not await _has_pack(pack):
 				missing.append(pack)
 				total += int(pack["size"])
 		var received: int = 0
 		for pack: Dictionary in missing:
 			await _fetch(_asset_url(pack), _temporary_path, int(pack["size"]), 0.0, received, total)
-			if _result != HTTPRequest.RESULT_SUCCESS or _status != HTTPClient.RESPONSE_OK or not _matches_file(pack, _temporary_path):
+			if _result != HTTPRequest.RESULT_SUCCESS or _status != HTTPClient.RESPONSE_OK \
+					or not await _matches_file(pack, _temporary_path):
 				_remove_temporary_file()
 				return "Не удалось скачать или проверить обновление. Используем установленную игру."
 			if DirAccess.rename_absolute(_temporary_path, _pack_path(pack)) != OK:
@@ -286,7 +291,7 @@ class ContentPatchLoader extends Node:
 		if int(data.get("revision", 0)) < int(_config["baseRevision"]):
 			return {}
 		for pack: Dictionary in _packs(data):
-			if not _has_pack(pack):
+			if not await _has_pack(pack):
 				return {}
 		return data
 
@@ -364,7 +369,7 @@ class ContentPatchLoader extends Node:
 			return EMBEDDED_BASE
 		var metadata: Dictionary = {"sha256": _config["baseSha256"], "size": _config["baseSize"]}
 		var path: String = _directory.path_join("%s.pck" % String(metadata["sha256"]))
-		if _matches_file(metadata, path):
+		if await _matches_file(metadata, path):
 			return path
 		# Seek in the extracted PCK, not in a compressed Android asset.
 		var source: FileAccess = FileAccess.open(EMBEDDED_BASE, FileAccess.READ)
@@ -380,7 +385,8 @@ class ContentPatchLoader extends Node:
 				bytes_received.emit(source.get_position(), total)
 				await get_tree().process_frame
 			destination.close()
-		if written and _matches_file(metadata, _temporary_path) and DirAccess.rename_absolute(_temporary_path, path) == OK:
+		if written and await _matches_file(metadata, _temporary_path) \
+				and DirAccess.rename_absolute(_temporary_path, path) == OK:
 			return path
 		_remove_temporary_file()
 		return EMBEDDED_BASE
@@ -390,13 +396,28 @@ class ContentPatchLoader extends Node:
 		var path: String = _pack_path(pack)
 		if path == EMBEDDED_BASE:
 			return int(pack["size"]) == int(_config["baseSize"])
-		return _matches_file(pack, path)
+		return await _matches_file(pack, path)
 
 
 	func _matches_file(pack: Dictionary, path: String) -> bool:
 		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-		return file != null and file.get_length() == int(pack["size"]) \
-			and ContentPatchUtils.is_game_pack(file) and FileAccess.get_sha256(path) == pack["sha256"]
+		var size: int = int(pack["size"])
+		if file == null or file.get_length() != size or not ContentPatchUtils.is_game_pack(file):
+			return false
+		file.seek(0)
+		var digest: HashingContext = HashingContext.new()
+		if digest.start(HashingContext.HASH_SHA256) != OK:
+			return false
+		var yield_at: int = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
+		while file.get_position() < size:
+			var count: int = mini(VERIFY_BLOCK_BYTES, size - file.get_position())
+			var block: PackedByteArray = file.get_buffer(count)
+			if block.size() != count or digest.update(block) != OK:
+				return false
+			if Time.get_ticks_usec() >= yield_at:
+				await get_tree().process_frame
+				yield_at = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
+		return file.get_length() == size and digest.finish().hex_encode() == pack["sha256"]
 
 
 	func _remove_temporary_file() -> void:

@@ -15,14 +15,15 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Учим английский с пандой"
-config/name.macos="Panda"
 run/main_scene="res://components/ui/app_shell/ui_game_app_shell.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/Panda · Learning Battle"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/flush_stdout_on_print=true
 boot_splash/bg_color=Color(0.055, 0.11, 0.055, 1)
 boot_splash/image="res://assets/application/boot_splash.png"
 config/icon="res://assets/application/icons/app_icon.png"
+config/name.macos="Panda"
 config/custom_user_dir_name.macos="Godot/app_userdata/Panda · Learning Battle"
 config/custom_user_dir_name.windows="Godot/app_userdata/Panda · Learning Battle"
 
@@ -36,6 +37,8 @@ Services="*res://autoloads/game_services.gd"
 
 [debug]
 
+file_logging/enable_file_logging=true
+file_logging/max_log_files=10
 logs/enabled=false
 
 [display]

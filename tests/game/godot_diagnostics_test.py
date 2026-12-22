@@ -93,8 +93,9 @@ class EngineCheck:
     summary: str = ""
     timeout: int = 60
 
-    def command(self, executable: str) -> list[str]:
-        return [executable, "--headless", "--path", str(ROOT), *self.arguments,
+    def command(self, executable: str, log_path: Path | None = None) -> list[str]:
+        logging = ["--log-file", str(log_path)] if log_path is not None else []
+        return [executable, "--headless", "--path", str(ROOT), *logging, *self.arguments,
                 "--", "--test-profile", *self.user_arguments]
 
 
@@ -198,7 +199,7 @@ def run_engine(checks: list[EngineCheck]) -> bool:
         started = monotonic()
         log = output_dir / (check.name + ".log")
         try:
-            result = launch(check.command(executable), check.timeout)
+            result = launch(check.command(executable, log.with_suffix(".engine.log")), check.timeout)
         except OSError as error:
             log.write_text(str(error) + "\n", encoding="utf-8")
             print(f"FAIL {check.name}: {error}; see {log}", flush=True)

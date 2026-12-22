@@ -17,6 +17,7 @@ class_name CampaignLevelData extends BaseGameData
 
 var battle_override: BattleContent
 var battle_builder: Callable
+var battle_background_source_path: String
 
 var reward: BaseGameData:
 	get:
@@ -30,16 +31,28 @@ var reward: BaseGameData:
 
 # --- Public ---
 
+func battle_source_paths() -> Array[String]:
+	assert(not battle_path.is_empty(), "Level '%s' needs a battle resource." % id)
+	var paths: Array[String] = [battle_path]
+	if not battle_background_source_path.is_empty():
+		paths.append(battle_background_source_path)
+	return paths
+
+
 func load_battle() -> BattleContent:
 	if battle_override != null:
 		return battle_override
-	assert(not battle_path.is_empty(), "Level '%s' needs a battle resource." % id)
-	return resolve_battle(load(battle_path) as BattleContent)
+	var paths: Array[String] = battle_source_paths()
+	var source: BattleContent = load(paths[0]) as BattleContent
+	var backdrop: BattleContent = load(paths[1]) as BattleContent if paths.size() == 2 else source
+	return resolve_battle(source, backdrop)
 
 
-func resolve_battle(source: BattleContent) -> BattleContent:
+func resolve_battle(source: BattleContent, background_source: BattleContent = null) -> BattleContent:
 	if battle_override != null:
 		return battle_override
 	if source != null and battle_builder.is_valid():
-		return battle_builder.call(source)
+		var backdrop: BattleContent = source if battle_background_source_path.is_empty() else background_source
+		assert(backdrop != null, "Level '%s' must load its background from a BattleContent resource." % id)
+		return battle_builder.call(source, backdrop.background_texture)
 	return source

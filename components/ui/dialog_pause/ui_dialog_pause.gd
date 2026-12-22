@@ -22,6 +22,7 @@ const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.
 @onready var map_button: Button = %MapButton
 @onready var language_button: Button = %LanguageButton
 @onready var saves_button: Button = %SavesButton
+@onready var logs_button: Button = %LogsButton
 @onready var exit_button: Button = %ExitButton
 @onready var title: Label = %Title
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 	map_button.pressed.connect(func() -> void: close_dialog({"map": true}))
 	language_button.pressed.connect(func() -> void: close_dialog({"learning_language": true}))
 	saves_button.pressed.connect(func() -> void: close_dialog({"saves": true}))
+	logs_button.pressed.connect(func() -> void: close_dialog({"logs": true}))
 	exit_button.pressed.connect(func() -> void: close_dialog({"exit": true}))
 	resume_button.grab_focus()
 
@@ -66,6 +68,7 @@ func set_data(data: Dictionary) -> void:
 	map_button.visible = data.get("in_battle", true)
 	language_button.visible = not data.get("in_battle", true)
 	saves_button.visible = not data.get("in_battle", true)
+	logs_button.visible = not data.get("in_battle", true)
 	title.text = "Пауза" if data.get("in_battle", true) else "Настройки"
 
 

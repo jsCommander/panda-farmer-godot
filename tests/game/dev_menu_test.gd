@@ -197,7 +197,7 @@ func _run() -> void:
 	await _click(_console().get_node("%ResetPurchasesButton"))
 	_check(PD.serialize() == bought, "Resetting purchases does nothing before confirmation")
 	await _click(_console().get_node("%ConfirmButton"))
-	await _layout()
+	await _wait_for_new_map(map)
 	var restored_map: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(restored_map != null and not is_instance_valid(map) and not restored_map.dialog_manager.is_open and not get_tree().paused,
 		"Purchase reset closes through DialogManager and returns to a playable map without stale modal state")
@@ -244,7 +244,7 @@ func _run() -> void:
 	_check(PD.serialize() == before_reset and get_tree().current_scene == battle, "Cancelling full reset preserves the battle and its complete profile")
 	await _click(_console().get_node("%ResetSaveButton"))
 	await _click(_console().get_node("%ConfirmButton"))
-	await _layout()
+	await _wait_for_new_map(battle)
 	var map_start: Dictionary = fresh.serialize()
 	map_start.campaign.visited_zone_ids = [DR.campaign_template().zones[0].id]
 	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty(),
@@ -271,7 +271,7 @@ func _check_pause_menu(level: BaseLevel) -> void:
 	for button: Button in buttons:
 		if button.is_visible_in_tree():
 			captions.append(button.text)
-	var expected: Array[String] = ["Продолжить", "Изучаемый язык", "Сохранения", "Выйти из игры"]
+	var expected: Array[String] = ["Продолжить", "Изучаемый язык", "Сохранения", "Логи", "Выйти из игры"]
 	if level.in_battle:
 		expected = ["Продолжить", "Начать заново", "На карту", "Выйти из игры"]
 	_check(captions == expected, "The pause menu offers saves only on the map and battle navigation only in combat")
@@ -458,6 +458,14 @@ func _click(control: Control) -> void:
 
 func _layout() -> void:
 	for frame: int in 6:
+		await get_tree().process_frame
+
+
+func _wait_for_new_map(previous: BaseLevel) -> void:
+	var deadline: int = Time.get_ticks_msec() + 8000
+	while Time.get_ticks_msec() < deadline:
+		if not is_instance_valid(previous) and get_tree().current_scene is WorldMap:
+			return
 		await get_tree().process_frame
 
 

@@ -2,7 +2,6 @@ class_name GameDataRegistry extends Node
 
 # --- Constants ---
 
-const CATALOG_PATH: String = "res://game_data/catalog/main_catalog.tres"
 const CAMPAIGN_PATH: String = "res://game_data/campaign/main_campaign.tres"
 
 # --- State ---
@@ -12,11 +11,11 @@ var _catalog: GameContentCatalog
 
 # --- Public ---
 
-func initialize() -> void:
+func initialize(catalog: GameContentCatalog) -> void:
 	if initialized:
 		return
-	_catalog = load(CATALOG_PATH) as GameContentCatalog
-	assert(_catalog != null, "The game needs its content path index.")
+	assert(catalog != null, "Initialize the registry with a loaded GameContentCatalog.")
+	_catalog = catalog
 	initialized = true
 
 

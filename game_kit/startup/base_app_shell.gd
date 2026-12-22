@@ -63,7 +63,10 @@ func write_log(message: String, level: StartupLogEntry.Level = StartupLogEntry.L
 	var entry: StartupLogEntry = StartupLogEntry.new(Time.get_ticks_msec() - _started_ms, step_id, message, level)
 	_entries.append(entry)
 	log_added.emit(entry)
-	Log.log_info("AppShell", message)
+	if level == StartupLogEntry.Level.ERROR:
+		Log.log_error("AppShell", message)
+	else:
+		Log.log_info("AppShell", message)
 
 
 func log_entries() -> Array[StartupLogEntry]:

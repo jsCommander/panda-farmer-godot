@@ -9,6 +9,10 @@ extends Node
 @onready var story: ScenarioFixture = %Fixture
 @onready var tests: TestSuite = story.tests
 
+# --- State ---
+
+var _log_fixture: String
+
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -19,49 +23,83 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Map and catalog presentation", func() -> void:
-		await tests.it("shows the level loading screen and can go back or retry", func() -> void:
+		await tests.it("shows the selected lesson and fills its progress bar before entering battle", func() -> void:
 			var level: CampaignLevelData = DR.level_by_id("forest_nouns")
-			var original: String = level.battle_path
-			level.battle_path = "res://tests/game/content/fixtures/missing_battle.tres"
 			await story.open_map()
 			await story.select_level(level.id)
 			var card: MapLevelCard = story.map_ui.level_card
 			story.press(card.play_button)
-			var loading: BattleLoadingDialog = story.map.dialog_manager.current_dialog as BattleLoadingDialog
-			if not tests.check(loading != null and loading.level_title.text == card.level_title.text
-					and loading.progress_view.progress_bar.indeterminate and not loading.back_button.visible
+			var loading: SceneLoadingDialog = story.map.dialog_manager.current_dialog as SceneLoadingDialog
+			if not tests.check(loading != null and loading.title_label.text == card.level_title.text
+					and loading.progress_view.progress_bar.indeterminate and not loading.progress_view.retry_button.visible
 					and loading.progress_view.amount.text.is_empty(),
 					"Play shows the lesson title separately from the active loading indicator"):
-				level.battle_path = original
 				return
-			await story.frames(1)
 			await story.capture("battle-loading")
 			if not await story.until(func() -> bool:
-					return loading.back_button.is_visible_in_tree() and loading.progress_view.retry_button.is_visible_in_tree(),
-					"A failed load shows both Back and Retry on the loading screen"):
-				level.battle_path = original
+					if not is_instance_valid(loading):
+						return false
+					var bar: ProgressBar = loading.progress_view.progress_bar
+					return not bar.indeterminate and is_equal_approx(bar.value, bar.max_value),
+					"The progress bar reaches 100% before entering battle"):
 				return
-			await story.frames()
-			await story.capture("battle-loading-failed")
-			await story.click(loading.back_button)
-			tests.check(get_tree().current_scene == story.map and card.play_button.is_visible_in_tree(),
-				"Back returns to the same level card")
-
-			await story.click(card.play_button)
-			loading = story.map.dialog_manager.current_dialog as BattleLoadingDialog
-			if not await story.until(func() -> bool:
-					return is_instance_valid(loading) and loading.progress_view.retry_button.is_visible_in_tree(),
-					"Starting the same lesson again still offers recovery"):
-				level.battle_path = original
-				return
-			level.battle_path = original
-			await story.click(loading.progress_view.retry_button)
 			if not await story.until(func() -> bool: return get_tree().current_scene is BattleLevel,
-					"Retry enters the battle once its resources are available"):
+					"The chosen battle opens once its resources are available"):
 				return
 			var battle: BattleLevel = get_tree().current_scene as BattleLevel
 			tests.check(battle.level_id == level.id and not battle.waves.is_empty(),
 				"The loaded battle is the lesson the player chose")
+		)
+
+		await tests.it("chooses a recorded launch from the map settings", func() -> void:
+			_log_fixture = ProjectSettings.globalize_path("res://temp/ui-review/log-fixtures").path_join(
+				"%d-%d" % [OS.get_process_id(), Time.get_ticks_usec()])
+			var source_directory: String = _log_fixture.path_join("logs")
+			if not tests.check(DirAccess.make_dir_recursive_absolute(source_directory) == OK, "Set up isolated log files"):
+				return
+			var current: String = source_directory.path_join("godot.log")
+			var archive: String = source_directory.path_join("godot2026-02-01T10.00.00.log")
+			if not tests.check(FileAccess.open(current, FileAccess.WRITE) != null, "Create the current log fixture"):
+				return
+			if not tests.check(FileAccess.open(archive, FileAccess.WRITE) != null, "Create the previous log fixture"):
+				return
+
+			await story.open_map()
+			await story.click(story.map.menu_button)
+			var pause: PauseDialog = story.map.dialog_manager.current_dialog as PauseDialog
+			if not tests.check(pause != null and pause.logs_button.is_visible_in_tree(), "The map menu offers Logs"):
+				return
+			var log_setting: String = SessionLogFiles.LOG_PATH_SETTING
+			var original: String = ProjectSettings.get_setting(log_setting)
+			ProjectSettings.set_setting(log_setting, current)
+			await story.click(pause.logs_button)
+			ProjectSettings.set_setting(log_setting, original)
+			var dialog: SessionLogsDialog = story.map.dialog_manager.current_dialog as SessionLogsDialog
+			if not tests.check(dialog != null and dialog.log_choices.item_count == 2, "Both launches can be selected"):
+				return
+			tests.check(is_equal_approx(dialog.export_button.size.x, dialog.export_button.get_combined_minimum_size().x)
+				and is_equal_approx(dialog.export_button.get_global_rect().end.x, dialog.log_choices.get_global_rect().end.x),
+				"The export button fits its label and aligns with the right edge")
+			await story.capture("session-logs")
+			await story.click(dialog.log_choices)
+			var choices: PopupMenu = dialog.log_choices.get_popup()
+			for key: Key in [KEY_DOWN, KEY_DOWN, KEY_ENTER]:
+				if key != KEY_DOWN or choices.get_focused_item() != 1:
+					_press_window_key(get_viewport(), key)
+					await story.frames()
+			tests.check(dialog.log_choices.selected == 1 and not dialog.export_button.disabled,
+				"The previous launch can be selected for export")
+			if not DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
+				await story.click(dialog.export_button)
+				tests.check(dialog.feedback.visible and dialog.feedback.kind == UIAlert.Kind.ERROR
+					and dialog.back_button.is_visible_in_tree() and not dialog.back_button.disabled,
+					"When there is no native picker, the player gets an error and can go back")
+				if Engine.is_embedded_in_editor() and OS.has_feature("macos"):
+					tests.check(dialog.feedback.message.contains("Embed Game on Next Play"),
+						"The embedded editor run explains how to open the system save dialog")
+			await story.click(dialog.back_button)
+			await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is PauseDialog,
+				"Back returns to the map settings")
 		)
 
 		await tests.it("keeps short answer choices large complete and unchanged after a mistake", func() -> void:
@@ -1312,7 +1350,22 @@ func _run() -> void:
 				"The real reveal restores authored geometry and returns the camera without moving the panda")
 		)
 	)
+	if not _log_fixture.is_empty():
+		var source_directory: String = _log_fixture.path_join("logs")
+		for path: String in [source_directory.path_join("godot.log"), source_directory.path_join("godot2026-02-01T10.00.00.log")]:
+			if FileAccess.file_exists(path):
+				DirAccess.remove_absolute(path)
+		DirAccess.remove_absolute(source_directory)
+		DirAccess.remove_absolute(_log_fixture)
 	await tests.finish()
+
+
+func _press_window_key(viewport: Viewport, key: Key) -> void:
+	for pressed: bool in [true, false]:
+		var event: InputEventKey = InputEventKey.new()
+		event.keycode = key
+		event.pressed = pressed
+		viewport.push_input(event, true)
 
 
 func _check_catalog_scroll(scroll: ScrollContainer, catalog: String) -> void:

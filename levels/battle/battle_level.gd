@@ -174,7 +174,7 @@ func _on_map_requested() -> void:
 	_leaving = true
 	dialog_manager.close_dialog()
 	AM.stop_battle_sfx()
-	get_tree().change_scene_to_file.call_deferred(Constants.MAP_SCENE)
+	await open_map()
 
 
 func _on_answer_selected(slot: int) -> void:

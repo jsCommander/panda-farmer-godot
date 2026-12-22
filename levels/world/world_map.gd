@@ -5,7 +5,6 @@ class_name WorldMap extends BaseLevel
 const SHOP: String = "res://components/ui/dialog_shop/ui_dialog_shop.tscn"
 const LOADOUT: String = "res://components/ui/dialog_loadout/ui_dialog_loadout.tscn"
 const CODEX: String = "res://components/ui/dialog_codex/ui_dialog_codex.tscn"
-const BATTLE_LOADING: String = "res://components/ui/dialog_battle_loading/ui_dialog_battle_loading.tscn"
 
 # --- @onready ---
 
@@ -200,19 +199,13 @@ func _on_level_requested(id: String) -> void:
 	camera.cancel_input()
 	var level: CampaignLevelData = PD.selected_level()
 	var slots: Array[SkillSlotData] = PD.player.skill_slots.duplicate()
-	var result: Dictionary = await dialog_manager.open_dialog(load(BATTLE_LOADING) as PackedScene, {
-		"level": level,
-		"title": LearningText.level_title(level, PD.campaign.learning_topic(level)),
-		"slots": slots,
-	})
-	if not is_inside_tree() or _quitting:
+	var title: String = LearningText.level_title(level, PD.campaign.learning_topic(level))
+	var result: GameSceneLoader.Result = await open_loading(title, "Не удалось загрузить бой.",
+		func(loader: GameSceneLoader) -> void: loader.load_battle(level, slots))
+	if result == null:
 		return
-	var scene: PackedScene = result.get("scene")
-	if scene == null:
-		_leaving = false
-		return
-	var battle: BattleLevel = scene.instantiate() as BattleLevel
-	battle.configure_entry(level, PD.effective_stats, slots, result["content"], result["visuals"])
+	var battle: BattleLevel = result.scene.instantiate() as BattleLevel
+	battle.configure_entry(level, PD.effective_stats, slots, result.battle_content, result.visuals)
 	_clear_selection()
 	get_tree().change_scene_to_node.call_deferred(battle)
 

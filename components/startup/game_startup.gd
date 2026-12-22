@@ -1,17 +1,27 @@
 extends RefCounted
 
+# --- Constants ---
+
+const CATALOG_PATH: String = "res://game_data/catalog/main_catalog.tres"
+
 # --- State ---
 
 var _shell: BaseAppShell
-var _entry_scene: PackedScene
+var _player_template: PlayerData
+var _map_scene: PackedScene
+
+# --- Handlers ---
+
+func _on_map_progress(sample: StartupProgress) -> void:
+	_shell.report_progress(sample.completed, sample.total, sample.detail)
 
 # --- Public ---
 
 func start_direct() -> void:
 	_register_services()
-	var catalog: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+	var registry: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
 	var profile: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
-	catalog.initialize()
+	registry.initialize(load(CATALOG_PATH) as GameContentCatalog)
 	profile.initialize()
 
 
@@ -19,7 +29,8 @@ func startup_steps(shell: BaseAppShell) -> Array[StartupStep]:
 	_shell = shell
 	_register_services()
 	return [
-		StartupStep.new(&"resources", "Загружаем ресурсы игры…", _load_resources),
+		StartupStep.new(&"game_data", "Читаем данные игры…", _load_game_data),
+		StartupStep.new(&"resources", GameSceneLoader.MAP_LOADING_TITLE, _load_map),
 		StartupStep.new(&"profile", "Восстанавливаем прогресс…", _restore_profile),
 		StartupStep.new(&"map", "Открываем карту…", _open_map),
 	]
@@ -43,27 +54,46 @@ static func _register_services() -> void:
 		Services.add_child(service)
 
 
-func _load_resources() -> Error:
-	await _shell.get_tree().process_frame
-	var catalog: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
-	catalog.initialize()
-	# A worker loading scene dependencies with script preloads leaks LoadTokens in Godot 4.7.2 (#120661).
-	_entry_scene = load(Constants.MAP_SCENE) as PackedScene
-	if _entry_scene == null:
+func _load_game_data() -> Error:
+	var loader: ResourceBatchLoader = ResourceBatchLoader.new()
+	_shell.add_child(loader)
+	var paths: Array[String] = [
+		CATALOG_PATH, GamePlayerState.PLAYER_TEMPLATE_PATH,
+	]
+	var resources: Array[Resource] = await loader.load_paths(paths, "Startup/GameData")
+	loader.queue_free()
+	if resources.is_empty():
 		return ERR_CANT_OPEN
+	var catalog: GameContentCatalog = resources[0] as GameContentCatalog
+	_player_template = resources[1] as PlayerData
+	var registry: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+	registry.initialize(catalog)
 	return OK
+
+
+func _load_map() -> Error:
+	var loader: GameSceneLoader = GameSceneLoader.new()
+	_shell.add_child(loader)
+	loader.progress.connect(_on_map_progress)
+	loader.load_map()
+	var result: GameSceneLoader.Result = await loader.finished
+	loader.queue_free()
+	_map_scene = result.scene
+	return result.error
 
 
 func _restore_profile() -> Error:
 	await _shell.get_tree().process_frame
 	var profile: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 	profile.initialize()
+	_player_template = null
 	return OK
 
 
 func _open_map() -> Error:
 	await _shell.get_tree().process_frame
-	var error: Error = _shell.get_tree().change_scene_to_packed(_entry_scene)
+	var error: Error = _shell.get_tree().change_scene_to_packed(_map_scene)
 	if error == OK:
+		_map_scene = null
 		_shell.report_progress(1.0, 1.0)
 	return error
