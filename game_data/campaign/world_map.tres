@@ -6,4 +6,4 @@
 script = ExtResource("data")
 id = "world_map"
 scene_path = "res://levels/world/world_map.tscn"
-music_path = "res://assets/audio/map_calm.mp3"
+music_path = "res://assets/audio/music/Map.ogg"

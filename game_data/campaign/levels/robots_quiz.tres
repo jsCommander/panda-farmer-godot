@@ -11,5 +11,5 @@ topic = ExtResource("topic")
 display_name = "Как это работает"
 description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
 battle_path = "res://game_data/battle/levels/robots_quiz.tres"
-battle_music_path = "res://assets/audio/battle_music_v1.mp3"
+battle_music_path = "res://assets/audio/music/Robots.ogg"
 id = "robots_quiz"

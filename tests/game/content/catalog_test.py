@@ -20,15 +20,11 @@ class CatalogTest(unittest.TestCase):
             match = re.search(r'^battle_music_path = "([^"]+)"', text, re.MULTILINE)
             with self.subTest(resource=path.name):
                 self.assertIsNotNone(match)
-                self.assertRegex(match[1], r"^res://assets/audio/.+\.(ogg|mp3)$")
+                self.assertRegex(match[1], r"^res://assets/audio/music/[^/]+\.ogg$")
                 audio = ROOT / match[1].removeprefix("res://")
                 with audio.open("rb") as stream:
-                    header = stream.read(4)
-                    if audio.suffix == ".ogg":
-                        self.assertEqual(header, b"OggS")
-                    else:
-                        self.assertTrue(header.startswith(b"ID3") or int.from_bytes(header[:2], "big") & 0xFFE0 == 0xFFE0)
-                settings = audio.with_suffix(audio.suffix + ".import").read_text()
+                    self.assertEqual(stream.read(4), b"OggS")
+                settings = audio.with_suffix(".ogg.import").read_text()
                 self.assertIn(f'source_file="{match[1]}"', settings)
                 self.assertIn("loop=true", settings)
 

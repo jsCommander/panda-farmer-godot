@@ -56,7 +56,7 @@
 [`MapData`](../game_data/campaign/world_map.tres) с путями к карте и её музыке.
 После «Играть» карта передаёт выбранный `CampaignLevelData`. Загрузчик берёт
 характеристики и список слотов игрока при запросе и по ним подбирает графику.
-Путь к музыке боя задаёт `CampaignLevelData.battle_music_path`.
+Путь к [музыке боя](BATTLE_MUSIC.ru.md) задаёт сам урок.
 
 Экран загрузки получает `progress(sample: StartupProgress)`. Сигнал
 `finished(result: Result)` возвращает `error` и при успехе `entry` — ресурс

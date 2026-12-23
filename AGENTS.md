@@ -194,6 +194,18 @@ tests/       isolated game regressions and build/publishing checks
   release templates. Only editor-runtime testing may enable them.
 - Do not overwrite unfamiliar user changes or copy another project's game logic.
 
+## Battle Music
+
+- Before composing, arranging, mixing or reviewing battle music, read
+  [the composition guide](assets/audio/music/raw/AGENTS.md) and
+  [the game's reference analysis](docs/BATTLE_MUSIC.ru.md). Preserve the approved
+  musical direction when feedback targets one part.
+- Keep runtime tracks in `assets/audio/music/` and editable projects, reference
+  recordings and shared samples in `assets/audio/music/raw/` under `.gdignore`.
+  Never overwrite a shared sample to change one track. Keep previews out of game assets.
+- Set `battle_music_path` on each `CampaignLevelData`. Load only the selected track
+  with the arena; never preload the soundtrack in the audio manager.
+
 ## Documentation
 
 - Write documentation as the canonical specification of game rules, architecture,
@@ -203,7 +215,8 @@ tests/       isolated game regressions and build/publishing checks
 - Do not include task context, machine-specific paths, local environment state
   or verification evidence in documentation.
 - Replace outdated explanations in place; do not append before/after comparisons.
-- Keep Markdown documentation in `docs/`. The only root Markdown files are
+- Keep Markdown documentation in `docs/`, except the music guide in
+  `assets/audio/music/raw/AGENTS.md`. The only root Markdown files are
   `README.md` and `AGENTS.md`; do not create nested READMEs or duplicate instruction files.
 - Keep `README.md` to a short project description and documentation links.
 - Put only actionable project rules in `AGENTS.md`, without origin stories or commentary.

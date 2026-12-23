@@ -10,6 +10,6 @@ display_name = "Жарко и твёрдо"
 description = "Описываем камни и пепел: твёрдый, мягкий, сухой и мокрый."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/lava_adjectives.tres"
-battle_music_path = "res://assets/audio/battle_music_v1.mp3"
+battle_music_path = "res://assets/audio/music/Lava.ogg"
 reward_id = "lava_ash_vortex"
 reward_path = "res://game_data/skill/lava/ash_vortex.tres"
