@@ -7,6 +7,8 @@ const HOVER_COOLDOWN_MSEC: int = 100
 const SFX_PITCH_VARIANCE: float = 0.04
 const MUTED_VOLUME: float = 0.0
 const FULL_VOLUME: float = 1.0
+const BATTLE_SFX: StringName = &"battle"
+const RESULT_SFX: StringName = &"result"
 
 # --- @onready ---
 
@@ -24,13 +26,13 @@ var _pronunciation_player: AudioStreamPlayer
 func _ready() -> void:
 	super._ready()
 	crossfade_duration = MUSIC_CROSSFADE_SECONDS
-	_register_audio()
 	_create_pronunciation_player()
 	_apply_volume("Music", SD.music_volume)
 	_apply_volume("Sfx", SD.sfx_volume)
 	_apply_volume("Voice", SD.voice_volume)
 	muted = SD.sfx_volume == MUTED_VOLUME
 	SB.battle_started.connect(_on_battle_started)
+	SB.music_requested.connect(play_music_stream)
 	SB.audio_toggle_requested.connect(_on_audio_toggle_requested)
 	SB.answer_pronunciation_requested.connect(_on_answer_pronunciation_requested)
 	get_tree().node_added.connect(_on_node_added)
@@ -45,8 +47,6 @@ func _exit_tree() -> void:
 
 func _on_battle_started() -> void:
 	stop_battle_sfx()
-	if _current_music_id != Constants.Music.BATTLE:
-		play_playlist([Constants.Music.BATTLE])
 
 
 func _on_audio_toggle_requested() -> void:
@@ -82,17 +82,15 @@ func _on_ui_hover() -> void:
 	if now - _last_hover < HOVER_COOLDOWN_MSEC:
 		return
 	_last_hover = now
-	stop_sfx(Constants.Sfx.HOVER)
-	play_sfx(Constants.Sfx.HOVER, SFX_PITCH_VARIANCE)
+	play_ui_sfx(Constants.Sfx.HOVER)
 
 # --- Public ---
 
 func shutdown() -> void:
-	# Stop before quitting so the audio thread can release active MP3 playbacks.
+	# Stop before quitting so the audio thread can release active playbacks.
 	_playlist.clear()
-	stop_battle_sfx()
-	for id: int in Constants.Sfx.values():
-		stop_sfx(id)
+	stop_pronunciation()
+	stop_all_sfx()
 	if _crossfade_tween != null:
 		_crossfade_tween.kill()
 	for player: AudioStreamPlayer in [_active_music_player, _standby_music_player]:
@@ -100,22 +98,17 @@ func shutdown() -> void:
 		player.stream = null
 
 
-func play_map_music() -> void:
-	if _current_music_id != Constants.Music.MAP:
-		play_playlist([Constants.Music.MAP])
-
-
-func play_ui_sfx(id: Constants.Sfx = Constants.Sfx.CLICK) -> void:
+func play_ui_sfx(stream: AudioStream = Constants.Sfx.CLICK) -> void:
 	# A new UI cue replaces its previous copy instead of building a delayed
 	# backlog during rapid browsing.
-	stop_sfx(id)
-	play_sfx(id, SFX_PITCH_VARIANCE)
+	stop_sfx(stream)
+	play_sfx(stream, SFX_PITCH_VARIANCE)
 
 
-func play_movement_sfx(id: Constants.Sfx) -> void:
+func play_movement_sfx(stream: AudioStream) -> void:
 	stop_sfx(Constants.Sfx.FOOTSTEP)
 	stop_sfx(Constants.Sfx.LANDING)
-	play_sfx(id, SFX_PITCH_VARIANCE)
+	play_sfx(stream, SFX_PITCH_VARIANCE)
 
 
 func set_music_volume(value: float) -> void:
@@ -137,25 +130,15 @@ func set_voice_volume(value: float) -> void:
 		stop_pronunciation()
 
 
-func play_battle_sfx(id: Constants.Sfx) -> void:
-	if _sfx_registry.get(id) != null:
-		# Six simultaneous spawns/status ticks need one cue, not six copies of
-		# the same stream that saturate the pool and play late on later turns.
-		stop_sfx(id)
-		play_sfx(id, SFX_PITCH_VARIANCE)
+func play_battle_sfx(stream: AudioStream) -> void:
+	stop_sfx(stream, BATTLE_SFX)
+	play_sfx(stream, SFX_PITCH_VARIANCE, FULL_VOLUME, 1.0, BATTLE_SFX)
 
 
 func stop_battle_sfx() -> void:
 	stop_pronunciation()
-	# Keep UI confirmation sounds alive across restart/scene navigation.
-	for id: int in [Constants.Sfx.HIT, Constants.Sfx.BLOCK, Constants.Sfx.COUNTER,
-		Constants.Sfx.WIN, Constants.Sfx.LOSE, Constants.Sfx.COIN, Constants.Sfx.DASH,
-		Constants.Sfx.SPAWN, Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT, Constants.Sfx.ULTIMATE,
-		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE, Constants.Sfx.CORRECT,
-		Constants.Sfx.RESULT_TICK, Constants.Sfx.RESULT_SETTLE, Constants.Sfx.RESULT_REVEAL]:
-		stop_sfx(id)
-	for player: AudioStreamPlayer in _sfx_available_players:
-		player.stream = null
+	stop_sfx_group(BATTLE_SFX)
+	stop_sfx_group(RESULT_SFX)
 
 
 func stop_pronunciation() -> void:
@@ -175,35 +158,6 @@ func _create_pronunciation_player() -> void:
 	_pronunciation_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_pronunciation_player.finished.connect(_on_pronunciation_finished)
 	add_child(_pronunciation_player)
-
-
-func _register_audio() -> void:
-	register_music(Constants.Music.MAP, preload("res://assets/audio/map_calm.mp3"))
-	register_music(Constants.Music.BATTLE, preload("res://assets/audio/battle_music_v1.mp3"))
-	register_sfx(Constants.Sfx.CLICK, preload("res://assets/audio/sfx/ui_click.wav"))
-	register_sfx(Constants.Sfx.HOVER, preload("res://assets/audio/sfx/ui_hover.wav"))
-	register_sfx(Constants.Sfx.MENU_OPEN, preload("res://assets/audio/sfx/ui_open.wav"))
-	register_sfx(Constants.Sfx.MENU_CLOSE, preload("res://assets/audio/sfx/ui_back.wav"))
-	for id: int in [Constants.Sfx.PURCHASE, Constants.Sfx.EQUIP]:
-		register_sfx(id, preload("res://assets/audio/sfx/ui_confirm.wav"))
-	register_sfx(Constants.Sfx.DASH, preload("res://assets/audio/sfx/whoosh.wav"))
-	for id: int in [Constants.Sfx.SPAWN, Constants.Sfx.LANDING]:
-		register_sfx(id, preload("res://assets/audio/sfx/landing.wav"))
-	register_sfx(Constants.Sfx.FOOTSTEP, preload("res://assets/audio/sfx/footstep.wav"))
-	for id: int in [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT, Constants.Sfx.ULTIMATE,
-		Constants.Sfx.BURN, Constants.Sfx.POISON, Constants.Sfx.FREEZE, Constants.Sfx.ISLAND_CHARGE]:
-		register_sfx(id, preload("res://assets/audio/sfx/magic.wav"))
-	register_sfx(Constants.Sfx.HIT, preload("res://assets/audio/sfx/hit.wav"))
-	register_sfx(Constants.Sfx.CORRECT, preload("res://assets/audio/sfx/correct.wav"))
-	register_sfx(Constants.Sfx.BLOCK, preload("res://assets/audio/sfx/incorrect.wav"))
-	register_sfx(Constants.Sfx.COUNTER, preload("res://assets/audio/sfx/hit.wav"))
-	for id: int in [Constants.Sfx.WIN, Constants.Sfx.ISLAND_REVEAL]:
-		register_sfx(id, preload("res://assets/audio/sfx/complete.wav"))
-	register_sfx(Constants.Sfx.LOSE, preload("res://assets/audio/sfx/incorrect.wav"))
-	register_sfx(Constants.Sfx.COIN, preload("res://assets/audio/sfx/reward.wav"))
-	register_sfx(Constants.Sfx.RESULT_TICK, preload("res://assets/audio/sfx/ui_hover.wav"))
-	register_sfx(Constants.Sfx.RESULT_SETTLE, preload("res://assets/audio/sfx/ui_back.wav"))
-	register_sfx(Constants.Sfx.RESULT_REVEAL, preload("res://assets/audio/sfx/reward.wav"))
 
 
 func _apply_volume(bus_name: String, value: float) -> void:

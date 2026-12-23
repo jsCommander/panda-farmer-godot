@@ -557,8 +557,8 @@ func _run() -> void:
 			tests.check(PD.campaign.pending_zone_reveal_ids == ["robots"] and not story.map_ui.actions.visible,
 				"An in-progress appearance is not acknowledged early")
 			await story.reset()
-			tests.check(not AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_CHARGE)
-				and not AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_REVEAL),
+			tests.check(not AM.is_sfx_playing(Constants.Sfx.MAGIC)
+				and not AM.is_sfx_playing(Constants.Sfx.COMPLETE),
 				"Removing a map during its cinematic releases both island sounds")
 			PD.restore(pending_save)
 			await story.open_map()

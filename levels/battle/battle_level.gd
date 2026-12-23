@@ -18,6 +18,7 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
 # --- Exports ---
 
 @export var level_data: CampaignLevelData
+@export var music: AudioStream
 @export var use_campaign_selection: bool = true
 @export var record_rewards: bool = true
 @export var record_learning: bool = true
@@ -349,6 +350,7 @@ func _start_attempt() -> void:
 		enemy.configure(null, [0], 0)
 	Log.log_info(name, "Starting battle: %s" % level_id)
 	SB.battle_started.emit()
+	SB.music_requested.emit(music)
 	SB.battle_changed.emit(self)
 	SB.question_changed.emit(self)
 	SB.combat_started.emit(opening)
@@ -454,7 +456,7 @@ func _complete_turn_when_ready() -> void:
 	if is_finished():
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
 		if state == Constants.BattleState.DEFEAT:
-			AM.play_battle_sfx(Constants.Sfx.LOSE)
+			AM.play_battle_sfx(Constants.Sfx.INCORRECT)
 		# Capture prior reward visibility before the campaign records this result.
 		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
 		if record_rewards and state == Constants.BattleState.VICTORY:
@@ -518,7 +520,7 @@ func _present_result(result: BattleSimulationResult) -> void:
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
-		AM.play_battle_sfx(Constants.Sfx.CORRECT if _action_type == Constants.BattleTurnType.PLAYER_ATTACK else Constants.Sfx.BLOCK)
+		AM.play_battle_sfx(Constants.Sfx.CORRECT if _action_type == Constants.BattleTurnType.PLAYER_ATTACK else Constants.Sfx.INCORRECT)
 	var index: int = 0
 	while index < result.events.size():
 		var event: BattleSimulationResult.Event = result.events[index]
@@ -582,19 +584,13 @@ func _start_skill(used: BattleSimulationResult.SkillUsed, windup: float) -> void
 	_active_tick_effect = null
 	_present_skill_particles(used, false, windup)
 	if used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type == Constants.BattleTurnType.PLAYER_SKILL:
-		var sound: Constants.Sfx = [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT,
-			Constants.Sfx.ULTIMATE, Constants.Sfx.SKILL_SUPPORT][used.skill.slot.kind]
-		if used.skill.effect_type == Constants.SkillEffectType.POISON:
-			sound = Constants.Sfx.POISON
-		elif used.skill.effect_type == Constants.SkillEffectType.ICE:
-			sound = Constants.Sfx.FREEZE
-		AM.play_battle_sfx(sound)
+		AM.play_battle_sfx(Constants.Sfx.MAGIC)
 		SB.skill_presented.emit(_skill_slot)
 	else:
 		var fighter: BattleFighter = _fighter(used.source_slot)
 		fighter.punch(_skill_duration(used) if used.source_slot == Constants.BATTLE_PET_SLOT else Constants.IMPACT_DURATION)
 		if used.skill.has_effect(SkillEffectData.Kind.SUMMON):
-			AM.play_battle_sfx(Constants.Sfx.SKILL_SUPPORT)
+			AM.play_battle_sfx(Constants.Sfx.MAGIC)
 		elif not used.skill.ranged:
 			AM.play_battle_sfx(Constants.Sfx.DASH)
 
@@ -669,7 +665,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 	elif event is BattleSimulationResult.DamageAbsorbed:
 		var absorbed: BattleSimulationResult.DamageAbsorbed = event as BattleSimulationResult.DamageAbsorbed
 		_fighter(absorbed.slot).show_shield_absorption(Constants.IMPACT_DURATION)
-		AM.play_battle_sfx(Constants.Sfx.BLOCK)
+		AM.play_battle_sfx(Constants.Sfx.INCORRECT)
 	elif event is BattleSimulationResult.EffectTicked:
 		_active_action = null
 		var tick: BattleSimulationResult.EffectTicked = event as BattleSimulationResult.EffectTicked
@@ -681,7 +677,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 	elif event is BattleSimulationResult.ActionBlocked:
 		var blocked: BattleSimulationResult.ActionBlocked = event as BattleSimulationResult.ActionBlocked
 		_fighter(blocked.source_slot).impact("0", Color.SKY_BLUE, Constants.IMPACT_EFFECT_DURATION, true, ICE_ICON)
-		AM.play_battle_sfx(Constants.Sfx.FREEZE)
+		AM.play_battle_sfx(Constants.Sfx.MAGIC)
 	elif event is BattleSimulationResult.ActorDefeated:
 		_present_defeat(event as BattleSimulationResult.ActorDefeated)
 	elif event is BattleSimulationResult.WaveStarted:
@@ -725,7 +721,7 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 			var texture: Texture2D = THORN_PARTICLE if change.cause == SkillEffectData.Kind.REFLECT else IMPACT_PARTICLE
 			_show_particles(radial_particles, texture, _effect_position(change.slot))
 		if change.cause not in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
-			AM.play_battle_sfx(Constants.Sfx.HIT if change.slot >= 0 else Constants.Sfx.COUNTER)
+			AM.play_battle_sfx(Constants.Sfx.HIT)
 			hit_stop.play()
 			_shake_arena(Constants.SHAKE_STRENGTH)
 
@@ -776,7 +772,7 @@ func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 			BattleFighter.boss_arrival_position(FORM_FORMATION[change.slot]))
 	if _is_keeper(incoming) and not _opening:
 		_shake_arena(8.0)
-	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
+	AM.play_battle_sfx(Constants.Sfx.MAGIC)
 
 
 func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
@@ -796,7 +792,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
-		AM.play_battle_sfx(Constants.Sfx.SPAWN)
+		AM.play_battle_sfx(Constants.Sfx.LANDING)
 	if data.arrival_particle != null and (change.slot == Constants.BATTLE_PET_SLOT or change.source_slot >= 0):
 		_show_particles(rising_particles, data.arrival_particle, fighter.effect_position())
 	_show_statuses()
@@ -819,7 +815,7 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 			_show_particles(knowledge_particles, null, fighter.effect_position(), player.effect_position())
 		elif defeated.enemy_source.money_reward > 0:
 			SB.coin_pickup_presented.emit(arena.to_global(fighter.effect_position()), defeated.enemy_source.money_reward)
-			AM.play_battle_sfx(Constants.Sfx.COIN)
+			AM.play_battle_sfx(Constants.Sfx.REWARD)
 	fighter.show_defeated()
 
 

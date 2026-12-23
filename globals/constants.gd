@@ -7,8 +7,6 @@ enum BattleTurnType { PLAYER_ATTACK, ENEMY_ATTACK, PLAYER_SKILL }
 enum BattleOutcome { ACTIVE, VICTORY, DEFEAT }
 enum LevelState { LOCKED = -1, UNLOCKED = 0, COMPLETED = 1, GOLD = 2 }
 enum BattleEventType { SKILL_USED, HEALTH_CHANGED, DAMAGE_ABSORBED, EFFECT_TICKED, STATUS_APPLIED, STATUS_CHANGED, STATUS_REMOVED, ACTION_BLOCKED, ACTOR_DEFEATED, ACTOR_SPAWNED, WAVE_STARTED, BATTLE_FINISHED, ACTOR_FORM_CHANGED }
-enum Sfx { HIT, BLOCK, COUNTER, WIN, LOSE, COIN, CLICK, HOVER, PURCHASE, EQUIP, MENU_OPEN, MENU_CLOSE, DASH, SPAWN, SKILL_ATTACK, SKILL_SUPPORT, ULTIMATE, BURN, POISON, FREEZE, CORRECT, FOOTSTEP, LANDING, ISLAND_CHARGE, ISLAND_REVEAL, RESULT_TICK, RESULT_SETTLE, RESULT_REVEAL }
-enum Music { MAP, BATTLE }
 enum EquipmentSlotKind { HEAD, HAND }
 enum Rarity { COMMON = 0, UNCOMMON = 1, RARE = 2, EPIC = 3, LEGENDARY = 4, MYTHIC = 5 }
 enum BuildArchetype { WARRIOR_SINGLE = 0, WARRIOR_MULTI = 1, WARRIOR_DEFENSE = 2, MAGE_SINGLE = 3, MAGE_MULTI = 4, MAGE_DEFENSE = 5 }
@@ -28,6 +26,23 @@ enum LearningTag {
 }
 
 # --- Constants ---
+
+class Sfx:
+	const CLICK: AudioStream = preload("res://assets/audio/sfx/ui_click.wav")
+	const HOVER: AudioStream = preload("res://assets/audio/sfx/ui_hover.wav")
+	const MENU_OPEN: AudioStream = preload("res://assets/audio/sfx/ui_open.wav")
+	const MENU_CLOSE: AudioStream = preload("res://assets/audio/sfx/ui_back.wav")
+	const CONFIRM: AudioStream = preload("res://assets/audio/sfx/ui_confirm.wav")
+	const DASH: AudioStream = preload("res://assets/audio/sfx/whoosh.wav")
+	const LANDING: AudioStream = preload("res://assets/audio/sfx/landing.wav")
+	const FOOTSTEP: AudioStream = preload("res://assets/audio/sfx/footstep.wav")
+	const MAGIC: AudioStream = preload("res://assets/audio/sfx/magic.wav")
+	const HIT: AudioStream = preload("res://assets/audio/sfx/hit.wav")
+	const CORRECT: AudioStream = preload("res://assets/audio/sfx/correct.wav")
+	const INCORRECT: AudioStream = preload("res://assets/audio/sfx/incorrect.wav")
+	const COMPLETE: AudioStream = preload("res://assets/audio/sfx/complete.wav")
+	const REWARD: AudioStream = preload("res://assets/audio/sfx/reward.wav")
+
 
 const SERVICE_SIGNAL_BUS: StringName = &"SB"
 const SERVICE_DATA_REGISTRY: StringName = &"DR"

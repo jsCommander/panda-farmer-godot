@@ -48,9 +48,7 @@ func _exit_tree() -> void:
 	if _victory_sequence == null:
 		return
 	_victory_sequence.kill()
-	for id: Constants.Sfx in [Constants.Sfx.RESULT_TICK, Constants.Sfx.RESULT_SETTLE,
-			Constants.Sfx.WIN, Constants.Sfx.RESULT_REVEAL]:
-		AM.stop_sfx(id)
+	AM.stop_sfx_group(GameAudioManager.RESULT_SFX)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -127,8 +125,8 @@ func _fill_accuracy(value: float) -> void:
 	var tick: int = floori(value * 10.0)
 	if tick > _last_tick:
 		_last_tick = tick
-		AM.stop_sfx(Constants.Sfx.RESULT_TICK)
-		AM.play_sfx(Constants.Sfx.RESULT_TICK, 0.0, 0.75, lerpf(0.8, 1.7, value))
+		AM.stop_sfx(Constants.Sfx.HOVER, GameAudioManager.RESULT_SFX)
+		AM.play_sfx(Constants.Sfx.HOVER, 0.0, 0.75, lerpf(0.8, 1.7, value), GameAudioManager.RESULT_SFX)
 
 
 func _set_trophy(gold: bool) -> void:
@@ -137,8 +135,8 @@ func _set_trophy(gold: bool) -> void:
 
 
 func _celebrate_gold() -> void:
-	AM.stop_sfx(Constants.Sfx.RESULT_TICK)
-	AM.play_sfx(Constants.Sfx.WIN, 0.0, 0.85)
+	AM.stop_sfx(Constants.Sfx.HOVER, GameAudioManager.RESULT_SFX)
+	AM.play_sfx(Constants.Sfx.COMPLETE, 0.0, 0.85, 1.0, GameAudioManager.RESULT_SFX)
 	_set_trophy(true)
 	var pulse: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	achievement.modulate = TROPHY_FLASH
@@ -148,9 +146,9 @@ func _celebrate_gold() -> void:
 
 
 func _settle_accuracy() -> void:
-	AM.play_sfx(Constants.Sfx.RESULT_SETTLE, 0.0, 0.55, 0.9)
+	AM.play_sfx(Constants.Sfx.MENU_CLOSE, 0.0, 0.55, 0.9, GameAudioManager.RESULT_SFX)
 
 
 func _reveal_reward() -> void:
-	AM.play_sfx(Constants.Sfx.RESULT_REVEAL, 0.0, 0.55)
+	AM.play_sfx(Constants.Sfx.REWARD, 0.0, 0.55, 1.0, GameAudioManager.RESULT_SFX)
 	reward.reveal_artwork(REVEAL_DURATION)

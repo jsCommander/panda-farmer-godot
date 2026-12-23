@@ -40,7 +40,7 @@ enum DamageType { PHYSICAL, MAGICAL }
 @export_group("Частицы периодического урона", "tick_")
 @export var tick_scene: PackedScene
 @export var tick_texture: Texture2D
-@export var tick_sfx: Constants.Sfx = Constants.Sfx.HIT
+@export var tick_sfx: AudioStream = Constants.Sfx.HIT
 
 # --- Public ---
 

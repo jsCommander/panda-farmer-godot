@@ -20,7 +20,7 @@ func _on_level_reached() -> void:
 		return
 	_level_chime = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	for pitch: float in [1.0, 1.25, 1.5]:
-		_level_chime.tween_callback(AM.play_sfx.bind(Constants.Sfx.RESULT_SETTLE, 0.0, 0.48, pitch))
+		_level_chime.tween_callback(AM.play_sfx.bind(Constants.Sfx.MENU_CLOSE, 0.0, 0.48, pitch, GameAudioManager.RESULT_SFX))
 		_level_chime.tween_interval(0.10)
 
 # --- Public ---

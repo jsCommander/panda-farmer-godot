@@ -7,6 +7,7 @@ signal skill_use_requested(slot: int)
 signal skill_preview_requested(slot: int)
 signal restart_requested
 signal battle_started
+signal music_requested(stream: AudioStream)
 signal battle_changed(battle: BattleLevel)
 signal question_changed(battle: BattleLevel)
 signal answer_submitted(slot: int, correct: bool)
@@ -62,6 +63,7 @@ func _get_debug_signals() -> Array[Signal]:
 		skill_preview_requested,
 		restart_requested,
 		battle_started,
+		music_requested,
 		battle_changed,
 		question_changed,
 		answer_submitted,

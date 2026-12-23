@@ -6,6 +6,10 @@ const SHOP: String = "res://components/ui/dialog_shop/ui_dialog_shop.tscn"
 const LOADOUT: String = "res://components/ui/dialog_loadout/ui_dialog_loadout.tscn"
 const CODEX: String = "res://components/ui/dialog_codex/ui_dialog_codex.tscn"
 
+# --- Exports ---
+
+@export var music: AudioStream
+
 # --- @onready ---
 
 @onready var map_canvas: MapCanvas = %MapWorld
@@ -30,7 +34,7 @@ var _revealing_island: bool = false
 
 func _ready() -> void:
 	super._ready()
-	AM.play_map_music()
+	SB.music_requested.emit(music)
 	PD.ensure_library()
 	SB.level_requested.connect(_on_level_requested)
 	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)

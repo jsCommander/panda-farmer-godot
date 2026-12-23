@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://xhi0fcvllhkg"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/battle_music_v1.mp3" id="music"]
 [ext_resource type="Texture2D" uid="uid://fvlt8a4nn4ex" path="res://assets/battle/arena.svg" id="background"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_nouns.tres" id="data"]
@@ -20,6 +21,7 @@
 [node name="BattleLevel" unique_id=724101455 instance=ExtResource("base")]
 script = ExtResource("level")
 level_data = ExtResource("data")
+music = ExtResource("music")
 use_campaign_selection = true
 record_rewards = true
 radial_particles = ExtResource("radial_particles")

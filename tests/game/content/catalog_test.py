@@ -195,7 +195,12 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn(target, (targets["DISTRIBUTED_OPPONENTS"], targets["WEAKEST_OPPONENTS"]))
                 self.assertIn(effect.value("damage_type"), enum("DamageType", script).values())
                 self.assertIn(effect.value("damage_symbol"), enum("DamageSymbol").values())
-                self.assertIn(effect.value("tick_sfx", enum("Sfx")["HIT"]), enum("Sfx").values())
+                if "tick_sfx" in effect.fields:
+                    [(kind_ref, audio_id)] = effect.resource.references(effect.fields["tick_sfx"])
+                    self.assertEqual(kind_ref, "ExtResource")
+                    audio = effect.resource.external[audio_id]
+                    self.assertIn(audio.suffix, {".wav", ".ogg", ".mp3"})
+                    self.assertTrue(audio.is_file(), audio)
                 self.assertFalse(set(effect.fields) - schema_fields, "Unknown effect fields")
                 field = ("damage_multiplier" if kind in damage else
                          {kinds["HEAL"]: "heal_fraction", kinds["SHIELD"]: "shield_hp",

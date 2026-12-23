@@ -1290,7 +1290,7 @@ func _run() -> void:
 						return
 					burst["active_count"] = particle_pool.active_count
 					burst["markers_visible"] = story.marker("robots_nouns").visible
-					burst["sound_playing"] = AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_REVEAL)
+					burst["sound_playing"] = AM.is_sfx_playing(Constants.Sfx.COMPLETE)
 				)
 			story.map.child_entered_tree.connect(observe_particle)
 			for child: Node in story.map.get_children():
@@ -1307,7 +1307,7 @@ func _run() -> void:
 					var forest_visual: TextureRect = story.map_canvas.get_node("Forest/IslandVisual") as TextureRect
 					tests.check(visual.material != forest_visual.material, "Each zone owns an independent reveal material")
 					tests.check(island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
-						and AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_CHARGE),
+						and AM.is_sfx_playing(Constants.Sfx.MAGIC),
 						"The charge sound starts while the island is still a black silhouette")
 					tests.check(camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
 						and not story.marker("robots_nouns").visible,
