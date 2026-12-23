@@ -9,6 +9,7 @@ id = "abyss_quiz"
 display_name = "Тайны глубины"
 description = "Вопросы о морских обитателях и свете под водой."
 battle_path = "res://game_data/battle/levels/abyss_quiz.tres"
+battle_music_path = "res://assets/audio/music/Abyss.ogg"
 reward_id = "abyss_shell"
 reward_path = "res://game_data/skill/abyss/shell.tres"
 topic = ExtResource("topic")

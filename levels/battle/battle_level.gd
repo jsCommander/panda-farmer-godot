@@ -71,12 +71,11 @@ var _answer_pronunciation_pending: bool = false
 var _combat_playback_finished: bool = false
 var _in_library: bool
 var _skill_uses: Dictionary[String, int] = {}
-var _base_skill_slots: Array[SkillSlotData] = []
 var _library_rewound: bool = false
 var _authored_background_size: Vector2
-var _battle_content: BattleContent
-# Hold loaded artwork for the battle; the catalog owns only paths.
-var _battle_visuals: Array[Resource] = []
+var _battle: BattleLevelInit:
+	get:
+		return level_init as BattleLevelInit
 
 var question: LearningQuestion:
 	get:
@@ -120,13 +119,6 @@ var magic_defense: float:
 var player_poison_turns: int:
 	get:
 		return _combat.player.status_turns(SkillEffectData.Kind.POISON, false)
-var player_burn_turns: int:
-	get:
-		return _combat.player.status_turns(SkillEffectData.Kind.BURN, false)
-var player_weakness_turns: int:
-	get:
-		return maxi(_combat.player.modifier_turns(Constants.CombatStat.STRENGTH, -1, false),
-			_combat.player.modifier_turns(Constants.CombatStat.MAGIC, -1, false))
 var enemy_burn_turns: Array[int]:
 	get:
 		return _status_durations(SkillEffectData.Kind.BURN)
@@ -138,13 +130,13 @@ func _ready() -> void:
 	for enemy: BattleFighter in enemies:
 		_home_positions.append(enemy.home_position)
 	SB.answer_selected.connect(_on_answer_selected)
-	SB.answer_pronunciation_finished.connect(_on_answer_pronunciation_finished)
+	AM.pronunciation_finished.connect(_on_answer_pronunciation_finished)
 	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.map_requested.connect(_on_map_requested)
 	SB.skill_preview_requested.connect(_on_skill_preview_requested)
 	_authored_background_size = background.texture.get_size() * background.scale
-	if _battle_content != null:
+	if level_init != null:
 		PD.visit_level(level_data.id)
 		_start_attempt()
 		return
@@ -156,7 +148,8 @@ func _ready() -> void:
 		level_data = selected
 	if use_campaign_selection and level_data != null:
 		PD.visit_level(level_data.id)
-	start(level_data, PD.effective_stats, PD.player.skill_slots)
+	configure_level(GameSceneLoader.direct_battle(level_data))
+	_start_attempt()
 
 
 func _exit_tree() -> void:
@@ -194,7 +187,7 @@ func _on_answer_selected(slot: int) -> void:
 	SB.answer_submitted.emit(slot, correct)
 	if correct and question.pronunciation != null:
 		_answer_pronunciation_pending = true
-		SB.answer_pronunciation_requested.emit(question.pronunciation)
+		AM.play_pronunciation(question.pronunciation)
 	SB.combat_started.emit(result)
 	_present_result(result)
 
@@ -246,28 +239,15 @@ func _on_skill_preview_requested(slot: int) -> void:
 
 # --- Public ---
 
-func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData]) -> void:
-	assert(data != null, "BattleLevel: assign campaign level data before starting a battle.")
-	var content: BattleContent = data.load_battle()
-	assert(content != null, "BattleLevel: level '%s' needs loadable battle content." % data.id)
-	var equipped: Array[SkillData] = BattleVisuals.equipped_skills(slots)
-	var visuals: Array[Resource] = BattleVisuals.load_all(BattleVisuals.paths_for(content.waves, equipped))
-	configure_entry(data, stats, slots, content, visuals)
-	_start_attempt()
-
-
-func configure_entry(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData],
-		content: BattleContent, visuals: Array[Resource]) -> void:
-	assert(data != null and content != null, "BattleLevel: prepare the level and its battle content before entering.")
-	level_data = data
-	player_stats = stats
-	_base_skill_slots = slots
-	_battle_content = content
-	_battle_visuals = visuals
+func configure_level(prepared: LevelInit) -> void:
+	assert(prepared is BattleLevelInit, "BattleLevel requires a prepared BattleLevelInit.")
+	super.configure_level(prepared)
+	level_data = _battle.level
+	player_stats = _battle.player_stats
 
 
 func uses_level(data: CampaignLevelData) -> bool:
-	return level_data == data and level_id == data.id and _battle_content != null and is_same(waves, _battle_content.waves)
+	return level_data == data and level_id == data.id and _battle != null and is_same(waves, _battle.content.waves)
 
 
 func can_use_skill(slot: int) -> bool:
@@ -298,7 +278,7 @@ func is_finished() -> bool:
 
 
 func uses_loadout(slots: Array[SkillSlotData]) -> bool:
-	return _base_skill_slots == slots
+	return _battle.skill_slots == slots
 
 
 func question_topic() -> LearningTopic:
@@ -312,12 +292,12 @@ func get_learning_progress() -> Dictionary:
 # --- Private ---
 
 func _start_attempt() -> void:
-	if _battle_content.background_texture != null:
-		background.texture = _battle_content.background_texture
+	if _battle.content.background_texture != null:
+		background.texture = _battle.content.background_texture
 		background.scale = _authored_background_size / background.texture.get_size()
 	_in_library = PD.campaign.library_zone != null and PD.campaign.library_zone.levels.has(level_data)
 	var battle_slots: Array[SkillSlotData] = []
-	for slot: SkillSlotData in _base_skill_slots:
+	for slot: SkillSlotData in _battle.skill_slots:
 		var battle_slot: SkillSlotData = slot.duplicate()
 		if slot.skill != null:
 			var level: int = PD.player.skill_level(slot.skill)
@@ -325,13 +305,13 @@ func _start_attempt() -> void:
 			if _in_library:
 				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
 		battle_slots.append(battle_slot)
-	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, _battle_content.waves,
+	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, _battle.content.waves,
 		level_data.enemy_health_multiplier, level_data.enemy_attack_multiplier)
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(level_data)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), level_data.is_boss)
 	level_id = level_data.id
 	skill_slots = battle_slots
-	waves = _battle_content.waves
+	waves = _battle.content.waves
 	battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
 	simulation = combat
@@ -348,6 +328,8 @@ func _start_attempt() -> void:
 	for enemy: BattleCombatantState in _view.enemies:
 		enemy.configure(null, [0], 0)
 	Log.log_info(name, "Starting battle: %s" % level_id)
+	AM.play_music(level_init.music)
+	AM.stop_battle_sfx()
 	SB.battle_started.emit()
 	SB.battle_changed.emit(self)
 	SB.question_changed.emit(self)
@@ -413,7 +395,6 @@ func _reset_attempt() -> void:
 		enemies[slot].reset_effects()
 		enemies[slot].set_formation(_home_positions[slot])
 		enemies[slot].hide()
-		enemies[slot].set_selectable(false)
 
 
 func _begin_result(result: BattleSimulationResult) -> void:
@@ -454,7 +435,7 @@ func _complete_turn_when_ready() -> void:
 	if is_finished():
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
 		if state == Constants.BattleState.DEFEAT:
-			AM.play_battle_sfx(Constants.Sfx.LOSE)
+			AM.play_battle_sfx(Constants.Sfx.INCORRECT)
 		# Capture prior reward visibility before the campaign records this result.
 		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
 		if record_rewards and state == Constants.BattleState.VICTORY:
@@ -464,7 +445,6 @@ func _complete_turn_when_ready() -> void:
 			_library_rewound = completed and level_id == CampaignData.LIBRARY_KEEPER_ID
 		elif record_rewards and not _in_library:
 			PD.complete_battle(self, level_id)
-		SB.battle_finished.emit(self)
 		if _library_rewound:
 			await _play_keeper_rewind()
 			if _leaving or _quitting:
@@ -518,7 +498,7 @@ func _present_result(result: BattleSimulationResult) -> void:
 	_sequence = create_tween()
 	_sequence.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if not _opening and _action_type != Constants.BattleTurnType.PLAYER_SKILL:
-		AM.play_battle_sfx(Constants.Sfx.CORRECT if _action_type == Constants.BattleTurnType.PLAYER_ATTACK else Constants.Sfx.BLOCK)
+		AM.play_battle_sfx(Constants.Sfx.CORRECT if _action_type == Constants.BattleTurnType.PLAYER_ATTACK else Constants.Sfx.INCORRECT)
 	var index: int = 0
 	while index < result.events.size():
 		var event: BattleSimulationResult.Event = result.events[index]
@@ -582,19 +562,13 @@ func _start_skill(used: BattleSimulationResult.SkillUsed, windup: float) -> void
 	_active_tick_effect = null
 	_present_skill_particles(used, false, windup)
 	if used.source_slot == Constants.BATTLE_PLAYER_SLOT and _action_type == Constants.BattleTurnType.PLAYER_SKILL:
-		var sound: Constants.Sfx = [Constants.Sfx.SKILL_ATTACK, Constants.Sfx.SKILL_SUPPORT,
-			Constants.Sfx.ULTIMATE, Constants.Sfx.SKILL_SUPPORT][used.skill.slot.kind]
-		if used.skill.effect_type == Constants.SkillEffectType.POISON:
-			sound = Constants.Sfx.POISON
-		elif used.skill.effect_type == Constants.SkillEffectType.ICE:
-			sound = Constants.Sfx.FREEZE
-		AM.play_battle_sfx(sound)
+		AM.play_battle_sfx(Constants.Sfx.MAGIC)
 		SB.skill_presented.emit(_skill_slot)
 	else:
 		var fighter: BattleFighter = _fighter(used.source_slot)
 		fighter.punch(_skill_duration(used) if used.source_slot == Constants.BATTLE_PET_SLOT else Constants.IMPACT_DURATION)
 		if used.skill.has_effect(SkillEffectData.Kind.SUMMON):
-			AM.play_battle_sfx(Constants.Sfx.SKILL_SUPPORT)
+			AM.play_battle_sfx(Constants.Sfx.MAGIC)
 		elif not used.skill.ranged:
 			AM.play_battle_sfx(Constants.Sfx.DASH)
 
@@ -669,7 +643,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 	elif event is BattleSimulationResult.DamageAbsorbed:
 		var absorbed: BattleSimulationResult.DamageAbsorbed = event as BattleSimulationResult.DamageAbsorbed
 		_fighter(absorbed.slot).show_shield_absorption(Constants.IMPACT_DURATION)
-		AM.play_battle_sfx(Constants.Sfx.BLOCK)
+		AM.play_battle_sfx(Constants.Sfx.INCORRECT)
 	elif event is BattleSimulationResult.EffectTicked:
 		_active_action = null
 		var tick: BattleSimulationResult.EffectTicked = event as BattleSimulationResult.EffectTicked
@@ -681,12 +655,11 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 	elif event is BattleSimulationResult.ActionBlocked:
 		var blocked: BattleSimulationResult.ActionBlocked = event as BattleSimulationResult.ActionBlocked
 		_fighter(blocked.source_slot).impact("0", Color.SKY_BLUE, Constants.IMPACT_EFFECT_DURATION, true, ICE_ICON)
-		AM.play_battle_sfx(Constants.Sfx.FREEZE)
+		AM.play_battle_sfx(Constants.Sfx.MAGIC)
 	elif event is BattleSimulationResult.ActorDefeated:
 		_present_defeat(event as BattleSimulationResult.ActorDefeated)
 	elif event is BattleSimulationResult.WaveStarted:
 		var wave: BattleSimulationResult.WaveStarted = event as BattleSimulationResult.WaveStarted
-		_view.wave_index = wave.wave_index
 		_phased = waves[wave.wave_index].boss() != null
 		for slot: int in enemies.size():
 			if not _phased or slot != Constants.FORM_ACTOR_SLOT:
@@ -725,7 +698,7 @@ func _present_health(change: BattleSimulationResult.HealthChanged) -> void:
 			var texture: Texture2D = THORN_PARTICLE if change.cause == SkillEffectData.Kind.REFLECT else IMPACT_PARTICLE
 			_show_particles(radial_particles, texture, _effect_position(change.slot))
 		if change.cause not in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
-			AM.play_battle_sfx(Constants.Sfx.HIT if change.slot >= 0 else Constants.Sfx.COUNTER)
+			AM.play_battle_sfx(Constants.Sfx.HIT)
 			hit_stop.play()
 			_shake_arena(Constants.SHAKE_STRENGTH)
 
@@ -776,7 +749,7 @@ func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 			BattleFighter.boss_arrival_position(FORM_FORMATION[change.slot]))
 	if _is_keeper(incoming) and not _opening:
 		_shake_arena(8.0)
-	AM.play_battle_sfx(Constants.Sfx.ULTIMATE)
+	AM.play_battle_sfx(Constants.Sfx.MAGIC)
 
 
 func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
@@ -796,7 +769,7 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
-		AM.play_battle_sfx(Constants.Sfx.SPAWN)
+		AM.play_battle_sfx(Constants.Sfx.LANDING)
 	if data.arrival_particle != null and (change.slot == Constants.BATTLE_PET_SLOT or change.source_slot >= 0):
 		_show_particles(rising_particles, data.arrival_particle, fighter.effect_position())
 	_show_statuses()
@@ -819,7 +792,7 @@ func _present_defeat(defeated: BattleSimulationResult.ActorDefeated) -> void:
 			_show_particles(knowledge_particles, null, fighter.effect_position(), player.effect_position())
 		elif defeated.enemy_source.money_reward > 0:
 			SB.coin_pickup_presented.emit(arena.to_global(fighter.effect_position()), defeated.enemy_source.money_reward)
-			AM.play_battle_sfx(Constants.Sfx.COIN)
+			AM.play_battle_sfx(Constants.Sfx.REWARD)
 	fighter.show_defeated()
 
 

@@ -10,5 +10,6 @@ display_name = "У подножия вулкана"
 description = "Учи английские названия вулкана, лавы, пепла и базальта."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/lava_nouns.tres"
+battle_music_path = "res://assets/audio/music/Lava.ogg"
 reward_id = "lava_ember_tap"
 reward_path = "res://game_data/skill/lava/ember_shower.tres"

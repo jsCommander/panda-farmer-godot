@@ -1,0 +1,7186 @@
+{
+  "format": "wave-project",
+  "project": {
+    "automations": [],
+    "bpm": 98.0,
+    "channels": [
+      {
+        "color": "#d9678f",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1009,
+        "insert": 1,
+        "kind": "sample",
+        "mute": false,
+        "name": "Studio Snare",
+        "pan": 0.0,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1008,
+        "vol": 0.5659999847412109
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1011,
+        "insert": 2,
+        "kind": "sample",
+        "mute": false,
+        "name": "Studio Kick",
+        "pan": 0.0,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1010,
+        "vol": 0.6200000047683716
+      },
+      {
+        "color": "#e0a44a",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1013,
+        "insert": 3,
+        "kind": "sample",
+        "mute": false,
+        "name": "Studio Closed Hat",
+        "pan": -0.11999999731779099,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1012,
+        "vol": 0.4350000023841858
+      },
+      {
+        "color": "#5fbf8a",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1015,
+        "insert": 4,
+        "kind": "sample",
+        "mute": false,
+        "name": "Shaker",
+        "pan": 0.15000000596046448,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1014,
+        "vol": 0.39899998903274536
+      },
+      {
+        "color": "#9b7cf8",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1016,
+        "insert": 5,
+        "kind": "synth",
+        "mute": false,
+        "name": "Sunset bass",
+        "pan": 0.0,
+        "root": 60,
+        "solo": false,
+        "synth": {
+          "params": {
+            "amp_a": 6.0,
+            "amp_d": 255.0,
+            "amp_r": 68.0,
+            "amp_s": 62.0,
+            "an_drift": 0.0,
+            "an_phase": 0.0,
+            "an_var": 0.0,
+            "arp_gate": 55.0,
+            "arp_mode": 0.0,
+            "arp_oct": 1.0,
+            "arp_rate": 4.0,
+            "flt_cutoff": 360.0,
+            "flt_drive": 0.0,
+            "flt_env": 23.0,
+            "flt_hpf": 20.0,
+            "flt_key": 24.0,
+            "flt_model": 0.0,
+            "flt_res": 18.0,
+            "flt_type": 0.0,
+            "fx_air": 0.0,
+            "fx_chorus": 16.0,
+            "fx_cmode": 0.0,
+            "fx_delay": 0.0,
+            "fx_dfb": 35.0,
+            "fx_dim": 0.0,
+            "fx_drive": 0.0,
+            "fx_dtime": 3.0,
+            "fx_out": 1.55,
+            "fx_reverb": 2.0,
+            "fx_rsize": 1.8,
+            "fx_rtone": 0.0,
+            "l1_mode": 0.0,
+            "l1_rate": 2.0,
+            "l1_rise": 0.0,
+            "l1_sync": 0.0,
+            "l1_wave": 0.0,
+            "l2_mode": 0.0,
+            "l2_rate": 0.5,
+            "l2_rise": 0.0,
+            "l2_sync": 0.0,
+            "l2_wave": 0.0,
+            "m1_amt": 6.0,
+            "m1_dst": 7.0,
+            "m1_src": 4.0,
+            "m2_amt": 0.0,
+            "m2_dst": 13.0,
+            "m2_src": 1.0,
+            "m3_amt": 25.0,
+            "m3_dst": 7.0,
+            "m3_src": 9.0,
+            "m4_amt": 0.0,
+            "m4_dst": 9.0,
+            "m4_src": 0.0,
+            "m5_amt": 0.0,
+            "m5_dst": 7.0,
+            "m5_src": 0.0,
+            "m6_amt": 0.0,
+            "m6_dst": 7.0,
+            "m6_src": 0.0,
+            "m7_amt": 0.0,
+            "m7_dst": 7.0,
+            "m7_src": 0.0,
+            "m8_amt": 0.0,
+            "m8_dst": 7.0,
+            "m8_src": 0.0,
+            "macro1": 0.0,
+            "macro2": 0.0,
+            "macro3": 0.0,
+            "macro4": 0.0,
+            "mod_a": 0.5,
+            "mod_d": 218.0,
+            "mod_r": 200.0,
+            "mod_s": 0.0,
+            "noise_color": 20.0,
+            "noise_level": 0.0,
+            "noise_mode": 0.0,
+            "o1_coarse": 0.0,
+            "o1_level": 74.0,
+            "o1_pan": 0.0,
+            "o1_shape": 0.0,
+            "o1_wamt": 0.0,
+            "o1_warp": 0.0,
+            "o1_wave": 2.0,
+            "o2_coarse": 0.0,
+            "o2_detune": 25.0,
+            "o2_fine": 2.0,
+            "o2_level": 82.0,
+            "o2_pan": 0.0,
+            "o2_shape": 0.0,
+            "o2_uni": 0.0,
+            "o2_wamt": 0.0,
+            "o2_warp": 0.0,
+            "o2_wave": 1.0,
+            "sub_level": 0.0,
+            "sub_oct": 0.0,
+            "uni_blend": 100.0,
+            "uni_detune": 25.0,
+            "uni_voices": 0.0,
+            "uni_width": 70.0,
+            "v_glide": 0.0,
+            "v_mode": 0.0
+          },
+          "preset": "Pluck Nylon"
+        },
+        "vol": 0.9649999737739563
+      },
+      {
+        "color": "#769bf7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1023,
+        "insert": 6,
+        "kind": "synth",
+        "mute": false,
+        "name": "Sky",
+        "pan": 0.0,
+        "root": 60,
+        "solo": false,
+        "synth": {
+          "params": {
+            "amp_a": 135.0,
+            "amp_d": 1100.0,
+            "amp_r": 390.0,
+            "amp_s": 65.0,
+            "an_drift": 45.0,
+            "an_phase": 1.0,
+            "an_var": 50.0,
+            "arp_gate": 55.0,
+            "arp_mode": 0.0,
+            "arp_oct": 1.0,
+            "arp_rate": 4.0,
+            "flt_cutoff": 1150.0,
+            "flt_drive": 0.0,
+            "flt_env": 1.0,
+            "flt_hpf": 200.0,
+            "flt_key": 35.0,
+            "flt_model": 2.0,
+            "flt_res": 18.0,
+            "flt_type": 1.0,
+            "fx_air": 0.0,
+            "fx_chorus": 45.0,
+            "fx_cmode": 0.0,
+            "fx_delay": 0.0,
+            "fx_dfb": 35.0,
+            "fx_dim": 0.0,
+            "fx_drive": 0.0,
+            "fx_dtime": 3.0,
+            "fx_out": -8.0,
+            "fx_reverb": 19.0,
+            "fx_rsize": 3.6,
+            "fx_rtone": 0.0,
+            "l1_mode": 0.0,
+            "l1_rate": 2.0,
+            "l1_rise": 0.0,
+            "l1_sync": 0.0,
+            "l1_wave": 0.0,
+            "l2_mode": 0.0,
+            "l2_rate": 0.4,
+            "l2_rise": 0.0,
+            "l2_sync": 0.0,
+            "l2_wave": 1.0,
+            "m1_amt": 25.0,
+            "m1_dst": 4.0,
+            "m1_src": 3.0,
+            "m2_amt": 25.0,
+            "m2_dst": 7.0,
+            "m2_src": 9.0,
+            "m3_amt": 45.0,
+            "m3_dst": 8.0,
+            "m3_src": 10.0,
+            "m4_amt": 0.0,
+            "m4_dst": 9.0,
+            "m4_src": 0.0,
+            "m5_amt": 0.0,
+            "m5_dst": 7.0,
+            "m5_src": 0.0,
+            "m6_amt": 0.0,
+            "m6_dst": 7.0,
+            "m6_src": 0.0,
+            "m7_amt": 0.0,
+            "m7_dst": 7.0,
+            "m7_src": 0.0,
+            "m8_amt": 0.0,
+            "m8_dst": 7.0,
+            "m8_src": 0.0,
+            "macro1": 40.0,
+            "macro2": 0.0,
+            "macro3": 0.0,
+            "macro4": 0.0,
+            "mod_a": 1800.0,
+            "mod_d": 2500.0,
+            "mod_r": 1800.0,
+            "mod_s": 50.0,
+            "noise_color": 0.0,
+            "noise_level": 0.0,
+            "noise_mode": 0.0,
+            "o1_coarse": 0.0,
+            "o1_level": 65.0,
+            "o1_pan": 0.0,
+            "o1_shape": 0.0,
+            "o1_wamt": 0.0,
+            "o1_warp": 0.0,
+            "o1_wave": 2.0,
+            "o2_coarse": 0.0,
+            "o2_detune": 25.0,
+            "o2_fine": -6.0,
+            "o2_level": 50.0,
+            "o2_pan": 0.0,
+            "o2_shape": 35.0,
+            "o2_uni": 0.0,
+            "o2_wamt": 0.0,
+            "o2_warp": 0.0,
+            "o2_wave": 3.0,
+            "sub_level": 15.0,
+            "sub_oct": 0.0,
+            "uni_blend": 100.0,
+            "uni_detune": 25.0,
+            "uni_voices": 0.0,
+            "uni_width": 70.0,
+            "v_glide": 0.0,
+            "v_mode": 0.0
+          },
+          "preset": "Analog Pad"
+        },
+        "vol": 0.6800000071525574
+      },
+      {
+        "color": "#ffd176",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1024,
+        "insert": 7,
+        "kind": "synth",
+        "mute": false,
+        "name": "Sun kite",
+        "pan": 0.0,
+        "root": 60,
+        "solo": false,
+        "synth": {
+          "params": {
+            "amp_a": 6.0,
+            "amp_d": 760.0,
+            "amp_r": 370.0,
+            "amp_s": 42.0,
+            "an_drift": 28.0,
+            "an_phase": 0.0,
+            "an_var": 24.0,
+            "arp_gate": 58.0,
+            "arp_mode": 5.0,
+            "arp_oct": 1.0,
+            "arp_rate": 2.0,
+            "flt_cutoff": 2400.0,
+            "flt_drive": 0.0,
+            "flt_env": 1.8,
+            "flt_hpf": 110.0,
+            "flt_key": 65.0,
+            "flt_model": 2.0,
+            "flt_res": 14.0,
+            "flt_type": 0.0,
+            "fx_air": 3.0,
+            "fx_chorus": 0.0,
+            "fx_cmode": 0.0,
+            "fx_delay": 12.0,
+            "fx_dfb": 38.0,
+            "fx_dim": 30.0,
+            "fx_drive": 0.0,
+            "fx_dtime": 3.0,
+            "fx_out": -4.8,
+            "fx_reverb": 23.0,
+            "fx_rsize": 3.4,
+            "fx_rtone": 25.0,
+            "l1_mode": 1.0,
+            "l1_rate": 0.45,
+            "l1_rise": 0.0,
+            "l1_sync": 0.0,
+            "l1_wave": 5.0,
+            "l2_mode": 0.0,
+            "l2_rate": 0.5,
+            "l2_rise": 0.0,
+            "l2_sync": 0.0,
+            "l2_wave": 0.0,
+            "m1_amt": 27.5,
+            "m1_dst": 7.0,
+            "m1_src": 4.0,
+            "m2_amt": 32.0,
+            "m2_dst": 3.0,
+            "m2_src": 4.0,
+            "m3_amt": 40.0,
+            "m3_dst": 4.0,
+            "m3_src": 2.0,
+            "m4_amt": 25.0,
+            "m4_dst": 7.0,
+            "m4_src": 9.0,
+            "m5_amt": 45.0,
+            "m5_dst": 10.0,
+            "m5_src": 10.0,
+            "m6_amt": 0.0,
+            "m6_dst": 7.0,
+            "m6_src": 0.0,
+            "m7_amt": 0.0,
+            "m7_dst": 7.0,
+            "m7_src": 0.0,
+            "m8_amt": 0.0,
+            "m8_dst": 7.0,
+            "m8_src": 0.0,
+            "macro1": 30.0,
+            "macro2": 0.0,
+            "macro3": 0.0,
+            "macro4": 0.0,
+            "mod_a": 2.0,
+            "mod_d": 380.0,
+            "mod_r": 200.0,
+            "mod_s": 10.0,
+            "noise_color": 0.0,
+            "noise_level": 6.0,
+            "noise_mode": 2.0,
+            "o1_coarse": 0.0,
+            "o1_level": 82.0,
+            "o1_pan": -12.0,
+            "o1_shape": 26.0,
+            "o1_wamt": 0.0,
+            "o1_warp": 0.0,
+            "o1_wave": 15.0,
+            "o2_coarse": 0.0,
+            "o2_detune": 14.0,
+            "o2_fine": 0.0,
+            "o2_level": 52.0,
+            "o2_pan": 12.0,
+            "o2_shape": 34.0,
+            "o2_uni": 2.0,
+            "o2_wamt": 0.0,
+            "o2_warp": 0.0,
+            "o2_wave": 14.0,
+            "sub_level": 0.0,
+            "sub_oct": 0.0,
+            "uni_blend": 55.0,
+            "uni_detune": 25.0,
+            "uni_voices": 0.0,
+            "uni_width": 82.0,
+            "v_glide": 0.0,
+            "v_mode": 0.0
+          },
+          "preset": "Starlight Keys"
+        },
+        "vol": 0.9089999794960022
+      }
+    ],
+    "clips": [
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1018,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 0.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1019,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 16.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1020,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1017,
+        "rev": false,
+        "start": 0.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1021,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1017,
+        "rev": false,
+        "start": 16.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1027,
+        "kind": "pat",
+        "len": 32.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1025,
+        "rev": false,
+        "start": 0.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1028,
+        "kind": "pat",
+        "len": 32.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1026,
+        "rev": false,
+        "start": 0.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1029,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 128.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1030,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 144.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1031,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1017,
+        "rev": false,
+        "start": 128.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1032,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1017,
+        "rev": false,
+        "start": 144.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1033,
+        "kind": "pat",
+        "len": 32.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1025,
+        "rev": false,
+        "start": 128.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1034,
+        "kind": "pat",
+        "len": 32.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1026,
+        "rev": false,
+        "start": 128.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1035,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 32.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1037,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1036,
+        "rev": false,
+        "start": 32.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1039,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1038,
+        "rev": false,
+        "start": 32.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1041,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1040,
+        "rev": false,
+        "start": 32.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1043,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1042,
+        "rev": false,
+        "start": 48.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1045,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1044,
+        "rev": false,
+        "start": 48.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1047,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1046,
+        "rev": false,
+        "start": 48.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1049,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1048,
+        "rev": false,
+        "start": 48.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1050,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 64.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1051,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1017,
+        "rev": false,
+        "start": 64.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1053,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1052,
+        "rev": false,
+        "start": 64.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1055,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1054,
+        "rev": false,
+        "start": 64.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1056,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 80.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1058,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1057,
+        "rev": false,
+        "start": 80.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1060,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1059,
+        "rev": false,
+        "start": 80.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1062,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1061,
+        "rev": false,
+        "start": 80.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1064,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1063,
+        "rev": false,
+        "start": 96.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1066,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1065,
+        "rev": false,
+        "start": 96.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1068,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1067,
+        "rev": false,
+        "start": 96.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1070,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1069,
+        "rev": false,
+        "start": 96.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1072,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1071,
+        "rev": false,
+        "start": 112.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1074,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1073,
+        "rev": false,
+        "start": 112.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1076,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1075,
+        "rev": false,
+        "start": 112.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1078,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1077,
+        "rev": false,
+        "start": 112.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1080,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1079,
+        "rev": false,
+        "start": 160.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1082,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1081,
+        "rev": false,
+        "start": 160.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1084,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1083,
+        "rev": false,
+        "start": 160.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1086,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1085,
+        "rev": false,
+        "start": 160.0,
+        "track": 3
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1087,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 176.0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1088,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1017,
+        "rev": false,
+        "start": 176.0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1090,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1089,
+        "rev": false,
+        "start": 176.0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1092,
+        "kind": "pat",
+        "len": 16.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1091,
+        "rev": false,
+        "start": 176.0,
+        "track": 3
+      }
+    ],
+    "comps": [],
+    "inserts": [
+      {
+        "color": "#d5dae2",
+        "fx": [
+          {
+            "bypass": false,
+            "id": 900,
+            "mix": 1.0,
+            "params": {
+              "auto": 1.0,
+              "ceil": -1.0,
+              "gain": 0.0,
+              "link": 100.0,
+              "look": 3.0,
+              "out": 0.0,
+              "rel": 80.0
+            },
+            "preset": 0,
+            "type": "limit"
+          }
+        ],
+        "id": 0,
+        "muted": false,
+        "name": "Master",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#4f8ef7",
+        "fx": [
+          {
+            "bypass": false,
+            "id": 1022,
+            "mix": 1.0,
+            "params": {
+              "hi": 5900.0,
+              "lo": 350.0,
+              "mix": 27.0,
+              "pre": 15.0,
+              "size": 0.83
+            },
+            "preset": null,
+            "type": "reverb"
+          }
+        ],
+        "id": 1,
+        "muted": false,
+        "name": "Kick",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#e0a44a",
+        "fx": [],
+        "id": 2,
+        "muted": false,
+        "name": "Clap",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#7c8cf8",
+        "fx": [],
+        "id": 3,
+        "muted": false,
+        "name": "Hat",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#47b8a8",
+        "fx": [],
+        "id": 4,
+        "muted": false,
+        "name": "Snare",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#5fbf8a",
+        "fx": [],
+        "id": 5,
+        "muted": false,
+        "name": "Insert 5",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#d9678f",
+        "fx": [],
+        "id": 6,
+        "muted": false,
+        "name": "Insert 6",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#8b93a1",
+        "fx": [],
+        "id": 7,
+        "muted": false,
+        "name": "Insert 7",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#8b93a1",
+        "fx": [],
+        "id": 8,
+        "muted": false,
+        "name": "Insert 8",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      }
+    ],
+    "key": null,
+    "loop": null,
+    "nextId": 1093,
+    "notebook": {
+      "pages": []
+    },
+    "patterns": [
+      {
+        "color": "#4f8ef7",
+        "id": 1,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Soft drive",
+        "notes": [
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 0.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 0.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 2.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 4.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 4.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 4.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 6.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 8.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 8.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 10.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 12.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 12.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 12.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 14.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 16.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 18.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 20.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 20.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 20.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 22.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 24.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 24.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 26.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 28.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 28.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 28.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 30.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 32.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 34.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 36.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 36.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 36.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 38.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 40.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 40.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 42.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 44.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 44.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 44.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 46.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 48.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 50.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 52.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 52.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 52.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 54.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 56.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 56.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 58.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 60.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 60.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 60.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 62.0,
+            "v": 0.5400000214576721
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1017,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Sunset bass",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 41,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 53,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 41,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 48,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 40,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 40,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 52,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 40,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 40,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 47,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 36,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 48,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 36,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 40,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1025,
+        "len": 32.0,
+        "minLen": 32.0,
+        "name": "Sky",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 64.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 64.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 64.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 64.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 80.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 80.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 80.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 80.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 96.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 96.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 96.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 96.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 112.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 112.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 112.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 112.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1026,
+        "len": 32.0,
+        "minLen": 32.0,
+        "name": "Sun kite",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.649999976158142,
+            "p": 69,
+            "step": 2.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 72,
+            "step": 4.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 76,
+            "step": 8.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 72,
+            "step": 14.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 74,
+            "step": 18.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 1.5,
+            "p": 71,
+            "step": 22.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 4.699999809265137,
+            "p": 67,
+            "step": 24.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 67,
+            "step": 34.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.5,
+            "p": 71,
+            "step": 36.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 4.800000190734863,
+            "p": 74,
+            "step": 40.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.5,
+            "p": 71,
+            "step": 46.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 6.599999904632568,
+            "p": 72,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 2.4000000953674316,
+            "p": 67,
+            "step": 56.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 64,
+            "step": 60.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 1.649999976158142,
+            "p": 69,
+            "step": 66.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 72,
+            "step": 68.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 76,
+            "step": 72.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 72,
+            "step": 78.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 74,
+            "step": 82.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 79,
+            "step": 86.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.0999999046325684,
+            "p": 76,
+            "step": 88.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 2.200000047683716,
+            "p": 74,
+            "step": 92.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 71,
+            "step": 98.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 74,
+            "step": 100.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 3.200000047683716,
+            "p": 76,
+            "step": 104.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 67,
+            "step": 108.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 69,
+            "step": 110.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 7.300000190734863,
+            "p": 72,
+            "step": 112.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 67,
+            "step": 122.0,
+            "v": 0.7400000095367432
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1036,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Pulse 8",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 36,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 48,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 36,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 35,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 35,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 47,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 35,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 35,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 38,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 50,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 38,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 45,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1038,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 8",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 65,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1040,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 8",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 64,
+            "step": 6.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.799999952316284,
+            "p": 67,
+            "step": 8.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.2999999523162842,
+            "p": 64,
+            "step": 14.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 62,
+            "step": 18.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 2.4000000953674316,
+            "p": 60,
+            "step": 26.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 65,
+            "step": 36.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 4.699999809265137,
+            "p": 69,
+            "step": 40.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 67,
+            "step": 48.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 62,
+            "step": 54.0,
+            "v": 0.75
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1042,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Breeze 12",
+        "notes": [
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 0.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 0.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 2.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 4.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 4.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 4.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 6.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 8.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 8.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 10.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 12.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 12.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 12.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 14.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 16.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 18.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 20.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 20.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 20.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 22.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 24.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 24.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 26.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 28.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 28.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 28.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 30.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 32.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 34.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 36.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 36.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 36.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 38.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 40.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 40.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 42.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 44.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 44.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 44.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 46.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 48.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 50.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 52.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 52.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 52.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 54.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 56.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 56.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 58.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 60.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 60.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 60.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 62.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1009,
+            "len": 1.0,
+            "p": 61,
+            "step": 62.0,
+            "v": 0.38999998569488525
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1044,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Pulse 12",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 36,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 48,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 36,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 40,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 40,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 52,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 40,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 40,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 47,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 41,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 53,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 41,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 48,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1046,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 12",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1048,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 12",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 64,
+            "step": 6.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.799999952316284,
+            "p": 67,
+            "step": 8.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.2999999523162842,
+            "p": 64,
+            "step": 14.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 62,
+            "step": 18.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 2.4000000953674316,
+            "p": 60,
+            "step": 26.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 65,
+            "step": 34.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 69,
+            "step": 36.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 4.0,
+            "p": 72,
+            "step": 40.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.5,
+            "p": 69,
+            "step": 46.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 4.0,
+            "p": 67,
+            "step": 48.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 2.0,
+            "p": 71,
+            "step": 56.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 74,
+            "step": 60.0,
+            "v": 0.75
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1052,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 16",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1054,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 16",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.649999976158142,
+            "p": 69,
+            "step": 2.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 72,
+            "step": 4.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 76,
+            "step": 8.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 72,
+            "step": 14.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 74,
+            "step": 18.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 1.5,
+            "p": 71,
+            "step": 22.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 4.699999809265137,
+            "p": 67,
+            "step": 24.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 67,
+            "step": 34.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 3.5,
+            "p": 71,
+            "step": 36.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 4.800000190734863,
+            "p": 74,
+            "step": 40.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 1.5,
+            "p": 71,
+            "step": 46.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 6.599999904632568,
+            "p": 72,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1024,
+            "len": 2.4000000953674316,
+            "p": 67,
+            "step": 56.0,
+            "v": 0.7400000095367432
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 64,
+            "step": 60.0,
+            "v": 0.7400000095367432
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1057,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Pulse 20",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 41,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 53,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 41,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 48,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 40,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 40,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 52,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 40,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 40,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 45,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 45,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 57,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 45,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 45,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 52,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1059,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 20",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1061,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 20",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.649999976158142,
+            "p": 69,
+            "step": 2.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 72,
+            "step": 4.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 76,
+            "step": 8.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 72,
+            "step": 14.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 74,
+            "step": 18.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 79,
+            "step": 22.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 4.0,
+            "p": 81,
+            "step": 24.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 3.200000047683716,
+            "p": 79,
+            "step": 32.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 76,
+            "step": 38.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 72,
+            "step": 40.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 71,
+            "step": 46.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 7.0,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.9100000262260437
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1063,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Breeze 24",
+        "notes": [
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 0.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 0.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 4.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 4.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 8.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 8.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 12.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 12.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 12.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 16.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 20.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 20.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 24.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 24.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 28.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 28.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 28.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 32.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 36.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 36.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 40.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 40.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 44.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 44.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 44.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 48.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 52.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 52.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 56.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 56.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 60.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 60.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 60.0,
+            "v": 0.2849999964237213
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1065,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Pulse 24",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 38,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 50,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 38,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 45,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 41,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 53,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 41,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 48,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 36,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 48,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 36,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1067,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 24",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 57,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 65,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 57,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 60,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 64,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 67,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 55,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 62,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 69,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 60,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 64,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1069,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 24",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 6.599999904632568,
+            "p": 77,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 2.700000047683716,
+            "p": 76,
+            "step": 8.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 72,
+            "step": 12.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 4.400000095367432,
+            "p": 74,
+            "step": 18.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 3.5999999046325684,
+            "p": 69,
+            "step": 24.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 2.799999952316284,
+            "p": 71,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 2.5999999046325684,
+            "p": 74,
+            "step": 36.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 6.0,
+            "p": 79,
+            "step": 40.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 76,
+            "step": 50.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 72,
+            "step": 58.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1071,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Breeze 28",
+        "notes": [
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 0.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 0.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 2.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 4.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 4.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 4.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 6.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 8.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 8.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 10.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 12.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 12.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 12.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 14.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 16.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 18.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 20.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 20.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 20.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 22.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 24.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 24.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 26.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 28.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 28.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 28.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 30.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 32.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 34.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 36.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 36.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 36.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 38.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 40.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 40.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 42.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 44.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 44.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 44.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 46.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 48.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 50.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 52.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 52.0,
+            "v": 0.7599999904632568
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 52.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 54.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 56.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 56.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 58.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 60.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 60.0,
+            "v": 0.8399999737739563
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 60.0,
+            "v": 0.3799999952316284
+          },
+          {
+            "ch": 1013,
+            "len": 1.0,
+            "p": 62,
+            "step": 62.0,
+            "v": 0.5400000214576721
+          },
+          {
+            "ch": 1009,
+            "len": 1.0,
+            "p": 61,
+            "step": 62.0,
+            "v": 0.38999998569488525
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1073,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Pulse 28",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 38,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 50,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 38,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 45,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 41,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 53,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 41,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 41,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 48,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1075,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 28",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 65,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1077,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 28",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 6.599999904632568,
+            "p": 77,
+            "step": 0.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 2.700000047683716,
+            "p": 76,
+            "step": 8.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 72,
+            "step": 12.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 4.400000095367432,
+            "p": 74,
+            "step": 18.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 3.5999999046325684,
+            "p": 69,
+            "step": 24.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 67,
+            "step": 34.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 71,
+            "step": 36.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 74,
+            "step": 40.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 72,
+            "step": 48.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 2.799999952316284,
+            "p": 71,
+            "step": 52.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.799999952316284,
+            "p": 67,
+            "step": 56.0,
+            "v": 0.9100000262260437
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1079,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Breeze 40",
+        "notes": [
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 0.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 0.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 4.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 4.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 8.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 8.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 12.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 12.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 12.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 16.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 20.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 20.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 24.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 24.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 28.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 28.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 28.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 32.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 36.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 36.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 40.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 40.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 44.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 44.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 44.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 48.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 52.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 52.0,
+            "v": 0.2849999964237213
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 56.0,
+            "v": 0.8199999928474426
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 56.0,
+            "v": 0.4050000011920929
+          },
+          {
+            "ch": 1011,
+            "len": 3.0,
+            "p": 59,
+            "step": 60.0,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1009,
+            "len": 2.0,
+            "p": 61,
+            "step": 60.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1015,
+            "len": 1.0,
+            "p": 58,
+            "step": 60.0,
+            "v": 0.2849999964237213
+          }
+        ]
+      },
+      {
+        "color": "#4f8ef7",
+        "id": 1081,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Pulse 40",
+        "notes": [
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 0.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 36,
+            "step": 4.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 48,
+            "step": 6.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 36,
+            "step": 8.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 36,
+            "step": 12.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 14.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 35,
+            "step": 16.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 35,
+            "step": 20.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 47,
+            "step": 22.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 35,
+            "step": 24.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 35,
+            "step": 28.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 43,
+            "step": 30.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 32.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 38,
+            "step": 36.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 50,
+            "step": 38.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 38,
+            "step": 40.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 38,
+            "step": 44.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 45,
+            "step": 46.0,
+            "v": 0.6299999952316284
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 48.0,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1016,
+            "len": 1.350000023841858,
+            "p": 43,
+            "step": 52.0,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1016,
+            "len": 1.2300000190734863,
+            "p": 55,
+            "step": 54.0,
+            "v": 0.6399999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 2.950000047683716,
+            "p": 43,
+            "step": 56.0,
+            "v": 0.8899999856948853
+          },
+          {
+            "ch": 1016,
+            "len": 1.3200000524520874,
+            "p": 43,
+            "step": 60.0,
+            "v": 0.699999988079071
+          },
+          {
+            "ch": 1016,
+            "len": 1.4299999475479126,
+            "p": 50,
+            "step": 62.0,
+            "v": 0.6299999952316284
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1083,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 40",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 55,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 69,
+            "step": 0.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 67,
+            "step": 16.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 57,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 60,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 64,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 65,
+            "step": 32.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 59,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 62,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          },
+          {
+            "ch": 1023,
+            "len": 12.0,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.6899999976158142
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1085,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 40",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.399999976158142,
+            "p": 64,
+            "step": 6.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 3.799999952316284,
+            "p": 67,
+            "step": 8.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 1.2999999523162842,
+            "p": 64,
+            "step": 14.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 6.0,
+            "p": 62,
+            "step": 18.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 2.5,
+            "p": 65,
+            "step": 36.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 4.699999809265137,
+            "p": 69,
+            "step": 40.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 67,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#769bf7",
+        "id": 1089,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Horizon 44",
+        "notes": [
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 57,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 0.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 16.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 59,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 62,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 67,
+            "step": 32.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 55,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 60,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 64,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          },
+          {
+            "ch": 1023,
+            "len": 14.5,
+            "p": 69,
+            "step": 48.0,
+            "v": 0.7799999713897705
+          }
+        ]
+      },
+      {
+        "color": "#ffd176",
+        "id": 1091,
+        "len": 16.0,
+        "minLen": 16.0,
+        "name": "Kite 44",
+        "notes": [
+          {
+            "ch": 1024,
+            "len": 1.600000023841858,
+            "p": 69,
+            "step": 2.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 3.200000047683716,
+            "p": 72,
+            "step": 4.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 5.199999809265137,
+            "p": 76,
+            "step": 8.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 3.4000000953674316,
+            "p": 74,
+            "step": 18.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 1.5,
+            "p": 71,
+            "step": 22.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 5.0,
+            "p": 67,
+            "step": 24.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 3.0,
+            "p": 64,
+            "step": 36.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 2.700000047683716,
+            "p": 67,
+            "step": 40.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 1.2999999523162842,
+            "p": 71,
+            "step": 46.0,
+            "v": 0.75
+          },
+          {
+            "ch": 1024,
+            "len": 6.5,
+            "p": 72,
+            "step": 48.0,
+            "v": 0.9100000262260437
+          },
+          {
+            "ch": 1024,
+            "len": 2.4000000953674316,
+            "p": 67,
+            "step": 58.0,
+            "v": 0.75
+          }
+        ]
+      }
+    ],
+    "scale": 1,
+    "sources": [
+      {
+        "ch": 2,
+        "color": "#d9678f",
+        "dur": 1.2,
+        "id": 1008,
+        "name": "Studio Snare",
+        "path": "lib:Standard/snare-studio.flac",
+        "peakDb": -1.0001518726348877,
+        "sr": 44100
+      },
+      {
+        "ch": 2,
+        "color": "#4f8ef7",
+        "dur": 0.9,
+        "id": 1010,
+        "name": "Studio Kick",
+        "path": "lib:Standard/kick-studio.flac",
+        "peakDb": -1.0001518726348877,
+        "sr": 44100
+      },
+      {
+        "ch": 2,
+        "color": "#e0a44a",
+        "dur": 0.5,
+        "id": 1012,
+        "name": "Studio Closed Hat",
+        "path": "lib:Standard/hat-studio-closed.flac",
+        "peakDb": -1.0001518726348877,
+        "sr": 44100
+      },
+      {
+        "ch": 2,
+        "color": "#5fbf8a",
+        "dur": 0.6629478458049887,
+        "id": 1014,
+        "name": "Shaker",
+        "path": "lib:Standard/shaker.flac",
+        "peakDb": -1.0001518726348877,
+        "sr": 44100
+      }
+    ],
+    "tracks": [
+      {
+        "arm": false,
+        "color": "#4f8ef7",
+        "h": 56.0,
+        "id": 1,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 1",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#e0a44a",
+        "h": 56.0,
+        "id": 2,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 2",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#7c8cf8",
+        "h": 56.0,
+        "id": 3,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 3",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#47b8a8",
+        "h": 56.0,
+        "id": 4,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 4",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#5fbf8a",
+        "h": 56.0,
+        "id": 5,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 5",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#d9678f",
+        "h": 56.0,
+        "id": 6,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 6",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 7,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 7",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 8,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 8",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 9,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 9",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 10,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 10",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 11,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 11",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 12,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 12",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 13,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 13",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 14,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 14",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 15,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 15",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 16,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 16",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 17,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 17",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 18,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 18",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 19,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 19",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 20,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 20",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 21,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 21",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 22,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 22",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 23,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 23",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 24,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 24",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 25,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 25",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 26,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 26",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 27,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 27",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 28,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 28",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 29,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 29",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 30,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 30",
+        "solo": false,
+        "vol": 0.7936999797821045
+      }
+    ],
+    "version": 10
+  },
+  "version": 2
+}

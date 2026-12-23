@@ -9,6 +9,7 @@ id = "demon_zoo_nouns"
 display_name = "Кто в вольере?"
 description = "Английские названия частей тела и мест в зоопарке: рога, когти, щупальца, вольеры и ограды."
 battle_path = "res://game_data/battle/levels/demon_zoo_nouns.tres"
+battle_music_path = "res://assets/audio/music/DemonZoo.ogg"
 reward_id = "demon_zoo_fang_cleaver"
 reward_path = "res://game_data/item/demon_zoo/fang_cleaver.tres"
 topic = ExtResource("topic")

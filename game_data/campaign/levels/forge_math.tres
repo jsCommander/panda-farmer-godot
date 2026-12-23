@@ -9,6 +9,7 @@ id = "forge_math"
 display_name = "Считаем в кузнице"
 description = "Умножение на десять и знакомые действия с числами."
 battle_path = "res://game_data/battle/levels/forge_math.tres"
+battle_music_path = "res://assets/audio/music/Forge.ogg"
 reward_id = "forge_helper"
 reward_path = "res://game_data/skill/forge/helper.tres"
 topic = ExtResource("topic")

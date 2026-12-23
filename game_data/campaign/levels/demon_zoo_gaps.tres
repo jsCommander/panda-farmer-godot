@@ -9,6 +9,7 @@ id = "demon_zoo_gaps"
 display_name = "Зоопарк: знакомые сочетания"
 description = "Описывай обитателей зоопарка короткими английскими сочетаниями."
 battle_path = "res://game_data/battle/levels/demon_zoo_gaps.tres"
+battle_music_path = "res://assets/audio/music/DemonZoo.ogg"
 reward_id = "demon_zoo_bone_crown"
 reward_path = "res://game_data/item/demon_zoo/bone_crown.tres"
 topic = ExtResource("topic")

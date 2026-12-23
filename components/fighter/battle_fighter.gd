@@ -25,10 +25,6 @@ const STATUS_TEXT: PackedScene = preload("res://components/ui/effects/ui_status_
 const SPRITE_EFFECT: PackedScene = preload("res://components/effects/sprite_effect.tscn")
 const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
 
-# --- Signals ---
-
-signal selected(slot: int)
-
 # --- Exports ---
 
 @export var idle_height: float = 5.0
@@ -37,28 +33,21 @@ signal selected(slot: int)
 # --- @onready ---
 
 @onready var visual: HitFlash = %Visual
-@onready var answer_button: Button = %AnswerButton
 @onready var health_display: HealthDisplay = %HealthDisplay
 @onready var health_anchor: Node2D = %HealthAnchor
-@onready var name_label: Label = %NameLabel
-@onready var clickable: ClickableTrait = %ClickableTrait
 @onready var overhead: Node2D = %Overhead
 @onready var status_effects: FighterStatus = %StatusEffects
 @onready var shadow: Polygon2D = %Shadow
 @onready var _ground_shadow_color: Color = shadow.color
-@onready var click_shape: CollisionShape2D = %ClickShape
 @onready var aura: FighterAura = %Aura
 
 # --- State ---
 
-var _panda_rig: PandaRig
 var home_position: Vector2
 var _data: EnemyData
 var _maximum_health: int = 1
 var _impact_offset: Vector2 = Vector2(0, -120)
 var _tint: Color = Color.WHITE
-var _slot: int = -1
-var _selectable: bool = false
 var _idle: Tween
 var _effect: Tween
 var _attack: Tween
@@ -76,27 +65,11 @@ var _defeated_pose: bool = false
 
 func _ready() -> void:
 	home_position = position
-	# Keep keyboard input, but never show Godot's automatic shortcut tooltip.
-	answer_button.shortcut_in_tooltip = false
-	answer_button.tooltip_text = ""
-	answer_button.pressed.connect(_on_selected)
-	clickable.clicked.connect(_on_selected)
-
-# --- Handlers ---
-
-func _on_selected() -> void:
-	if _selectable:
-		selected.emit(_slot)
 
 # --- Public ---
 
 static func boss_arrival_position(ground: Vector2) -> Vector2:
 	return ground + Vector2(0, -FRAMES[SizeKind.BOSS].y * 0.5)
-
-
-static func source_artwork_size(data: EnemyData, slot: int) -> Vector2i:
-	var kind: SizeKind = _size_kind(data, slot)
-	return Vector2i((FRAMES[kind] / ART_SCALES[kind]).round())
 
 
 func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
@@ -115,7 +88,6 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 		_aura_frame *= form_scale
 	_impact_offset = Vector2(0, -_frame.y * 0.5)
 	_tint = data.tint
-	_slot = slot
 	scale = Vector2.ONE
 	_resting_shadow_scale = SHADOW_SCALES[size_kind] * form_scale
 	_reset_ground_shadow()
@@ -124,8 +96,6 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
 	status_effects.scale = Vector2.ONE * STATUS_SCALE
 	_floating_text_count = 0
-	click_shape.position = _impact_offset
-	click_shape.scale = _frame / Vector2(280, 260)
 	position = home_position
 	modulate = Color.WHITE
 	visual.position = Vector2.ZERO
@@ -145,11 +115,7 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 		_fit_illustrated_shadow(false)
 	status_effects.clear()
 	show_statuses()
-	name_label.text = data.display_name if slot < 0 else ""
-	name_label.hide()
 	health_display.show()
-	answer_button.hide()
-	set_selectable(false)
 	show_health(data.max_health)
 	set_aura(data.aura)
 	if idle_height > 0.0:
@@ -166,7 +132,6 @@ func configure_player(stats: CharacterData) -> void:
 	_maximum_health = stats.max_health
 	_impact_offset = Vector2(0, -120)
 	_tint = Color.WHITE
-	_slot = -1
 	position = home_position
 	modulate = Color.WHITE
 	visual.modulate = Color.WHITE
@@ -184,17 +149,14 @@ func configure_player(stats: CharacterData) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	_panda_rig = preload("res://components/rigs/panda_rig.tscn").instantiate() as PandaRig
-	visual.add_child(_panda_rig)
-	visual.prepare(_panda_rig)
-	shadow.position = _panda_rig.transform * _panda_rig.standing_point() - Vector2(0.0, PLAYER_SHADOW_OVERLAP)
+	var panda_rig: PandaRig = preload("res://components/rigs/panda_rig.tscn").instantiate() as PandaRig
+	visual.add_child(panda_rig)
+	visual.prepare(panda_rig)
+	shadow.position = panda_rig.transform * panda_rig.standing_point() - Vector2(0.0, PLAYER_SHADOW_OVERLAP)
 	_illustrated_rig = null
 	status_effects.clear()
 	show_statuses()
-	name_label.hide()
-	answer_button.hide()
 	health_display.show()
-	set_selectable(false)
 	show_health(stats.max_health)
 	set_aura(null)
 	_idle = create_tween().set_loops()
@@ -203,27 +165,8 @@ func configure_player(stats: CharacterData) -> void:
 	_idle.tween_property(visual, "position:y", 0.0, 0.9)
 
 
-func set_selectable(enabled: bool) -> void:
-	_selectable = enabled and _slot >= 0 and _health > 0
-	answer_button.disabled = not _selectable
-	clickable.input_pickable = _selectable
-	if not _selectable:
-		answer_button.release_focus()
-
-
 func set_aura(data: AuraData) -> void:
 	aura.display(data, _aura_frame)
-
-
-func set_boss_target(enabled: bool) -> void:
-	shadow.visible = not enabled
-	if enabled and _idle != null:
-		_idle.kill()
-		visual.position = Vector2.ZERO
-
-
-func mark_answer(color: Color) -> void:
-	answer_button.modulate = color.lightened(0.35)
 
 
 func highlight_target(active: bool) -> void:
@@ -240,8 +183,6 @@ func show_health(current: int) -> void:
 	if current == 0:
 		aura.clear()
 		status_effects.hide()
-		set_selectable(false)
-		answer_button.hide()
 		if _idle != null:
 			_idle.kill()
 			visual.position = Vector2.ZERO
@@ -251,7 +192,6 @@ func show_defeated() -> void:
 	_cancel_effects()
 	show_health(0)
 	status_effects.clear()
-	name_label.hide()
 	show()
 
 
@@ -266,10 +206,6 @@ func effect_position() -> Vector2:
 	return position + _impact_offset * scale
 
 
-func show_stat_statuses(effects: Array[BattleStatusEffect]) -> void:
-	show_timed_statuses(effects)
-
-
 func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
 	if _health > 0:
 		status_effects.display_timed(effects)
@@ -279,10 +215,6 @@ func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
 
 func home_effect_position() -> Vector2:
 	return home_position + _impact_offset * scale
-
-
-func home_status_position() -> Vector2:
-	return home_position + overhead.position * scale
 
 
 func punch(duration: float) -> void:
@@ -298,12 +230,8 @@ func punch(duration: float) -> void:
 		_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
 
 
-func flash_visual() -> void:
-	visual.play()
-
-
 func impact(text: String, color: Color, duration: float, blocked: bool = false,
-		icon: Texture2D = null, hit: bool = false) -> void:
+		icon: Texture2D = null) -> void:
 	var data: StatusTextData = StatusTextData.new()
 	data.text = text
 	data.color = color
@@ -311,7 +239,7 @@ func impact(text: String, color: Color, duration: float, blocked: bool = false,
 	_show_floating_text(STATUS_TEXT, data)
 	if blocked:
 		_show_impact_icon(icon, duration)
-	_animate_fighter_reaction(color, duration, hit)
+	_animate_fighter_reaction(color, duration, false)
 
 
 func show_shield_absorption(duration: float) -> void:

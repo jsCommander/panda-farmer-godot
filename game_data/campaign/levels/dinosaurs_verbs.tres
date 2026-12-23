@@ -8,6 +8,7 @@ script = ExtResource("data")
 id = "dinosaurs_verbs"
 display_name = "Тренировка раптора"
 battle_path = "res://game_data/battle/levels/dinosaurs_verbs.tres"
+battle_music_path = "res://assets/audio/music/Dinosaurs.ogg"
 description = "Динозавры вылупляются, копают, бегают и отдыхают. Запоминай английские названия действий."
 topic = ExtResource("topic")
 reward_id = "dinosaurs_horn_helmet"

@@ -10,5 +10,6 @@ display_name = "Район: знакомые сочетания"
 description = "Описывай двор и его компанию короткими английскими сочетаниями."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/district_gaps.tres"
+battle_music_path = "res://assets/audio/music/District.ogg"
 reward_id = "district_ushanka"
 reward_path = "res://game_data/item/district/ushanka.tres"

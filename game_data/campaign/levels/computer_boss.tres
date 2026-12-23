@@ -8,6 +8,7 @@ id = "computer_boss"
 display_name = "Клод"
 description = "Техно-маг → Пробуждение → Демон ядра. Каждая волна начинается с четырьмя сабагентами; Клод в свой ход призывает новых на свободные места. Повторение всех шести тем острова."
 battle_path = "res://game_data/battle/levels/computer_boss.tres"
+battle_music_path = "res://assets/audio/music/Computer.ogg"
 reward_id = "computer_backup"
 reward_path = "res://game_data/skill/computer/backup.tres"
 is_boss = true

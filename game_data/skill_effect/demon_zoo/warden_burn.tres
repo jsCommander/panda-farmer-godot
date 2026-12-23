@@ -2,6 +2,8 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="texture"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic.wav" id="tick_audio"]
+
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_warden_burn"
@@ -18,4 +20,4 @@ particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")
 tick_scene = ExtResource("particles")
 tick_texture = ExtResource("texture")
-tick_sfx = 17
+tick_sfx = ExtResource("tick_audio")

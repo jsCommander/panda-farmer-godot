@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Роботы: знакомые сочетания"
 description = "Описывай роботов и детали короткими английскими сочетаниями."
 battle_path = "res://game_data/battle/levels/robots_gaps.tres"
+battle_music_path = "res://assets/audio/music/Robots.ogg"
 reward_id = "robots_grounded_helmet"
 reward_path = "res://game_data/item/robots/grounded_helmet.tres"
 id = "robots_gaps"

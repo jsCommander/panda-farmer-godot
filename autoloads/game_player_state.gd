@@ -92,7 +92,7 @@ func _on_item_purchase_requested(id: String, slot_id: String) -> void:
 	player.money = CampaignBalance.money_after_purchase(player.money, item.price)
 	campaign.owned_item_ids.append(id)
 	slot.item_id = id
-	AM.play_ui_sfx(Constants.Sfx.PURCHASE)
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit(true)
 
 
@@ -104,7 +104,7 @@ func _on_item_equip_requested(id: String, slot_id: String) -> void:
 	if slot == null or slot.kind != item.slot or slot.item_id == id:
 		return
 	slot.item_id = id
-	AM.play_ui_sfx(Constants.Sfx.EQUIP)
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit(true)
 
 
@@ -113,7 +113,7 @@ func _on_item_unequip_requested(slot_id: String) -> void:
 	if _loadout_locked() or slot == null or slot.item_id.is_empty():
 		return
 	slot.item_id = ""
-	AM.play_ui_sfx(Constants.Sfx.EQUIP)
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit(true)
 
 
@@ -125,7 +125,7 @@ func _on_skill_equip_requested(slot_id: String, id: String) -> void:
 	if slot == null:
 		return
 	slot.skill = skill
-	AM.play_ui_sfx(Constants.Sfx.EQUIP)
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit()
 
 
@@ -141,7 +141,7 @@ func _on_skill_purchase_requested(id: String, slot_id: String) -> void:
 	player.money = CampaignBalance.money_after_purchase(player.money, skill.price)
 	campaign.owned_skill_ids.append(id)
 	slot.skill = skill
-	AM.play_ui_sfx(Constants.Sfx.PURCHASE)
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit(true)
 
 

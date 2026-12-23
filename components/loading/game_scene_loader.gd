@@ -27,14 +27,43 @@ func _ready() -> void:
 
 # --- Public ---
 
-func load_map() -> void:
-	_start(Step.MAP, MAP_LOADING_TITLE, _read_map)
+func load_level(data: BaseGameData) -> void:
+	if data is MapData:
+		_start(Step.MAP, MAP_LOADING_TITLE, _read_map.bind(data))
+		return
+	assert(data is CampaignLevelData, "Pass a map or campaign lesson to the scene loader.")
+	var prepared: BattleLevelInit = _prepare_battle(data as CampaignLevelData)
+	_start(Step.BATTLE, "Читаем данные боя…", _read_battle.bind(prepared))
 
 
-func load_battle(level: CampaignLevelData, slots: Array[SkillSlotData]) -> void:
-	_start(Step.BATTLE, "Читаем данные боя…", _read_battle.bind(level, slots))
+static func direct_map(data: MapData) -> MapLevelInit:
+	var prepared: MapLevelInit = MapLevelInit.new()
+	prepared.scene = load(data.scene_path) as PackedScene
+	prepared.music = load(data.music_path) as AudioStream
+	return prepared
+
+
+static func direct_battle(level: CampaignLevelData) -> BattleLevelInit:
+	var prepared: BattleLevelInit = _prepare_battle(level)
+	prepared.content = level.load_battle()
+	assert(prepared.content != null, "Level '%s' needs loadable battle content." % level.id)
+	var skills: Array[SkillData] = BattleVisuals.equipped_skills(prepared.skill_slots)
+	prepared.visuals = BattleVisuals.load_all(BattleVisuals.paths_for(prepared.content.waves, skills))
+	prepared.scene = load(Constants.BATTLE_SCENE) as PackedScene
+	prepared.music = load(level.battle_music_path) as AudioStream
+	return prepared
 
 # --- Private ---
+
+static func _prepare_battle(level: CampaignLevelData) -> BattleLevelInit:
+	assert(level != null, "Assign campaign level data before preparing the battle.")
+	var profile: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
+	var prepared: BattleLevelInit = BattleLevelInit.new()
+	prepared.level = level
+	prepared.player_stats = profile.effective_stats
+	prepared.skill_slots = profile.player.skill_slots.duplicate()
+	return prepared
+
 
 func _start(step: Step, title: String, read: Callable) -> void:
 	assert(is_inside_tree() and not _loading, "Add the scene loader to the tree and run one load at a time.")
@@ -61,42 +90,46 @@ func _run(read: Callable) -> void:
 		finished.emit(result)
 
 
-func _read_map() -> Result:
+func _read_map(data: MapData) -> Result:
 	var paths: Array[String] = []
-	for dependency: String in ResourceLoader.get_dependencies(Constants.MAP_SCENE):
+	for dependency: String in ResourceLoader.get_dependencies(data.scene_path):
 		var path: String = dependency.get_slice("::", 0)
 		if path.begins_with("uid://") and not ResourceLoader.exists(path):
 			path = dependency.get_slice("::", 2)
 		paths.append(path)
-	paths.append(Constants.MAP_SCENE)
+	paths.append(data.scene_path)
+	paths.append(data.music_path)
 	var report: Callable = _report_progress.bind(MAP_LOADING_TITLE)
 	report.call(0, paths.size())
 	var resources: Array[Resource] = await _reader.load_paths(paths, "Map", report)
 	if resources.is_empty():
 		return Result.new(ERR_CANT_OPEN)
-	var scene: PackedScene = resources.back() as PackedScene
-	assert(scene != null, "The map path must point to a PackedScene.")
-	return Result.new(OK, scene)
+	var prepared: MapLevelInit = MapLevelInit.new()
+	prepared.scene = resources[-2] as PackedScene
+	prepared.music = resources[-1] as AudioStream
+	return Result.new(OK, prepared)
 
 
-func _read_battle(level: CampaignLevelData, slots: Array[SkillSlotData]) -> Result:
-	var content: BattleContent = await _read_battle_content(level)
-	if content == null or not is_inside_tree():
+func _read_battle(prepared: BattleLevelInit) -> Result:
+	prepared.content = await _read_battle_content(prepared.level)
+	if prepared.content == null or not is_inside_tree():
 		return Result.new(ERR_CANT_OPEN)
-	var groups: BattleVisuals.PathGroups = BattleVisuals.grouped_paths_for(content.waves,
-		BattleVisuals.equipped_skills(slots))
+	var groups: BattleVisuals.PathGroups = BattleVisuals.grouped_paths_for(prepared.content.waves,
+		BattleVisuals.equipped_skills(prepared.skill_slots))
 	var paths: Array[String] = [Constants.BATTLE_SCENE]
 	paths.append_array(groups.enemies)
 	var skills_start: int = paths.size()
 	paths.append_array(groups.player_skills)
+	paths.append(prepared.level.battle_music_path)
 	var report: Callable = _report_battle_progress.bind(skills_start)
 	report.call(0, paths.size())
-	var visuals: Array[Resource] = await _reader.load_paths(paths, "BattleVisuals/%s" % level.id, report)
-	if visuals.is_empty():
+	var assets: Array[Resource] = await _reader.load_paths(paths, "BattleAssets/%s" % prepared.level.id, report)
+	if assets.is_empty():
 		return Result.new(ERR_CANT_OPEN)
-	var scene: PackedScene = visuals.pop_front() as PackedScene
-	assert(scene != null, "The arena path must point to a PackedScene.")
-	return Result.new(OK, scene, content, visuals)
+	prepared.scene = assets.pop_front() as PackedScene
+	prepared.music = assets.pop_back() as AudioStream
+	prepared.visuals = assets
+	return Result.new(OK, prepared)
 
 
 func _read_battle_content(level: CampaignLevelData) -> BattleContent:
@@ -116,6 +149,8 @@ func _report_battle_progress(completed: int, total: int, skills_start: int) -> v
 		title = "Открываем бой…"
 	elif completed == 0:
 		title = "Готовим арену…"
+	elif completed == total - 1:
+		title = "Загружаем музыку…"
 	elif completed < skills_start:
 		title = "Загружаем графику врагов…"
 	else:
@@ -132,15 +167,10 @@ class Result extends RefCounted:
 	# --- State ---
 
 	var error: Error
-	var scene: PackedScene
-	var battle_content: BattleContent
-	var visuals: Array[Resource]
+	var level_init: LevelInit
 
 	# --- Lifecycle ---
 
-	func _init(load_error: Error, loaded_scene: PackedScene = null,
-			content: BattleContent = null, loaded_visuals: Array[Resource] = []) -> void:
+	func _init(load_error: Error, prepared: LevelInit = null) -> void:
 		error = load_error
-		scene = loaded_scene
-		battle_content = content
-		visuals = loaded_visuals
+		level_init = prepared

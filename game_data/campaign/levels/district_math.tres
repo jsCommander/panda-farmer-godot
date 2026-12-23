@@ -10,5 +10,6 @@ display_name = "Скидываемся на семки"
 description = "Умножай на три и повторяй на два в задачах про семки, монеты и голубей. Сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/district_math.tres"
+battle_music_path = "res://assets/audio/music/District.ogg"
 reward_id = "district_thermos_tea"
 reward_path = "res://game_data/skill/district/thermos_tea.tres"

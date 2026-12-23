@@ -8,6 +8,7 @@ id = "lab_boss"
 display_name = "Хинкалище"
 description = "Подопытный → Раздуло → Критическая масса. Три формы с охраной повторяют все шесть лабораторных тем."
 battle_path = "res://game_data/battle/levels/lab_boss.tres"
+battle_music_path = "res://assets/audio/music/Lab.ogg"
 is_boss = true
 reward_id = "lab_quarantine"
 reward_path = "res://game_data/skill/lab/emergency_press.tres"

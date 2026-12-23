@@ -9,6 +9,7 @@ id = "computer_adjectives"
 display_name = "Быстрый или медленный?"
 description = "Учи слова о проводных и беспроводных устройствах, надёжности и пустых папках."
 battle_path = "res://game_data/battle/levels/computer_adjectives.tres"
+battle_music_path = "res://assets/audio/music/Computer.ogg"
 reward_id = "computer_circuit_helmet"
 reward_path = "res://game_data/item/computer/circuit_helmet.tres"
 topic = ExtResource("topic")

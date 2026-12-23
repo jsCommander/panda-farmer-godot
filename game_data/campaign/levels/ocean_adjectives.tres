@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "В глубине"
 description = "Описываем океан: глубину, цвет и размеры его обитателей."
 battle_path = "res://game_data/battle/levels/ocean_adjectives.tres"
+battle_music_path = "res://assets/audio/music/Ocean.ogg"
 reward_id = "ocean_anchor_hammer"
 reward_path = "res://game_data/item/ocean/anchor_hammer.tres"
 id = "ocean_adjectives"

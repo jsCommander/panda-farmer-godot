@@ -9,6 +9,7 @@ id = "computer_gaps"
 display_name = "Компьютеры: знакомые сочетания"
 description = "Описывай устройства, детали и файлы короткими английскими сочетаниями."
 battle_path = "res://game_data/battle/levels/computer_gaps.tres"
+battle_music_path = "res://assets/audio/music/Computer.ogg"
 reward_id = "computer_claude_staff"
 reward_path = "res://game_data/item/computer/claude_staff.tres"
 topic = ExtResource("topic")

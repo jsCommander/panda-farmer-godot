@@ -9,6 +9,7 @@ id = "dunes_nouns"
 display_name = "Кто и что в пустыне?"
 description = "Названия мест, животных и растений пустыни."
 battle_path = "res://game_data/battle/levels/dunes_nouns.tres"
+battle_music_path = "res://assets/audio/music/Dunes.ogg"
 reward_id = "dunes_staff"
 reward_path = "res://game_data/item/dunes/staff.tres"
 topic = ExtResource("topic")

@@ -18,4 +18,3 @@ particle_scene = ExtResource("particles")
 particle_texture = ExtResource("texture")
 tick_scene = ExtResource("particles")
 tick_texture = ExtResource("texture")
-tick_sfx = 0

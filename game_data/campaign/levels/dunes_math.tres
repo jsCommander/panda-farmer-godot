@@ -9,6 +9,7 @@ id = "dunes_math"
 display_name = "Привал у оазиса"
 description = "Задачи о припасах или короткие описания пустыни — в зависимости от курса."
 battle_path = "res://game_data/battle/levels/dunes_math.tres"
+battle_music_path = "res://assets/audio/music/Dunes.ogg"
 topic = ExtResource("topic")
 reward_id = "dunes_oasis_sip"
 reward_path = "res://game_data/skill/dunes/oasis_sip.tres"

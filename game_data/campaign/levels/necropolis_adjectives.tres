@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Свет и тени"
 description = "Описываем башни и находки Некрополя: высокий, низкий, тяжёлый и лёгкий."
 battle_path = "res://game_data/battle/levels/necropolis_adjectives.tres"
+battle_music_path = "res://assets/audio/music/Necropolis.ogg"
 reward_id = "necropolis_soul_staff"
 reward_path = "res://game_data/item/necropolis/soul_staff.tres"
 id = "necropolis_adjectives"

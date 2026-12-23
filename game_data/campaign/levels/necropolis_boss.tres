@@ -7,6 +7,7 @@ script = ExtResource("level")
 display_name = "Владыка Некрополя"
 description = "Победи три формы хранителя душ и всех его помощников, повторяя слова Некрополя."
 battle_path = "res://game_data/battle/levels/necropolis_boss.tres"
+battle_music_path = "res://assets/audio/music/Necropolis.ogg"
 is_boss = true
 reward_id = "summoner_dark_power"
 reward_path = "res://game_data/skill/necropolis/dark_power.tres"

@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Подводная экспедиция"
 description = "Плаваем, ныряем, прячемся и помогаем: учим английские названия морских действий."
 battle_path = "res://game_data/battle/levels/ocean_verbs.tres"
+battle_music_path = "res://assets/audio/music/Ocean.ogg"
 reward_id = "summoner_crab"
 reward_path = "res://game_data/skill/ocean/crab.tres"
 id = "ocean_verbs"

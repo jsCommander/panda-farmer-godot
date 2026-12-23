@@ -20,13 +20,61 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Campaign progression", func() -> void:
+		await tests.it("loads only the selected battle theme and releases map music", func() -> void:
+			var lesson: CampaignLevelData = PD.campaign.level_by_id("forest_nouns")
+			var other: CampaignLevelData = PD.campaign.level_by_id("space_nouns")
+			await story.open_map()
+			var map_path: String = AM._active_music_player.stream.resource_path
+			tests.check(map_path == Constants.WORLD_MAP.music_path, "The map plays its configured theme")
+			tests.check(not ResourceLoader.has_cached(lesson.battle_music_path)
+				and not ResourceLoader.has_cached(other.battle_music_path), "Browsing the map does not load battle tracks")
+			await story.select_level("forest_nouns")
+			await story.play_selected()
+			tests.check(AM._active_music_player.playing
+				and AM._active_music_player.stream.resource_path == lesson.battle_music_path,
+				"The lesson plays its own theme")
+			await story.until(func() -> bool: return AM._standby_music_player.stream == null,
+				"Map music is released after fading out")
+			await story.until(func() -> bool: return not ResourceLoader.has_cached(map_path),
+				"The audio thread releases the previous scene's track")
+			if other.battle_music_path != lesson.battle_music_path:
+				tests.check(not ResourceLoader.has_cached(other.battle_music_path), "Unrelated themes stay unloaded")
+		)
+
+		await tests.it("keeps a special lesson theme on retry and releases it on return", func() -> void:
+			var lesson: CampaignLevelData = StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(1)])])
+			var path: String = PD.campaign.level_by_id("space_nouns").battle_music_path
+			lesson.battle_music_path = path
+			await story.start_battle(lesson)
+			tests.check(AM._active_music_player.stream.resource_path == path,
+				"A standalone lesson plays the track assigned to its data")
+			await story.answer()
+			var playback: AudioStreamPlayback = AM._active_music_player.get_stream_playback()
+			await story.click(story.result_dialog().retry_button)
+			await story.battle_idle()
+			tests.check(AM._active_music_player.get_stream_playback() == playback,
+				"Retry keeps the same playback without restarting the song")
+			playback = null
+			await story.answer()
+			await story.return_to_map()
+			tests.check(AM._active_music_player.stream.resource_path == Constants.WORLD_MAP.music_path,
+				"Returning restores map music")
+			await story.until(func() -> bool: return not ResourceLoader.has_cached(path),
+				"The battle theme leaves memory after returning to the map")
+		)
+
 		await tests.it("starts the selected unlocked lesson rather than the default", func() -> void:
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
+			var reward: SkillData = DR.level_by_id("forest_adjectives").reward as SkillData
+			PD.campaign.owned_skill_ids.append(reward.id)
 			story.refresh_player()
 			await story.open_map()
 			await story.select_level("forest_adjectives")
 			tests.check(story.map_ui.level_card.level_title.text == "Большие и маленькие", "Card describes the selected lesson")
-			tests.check(not story.map_ui.level_card.play_button.disabled, "Selected available lesson can be started")
+			tests.check(story.map_ui.level_card.play_button.is_visible_in_tree()
+				and not story.map_ui.level_card.play_button.disabled
+				and not story.map_ui.level_card.unlock_alert.visible,
+				"Selected available lesson can be started without a prerequisite warning")
 			tests.check(PD.selected_level_id == "forest_adjectives", "Selection is not silently replaced with the first level")
 			tests.check(story.marker("forest_adjectives").state == Constants.LevelState.UNLOCKED
 				and story.marker("forest_adjectives").accessibility_description == "Не пройден",
@@ -35,12 +83,11 @@ func _run() -> void:
 				and story.marker("forest_nouns").accessibility_description == "Пройден",
 				"Ordinary completion changes the marker to its green-rimmed result")
 			var goal: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
-			tests.check(goal.reward_name.text == DR.level_by_id("forest_adjectives").reward.display_name
+			tests.check(goal.reward_name.text == reward.display_name
 				and goal.artwork.material != LevelReward.CONCEALED
 				and goal.get_child_count() == 2 and not goal.requirement.visible
-				and not story.map_ui.level_card.best_result.visible
-				and not story.map_ui.level_card.unlock_alert.visible,
-				"An available lesson reveals the already-owned starting support and shows Play without a warning")
+				and not story.map_ui.level_card.best_result.visible,
+				"The unplayed lesson shows its already-owned reward without a lock or a trophy")
 			tests.check(goal.tooltip_text.is_empty() and story.map_ui.shop_button.tooltip_text.is_empty()
 				and story.map_ui.codex_button.tooltip_text.is_empty()
 				and story.map_ui.level_card.close_button.tooltip_text.is_empty(),
@@ -557,8 +604,8 @@ func _run() -> void:
 			tests.check(PD.campaign.pending_zone_reveal_ids == ["robots"] and not story.map_ui.actions.visible,
 				"An in-progress appearance is not acknowledged early")
 			await story.reset()
-			tests.check(not AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_CHARGE)
-				and not AM.get("_sfx_playing").values().has(Constants.Sfx.ISLAND_REVEAL),
+			tests.check(not AM.is_sfx_playing(Constants.Sfx.MAGIC)
+				and not AM.is_sfx_playing(Constants.Sfx.COMPLETE),
 				"Removing a map during its cinematic releases both island sounds")
 			PD.restore(pending_save)
 			await story.open_map()

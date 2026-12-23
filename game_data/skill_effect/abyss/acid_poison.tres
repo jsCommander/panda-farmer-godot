@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ticks"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="drop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic.wav" id="tick_audio"]
 
 [resource]
 script = ExtResource("data")
@@ -15,4 +16,4 @@ damage_multiplier = 0.7
 duration = 3
 tick_scene = ExtResource("ticks")
 tick_texture = ExtResource("drop")
-tick_sfx = 18
+tick_sfx = ExtResource("tick_audio")

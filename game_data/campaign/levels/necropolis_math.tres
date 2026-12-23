@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Счёт хранителя"
 description = "Считаем находки Некрополя: сложение и вычитание в пределах двадцати, умножение на два и пять."
 battle_path = "res://game_data/battle/levels/necropolis_math.tres"
+battle_music_path = "res://assets/audio/music/Necropolis.ogg"
 reward_id = "necropolis_spirit_crown"
 reward_path = "res://game_data/item/necropolis/spirit_crown.tres"
 id = "necropolis_math"

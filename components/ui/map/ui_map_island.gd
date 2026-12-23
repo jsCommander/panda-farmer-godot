@@ -156,7 +156,7 @@ func reveal() -> void:
 	_set_reveal_progress(0.0)
 	zone_name.hide()
 	set_process(true)
-	AM.play_sfx(Constants.Sfx.ISLAND_CHARGE)
+	AM.play_sfx(Constants.Sfx.MAGIC)
 	var anticipation: Tween = create_tween().set_parallel(true)
 	anticipation.tween_property(island_visual, "scale", Vector2.ONE * 0.92, 0.22).set_trans(Tween.TRANS_QUAD)
 	anticipation.tween_property(self, "_shake_strength", 5.04, 0.22)
@@ -165,8 +165,8 @@ func reveal() -> void:
 	rise.tween_property(island_visual, "scale", Vector2.ONE * 1.16, 0.95).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	rise.tween_property(self, "_shake_strength", 14.0, 0.95)
 	await rise.finished
-	AM.stop_sfx(Constants.Sfx.ISLAND_CHARGE)
-	AM.play_sfx(Constants.Sfx.ISLAND_REVEAL)
+	AM.stop_sfx(Constants.Sfx.MAGIC)
+	AM.play_sfx(Constants.Sfx.COMPLETE)
 	_show_reveal_particles()
 	var appearance: Tween = create_tween().set_parallel(true)
 	appearance.tween_method(_set_reveal_progress, 0.0, 1.0, 0.65).set_trans(Tween.TRANS_SINE)
@@ -211,5 +211,5 @@ func _show_reveal_particles() -> void:
 
 
 func _stop_reveal_sfx() -> void:
-	AM.stop_sfx(Constants.Sfx.ISLAND_CHARGE)
-	AM.stop_sfx(Constants.Sfx.ISLAND_REVEAL)
+	AM.stop_sfx(Constants.Sfx.MAGIC)
+	AM.stop_sfx(Constants.Sfx.COMPLETE)

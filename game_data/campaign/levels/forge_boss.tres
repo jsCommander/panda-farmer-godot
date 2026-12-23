@@ -8,6 +8,7 @@ id = "forge_boss"
 display_name = "Хозяйка горна"
 description = "Божья коровка раскрывает пылающую кузницу внутри себя и становится владычицей пламени. Повторение шести тем острова."
 battle_path = "res://game_data/battle/levels/forge_boss.tres"
+battle_music_path = "res://assets/audio/music/Forge.ogg"
 reward_id = "forge_firelord"
 reward_path = "res://game_data/skill/forge/firelord.tres"
 is_boss = true

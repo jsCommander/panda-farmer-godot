@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Пропавшие слова"
 description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
 battle_path = "res://game_data/battle/levels/forest_gaps.tres"
+battle_music_path = "res://assets/audio/music/Forest.ogg"
 reward_id = "mage_fireball"
 reward_path = "res://game_data/skill/forest/nettle_burst.tres"
 id = "forest_gaps"

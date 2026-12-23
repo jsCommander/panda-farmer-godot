@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Космодром"
 description = "Готовимся к путешествию: ракеты, планеты и названия небесных тел."
 battle_path = "res://game_data/battle/levels/space_nouns.tres"
+battle_music_path = "res://assets/audio/music/Orbit.ogg"
 reward_id = "space_meteor_hammer"
 reward_path = "res://game_data/item/space/meteor_hammer.tres"
 id = "space_nouns"

@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Кто что делает"
 description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
 battle_path = "res://game_data/battle/levels/forest_verbs.tres"
+battle_music_path = "res://assets/audio/music/Forest.ogg"
 reward_id = "warrior_blade_whirlwind"
 reward_path = "res://game_data/skill/forest/thorn_whirlwind.tres"
 id = "forest_verbs"

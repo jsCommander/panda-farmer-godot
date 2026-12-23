@@ -30,7 +30,10 @@ var _revealing_island: bool = false
 
 func _ready() -> void:
 	super._ready()
-	AM.play_map_music()
+	if level_init == null:
+		configure_level(GameSceneLoader.direct_map(Constants.WORLD_MAP))
+	assert(level_init is MapLevelInit, "WorldMap requires a prepared MapLevelInit.")
+	AM.play_music(level_init.music)
 	PD.ensure_library()
 	SB.level_requested.connect(_on_level_requested)
 	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
@@ -198,16 +201,12 @@ func _on_level_requested(id: String) -> void:
 	_leaving = true
 	camera.cancel_input()
 	var level: CampaignLevelData = PD.selected_level()
-	var slots: Array[SkillSlotData] = PD.player.skill_slots.duplicate()
 	var title: String = LearningText.level_title(level, PD.campaign.learning_topic(level))
-	var result: GameSceneLoader.Result = await open_loading(title, "Не удалось загрузить бой.",
-		func(loader: GameSceneLoader) -> void: loader.load_battle(level, slots))
-	if result == null:
+	var prepared: LevelInit = await open_loading(level, title, "Не удалось загрузить бой.")
+	if prepared == null:
 		return
-	var battle: BattleLevel = result.scene.instantiate() as BattleLevel
-	battle.configure_entry(level, PD.effective_stats, slots, result.battle_content, result.visuals)
 	_clear_selection()
-	get_tree().change_scene_to_node.call_deferred(battle)
+	open_level(prepared)
 
 # --- Public ---
 

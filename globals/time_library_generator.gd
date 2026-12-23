@@ -22,6 +22,7 @@ static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[Ca
 		hall.display_name = source.display_name
 		hall.is_boss = true
 		hall.battle_path = source.battle_path
+		hall.battle_music_path = keeper_template.battle_music_path
 		hall.battle_background_source_path = keeper_template.battle_path
 		hall.battle_builder = _scale_battle.bind(guardian, difficulty, false)
 		hall.enemy_health_multiplier = source.enemy_health_multiplier

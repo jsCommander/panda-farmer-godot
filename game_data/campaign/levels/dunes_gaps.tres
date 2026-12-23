@@ -9,6 +9,7 @@ id = "dunes_gaps"
 display_name = "Заметки путника"
 description = "Короткие описания и знакомые слова о пустыне."
 battle_path = "res://game_data/battle/levels/dunes_gaps.tres"
+battle_music_path = "res://assets/audio/music/Dunes.ogg"
 reward_id = "dunes_thorn_burst"
 reward_path = "res://game_data/skill/dunes/thorn_burst.tres"
 topic = ExtResource("topic")

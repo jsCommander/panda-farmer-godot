@@ -8,6 +8,7 @@ id = "dunes_boss"
 display_name = "Инопланетный маяк"
 description = "В песках оживает пирамида. Повторение всех шести тем острова."
 battle_path = "res://game_data/battle/levels/dunes_boss.tres"
+battle_music_path = "res://assets/audio/music/Dunes.ogg"
 reward_id = "dunes_beacon"
 reward_path = "res://game_data/skill/dunes/beacon.tres"
 is_boss = true

@@ -7,7 +7,7 @@ const DEV_CONSOLE: String = "res://components/ui/dialog_dev_console/ui_dialog_de
 const SAVE_TRANSFER: String = "res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.tscn"
 const SESSION_LOGS: String = "res://components/ui/dialog_session_logs/ui_dialog_session_logs.tscn"
 const LEARNING_LANGUAGE: String = "res://components/ui/dialog_learning_language/ui_dialog_learning_language.tscn"
-const SCENE_LOADING: PackedScene = preload("res://components/ui/dialog_scene_loading/ui_dialog_scene_loading.tscn")
+const SCENE_LOADING: String = "res://components/ui/dialog_scene_loading/ui_dialog_scene_loading.tscn"
 
 # --- Exports ---
 
@@ -28,6 +28,7 @@ const SCENE_LOADING: PackedScene = preload("res://components/ui/dialog_scene_loa
 
 var _quitting: bool = false
 var _previous_auto_accept_quit: bool = true
+var level_init: LevelInit
 
 
 # --- Lifecycle ---
@@ -63,6 +64,19 @@ func _on_scene_load_finished(result: GameSceneLoader.Result) -> void:
 
 # --- Public ---
 
+static func instantiate_level(prepared: LevelInit) -> BaseLevel:
+	assert(prepared != null and prepared.scene != null, "Load the scene before instantiating a level.")
+	var level: BaseLevel = prepared.scene.instantiate() as BaseLevel
+	assert(level != null, "A level scene must have a BaseLevel root.")
+	level.configure_level(prepared)
+	return level
+
+
+func configure_level(prepared: LevelInit) -> void:
+	assert(prepared != null and prepared.music != null, "Load the music before configuring a level.")
+	level_init = prepared
+
+
 func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
 	if _quitting or dialog_manager.is_open:
 		return {}
@@ -72,28 +86,31 @@ func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
 	return result
 
 
-func open_loading(title: String, failure_message: String, request_load: Callable) -> GameSceneLoader.Result:
+func open_loading(data: BaseGameData, title: String, failure_message: String) -> LevelInit:
 	if _quitting or dialog_manager.is_open:
 		return null
 	var loader: GameSceneLoader = GameSceneLoader.new()
 	loader.finished.connect(_on_scene_load_finished)
-	var response: Dictionary = await dialog_manager.open_dialog(SCENE_LOADING, {
+	var response: Dictionary = await dialog_manager.open_dialog(load(SCENE_LOADING) as PackedScene, {
 		"title": title,
 		"failure_message": failure_message + " Игра закроется.",
 		"loader": loader,
-		"request_load": request_load.bind(loader),
+		"level": data,
 	}, true)
 	if _quitting:
 		get_tree().paused = true
 		return null
-	return response["result"] as GameSceneLoader.Result
+	return response["level_init"] as LevelInit
 
 
 func open_map() -> void:
-	var result: GameSceneLoader.Result = await open_loading("Карта", "Не удалось загрузить карту.",
-		func(loader: GameSceneLoader) -> void: loader.load_map())
-	if result != null:
-		get_tree().change_scene_to_packed.call_deferred(result.scene)
+	var prepared: LevelInit = await open_loading(Constants.WORLD_MAP, "Карта", "Не удалось загрузить карту.")
+	if prepared != null:
+		open_level(prepared)
+
+
+func open_level(prepared: LevelInit) -> void:
+	get_tree().change_scene_to_node.call_deferred(instantiate_level(prepared))
 
 
 func open_dev_console() -> void:

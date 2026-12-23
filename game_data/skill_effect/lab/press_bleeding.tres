@@ -19,4 +19,3 @@ modifier_sign = -1
 damage_symbol = 5
 tick_scene = ExtResource("progression_particles")
 tick_texture = ExtResource("progression_texture")
-tick_sfx = 0

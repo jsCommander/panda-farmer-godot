@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xhi0fcvllhkg"]
 
-[ext_resource type="Texture2D" uid="uid://fvlt8a4nn4ex" path="res://assets/battle/arena.svg" id="background"]
+[ext_resource type="Texture2D" uid="uid://ovynx6txmpat" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_nouns.tres" id="data"]
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
@@ -29,48 +29,43 @@ in_battle = true
 
 [node name="Background" type="Sprite2D" parent="." index="0" unique_id=805931442]
 unique_name_in_owner = true
+scale = Vector2(1.25, 1.25)
 texture = ExtResource("background")
 centered = false
 
 [node name="Arena" type="Node2D" parent="." index="1" unique_id=739176116]
 unique_name_in_owner = true
 
-[node name="BossBody" type="Sprite2D" parent="Arena" index="0" unique_id=866094621]
-unique_name_in_owner = true
-visible = false
-position = Vector2(1300, 690)
-scale = Vector2(0.75, 0.75)
-
-[node name="Player" parent="Arena" index="1" unique_id=1779700222 instance=ExtResource("fighter")]
+[node name="Player" parent="Arena" index="0" unique_id=1779700222 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(345, 720)
 scale = Vector2(0.68, 0.68)
 
-[node name="Enemy1" parent="Arena" index="2" unique_id=808748217 instance=ExtResource("fighter")]
+[node name="Enemy1" parent="Arena" index="1" unique_id=808748217 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(950, 630)
 
-[node name="Enemy2" parent="Arena" index="3" unique_id=858755657 instance=ExtResource("fighter")]
+[node name="Enemy2" parent="Arena" index="2" unique_id=858755657 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(950, 1000)
 
-[node name="Enemy3" parent="Arena" index="4" unique_id=1577880148 instance=ExtResource("fighter")]
+[node name="Enemy3" parent="Arena" index="3" unique_id=1577880148 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(1300, 630)
 
-[node name="Enemy4" parent="Arena" index="5" unique_id=534442725 instance=ExtResource("fighter")]
+[node name="Enemy4" parent="Arena" index="4" unique_id=534442725 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(1300, 1000)
 
-[node name="Enemy5" parent="Arena" index="6" unique_id=1117840263 instance=ExtResource("fighter")]
+[node name="Enemy5" parent="Arena" index="5" unique_id=1117840263 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(1650, 630)
 
-[node name="Enemy6" parent="Arena" index="7" unique_id=1504182277 instance=ExtResource("fighter")]
+[node name="Enemy6" parent="Arena" index="6" unique_id=1504182277 instance=ExtResource("fighter")]
 unique_name_in_owner = true
 position = Vector2(1650, 1000)
 
-[node name="HitStop" parent="Arena" index="8" instance=ExtResource("hit_stop")]
+[node name="HitStop" parent="Arena" index="7" instance=ExtResource("hit_stop")]
 unique_name_in_owner = true
 
 [node name="Pet" parent="Arena" instance=ExtResource("fighter")]

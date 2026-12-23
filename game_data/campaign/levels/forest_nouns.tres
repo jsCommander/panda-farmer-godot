@@ -9,6 +9,7 @@ display_name = "Лесная тропинка"
 description = "Знакомимся с лесом: деревья, животные и первые английские слова."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/forest_nouns.tres"
+battle_music_path = "res://assets/audio/music/Forest.ogg"
 reward_id = "rootbreaker"
 reward_path = "res://game_data/item/forest/rootbreaker.tres"
 id = "forest_nouns"

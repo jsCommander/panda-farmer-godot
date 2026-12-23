@@ -8,6 +8,7 @@ id = "district_boss"
 display_name = "Хозяин района"
 description = "Сначала спортивка, потом голый торс, а напоследок — золотая аура. Победи три формы хозяина и его компанию, повторяя все темы Района."
 battle_path = "res://game_data/battle/levels/district_boss.tres"
+battle_music_path = "res://assets/audio/music/District.ogg"
 is_boss = true
 reward_id = "district_turning_punch"
 reward_path = "res://game_data/skill/district/bat_swing.tres"

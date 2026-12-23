@@ -9,6 +9,7 @@ id = "lab_nouns"
 display_name = "Что в лаборатории?"
 description = "Знакомство с приборами, образцами и средствами защиты. Подопытный обед уже покинул контейнеры."
 battle_path = "res://game_data/battle/levels/lab_nouns.tres"
+battle_music_path = "res://assets/audio/music/Lab.ogg"
 topic = ExtResource("topic")
 reward_id = "lab_sample_tongs"
 reward_path = "res://game_data/item/lab/sample_tongs.tres"

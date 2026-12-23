@@ -1,0 +1,6074 @@
+{
+  "format": "wave-project",
+  "project": {
+    "automations": [],
+    "bpm": 104,
+    "channels": [
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1018,
+        "insert": 1,
+        "kind": "sample",
+        "mute": false,
+        "name": "Kick",
+        "pan": 0.0,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1008,
+        "vol": 0.7649999856948853
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1019,
+        "insert": 1,
+        "kind": "sample",
+        "mute": false,
+        "name": "Snare",
+        "pan": 0.0,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1009,
+        "vol": 0.7440000176429749
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1020,
+        "insert": 1,
+        "kind": "sample",
+        "mute": false,
+        "name": "Closed",
+        "pan": 0.0,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1010,
+        "vol": 0.8899999856948853
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1021,
+        "insert": 1,
+        "kind": "sample",
+        "mute": false,
+        "name": "Open",
+        "pan": 0.0,
+        "root": 60,
+        "sampler": {
+          "attack": 0.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": false,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 20.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1011,
+        "vol": 0.8799999952316284
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1022,
+        "insert": 2,
+        "kind": "sample",
+        "mute": false,
+        "name": "Low",
+        "pan": 0.0,
+        "root": 45,
+        "sampler": {
+          "attack": 2.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": true,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 28.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1012,
+        "vol": 0.75
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1023,
+        "insert": 3,
+        "kind": "sample",
+        "mute": false,
+        "name": "Chop",
+        "pan": 0.0,
+        "root": 62,
+        "sampler": {
+          "attack": 2.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": true,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 24.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1013,
+        "vol": 0.663
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1024,
+        "insert": 4,
+        "kind": "sample",
+        "mute": false,
+        "name": "Air",
+        "pan": 0.0,
+        "root": 57,
+        "sampler": {
+          "attack": 2.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": true,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 115.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1014,
+        "vol": 0.5649999976158142
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1025,
+        "insert": 5,
+        "kind": "sample",
+        "mute": false,
+        "name": "Pearl",
+        "pan": 0.0,
+        "root": 69,
+        "sampler": {
+          "attack": 2.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": true,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 90,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1015,
+        "vol": 0.7429999709129333
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1026,
+        "insert": 5,
+        "kind": "sample",
+        "mute": false,
+        "name": "Brass",
+        "pan": 0.0,
+        "root": 69,
+        "sampler": {
+          "attack": 2.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": true,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 31.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1016,
+        "vol": 0.7429999709129333
+      },
+      {
+        "color": "#4f8ef7",
+        "func": {
+          "arp": {
+            "gate": 0.5,
+            "mode": 0,
+            "range": 1,
+            "rate": 6
+          },
+          "echo": {
+            "fade": 0.5,
+            "on": false,
+            "rate": 5,
+            "times": 3
+          },
+          "glide": 0.0,
+          "keyHi": 127,
+          "keyLo": 0,
+          "mono": false,
+          "swing": 0.0
+        },
+        "id": 1027,
+        "insert": 5,
+        "kind": "sample",
+        "mute": false,
+        "name": "Star",
+        "pan": 0.0,
+        "root": 69,
+        "sampler": {
+          "attack": 2.0,
+          "attackTension": 0.0,
+          "cut": 0,
+          "cutoff": 20000.0,
+          "decay": 0.0,
+          "decayTension": 0.0,
+          "delay": 0.0,
+          "end": 1.0,
+          "env": true,
+          "fadeInMs": 0.0,
+          "fadeOutMs": 0.0,
+          "filterEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "filterLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "filterType": 0,
+          "fine": 0.0,
+          "hold": 0.0,
+          "keepPitch": false,
+          "length": 0.0,
+          "loopEnd": 1.0,
+          "loopMode": 0,
+          "loopStart": 0.0,
+          "loopXfadeMs": 0.0,
+          "norm": false,
+          "panEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "panLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "pitchEnv": {
+            "amount": 0.5,
+            "attack": 0.0,
+            "decay": 300.0,
+            "hold": 0.0,
+            "on": false,
+            "release": 100.0,
+            "sustain": 0.0
+          },
+          "pitchLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          },
+          "polarity": false,
+          "release": 31.0,
+          "releaseTension": 0.0,
+          "res": 0.0,
+          "reverse": false,
+          "semi": 0,
+          "start": 0.0,
+          "sustain": 1.0,
+          "swapStereo": false,
+          "volLfo": {
+            "amount": 0.5,
+            "delayMs": 0.0,
+            "on": false,
+            "rate": 4,
+            "shape": 0
+          }
+        },
+        "solo": false,
+        "source": 1017,
+        "vol": 0.7429999709129333
+      }
+    ],
+    "clips": [
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1169,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 0,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1170,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1166,
+        "rev": false,
+        "start": 0,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1171,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1167,
+        "rev": false,
+        "start": 0,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1172,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1168,
+        "rev": false,
+        "start": 0,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1176,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 8,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1177,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1173,
+        "rev": false,
+        "start": 8,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1178,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1174,
+        "rev": false,
+        "start": 8,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1179,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1175,
+        "rev": false,
+        "start": 8,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1183,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 16,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1184,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1180,
+        "rev": false,
+        "start": 16,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1185,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1181,
+        "rev": false,
+        "start": 16,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1186,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1182,
+        "rev": false,
+        "start": 16,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1190,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 24,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1191,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1187,
+        "rev": false,
+        "start": 24,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1192,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1188,
+        "rev": false,
+        "start": 24,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1193,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1189,
+        "rev": false,
+        "start": 24,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1194,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 32,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1195,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1166,
+        "rev": false,
+        "start": 32,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1196,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1167,
+        "rev": false,
+        "start": 32,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1197,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1168,
+        "rev": false,
+        "start": 32,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1198,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 40,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1199,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1173,
+        "rev": false,
+        "start": 40,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1200,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1174,
+        "rev": false,
+        "start": 40,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1201,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1175,
+        "rev": false,
+        "start": 40,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1205,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 48,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1206,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1202,
+        "rev": false,
+        "start": 48,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1207,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1203,
+        "rev": false,
+        "start": 48,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1208,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1204,
+        "rev": false,
+        "start": 48,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1212,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 56,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1213,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1209,
+        "rev": false,
+        "start": 56,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1214,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1210,
+        "rev": false,
+        "start": 56,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1215,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1211,
+        "rev": false,
+        "start": 56,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1216,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 64,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1217,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1202,
+        "rev": false,
+        "start": 64,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1218,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1203,
+        "rev": false,
+        "start": 64,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1219,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1204,
+        "rev": false,
+        "start": 64,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1221,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 72,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1222,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1209,
+        "rev": false,
+        "start": 72,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1223,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1210,
+        "rev": false,
+        "start": 72,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1224,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1220,
+        "rev": false,
+        "start": 72,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1225,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 80,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1226,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1180,
+        "rev": false,
+        "start": 80,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1227,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1181,
+        "rev": false,
+        "start": 80,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1228,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1182,
+        "rev": false,
+        "start": 80,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1229,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 88,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1230,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1187,
+        "rev": false,
+        "start": 88,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1231,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1188,
+        "rev": false,
+        "start": 88,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1232,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1189,
+        "rev": false,
+        "start": 88,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1233,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 96,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1234,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1166,
+        "rev": false,
+        "start": 96,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1235,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1167,
+        "rev": false,
+        "start": 96,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1236,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1168,
+        "rev": false,
+        "start": 96,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1237,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 104,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1238,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1173,
+        "rev": false,
+        "start": 104,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1239,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1174,
+        "rev": false,
+        "start": 104,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1240,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1175,
+        "rev": false,
+        "start": 104,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1241,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 112,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1242,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1180,
+        "rev": false,
+        "start": 112,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1243,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1181,
+        "rev": false,
+        "start": 112,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1244,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1182,
+        "rev": false,
+        "start": 112,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1245,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 120,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1246,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1187,
+        "rev": false,
+        "start": 120,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1247,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1188,
+        "rev": false,
+        "start": 120,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1248,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1189,
+        "rev": false,
+        "start": 120,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1249,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 128,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1250,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1202,
+        "rev": false,
+        "start": 128,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1251,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1203,
+        "rev": false,
+        "start": 128,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1252,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1204,
+        "rev": false,
+        "start": 128,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1253,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 136,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1254,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1209,
+        "rev": false,
+        "start": 136,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1255,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1210,
+        "rev": false,
+        "start": 136,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1256,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1211,
+        "rev": false,
+        "start": 136,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1257,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 144,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1258,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1202,
+        "rev": false,
+        "start": 144,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1259,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1203,
+        "rev": false,
+        "start": 144,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1260,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1204,
+        "rev": false,
+        "start": 144,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1261,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 152,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1262,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1209,
+        "rev": false,
+        "start": 152,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1263,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1210,
+        "rev": false,
+        "start": 152,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1264,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1220,
+        "rev": false,
+        "start": 152,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1265,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 160,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1266,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1166,
+        "rev": false,
+        "start": 160,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1267,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1167,
+        "rev": false,
+        "start": 160,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1268,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1168,
+        "rev": false,
+        "start": 160,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1270,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 168,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1271,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1173,
+        "rev": false,
+        "start": 168,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1272,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1174,
+        "rev": false,
+        "start": 168,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1273,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1269,
+        "rev": false,
+        "start": 168,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1274,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1,
+        "rev": false,
+        "start": 176,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1275,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1166,
+        "rev": false,
+        "start": 176,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1276,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1167,
+        "rev": false,
+        "start": 176,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1277,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1168,
+        "rev": false,
+        "start": 176,
+        "track": 4
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1278,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1049,
+        "rev": false,
+        "start": 184,
+        "track": 0
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1279,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1173,
+        "rev": false,
+        "start": 184,
+        "track": 1
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1280,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1174,
+        "rev": false,
+        "start": 184,
+        "track": 2
+      },
+      {
+        "fadeIn": 0.0,
+        "fadeOut": 0.0,
+        "gain": 0.0,
+        "id": 1281,
+        "kind": "pat",
+        "len": 8.0,
+        "muted": false,
+        "norm": false,
+        "offset": 0.0,
+        "pan": 0.0,
+        "ref": 1175,
+        "rev": false,
+        "start": 184,
+        "track": 4
+      }
+    ],
+    "comps": [],
+    "inserts": [
+      {
+        "color": "#d5dae2",
+        "fx": [
+          {
+            "bypass": false,
+            "id": 900,
+            "mix": 1.0,
+            "params": {
+              "auto": 1.0,
+              "ceil": -1.0,
+              "gain": 0.0,
+              "link": 100.0,
+              "look": 3.0,
+              "out": 0.0,
+              "rel": 80.0
+            },
+            "preset": 0,
+            "type": "limit"
+          }
+        ],
+        "id": 0,
+        "muted": false,
+        "name": "Master",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#4f8ef7",
+        "fx": [],
+        "id": 1,
+        "muted": false,
+        "name": "Kick",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#e0a44a",
+        "fx": [],
+        "id": 2,
+        "muted": false,
+        "name": "Clap",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#7c8cf8",
+        "fx": [
+          {
+            "bypass": false,
+            "id": 1028,
+            "mix": 1.0,
+            "params": {
+              "hi": 5400.0,
+              "mix": 7.0,
+              "pre": 26.0,
+              "size": 1.15
+            },
+            "preset": null,
+            "type": "reverb"
+          }
+        ],
+        "id": 3,
+        "muted": false,
+        "name": "Hat",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#47b8a8",
+        "fx": [],
+        "id": 4,
+        "muted": false,
+        "name": "Snare",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#5fbf8a",
+        "fx": [
+          {
+            "bypass": false,
+            "id": 1029,
+            "mix": 1.0,
+            "params": {
+              "hi": 5400.0,
+              "mix": 17,
+              "pre": 26.0,
+              "size": 1.15
+            },
+            "preset": null,
+            "type": "reverb"
+          }
+        ],
+        "id": 5,
+        "muted": false,
+        "name": "Insert 5",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#d9678f",
+        "fx": [],
+        "id": 6,
+        "muted": false,
+        "name": "Insert 6",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#8b93a1",
+        "fx": [],
+        "id": 7,
+        "muted": false,
+        "name": "Insert 7",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      },
+      {
+        "color": "#8b93a1",
+        "fx": [],
+        "id": 8,
+        "muted": false,
+        "name": "Insert 8",
+        "pan": 0.0,
+        "solo": false,
+        "vol": 0.7936999797821045,
+        "width": 1.0
+      }
+    ],
+    "key": null,
+    "loop": {
+      "a": 0.0,
+      "b": 192
+    },
+    "nextId": 1282,
+    "notebook": {
+      "pages": []
+    },
+    "patterns": [
+      {
+        "color": "#cd6e81",
+        "id": 1,
+        "len": 8.0,
+        "minLen": 8.0,
+        "name": "Beat1",
+        "notes": [
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 0.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 0.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 2.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 3.0399999618530273,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 4.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 4.025000095367432,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 4.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 6.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 8.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 8.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 10.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 11.039999961853027,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 12.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 12.024999618530273,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 12.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 14.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 16.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 16.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 18.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 19.040000915527344,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 20.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 20.024999618530273,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 20.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 22.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 24.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 24.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 26.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 27.040000915527344,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 28.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 28.024999618530273,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 28.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 30.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          }
+        ]
+      },
+      {
+        "color": "#cd6e81",
+        "id": 1049,
+        "len": 8.0,
+        "minLen": 8.0,
+        "name": "Beat4",
+        "notes": [
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 0.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 0.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 2.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 3.0399999618530273,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 4.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 4.025000095367432,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 4.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 6.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 8.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 8.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 10.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 11.039999961853027,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 12.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 12.024999618530273,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 12.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 14.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 16.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 16.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 18.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 19.040000915527344,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 20.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 20.024999618530273,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 20.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 22.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 24.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 24.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 26.0,
+            "trig": true,
+            "v": 0.9752000176906587
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 27.040000915527344,
+            "trig": true,
+            "v": 0.47999998927116394
+          },
+          {
+            "ch": 1018,
+            "len": 4.0,
+            "p": 60,
+            "step": 28.0,
+            "trig": true,
+            "v": 0.99
+          },
+          {
+            "ch": 1019,
+            "len": 3.0,
+            "p": 60,
+            "step": 28.024999618530273,
+            "trig": true,
+            "v": 0.9399999976158142
+          },
+          {
+            "ch": 1020,
+            "len": 1.0,
+            "p": 60,
+            "step": 28.0,
+            "trig": true,
+            "v": 0.5899999737739563
+          },
+          {
+            "ch": 1021,
+            "len": 2.0,
+            "p": 60,
+            "step": 30.0,
+            "trig": true,
+            "v": 0.8480000126361847
+          },
+          {
+            "ch": 1019,
+            "len": 1.0,
+            "p": 60,
+            "step": 29.0,
+            "trig": true,
+            "v": 0.4399999976158142
+          },
+          {
+            "ch": 1019,
+            "len": 1.0,
+            "p": 60,
+            "step": 30.0,
+            "trig": true,
+            "v": 0.6800000071525574
+          },
+          {
+            "ch": 1019,
+            "len": 1.0,
+            "p": 60,
+            "step": 31.0,
+            "trig": true,
+            "v": 0.8299999833106995
+          }
+        ]
+      },
+      {
+        "id": 1166,
+        "name": "Bass A1 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 43,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 43,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 43,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 43,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#719dae"
+      },
+      {
+        "id": 1167,
+        "name": "Chords A1 end",
+        "notes": [
+          {
+            "step": 2,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#caa032"
+      },
+      {
+        "id": 1168,
+        "name": "Pearl A1 end",
+        "notes": [
+          {
+            "step": 2,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 86,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 85,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 71,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 71,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 67,
+            "len": 3.64,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1173,
+        "name": "Bass A2 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 35,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 35,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 35,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 35,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 45,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 45,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 45,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 45,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#719dae"
+      },
+      {
+        "id": 1174,
+        "name": "Chords A2 end",
+        "notes": [
+          {
+            "step": 2,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#caa032"
+      },
+      {
+        "id": 1175,
+        "name": "Pearl A2 end",
+        "notes": [
+          {
+            "step": 2,
+            "p": 71,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 83,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 73,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 76,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 73,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 81,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 79,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 76,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1180,
+        "name": "Bass B1 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 40,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 40,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 40,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 40,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 45,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 45,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 45,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 45,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#719dae"
+      },
+      {
+        "id": 1181,
+        "name": "Chords B1 end",
+        "notes": [
+          {
+            "step": 2,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#caa032"
+      },
+      {
+        "id": 1182,
+        "name": "Pearl B1 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 71,
+            "len": 2.73,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 67,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 64,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 67,
+            "len": 5.46,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 73,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 76,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 79,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 81,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 76,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1187,
+        "name": "Bass B2 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#719dae"
+      },
+      {
+        "id": 1188,
+        "name": "Chords B2 end",
+        "notes": [
+          {
+            "step": 2,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#caa032"
+      },
+      {
+        "id": 1189,
+        "name": "Pearl B2 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 69,
+            "len": 2.73,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 66,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 62,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 66,
+            "len": 5.46,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 66,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 69,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 73,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 62,
+            "len": 2.73,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 27,
+            "p": 64,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 66,
+            "len": 1.82,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1202,
+        "name": "Bass C1",
+        "notes": [
+          {
+            "step": 0,
+            "p": 43,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 43,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 43,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 43,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 35,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 35,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 35,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 35,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#719dae"
+      },
+      {
+        "id": 1203,
+        "name": "Chords C1",
+        "notes": [
+          {
+            "step": 2,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 55,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 59,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#caa032"
+      },
+      {
+        "id": 1204,
+        "name": "Pearl C1",
+        "notes": [
+          {
+            "step": 0,
+            "p": 79,
+            "len": 4.55,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 71,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 71,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 74,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 73,
+            "len": 1.82,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 71,
+            "len": 1.82,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1209,
+        "name": "Bass C2",
+        "notes": [
+          {
+            "step": 0,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 38,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 38,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 45,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 45,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 45,
+            "len": 2.95,
+            "v": 0.97,
+            "ch": 1022,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 45,
+            "len": 2.55,
+            "v": 0.78,
+            "ch": 1022,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#719dae"
+      },
+      {
+        "id": 1210,
+        "name": "Chords C2",
+        "notes": [
+          {
+            "step": 2,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 2,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 62,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 54,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 26,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.86,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 57,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 61,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          },
+          {
+            "step": 30,
+            "p": 64,
+            "len": 1.85,
+            "v": 0.78,
+            "ch": 1023,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#caa032"
+      },
+      {
+        "id": 1211,
+        "name": "Pearl C2",
+        "notes": [
+          {
+            "step": 0,
+            "p": 86,
+            "len": 4.55,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 85,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 78,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 76,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 73,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 69,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 69,
+            "len": 2.73,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 27,
+            "p": 71,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 73,
+            "len": 1.82,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1220,
+        "name": "Pearl C2 end",
+        "notes": [
+          {
+            "step": 0,
+            "p": 86,
+            "len": 4.55,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 85,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 10,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 78,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 76,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 18,
+            "p": 73,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 69,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 76,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      },
+      {
+        "id": 1269,
+        "name": "Pearl A2",
+        "notes": [
+          {
+            "step": 2,
+            "p": 71,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 4,
+            "p": 74,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 6,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 8,
+            "p": 83,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 12,
+            "p": 81,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 14,
+            "p": 78,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 16,
+            "p": 73,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 20,
+            "p": 76,
+            "len": 0.91,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 22,
+            "p": 73,
+            "len": 0.91,
+            "v": 0.85,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 24,
+            "p": 73,
+            "len": 3.64,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          },
+          {
+            "step": 28,
+            "p": 76,
+            "len": 1.82,
+            "v": 0.95,
+            "ch": 1025,
+            "trig": false
+          }
+        ],
+        "minLen": 8,
+        "len": 8,
+        "color": "#23b1a3"
+      }
+    ],
+    "scale": 1,
+    "sources": [
+      {
+        "ch": 1,
+        "color": "#e0a44a",
+        "dur": 0.43,
+        "id": 1008,
+        "name": "Kick",
+        "path": "5-Kick.wav",
+        "peakDb": -3.349822521209717,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#9a8cf0",
+        "dur": 0.43,
+        "id": 1009,
+        "name": "Snare",
+        "path": "6-Snare.wav",
+        "peakDb": -7.130945205688477,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#d9678f",
+        "dur": 0.43,
+        "id": 1010,
+        "name": "Closed",
+        "path": "7-Closed.wav",
+        "peakDb": -12.041200637817383,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#5aa9e6",
+        "dur": 0.43,
+        "id": 1011,
+        "name": "Open",
+        "path": "8-Open.wav",
+        "peakDb": -11.535082817077637,
+        "sr": 48000
+      },
+      {
+        "ch": 1,
+        "color": "#69c3d6",
+        "dur": 2.0,
+        "id": 1012,
+        "name": "Low",
+        "path": "9-Low.wav",
+        "peakDb": -10.603561401367188,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#47b8a8",
+        "dur": 2.0,
+        "id": 1013,
+        "name": "Chop",
+        "path": "10-Chop.wav",
+        "peakDb": -5.072060585021973,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#5fbf8a",
+        "dur": 2.0,
+        "id": 1014,
+        "name": "Air",
+        "path": "11-Air.wav",
+        "peakDb": -11.545467376708984,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#7c8cf8",
+        "dur": 2.0,
+        "id": 1015,
+        "name": "OceanLead",
+        "path": "OceanLead.wav",
+        "peakDb": -6.788490072774415,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#e0a44a",
+        "dur": 2.0,
+        "id": 1016,
+        "name": "Brass",
+        "path": "13-Brass.wav",
+        "peakDb": -4.016521453857422,
+        "sr": 48000
+      },
+      {
+        "ch": 2,
+        "color": "#9a8cf0",
+        "dur": 2.0,
+        "id": 1017,
+        "name": "Star",
+        "path": "14-Star.wav",
+        "peakDb": -2.887563467025757,
+        "sr": 48000
+      }
+    ],
+    "tracks": [
+      {
+        "arm": false,
+        "color": "#4f8ef7",
+        "h": 56.0,
+        "id": 1,
+        "insert": 0,
+        "muted": false,
+        "name": "Beat",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#e0a44a",
+        "h": 56.0,
+        "id": 2,
+        "insert": 0,
+        "muted": false,
+        "name": "Bounce",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#7c8cf8",
+        "h": 56.0,
+        "id": 3,
+        "insert": 0,
+        "muted": false,
+        "name": "Chords",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#47b8a8",
+        "h": 56.0,
+        "id": 4,
+        "insert": 0,
+        "muted": false,
+        "name": "Space",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#5fbf8a",
+        "h": 56.0,
+        "id": 5,
+        "insert": 0,
+        "muted": false,
+        "name": "Melody",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#d9678f",
+        "h": 56.0,
+        "id": 6,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 6",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 7,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 7",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 8,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 8",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 9,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 9",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 10,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 10",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 11,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 11",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 12,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 12",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 13,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 13",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 14,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 14",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 15,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 15",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 16,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 16",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 17,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 17",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 18,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 18",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 19,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 19",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 20,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 20",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 21,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 21",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 22,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 22",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 23,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 23",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 24,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 24",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 25,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 25",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 26,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 26",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 27,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 27",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 28,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 28",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 29,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 29",
+        "solo": false,
+        "vol": 0.7936999797821045
+      },
+      {
+        "arm": false,
+        "color": "#8b93a1",
+        "h": 56.0,
+        "id": 30,
+        "insert": 0,
+        "muted": false,
+        "name": "Track 30",
+        "solo": false,
+        "vol": 0.7936999797821045
+      }
+    ],
+    "version": 10
+  },
+  "version": 2
+}

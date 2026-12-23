@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="presentation_particle_scene"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_bubble.png" id="presentation_particle_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="presentation_tick_scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic.wav" id="tick_audio"]
 
 [resource]
 script = ExtResource("data")
@@ -15,4 +16,4 @@ particle_scene = ExtResource("presentation_particle_scene")
 particle_texture = ExtResource("presentation_particle_texture")
 tick_scene = ExtResource("presentation_tick_scene")
 tick_texture = ExtResource("presentation_particle_texture")
-tick_sfx = 18
+tick_sfx = ExtResource("tick_audio")

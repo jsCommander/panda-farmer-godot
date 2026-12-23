@@ -12,3 +12,4 @@ display_name = "Тайны вулкана"
 description = "Узнаём, чем магма отличается от лавы и что происходит с камнями при остывании. Ответы — на английском."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/lava_quiz.tres"
+battle_music_path = "res://assets/audio/music/Lava.ogg"

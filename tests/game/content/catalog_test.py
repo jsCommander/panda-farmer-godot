@@ -12,6 +12,22 @@ from .resource_checks_test import ROOT, TextResource
 
 
 class CatalogTest(unittest.TestCase):
+    def test_campaign_music_is_loadable_and_loops(self) -> None:
+        for path in (ROOT / "game_data/campaign").rglob("*.tres"):
+            text = path.read_text()
+            if 'script_class="CampaignLevelData"' not in text:
+                continue
+            match = re.search(r'^battle_music_path = "([^"]+)"', text, re.MULTILINE)
+            with self.subTest(resource=path.name):
+                self.assertIsNotNone(match)
+                self.assertRegex(match[1], r"^res://assets/audio/music/[^/]+\.ogg$")
+                audio = ROOT / match[1].removeprefix("res://")
+                with audio.open("rb") as stream:
+                    self.assertEqual(stream.read(4), b"OggS")
+                settings = audio.with_suffix(".ogg.import").read_text()
+                self.assertIn(f'source_file="{match[1]}"', settings)
+                self.assertIn("loop=true", settings)
+
     def test_resource_identity_and_required_fields(self) -> None:
         skill_fields = {"script", "id"} | set(re.findall(
             r"(?m)^@export[^\n]*\bvar (\w+):", (ROOT / "game_data/skill/skill_data.gd").read_text()))
@@ -195,7 +211,12 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn(target, (targets["DISTRIBUTED_OPPONENTS"], targets["WEAKEST_OPPONENTS"]))
                 self.assertIn(effect.value("damage_type"), enum("DamageType", script).values())
                 self.assertIn(effect.value("damage_symbol"), enum("DamageSymbol").values())
-                self.assertIn(effect.value("tick_sfx", enum("Sfx")["HIT"]), enum("Sfx").values())
+                if "tick_sfx" in effect.fields:
+                    [(kind_ref, audio_id)] = effect.resource.references(effect.fields["tick_sfx"])
+                    self.assertEqual(kind_ref, "ExtResource")
+                    audio = effect.resource.external[audio_id]
+                    self.assertIn(audio.suffix, {".wav", ".ogg", ".mp3"})
+                    self.assertTrue(audio.is_file(), audio)
                 self.assertFalse(set(effect.fields) - schema_fields, "Unknown effect fields")
                 field = ("damage_multiplier" if kind in damage else
                          {kinds["HEAL"]: "heal_fraction", kinds["SHIELD"]: "shield_hp",
@@ -286,7 +307,13 @@ class CatalogTest(unittest.TestCase):
     def test_map_reaches_each_lesson_in_campaign_order(self) -> None:
         from .equipment_fit_test import nodes, vector
 
-        path = ROOT / "levels/world/world_map.tscn"
+        data = Content.read(ROOT / "game_data/campaign/world_map.tres")
+        path = ROOT / data.value("scene_path").removeprefix("res://")
+        music = ROOT / data.value("music_path").removeprefix("res://")
+        self.assertTrue(music.is_file(), music)
+        settings = music.with_suffix(music.suffix + ".import").read_text()
+        self.assertIn(f'source_file="{data.value("music_path")}"', settings)
+        self.assertIn("loop=true", settings)
         world = TextResource.read(path)
         external, scene_nodes = nodes(path)
         canvas_name, canvas = next((name, fields) for name, fields in scene_nodes.items()

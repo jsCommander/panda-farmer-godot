@@ -9,6 +9,7 @@ id = "abyss_adjectives"
 display_name = "Какая она, Бездна?"
 description = "Признаки глубоководных животных и их среды."
 battle_path = "res://game_data/battle/levels/abyss_adjectives.tres"
+battle_music_path = "res://assets/audio/music/Abyss.ogg"
 reward_id = "abyss_cap"
 reward_path = "res://game_data/item/abyss/cap.tres"
 topic = ExtResource("topic")

@@ -1,19 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://components/fighter/battle_fighter.gd" id="1"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_health_display.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://components/traits/clickable_trait.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://components/ui/fighter_status/ui_fighter_status.tscn" id="status"]
 [ext_resource type="PackedScene" path="res://components/effects/hit_flash.tscn" id="flash"]
 [ext_resource type="PackedScene" path="res://components/effects/ground_shadow.tscn" id="shadow"]
 [ext_resource type="PackedScene" path="res://components/effects/fighter_aura/fighter_aura.tscn" id="aura"]
-[ext_resource type="Theme" path="res://resources/battle_answer_theme.tres" id="answer_theme"]
-
-[sub_resource type="Gradient" id="shadow_gradient"]
-colors = PackedColorArray(0.2, 0.3, 0.18, 0.18, 0.2, 0.3, 0.18, 0)
-
-[sub_resource type="RectangleShape2D" id="click_shape"]
-size = Vector2(280, 260)
 
 [node name="BattleFighter" type="Node2D"]
 script = ExtResource("1")
@@ -36,40 +28,9 @@ z_index = 20
 unique_name_in_owner = true
 visible = false
 
-[node name="AnswerButton" type="Button" parent="."]
-unique_name_in_owner = true
-offset_left = -150.0
-offset_top = -328.0
-offset_right = 150.0
-offset_bottom = -216.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme = ExtResource("answer_theme")
-theme_type_variation = &"Answer"
-text = "apple"
-shortcut_in_tooltip = false
-autowrap_mode = 3
-
-[node name="NameLabel" type="Label" parent="."]
-unique_name_in_owner = true
-offset_left = -170.0
-offset_top = 24.0
-offset_right = 170.0
-offset_bottom = 60.0
-theme_override_font_sizes/font_size = 26
-horizontal_alignment = 1
-
 [node name="HealthAnchor" type="Node2D" parent="."]
 unique_name_in_owner = true
 position = Vector2(0, 22)
 
 [node name="HealthDisplay" parent="HealthAnchor" instance=ExtResource("2")]
 unique_name_in_owner = true
-
-[node name="ClickableTrait" parent="." instance=ExtResource("3")]
-unique_name_in_owner = true
-
-[node name="ClickShape" type="CollisionShape2D" parent="ClickableTrait"]
-unique_name_in_owner = true
-position = Vector2(0, -120)
-shape = SubResource("click_shape")

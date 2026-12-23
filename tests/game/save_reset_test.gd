@@ -261,7 +261,7 @@ func _test_map_after_migration() -> void:
 	_write(path, _progress(10))
 	_write(path + ".bak", _progress(10))
 	PD._restore_saved_state()
-	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
+	var map: BaseLevel = load(Constants.WORLD_MAP.scene_path).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await get_tree().process_frame
