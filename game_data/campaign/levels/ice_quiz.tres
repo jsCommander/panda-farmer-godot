@@ -10,5 +10,6 @@ reward_path = "res://game_data/item/ice/polar_hood.tres"
 id = "ice_quiz"
 display_name = "Туристы на морозе"
 battle_path = "res://game_data/battle/levels/ice_quiz.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 description = "Узнавай зимние явления, северных зверей и правила обычного отдыха у воды."
 topic = ExtResource("topic")

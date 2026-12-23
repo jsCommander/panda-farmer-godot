@@ -20,6 +20,49 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Campaign progression", func() -> void:
+		await tests.it("loads only the selected battle theme and releases map music", func() -> void:
+			var lesson: CampaignLevelData = PD.campaign.level_by_id("forest_nouns")
+			var other: CampaignLevelData = PD.campaign.level_by_id("space_nouns")
+			await story.open_map()
+			var map_path: String = AM._active_music_player.stream.resource_path
+			tests.check(map_path == Constants.WORLD_MAP.music_path, "The map plays its configured theme")
+			tests.check(not ResourceLoader.has_cached(lesson.battle_music_path)
+				and not ResourceLoader.has_cached(other.battle_music_path), "Browsing the map does not load battle tracks")
+			await story.select_level("forest_nouns")
+			await story.play_selected()
+			tests.check(AM._active_music_player.playing
+				and AM._active_music_player.stream.resource_path == lesson.battle_music_path,
+				"The lesson plays its own theme")
+			await story.until(func() -> bool: return AM._standby_music_player.stream == null,
+				"Map music is released after fading out")
+			await story.until(func() -> bool: return not ResourceLoader.has_cached(map_path),
+				"The audio thread releases the previous scene's track")
+			if other.battle_music_path != lesson.battle_music_path:
+				tests.check(not ResourceLoader.has_cached(other.battle_music_path), "Unrelated themes stay unloaded")
+		)
+
+		await tests.it("keeps a special lesson theme on retry and releases it on return", func() -> void:
+			var lesson: CampaignLevelData = StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(1)])])
+			var path: String = PD.campaign.level_by_id("space_nouns").battle_music_path
+			lesson.battle_music_path = path
+			await story.start_battle(lesson)
+			tests.check(AM._active_music_player.stream.resource_path == path,
+				"A standalone lesson plays the track assigned to its data")
+			await story.answer()
+			var playback: AudioStreamPlayback = AM._active_music_player.get_stream_playback()
+			await story.click(story.result_dialog().retry_button)
+			await story.battle_idle()
+			tests.check(AM._active_music_player.get_stream_playback() == playback,
+				"Retry keeps the same playback without restarting the song")
+			playback = null
+			await story.answer()
+			await story.return_to_map()
+			tests.check(AM._active_music_player.stream.resource_path == Constants.WORLD_MAP.music_path,
+				"Returning restores map music")
+			await story.until(func() -> bool: return not ResourceLoader.has_cached(path),
+				"The battle theme leaves memory after returning to the map")
+		)
+
 		await tests.it("starts the selected unlocked lesson rather than the default", func() -> void:
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
 			story.refresh_player()

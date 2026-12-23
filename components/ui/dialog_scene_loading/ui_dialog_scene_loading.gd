@@ -19,7 +19,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _on_load_finished(result: GameSceneLoader.Result) -> void:
 	if result.error == OK:
-		close_dialog({"result": result})
+		close_dialog({"entry": result.entry})
 		return
 	progress_view.show_failure(_failure_message)
 	progress_view.retry_button.hide()
@@ -28,11 +28,11 @@ func _on_load_finished(result: GameSceneLoader.Result) -> void:
 
 func set_data(data: Dictionary) -> void:
 	var loader: GameSceneLoader = data["loader"]
-	var request_load: Callable = data["request_load"]
+	var level: BaseGameData = data["level"]
 	_failure_message = data["failure_message"]
 	title_label.set_title(data["title"])
 	get_viewport().gui_release_focus()
 	add_child(loader)
 	loader.progress.connect(progress_view.present_progress)
 	loader.finished.connect(_on_load_finished)
-	request_load.call()
+	loader.load_level(level)

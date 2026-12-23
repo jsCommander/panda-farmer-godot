@@ -100,7 +100,7 @@ const SKILL_EFFECT_PRICES: Dictionary[String, int] = {
 }
 const ULTIMATE_BUDGETS: Array[int] = [400, 800, 1200, 1600, 2000, 2400]
 
-const MAP_SCENE: String = "res://levels/world/world_map.tscn"
+const WORLD_MAP: MapData = preload("res://game_data/campaign/world_map.tres")
 const BATTLE_SCENE: String = "res://levels/battle/battle_level.tscn"
 const MAX_ENEMIES: int = 6
 const MAX_BOSS_ENEMIES: int = 5

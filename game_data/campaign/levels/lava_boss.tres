@@ -8,6 +8,7 @@ id = "lava_boss"
 display_name = "Сердце вулкана"
 description = "Разбей оболочку, одолей раскалённое ядро и переживи извержение. Три формы босса с охраной повторяют все темы Лавовых земель."
 battle_path = "res://game_data/battle/levels/lava_boss.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 is_boss = true
 reward_id = "lava_obsidian_barrier"
 reward_path = "res://game_data/skill/lava/obsidian_barrier.tres"

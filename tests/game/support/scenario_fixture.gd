@@ -181,7 +181,7 @@ func prepare_skill(skill: SkillData) -> void:
 
 
 func open_map(wait_for_reveal: bool = true) -> void:
-	map = load(Constants.MAP_SCENE).instantiate() as WorldMap
+	map = load(Constants.WORLD_MAP.scene_path).instantiate() as WorldMap
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	map_ui = map.map_ui

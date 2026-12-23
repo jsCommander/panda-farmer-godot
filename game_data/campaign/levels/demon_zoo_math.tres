@@ -9,6 +9,7 @@ id = "demon_zoo_math"
 display_name = "Перепись клыков"
 description = "Умножай на восемь, повторяй таблицы на шесть и семь. Сложение и вычитание — в пределах двадцати."
 battle_path = "res://game_data/battle/levels/demon_zoo_math.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 reward_id = "demon_zoo_horned_helmet"
 reward_path = "res://game_data/item/demon_zoo/horned_helmet.tres"
 topic = ExtResource("topic")

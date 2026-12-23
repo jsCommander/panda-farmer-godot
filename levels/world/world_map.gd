@@ -6,10 +6,6 @@ const SHOP: String = "res://components/ui/dialog_shop/ui_dialog_shop.tscn"
 const LOADOUT: String = "res://components/ui/dialog_loadout/ui_dialog_loadout.tscn"
 const CODEX: String = "res://components/ui/dialog_codex/ui_dialog_codex.tscn"
 
-# --- Exports ---
-
-@export var music: AudioStream
-
 # --- @onready ---
 
 @onready var map_canvas: MapCanvas = %MapWorld
@@ -34,7 +30,10 @@ var _revealing_island: bool = false
 
 func _ready() -> void:
 	super._ready()
-	SB.music_requested.emit(music)
+	if entry == null:
+		configure_entry(GameSceneLoader.direct_map(Constants.WORLD_MAP))
+	assert(entry is MapEntry, "WorldMap requires a prepared MapEntry.")
+	SB.music_requested.emit(entry.music)
 	PD.ensure_library()
 	SB.level_requested.connect(_on_level_requested)
 	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
@@ -202,16 +201,12 @@ func _on_level_requested(id: String) -> void:
 	_leaving = true
 	camera.cancel_input()
 	var level: CampaignLevelData = PD.selected_level()
-	var slots: Array[SkillSlotData] = PD.player.skill_slots.duplicate()
 	var title: String = LearningText.level_title(level, PD.campaign.learning_topic(level))
-	var result: GameSceneLoader.Result = await open_loading(title, "Не удалось загрузить бой.",
-		func(loader: GameSceneLoader) -> void: loader.load_battle(level, slots))
-	if result == null:
+	var prepared: LevelEntry = await open_loading(level, title, "Не удалось загрузить бой.")
+	if prepared == null:
 		return
-	var battle: BattleLevel = result.scene.instantiate() as BattleLevel
-	battle.configure_entry(level, PD.effective_stats, slots, result.battle_content, result.visuals)
 	_clear_selection()
-	get_tree().change_scene_to_node.call_deferred(battle)
+	open_level(prepared)
 
 # --- Public ---
 

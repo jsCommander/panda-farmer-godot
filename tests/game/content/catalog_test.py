@@ -12,6 +12,26 @@ from .resource_checks_test import ROOT, TextResource
 
 
 class CatalogTest(unittest.TestCase):
+    def test_campaign_music_is_loadable_and_loops(self) -> None:
+        for path in (ROOT / "game_data/campaign").rglob("*.tres"):
+            text = path.read_text()
+            if 'script_class="CampaignLevelData"' not in text:
+                continue
+            match = re.search(r'^battle_music_path = "([^"]+)"', text, re.MULTILINE)
+            with self.subTest(resource=path.name):
+                self.assertIsNotNone(match)
+                self.assertRegex(match[1], r"^res://assets/audio/.+\.(ogg|mp3)$")
+                audio = ROOT / match[1].removeprefix("res://")
+                with audio.open("rb") as stream:
+                    header = stream.read(4)
+                    if audio.suffix == ".ogg":
+                        self.assertEqual(header, b"OggS")
+                    else:
+                        self.assertTrue(header.startswith(b"ID3") or int.from_bytes(header[:2], "big") & 0xFFE0 == 0xFFE0)
+                settings = audio.with_suffix(audio.suffix + ".import").read_text()
+                self.assertIn(f'source_file="{match[1]}"', settings)
+                self.assertIn("loop=true", settings)
+
     def test_resource_identity_and_required_fields(self) -> None:
         skill_fields = {"script", "id"} | set(re.findall(
             r"(?m)^@export[^\n]*\bvar (\w+):", (ROOT / "game_data/skill/skill_data.gd").read_text()))
@@ -291,7 +311,13 @@ class CatalogTest(unittest.TestCase):
     def test_map_reaches_each_lesson_in_campaign_order(self) -> None:
         from .equipment_fit_test import nodes, vector
 
-        path = ROOT / "levels/world/world_map.tscn"
+        data = Content.read(ROOT / "game_data/campaign/world_map.tres")
+        path = ROOT / data.value("scene_path").removeprefix("res://")
+        music = ROOT / data.value("music_path").removeprefix("res://")
+        self.assertTrue(music.is_file(), music)
+        settings = music.with_suffix(music.suffix + ".import").read_text()
+        self.assertIn(f'source_file="{data.value("music_path")}"', settings)
+        self.assertIn("loop=true", settings)
         world = TextResource.read(path)
         external, scene_nodes = nodes(path)
         canvas_name, canvas = next((name, fields) for name, fields in scene_nodes.items()

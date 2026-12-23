@@ -8,6 +8,7 @@ script = ExtResource("data")
 id = "ice_adjectives"
 display_name = "Морозный отпуск"
 battle_path = "res://game_data/battle/levels/ice_adjectives.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 description = "Описывай зимний курорт: тёплый, скользкий, замёрзший и пустой."
 topic = ExtResource("topic")
 reward_id = "ice_glacier_hammer"

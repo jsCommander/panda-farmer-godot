@@ -10,5 +10,6 @@ reward_path = "res://game_data/item/dinosaurs/amber_crown.tres"
 id = "dinosaurs_quiz"
 display_name = "Динозавры и спорт"
 battle_path = "res://game_data/battle/levels/dinosaurs_quiz.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 description = "Узнавай части тела динозавров и спортивный инвентарь. Выбирай английские названия."
 topic = ExtResource("topic")

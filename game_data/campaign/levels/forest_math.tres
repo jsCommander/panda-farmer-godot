@@ -9,6 +9,7 @@ topic = ExtResource("topic")
 display_name = "Лесные запасы"
 description = "Помоги собрать запасы: складываем и вычитаем в пределах десяти."
 battle_path = "res://game_data/battle/levels/forest_math.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 reward_id = "shepherd_hood"
 reward_path = "res://game_data/item/forest/shepherd_hood.tres"
 id = "forest_math"

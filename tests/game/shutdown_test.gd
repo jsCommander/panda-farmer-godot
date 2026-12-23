@@ -27,7 +27,7 @@ func _run() -> void:
 	var window_close: bool = "--window-close" in OS.get_cmdline_user_args()
 	PD.restore({})
 	PD.selected_level_id = ""
-	var level: BaseLevel = load(Constants.BATTLE_SCENE if battle else Constants.MAP_SCENE).instantiate()
+	var level: BaseLevel = load(Constants.BATTLE_SCENE if battle else Constants.WORLD_MAP.scene_path).instantiate()
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	await get_tree().create_timer(0.2).timeout

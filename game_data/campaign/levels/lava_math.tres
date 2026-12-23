@@ -10,5 +10,6 @@ display_name = "Счёт угольщика"
 description = "Умножай на четыре, повторяй на два и три. Считай угли, камни и фонари; сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
 battle_path = "res://game_data/battle/levels/lava_math.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 reward_id = "lava_volcanic_hood"
 reward_path = "res://game_data/item/lava/volcanic_hood.tres"

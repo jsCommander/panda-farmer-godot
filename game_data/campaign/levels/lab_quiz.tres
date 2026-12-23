@@ -11,4 +11,5 @@ id = "lab_quiz"
 display_name = "Лабораторный кодекс"
 description = "Настоящие правила безопасности и назначение приборов. Мутанты — фантазия, а осторожность пригодится в жизни."
 battle_path = "res://game_data/battle/levels/lab_quiz.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 topic = ExtResource("topic")

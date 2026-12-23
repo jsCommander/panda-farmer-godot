@@ -8,7 +8,7 @@ const CATALOG_PATH: String = "res://game_data/catalog/main_catalog.tres"
 
 var _shell: BaseAppShell
 var _player_template: PlayerData
-var _map_scene: PackedScene
+var _map_entry: MapEntry
 
 # --- Handlers ---
 
@@ -75,10 +75,10 @@ func _load_map() -> Error:
 	var loader: GameSceneLoader = GameSceneLoader.new()
 	_shell.add_child(loader)
 	loader.progress.connect(_on_map_progress)
-	loader.load_map()
+	loader.load_level(Constants.WORLD_MAP)
 	var result: GameSceneLoader.Result = await loader.finished
 	loader.queue_free()
-	_map_scene = result.scene
+	_map_entry = result.entry as MapEntry
 	return result.error
 
 
@@ -92,8 +92,8 @@ func _restore_profile() -> Error:
 
 func _open_map() -> Error:
 	await _shell.get_tree().process_frame
-	var error: Error = _shell.get_tree().change_scene_to_packed(_map_scene)
+	var error: Error = _shell.get_tree().change_scene_to_node(BaseLevel.instantiate_level(_map_entry))
 	if error == OK:
-		_map_scene = null
+		_map_entry = null
 		_shell.report_progress(1.0, 1.0)
 	return error

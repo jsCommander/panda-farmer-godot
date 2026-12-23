@@ -7,4 +7,5 @@ script = ExtResource("level")
 id = "time_library_keeper"
 display_name = "Хранитель"
 battle_path = "res://game_data/battle/levels/time_library_keeper.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 is_boss = true

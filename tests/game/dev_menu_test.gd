@@ -51,7 +51,7 @@ func _run() -> void:
 	PD.restore(fresh.serialize())
 	SB.dev_console_requested.emit()
 	_check(not get_tree().paused and get_tree().get_nodes_in_group("level").is_empty(), "The request does not create an orphan console without a level")
-	var map: BaseLevel = load(Constants.MAP_SCENE).instantiate()
+	var map: BaseLevel = load(Constants.WORLD_MAP.scene_path).instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await _layout()

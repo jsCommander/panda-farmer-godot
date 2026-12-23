@@ -9,6 +9,7 @@ id = "abyss_nouns"
 display_name = "Кто живёт в Бездне?"
 description = "Слова о глубине и её обитателях."
 battle_path = "res://game_data/battle/levels/abyss_nouns.tres"
+battle_music_path = "res://assets/audio/battle_music_v1.mp3"
 reward_id = "abyss_probe"
 reward_path = "res://game_data/item/abyss/probe.tres"
 topic = ExtResource("topic")

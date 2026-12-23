@@ -18,7 +18,6 @@ const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
 # --- Exports ---
 
 @export var level_data: CampaignLevelData
-@export var music: AudioStream
 @export var use_campaign_selection: bool = true
 @export var record_rewards: bool = true
 @export var record_learning: bool = true
@@ -72,12 +71,11 @@ var _answer_pronunciation_pending: bool = false
 var _combat_playback_finished: bool = false
 var _in_library: bool
 var _skill_uses: Dictionary[String, int] = {}
-var _base_skill_slots: Array[SkillSlotData] = []
 var _library_rewound: bool = false
 var _authored_background_size: Vector2
-var _battle_content: BattleContent
-# Hold loaded artwork for the battle; the catalog owns only paths.
-var _battle_visuals: Array[Resource] = []
+var _battle: BattleEntry:
+	get:
+		return entry as BattleEntry
 
 var question: LearningQuestion:
 	get:
@@ -145,7 +143,7 @@ func _ready() -> void:
 	SB.map_requested.connect(_on_map_requested)
 	SB.skill_preview_requested.connect(_on_skill_preview_requested)
 	_authored_background_size = background.texture.get_size() * background.scale
-	if _battle_content != null:
+	if entry != null:
 		PD.visit_level(level_data.id)
 		_start_attempt()
 		return
@@ -249,26 +247,19 @@ func _on_skill_preview_requested(slot: int) -> void:
 
 func start(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData]) -> void:
 	assert(data != null, "BattleLevel: assign campaign level data before starting a battle.")
-	var content: BattleContent = data.load_battle()
-	assert(content != null, "BattleLevel: level '%s' needs loadable battle content." % data.id)
-	var equipped: Array[SkillData] = BattleVisuals.equipped_skills(slots)
-	var visuals: Array[Resource] = BattleVisuals.load_all(BattleVisuals.paths_for(content.waves, equipped))
-	configure_entry(data, stats, slots, content, visuals)
+	configure_entry(GameSceneLoader.direct_battle(data, stats, slots))
 	_start_attempt()
 
 
-func configure_entry(data: CampaignLevelData, stats: CharacterData, slots: Array[SkillSlotData],
-		content: BattleContent, visuals: Array[Resource]) -> void:
-	assert(data != null and content != null, "BattleLevel: prepare the level and its battle content before entering.")
-	level_data = data
-	player_stats = stats
-	_base_skill_slots = slots
-	_battle_content = content
-	_battle_visuals = visuals
+func configure_entry(prepared: LevelEntry) -> void:
+	assert(prepared is BattleEntry, "BattleLevel requires a prepared BattleEntry.")
+	super.configure_entry(prepared)
+	level_data = _battle.level
+	player_stats = _battle.stats
 
 
 func uses_level(data: CampaignLevelData) -> bool:
-	return level_data == data and level_id == data.id and _battle_content != null and is_same(waves, _battle_content.waves)
+	return level_data == data and level_id == data.id and _battle != null and is_same(waves, _battle.content.waves)
 
 
 func can_use_skill(slot: int) -> bool:
@@ -299,7 +290,7 @@ func is_finished() -> bool:
 
 
 func uses_loadout(slots: Array[SkillSlotData]) -> bool:
-	return _base_skill_slots == slots
+	return _battle.slots == slots
 
 
 func question_topic() -> LearningTopic:
@@ -313,12 +304,12 @@ func get_learning_progress() -> Dictionary:
 # --- Private ---
 
 func _start_attempt() -> void:
-	if _battle_content.background_texture != null:
-		background.texture = _battle_content.background_texture
+	if _battle.content.background_texture != null:
+		background.texture = _battle.content.background_texture
 		background.scale = _authored_background_size / background.texture.get_size()
 	_in_library = PD.campaign.library_zone != null and PD.campaign.library_zone.levels.has(level_data)
 	var battle_slots: Array[SkillSlotData] = []
-	for slot: SkillSlotData in _base_skill_slots:
+	for slot: SkillSlotData in _battle.slots:
 		var battle_slot: SkillSlotData = slot.duplicate()
 		if slot.skill != null:
 			var level: int = PD.player.skill_level(slot.skill)
@@ -326,13 +317,13 @@ func _start_attempt() -> void:
 			if _in_library:
 				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
 		battle_slots.append(battle_slot)
-	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, _battle_content.waves,
+	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, _battle.content.waves,
 		level_data.enemy_health_multiplier, level_data.enemy_attack_multiplier)
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(level_data)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), level_data.is_boss)
 	level_id = level_data.id
 	skill_slots = battle_slots
-	waves = _battle_content.waves
+	waves = _battle.content.waves
 	battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
 	simulation = combat
@@ -349,8 +340,8 @@ func _start_attempt() -> void:
 	for enemy: BattleCombatantState in _view.enemies:
 		enemy.configure(null, [0], 0)
 	Log.log_info(name, "Starting battle: %s" % level_id)
+	SB.music_requested.emit(entry.music)
 	SB.battle_started.emit()
-	SB.music_requested.emit(music)
 	SB.battle_changed.emit(self)
 	SB.question_changed.emit(self)
 	SB.combat_started.emit(opening)
