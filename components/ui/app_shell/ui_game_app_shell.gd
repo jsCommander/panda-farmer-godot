@@ -94,9 +94,11 @@ func _download_update() -> Error:
 
 
 func _prepare_game() -> Error:
+	var total: float = 1.0 if _patch_loader == null else ContentPatchLoader.MOUNT_STEPS + 1.0
+	report_progress(0.0, total)
 	await get_tree().process_frame
 	if _patch_loader != null:
-		var error: Error = await _patch_loader.mount()
+		var error: Error = await _patch_loader.mount(report_progress.bind(total))
 		if error != OK:
 			write_log("Не удалось подключить пакет игры.")
 			return error
@@ -106,6 +108,8 @@ func _prepare_game() -> Error:
 	_game_startup = script.new()
 	var game_steps: Array[StartupStep] = _game_startup.call(&"startup_steps", self)
 	append_startup_steps(game_steps)
+	report_progress(total, total)
+	await get_tree().process_frame
 	return OK
 
 
@@ -120,8 +124,10 @@ class ContentPatchLoader extends Node:
 
 	const EMBEDDED_BASE: String = "res://panda-base.bin"
 	const MANIFEST_LIMIT: int = 32768
+	const MANIFEST_TIMEOUT_SECONDS: float = 15.0
 	const CACHE_MANIFEST: String = "current.json"
 	const MAX_REDIRECTS: int = 4
+	const MOUNT_STEPS: float = 2.0
 	const VERIFY_BLOCK_BYTES: int = 256 * 1024
 	const VERIFY_FRAME_BUDGET_USEC: int = 4000
 
@@ -141,6 +147,7 @@ class ContentPatchLoader extends Node:
 	var _prepared: Dictionary = {}
 	var _mounted: bool = false
 	var _pending: bool = false
+	var _request_error: Error = OK
 	var _result: int
 	var _status: int
 	var _location: String
@@ -198,9 +205,13 @@ class ContentPatchLoader extends Node:
 
 	func check() -> String:
 		_cached = await _read_cache()
-		await _fetch(_releases_url + "/latest/download/latest.json", "", MANIFEST_LIMIT, 5.0)
+		# GitHub's Latest redirect can still point at the previous release just after publication.
+		var index_url: String = "%s/latest/download/latest.json?check=%d" % [
+			_releases_url, int(Time.get_unix_time_from_system()),
+		]
+		await _fetch(index_url, "", MANIFEST_LIMIT, MANIFEST_TIMEOUT_SECONDS)
 		if _result != HTTPRequest.RESULT_SUCCESS or _status != HTTPClient.RESPONSE_OK:
-			return "Не удалось проверить обновления. Используем установленную игру."
+			return "Не удалось проверить обновления (%s). Используем установленную игру." % _request_failure()
 		_offered_index = _body.get_string_from_utf8()
 		_offer = ContentPatchUtils.read_manifest(_offered_index, _config["channel"])
 		if _offer.is_empty():
@@ -240,19 +251,23 @@ class ContentPatchLoader extends Node:
 		return "Комплект игры проверен."
 
 
-	func mount() -> Error:
+	func mount(report: Callable) -> Error:
 		if _mounted:
+			report.call(MOUNT_STEPS)
 			return OK
 		var release: Dictionary = _prepared if not _prepared.is_empty() else _cached
 		var base_path: String = EMBEDDED_BASE if release.is_empty() else _pack_path(release["base"])
 		if base_path == EMBEDDED_BASE:
-			base_path = await _local_embedded_base()
+			base_path = await _local_embedded_base(report)
+		report.call(1.0)
+		await get_tree().process_frame
 		if not ProjectSettings.load_resource_pack(base_path, true):
 			return ERR_FILE_CORRUPT
 		if not release.is_empty() and release["patch"] != null:
 			if not ProjectSettings.load_resource_pack(_pack_path(release["patch"]), true):
 				return ERR_FILE_CORRUPT
 		_mounted = true
+		report.call(MOUNT_STEPS)
 		return OK
 
 
@@ -319,7 +334,8 @@ class ContentPatchLoader extends Node:
 		_request.download_file = destination
 		_request.body_size_limit = limit
 		_request.timeout = timeout
-		_pending = _request.request(url) == OK
+		_request_error = _request.request(url)
+		_pending = _request_error == OK
 		var progress_at: int = Time.get_ticks_msec()
 		var previous_bytes: int = 0
 		while _pending:
@@ -334,6 +350,12 @@ class ContentPatchLoader extends Node:
 					_result = HTTPRequest.RESULT_TIMEOUT
 				bytes_received.emit(received + mini(downloaded, limit), total)
 			await get_tree().process_frame
+
+
+	func _request_failure() -> String:
+		if _request_error != OK:
+			return error_string(_request_error)
+		return "HTTP %d, код запроса %d" % [_status, _result]
 
 
 	func _asset_url(pack: Dictionary) -> String:
@@ -364,12 +386,16 @@ class ContentPatchLoader extends Node:
 		return _directory.path_join("%s.pck" % String(pack["sha256"]))
 
 
-	func _local_embedded_base() -> String:
+	func _local_embedded_base(report: Callable) -> String:
 		if _directory.is_empty() or DirAccess.make_dir_recursive_absolute(_directory) != OK:
 			return EMBEDDED_BASE
 		var metadata: Dictionary = {"sha256": _config["baseSha256"], "size": _config["baseSize"]}
 		var path: String = _directory.path_join("%s.pck" % String(metadata["sha256"]))
-		if await _matches_file(metadata, path):
+		var cached: bool = FileAccess.file_exists(path)
+		# Reserve copy and verification passes so a corrupt cached copy cannot reset the bar.
+		var pass_weight: float = 1.0 / (3.0 if cached else 2.0)
+		var copy_start: float = pass_weight if cached else 0.0
+		if cached and await _matches_file(metadata, path, _report_base_pass.bind(report, 0.0, pass_weight)):
 			return path
 		# Seek in the extracted PCK, not in a compressed Android asset.
 		var source: FileAccess = FileAccess.open(EMBEDDED_BASE, FileAccess.READ)
@@ -382,10 +408,11 @@ class ContentPatchLoader extends Node:
 				if block.is_empty() or not destination.store_buffer(block):
 					written = false
 					break
-				bytes_received.emit(source.get_position(), total)
+				_report_base_pass(float(source.get_position()) / total, report, copy_start, pass_weight)
 				await get_tree().process_frame
 			destination.close()
-		if written and await _matches_file(metadata, _temporary_path) \
+		var verification: Callable = _report_base_pass.bind(report, copy_start + pass_weight, pass_weight)
+		if written and await _matches_file(metadata, _temporary_path, verification) \
 				and DirAccess.rename_absolute(_temporary_path, path) == OK:
 			return path
 		_remove_temporary_file()
@@ -399,7 +426,7 @@ class ContentPatchLoader extends Node:
 		return await _matches_file(pack, path)
 
 
-	func _matches_file(pack: Dictionary, path: String) -> bool:
+	func _matches_file(pack: Dictionary, path: String, report: Callable = Callable()) -> bool:
 		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
 		var size: int = int(pack["size"])
 		if file == null or file.get_length() != size or not ContentPatchUtils.is_game_pack(file):
@@ -415,9 +442,15 @@ class ContentPatchLoader extends Node:
 			if block.size() != count or digest.update(block) != OK:
 				return false
 			if Time.get_ticks_usec() >= yield_at:
+				if report.is_valid():
+					report.call(float(file.get_position()) / size)
 				await get_tree().process_frame
 				yield_at = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
 		return file.get_length() == size and digest.finish().hex_encode() == pack["sha256"]
+
+
+	func _report_base_pass(fraction: float, report: Callable, offset: float, weight: float) -> void:
+		report.call(offset + fraction * weight)
 
 
 	func _remove_temporary_file() -> void:
