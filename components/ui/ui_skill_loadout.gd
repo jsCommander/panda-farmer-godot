@@ -4,6 +4,10 @@ class_name SkillLoadout extends HBoxContainer
 
 const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_button.tscn")
 
+# --- Exports ---
+
+@export var catalog: MapCatalog
+
 # --- @onready ---
 
 @onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
@@ -39,7 +43,7 @@ func _ready() -> void:
 	skill_action.pressed.connect(_on_action_pressed)
 	SB.player_changed.connect(_on_player_changed)
 	visibility_changed.connect(_on_visibility_changed)
-	_on_visibility_changed()
+	select_slot(0)
 
 
 # --- Handlers ---
@@ -47,10 +51,7 @@ func _ready() -> void:
 func _on_visibility_changed() -> void:
 	if not is_visible_in_tree():
 		return
-	if _selected_slot < 0:
-		select_slot(0)
-	else:
-		_refresh()
+	_on_player_changed()
 
 
 func _on_ordinary_pressed() -> void:
@@ -86,7 +87,7 @@ func select_slot(index: int) -> void:
 	_selected_id = rule.skill.id if rule.skill != null else ""
 	var entries: Array[BuildCatalog.Entry] = []
 	for skill: SkillData in DR.find_skills(rule.accepts):
-		entries.append(BuildCatalog.entry_from(skill))
+		entries.append(BuildCatalog.entry_from(skill, catalog))
 	entries.sort_custom(func(a: BuildCatalog.Entry, b: BuildCatalog.Entry) -> bool:
 		return a.title.naturalnocasecmp_to(b.title) < 0 if a.price == b.price else a.price < b.price)
 	skill_catalog.configure(entries)
@@ -144,7 +145,8 @@ func _scroll_to_selection() -> void:
 func _refresh() -> void:
 	for index: int in slots.size():
 		var rule: SkillSlotData = PD.player.skill_slots[index]
-		slots[index].configure(rule.skill, null if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else rule)
+		slots[index].configure(rule.skill, null if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else rule,
+			catalog.skill_icon(rule.skill))
 		slots[index].set_pressed_no_signal(index == _selected_slot)
 	for id: String in skill_catalog.entry_ids():
 		var skill_owned: bool = PD.campaign.owned_skill_ids.has(id)
@@ -177,13 +179,15 @@ func _refresh() -> void:
 		skill_level_label.show()
 		skill_behavior.text = "Опыт %d/%d" % [experience % level_xp, level_xp]
 		skill_behavior.show()
-	skill_description.configure(selected.at_level(skill_level), attack, stats, unlocked)
-	var pet: PetData = selected.pet if unlocked else null
+	skill_description.configure(selected.at_level(skill_level), attack, stats, unlocked, false, catalog.skill_icon(selected))
+	var companion: PetData = catalog.companion(selected)
+	var pet: PetData = companion if unlocked else null
 	pet_skill_description.visible = pet != null
-	pet_skill_description.configure(pet.actor.skills[0] if pet != null else null)
+	var pet_skill: SkillData = pet.actor.skills[0] if pet != null else null
+	pet_skill_description.configure(pet_skill, -1, {}, true, false, catalog.skill_icon(pet_skill))
 	var assigned: SkillData = PD.player.skill_slots[_selected_slot].skill
 	var equipped: bool = assigned != null and assigned.id == _selected_id
-	var price: int = selected.price
+	var price: int = SkillPricing.purchase_price(selected.effects, companion)
 	skill_action.text = "Назначить" if owned else ("Взять" if price == 0 else "Купить за %d" % price)
 	skill_action.visible = unlocked and not equipped
 	skill_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")

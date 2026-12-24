@@ -97,20 +97,20 @@ func entry_ids() -> Array[String]:
 func entry_tiles(id: String) -> Array[CatalogTile]:
 	return _entries[id].tiles.duplicate()
 
-static func entry_from(content: BaseGameData) -> Entry:
+static func entry_from(content: BaseGameData, catalog: MapCatalog) -> Entry:
 	assert(content is ItemData or content is SkillData, "Build catalog requires an item or player skill: " + content.resource_path)
 	var entry: Entry = Entry.new()
 	entry.id = content.id
 	if content is ItemData:
 		var item: ItemData = content as ItemData
 		entry.title = item.display_name
-		entry.artwork = item.texture
+		entry.artwork = catalog.textures.get(item.texture_path)
 		entry.rarity = item.rarity
 		entry.price = item.price
 	else:
 		var skill: SkillData = content as SkillData
 		entry.title = skill.display_name
-		entry.artwork = skill.icon_texture
+		entry.artwork = catalog.skill_icon(skill)
 		entry.rarity = skill.rarity
-		entry.price = skill.price
+		entry.price = SkillPricing.purchase_price(skill.effects, catalog.companion(skill))
 	return entry

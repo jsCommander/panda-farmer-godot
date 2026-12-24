@@ -1,11 +1,5 @@
 class_name WorldMap extends BaseLevel
 
-# --- Constants ---
-
-const SHOP: String = "res://components/ui/dialog_shop/ui_dialog_shop.tscn"
-const LOADOUT: String = "res://components/ui/dialog_loadout/ui_dialog_loadout.tscn"
-const CODEX: String = "res://components/ui/dialog_codex/ui_dialog_codex.tscn"
-
 # --- @onready ---
 
 @onready var map_canvas: MapCanvas = %MapWorld
@@ -38,10 +32,10 @@ func _ready() -> void:
 	SB.level_requested.connect(_on_level_requested)
 	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
 	SB.player_changed.connect(_on_player_changed)
-	SB.shop_requested.connect(_on_map_dialog_requested.bind(SHOP))
-	SB.loadout_requested.connect(_on_map_dialog_requested.bind(LOADOUT))
+	SB.shop_requested.connect(_on_map_dialog_requested.bind(map_ui.shop))
+	SB.loadout_requested.connect(_on_map_dialog_requested.bind(map_ui.shop, {"tab": 1}))
 	map_ui.shop_requested.connect(SB.shop_requested.emit)
-	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(CODEX))
+	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(map_ui.codex))
 	map_ui.level_preview_closed.connect(_on_selection_dismissed)
 	map_ui.level_play_requested.connect(_on_level_play_requested)
 	map_ui.zoom_requested.connect(camera.step_zoom)
@@ -130,12 +124,14 @@ func _on_player_changed() -> void:
 		_refresh()
 
 
-func _on_map_dialog_requested(scene_path: String) -> void:
-	if _revealing_island or _leaving or dialog_manager.is_open:
+func _on_map_dialog_requested(dialog: BaseDialog, data: Dictionary = {}) -> void:
+	if _revealing_island or _leaving or _quitting or dialog_manager.is_open:
 		return
 	_clear_selection()
 	camera.cancel_input()
-	await open_modal(load(scene_path) as PackedScene)
+	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
+	await dialog_manager.open_existing(dialog, data, true)
+	AM.play_ui_sfx(Constants.Sfx.MENU_CLOSE)
 
 
 

@@ -28,6 +28,7 @@ SERVICE_REGISTRY = "game_kit/autoloads/service_registry.gd"
 SHELL_FILES = (
     "assets/application",
     "components/ui/app_shell",
+    "components/installer",
     "game_kit/components/ui/app_shell",
     "game_kit/startup",
     SERVICE_REGISTRY,

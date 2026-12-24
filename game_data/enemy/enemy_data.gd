@@ -36,3 +36,24 @@ var aura: AuraData:
 var arrival_particle: Texture2D:
 	get:
 		return load(arrival_particle_path) as Texture2D if not arrival_particle_path.is_empty() else null
+
+
+class Prepared extends RefCounted:
+	# --- State ---
+
+	var data: EnemyData
+	var rig_scene: PackedScene
+	var texture: Texture2D
+	var defeated_texture: Texture2D
+	var aura: AuraData
+	var arrival_particle: Texture2D
+
+	# --- Lifecycle ---
+
+	func _init(source: EnemyData, resources: Dictionary[String, Resource]) -> void:
+		data = source
+		rig_scene = resources.get(source.rig_scene_path) as PackedScene
+		texture = resources.get(source.texture_path) as Texture2D
+		defeated_texture = resources.get(source.defeated_texture_path) as Texture2D
+		aura = resources.get(source.aura_path) as AuraData
+		arrival_particle = resources.get(source.arrival_particle_path) as Texture2D

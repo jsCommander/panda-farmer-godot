@@ -17,7 +17,7 @@ class_name SkillDescription extends PanelContainer
 # --- Public ---
 
 func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int, int] = {},
-		known: bool = true, enemy_skill: bool = false) -> void:
+		known: bool = true, enemy_skill: bool = false, artwork: Texture2D = null) -> void:
 	art_section.visible = show_art and skill != null
 	if skill == null:
 		rarity_frame.hide()
@@ -28,7 +28,7 @@ func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int,
 		description.hide()
 		skill_stats.configure(null)
 		return
-	icon.texture = skill.icon_texture
+	icon.texture = artwork
 	rarity_frame.visible = show_art and not enemy_skill
 	rarity_frame.configure(skill.rarity, known)
 	icon.material = null if known else CatalogTile.CONCEALED

@@ -44,7 +44,7 @@ const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.
 # --- State ---
 
 var home_position: Vector2
-var _data: EnemyData
+var _prepared: EnemyData.Prepared
 var _maximum_health: int = 1
 var _impact_offset: Vector2 = Vector2(0, -120)
 var _tint: Color = Color.WHITE
@@ -72,9 +72,9 @@ static func boss_arrival_position(ground: Vector2) -> Vector2:
 	return ground + Vector2(0, -FRAMES[SizeKind.BOSS].y * 0.5)
 
 
-func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
+func configure(data: EnemyData, prepared: EnemyData.Prepared, slot: int, pet_form: int = 0) -> void:
 	_cancel_effects()
-	_data = data
+	_prepared = prepared
 	_maximum_health = data.max_health
 	var size_kind: SizeKind = _size_kind(data, slot)
 	_frame = FRAMES[size_kind]
@@ -106,18 +106,18 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	var rig: Node2D = data.rig_scene.instantiate()
+	var rig: Node2D = prepared.rig_scene.instantiate()
 	visual.add_child(rig)
 	visual.prepare(rig)
 	_illustrated_rig = rig as IllustratedRig
 	if _illustrated_rig != null:
-		_illustrated_rig.configure(data.texture, _frame, _art_scale)
+		_illustrated_rig.configure(prepared.texture, _frame, _art_scale)
 		_fit_illustrated_shadow(false)
 	status_effects.clear()
 	show_statuses()
 	health_display.show()
 	show_health(data.max_health)
-	set_aura(data.aura)
+	set_aura(prepared.aura)
 	if idle_height > 0.0:
 		_idle = create_tween().set_loops()
 		_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -127,7 +127,7 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 
 func configure_player(stats: CharacterData) -> void:
 	_cancel_effects()
-	_data = null
+	_prepared = null
 	_aura_frame = Vector2(300, 400)
 	_maximum_health = stats.max_health
 	_impact_offset = Vector2(0, -120)
@@ -179,7 +179,7 @@ func show_health(current: int) -> void:
 	health_display.display(current, _maximum_health)
 	health_display.visible = current > 0
 	if _illustrated_rig != null:
-		_update_ground_pose(current == 0 and _data.defeated_texture != null)
+		_update_ground_pose(current == 0 and _prepared.defeated_texture != null)
 	if current == 0:
 		aura.clear()
 		status_effects.hide()
@@ -274,8 +274,8 @@ func _update_ground_pose(defeated: bool) -> void:
 	if defeated == _defeated_pose:
 		return
 	_defeated_pose = defeated
-	var pose_scale: float = _data.defeated_scale if defeated else 1.0
-	_illustrated_rig.configure(_data.defeated_texture if defeated else _data.texture,
+	var pose_scale: float = _prepared.data.defeated_scale if defeated else 1.0
+	_illustrated_rig.configure(_prepared.defeated_texture if defeated else _prepared.texture,
 		_frame * pose_scale, _art_scale * pose_scale)
 	_fit_illustrated_shadow(defeated)
 

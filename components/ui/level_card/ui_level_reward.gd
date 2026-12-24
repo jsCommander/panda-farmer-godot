@@ -25,12 +25,11 @@ func _ready() -> void:
 
 # --- Public ---
 
-func configure(content: BaseGameData, unlocked: bool, unlock_requirement: String = "") -> void:
+func configure(content: BaseGameData, icon: Texture2D, unlocked: bool, unlock_requirement: String = "") -> void:
+	artwork.texture = icon
 	if content is ItemData:
-		artwork.texture = content.texture
 		reward_name.text = content.display_name
 	elif content is SkillData:
-		artwork.texture = content.icon_texture
 		reward_name.text = content.display_name
 	artwork.material = null if unlocked else CONCEALED
 	requirement_label.text = unlock_requirement

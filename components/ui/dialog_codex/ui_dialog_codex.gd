@@ -6,6 +6,10 @@ const TILE: PackedScene = preload("res://components/ui/ui_catalog_tile.tscn")
 const SKILL_CARD: PackedScene = preload("res://components/ui/dialog_codex/ui_codex_skill_card.tscn")
 const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/ui_learning_topic_row.tscn")
 
+# --- Exports ---
+
+@export var catalog: MapCatalog
+
 # --- @onready ---
 
 @onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
@@ -30,11 +34,14 @@ const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/ui_lear
 # --- State ---
 
 var _buttons: Dictionary[String, CatalogTile] = {}
-var _portraits: Dictionary[String, Texture2D] = {}
 var _zone_labels: Array[Label] = []
 var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
 var _topic_rows: Dictionary[String, LearningTopicRow] = {}
+var _topics: Dictionary[String, LearningTopic] = {}
+var _campaign: CampaignData
+var _encountered: Array[String] = []
+var _ratings: Dictionary[String, Constants.LevelState] = {}
 
 
 # --- Lifecycle ---
@@ -62,7 +69,6 @@ func _ready() -> void:
 			var enemy: EnemyCatalogEntry = enemies[enemy_id]
 			if enemy.zone_id != zone.id:
 				continue
-			_portraits[enemy_id] = load(enemy.portrait_path) as Texture2D
 			var button: CatalogTile = TILE.instantiate()
 			button.custom_minimum_size = Vector2(82, 82)
 			button.button_group = _selection
@@ -80,31 +86,41 @@ func _ready() -> void:
 		var row: LearningTopicRow = TOPIC_ROW.instantiate()
 		topic_entries.add_child(row)
 		_topic_rows[topic.id] = row
+		_topics[topic.id] = topic
 	SB.player_changed.connect(_on_player_changed)
 	_refresh()
-	close_button.grab_focus()
 
 
 # --- Handlers ---
 
 func _on_player_changed() -> void:
-	if is_inside_tree() and not _closing:
+	if is_inside_tree() and (_campaign != PD.campaign or _encountered != PD.campaign.encountered_enemy_ids
+			or _ratings != PD.campaign.level_ratings):
 		_refresh()
 
 
 func _on_entry_pressed(id: String) -> void:
 	_show_entry(id)
 
+# --- Public ---
+
+func set_data(_data: Dictionary) -> void:
+	tabs.current_tab = 0
+	close_button.grab_focus()
+
 # --- Private ---
 
 func _refresh() -> void:
+	_campaign = PD.campaign
+	_encountered = _campaign.encountered_enemy_ids.duplicate()
+	_ratings = _campaign.level_ratings.duplicate()
 	for index: int in PD.campaign.zones.size():
 		var zone: ZoneData = PD.campaign.zones[index]
 		_zone_labels[index].text = zone.display_name if PD.campaign.is_zone_unlocked(index) else "???"
 	var enemies: Dictionary[String, EnemyCatalogEntry] = DR.enemy_entries()
 	for id: String in _buttons:
 		var enemy: EnemyCatalogEntry = enemies[id]
-		_buttons[id].configure(_portraits[id], enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
+		_buttons[id].configure(catalog.portraits[id], enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 	_refresh_topics()
 
@@ -116,16 +132,16 @@ func _refresh_topics() -> void:
 		if topic != null and PD.campaign.is_level_unlocked(level.id):
 			available[topic.id] = true
 	for id: String in _topic_rows:
-		_topic_rows[id].configure(DR.topic_by_id(id), PD.player.question_progress, available.has(id))
+		_topic_rows[id].configure(_topics[id], PD.player.question_progress, available.has(id))
 
 
 func _show_entry(id: String) -> void:
 	_selected_id = id
 	var discovered: bool = PD.campaign.encountered_enemy_ids.has(id)
-	var enemy: EnemyData = DR.enemy_by_id(id) if discovered else null
+	var enemy: EnemyData = catalog.enemies[id] if discovered else null
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
-	enemy_portrait.texture = _portraits[id]
+	enemy_portrait.texture = catalog.portraits[id]
 	enemy_portrait.self_modulate = Color.WHITE if discovered else Color.BLACK
 	health.text = str(enemy.max_health) if discovered else "???"
 	attack.text = str(enemy.strength) if discovered else "???"
@@ -147,7 +163,7 @@ func _show_entry(id: String) -> void:
 		for skill: SkillData in enemy.skills:
 			var card: SkillDescription = SKILL_CARD.instantiate()
 			skills.add_child(card)
-			card.configure(skill, enemy.strength, {Constants.CombatStat.MAGIC: enemy.magic}, true, true)
+			card.configure(skill, enemy.strength, {Constants.CombatStat.MAGIC: enemy.magic}, true, true, catalog.skill_icon(skill))
 
 
 func _show_stat(row: SkillParameter, stat: Constants.CombatStat, value: int, known: bool) -> void:

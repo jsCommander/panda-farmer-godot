@@ -68,3 +68,16 @@ func _growth(base: int, level: int, rate: float) -> int:
 	var upgrades: int = maxi(0, level - 1)
 	var multiplier: float = minf(pow(rate, upgrades), Constants.MAX_COMBAT_SCALING)
 	return maxi(upgrades, roundi(base * (multiplier - 1.0)))
+
+
+class Prepared extends RefCounted:
+	# --- State ---
+
+	var data: ItemData
+	var texture: Texture2D
+	var particle_texture: Texture2D
+
+	# --- Lifecycle ---
+
+	func _init(source: ItemData) -> void:
+		data = source

@@ -47,10 +47,13 @@ static func direct_battle(level: CampaignLevelData) -> BattleLevelInit:
 	var prepared: BattleLevelInit = _prepare_battle(level)
 	prepared.content = level.load_battle()
 	assert(prepared.content != null, "Level '%s' needs loadable battle content." % level.id)
-	var skills: Array[SkillData] = BattleVisuals.equipped_skills(prepared.skill_slots)
-	prepared.visuals = BattleVisuals.load_all(BattleVisuals.paths_for(prepared.content.waves, skills))
-	prepared.scene = load(Constants.BATTLE_SCENE) as PackedScene
-	prepared.music = load(level.battle_music_path) as AudioStream
+	var dependencies: BattleDependencies = BattleDependencies.new(prepared)
+	var loaded: Array[Resource] = []
+	for path: String in dependencies.paths:
+		var resource: Resource = load(path)
+		assert(resource != null, "Could not load battle dependency: " + path)
+		loaded.append(resource)
+	dependencies.bind_resources(prepared, loaded)
 	return prepared
 
 # --- Private ---
@@ -62,6 +65,12 @@ static func _prepare_battle(level: CampaignLevelData) -> BattleLevelInit:
 	prepared.level = level
 	prepared.player_stats = profile.effective_stats
 	prepared.skill_slots = profile.player.skill_slots.duplicate()
+	prepared.reward = level.reward
+	var registry: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+	for id: String in profile.campaign.owned_item_ids:
+		var item: ItemData = registry.item_by_id(id)
+		if item.earns_experience or profile.player.is_item_equipped(id):
+			prepared.items[id] = ItemData.Prepared.new(item)
 	return prepared
 
 
@@ -114,21 +123,13 @@ func _read_battle(prepared: BattleLevelInit) -> Result:
 	prepared.content = await _read_battle_content(prepared.level)
 	if prepared.content == null or not is_inside_tree():
 		return Result.new(ERR_CANT_OPEN)
-	var groups: BattleVisuals.PathGroups = BattleVisuals.grouped_paths_for(prepared.content.waves,
-		BattleVisuals.equipped_skills(prepared.skill_slots))
-	var paths: Array[String] = [Constants.BATTLE_SCENE]
-	paths.append_array(groups.enemies)
-	var skills_start: int = paths.size()
-	paths.append_array(groups.player_skills)
-	paths.append(prepared.level.battle_music_path)
-	var report: Callable = _report_battle_progress.bind(skills_start)
-	report.call(0, paths.size())
-	var assets: Array[Resource] = await _reader.load_paths(paths, "BattleAssets/%s" % prepared.level.id, report)
+	var dependencies: BattleDependencies = BattleDependencies.new(prepared)
+	var report: Callable = _report_battle_progress.bind(dependencies.skills_start)
+	report.call(0, dependencies.paths.size())
+	var assets: Array[Resource] = await _reader.load_paths(dependencies.paths, "BattleAssets/%s" % prepared.level.id, report)
 	if assets.is_empty():
 		return Result.new(ERR_CANT_OPEN)
-	prepared.scene = assets.pop_front() as PackedScene
-	prepared.music = assets.pop_back() as AudioStream
-	prepared.visuals = assets
+	dependencies.bind_resources(prepared, assets)
 	return Result.new(OK, prepared)
 
 

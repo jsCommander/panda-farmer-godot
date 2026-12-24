@@ -13,11 +13,17 @@ var _closing: bool = false
 # --- Lifecycle ---
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+	if is_visible_in_tree() and event.is_action_pressed("ui_cancel") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		close_dialog({})
 
 # --- Public ---
+
+func present(data: Dictionary) -> void:
+	_closing = false
+	show()
+	set_data(data)
+
 
 func set_data(_data: Dictionary) -> void:
 	pass

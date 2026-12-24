@@ -3,6 +3,7 @@ class_name ShopDialog extends BaseDialog
 # --- Exports ---
 
 @export_enum("Вещи", "Навыки") var initial_tab: int = 0
+@export var catalog: MapCatalog
 
 # --- @onready ---
 
@@ -58,13 +59,12 @@ func _ready() -> void:
 	select_tab(initial_tab)
 	tabs.tab_changed.connect(_on_tab_changed)
 	_on_tab_changed(tabs.current_tab)
-	close_button.grab_focus()
 
 
 # --- Handlers ---
 
 func _on_player_changed() -> void:
-	if is_inside_tree() and not _closing:
+	if is_visible_in_tree() and not _closing:
 		_refresh()
 
 
@@ -90,6 +90,15 @@ func _on_item_action_pressed() -> void:
 
 # --- Public ---
 
+func set_data(data: Dictionary) -> void:
+	var tab: int = data.get("tab", initial_tab)
+	if tabs.current_tab == tab:
+		_refresh()
+	else:
+		select_tab(tab)
+	close_button.grab_focus()
+
+
 func select_tab(index: int) -> void:
 	tabs.current_tab = index
 
@@ -105,7 +114,7 @@ func select_item(id: String) -> void:
 func _build_item_catalog() -> void:
 	var entries: Array[BuildCatalog.Entry] = []
 	for id: String in DR.item_ids():
-		entries.append(BuildCatalog.entry_from(DR.item_by_id(id)))
+		entries.append(BuildCatalog.entry_from(DR.item_by_id(id), catalog))
 	entries.sort_custom(func(a: BuildCatalog.Entry, b: BuildCatalog.Entry) -> bool: return a.price < b.price)
 	item_groups.configure(entries)
 	_selected_id = entries[0].id
@@ -146,7 +155,7 @@ func _refresh() -> void:
 	var equipped: bool = PD.player.is_item_equipped(_selected_id)
 	var unlocked: bool = owned or PD.campaign.is_content_unlocked(selected)
 	item_name.text = selected.display_name
-	item_icon.texture = selected.texture
+	item_icon.texture = catalog.textures.get(selected.texture_path)
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
 	item_rarity_frame.configure(selected.rarity, unlocked)
 	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, PD.campaign)

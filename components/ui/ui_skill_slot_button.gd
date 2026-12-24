@@ -9,8 +9,8 @@ class_name SkillSlotButton extends Button
 
 # --- Public ---
 
-func configure(skill: SkillData, rule: SkillSlotData) -> void:
-	skill_image.texture = skill.icon_texture if skill != null else null
+func configure(skill: SkillData, rule: SkillSlotData, artwork: Texture2D) -> void:
+	skill_image.texture = artwork
 	skill_name.text = skill.display_name if skill != null else "Не назначен"
 	slot_name.text = rule.display_name if rule != null else "Обычная атака"
 	trigger_label.text = SkillText.trigger(rule) if rule != null else "Каждый верный ответ"

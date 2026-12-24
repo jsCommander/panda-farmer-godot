@@ -1,6 +1,7 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_shop/ui_dialog_shop.gd" id="script"]
+[ext_resource type="Resource" path="res://game_data/catalog/map_catalog.tres" id="map_catalog"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_equipment_preview.tscn" id="preview"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_loadout.tscn" id="loadout"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/heart.png" id="health"]
@@ -27,6 +28,7 @@ theme_override_constants/margin_top = 36
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 36
 script = ExtResource("script")
+catalog = ExtResource("map_catalog")
 
 [node name="Panel" parent="." instance=ExtResource("backplate")]
 layout_mode = 2

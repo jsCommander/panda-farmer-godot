@@ -4,6 +4,7 @@ class_name MapLevelCard extends VBoxContainer
 
 const TAG: PackedScene = preload("res://components/ui/ui_topic_tag.tscn")
 const REWARD: PackedScene = preload("res://components/ui/level_card/ui_level_reward.tscn")
+const CATALOG: MapCatalog = preload("res://game_data/catalog/map_catalog.tres")
 
 # --- Signals ---
 
@@ -186,4 +187,5 @@ func _refresh_rewards() -> void:
 	rewards.add_child(icon)
 	var owned: bool = PD.campaign.owned_item_ids.has(content.id) if content is ItemData \
 		else PD.campaign.owned_skill_ids.has(content.id)
-	icon.configure(content, owned or PD.campaign.is_content_unlocked(content))
+	var artwork: Texture2D = CATALOG.textures.get(content.texture_path) if content is ItemData else CATALOG.skill_icon(content)
+	icon.configure(content, artwork, owned or PD.campaign.is_content_unlocked(content))

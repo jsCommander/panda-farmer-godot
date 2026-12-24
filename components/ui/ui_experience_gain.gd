@@ -29,10 +29,9 @@ func _on_progress_changed(value: float) -> void:
 
 # --- Public ---
 
-func configure(content: BaseGameData, experience: Vector2i, animate: bool) -> void:
+func configure(content: BaseGameData, icon: Texture2D, experience: Vector2i, animate: bool) -> void:
 	var item: ItemData = content as ItemData
 	var skill: SkillData = content as SkillData
-	var icon: Texture2D = item.texture if item != null else skill.icon_texture
 	var visible_bounds: Rect2i = icon.get_image().get_used_rect()
 	var thumbnail: AtlasTexture = AtlasTexture.new()
 	thumbnail.atlas = icon

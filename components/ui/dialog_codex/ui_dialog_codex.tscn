@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_codex/ui_dialog_codex.gd" id="script"]
+[ext_resource type="Resource" path="res://game_data/catalog/map_catalog.tres" id="catalog"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.png" id="book"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/stats/strength.png" id="attack"]
@@ -20,6 +21,7 @@ theme_override_constants/margin_top = 36
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 36
 script = ExtResource("script")
+catalog = ExtResource("catalog")
 
 [node name="Book" parent="." instance=ExtResource("backplate")]
 layout_mode = 2

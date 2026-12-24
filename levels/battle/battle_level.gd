@@ -254,6 +254,10 @@ func can_use_skill(slot: int) -> bool:
 	return state == Constants.BattleState.AWAITING_ANSWER and simulation.can_use_skill(slot)
 
 
+func prepared_skill(skill: SkillData) -> SkillData.Prepared:
+	return _battle.skills[skill.id]
+
+
 func hit_damage() -> int:
 	return _combat.player.attack_power()
 
@@ -302,6 +306,9 @@ func _start_attempt() -> void:
 		if slot.skill != null:
 			var level: int = PD.player.skill_level(slot.skill)
 			battle_slot.skill = slot.skill.at_level(level)
+			if not slot.skill.pet_path.is_empty():
+				battle_slot.skill = battle_slot.skill.duplicate()
+				battle_slot.skill.pet = prepared_skill(slot.skill).pet
 			if _in_library:
 				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
 		battle_slots.append(battle_slot)
@@ -438,10 +445,15 @@ func _complete_turn_when_ready() -> void:
 			AM.play_battle_sfx(Constants.Sfx.INCORRECT)
 		# Capture prior reward visibility before the campaign records this result.
 		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
+		data["reward_icon"] = _battle.reward_icon
+		var gain_icons: Dictionary[BaseGameData, Texture2D] = {}
+		data["gain_icons"] = gain_icons
 		if record_rewards and state == Constants.BattleState.VICTORY:
 			var before: Dictionary[BaseGameData, int] = _experience_snapshot()
 			var completed: bool = PD.complete_battle(self, level_id, _skill_uses)
 			data["experience_gains"] = _experience_gains(before)
+			for content: BaseGameData in data["experience_gains"]:
+				gain_icons[content] = _battle.items[content.id].texture if content is ItemData else _battle.skills[content.id].icon_texture
 			_library_rewound = completed and level_id == CampaignData.LIBRARY_KEEPER_ID
 		elif record_rewards and not _in_library:
 			PD.complete_battle(self, level_id)
@@ -574,12 +586,12 @@ func _start_skill(used: BattleSimulationResult.SkillUsed, windup: float) -> void
 
 
 func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bool, windup: float = 0.0) -> void:
-	var skill: SkillData = used.skill
+	var skill: SkillData.Prepared = prepared_skill(used.skill)
 	var source: Vector2 = _fighter(used.source_slot).effect_position()
 	for slot: int in _skill_particle_targets(used):
 		var target: Vector2 = _fighter(slot).effect_position()
 		if not impact:
-			_show_particles(skill.cast_scene, skill.cast_texture, source, target, deg_to_rad(skill.cast_forward_degrees), windup)
+			_show_particles(skill.cast_scene, skill.cast_texture, source, target, deg_to_rad(used.skill.cast_forward_degrees), windup)
 		else:
 			var outward: Vector2 = target + (target - source)
 			_show_particles(skill.hit_scene, skill.hit_texture, target, outward)
@@ -638,7 +650,7 @@ func _present_event(event: BattleSimulationResult.Event) -> void:
 				var amount: int = changed.status.remaining
 				var text: String = "∞" if changed.status.remaining == -1 else "+%d" % amount
 				player.impact(text, _active_action.skill.color if _active_action != null else Color.GREEN,
-					Constants.IMPACT_DURATION, false, _active_action.skill.icon_texture if _active_action != null else null)
+					Constants.IMPACT_DURATION, false, prepared_skill(_active_action.skill).icon_texture if _active_action != null else null)
 			_show_statuses()
 	elif event is BattleSimulationResult.DamageAbsorbed:
 		var absorbed: BattleSimulationResult.DamageAbsorbed = event as BattleSimulationResult.DamageAbsorbed
@@ -744,8 +756,9 @@ func _queue_actor_change(change: BattleSimulationResult.ActorChanged) -> void:
 
 func _start_form_change(change: BattleSimulationResult.ActorChanged) -> void:
 	var incoming: EnemyData = change.actor.data as EnemyData
-	if incoming.arrival_particle != null:
-		_show_particles(rising_particles, incoming.arrival_particle,
+	var particle: Texture2D = _battle.actors[incoming.id].arrival_particle
+	if particle != null:
+		_show_particles(rising_particles, particle,
 			BattleFighter.boss_arrival_position(FORM_FORMATION[change.slot]))
 	if _is_keeper(incoming) and not _opening:
 		_shake_arena(8.0)
@@ -763,15 +776,16 @@ func _show_actor(change: BattleSimulationResult.ActorChanged) -> void:
 		if data.role == Constants.EnemyRole.BOSS:
 			_phased = true
 		fighter.set_formation(FORM_FORMATION[change.slot] if _phased else _home_positions[change.slot])
-	fighter.configure(data, change.slot, change.actor.form)
+	var prepared: EnemyData.Prepared = _battle.actors[data.id]
+	fighter.configure(data, prepared, change.slot, change.actor.form)
 	fighter.show_health(change.actor.health)
 	fighter.show()
 	if change.type == Constants.BattleEventType.ACTOR_SPAWNED:
 		if change.slot >= 0:
 			fighter.arrive(Constants.APPROACH_DURATION)
 		AM.play_battle_sfx(Constants.Sfx.LANDING)
-	if data.arrival_particle != null and (change.slot == Constants.BATTLE_PET_SLOT or change.source_slot >= 0):
-		_show_particles(rising_particles, data.arrival_particle, fighter.effect_position())
+	if prepared.arrival_particle != null and (change.slot == Constants.BATTLE_PET_SLOT or change.source_slot >= 0):
+		_show_particles(rising_particles, prepared.arrival_particle, fighter.effect_position())
 	_show_statuses()
 
 
@@ -812,19 +826,18 @@ func _play_keeper_rewind() -> void:
 	if _leaving or _quitting:
 		return
 	fighter.show_defeated()
-	_show_particles(radial_particles, keeper.arrival_particle, fighter.effect_position())
+	_show_particles(radial_particles, _battle.actors[keeper.id].arrival_particle, fighter.effect_position())
 	_shake_arena(1.0)
 	await get_tree().create_timer(0.35, false).timeout
 
 
 func _experience_snapshot() -> Dictionary[BaseGameData, int]:
 	var result: Dictionary[BaseGameData, int] = {}
-	for id: String in PD.campaign.owned_item_ids:
-		var item: ItemData = DR.item_by_id(id)
-		if item.earns_experience:
-			result[item] = PD.player.equipment_experience.get(id, 0)
+	for item: ItemData.Prepared in _battle.items.values():
+		if item.data.earns_experience:
+			result[item.data] = PD.player.equipment_experience.get(item.data.id, 0)
 	for id: String in _skill_uses:
-		result[DR.skill_by_id(id)] = PD.player.skill_experience.get(id, 0)
+		result[_battle.skills[id].data] = PD.player.skill_experience.get(id, 0)
 	return result
 
 

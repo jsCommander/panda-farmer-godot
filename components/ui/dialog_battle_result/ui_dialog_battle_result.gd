@@ -84,11 +84,11 @@ func set_data(data: Dictionary) -> void:
 	rewards_section.visible = reward.visible
 	var gains: Dictionary[BaseGameData, Vector2i] = {}
 	gains.assign(data.get("experience_gains", {}))
-	level_gains.configure(gains, animate)
+	level_gains.configure(gains, data["gain_icons"], animate)
 	retry_button.visible = data.get("can_retry", true)
 	if content != null:
 		var requirement: String = "Нужен кубок" if won else BattleText.reward_unlock_requirement()
-		reward.configure(content, data["reward_unlocked"], requirement)
+		reward.configure(content, data["reward_icon"], data["reward_unlocked"], requirement)
 		reveal = animate and data["reward_new"]
 		if reveal:
 			reward.prepare_reveal()

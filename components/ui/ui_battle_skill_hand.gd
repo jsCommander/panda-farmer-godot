@@ -53,7 +53,7 @@ func configure(battle: BattleLevel) -> void:
 		if card.visible:
 			card.slot = active[index]
 			var rule: SkillSlotData = battle.skill_slots[card.slot]
-			card.configure(rule.skill, rule, battle.charges[card.slot], battle.can_use_skill(card.slot))
+			card.configure(battle.prepared_skill(rule.skill), rule, battle.charges[card.slot], battle.can_use_skill(card.slot))
 
 
 func lock(charges: Array[int]) -> void:

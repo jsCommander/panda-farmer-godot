@@ -23,6 +23,27 @@ func _on_retry_pressed() -> void:
 
 # --- Public ---
 
+func use_compact_layout() -> void:
+	progress_bar.custom_minimum_size.y = 54
+	status.theme_type_variation = &"ProgressMetrics"
+
+
+func finish_step(result: String = "Готово") -> void:
+	progress_bar.indeterminate = false
+	progress_bar.value = progress_bar.max_value
+	amount.text = result
+
+
+func show_action(message: String, action: String) -> void:
+	show_failure(message)
+	retry_button.text = action
+	retry_button.grab_focus()
+
+
+func dismiss_action() -> void:
+	retry_button.hide()
+
+
 func present_progress(sample: StartupProgress) -> void:
 	retry_button.hide()
 	status.text = sample.title

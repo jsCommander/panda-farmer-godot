@@ -124,3 +124,30 @@ func effect_duration(kind: SkillEffectData.Kind) -> int:
 		if effect != null and effect.kind == kind:
 			duration = maxi(duration, effect.duration)
 	return duration
+
+
+class Prepared extends RefCounted:
+	# --- State ---
+
+	var data: SkillData
+	var pet: PetData
+	var icon_texture: Texture2D
+	var cast_scene: PackedScene
+	var cast_texture: Texture2D
+	var hit_scene: PackedScene
+	var hit_texture: Texture2D
+	var after_hit_scene: PackedScene
+	var after_hit_texture: Texture2D
+
+	# --- Lifecycle ---
+
+	func _init(source: SkillData, companion: PetData, resources: Dictionary[String, Resource]) -> void:
+		data = source
+		pet = companion
+		icon_texture = resources.get(source.icon_texture_path) as Texture2D
+		cast_scene = resources.get(source.cast_scene_path) as PackedScene
+		cast_texture = resources.get(source.cast_texture_path) as Texture2D
+		hit_scene = resources.get(source.hit_scene_path) as PackedScene
+		hit_texture = resources.get(source.hit_texture_path) as Texture2D
+		after_hit_scene = resources.get(source.after_hit_scene_path) as PackedScene
+		after_hit_texture = resources.get(source.after_hit_texture_path) as Texture2D

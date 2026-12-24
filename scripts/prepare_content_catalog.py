@@ -81,6 +81,36 @@ def main() -> None:
         '[resource]\nscript = ExtResource("catalog")\n' + paths + "\n" + enemies,
     ]
     CATALOG.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+    write_map_catalog(indices)
+
+
+def write_map_catalog(indices: dict[str, dict[str, str]]) -> None:
+    """Direct scene dependencies, separate from the path-only startup index."""
+    enemies = {key: resource_path(path) for key, path, _ in resources("enemy", "EnemyData")}
+    portraits = {key: resource_path(PORTRAITS / f"{key}.png") for key in enemies}
+    textures = {}
+    pets = {}
+    for domain, schema in (("item", "ItemData"), ("skill", "SkillData")):
+        for key, _, fields in resources(domain, schema):
+            for field in ("texture_path", "particle_texture_path", "icon_texture_path"):
+                if field in fields and (path := json.loads(fields[field])):
+                    textures[path] = path
+            if "pet_path" in fields and (path := json.loads(fields["pet_path"])):
+                pets[key] = path
+
+    header = ['[gd_resource type="Resource" script_class="MapCatalog" format=3]\n',
+              '[ext_resource type="Script" path="res://game_data/catalog/map_catalog.gd" id="catalog"]']
+    body = ['\n[resource]', 'script = ExtResource("catalog")']
+    for name, entries in (("items", indices["items"]), ("skills", indices["skills"]),
+                          ("pets", pets), ("enemies", enemies), ("portraits", portraits), ("textures", textures)):
+        kind = "Texture2D" if name in ("textures", "portraits") else "Resource"
+        body.append(f"{name} = {{")
+        for key, path in entries.items():
+            ref = f"{name}_{key}" if name != "textures" else f"texture_{len(header)}"
+            header.append(f'[ext_resource type="{kind}" path={quote(path)} id="{ref}"]')
+            body.append(f'{quote(key)}: ExtResource("{ref}"),')
+        body.append("}")
+    CATALOG.with_name("map_catalog.tres").write_text("\n".join(header + body) + "\n", encoding="utf-8")
 
 
 def path_dictionary(index: dict[str, str]) -> str:

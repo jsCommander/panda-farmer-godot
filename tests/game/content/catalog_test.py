@@ -12,6 +12,29 @@ from .resource_checks_test import ROOT, TextResource
 
 
 class CatalogTest(unittest.TestCase):
+    def test_map_has_the_artwork_and_descriptions_needed_by_its_dialogs(self) -> None:
+        manifest = TextResource.read(ROOT / "game_data/catalog/map_catalog.tres")
+        blocks = re.findall(r"(?ms)^(\w+) = \{\n(.*?)^\}", manifest.path.read_text())
+        maps = {
+            name: {json.loads(key): manifest.external[ref] for key, ref in
+                   re.findall(r'(?m)^(".*?"): ExtResource\("([^"]+)"\)', body)}
+            for name, body in blocks
+        }
+        startup = TextResource.read(ROOT / "game_data/catalog/main_catalog.tres")
+        for kind, body in re.findall(r"(?ms)^(items|skills) = Dictionary\[String, String\]\((\{.*?^\})\)",
+                                     startup.path.read_text()):
+            self.assertEqual(maps[kind], {key: ROOT / path.removeprefix("res://")
+                                          for key, path in json.loads(body).items()})
+        for enemy in catalog("enemy", "enemy_data.gd"):
+            self.assertEqual(maps["enemies"][enemy.identity], enemy.resource.path)
+            self.assertEqual(maps["portraits"][enemy.identity], ROOT / "assets/ui/codex" / f"{enemy.identity}.png")
+        for entry in catalog("item", "item_data.gd") + catalog("skill", "skill_data.gd"):
+            for field in ("texture_path", "particle_texture_path", "icon_texture_path"):
+                if path := entry.value(field, ""):
+                    self.assertEqual(maps["textures"][path], ROOT / path.removeprefix("res://"))
+            if pet := entry.value("pet_path", ""):
+                self.assertEqual(maps["pets"][entry.identity], ROOT / pet.removeprefix("res://"))
+
     def test_campaign_music_is_loadable_and_loops(self) -> None:
         for path in (ROOT / "game_data/campaign").rglob("*.tres"):
             text = path.read_text()

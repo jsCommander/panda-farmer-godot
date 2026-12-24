@@ -60,13 +60,14 @@ func _on_focus_exited() -> void:
 
 # --- Public ---
 
-func configure(skill: SkillData, rule: SkillSlotData, charge: int, usable: bool) -> void:
+func configure(prepared: SkillData.Prepared, rule: SkillSlotData, charge: int, usable: bool) -> void:
+	var skill: SkillData = prepared.data
 	var was_ready: bool = ready_to_use
 	_threshold = rule.threshold
 	ready_to_use = charge >= rule.threshold
 	disabled = not usable
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if usable else Control.CURSOR_ARROW
-	skill_icon.texture = skill.icon_texture
+	skill_icon.texture = prepared.icon_texture
 	frame_material.set_shader_parameter("frame_color", RarityFrame.color_for(skill.rarity))
 	_show_charge(charge)
 	# Battle cards are intentionally icon-only; detailed information stays in the shop.

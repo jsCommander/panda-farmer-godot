@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_loadout.gd" id="script"]
+[ext_resource type="Resource" path="res://game_data/catalog/map_catalog.tres" id="map_catalog"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_slot_button.tscn" id="slot"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_description.tscn" id="description"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
@@ -10,6 +11,7 @@
 size_flags_vertical = 3
 theme_override_constants/separation = 22
 script = ExtResource("script")
+catalog = ExtResource("map_catalog")
 
 [node name="SlotsSection" type="PanelContainer" parent="."]
 unique_name_in_owner = true

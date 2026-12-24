@@ -14,7 +14,7 @@
 `releases/android/Panda.apk` для локальной отладки.
 
 Release собирает оболочку и включает опубликованную базу для офлайн-запуска.
-Перед первой сборкой [выпустите базовый PCK в GitHub Releases](APP_STARTUP.ru.md#публикация-pck-в-github-releases).
+Перед первой сборкой [выпустите базовый PCK в GitHub Releases](STARTUP_ARCHITECTURE.ru.md#публикация-pck-в-github-releases).
 Для выпуска игровых изменений через канал пересобирать APK не требуется.
 
 Релиз сохраняется как `releases/android/Panda-<version/name>.apk`, например
@@ -94,6 +94,6 @@ Base64 не является шифрованием: пакет содержит
 
 ## Публикация
 
-- [Обновления контента между релизами APK](APP_STARTUP.ru.md).
+- [Обновления контента между релизами APK](STARTUP_ARCHITECTURE.ru.md#установка-и-выбор-версии).
 - [RuStore](RUSTORE_PUBLISHING.ru.md) — загрузка, модерация и ручная публикация.
 - [Собственный F-Droid-каталог](FDROID_PUBLISHING.ru.md) — подпись индекса и GitHub Pages.

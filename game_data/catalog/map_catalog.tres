@@ -1,0 +1,1032 @@
+[gd_resource type="Resource" script_class="MapCatalog" format=3]
+
+[ext_resource type="Script" path="res://game_data/catalog/map_catalog.gd" id="catalog"]
+[ext_resource type="Resource" path="res://game_data/item/abyss/cap.tres" id="items_abyss_cap"]
+[ext_resource type="Resource" path="res://game_data/item/abyss/probe.tres" id="items_abyss_probe"]
+[ext_resource type="Resource" path="res://game_data/item/computer/bus_blade.tres" id="items_computer_bus_blade"]
+[ext_resource type="Resource" path="res://game_data/item/computer/circuit_helmet.tres" id="items_computer_circuit_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/computer/claude_staff.tres" id="items_computer_claude_staff"]
+[ext_resource type="Resource" path="res://game_data/item/computer/cooling_crown.tres" id="items_computer_cooling_crown"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/bone_crown.tres" id="items_demon_zoo_bone_crown"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/fang_cleaver.tres" id="items_demon_zoo_fang_cleaver"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/horned_helmet.tres" id="items_demon_zoo_horned_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/warden_wand.tres" id="items_demon_zoo_warden_wand"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/amber_crown.tres" id="items_dinosaurs_amber_crown"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/amber_staff.tres" id="items_dinosaurs_amber_staff"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/horn_helmet.tres" id="items_dinosaurs_horn_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/jungle_hood.tres" id="items_dinosaurs_jungle_hood"]
+[ext_resource type="Resource" path="res://game_data/item/district/cassette_radio.tres" id="items_district_cassette_radio"]
+[ext_resource type="Resource" path="res://game_data/item/district/courtyard_bat.tres" id="items_district_courtyard_bat"]
+[ext_resource type="Resource" path="res://game_data/item/district/flat_cap.tres" id="items_district_flat_cap"]
+[ext_resource type="Resource" path="res://game_data/item/district/ushanka.tres" id="items_district_ushanka"]
+[ext_resource type="Resource" path="res://game_data/item/dunes/staff.tres" id="items_dunes_staff"]
+[ext_resource type="Resource" path="res://game_data/item/dunes/turban.tres" id="items_dunes_turban"]
+[ext_resource type="Resource" path="res://game_data/item/forest/rootbreaker.tres" id="items_rootbreaker"]
+[ext_resource type="Resource" path="res://game_data/item/forest/shepherd_hood.tres" id="items_shepherd_hood"]
+[ext_resource type="Resource" path="res://game_data/item/forest/thicket_staff.tres" id="items_thicket_staff"]
+[ext_resource type="Resource" path="res://game_data/item/forge/goggles.tres" id="items_forge_goggles"]
+[ext_resource type="Resource" path="res://game_data/item/forge/hammer.tres" id="items_forge_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/ice/aurora_scepter.tres" id="items_ice_aurora_scepter"]
+[ext_resource type="Resource" path="res://game_data/item/ice/glacier_hammer.tres" id="items_ice_glacier_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/ice/ice_helmet.tres" id="items_ice_ice_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/ice/polar_hood.tres" id="items_ice_polar_hood"]
+[ext_resource type="Resource" path="res://game_data/item/lab/coil_probe.tres" id="items_lab_coil_probe"]
+[ext_resource type="Resource" path="res://game_data/item/lab/containment_cap.tres" id="items_lab_containment_cap"]
+[ext_resource type="Resource" path="res://game_data/item/lab/sample_tongs.tres" id="items_lab_sample_tongs"]
+[ext_resource type="Resource" path="res://game_data/item/lava/basalt_hammer.tres" id="items_lava_basalt_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/lava/lava_wand.tres" id="items_lava_lava_wand"]
+[ext_resource type="Resource" path="res://game_data/item/lava/volcanic_hood.tres" id="items_lava_volcanic_hood"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_helmet.tres" id="items_necropolis_bone_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_keeper_hood.tres" id="items_necropolis_soul_keeper_hood"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_staff.tres" id="items_necropolis_soul_staff"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/spirit_crown.tres" id="items_necropolis_spirit_crown"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/anchor_hammer.tres" id="items_ocean_anchor_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/depths_crown.tres" id="items_ocean_depths_crown"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/shell_helmet.tres" id="items_ocean_shell_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/summoning_shell.tres" id="items_ocean_summoning_shell"]
+[ext_resource type="Resource" path="res://game_data/item/robots/capacitor_crown.tres" id="items_robots_capacitor_crown"]
+[ext_resource type="Resource" path="res://game_data/item/robots/grounded_helmet.tres" id="items_robots_grounded_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/robots/tesla_coil.tres" id="items_robots_tesla_coil"]
+[ext_resource type="Resource" path="res://game_data/item/space/meteor_hammer.tres" id="items_space_meteor_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="items_space_navigator_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="items_space_stellar_staff"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/cowl.tres" id="items_library_cowl"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/crown.tres" id="items_library_crown"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/greatsword.tres" id="items_library_scythe"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/staff.tres" id="items_library_staff"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/acid.tres" id="skills_abyss_acid"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/barb.tres" id="skills_abyss_barb"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/ink_volley.tres" id="skills_abyss_ink_volley"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/lantern.tres" id="skills_abyss_lantern"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/shell.tres" id="skills_abyss_shell"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="skills_warrior_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/common/basic_ultimate.tres" id="skills_warrior_sweeping_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/backup.tres" id="skills_computer_backup"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/key_strike.tres" id="skills_computer_clock_pulse"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/parallel_burst.tres" id="skills_computer_parallel_burst"]
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/abyss_seal.tres" id="skills_demon_zoo_abyss_seal"]
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/all_seeing_eye.tres" id="skills_demon_zoo_all_seeing_eye"]
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/cthulhu.tres" id="skills_demon_zoo_cthulhu"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/amber_rest.tres" id="skills_dinosaurs_amber_rest"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/primal_roar.tres" id="skills_dinosaurs_primal_roar"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/tail_sweep.tres" id="skills_dinosaurs_tail_sweep"]
+[ext_resource type="Resource" path="res://game_data/skill/district/bat_swing.tres" id="skills_district_turning_punch"]
+[ext_resource type="Resource" path="res://game_data/skill/district/shoulder_charge.tres" id="skills_district_shoulder_bash"]
+[ext_resource type="Resource" path="res://game_data/skill/district/thermos_tea.tres" id="skills_district_thermos_tea"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/beacon.tres" id="skills_dunes_beacon"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/oasis_mirage.tres" id="skills_dunes_oasis_mirage"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/oasis_sip.tres" id="skills_dunes_oasis_sip"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/thorn_burst.tres" id="skills_dunes_thorn_burst"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/venom_hook.tres" id="skills_dunes_venom_hook"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/forest_balm.tres" id="skills_common_heal"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/forest_ward.tres" id="skills_forest_ward"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="skills_warrior_power_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/nettle_burst.tres" id="skills_mage_fireball"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/sprout.tres" id="skills_summoner_first_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/thorn_whirlwind.tres" id="skills_warrior_blade_whirlwind"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/firelord.tres" id="skills_forge_firelord"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/forge_heat.tres" id="skills_forge_forge_heat"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/helper.tres" id="skills_forge_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/rivet_strike.tres" id="skills_forge_rivet_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/tempering.tres" id="skills_forge_tempering"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/avalanche.tres" id="skills_ice_avalanche"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/frozen_towel.tres" id="skills_ice_frost_shard"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/neon.tres" id="skills_ice_snow_fox"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/caustic_concentrate.tres" id="skills_lab_caustic_splash"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/emergency_press.tres" id="skills_lab_quarantine"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/piston_strike.tres" id="skills_lab_pressure_burst"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/safety_screen.tres" id="skills_lab_safety_screen"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="skills_lava_ash_vortex"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/coal_helper.tres" id="skills_lava_coal_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ember_shower.tres" id="skills_lava_ember_tap"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/obsidian_barrier.tres" id="skills_lava_obsidian_barrier"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_splinter.tres" id="skills_poisoner_bone_splinter"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="skills_summoner_dark_power"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/skeleton.tres" id="skills_summoner_skeleton"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/coral_surge.tres" id="skills_mage_coral_surge"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/crab.tres" id="skills_summoner_crab"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/whirlpool.tres" id="skills_mage_ice_storm"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/chain_discharge.tres" id="skills_robots_chain_discharge"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="skills_warrior_armor_piercing_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/repair_swarm.tres" id="skills_common_party_heal"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark_bolt.tres" id="skills_mage_spark_bolt"]
+[ext_resource type="Resource" path="res://game_data/skill/space/collapse.tres" id="skills_mage_collapse"]
+[ext_resource type="Resource" path="res://game_data/skill/space/gravity_trap.tres" id="skills_common_frozen_time"]
+[ext_resource type="Resource" path="res://game_data/skill/space/orbital_pulse.tres" id="skills_mage_orbital_pulse"]
+[ext_resource type="Resource" path="res://game_data/skill/space/star_lance.tres" id="skills_mage_starfall"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_bookmark.tres" id="skills_library_bookmark"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_cover.tres" id="skills_library_cover"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_ink.tres" id="skills_library_ink"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_mage_attack.tres" id="skills_library_mage_attack"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_owl.tres" id="skills_library_owl"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_paladin_attack.tres" id="skills_library_paladin_attack"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_seal.tres" id="skills_library_seal"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_seal_break.tres" id="skills_library_seal_break"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_still_second.tres" id="skills_library_still_second"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_sweep.tres" id="skills_library_sweep"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/abyss.tres" id="pets_abyss_lantern"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/demon_zoo.tres" id="pets_demon_zoo_cthulhu"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/sprout.tres" id="pets_summoner_first_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/forge.tres" id="pets_forge_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/ice.tres" id="pets_ice_snow_fox"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/coal.tres" id="pets_lava_coal_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/skeleton.tres" id="pets_summoner_skeleton"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/crab.tres" id="pets_summoner_crab"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/library_bookmark.tres" id="pets_library_bookmark"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/library_owl.tres" id="pets_library_owl"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_1.tres" id="enemies_abyss_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_2.tres" id="enemies_abyss_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_3.tres" id="enemies_abyss_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/isopod.tres" id="enemies_abyss_isopod"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/jelly.tres" id="enemies_abyss_jelly"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_spider.tres" id="enemies_abyss_sea_spider"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_toad.tres" id="enemies_abyss_sea_toad"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/vampire_squid.tres" id="enemies_abyss_vampire_squid"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/dinosaurs_phase_2.tres" id="enemies_dinosaurs_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/dinosaurs_phase_3.tres" id="enemies_dinosaurs_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/district_phase_2.tres" id="enemies_district_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/district_phase_3.tres" id="enemies_district_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/forest_phase_2.tres" id="enemies_forest_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/forest_phase_3.tres" id="enemies_forest_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ice_phase_2.tres" id="enemies_ice_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ice_phase_3.tres" id="enemies_ice_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lab_phase_2.tres" id="enemies_lab_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lab_phase_3.tres" id="enemies_lab_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lava_phase_2.tres" id="enemies_lava_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lava_phase_3.tres" id="enemies_lava_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/necropolis_phase_2.tres" id="enemies_necropolis_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/necropolis_phase_3.tres" id="enemies_necropolis_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ocean_phase_2.tres" id="enemies_ocean_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ocean_phase_3.tres" id="enemies_ocean_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/robots_phase_2.tres" id="enemies_robots_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/robots_phase_3.tres" id="enemies_robots_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/space_phase_2.tres" id="enemies_space_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/space_phase_3.tres" id="enemies_space_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/boss_1.tres" id="enemies_computer_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/boss_2.tres" id="enemies_computer_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/boss_3.tres" id="enemies_computer_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/mini_claude_2.tres" id="enemies_computer_mini_claude_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/processor.tres" id="enemies_computer_processor"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/transistor.tres" id="enemies_computer_transistor"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/vacuum_tube.tres" id="enemies_computer_vacuum_tube"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_1.tres" id="enemies_demon_zoo_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_2.tres" id="enemies_demon_zoo_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_3.tres" id="enemies_demon_zoo_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/cthulhu.tres" id="enemies_demon_zoo_cthulhu"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/mimic.tres" id="enemies_demon_zoo_mimic"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/zombie.tres" id="enemies_demon_zoo_zombie"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs/ankylosaurus.tres" id="enemies_dinosaurs_ankylosaurus"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs/raptor.tres" id="enemies_dinosaurs_raptor"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs/shaman.tres" id="enemies_dinosaurs_shaman"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs_boss.tres" id="enemies_dinosaurs_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/garage_bruiser.tres" id="enemies_district_garage_bruiser"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/gopnik.tres" id="enemies_district_gopnik"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/seed_eater.tres" id="enemies_district_seed_eater"]
+[ext_resource type="Resource" path="res://game_data/enemy/district_boss.tres" id="enemies_district_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/boss_1.tres" id="enemies_dunes_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/boss_2.tres" id="enemies_dunes_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/boss_3.tres" id="enemies_dunes_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/cactus.tres" id="enemies_dunes_cactus"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/scorpion.tres" id="enemies_dunes_scorpion"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/wanderer.tres" id="enemies_dunes_wanderer"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_boss.tres" id="enemies_forest_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_goblin.tres" id="enemies_forest_goblin"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="enemies_forest_mushroom_round"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_stump.tres" id="enemies_forest_stump"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/boss_1.tres" id="enemies_forge_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/boss_2.tres" id="enemies_forge_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/boss_3.tres" id="enemies_forge_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/firefly.tres" id="enemies_forge_firefly"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/rhino.tres" id="enemies_forge_rhino"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/stag.tres" id="enemies_forge_stag"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/frost_owl.tres" id="enemies_ice_frost_owl"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/ice_golem.tres" id="enemies_ice_ice_golem"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/snow_wolf.tres" id="enemies_ice_snow_wolf"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice_boss.tres" id="enemies_ice_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab/eggplant_roll.tres" id="enemies_lab_eggplant_roll"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab/khachapuri.tres" id="enemies_lab_khachapuri"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab/shashlik.tres" id="enemies_lab_shashlik"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab_boss.tres" id="enemies_lab_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava/basalt_guard.tres" id="enemies_lava_basalt_guard"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava/elemental.tres" id="enemies_lava_elemental"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava/flame.tres" id="enemies_lava_flame"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava_boss.tres" id="enemies_lava_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis/apprentice.tres" id="enemies_necropolis_apprentice"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis/bone_guard.tres" id="enemies_necropolis_bone_guard"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis/skeleton.tres" id="enemies_necropolis_skeleton"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis_boss.tres" id="enemies_necropolis_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_boss.tres" id="enemies_ocean_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_crab.tres" id="enemies_ocean_crab"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_jelly.tres" id="enemies_ocean_jelly"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_puffer.tres" id="enemies_ocean_puffer"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_magnet.tres" id="enemies_robot_magnet"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_roller.tres" id="enemies_robot_roller"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_worker.tres" id="enemies_robot_worker"]
+[ext_resource type="Resource" path="res://game_data/enemy/robots_boss.tres" id="enemies_robots_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_boss.tres" id="enemies_space_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_crystal.tres" id="enemies_space_crystal"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_meteor.tres" id="enemies_space_meteor"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_rover.tres" id="enemies_space_rover"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/binding.tres" id="enemies_time_library_binding"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper.tres" id="enemies_time_library_keeper"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper_phase_2.tres" id="enemies_time_library_keeper_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper_phase_3.tres" id="enemies_time_library_keeper_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_boss_1.png" id="portraits_abyss_boss_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_boss_2.png" id="portraits_abyss_boss_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_boss_3.png" id="portraits_abyss_boss_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_isopod.png" id="portraits_abyss_isopod"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_jelly.png" id="portraits_abyss_jelly"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_sea_spider.png" id="portraits_abyss_sea_spider"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_sea_toad.png" id="portraits_abyss_sea_toad"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/abyss_vampire_squid.png" id="portraits_abyss_vampire_squid"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dinosaurs_phase_2.png" id="portraits_dinosaurs_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dinosaurs_phase_3.png" id="portraits_dinosaurs_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/district_phase_2.png" id="portraits_district_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/district_phase_3.png" id="portraits_district_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forest_phase_2.png" id="portraits_forest_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forest_phase_3.png" id="portraits_forest_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ice_phase_2.png" id="portraits_ice_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ice_phase_3.png" id="portraits_ice_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lab_phase_2.png" id="portraits_lab_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lab_phase_3.png" id="portraits_lab_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lava_phase_2.png" id="portraits_lava_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lava_phase_3.png" id="portraits_lava_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/necropolis_phase_2.png" id="portraits_necropolis_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/necropolis_phase_3.png" id="portraits_necropolis_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ocean_phase_2.png" id="portraits_ocean_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ocean_phase_3.png" id="portraits_ocean_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/robots_phase_2.png" id="portraits_robots_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/robots_phase_3.png" id="portraits_robots_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/space_phase_2.png" id="portraits_space_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/space_phase_3.png" id="portraits_space_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_boss_1.png" id="portraits_computer_boss_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_boss_2.png" id="portraits_computer_boss_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_boss_3.png" id="portraits_computer_boss_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_mini_claude_2.png" id="portraits_computer_mini_claude_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_processor.png" id="portraits_computer_processor"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_transistor.png" id="portraits_computer_transistor"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/computer_vacuum_tube.png" id="portraits_computer_vacuum_tube"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/demon_zoo_boss_1.png" id="portraits_demon_zoo_boss_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/demon_zoo_boss_2.png" id="portraits_demon_zoo_boss_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/demon_zoo_boss_3.png" id="portraits_demon_zoo_boss_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/demon_zoo_cthulhu.png" id="portraits_demon_zoo_cthulhu"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/demon_zoo_mimic.png" id="portraits_demon_zoo_mimic"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/demon_zoo_zombie.png" id="portraits_demon_zoo_zombie"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dinosaurs_ankylosaurus.png" id="portraits_dinosaurs_ankylosaurus"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dinosaurs_raptor.png" id="portraits_dinosaurs_raptor"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dinosaurs_shaman.png" id="portraits_dinosaurs_shaman"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dinosaurs_boss.png" id="portraits_dinosaurs_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/district_garage_bruiser.png" id="portraits_district_garage_bruiser"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/district_gopnik.png" id="portraits_district_gopnik"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/district_seed_eater.png" id="portraits_district_seed_eater"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/district_boss.png" id="portraits_district_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dunes_boss_1.png" id="portraits_dunes_boss_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dunes_boss_2.png" id="portraits_dunes_boss_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dunes_boss_3.png" id="portraits_dunes_boss_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dunes_cactus.png" id="portraits_dunes_cactus"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dunes_scorpion.png" id="portraits_dunes_scorpion"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/dunes_wanderer.png" id="portraits_dunes_wanderer"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forest_boss.png" id="portraits_forest_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forest_goblin.png" id="portraits_forest_goblin"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forest_mushroom_round.png" id="portraits_forest_mushroom_round"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forest_stump.png" id="portraits_forest_stump"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forge_boss_1.png" id="portraits_forge_boss_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forge_boss_2.png" id="portraits_forge_boss_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forge_boss_3.png" id="portraits_forge_boss_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forge_firefly.png" id="portraits_forge_firefly"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forge_rhino.png" id="portraits_forge_rhino"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/forge_stag.png" id="portraits_forge_stag"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ice_frost_owl.png" id="portraits_ice_frost_owl"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ice_ice_golem.png" id="portraits_ice_ice_golem"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ice_snow_wolf.png" id="portraits_ice_snow_wolf"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ice_boss.png" id="portraits_ice_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lab_eggplant_roll.png" id="portraits_lab_eggplant_roll"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lab_khachapuri.png" id="portraits_lab_khachapuri"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lab_shashlik.png" id="portraits_lab_shashlik"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lab_boss.png" id="portraits_lab_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lava_basalt_guard.png" id="portraits_lava_basalt_guard"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lava_elemental.png" id="portraits_lava_elemental"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lava_flame.png" id="portraits_lava_flame"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/lava_boss.png" id="portraits_lava_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/necropolis_apprentice.png" id="portraits_necropolis_apprentice"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/necropolis_bone_guard.png" id="portraits_necropolis_bone_guard"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/necropolis_skeleton.png" id="portraits_necropolis_skeleton"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/necropolis_boss.png" id="portraits_necropolis_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ocean_boss.png" id="portraits_ocean_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ocean_crab.png" id="portraits_ocean_crab"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ocean_jelly.png" id="portraits_ocean_jelly"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/ocean_puffer.png" id="portraits_ocean_puffer"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/robot_magnet.png" id="portraits_robot_magnet"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/robot_roller.png" id="portraits_robot_roller"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/robot_worker.png" id="portraits_robot_worker"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/robots_boss.png" id="portraits_robots_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/space_boss.png" id="portraits_space_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/space_crystal.png" id="portraits_space_crystal"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/space_meteor.png" id="portraits_space_meteor"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/space_rover.png" id="portraits_space_rover"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/time_library_binding.png" id="portraits_time_library_binding"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/time_library_keeper.png" id="portraits_time_library_keeper"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/time_library_keeper_phase_2.png" id="portraits_time_library_keeper_phase_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/time_library_keeper_phase_3.png" id="portraits_time_library_keeper_phase_3"]
+[ext_resource type="Texture2D" path="res://assets/images/items/abyss/cap.png" id="texture_329"]
+[ext_resource type="Texture2D" path="res://assets/images/items/abyss/probe.png" id="texture_330"]
+[ext_resource type="Texture2D" path="res://assets/images/items/computer/bus_blade.png" id="texture_331"]
+[ext_resource type="Texture2D" path="res://assets/images/items/computer/circuit_helmet.png" id="texture_332"]
+[ext_resource type="Texture2D" path="res://assets/images/items/computer/claude_staff.png" id="texture_333"]
+[ext_resource type="Texture2D" path="res://assets/images/items/computer/cooling_crown.png" id="texture_334"]
+[ext_resource type="Texture2D" path="res://assets/images/items/demon_zoo/bone_crown.png" id="texture_335"]
+[ext_resource type="Texture2D" path="res://assets/images/items/demon_zoo/fang_cleaver.png" id="texture_336"]
+[ext_resource type="Texture2D" path="res://assets/images/items/demon_zoo/horned_helmet.png" id="texture_337"]
+[ext_resource type="Texture2D" path="res://assets/images/items/demon_zoo/warden_wand.png" id="texture_338"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/amber_crown.png" id="texture_339"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/amber_staff.png" id="texture_340"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/horn_helmet.png" id="texture_341"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dinosaurs/jungle_hood.png" id="texture_342"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/cassette_radio.png" id="texture_343"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/courtyard_bat.png" id="texture_344"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/flat_cap.png" id="texture_345"]
+[ext_resource type="Texture2D" path="res://assets/images/items/district/ushanka.png" id="texture_346"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dunes/staff.png" id="texture_347"]
+[ext_resource type="Texture2D" path="res://assets/images/items/dunes/turban.png" id="texture_348"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forest/rootbreaker.png" id="texture_349"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forest/shepherd_hood.png" id="texture_350"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forest/thicket_staff.png" id="texture_351"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forge/goggles.png" id="texture_352"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forge/hammer.png" id="texture_353"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/aurora_scepter.png" id="texture_354"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/glacier_hammer.png" id="texture_355"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/ice_helmet.png" id="texture_356"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/polar_hood.png" id="texture_357"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/coil_probe.png" id="texture_358"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/containment_cap.png" id="texture_359"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/sample_tongs.png" id="texture_360"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lava/basalt_hammer.png" id="texture_361"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lava/lava_wand.png" id="texture_362"]
+[ext_resource type="Texture2D" path="res://assets/images/items/lava/volcanic_hood.png" id="texture_363"]
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/bone_helmet.png" id="texture_364"]
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/soul_keeper_hood.png" id="texture_365"]
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/soul_staff.png" id="texture_366"]
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/spirit_crown.png" id="texture_367"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/anchor_hammer.png" id="texture_368"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/depths_crown.png" id="texture_369"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/shell_helmet.png" id="texture_370"]
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/summoning_shell.png" id="texture_371"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/capacitor_crown.png" id="texture_372"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/grounded_helmet.png" id="texture_373"]
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/tesla_coil.png" id="texture_374"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/meteor_hammer.png" id="texture_375"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/navigator_helmet.png" id="texture_376"]
+[ext_resource type="Texture2D" path="res://assets/images/items/space/stellar_staff.png" id="texture_377"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/cowl.png" id="texture_378"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="texture_379"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/crown.png" id="texture_380"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="texture_381"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/greatsword.png" id="texture_382"]
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/staff.png" id="texture_383"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="texture_384"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/acid.png" id="texture_385"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/barb.png" id="texture_386"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/ink_volley.png" id="texture_387"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/shell.png" id="texture_388"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/lantern.png" id="texture_389"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/flash.png" id="texture_390"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/warrior_strike.png" id="texture_391"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/common/warrior_sweeping_strike.png" id="texture_392"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/backup.png" id="texture_393"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/parallel_burst.png" id="texture_394"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/key_strike.png" id="texture_395"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/clock_pulse.png" id="texture_396"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/abyss_seal.png" id="texture_397"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/abyss_whisper.png" id="texture_398"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/all_seeing_eye.png" id="texture_399"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/clinging_fingers.png" id="texture_400"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/cthulhu.png" id="texture_401"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/cthulhu_whisper.png" id="texture_402"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/toothy_lock.png" id="texture_403"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png" id="texture_404"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/ancient_armor.png" id="texture_405"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/primal_roar.png" id="texture_406"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/pump.png" id="texture_407"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/tail_sweep.png" id="texture_408"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/bat_swing.png" id="texture_409"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/manhole_guard.png" id="texture_410"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/shoulder_charge.png" id="texture_411"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="texture_412"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/iris.png" id="texture_413"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/thorns.png" id="texture_414"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/mirage.png" id="texture_415"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/oasis_sip.png" id="texture_416"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/sting.png" id="texture_417"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_balm.png" id="texture_418"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_ward.png" id="texture_419"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/warrior_power_strike.png" id="texture_420"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/nettle_burst.png" id="texture_421"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/summoner_first_helper.png" id="texture_422"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/thorn_whirlwind.png" id="texture_423"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/rivet_strike.png" id="texture_424"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/firelord.png" id="texture_425"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/forge_heat.png" id="texture_426"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/warm_light.png" id="texture_427"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/helper.png" id="texture_428"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/tempering.png" id="texture_429"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/avalanche.png" id="texture_430"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/dad_slap.png" id="texture_431"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/frozen_towel.png" id="texture_432"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/ice_armor.png" id="texture_433"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/ice_volley.png" id="texture_434"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/neon.png" id="texture_435"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/pool_wave.png" id="texture_436"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/caustic_concentrate.png" id="texture_437"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/dough_armor.png" id="texture_438"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/emergency_press.png" id="texture_439"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/enemy_broth.png" id="texture_440"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/piston_strike.png" id="texture_441"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/safety_screen.png" id="texture_442"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/ash_vortex.png" id="texture_443"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/basalt_guard.png" id="texture_444"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/coal_helper.png" id="texture_445"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/ember_shower.png" id="texture_446"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png" id="texture_447"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/acorn_strike.png" id="texture_448"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/claw_tap.png" id="texture_449"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/cutting_teeth.png" id="texture_450"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/deep_pressure.png" id="texture_451"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/shoulder_bash.png" id="texture_452"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_heart_wrath.png" id="texture_453"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_lord_spores.png" id="texture_454"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_spores.png" id="texture_455"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_thorns.png" id="texture_456"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/glacier_lance.png" id="texture_457"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/frost_shard.png" id="texture_458"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/whiteout.png" id="texture_459"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/pressure_burst.png" id="texture_460"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/living_bark.png" id="texture_461"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/lunar_resonance.png" id="texture_462"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_magic_bolt.png" id="texture_463"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/magnetic_interference.png" id="texture_464"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/molten_surface.png" id="texture_465"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/necrotic_mend.png" id="texture_466"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/orbital_breach.png" id="texture_467"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/poison_spines.png" id="texture_468"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/reactor_overheat.png" id="texture_469"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/repair_module.png" id="texture_470"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/seed_husks.png" id="texture_471"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/self_repair.png" id="texture_472"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/sharp_edge.png" id="texture_473"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/shell_edge.png" id="texture_474"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/slag_fist.png" id="texture_475"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/stinging_tentacles.png" id="texture_476"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/poisoner_bone_splinter.png" id="texture_477"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/summoner_dark_power.png" id="texture_478"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/summoner_skeleton.png" id="texture_479"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/mage_coral_surge.png" id="texture_480"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/summoner_crab.png" id="texture_481"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/whirlpool.png" id="texture_482"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/coal_bolt.png" id="texture_483"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/pet_crab_strike.png" id="texture_484"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/pet_skeleton_strike.png" id="texture_485"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/pet_sprout_strike.png" id="texture_486"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/mage_lightning.png" id="texture_487"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/warrior_armor_piercing_strike.png" id="texture_488"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/repair_swarm.png" id="texture_489"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/robots/mage_spark_bolt.png" id="texture_490"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_collapse.png" id="texture_491"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/gravity_trap.png" id="texture_492"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/mage_orbital_pulse.png" id="texture_493"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/star_lance.png" id="texture_494"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_binding.png" id="texture_495"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/solar_neon.png" id="texture_496"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_bookmark_action.png" id="texture_497"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_cover.png" id="texture_498"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_ink.png" id="texture_499"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_keeper.png" id="texture_500"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_seal_break.png" id="texture_501"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_mage_attack.png" id="texture_502"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/lunar_neon.png" id="texture_503"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_owl_action.png" id="texture_504"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_paladin_attack.png" id="texture_505"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_seal.png" id="texture_506"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_still_second.png" id="texture_507"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_sweep.png" id="texture_508"]
+
+[resource]
+script = ExtResource("catalog")
+items = {
+"abyss_cap": ExtResource("items_abyss_cap"),
+"abyss_probe": ExtResource("items_abyss_probe"),
+"computer_bus_blade": ExtResource("items_computer_bus_blade"),
+"computer_circuit_helmet": ExtResource("items_computer_circuit_helmet"),
+"computer_claude_staff": ExtResource("items_computer_claude_staff"),
+"computer_cooling_crown": ExtResource("items_computer_cooling_crown"),
+"demon_zoo_bone_crown": ExtResource("items_demon_zoo_bone_crown"),
+"demon_zoo_fang_cleaver": ExtResource("items_demon_zoo_fang_cleaver"),
+"demon_zoo_horned_helmet": ExtResource("items_demon_zoo_horned_helmet"),
+"demon_zoo_warden_wand": ExtResource("items_demon_zoo_warden_wand"),
+"dinosaurs_amber_crown": ExtResource("items_dinosaurs_amber_crown"),
+"dinosaurs_amber_staff": ExtResource("items_dinosaurs_amber_staff"),
+"dinosaurs_horn_helmet": ExtResource("items_dinosaurs_horn_helmet"),
+"dinosaurs_jungle_hood": ExtResource("items_dinosaurs_jungle_hood"),
+"district_cassette_radio": ExtResource("items_district_cassette_radio"),
+"district_courtyard_bat": ExtResource("items_district_courtyard_bat"),
+"district_flat_cap": ExtResource("items_district_flat_cap"),
+"district_ushanka": ExtResource("items_district_ushanka"),
+"dunes_staff": ExtResource("items_dunes_staff"),
+"dunes_turban": ExtResource("items_dunes_turban"),
+"rootbreaker": ExtResource("items_rootbreaker"),
+"shepherd_hood": ExtResource("items_shepherd_hood"),
+"thicket_staff": ExtResource("items_thicket_staff"),
+"forge_goggles": ExtResource("items_forge_goggles"),
+"forge_hammer": ExtResource("items_forge_hammer"),
+"ice_aurora_scepter": ExtResource("items_ice_aurora_scepter"),
+"ice_glacier_hammer": ExtResource("items_ice_glacier_hammer"),
+"ice_ice_helmet": ExtResource("items_ice_ice_helmet"),
+"ice_polar_hood": ExtResource("items_ice_polar_hood"),
+"lab_coil_probe": ExtResource("items_lab_coil_probe"),
+"lab_containment_cap": ExtResource("items_lab_containment_cap"),
+"lab_sample_tongs": ExtResource("items_lab_sample_tongs"),
+"lava_basalt_hammer": ExtResource("items_lava_basalt_hammer"),
+"lava_lava_wand": ExtResource("items_lava_lava_wand"),
+"lava_volcanic_hood": ExtResource("items_lava_volcanic_hood"),
+"necropolis_bone_helmet": ExtResource("items_necropolis_bone_helmet"),
+"necropolis_soul_keeper_hood": ExtResource("items_necropolis_soul_keeper_hood"),
+"necropolis_soul_staff": ExtResource("items_necropolis_soul_staff"),
+"necropolis_spirit_crown": ExtResource("items_necropolis_spirit_crown"),
+"ocean_anchor_hammer": ExtResource("items_ocean_anchor_hammer"),
+"ocean_depths_crown": ExtResource("items_ocean_depths_crown"),
+"ocean_shell_helmet": ExtResource("items_ocean_shell_helmet"),
+"ocean_summoning_shell": ExtResource("items_ocean_summoning_shell"),
+"robots_capacitor_crown": ExtResource("items_robots_capacitor_crown"),
+"robots_grounded_helmet": ExtResource("items_robots_grounded_helmet"),
+"robots_tesla_coil": ExtResource("items_robots_tesla_coil"),
+"space_meteor_hammer": ExtResource("items_space_meteor_hammer"),
+"space_navigator_helmet": ExtResource("items_space_navigator_helmet"),
+"space_stellar_staff": ExtResource("items_space_stellar_staff"),
+"library_cowl": ExtResource("items_library_cowl"),
+"library_crown": ExtResource("items_library_crown"),
+"library_scythe": ExtResource("items_library_scythe"),
+"library_staff": ExtResource("items_library_staff"),
+}
+skills = {
+"abyss_acid": ExtResource("skills_abyss_acid"),
+"abyss_barb": ExtResource("skills_abyss_barb"),
+"abyss_ink_volley": ExtResource("skills_abyss_ink_volley"),
+"abyss_lantern": ExtResource("skills_abyss_lantern"),
+"abyss_shell": ExtResource("skills_abyss_shell"),
+"warrior_strike": ExtResource("skills_warrior_strike"),
+"warrior_sweeping_strike": ExtResource("skills_warrior_sweeping_strike"),
+"computer_backup": ExtResource("skills_computer_backup"),
+"computer_clock_pulse": ExtResource("skills_computer_clock_pulse"),
+"computer_parallel_burst": ExtResource("skills_computer_parallel_burst"),
+"demon_zoo_abyss_seal": ExtResource("skills_demon_zoo_abyss_seal"),
+"demon_zoo_all_seeing_eye": ExtResource("skills_demon_zoo_all_seeing_eye"),
+"demon_zoo_cthulhu": ExtResource("skills_demon_zoo_cthulhu"),
+"dinosaurs_amber_rest": ExtResource("skills_dinosaurs_amber_rest"),
+"dinosaurs_primal_roar": ExtResource("skills_dinosaurs_primal_roar"),
+"dinosaurs_tail_sweep": ExtResource("skills_dinosaurs_tail_sweep"),
+"district_turning_punch": ExtResource("skills_district_turning_punch"),
+"district_shoulder_bash": ExtResource("skills_district_shoulder_bash"),
+"district_thermos_tea": ExtResource("skills_district_thermos_tea"),
+"dunes_beacon": ExtResource("skills_dunes_beacon"),
+"dunes_oasis_mirage": ExtResource("skills_dunes_oasis_mirage"),
+"dunes_oasis_sip": ExtResource("skills_dunes_oasis_sip"),
+"dunes_thorn_burst": ExtResource("skills_dunes_thorn_burst"),
+"dunes_venom_hook": ExtResource("skills_dunes_venom_hook"),
+"common_heal": ExtResource("skills_common_heal"),
+"forest_ward": ExtResource("skills_forest_ward"),
+"warrior_power_strike": ExtResource("skills_warrior_power_strike"),
+"mage_fireball": ExtResource("skills_mage_fireball"),
+"summoner_first_helper": ExtResource("skills_summoner_first_helper"),
+"warrior_blade_whirlwind": ExtResource("skills_warrior_blade_whirlwind"),
+"forge_firelord": ExtResource("skills_forge_firelord"),
+"forge_forge_heat": ExtResource("skills_forge_forge_heat"),
+"forge_helper": ExtResource("skills_forge_helper"),
+"forge_rivet_strike": ExtResource("skills_forge_rivet_strike"),
+"forge_tempering": ExtResource("skills_forge_tempering"),
+"ice_avalanche": ExtResource("skills_ice_avalanche"),
+"ice_frost_shard": ExtResource("skills_ice_frost_shard"),
+"ice_snow_fox": ExtResource("skills_ice_snow_fox"),
+"lab_caustic_splash": ExtResource("skills_lab_caustic_splash"),
+"lab_quarantine": ExtResource("skills_lab_quarantine"),
+"lab_pressure_burst": ExtResource("skills_lab_pressure_burst"),
+"lab_safety_screen": ExtResource("skills_lab_safety_screen"),
+"lava_ash_vortex": ExtResource("skills_lava_ash_vortex"),
+"lava_coal_helper": ExtResource("skills_lava_coal_helper"),
+"lava_ember_tap": ExtResource("skills_lava_ember_tap"),
+"lava_obsidian_barrier": ExtResource("skills_lava_obsidian_barrier"),
+"poisoner_bone_splinter": ExtResource("skills_poisoner_bone_splinter"),
+"summoner_dark_power": ExtResource("skills_summoner_dark_power"),
+"summoner_skeleton": ExtResource("skills_summoner_skeleton"),
+"mage_coral_surge": ExtResource("skills_mage_coral_surge"),
+"summoner_crab": ExtResource("skills_summoner_crab"),
+"mage_ice_storm": ExtResource("skills_mage_ice_storm"),
+"robots_chain_discharge": ExtResource("skills_robots_chain_discharge"),
+"warrior_armor_piercing_strike": ExtResource("skills_warrior_armor_piercing_strike"),
+"common_party_heal": ExtResource("skills_common_party_heal"),
+"mage_spark_bolt": ExtResource("skills_mage_spark_bolt"),
+"mage_collapse": ExtResource("skills_mage_collapse"),
+"common_frozen_time": ExtResource("skills_common_frozen_time"),
+"mage_orbital_pulse": ExtResource("skills_mage_orbital_pulse"),
+"mage_starfall": ExtResource("skills_mage_starfall"),
+"library_bookmark": ExtResource("skills_library_bookmark"),
+"library_cover": ExtResource("skills_library_cover"),
+"library_ink": ExtResource("skills_library_ink"),
+"library_mage_attack": ExtResource("skills_library_mage_attack"),
+"library_owl": ExtResource("skills_library_owl"),
+"library_paladin_attack": ExtResource("skills_library_paladin_attack"),
+"library_seal": ExtResource("skills_library_seal"),
+"library_seal_break": ExtResource("skills_library_seal_break"),
+"library_still_second": ExtResource("skills_library_still_second"),
+"library_sweep": ExtResource("skills_library_sweep"),
+}
+pets = {
+"abyss_lantern": ExtResource("pets_abyss_lantern"),
+"demon_zoo_cthulhu": ExtResource("pets_demon_zoo_cthulhu"),
+"summoner_first_helper": ExtResource("pets_summoner_first_helper"),
+"forge_helper": ExtResource("pets_forge_helper"),
+"ice_snow_fox": ExtResource("pets_ice_snow_fox"),
+"lava_coal_helper": ExtResource("pets_lava_coal_helper"),
+"summoner_skeleton": ExtResource("pets_summoner_skeleton"),
+"summoner_crab": ExtResource("pets_summoner_crab"),
+"library_bookmark": ExtResource("pets_library_bookmark"),
+"library_owl": ExtResource("pets_library_owl"),
+}
+enemies = {
+"abyss_boss_1": ExtResource("enemies_abyss_boss_1"),
+"abyss_boss_2": ExtResource("enemies_abyss_boss_2"),
+"abyss_boss_3": ExtResource("enemies_abyss_boss_3"),
+"abyss_isopod": ExtResource("enemies_abyss_isopod"),
+"abyss_jelly": ExtResource("enemies_abyss_jelly"),
+"abyss_sea_spider": ExtResource("enemies_abyss_sea_spider"),
+"abyss_sea_toad": ExtResource("enemies_abyss_sea_toad"),
+"abyss_vampire_squid": ExtResource("enemies_abyss_vampire_squid"),
+"dinosaurs_phase_2": ExtResource("enemies_dinosaurs_phase_2"),
+"dinosaurs_phase_3": ExtResource("enemies_dinosaurs_phase_3"),
+"district_phase_2": ExtResource("enemies_district_phase_2"),
+"district_phase_3": ExtResource("enemies_district_phase_3"),
+"forest_phase_2": ExtResource("enemies_forest_phase_2"),
+"forest_phase_3": ExtResource("enemies_forest_phase_3"),
+"ice_phase_2": ExtResource("enemies_ice_phase_2"),
+"ice_phase_3": ExtResource("enemies_ice_phase_3"),
+"lab_phase_2": ExtResource("enemies_lab_phase_2"),
+"lab_phase_3": ExtResource("enemies_lab_phase_3"),
+"lava_phase_2": ExtResource("enemies_lava_phase_2"),
+"lava_phase_3": ExtResource("enemies_lava_phase_3"),
+"necropolis_phase_2": ExtResource("enemies_necropolis_phase_2"),
+"necropolis_phase_3": ExtResource("enemies_necropolis_phase_3"),
+"ocean_phase_2": ExtResource("enemies_ocean_phase_2"),
+"ocean_phase_3": ExtResource("enemies_ocean_phase_3"),
+"robots_phase_2": ExtResource("enemies_robots_phase_2"),
+"robots_phase_3": ExtResource("enemies_robots_phase_3"),
+"space_phase_2": ExtResource("enemies_space_phase_2"),
+"space_phase_3": ExtResource("enemies_space_phase_3"),
+"computer_boss_1": ExtResource("enemies_computer_boss_1"),
+"computer_boss_2": ExtResource("enemies_computer_boss_2"),
+"computer_boss_3": ExtResource("enemies_computer_boss_3"),
+"computer_mini_claude_2": ExtResource("enemies_computer_mini_claude_2"),
+"computer_processor": ExtResource("enemies_computer_processor"),
+"computer_transistor": ExtResource("enemies_computer_transistor"),
+"computer_vacuum_tube": ExtResource("enemies_computer_vacuum_tube"),
+"demon_zoo_boss_1": ExtResource("enemies_demon_zoo_boss_1"),
+"demon_zoo_boss_2": ExtResource("enemies_demon_zoo_boss_2"),
+"demon_zoo_boss_3": ExtResource("enemies_demon_zoo_boss_3"),
+"demon_zoo_cthulhu": ExtResource("enemies_demon_zoo_cthulhu"),
+"demon_zoo_mimic": ExtResource("enemies_demon_zoo_mimic"),
+"demon_zoo_zombie": ExtResource("enemies_demon_zoo_zombie"),
+"dinosaurs_ankylosaurus": ExtResource("enemies_dinosaurs_ankylosaurus"),
+"dinosaurs_raptor": ExtResource("enemies_dinosaurs_raptor"),
+"dinosaurs_shaman": ExtResource("enemies_dinosaurs_shaman"),
+"dinosaurs_boss": ExtResource("enemies_dinosaurs_boss"),
+"district_garage_bruiser": ExtResource("enemies_district_garage_bruiser"),
+"district_gopnik": ExtResource("enemies_district_gopnik"),
+"district_seed_eater": ExtResource("enemies_district_seed_eater"),
+"district_boss": ExtResource("enemies_district_boss"),
+"dunes_boss_1": ExtResource("enemies_dunes_boss_1"),
+"dunes_boss_2": ExtResource("enemies_dunes_boss_2"),
+"dunes_boss_3": ExtResource("enemies_dunes_boss_3"),
+"dunes_cactus": ExtResource("enemies_dunes_cactus"),
+"dunes_scorpion": ExtResource("enemies_dunes_scorpion"),
+"dunes_wanderer": ExtResource("enemies_dunes_wanderer"),
+"forest_boss": ExtResource("enemies_forest_boss"),
+"forest_goblin": ExtResource("enemies_forest_goblin"),
+"forest_mushroom_round": ExtResource("enemies_forest_mushroom_round"),
+"forest_stump": ExtResource("enemies_forest_stump"),
+"forge_boss_1": ExtResource("enemies_forge_boss_1"),
+"forge_boss_2": ExtResource("enemies_forge_boss_2"),
+"forge_boss_3": ExtResource("enemies_forge_boss_3"),
+"forge_firefly": ExtResource("enemies_forge_firefly"),
+"forge_rhino": ExtResource("enemies_forge_rhino"),
+"forge_stag": ExtResource("enemies_forge_stag"),
+"ice_frost_owl": ExtResource("enemies_ice_frost_owl"),
+"ice_ice_golem": ExtResource("enemies_ice_ice_golem"),
+"ice_snow_wolf": ExtResource("enemies_ice_snow_wolf"),
+"ice_boss": ExtResource("enemies_ice_boss"),
+"lab_eggplant_roll": ExtResource("enemies_lab_eggplant_roll"),
+"lab_khachapuri": ExtResource("enemies_lab_khachapuri"),
+"lab_shashlik": ExtResource("enemies_lab_shashlik"),
+"lab_boss": ExtResource("enemies_lab_boss"),
+"lava_basalt_guard": ExtResource("enemies_lava_basalt_guard"),
+"lava_elemental": ExtResource("enemies_lava_elemental"),
+"lava_flame": ExtResource("enemies_lava_flame"),
+"lava_boss": ExtResource("enemies_lava_boss"),
+"necropolis_apprentice": ExtResource("enemies_necropolis_apprentice"),
+"necropolis_bone_guard": ExtResource("enemies_necropolis_bone_guard"),
+"necropolis_skeleton": ExtResource("enemies_necropolis_skeleton"),
+"necropolis_boss": ExtResource("enemies_necropolis_boss"),
+"ocean_boss": ExtResource("enemies_ocean_boss"),
+"ocean_crab": ExtResource("enemies_ocean_crab"),
+"ocean_jelly": ExtResource("enemies_ocean_jelly"),
+"ocean_puffer": ExtResource("enemies_ocean_puffer"),
+"robot_magnet": ExtResource("enemies_robot_magnet"),
+"robot_roller": ExtResource("enemies_robot_roller"),
+"robot_worker": ExtResource("enemies_robot_worker"),
+"robots_boss": ExtResource("enemies_robots_boss"),
+"space_boss": ExtResource("enemies_space_boss"),
+"space_crystal": ExtResource("enemies_space_crystal"),
+"space_meteor": ExtResource("enemies_space_meteor"),
+"space_rover": ExtResource("enemies_space_rover"),
+"time_library_binding": ExtResource("enemies_time_library_binding"),
+"time_library_keeper": ExtResource("enemies_time_library_keeper"),
+"time_library_keeper_phase_2": ExtResource("enemies_time_library_keeper_phase_2"),
+"time_library_keeper_phase_3": ExtResource("enemies_time_library_keeper_phase_3"),
+}
+portraits = {
+"abyss_boss_1": ExtResource("portraits_abyss_boss_1"),
+"abyss_boss_2": ExtResource("portraits_abyss_boss_2"),
+"abyss_boss_3": ExtResource("portraits_abyss_boss_3"),
+"abyss_isopod": ExtResource("portraits_abyss_isopod"),
+"abyss_jelly": ExtResource("portraits_abyss_jelly"),
+"abyss_sea_spider": ExtResource("portraits_abyss_sea_spider"),
+"abyss_sea_toad": ExtResource("portraits_abyss_sea_toad"),
+"abyss_vampire_squid": ExtResource("portraits_abyss_vampire_squid"),
+"dinosaurs_phase_2": ExtResource("portraits_dinosaurs_phase_2"),
+"dinosaurs_phase_3": ExtResource("portraits_dinosaurs_phase_3"),
+"district_phase_2": ExtResource("portraits_district_phase_2"),
+"district_phase_3": ExtResource("portraits_district_phase_3"),
+"forest_phase_2": ExtResource("portraits_forest_phase_2"),
+"forest_phase_3": ExtResource("portraits_forest_phase_3"),
+"ice_phase_2": ExtResource("portraits_ice_phase_2"),
+"ice_phase_3": ExtResource("portraits_ice_phase_3"),
+"lab_phase_2": ExtResource("portraits_lab_phase_2"),
+"lab_phase_3": ExtResource("portraits_lab_phase_3"),
+"lava_phase_2": ExtResource("portraits_lava_phase_2"),
+"lava_phase_3": ExtResource("portraits_lava_phase_3"),
+"necropolis_phase_2": ExtResource("portraits_necropolis_phase_2"),
+"necropolis_phase_3": ExtResource("portraits_necropolis_phase_3"),
+"ocean_phase_2": ExtResource("portraits_ocean_phase_2"),
+"ocean_phase_3": ExtResource("portraits_ocean_phase_3"),
+"robots_phase_2": ExtResource("portraits_robots_phase_2"),
+"robots_phase_3": ExtResource("portraits_robots_phase_3"),
+"space_phase_2": ExtResource("portraits_space_phase_2"),
+"space_phase_3": ExtResource("portraits_space_phase_3"),
+"computer_boss_1": ExtResource("portraits_computer_boss_1"),
+"computer_boss_2": ExtResource("portraits_computer_boss_2"),
+"computer_boss_3": ExtResource("portraits_computer_boss_3"),
+"computer_mini_claude_2": ExtResource("portraits_computer_mini_claude_2"),
+"computer_processor": ExtResource("portraits_computer_processor"),
+"computer_transistor": ExtResource("portraits_computer_transistor"),
+"computer_vacuum_tube": ExtResource("portraits_computer_vacuum_tube"),
+"demon_zoo_boss_1": ExtResource("portraits_demon_zoo_boss_1"),
+"demon_zoo_boss_2": ExtResource("portraits_demon_zoo_boss_2"),
+"demon_zoo_boss_3": ExtResource("portraits_demon_zoo_boss_3"),
+"demon_zoo_cthulhu": ExtResource("portraits_demon_zoo_cthulhu"),
+"demon_zoo_mimic": ExtResource("portraits_demon_zoo_mimic"),
+"demon_zoo_zombie": ExtResource("portraits_demon_zoo_zombie"),
+"dinosaurs_ankylosaurus": ExtResource("portraits_dinosaurs_ankylosaurus"),
+"dinosaurs_raptor": ExtResource("portraits_dinosaurs_raptor"),
+"dinosaurs_shaman": ExtResource("portraits_dinosaurs_shaman"),
+"dinosaurs_boss": ExtResource("portraits_dinosaurs_boss"),
+"district_garage_bruiser": ExtResource("portraits_district_garage_bruiser"),
+"district_gopnik": ExtResource("portraits_district_gopnik"),
+"district_seed_eater": ExtResource("portraits_district_seed_eater"),
+"district_boss": ExtResource("portraits_district_boss"),
+"dunes_boss_1": ExtResource("portraits_dunes_boss_1"),
+"dunes_boss_2": ExtResource("portraits_dunes_boss_2"),
+"dunes_boss_3": ExtResource("portraits_dunes_boss_3"),
+"dunes_cactus": ExtResource("portraits_dunes_cactus"),
+"dunes_scorpion": ExtResource("portraits_dunes_scorpion"),
+"dunes_wanderer": ExtResource("portraits_dunes_wanderer"),
+"forest_boss": ExtResource("portraits_forest_boss"),
+"forest_goblin": ExtResource("portraits_forest_goblin"),
+"forest_mushroom_round": ExtResource("portraits_forest_mushroom_round"),
+"forest_stump": ExtResource("portraits_forest_stump"),
+"forge_boss_1": ExtResource("portraits_forge_boss_1"),
+"forge_boss_2": ExtResource("portraits_forge_boss_2"),
+"forge_boss_3": ExtResource("portraits_forge_boss_3"),
+"forge_firefly": ExtResource("portraits_forge_firefly"),
+"forge_rhino": ExtResource("portraits_forge_rhino"),
+"forge_stag": ExtResource("portraits_forge_stag"),
+"ice_frost_owl": ExtResource("portraits_ice_frost_owl"),
+"ice_ice_golem": ExtResource("portraits_ice_ice_golem"),
+"ice_snow_wolf": ExtResource("portraits_ice_snow_wolf"),
+"ice_boss": ExtResource("portraits_ice_boss"),
+"lab_eggplant_roll": ExtResource("portraits_lab_eggplant_roll"),
+"lab_khachapuri": ExtResource("portraits_lab_khachapuri"),
+"lab_shashlik": ExtResource("portraits_lab_shashlik"),
+"lab_boss": ExtResource("portraits_lab_boss"),
+"lava_basalt_guard": ExtResource("portraits_lava_basalt_guard"),
+"lava_elemental": ExtResource("portraits_lava_elemental"),
+"lava_flame": ExtResource("portraits_lava_flame"),
+"lava_boss": ExtResource("portraits_lava_boss"),
+"necropolis_apprentice": ExtResource("portraits_necropolis_apprentice"),
+"necropolis_bone_guard": ExtResource("portraits_necropolis_bone_guard"),
+"necropolis_skeleton": ExtResource("portraits_necropolis_skeleton"),
+"necropolis_boss": ExtResource("portraits_necropolis_boss"),
+"ocean_boss": ExtResource("portraits_ocean_boss"),
+"ocean_crab": ExtResource("portraits_ocean_crab"),
+"ocean_jelly": ExtResource("portraits_ocean_jelly"),
+"ocean_puffer": ExtResource("portraits_ocean_puffer"),
+"robot_magnet": ExtResource("portraits_robot_magnet"),
+"robot_roller": ExtResource("portraits_robot_roller"),
+"robot_worker": ExtResource("portraits_robot_worker"),
+"robots_boss": ExtResource("portraits_robots_boss"),
+"space_boss": ExtResource("portraits_space_boss"),
+"space_crystal": ExtResource("portraits_space_crystal"),
+"space_meteor": ExtResource("portraits_space_meteor"),
+"space_rover": ExtResource("portraits_space_rover"),
+"time_library_binding": ExtResource("portraits_time_library_binding"),
+"time_library_keeper": ExtResource("portraits_time_library_keeper"),
+"time_library_keeper_phase_2": ExtResource("portraits_time_library_keeper_phase_2"),
+"time_library_keeper_phase_3": ExtResource("portraits_time_library_keeper_phase_3"),
+}
+textures = {
+"res://assets/images/items/abyss/cap.png": ExtResource("texture_329"),
+"res://assets/images/items/abyss/probe.png": ExtResource("texture_330"),
+"res://assets/images/items/computer/bus_blade.png": ExtResource("texture_331"),
+"res://assets/images/items/computer/circuit_helmet.png": ExtResource("texture_332"),
+"res://assets/images/items/computer/claude_staff.png": ExtResource("texture_333"),
+"res://assets/images/items/computer/cooling_crown.png": ExtResource("texture_334"),
+"res://assets/images/items/demon_zoo/bone_crown.png": ExtResource("texture_335"),
+"res://assets/images/items/demon_zoo/fang_cleaver.png": ExtResource("texture_336"),
+"res://assets/images/items/demon_zoo/horned_helmet.png": ExtResource("texture_337"),
+"res://assets/images/items/demon_zoo/warden_wand.png": ExtResource("texture_338"),
+"res://assets/images/items/dinosaurs/amber_crown.png": ExtResource("texture_339"),
+"res://assets/images/items/dinosaurs/amber_staff.png": ExtResource("texture_340"),
+"res://assets/images/items/dinosaurs/horn_helmet.png": ExtResource("texture_341"),
+"res://assets/images/items/dinosaurs/jungle_hood.png": ExtResource("texture_342"),
+"res://assets/images/items/district/cassette_radio.png": ExtResource("texture_343"),
+"res://assets/images/items/district/courtyard_bat.png": ExtResource("texture_344"),
+"res://assets/images/items/district/flat_cap.png": ExtResource("texture_345"),
+"res://assets/images/items/district/ushanka.png": ExtResource("texture_346"),
+"res://assets/images/items/dunes/staff.png": ExtResource("texture_347"),
+"res://assets/images/items/dunes/turban.png": ExtResource("texture_348"),
+"res://assets/images/items/forest/rootbreaker.png": ExtResource("texture_349"),
+"res://assets/images/items/forest/shepherd_hood.png": ExtResource("texture_350"),
+"res://assets/images/items/forest/thicket_staff.png": ExtResource("texture_351"),
+"res://assets/images/items/forge/goggles.png": ExtResource("texture_352"),
+"res://assets/images/items/forge/hammer.png": ExtResource("texture_353"),
+"res://assets/images/items/ice/aurora_scepter.png": ExtResource("texture_354"),
+"res://assets/images/items/ice/glacier_hammer.png": ExtResource("texture_355"),
+"res://assets/images/items/ice/ice_helmet.png": ExtResource("texture_356"),
+"res://assets/images/items/ice/polar_hood.png": ExtResource("texture_357"),
+"res://assets/images/items/lab/coil_probe.png": ExtResource("texture_358"),
+"res://assets/images/items/lab/containment_cap.png": ExtResource("texture_359"),
+"res://assets/images/items/lab/sample_tongs.png": ExtResource("texture_360"),
+"res://assets/images/items/lava/basalt_hammer.png": ExtResource("texture_361"),
+"res://assets/images/items/lava/lava_wand.png": ExtResource("texture_362"),
+"res://assets/images/items/lava/volcanic_hood.png": ExtResource("texture_363"),
+"res://assets/images/items/necropolis/bone_helmet.png": ExtResource("texture_364"),
+"res://assets/images/items/necropolis/soul_keeper_hood.png": ExtResource("texture_365"),
+"res://assets/images/items/necropolis/soul_staff.png": ExtResource("texture_366"),
+"res://assets/images/items/necropolis/spirit_crown.png": ExtResource("texture_367"),
+"res://assets/images/items/ocean/anchor_hammer.png": ExtResource("texture_368"),
+"res://assets/images/items/ocean/depths_crown.png": ExtResource("texture_369"),
+"res://assets/images/items/ocean/shell_helmet.png": ExtResource("texture_370"),
+"res://assets/images/items/ocean/summoning_shell.png": ExtResource("texture_371"),
+"res://assets/images/items/robots/capacitor_crown.png": ExtResource("texture_372"),
+"res://assets/images/items/robots/grounded_helmet.png": ExtResource("texture_373"),
+"res://assets/images/items/robots/tesla_coil.png": ExtResource("texture_374"),
+"res://assets/images/items/space/meteor_hammer.png": ExtResource("texture_375"),
+"res://assets/images/items/space/navigator_helmet.png": ExtResource("texture_376"),
+"res://assets/images/items/space/stellar_staff.png": ExtResource("texture_377"),
+"res://assets/images/items/time_library/cowl.png": ExtResource("texture_378"),
+"res://assets/battle/effects/particles/barrier_spark.png": ExtResource("texture_379"),
+"res://assets/images/items/time_library/crown.png": ExtResource("texture_380"),
+"res://assets/battle/effects/particles/library_spark.png": ExtResource("texture_381"),
+"res://assets/images/items/time_library/greatsword.png": ExtResource("texture_382"),
+"res://assets/images/items/time_library/staff.png": ExtResource("texture_383"),
+"res://assets/battle/effects/particles/arcane_spark.png": ExtResource("texture_384"),
+"res://assets/battle/icons/skills/cards/abyss/acid.png": ExtResource("texture_385"),
+"res://assets/battle/icons/skills/cards/abyss/barb.png": ExtResource("texture_386"),
+"res://assets/battle/icons/skills/cards/abyss/ink_volley.png": ExtResource("texture_387"),
+"res://assets/battle/icons/skills/cards/abyss/shell.png": ExtResource("texture_388"),
+"res://assets/battle/icons/skills/cards/abyss/lantern.png": ExtResource("texture_389"),
+"res://assets/battle/icons/skills/cards/abyss/flash.png": ExtResource("texture_390"),
+"res://assets/battle/icons/skills/cards/common/warrior_strike.png": ExtResource("texture_391"),
+"res://assets/battle/icons/skills/cards/common/warrior_sweeping_strike.png": ExtResource("texture_392"),
+"res://assets/battle/icons/skills/cards/computer/backup.png": ExtResource("texture_393"),
+"res://assets/battle/icons/skills/cards/computer/parallel_burst.png": ExtResource("texture_394"),
+"res://assets/battle/icons/skills/cards/computer/key_strike.png": ExtResource("texture_395"),
+"res://assets/battle/icons/skills/cards/computer/clock_pulse.png": ExtResource("texture_396"),
+"res://assets/battle/icons/skills/cards/demon_zoo/abyss_seal.png": ExtResource("texture_397"),
+"res://assets/battle/icons/skills/cards/demon_zoo/abyss_whisper.png": ExtResource("texture_398"),
+"res://assets/battle/icons/skills/cards/demon_zoo/all_seeing_eye.png": ExtResource("texture_399"),
+"res://assets/battle/icons/skills/cards/demon_zoo/clinging_fingers.png": ExtResource("texture_400"),
+"res://assets/battle/icons/skills/cards/demon_zoo/cthulhu.png": ExtResource("texture_401"),
+"res://assets/battle/icons/skills/cards/demon_zoo/cthulhu_whisper.png": ExtResource("texture_402"),
+"res://assets/battle/icons/skills/cards/demon_zoo/toothy_lock.png": ExtResource("texture_403"),
+"res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png": ExtResource("texture_404"),
+"res://assets/battle/icons/skills/cards/dinosaurs/ancient_armor.png": ExtResource("texture_405"),
+"res://assets/battle/icons/skills/cards/dinosaurs/primal_roar.png": ExtResource("texture_406"),
+"res://assets/battle/icons/skills/cards/dinosaurs/pump.png": ExtResource("texture_407"),
+"res://assets/battle/icons/skills/cards/dinosaurs/tail_sweep.png": ExtResource("texture_408"),
+"res://assets/battle/icons/skills/cards/district/bat_swing.png": ExtResource("texture_409"),
+"res://assets/battle/icons/skills/cards/district/manhole_guard.png": ExtResource("texture_410"),
+"res://assets/battle/icons/skills/cards/district/shoulder_charge.png": ExtResource("texture_411"),
+"res://assets/battle/icons/skills/cards/district/thermos_tea.png": ExtResource("texture_412"),
+"res://assets/battle/icons/skills/cards/dunes/iris.png": ExtResource("texture_413"),
+"res://assets/battle/icons/skills/cards/dunes/thorns.png": ExtResource("texture_414"),
+"res://assets/battle/icons/skills/cards/dunes/mirage.png": ExtResource("texture_415"),
+"res://assets/battle/icons/skills/cards/dunes/oasis_sip.png": ExtResource("texture_416"),
+"res://assets/battle/icons/skills/cards/dunes/sting.png": ExtResource("texture_417"),
+"res://assets/battle/icons/skills/cards/forest/forest_balm.png": ExtResource("texture_418"),
+"res://assets/battle/icons/skills/cards/forest/forest_ward.png": ExtResource("texture_419"),
+"res://assets/battle/icons/skills/cards/forest/warrior_power_strike.png": ExtResource("texture_420"),
+"res://assets/battle/icons/skills/cards/forest/nettle_burst.png": ExtResource("texture_421"),
+"res://assets/battle/icons/skills/cards/forest/summoner_first_helper.png": ExtResource("texture_422"),
+"res://assets/battle/icons/skills/cards/forest/thorn_whirlwind.png": ExtResource("texture_423"),
+"res://assets/battle/icons/skills/cards/forge/rivet_strike.png": ExtResource("texture_424"),
+"res://assets/battle/icons/skills/cards/forge/firelord.png": ExtResource("texture_425"),
+"res://assets/battle/icons/skills/cards/forge/forge_heat.png": ExtResource("texture_426"),
+"res://assets/battle/icons/skills/cards/forge/warm_light.png": ExtResource("texture_427"),
+"res://assets/battle/icons/skills/cards/forge/helper.png": ExtResource("texture_428"),
+"res://assets/battle/icons/skills/cards/forge/tempering.png": ExtResource("texture_429"),
+"res://assets/battle/icons/skills/cards/ice/avalanche.png": ExtResource("texture_430"),
+"res://assets/battle/icons/skills/cards/ice/dad_slap.png": ExtResource("texture_431"),
+"res://assets/battle/icons/skills/cards/ice/frozen_towel.png": ExtResource("texture_432"),
+"res://assets/battle/icons/skills/cards/ice/ice_armor.png": ExtResource("texture_433"),
+"res://assets/battle/icons/skills/cards/ice/ice_volley.png": ExtResource("texture_434"),
+"res://assets/battle/icons/skills/cards/ice/neon.png": ExtResource("texture_435"),
+"res://assets/battle/icons/skills/cards/ice/pool_wave.png": ExtResource("texture_436"),
+"res://assets/battle/icons/skills/cards/lab/caustic_concentrate.png": ExtResource("texture_437"),
+"res://assets/battle/icons/skills/cards/lab/dough_armor.png": ExtResource("texture_438"),
+"res://assets/battle/icons/skills/cards/lab/emergency_press.png": ExtResource("texture_439"),
+"res://assets/battle/icons/skills/cards/lab/enemy_broth.png": ExtResource("texture_440"),
+"res://assets/battle/icons/skills/cards/lab/piston_strike.png": ExtResource("texture_441"),
+"res://assets/battle/icons/skills/cards/lab/safety_screen.png": ExtResource("texture_442"),
+"res://assets/battle/icons/skills/cards/lava/ash_vortex.png": ExtResource("texture_443"),
+"res://assets/battle/icons/skills/cards/lava/basalt_guard.png": ExtResource("texture_444"),
+"res://assets/battle/icons/skills/cards/lava/coal_helper.png": ExtResource("texture_445"),
+"res://assets/battle/icons/skills/cards/lava/ember_shower.png": ExtResource("texture_446"),
+"res://assets/battle/icons/skills/cards/lava/obsidian_barrier.png": ExtResource("texture_447"),
+"res://assets/battle/icons/skills/cards/forest/acorn_strike.png": ExtResource("texture_448"),
+"res://assets/battle/icons/skills/cards/dinosaurs/claw_tap.png": ExtResource("texture_449"),
+"res://assets/battle/icons/skills/cards/robots/cutting_teeth.png": ExtResource("texture_450"),
+"res://assets/battle/icons/skills/cards/ocean/deep_pressure.png": ExtResource("texture_451"),
+"res://assets/battle/icons/skills/cards/district/shoulder_bash.png": ExtResource("texture_452"),
+"res://assets/battle/icons/skills/cards/forest/forest_heart_wrath.png": ExtResource("texture_453"),
+"res://assets/battle/icons/skills/cards/forest/forest_lord_spores.png": ExtResource("texture_454"),
+"res://assets/battle/icons/skills/cards/forest/forest_spores.png": ExtResource("texture_455"),
+"res://assets/battle/icons/skills/cards/forest/forest_thorns.png": ExtResource("texture_456"),
+"res://assets/battle/icons/skills/cards/ice/glacier_lance.png": ExtResource("texture_457"),
+"res://assets/battle/icons/skills/cards/ice/frost_shard.png": ExtResource("texture_458"),
+"res://assets/battle/icons/skills/cards/ice/whiteout.png": ExtResource("texture_459"),
+"res://assets/battle/icons/skills/cards/lab/pressure_burst.png": ExtResource("texture_460"),
+"res://assets/battle/icons/skills/cards/forest/living_bark.png": ExtResource("texture_461"),
+"res://assets/battle/icons/skills/cards/space/lunar_resonance.png": ExtResource("texture_462"),
+"res://assets/battle/icons/skills/cards/space/mage_magic_bolt.png": ExtResource("texture_463"),
+"res://assets/battle/icons/skills/cards/robots/magnetic_interference.png": ExtResource("texture_464"),
+"res://assets/battle/icons/skills/cards/space/molten_surface.png": ExtResource("texture_465"),
+"res://assets/battle/icons/skills/cards/necropolis/necrotic_mend.png": ExtResource("texture_466"),
+"res://assets/battle/icons/skills/cards/space/orbital_breach.png": ExtResource("texture_467"),
+"res://assets/battle/icons/skills/cards/ocean/poison_spines.png": ExtResource("texture_468"),
+"res://assets/battle/icons/skills/cards/robots/reactor_overheat.png": ExtResource("texture_469"),
+"res://assets/battle/icons/skills/cards/space/repair_module.png": ExtResource("texture_470"),
+"res://assets/battle/icons/skills/cards/district/seed_husks.png": ExtResource("texture_471"),
+"res://assets/battle/icons/skills/cards/robots/self_repair.png": ExtResource("texture_472"),
+"res://assets/battle/icons/skills/cards/robots/sharp_edge.png": ExtResource("texture_473"),
+"res://assets/battle/icons/skills/cards/ocean/shell_edge.png": ExtResource("texture_474"),
+"res://assets/battle/icons/skills/cards/lava/slag_fist.png": ExtResource("texture_475"),
+"res://assets/battle/icons/skills/cards/ocean/stinging_tentacles.png": ExtResource("texture_476"),
+"res://assets/battle/icons/skills/cards/necropolis/poisoner_bone_splinter.png": ExtResource("texture_477"),
+"res://assets/battle/icons/skills/cards/necropolis/summoner_dark_power.png": ExtResource("texture_478"),
+"res://assets/battle/icons/skills/cards/necropolis/summoner_skeleton.png": ExtResource("texture_479"),
+"res://assets/battle/icons/skills/cards/ocean/mage_coral_surge.png": ExtResource("texture_480"),
+"res://assets/battle/icons/skills/cards/ocean/summoner_crab.png": ExtResource("texture_481"),
+"res://assets/battle/icons/skills/cards/ocean/whirlpool.png": ExtResource("texture_482"),
+"res://assets/battle/icons/skills/cards/lava/coal_bolt.png": ExtResource("texture_483"),
+"res://assets/battle/icons/skills/cards/ocean/pet_crab_strike.png": ExtResource("texture_484"),
+"res://assets/battle/icons/skills/cards/necropolis/pet_skeleton_strike.png": ExtResource("texture_485"),
+"res://assets/battle/icons/skills/cards/forest/pet_sprout_strike.png": ExtResource("texture_486"),
+"res://assets/battle/icons/skills/cards/robots/mage_lightning.png": ExtResource("texture_487"),
+"res://assets/battle/icons/skills/cards/robots/warrior_armor_piercing_strike.png": ExtResource("texture_488"),
+"res://assets/battle/icons/skills/cards/robots/repair_swarm.png": ExtResource("texture_489"),
+"res://assets/battle/icons/skills/cards/robots/mage_spark_bolt.png": ExtResource("texture_490"),
+"res://assets/battle/icons/skills/cards/space/mage_collapse.png": ExtResource("texture_491"),
+"res://assets/battle/icons/skills/cards/space/gravity_trap.png": ExtResource("texture_492"),
+"res://assets/battle/icons/skills/cards/space/mage_orbital_pulse.png": ExtResource("texture_493"),
+"res://assets/battle/icons/skills/cards/space/star_lance.png": ExtResource("texture_494"),
+"res://assets/battle/icons/skills/cards/time_library/library_binding.png": ExtResource("texture_495"),
+"res://assets/battle/icons/skills/cards/time_library/solar_neon.png": ExtResource("texture_496"),
+"res://assets/battle/icons/skills/cards/time_library/library_bookmark_action.png": ExtResource("texture_497"),
+"res://assets/battle/icons/skills/cards/time_library/library_cover.png": ExtResource("texture_498"),
+"res://assets/battle/icons/skills/cards/time_library/library_ink.png": ExtResource("texture_499"),
+"res://assets/battle/icons/skills/cards/time_library/library_keeper.png": ExtResource("texture_500"),
+"res://assets/battle/icons/skills/cards/time_library/library_seal_break.png": ExtResource("texture_501"),
+"res://assets/battle/icons/skills/cards/time_library/library_mage_attack.png": ExtResource("texture_502"),
+"res://assets/battle/icons/skills/cards/time_library/lunar_neon.png": ExtResource("texture_503"),
+"res://assets/battle/icons/skills/cards/time_library/library_owl_action.png": ExtResource("texture_504"),
+"res://assets/battle/icons/skills/cards/time_library/library_paladin_attack.png": ExtResource("texture_505"),
+"res://assets/battle/icons/skills/cards/time_library/library_seal.png": ExtResource("texture_506"),
+"res://assets/battle/icons/skills/cards/time_library/library_still_second.png": ExtResource("texture_507"),
+"res://assets/battle/icons/skills/cards/time_library/library_sweep.png": ExtResource("texture_508"),
+}

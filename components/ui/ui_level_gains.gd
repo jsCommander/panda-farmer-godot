@@ -25,7 +25,7 @@ func _on_level_reached() -> void:
 
 # --- Public ---
 
-func configure(gains: Dictionary[BaseGameData, Vector2i], animate: bool) -> void:
+func configure(gains: Dictionary[BaseGameData, Vector2i], icons: Dictionary[BaseGameData, Texture2D], animate: bool) -> void:
 	entries.columns = 2 if gains.size() <= 4 else 3
 	for child: Node in entries.get_children():
 		entries.remove_child(child)
@@ -34,7 +34,7 @@ func configure(gains: Dictionary[BaseGameData, Vector2i], animate: bool) -> void
 		var row: ExperienceGain = EXPERIENCE_ROW.instantiate() as ExperienceGain
 		entries.add_child(row)
 		row.level_reached.connect(_on_level_reached)
-		row.configure(content, gains[content], animate)
+		row.configure(content, icons[content], gains[content], animate)
 	visible = not gains.is_empty()
 
 

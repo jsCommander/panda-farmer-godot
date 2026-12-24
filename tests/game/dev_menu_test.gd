@@ -68,7 +68,7 @@ func _run() -> void:
 		return
 	_check(not map.dialog_manager.is_open and map.dialog_manager.dialog_root.get_child_count() == 0,
 		"Editor runs do not instantiate the console until requested")
-	await _test_detached_dialogs(map)
+	await _test_closed_dialogs(map)
 	var requests_before: int = _requests
 	await _key(KEY_F1)
 	await _key(KEY_QUOTELEFT, KEY_QUOTELEFT, true)
@@ -196,8 +196,9 @@ func _run() -> void:
 	await _key(KEY_QUOTELEFT)
 	await _click(_console().get_node("%ResetPurchasesButton"))
 	_check(PD.serialize() == bought, "Resetting purchases does nothing before confirmation")
+	var map_instance: int = map.get_instance_id()
 	await _click(_console().get_node("%ConfirmButton"))
-	await _wait_for_new_map(map)
+	await _wait_for_new_map(map_instance)
 	var restored_map: BaseLevel = get_tree().current_scene as BaseLevel
 	_check(restored_map != null and not is_instance_valid(map) and not restored_map.dialog_manager.is_open and not get_tree().paused,
 		"Purchase reset closes through DialogManager and returns to a playable map without stale modal state")
@@ -243,8 +244,9 @@ func _run() -> void:
 	await _click(_console().get_node("%CancelButton"))
 	_check(PD.serialize() == before_reset and get_tree().current_scene == battle, "Cancelling full reset preserves the battle and its complete profile")
 	await _click(_console().get_node("%ResetSaveButton"))
+	var battle_instance: int = battle.get_instance_id()
 	await _click(_console().get_node("%ConfirmButton"))
-	await _wait_for_new_map(battle)
+	await _wait_for_new_map(battle_instance)
 	var map_start: Dictionary = fresh.serialize()
 	map_start.campaign.visited_zone_ids = [DR.campaign_template().zones[0].id]
 	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty(),
@@ -404,7 +406,7 @@ func _check_persistence_failure_paths(path: String, directory: String, fresh: St
 	await _key(KEY_ESCAPE)
 
 
-func _test_detached_dialogs(map: BaseLevel) -> void:
+func _test_closed_dialogs(map: BaseLevel) -> void:
 	for request: StringName in [&"shop_requested", &"loadout_requested"]:
 		SB.emit_signal(request)
 		var dialog: ShopDialog = map.dialog_manager.current_dialog as ShopDialog
@@ -415,9 +417,9 @@ func _test_detached_dialogs(map: BaseLevel) -> void:
 		var rows: Array[Node] = parameters.get_children()
 		_check(not rows.is_empty(), "The modal owns configured parameter components before closing")
 		dialog.close_dialog({})
-		# A global signal can arrive before queue_free runs, while the modal is detached.
 		StateFixture.refresh_live()
-		_check(parameters.get_children() == rows, "A detached modal cannot rebuild unready child components: " + request)
+		_check(not dialog.is_visible_in_tree() and parameters.get_children() == rows,
+			"A closed modal stays hidden without rebuilding the skill details: " + request)
 		_check(not map.dialog_manager.is_open and not get_tree().paused,
 			"Same-frame profile notifications cannot reopen or re-pause the closed modal")
 		await _layout()
@@ -461,10 +463,10 @@ func _layout() -> void:
 		await get_tree().process_frame
 
 
-func _wait_for_new_map(previous: BaseLevel) -> void:
+func _wait_for_new_map(previous_id: int) -> void:
 	var deadline: int = Time.get_ticks_msec() + 8000
 	while Time.get_ticks_msec() < deadline:
-		if not is_instance_valid(previous) and get_tree().current_scene is WorldMap:
+		if not is_instance_id_valid(previous_id) and get_tree().current_scene is WorldMap:
 			return
 		await get_tree().process_frame
 

@@ -30,8 +30,8 @@ func startup_steps(shell: BaseAppShell) -> Array[StartupStep]:
 	_register_services()
 	return [
 		StartupStep.new(&"game_data", "Читаем данные игры…", _load_game_data),
-		StartupStep.new(&"resources", GameSceneLoader.MAP_LOADING_TITLE, _load_map),
 		StartupStep.new(&"profile", "Восстанавливаем прогресс…", _restore_profile),
+		StartupStep.new(&"resources", GameSceneLoader.MAP_LOADING_TITLE, _load_map),
 		StartupStep.new(&"map", "Открываем карту…", _open_map),
 	]
 
@@ -60,7 +60,7 @@ func _load_game_data() -> Error:
 	var paths: Array[String] = [
 		CATALOG_PATH, GamePlayerState.PLAYER_TEMPLATE_PATH,
 	]
-	var resources: Array[Resource] = await loader.load_paths(paths, "Startup/GameData")
+	var resources: Array[Resource] = await loader.load_paths(paths, "Startup/GameData", _shell.report_progress)
 	loader.queue_free()
 	if resources.is_empty():
 		return ERR_CANT_OPEN
