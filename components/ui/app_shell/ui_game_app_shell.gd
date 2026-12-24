@@ -4,7 +4,6 @@ class_name GameAppShell extends BaseAppShell
 
 const CONTENT_CONFIG: String = "res://panda-content.json"
 const GAME_STARTUP: String = "res://components/startup/game_startup.gd"
-const STEP_VIEW: PackedScene = preload("res://game_kit/components/ui/app_shell/ui_startup_progress_view.tscn")
 
 # --- Exports ---
 
@@ -14,19 +13,17 @@ const STEP_VIEW: PackedScene = preload("res://game_kit/components/ui/app_shell/u
 # --- @onready ---
 
 @onready var log_view: BaseStartupLogView = %LogView
-@onready var steps: VBoxContainer = %Steps
+@onready var progress_view: StartupProgressView = %ProgressView
 
 # --- State ---
 
 var _installer: ContentInstaller
 var _game_startup: RefCounted
-var _current_step: StringName
-var _row: StartupProgressView
 
 # --- Lifecycle ---
 
 func _ready() -> void:
-	progress_changed.connect(_on_progress_changed)
+	progress_changed.connect(progress_view.present_progress)
 	log_added.connect(_on_log_added)
 	startup_failed.connect(_on_startup_failed)
 	startup_completed.connect(_on_startup_completed)
@@ -42,17 +39,6 @@ func _ready() -> void:
 
 # --- Handlers ---
 
-func _on_progress_changed(sample: StartupProgress) -> void:
-	if sample.step != _current_step:
-		if _row != null:
-			_row.finish_step(_step_result())
-		_current_step = sample.step
-		_row = STEP_VIEW.instantiate() as StartupProgressView
-		steps.add_child(_row)
-		_row.use_compact_layout()
-	_row.present_progress(sample)
-
-
 func _on_bytes_received(received: int, total: int) -> void:
 	report_progress(float(received), float(total), "%s из %s" % [_size_text(received), _size_text(total)])
 
@@ -63,7 +49,6 @@ func _on_log_added(entry: StartupLogEntry) -> void:
 
 
 func _on_startup_completed() -> void:
-	_row.finish_step()
 	if _installer != null and not _installer.commit():
 		write_log("Не удалось сохранить выбор версии игры.")
 	write_log("Игра готова.")
@@ -71,10 +56,10 @@ func _on_startup_completed() -> void:
 
 func _on_startup_failed(_step_id: StringName, error: Error) -> void:
 	if _installer != null and _installer.has_update() and _installer.request_rollback():
-		_row.show_action("Откройте игру заново для запуска прошлой версии.", "Закрыть игру")
+		progress_view.show_action("Откройте игру заново для запуска прошлой версии.", "Закрыть игру")
 	else:
-		_row.show_action("Не удалось открыть игру. Восстановите установку.", "Закрыть игру")
-	await _row.retry_requested
+		progress_view.show_action("Не удалось открыть игру. Восстановите установку.", "Закрыть игру")
+	await progress_view.retry_requested
 	get_tree().quit(error)
 
 # --- Public ---
@@ -102,12 +87,6 @@ func hide_logs() -> void:
 
 # --- Private ---
 
-func _step_result() -> String:
-	if _current_step == &"check":
-		return "Новая версия" if _installer.has_update() else "Обновлений нет"
-	return "Готово"
-
-
 func _install(operation: Callable) -> Error:
 	var failure: String = await operation.call()
 	if failure.is_empty():
@@ -115,10 +94,8 @@ func _install(operation: Callable) -> Error:
 	write_log(failure, StartupLogEntry.Level.WARNING)
 	_installer.use_installed()
 	var action: String = "Играть в установленную версию" if _installer.has_installed_update() else "Играть во встроенную версию"
-	_row.show_action("Не удалось проверить обновления." if _current_step == &"check" else failure, action)
-	await _row.retry_requested
-	_row.dismiss_action()
-	_row = null
+	progress_view.show_action("Не удалось проверить обновления." if operation == _installer.check else failure, action)
+	await progress_view.retry_requested
 	return OK
 
 

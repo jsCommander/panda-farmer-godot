@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://components/ui/app_shell/ui_game_app_shell.gd" id="shell"]
+[ext_resource type="PackedScene" path="res://game_kit/components/ui/app_shell/ui_startup_progress_view.tscn" id="progress"]
 [ext_resource type="Texture2D" path="res://assets/application/boot_splash.png" id="artwork"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/app_shell/ui_startup_log_view.tscn" id="log"]
 [ext_resource type="LabelSettings" path="res://resources/loading_title_label.tres" id="title_style"]
@@ -72,7 +73,6 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="Steps" type="VBoxContainer" parent="StartupUI"]
+[node name="ProgressView" parent="StartupUI" instance=ExtResource("progress")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 6

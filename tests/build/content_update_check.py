@@ -55,8 +55,9 @@ func _process(_delta: float) -> void:
 		level.quit_game()
 		return
 	var current: Node = get_tree().current_scene
-	if current is GameAppShell and current.steps.get_child_count() > 0:
-		var row: StartupProgressView = current.steps.get_child(-1)
+	if current is GameAppShell:
+		var row: StartupProgressView = current.progress_view
+		assert(current.find_children("*", "ProgressBar").size() == 1, "Show only the active startup step.")
 		if row.retry_button.visible:
 			print("ACTION: ", row.retry_button.text)
 			row.retry_button.pressed.emit()
