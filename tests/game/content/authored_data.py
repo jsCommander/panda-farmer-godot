@@ -82,13 +82,13 @@ class Content:
             raise ValueError(f"{self.resource.path}: expected one {name}")
         return entries[0] if entries else None
 
-    def at_path(self, name: str) -> Content | None:
-        path = self.value(name, "")
-        if not path:
-            return None
-        if not path.startswith("res://") or not path.endswith(".tres"):
-            raise ValueError(f"{self.resource.path}: expected a res:// path to a .tres in {name}")
-        return Content.read(ROOT / path.removeprefix("res://"))
+    def asset(self, name: str) -> str:
+        if name not in self.fields:
+            return ""
+        (kind, key), = self.resource.references(self.fields[name])
+        if kind != "ExtResource":
+            raise ValueError(f"{self.resource.path}: expected an external asset for {name}")
+        return "res://" + self.resource.external[key].relative_to(ROOT).as_posix()
 
     def string_array(self, name: str) -> list[str]:
         value = re.fullmatch(r"Array\[String\]\((.*)\)", self.fields[name])

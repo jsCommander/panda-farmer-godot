@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/pets/party_cleanse.tres" id="cleanse"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_strength.tres" id="strength"]
 
 [resource]
@@ -11,10 +14,10 @@ script = ExtResource("data")
 id = "monster_dinosaurs_amber_rest"
 display_name = "Банановый шейк"
 description = "Банановый шейк лечит союзников, снимает яды и ослабления, усиливает их удары."
-icon_texture_path = "res://assets/battle/icons/skills/cards/dinosaurs/amber_rest.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.38, 0.69, 0.25, 1)
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("cleanse"), ExtResource("strength")])
 ranged = true
 effect_type = 3
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")

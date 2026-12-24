@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/tesla_coil.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_l1kqj"]
 
 [resource]
@@ -9,7 +10,7 @@ rarity = 0
 archetypes = Array[int]([3, 4])
 description = "В катушке потрескивает непослушный заводской заряд. Повышает интеллект для заклинаний и усиления питомца."
 slot = 1
-texture_path = "res://assets/images/items/robots/tesla_coil.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(1, 0.193548)
 item_scale = Vector2(0.62, 0.62)
 rotation_degrees = -2.86328

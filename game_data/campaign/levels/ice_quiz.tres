@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/item/ice/polar_hood.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/ice_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Ice.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
-reward_id = "ice_polar_hood"
-reward_path = "res://game_data/item/ice/polar_hood.tres"
+reward = ExtResource("ref_reward_0")
 id = "ice_quiz"
 display_name = "Туристы на морозе"
-battle_path = "res://game_data/battle/levels/ice_quiz.tres"
-battle_music_path = "res://assets/audio/music/Ice.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 description = "Узнавай зимние явления, северных зверей и правила обычного отдыха у воды."
 topic = ExtResource("topic")

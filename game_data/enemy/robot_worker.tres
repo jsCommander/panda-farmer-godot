@@ -3,10 +3,13 @@
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/robot_worker.png" id="ref_defeated_texture_0"]
+[ext_resource type="PackedScene" path="res://components/rigs/rough_monster_rig.tscn" id="ref_rig_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_worker.png" id="ref_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/cutting_teeth.tres" id="special"]
 [resource]
 script = ExtResource("data")
-defeated_texture_path = "res://assets/battle/enemies/defeated/robot_worker.png"
+defeated_texture = ExtResource("ref_defeated_texture_0")
 zone_id = "robots"
 money_reward = 4
 id = "robot_worker"
@@ -18,5 +21,5 @@ strength = 4
 magic = 1
 physical_defense = 1
 magic_defense = 0
-rig_scene_path = "res://components/rigs/rough_monster_rig.tscn"
-texture_path = "res://assets/battle/enemies/robot_worker.png"
+rig_scene = ExtResource("ref_rig_scene_1")
+texture = ExtResource("ref_texture_2")

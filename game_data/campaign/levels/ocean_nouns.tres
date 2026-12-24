@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c4rtettqcvq3g"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/ocean_nouns.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/coral_surge.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_nouns.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Ocean.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Коралловый риф"
 description = "Встречаем морских обитателей и запоминаем их английские названия."
-battle_path = "res://game_data/battle/levels/ocean_nouns.tres"
-battle_music_path = "res://assets/audio/music/Ocean.ogg"
-reward_id = "mage_coral_surge"
-reward_path = "res://game_data/skill/ocean/coral_surge.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "ocean_nouns"

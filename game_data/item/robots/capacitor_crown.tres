@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/robots/capacitor_crown.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_8dioi"]
 
 [resource]
@@ -8,7 +9,7 @@ display_name = "Корона конденсаторов"
 rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Венец накапливает заводскую энергию. Увеличивает запас здоровья и даёт немного защиты от ударов и магии."
-texture_path = "res://assets/images/items/robots/capacitor_crown.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(37.245, -51.227)
 item_scale = Vector2(0.698077, 0.502858)
 health_bonus = 18

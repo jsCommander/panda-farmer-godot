@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_heal_1.tres" id="effect_1"]
 [ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/forest_balm.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ref_cast_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="ref_cast_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="ref_hit_texture_3"]
 [ext_resource type="Resource" uid="uid://dvcu0jloqddcc" path="res://game_data/skill/slots/support.tres" id="slot"]
 
 [resource]
@@ -12,13 +16,13 @@ rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Снадобье из лесных трав залечивает раны панды."
 icon = "+"
-icon_texture_path = "res://assets/battle/icons/skills/cards/forest/forest_balm.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.3, 0.7, 0.44, 1)
 effect_type = 3
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
-cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/heal_sparkle.png"
-hit_scene_path = "res://components/effects/particles/rising_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
+cast_scene = ExtResource("ref_cast_scene_1")
+cast_texture = ExtResource("ref_cast_texture_2")
+hit_scene = ExtResource("ref_cast_scene_1")
+hit_texture = ExtResource("ref_hit_texture_3")
 id = "common_heal"

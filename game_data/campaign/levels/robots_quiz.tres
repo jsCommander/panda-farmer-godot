@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cmwydalcmncgv"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/item/robots/capacitor_crown.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/robots_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Robots.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
-reward_id = "robots_capacitor_crown"
-reward_path = "res://game_data/item/robots/capacitor_crown.tres"
+reward = ExtResource("ref_reward_0")
 topic = ExtResource("topic")
 display_name = "Как это работает"
 description = "Разбираемся в магнитах, колёсах, электричестве и безопасной работе приборов."
-battle_path = "res://game_data/battle/levels/robots_quiz.tres"
-battle_music_path = "res://assets/audio/music/Robots.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 id = "robots_quiz"

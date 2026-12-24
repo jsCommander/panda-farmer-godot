@@ -29,7 +29,7 @@ func _exit_tree() -> void:
 # --- Handlers ---
 
 func _on_motion_finished() -> void:
-	finished.emit()
+	_finish()
 
 # --- Public ---
 

@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/district_verbs.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/district/cassette_radio.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/district_verbs.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/District.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
@@ -9,7 +12,6 @@ id = "district_verbs"
 display_name = "Пацан сказал — пацан сделал"
 description = "Делись семками, жди кореша, сиди на лавке и базарь. Учи английские названия дворовых действий."
 topic = ExtResource("topic")
-battle_path = "res://game_data/battle/levels/district_verbs.tres"
-battle_music_path = "res://assets/audio/music/District.ogg"
-reward_id = "district_cassette_radio"
-reward_path = "res://game_data/item/district/cassette_radio.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")

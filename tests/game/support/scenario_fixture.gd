@@ -28,8 +28,7 @@ var _output: String = ""
 var _save_fixture: String = ""
 var _original_time_scale: float = 1.0
 var _test_time_scale: float = FAST_TIME_SCALE
-var _original_paths: Dictionary[Callable, Dictionary] = {}
-var _prepared_content: Dictionary[String, Resource] = {}
+var _original_data: RegistryData
 
 # --- Lifecycle ---
 
@@ -160,7 +159,7 @@ func apply_skill(loadout: SkillLoadout) -> void:
 
 
 func refresh_player() -> void:
-	PD.effective_stats = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.item_paths()))
+	PD.effective_stats = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.data.items))
 	SB.player_changed.emit()
 
 
@@ -169,19 +168,19 @@ func prepare_single_wave(level_id: String, enemies: Array[EnemyData]) -> void:
 	# Replace only the test process's registry entry, never the shared authored Resource.
 	var prepared: CampaignLevelData = original.duplicate() as CampaignLevelData
 	StoryBattle.set_waves(prepared, [StoryBattle.wave(enemies)])
-	_prepare_resource(DR.level_paths, prepared)
+	_fixture_data().levels[prepared.id] = prepared
 
 
 func prepare_item(item: ItemData) -> void:
-	_prepare_resource(DR.item_paths, item)
+	_fixture_data().items[item.id] = item
 
 
 func prepare_skill(skill: SkillData) -> void:
-	_prepare_resource(DR.skill_paths, skill)
+	_fixture_data().skills[skill.id] = skill
 
 
 func open_map(wait_for_reveal: bool = true) -> void:
-	map = load(Constants.WORLD_MAP.scene_path).instantiate() as WorldMap
+	map = BaseLevel.map_scene.instantiate() as WorldMap
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	map_ui = map.map_ui
@@ -261,7 +260,7 @@ func close_shop() -> void:
 
 
 func start_battle(data: CampaignLevelData) -> void:
-	battle = load(Constants.BATTLE_SCENE).instantiate() as BattleLevel
+	battle = BaseLevel.battle_scene.instantiate() as BattleLevel
 	battle.use_campaign_selection = false
 	battle.record_rewards = false
 	battle.record_learning = false
@@ -403,28 +402,16 @@ func _cleanup_case() -> void:
 
 
 func _restore_content() -> void:
-	for path_lookup: Callable in _original_paths:
-		var paths: Dictionary[String, String] = path_lookup.call()
-		var originals: Dictionary = _original_paths[path_lookup]
-		for id: String in originals:
-			if originals[id].is_empty():
-				paths.erase(id)
-			else:
-				paths[id] = originals[id]
-	_original_paths.clear()
-	_prepared_content.clear()
+	if _original_data != null:
+		DR.data = _original_data
+		_original_data = null
 
 
-func _prepare_resource(path_lookup: Callable, resource: BaseGameData) -> void:
-	var paths: Dictionary[String, String] = path_lookup.call()
-	var originals: Dictionary = _original_paths.get_or_add(path_lookup, {})
-	if not originals.has(resource.id):
-		originals[resource.id] = paths.get(resource.id, "")
-	# Only this fixture owns the substitute; the registry can resolve its path through Godot.
-	var path: String = "res://temp/fixture-content/%s/%s.tres" % [path_lookup.get_method(), resource.id]
-	resource.take_over_path(path)
-	paths[resource.id] = path
-	_prepared_content[path] = resource
+func _fixture_data() -> RegistryData:
+	if _original_data == null:
+		_original_data = DR.data
+		DR.data = _original_data.duplicate_deep(Resource.DEEP_DUPLICATE_NONE) as RegistryData
+	return DR.data
 
 
 func _clear_level() -> void:

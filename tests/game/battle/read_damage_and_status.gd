@@ -87,7 +87,7 @@ func _run() -> void:
 			tests.check(feedback.motion.position.y < -50.0 and feedback.content.scale.x > 1.0
 				and feedback.node.position.is_equal_approx(_origins[0]),
 				"The number shoots upward and briefly overshoots full size")
-			await story.capture("damage-pop")
+			story.capture("damage-pop")
 			feedback.animation.custom_step(0.10)
 			var peak: Vector2 = feedback.motion.position
 			feedback.animation.custom_step(0.07)
@@ -97,7 +97,7 @@ func _run() -> void:
 			tests.check(absf(feedback.content.position.x) > 0.2 and absf(feedback.content.position.x) <= 3.0
 				and absf(feedback.content.rotation) <= 0.045,
 				"Only a small lateral shiver and tilt animate during the readable hold")
-			await story.capture("damage-hold")
+			story.capture("damage-hold")
 			feedback.animation.custom_step(0.31)
 			feedback.animation.custom_step(0.10)
 			var early_fall: float = feedback.motion.position.y
@@ -106,7 +106,7 @@ func _run() -> void:
 			feedback.animation.custom_step(0.14)
 			tests.check(feedback.motion.position.y > early_fall + 40.0 and feedback.node.modulate.a > 0.0
 				and feedback.node.modulate.a < 0.8, "The fall accelerates and fades near its end")
-			await story.capture("damage-fall")
+			story.capture("damage-fall")
 			_release_feedback()
 			await story.until(_feedback_returned, "The completed number returns hidden and disabled to its pool")
 			await story.until(_particles_returned, "The hit particles return independently of the damage number")
@@ -136,7 +136,7 @@ func _run() -> void:
 			_check_readability(feedback)
 			feedback.animation.custom_step(0.27)
 			_check_inline_layout(feedback)
-			await story.capture("magical-water-damage")
+			story.capture("magical-water-damage")
 			_release_feedback()
 			await story.until(_feedback_returned, "The elemental damage returns after its complete animation")
 		)
@@ -161,7 +161,7 @@ func _run() -> void:
 			tests.check(not _origins[0].is_equal_approx(_origins[1])
 				and _feedback[0].node.is_visible_in_tree() and _feedback[1].node.is_visible_in_tree(),
 				"The second impact uses another launch lane instead of cancelling the preceding number")
-			await story.capture("damage-and-poison-status")
+			story.capture("damage-and-poison-status")
 			_release_feedback()
 			await story.until(_feedback_returned, "Both overlapping effects return to the pool independently")
 			_feedback.clear()
@@ -197,7 +197,7 @@ func _run() -> void:
 			_check_readability(healing)
 			healing.animation.custom_step(0.27)
 			_check_inline_layout(healing)
-			await story.capture("healing-feedback")
+			story.capture("healing-feedback")
 			await story.click(story.battle_ui.menu_button)
 			var pause: BaseDialog = story.battle.dialog_manager.current_dialog
 			if not tests.check(pause != null and get_tree().paused, "The real menu pauses the battle with feedback still visible"):
@@ -239,7 +239,7 @@ func _run() -> void:
 				and get_tree().get_nodes_in_group("effect_pool").size() == 1
 				and story.battle.effect_pool.active_count == 1,
 				"Only the shield icon remains active in the shared level-owned pool")
-			await story.capture("shield-icon-without-text")
+			story.capture("shield-icon-without-text")
 			await story.answer()
 			tests.check(shield.visible and _feedback.size() == 1 and _feedback[0].node is DamageText,
 				"A subsequent real punch does not hide or cancel the independently playing shield")
@@ -271,7 +271,7 @@ func _run() -> void:
 			var shield: SpriteEffect = _shields[0]
 			tests.check(shield.global_position.is_equal_approx(story.battle.enemies[0].to_global(Vector2(0, -80))),
 				"The shield flash belongs to the protected enemy rather than the panda")
-			await story.capture("enemy-shield-icon-without-text")
+			story.capture("enemy-shield-icon-without-text")
 			shield._motion.play()
 			await story.until(func() -> bool: return not shield.visible, "The first shield flash finishes before the next punch")
 			await story.answer()
@@ -282,7 +282,7 @@ func _run() -> void:
 				and _feedback[0].amount.text == "−2" and not story.battle.enemies[0].status_effects.visible,
 				"Five damage spends three shield HP and displays only the two HP actually lost")
 			_feedback[0].animation.custom_step(0.27)
-			await story.capture("enemy-shield-pierced-health-only")
+			story.capture("enemy-shield-pierced-health-only")
 			_shields[1]._motion.play()
 			_release_feedback()
 			await story.until(_feedback_returned, "The real health-damage popup finishes")
@@ -306,7 +306,7 @@ func _run() -> void:
 			tests.check(not story.battle.player.status_effects.visible
 				and story.battle.enemies[0].status_effects.visible,
 				"The active cancellation remains visible on the enemy, not as a panda buff badge")
-			await story.capture("freeze-without-caster-popup")
+			story.capture("freeze-without-caster-popup")
 			await story.answer(false)
 			if tests.check(story.battle.player_health == PD.effective_stats.max_health - 1
 				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FREEZE) == 3
@@ -315,7 +315,7 @@ func _run() -> void:
 					and _feedback[0].icon.texture == preload("res://assets/battle/icons/skills/ice.png"),
 					"The cancelled enemy action retains its zero and freeze icon")
 				_feedback[0].animation.custom_step(0.27)
-				await story.capture("cancelled-enemy-action")
+				story.capture("cancelled-enemy-action")
 			_release_feedback()
 			await story.until(_feedback_returned, "Cancellation feedback returns to the pool")
 		)
@@ -360,7 +360,7 @@ func _run() -> void:
 				tests.check(not sample.animation.is_valid(), "Restart cancels each old text Tween instead of letting it finish later")
 			tests.check(not shield_animation.is_valid() and shield.process_mode == Node.PROCESS_MODE_DISABLED,
 				"Restart also cancels the shield's independent lifetime Tween")
-			await story.capture("restart-clears-all-effect-types")
+			story.capture("restart-clears-all-effect-types")
 			_feedback.clear()
 			_origins.clear()
 			_shields.clear()
@@ -386,7 +386,7 @@ func _run() -> void:
 			tests.check(story.battle.enemy_health[0] == 0 and not story.battle.enemies[0].health_display.visible
 				and feedback.amount.text == "−5" and feedback.node.is_visible_in_tree(),
 				"Defeating a fighter does not hide or cancel the lethal damage number")
-			await story.capture("lethal-damage")
+			story.capture("lethal-damage")
 			_release_feedback()
 			await story.until(_feedback_returned, "Lethal damage completes its own animation after defeat")
 		)
@@ -442,7 +442,7 @@ func _run() -> void:
 					feedback.animation.custom_step(step)
 					_check_inline_layout(feedback)
 				if is_equal_approx(step, 0.07):
-					await story.capture("boss-statuses-and-damage" if fixture_boss_argument else "six-enemies-statuses-and-damage")
+					story.capture("boss-statuses-and-damage" if fixture_boss_argument else "six-enemies-statuses-and-damage")
 			_release_feedback()
 			await story.until(_feedback_returned, "Every crowded-party number finishes its independent flight")
 		)
@@ -498,7 +498,7 @@ func _run() -> void:
 					feedback.animation.custom_step(step)
 					_check_inline_layout(feedback)
 				if is_equal_approx(step, 0.07):
-					await story.capture("boss-statuses-and-damage" if fixture_boss_argument else "six-enemies-statuses-and-damage")
+					story.capture("boss-statuses-and-damage" if fixture_boss_argument else "six-enemies-statuses-and-damage")
 			_release_feedback()
 			await story.until(_feedback_returned, "Every crowded-party number finishes its independent flight")
 		)

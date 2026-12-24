@@ -1,9 +1,5 @@
 class_name GamePlayerState extends Node
 
-# --- Constants ---
-
-const PLAYER_TEMPLATE_PATH: String = "res://game_data/player/player.tres"
-
 # --- @onready ---
 
 @onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
@@ -224,15 +220,9 @@ func _on_save_import_requested(data: Dictionary) -> void:
 func initialize() -> void:
 	if _initialized:
 		return
-	assert(DR.initialized, "Load the content catalog before restoring the player profile.")
+	assert(DR.data.player != null and DR.data.campaign != null, "Load the game data before restoring the player profile.")
 	_restore_saved_state()
 	_initialized = true
-
-
-static func player_template() -> PlayerData:
-	var template: PlayerData = load(PLAYER_TEMPLATE_PATH) as PlayerData
-	assert(template != null, "The player profile needs a PlayerData template at %s." % PLAYER_TEMPLATE_PATH)
-	return template
 
 
 func request_next_zone_reveal() -> void:
@@ -281,7 +271,7 @@ func battle_level(id: String) -> CampaignLevelData:
 
 
 func ensure_library() -> void:
-	if campaign.ensure_library(player.question_progress, DR.item_paths(), DR.skill_paths()):
+	if campaign.ensure_library(player.question_progress, DR.data.items, DR.data.skills):
 		_commit()
 
 
@@ -315,9 +305,9 @@ func complete_battle(battle: BattleLevel, level_id: String, skill_uses: Dictiona
 			campaign.unlock_reward(level.reward)
 	campaign.record_level_result(level_id, battle.reward.rating)
 	if battle.state == Constants.BattleState.VICTORY and level_id == CampaignData.LIBRARY_KEEPER_ID:
-		campaign.finish_library_cycle(player.question_progress, DR.item_paths(), DR.skill_paths())
+		campaign.finish_library_cycle(player.question_progress, DR.data.items, DR.data.skills)
 	elif level_id == CampaignData.LIBRARY_ENTRY_ID:
-		campaign.ensure_library(player.question_progress, DR.item_paths(), DR.skill_paths())
+		campaign.ensure_library(player.question_progress, DR.data.items, DR.data.skills)
 	_commit(true)
 	return true
 
@@ -374,16 +364,16 @@ func _loadout_locked() -> bool:
 
 
 func _prepare_import(data: Dictionary) -> Dictionary:
-	return SaveUtils.prepare_import(data, player_template(), DR.campaign_template(), DR.item_paths(),
-		DR.skill_paths(), DR.enemy_ids(), DR.course_paths())
+	return SaveUtils.prepare_import(data, DR.data.player, DR.data.campaign, DR.data.items,
+		DR.data.skills, DR.enemy_ids(), DR.data.courses)
 
 
 func _fresh_save() -> Dictionary:
-	var initial: PlayerData = player_template().create_state()
-	var initial_campaign: CampaignData = DR.campaign_template().create_state()
+	var initial: PlayerData = DR.data.player.create_state()
+	var initial_campaign: CampaignData = DR.data.campaign.create_state()
 	initial_campaign.learning_course = DR.course_by_id(learning_language)
-	var items: Dictionary[String, String] = DR.item_paths()
-	var skills: Dictionary[String, String] = DR.skill_paths()
+	var items: Dictionary[String, ItemData] = DR.data.items
+	var skills: Dictionary[String, SkillData] = DR.data.skills
 	initial_campaign.restore({}, items, skills, initial, DR.enemy_ids())
 	initial.restore({}, initial_campaign, items, skills)
 	return {"version": SaveMigration.SAVE_VERSION, "learning_language": learning_language,
@@ -391,10 +381,10 @@ func _fresh_save() -> Dictionary:
 
 
 func _restore_profile(data: Dictionary) -> bool:
-	player = player_template().create_state()
-	campaign = DR.campaign_template().create_state()
-	var items: Dictionary[String, String] = DR.item_paths()
-	var skills: Dictionary[String, String] = DR.skill_paths()
+	player = DR.data.player.create_state()
+	campaign = DR.data.campaign.create_state()
+	var items: Dictionary[String, ItemData] = DR.data.items
+	var skills: Dictionary[String, SkillData] = DR.data.skills
 	var enemy_ids: Array[String] = DR.enemy_ids()
 	var saved: Dictionary = SaveMigration.migrate_save(data, player, campaign, skills, items, enemy_ids)
 	var language_id: Variant = saved.get("learning_language", Constants.DEFAULT_LEARNING_LANGUAGE)
@@ -420,7 +410,7 @@ func _restore_profile(data: Dictionary) -> bool:
 
 
 func _restore_saved_state() -> void:
-	var template: CampaignData = DR.campaign_template()
+	var template: CampaignData = DR.data.campaign
 	var data: Dictionary = SD.load_data(template.id)
 	var reconciled: bool = _restore_profile(data)
 	if not SD.enabled or SD.is_write_blocked():
@@ -435,6 +425,6 @@ func _restore_saved_state() -> void:
 
 func _commit(update_stats: bool = false) -> void:
 	if update_stats:
-		effective_stats = CampaignBalance.effective_stats(player, player.equipped_resources(DR.item_paths()))
+		effective_stats = CampaignBalance.effective_stats(player, player.equipped_resources(DR.data.items))
 	SD.save_data(serialize())
 	SB.player_changed.emit()

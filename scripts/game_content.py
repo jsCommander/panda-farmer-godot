@@ -28,6 +28,7 @@ SERVICE_REGISTRY = "game_kit/autoloads/service_registry.gd"
 SHELL_FILES = (
     "assets/application",
     "components/ui/app_shell",
+    "game_kit/components/ui/alert",
     "game_kit/components/ui/app_shell",
     "game_kit/startup",
     SERVICE_REGISTRY,
@@ -36,6 +37,8 @@ SHELL_FILES = (
     "game_kit/globals/logger.gd.uid",
     "game_kit/fonts",
     "game_kit/resources/default_audio_bus_layout.tres",
+    "game_kit/resources/ui_alert_theme.tres",
+    "game_kit/resources/ui_alert_info.tres",
     "game_kit/resources/ui_theme.tres",
     "game_kit/resources/ui_backplate.tres",
     "game_kit/resources/ui_button_surface.tres",

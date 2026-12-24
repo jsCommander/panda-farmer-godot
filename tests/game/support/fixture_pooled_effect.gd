@@ -25,7 +25,7 @@ func _ready() -> void:
 
 func _on_lifetime_timeout() -> void:
 	finish_count += 1
-	finished.emit()
+	_finish()
 
 # --- Public ---
 

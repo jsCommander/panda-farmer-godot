@@ -20,33 +20,30 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Campaign progression", func() -> void:
-		await tests.it("loads only the selected battle theme and releases map music", func() -> void:
+		await tests.it("keeps all themes ready and plays the selected lesson", func() -> void:
 			var lesson: CampaignLevelData = PD.campaign.level_by_id("forest_nouns")
 			var other: CampaignLevelData = PD.campaign.level_by_id("space_nouns")
 			await story.open_map()
 			var map_path: String = AM._active_music_player.stream.resource_path
-			tests.check(map_path == Constants.WORLD_MAP.music_path, "The map plays its configured theme")
-			tests.check(not ResourceLoader.has_cached(lesson.battle_music_path)
-				and not ResourceLoader.has_cached(other.battle_music_path), "Browsing the map does not load battle tracks")
+			tests.check(AM._active_music_player.stream == story.map.music, "The map plays its configured theme")
+			tests.check(ResourceLoader.has_cached(lesson.battle_music_path)
+				and ResourceLoader.has_cached(other.battle_music_path), "Both battle tracks are already loaded on the map")
 			await story.select_level("forest_nouns")
 			await story.play_selected()
 			tests.check(AM._active_music_player.playing
-				and AM._active_music_player.stream.resource_path == lesson.battle_music_path,
+				and AM._active_music_player.stream == lesson.battle_music,
 				"The lesson plays its own theme")
 			await story.until(func() -> bool: return AM._standby_music_player.stream == null,
 				"Map music is released after fading out")
-			await story.until(func() -> bool: return not ResourceLoader.has_cached(map_path),
-				"The audio thread releases the previous scene's track")
-			if other.battle_music_path != lesson.battle_music_path:
-				tests.check(not ResourceLoader.has_cached(other.battle_music_path), "Unrelated themes stay unloaded")
+			tests.check(ResourceLoader.has_cached(map_path) and ResourceLoader.has_cached(other.battle_music_path),
+				"Map and unrelated themes stay in memory while the selected track plays")
 		)
 
-		await tests.it("keeps a special lesson theme on retry and releases it on return", func() -> void:
+		await tests.it("keeps a special lesson theme on retry and switches back on return", func() -> void:
 			var lesson: CampaignLevelData = StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(1)])])
-			var path: String = PD.campaign.level_by_id("space_nouns").battle_music_path
-			lesson.battle_music_path = path
+			lesson.battle_music = PD.campaign.level_by_id("space_nouns").battle_music
 			await story.start_battle(lesson)
-			tests.check(AM._active_music_player.stream.resource_path == path,
+			tests.check(AM._active_music_player.stream == lesson.battle_music,
 				"A standalone lesson plays the track assigned to its data")
 			await story.answer()
 			var playback: AudioStreamPlayback = AM._active_music_player.get_stream_playback()
@@ -57,10 +54,9 @@ func _run() -> void:
 			playback = null
 			await story.answer()
 			await story.return_to_map()
-			tests.check(AM._active_music_player.stream.resource_path == Constants.WORLD_MAP.music_path,
+			tests.check(AM._active_music_player.stream == story.map.music,
 				"Returning restores map music")
-			await story.until(func() -> bool: return not ResourceLoader.has_cached(path),
-				"The battle theme leaves memory after returning to the map")
+			tests.check(ResourceLoader.has_cached(lesson.battle_music_path), "The battle theme stays ready for the next lesson")
 		)
 
 		await tests.it("starts the selected unlocked lesson rather than the default", func() -> void:
@@ -95,7 +91,7 @@ func _run() -> void:
 			tests.check(story.marker("forest_nouns").get_child_count() == 0
 				and story.marker("forest_adjectives").get_child_count() == 0,
 				"Map markers have no attached trophy, check, badge or backplate")
-			await story.capture("level-gold-goal")
+			story.capture("level-gold-goal")
 			await story.play_selected()
 			tests.check(story.battle.level_id == "forest_adjectives", "Play starts the selected lesson rather than the default lesson")
 			tests.check(story.battle_ui.prompt_label.text == story.battle.question.text
@@ -135,7 +131,7 @@ func _run() -> void:
 			tests.check(preview.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Fitting shows the selected club on the preview panda")
 			tests.check((story.shop.get_node("%ItemAttack") as Label).text == "+3", "Fitting shows the warrior weapon's strength bonus")
 			tests.check(PD.serialize() == before, "Fitting neither spends money nor buys or equips the weapon")
-			await story.capture("equipment-separate-defenses")
+			story.capture("equipment-separate-defenses")
 			await story.close_shop()
 			tests.check(PD.serialize() == before and get_tree().current_scene == story.map,
 				"Closing a fitting visit preserves the campaign and returns to the map")
@@ -212,7 +208,7 @@ func _run() -> void:
 			story.prepare_single_wave("computer_boss", [StoryBattle.enemy(15)])
 			var companion_id: String = "computer_claude"
 			var gold_reward: SkillData = DR.skill_by_id("computer_backup")
-			for level: CampaignLevelData in DR.campaign_template().all_levels():
+			for level: CampaignLevelData in DR.data.campaign.all_levels():
 				if level.id != "computer_boss":
 					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			PD.campaign.visited_zone_ids = DR.zone_ids()
@@ -243,7 +239,7 @@ func _run() -> void:
 			tests.check(result.panel.get_global_rect().encloses(result.reward.get_global_rect())
 				and result.panel.get_global_rect().encloses(result.continue_button.get_global_rect()),
 				"The single reward and continue control fit inside the result card")
-			await story.capture("skipped-island-boss-reward")
+			story.capture("skipped-island-boss-reward")
 			await story.return_to_map()
 			await story.select_level("computer_boss")
 			var card: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
@@ -291,7 +287,7 @@ func _run() -> void:
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
 				"The remaining purchased pet can be assigned through the real control without another payment")
-			await story.capture("retired-companion-removed")
+			story.capture("retired-companion-removed")
 			await story.close_shop()
 			SD.enabled = true
 			tests.check(SD.save_data(PD.serialize()) == OK, "Persist the cleaned profile only in the same fixture")
@@ -337,7 +333,7 @@ func _run() -> void:
 				and loadout.skill_behavior.text.contains("Секреты леса")
 				and PD.serialize() == before,
 				"The locked summon shows its level requirement without an effects block or placeholder")
-			await story.capture("locked-summon-without-effects")
+			story.capture("locked-summon-without-effects")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
@@ -362,18 +358,18 @@ func _run() -> void:
 				and ordinary.reward.requirement_label.text == "Нужен кубок"
 				and is_equal_approx(ordinary.panel.size.x, 760.0),
 				"An ordinary victory keeps the trophy dim and the reward concealed")
-			await story.capture("ordinary-victory")
+			story.capture("ordinary-victory")
 			await story.return_to_map()
 			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.COMPLETED
 				and PD.campaign.is_level_unlocked("forest_gaps") and not PD.campaign.is_content_unlocked(summon)
 				and story.marker("forest_quiz").state == Constants.LevelState.COMPLETED,
 				"An ordinary victory opens the next lesson and gives its marker a green rim, but keeps the reward locked")
-			await story.capture("ordinary-completion-green")
+			story.capture("ordinary-completion-green")
 			await story.select_level("forest_quiz")
 			tests.check(not story.map_ui.level_card.best_result.is_visible_in_tree()
 				and (story.map_ui.level_card.rewards.get_child(0) as LevelReward).artwork.material == LevelReward.CONCEALED,
 				"An ordinary completion keeps the reward concealed without a completion badge on the card")
-			await story.capture("ordinary-completion-concealed-reward")
+			story.capture("ordinary-completion-concealed-reward")
 			await story.play_selected()
 			for answer: int in 3:
 				await story.answer()
@@ -384,12 +380,12 @@ func _run() -> void:
 				"The meter visibly fills before reaching the trophy")
 			tests.check(result.achievement.modulate != Color.WHITE and reward_card.artwork.material != null,
 				"Before the threshold the trophy is dim and the newly earned reward is a silhouette")
-			await story.capture("victory-meter-filling")
+			story.capture("victory-meter-filling")
 			await story.until(func() -> bool: return result.achievement.modulate.r > 1.0,
 				"Crossing the gold mark lights the trophy")
 			tests.check(result.accuracy_bar.value >= BattleBalance.GOLD_ACCURACY and reward_card.artwork.material != null,
 				"The trophy lights at the threshold before the new reward is revealed")
-			await story.capture("victory-trophy-flash")
+			story.capture("victory-trophy-flash")
 			await story.until(func() -> bool: return reward_card.artwork.material == null,
 				"The newly earned reward resolves to its full-color illustration")
 			tests.check(result.answer_stats.text == "Верные ответы: 3 из 3"
@@ -402,7 +398,7 @@ func _run() -> void:
 			tests.check(result.reward_card.get_global_rect().encloses(reward_card.get_global_rect())
 				and reward_card.get_global_rect().encloses(reward_card.reward_name.get_global_rect()),
 				"The named opening fits inside its result card without clipping")
-			await story.capture("ruby-trophy-victory")
+			story.capture("ruby-trophy-victory")
 			await story.return_to_map()
 			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.GOLD
 				and PD.campaign.is_content_unlocked(summon)
@@ -421,9 +417,9 @@ func _run() -> void:
 				and reward_card.get_child_count() == 2
 				and story.marker("forest_quiz").get_child_count() == 0,
 				"The map keeps its gold ring and shows only the revealed reward illustration and name in the card")
-			await story.capture("gold-level-card")
+			story.capture("gold-level-card")
 			await story.click(story.map_ui.level_card.close_button)
-			await story.capture("map-completion-rings")
+			story.capture("map-completion-rings")
 			await story.open_shop()
 			tabs = story.shop.get_node("%Tabs") as TabContainer
 			tab_bar = tabs.get_tab_bar()
@@ -440,10 +436,10 @@ func _run() -> void:
 				and loadout.pet_skill_description.title.text == summon.pet.actor.skills[0].display_name
 				and loadout.pet_skill_description.skill_stats.get_child_count() == summon.pet.actor.skills[0].effects.size(),
 				"After the level reward, the summon reveals its description, pet action and purchase price")
-			await story.capture("unlocked-summon-effects")
+			story.capture("unlocked-summon-effects")
 			loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
 			await story.frames()
-			await story.capture("unlocked-summon-purchase")
+			story.capture("unlocked-summon-purchase")
 			var money: int = PD.player.money
 			var previous_attack: SkillData = PD.player.skill_slot("attack").skill
 			await story.apply_skill(loadout)
@@ -520,7 +516,7 @@ func _run() -> void:
 				and story.battle.pet.stat_value(Constants.CombatStat.PHYSICAL_DEFENSE) == 2.0
 				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC_DEFENSE) == 1.0,
 				"Equipping bonuses to all five panda stats does not change the fixture pet's own 11/3/4/2/1 stats")
-			await story.capture("magic-equipment-pet")
+			story.capture("magic-equipment-pet")
 		)
 
 	)
@@ -546,7 +542,7 @@ func _run() -> void:
 				and story.map_ui.level_card.unlock_alert.title == "Остров закрыт"
 				and story.map_ui.level_card.unlock_alert.message.contains("6/7"),
 				"Clicking a concealed island explains the unfinished zone instead of offering Play")
-			await story.capture("next-island-locked")
+			story.capture("next-island-locked")
 			await story.select_level("forest_boss")
 			var save_path: String = story.save_fixture()
 			await story.play_selected()
@@ -570,7 +566,7 @@ func _run() -> void:
 			tests.check(PD.campaign.level_ratings["forest_boss"] == Constants.LevelState.GOLD and story.marker("robots_nouns").visible
 				and not story.map_ui.level_card.play_button.disabled,
 				"Finishing the zone opens the next island through the actual result and map controls")
-			await story.capture("next-island-unlocked")
+			story.capture("next-island-unlocked")
 			await story.open_shop()
 			await story.close_shop()
 			tests.check(not save_path.is_empty(), "Reveal persistence used an explicitly isolated fixture")

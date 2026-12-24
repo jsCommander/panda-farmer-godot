@@ -4,6 +4,11 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_fireball_1.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_fireball_2.tres" id="effect_2"]
 [ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/nettle_burst.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="ref_cast_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="ref_cast_texture_2"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_3"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ref_after_hit_scene_4"]
 [ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
 
 [resource]
@@ -12,16 +17,16 @@ display_name = "Крапивный всплеск"
 rarity = 0
 archetypes = Array[int]([3])
 description = "Зачарованная крапива хлещет врага и оставляет жгучие волдыри."
-icon_texture_path = "res://assets/battle/icons/skills/cards/forest/nettle_burst.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.46, 0.7, 0.2, 1)
 effect_type = 8
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1"), ExtResource("effect_2")])
-cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
+cast_scene = ExtResource("ref_cast_scene_1")
+cast_texture = ExtResource("ref_cast_texture_2")
 cast_forward_degrees = -45.0
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
-after_hit_scene_path = "res://components/effects/particles/rising_particles.tscn"
-after_hit_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
+hit_scene = ExtResource("ref_hit_scene_3")
+hit_texture = ExtResource("ref_cast_texture_2")
+after_hit_scene = ExtResource("ref_after_hit_scene_4")
+after_hit_texture = ExtResource("ref_cast_texture_2")
 id = "mage_fireball"

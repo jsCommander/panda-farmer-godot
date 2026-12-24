@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dinosaurs_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/amber_rest.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dinosaurs.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_math"
 display_name = "Счёт на штанге"
-battle_path = "res://game_data/battle/levels/dinosaurs_math.tres"
-battle_music_path = "res://assets/audio/music/Dinosaurs.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 description = "Умножай на пять, повторяй на три и четыре. Считай гантели и подходы; сложение и вычитание — в пределах двадцати."
 topic = ExtResource("topic")
-reward_id = "dinosaurs_amber_rest"
-reward_path = "res://game_data/skill/dinosaurs/amber_rest.tres"
+reward = ExtResource("ref_reward_1")

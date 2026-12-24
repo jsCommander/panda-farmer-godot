@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/forge_nouns.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/forge/hammer.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_nouns.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Forge.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "forge_nouns"
 display_name = "Жуки и кузнечные инструменты"
 description = "Названия жуков, частей тела и предметов кузницы."
-battle_path = "res://game_data/battle/levels/forge_nouns.tres"
-battle_music_path = "res://assets/audio/music/Forge.ogg"
-reward_id = "forge_hammer"
-reward_path = "res://game_data/item/forge/hammer.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

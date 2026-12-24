@@ -109,14 +109,14 @@ static func prepare_import(data: Dictionary, player_template: PlayerData, campai
 		if not courses.has(id) and id != Constants.DEFAULT_LEARNING_LANGUAGE:
 			result.error = "В сохранении есть язык, который не поддерживается этой версией игры."
 			return result
-	var course: LearningCourse = GameContentCatalog.resolve(courses, language_id) as LearningCourse
+	var course: LearningCourse = courses.get(language_id) as LearningCourse
 	var active: Dictionary = _normalize_profile(migrated, player_template, campaign_template, items, skills, enemy_ids, course)
 	if not active.error.is_empty():
 		result.error = active.error
 		return result
 	var normalized: Dictionary = {}
 	for id: String in migrated.language_profiles:
-		course = GameContentCatalog.resolve(courses, id) as LearningCourse
+		course = courses.get(id) as LearningCourse
 		var profile: Dictionary = _normalize_profile(migrated.language_profiles[id], player_template, campaign_template,
 			items, skills, enemy_ids, course)
 		if not profile.error.is_empty():

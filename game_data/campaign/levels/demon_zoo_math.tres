@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/demon_zoo_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/horned_helmet.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/DemonZoo.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_math"
 display_name = "Перепись клыков"
 description = "Умножай на восемь, повторяй таблицы на шесть и семь. Сложение и вычитание — в пределах двадцати."
-battle_path = "res://game_data/battle/levels/demon_zoo_math.tres"
-battle_music_path = "res://assets/audio/music/DemonZoo.ogg"
-reward_id = "demon_zoo_horned_helmet"
-reward_path = "res://game_data/item/demon_zoo/horned_helmet.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

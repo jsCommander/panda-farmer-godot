@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="spark"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/abyss/shell.png" id="ref_icon_texture_0"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="pressure"]
 
 [sub_resource type="Resource" id="intellect"]
@@ -40,7 +41,7 @@ description = "Раковина усиливает магию панды и пи
 rarity = 4
 archetypes = Array[int]([3, 4, 5])
 slot = ExtResource("slot")
-icon_texture_path = "res://assets/battle/icons/skills/cards/abyss/shell.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.37, 0.52, 0.73, 1)
 ranged = true
 effects = Array[ExtResource("effect")]([SubResource("intellect"), SubResource("exposure")])

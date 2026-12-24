@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bplxe17ryh3gu"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/robots_adjectives.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_adjectives.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Robots.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Испытательный цех"
 description = "Сравниваем роботов и детали: быстрый, медленный, новый и старый."
-battle_path = "res://game_data/battle/levels/robots_adjectives.tres"
-battle_music_path = "res://assets/audio/music/Robots.ogg"
-reward_id = "warrior_armor_piercing_strike"
-reward_path = "res://game_data/skill/robots/charged_strike.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "robots_adjectives"

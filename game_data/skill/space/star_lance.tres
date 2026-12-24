@@ -6,20 +6,24 @@
 
 [ext_resource type="Resource" path="res://game_data/skill_effect/space/star_lance_hit.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/space/star_lance_burn.tres" id="progression_2"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="ref_cast_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="ref_cast_texture_1"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/space/star_lance.png" id="ref_icon_texture_3"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/space/star_lance_exposure.tres" id="progression_3"]
 
 [resource]
 script = ExtResource("data")
 ranged = true
-cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/arcane_spark.png"
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/arcane_spark.png"
+cast_scene = ExtResource("ref_cast_scene_0")
+cast_texture = ExtResource("ref_cast_texture_1")
+hit_scene = ExtResource("ref_hit_scene_2")
+hit_texture = ExtResource("ref_cast_texture_1")
 display_name = "Звёздное копьё"
 rarity = 1
 archetypes = Array[int]([3])
 description = "Звёздное копьё пронзает и обжигает врага, ослабляя его магическую защиту."
-icon_texture_path = "res://assets/battle/icons/skills/cards/space/star_lance.png"
+icon_texture = ExtResource("ref_icon_texture_3")
 color = Color(0.62, 0.45, 0.86, 1)
 id = "mage_starfall"
 slot = ExtResource("slot")

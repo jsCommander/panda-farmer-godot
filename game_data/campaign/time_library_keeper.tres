@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/time_library_keeper.tres" id="ref_battle_0"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Library.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 id = "time_library_keeper"
 display_name = "Хранитель"
-battle_path = "res://game_data/battle/levels/time_library_keeper.tres"
-battle_music_path = "res://assets/audio/music/Library.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 is_boss = true

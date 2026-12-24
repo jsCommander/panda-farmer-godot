@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dil72sc7w42a7"]
 
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/forest_verbs.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/thorn_whirlwind.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_verbs.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Forest.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Кто что делает"
 description = "Бегаем, прыгаем и играем: запоминаем первые глаголы."
-battle_path = "res://game_data/battle/levels/forest_verbs.tres"
-battle_music_path = "res://assets/audio/music/Forest.ogg"
-reward_id = "warrior_blade_whirlwind"
-reward_path = "res://game_data/skill/forest/thorn_whirlwind.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "forest_verbs"

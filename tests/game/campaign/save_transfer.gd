@@ -59,7 +59,7 @@ func _run() -> void:
 			tests.check(SD.save_data(PD.serialize()) == OK, "Write the source profile only to its isolated fixture")
 			var original: Dictionary = PD.serialize()
 			var original_file: String = FileAccess.get_file_as_string(path)
-			await story.capture("save-transfer-section")
+			story.capture("save-transfer-section")
 			_check_layout(dialog)
 			var exported: String = path.trim_suffix(".json") + "_export.json"
 			_write_fixture(exported, "{}")
@@ -70,11 +70,11 @@ func _run() -> void:
 			tests.check(dialog.feedback.is_visible_in_tree() and dialog.feedback.kind == UIAlert.Kind.SUCCESS
 				and dialog.feedback.title == "Прогресс сохранён в файл" and PD.serialize() == original
 				and FileAccess.get_file_as_string(path) == original_file, "Successful export reports completion without changing live or saved progress")
-			await story.capture("save-export-complete")
+			story.capture("save-export-complete")
 			SB.save_export_requested.emit(path)
 			tests.check(dialog.feedback.kind == UIAlert.Kind.ERROR and dialog.feedback.message.contains("основное сохранение")
 				and FileAccess.get_file_as_string(path) == original_file, "Export cannot overwrite the active internal save and explains the rejection")
-			await story.capture("save-export-rejected")
+			story.capture("save-export-rejected")
 			# Simulate a clean installation before importing the exported progress.
 			PD.restore({})
 			story.refresh_player()
@@ -88,7 +88,7 @@ func _run() -> void:
 				and dialog.feedback.message.contains("не поддерживается") and not dialog.preview.visible
 				and PD.serialize() == fresh and FileAccess.get_file_as_string(path) == fresh_file,
 				"An unsupported import shows a recoverable error without offering replacement or changing progress")
-			await story.capture("save-import-rejected")
+			story.capture("save-import-rejected")
 			var imported_profile: Dictionary = original.duplicate(true)
 			for field: String in ["owned_item_ids", "unlocked_item_ids"]:
 				var collection: Array = imported_profile.campaign[field]
@@ -127,7 +127,7 @@ func _run() -> void:
 				and dialog.cancel_button.has_focus(),
 				"Replacement is a red destructive action while keyboard focus safely starts on Cancel")
 			_check_layout(dialog)
-			await story.capture("save-import-confirmation")
+			story.capture("save-import-confirmation")
 			await story.click(dialog.cancel_button)
 			tests.check(not dialog.preview.visible and dialog.import_button.is_visible_in_tree() and PD.serialize() == fresh,
 				"Cancelling import returns to the saves screen without changing the target profile")
@@ -153,7 +153,7 @@ func _run() -> void:
 					and dialog.feedback.kind == UIAlert.Kind.ERROR and dialog.feedback.message.contains("Не удалось применить сохранение"),
 					"A failed write preserves the live profile and the target's existing save")
 				_check_layout(dialog)
-				await story.capture("save-import-write-failed")
+				story.capture("save-import-write-failed")
 				SD.save_path = path
 			await story.click(dialog.confirm_button)
 			tests.check(dialog.feedback.is_visible_in_tree() and dialog.feedback.kind == UIAlert.Kind.SUCCESS
@@ -162,14 +162,14 @@ func _run() -> void:
 				and get_tree().current_scene == story.map and PD.serialize() == expected,
 				"Import success is visible until the player chooses to return to the map")
 			_check_layout(dialog)
-			await story.capture("save-import-complete")
+			story.capture("save-import-complete")
 			await story.click(dialog.back_button)
 			await story.until(func() -> bool: return get_tree().current_scene != story.map, "Confirmed import rebuilds the map for the imported profile")
 			story.map = get_tree().current_scene as WorldMap
 			await story.frames()
 			tests.check(story.map != null and not story.map.dialog_manager.is_open and not get_tree().paused
 				and PD.selected_level_id.is_empty(), "Imported progress opens a playable map without stale modal or level selection")
-			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.item_paths()))
+			var expected_stats: CharacterData = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.data.items))
 			tests.check(PD.serialize() == expected and PD.effective_stats.strength == expected_stats.strength
 				and PD.effective_stats.max_health == expected_stats.max_health and PD.effective_stats.magic == expected_stats.magic,
 				"Confirmed transfer clears retired skill assignments and preserves current purchases, money, learning history and equipment stats")
@@ -178,7 +178,7 @@ func _run() -> void:
 			tests.check(FileAccess.get_file_as_string(imported) == imported_text and FileAccess.get_file_as_string(exported) == exported_file,
 				"Import leaves its source file and exported backup unchanged")
 			tests.check(is_equal_approx(SD.music_volume, 0.31) and is_equal_approx(SD.sfx_volume, 0.63), "Transfer keeps device-local audio settings")
-			await story.capture("save-imported-map")
+			story.capture("save-imported-map")
 		)
 
 		await tests.it("restores a dated backup without losing the current progress", func() -> void:
@@ -201,7 +201,7 @@ func _run() -> void:
 			await story.open_map()
 			var dialog: SaveTransferDialog = await _open_section()
 			_check_layout(dialog)
-			await story.capture("latest-backup-selected")
+			story.capture("latest-backup-selected")
 			var panel: Control = dialog.get_node("Margin/Panel") as Control
 			var panel_before: Rect2 = panel.get_global_rect()
 			var back_before: Rect2 = dialog.back_button.get_global_rect()
@@ -216,7 +216,7 @@ func _run() -> void:
 			if not tests.check(popup.visible and popup.get_item_text(0).contains("Последняя копия"),
 					"The dropdown opens and lists the latest copy first"):
 				return
-			await story.capture("backup-dropdown")
+			story.capture("backup-dropdown")
 			for key: Key in [KEY_DOWN, KEY_DOWN, KEY_ENTER]:
 				if key == KEY_DOWN and popup.get_focused_item() == 1:
 					continue
@@ -236,13 +236,13 @@ func _run() -> void:
 				return
 			tests.check(panel.get_global_rect() == panel_before and dialog.back_button.get_global_rect() == back_before,
 				"Revealing the details keeps the modal and bottom action row in place")
-			await story.capture("dated-save-backup")
+			story.capture("dated-save-backup")
 			await story.click(dialog.restore_button)
 			if not tests.check(dialog.preview.visible and PD.player.money == 640 and dialog.cancel_button.has_focus()
 					and dialog.import_warning.message.contains("всех языков") and dialog.confirm_button.text == "Восстановить",
 					"Restoring a copy warns that all languages will be replaced and focuses Cancel"):
 				return
-			await story.capture("backup-confirmation")
+			story.capture("backup-confirmation")
 			await story.click(dialog.cancel_button)
 			tests.check(dialog.backups.visible and not dialog.preview.visible and PD.player.money == 640,
 				"Cancelling returns to the backup list without replacing progress")
@@ -265,7 +265,7 @@ func _run() -> void:
 			tests.check(pause != null and get_tree().paused
 				and not (pause.get_node("%SavesButton") as Button).is_visible_in_tree(),
 				"The battle pause menu offers neither import nor export")
-			await story.capture("save-battle-menu")
+			story.capture("save-battle-menu")
 			await story.click(pause.get_node("%ResumeButton") as Button)
 			await story.battle_idle()
 			tests.check(story.battle.turns == turns and not story.battle.dialog_manager.is_open and not get_tree().paused,

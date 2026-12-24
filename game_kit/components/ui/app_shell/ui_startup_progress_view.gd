@@ -23,20 +23,22 @@ func _on_retry_pressed() -> void:
 
 # --- Public ---
 
+func show_action(message: String, action: String) -> void:
+	show_failure(message)
+	retry_button.text = action
+	retry_button.grab_focus()
+
+
 func present_progress(sample: StartupProgress) -> void:
 	retry_button.hide()
 	status.text = sample.title
-	progress_bar.indeterminate = sample.total == 0.0
+	progress_bar.ratio = sample.completed / sample.total if sample.total > 0.0 else 0.0
 	amount.text = sample.detail
-	if sample.total > 0.0:
-		progress_bar.max_value = sample.total
-		progress_bar.value = sample.completed
-		if amount.text.is_empty():
-			amount.text = "%d%%" % roundi(100.0 * sample.completed / sample.total)
+	if sample.total > 0.0 and amount.text.is_empty():
+		amount.text = "%d%%" % floori(100.0 * progress_bar.ratio)
 
 
 func show_failure(message: String) -> void:
-	progress_bar.indeterminate = false
 	progress_bar.value = 0.0
 	status.text = message
 	amount.text = ""

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/soul_staff.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_tqgyb"]
 
 [resource]
@@ -9,7 +10,7 @@ rarity = 1
 archetypes = Array[int]([3, 4])
 description = "В навершии посоха мерцает огонёк заблудшей души. Увеличивает интеллект для сильных заклинаний и помощи питомцу."
 slot = 1
-texture_path = "res://assets/images/items/necropolis/soul_staff.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(6, 4.33333)
 item_scale = Vector2(0.6, 0.6)
 rotation_degrees = -2.86328

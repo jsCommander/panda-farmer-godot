@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="spark"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/tempering.png" id="ref_icon_texture_0"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="flame"]
 
 [sub_resource type="Resource" id="strength"]
@@ -40,7 +41,7 @@ description = "Жар горна придаёт сил панде и питом�
 rarity = 4
 archetypes = Array[int]([0, 1, 2])
 slot = ExtResource("slot")
-icon_texture_path = "res://assets/battle/icons/skills/cards/forge/tempering.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.94, 0.42, 0.16, 1)
 ranged = true
 effects = Array[ExtResource("effect")]([SubResource("strength"), SubResource("exposure")])

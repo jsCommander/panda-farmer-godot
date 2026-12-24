@@ -2,6 +2,10 @@ class_name ProgressionUtils extends RefCounted
 
 # --- Public ---
 
+static func level_from_experience(experience: int, threshold: int) -> int:
+	return 1 + floori(float(experience) / threshold)
+
+
 static func level_label(level: int) -> String:
 	return "LVL %d" % level
 

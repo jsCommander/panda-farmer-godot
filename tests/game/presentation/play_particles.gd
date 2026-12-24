@@ -257,7 +257,7 @@ func _run() -> void:
 			next_form.arrival_particle_path = OTHER_TEXTURE.resource_path
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([boss]), StoryBattle.wave([next_form, helper])]))
 			_observe_particles()
-			await story.capture("standing-boss-shadow")
+			story.capture("standing-boss-shadow")
 			story.press(story.battle_ui.answers.buttons[story.battle.correct_slot])
 			if DisplayServer.get_name() != "headless":
 				var fighter: BattleFighter = story.battle.enemies[Constants.FORM_ACTOR_SLOT]
@@ -266,7 +266,7 @@ func _run() -> void:
 					return pose.artwork.texture == boss.defeated_texture,
 					"The fallen boss pose is visible before the next form")
 				await get_tree().create_timer(0.17, true, false, true).timeout
-				await story.capture("defeated-boss-shadow")
+				story.capture("defeated-boss-shadow")
 			await story.battle_idle()
 			var form_count: int = 0
 			var flight_count: int = 0
@@ -400,7 +400,7 @@ func _run() -> void:
 			if DisplayServer.get_name() != "headless":
 				await story.until(_particles_returned, "Impact particles clear the defeated pose for the shadow screenshot")
 				await get_tree().create_timer(0.35).timeout
-				await story.capture("defeated-fighter-shadow")
+				story.capture("defeated-fighter-shadow")
 		)
 
 		await tests.it("freeze particle targets", func() -> void:
@@ -423,12 +423,12 @@ func _run() -> void:
 			var template: ParticleEffect = scene.instantiate() as ParticleEffect
 			var template_emitter: GPUParticles2D = template.get_node("%Emitter") as GPUParticles2D
 			var material: ParticleProcessMaterial = template_emitter.process_material as ParticleProcessMaterial
-			skill.cast_scene_path = scene.resource_path
-			skill.hit_scene_path = scene.resource_path
-			skill.after_hit_scene_path = scene.resource_path
-			skill.cast_texture_path = TEST_TEXTURE.resource_path
-			skill.hit_texture_path = TEST_TEXTURE.resource_path
-			skill.after_hit_texture_path = OTHER_TEXTURE.resource_path
+			skill.cast_scene = scene
+			skill.hit_scene = scene
+			skill.after_hit_scene = scene
+			skill.cast_texture = TEST_TEXTURE
+			skill.hit_texture = TEST_TEXTURE
+			skill.after_hit_texture = OTHER_TEXTURE
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			if not tests.check(_particle_spawns.size() == 4, "All three stages reuse one saved scene; burn retains its separate application"):
@@ -453,13 +453,13 @@ func _run() -> void:
 
 		await tests.it("disabled particle stages", func() -> void:
 			var skill: SkillData = DR.skill_by_id("mage_fireball").duplicate() as SkillData
-			skill.cast_scene_path = ""
-			skill.after_hit_scene_path = ""
+			skill.cast_scene = null
+			skill.after_hit_scene = null
 			var template: ParticleEffect = skill.hit_scene.instantiate() as ParticleEffect
 			var template_emitter: GPUParticles2D = template.get_node("%Emitter") as GPUParticles2D
 			var default_texture: Texture2D = template_emitter.texture
 			template.free()
-			skill.hit_texture_path = ""
+			skill.hit_texture = null
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			tests.check(_particle_spawns.size() == 2 and _particle_spawns[0]["texture"] == default_texture
@@ -481,8 +481,8 @@ func _run() -> void:
 			tests.check(residual.pack(template) == OK, "A local residual scene packs without editing shared effect settings")
 			template.free()
 			residual.take_over_path("res://tests/game/presentation/residual_particle_fixture.tscn")
-			skill.after_hit_scene_path = residual.resource_path
-			skill.after_hit_texture_path = TEST_TEXTURE.resource_path
+			skill.after_hit_scene = residual
+			skill.after_hit_texture = TEST_TEXTURE
 			await _prepare_particle_skill(skill)
 			await story.use_skill("attack")
 			if not tests.check(_particle_spawns.size() == 4, "A skill can select a longer residual fixture without changing burn application"):
@@ -557,7 +557,7 @@ func _run() -> void:
 			for spawn: Dictionary in buffs:
 				tests.check(not (spawn["position"] as Vector2).is_equal_approx(spawn["enemy_level_impact"]),
 					"A pet buff never plays an impact at the enemy")
-			await story.capture("pet-rally-on-allies")
+			story.capture("pet-rally-on-allies")
 		)
 
 		await tests.it("plays effect-level particles without skill-stage emitters", func() -> void:
@@ -598,7 +598,7 @@ func _capture_flight(texture: Texture2D, label: String) -> void:
 		"The projectile starts in the live battle before the screenshot"):
 		await get_tree().create_timer(0.045).timeout
 		RenderingServer.force_draw(false, 0.065)
-		await story.capture(label)
+		story.capture(label)
 
 
 func _spawns_with_texture(texture: Texture2D) -> Array[Dictionary]:

@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/necropolis/apprentice.png" id="ref_defeated_texture_0"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/necropolis/apprentice.png" id="ref_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/necrotic_mend.tres" id="skill"]
 [resource]
 script = ExtResource("data")
 role = 1
-defeated_texture_path = "res://assets/battle/enemies/defeated/necropolis/apprentice.png"
+defeated_texture = ExtResource("ref_defeated_texture_0")
 zone_id = "necropolis"
 money_reward = 7
 id = "necropolis_apprentice"
@@ -16,5 +19,5 @@ strength = 1
 magic = 7
 magic_defense = 6
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
-rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
-texture_path = "res://assets/battle/enemies/necropolis/apprentice.png"
+rig_scene = ExtResource("ref_rig_scene_1")
+texture = ExtResource("ref_texture_2")

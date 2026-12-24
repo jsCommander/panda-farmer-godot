@@ -45,7 +45,7 @@ func _exit_tree() -> void:
 func _on_emission_finished() -> void:
 	if _playing:
 		_playing = false
-		finished.emit()
+		_finish()
 
 # --- Public ---
 

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/soul_keeper_hood.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_2g60h"]
 
 [resource]
@@ -8,7 +9,7 @@ display_name = "Капюшон хранителя душ"
 rarity = 1
 archetypes = Array[int]([2, 5])
 description = "Капюшон хранителя душ укрывает от потустороннего ветра. Укрепляет здоровье и защищает от ударов и магии."
-texture_path = "res://assets/images/items/necropolis/soul_keeper_hood.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(25.785, -6.545)
 item_scale = Vector2(0.698077, 0.593258)
 hide_ears = true

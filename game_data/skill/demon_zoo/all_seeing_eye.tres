@@ -4,19 +4,22 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/eye_hit.tres" id="e0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/eye_freeze.tres" id="e2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/eye_burn.tres" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/all_seeing_eye.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_all_seeing_eye"
 display_name = "Всевидящее око"
 description = "Око обжигает и сковывает весь вражеский отряд."
-icon_texture_path = "res://assets/battle/icons/skills/cards/demon_zoo/all_seeing_eye.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.7, 0.24, 0.29, 1)
 effect_type = 1
 effects = Array[ExtResource("effect")]([ExtResource("e0"), ExtResource("e2"), ExtResource("e3")])
 ranged = true
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/flame.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")
 slot = ExtResource("slot")
 rarity = 3
 archetypes = Array[int]([4])

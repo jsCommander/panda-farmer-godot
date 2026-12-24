@@ -4,6 +4,7 @@ import json
 import re
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
 from PIL import Image
 
@@ -17,15 +18,14 @@ class CatalogTest(unittest.TestCase):
             text = path.read_text()
             if 'script_class="CampaignLevelData"' not in text:
                 continue
-            match = re.search(r'^battle_music_path = "([^"]+)"', text, re.MULTILINE)
             with self.subTest(resource=path.name):
-                self.assertIsNotNone(match)
-                self.assertRegex(match[1], r"^res://assets/audio/music/[^/]+\.ogg$")
-                audio = ROOT / match[1].removeprefix("res://")
+                track = Content.read(path).asset("battle_music")
+                self.assertRegex(track, r"^res://assets/audio/music/[^/]+\.ogg$")
+                audio = ROOT / track.removeprefix("res://")
                 with audio.open("rb") as stream:
                     self.assertEqual(stream.read(4), b"OggS")
                 settings = audio.with_suffix(".ogg.import").read_text()
-                self.assertIn(f'source_file="{match[1]}"', settings)
+                self.assertIn(f'source_file="{track}"', settings)
                 self.assertIn("loop=true", settings)
 
     def test_resource_identity_and_required_fields(self) -> None:
@@ -51,14 +51,14 @@ class CatalogTest(unittest.TestCase):
                         if domain == "item" or entry.one("slot") is not None or entry.value("ordinary_attack", False):
                             self.assertTrue(archetypes, entry.identity)
                     if domain == "item":
-                        self.assertTrue(entry.value("texture_path", "").endswith(".png"))
+                        self.assertTrue(entry.asset("texture").endswith(".png"))
                     if domain == "enemy":
                         self.assertIn(entry.value("role"), enum("EnemyRole").values())
                         self.assertGreaterEqual(entry.value("money_reward", 3), 0)
                         self.assertEqual(len(entry.entries("skills")), 1)
-                        self.assertTrue(entry.value("texture_path", "").endswith(".png"))
-                        self.assertTrue(entry.value("rig_scene_path", "").endswith(".tscn"))
-                        self.assertTrue(entry.value("defeated_texture_path", "").endswith(".png"))
+                        self.assertTrue(entry.asset("texture").endswith(".png"))
+                        self.assertTrue(entry.asset("rig_scene").endswith(".tscn"))
+                        self.assertTrue(entry.asset("defeated_texture").endswith(".png"))
                     if domain == "item":
                         self.assertIn(entry.value("slot"), enum("EquipmentSlotKind").values())
                         for stat in constant("ITEM_STAT_PRICES"):
@@ -66,7 +66,7 @@ class CatalogTest(unittest.TestCase):
                     if domain == "skill":
                         self.assertFalse(set(entry.fields) - skill_fields, "Unknown skill fields")
                         self.assertTrue(entry.entries("effects"))
-                        self.assertTrue(entry.value("icon_texture_path", "").endswith(".png"))
+                        self.assertTrue(entry.asset("icon_texture").endswith(".png"))
         for aura in catalog("cosmetic", "aura_data.gd"):
             with self.subTest(aura=str(aura.resource.path.relative_to(ROOT))):
                 self.assertTrue(aura.resource.references(aura.fields["texture"]))
@@ -143,8 +143,9 @@ class CatalogTest(unittest.TestCase):
                     if slot.value("kind") == kinds["SUPPORT"]:
                         self.assertTrue(actions <= {effect_kinds[name] for name in
                                                    ("HEAL", "CLEANSE", "SHIELD", "FREEZE", "MODIFY_STAT")})
-                self.assertNotIn("pet", skill.fields, "Summon skills store a path to the pet")
-                pet = skill.at_path("pet_path")
+                pet = skill.one("pet")
+                if pet is not None:
+                    self.assertIn(pet.resource.path, skill.resource.external.values())
                 summon = skill.one("enemy_summon")
                 if effect_kinds["SUMMON"] in actions:
                     self.assertNotEqual(pet is None, summon is None, "A summon has exactly one recipient configuration")
@@ -178,8 +179,8 @@ class CatalogTest(unittest.TestCase):
                     self.assertTrue(form.value("display_name", "").strip(), form.identity)
                     self.assertGreaterEqual(form.value("money_reward", 3), 0, form.identity)
                     self.assertIn(form.value("role"), enum("EnemyRole").values(), form.identity)
-                    self.assertTrue(form.value("texture_path", "").endswith(".png"), form.identity)
-                    self.assertTrue(form.value("rig_scene_path", "").endswith(".tscn"), form.identity)
+                    self.assertTrue(form.asset("texture").endswith(".png"), form.identity)
+                    self.assertTrue(form.asset("rig_scene").endswith(".tscn"), form.identity)
                     self.assertEqual(len(form.entries("skills")), 1, form.identity)
                     for action in form.entries("skills"):
                         self.assertIsNone(action.one("slot"), action.identity)
@@ -288,15 +289,15 @@ class CatalogTest(unittest.TestCase):
                         self.assertNotIn("waves", level.fields)
                         battle = level.battle_content()
                         self.assertEqual(battle.schema, "battle_content.gd")
-                        self.assertNotIn(battle.resource.path, level.resource.external.values(),
-                                         "The battle must be reachable only through its path string")
+                        self.assertIn(battle.resource.path, level.resource.external.values(),
+                                      "The catalog must load the battle with its lesson")
                         self.assertTrue(battle.resource.references(battle.fields["background_texture"]))
                         self.assertTrue(battle.entries("waves"))
                         if level.value("is_boss", False):
                             self.assertIsNone(level.one("topic"))
                         else:
                             self.assertIsNotNone(level.one("topic"))
-                        reward = level.at_path("reward_path")
+                        reward = level.one("reward")
                         if reward is not None:
                             self.assertIn(reward.schema, ("item_data.gd", "skill_data.gd"))
                             self.assertTrue(reward.identity.strip())
@@ -307,12 +308,11 @@ class CatalogTest(unittest.TestCase):
     def test_map_reaches_each_lesson_in_campaign_order(self) -> None:
         from .equipment_fit_test import nodes, vector
 
-        data = Content.read(ROOT / "game_data/campaign/world_map.tres")
-        path = ROOT / data.value("scene_path").removeprefix("res://")
-        music = ROOT / data.value("music_path").removeprefix("res://")
+        path = ROOT / "levels/world/world_map.tscn"
+        music = ROOT / Content.read(path).asset("music").removeprefix("res://")
         self.assertTrue(music.is_file(), music)
         settings = music.with_suffix(music.suffix + ".import").read_text()
-        self.assertIn(f'source_file="{data.value("music_path")}"', settings)
+        self.assertIn(f'source_file="res://{music.relative_to(ROOT)}"', settings)
         self.assertIn("loop=true", settings)
         world = TextResource.read(path)
         external, scene_nodes = nodes(path)
@@ -361,9 +361,9 @@ class CatalogTest(unittest.TestCase):
         rewarded: set[str] = set()
         for zone in campaign.entries("zones"):
             for level in zone.entries("levels"):
-                reward = level.at_path("reward_path")
+                reward = level.one("reward")
                 if reward is not None:
-                    self.assertEqual(level.value("reward_id"), reward.identity)
+                    self.assertTrue(reward.identity)
                     rewarded.add(reward.identity)
         self.assertTrue(starter_ids.isdisjoint(rewarded), "A level reward must offer an alternative to the free starting loadout")
         support = next(slot for slot in player.entries("skill_slots")
@@ -424,61 +424,47 @@ class CatalogTest(unittest.TestCase):
                 for variant in summon.entries("variants"):
                     self.assertEqual(variant.value("money_reward", 3), 0, variant.identity)
 
-    def test_startup_catalog_covers_player_content_and_codex(self) -> None:
-        manifest = TextResource.read(ROOT / "game_data/catalog/main_catalog.tres")
-        self.assertTrue(all(path.suffix == ".gd" for path in manifest.external.values()),
-                        "The startup index must not load gameplay resources or portraits")
-        text = manifest.path.read_text(encoding="utf-8")
-        records = re.findall(r"(?ms)^(\w+) = Dictionary\[String, String\]\((\{.*?^\})\)", text)
-        paths = {kind: json.loads(entries) for kind, entries in records}
-        skills = [skill for skill in catalog("skill", "skill_data.gd")
-                  if skill.value("ordinary_attack", False) or skill.one("slot") is not None]
-        enemies = catalog("enemy", "enemy_data.gd")
+    def test_registry_contains_playable_content_by_id(self) -> None:
+        registry = Content.read(ROOT / "game_data/registry/registry_data.tres")
+        self.assertEqual(registry.asset("player"), "res://game_data/player/player.tres")
+        self.assertEqual(registry.asset("campaign"), "res://game_data/campaign/main_campaign.tres")
+        groups = dict(re.findall(r"(?ms)^(\w+) = \{\n(.*?)^\}", registry.resource.path.read_text()))
+        for name, entries in {
+            "items": catalog("item", "item_data.gd"),
+            "skills": [skill for skill in catalog("skill", "skill_data.gd")
+                       if skill.value("ordinary_attack", False) or skill.one("slot") is not None],
+            "enemies": catalog("enemy", "enemy_data.gd"),
+            "topics": catalog("learning", "learning_topic.gd"),
+            "courses": catalog("learning", "learning_course.gd"),
+            "levels": catalog("campaign/levels", "campaign_level_data.gd"),
+        }.items():
+            with self.subTest(group=name):
+                refs = re.findall(r'(?m)^(".*?"): ExtResource\("([^"]+)"\)', groups[name])
+                actual = {json.loads(key): registry.resource.external[ref] for key, ref in refs}
+                self.assertEqual(len(actual), len(entries))
+                self.assertEqual(actual, {entry.identity: entry.resource.path for entry in entries},
+                                 "Regenerate with python3 scripts/generate_data_registry.py")
+
+    def test_campaign_includes_authored_zones_and_lessons(self) -> None:
         campaign = Content.read(ROOT / "game_data/campaign/main_campaign.tres")
         zones = campaign.entries("zones")
-        for kind, expected in {
-            "items": catalog("item", "item_data.gd"), "skills": skills,
-            "courses": catalog("learning", "learning_course.gd"), "topics": catalog("learning", "learning_topic.gd"),
-            "zones": zones, "levels": [level for zone in zones for level in zone.entries("levels")],
-        }.items():
-            self.assertEqual(paths[kind], {
-                entry.identity: "res://" + entry.resource.path.relative_to(ROOT).as_posix() for entry in expected
-            }, kind)
-
-        entries: dict[str, Content] = {}
-        for key, ref in re.findall(r'(?m)^("(?:\\.|[^"\\])*"): SubResource\("([^"]+)"\),?$', text):
-            identity = json.loads(key)
-            self.assertNotIn(identity, entries)
-            entries[identity] = Content(manifest, manifest.sections[ref])
-        self.assertEqual(set(entries), {enemy.identity for enemy in enemies})
-        for enemy in enemies:
-            with self.subTest(enemy=enemy.identity):
-                entry = entries[enemy.identity]
-                self.assertEqual(entry.value("data_path"), "res://" + enemy.resource.path.relative_to(ROOT).as_posix())
-                self.assertEqual(entry.value("display_name"), enemy.value("display_name"))
-                self.assertEqual(entry.value("zone_id"), enemy.value("zone_id"))
-                portrait_path = ROOT / entry.value("portrait_path").removeprefix("res://")
-                source_path = ROOT / enemy.value("texture_path").removeprefix("res://")
-                self.assertNotEqual(portrait_path, source_path)
-                with Image.open(portrait_path) as portrait, Image.open(source_path) as source:
-                    self.assertEqual(portrait.format, "PNG")
-                    self.assertLessEqual(max(portrait.size), 192)
-                    self.assertEqual(portrait.convert("RGBA").getbbox(), (0, 0, *portrait.size))
-                    left, top, right, bottom = source.convert("RGBA").getbbox()
-                    expected_height = portrait.width * (bottom - top) / (right - left)
-                    self.assertAlmostEqual(expected_height, portrait.height, delta=1.5)
+        self.assertEqual({zone.identity: zone.resource.path for zone in zones}, {
+            zone.identity: zone.resource.path for zone in catalog("campaign/zones", "zone_data.gd")
+        })
+        self.assertEqual({level.resource.path for zone in zones for level in zone.entries("levels")},
+                         {level.resource.path for level in catalog("campaign/levels", "campaign_level_data.gd")})
 
     def test_card_art_and_creature_source_canvases(self) -> None:
         owners: dict[str, str] = {}
         pet_actions = pet_action_ids()
         for skill in catalog("skill", "skill_data.gd"):
-            path = ROOT / skill.value("icon_texture_path").removeprefix("res://")
+            path = ROOT / skill.asset("icon_texture").removeprefix("res://")
             self.assertTrue(path.is_relative_to(ROOT / "assets/battle/icons/skills/cards"), skill.identity)
             if skill.value("ordinary_attack", False) or skill.identity in pet_actions or skill.one("slot") is not None:
                 self.assertNotIn(str(path), owners, f"Shared illustration: {skill.identity} / {owners.get(str(path))}")
                 owners[str(path)] = skill.identity
-            for field in ("cast_texture_path", "hit_texture_path", "after_hit_texture_path"):
-                effect_path = skill.value(field, "")
+            for field in ("cast_texture", "hit_texture", "after_hit_texture"):
+                effect_path = skill.asset(field)
                 if effect_path:
                     self.assertFalse(effect_path.startswith("res://assets/battle/icons/skills/cards/"))
         actors = [(enemy, False) for enemy in catalog("enemy", "enemy_data.gd")]
@@ -487,8 +473,8 @@ class CatalogTest(unittest.TestCase):
         for actor, pet in actors:
             boss = actor.value("role") == enum("EnemyRole")["BOSS"]
             expected = (760, 480) if boss else (540, 420) if pet else (660, 480)
-            for field in ("texture_path", "defeated_texture_path"):
-                image_path = actor.value(field, "")
+            for field in ("texture", "defeated_texture"):
+                image_path = actor.asset(field)
                 if not image_path:
                     continue
                 path = ROOT / image_path.removeprefix("res://")

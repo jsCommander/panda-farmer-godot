@@ -21,10 +21,8 @@ static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[Ca
 		hall.id = "time_library_hall_%d" % (index + 1)
 		hall.display_name = source.display_name
 		hall.is_boss = true
-		hall.battle_path = source.battle_path
-		hall.battle_music_path = keeper_template.battle_music_path
-		hall.battle_background_source_path = keeper_template.battle_path
-		hall.battle_builder = _scale_battle.bind(guardian, difficulty, false)
+		hall.battle_music = keeper_template.battle_music
+		hall.battle = _scale_battle(source.battle, keeper_template.battle.background_texture, guardian, difficulty, false)
 		hall.enemy_health_multiplier = source.enemy_health_multiplier
 		hall.enemy_attack_multiplier = source.enemy_attack_multiplier
 		_scale_level(hall, difficulty)
@@ -33,7 +31,7 @@ static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[Ca
 	var tier: int = 1 if difficulty <= 3 else (2 if difficulty <= 7 else 3)
 	keeper.topic = course.topics["%s_library_%d" % [course.id, tier]]
 	keeper.reward = reward
-	keeper.battle_builder = _scale_battle.bind(guardian, difficulty, true)
+	keeper.battle = _scale_battle(keeper.battle, keeper.battle.background_texture, guardian, difficulty, true)
 	_scale_level(keeper, difficulty)
 	zone.levels.append(keeper)
 	return zone

@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/computer_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/backup.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Computer.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "computer_boss"
 display_name = "Клод"
 description = "Техно-маг → Пробуждение → Демон ядра. Каждая волна начинается с четырьмя сабагентами; Клод в свой ход призывает новых на свободные места. Повторение всех шести тем острова."
-battle_path = "res://game_data/battle/levels/computer_boss.tres"
-battle_music_path = "res://assets/audio/music/Computer.ogg"
-reward_id = "computer_backup"
-reward_path = "res://game_data/skill/computer/backup.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 is_boss = true

@@ -199,11 +199,11 @@ static func _refund_library_purchases(old_campaign: Dictionary, saved_player: Di
 	var refund: int = 0
 	for id: String in CampaignData.LIBRARY_TEMPLATE.equipment_reward_ids:
 		if owned_items is Array and owned_items.has(id) and items.has(id):
-			var item: ItemData = GameContentCatalog.resolve(items, id) as ItemData
+			var item: ItemData = items.get(id) as ItemData
 			refund += item.price
 	for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids:
 		if owned_skills is Array and owned_skills.has(id) and skills.has(id):
-			var skill: SkillData = GameContentCatalog.resolve(skills, id) as SkillData
+			var skill: SkillData = skills.get(id) as SkillData
 			refund += skill.price
 	if refund > 0:
 		var money: int = SaveUtils.safe_int(saved_player.get("money"), default_money, 0, Constants.MAX_MONEY)

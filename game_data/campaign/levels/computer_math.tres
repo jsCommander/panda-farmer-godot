@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/computer_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/parallel_burst.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Computer.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "computer_math"
 display_name = "Девять контактов"
 description = "Таблица умножения на девять, повторение ×7 и ×8, сложение и вычитание."
-battle_path = "res://game_data/battle/levels/computer_math.tres"
-battle_music_path = "res://assets/audio/music/Computer.ogg"
-reward_id = "computer_parallel_burst"
-reward_path = "res://game_data/skill/computer/parallel_burst.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

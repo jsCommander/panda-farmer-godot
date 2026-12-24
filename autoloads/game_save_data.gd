@@ -173,11 +173,11 @@ func export_data(path: String, data: Dictionary) -> Error:
 		var document: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 		if document == null:
 			return FileAccess.get_open_error()
-		var stored: bool = document.store_string(SaveUtils.export_json(data))
+		var document_written: bool = document.store_string(SaveUtils.export_json(data))
 		document.flush()
 		var document_error: Error = document.get_error()
 		document.close()
-		return document_error if stored else ERR_FILE_CANT_WRITE
+		return document_error if document_written else ERR_FILE_CANT_WRITE
 	if path.get_extension().to_lower() != "json":
 		return ERR_FILE_BAD_PATH
 	var destination: String = ProjectSettings.globalize_path(path).simplify_path()

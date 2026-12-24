@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/demon_zoo_quiz.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/warden_wand.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/DemonZoo.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_quiz"
 display_name = "Кодекс смотрителя"
 description = "Отличай игровую фантазию от фактов о животных. Повторяй правила безопасного посещения настоящего зоопарка; выбирай ответ на английском."
-battle_path = "res://game_data/battle/levels/demon_zoo_quiz.tres"
-battle_music_path = "res://assets/audio/music/DemonZoo.ogg"
-reward_id = "demon_zoo_warden_wand"
-reward_path = "res://game_data/item/demon_zoo/warden_wand.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/ice_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/avalanche.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Ice.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "ice_boss"
 display_name = "Морж-батя"
-battle_path = "res://game_data/battle/levels/ice_boss.tres"
-battle_music_path = "res://assets/audio/music/Ice.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 description = "Три фазы босса с охраной повторяют все шесть тем зоны «Курорт «Дубак»»."
 is_boss = true
-reward_id = "ice_avalanche"
-reward_path = "res://game_data/skill/ice/avalanche.tres"
+reward = ExtResource("ref_reward_1")

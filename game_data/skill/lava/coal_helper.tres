@@ -2,6 +2,10 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_first_helper_1.tres" id="summon"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/coal.tres" id="ref_pet_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/coal_helper.png" id="ref_icon_texture_1"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ref_cast_scene_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_cast_texture_3"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
 [resource]
 script = ExtResource("data")
@@ -11,9 +15,9 @@ rarity = 2
 archetypes = Array[int]([4])
 description = "Огненный малыш осыпает всех врагов искрами и оставляет ожоги."
 slot = ExtResource("slot")
-pet_path = "res://game_data/skill/pets/content/coal.tres"
+pet = ExtResource("ref_pet_0")
 effect_type = 7
-icon_texture_path = "res://assets/battle/icons/skills/cards/lava/coal_helper.png"
+icon_texture = ExtResource("ref_icon_texture_1")
 effects = Array[ExtResource("effect")]([ExtResource("summon")])
-cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/flame.png"
+cast_scene = ExtResource("ref_cast_scene_2")
+cast_texture = ExtResource("ref_cast_texture_3")

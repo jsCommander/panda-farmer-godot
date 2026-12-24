@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bylk76umw2wq"]
 
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/forest_gaps.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/nettle_burst.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_gaps.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Forest.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Пропавшие слова"
 description = "В лесных фразах пропали слова. Прочитай фразу на русском и выбери английское слово для пропуска."
-battle_path = "res://game_data/battle/levels/forest_gaps.tres"
-battle_music_path = "res://assets/audio/music/Forest.ogg"
-reward_id = "mage_fireball"
-reward_path = "res://game_data/skill/forest/nettle_burst.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "forest_gaps"

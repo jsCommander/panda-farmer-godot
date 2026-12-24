@@ -49,7 +49,7 @@ func _run() -> void:
 			tests.check(PD.player.money == 1 and PD.campaign.owned_item_ids.count("rootbreaker") == 1
 				and PD.player.is_item_equipped("rootbreaker"),
 				"Buying the 120-coin weapon spends earned coins, grants ownership once and equips it")
-			await story.capture("earned-coins-purchase")
+			story.capture("earned-coins-purchase")
 			await story.close_shop()
 			await story.play_level("forest_adjectives")
 			tests.check(story.battle.hit_damage() == 8 and PD.player.money == 1,
@@ -59,7 +59,7 @@ func _run() -> void:
 			tests.check(story.battle.enemy_health[0] == 0 and PD.player.money == 32
 				and story.battle.enemy_money_earned == 31 and story.battle.enemy_money_claimed == 31,
 				"The next defeated enemy adds only its 31-coin fixture bounty to the remaining coin")
-			await story.capture("journey-victory")
+			story.capture("journey-victory")
 			await story.return_to_map()
 			tests.check(PD.player.is_item_equipped("rootbreaker") and PD.player.money == 32,
 				"The purchase and wallet survive scene changes without another payout")

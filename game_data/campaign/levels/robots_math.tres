@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://c4lfqumtrlo27"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/robots_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark_bolt.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Robots.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Конвейер чисел"
 description = "Считаем детали на фабрике: складываем и вычитаем в пределах двадцати."
-battle_path = "res://game_data/battle/levels/robots_math.tres"
-battle_music_path = "res://assets/audio/music/Robots.ogg"
-reward_id = "mage_spark_bolt"
-reward_path = "res://game_data/skill/robots/spark_bolt.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "robots_math"

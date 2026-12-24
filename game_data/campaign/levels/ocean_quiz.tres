@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cexgxli1m1t3g"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/depths_crown.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/ocean_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Ocean.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
-reward_id = "ocean_depths_crown"
-reward_path = "res://game_data/item/ocean/depths_crown.tres"
+reward = ExtResource("ref_reward_0")
 topic = ExtResource("topic")
 display_name = "Кто живёт в океане"
 description = "Исследуем морских животных: дыхание, защита и жизнь под водой."
-battle_path = "res://game_data/battle/levels/ocean_quiz.tres"
-battle_music_path = "res://assets/audio/music/Ocean.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 id = "ocean_quiz"

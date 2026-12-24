@@ -5,6 +5,11 @@ class_name GameAppShell extends BaseAppShell
 const CONTENT_CONFIG: String = "res://panda-content.json"
 const GAME_STARTUP: String = "res://components/startup/game_startup.gd"
 
+const EMBEDDED_BASE: String = "res://panda-base.bin"
+const MANIFEST_LIMIT: int = 32768
+const MANIFEST_TIMEOUT_SECONDS: float = 15.0
+const CACHE_MANIFEST: String = "current.json"
+
 # --- Exports ---
 
 @export var logs_open_by_default: bool = false
@@ -12,12 +17,24 @@ const GAME_STARTUP: String = "res://components/startup/game_startup.gd"
 
 # --- @onready ---
 
-@onready var progress_view: StartupProgressView = %ProgressView
 @onready var log_view: BaseStartupLogView = %LogView
+@onready var startup_alert: UIAlert = %StartupAlert
+@onready var progress_view: StartupProgressView = %ProgressView
 
 # --- State ---
 
-var _patch_loader: ContentPatchLoader
+var _config: Dictionary = {}
+var _releases_url: String
+var _directory: String
+var _cached: Dictionary = {}
+var _offer: Dictionary = {}
+var _missing: Array[Dictionary] = []
+var _temporary_path: String
+var _offered_index: String
+var _pending_files: Array[Dictionary] = []
+var _embedded_path: String = EMBEDDED_BASE
+var _skip_update: bool = false
+var _rollback_path: String
 var _game_startup: RefCounted
 
 # --- Lifecycle ---
@@ -28,14 +45,19 @@ func _ready() -> void:
 	startup_failed.connect(_on_startup_failed)
 	startup_completed.connect(_on_startup_completed)
 	if FileAccess.file_exists(CONTENT_CONFIG):
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTENT_CONFIG))
+		var parsed: Variant = read_json(CONTENT_CONFIG)
 		assert(parsed is Dictionary, "The AppShell build must include valid content settings.")
-		_patch_loader = ContentPatchLoader.new(parsed, cache_path)
-		_patch_loader.bytes_received.connect(_on_bytes_received)
-		add_child(_patch_loader)
+		_config = parsed
+		bytes_received.connect(_on_bytes_received)
+		_configure_update()
 	if logs_open_by_default:
 		show_logs()
 	await start()
+
+
+func _exit_tree() -> void:
+	super._exit_tree()
+	_discard_files()
 
 # --- Handlers ---
 
@@ -48,29 +70,36 @@ func _on_log_added(entry: StartupLogEntry) -> void:
 		log_view.append_entry(entry)
 
 
-func _on_startup_failed(_step_id: StringName, error: Error) -> void:
-	progress_view.show_failure("Не удалось открыть игру. Игра закроется.")
-	progress_view.retry_button.hide()
-	await get_tree().create_timer(3.0, true, false, true).timeout
-	get_tree().quit(error)
-
-
 func _on_startup_completed() -> void:
-	if _patch_loader != null and not _patch_loader.commit():
+	if not _commit():
 		write_log("Не удалось сохранить выбор версии игры.")
 	write_log("Игра готова.")
+
+
+func _on_startup_failed(_step_id: StringName, error: Error) -> void:
+	if not _offer.is_empty() and _request_rollback():
+		startup_alert.configure(UIAlert.Kind.ERROR, "Не удалось запустить обновление.",
+			"Откройте игру заново, чтобы вернуться к прошлой версии.")
+	else:
+		startup_alert.configure(UIAlert.Kind.ERROR, "Не удалось открыть игру.",
+			"Установите игру заново из того же источника.")
+	progress_view.show_action("Запуск остановлен", "Закрыть игру")
+	await progress_view.retry_requested
+	get_tree().quit(error)
 
 # --- Public ---
 
 func startup_steps() -> Array[StartupStep]:
-	var steps: Array[StartupStep] = []
-	if _patch_loader != null:
-		steps.assign([
-			StartupStep.new(&"check", "Проверяем обновления…", _check_updates, _patch_loader.is_configured),
-			StartupStep.new(&"download", "Скачиваем обновление…", _download_update, _patch_loader.has_offer),
+	var plan: Array[StartupStep] = []
+	if not _config.is_empty():
+		plan.assign([
+			StartupStep.new(&"check", "Проверяем обновления…", _install.bind(_check), _is_configured),
+			StartupStep.new(&"download", "Скачиваем обновление…", _install.bind(_download), _needs_download),
+			StartupStep.new(&"extract", "Извлекаем игру…", _install.bind(_extract), _needs_extraction),
+			StartupStep.new(&"verify", "Проверяем пакеты…", _install.bind(_verify), _needs_verification),
 		])
-	steps.append(StartupStep.new(&"mount", "Подключаем игру…", _prepare_game))
-	return steps
+	plan.append(StartupStep.new(&"mount", "Подключаем игру…", _start_game))
+	return plan
 
 
 func show_logs() -> void:
@@ -83,24 +112,23 @@ func hide_logs() -> void:
 
 # --- Private ---
 
-func _check_updates() -> Error:
-	write_log(await _patch_loader.check())
+func _install(operation: Callable) -> Error:
+	var failure: String = await operation.call()
+	if failure.is_empty():
+		return OK
+	write_log(failure, StartupLogEntry.Level.WARNING)
+	_use_installed()
+	var reason: String = "Не удалось проверить обновления." if operation == _check else failure
+	var version: String = "Запускаем встроенную версию." if _cached.is_empty() else "Запускаем установленную версию."
+	startup_alert.configure(UIAlert.Kind.WARNING, reason, version)
 	return OK
 
 
-func _download_update() -> Error:
-	write_log(await _patch_loader.download())
-	return OK
-
-
-func _prepare_game() -> Error:
-	var total: float = 1.0 if _patch_loader == null else ContentPatchLoader.MOUNT_STEPS + 1.0
-	report_progress(0.0, total)
+func _start_game() -> Error:
 	await get_tree().process_frame
-	if _patch_loader != null:
-		var error: Error = await _patch_loader.mount(report_progress.bind(total))
+	if not _config.is_empty():
+		var error: Error = _mount()
 		if error != OK:
-			write_log("Не удалось подключить пакет игры.")
 			return error
 	var script: Script = load(GAME_STARTUP) as Script
 	if script == null:
@@ -108,8 +136,6 @@ func _prepare_game() -> Error:
 	_game_startup = script.new()
 	var game_steps: Array[StartupStep] = _game_startup.call(&"startup_steps", self)
 	append_startup_steps(game_steps)
-	report_progress(total, total)
-	await get_tree().process_frame
 	return OK
 
 
@@ -119,340 +145,237 @@ func _size_text(bytes: int) -> String:
 	return "%d КБ" % roundi(float(bytes) / 1024.0)
 
 
-class ContentPatchLoader extends Node:
-	# --- Constants ---
-
-	const EMBEDDED_BASE: String = "res://panda-base.bin"
-	const MANIFEST_LIMIT: int = 32768
-	const MANIFEST_TIMEOUT_SECONDS: float = 15.0
-	const CACHE_MANIFEST: String = "current.json"
-	const MAX_REDIRECTS: int = 4
-	const MOUNT_STEPS: float = 2.0
-	const VERIFY_BLOCK_BYTES: int = 256 * 1024
-	const VERIFY_FRAME_BUDGET_USEC: int = 4000
-
-	# --- Signals ---
-
-	signal bytes_received(received: int, total: int)
-
-	# --- State ---
-
-	var _config: Dictionary
-	var _cache_path: String
-	var _request: HTTPRequest
-	var _releases_url: String
-	var _directory: String
-	var _cached: Dictionary = {}
-	var _offer: Dictionary = {}
-	var _prepared: Dictionary = {}
-	var _mounted: bool = false
-	var _pending: bool = false
-	var _request_error: Error = OK
-	var _result: int
-	var _status: int
-	var _location: String
-	var _body: PackedByteArray
-	var _temporary_path: String
-	var _offered_index: String
-
-	# --- Lifecycle ---
-
-	func _init(config: Dictionary, cache_path: String) -> void:
-		_config = config
-		_cache_path = cache_path
+func _configure_update() -> void:
+	if OS.get_cmdline_user_args().has("--test-profile") and cache_path.begins_with("user://"):
+		return
+	var channel: String = _config["channel"]
+	assert(channel.is_valid_filename(), "The content channel must be a filename.")
+	_releases_url = _config["releasesUrl"]
+	assert(_allowed_url(_releases_url), "Invalid GitHub Releases URL.")
+	_directory = ProjectSettings.globalize_path(cache_path.path_join(channel))
+	_temporary_path = _directory.path_join("download-%d.tmp" % OS.get_process_id())
+	_rollback_path = _directory.path_join("use-installed")
+	_skip_update = FileAccess.file_exists(_rollback_path)
+	if _skip_update:
+		DirAccess.remove_absolute(_rollback_path)
+	_cached = _read_cache()
 
 
-	func _ready() -> void:
-		if OS.get_cmdline_user_args().has("--test-profile") and _cache_path.begins_with("user://"):
-			return
-		var channel: String = _config["channel"]
-		assert(channel.is_valid_filename(), "The content channel must be a filename.")
-		_releases_url = _config["releasesUrl"]
-		assert(ContentPatchUtils.allowed_url(_releases_url, _allows_local_http()), "Invalid GitHub Releases URL.")
-		_directory = ProjectSettings.globalize_path(_cache_path.path_join(channel))
-		_temporary_path = _directory.path_join("download-%d.tmp" % OS.get_process_id())
-		_request = HTTPRequest.new()
-		_request.use_threads = true
-		_request.max_redirects = 0
-		add_child(_request)
-		_request.request_completed.connect(_on_request_completed)
+func _is_configured() -> bool:
+	return not _directory.is_empty() and not _skip_update
 
 
-	func _exit_tree() -> void:
-		if _pending:
-			_request.cancel_request()
-		if not _temporary_path.is_empty():
-			_remove_temporary_file()
-
-	# --- Handlers ---
-
-	func _on_request_completed(result: int, status: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-		_result = result
-		_status = status
-		_body = body
-		if result == HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED:
-			for header: String in headers:
-				if header.to_lower().begins_with("location:"):
-					_location = header.substr(9).strip_edges()
-					break
-		_pending = false
-
-	# --- Public ---
-
-	func is_configured() -> bool:
-		return _request != null
-
-
-	func check() -> String:
-		_cached = await _read_cache()
-		# GitHub's Latest redirect can still point at the previous release just after publication.
-		var index_url: String = "%s/latest/download/latest.json?check=%d" % [
-			_releases_url, int(Time.get_unix_time_from_system()),
-		]
-		await _fetch(index_url, "", MANIFEST_LIMIT, MANIFEST_TIMEOUT_SECONDS)
-		if _result != HTTPRequest.RESULT_SUCCESS or _status != HTTPClient.RESPONSE_OK:
-			return "Не удалось проверить обновления (%s). Используем установленную игру." % _request_failure()
-		_offered_index = _body.get_string_from_utf8()
-		_offer = ContentPatchUtils.read_manifest(_offered_index, _config["channel"])
-		if _offer.is_empty():
-			return "Не удалось подтвердить обновление. Используем установленную игру."
-		if int(_offer["revision"]) <= int(_cached.get("revision", _config["baseRevision"])):
-			_offer.clear()
-			return "Игра уже обновлена."
-		return "Найдено обновление №%d." % int(_offer["revision"])
+func _check() -> String:
+	# GitHub's Latest redirect can still point at the previous release just after publication.
+	var index_url: String = "%s/latest/download/latest.json?check=%d" % [
+		_releases_url, int(Time.get_unix_time_from_system()),
+	]
+	if not await download_file(index_url, "", MANIFEST_LIMIT, MANIFEST_TIMEOUT_SECONDS, _allowed_url):
+		return "Не удалось проверить обновления (%s)." % request_failure()
+	_offered_index = response_text()
+	_offer = ContentPatchUtils.read_manifest(_offered_index, _config["channel"])
+	if _offer.is_empty():
+		return "Не удалось подтвердить обновление."
+	if int(_offer["revision"]) <= int(_cached.get("revision", _config["baseRevision"])):
+		_offer.clear()
+		return ""
+	# Only reuse files belonging to the committed release or the bundled base.
+	# A matching filename left by an interrupted update isn't a receipt.
+	var installed: Dictionary[String, int] = {_config["baseSha256"]: int(_config["baseSize"])}
+	for pack: Dictionary in _packs(_cached):
+		installed[pack["sha256"]] = int(pack["size"])
+	for pack: Dictionary in _packs(_offer):
+		if not installed.has(pack["sha256"]):
+			_missing.append(pack)
+		elif installed[pack["sha256"]] != int(pack["size"]):
+			return "Не удалось подтвердить обновление."
+	return ""
 
 
-	func has_offer() -> bool:
-		return not _offer.is_empty()
+func _needs_download() -> bool:
+	return not _missing.is_empty()
 
 
-	func download() -> String:
-		if DirAccess.make_dir_recursive_absolute(_directory) != OK:
-			return "Не удалось сохранить обновление."
-		var missing: Array[Dictionary] = []
-		var total: int = 0
-		for pack: Dictionary in _packs(_offer):
-			if not await _has_pack(pack):
-				missing.append(pack)
-				total += int(pack["size"])
-		var received: int = 0
-		for pack: Dictionary in missing:
-			await _fetch(_asset_url(pack), _temporary_path, int(pack["size"]), 0.0, received, total)
-			if _result != HTTPRequest.RESULT_SUCCESS or _status != HTTPClient.RESPONSE_OK \
-					or not await _matches_file(pack, _temporary_path):
-				_remove_temporary_file()
-				return "Не удалось скачать или проверить обновление. Используем установленную игру."
-			if DirAccess.rename_absolute(_temporary_path, _pack_path(pack)) != OK:
-				_remove_temporary_file()
-				return "Не удалось сохранить обновление."
-			received += int(pack["size"])
-			bytes_received.emit(received, total)
-		_prepared = _offer
-		return "Комплект игры проверен."
+func _download() -> String:
+	if DirAccess.make_dir_recursive_absolute(_directory) != OK:
+		return "Не удалось сохранить обновление."
+	var total: int = 0
+	for pack: Dictionary in _missing:
+		total += int(pack["size"])
+	var received: int = 0
+	for pack: Dictionary in _missing:
+		var destination: String = _staging_path(pack)
+		_pending_files.append(pack)
+		if not await download_file(_asset_url(pack), destination, int(pack["size"]), 0.0, _allowed_url, received, total):
+			return "Не удалось скачать обновление."
+		received += int(pack["size"])
+		bytes_received.emit(received, total)
+	return ""
 
 
-	func mount(report: Callable) -> Error:
-		if _mounted:
-			report.call(MOUNT_STEPS)
-			return OK
-		var release: Dictionary = _prepared if not _prepared.is_empty() else _cached
-		var base_path: String = EMBEDDED_BASE if release.is_empty() else _pack_path(release["base"])
-		if base_path == EMBEDDED_BASE:
-			base_path = await _local_embedded_base(report)
-		report.call(1.0)
-		await get_tree().process_frame
-		if not ProjectSettings.load_resource_pack(base_path, true):
+func _needs_extraction() -> bool:
+	var release: Dictionary = _offer if not _offer.is_empty() else _cached
+	if _directory.is_empty() or (not release.is_empty() and _pack_path(release["base"]) != EMBEDDED_BASE):
+		return false
+	var metadata: Dictionary = {"sha256": _config["baseSha256"], "size": _config["baseSize"]}
+	var path: String = _local_path(metadata)
+	if _has_header(metadata, path):
+		_embedded_path = path
+		return false
+	return true
+
+
+func _extract() -> String:
+	if DirAccess.make_dir_recursive_absolute(_directory) != OK:
+		return "Не удалось создать папку игры."
+	var pack: Dictionary = {"sha256": _config["baseSha256"], "size": _config["baseSize"]}
+	_pending_files.append(pack)
+	if await extract_file(EMBEDDED_BASE, _staging_path(pack)) != OK:
+		return "Не удалось извлечь игру."
+	return ""
+
+
+func _needs_verification() -> bool:
+	return not _pending_files.is_empty()
+
+
+func _verify() -> String:
+	var total: int = 0
+	for pack: Dictionary in _pending_files:
+		total += int(pack["size"])
+	var verified: int = 0
+	for pack: Dictionary in _pending_files:
+		var staged: String = _staging_path(pack)
+		if not _has_header(pack, staged) or not await verify_file(staged, int(pack["size"]), pack["sha256"], verified, total):
+			return "Пакет игры повреждён."
+		var path: String = _local_path(pack)
+		if DirAccess.rename_absolute(staged, path) != OK:
+			return "Не удалось сохранить пакет игры."
+		if _pack_path(pack) == EMBEDDED_BASE:
+			_embedded_path = path
+		verified += int(pack["size"])
+		bytes_received.emit(verified, total)
+	_pending_files.clear()
+	return ""
+
+
+func _use_installed() -> void:
+	_discard_files()
+	_missing.clear()
+	_offer.clear()
+
+
+func _request_rollback() -> bool:
+	if DirAccess.make_dir_recursive_absolute(_directory) != OK:
+		return false
+	var marker: FileAccess = FileAccess.open(_rollback_path, FileAccess.WRITE)
+	return marker != null
+
+
+func _mount() -> Error:
+	var release: Dictionary = _offer if not _offer.is_empty() else _cached
+	var base_path: String = EMBEDDED_BASE if release.is_empty() else _pack_path(release["base"])
+	if base_path == EMBEDDED_BASE:
+		base_path = _embedded_path
+	if not mount_pack(base_path):
+		return ERR_FILE_CORRUPT
+	if not release.is_empty() and release["patch"] != null:
+		if not mount_pack(_pack_path(release["patch"])):
 			return ERR_FILE_CORRUPT
-		if not release.is_empty() and release["patch"] != null:
-			if not ProjectSettings.load_resource_pack(_pack_path(release["patch"]), true):
-				return ERR_FILE_CORRUPT
-		_mounted = true
-		report.call(MOUNT_STEPS)
-		return OK
+	return OK
 
 
-	func commit() -> bool:
-		if _prepared.is_empty():
-			return true
-		var current: String = _directory.path_join(CACHE_MANIFEST)
-		var temporary: String = _directory.path_join("manifest-%d.tmp" % OS.get_process_id())
-		var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
-		if file == null:
-			return false
-		var written: bool = file.store_string(_offered_index)
-		file.close()
-		if not written or DirAccess.rename_absolute(temporary, current) != OK:
-			DirAccess.remove_absolute(temporary)
-			return false
-		_clean_cache()
+func _commit() -> bool:
+	if _offer.is_empty():
 		return true
+	var current: String = _directory.path_join(CACHE_MANIFEST)
+	var temporary: String = _directory.path_join("manifest-%d.tmp" % OS.get_process_id())
+	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return false
+	var written: bool = file.store_string(_offered_index)
+	file.close()
+	if not written or DirAccess.rename_absolute(temporary, current) != OK:
+		DirAccess.remove_absolute(temporary)
+		return false
+	_clean_cache()
+	return true
 
-	# --- Private ---
 
-	func _clean_cache() -> void:
-		var keep: Array[String] = []
-		for pack: Dictionary in _packs(_prepared):
-			keep.append("%s.pck" % String(pack["sha256"]))
-		for filename: String in DirAccess.get_files_at(_directory):
-			if filename.ends_with(".pck") and filename.length() == 68 and filename not in keep:
-				DirAccess.remove_absolute(_directory.path_join(filename))
+func _clean_cache() -> void:
+	var keep: Array[String] = []
+	for pack: Dictionary in _packs(_offer):
+		keep.append("%s.pck" % String(pack["sha256"]))
+	for filename: String in DirAccess.get_files_at(_directory):
+		if filename.ends_with(".pck") and filename.length() == 68 and filename not in keep:
+			DirAccess.remove_absolute(_directory.path_join(filename))
 
 
-	func _read_cache() -> Dictionary:
-		var file: FileAccess = FileAccess.open(_directory.path_join(CACHE_MANIFEST), FileAccess.READ)
-		if file == null or file.get_length() > MANIFEST_LIMIT:
+func _read_cache() -> Dictionary:
+	var file: FileAccess = FileAccess.open(_directory.path_join(CACHE_MANIFEST), FileAccess.READ)
+	if file == null or file.get_length() > MANIFEST_LIMIT:
+		return {}
+	var data: Dictionary = ContentPatchUtils.read_manifest(file.get_as_text(), _config["channel"])
+	if int(data.get("revision", 0)) < int(_config["baseRevision"]):
+		return {}
+	for pack: Dictionary in _packs(data):
+		if not _has_pack(pack):
 			return {}
-		var data: Dictionary = ContentPatchUtils.read_manifest(file.get_as_text(), _config["channel"])
-		if int(data.get("revision", 0)) < int(_config["baseRevision"]):
-			return {}
-		for pack: Dictionary in _packs(data):
-			if not await _has_pack(pack):
-				return {}
-		return data
+	return data
 
 
-	func _fetch(url: String, destination: String, limit: int, timeout: float,
-			received: int = 0, total: int = 0) -> void:
-		var next_url: String = url
-		var deadline: int = Time.get_ticks_msec() + int(timeout * 1000.0)
-		for _redirect: int in range(MAX_REDIRECTS + 1):
-			var remaining: float = float(deadline - Time.get_ticks_msec()) / 1000.0
-			if timeout > 0.0 and remaining <= 0.0:
-				_result = HTTPRequest.RESULT_TIMEOUT
-				return
-			await _fetch_once(next_url, destination, limit, remaining if timeout > 0.0 else 0.0, received, total)
-			if _result != HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED or not ContentPatchUtils.allowed_url(_location, _allows_local_http()):
-				return
-			next_url = _location
+func _asset_url(pack: Dictionary) -> String:
+	var is_base: bool = pack["sha256"] == _offer["base"]["sha256"]
+	var kind: String = "base" if is_base else "patch"
+	var revision: int = int(pack["revision"] if is_base else _offer["revision"])
+	return "%s/download/panda-%s-r%d/%s-%s.pck" % [
+		_releases_url, _config["channel"], revision, kind, pack["sha256"],
+	]
 
 
-	func _fetch_once(url: String, destination: String, limit: int, timeout: float, received: int, total: int) -> void:
-		_result = HTTPRequest.RESULT_CANT_CONNECT
-		_status = 0
-		_location = ""
-		_body = PackedByteArray()
-		_request.download_file = destination
-		_request.body_size_limit = limit
-		_request.timeout = timeout
-		_request_error = _request.request(url)
-		_pending = _request_error == OK
-		var progress_at: int = Time.get_ticks_msec()
-		var previous_bytes: int = 0
-		while _pending:
-			if not destination.is_empty():
-				var downloaded: int = _request.get_downloaded_bytes()
-				if downloaded != previous_bytes:
-					progress_at = Time.get_ticks_msec()
-					previous_bytes = downloaded
-				elif Time.get_ticks_msec() - progress_at >= 15000:
-					_request.cancel_request()
-					_pending = false
-					_result = HTTPRequest.RESULT_TIMEOUT
-				bytes_received.emit(received + mini(downloaded, limit), total)
-			await get_tree().process_frame
+func _allowed_url(url: String) -> bool:
+	var local: bool = OS.get_cmdline_user_args().has("--test-profile") and not cache_path.begins_with("user://")
+	return ContentPatchUtils.allowed_url(url, local)
 
 
-	func _request_failure() -> String:
-		if _request_error != OK:
-			return error_string(_request_error)
-		return "HTTP %d, код запроса %d" % [_status, _result]
+func _packs(release: Dictionary) -> Array[Dictionary]:
+	if release.is_empty():
+		return []
+	var result: Array[Dictionary] = [release["base"]]
+	if release["patch"] != null:
+		result.append(release["patch"])
+	return result
 
 
-	func _asset_url(pack: Dictionary) -> String:
-		var is_base: bool = pack["sha256"] == _offer["base"]["sha256"]
-		var kind: String = "base" if is_base else "patch"
-		var revision: int = int(pack["revision"] if is_base else _offer["revision"])
-		return "%s/download/panda-%s-r%d/%s-%s.pck" % [
-			_releases_url, _config["channel"], revision, kind, pack["sha256"],
-		]
-
-
-	func _allows_local_http() -> bool:
-		return OS.get_cmdline_user_args().has("--test-profile") and not _cache_path.begins_with("user://")
-
-
-	func _packs(release: Dictionary) -> Array[Dictionary]:
-		if release.is_empty():
-			return []
-		var result: Array[Dictionary] = [release["base"]]
-		if release["patch"] != null:
-			result.append(release["patch"])
-		return result
-
-
-	func _pack_path(pack: Dictionary) -> String:
-		if pack["sha256"] == _config["baseSha256"]:
-			return EMBEDDED_BASE
-		return _directory.path_join("%s.pck" % String(pack["sha256"]))
-
-
-	func _local_embedded_base(report: Callable) -> String:
-		if _directory.is_empty() or DirAccess.make_dir_recursive_absolute(_directory) != OK:
-			return EMBEDDED_BASE
-		var metadata: Dictionary = {"sha256": _config["baseSha256"], "size": _config["baseSize"]}
-		var path: String = _directory.path_join("%s.pck" % String(metadata["sha256"]))
-		var cached: bool = FileAccess.file_exists(path)
-		# Reserve copy and verification passes so a corrupt cached copy cannot reset the bar.
-		var pass_weight: float = 1.0 / (3.0 if cached else 2.0)
-		var copy_start: float = pass_weight if cached else 0.0
-		if cached and await _matches_file(metadata, path, _report_base_pass.bind(report, 0.0, pass_weight)):
-			return path
-		# Seek in the extracted PCK, not in a compressed Android asset.
-		var source: FileAccess = FileAccess.open(EMBEDDED_BASE, FileAccess.READ)
-		var destination: FileAccess = FileAccess.open(_temporary_path, FileAccess.WRITE)
-		var written: bool = source != null and destination != null
-		if written:
-			var total: int = source.get_length()
-			while source.get_position() < total:
-				var block: PackedByteArray = source.get_buffer(mini(1024 * 1024, total - source.get_position()))
-				if block.is_empty() or not destination.store_buffer(block):
-					written = false
-					break
-				_report_base_pass(float(source.get_position()) / total, report, copy_start, pass_weight)
-				await get_tree().process_frame
-			destination.close()
-		var verification: Callable = _report_base_pass.bind(report, copy_start + pass_weight, pass_weight)
-		if written and await _matches_file(metadata, _temporary_path, verification) \
-				and DirAccess.rename_absolute(_temporary_path, path) == OK:
-			return path
-		_remove_temporary_file()
+func _pack_path(pack: Dictionary) -> String:
+	if pack["sha256"] == _config["baseSha256"]:
 		return EMBEDDED_BASE
+	return _local_path(pack)
 
 
-	func _has_pack(pack: Dictionary) -> bool:
-		var path: String = _pack_path(pack)
-		if path == EMBEDDED_BASE:
-			return int(pack["size"]) == int(_config["baseSize"])
-		return await _matches_file(pack, path)
+func _local_path(pack: Dictionary) -> String:
+	return _directory.path_join("%s.pck" % String(pack["sha256"]))
 
 
-	func _matches_file(pack: Dictionary, path: String, report: Callable = Callable()) -> bool:
-		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-		var size: int = int(pack["size"])
-		if file == null or file.get_length() != size or not ContentPatchUtils.is_game_pack(file):
-			return false
-		file.seek(0)
-		var digest: HashingContext = HashingContext.new()
-		if digest.start(HashingContext.HASH_SHA256) != OK:
-			return false
-		var yield_at: int = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
-		while file.get_position() < size:
-			var count: int = mini(VERIFY_BLOCK_BYTES, size - file.get_position())
-			var block: PackedByteArray = file.get_buffer(count)
-			if block.size() != count or digest.update(block) != OK:
-				return false
-			if Time.get_ticks_usec() >= yield_at:
-				if report.is_valid():
-					report.call(float(file.get_position()) / size)
-				await get_tree().process_frame
-				yield_at = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
-		return file.get_length() == size and digest.finish().hex_encode() == pack["sha256"]
+func _staging_path(pack: Dictionary) -> String:
+	return _temporary_path + "-" + String(pack["sha256"])
 
 
-	func _report_base_pass(fraction: float, report: Callable, offset: float, weight: float) -> void:
-		report.call(offset + fraction * weight)
+func _discard_files() -> void:
+	for pack: Dictionary in _pending_files:
+		var path: String = _staging_path(pack)
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	_pending_files.clear()
 
 
-	func _remove_temporary_file() -> void:
-		if FileAccess.file_exists(_temporary_path):
-			DirAccess.remove_absolute(_temporary_path)
+func _has_pack(pack: Dictionary) -> bool:
+	var path: String = _pack_path(pack)
+	if path == EMBEDDED_BASE:
+		return int(pack["size"]) == int(_config["baseSize"])
+	return _has_header(pack, path)
+
+
+func _has_header(pack: Dictionary, path: String) -> bool:
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	return file != null and file.get_length() == int(pack["size"]) and ContentPatchUtils.is_game_pack(file)

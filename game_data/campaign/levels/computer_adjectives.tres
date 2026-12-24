@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/computer_adjectives.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/computer/circuit_helmet.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_adjectives.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Computer.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "computer_adjectives"
 display_name = "Быстрый или медленный?"
 description = "Учи слова о проводных и беспроводных устройствах, надёжности и пустых папках."
-battle_path = "res://game_data/battle/levels/computer_adjectives.tres"
-battle_music_path = "res://assets/audio/music/Computer.ogg"
-reward_id = "computer_circuit_helmet"
-reward_path = "res://game_data/item/computer/circuit_helmet.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

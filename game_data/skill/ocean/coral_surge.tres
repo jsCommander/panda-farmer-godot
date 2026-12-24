@@ -4,6 +4,10 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_coral_surge_hit.tres" id="progression_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/mage_coral_surge.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="ref_cast_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="ref_cast_texture_2"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/droplet_particles.tscn" id="ref_hit_scene_3"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/mage_coral_surge_current.tres" id="progression_2"]
 
 [resource]
@@ -13,12 +17,12 @@ display_name = "Коралловый всплеск"
 rarity = 0
 archetypes = Array[int]([3])
 description = "Коралловый всплеск ранит врага и затягивает его в бурное течение."
-icon_texture_path = "res://assets/battle/icons/skills/cards/ocean/mage_coral_surge.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 ordinary_attack = true
 ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("progression_1"), ExtResource("progression_2")])
-cast_scene_path = "res://components/effects/particles/projectile_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/water_splash.png"
+cast_scene = ExtResource("ref_cast_scene_1")
+cast_texture = ExtResource("ref_cast_texture_2")
 cast_forward_degrees = -65.0
-hit_scene_path = "res://components/effects/particles/droplet_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/water_splash.png"
+hit_scene = ExtResource("ref_hit_scene_3")
+hit_texture = ExtResource("ref_cast_texture_2")

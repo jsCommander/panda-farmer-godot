@@ -2,12 +2,13 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/dough_hit.tres" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/dough_armor.png" id="ref_icon_texture_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/dough_guard.tres" id="e2"]
 [resource]
 script = ExtResource("data")
 id = "lab_dough_armor"
 display_name = "Плотная оболочка"
 description = "Мутант толкает врага и уплотняет свою оболочку."
-icon_texture_path = "res://assets/battle/icons/skills/cards/lab/dough_armor.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])

@@ -261,7 +261,7 @@ func _test_map_after_migration() -> void:
 	_write(path, _progress(10))
 	_write(path + ".bak", _progress(10))
 	PD._restore_saved_state()
-	var map: BaseLevel = load(Constants.WORLD_MAP.scene_path).instantiate()
+	var map: BaseLevel = BaseLevel.map_scene.instantiate()
 	get_tree().root.add_child(map)
 	get_tree().current_scene = map
 	await get_tree().process_frame
@@ -271,9 +271,9 @@ func _test_map_after_migration() -> void:
 		and not status.has_node("WalletPanel/Wallet/Stars"),
 		"The actual map renders the migrated wallet without an accumulated-star counter")
 	var unlocked: int = 0
-	for level: CampaignLevelData in DR.campaign_template().all_levels():
+	for level: CampaignLevelData in DR.data.campaign.all_levels():
 		unlocked += int(PD.campaign.is_level_unlocked(level.id))
-	_check(unlocked == 2 and PD.campaign.is_level_unlocked(DR.campaign_template().zones[0].levels[1].id)
+	_check(unlocked == 2 and PD.campaign.is_level_unlocked(DR.data.campaign.zones[0].levels[1].id)
 		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD,
 		"The migrated first-level result still opens the next lesson")
 	_check(not map.map_ui.save_error_plate.visible and not map.dialog_manager.is_open,

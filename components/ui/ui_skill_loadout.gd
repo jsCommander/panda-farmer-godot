@@ -39,7 +39,7 @@ func _ready() -> void:
 	skill_action.pressed.connect(_on_action_pressed)
 	SB.player_changed.connect(_on_player_changed)
 	visibility_changed.connect(_on_visibility_changed)
-	_on_visibility_changed()
+	select_slot(0)
 
 
 # --- Handlers ---
@@ -47,10 +47,7 @@ func _ready() -> void:
 func _on_visibility_changed() -> void:
 	if not is_visible_in_tree():
 		return
-	if _selected_slot < 0:
-		select_slot(0)
-	else:
-		_refresh()
+	_on_player_changed()
 
 
 func _on_ordinary_pressed() -> void:

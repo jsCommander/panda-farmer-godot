@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/spirit_crown.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_d55wu"]
 
 [resource]
@@ -8,7 +9,7 @@ display_name = "Венец духов"
 rarity = 1
 archetypes = Array[int]([2, 5])
 description = "Призрачный венец поддерживает силы владельца. Увеличивает запас здоровья и даёт немного защиты от ударов и магии."
-texture_path = "res://assets/images/items/necropolis/spirit_crown.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(37.245, -41.939)
 item_scale = Vector2(0.698077, 0.47003)
 health_bonus = 18

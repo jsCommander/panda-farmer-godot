@@ -51,7 +51,7 @@ func configure(entries: Array[Entry]) -> void:
 			return a.price < b.price
 		return a.title.naturalnocasecmp_to(b.title) < 0)
 	for rarity: int in Constants.Rarity.values():
-		var group: CatalogGroup
+		var group: CatalogGroup = null
 		for entry: Entry in ordered:
 			if entry.rarity != rarity:
 				continue

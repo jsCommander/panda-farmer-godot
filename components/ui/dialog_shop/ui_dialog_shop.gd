@@ -58,13 +58,12 @@ func _ready() -> void:
 	select_tab(initial_tab)
 	tabs.tab_changed.connect(_on_tab_changed)
 	_on_tab_changed(tabs.current_tab)
-	close_button.grab_focus()
 
 
 # --- Handlers ---
 
 func _on_player_changed() -> void:
-	if is_inside_tree() and not _closing:
+	if is_visible_in_tree() and not _closing:
 		_refresh()
 
 
@@ -89,6 +88,15 @@ func _on_item_action_pressed() -> void:
 
 
 # --- Public ---
+
+func set_data(data: Dictionary) -> void:
+	var tab: int = data.get("tab", initial_tab)
+	if tabs.current_tab == tab:
+		_refresh()
+	else:
+		select_tab(tab)
+	close_button.grab_focus()
+
 
 func select_tab(index: int) -> void:
 	tabs.current_tab = index

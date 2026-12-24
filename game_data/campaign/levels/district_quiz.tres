@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/item/district/flat_cap.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/district_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/district_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/District.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
-reward_id = "district_flat_cap"
-reward_path = "res://game_data/item/district/flat_cap.tres"
+reward = ExtResource("ref_reward_0")
 id = "district_quiz"
 display_name = "Тёрки у подъезда"
 description = "Разбираемся, где чья лавка, зачем термос и откуда лужи. Отвечай на дворовые вопросы по-английски."
 topic = ExtResource("topic")
-battle_path = "res://game_data/battle/levels/district_quiz.tres"
-battle_music_path = "res://assets/audio/music/District.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")

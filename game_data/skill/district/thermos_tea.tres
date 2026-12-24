@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="steam"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="ref_icon_texture_0"]
 [ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="texture"]
 
 [sub_resource type="Resource" id="strength"]
@@ -27,5 +28,5 @@ archetypes = Array[int]([0, 1, 2])
 description = "Горячий чай придаёт сил панде и питомцу."
 slot = ExtResource("slot")
 effect_type = 2
-icon_texture_path = "res://assets/battle/icons/skills/cards/district/thermos_tea.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 effects = Array[ExtResource("effect")]([SubResource("strength")])

@@ -1,4 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Texture2D" path="res://assets/images/items/ice/polar_hood.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [resource]
 script = ExtResource("data")
@@ -8,7 +9,7 @@ rarity = 2
 archetypes = Array[int]([2, 5])
 description = "Полярный капюшон для долгого зимнего отдыха. Увеличивает запас здоровья и даёт немного защиты от ударов и магии."
 slot = 0
-texture_path = "res://assets/images/items/ice/polar_hood.png"
+texture = ExtResource("ref_texture_0")
 health_bonus = 28
 physical_defense_bonus = 6
 magic_defense_bonus = 6

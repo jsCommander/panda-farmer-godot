@@ -18,10 +18,10 @@ func _init() -> void:
 func restore(data: Dictionary, content: CampaignData = null, skills: Dictionary = {},
 		items: Dictionary = {}, initial: PlayerData = null) -> void:
 	var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
-	var source: CampaignData = content if content != null else DR.campaign_template()
-	var template: PlayerData = initial if initial != null else GamePlayerState.player_template()
-	var skill_catalog: Dictionary = skills if not skills.is_empty() else DR.skill_paths()
-	var item_catalog: Dictionary = items if not items.is_empty() else DR.item_paths()
+	var source: CampaignData = content if content != null else DR.data.campaign
+	var template: PlayerData = initial if initial != null else DR.data.player
+	var skill_catalog: Dictionary = skills if not skills.is_empty() else DR.data.skills
+	var item_catalog: Dictionary = items if not items.is_empty() else DR.data.items
 	var enemy_ids: Array[String] = DR.enemy_ids()
 	player = template.create_state()
 	campaign = source.create_state()
@@ -63,5 +63,5 @@ static func refresh_live() -> void:
 	var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
 	var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
 	var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
-	PD.effective_stats = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.item_paths()))
+	PD.effective_stats = CampaignBalance.effective_stats(PD.player, PD.player.equipped_resources(DR.data.items))
 	SB.player_changed.emit()

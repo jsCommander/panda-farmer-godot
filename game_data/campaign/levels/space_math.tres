@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://m8tmlcuaf046"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/space_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/space/gravity_trap.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/space_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Orbit.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Грузовые ракеты"
 description = "Считаем груз в пределах двадцати и знакомимся с умножением на два. В каждом примере одно действие."
-battle_path = "res://game_data/battle/levels/space_math.tres"
-battle_music_path = "res://assets/audio/music/Orbit.ogg"
-reward_id = "common_frozen_time"
-reward_path = "res://game_data/skill/space/gravity_trap.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "space_math"

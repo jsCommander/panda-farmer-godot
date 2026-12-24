@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/dinosaurs_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/primal_roar.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dinosaurs.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_boss"
 display_name = "Бицухозавр"
-battle_path = "res://game_data/battle/levels/dinosaurs_boss.tres"
-battle_music_path = "res://assets/audio/music/Dinosaurs.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 description = "Три фазы босса с охраной повторяют все шесть тем зоны «Остров бицухозавров»."
 is_boss = true
-reward_id = "dinosaurs_primal_roar"
-reward_path = "res://game_data/skill/dinosaurs/primal_roar.tres"
+reward = ExtResource("ref_reward_1")

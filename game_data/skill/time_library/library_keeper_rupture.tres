@@ -1,6 +1,10 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_seal_break.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_cast_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/void_mote.png" id="ref_cast_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="ref_hit_texture_3"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 
 [sub_resource type="Resource" id="surge"]
@@ -16,12 +20,12 @@ script = ExtResource("data")
 id = "library_keeper_rupture"
 display_name = "Разрыв времени"
 description = "Хранитель теряет контроль над своей формой. Выброс магии накрывает весь отряд."
-icon_texture_path = "res://assets/battle/icons/skills/cards/time_library/library_seal_break.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 effect_type = 0
 ranged = true
 effects = Array[ExtResource("effect")]([SubResource("surge")])
-cast_scene_path = "res://components/effects/particles/radial_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/void_mote.png"
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/library_spark.png"
+cast_scene = ExtResource("ref_cast_scene_1")
+cast_texture = ExtResource("ref_cast_texture_2")
+hit_scene = ExtResource("ref_cast_scene_1")
+hit_texture = ExtResource("ref_hit_texture_3")
 rarity = 5

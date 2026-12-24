@@ -3,22 +3,27 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_first_helper_1.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ref_cast_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="ref_cast_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/summoner_first_helper.png" id="ref_icon_texture_3"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/sprout.tres" id="ref_pet_4"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 
 [resource]
 script = ExtResource("data")
-cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/heal_sparkle.png"
-hit_scene_path = "res://components/effects/particles/rising_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/heal_leaf.png"
+cast_scene = ExtResource("ref_cast_scene_0")
+cast_texture = ExtResource("ref_cast_texture_1")
+hit_scene = ExtResource("ref_cast_scene_0")
+hit_texture = ExtResource("ref_hit_texture_2")
 id = "summoner_first_helper"
 display_name = "Росток-лекарь"
 rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Лесной малыш хлещет врагов побегом и лечит раненых союзников."
-icon_texture_path = "res://assets/battle/icons/skills/cards/forest/summoner_first_helper.png"
+icon_texture = ExtResource("ref_icon_texture_3")
 color = Color(0.46, 0.65, 0.24, 1)
 effect_type = 7
 slot = ExtResource("slot")
-pet_path = "res://game_data/skill/pets/content/sprout.tres"
+pet = ExtResource("ref_pet_4")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://ctb81ta2qutni"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_keeper_hood.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/necropolis_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Necropolis.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
-reward_id = "necropolis_soul_keeper_hood"
-reward_path = "res://game_data/item/necropolis/soul_keeper_hood.tres"
+reward = ExtResource("ref_reward_0")
 topic = ExtResource("topic")
 display_name = "Секреты ночи"
 description = "Разгадываем тайны света, теней и ночных обитателей. Ответы — на английском."
-battle_path = "res://game_data/battle/levels/necropolis_quiz.tres"
-battle_music_path = "res://assets/audio/music/Necropolis.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 id = "necropolis_quiz"

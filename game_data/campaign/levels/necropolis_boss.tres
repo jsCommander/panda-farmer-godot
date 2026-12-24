@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://de78lalpxassh"]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/necropolis_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Necropolis.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 display_name = "Владыка Некрополя"
 description = "Победи три формы хранителя душ и всех его помощников, повторяя слова Некрополя."
-battle_path = "res://game_data/battle/levels/necropolis_boss.tres"
-battle_music_path = "res://assets/audio/music/Necropolis.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 is_boss = true
-reward_id = "summoner_dark_power"
-reward_path = "res://game_data/skill/necropolis/dark_power.tres"
+reward = ExtResource("ref_reward_1")
 id = "necropolis_boss"

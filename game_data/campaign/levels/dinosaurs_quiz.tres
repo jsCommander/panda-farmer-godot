@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/amber_crown.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dinosaurs_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dinosaurs.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
-reward_id = "dinosaurs_amber_crown"
-reward_path = "res://game_data/item/dinosaurs/amber_crown.tres"
+reward = ExtResource("ref_reward_0")
 id = "dinosaurs_quiz"
 display_name = "Динозавры и спорт"
-battle_path = "res://game_data/battle/levels/dinosaurs_quiz.tres"
-battle_music_path = "res://assets/audio/music/Dinosaurs.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 description = "Узнавай части тела динозавров и спортивный инвентарь. Выбирай английские названия."
 topic = ExtResource("topic")

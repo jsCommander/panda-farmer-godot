@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dunes_gaps.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/thorn_burst.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_gaps.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dunes.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "dunes_gaps"
 display_name = "Заметки путника"
 description = "Короткие описания и знакомые слова о пустыне."
-battle_path = "res://game_data/battle/levels/dunes_gaps.tres"
-battle_music_path = "res://assets/audio/music/Dunes.ogg"
-reward_id = "dunes_thorn_burst"
-reward_path = "res://game_data/skill/dunes/thorn_burst.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

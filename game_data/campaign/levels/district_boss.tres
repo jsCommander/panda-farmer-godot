@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/district_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/district/bat_swing.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/District.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 id = "district_boss"
 display_name = "Хозяин района"
 description = "Сначала спортивка, потом голый торс, а напоследок — золотая аура. Победи три формы хозяина и его компанию, повторяя все темы Района."
-battle_path = "res://game_data/battle/levels/district_boss.tres"
-battle_music_path = "res://assets/audio/music/District.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 is_boss = true
-reward_id = "district_turning_punch"
-reward_path = "res://game_data/skill/district/bat_swing.tres"
+reward = ExtResource("ref_reward_1")

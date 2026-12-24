@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://m482cmy2xi10"]
 
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/sprout.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/forest_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Forest.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
-reward_id = "summoner_first_helper"
-reward_path = "res://game_data/skill/forest/sprout.tres"
+reward = ExtResource("ref_reward_0")
 topic = ExtResource("topic")
 display_name = "Секреты леса"
 description = "Узнай, как живут растения и животные и что помогает им расти."
-battle_path = "res://game_data/battle/levels/forest_quiz.tres"
-battle_music_path = "res://assets/audio/music/Forest.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 id = "forest_quiz"

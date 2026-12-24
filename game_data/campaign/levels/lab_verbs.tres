@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/lab_verbs.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/caustic_concentrate.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_verbs.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Lab.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "lab_verbs"
 display_name = "Сначала прочитай инструкцию"
 description = "Читать, измерять, мыть и трогать: запоминай английские названия действий в лаборатории."
-battle_path = "res://game_data/battle/levels/lab_verbs.tres"
-battle_music_path = "res://assets/audio/music/Lab.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 topic = ExtResource("topic")
-reward_id = "lab_caustic_splash"
-reward_path = "res://game_data/skill/lab/caustic_concentrate.tres"
+reward = ExtResource("ref_reward_1")

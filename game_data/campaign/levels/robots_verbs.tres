@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dm6ef78bksm8w"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/robots_verbs.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/chain_discharge.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_verbs.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Robots.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Сборочный цех"
 description = "Запускаем фабрику: открываем двери, нажимаем кнопки и учим действия."
-battle_path = "res://game_data/battle/levels/robots_verbs.tres"
-battle_music_path = "res://assets/audio/music/Robots.ogg"
-reward_id = "robots_chain_discharge"
-reward_path = "res://game_data/skill/robots/chain_discharge.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "robots_verbs"

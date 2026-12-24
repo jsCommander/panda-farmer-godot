@@ -30,11 +30,13 @@ const TOPIC_ROW: PackedScene = preload("res://components/ui/dialog_codex/ui_lear
 # --- State ---
 
 var _buttons: Dictionary[String, CatalogTile] = {}
-var _portraits: Dictionary[String, Texture2D] = {}
 var _zone_labels: Array[Label] = []
 var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
 var _topic_rows: Dictionary[String, LearningTopicRow] = {}
+var _campaign: CampaignData
+var _encountered: Array[String] = []
+var _ratings: Dictionary[String, Constants.LevelState] = {}
 
 
 # --- Lifecycle ---
@@ -43,7 +45,7 @@ func _ready() -> void:
 	close_button.pressed.connect(func() -> void: close_dialog({}))
 	tabs.set_tab_title(0, "Противники")
 	tabs.set_tab_title(1, "Темы")
-	var enemies: Dictionary[String, EnemyCatalogEntry] = DR.enemy_entries()
+	var enemies: Dictionary[String, EnemyData] = DR.data.enemies
 	for zone: ZoneData in PD.campaign.zones:
 		var group: VBoxContainer = VBoxContainer.new()
 		group.add_theme_constant_override("separation", 6)
@@ -59,10 +61,9 @@ func _ready() -> void:
 		grid.add_theme_constant_override("h_separation", 8)
 		group.add_child(grid)
 		for enemy_id: String in enemies:
-			var enemy: EnemyCatalogEntry = enemies[enemy_id]
+			var enemy: EnemyData = enemies[enemy_id]
 			if enemy.zone_id != zone.id:
 				continue
-			_portraits[enemy_id] = load(enemy.portrait_path) as Texture2D
 			var button: CatalogTile = TILE.instantiate()
 			button.custom_minimum_size = Vector2(82, 82)
 			button.button_group = _selection
@@ -82,31 +83,51 @@ func _ready() -> void:
 		_topic_rows[topic.id] = row
 	SB.player_changed.connect(_on_player_changed)
 	_refresh()
-	close_button.grab_focus()
 
 
 # --- Handlers ---
 
 func _on_player_changed() -> void:
-	if is_inside_tree() and not _closing:
+	if is_inside_tree() and (_campaign != PD.campaign or _encountered != PD.campaign.encountered_enemy_ids
+			or _ratings != PD.campaign.level_ratings):
 		_refresh()
 
 
 func _on_entry_pressed(id: String) -> void:
 	_show_entry(id)
 
+# --- Public ---
+
+func set_data(_data: Dictionary) -> void:
+	tabs.current_tab = 0
+	close_button.grab_focus()
+
 # --- Private ---
 
 func _refresh() -> void:
+	_campaign = PD.campaign
+	_encountered = _campaign.encountered_enemy_ids.duplicate()
+	_ratings = _campaign.level_ratings.duplicate()
 	for index: int in PD.campaign.zones.size():
 		var zone: ZoneData = PD.campaign.zones[index]
 		_zone_labels[index].text = zone.display_name if PD.campaign.is_zone_unlocked(index) else "???"
-	var enemies: Dictionary[String, EnemyCatalogEntry] = DR.enemy_entries()
+	var enemies: Dictionary[String, EnemyData] = DR.data.enemies
 	for id: String in _buttons:
-		var enemy: EnemyCatalogEntry = enemies[id]
-		_buttons[id].configure(_portraits[id], enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
+		var enemy: EnemyData = enemies[id]
+		var button: CatalogTile = _buttons[id]
+		var art: Texture2D = button.artwork.texture
+		if art == null:
+			art = _portrait(enemy.texture)
+		button.configure(art, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 	_refresh_topics()
+
+
+func _portrait(texture: Texture2D) -> AtlasTexture:
+	var portrait: AtlasTexture = AtlasTexture.new()
+	portrait.atlas = texture
+	portrait.region = texture.get_image().get_used_rect()
+	return portrait
 
 
 func _refresh_topics() -> void:
@@ -125,7 +146,7 @@ func _show_entry(id: String) -> void:
 	var enemy: EnemyData = DR.enemy_by_id(id) if discovered else null
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
-	enemy_portrait.texture = _portraits[id]
+	enemy_portrait.texture = _buttons[id].artwork.texture
 	enemy_portrait.self_modulate = Color.WHITE if discovered else Color.BLACK
 	health.text = str(enemy.max_health) if discovered else "???"
 	attack.text = str(enemy.strength) if discovered else "???"

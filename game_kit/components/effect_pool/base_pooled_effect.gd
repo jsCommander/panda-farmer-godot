@@ -11,3 +11,8 @@ signal finished
 
 
 @abstract func cancel() -> void
+
+# --- Private ---
+
+func _finish() -> void:
+	finished.emit()

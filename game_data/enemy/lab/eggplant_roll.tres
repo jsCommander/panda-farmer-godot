@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/lab/eggplant_roll.png" id="ref_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lab/eggplant_roll.png" id="ref_defeated_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/lab/dough_armor.tres" id="action"]
 [resource]
 script = ExtResource("data")
@@ -15,7 +18,7 @@ magic = 3
 physical_defense = 7
 magic_defense = 3
 money_reward = 15
-rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
-texture_path = "res://assets/battle/enemies/lab/eggplant_roll.png"
-defeated_texture_path = "res://assets/battle/enemies/defeated/lab/eggplant_roll.png"
+rig_scene = ExtResource("ref_rig_scene_0")
+texture = ExtResource("ref_texture_1")
+defeated_texture = ExtResource("ref_defeated_texture_2")
 skills = Array[ExtResource("skill")]([ExtResource("action")])

@@ -94,7 +94,7 @@ func _run() -> void:
 				var loadout: SkillLoadout = await story.open_skill_shop("support")
 				tests.check(not loadout.skill_catalog.has_entry("mage_arcane_shield"), "The deleted support card is absent even from an old paid collection")
 				await story.select_skill(loadout, DR.skill_by_id("abyss_shell").display_name)
-				await story.capture("support-shop-abyss-pressure")
+				story.capture("support-shop-abyss-pressure")
 				await story.select_skill(loadout, DR.skill_by_id("common_frozen_time").display_name)
 				await story.apply_skill(loadout)
 				tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_frozen_time")

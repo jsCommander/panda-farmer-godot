@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/ocean/anchor_hammer.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_excyt"]
 
 [resource]
@@ -9,7 +10,7 @@ rarity = 0
 archetypes = Array[int]([0, 1])
 description = "Якорь сменил профессию и теперь работает молотом. Увеличивает силу, помогая пробивать панцири физическими ударами."
 slot = 1
-texture_path = "res://assets/images/items/ocean/anchor_hammer.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(3, 24.0769)
 item_scale = Vector2(0.52, 0.52)
 rotation_degrees = -2.86328

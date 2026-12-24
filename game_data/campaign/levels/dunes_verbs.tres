@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dunes_verbs.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/venom_hook.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_verbs.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dunes.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "dunes_verbs"
 display_name = "По следам странника"
 description = "Что делают путники, растения и обитатели пустыни."
-battle_path = "res://game_data/battle/levels/dunes_verbs.tres"
-battle_music_path = "res://assets/audio/music/Dunes.ogg"
-reward_id = "dunes_venom_hook"
-reward_path = "res://game_data/skill/dunes/venom_hook.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

@@ -52,10 +52,7 @@ class TextResource:
         return REFERENCE.findall(entries)
 
     def battle_content(self) -> TextResource:
-        path: str = json.loads(self.sections[""]["battle_path"])
-        if not path.startswith("res://") or not path.endswith(".tres"):
-            raise ValueError(f"{self.path}: expected a res:// battle Resource path")
-        return TextResource.read(ROOT / path.removeprefix("res://"))
+        return self.resolve(self.references(self.sections[""]["battle"])[0])[0]
 
 
 class ResourceChecksTest(unittest.TestCase):
@@ -358,7 +355,7 @@ class ResourceChecksTest(unittest.TestCase):
                 previous_footprint, previous_area = 0.0, 0.0
                 for index, reference in enumerate(forms):
                     owner, form = resource.resolve(reference)
-                    texture = ROOT / json.loads(form["texture_path"]).removeprefix("res://")
+                    texture = owner.external[owner.references(form["texture"])[0][1]]
                     with Image.open(texture) as image:
                         self.assertEqual(image.format, "PNG", str(texture))
                         alpha = image.convert("RGBA").getchannel("A").point(lambda value: 255 if value > 127 else 0)
@@ -379,11 +376,10 @@ class ResourceChecksTest(unittest.TestCase):
                 companions: list[str] = []
                 for level_reference in zone_resource.references(zone["levels"]):
                     level_resource, level = zone_resource.resolve(level_reference)
-                    if "reward_path" not in level:
+                    if "reward" not in level:
                         continue
-                    reward_path = ROOT / json.loads(level["reward_path"]).removeprefix("res://")
-                    reward = TextResource.read(reward_path).sections[""]
-                    if json.loads(reward.get("pet_path", '""')):
+                    _, reward = level_resource.resolve(level_resource.references(level["reward"])[0])
+                    if "pet" in reward:
                         companions.append(json.loads(reward["id"]))
                 self.assertEqual(len(companions), 1 if index % 2 == 0 else 0,
                                  f"{zone_resource.path}: one companion on alternating islands starting with the forest; found {companions}")

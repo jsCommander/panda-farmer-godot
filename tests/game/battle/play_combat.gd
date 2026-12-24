@@ -29,7 +29,7 @@ func _run() -> void:
 			tests.check(story.battle.enemy_health[0] == 45, "Correct answer deals the player's five damage to the 50-HP enemy")
 			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.correct_answers == 1, "A correct answer does not cause an enemy counterattack")
 			tests.check(not story.battle_ui.answers.buttons[0].disabled, "Answer controls unlock for the next question")
-			await story.capture("after-correct-answer")
+			story.capture("after-correct-answer")
 		)
 
 		await tests.it("lets the enemy answer a mistake without hurting itself", func() -> void:
@@ -90,7 +90,7 @@ func _run() -> void:
 					and after.player.stat_value(other) == before.player.stat_value(other)
 					and after.player.pet.stat_value(other) == before.player.pet.stat_value(other),
 					"The blessing boosts the selected attack stat on both allies without changing the other")
-				await story.capture("party-strength-buff" if stat == Constants.CombatStat.STRENGTH else "party-intellect-buff")
+				story.capture("party-strength-buff" if stat == Constants.CombatStat.STRENGTH else "party-intellect-buff")
 				await story.reset()
 			)
 
@@ -117,7 +117,7 @@ func _run() -> void:
 					"Both enemies lose the matching defense and keep their other defense")
 				tests.check(state.player.stat_value(stat) == before.player.stat_value(stat),
 					"The debuff leaves the panda's own defense alone")
-				await story.capture("robot-magic-defense-debuff" if stat == Constants.CombatStat.MAGIC_DEFENSE else "space-physical-defense-debuff")
+				story.capture("robot-magic-defense-debuff" if stat == Constants.CombatStat.MAGIC_DEFENSE else "space-physical-defense-debuff")
 				await story.reset()
 		)
 
@@ -144,7 +144,7 @@ func _run() -> void:
 				tests.check(after.enemies[index].stat_value(Constants.CombatStat.MAGIC_DEFENSE)
 					< before.enemies[index].stat_value(Constants.CombatStat.MAGIC_DEFENSE),
 					"The same cast lowers each enemy's magic defense")
-			await story.capture("abyss-pressure-battle")
+			story.capture("abyss-pressure-battle")
 		)
 
 		await tests.it("refreshes one visible modifier on the panda and the enemy", func() -> void:
@@ -185,7 +185,7 @@ func _run() -> void:
 				tests.check(visible_badges == 1 and original_badges[index].is_visible_in_tree()
 					and fighters[index].is_ancestor_of(original_badges[index]),
 					"Status playback refreshes the existing badge instead of creating a second modifier icon")
-			await story.capture("refreshed-panda-and-enemy-statuses")
+			story.capture("refreshed-panda-and-enemy-statuses")
 			await story.answer()
 			await story.answer()
 			await story.until(func() -> bool: return not story.battle.player.status_effects.visible,
@@ -213,7 +213,7 @@ func _run() -> void:
 			for index: int in 3:
 				tests.check(story.battle.enemies[index].status_effects.is_visible_in_tree(),
 					"The mushroom's protective status is visible on each party member")
-			await story.capture("mushroom-protects-healthy-party")
+			story.capture("mushroom-protects-healthy-party")
 			await story.answer()
 			await story.answer()
 			tests.check(story.battle.enemy_health.slice(0, 3) == [4, 6, 10],
@@ -229,7 +229,7 @@ func _run() -> void:
 				tests.check(story.battle.enemies[index].health_display.value_label.text == str(story.battle.enemy_health[index])
 					and story.battle.enemies[index].status_effects.is_visible_in_tree(),
 					"Playback updates every recipient's actual HP display and restores its armor badge")
-			await story.capture("mushroom-heals-and-protects-party")
+			story.capture("mushroom-heals-and-protects-party")
 		)
 
 		await tests.it("shows independent statuses for a full ordinary enemy party", func() -> void:
@@ -244,10 +244,10 @@ func _run() -> void:
 			await story.start_battle(StoryBattle.level([StoryBattle.wave(pack)]))
 			await story.answer(false)
 			_check_status_panels(4)
-			await story.capture("six-monsters-four-statuses")
+			story.capture("six-monsters-four-statuses")
 			await story.answer(false)
 			_check_status_panels(6)
-			await story.capture("six-monsters-six-statuses")
+			story.capture("six-monsters-six-statuses")
 			await story.click(story.battle_ui.menu_button)
 			var pause: BaseDialog = story.battle.dialog_manager.current_dialog
 			await story.click(pause.get_node("%RestartButton") as Button)
@@ -258,14 +258,14 @@ func _run() -> void:
 
 		await tests.it("keeps defeated poses until retry restores the actors", func() -> void:
 			var glowing: EnemyData = StoryBattle.enemy(5)
-			glowing.aura_path = DR.enemy_by_id("district_phase_3").aura_path
+			glowing.aura = DR.enemy_by_id("district_phase_3").aura
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([glowing, StoryBattle.enemy(10)])]))
 			var first: BattleFighter = story.battle.get_node("%Enemy1") as BattleFighter
 			var second: BattleFighter = story.battle.get_node("%Enemy2") as BattleFighter
 			tests.check(first.aura.is_visible_in_tree() and first.aura.shape.texture == glowing.aura.texture
 				and not second.aura.visible, "An ordinary mob displays its data-selected aura without giving it to its neighbour")
-			await story.capture("ordinary-mob-aura")
+			story.capture("ordinary-mob-aura")
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == 0 and story.battle.enemy_health[1] == 10
 				and story.battle.state == Constants.BattleState.AWAITING_ANSWER,
@@ -286,7 +286,7 @@ func _run() -> void:
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
 				and first.is_visible_in_tree() and second.is_visible_in_tree(),
 				"Both defeated poses remain behind the victory dialog")
-			await story.capture("defeated-monsters-remain")
+			story.capture("defeated-monsters-remain")
 			await story.click(story.result_dialog().retry_button)
 			await story.battle_idle()
 			tests.check(story.battle.enemy_health[0] == 5 and story.battle.enemy_health[1] == 10
@@ -307,7 +307,7 @@ func _run() -> void:
 			for answer: int in 3:
 				await story.answer()
 			tests.check(not card.disabled and story.skill_activations == 0, "Three correct answers ready the skill without automatically casting it")
-			await story.capture("charged-fireball")
+			story.capture("charged-fireball")
 			var question: LearningQuestion = story.battle.question
 			await story.use_skill("attack")
 			tests.check(story.battle.enemy_health[0] == 29 and story.battle.enemy_burn_turns[0] == 2, "Fireball deals 1.2 times five magic damage and applies its burn")
@@ -342,7 +342,7 @@ func _run() -> void:
 			tests.check(story.battle.charges[tactic.slot] == 3, "A mistake keeps the tactic's accumulated correct answers")
 			await story.answer()
 			tests.check(not tactic.disabled, "The fourth correct answer makes the actual tactic control usable")
-			await story.capture("four-skill-cards")
+			story.capture("four-skill-cards")
 			await story.use_skill("tactic")
 			tests.check(tactic.disabled and story.battle.charges[tactic.slot] == 0
 				and story.battle.pet != null and story.battle.pet.health > 0,
@@ -365,17 +365,17 @@ func _run() -> void:
 				"The charged summon creates a living, full-health companion")
 			var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
 			tests.check(visual.visible, "Summoned pet is actually displayed on the battlefield")
-			await story.capture("summoned-pet")
+			story.capture("summoned-pet")
 			await story.answer()
 			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 24,
 				"The first answer after summoning deals five panda damage plus one pet damage and heals the injured panda")
-			await story.capture("healer-pet-helped-panda")
+			story.capture("healer-pet-helped-panda")
 			var before: int = story.battle.enemy_health[0]
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == before - 6
 				and story.battle.player_health == PD.effective_stats.max_health,
 				"The pet still strikes after the next answer when the panda is already at full HP")
-			await story.capture("healer-pet-strikes-at-full-health")
+			story.capture("healer-pet-strikes-at-full-health")
 		)
 
 		await tests.it("routes an incoming hit to the living pet instead of the panda", func() -> void:
@@ -397,7 +397,7 @@ func _run() -> void:
 				and visual.health_display.accessibility_name == "Здоровье: 10 из 11"
 				and visual.health_display.tooltip_text.is_empty(),
 				"The visible and accessible health update after interception without a hover popup")
-			await story.capture("pet-intercepted-hit")
+			story.capture("pet-intercepted-hit")
 			var hit: BattleSimulationResult.HealthChanged = story.last_result.events[1] as BattleSimulationResult.HealthChanged
 			tests.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 1,
 				"The simulation's health event identifies the pet as the victim")
@@ -448,7 +448,7 @@ func _run() -> void:
 				and visual.status_effects.is_visible_in_tree()
 				and is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 6.0),
 				"The real upgrade changes artwork and form bases while preserving eight wounds and the visible buff")
-			await story.capture("pet-second-form-with-buff")
+			story.capture("pet-second-form-with-buff")
 			tests.check(story.skill_card("tactic").disabled and story.battle.charges[story.skill_card("tactic").slot] == 0,
 				"Upgrading spends the summon charge instead of offering another immediate form")
 			await story.answer()
@@ -479,7 +479,7 @@ func _run() -> void:
 				and not story.battle.pet_visual.is_visible_in_tree()
 				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0],
 				"Clicking the mixed card deals its four damage and completes playback without a phantom pet")
-			await story.capture("mixed-attack-without-pet")
+			story.capture("mixed-attack-without-pet")
 		)
 
 		await tests.it("protects a wounded final support form without replacing or healing it", func() -> void:
@@ -510,12 +510,12 @@ func _run() -> void:
 				and story.battle.pet.shield_amount() == 8 and story.battle.pet.timed_statuses().is_empty(),
 				"Final-form support playback keeps the same wounds and artwork and grants eight shield HP instead of unused attack buffs")
 			await _check_shield_ring(badge, 1.0)
-			await story.capture("pet-third-form-protected")
+			story.capture("pet-third-form-protected")
 			await story.answer(false)
 			tests.check(story.battle.pet.health == wounded.health and story.battle.pet.shield_amount() == 3,
 				"The support pet's defense reduces eight damage to five, leaving three shield HP")
 			await _check_shield_ring(badge, 3.0 / 8.0)
-			await story.capture("pet-shield-partly-spent")
+			story.capture("pet-shield-partly-spent")
 			await story.answer(false)
 			tests.check(not visual.status_effects.is_visible_in_tree() and story.battle.pet.shield_amount() == 0
 				and story.battle.pet.health == wounded.health - 2,
@@ -531,7 +531,7 @@ func _run() -> void:
 			var badge: StatusBadge = _player_status_badge(SkillText.effect_icon(enemy.skills[0].effects[1]))
 			tests.check(badge != null and badge.accessibility_name.ends_with("Осталось 2 из 2 ответов"),
 				"The poison badge over the panda shows the actual two-tick status")
-			await story.capture("enemy-poison")
+			story.capture("enemy-poison")
 			await story.answer()
 			tests.check(story.battle.player_health == PD.effective_stats.max_health - 2 and story.battle.player_poison_turns == 1, "Poison deals one damage on the following answer")
 			await story.answer()
@@ -557,14 +557,14 @@ func _run() -> void:
 				and badge != null and badge.accessibility_name.contains("8 из 8"),
 				"The charged support grants eight shield HP with an accessible capacity and no visible number")
 			await _check_shield_ring(badge, 1.0)
-			await story.capture("forest-ward-eight-hp")
+			story.capture("forest-ward-eight-hp")
 			for hit: int in 2:
 				await story.answer(false)
 				tests.check(story.battle.player_health == 11 and story.battle.shield == 8 - (hit + 1) * 3
 					and story.battle.charges[support.slot] == hit + 1 and support.disabled,
 					"Each three-damage attack spends three shield HP and charges support once")
 				await _check_shield_ring(badge, float(8 - (hit + 1) * 3) / 8.0)
-			await story.capture("forest-ward-two-hp-left")
+			story.capture("forest-ward-two-hp-left")
 			await story.answer(false)
 			var absorbed: BattleSimulationResult.DamageAbsorbed = story.last_result.events[1] as BattleSimulationResult.DamageAbsorbed
 			tests.check(absorbed != null and absorbed.slot == Constants.BATTLE_PLAYER_SLOT and absorbed.amount == 2,
@@ -573,7 +573,7 @@ func _run() -> void:
 				and not badge.is_visible_in_tree()
 				and not support.disabled and story.battle.charges[support.slot] == 3,
 				"The third hit spends the final two shield HP, deals one visible health damage and readies support")
-			await story.capture("forest-ward-pierced")
+			story.capture("forest-ward-pierced")
 			await story.use_skill("support")
 			tests.check(story.battle.shield == 8 and story.battle.player_health == 10
 				and story.battle.charges[support.slot] == 0,
@@ -594,13 +594,13 @@ func _run() -> void:
 				"The enemy spends its action protecting its squad, not secretly damaging the panda")
 			await _check_shield_ring(first, 1.0)
 			await _check_shield_ring(second, 1.0)
-			await story.capture("enemy-squad-shields-full")
+			story.capture("enemy-squad-shields-full")
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == 40 and story.battle.enemy_health[1] == 40,
 				"A correct answer damages the first enemy's shield without changing either health value")
 			await _check_shield_ring(first, 0.5)
 			await _check_shield_ring(second, 1.0)
-			await story.capture("enemy-shields-independent")
+			story.capture("enemy-shields-independent")
 			await story.answer()
 			tests.check(not first.is_visible_in_tree() and story.battle.enemies[1].status_effects.is_visible_in_tree(),
 				"Exhausting one shield hides only its badge and leaves the other enemy protected")
@@ -609,7 +609,7 @@ func _run() -> void:
 			await story.answer(false)
 			await _check_shield_ring(first, 1.0)
 			await _check_shield_ring(second, 1.0)
-			await story.capture("enemy-shields-reapplied")
+			story.capture("enemy-shields-reapplied")
 		)
 
 		await tests.it("freezes one enemy without stopping the others", func() -> void:
@@ -623,7 +623,7 @@ func _run() -> void:
 			tests.check(_status_badge(story.battle.enemies[0], badge) != null
 				and _status_badge(story.battle.enemies[1], badge) == null and _player_status_badge(badge) == null,
 				"The whirlpool places the freeze badge only on its selected enemy")
-			await story.capture("single-enemy-freeze")
+			story.capture("single-enemy-freeze")
 			var health: int = story.battle.player_health
 			var retaliation: Array[BattleSimulationResult.Event] = []
 			await story.answer(false)
@@ -658,7 +658,7 @@ func _run() -> void:
 			tests.check(state.enemies[0].status_turns(SkillEffectData.Kind.BURN) > 0
 				and state.enemies[1].status_turns(SkillEffectData.Kind.BURN) > 0,
 				"The same two enemies are also burned")
-			await story.capture("mass-enemy-freeze")
+			story.capture("mass-enemy-freeze")
 			var health: int = story.battle.player_health
 			for index: int in 2:
 				await story.answer(false)
@@ -682,7 +682,7 @@ func _run() -> void:
 			var visual: BattleFighter = story.battle.get_node("%Enemy1") as BattleFighter
 			tests.check(visual.is_visible_in_tree() and is_equal_approx(visual.visual.modulate.a, 1.0),
 				"A new wave reuses the defeated enemy slot without retaining its hidden state")
-			await story.capture("second-wave")
+			story.capture("second-wave")
 		)
 
 		await tests.it("starts with subagents and refills a defeated position only on the boss's turn", func() -> void:
@@ -690,23 +690,23 @@ func _run() -> void:
 			story.refresh_player()
 			var boss: EnemyData = DR.enemy_by_id("computer_boss_1").duplicate() as EnemyData
 			boss.max_health = 100
-			var mini: EnemyData = DR.enemy_by_id("computer_mini_claude_2").duplicate() as EnemyData
-			mini.max_health = 5
-			mini.physical_defense = 0
-			mini.strength = 1
-			mini.skills = [DR.skill_by_id("warrior_strike")]
+			var minion: EnemyData = DR.enemy_by_id("computer_mini_claude_2").duplicate() as EnemyData
+			minion.max_health = 5
+			minion.physical_defense = 0
+			minion.strength = 1
+			minion.skills = [DR.skill_by_id("warrior_strike")]
 			var summon: SkillData = boss.skills[0].duplicate() as SkillData
 			summon.enemy_summon = EnemySummonData.new()
-			summon.enemy_summon.variants = [mini]
+			summon.enemy_summon.variants = [minion]
 			summon.enemy_summon.count = 4
 			boss.skills = [summon]
 			var data: CampaignLevelData = DR.level_by_id("computer_boss").duplicate() as CampaignLevelData
-			StoryBattle.set_waves(data, [StoryBattle.wave([boss, mini, mini, mini, mini])])
+			StoryBattle.set_waves(data, [StoryBattle.wave([boss, minion, minion, minion, minion])])
 			await story.start_battle(data)
-			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_data(0) == mini
-				and story.battle.enemy_data(3) == mini and story.battle.enemy_data(4) == boss,
+			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_data(0) == minion
+				and story.battle.enemy_data(3) == minion and story.battle.enemy_data(4) == boss,
 				"The real battle starts with the boss and four subagents before any mistake")
-			await story.capture("claude-opening-subagents")
+			story.capture("claude-opening-subagents")
 			await story.answer()
 			var first: BattleFighter = story.battle.enemies[0]
 			tests.check(not first.health_display.is_visible_in_tree() and story.battle.alive_count() == 4,
@@ -716,7 +716,7 @@ func _run() -> void:
 				tests.check(story.battle.alive_count() == 4 and not first.health_display.is_visible_in_tree()
 					and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).source_slot == guard_action + 1,
 					"Each living subagent takes its own attack without refilling the defeated position")
-			await story.capture("claude-vacancy-before-boss-turn")
+			story.capture("claude-vacancy-before-boss-turn")
 			var before_summon: int = story.battle.player_health
 			await story.answer(false)
 			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_health[0] == 5
@@ -725,12 +725,12 @@ func _run() -> void:
 				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).skill == summon,
 				"Only the boss's queued summon turn restores the defeated subagent, without also attacking")
 			var rig: IllustratedRig = first.visual.get_child(0) as IllustratedRig
-			tests.check(rig.artwork.texture == mini.texture and is_equal_approx(first.visual.modulate.a, 1.0)
+			tests.check(rig.artwork.texture == minion.texture and is_equal_approx(first.visual.modulate.a, 1.0)
 				and not story.battle_ui.answers.buttons[0].disabled,
 				"Spawn playback restores the live mini artwork and re-enables answer controls")
-			await story.capture("claude-first-summon")
+			story.capture("claude-first-summon")
 			await story.answer()
-			tests.check(rig.artwork.texture == mini.defeated_texture
+			tests.check(rig.artwork.texture == minion.defeated_texture
 				and not first.health_display.is_visible_in_tree() and story.battle.enemy_money_earned == 0,
 				"Defeating a summoned mini shows its intact resting pose without an extra coin reward")
 			for guard_action: int in 3:
@@ -738,17 +738,17 @@ func _run() -> void:
 				tests.check(story.battle.alive_count() == 4, "The vacancy persists throughout the guards' next round")
 			await story.answer(false)
 			rig = first.visual.get_child(0) as IllustratedRig
-			tests.check(story.battle.alive_count() == 5 and rig.artwork.texture == mini.texture
+			tests.check(story.battle.alive_count() == 5 and rig.artwork.texture == minion.texture
 				and first.health_display.is_visible_in_tree() and story.result_dialog() == null,
 				"The boss's next summon restores the same slot again without a stale defeated pose or premature result dialog")
-			await story.capture("claude-refilled-slot")
+			story.capture("claude-refilled-slot")
 		)
 
 		await tests.it("presents the next boss form instead of a premature victory", func() -> void:
 			var boss: EnemyData = DR.enemy_by_id("forest_boss").duplicate() as EnemyData
 			var second: EnemyData = DR.enemy_by_id("forest_phase_2").duplicate() as EnemyData
 			var third: EnemyData = DR.enemy_by_id("forest_phase_3").duplicate() as EnemyData
-			second.aura_path = DR.enemy_by_id("district_phase_3").aura_path
+			second.aura = DR.enemy_by_id("district_phase_3").aura
 			for form: EnemyData in [boss, second, third]:
 				form.max_health = 5
 				form.physical_defense = 0
@@ -773,7 +773,7 @@ func _run() -> void:
 				"The boss's next form remains fully visible")
 			tests.check(visual.aura.is_visible_in_tree() and visual.aura.shape.texture == second.aura.texture,
 				"The incoming form activates its own data-selected aura")
-			await story.capture("boss-second-form")
+			story.capture("boss-second-form")
 			await story.answer()
 			current = story.battle.enemy_data(slot)
 			tests.check(current != null and current.id == "forest_phase_3"
@@ -786,11 +786,11 @@ func _run() -> void:
 			var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
 			tests.check(visual.is_visible_in_tree() and rig.artwork.texture == third.defeated_texture
 				and not visual.health_display.is_visible_in_tree(), "The final defeated boss remains behind the result dialog")
-			await story.capture("boss-final-defeated")
+			story.capture("boss-final-defeated")
 		)
 
 		await tests.it("keeps boss and guard statuses independent", func() -> void:
-			var authored: BattleContent = DR.level_by_id("forest_boss").load_battle()
+			var authored: BattleContent = DR.level_by_id("forest_boss").battle
 			tests.check(authored.waves.size() == 3 and authored.waves[0].enemies.size() == 3,
 				"The authored boss encounter has three phases and opens with two ordinary guards")
 			var pack: Array[EnemyData] = []
@@ -818,7 +818,7 @@ func _run() -> void:
 			_check_status_panels(4)
 			await story.answer(false)
 			_check_status_panels(6)
-			await story.capture("boss-party-six-statuses")
+			story.capture("boss-party-six-statuses")
 		)
 
 		await tests.it("retries a defeat with fresh actors and charges", func() -> void:
@@ -831,7 +831,7 @@ func _run() -> void:
 			tests.check(story.battle.reward.rating == Constants.LevelState.UNLOCKED
 				and PD.campaign.level_state("forest_nouns") == Constants.LevelState.UNLOCKED
 				and not PD.campaign.is_level_unlocked("forest_adjectives"), "Defeat does not mark the lesson complete or open the next lesson")
-			await story.capture("defeat")
+			story.capture("defeat")
 			var attempt: BattleSimulation = story.battle.simulation
 			var result: BattleResultDialog = story.result_dialog()
 			tests.check(not result.accuracy_meter.is_visible_in_tree(), "Defeat does not play the victory meter")
@@ -870,7 +870,7 @@ func _run() -> void:
 			story.press(story.battle_ui.answers.buttons[0])
 			tests.check(story.battle.simulation.snapshot().turn_number == 2,
 				"A second click during playback cannot execute another simulation turn")
-			await story.capture("skill-healing-playback")
+			story.capture("skill-healing-playback")
 			await story.battle_idle()
 			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.player_poison_turns == 2
 				and story.battle.turns == 1 and story.battle.question == question,
@@ -879,7 +879,7 @@ func _run() -> void:
 			tests.check(story.battle_ui.panda_data.health == PD.effective_stats.max_health and poison != null
 				and poison.accessibility_name.ends_with("Осталось 2 из 2 ответов"),
 				"The HUD shows healed HP and the panda's badge retains the unchanged poison duration")
-			await story.capture("skill-poison-and-heal")
+			story.capture("skill-poison-and-heal")
 			await story.answer()
 			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.player_poison_turns == 1,
 				"The next ordinary player attack triggers the first poison tick")
@@ -923,7 +923,7 @@ func _run() -> void:
 			tests.check(story.battle.wave_index == 1 and story.battle.enemy_health[0] == 20
 				and not story.battle.enemies[0].status_effects.is_visible_in_tree(),
 				"The following wave also starts with a clean enemy")
-			await story.capture("restart-clears-enemy-debuffs")
+			story.capture("restart-clears-enemy-debuffs")
 		)
 
 		await tests.it("cancels playback when restarting through the pause menu", func() -> void:
@@ -948,7 +948,7 @@ func _run() -> void:
 			tests.check(story.battle.simulation.snapshot().turn_number == 1 and story.battle.enemy_health[0] == 45
 				and attempt.snapshot().turn_number == 1 and attempt.snapshot().enemies[0].health == 45,
 				"The new answer runs once; discarded playback cannot advance either simulation")
-			await story.capture("restart-during-action")
+			story.capture("restart-during-action")
 		)
 
 	)

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/space/navigator_helmet.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_i5yyq"]
 
 [resource]
@@ -8,7 +9,7 @@ display_name = "Шлем навигатора"
 rarity = 1
 archetypes = Array[int]([2, 5])
 description = "Шлем для долгих звёздных маршрутов. Укрепляет здоровье и защищает от ударов и магии."
-texture_path = "res://assets/images/items/space/navigator_helmet.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(20.263, -22.946)
 item_scale = Vector2(0.761538, 0.486487)
 rotation_degrees = 4

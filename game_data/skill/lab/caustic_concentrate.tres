@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/concentrate_hit.tres" id="e1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/concentrate_poison.tres" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lab/caustic_concentrate.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/poison_drop.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 [resource]
 script = ExtResource("data")
@@ -11,11 +14,11 @@ display_name = "Едкий концентрат"
 rarity = 3
 archetypes = Array[int]([3])
 description = "Струя едкого реагента ранит и отравляет врага."
-icon_texture_path = "res://assets/battle/icons/skills/cards/lab/caustic_concentrate.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.55, 0.78, 0.24, 1)
 effects = Array[ExtResource("effect")]([ExtResource("e1"), ExtResource("e2")])
 slot = ExtResource("slot")
 ranged = true
 effect_type = 10
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/poison_drop.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")

@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dinosaurs_gaps.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/jungle_hood.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_gaps.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dinosaurs.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_gaps"
 display_name = "Динозавры: знакомые сочетания"
-battle_path = "res://game_data/battle/levels/dinosaurs_gaps.tres"
-battle_music_path = "res://assets/audio/music/Dinosaurs.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 description = "Описывай динозавров и спортивный инвентарь короткими английскими сочетаниями."
 topic = ExtResource("topic")
-reward_id = "dinosaurs_jungle_hood"
-reward_path = "res://game_data/item/dinosaurs/jungle_hood.tres"
+reward = ExtResource("ref_reward_1")

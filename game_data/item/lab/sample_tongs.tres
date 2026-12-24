@@ -1,4 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/sample_tongs.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [resource]
 script = ExtResource("data")
@@ -8,7 +9,7 @@ rarity = 3
 archetypes = Array[int]([0, 1])
 description = "Массивный захват для сбежавшего обеда. Оружие для физической сборки."
 slot = 1
-texture_path = "res://assets/images/items/lab/sample_tongs.png"
+texture = ExtResource("ref_texture_0")
 strength_bonus = 12
 offset = Vector2(0, -9.53846)
 item_scale = Vector2(0.65, 0.65)

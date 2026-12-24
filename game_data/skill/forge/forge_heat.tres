@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/forge_heat_hit.tres" id="effect_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/forge_heat_burn.tres" id="effect_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/forge_heat.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
 
 [resource]
@@ -11,12 +14,12 @@ script = ExtResource("data")
 id = "forge_forge_heat"
 display_name = "Жар горна"
 description = "Открытый горн обжигает весь вражеский отряд."
-icon_texture_path = "res://assets/battle/icons/skills/cards/forge/forge_heat.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 effect_type = 1
 ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_0"), ExtResource("effect_1")])
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/flame.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")
 rarity = 4
 archetypes = Array[int]([4])
 slot = ExtResource("slot")

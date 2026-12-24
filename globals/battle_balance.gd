@@ -228,7 +228,7 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 		result.applied[index][effect.kind] = true
 	match effect.kind:
 		SkillEffectData.Kind.DAMAGE:
-			_hit(effect, caster, target, index, damage(effect, caster), result)
+			_hit(effect, target, index, damage(effect, caster), result)
 		SkillEffectData.Kind.HEAL:
 			var amount: int = roundi(target.data.max_health * effect.heal_fraction)
 			var healed: int = mini(amount, maxi(0, target.data.max_health - target.health))
@@ -255,8 +255,8 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 			target.apply_status(effect, turn)
 
 
-static func _hit(effect: SkillEffectData, caster: BattleCombatantState,
-		target: BattleCombatantState, index: int, raw: float, result: SkillEffectResult) -> void:
+static func _hit(effect: SkillEffectData, target: BattleCombatantState,
+		index: int, raw: float, result: SkillEffectResult) -> void:
 	var dealt: Vector2i = _take_damage(target, raw, effect)
 	if index >= 0:
 		result.damage[index] += dealt.x
@@ -268,8 +268,8 @@ static func _take_damage(target: BattleCombatantState, raw: float, effect: Skill
 		return Vector2i.ZERO
 	var magical: bool = effect.damage_type == SkillEffectData.DamageType.MAGICAL
 	var defense: float = target.stat_value(Constants.CombatStat.MAGIC_DEFENSE if magical else Constants.CombatStat.PHYSICAL_DEFENSE)
-	var damage: int = maxi(1, roundi(raw - defense))
-	var absorbed: int = target.absorb_damage(damage)
-	var lost: int = mini(target.health, damage - absorbed)
+	var after_defense: int = maxi(1, roundi(raw - defense))
+	var absorbed: int = target.absorb_damage(after_defense)
+	var lost: int = mini(target.health, after_defense - absorbed)
 	target.health -= lost
 	return Vector2i(lost, absorbed)

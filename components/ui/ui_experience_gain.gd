@@ -44,8 +44,9 @@ func configure(content: BaseGameData, experience: Vector2i, animate: bool) -> vo
 	progress.max_value = _level_xp
 	previous_progress.max_value = _level_xp
 	var shown: int = _experience.x if animate else _experience.y
-	_level = 1 + shown / _level_xp
-	previous_progress.value = _experience.x % _level_xp if _experience.x / _level_xp == shown / _level_xp else 0
+	_level = ProgressionUtils.level_from_experience(shown, _level_xp)
+	var previous_level: int = ProgressionUtils.level_from_experience(_experience.x, _level_xp)
+	previous_progress.value = _experience.x % _level_xp if previous_level == _level else 0
 	progress.value = shown % _level_xp
 	_on_progress_changed(progress.value)
 
@@ -54,8 +55,8 @@ func animate_progress() -> void:
 	if _experience.x == _experience.y:
 		return
 	var fill: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	var first_level: int = _experience.x / _level_xp
-	var final_level: int = _experience.y / _level_xp
+	var first_level: int = ProgressionUtils.level_from_experience(_experience.x, _level_xp)
+	var final_level: int = ProgressionUtils.level_from_experience(_experience.y, _level_xp)
 	for level: int in range(first_level, final_level):
 		fill.tween_property(progress, "value", float(_level_xp), 0.48)
 		fill.tween_callback(_advance_level.bind(level + 1))
@@ -66,7 +67,7 @@ func animate_progress() -> void:
 # --- Private ---
 
 func _advance_level(level: int) -> void:
-	_level = level + 1
+	_level = level
 	previous_progress.value = 0.0
 	progress.value = 0.0
 	level_label.pivot_offset = level_label.size * 0.5

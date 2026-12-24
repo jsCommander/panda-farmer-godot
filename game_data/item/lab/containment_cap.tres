@@ -1,4 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Texture2D" path="res://assets/images/items/lab/containment_cap.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [resource]
 script = ExtResource("data")
@@ -8,7 +9,7 @@ rarity = 3
 archetypes = Array[int]([2, 5])
 description = "Защитная шапочка для опытов со сбежавшим обедом. Укрепляет здоровье и защищает от ударов и магии."
 slot = 0
-texture_path = "res://assets/images/items/lab/containment_cap.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(14.078, 22.782)
 item_scale = Vector2(0.88, 0.88)
 rotation_degrees = -3

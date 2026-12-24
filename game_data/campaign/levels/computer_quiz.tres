@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/computer_quiz.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/computer/cooling_crown.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Computer.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "computer_quiz"
 display_name = "Кодекс пользователя"
 description = "Устройство компьютера, история электроники, резервные копии, безопасная работа и проверка ответов ИИ."
-battle_path = "res://game_data/battle/levels/computer_quiz.tres"
-battle_music_path = "res://assets/audio/music/Computer.ogg"
-reward_id = "computer_cooling_crown"
-reward_path = "res://game_data/item/computer/cooling_crown.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

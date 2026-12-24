@@ -73,9 +73,7 @@ var _in_library: bool
 var _skill_uses: Dictionary[String, int] = {}
 var _library_rewound: bool = false
 var _authored_background_size: Vector2
-var _battle: BattleLevelInit:
-	get:
-		return level_init as BattleLevelInit
+var _skill_slots: Array[SkillSlotData]
 
 var question: LearningQuestion:
 	get:
@@ -136,10 +134,6 @@ func _ready() -> void:
 	SB.map_requested.connect(_on_map_requested)
 	SB.skill_preview_requested.connect(_on_skill_preview_requested)
 	_authored_background_size = background.texture.get_size() * background.scale
-	if level_init != null:
-		PD.visit_level(level_data.id)
-		_start_attempt()
-		return
 	var selected: CampaignLevelData = PD.selected_level() if use_campaign_selection else null
 	if selected != null and not PD.campaign.is_level_unlocked(selected.id):
 		_on_map_requested()
@@ -148,7 +142,8 @@ func _ready() -> void:
 		level_data = selected
 	if use_campaign_selection and level_data != null:
 		PD.visit_level(level_data.id)
-	configure_level(GameSceneLoader.direct_battle(level_data))
+	player_stats = PD.effective_stats
+	_skill_slots = PD.player.skill_slots.duplicate()
 	_start_attempt()
 
 
@@ -167,7 +162,7 @@ func _on_map_requested() -> void:
 	_leaving = true
 	dialog_manager.close_dialog()
 	AM.stop_battle_sfx()
-	await open_map()
+	open_map()
 
 
 func _on_answer_selected(slot: int) -> void:
@@ -239,15 +234,8 @@ func _on_skill_preview_requested(slot: int) -> void:
 
 # --- Public ---
 
-func configure_level(prepared: LevelInit) -> void:
-	assert(prepared is BattleLevelInit, "BattleLevel requires a prepared BattleLevelInit.")
-	super.configure_level(prepared)
-	level_data = _battle.level
-	player_stats = _battle.player_stats
-
-
 func uses_level(data: CampaignLevelData) -> bool:
-	return level_data == data and level_id == data.id and _battle != null and is_same(waves, _battle.content.waves)
+	return level_data == data and level_id == data.id and is_same(waves, level_data.battle.waves)
 
 
 func can_use_skill(slot: int) -> bool:
@@ -278,7 +266,7 @@ func is_finished() -> bool:
 
 
 func uses_loadout(slots: Array[SkillSlotData]) -> bool:
-	return _battle.skill_slots == slots
+	return _skill_slots == slots
 
 
 func question_topic() -> LearningTopic:
@@ -292,12 +280,12 @@ func get_learning_progress() -> Dictionary:
 # --- Private ---
 
 func _start_attempt() -> void:
-	if _battle.content.background_texture != null:
-		background.texture = _battle.content.background_texture
+	if level_data.battle.background_texture != null:
+		background.texture = level_data.battle.background_texture
 		background.scale = _authored_background_size / background.texture.get_size()
 	_in_library = PD.campaign.library_zone != null and PD.campaign.library_zone.levels.has(level_data)
 	var battle_slots: Array[SkillSlotData] = []
-	for slot: SkillSlotData in _battle.skill_slots:
+	for slot: SkillSlotData in _skill_slots:
 		var battle_slot: SkillSlotData = slot.duplicate()
 		if slot.skill != null:
 			var level: int = PD.player.skill_level(slot.skill)
@@ -305,13 +293,13 @@ func _start_attempt() -> void:
 			if _in_library:
 				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
 		battle_slots.append(battle_slot)
-	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, _battle.content.waves,
+	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, level_data.battle.waves,
 		level_data.enemy_health_multiplier, level_data.enemy_attack_multiplier)
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(level_data)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), level_data.is_boss)
 	level_id = level_data.id
 	skill_slots = battle_slots
-	waves = _battle.content.waves
+	waves = level_data.battle.waves
 	battle_id += 1
 	# Invalidate awaiting modal results before closing the old dialog.
 	simulation = combat
@@ -328,7 +316,7 @@ func _start_attempt() -> void:
 	for enemy: BattleCombatantState in _view.enemies:
 		enemy.configure(null, [0], 0)
 	Log.log_info(name, "Starting battle: %s" % level_id)
-	AM.play_music(level_init.music)
+	AM.play_music(level_data.battle_music)
 	AM.stop_battle_sfx()
 	SB.battle_started.emit()
 	SB.battle_changed.emit(self)

@@ -2,18 +2,23 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/attack.tres" id="hit"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="ref_cast_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="ref_cast_texture_1"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="ref_hit_texture_3"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/shell_edge.png" id="ref_icon_texture_4"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/armor.tres" id="armor"]
 
 [resource]
 script = ExtResource("data")
-cast_scene_path = "res://components/effects/particles/directional_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/speed_streak.png"
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/impact.png"
-after_hit_scene_path = "res://components/effects/particles/directional_particles.tscn"
-after_hit_texture_path = "res://assets/battle/effects/particles/speed_streak.png"
+cast_scene = ExtResource("ref_cast_scene_0")
+cast_texture = ExtResource("ref_cast_texture_1")
+hit_scene = ExtResource("ref_hit_scene_2")
+hit_texture = ExtResource("ref_hit_texture_3")
+after_hit_scene = ExtResource("ref_cast_scene_0")
+after_hit_texture = ExtResource("ref_cast_texture_1")
 id = "shell_edge"
 display_name = "Прочная оболочка"
 description = "Крепкая оболочка помогает ударить врага и защищает владельца."
-icon_texture_path = "res://assets/battle/icons/skills/cards/ocean/shell_edge.png"
+icon_texture = ExtResource("ref_icon_texture_4")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("armor")])

@@ -1,4 +1,5 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Texture2D" path="res://assets/images/items/demon_zoo/fang_cleaver.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [resource]
 script = ExtResource("data")
@@ -8,7 +9,7 @@ description = "Обсидиановый клинок с костяным клы�
 rarity = 3
 archetypes = Array[int]([0, 1])
 slot = 1
-texture_path = "res://assets/images/items/demon_zoo/fang_cleaver.png"
+texture = ExtResource("ref_texture_0")
 strength_bonus = 13
 offset = Vector2(14, -40.538)
 item_scale = Vector2(0.65, 0.65)

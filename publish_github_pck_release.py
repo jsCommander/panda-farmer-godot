@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 from scripts import game_content as content
+from scripts.generate_data_registry import generate as generate_data_registry
 from scripts.godot_build import godot_environment, import_staged_project, run_godot
 from scripts.project_env import ROOT
 
@@ -47,6 +48,7 @@ def publish(kind: str, root: Path = ROOT) -> str:
             ".git", ".godot", ".env", ".env.*", "temp", "releases", "__pycache__",
             "panda-save-*.json", "*.jks", "*.keystore", "*.p12", "*.pfx",
         ))
+        generate_data_registry(project)
         import_staged_project(project, env, logs / "import.log")
         run_godot(arguments, project, env, logs / f"{kind}.log")
         size = asset.stat().st_size

@@ -114,7 +114,7 @@ class EquipmentFit:
             anchor = self.rig["HandAnchor"]
             rotation += float(anchor.get("rotation", "0"))
             position = vector(anchor.get("position", "Vector2(0, 0)")) + position * cmath.exp(1j * rotation)
-        path = ROOT / item.value("texture_path").removeprefix("res://")
+        path = ROOT / item.asset("texture").removeprefix("res://")
         return Sprite(texture(path), position, vector(item.fields.get("offset", "Vector2(0, 0)")),
                       vector(item.fields.get("item_scale", "Vector2(1, 1)")), rotation + math.radians(item.value("rotation_degrees")))
 

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/forge/hammer.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 
 [resource]
@@ -10,7 +11,7 @@ description = "Нагретый кузнечный молот усиливает
 rarity = 4
 archetypes = Array[int]([0, 1, 2, 3, 4, 5])
 slot = 1
-texture_path = "res://assets/images/items/forge/hammer.png"
+texture = ExtResource("ref_texture_0")
 strength_bonus = 12
 magic_bonus = 12
 offset = Vector2(0, 0)

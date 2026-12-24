@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://gg5q1chm1egh"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/robots_nouns.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/robots/tesla_coil.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_nouns.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Robots.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Склад деталей"
 description = "Разбираем детали и знакомимся с английскими словами о машинах."
-battle_path = "res://game_data/battle/levels/robots_nouns.tres"
-battle_music_path = "res://assets/audio/music/Robots.ogg"
-reward_id = "robots_tesla_coil"
-reward_path = "res://game_data/item/robots/tesla_coil.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "robots_nouns"

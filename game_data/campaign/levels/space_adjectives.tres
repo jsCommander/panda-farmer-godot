@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bj4v2yq0py763"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/space_adjectives.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/space/star_lance.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/space_adjectives.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Orbit.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Далёкие миры"
 description = "Учимся описывать звёзды и планеты: яркие, далёкие, горячие и холодные."
-battle_path = "res://game_data/battle/levels/space_adjectives.tres"
-battle_music_path = "res://assets/audio/music/Orbit.ogg"
-reward_id = "mage_starfall"
-reward_path = "res://game_data/skill/space/star_lance.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "space_adjectives"

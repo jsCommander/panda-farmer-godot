@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cb2hip38kg5n8"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/necropolis_gaps.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_helmet.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_gaps.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Necropolis.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Замок: знакомые сочетания"
 description = "Описывай башни, свечи и находки Некрополя короткими английскими сочетаниями."
-battle_path = "res://game_data/battle/levels/necropolis_gaps.tres"
-battle_music_path = "res://assets/audio/music/Necropolis.ogg"
-reward_id = "necropolis_bone_helmet"
-reward_path = "res://game_data/item/necropolis/bone_helmet.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "necropolis_gaps"

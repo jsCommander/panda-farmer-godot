@@ -45,7 +45,7 @@ func play(data: EffectData) -> void:
 	show()
 	_motion = create_tween()
 	_motion.tween_method(_draw_motes.bind(destination, arc), 0.0, DURATION, DURATION)
-	_motion.finished.connect(finished.emit)
+	_motion.finished.connect(_finish)
 
 
 func cancel() -> void:

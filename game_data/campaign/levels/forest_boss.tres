@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://dprthi3l5v1vp"]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/forest_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/forest/thicket_staff.tres" id="ref_reward_1"]
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Forest.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 display_name = "Злой древень"
 description = "Три формы разгневанного древня и его лесные помощники. Повторяй знакомые английские слова."
-battle_path = "res://game_data/battle/levels/forest_boss.tres"
-battle_music_path = "res://assets/audio/music/Forest.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 is_boss = true
-reward_id = "thicket_staff"
-reward_path = "res://game_data/item/forest/thicket_staff.tres"
+reward = ExtResource("ref_reward_1")
 id = "forest_boss"

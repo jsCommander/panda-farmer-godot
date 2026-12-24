@@ -26,7 +26,7 @@ func _run() -> void:
 				and PD.player.money == 0 and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
 				and PD.campaign.owned_skill_ids.has("common_heal") and support.is_visible_in_tree() and support.disabled,
 				"A fresh profile enters its first lesson with ten HP and an equipped, free but uncharged healing card")
-			await story.capture("starter-health-and-healing")
+			story.capture("starter-health-and-healing")
 			for mistake: int in 3:
 				await story.answer(false)
 			tests.check(story.battle.player_health == 1 and not support.disabled,
@@ -37,7 +37,7 @@ func _run() -> void:
 				and story.battle.charges[support.slot] == 0 and support.disabled
 				and story.battle.question == question and story.battle.turns == 3 and PD.player.money == 0,
 				"The starter restores two of ten maximum HP, spends only its charge and leaves the current question and wallet unchanged")
-			await story.capture("starter-heal-restores-two-hp")
+			story.capture("starter-heal-restores-two-hp")
 			await story.answer(false)
 			tests.check(story.battle.player_health == 0 and story.battle.state == Constants.BattleState.DEFEAT,
 				"Two restored HP do not prevent a lethal three-damage mistake at three HP")
@@ -63,7 +63,7 @@ func _run() -> void:
 				and healing.get_global_rect().encloses(healing.formula.get_global_rect())
 				and healing.get_global_rect().encloses(healing.description.get_global_rect()),
 				"The shop clearly shows only the healing percentage and offers assignment without a price or trophy requirement")
-			await story.capture("starter-heal-details")
+			story.capture("starter-heal-details")
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal") and PD.player.money == 0,
 				"An existing player can equip the starter heal without paying or replaying a lesson")
@@ -86,13 +86,13 @@ func _run() -> void:
 				and result.reward.artwork.texture == reward.icon_texture and result.reward.artwork.material == null
 				and PD.campaign.is_content_unlocked(reward) and not PD.campaign.owned_skill_ids.has(reward.id),
 				"Gold reveals the new support and its own illustration without granting free ownership")
-			await story.capture("forest-support-reward")
+			story.capture("forest-support-reward")
 			await story.return_to_map()
 			await story.select_level("forest_adjectives")
 			var preview: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
 			tests.check(preview.reward_name.text == reward.display_name and preview.artwork.texture == reward.icon_texture,
 				"The completed lesson previews the same new support reward on the map")
-			await story.capture("forest-support-map")
+			story.capture("forest-support-map")
 			await story.click(story.map_ui.level_card.close_button)
 			var loadout: SkillLoadout = await story.open_skill_shop("support")
 			await story.select_skill(loadout, reward.display_name)
@@ -103,7 +103,7 @@ func _run() -> void:
 				and shield.get_global_rect().encloses(shield.formula.get_global_rect())
 				and shield.get_global_rect().encloses(shield.description.get_global_rect()),
 				"The unlocked shield presents a readable HP capacity, its own art and a real purchase price")
-			await story.capture("forest-ward-details")
+			story.capture("forest-ward-details")
 			var money: int = PD.player.money
 			await story.apply_skill(loadout)
 			tests.check(PD.player.money == money - reward.price and PD.campaign.owned_skill_ids.has(reward.id)
@@ -130,7 +130,7 @@ func _run() -> void:
 				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("ultimate").skill.id)
 				and card.is_visible_in_tree() and card.disabled and attack.is_visible_in_tree() and attack.disabled,
 				"The new panda receives and equips one attack and one ultimate for free, with both uncharged cards visible")
-			await story.capture("free-starter-skill-cards")
+			story.capture("free-starter-skill-cards")
 			for answer: int in 3:
 				await story.answer()
 			tests.check(not attack.disabled and card.disabled and story.battle.enemy_health.slice(0, 3) == [35, 50, 50],
@@ -153,7 +153,7 @@ func _run() -> void:
 			tests.check(state.player.statuses.is_empty() and state.enemies.slice(0, 3).all(
 				func(enemy: BattleCombatantState) -> bool: return enemy.statuses.is_empty()),
 				"The simple starter adds no bleeding, poison, buffs or other status effects")
-			await story.capture("free-starter-ultimate")
+			story.capture("free-starter-ultimate")
 		)
 
 		await tests.it("uses an owned attack chosen in the shop in the next battle", func() -> void:
@@ -208,7 +208,7 @@ func _run() -> void:
 			await story.select_skill(loadout, discharge.display_name)
 			tests.check(not loadout.skill_action.disabled and not PD.campaign.owned_skill_ids.has(discharge.id),
 				"The Assembly Shop trophy opens the purchase without granting the card")
-			await story.capture("robot-chain-discharge-available")
+			story.capture("robot-chain-discharge-available")
 			var balance: int = PD.player.money
 			await story.apply_skill(loadout)
 			tests.check(PD.player.money == balance - discharge.price and PD.campaign.owned_skill_ids.has(discharge.id)
@@ -291,7 +291,7 @@ func _run() -> void:
 					and is_equal_approx(rig.artwork.scale.y * rig.artwork.texture.get_height(), heights[form])
 					and is_equal_approx(rig.artwork.position.y, -heights[form]),
 					"Real charged summon playback presents form %d at its fixed height and unchanged ground" % (form + 1))
-				await story.capture("cthulhu-form-%d" % (form + 1))
+				story.capture("cthulhu-form-%d" % (form + 1))
 			tests.check(story.battle.pet.data.id == summon.pet.upgrades[1].id
 				and story.battle.simulation.snapshot().enemies[0].modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 4,
 				"The evolved pet performs its real whisper and leaves the paid four-hit magical exposure on the enemy")

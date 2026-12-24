@@ -1,5 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/time_library/staff.png" id="ref_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="ref_particle_texture_1"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 
 [resource]
@@ -10,12 +12,12 @@ description = "Голубой песок в навершии светится, �
 rarity = 5
 archetypes = Array[int]([3, 4])
 slot = 1
-texture_path = "res://assets/images/items/time_library/staff.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(-15.8, -76.9)
 item_scale = Vector2(1, 1)
 rotation_degrees = -12.86
 growth_stat = 2
-particle_texture_path = "res://assets/battle/effects/particles/arcane_spark.png"
+particle_texture = ExtResource("ref_particle_texture_1")
 particle_spread = Rect2(0.40, 0.125, 0.26, 0.16)
 health_bonus = 8
 magic_bonus = 24

@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/lab_gaps.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/lab/containment_cap.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_gaps.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Lab.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "lab_gaps"
 display_name = "Лаборатория: знакомые сочетания"
 description = "Описывай лабораторные вещи короткими английскими сочетаниями."
-battle_path = "res://game_data/battle/levels/lab_gaps.tres"
-battle_music_path = "res://assets/audio/music/Lab.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 topic = ExtResource("topic")
-reward_id = "lab_containment_cap"
-reward_path = "res://game_data/item/lab/containment_cap.tres"
+reward = ExtResource("ref_reward_1")

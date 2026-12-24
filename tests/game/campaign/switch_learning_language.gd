@@ -96,10 +96,10 @@ func _run() -> void:
 			var english: Dictionary = {"player": PD.player.serialize(), "campaign": PD.campaign.serialize()}
 			await _choose_language("ka", true)
 			tests.check(PD.learning_language == "ka" and PD.player.question_progress.is_empty()
-				and PD.player.money == GamePlayerState.player_template().money and PD.player.equipment_slot("hand").item_id.is_empty()
+				and PD.player.money == DR.data.player.money and PD.player.equipment_slot("hand").item_id.is_empty()
 				and PD.campaign.level_state("forest_nouns") == Constants.LevelState.UNLOCKED,
 				"Choosing Georgian loads a fresh panda and learning history instead of borrowing the English progression")
-			tests.check(is_same(PD.campaign.zones[0], DR.campaign_template().zones[0])
+			tests.check(is_same(PD.campaign.zones[0], DR.data.campaign.zones[0])
 				and PD.campaign.learning_topic(DR.level_by_id("forest_nouns")).tags.has(Constants.LearningTag.GEORGIAN),
 				"The new course uses the same authored island with its Georgian learning topic")
 			await story.play_level("forest_nouns")
@@ -112,7 +112,7 @@ func _run() -> void:
 					and font.has_char("ა".unicode_at(0)) and font.has_char("ჰ".unicode_at(0)),
 					"Georgian answer controls use the selected course's font with Georgian glyphs")
 			var practiced_topic_id: String = story.battle.question_topic().id
-			await story.capture("georgian-battle")
+			story.capture("georgian-battle")
 			await story.click(story.battle.menu_button)
 			var pause: PauseDialog = story.battle.dialog_manager.current_dialog as PauseDialog
 			tests.check(not pause.language_button.is_visible_in_tree(),
@@ -145,7 +145,7 @@ func _run() -> void:
 				english_row_visible = english_row_visible or row.topic_id == "forest_nouns"
 			tests.check(practiced_row != null and practiced_row.answers.text == "1 из 1 (100%)" and not english_row_visible,
 				"The codex shows the Georgian lesson and its answer history, not the English version of the same lesson")
-			await story.capture("georgian-codex")
+			story.capture("georgian-codex")
 			await story.click(codex.get_node("%CloseButton") as Button)
 			var georgian: Dictionary = {"player": PD.player.serialize(), "campaign": PD.campaign.serialize()}
 			await _choose_language("en")
@@ -174,7 +174,7 @@ func _run() -> void:
 		await tests.it("unlocks the next Georgian island after its first boss", func() -> void:
 			var prepared: Dictionary = PD.serialize()
 			prepared.learning_language = "ka"
-			for level: CampaignLevelData in DR.campaign_template().zones[0].levels:
+			for level: CampaignLevelData in DR.data.campaign.zones[0].levels:
 				if not level.is_boss:
 					prepared.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			prepared.campaign.last_level_id = "forest_boss"
@@ -196,7 +196,7 @@ func _run() -> void:
 			tests.check(story.battle.question_topic().tags.has(Constants.LearningTag.GEORGIAN)
 				and story.battle.question_topic().id != DR.level_by_id("robots_nouns").topic.id,
 				"The newly revealed island starts its own Georgian lesson, not English source content")
-			await story.capture("georgian-second-island")
+			story.capture("georgian-second-island")
 		)
 
 		await tests.it("practices familiar Georgian words where the English course teaches arithmetic", func() -> void:
@@ -223,7 +223,7 @@ func _run() -> void:
 				and story.map_ui.level_card.play_button.is_visible_in_tree()
 				and story.marker(lesson.id).accessibility_name == practice.title,
 				"The same map encounter presents Georgian language practice with its own title and description")
-			await story.capture("georgian-word-practice-card")
+			story.capture("georgian-word-practice-card")
 			await story.play_selected()
 			var question_id: String = story.battle.question.id
 			tests.check(story.battle.question_topic() == practice
@@ -231,7 +231,7 @@ func _run() -> void:
 				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == story.battle.question.correct_answer
 				and story.battle.question.correct_answer.split(" ", false).size() == 1,
 				"The first island repeats one Georgian word at a time rather than introducing a phrase or number")
-			await story.capture("georgian-word-practice-battle")
+			story.capture("georgian-word-practice-battle")
 			await story.answer()
 			tests.check(PD.player.question_progress[question_id].correct_count == 1
 				and PD.player.topic_last_practiced_at.has(practice.id)
@@ -253,13 +253,13 @@ func _run() -> void:
 			tests.check(story.battle.question_topic() == lesson.topic
 				and story.battle.question.correct_answer.is_valid_int(),
 				"Starting the English lesson still presents its numeric answer")
-			await story.capture("english-arithmetic-battle")
+			story.capture("english-arithmetic-battle")
 		)
 
 		await tests.it("plays the final island in Georgian and records its learning history", func() -> void:
 			var prepared: Dictionary = PD.serialize()
 			prepared.learning_language = "ka"
-			for level: CampaignLevelData in DR.campaign_template().all_levels():
+			for level: CampaignLevelData in DR.data.campaign.all_levels():
 				if level.id != "computer_quiz":
 					prepared.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			prepared.campaign.last_level_id = "computer_quiz"
@@ -273,7 +273,7 @@ func _run() -> void:
 				and story.battle_ui.prompt_label.text == story.battle.question.text
 				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == story.battle.question.correct_answer,
 				"The final island presents a Russian question with playable Georgian answers")
-			await story.capture("georgian-final-island")
+			story.capture("georgian-final-island")
 			await story.answer()
 			tests.check(PD.player.question_progress[question_id].correct_count == 1
 				and PD.player.topic_last_practiced_at.has(topic_id)
@@ -297,7 +297,7 @@ func _run() -> void:
 					and dialog.feedback.kind == UIAlert.Kind.ERROR
 					and dialog.buttons["en"].button_pressed and get_tree().paused,
 					"A write failure keeps the original slot, selected button and file intact and explains the failure")
-				await story.capture("language-switch-save-failed")
+				story.capture("language-switch-save-failed")
 				await story.click(dialog.back_button)
 				if not await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is PauseDialog,
 					"The failed switch can return to settings"):
@@ -340,7 +340,7 @@ func _open_language(capture_menu: bool = false) -> LearningLanguageDialog:
 		and pause.language_button.get_global_rect().end.y < pause.saves_button.get_global_rect().position.y,
 		"The settings keep a reachable language entry before import and export")
 	if capture_menu:
-		await story.capture("learning-language-settings")
+		story.capture("learning-language-settings")
 	await story.click(pause.language_button)
 	var dialog: LearningLanguageDialog = story.map.dialog_manager.current_dialog as LearningLanguageDialog
 	if not tests.check(dialog != null and get_tree().paused, "The language entry opens its own paused selection menu"):
@@ -354,5 +354,5 @@ func _open_language(capture_menu: bool = false) -> LearningLanguageDialog:
 			and option.selected_mark.is_visible_in_tree() == option.button_pressed,
 			"Each language offers a readable name and an unambiguous current selection")
 	if capture_menu:
-		await story.capture("learning-language-choices")
+		story.capture("learning-language-choices")
 	return dialog

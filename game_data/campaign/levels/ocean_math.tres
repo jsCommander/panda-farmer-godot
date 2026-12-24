@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://bxqgmhkcyxgrq"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/ocean_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/shell_helmet.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Ocean.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Сундуки сокровищ"
 description = "Закрепляем сложение и вычитание в пределах двадцати на простых примерах в одно действие."
-battle_path = "res://game_data/battle/levels/ocean_math.tres"
-battle_music_path = "res://assets/audio/music/Ocean.ogg"
-reward_id = "ocean_shell_helmet"
-reward_path = "res://game_data/item/ocean/shell_helmet.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "ocean_math"

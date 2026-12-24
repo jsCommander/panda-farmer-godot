@@ -73,7 +73,7 @@ def purchase_points(content: Content) -> int:
     if content.schema == "item_data.gd":
         return stat_points(content)
     total = effect_points(content.entries("effects"))
-    pet = content.at_path("pet_path")
+    pet = content.one("pet")
     if pet is not None:
         forms = pet.entries("actor") + pet.entries("upgrades")
         action_cost = max(effect_points(action.entries("effects")) for form in forms for action in form.entries("skills"))
@@ -112,7 +112,7 @@ class BalanceTest(unittest.TestCase):
             with self.subTest(skill=str(skill.resource.path.relative_to(ROOT))):
                 rarity = skill.value("rarity")
                 self.assertLessEqual(purchase_points(skill), constant(table)[rarity], skill.identity)
-                pet = skill.at_path("pet_path")
+                pet = skill.one("pet")
                 if pet is not None:
                     forms = pet.entries("actor") + pet.entries("upgrades")
                     for form, percentage in zip(forms, constant("PET_FORM_STAT_PERCENTAGES"), strict=True):
@@ -139,7 +139,7 @@ class BalanceTest(unittest.TestCase):
             early_categories: set[int] = set()
             with self.subTest(zone=zone.identity):
                 for level in zone.entries("levels"):
-                    reward = level.at_path("reward_path")
+                    reward = level.one("reward")
                     if reward is None:
                         continue
                     self.assertNotIn(reward.identity, rewarded, f"Duplicate reward in {level.identity}")
@@ -199,7 +199,7 @@ class BalanceTest(unittest.TestCase):
                 levels = zone.entries("levels")
                 lessons = [level_income(level) for level in levels if not level.value("is_boss", False)]
                 bosses = [level_income(level) for level in levels if level.value("is_boss", False)]
-                rewards = [reward for level in levels if (reward := level.at_path("reward_path")) is not None]
+                rewards = [reward for level in levels if (reward := level.one("reward")) is not None]
                 prices = [purchase_points(reward) for reward in rewards]
                 income, cost = sum(lessons) + sum(bosses), sum(prices)
                 self.assertGreaterEqual(income * 100, cost * 70, f"income={income}, rewards={cost}")

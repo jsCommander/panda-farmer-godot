@@ -1,5 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 [ext_resource type="Script" path="res://levels/base_level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_pause/ui_dialog_pause.tscn" id="pause_scene"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_dev_console/ui_dialog_dev_console.tscn" id="dev_console_scene"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.tscn" id="save_transfer_scene"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_session_logs/ui_dialog_session_logs.tscn" id="session_logs_scene"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_learning_language/ui_dialog_learning_language.tscn" id="learning_language_scene"]
 
 [node name="BaseLevel" type="Node2D"]
 script = ExtResource("1")
+pause_scene = ExtResource("pause_scene")
+dev_console_scene = ExtResource("dev_console_scene")
+save_transfer_scene = ExtResource("save_transfer_scene")
+session_logs_scene = ExtResource("session_logs_scene")
+learning_language_scene = ExtResource("learning_language_scene")

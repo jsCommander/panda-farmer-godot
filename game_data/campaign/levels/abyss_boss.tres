@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/abyss_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/acid.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Abyss.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "abyss_boss"
 display_name = "Хозяин Бездны"
 description = "Удильщик раскрывает кислотные плавники. Повторение шести тем острова."
-battle_path = "res://game_data/battle/levels/abyss_boss.tres"
-battle_music_path = "res://assets/audio/music/Abyss.ogg"
-reward_id = "abyss_acid"
-reward_path = "res://game_data/skill/abyss/acid.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 is_boss = true

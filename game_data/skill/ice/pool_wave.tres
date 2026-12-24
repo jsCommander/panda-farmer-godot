@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/pool_wave.tres" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ice/pool_wave.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/aurora_wave_2.tres" id="weakness"]
 
 [resource]
@@ -10,10 +13,10 @@ script = ExtResource("data")
 id = "ice_pool_wave"
 display_name = "Ледяная волна"
 description = "Батина бомбочка окатывает панду и питомца ледяной водой и ослабляет их магическую защиту."
-icon_texture_path = "res://assets/battle/icons/skills/cards/ice/pool_wave.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.39, 0.78, 0.94, 1)
 effects = Array[ExtResource("effect")]([ExtResource("wave"), ExtResource("weakness")])
 ranged = true
 effect_type = 4
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/ice_shard.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")

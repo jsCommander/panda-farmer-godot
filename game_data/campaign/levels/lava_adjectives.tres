@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/lava_adjectives.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_adjectives.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Lava.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
@@ -9,7 +12,6 @@ id = "lava_adjectives"
 display_name = "Жарко и твёрдо"
 description = "Описываем камни и пепел: твёрдый, мягкий, сухой и мокрый."
 topic = ExtResource("topic")
-battle_path = "res://game_data/battle/levels/lava_adjectives.tres"
-battle_music_path = "res://assets/audio/music/Lava.ogg"
-reward_id = "lava_ash_vortex"
-reward_path = "res://game_data/skill/lava/ash_vortex.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")

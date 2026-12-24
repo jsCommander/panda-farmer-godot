@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://fxihr2cklt5m"]
 
+[ext_resource type="Resource" path="res://game_data/battle/levels/robots_boss.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/repair_swarm.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Robots.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 display_name = "Главный сборщик"
 description = "Главный сборщик усиливает реактор в трёх формах. В каждой форме ему помогают роботы фабрики."
-battle_path = "res://game_data/battle/levels/robots_boss.tres"
-battle_music_path = "res://assets/audio/music/Robots.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 is_boss = true
-reward_id = "common_party_heal"
-reward_path = "res://game_data/skill/robots/repair_swarm.tres"
+reward = ExtResource("ref_reward_1")
 id = "robots_boss"

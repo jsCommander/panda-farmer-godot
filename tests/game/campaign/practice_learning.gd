@@ -122,11 +122,11 @@ func _run() -> void:
 			tests.check(ordinary.level_gains.is_visible_in_tree() and ordinary.level_gains.entries.get_child_count() == 2,
 				"Victory shows experience for equipment and the used card")
 			var without_gold: Dictionary = SD.read_progress_file(path)
-			var reloaded: PlayerData = GamePlayerState.player_template().create_state()
-			var restored_campaign: CampaignData = DR.campaign_template().create_state()
+			var reloaded: PlayerData = DR.data.player.create_state()
+			var restored_campaign: CampaignData = DR.data.campaign.create_state()
 			restored_campaign.learning_course = PD.campaign.learning_course
-			restored_campaign.restore(without_gold.campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
-			reloaded.restore(without_gold.player, restored_campaign, DR.item_paths(), DR.skill_paths())
+			restored_campaign.restore(without_gold.campaign, DR.data.items, DR.data.skills, reloaded, DR.enemy_ids())
+			reloaded.restore(without_gold.player, restored_campaign, DR.data.items, DR.data.skills)
 			tests.check(restored_campaign.level_state(hall_id) == Constants.LevelState.COMPLETED
 				and reloaded.equipment_experience.get(item.id, 0) == 10 and reloaded.equipment_level(item.id) == 2,
 				"Winning the hall saves exactly one equipment XP across both enemy defeats and levels the item")
@@ -205,16 +205,16 @@ func _run() -> void:
 				return
 			var remaining: SkillData = solar if planned == lunar else lunar
 			var saved_before: Dictionary = SD.read_progress_file(path)
-			var reloaded: PlayerData = GamePlayerState.player_template().create_state()
-			var restored_campaign: CampaignData = DR.campaign_template().create_state()
+			var reloaded: PlayerData = DR.data.player.create_state()
+			var restored_campaign: CampaignData = DR.data.campaign.create_state()
 			restored_campaign.learning_course = PD.campaign.learning_course
-			restored_campaign.restore(saved_before.campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
+			restored_campaign.restore(saved_before.campaign, DR.data.items, DR.data.skills, reloaded, DR.enemy_ids())
 			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == planned
 				and restored_campaign.library_boss_ids() == first_bosses and not unlocked_skills_before.has(planned.id),
 				"The cycle's locked reward is already fixed in the saved profile before combat")
 			var legacy_campaign: Dictionary = saved_before.campaign.duplicate(true)
 			legacy_campaign.erase("time_library")
-			restored_campaign.restore(legacy_campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids(),
+			restored_campaign.restore(legacy_campaign, DR.data.items, DR.data.skills, reloaded, DR.enemy_ids(),
 				{"difficulty": 10, "bosses": first_bosses, "keeper_reward_id": planned.id,
 					"cleared": first_bosses, "gold": first_bosses})
 			tests.check(restored_campaign.level_state(CampaignData.LIBRARY_KEEPER_ID) == Constants.LevelState.UNLOCKED
@@ -227,7 +227,7 @@ func _run() -> void:
 			tests.check(hidden_reward.artwork.material == LevelReward.CONCEALED
 				and hidden_reward.artwork.texture == planned.icon_texture and hidden_reward.reward_name.text == planned.display_name,
 				"The Keeper previews a silhouette and name like other campaign rewards")
-			await story.capture("time-library-hidden-reward")
+			story.capture("time-library-hidden-reward")
 			await story.play_selected()
 			var battle: BattleLevel = story.battle
 			if not is_instance_valid(battle):
@@ -329,8 +329,8 @@ func _run() -> void:
 				and PD.campaign.library_boss_ids().any(
 				func(id: String) -> bool: return not first_bosses.has(id)), "Rewind resets the island and changes its boss roster")
 			var reloaded_save: Dictionary = SaveMigration.migrate_save(saved, reloaded, restored_campaign,
-				DR.skill_paths(), DR.item_paths(), DR.enemy_ids())
-			restored_campaign.restore(reloaded_save.campaign, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
+				DR.data.skills, DR.data.items, DR.enemy_ids())
+			restored_campaign.restore(reloaded_save.campaign, DR.data.items, DR.data.skills, reloaded, DR.enemy_ids())
 			tests.check(restored_campaign.is_content_unlocked(planned) and not restored_campaign.is_content_unlocked(remaining)
 				and restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == remaining,
 				"The earned unlock survives reload and the next cycle offers the remaining reward")
@@ -366,13 +366,13 @@ func _run() -> void:
 			if not tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled,
 					"The revealed pet has a purchase button in the shop"):
 				return
-			await story.capture("time-library-revealed-pet-shop")
+			story.capture("time-library-revealed-pet-shop")
 			await story.apply_skill(loadout)
 			tests.check(PD.campaign.owned_skill_ids.has(planned.id) and PD.player.is_skill_equipped(planned.id)
 				and PD.player.money == balance_before - planned.price, "Buying the unlocked pet equips it at its normal price")
 			var completed_collection: Dictionary = saved.campaign.duplicate(true)
 			completed_collection.unlocked_skill_ids.append(remaining.id)
-			restored_campaign.restore(completed_collection, DR.item_paths(), DR.skill_paths(), reloaded, DR.enemy_ids())
+			restored_campaign.restore(completed_collection, DR.data.items, DR.data.skills, reloaded, DR.enemy_ids())
 			tests.check(restored_campaign.level_by_id(CampaignData.LIBRARY_KEEPER_ID).reward == null
 				and restored_campaign.serialize().time_library.keeper_reward_id.is_empty(),
 				"The Keeper has no repeat reward once the whole collection is unlocked")
@@ -421,7 +421,7 @@ func _run() -> void:
 				"A mistake keeps the same question and options for another attempt without revealing the answer")
 			tests.check(story.battle_ui.prompt_label.tooltip_text.is_empty(),
 				"The active question does not cover the battlefield with a learning-history hover popup")
-			await story.capture("learning-retry")
+			story.capture("learning-retry")
 			await story.answer()
 			local = story.battle.get_learning_progress()
 			tests.check(story.battle.question != question and local.question_progress[question.id].shown_count == 1
@@ -453,7 +453,7 @@ func _run() -> void:
 				and not SD.read_progress_file(path).campaign.has("current_zone_id"),
 				"Fixed topic assignments require no next-topic or current-zone fields in the save")
 			var restored: PlayerData = PlayerData.new()
-			restored.restore(SD.read_progress_file(path).player, PD.campaign, DR.item_paths(), DR.skill_paths())
+			restored.restore(SD.read_progress_file(path).player, PD.campaign, DR.data.items, DR.data.skills)
 			tests.check(restored.serialize().question_progress == PD.player.serialize().question_progress
 				and restored.topic_last_practiced_at == PD.player.topic_last_practiced_at,
 				"The saved final history restores with exactly the same counters and practice dates")
@@ -535,7 +535,7 @@ func _run() -> void:
 			for button: Button in story.battle_ui.answers.buttons:
 				tests.check(button.text.split(" ", false).size() == 1,
 					"The first English island asks for one word, not a combination containing unknown words")
-			await story.capture("english-individual-words")
+			story.capture("english-individual-words")
 			await story.answer()
 			await story.return_to_map()
 			await story.select_level("robots_gaps")
@@ -543,12 +543,12 @@ func _run() -> void:
 			tests.check(story.map_ui.level_card.level_title.text == topic.title
 				and story.map_ui.level_card.learning_summary.text == topic.description,
 				"The combination lesson's card describes its actual learning task")
-			await story.capture("english-familiar-combinations-card")
+			story.capture("english-familiar-combinations-card")
 			await story.play_selected()
 			for button: Button in story.battle_ui.answers.buttons:
 				tests.check(button.text.split(" ", false).size() == 2,
 					"The later English lesson combines a familiar adjective and noun")
-			await story.capture("english-familiar-combinations")
+			story.capture("english-familiar-combinations")
 			await story.answer()
 			tests.check(PD.campaign.level_state("robots_gaps") == Constants.LevelState.GOLD,
 				"The real combination answer completes the lesson and preserves its normal trophy progression")
@@ -570,7 +570,7 @@ func _run() -> void:
 			tests.check(_card_tags() == PackedStringArray(["Существительные"]),
 				"The prepared noun topic has separate subject and part-of-speech badges")
 			tests.check(card.best_result.value == Constants.LevelState.COMPLETED, "Learning history does not turn an ordinary completion into a trophy")
-			await story.capture("learning-topic-progress")
+			story.capture("learning-topic-progress")
 			await story.click(card.close_button)
 			await story.select_level("forest_adjectives")
 			var adjectives: LearningTopic = DR.level_by_id("forest_adjectives").topic
@@ -579,7 +579,7 @@ func _run() -> void:
 			tests.check(_card_tags() == PackedStringArray(["Прилагательные"]),
 				"The adjective level shows adjective badges rather than the previous noun topic's badges")
 			_check_card_layout()
-			await story.capture("learning-topic-card")
+			story.capture("learning-topic-card")
 			story.refresh_player()
 			await story.frames()
 			tests.check(_card_topic() == adjectives.title,
@@ -712,10 +712,10 @@ func _run() -> void:
 				"The codex includes only assigned level topics, not library variants or a separate boss topic")
 			var scroll: ScrollContainer = codex.get_node("%TopicsScroll") as ScrollContainer
 			tests.check(scroll.get_v_scroll_bar().max_value > scroll.size.y, "The full topics catalog remains vertically scrollable")
-			await story.capture("learning-codex-topics")
+			story.capture("learning-codex-topics")
 			await _select_tab(tabs, 0)
 			tests.check((codex.get_node("%EnemyName") as Label).text == "???", "Switching tabs preserves enemy discovery concealment")
-			await story.capture("learning-codex-enemies")
+			story.capture("learning-codex-enemies")
 			await story.click(codex.get_node("%CloseButton") as Button)
 			tests.check(not story.map.dialog_manager.is_open and not get_tree().paused and PD.serialize() == before,
 				"Browsing both codex tabs changes no learning or campaign state and returns control to the map")
@@ -734,7 +734,7 @@ func _run() -> void:
 				and story.map_ui.level_card.learning_summary.text.contains("Случайные вопросы из всех тем этой зоны"),
 				"The boss card explains a random review of its zone, not a separate boss topic")
 			_check_card_layout()
-			await story.capture("learning-boss-card")
+			story.capture("learning-boss-card")
 			await story.play_selected()
 			var expected: Dictionary[LearningQuestion, LearningTopic] = {}
 			for level: CampaignLevelData in forest.levels:
@@ -768,7 +768,7 @@ func _run() -> void:
 			await story.battle_idle()
 			tests.check(story.battle.question_pool == pool,
 				"Restarting a boss rebuilds the same ready question pool")
-			await story.capture("learning-boss-question")
+			story.capture("learning-boss-question")
 		)
 
 		await tests.it("replays a learned lesson using its own topic", func() -> void:
@@ -792,7 +792,7 @@ func _run() -> void:
 			tests.check(_card_topic() == assigned.title
 				and story.map_ui.level_card.learning_summary.text == assigned.description,
 				"Even when all local topics are learned, the card keeps the selected level's own topic")
-			await story.capture("learning-fixed-topic-replay")
+			story.capture("learning-fixed-topic-replay")
 			await story.play_selected()
 			for index: int in 6:
 				tests.check(story.battle.question_topic() == assigned and assigned.questions.has(story.battle.question),
@@ -806,7 +806,7 @@ func _run() -> void:
 			var level_id: String = "lab_math"
 			var prompt: String = "В девяти наборах по 7 карточек безопасности. Сколько карточек всего?"
 			var product: String = "63"
-			for previous: CampaignLevelData in DR.campaign_template().all_levels():
+			for previous: CampaignLevelData in DR.data.campaign.all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
@@ -837,7 +837,7 @@ func _run() -> void:
 				tests.check(button.text.is_valid_int() and answers.get_global_rect().encloses(button.get_global_rect()),
 					"Numeric options above twenty fit the actual answer controls")
 			tests.check(distinct.size() == 3, "The word problem offers three different numeric options")
-			await story.capture("word-problem-numeric-answers")
+			story.capture("word-problem-numeric-answers")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY,
 				"The displayed correct numeric answer is accepted through its real control")
@@ -847,7 +847,7 @@ func _run() -> void:
 			var level_id: String = "lab_gaps"
 			var question_id: String = "lab_gaps_teacher"
 			var prompt: String = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
-			for previous: CampaignLevelData in DR.campaign_template().all_levels():
+			for previous: CampaignLevelData in DR.data.campaign.all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
@@ -872,7 +872,7 @@ func _run() -> void:
 			tests.check(story.battle_ui.prompt_label.get_line_count() > 1
 				and story.battle_ui.prompt_label.get_visible_line_count() == story.battle_ui.prompt_label.get_line_count(),
 				"The longer Russian context wraps without hiding any lines")
-			await story.capture("russian-context-english-answers")
+			story.capture("russian-context-english-answers")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
 				and PD.player.question_progress[question_id].correct_count == 1,
@@ -884,7 +884,7 @@ func _run() -> void:
 			var question_id: String = "lab_quiz_radiation_protection"
 			var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
 			var answer: String = "No"
-			for previous: CampaignLevelData in DR.campaign_template().all_levels():
+			for previous: CampaignLevelData in DR.data.campaign.all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
@@ -909,7 +909,7 @@ func _run() -> void:
 					"Every displayed quiz option is English and stays within the answer controls")
 			tests.check(story.battle_ui.answers.buttons[story.battle.correct_slot].text == answer,
 				"The concise English safety answer appears on the real correct-answer control")
-			await story.capture("russian-quiz-english-answers")
+			story.capture("russian-quiz-english-answers")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
 				and PD.player.question_progress[question_id].correct_count == 1,

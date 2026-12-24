@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cfkg3rotpkh1c"]
 
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/forest_math.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/forest/shepherd_hood.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Forest.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Лесные запасы"
 description = "Помоги собрать запасы: складываем и вычитаем в пределах десяти."
-battle_path = "res://game_data/battle/levels/forest_math.tres"
-battle_music_path = "res://assets/audio/music/Forest.ogg"
-reward_id = "shepherd_hood"
-reward_path = "res://game_data/item/forest/shepherd_hood.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "forest_math"

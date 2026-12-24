@@ -1,0 +1,1048 @@
+[gd_resource type="Resource" script_class="RegistryData" format=3]
+
+[ext_resource type="Script" path="res://game_data/registry/registry_data.gd" id="registry"]
+[ext_resource type="Resource" path="res://game_data/item/abyss/cap.tres" id="items_abyss_cap"]
+[ext_resource type="Resource" path="res://game_data/item/abyss/probe.tres" id="items_abyss_probe"]
+[ext_resource type="Resource" path="res://game_data/item/computer/bus_blade.tres" id="items_computer_bus_blade"]
+[ext_resource type="Resource" path="res://game_data/item/computer/circuit_helmet.tres" id="items_computer_circuit_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/computer/claude_staff.tres" id="items_computer_claude_staff"]
+[ext_resource type="Resource" path="res://game_data/item/computer/cooling_crown.tres" id="items_computer_cooling_crown"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/bone_crown.tres" id="items_demon_zoo_bone_crown"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/fang_cleaver.tres" id="items_demon_zoo_fang_cleaver"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/horned_helmet.tres" id="items_demon_zoo_horned_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/demon_zoo/warden_wand.tres" id="items_demon_zoo_warden_wand"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/amber_crown.tres" id="items_dinosaurs_amber_crown"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/amber_staff.tres" id="items_dinosaurs_amber_staff"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/horn_helmet.tres" id="items_dinosaurs_horn_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/jungle_hood.tres" id="items_dinosaurs_jungle_hood"]
+[ext_resource type="Resource" path="res://game_data/item/district/cassette_radio.tres" id="items_district_cassette_radio"]
+[ext_resource type="Resource" path="res://game_data/item/district/courtyard_bat.tres" id="items_district_courtyard_bat"]
+[ext_resource type="Resource" path="res://game_data/item/district/flat_cap.tres" id="items_district_flat_cap"]
+[ext_resource type="Resource" path="res://game_data/item/district/ushanka.tres" id="items_district_ushanka"]
+[ext_resource type="Resource" path="res://game_data/item/dunes/staff.tres" id="items_dunes_staff"]
+[ext_resource type="Resource" path="res://game_data/item/dunes/turban.tres" id="items_dunes_turban"]
+[ext_resource type="Resource" path="res://game_data/item/forest/rootbreaker.tres" id="items_rootbreaker"]
+[ext_resource type="Resource" path="res://game_data/item/forest/shepherd_hood.tres" id="items_shepherd_hood"]
+[ext_resource type="Resource" path="res://game_data/item/forest/thicket_staff.tres" id="items_thicket_staff"]
+[ext_resource type="Resource" path="res://game_data/item/forge/goggles.tres" id="items_forge_goggles"]
+[ext_resource type="Resource" path="res://game_data/item/forge/hammer.tres" id="items_forge_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/ice/aurora_scepter.tres" id="items_ice_aurora_scepter"]
+[ext_resource type="Resource" path="res://game_data/item/ice/glacier_hammer.tres" id="items_ice_glacier_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/ice/ice_helmet.tres" id="items_ice_ice_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/ice/polar_hood.tres" id="items_ice_polar_hood"]
+[ext_resource type="Resource" path="res://game_data/item/lab/coil_probe.tres" id="items_lab_coil_probe"]
+[ext_resource type="Resource" path="res://game_data/item/lab/containment_cap.tres" id="items_lab_containment_cap"]
+[ext_resource type="Resource" path="res://game_data/item/lab/sample_tongs.tres" id="items_lab_sample_tongs"]
+[ext_resource type="Resource" path="res://game_data/item/lava/basalt_hammer.tres" id="items_lava_basalt_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/lava/lava_wand.tres" id="items_lava_lava_wand"]
+[ext_resource type="Resource" path="res://game_data/item/lava/volcanic_hood.tres" id="items_lava_volcanic_hood"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/bone_helmet.tres" id="items_necropolis_bone_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_keeper_hood.tres" id="items_necropolis_soul_keeper_hood"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_staff.tres" id="items_necropolis_soul_staff"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/spirit_crown.tres" id="items_necropolis_spirit_crown"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/anchor_hammer.tres" id="items_ocean_anchor_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/depths_crown.tres" id="items_ocean_depths_crown"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/shell_helmet.tres" id="items_ocean_shell_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/ocean/summoning_shell.tres" id="items_ocean_summoning_shell"]
+[ext_resource type="Resource" path="res://game_data/item/robots/capacitor_crown.tres" id="items_robots_capacitor_crown"]
+[ext_resource type="Resource" path="res://game_data/item/robots/grounded_helmet.tres" id="items_robots_grounded_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/robots/tesla_coil.tres" id="items_robots_tesla_coil"]
+[ext_resource type="Resource" path="res://game_data/item/space/meteor_hammer.tres" id="items_space_meteor_hammer"]
+[ext_resource type="Resource" path="res://game_data/item/space/navigator_helmet.tres" id="items_space_navigator_helmet"]
+[ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="items_space_stellar_staff"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/cowl.tres" id="items_library_cowl"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/crown.tres" id="items_library_crown"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/greatsword.tres" id="items_library_scythe"]
+[ext_resource type="Resource" path="res://game_data/item/time_library/staff.tres" id="items_library_staff"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/acid.tres" id="skills_abyss_acid"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/barb.tres" id="skills_abyss_barb"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/ink_volley.tres" id="skills_abyss_ink_volley"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/lantern.tres" id="skills_abyss_lantern"]
+[ext_resource type="Resource" path="res://game_data/skill/abyss/shell.tres" id="skills_abyss_shell"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="skills_warrior_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/common/basic_ultimate.tres" id="skills_warrior_sweeping_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/backup.tres" id="skills_computer_backup"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/key_strike.tres" id="skills_computer_clock_pulse"]
+[ext_resource type="Resource" path="res://game_data/skill/computer/parallel_burst.tres" id="skills_computer_parallel_burst"]
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/abyss_seal.tres" id="skills_demon_zoo_abyss_seal"]
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/all_seeing_eye.tres" id="skills_demon_zoo_all_seeing_eye"]
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/cthulhu.tres" id="skills_demon_zoo_cthulhu"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/amber_rest.tres" id="skills_dinosaurs_amber_rest"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/primal_roar.tres" id="skills_dinosaurs_primal_roar"]
+[ext_resource type="Resource" path="res://game_data/skill/dinosaurs/tail_sweep.tres" id="skills_dinosaurs_tail_sweep"]
+[ext_resource type="Resource" path="res://game_data/skill/district/bat_swing.tres" id="skills_district_turning_punch"]
+[ext_resource type="Resource" path="res://game_data/skill/district/shoulder_charge.tres" id="skills_district_shoulder_bash"]
+[ext_resource type="Resource" path="res://game_data/skill/district/thermos_tea.tres" id="skills_district_thermos_tea"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/beacon.tres" id="skills_dunes_beacon"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/oasis_mirage.tres" id="skills_dunes_oasis_mirage"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/oasis_sip.tres" id="skills_dunes_oasis_sip"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/thorn_burst.tres" id="skills_dunes_thorn_burst"]
+[ext_resource type="Resource" path="res://game_data/skill/dunes/venom_hook.tres" id="skills_dunes_venom_hook"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/forest_balm.tres" id="skills_common_heal"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/forest_ward.tres" id="skills_forest_ward"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="skills_warrior_power_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/nettle_burst.tres" id="skills_mage_fireball"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/sprout.tres" id="skills_summoner_first_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/thorn_whirlwind.tres" id="skills_warrior_blade_whirlwind"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/firelord.tres" id="skills_forge_firelord"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/forge_heat.tres" id="skills_forge_forge_heat"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/helper.tres" id="skills_forge_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/rivet_strike.tres" id="skills_forge_rivet_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/forge/tempering.tres" id="skills_forge_tempering"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/avalanche.tres" id="skills_ice_avalanche"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/frozen_towel.tres" id="skills_ice_frost_shard"]
+[ext_resource type="Resource" path="res://game_data/skill/ice/neon.tres" id="skills_ice_snow_fox"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/caustic_concentrate.tres" id="skills_lab_caustic_splash"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/emergency_press.tres" id="skills_lab_quarantine"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/piston_strike.tres" id="skills_lab_pressure_burst"]
+[ext_resource type="Resource" path="res://game_data/skill/lab/safety_screen.tres" id="skills_lab_safety_screen"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="skills_lava_ash_vortex"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/coal_helper.tres" id="skills_lava_coal_helper"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/ember_shower.tres" id="skills_lava_ember_tap"]
+[ext_resource type="Resource" path="res://game_data/skill/lava/obsidian_barrier.tres" id="skills_lava_obsidian_barrier"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_splinter.tres" id="skills_poisoner_bone_splinter"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/dark_power.tres" id="skills_summoner_dark_power"]
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/skeleton.tres" id="skills_summoner_skeleton"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/coral_surge.tres" id="skills_mage_coral_surge"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/crab.tres" id="skills_summoner_crab"]
+[ext_resource type="Resource" path="res://game_data/skill/ocean/whirlpool.tres" id="skills_mage_ice_storm"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/chain_discharge.tres" id="skills_robots_chain_discharge"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/charged_strike.tres" id="skills_warrior_armor_piercing_strike"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/repair_swarm.tres" id="skills_common_party_heal"]
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark_bolt.tres" id="skills_mage_spark_bolt"]
+[ext_resource type="Resource" path="res://game_data/skill/space/collapse.tres" id="skills_mage_collapse"]
+[ext_resource type="Resource" path="res://game_data/skill/space/gravity_trap.tres" id="skills_common_frozen_time"]
+[ext_resource type="Resource" path="res://game_data/skill/space/orbital_pulse.tres" id="skills_mage_orbital_pulse"]
+[ext_resource type="Resource" path="res://game_data/skill/space/star_lance.tres" id="skills_mage_starfall"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_bookmark.tres" id="skills_library_bookmark"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_cover.tres" id="skills_library_cover"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_ink.tres" id="skills_library_ink"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_mage_attack.tres" id="skills_library_mage_attack"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_owl.tres" id="skills_library_owl"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_paladin_attack.tres" id="skills_library_paladin_attack"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_seal.tres" id="skills_library_seal"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_seal_break.tres" id="skills_library_seal_break"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_still_second.tres" id="skills_library_still_second"]
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_sweep.tres" id="skills_library_sweep"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_1.tres" id="enemies_abyss_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_2.tres" id="enemies_abyss_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/boss_3.tres" id="enemies_abyss_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/isopod.tres" id="enemies_abyss_isopod"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/jelly.tres" id="enemies_abyss_jelly"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_spider.tres" id="enemies_abyss_sea_spider"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/sea_toad.tres" id="enemies_abyss_sea_toad"]
+[ext_resource type="Resource" path="res://game_data/enemy/abyss/vampire_squid.tres" id="enemies_abyss_vampire_squid"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/dinosaurs_phase_2.tres" id="enemies_dinosaurs_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/dinosaurs_phase_3.tres" id="enemies_dinosaurs_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/district_phase_2.tres" id="enemies_district_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/district_phase_3.tres" id="enemies_district_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/forest_phase_2.tres" id="enemies_forest_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/forest_phase_3.tres" id="enemies_forest_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ice_phase_2.tres" id="enemies_ice_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ice_phase_3.tres" id="enemies_ice_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lab_phase_2.tres" id="enemies_lab_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lab_phase_3.tres" id="enemies_lab_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lava_phase_2.tres" id="enemies_lava_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/lava_phase_3.tres" id="enemies_lava_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/necropolis_phase_2.tres" id="enemies_necropolis_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/necropolis_phase_3.tres" id="enemies_necropolis_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ocean_phase_2.tres" id="enemies_ocean_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/ocean_phase_3.tres" id="enemies_ocean_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/robots_phase_2.tres" id="enemies_robots_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/robots_phase_3.tres" id="enemies_robots_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/space_phase_2.tres" id="enemies_space_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/boss_forms/space_phase_3.tres" id="enemies_space_phase_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/boss_1.tres" id="enemies_computer_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/boss_2.tres" id="enemies_computer_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/boss_3.tres" id="enemies_computer_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/mini_claude_2.tres" id="enemies_computer_mini_claude_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/processor.tres" id="enemies_computer_processor"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/transistor.tres" id="enemies_computer_transistor"]
+[ext_resource type="Resource" path="res://game_data/enemy/computer/vacuum_tube.tres" id="enemies_computer_vacuum_tube"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_1.tres" id="enemies_demon_zoo_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_2.tres" id="enemies_demon_zoo_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/boss_3.tres" id="enemies_demon_zoo_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/cthulhu.tres" id="enemies_demon_zoo_cthulhu"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/mimic.tres" id="enemies_demon_zoo_mimic"]
+[ext_resource type="Resource" path="res://game_data/enemy/demon_zoo/zombie.tres" id="enemies_demon_zoo_zombie"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs/ankylosaurus.tres" id="enemies_dinosaurs_ankylosaurus"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs/raptor.tres" id="enemies_dinosaurs_raptor"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs/shaman.tres" id="enemies_dinosaurs_shaman"]
+[ext_resource type="Resource" path="res://game_data/enemy/dinosaurs_boss.tres" id="enemies_dinosaurs_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/garage_bruiser.tres" id="enemies_district_garage_bruiser"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/gopnik.tres" id="enemies_district_gopnik"]
+[ext_resource type="Resource" path="res://game_data/enemy/district/seed_eater.tres" id="enemies_district_seed_eater"]
+[ext_resource type="Resource" path="res://game_data/enemy/district_boss.tres" id="enemies_district_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/boss_1.tres" id="enemies_dunes_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/boss_2.tres" id="enemies_dunes_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/boss_3.tres" id="enemies_dunes_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/cactus.tres" id="enemies_dunes_cactus"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/scorpion.tres" id="enemies_dunes_scorpion"]
+[ext_resource type="Resource" path="res://game_data/enemy/dunes/wanderer.tres" id="enemies_dunes_wanderer"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_boss.tres" id="enemies_forest_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_goblin.tres" id="enemies_forest_goblin"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="enemies_forest_mushroom_round"]
+[ext_resource type="Resource" path="res://game_data/enemy/forest_stump.tres" id="enemies_forest_stump"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/boss_1.tres" id="enemies_forge_boss_1"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/boss_2.tres" id="enemies_forge_boss_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/boss_3.tres" id="enemies_forge_boss_3"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/firefly.tres" id="enemies_forge_firefly"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/rhino.tres" id="enemies_forge_rhino"]
+[ext_resource type="Resource" path="res://game_data/enemy/forge/stag.tres" id="enemies_forge_stag"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/frost_owl.tres" id="enemies_ice_frost_owl"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/ice_golem.tres" id="enemies_ice_ice_golem"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice/snow_wolf.tres" id="enemies_ice_snow_wolf"]
+[ext_resource type="Resource" path="res://game_data/enemy/ice_boss.tres" id="enemies_ice_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab/eggplant_roll.tres" id="enemies_lab_eggplant_roll"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab/khachapuri.tres" id="enemies_lab_khachapuri"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab/shashlik.tres" id="enemies_lab_shashlik"]
+[ext_resource type="Resource" path="res://game_data/enemy/lab_boss.tres" id="enemies_lab_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava/basalt_guard.tres" id="enemies_lava_basalt_guard"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava/elemental.tres" id="enemies_lava_elemental"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava/flame.tres" id="enemies_lava_flame"]
+[ext_resource type="Resource" path="res://game_data/enemy/lava_boss.tres" id="enemies_lava_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis/apprentice.tres" id="enemies_necropolis_apprentice"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis/bone_guard.tres" id="enemies_necropolis_bone_guard"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis/skeleton.tres" id="enemies_necropolis_skeleton"]
+[ext_resource type="Resource" path="res://game_data/enemy/necropolis_boss.tres" id="enemies_necropolis_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_boss.tres" id="enemies_ocean_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_crab.tres" id="enemies_ocean_crab"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_jelly.tres" id="enemies_ocean_jelly"]
+[ext_resource type="Resource" path="res://game_data/enemy/ocean_puffer.tres" id="enemies_ocean_puffer"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_magnet.tres" id="enemies_robot_magnet"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_roller.tres" id="enemies_robot_roller"]
+[ext_resource type="Resource" path="res://game_data/enemy/robot_worker.tres" id="enemies_robot_worker"]
+[ext_resource type="Resource" path="res://game_data/enemy/robots_boss.tres" id="enemies_robots_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_boss.tres" id="enemies_space_boss"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_crystal.tres" id="enemies_space_crystal"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_meteor.tres" id="enemies_space_meteor"]
+[ext_resource type="Resource" path="res://game_data/enemy/space_rover.tres" id="enemies_space_rover"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/binding.tres" id="enemies_time_library_binding"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper.tres" id="enemies_time_library_keeper"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper_phase_2.tres" id="enemies_time_library_keeper_phase_2"]
+[ext_resource type="Resource" path="res://game_data/enemy/time_library/keeper_phase_3.tres" id="enemies_time_library_keeper_phase_3"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_adjectives.tres" id="topics_abyss_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_gaps.tres" id="topics_abyss_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_math.tres" id="topics_abyss_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_nouns.tres" id="topics_abyss_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_quiz.tres" id="topics_abyss_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/abyss_verbs.tres" id="topics_abyss_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_adjectives.tres" id="topics_computer_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_gaps.tres" id="topics_computer_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_math.tres" id="topics_computer_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_nouns.tres" id="topics_computer_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_quiz.tres" id="topics_computer_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_verbs.tres" id="topics_computer_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_adjectives.tres" id="topics_demon_zoo_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_gaps.tres" id="topics_demon_zoo_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_math.tres" id="topics_demon_zoo_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_nouns.tres" id="topics_demon_zoo_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_quiz.tres" id="topics_demon_zoo_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_verbs.tres" id="topics_demon_zoo_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_adjectives.tres" id="topics_dinosaurs_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_gaps.tres" id="topics_dinosaurs_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_math.tres" id="topics_dinosaurs_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_nouns.tres" id="topics_dinosaurs_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_quiz.tres" id="topics_dinosaurs_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_verbs.tres" id="topics_dinosaurs_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/district_adjectives.tres" id="topics_district_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/district_gaps.tres" id="topics_district_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/district_math.tres" id="topics_district_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/district_nouns.tres" id="topics_district_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/district_quiz.tres" id="topics_district_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/district_verbs.tres" id="topics_district_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_adjectives.tres" id="topics_dunes_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_gaps.tres" id="topics_dunes_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_math.tres" id="topics_dunes_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_nouns.tres" id="topics_dunes_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_quiz.tres" id="topics_dunes_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dunes_verbs.tres" id="topics_dunes_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/en_library_1.tres" id="topics_en_library_1"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/en_library_2.tres" id="topics_en_library_2"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/en_library_3.tres" id="topics_en_library_3"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_adjectives.tres" id="topics_forest_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_gaps.tres" id="topics_forest_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_math.tres" id="topics_forest_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_nouns.tres" id="topics_forest_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_quiz.tres" id="topics_forest_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_verbs.tres" id="topics_forest_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_adjectives.tres" id="topics_forge_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_gaps.tres" id="topics_forge_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_math.tres" id="topics_forge_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_nouns.tres" id="topics_forge_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_quiz.tres" id="topics_forge_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/forge_verbs.tres" id="topics_forge_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_adjectives.tres" id="topics_ice_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_gaps.tres" id="topics_ice_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_math.tres" id="topics_ice_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_nouns.tres" id="topics_ice_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_quiz.tres" id="topics_ice_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_verbs.tres" id="topics_ice_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_adjectives.tres" id="topics_lab_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_gaps.tres" id="topics_lab_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_math.tres" id="topics_lab_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_nouns.tres" id="topics_lab_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_quiz.tres" id="topics_lab_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_verbs.tres" id="topics_lab_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_adjectives.tres" id="topics_lava_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_gaps.tres" id="topics_lava_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_math.tres" id="topics_lava_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_nouns.tres" id="topics_lava_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_quiz.tres" id="topics_lava_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/lava_verbs.tres" id="topics_lava_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_adjectives.tres" id="topics_necropolis_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_gaps.tres" id="topics_necropolis_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_math.tres" id="topics_necropolis_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_nouns.tres" id="topics_necropolis_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_quiz.tres" id="topics_necropolis_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_verbs.tres" id="topics_necropolis_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_adjectives.tres" id="topics_ocean_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_gaps.tres" id="topics_ocean_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_math.tres" id="topics_ocean_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_nouns.tres" id="topics_ocean_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_quiz.tres" id="topics_ocean_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/ocean_verbs.tres" id="topics_ocean_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_adjectives.tres" id="topics_robots_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_gaps.tres" id="topics_robots_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_math.tres" id="topics_robots_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_nouns.tres" id="topics_robots_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_quiz.tres" id="topics_robots_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/robots_verbs.tres" id="topics_robots_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_adjectives.tres" id="topics_space_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_gaps.tres" id="topics_space_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_math.tres" id="topics_space_math"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_nouns.tres" id="topics_space_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_quiz.tres" id="topics_space_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/space_verbs.tres" id="topics_space_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_adjectives.tres" id="topics_ka_abyss_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_gaps.tres" id="topics_ka_abyss_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_nouns.tres" id="topics_ka_abyss_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_phrases.tres" id="topics_ka_abyss_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_quiz.tres" id="topics_ka_abyss_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_abyss_verbs.tres" id="topics_ka_abyss_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_computer_adjectives.tres" id="topics_ka_computer_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_computer_gaps.tres" id="topics_ka_computer_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_computer_nouns.tres" id="topics_ka_computer_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_computer_phrases.tres" id="topics_ka_computer_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_computer_quiz.tres" id="topics_ka_computer_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_computer_verbs.tres" id="topics_ka_computer_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_demon_zoo_adjectives.tres" id="topics_ka_demon_zoo_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_demon_zoo_gaps.tres" id="topics_ka_demon_zoo_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_demon_zoo_nouns.tres" id="topics_ka_demon_zoo_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_demon_zoo_phrases.tres" id="topics_ka_demon_zoo_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_demon_zoo_quiz.tres" id="topics_ka_demon_zoo_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_demon_zoo_verbs.tres" id="topics_ka_demon_zoo_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dinosaurs_adjectives.tres" id="topics_ka_dinosaurs_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dinosaurs_gaps.tres" id="topics_ka_dinosaurs_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dinosaurs_nouns.tres" id="topics_ka_dinosaurs_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dinosaurs_phrases.tres" id="topics_ka_dinosaurs_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dinosaurs_quiz.tres" id="topics_ka_dinosaurs_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dinosaurs_verbs.tres" id="topics_ka_dinosaurs_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_district_adjectives.tres" id="topics_ka_district_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_district_gaps.tres" id="topics_ka_district_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_district_nouns.tres" id="topics_ka_district_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_district_phrases.tres" id="topics_ka_district_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_district_quiz.tres" id="topics_ka_district_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_district_verbs.tres" id="topics_ka_district_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_adjectives.tres" id="topics_ka_dunes_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_gaps.tres" id="topics_ka_dunes_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_nouns.tres" id="topics_ka_dunes_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_phrases.tres" id="topics_ka_dunes_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_quiz.tres" id="topics_ka_dunes_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_dunes_verbs.tres" id="topics_ka_dunes_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forest_adjectives.tres" id="topics_ka_forest_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forest_gaps.tres" id="topics_ka_forest_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forest_nouns.tres" id="topics_ka_forest_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forest_phrases.tres" id="topics_ka_forest_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forest_quiz.tres" id="topics_ka_forest_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forest_verbs.tres" id="topics_ka_forest_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forge_adjectives.tres" id="topics_ka_forge_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forge_gaps.tres" id="topics_ka_forge_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forge_nouns.tres" id="topics_ka_forge_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forge_phrases.tres" id="topics_ka_forge_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forge_quiz.tres" id="topics_ka_forge_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_forge_verbs.tres" id="topics_ka_forge_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ice_adjectives.tres" id="topics_ka_ice_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ice_gaps.tres" id="topics_ka_ice_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ice_nouns.tres" id="topics_ka_ice_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ice_phrases.tres" id="topics_ka_ice_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ice_quiz.tres" id="topics_ka_ice_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ice_verbs.tres" id="topics_ka_ice_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lab_adjectives.tres" id="topics_ka_lab_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lab_gaps.tres" id="topics_ka_lab_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lab_nouns.tres" id="topics_ka_lab_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lab_phrases.tres" id="topics_ka_lab_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lab_quiz.tres" id="topics_ka_lab_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lab_verbs.tres" id="topics_ka_lab_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lava_adjectives.tres" id="topics_ka_lava_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lava_gaps.tres" id="topics_ka_lava_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lava_nouns.tres" id="topics_ka_lava_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lava_phrases.tres" id="topics_ka_lava_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lava_quiz.tres" id="topics_ka_lava_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_lava_verbs.tres" id="topics_ka_lava_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_library_1.tres" id="topics_ka_library_1"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_library_2.tres" id="topics_ka_library_2"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_library_3.tres" id="topics_ka_library_3"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_necropolis_adjectives.tres" id="topics_ka_necropolis_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_necropolis_gaps.tres" id="topics_ka_necropolis_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_necropolis_nouns.tres" id="topics_ka_necropolis_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_necropolis_phrases.tres" id="topics_ka_necropolis_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_necropolis_quiz.tres" id="topics_ka_necropolis_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_necropolis_verbs.tres" id="topics_ka_necropolis_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ocean_adjectives.tres" id="topics_ka_ocean_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ocean_gaps.tres" id="topics_ka_ocean_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ocean_nouns.tres" id="topics_ka_ocean_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ocean_phrases.tres" id="topics_ka_ocean_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ocean_quiz.tres" id="topics_ka_ocean_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_ocean_verbs.tres" id="topics_ka_ocean_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_robots_adjectives.tres" id="topics_ka_robots_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_robots_gaps.tres" id="topics_ka_robots_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_robots_nouns.tres" id="topics_ka_robots_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_robots_phrases.tres" id="topics_ka_robots_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_robots_quiz.tres" id="topics_ka_robots_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_robots_verbs.tres" id="topics_ka_robots_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_space_adjectives.tres" id="topics_ka_space_adjectives"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_space_gaps.tres" id="topics_ka_space_gaps"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_space_nouns.tres" id="topics_ka_space_nouns"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_space_phrases.tres" id="topics_ka_space_phrases"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_space_quiz.tres" id="topics_ka_space_quiz"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/topics/ka_space_verbs.tres" id="topics_ka_space_verbs"]
+[ext_resource type="Resource" path="res://game_data/learning/en/en.tres" id="courses_en"]
+[ext_resource type="Resource" path="res://game_data/learning/ka/ka.tres" id="courses_ka"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_adjectives.tres" id="levels_abyss_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_boss.tres" id="levels_abyss_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_gaps.tres" id="levels_abyss_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_math.tres" id="levels_abyss_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_nouns.tres" id="levels_abyss_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_quiz.tres" id="levels_abyss_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_verbs.tres" id="levels_abyss_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_adjectives.tres" id="levels_computer_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_boss.tres" id="levels_computer_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_gaps.tres" id="levels_computer_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_math.tres" id="levels_computer_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_nouns.tres" id="levels_computer_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_quiz.tres" id="levels_computer_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_verbs.tres" id="levels_computer_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_adjectives.tres" id="levels_demon_zoo_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_boss.tres" id="levels_demon_zoo_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_gaps.tres" id="levels_demon_zoo_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_math.tres" id="levels_demon_zoo_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_nouns.tres" id="levels_demon_zoo_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_quiz.tres" id="levels_demon_zoo_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/demon_zoo_verbs.tres" id="levels_demon_zoo_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_adjectives.tres" id="levels_dinosaurs_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_boss.tres" id="levels_dinosaurs_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_gaps.tres" id="levels_dinosaurs_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_math.tres" id="levels_dinosaurs_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_nouns.tres" id="levels_dinosaurs_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_quiz.tres" id="levels_dinosaurs_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_verbs.tres" id="levels_dinosaurs_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_adjectives.tres" id="levels_district_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_boss.tres" id="levels_district_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_gaps.tres" id="levels_district_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_math.tres" id="levels_district_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_nouns.tres" id="levels_district_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_quiz.tres" id="levels_district_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_verbs.tres" id="levels_district_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_adjectives.tres" id="levels_dunes_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_boss.tres" id="levels_dunes_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_gaps.tres" id="levels_dunes_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_math.tres" id="levels_dunes_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_nouns.tres" id="levels_dunes_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_quiz.tres" id="levels_dunes_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_verbs.tres" id="levels_dunes_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_adjectives.tres" id="levels_forest_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_boss.tres" id="levels_forest_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_gaps.tres" id="levels_forest_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_math.tres" id="levels_forest_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_nouns.tres" id="levels_forest_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_quiz.tres" id="levels_forest_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forest_verbs.tres" id="levels_forest_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_adjectives.tres" id="levels_forge_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_boss.tres" id="levels_forge_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_gaps.tres" id="levels_forge_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_math.tres" id="levels_forge_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_nouns.tres" id="levels_forge_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_quiz.tres" id="levels_forge_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_verbs.tres" id="levels_forge_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_adjectives.tres" id="levels_ice_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_boss.tres" id="levels_ice_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_gaps.tres" id="levels_ice_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_math.tres" id="levels_ice_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_nouns.tres" id="levels_ice_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_quiz.tres" id="levels_ice_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_verbs.tres" id="levels_ice_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_adjectives.tres" id="levels_lab_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_boss.tres" id="levels_lab_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_gaps.tres" id="levels_lab_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_math.tres" id="levels_lab_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_nouns.tres" id="levels_lab_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_quiz.tres" id="levels_lab_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_verbs.tres" id="levels_lab_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_adjectives.tres" id="levels_lava_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_boss.tres" id="levels_lava_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_gaps.tres" id="levels_lava_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_math.tres" id="levels_lava_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_nouns.tres" id="levels_lava_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_quiz.tres" id="levels_lava_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_verbs.tres" id="levels_lava_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_adjectives.tres" id="levels_necropolis_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_boss.tres" id="levels_necropolis_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_gaps.tres" id="levels_necropolis_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_math.tres" id="levels_necropolis_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_nouns.tres" id="levels_necropolis_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_quiz.tres" id="levels_necropolis_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_verbs.tres" id="levels_necropolis_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_adjectives.tres" id="levels_ocean_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_boss.tres" id="levels_ocean_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_gaps.tres" id="levels_ocean_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_math.tres" id="levels_ocean_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_nouns.tres" id="levels_ocean_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_quiz.tres" id="levels_ocean_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_verbs.tres" id="levels_ocean_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_adjectives.tres" id="levels_robots_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_boss.tres" id="levels_robots_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_gaps.tres" id="levels_robots_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_math.tres" id="levels_robots_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_nouns.tres" id="levels_robots_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_quiz.tres" id="levels_robots_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_verbs.tres" id="levels_robots_verbs"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_adjectives.tres" id="levels_space_adjectives"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_boss.tres" id="levels_space_boss"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_gaps.tres" id="levels_space_gaps"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_math.tres" id="levels_space_math"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_nouns.tres" id="levels_space_nouns"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_quiz.tres" id="levels_space_quiz"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/space_verbs.tres" id="levels_space_verbs"]
+[ext_resource type="Resource" path="res://game_data/player/player.tres" id="player"]
+[ext_resource type="Resource" path="res://game_data/campaign/main_campaign.tres" id="campaign"]
+
+[resource]
+script = ExtResource("registry")
+items = {
+"abyss_cap": ExtResource("items_abyss_cap"),
+"abyss_probe": ExtResource("items_abyss_probe"),
+"computer_bus_blade": ExtResource("items_computer_bus_blade"),
+"computer_circuit_helmet": ExtResource("items_computer_circuit_helmet"),
+"computer_claude_staff": ExtResource("items_computer_claude_staff"),
+"computer_cooling_crown": ExtResource("items_computer_cooling_crown"),
+"demon_zoo_bone_crown": ExtResource("items_demon_zoo_bone_crown"),
+"demon_zoo_fang_cleaver": ExtResource("items_demon_zoo_fang_cleaver"),
+"demon_zoo_horned_helmet": ExtResource("items_demon_zoo_horned_helmet"),
+"demon_zoo_warden_wand": ExtResource("items_demon_zoo_warden_wand"),
+"dinosaurs_amber_crown": ExtResource("items_dinosaurs_amber_crown"),
+"dinosaurs_amber_staff": ExtResource("items_dinosaurs_amber_staff"),
+"dinosaurs_horn_helmet": ExtResource("items_dinosaurs_horn_helmet"),
+"dinosaurs_jungle_hood": ExtResource("items_dinosaurs_jungle_hood"),
+"district_cassette_radio": ExtResource("items_district_cassette_radio"),
+"district_courtyard_bat": ExtResource("items_district_courtyard_bat"),
+"district_flat_cap": ExtResource("items_district_flat_cap"),
+"district_ushanka": ExtResource("items_district_ushanka"),
+"dunes_staff": ExtResource("items_dunes_staff"),
+"dunes_turban": ExtResource("items_dunes_turban"),
+"rootbreaker": ExtResource("items_rootbreaker"),
+"shepherd_hood": ExtResource("items_shepherd_hood"),
+"thicket_staff": ExtResource("items_thicket_staff"),
+"forge_goggles": ExtResource("items_forge_goggles"),
+"forge_hammer": ExtResource("items_forge_hammer"),
+"ice_aurora_scepter": ExtResource("items_ice_aurora_scepter"),
+"ice_glacier_hammer": ExtResource("items_ice_glacier_hammer"),
+"ice_ice_helmet": ExtResource("items_ice_ice_helmet"),
+"ice_polar_hood": ExtResource("items_ice_polar_hood"),
+"lab_coil_probe": ExtResource("items_lab_coil_probe"),
+"lab_containment_cap": ExtResource("items_lab_containment_cap"),
+"lab_sample_tongs": ExtResource("items_lab_sample_tongs"),
+"lava_basalt_hammer": ExtResource("items_lava_basalt_hammer"),
+"lava_lava_wand": ExtResource("items_lava_lava_wand"),
+"lava_volcanic_hood": ExtResource("items_lava_volcanic_hood"),
+"necropolis_bone_helmet": ExtResource("items_necropolis_bone_helmet"),
+"necropolis_soul_keeper_hood": ExtResource("items_necropolis_soul_keeper_hood"),
+"necropolis_soul_staff": ExtResource("items_necropolis_soul_staff"),
+"necropolis_spirit_crown": ExtResource("items_necropolis_spirit_crown"),
+"ocean_anchor_hammer": ExtResource("items_ocean_anchor_hammer"),
+"ocean_depths_crown": ExtResource("items_ocean_depths_crown"),
+"ocean_shell_helmet": ExtResource("items_ocean_shell_helmet"),
+"ocean_summoning_shell": ExtResource("items_ocean_summoning_shell"),
+"robots_capacitor_crown": ExtResource("items_robots_capacitor_crown"),
+"robots_grounded_helmet": ExtResource("items_robots_grounded_helmet"),
+"robots_tesla_coil": ExtResource("items_robots_tesla_coil"),
+"space_meteor_hammer": ExtResource("items_space_meteor_hammer"),
+"space_navigator_helmet": ExtResource("items_space_navigator_helmet"),
+"space_stellar_staff": ExtResource("items_space_stellar_staff"),
+"library_cowl": ExtResource("items_library_cowl"),
+"library_crown": ExtResource("items_library_crown"),
+"library_scythe": ExtResource("items_library_scythe"),
+"library_staff": ExtResource("items_library_staff"),
+}
+skills = {
+"abyss_acid": ExtResource("skills_abyss_acid"),
+"abyss_barb": ExtResource("skills_abyss_barb"),
+"abyss_ink_volley": ExtResource("skills_abyss_ink_volley"),
+"abyss_lantern": ExtResource("skills_abyss_lantern"),
+"abyss_shell": ExtResource("skills_abyss_shell"),
+"warrior_strike": ExtResource("skills_warrior_strike"),
+"warrior_sweeping_strike": ExtResource("skills_warrior_sweeping_strike"),
+"computer_backup": ExtResource("skills_computer_backup"),
+"computer_clock_pulse": ExtResource("skills_computer_clock_pulse"),
+"computer_parallel_burst": ExtResource("skills_computer_parallel_burst"),
+"demon_zoo_abyss_seal": ExtResource("skills_demon_zoo_abyss_seal"),
+"demon_zoo_all_seeing_eye": ExtResource("skills_demon_zoo_all_seeing_eye"),
+"demon_zoo_cthulhu": ExtResource("skills_demon_zoo_cthulhu"),
+"dinosaurs_amber_rest": ExtResource("skills_dinosaurs_amber_rest"),
+"dinosaurs_primal_roar": ExtResource("skills_dinosaurs_primal_roar"),
+"dinosaurs_tail_sweep": ExtResource("skills_dinosaurs_tail_sweep"),
+"district_turning_punch": ExtResource("skills_district_turning_punch"),
+"district_shoulder_bash": ExtResource("skills_district_shoulder_bash"),
+"district_thermos_tea": ExtResource("skills_district_thermos_tea"),
+"dunes_beacon": ExtResource("skills_dunes_beacon"),
+"dunes_oasis_mirage": ExtResource("skills_dunes_oasis_mirage"),
+"dunes_oasis_sip": ExtResource("skills_dunes_oasis_sip"),
+"dunes_thorn_burst": ExtResource("skills_dunes_thorn_burst"),
+"dunes_venom_hook": ExtResource("skills_dunes_venom_hook"),
+"common_heal": ExtResource("skills_common_heal"),
+"forest_ward": ExtResource("skills_forest_ward"),
+"warrior_power_strike": ExtResource("skills_warrior_power_strike"),
+"mage_fireball": ExtResource("skills_mage_fireball"),
+"summoner_first_helper": ExtResource("skills_summoner_first_helper"),
+"warrior_blade_whirlwind": ExtResource("skills_warrior_blade_whirlwind"),
+"forge_firelord": ExtResource("skills_forge_firelord"),
+"forge_forge_heat": ExtResource("skills_forge_forge_heat"),
+"forge_helper": ExtResource("skills_forge_helper"),
+"forge_rivet_strike": ExtResource("skills_forge_rivet_strike"),
+"forge_tempering": ExtResource("skills_forge_tempering"),
+"ice_avalanche": ExtResource("skills_ice_avalanche"),
+"ice_frost_shard": ExtResource("skills_ice_frost_shard"),
+"ice_snow_fox": ExtResource("skills_ice_snow_fox"),
+"lab_caustic_splash": ExtResource("skills_lab_caustic_splash"),
+"lab_quarantine": ExtResource("skills_lab_quarantine"),
+"lab_pressure_burst": ExtResource("skills_lab_pressure_burst"),
+"lab_safety_screen": ExtResource("skills_lab_safety_screen"),
+"lava_ash_vortex": ExtResource("skills_lava_ash_vortex"),
+"lava_coal_helper": ExtResource("skills_lava_coal_helper"),
+"lava_ember_tap": ExtResource("skills_lava_ember_tap"),
+"lava_obsidian_barrier": ExtResource("skills_lava_obsidian_barrier"),
+"poisoner_bone_splinter": ExtResource("skills_poisoner_bone_splinter"),
+"summoner_dark_power": ExtResource("skills_summoner_dark_power"),
+"summoner_skeleton": ExtResource("skills_summoner_skeleton"),
+"mage_coral_surge": ExtResource("skills_mage_coral_surge"),
+"summoner_crab": ExtResource("skills_summoner_crab"),
+"mage_ice_storm": ExtResource("skills_mage_ice_storm"),
+"robots_chain_discharge": ExtResource("skills_robots_chain_discharge"),
+"warrior_armor_piercing_strike": ExtResource("skills_warrior_armor_piercing_strike"),
+"common_party_heal": ExtResource("skills_common_party_heal"),
+"mage_spark_bolt": ExtResource("skills_mage_spark_bolt"),
+"mage_collapse": ExtResource("skills_mage_collapse"),
+"common_frozen_time": ExtResource("skills_common_frozen_time"),
+"mage_orbital_pulse": ExtResource("skills_mage_orbital_pulse"),
+"mage_starfall": ExtResource("skills_mage_starfall"),
+"library_bookmark": ExtResource("skills_library_bookmark"),
+"library_cover": ExtResource("skills_library_cover"),
+"library_ink": ExtResource("skills_library_ink"),
+"library_mage_attack": ExtResource("skills_library_mage_attack"),
+"library_owl": ExtResource("skills_library_owl"),
+"library_paladin_attack": ExtResource("skills_library_paladin_attack"),
+"library_seal": ExtResource("skills_library_seal"),
+"library_seal_break": ExtResource("skills_library_seal_break"),
+"library_still_second": ExtResource("skills_library_still_second"),
+"library_sweep": ExtResource("skills_library_sweep"),
+}
+enemies = {
+"abyss_boss_1": ExtResource("enemies_abyss_boss_1"),
+"abyss_boss_2": ExtResource("enemies_abyss_boss_2"),
+"abyss_boss_3": ExtResource("enemies_abyss_boss_3"),
+"abyss_isopod": ExtResource("enemies_abyss_isopod"),
+"abyss_jelly": ExtResource("enemies_abyss_jelly"),
+"abyss_sea_spider": ExtResource("enemies_abyss_sea_spider"),
+"abyss_sea_toad": ExtResource("enemies_abyss_sea_toad"),
+"abyss_vampire_squid": ExtResource("enemies_abyss_vampire_squid"),
+"dinosaurs_phase_2": ExtResource("enemies_dinosaurs_phase_2"),
+"dinosaurs_phase_3": ExtResource("enemies_dinosaurs_phase_3"),
+"district_phase_2": ExtResource("enemies_district_phase_2"),
+"district_phase_3": ExtResource("enemies_district_phase_3"),
+"forest_phase_2": ExtResource("enemies_forest_phase_2"),
+"forest_phase_3": ExtResource("enemies_forest_phase_3"),
+"ice_phase_2": ExtResource("enemies_ice_phase_2"),
+"ice_phase_3": ExtResource("enemies_ice_phase_3"),
+"lab_phase_2": ExtResource("enemies_lab_phase_2"),
+"lab_phase_3": ExtResource("enemies_lab_phase_3"),
+"lava_phase_2": ExtResource("enemies_lava_phase_2"),
+"lava_phase_3": ExtResource("enemies_lava_phase_3"),
+"necropolis_phase_2": ExtResource("enemies_necropolis_phase_2"),
+"necropolis_phase_3": ExtResource("enemies_necropolis_phase_3"),
+"ocean_phase_2": ExtResource("enemies_ocean_phase_2"),
+"ocean_phase_3": ExtResource("enemies_ocean_phase_3"),
+"robots_phase_2": ExtResource("enemies_robots_phase_2"),
+"robots_phase_3": ExtResource("enemies_robots_phase_3"),
+"space_phase_2": ExtResource("enemies_space_phase_2"),
+"space_phase_3": ExtResource("enemies_space_phase_3"),
+"computer_boss_1": ExtResource("enemies_computer_boss_1"),
+"computer_boss_2": ExtResource("enemies_computer_boss_2"),
+"computer_boss_3": ExtResource("enemies_computer_boss_3"),
+"computer_mini_claude_2": ExtResource("enemies_computer_mini_claude_2"),
+"computer_processor": ExtResource("enemies_computer_processor"),
+"computer_transistor": ExtResource("enemies_computer_transistor"),
+"computer_vacuum_tube": ExtResource("enemies_computer_vacuum_tube"),
+"demon_zoo_boss_1": ExtResource("enemies_demon_zoo_boss_1"),
+"demon_zoo_boss_2": ExtResource("enemies_demon_zoo_boss_2"),
+"demon_zoo_boss_3": ExtResource("enemies_demon_zoo_boss_3"),
+"demon_zoo_cthulhu": ExtResource("enemies_demon_zoo_cthulhu"),
+"demon_zoo_mimic": ExtResource("enemies_demon_zoo_mimic"),
+"demon_zoo_zombie": ExtResource("enemies_demon_zoo_zombie"),
+"dinosaurs_ankylosaurus": ExtResource("enemies_dinosaurs_ankylosaurus"),
+"dinosaurs_raptor": ExtResource("enemies_dinosaurs_raptor"),
+"dinosaurs_shaman": ExtResource("enemies_dinosaurs_shaman"),
+"dinosaurs_boss": ExtResource("enemies_dinosaurs_boss"),
+"district_garage_bruiser": ExtResource("enemies_district_garage_bruiser"),
+"district_gopnik": ExtResource("enemies_district_gopnik"),
+"district_seed_eater": ExtResource("enemies_district_seed_eater"),
+"district_boss": ExtResource("enemies_district_boss"),
+"dunes_boss_1": ExtResource("enemies_dunes_boss_1"),
+"dunes_boss_2": ExtResource("enemies_dunes_boss_2"),
+"dunes_boss_3": ExtResource("enemies_dunes_boss_3"),
+"dunes_cactus": ExtResource("enemies_dunes_cactus"),
+"dunes_scorpion": ExtResource("enemies_dunes_scorpion"),
+"dunes_wanderer": ExtResource("enemies_dunes_wanderer"),
+"forest_boss": ExtResource("enemies_forest_boss"),
+"forest_goblin": ExtResource("enemies_forest_goblin"),
+"forest_mushroom_round": ExtResource("enemies_forest_mushroom_round"),
+"forest_stump": ExtResource("enemies_forest_stump"),
+"forge_boss_1": ExtResource("enemies_forge_boss_1"),
+"forge_boss_2": ExtResource("enemies_forge_boss_2"),
+"forge_boss_3": ExtResource("enemies_forge_boss_3"),
+"forge_firefly": ExtResource("enemies_forge_firefly"),
+"forge_rhino": ExtResource("enemies_forge_rhino"),
+"forge_stag": ExtResource("enemies_forge_stag"),
+"ice_frost_owl": ExtResource("enemies_ice_frost_owl"),
+"ice_ice_golem": ExtResource("enemies_ice_ice_golem"),
+"ice_snow_wolf": ExtResource("enemies_ice_snow_wolf"),
+"ice_boss": ExtResource("enemies_ice_boss"),
+"lab_eggplant_roll": ExtResource("enemies_lab_eggplant_roll"),
+"lab_khachapuri": ExtResource("enemies_lab_khachapuri"),
+"lab_shashlik": ExtResource("enemies_lab_shashlik"),
+"lab_boss": ExtResource("enemies_lab_boss"),
+"lava_basalt_guard": ExtResource("enemies_lava_basalt_guard"),
+"lava_elemental": ExtResource("enemies_lava_elemental"),
+"lava_flame": ExtResource("enemies_lava_flame"),
+"lava_boss": ExtResource("enemies_lava_boss"),
+"necropolis_apprentice": ExtResource("enemies_necropolis_apprentice"),
+"necropolis_bone_guard": ExtResource("enemies_necropolis_bone_guard"),
+"necropolis_skeleton": ExtResource("enemies_necropolis_skeleton"),
+"necropolis_boss": ExtResource("enemies_necropolis_boss"),
+"ocean_boss": ExtResource("enemies_ocean_boss"),
+"ocean_crab": ExtResource("enemies_ocean_crab"),
+"ocean_jelly": ExtResource("enemies_ocean_jelly"),
+"ocean_puffer": ExtResource("enemies_ocean_puffer"),
+"robot_magnet": ExtResource("enemies_robot_magnet"),
+"robot_roller": ExtResource("enemies_robot_roller"),
+"robot_worker": ExtResource("enemies_robot_worker"),
+"robots_boss": ExtResource("enemies_robots_boss"),
+"space_boss": ExtResource("enemies_space_boss"),
+"space_crystal": ExtResource("enemies_space_crystal"),
+"space_meteor": ExtResource("enemies_space_meteor"),
+"space_rover": ExtResource("enemies_space_rover"),
+"time_library_binding": ExtResource("enemies_time_library_binding"),
+"time_library_keeper": ExtResource("enemies_time_library_keeper"),
+"time_library_keeper_phase_2": ExtResource("enemies_time_library_keeper_phase_2"),
+"time_library_keeper_phase_3": ExtResource("enemies_time_library_keeper_phase_3"),
+}
+topics = {
+"abyss_adjectives": ExtResource("topics_abyss_adjectives"),
+"abyss_gaps": ExtResource("topics_abyss_gaps"),
+"abyss_math": ExtResource("topics_abyss_math"),
+"abyss_nouns": ExtResource("topics_abyss_nouns"),
+"abyss_quiz": ExtResource("topics_abyss_quiz"),
+"abyss_verbs": ExtResource("topics_abyss_verbs"),
+"computer_adjectives": ExtResource("topics_computer_adjectives"),
+"computer_gaps": ExtResource("topics_computer_gaps"),
+"computer_math": ExtResource("topics_computer_math"),
+"computer_nouns": ExtResource("topics_computer_nouns"),
+"computer_quiz": ExtResource("topics_computer_quiz"),
+"computer_verbs": ExtResource("topics_computer_verbs"),
+"demon_zoo_adjectives": ExtResource("topics_demon_zoo_adjectives"),
+"demon_zoo_gaps": ExtResource("topics_demon_zoo_gaps"),
+"demon_zoo_math": ExtResource("topics_demon_zoo_math"),
+"demon_zoo_nouns": ExtResource("topics_demon_zoo_nouns"),
+"demon_zoo_quiz": ExtResource("topics_demon_zoo_quiz"),
+"demon_zoo_verbs": ExtResource("topics_demon_zoo_verbs"),
+"dinosaurs_adjectives": ExtResource("topics_dinosaurs_adjectives"),
+"dinosaurs_gaps": ExtResource("topics_dinosaurs_gaps"),
+"dinosaurs_math": ExtResource("topics_dinosaurs_math"),
+"dinosaurs_nouns": ExtResource("topics_dinosaurs_nouns"),
+"dinosaurs_quiz": ExtResource("topics_dinosaurs_quiz"),
+"dinosaurs_verbs": ExtResource("topics_dinosaurs_verbs"),
+"district_adjectives": ExtResource("topics_district_adjectives"),
+"district_gaps": ExtResource("topics_district_gaps"),
+"district_math": ExtResource("topics_district_math"),
+"district_nouns": ExtResource("topics_district_nouns"),
+"district_quiz": ExtResource("topics_district_quiz"),
+"district_verbs": ExtResource("topics_district_verbs"),
+"dunes_adjectives": ExtResource("topics_dunes_adjectives"),
+"dunes_gaps": ExtResource("topics_dunes_gaps"),
+"dunes_math": ExtResource("topics_dunes_math"),
+"dunes_nouns": ExtResource("topics_dunes_nouns"),
+"dunes_quiz": ExtResource("topics_dunes_quiz"),
+"dunes_verbs": ExtResource("topics_dunes_verbs"),
+"en_library_1": ExtResource("topics_en_library_1"),
+"en_library_2": ExtResource("topics_en_library_2"),
+"en_library_3": ExtResource("topics_en_library_3"),
+"forest_adjectives": ExtResource("topics_forest_adjectives"),
+"forest_gaps": ExtResource("topics_forest_gaps"),
+"forest_math": ExtResource("topics_forest_math"),
+"forest_nouns": ExtResource("topics_forest_nouns"),
+"forest_quiz": ExtResource("topics_forest_quiz"),
+"forest_verbs": ExtResource("topics_forest_verbs"),
+"forge_adjectives": ExtResource("topics_forge_adjectives"),
+"forge_gaps": ExtResource("topics_forge_gaps"),
+"forge_math": ExtResource("topics_forge_math"),
+"forge_nouns": ExtResource("topics_forge_nouns"),
+"forge_quiz": ExtResource("topics_forge_quiz"),
+"forge_verbs": ExtResource("topics_forge_verbs"),
+"ice_adjectives": ExtResource("topics_ice_adjectives"),
+"ice_gaps": ExtResource("topics_ice_gaps"),
+"ice_math": ExtResource("topics_ice_math"),
+"ice_nouns": ExtResource("topics_ice_nouns"),
+"ice_quiz": ExtResource("topics_ice_quiz"),
+"ice_verbs": ExtResource("topics_ice_verbs"),
+"lab_adjectives": ExtResource("topics_lab_adjectives"),
+"lab_gaps": ExtResource("topics_lab_gaps"),
+"lab_math": ExtResource("topics_lab_math"),
+"lab_nouns": ExtResource("topics_lab_nouns"),
+"lab_quiz": ExtResource("topics_lab_quiz"),
+"lab_verbs": ExtResource("topics_lab_verbs"),
+"lava_adjectives": ExtResource("topics_lava_adjectives"),
+"lava_gaps": ExtResource("topics_lava_gaps"),
+"lava_math": ExtResource("topics_lava_math"),
+"lava_nouns": ExtResource("topics_lava_nouns"),
+"lava_quiz": ExtResource("topics_lava_quiz"),
+"lava_verbs": ExtResource("topics_lava_verbs"),
+"necropolis_adjectives": ExtResource("topics_necropolis_adjectives"),
+"necropolis_gaps": ExtResource("topics_necropolis_gaps"),
+"necropolis_math": ExtResource("topics_necropolis_math"),
+"necropolis_nouns": ExtResource("topics_necropolis_nouns"),
+"necropolis_quiz": ExtResource("topics_necropolis_quiz"),
+"necropolis_verbs": ExtResource("topics_necropolis_verbs"),
+"ocean_adjectives": ExtResource("topics_ocean_adjectives"),
+"ocean_gaps": ExtResource("topics_ocean_gaps"),
+"ocean_math": ExtResource("topics_ocean_math"),
+"ocean_nouns": ExtResource("topics_ocean_nouns"),
+"ocean_quiz": ExtResource("topics_ocean_quiz"),
+"ocean_verbs": ExtResource("topics_ocean_verbs"),
+"robots_adjectives": ExtResource("topics_robots_adjectives"),
+"robots_gaps": ExtResource("topics_robots_gaps"),
+"robots_math": ExtResource("topics_robots_math"),
+"robots_nouns": ExtResource("topics_robots_nouns"),
+"robots_quiz": ExtResource("topics_robots_quiz"),
+"robots_verbs": ExtResource("topics_robots_verbs"),
+"space_adjectives": ExtResource("topics_space_adjectives"),
+"space_gaps": ExtResource("topics_space_gaps"),
+"space_math": ExtResource("topics_space_math"),
+"space_nouns": ExtResource("topics_space_nouns"),
+"space_quiz": ExtResource("topics_space_quiz"),
+"space_verbs": ExtResource("topics_space_verbs"),
+"ka_abyss_adjectives": ExtResource("topics_ka_abyss_adjectives"),
+"ka_abyss_gaps": ExtResource("topics_ka_abyss_gaps"),
+"ka_abyss_nouns": ExtResource("topics_ka_abyss_nouns"),
+"ka_abyss_phrases": ExtResource("topics_ka_abyss_phrases"),
+"ka_abyss_quiz": ExtResource("topics_ka_abyss_quiz"),
+"ka_abyss_verbs": ExtResource("topics_ka_abyss_verbs"),
+"ka_computer_adjectives": ExtResource("topics_ka_computer_adjectives"),
+"ka_computer_gaps": ExtResource("topics_ka_computer_gaps"),
+"ka_computer_nouns": ExtResource("topics_ka_computer_nouns"),
+"ka_computer_phrases": ExtResource("topics_ka_computer_phrases"),
+"ka_computer_quiz": ExtResource("topics_ka_computer_quiz"),
+"ka_computer_verbs": ExtResource("topics_ka_computer_verbs"),
+"ka_demon_zoo_adjectives": ExtResource("topics_ka_demon_zoo_adjectives"),
+"ka_demon_zoo_gaps": ExtResource("topics_ka_demon_zoo_gaps"),
+"ka_demon_zoo_nouns": ExtResource("topics_ka_demon_zoo_nouns"),
+"ka_demon_zoo_phrases": ExtResource("topics_ka_demon_zoo_phrases"),
+"ka_demon_zoo_quiz": ExtResource("topics_ka_demon_zoo_quiz"),
+"ka_demon_zoo_verbs": ExtResource("topics_ka_demon_zoo_verbs"),
+"ka_dinosaurs_adjectives": ExtResource("topics_ka_dinosaurs_adjectives"),
+"ka_dinosaurs_gaps": ExtResource("topics_ka_dinosaurs_gaps"),
+"ka_dinosaurs_nouns": ExtResource("topics_ka_dinosaurs_nouns"),
+"ka_dinosaurs_phrases": ExtResource("topics_ka_dinosaurs_phrases"),
+"ka_dinosaurs_quiz": ExtResource("topics_ka_dinosaurs_quiz"),
+"ka_dinosaurs_verbs": ExtResource("topics_ka_dinosaurs_verbs"),
+"ka_district_adjectives": ExtResource("topics_ka_district_adjectives"),
+"ka_district_gaps": ExtResource("topics_ka_district_gaps"),
+"ka_district_nouns": ExtResource("topics_ka_district_nouns"),
+"ka_district_phrases": ExtResource("topics_ka_district_phrases"),
+"ka_district_quiz": ExtResource("topics_ka_district_quiz"),
+"ka_district_verbs": ExtResource("topics_ka_district_verbs"),
+"ka_dunes_adjectives": ExtResource("topics_ka_dunes_adjectives"),
+"ka_dunes_gaps": ExtResource("topics_ka_dunes_gaps"),
+"ka_dunes_nouns": ExtResource("topics_ka_dunes_nouns"),
+"ka_dunes_phrases": ExtResource("topics_ka_dunes_phrases"),
+"ka_dunes_quiz": ExtResource("topics_ka_dunes_quiz"),
+"ka_dunes_verbs": ExtResource("topics_ka_dunes_verbs"),
+"ka_forest_adjectives": ExtResource("topics_ka_forest_adjectives"),
+"ka_forest_gaps": ExtResource("topics_ka_forest_gaps"),
+"ka_forest_nouns": ExtResource("topics_ka_forest_nouns"),
+"ka_forest_phrases": ExtResource("topics_ka_forest_phrases"),
+"ka_forest_quiz": ExtResource("topics_ka_forest_quiz"),
+"ka_forest_verbs": ExtResource("topics_ka_forest_verbs"),
+"ka_forge_adjectives": ExtResource("topics_ka_forge_adjectives"),
+"ka_forge_gaps": ExtResource("topics_ka_forge_gaps"),
+"ka_forge_nouns": ExtResource("topics_ka_forge_nouns"),
+"ka_forge_phrases": ExtResource("topics_ka_forge_phrases"),
+"ka_forge_quiz": ExtResource("topics_ka_forge_quiz"),
+"ka_forge_verbs": ExtResource("topics_ka_forge_verbs"),
+"ka_ice_adjectives": ExtResource("topics_ka_ice_adjectives"),
+"ka_ice_gaps": ExtResource("topics_ka_ice_gaps"),
+"ka_ice_nouns": ExtResource("topics_ka_ice_nouns"),
+"ka_ice_phrases": ExtResource("topics_ka_ice_phrases"),
+"ka_ice_quiz": ExtResource("topics_ka_ice_quiz"),
+"ka_ice_verbs": ExtResource("topics_ka_ice_verbs"),
+"ka_lab_adjectives": ExtResource("topics_ka_lab_adjectives"),
+"ka_lab_gaps": ExtResource("topics_ka_lab_gaps"),
+"ka_lab_nouns": ExtResource("topics_ka_lab_nouns"),
+"ka_lab_phrases": ExtResource("topics_ka_lab_phrases"),
+"ka_lab_quiz": ExtResource("topics_ka_lab_quiz"),
+"ka_lab_verbs": ExtResource("topics_ka_lab_verbs"),
+"ka_lava_adjectives": ExtResource("topics_ka_lava_adjectives"),
+"ka_lava_gaps": ExtResource("topics_ka_lava_gaps"),
+"ka_lava_nouns": ExtResource("topics_ka_lava_nouns"),
+"ka_lava_phrases": ExtResource("topics_ka_lava_phrases"),
+"ka_lava_quiz": ExtResource("topics_ka_lava_quiz"),
+"ka_lava_verbs": ExtResource("topics_ka_lava_verbs"),
+"ka_library_1": ExtResource("topics_ka_library_1"),
+"ka_library_2": ExtResource("topics_ka_library_2"),
+"ka_library_3": ExtResource("topics_ka_library_3"),
+"ka_necropolis_adjectives": ExtResource("topics_ka_necropolis_adjectives"),
+"ka_necropolis_gaps": ExtResource("topics_ka_necropolis_gaps"),
+"ka_necropolis_nouns": ExtResource("topics_ka_necropolis_nouns"),
+"ka_necropolis_phrases": ExtResource("topics_ka_necropolis_phrases"),
+"ka_necropolis_quiz": ExtResource("topics_ka_necropolis_quiz"),
+"ka_necropolis_verbs": ExtResource("topics_ka_necropolis_verbs"),
+"ka_ocean_adjectives": ExtResource("topics_ka_ocean_adjectives"),
+"ka_ocean_gaps": ExtResource("topics_ka_ocean_gaps"),
+"ka_ocean_nouns": ExtResource("topics_ka_ocean_nouns"),
+"ka_ocean_phrases": ExtResource("topics_ka_ocean_phrases"),
+"ka_ocean_quiz": ExtResource("topics_ka_ocean_quiz"),
+"ka_ocean_verbs": ExtResource("topics_ka_ocean_verbs"),
+"ka_robots_adjectives": ExtResource("topics_ka_robots_adjectives"),
+"ka_robots_gaps": ExtResource("topics_ka_robots_gaps"),
+"ka_robots_nouns": ExtResource("topics_ka_robots_nouns"),
+"ka_robots_phrases": ExtResource("topics_ka_robots_phrases"),
+"ka_robots_quiz": ExtResource("topics_ka_robots_quiz"),
+"ka_robots_verbs": ExtResource("topics_ka_robots_verbs"),
+"ka_space_adjectives": ExtResource("topics_ka_space_adjectives"),
+"ka_space_gaps": ExtResource("topics_ka_space_gaps"),
+"ka_space_nouns": ExtResource("topics_ka_space_nouns"),
+"ka_space_phrases": ExtResource("topics_ka_space_phrases"),
+"ka_space_quiz": ExtResource("topics_ka_space_quiz"),
+"ka_space_verbs": ExtResource("topics_ka_space_verbs"),
+}
+courses = {
+"en": ExtResource("courses_en"),
+"ka": ExtResource("courses_ka"),
+}
+levels = {
+"abyss_adjectives": ExtResource("levels_abyss_adjectives"),
+"abyss_boss": ExtResource("levels_abyss_boss"),
+"abyss_gaps": ExtResource("levels_abyss_gaps"),
+"abyss_math": ExtResource("levels_abyss_math"),
+"abyss_nouns": ExtResource("levels_abyss_nouns"),
+"abyss_quiz": ExtResource("levels_abyss_quiz"),
+"abyss_verbs": ExtResource("levels_abyss_verbs"),
+"computer_adjectives": ExtResource("levels_computer_adjectives"),
+"computer_boss": ExtResource("levels_computer_boss"),
+"computer_gaps": ExtResource("levels_computer_gaps"),
+"computer_math": ExtResource("levels_computer_math"),
+"computer_nouns": ExtResource("levels_computer_nouns"),
+"computer_quiz": ExtResource("levels_computer_quiz"),
+"computer_verbs": ExtResource("levels_computer_verbs"),
+"demon_zoo_adjectives": ExtResource("levels_demon_zoo_adjectives"),
+"demon_zoo_boss": ExtResource("levels_demon_zoo_boss"),
+"demon_zoo_gaps": ExtResource("levels_demon_zoo_gaps"),
+"demon_zoo_math": ExtResource("levels_demon_zoo_math"),
+"demon_zoo_nouns": ExtResource("levels_demon_zoo_nouns"),
+"demon_zoo_quiz": ExtResource("levels_demon_zoo_quiz"),
+"demon_zoo_verbs": ExtResource("levels_demon_zoo_verbs"),
+"dinosaurs_adjectives": ExtResource("levels_dinosaurs_adjectives"),
+"dinosaurs_boss": ExtResource("levels_dinosaurs_boss"),
+"dinosaurs_gaps": ExtResource("levels_dinosaurs_gaps"),
+"dinosaurs_math": ExtResource("levels_dinosaurs_math"),
+"dinosaurs_nouns": ExtResource("levels_dinosaurs_nouns"),
+"dinosaurs_quiz": ExtResource("levels_dinosaurs_quiz"),
+"dinosaurs_verbs": ExtResource("levels_dinosaurs_verbs"),
+"district_adjectives": ExtResource("levels_district_adjectives"),
+"district_boss": ExtResource("levels_district_boss"),
+"district_gaps": ExtResource("levels_district_gaps"),
+"district_math": ExtResource("levels_district_math"),
+"district_nouns": ExtResource("levels_district_nouns"),
+"district_quiz": ExtResource("levels_district_quiz"),
+"district_verbs": ExtResource("levels_district_verbs"),
+"dunes_adjectives": ExtResource("levels_dunes_adjectives"),
+"dunes_boss": ExtResource("levels_dunes_boss"),
+"dunes_gaps": ExtResource("levels_dunes_gaps"),
+"dunes_math": ExtResource("levels_dunes_math"),
+"dunes_nouns": ExtResource("levels_dunes_nouns"),
+"dunes_quiz": ExtResource("levels_dunes_quiz"),
+"dunes_verbs": ExtResource("levels_dunes_verbs"),
+"forest_adjectives": ExtResource("levels_forest_adjectives"),
+"forest_boss": ExtResource("levels_forest_boss"),
+"forest_gaps": ExtResource("levels_forest_gaps"),
+"forest_math": ExtResource("levels_forest_math"),
+"forest_nouns": ExtResource("levels_forest_nouns"),
+"forest_quiz": ExtResource("levels_forest_quiz"),
+"forest_verbs": ExtResource("levels_forest_verbs"),
+"forge_adjectives": ExtResource("levels_forge_adjectives"),
+"forge_boss": ExtResource("levels_forge_boss"),
+"forge_gaps": ExtResource("levels_forge_gaps"),
+"forge_math": ExtResource("levels_forge_math"),
+"forge_nouns": ExtResource("levels_forge_nouns"),
+"forge_quiz": ExtResource("levels_forge_quiz"),
+"forge_verbs": ExtResource("levels_forge_verbs"),
+"ice_adjectives": ExtResource("levels_ice_adjectives"),
+"ice_boss": ExtResource("levels_ice_boss"),
+"ice_gaps": ExtResource("levels_ice_gaps"),
+"ice_math": ExtResource("levels_ice_math"),
+"ice_nouns": ExtResource("levels_ice_nouns"),
+"ice_quiz": ExtResource("levels_ice_quiz"),
+"ice_verbs": ExtResource("levels_ice_verbs"),
+"lab_adjectives": ExtResource("levels_lab_adjectives"),
+"lab_boss": ExtResource("levels_lab_boss"),
+"lab_gaps": ExtResource("levels_lab_gaps"),
+"lab_math": ExtResource("levels_lab_math"),
+"lab_nouns": ExtResource("levels_lab_nouns"),
+"lab_quiz": ExtResource("levels_lab_quiz"),
+"lab_verbs": ExtResource("levels_lab_verbs"),
+"lava_adjectives": ExtResource("levels_lava_adjectives"),
+"lava_boss": ExtResource("levels_lava_boss"),
+"lava_gaps": ExtResource("levels_lava_gaps"),
+"lava_math": ExtResource("levels_lava_math"),
+"lava_nouns": ExtResource("levels_lava_nouns"),
+"lava_quiz": ExtResource("levels_lava_quiz"),
+"lava_verbs": ExtResource("levels_lava_verbs"),
+"necropolis_adjectives": ExtResource("levels_necropolis_adjectives"),
+"necropolis_boss": ExtResource("levels_necropolis_boss"),
+"necropolis_gaps": ExtResource("levels_necropolis_gaps"),
+"necropolis_math": ExtResource("levels_necropolis_math"),
+"necropolis_nouns": ExtResource("levels_necropolis_nouns"),
+"necropolis_quiz": ExtResource("levels_necropolis_quiz"),
+"necropolis_verbs": ExtResource("levels_necropolis_verbs"),
+"ocean_adjectives": ExtResource("levels_ocean_adjectives"),
+"ocean_boss": ExtResource("levels_ocean_boss"),
+"ocean_gaps": ExtResource("levels_ocean_gaps"),
+"ocean_math": ExtResource("levels_ocean_math"),
+"ocean_nouns": ExtResource("levels_ocean_nouns"),
+"ocean_quiz": ExtResource("levels_ocean_quiz"),
+"ocean_verbs": ExtResource("levels_ocean_verbs"),
+"robots_adjectives": ExtResource("levels_robots_adjectives"),
+"robots_boss": ExtResource("levels_robots_boss"),
+"robots_gaps": ExtResource("levels_robots_gaps"),
+"robots_math": ExtResource("levels_robots_math"),
+"robots_nouns": ExtResource("levels_robots_nouns"),
+"robots_quiz": ExtResource("levels_robots_quiz"),
+"robots_verbs": ExtResource("levels_robots_verbs"),
+"space_adjectives": ExtResource("levels_space_adjectives"),
+"space_boss": ExtResource("levels_space_boss"),
+"space_gaps": ExtResource("levels_space_gaps"),
+"space_math": ExtResource("levels_space_math"),
+"space_nouns": ExtResource("levels_space_nouns"),
+"space_quiz": ExtResource("levels_space_quiz"),
+"space_verbs": ExtResource("levels_space_verbs"),
+}
+player = ExtResource("player")
+campaign = ExtResource("campaign")

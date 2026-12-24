@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://82iwn1258hor"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/item/space/stellar_staff.tres" id="ref_reward_0"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/space_quiz.tres" id="ref_battle_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/space_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Orbit.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
-reward_id = "space_stellar_staff"
-reward_path = "res://game_data/item/space/stellar_staff.tres"
+reward = ExtResource("ref_reward_0")
 topic = ExtResource("topic")
 display_name = "Тайны космоса"
 description = "Узнаём о Солнце, Луне, планетах и жизни космонавтов."
-battle_path = "res://game_data/battle/levels/space_quiz.tres"
-battle_music_path = "res://assets/audio/music/Orbit.ogg"
+battle = ExtResource("ref_battle_1")
+battle_music = ExtResource("music")
 id = "space_quiz"

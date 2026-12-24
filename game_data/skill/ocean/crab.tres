@@ -3,20 +3,24 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/summoner_crab_1.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/tactic.tres" id="slot"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ref_cast_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="ref_cast_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/ocean/summoner_crab.png" id="ref_icon_texture_2"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/content/crab.tres" id="ref_pet_3"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 
 [resource]
 script = ExtResource("data")
-cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
-cast_texture_path = "res://assets/battle/effects/particles/water_splash.png"
+cast_scene = ExtResource("ref_cast_scene_0")
+cast_texture = ExtResource("ref_cast_texture_1")
 display_name = "Крабик"
 rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Маленький краб бьёт клешнёй и пробивает броню врага."
-icon_texture_path = "res://assets/battle/icons/skills/cards/ocean/summoner_crab.png"
+icon_texture = ExtResource("ref_icon_texture_2")
 color = Color(0.22, 0.64, 0.82, 1)
 effect_type = 7
 id = "summoner_crab"
 slot = ExtResource("slot")
-pet_path = "res://game_data/skill/pets/content/crab.tres"
+pet = ExtResource("ref_pet_3")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])

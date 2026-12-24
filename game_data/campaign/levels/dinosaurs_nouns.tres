@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dinosaurs_nouns.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/dinosaurs/amber_staff.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_nouns.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dinosaurs.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_nouns"
 display_name = "Добро пожаловать в качалку"
-battle_path = "res://game_data/battle/levels/dinosaurs_nouns.tres"
-battle_music_path = "res://assets/audio/music/Dinosaurs.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 description = "Английские названия динозавров, частей тела и спортивного инвентаря."
 topic = ExtResource("topic")
-reward_id = "dinosaurs_amber_staff"
-reward_path = "res://game_data/item/dinosaurs/amber_staff.tres"
+reward = ExtResource("ref_reward_1")

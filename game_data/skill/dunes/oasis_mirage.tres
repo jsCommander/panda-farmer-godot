@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/mirage.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/smoke.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 
 [sub_resource type="Resource" id="physical_exposure"]
@@ -32,9 +35,9 @@ description = "Марево сбивает врагов с толку и осл�
 rarity = 4
 archetypes = Array[int]([1, 2, 4, 5])
 slot = ExtResource("slot")
-icon_texture_path = "res://assets/battle/icons/skills/cards/dunes/mirage.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.84, 0.66, 0.38, 1)
 ranged = true
 effects = Array[ExtResource("effect")]([SubResource("physical_exposure"), SubResource("magic_exposure")])
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/smoke.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")

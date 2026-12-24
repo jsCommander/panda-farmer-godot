@@ -100,10 +100,10 @@ func status_turns(kind: SkillEffectData.Kind, include_hidden: bool = true) -> in
 	return remaining
 
 
-func modifier_turns(stat: Constants.CombatStat, sign: int, include_hidden: bool = true) -> int:
+func modifier_turns(stat: Constants.CombatStat, modifier_sign: int, include_hidden: bool = true) -> int:
 	var remaining: int = 0
 	for status: BattleStatusEffect in statuses.values():
-		if status.data.changes_stat() and status.data.modified_stat == stat and status.data.modifier_sign == sign \
+		if status.data.changes_stat() and status.data.modified_stat == stat and status.data.modifier_sign == modifier_sign \
 				and (include_hidden or not status.data.hidden):
 			remaining = maxi(remaining, status.remaining)
 	return remaining

@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/ally_mend.tres" id="heal"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/pets/party_cleanse.tres" id="cleanse"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/thermos_tea.png" id="ref_icon_texture_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_flat_armor.tres" id="armor"]
 
 [resource]
@@ -12,6 +13,6 @@ id = "monster_district_thermos_tea"
 display_name = "Чай из термоса"
 description = "Горячий чай лечит союзников, снимает яды и ослабления, помогает выдержать удары."
 effect_type = 3
-icon_texture_path = "res://assets/battle/icons/skills/cards/district/thermos_tea.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 effects = Array[ExtResource("effect")]([ExtResource("heal"), ExtResource("cleanse"), ExtResource("armor")])
 ranged = true

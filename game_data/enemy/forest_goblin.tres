@@ -3,16 +3,19 @@
 [ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/forest_goblin.png" id="ref_defeated_texture_0"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/forest_goblin.png" id="ref_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/acorn_strike.tres" id="special"]
 [resource]
 script = ExtResource("data")
-defeated_texture_path = "res://assets/battle/enemies/defeated/forest_goblin.png"
+defeated_texture = ExtResource("ref_defeated_texture_0")
 display_name = "Лесной гоблин"
 description = "Лесной задира без брони и магической защиты. Наносит физический удар всей своей силой."
 zone_id = "forest"
 money_reward = 4
-rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
-texture_path = "res://assets/battle/enemies/forest_goblin.png"
+rig_scene = ExtResource("ref_rig_scene_1")
+texture = ExtResource("ref_texture_2")
 skills = Array[ExtResource("skill_type")]([ExtResource("special")])
 max_health = 12
 strength = 1

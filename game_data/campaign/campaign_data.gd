@@ -194,7 +194,7 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 	unlocked_skill_ids = SaveUtils.known_skill_ids(data.get("unlocked_skill_ids", unlocked_skill_ids), skills)
 	owned_skill_ids = SaveUtils.known_skill_ids(data.get("owned_skill_ids", owned_skill_ids), skills)
 	for slot: EquipmentSlotData in player.equipment_slots:
-		var item: ItemData = GameContentCatalog.resolve(items, slot.item_id) as ItemData
+		var item: ItemData = items.get(slot.item_id) as ItemData
 		if item != null and item.slot == slot.kind and not owned_item_ids.has(slot.item_id):
 			owned_item_ids.append(slot.item_id)
 	for slot: SkillSlotData in player.skill_slots:
@@ -337,7 +337,7 @@ func _choose_keeper_reward(rng: RandomNumberGenerator, items: Dictionary, skills
 		return null
 	var chosen_id: String = saved_id if locked.has(saved_id) else locked[rng.randi_range(0, locked.size() - 1)]
 	var catalog: Dictionary = items if is_keeper_reward(chosen_id) else skills
-	return GameContentCatalog.resolve(catalog, chosen_id) as BaseGameData
+	return catalog.get(chosen_id) as BaseGameData
 
 
 func _restore_library(data: Dictionary, items: Dictionary, skills: Dictionary) -> void:
@@ -354,8 +354,8 @@ func _restore_library(data: Dictionary, items: Dictionary, skills: Dictionary) -
 	var ids: Array[String] = SaveUtils.known_ids(data.get("bosses"), completed)
 	if ids.size() != LIBRARY_GENERATOR.HALL_COUNT:
 		return
-	for id: String in ids:
-		_library_bosses.append(level_by_id(id))
+	for boss_id: String in ids:
+		_library_bosses.append(level_by_id(boss_id))
 	var reward_id: Variant = data.get("keeper_reward_id")
 	var reward: BaseGameData = _choose_keeper_reward(RandomNumberGenerator.new(), items, skills,
 		reward_id if reward_id is String else "")
@@ -365,11 +365,11 @@ func _restore_library(data: Dictionary, items: Dictionary, skills: Dictionary) -
 	var cleared: Array[String] = SaveUtils.known_ids(data.get("cleared"), ids)
 	var gold: Array[String] = SaveUtils.known_ids(data.get("gold"), cleared)
 	for index: int in _library_bosses.size():
-		var id: String = library_zone.levels[index].id
+		var hall_id: String = library_zone.levels[index].id
 		var legacy: Constants.LevelState = Constants.LevelState.UNLOCKED
 		if cleared.has(ids[index]):
 			legacy = Constants.LevelState.GOLD if gold.has(ids[index]) else Constants.LevelState.COMPLETED
-		var rating: int = SaveUtils.safe_int(ratings.get(id), legacy, Constants.LevelState.UNLOCKED, Constants.LevelState.GOLD)
+		var rating: int = SaveUtils.safe_int(ratings.get(hall_id), legacy, Constants.LevelState.UNLOCKED, Constants.LevelState.GOLD)
 		if rating < Constants.LevelState.COMPLETED:
 			break
-		level_ratings[id] = rating as Constants.LevelState
+		level_ratings[hall_id] = rating as Constants.LevelState

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/images/items/necropolis/bone_helmet.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_66dr0"]
 
 [resource]
@@ -8,7 +9,7 @@ display_name = "Шлем костяного стража"
 rarity = 1
 archetypes = Array[int]([2, 5])
 description = "Костяной шлем хранителя тёмных троп. Укрепляет физическую и магическую защиту, немного прибавляя здоровья."
-texture_path = "res://assets/images/items/necropolis/bone_helmet.png"
+texture = ExtResource("ref_texture_0")
 offset = Vector2(19.776, -23.713)
 item_scale = Vector2(0.780296, 0.389423)
 rotation_degrees = 4

@@ -63,8 +63,8 @@ static func skill(id: String, effects: Array[SkillEffectData], slot: String = "a
 	result.display_name = id
 	result.effects = effects
 	result.slot = preload("res://game_data/player/player.tres").skill_slot(slot)
-	result.cast_scene_path = ""
-	result.after_hit_scene_path = ""
+	result.cast_scene = null
+	result.after_hit_scene = null
 	result.ranged = true
 	return result
 
@@ -73,8 +73,8 @@ static func shield() -> SkillData:
 	return skill("fixture_shield", [shield_effect(1, SkillEffectData.Target.SELF)], "support")
 
 
-static func pet_boost_attack(damage: float = 0.5, both_stats: bool = false) -> SkillData:
-	var effects: Array[SkillEffectData] = [StorySkills.damage(damage),
+static func pet_boost_attack(multiplier: float = 0.5, both_stats: bool = false) -> SkillData:
+	var effects: Array[SkillEffectData] = [damage(multiplier),
 		modifier(Constants.CombatStat.STRENGTH, 0.5, 3)]
 	if both_stats:
 		effects.append(modifier(Constants.CombatStat.MAGIC, 0.3, 2))
@@ -96,8 +96,8 @@ static func lightning() -> SkillData:
 	hit.damage_type = SkillEffectData.DamageType.MAGICAL
 	hit.damage_symbol = Constants.DamageSymbol.LIGHTNING
 	var result: SkillData = skill("fixture_lightning", [hit])
-	result.cast_scene_path = "res://components/effects/particles/lightning_particles.tscn"
-	result.cast_texture_path = "res://assets/battle/effects/particles/lightning.png"
+	result.cast_scene = preload("res://components/effects/particles/lightning_particles.tscn")
+	result.cast_texture = preload("res://assets/battle/effects/particles/lightning.png")
 	result.cast_forward_degrees = 123.0
 	return result
 
@@ -110,8 +110,8 @@ static func rally_summon() -> SkillData:
 		modifier(Constants.CombatStat.MAGIC, 0.5, 1, SkillEffectData.Target.ALL_ALLIES)])
 	rally.effects[0].particle_texture = preload("res://assets/battle/effects/particles/speed_streak.png")
 	rally.slot = null
-	rally.hit_scene_path = ""
-	rally.cast_scene_path = "res://components/effects/particles/rising_particles.tscn"
-	rally.cast_texture_path = "res://assets/battle/effects/particles/speed_streak.png"
+	rally.hit_scene = null
+	rally.cast_scene = preload("res://components/effects/particles/rising_particles.tscn")
+	rally.cast_texture = preload("res://assets/battle/effects/particles/speed_streak.png")
 	result.pet.actor.skills = [rally]
 	return result

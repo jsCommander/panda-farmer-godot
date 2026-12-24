@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/lab_nouns.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/lab/sample_tongs.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/lab_nouns.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Lab.ogg" id="music"]
 
 [resource]
 script = ExtResource("data")
 id = "lab_nouns"
 display_name = "Что в лаборатории?"
 description = "Знакомство с приборами, образцами и средствами защиты. Подопытный обед уже покинул контейнеры."
-battle_path = "res://game_data/battle/levels/lab_nouns.tres"
-battle_music_path = "res://assets/audio/music/Lab.ogg"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
 topic = ExtResource("topic")
-reward_id = "lab_sample_tongs"
-reward_path = "res://game_data/item/lab/sample_tongs.tres"
+reward = ExtResource("ref_reward_1")

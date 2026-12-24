@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
+[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/lava/flame.png" id="ref_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/lava/flame.png" id="ref_defeated_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/obsidian_barrier.tres" id="special"]
 [resource]
 script = ExtResource("data")
@@ -14,7 +17,7 @@ max_health = 24
 strength = 1
 magic = 9
 magic_defense = 8
-rig_scene_path = "res://components/rigs/forest_monster_rig.tscn"
-texture_path = "res://assets/battle/enemies/lava/flame.png"
-defeated_texture_path = "res://assets/battle/enemies/defeated/lava/flame.png"
+rig_scene = ExtResource("ref_rig_scene_0")
+texture = ExtResource("ref_texture_1")
+defeated_texture = ExtResource("ref_defeated_texture_2")
 skills = Array[ExtResource("skill")]([ExtResource("special")])

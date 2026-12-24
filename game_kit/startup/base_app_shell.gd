@@ -1,8 +1,15 @@
 @abstract
 class_name BaseAppShell extends Node
 
+# --- Constants ---
+
+const MAX_REDIRECTS: int = 4
+const VERIFY_BLOCK_BYTES: int = 256 * 1024
+const VERIFY_FRAME_BUDGET_USEC: int = 4000
+
 # --- Signals ---
 
+signal bytes_received(received: int, total: int)
 signal progress_changed(progress: StartupProgress)
 signal log_added(entry: StartupLogEntry)
 signal startup_failed(step_id: StringName, error: Error)
@@ -15,13 +22,40 @@ var _steps: Array[StartupStep] = []
 var _step_ids: Dictionary[StringName, bool] = {}
 var _cursor: int = -1
 var _active_step: StartupStep
+var _step_complete: bool = false
 var _failed: bool = false
 var _entries: Array[StartupLogEntry] = []
+
+var _request: HTTPRequest
+var _pending: bool = false
+var _request_error: Error = OK
+var _result: int
+var _status: int
+var _location: String
+var _body: PackedByteArray
 
 # --- Lifecycle ---
 
 func _enter_tree() -> void:
 	_started_ms = Time.get_ticks_msec()
+
+
+func _exit_tree() -> void:
+	if _pending:
+		_request.cancel_request()
+
+# --- Handlers ---
+
+func _on_request_completed(result: int, status: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	_result = result
+	_status = status
+	_body = body
+	if result == HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED:
+		for header: String in headers:
+			if header.to_lower().begins_with("location:"):
+				_location = header.substr(9).strip_edges()
+				break
+	_pending = false
 
 # --- Public ---
 
@@ -55,6 +89,7 @@ func report_progress(completed: float, total: float, detail: String = "") -> voi
 	assert(is_finite(completed) and is_finite(total) and total >= 0.0, "Invalid startup progress.")
 	var sample: StartupProgress = StartupProgress.new(_active_step.id, _active_step.title,
 		clampf(completed, 0.0, total), total, detail)
+	_step_complete = total > 0.0 and sample.completed == total
 	progress_changed.emit(sample)
 
 
@@ -72,7 +107,111 @@ func write_log(message: String, level: StartupLogEntry.Level = StartupLogEntry.L
 func log_entries() -> Array[StartupLogEntry]:
 	return _entries.duplicate()
 
+
+func read_json(path: String) -> Variant:
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	return JSON.parse_string(file.get_as_text()) if file != null else null
+
+
+func mount_pack(path: String) -> bool:
+	return ProjectSettings.load_resource_pack(path, true)
+
+
+func download_file(url: String, destination: String, limit: int, timeout: float, allow_redirect: Callable,
+		received: int = 0, total: int = 0) -> bool:
+	if _request == null:
+		_request = HTTPRequest.new()
+		_request.use_threads = true
+		_request.max_redirects = 0
+		add_child(_request)
+		_request.request_completed.connect(_on_request_completed)
+	var next_url: String = url
+	var deadline: int = Time.get_ticks_msec() + int(timeout * 1000.0)
+	for _redirect: int in range(MAX_REDIRECTS + 1):
+		var remaining: float = float(deadline - Time.get_ticks_msec()) / 1000.0
+		if timeout > 0.0 and remaining <= 0.0:
+			_result = HTTPRequest.RESULT_TIMEOUT
+			return false
+		await _fetch_once(next_url, destination, limit, remaining if timeout > 0.0 else 0.0, received, total)
+		if _result == HTTPRequest.RESULT_SUCCESS:
+			return _status == HTTPClient.RESPONSE_OK
+		if _result != HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED or not allow_redirect.call(_location):
+			return false
+		next_url = _location
+	return false
+
+
+func response_text() -> String:
+	return _body.get_string_from_utf8()
+
+
+func request_failure() -> String:
+	if _request_error != OK:
+		return error_string(_request_error)
+	return "HTTP %d, код запроса %d" % [_status, _result]
+
+
+func extract_file(from_path: String, to_path: String) -> Error:
+	var source: FileAccess = FileAccess.open(from_path, FileAccess.READ)
+	var destination: FileAccess = FileAccess.open(to_path, FileAccess.WRITE)
+	if source == null or destination == null:
+		return ERR_CANT_OPEN
+	var total: int = source.get_length()
+	while source.get_position() < total:
+		var block: PackedByteArray = source.get_buffer(mini(1024 * 1024, total - source.get_position()))
+		if block.is_empty() or not destination.store_buffer(block):
+			return ERR_FILE_CANT_WRITE
+		bytes_received.emit(source.get_position(), total)
+		await get_tree().process_frame
+	destination.close()
+	return OK
+
+
+func verify_file(path: String, size: int, sha256: String, verified: int, total: int) -> bool:
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() != size:
+		return false
+	var digest: HashingContext = HashingContext.new()
+	if digest.start(HashingContext.HASH_SHA256) != OK:
+		return false
+	var yield_at: int = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
+	while file.get_position() < size:
+		var count: int = mini(VERIFY_BLOCK_BYTES, size - file.get_position())
+		var block: PackedByteArray = file.get_buffer(count)
+		if block.size() != count or digest.update(block) != OK:
+			return false
+		if Time.get_ticks_usec() >= yield_at:
+			bytes_received.emit(verified + file.get_position(), total)
+			await get_tree().process_frame
+			yield_at = Time.get_ticks_usec() + VERIFY_FRAME_BUDGET_USEC
+	return file.get_length() == size and digest.finish().hex_encode() == sha256
+
 # --- Private ---
+
+func _fetch_once(url: String, destination: String, limit: int, timeout: float, received: int, total: int) -> void:
+	_result = HTTPRequest.RESULT_CANT_CONNECT
+	_status = 0
+	_location = ""
+	_body = PackedByteArray()
+	_request.download_file = destination
+	_request.body_size_limit = limit
+	_request.timeout = timeout
+	_request_error = _request.request(url)
+	_pending = _request_error == OK
+	var progress_at: int = Time.get_ticks_msec()
+	var previous_bytes: int = 0
+	while _pending:
+		if not destination.is_empty():
+			var downloaded: int = _request.get_downloaded_bytes()
+			if downloaded != previous_bytes:
+				progress_at = Time.get_ticks_msec()
+				previous_bytes = downloaded
+			elif Time.get_ticks_msec() - progress_at >= 15000:
+				_request.cancel_request()
+				_pending = false
+				_result = HTTPRequest.RESULT_TIMEOUT
+			bytes_received.emit(received + mini(downloaded, limit), total)
+		await get_tree().process_frame
 
 func _run_steps() -> void:
 	while _cursor < _steps.size():
@@ -90,6 +229,10 @@ func _run_steps() -> void:
 			_failed = true
 			startup_failed.emit(step.id, error)
 			return
+		if not _step_complete:
+			report_progress(1.0, 1.0)
+		if is_inside_tree() and _cursor + 1 < _steps.size():
+			await get_tree().process_frame
 		_active_step = null
 		_cursor += 1
 	startup_completed.emit()

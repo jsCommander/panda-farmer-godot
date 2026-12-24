@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://cr6mdxrppbe3i"]
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/necropolis_adjectives.tres" id="ref_battle_0"]
+[ext_resource type="Resource" path="res://game_data/item/necropolis/soul_staff.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_adjectives.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Necropolis.ogg" id="music"]
 
 [resource]
 script = ExtResource("level")
 topic = ExtResource("topic")
 display_name = "Свет и тени"
 description = "Описываем башни и находки Некрополя: высокий, низкий, тяжёлый и лёгкий."
-battle_path = "res://game_data/battle/levels/necropolis_adjectives.tres"
-battle_music_path = "res://assets/audio/music/Necropolis.ogg"
-reward_id = "necropolis_soul_staff"
-reward_path = "res://game_data/item/necropolis/soul_staff.tres"
+battle = ExtResource("ref_battle_0")
+battle_music = ExtResource("music")
+reward = ExtResource("ref_reward_1")
 id = "necropolis_adjectives"

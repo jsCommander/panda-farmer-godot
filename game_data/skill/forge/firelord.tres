@@ -5,6 +5,9 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/firelord_hit.tres" id="effect_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/firelord_burn.tres" id="effect_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/forge/firelord_magic.tres" id="effect_2"]
+[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/firelord.png" id="ref_icon_texture_0"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/ultimate.tres" id="slot"]
 
 [resource]
@@ -12,12 +15,12 @@ script = ExtResource("data")
 id = "forge_firelord"
 display_name = "Пламя кузницы"
 description = "Сила огненной хозяйки охватывает врагов и разжигает магию панды."
-icon_texture_path = "res://assets/battle/icons/skills/cards/forge/firelord.png"
+icon_texture = ExtResource("ref_icon_texture_0")
 effect_type = 1
 ranged = true
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_0"), ExtResource("effect_1"), ExtResource("effect_2")])
-hit_scene_path = "res://components/effects/particles/radial_particles.tscn"
-hit_texture_path = "res://assets/battle/effects/particles/flame.png"
+hit_scene = ExtResource("ref_hit_scene_1")
+hit_texture = ExtResource("ref_hit_texture_2")
 rarity = 4
 archetypes = Array[int]([4])
 slot = ExtResource("slot")
