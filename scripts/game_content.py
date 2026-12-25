@@ -120,7 +120,7 @@ def download_base(manifest: dict, destination: Path) -> Path:
     return destination
 
 
-def prepare_shell(root: Path, shell: Path) -> None:
+def prepare_shell(root: Path, shell: Path, *, android_version: str = "") -> None:
     manifest = latest_manifest()
     if manifest is None:
         raise RuntimeError(f"No public base for {CHANNEL} at {RELEASES_URL}; publish the first base before building the shell.")
@@ -150,5 +150,6 @@ def prepare_shell(root: Path, shell: Path) -> None:
         "baseSha256": manifest["base"]["sha256"],
         "baseSize": manifest["base"]["size"],
         "baseRevision": manifest["base"]["revision"],
+        "androidVersion": android_version,
     }))
     shutil.copyfile(root / "export_presets.cfg", shell / "export_presets.cfg")

@@ -259,7 +259,8 @@ def build(build_type: str = "release", root: Path = ROOT) -> Path:
         export_root: Path = root
         if build_type == "release":
             export_root = Path(temporary) / "shell"
-            prepare_shell(root, export_root)
+            _, code, version = android_identity(root)
+            prepare_shell(root, export_root, android_version=f"{version} ({code})")
             import_staged_project(export_root, configured, logs / "import.log")
         else:
             run_godot(["--editor", "--import", "--quit"], export_root, configured, logs / "import.log")

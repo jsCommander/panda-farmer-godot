@@ -272,7 +272,9 @@ if os.environ.get("FIXTURE_DIAGNOSTIC") and "--import" in args:
         if diagnostic:
             env["FIXTURE_DIAGNOSTIC"] = "1"
 
-        def stage_shell(root: Path, target: Path) -> None:
+        def stage_shell(root: Path, target: Path, *, android_version: str) -> None:
+            _, code, version = release.android_identity(root)
+            self.assertEqual(android_version, f"{version} ({code})")
             target.mkdir()
             (target / "project.godot").write_text('[gui]\ntheme/custom="res://ui_theme.tres"\n')
 

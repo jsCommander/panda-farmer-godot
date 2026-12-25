@@ -1,11 +1,13 @@
 """Run explicitly with the path to a Game Content export after Godot import."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -18,8 +20,15 @@ from scripts import game_content
 class Releases(BaseHTTPRequestHandler):
     manifest: dict
     offline = False
+    requests = 0
 
     def do_GET(self) -> None:
+        Releases.requests += 1
+        if self.path.startswith("/latest/download/"):
+            self.send_response(302)
+            self.send_header("Location", f"http://127.0.0.1:{self.server.server_port}/latest.json?token=private-test-value")
+            self.end_headers()
+            return
         body = json.dumps(self.manifest).encode() if "latest.json" in self.path else b"broken"
         self.send_response(503 if self.offline else 200)
         self.send_header("Content-Length", str(len(body)))
@@ -95,21 +104,40 @@ func _process(_delta: float) -> void:
                                 stderr=subprocess.STDOUT, text=True, timeout=45)
         if result.returncode or any(marker in result.stdout for marker in ("ERROR:", "WARNING:")):
             raise RuntimeError(result.stdout)
+        assert "private-test-value" not in result.stdout + log.read_text(), "Do not log signed redirect URLs."
         return result.stdout
 
     run("import", "--import")
     first = run("first")
+    assert f"GET {url.removeprefix('http://')} redirect=0: HTTP 302" in first, first
+    assert "redirect=1: HTTP 200, RESULT_SUCCESS (0)" in first and "Индекс: r1" in first, first
     assert "Извлекаем игру" in first and "Проверяем пакеты" in first and "Игра готова" in first, first
-    repeat = run("repeat")
+    marker = work / game_content.CHANNEL / "last-check"
+    def skip_check(name: str) -> str:
+        before = Releases.requests
+        output = run(name)
+        assert Releases.requests == before and "Проверяем обновления" not in output, output
+        assert "До следующей проверки обновлений" in output and "Игра готова" in output, output
+        assert "WARNING ABOVE PROGRESS" not in output, output
+        return output
+
+    repeat = skip_check("repeat")
     assert "Игра готова" in repeat and "Извлекаем" not in repeat and "Проверяем пакеты" not in repeat, repeat
     assert "WARNING ABOVE PROGRESS" not in first + repeat
     Releases.manifest.update(revision=2, patch=dict(size=6, sha256="b" * 64, baseSha256=base["sha256"]))
+    past = time.time() - 3600
+    os.utime(marker, (past, past))
     failed = run("failed")
+    assert "Пакет: patch-" in failed, failed
     assert "WARNING ABOVE PROGRESS" in failed and "Игра готова" in failed, failed
     assert not (work / game_content.CHANNEL / "current.json").exists()
     Releases.offline = True
+    future = time.time() + 3600
+    os.utime(marker, (future, future))
     offline = run("offline")
+    assert "redirect=1: HTTP 503" in offline, offline
     assert "WARNING ABOVE PROGRESS" in offline and "Игра готова" in offline, offline
+    skip_check("repeat-after-error")
 
 
 if __name__ == "__main__":
@@ -122,4 +150,4 @@ if __name__ == "__main__":
             check(Path(directory), Path(sys.argv[1]), f"http://127.0.0.1:{server.server_port}")
         finally:
             server.shutdown()
-    print("PASS: initial install, repeat startup and automatic recovery after a corrupt patch or server error")
+    print("PASS: initial install, hourly checks, clock rollback and recovery after a corrupt patch or server error")

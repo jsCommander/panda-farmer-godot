@@ -4,6 +4,24 @@ class_name BaseAppShell extends Node
 # --- Constants ---
 
 const MAX_REDIRECTS: int = 4
+const DOWNLOAD_IDLE_MS: int = 15000
+const DNS_PROBE_MS: int = 1000
+const REQUEST_RESULTS: Dictionary[int, String] = {
+	HTTPRequest.RESULT_SUCCESS: "RESULT_SUCCESS",
+	HTTPRequest.RESULT_CHUNKED_BODY_SIZE_MISMATCH: "RESULT_CHUNKED_BODY_SIZE_MISMATCH",
+	HTTPRequest.RESULT_CANT_CONNECT: "RESULT_CANT_CONNECT",
+	HTTPRequest.RESULT_CANT_RESOLVE: "RESULT_CANT_RESOLVE",
+	HTTPRequest.RESULT_CONNECTION_ERROR: "RESULT_CONNECTION_ERROR",
+	HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR: "RESULT_TLS_HANDSHAKE_ERROR",
+	HTTPRequest.RESULT_NO_RESPONSE: "RESULT_NO_RESPONSE",
+	HTTPRequest.RESULT_BODY_SIZE_LIMIT_EXCEEDED: "RESULT_BODY_SIZE_LIMIT_EXCEEDED",
+	HTTPRequest.RESULT_BODY_DECOMPRESS_FAILED: "RESULT_BODY_DECOMPRESS_FAILED",
+	HTTPRequest.RESULT_REQUEST_FAILED: "RESULT_REQUEST_FAILED",
+	HTTPRequest.RESULT_DOWNLOAD_FILE_CANT_OPEN: "RESULT_DOWNLOAD_FILE_CANT_OPEN",
+	HTTPRequest.RESULT_DOWNLOAD_FILE_WRITE_ERROR: "RESULT_DOWNLOAD_FILE_WRITE_ERROR",
+	HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED: "RESULT_REDIRECT_LIMIT_REACHED",
+	HTTPRequest.RESULT_TIMEOUT: "RESULT_TIMEOUT",
+}
 const VERIFY_BLOCK_BYTES: int = 256 * 1024
 const VERIFY_FRAME_BUDGET_USEC: int = 4000
 
@@ -127,15 +145,37 @@ func download_file(url: String, destination: String, limit: int, timeout: float,
 		_request.request_completed.connect(_on_request_completed)
 	var next_url: String = url
 	var deadline: int = Time.get_ticks_msec() + int(timeout * 1000.0)
-	for _redirect: int in range(MAX_REDIRECTS + 1):
+	for redirect: int in range(MAX_REDIRECTS + 1):
+		# Signed redirects can contain credentials. Keep only the host and port.
+		var authority: String = next_url.get_slice("?", 0).get_slice("#", 0).get_slice("/", 2)
+		var host: String = authority.rsplit("@", true, 1)[-1]
+		var started: int = Time.get_ticks_msec()
+		var context: String = "GET %s redirect=%d" % [host, redirect]
 		var remaining: float = float(deadline - Time.get_ticks_msec()) / 1000.0
 		if timeout > 0.0 and remaining <= 0.0:
+			_status = 0
 			_result = HTTPRequest.RESULT_TIMEOUT
+			write_log("%s: истёк общий тайм-аут %.1f с" % [context, timeout])
 			return false
 		await _fetch_once(next_url, destination, limit, remaining if timeout > 0.0 else 0.0, received, total)
+		var elapsed: int = Time.get_ticks_msec() - started
+		var transferred: int = _request.get_downloaded_bytes() if _request_error == OK else 0
+		var outcome: String = "HTTP %d" % _status if _result == HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED else request_failure()
+		var budget: String = "timeout=%.2fs" % remaining if timeout > 0 else "idle_timeout=%dms" % DOWNLOAD_IDLE_MS
+		write_log("%s: %s, %d ms, bytes=%d, limit=%d, %s" % [context, outcome, elapsed, transferred, limit, budget])
+		if _request_error != OK:
+			return false
 		if _result == HTTPRequest.RESULT_SUCCESS:
 			return _status == HTTPClient.RESPONSE_OK
-		if _result != HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED or not allow_redirect.call(_location):
+		if _result == HTTPRequest.RESULT_CANT_RESOLVE:
+			await _log_dns(host.get_slice(":", 0))
+		if _result != HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED:
+			return false
+		if redirect == MAX_REDIRECTS:
+			write_log("Достигнут лимит перенаправлений: %d" % MAX_REDIRECTS)
+			return false
+		if _location.is_empty() or not allow_redirect.call(_location):
+			write_log("Нет заголовка Location." if _location.is_empty() else "Адрес перенаправления запрещён.")
 			return false
 		next_url = _location
 	return false
@@ -147,8 +187,8 @@ func response_text() -> String:
 
 func request_failure() -> String:
 	if _request_error != OK:
-		return error_string(_request_error)
-	return "HTTP %d, код запроса %d" % [_status, _result]
+		return "HTTPRequest.request: %s (%d)" % [error_string(_request_error), _request_error]
+	return "HTTP %d, %s (%d)" % [_status, REQUEST_RESULTS[_result], _result]
 
 
 func extract_file(from_path: String, to_path: String) -> Error:
@@ -188,6 +228,33 @@ func verify_file(path: String, size: int, sha256: String, verified: int, total: 
 
 # --- Private ---
 
+func _log_dns(host: String) -> void:
+	# HTTPRequest doesn't expose getaddrinfo errors. Probe each family after the failure.
+	var jobs: Dictionary[String, int] = {
+		"IPv4": IP.resolve_hostname_queue_item(host, IP.TYPE_IPV4),
+		"IPv6": IP.resolve_hostname_queue_item(host, IP.TYPE_IPV6),
+		"ANY": IP.resolve_hostname_queue_item(host, IP.TYPE_ANY),
+	}
+	var started: int = Time.get_ticks_msec()
+	var results: PackedStringArray = []
+	for family: String in jobs:
+		var job: int = jobs[family]
+		if job == IP.RESOLVER_INVALID_ID:
+			results.append(family + "=QUEUE_FULL")
+			continue
+		while IP.get_resolve_item_status(job) == IP.RESOLVER_STATUS_WAITING and Time.get_ticks_msec() - started < DNS_PROBE_MS:
+			await get_tree().process_frame
+		match IP.get_resolve_item_status(job):
+			IP.RESOLVER_STATUS_DONE:
+				results.append(family + "=OK")
+			IP.RESOLVER_STATUS_WAITING:
+				results.append(family + "=TIMEOUT")
+			_:
+				results.append(family + "=FAILED")
+		IP.erase_resolve_item(job)
+	write_log("DNS %s: повторная проверка за %d ms: %s" % [host, Time.get_ticks_msec() - started, ", ".join(results)])
+
+
 func _fetch_once(url: String, destination: String, limit: int, timeout: float, received: int, total: int) -> void:
 	_result = HTTPRequest.RESULT_CANT_CONNECT
 	_status = 0
@@ -206,12 +273,14 @@ func _fetch_once(url: String, destination: String, limit: int, timeout: float, r
 			if downloaded != previous_bytes:
 				progress_at = Time.get_ticks_msec()
 				previous_bytes = downloaded
-			elif Time.get_ticks_msec() - progress_at >= 15000:
+			elif Time.get_ticks_msec() - progress_at >= DOWNLOAD_IDLE_MS:
+				write_log("Нет новых данных %d ms, получено %d байт." % [DOWNLOAD_IDLE_MS, previous_bytes])
 				_request.cancel_request()
 				_pending = false
 				_result = HTTPRequest.RESULT_TIMEOUT
 			bytes_received.emit(received + mini(downloaded, limit), total)
 		await get_tree().process_frame
+
 
 func _run_steps() -> void:
 	while _cursor < _steps.size():

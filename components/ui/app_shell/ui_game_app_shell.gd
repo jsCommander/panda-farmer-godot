@@ -9,6 +9,8 @@ const EMBEDDED_BASE: String = "res://panda-base.bin"
 const MANIFEST_LIMIT: int = 32768
 const MANIFEST_TIMEOUT_SECONDS: float = 15.0
 const CACHE_MANIFEST: String = "current.json"
+const CHECK_INTERVAL_SECONDS: int = 3600
+const CHECK_MARKER: String = "last-check"
 
 # --- Exports ---
 
@@ -158,7 +160,19 @@ func _configure_update() -> void:
 	_skip_update = FileAccess.file_exists(_rollback_path)
 	if _skip_update:
 		DirAccess.remove_absolute(_rollback_path)
+		write_log("После отката запускаем локальную версию без проверки обновлений.")
+	else:
+		var last_check: int = FileAccess.get_modified_time(_directory.path_join(CHECK_MARKER))
+		var elapsed: int = int(Time.get_unix_time_from_system()) - last_check
+		if last_check > 0 and elapsed >= 0 and elapsed < CHECK_INTERVAL_SECONDS:
+			_skip_update = true
+			write_log("До следующей проверки обновлений: %d с." % (CHECK_INTERVAL_SECONDS - elapsed))
 	_cached = _read_cache()
+	if OS.has_feature("android"):
+		write_log("APK %s" % _config["androidVersion"])
+	write_log("%s %s, %s; Godot %s; %s: база r%d, локальная r%d, пропуск обновления=%s" % [
+		OS.get_name(), OS.get_version(), OS.get_model_name(), Engine.get_version_info()["string"],
+		channel, _config["baseRevision"], _cached.get("revision", _config["baseRevision"]), _skip_update])
 
 
 func _is_configured() -> bool:
@@ -166,16 +180,26 @@ func _is_configured() -> bool:
 
 
 func _check() -> String:
+	# Record the attempt even when the network is down.
+	var marker: FileAccess
+	if DirAccess.make_dir_recursive_absolute(_directory) == OK:
+		marker = FileAccess.open(_directory.path_join(CHECK_MARKER), FileAccess.WRITE)
+	if marker != null:
+		marker.close()
+	else:
+		write_log("Не удалось сохранить время проверки обновлений.", StartupLogEntry.Level.WARNING)
 	# GitHub's Latest redirect can still point at the previous release just after publication.
 	var index_url: String = "%s/latest/download/latest.json?check=%d" % [
 		_releases_url, int(Time.get_unix_time_from_system()),
 	]
 	if not await download_file(index_url, "", MANIFEST_LIMIT, MANIFEST_TIMEOUT_SECONDS, _allowed_url):
-		return "Не удалось проверить обновления (%s)." % request_failure()
+		return "Не удалось проверить обновления."
 	_offered_index = response_text()
 	_offer = ContentPatchUtils.read_manifest(_offered_index, _config["channel"])
 	if _offer.is_empty():
 		return "Не удалось подтвердить обновление."
+	write_log("Индекс: r%d, база r%d, патч=%s" % [
+		_offer["revision"], _offer["base"]["revision"], _offer["patch"] != null])
 	if int(_offer["revision"]) <= int(_cached.get("revision", _config["baseRevision"])):
 		_offer.clear()
 		return ""
@@ -205,6 +229,7 @@ func _download() -> String:
 	var received: int = 0
 	for pack: Dictionary in _missing:
 		var destination: String = _staging_path(pack)
+		write_log("Пакет: %s" % _asset_url(pack).get_file())
 		_pending_files.append(pack)
 		if not await download_file(_asset_url(pack), destination, int(pack["size"]), 0.0, _allowed_url, received, total):
 			return "Не удалось скачать обновление."
