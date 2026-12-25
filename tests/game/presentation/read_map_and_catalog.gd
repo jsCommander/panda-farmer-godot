@@ -920,9 +920,13 @@ func _run() -> void:
 			tests.check(PD.serialize() == before, "Reading known and unknown enemy skills never changes purchases, loadout or campaign progress")
 		)
 
-		await tests.it("fills portraits using the original creature silhouette", func() -> void:
+		await tests.it("opens the codex on demand with original creature textures", func() -> void:
 			PD.campaign.encountered_enemy_ids.append("forest_boss")
 			await story.open_map()
+			var manager: DialogManager = story.map.dialog_manager
+			tests.check(not manager.find_children("*", "", true, false).any(func(node: Node) -> bool:
+				return node is BaseDialog),
+				"The map starts without hidden shop or codex instances")
 			var before: Dictionary = PD.serialize()
 			await story.click(story.map_ui.codex_button)
 			var codex: BaseDialog = story.map.dialog_manager.current_dialog
@@ -940,21 +944,20 @@ func _run() -> void:
 			catalog.ensure_control_visible(selected)
 			await story.frames()
 			await story.click(selected)
-			var art: AtlasTexture = portrait.texture as AtlasTexture
-			if not tests.check(art != null and art.atlas == enemy.texture
-					and selected.artwork.texture == art,
-				"Thumbnail and portrait share the selected enemy's original artwork"):
-				return
-			var visible: Rect2i = art.get_image().get_used_rect()
-			tests.check(visible.position == Vector2i.ZERO and Vector2(visible.size) == art.get_size(),
-				"Transparent battle-canvas margins cannot shrink the catalog silhouette")
-			var ratio: float = minf(portrait.size.x / art.get_width(), portrait.size.y / art.get_height())
-			var tile_ratio: float = minf(selected.artwork.size.x / art.get_width(), selected.artwork.size.y / art.get_height())
-			tests.check(visible.size.y * ratio >= portrait.size.y * 0.95
-				and visible.size.y * tile_ratio >= selected.artwork.size.y * 0.95,
-				"The silhouette fills its portrait and thumbnail without stretching")
+			tests.check(portrait.texture == enemy.texture and selected.artwork.texture == enemy.texture,
+				"Thumbnail and portrait use the original texture directly")
+			for view: TextureRect in [portrait, selected.artwork]:
+				tests.check(view.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+					and view.expand_mode == TextureRect.EXPAND_IGNORE_SIZE and view.is_visible_in_tree(),
+					"Both views center the full texture without stretching or cropping")
 			story.capture("codex-portrait")
 			await story.click(codex.get_node("%CloseButton") as Button)
+			await story.frames()
+			tests.check(not is_instance_valid(codex) and manager.dialog_root.get_child_count() == 0
+				and not get_tree().paused, "Closing the codex releases its cards and resumes the map")
+			await story.click(story.map_ui.codex_button)
+			tests.check(manager.current_dialog != null and get_tree().paused, "The codex opens again")
+			await story.click(manager.current_dialog.get_node("%CloseButton") as Button)
 			tests.check(PD.serialize() == before, "Comparing creature sizes in the codex changes no player progress")
 		)
 

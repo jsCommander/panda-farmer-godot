@@ -3,6 +3,8 @@ class_name WorldMap extends BaseLevel
 # --- Exports ---
 
 @export var music: AudioStream
+@export var shop_scene: PackedScene
+@export var codex_scene: PackedScene
 
 # --- @onready ---
 
@@ -33,10 +35,10 @@ func _ready() -> void:
 	SB.level_requested.connect(_on_level_requested)
 	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
 	SB.player_changed.connect(_on_player_changed)
-	SB.shop_requested.connect(_on_map_dialog_requested.bind(map_ui.shop))
-	SB.loadout_requested.connect(_on_map_dialog_requested.bind(map_ui.shop, {"tab": 1}))
+	SB.shop_requested.connect(_on_map_dialog_requested.bind(shop_scene))
+	SB.loadout_requested.connect(_on_map_dialog_requested.bind(shop_scene, {"tab": 1}))
 	map_ui.shop_requested.connect(SB.shop_requested.emit)
-	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(map_ui.codex))
+	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(codex_scene))
 	map_ui.level_preview_closed.connect(_on_selection_dismissed)
 	map_ui.level_play_requested.connect(_on_level_play_requested)
 	map_ui.zoom_requested.connect(camera.step_zoom)
@@ -125,14 +127,12 @@ func _on_player_changed() -> void:
 		_refresh()
 
 
-func _on_map_dialog_requested(dialog: BaseDialog, data: Dictionary = {}) -> void:
+func _on_map_dialog_requested(scene: PackedScene, data: Dictionary = {}) -> void:
 	if _revealing_island or _leaving or _quitting or dialog_manager.is_open:
 		return
 	_clear_selection()
 	camera.cancel_input()
-	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
-	await dialog_manager.open_existing(dialog, data, true)
-	AM.play_ui_sfx(Constants.Sfx.MENU_CLOSE)
+	await open_modal(scene, data)
 
 
 

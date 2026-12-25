@@ -5,6 +5,7 @@ extends RefCounted
 const REGISTRY_PATH: String = "res://game_data/registry/registry_data.tres"
 const MAP_PATH: String = "res://levels/world/world_map.tscn"
 const BATTLE_PATH: String = "res://levels/battle/battle_level.tscn"
+const RESOURCE_COUNT: int = 3
 
 # --- State ---
 
@@ -49,37 +50,36 @@ static func _register_services(data: RegistryData) -> void:
 
 
 func _load_game_data() -> Error:
-	var data: RegistryData = await _load_resource(REGISTRY_PATH) as RegistryData
+	var data: RegistryData = await _load_resource(REGISTRY_PATH, 0) as RegistryData
 	if data == null:
 		return ERR_CANT_OPEN
-	_shell.report_progress(1, 3)
-	BaseLevel.map_scene = await _load_resource(MAP_PATH) as PackedScene
+	BaseLevel.map_scene = await _load_resource(MAP_PATH, 1) as PackedScene
 	if BaseLevel.map_scene == null:
 		return ERR_CANT_OPEN
-	_shell.report_progress(2, 3)
-	BaseLevel.battle_scene = await _load_resource(BATTLE_PATH) as PackedScene
+	BaseLevel.battle_scene = await _load_resource(BATTLE_PATH, 2) as PackedScene
 	if BaseLevel.battle_scene == null:
 		return ERR_CANT_OPEN
 	_register_services(data)
 	return OK
 
 
-func _load_resource(path: String) -> Resource:
+func _load_resource(path: String, completed: int) -> Resource:
 	var tree: SceneTree = _shell.get_tree()
+	_shell.report_progress(completed, RESOURCE_COUNT)
 	await tree.process_frame
-	if not OS.has_feature("threads"):
-		return load(path)
-	# Godot 4.7 leaks nested preload() tokens with load_threaded_request() (#120661).
-	var thread: Thread = Thread.new()
-	if thread.start(ResourceLoader.load.bind(path), Thread.PRIORITY_LOW) != OK:
+	if ResourceLoader.load_threaded_request(path) != OK:
 		return null
-	_shell.tree_exiting.connect(thread.wait_to_finish, CONNECT_ONE_SHOT)
-	while thread.is_alive():
+	var collect: Callable = ResourceLoader.load_threaded_get.bind(path)
+	_shell.tree_exiting.connect(collect, CONNECT_ONE_SHOT)
+	var progress: Array[float] = []
+	var previous: float = 0.0
+	while ResourceLoader.load_threaded_get_status(path, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if progress[0] > previous:
+			previous = progress[0]
+			_shell.report_progress(completed + previous, RESOURCE_COUNT)
 		await tree.process_frame
-	if not thread.is_started():
-		return null
-	_shell.tree_exiting.disconnect(thread.wait_to_finish)
-	return thread.wait_to_finish() as Resource
+	_shell.tree_exiting.disconnect(collect)
+	return ResourceLoader.load_threaded_get(path)
 
 
 func _restore_profile() -> Error:

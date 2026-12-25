@@ -25,11 +25,15 @@
 [ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="panda"]
 [ext_resource type="Script" path="res://components/world/map_camera.gd" id="camera"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_map.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_shop/ui_dialog_shop.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://components/ui/dialog_codex/ui_dialog_codex.tscn" id="codex"]
 [ext_resource type="PackedScene" path="res://game_kit/components/effect_pool/effect_pool.tscn" id="effect_pool"]
 
 [node name="WorldMap" instance=ExtResource("base")]
 script = ExtResource("level")
 music = ExtResource("music")
+shop_scene = ExtResource("shop")
+codex_scene = ExtResource("codex")
 
 [node name="Sea" type="TextureRect" parent="."]
 texture_repeat = 2

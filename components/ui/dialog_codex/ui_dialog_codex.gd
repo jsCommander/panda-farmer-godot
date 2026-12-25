@@ -115,19 +115,9 @@ func _refresh() -> void:
 	for id: String in _buttons:
 		var enemy: EnemyData = enemies[id]
 		var button: CatalogTile = _buttons[id]
-		var art: Texture2D = button.artwork.texture
-		if art == null:
-			art = _portrait(enemy.texture)
-		button.configure(art, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
+		button.configure(enemy.texture, enemy.display_name, not PD.campaign.encountered_enemy_ids.has(id))
 	_show_entry(_selected_id)
 	_refresh_topics()
-
-
-func _portrait(texture: Texture2D) -> AtlasTexture:
-	var portrait: AtlasTexture = AtlasTexture.new()
-	portrait.atlas = texture
-	portrait.region = texture.get_image().get_used_rect()
-	return portrait
 
 
 func _refresh_topics() -> void:
@@ -143,10 +133,10 @@ func _refresh_topics() -> void:
 func _show_entry(id: String) -> void:
 	_selected_id = id
 	var discovered: bool = PD.campaign.encountered_enemy_ids.has(id)
-	var enemy: EnemyData = DR.enemy_by_id(id) if discovered else null
+	var enemy: EnemyData = DR.enemy_by_id(id)
 	_buttons[id].set_pressed_no_signal(true)
 	enemy_name.text = enemy.display_name if discovered else "???"
-	enemy_portrait.texture = _buttons[id].artwork.texture
+	enemy_portrait.texture = enemy.texture
 	enemy_portrait.self_modulate = Color.WHITE if discovered else Color.BLACK
 	health.text = str(enemy.max_health) if discovered else "???"
 	attack.text = str(enemy.strength) if discovered else "???"

@@ -7,8 +7,6 @@
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/ui_panda_status.tscn" id="panda_status"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
 [ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.png" id="book"]
-[ext_resource type="PackedScene" path="res://components/ui/dialog_shop/ui_dialog_shop.tscn" id="shop"]
-[ext_resource type="PackedScene" path="res://components/ui/dialog_codex/ui_dialog_codex.tscn" id="codex"]
 
 [node name="MapUI" instance=ExtResource("base")]
 script = ExtResource("script")
@@ -136,23 +134,3 @@ theme_override_font_sizes/font_size = 40
 disabled = true
 text = "+"
 accessibility_name = "Приблизить карту"
-
-[node name="ShopLayer" type="Control" parent="DialogManager"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="Shop" parent="DialogManager/ShopLayer" instance=ExtResource("shop")]
-unique_name_in_owner = true
-visible = false
-
-[node name="CodexLayer" type="Control" parent="DialogManager"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="Codex" parent="DialogManager/CodexLayer" instance=ExtResource("codex")]
-unique_name_in_owner = true
-visible = false

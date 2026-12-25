@@ -15,8 +15,6 @@ signal zoom_requested(direction: int)
 @onready var panda_status: PandaStatus = %PandaStatus
 @onready var shop_button: Button = %ShopButton
 @onready var codex_button: Button = %CodexButton
-@onready var shop: ShopDialog = %Shop
-@onready var codex: BaseDialog = %Codex
 @onready var save_error_plate: Backplate = %SaveErrorPlate
 @onready var save_error: Label = %SaveError
 @onready var preview_layout: CenterContainer = %PreviewLayout
