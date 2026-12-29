@@ -3,16 +3,16 @@
 [ext_resource type="Texture2D" path="res://assets/images/items/necropolis/soul_staff.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_tqgyb"]
 
+[ext_resource type="Texture2D" path="res://assets/images/panda/weapons/necropolis_soul_staff.png" id="worn"]
+
 [resource]
 script = ExtResource("1_tqgyb")
 display_name = "Посох душ"
 rarity = 1
 archetypes = Array[int]([3, 4])
-description = "В навершии посоха мерцает огонёк заблудшей души. Увеличивает интеллект для сильных заклинаний и помощи питомцу."
+description = "В навершии посоха мерцает огонёк заблудшей души. Увеличивает интеллект для сильных заклинаний."
 slot = 1
+worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
-offset = Vector2(6, 4.33333)
-item_scale = Vector2(0.6, 0.6)
-rotation_degrees = -2.86328
 magic_bonus = 7
 id = "necropolis_soul_staff"

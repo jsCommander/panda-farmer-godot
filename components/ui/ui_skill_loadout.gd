@@ -91,14 +91,14 @@ func select_slot(index: int) -> void:
 		_selected_id = entries[0].id
 	_refresh()
 	skill_scroll.scroll_vertical = 0
-	_scroll_to_selection.call_deferred()
+	_scroll_to_selection()
 
 
 func select_skill(id: String) -> void:
 	_selected_id = id
 	_refresh()
 	skill_scroll.scroll_vertical = 0
-	_scroll_to_selection.call_deferred()
+	_scroll_to_selection()
 
 
 # --- Private ---
@@ -183,7 +183,7 @@ func _refresh() -> void:
 	var price: int = selected.price
 	skill_action.text = "Назначить" if owned else ("Взять" if price == 0 else "Купить за %d" % price)
 	skill_action.visible = unlocked and not equipped
-	skill_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
+	skill_action.icon = null if owned else preload("res://assets/images/icons/rough/coin.png")
 	skill_action.accessibility_name = skill_action.text if owned else "Купить за %d монет" % price
 	var missing_money: int = maxi(0, price - PD.player.money)
 	skill_action.accessibility_description = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""

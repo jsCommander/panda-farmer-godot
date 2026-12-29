@@ -5,13 +5,15 @@
 
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/poisoner_bone_splinter_1.tres" id="progression_1"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/poisoner_bone_splinter_2.tres" id="progression_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/necropolis/poisoner_bone_splinter.png" id="ref_icon_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/necropolis/poisoner_bone_splinter.png" id="ref_icon_texture_0"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/impact.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/poisoner_bone_splinter_3.tres" id="progression_3"]
 
 [resource]
 script = ExtResource("data")
+element = 3
+elemental_hit = true
 id = "poisoner_bone_splinter"
 display_name = "Костяная заноза"
 rarity = 1

@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="particles"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/barrier_spark.png" id="spark"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forge/tempering.png" id="ref_icon_texture_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="flame"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/barrier_spark.png" id="spark"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/forge/tempering.png" id="ref_icon_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/flame.png" id="flame"]
 
 [sub_resource type="Resource" id="strength"]
 script = ExtResource("effect")
@@ -35,6 +35,7 @@ particle_texture = ExtResource("flame")
 
 [resource]
 script = ExtResource("data")
+element = 0
 id = "forge_tempering"
 display_name = "Закалка"
 description = "Жар горна придаёт сил панде и питомцу и размягчает вражескую броню."

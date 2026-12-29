@@ -1,20 +1,21 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/water_splash.png" id="element_hit_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/pulse_particles.tscn" id="element_hit_scene"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/whisper_heal.tres" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/demon_zoo/abyss_whisper.png" id="ref_icon_texture_0"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/demon_zoo/abyss_whisper.png" id="ref_icon_texture_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/whisper_magic.tres" id="e1"]
 [resource]
 script = ExtResource("data")
+element = 4
 id = "demon_zoo_abyss_whisper"
 display_name = "Шёпот бездны"
 description = "Шёпот Ктулху лечит союзников и усиливает их заклинания."
 icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.7, 0.24, 0.29, 1)
-effect_type = 7
 effects = Array[ExtResource("effect")]([ExtResource("e0"), ExtResource("e1")])
 ranged = true
-hit_scene = ExtResource("ref_hit_scene_1")
-hit_texture = ExtResource("ref_hit_texture_2")
+motion = 1
+hit_scene = ExtResource("element_hit_scene")
+hit_texture = ExtResource("element_hit_texture")

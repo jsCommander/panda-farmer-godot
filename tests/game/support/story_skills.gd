@@ -53,7 +53,7 @@ static func modifier(stat: Constants.CombatStat, fraction: float, duration: int,
 	result.modified_stat = stat
 	result.modifier_sign = 1
 	result.particle_scene = preload("res://components/effects/particles/rising_particles.tscn")
-	result.particle_texture = preload("res://assets/battle/effects/particles/arcane_spark.png")
+	result.particle_texture = preload("res://assets/images/effects/particles/arcane_spark.png")
 	return result
 
 
@@ -97,8 +97,7 @@ static func lightning() -> SkillData:
 	hit.damage_symbol = Constants.DamageSymbol.LIGHTNING
 	var result: SkillData = skill("fixture_lightning", [hit])
 	result.cast_scene = preload("res://components/effects/particles/lightning_particles.tscn")
-	result.cast_texture = preload("res://assets/battle/effects/particles/lightning.png")
-	result.cast_forward_degrees = 123.0
+	result.cast_texture = preload("res://assets/images/effects/particles/lightning.png")
 	return result
 
 
@@ -108,10 +107,10 @@ static func rally_summon() -> SkillData:
 	result.pet.actor = result.pet.actor.duplicate() as EnemyData
 	var rally: SkillData = skill("fixture_rally", [modifier(Constants.CombatStat.STRENGTH, 0.5, 1, SkillEffectData.Target.ALL_ALLIES),
 		modifier(Constants.CombatStat.MAGIC, 0.5, 1, SkillEffectData.Target.ALL_ALLIES)])
-	rally.effects[0].particle_texture = preload("res://assets/battle/effects/particles/speed_streak.png")
+	rally.effects[0].particle_texture = preload("res://assets/images/effects/particles/speed_streak.png")
 	rally.slot = null
 	rally.hit_scene = null
 	rally.cast_scene = preload("res://components/effects/particles/rising_particles.tscn")
-	rally.cast_texture = preload("res://assets/battle/effects/particles/speed_streak.png")
+	rally.cast_texture = preload("res://assets/images/effects/particles/speed_streak.png")
 	result.pet.actor.skills = [rally]
 	return result

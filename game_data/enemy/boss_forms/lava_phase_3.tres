@@ -1,27 +1,27 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="ref_rig_scene_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_3.png" id="ref_texture_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/lava/phase_3_weakened.png" id="ref_defeated_texture_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_arrival_particle_3"]
+[ext_resource type="Texture2D" path="res://assets/images/bosses/lava/phase_3.png" id="ref_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/flame.png" id="ref_arrival_particle_3"]
 [ext_resource type="Resource" path="res://game_data/skill/lava/ash_vortex.tres" id="special"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/core_rig.tscn" id="anatomy"]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/core/lava_phase_3.tres" id="parts"]
+
 [resource]
 script = ExtResource("data")
 id = "lava_phase_3"
 zone_id = "lava"
 role = 3
 display_name = "Сердце вулкана · извержение"
-description = "Горячий пепел обжигает панду и питомца и ослабляет их магическую защиту."
+description = "Горячий пепел обжигает панду и ослабляет её магическую защиту."
 max_health = 86
 strength = 10
 magic = 6
 physical_defense = 8
 magic_defense = 4
 money_reward = 400
-rig_scene = ExtResource("ref_rig_scene_0")
+rig_scene = ExtResource("anatomy")
+body_parts = ExtResource("parts")
 texture = ExtResource("ref_texture_1")
-defeated_texture = ExtResource("ref_defeated_texture_2")
-defeated_scale = 1.250
 arrival_particle = ExtResource("ref_arrival_particle_3")
 skills = Array[ExtResource("skill")]([ExtResource("special")])

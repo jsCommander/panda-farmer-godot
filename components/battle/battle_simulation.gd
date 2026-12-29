@@ -21,6 +21,12 @@ static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Arr
 	simulation._enemy_attack_multiplier = enemy_attack_multiplier
 	simulation._state.player.configure(stats, [stats.max_health], 0)
 	simulation._state.skill_slots = slots.duplicate()
+	for rule: SkillSlotData in slots:
+		if rule.skill != null and rule.skill.pet != null:
+			var companion: EnemyData = rule.skill.pet.actor
+			simulation._state.player.pet = BattleCombatantState.new()
+			simulation._state.player.pet.configure(companion, [companion.max_health], 0)
+			break
 	simulation._state.charges.resize(slots.size())
 	simulation._state.charges.fill(0)
 	simulation._waves = waves.duplicate()
@@ -70,7 +76,7 @@ func execute_turn(type: Constants.BattleTurnType, skill_slot: int = -1) -> Battl
 func is_skill_ready(slot: int) -> bool:
 	return slot >= 0 and slot < _state.skill_slots.size() \
 		and _state.skill_slots[slot].skill != null \
-		and _state.skill_slots[slot].trigger != Constants.SkillTrigger.CORRECT_ANSWER \
+		and _state.skill_slots[slot].trigger not in [Constants.SkillTrigger.CORRECT_ANSWER, Constants.SkillTrigger.PASSIVE] \
 		and _state.charges[slot] >= _state.skill_slots[slot].threshold
 
 
@@ -84,9 +90,6 @@ func can_use_skill(slot: int) -> bool:
 		if effect.target == SkillEffectData.Target.PET:
 			has_recipient = has_recipient or (pet != null and pet.health > 0)
 			continue
-		if effect.kind == SkillEffectData.Kind.SUMMON and pet != null and pet.health > 0 \
-				and pet.summon_data != skill.pet:
-			return false
 		has_recipient = true
 	if not has_recipient:
 		return false
@@ -130,7 +133,7 @@ func _update_combo_and_charges(type: Constants.BattleTurnType) -> void:
 		_state.combo = 0
 	for index: int in _state.skill_slots.size():
 		var rule: SkillSlotData = _state.skill_slots[index]
-		if rule.skill == null or rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
+		if rule.skill == null or rule.trigger in [Constants.SkillTrigger.CORRECT_ANSWER, Constants.SkillTrigger.PASSIVE]:
 			continue
 		if success and rule.trigger in [Constants.SkillTrigger.CORRECT_CHARGE, Constants.SkillTrigger.COMBO_CHARGE] \
 				or not success and rule.trigger == Constants.SkillTrigger.MISTAKE_CHARGE:
@@ -152,16 +155,8 @@ func _execute_player_attack(result: BattleSimulationResult) -> void:
 func _execute_enemy_attack(result: BattleSimulationResult) -> void:
 	var source: int = _counter_slot()
 	_state.next_enemy_slot = (source + 1) % _state.enemies.size()
-	var target: int = Constants.BATTLE_PLAYER_SLOT
-	if _state.player.pet != null and _state.player.pet.health > 0:
-		target = Constants.BATTLE_PET_SLOT
-	var opponents: Array[BattleCombatantState] = [_state.actor(target)]
-	var slots: Array[int] = [target]
-	if target == Constants.BATTLE_PET_SLOT:
-		opponents.append(_state.player)
-		slots.append(Constants.BATTLE_PLAYER_SLOT)
 	var enemy: EnemyData = _state.enemies[source].data as EnemyData
-	_execute_action(enemy.skills, source, opponents, slots, result)
+	_execute_action(enemy.skills, source, [_state.player], [Constants.BATTLE_PLAYER_SLOT], result)
 
 
 func _summon_enemies(summon: EnemySummonData, source: int, result: BattleSimulationResult) -> void:
@@ -252,13 +247,15 @@ func _execute_action(skills: Array[SkillData], source: int, opponents: Array[Bat
 		for index: int in allies.size():
 			if allies[index] != caster:
 				allies[index].apply_snapshot(resolved.allies[index])
-		# Снимок панды содержит и питомца. Применяем его первым, затем отдельный
-		# результат для питомца, чтобы прежний снимок не восстановил его HP
-		# до удара и не затёр новые эффекты.
-		for index: int in range(opponents.size() - 1, -1, -1):
+		for index: int in opponents.size():
 			opponents[index].apply_snapshot(resolved.opponents[index])
-		result.events.append(BattleSimulationResult.SkillUsed.new(source, skill,
-			_action_targets(skill, source, opponent_slots, selected, resolved, before, ally_slots)))
+		var recipients: Array[int] = _action_targets(skill, source, opponent_slots, selected, resolved, before, ally_slots)
+		if resolved.discharge and selected >= 0:
+			recipients.erase(opponent_slots[selected])
+			recipients.push_front(opponent_slots[selected])
+		var used: BattleSimulationResult.SkillUsed = BattleSimulationResult.SkillUsed.new(source, skill, recipients)
+		used.discharge = resolved.discharge
+		result.events.append(used)
 		_record_actor_changes(before, result, SkillEffectData.Kind.DAMAGE,
 			source if resolved.reflected > 0 else Constants.BATTLE_NO_SLOT)
 		if caster.health > 0 and _state.player.health > 0:
@@ -286,9 +283,6 @@ func _action_targets(skill: SkillData, source: int, opponent_slots: Array[int], 
 			slot = Constants.BATTLE_PET_SLOT
 		elif effect.target != SkillEffectData.Target.SELF:
 			continue
-		elif effect.kind == SkillEffectData.Kind.SUMMON and before.actor(source).pet != null \
-				and not before.actor(source).pet.can_upgrade():
-			slot = Constants.BATTLE_PET_SLOT
 		if not targets.has(slot):
 			targets.append(slot)
 	if targets.is_empty() and target >= 0:
@@ -302,14 +296,6 @@ func _record_actor_changes(before: BattleSimulationState, result: BattleSimulati
 		var actor: BattleCombatantState = _state.actor(slot)
 		var previous: BattleCombatantState = before.actor(slot)
 		if actor == null:
-			continue
-		if slot == Constants.BATTLE_PET_SLOT and previous == null:
-			result.events.append(BattleSimulationResult.ActorChanged.new(slot, actor,
-				Constants.BATTLE_PLAYER_SLOT))
-			continue
-		if slot == Constants.BATTLE_PET_SLOT and previous.form != actor.form:
-			result.events.append(BattleSimulationResult.ActorChanged.new(slot, actor,
-				Constants.BATTLE_PLAYER_SLOT, Constants.BattleEventType.ACTOR_FORM_CHANGED))
 			continue
 		if previous != null and actor.shield_amount() < previous.shield_amount():
 			result.events.append(BattleSimulationResult.DamageAbsorbed.new(slot,
@@ -366,7 +352,7 @@ func _tick_effects(type: Constants.BattleTurnType, previous: Dictionary[int, Dic
 				continue
 			if actor.health <= 0 or not _has_tick(actor, statuses, kind):
 				continue
-			# Каждое наложение сохраняет свой символ урона, частицы и звук.
+			# Каждое наложение сохраняет свой символ урона и звук.
 			for status: BattleStatusEffect in statuses.values():
 				if status.data.kind != kind or not _can_tick(actor, status):
 					continue
@@ -401,9 +387,6 @@ func _resolve_defeats(result: BattleSimulationResult) -> void:
 		enemy.clear_statuses()
 		_record_status_changes(slot, before, enemy, result)
 		result.events.append(BattleSimulationResult.ActorDefeated.new(slot, enemy.data as EnemyData))
-	if _state.player.pet != null and _state.player.pet.health <= 0:
-		_state.player.pet = null
-		result.events.append(BattleSimulationResult.ActorDefeated.new(Constants.BATTLE_PET_SLOT))
 	if _state.player.health <= 0:
 		var before: BattleCombatantState = _state.player.snapshot()
 		_state.player.clear_statuses()

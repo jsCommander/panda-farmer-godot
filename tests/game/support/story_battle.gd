@@ -40,23 +40,12 @@ static func attacking_summon(source: SkillData) -> SkillData:
 	var result: SkillData = source.duplicate() as SkillData
 	result.pet = source.pet.duplicate() as PetData
 	result.pet.actor = source.pet.actor.duplicate() as EnemyData
-	result.pet.upgrades = []
-	for form: EnemyData in source.pet.upgrades:
-		result.pet.upgrades.append(form.duplicate() as EnemyData)
-	var forms: Array[EnemyData] = [result.pet.actor]
-	forms.append_array(result.pet.upgrades)
-	for index: int in forms.size():
-		var form: EnemyData = forms[index]
-		form.max_health = 11 + index
-		form.strength = 3 + index
-		form.magic = 4 + index
-		form.physical_defense = 2
-		form.magic_defense = 1
-		form.skills = [preload("res://game_data/skill/basic_attack.tres")]
-	result.pet.final_form_effects = [
-		preload("res://game_data/skill_effect/common/summoning_empowered_strength.tres"),
-		preload("res://game_data/skill_effect/common/summoning_empowered_magic.tres"),
-	]
+	result.pet.actor.max_health = 11
+	result.pet.actor.strength = 3
+	result.pet.actor.magic = 4
+	result.pet.actor.physical_defense = 2
+	result.pet.actor.magic_defense = 1
+	result.pet.actor.skills = [preload("res://game_data/skill/basic_attack.tres")]
 	return result
 
 
@@ -64,9 +53,12 @@ static func poison_attack() -> SkillData:
 	var result: SkillData = preload("res://game_data/skill/monsters/poison_spines.tres").duplicate() as SkillData
 	result.ranged = true
 	var poison: SkillEffectData = result.effects[1].duplicate() as SkillEffectData
+	# Explicit periodic fixture, independent of the catalog's vulnerability attack.
+	poison.kind = SkillEffectData.Kind.POISON
+	result.elemental_hit = false
 	poison.damage_multiplier = 1.0
 	poison.particle_scene = preload("res://components/effects/particles/rising_particles.tscn")
-	poison.particle_texture = preload("res://assets/battle/effects/particles/poison_bubble.png")
+	poison.particle_texture = preload("res://assets/images/effects/particles/poison_bubble.png")
 	result.effects = [result.effects[0], poison]
 	result.cast_scene = preload("res://components/effects/particles/projectile_particles.tscn")
 	result.cast_texture = poison.particle_texture

@@ -49,6 +49,7 @@ func _ready() -> void:
 	panda_anchor.arrived.connect(_on_panda_arrived)
 	panda_anchor.stepped.connect(_on_panda_stepped)
 	panda_anchor.landed.connect(_on_panda_landed)
+	_refresh_companion()
 	map_canvas.refresh()
 	_rebuild_route()
 	if _points.is_empty():
@@ -286,7 +287,13 @@ func _clear_selection() -> void:
 	map_canvas.set_selected(null)
 
 
+func _refresh_companion() -> void:
+	var slot: SkillSlotData = PD.player.skill_slot("tactic")
+	panda_anchor.set_companion(slot.skill.pet if slot != null and slot.skill != null else null)
+
+
 func _refresh() -> void:
+	_refresh_companion()
 	if map_canvas.refresh():
 		_clear_selection()
 		_rebuild_route()

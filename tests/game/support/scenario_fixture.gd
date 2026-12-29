@@ -232,6 +232,8 @@ func open_shop() -> void:
 
 
 func select_catalog_entry(groups: VBoxContainer, scroll: ScrollContainer, title: String) -> CatalogTile:
+	# Let the slot's initial scroll finish before navigating to another element.
+	await frames()
 	for child: Node in groups.get_children():
 		var group: CatalogGroup = child as CatalogGroup
 		for entry: Node in group.entries.get_children():

@@ -20,19 +20,10 @@ scale = Vector2(0.84, 0.84)
 
 [node name="UltimateCard" parent="." instance=ExtResource("card")]
 unique_name_in_owner = true
-offset_left = 112.0
+offset_left = 163.0
 offset_top = 14.0
-offset_right = 268.0
+offset_right = 319.0
 offset_bottom = 234.0
-rotation = -0.05236
-scale = Vector2(0.84, 0.84)
-
-[node name="TacticCard" parent="." instance=ExtResource("card")]
-unique_name_in_owner = true
-offset_left = 214.0
-offset_top = 8.0
-offset_right = 370.0
-offset_bottom = 228.0
 scale = Vector2(0.84, 0.84)
 
 [node name="SupportCard" parent="." instance=ExtResource("card")]

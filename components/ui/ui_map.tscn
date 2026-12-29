@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/level_card/ui_level_card.tscn" id="level_card"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/ui_panda_status.tscn" id="panda_status"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/wardrobe.png" id="wardrobe"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/book.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/wardrobe.png" id="wardrobe"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/book.png" id="book"]
 
 [node name="MapUI" instance=ExtResource("base")]
 script = ExtResource("script")

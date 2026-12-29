@@ -6,6 +6,7 @@ var caster: BattleCombatantState
 var opponents: Array[BattleCombatantState] = []
 var allies: Array[BattleCombatantState] = []
 var ally_targets: Array[int] = []
+var discharge: bool = false
 
 var damage: Array[int] = []
 var applied: Array[Dictionary] = []
@@ -29,6 +30,7 @@ func _init(target_count: int = 0) -> void:
 # --- Public ---
 
 func merge(other: SkillEffectResult) -> void:
+	discharge = discharge or other.discharge
 	for index: int in damage.size():
 		damage[index] += other.damage[index]
 		applied[index].merge(other.applied[index], true)

@@ -3,20 +3,15 @@ class_name SkillPricing extends RefCounted
 # --- Public ---
 
 static func purchase_price(effects: Array[SkillEffectData], pet: PetData) -> int:
-	var total: int = cost(effects)
-	if total < 0 or pet == null:
-		return total
+	if pet == null:
+		return cost(effects)
 	var action_cost: int = 0
 	for action: SkillData in pet.actions():
 		var points: int = cost(action.effects)
 		if points < 0:
 			return -1
 		action_cost = maxi(action_cost, points)
-	var empowerment_cost: int = cost(pet.final_form_effects)
-	if empowerment_cost < 0:
-		return -1
-	return total + maxi(0, action_cost - Constants.SUMMON_INCLUDED_ACTION_COST) \
-		+ maxi(0, empowerment_cost - Constants.SUMMON_INCLUDED_EMPOWERMENT_COST)
+	return Constants.PET_BASE_PRICE + maxi(0, action_cost - Constants.PET_INCLUDED_ACTION_COST)
 
 
 static func cost(effects: Array[SkillEffectData], tariffs: Dictionary[String, int] = Constants.SKILL_EFFECT_PRICES) -> int:
@@ -42,7 +37,7 @@ static func breakdown(effects: Array[SkillEffectData], tariffs: Dictionary[Strin
 		match effect.kind:
 			SkillEffectData.Kind.DAMAGE:
 				amount = effect.damage_multiplier
-			SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.REFLECT:
+			SkillEffectData.Kind.POISON, SkillEffectData.Kind.VULNERABILITY, SkillEffectData.Kind.BURN, SkillEffectData.Kind.REFLECT:
 				amount = effect.damage_multiplier * effect.duration
 			SkillEffectData.Kind.HEAL:
 				amount = effect.heal_fraction
@@ -50,7 +45,7 @@ static func breakdown(effects: Array[SkillEffectData], tariffs: Dictionary[Strin
 				amount = effect.shield_hp
 			SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN:
 				amount = effect.stat_change_fraction * effect.duration
-			SkillEffectData.Kind.FREEZE:
+			SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.FROST:
 				amount = effect.duration
 			SkillEffectData.Kind.SUMMON, SkillEffectData.Kind.CLEANSE:
 				amount = 1.0
@@ -71,7 +66,7 @@ static func _parameter_id(effect: SkillEffectData) -> String:
 	match effect.kind:
 		SkillEffectData.Kind.DAMAGE:
 			return scope + damage + "_damage"
-		SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN:
+		SkillEffectData.Kind.POISON, SkillEffectData.Kind.VULNERABILITY, SkillEffectData.Kind.BURN:
 			return scope + "periodic_" + damage + "_damage"
 		SkillEffectData.Kind.HEAL:
 			return scope + "heal"
@@ -81,7 +76,7 @@ static func _parameter_id(effect: SkillEffectData) -> String:
 			return damage + "_reflect"
 		SkillEffectData.Kind.SHIELD:
 			return "shield"
-		SkillEffectData.Kind.FREEZE:
+		SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.FROST:
 			return scope + "freeze"
 		SkillEffectData.Kind.SUMMON:
 			return "summon"

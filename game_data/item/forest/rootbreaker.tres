@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" path="res://assets/images/items/forest/rootbreaker.png" id="ref_texture_0"]
 [ext_resource type="Script" uid="uid://bdaaq3bwfslwd" path="res://game_data/item/item_data.gd" id="data"]
 
+[ext_resource type="Texture2D" path="res://assets/images/panda/weapons/rootbreaker.png" id="worn"]
+
 [resource]
 script = ExtResource("data")
 display_name = "Корнелом"
@@ -10,9 +12,7 @@ rarity = 0
 archetypes = Array[int]([0, 1])
 description = "Крепкая дубинка из упрямого корня. Добавляет силы, чтобы обычные удары и физические навыки били больнее."
 slot = 1
+worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
-offset = Vector2(21.1538, 24.0769)
-item_scale = Vector2(0.52, 0.52)
-rotation_degrees = -2.86328
 strength_bonus = 3
 id = "rootbreaker"

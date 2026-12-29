@@ -75,7 +75,6 @@ func _run() -> void:
 				await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 				for answer: int in 4:
 					await story.answer()
-				await story.use_skill("tactic")
 				for mistake: int in 3:
 					await story.answer(false)
 				var before: BattleSimulationState = story.battle.simulation.snapshot()
@@ -129,7 +128,6 @@ func _run() -> void:
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy, enemy])]))
 			for answer: int in 4:
 				await story.answer()
-			await story.use_skill("tactic")
 			for mistake: int in 3:
 				await story.answer(false)
 			var before: BattleSimulationState = story.battle.simulation.snapshot()
@@ -200,11 +198,21 @@ func _run() -> void:
 			basic.skill = basic.skill.duplicate() as SkillData
 			var hit: SkillEffectData = basic.skill.effects[0].duplicate() as SkillEffectData
 			hit.target = SkillEffectData.Target.ALL_OPPONENTS
-			hit.damage_multiplier = 0.4
+			hit.damage_multiplier = 0.8
 			basic.skill.effects = [hit]
 			PD.player.skill_slots[0] = basic
-			await story.start_battle(StoryBattle.level([StoryBattle.wave([
-				DR.enemy_by_id("forest_mushroom_round"), DR.enemy_by_id("forest_goblin"), DR.enemy_by_id("forest_stump")])]))
+			var mushroom: EnemyData = DR.enemy_by_id("forest_mushroom_round").duplicate() as EnemyData
+			var spores: SkillData = mushroom.skills[0].duplicate() as SkillData
+			var heal: SkillEffectData = spores.effects[0].duplicate() as SkillEffectData
+			heal.heal_fraction = 0.16
+			spores.effects = [heal, spores.effects[1]]
+			mushroom.skills = [spores]
+			mushroom.max_health = 10
+			mushroom.physical_defense = 0
+			var stump: EnemyData = DR.enemy_by_id("forest_stump").duplicate() as EnemyData
+			stump.max_health = 14
+			stump.physical_defense = 1
+			await story.start_battle(StoryBattle.level([StoryBattle.wave([mushroom, StoryBattle.enemy(12), stump])]))
 			await story.answer(false)
 			tests.check(story.battle.player_health == PD.effective_stats.max_health
 				and story.last_result.events.filter(func(event: BattleSimulationResult.Event) -> bool:
@@ -256,7 +264,7 @@ func _run() -> void:
 				tests.check(not fighter.status_effects.visible, "Restart clears the previous battle's status panels")
 		)
 
-		await tests.it("keeps defeated poses until retry restores the actors", func() -> void:
+		await tests.it("frightens defeated monsters off screen until retry restores them", func() -> void:
 			var glowing: EnemyData = StoryBattle.enemy(5)
 			glowing.aura = DR.enemy_by_id("district_phase_3").aura
 			await story.start_battle(StoryBattle.level([
@@ -266,31 +274,33 @@ func _run() -> void:
 			tests.check(first.aura.is_visible_in_tree() and first.aura.shape.texture == glowing.aura.texture
 				and not second.aura.visible, "An ordinary mob displays its data-selected aura without giving it to its neighbour")
 			story.capture("ordinary-mob-aura")
+			var panda_shadow: Vector2 = story.battle.player.shadow.get_global_transform_with_canvas().get_scale()
+			tests.check(panda_shadow.is_equal_approx(first.shadow.get_global_transform_with_canvas().get_scale()),
+				"The panda and ordinary monster cast matching shadows at their battle scales")
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == 0 and story.battle.enemy_health[1] == 10
 				and story.battle.state == Constants.BattleState.AWAITING_ANSWER,
 				"One enemy is defeated while the other keeps the same wave running")
-			var rig: IllustratedRig = first.visual.get_child(0) as IllustratedRig
-			tests.check(first.is_visible_in_tree() and not first.health_display.is_visible_in_tree()
-				and not first.clickable.input_pickable and is_equal_approx(first.visual.modulate.a, 1.0)
-				and rig.artwork.texture == DR.enemy_by_id("forest_goblin").defeated_texture,
-				"A defeated enemy remains opaque in its authored resting pose, with no HP or input")
+			tests.check(first.get_global_transform_with_canvas().origin.x > first.get_viewport_rect().end.x
+				and not first.is_visible_in_tree() and not first.health_display.is_visible_in_tree()
+				and not first.shadow.is_visible_in_tree() and not first.fleeing,
+				"The defeated monster exits on the right with its shadow before answers unlock")
 			tests.check(not first.aura.visible, "Defeating a glowing mob removes its aura with its HP display")
 			tests.check(second.is_visible_in_tree() and is_equal_approx(second.visual.modulate.a, 1.0),
 				"The living enemy stays fully visible")
 			await story.answer()
-			tests.check(story.battle.enemy_health[1] == 5 and first.is_visible_in_tree()
-				and rig.artwork.texture == DR.enemy_by_id("forest_goblin").defeated_texture,
-				"The next attack targets the survivor without restoring the defeated enemy's live pose")
+			tests.check(story.battle.enemy_health[1] == 5 and not first.is_visible_in_tree(),
+				"The next attack targets the survivor without bringing the runaway back")
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
-				and first.is_visible_in_tree() and second.is_visible_in_tree(),
-				"Both defeated poses remain behind the victory dialog")
-			story.capture("defeated-monsters-remain")
+				and not first.is_visible_in_tree() and not second.is_visible_in_tree(),
+				"Both monsters have left before the victory dialog appears")
+			story.capture("monsters-escaped")
 			await story.click(story.result_dialog().retry_button)
 			await story.battle_idle()
 			tests.check(story.battle.enemy_health[0] == 5 and story.battle.enemy_health[1] == 10
 				and first.is_visible_in_tree() and second.is_visible_in_tree()
+				and first.position == first.home_position and second.position == second.home_position
 				and is_equal_approx(first.visual.modulate.a, 1.0) and is_equal_approx(second.visual.modulate.a, 1.0),
 				"Retry restores both enemy slots with full opacity")
 			tests.check(first.aura.is_visible_in_tree() and not second.aura.visible,
@@ -315,60 +325,22 @@ func _run() -> void:
 			tests.check(story.battle.turns == 3 and story.battle.question == question, "Skill use does not answer or replace the current question")
 		)
 
-		await tests.it("keeps accumulated summon charge after a mistake", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
-			PD.player.skill_slot("support").skill = DR.skill_by_id("common_heal")
-			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("warrior_blade_whirlwind")
-			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
-			await story.start_battle(StoryBattle.training())
-			tests.check(story.battle_ui.skill_hand.cards.size() == 4, "The hand contains all four skill cards")
-			for card: BattleSkillCard in story.battle_ui.skill_hand.cards:
-				var screen: Rect2 = get_viewport().get_visible_rect()
-				for corner: Vector2 in [Vector2.ZERO, Vector2(card.size.x, 0), card.size, Vector2(0, card.size.y)]:
-					tests.check(screen.has_point(card.get_global_transform_with_canvas() * corner),
-						"All four rotated card corners remain inside the viewport: " + card.name)
-			var tactic: BattleSkillCard = story.skill_card("tactic")
-			var attack: BattleSkillCard = story.skill_card("attack")
-			var ultimate: BattleSkillCard = story.skill_card("ultimate")
-			var support: BattleSkillCard = story.skill_card("support")
-			tests.check(attack.global_position.x < ultimate.global_position.x
-				and ultimate.global_position.x < tactic.global_position.x
-				and tactic.global_position.x < support.global_position.x,
-				"The hand displays attack, ultimate, buff/debuff and defensive support from left to right")
-			for answer: int in 3:
-				await story.answer()
-			tests.check(tactic.disabled and story.battle.charges[tactic.slot] == 3, "Three correct answers leave the tactic one answer short")
-			await story.answer(false)
-			tests.check(story.battle.charges[tactic.slot] == 3, "A mistake keeps the tactic's accumulated correct answers")
-			await story.answer()
-			tests.check(not tactic.disabled, "The fourth correct answer makes the actual tactic control usable")
-			story.capture("four-skill-cards")
-			await story.use_skill("tactic")
-			tests.check(tactic.disabled and story.battle.charges[tactic.slot] == 0
-				and story.battle.pet != null and story.battle.pet.health > 0,
-				"Using the pet card consumes its charge and summons the pet")
-		)
-
-		await tests.it("summons a healer that strikes after each correct answer and heals", func() -> void:
+		await tests.it("brings a permanent healer behind the panda", func() -> void:
 			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
 			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
 			await story.start_battle(StoryBattle.training())
-			for answer: int in 3:
-				await story.answer()
-			tests.check(story.skill_card("tactic").disabled and not story.skill_card("attack").disabled,
-				"Three correct answers ready the attacking card but leave the pet summon one answer short")
-			await story.answer()
-			tests.check(not story.skill_card("tactic").disabled, "The fourth correct answer readies the pet summon")
+			tests.check(story.battle.pet_visual.position.x < story.battle.player.position.x
+				and not story.battle.pet_visual.health_display.visible, "The companion starts behind the panda without a health bar")
 			await story.answer(false)
-			await story.use_skill("tactic")
+			tests.check(story.battle.player_health < PD.effective_stats.max_health, "Only the panda is attacked")
 			tests.check(story.battle.pet != null and story.battle.pet.health == story.battle.pet.data.max_health,
-				"The charged summon creates a living, full-health companion")
+				"The battle starts with a living, full-health companion")
 			var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
-			tests.check(visual.visible, "Summoned pet is actually displayed on the battlefield")
+			tests.check(visual.visible, "The companion is actually displayed on the battlefield")
 			story.capture("summoned-pet")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 24,
-				"The first answer after summoning deals five panda damage plus one pet damage and heals the injured panda")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 44,
+				"The first answer with the companion deals five panda damage plus one pet damage and heals the injured panda")
 			story.capture("healer-pet-helped-panda")
 			var before: int = story.battle.enemy_health[0]
 			await story.answer()
@@ -376,95 +348,6 @@ func _run() -> void:
 				and story.battle.player_health == PD.effective_stats.max_health,
 				"The pet still strikes after the next answer when the panda is already at full HP")
 			story.capture("healer-pet-strikes-at-full-health")
-		)
-
-		await tests.it("routes an incoming hit to the living pet instead of the panda", func() -> void:
-			PD.player.max_health = 10
-			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
-			story.refresh_player()
-			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(50, 2)])]))
-			for answer: int in 4:
-				await story.answer()
-			await story.use_skill("tactic")
-			var visual: BattleFighter = story.battle.pet_visual
-			tests.check(visual.health_display.value_label.text == "11"
-				and visual.health_display.accessibility_name == "Здоровье: 11 из 11",
-				"The summoned companion displays its own eleven HP visually and accessibly")
-			await story.answer(false)
-			tests.check(story.battle.pet.health == 10 and story.battle.player_health == 10,
-				"The eleven-HP pet takes minimum one damage through its own two defense instead of the player")
-			tests.check(visual.is_visible_in_tree() and visual.health_display.value_label.text == "10"
-				and visual.health_display.accessibility_name == "Здоровье: 10 из 11"
-				and visual.health_display.tooltip_text.is_empty(),
-				"The visible and accessible health update after interception without a hover popup")
-			story.capture("pet-intercepted-hit")
-			var hit: BattleSimulationResult.HealthChanged = story.last_result.events[1] as BattleSimulationResult.HealthChanged
-			tests.check(hit != null and hit.slot == Constants.BATTLE_PET_SLOT and hit.previous_health - hit.health == 1,
-				"The simulation's health event identifies the pet as the victim")
-		)
-
-		await tests.it("upgrades a wounded pet and permits resummoning after death", func() -> void:
-			PD.player.max_health = 27
-			PD.player.physical_defense = 3
-			var summon: SkillSlotData = PD.player.skill_slot("tactic").duplicate() as SkillSlotData
-			summon.skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
-			summon.threshold = 1
-			PD.player.skill_slots[4] = summon
-			var boost: SkillSlotData = PD.player.skill_slot("attack").duplicate() as SkillSlotData
-			boost.skill = StorySkills.pet_boost_attack()
-			boost.threshold = 1
-			PD.player.skill_slots[1] = boost
-			story.refresh_player()
-			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200, 6)])]))
-			await story.answer()
-			await story.use_skill("tactic")
-			var visual: BattleFighter = story.battle.get_node("%Pet") as BattleFighter
-			var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(visual.health_display.value_label.text == "11" and rig.artwork.texture == summon.skill.pet.actor.texture,
-				"The summoned companion displays its health and selected artwork")
-			tests.check(not visual.status_effects.is_visible_in_tree(),
-				"The pet's own base stats do not clutter the display with buff badges")
-			await story.use_skill("attack")
-			tests.check(is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 4.5)
-				and visual.status_effects.is_visible_in_tree(),
-				"The pet-strength attack raises the pet's own strength by fifty percent and shows its paid buff")
-			await story.answer(false)
-			tests.check(story.battle.pet.health == 7 and visual.health_display.value_label.text == "7",
-				"The pet loses four HP from strength six minus its own two defense")
-			await story.answer(false)
-			tests.check(story.battle.pet.health == 3 and visual.health_display.value_label.text == "3"
-				and story.battle.player_health == 27,
-				"Pet damage updates the same health display while leaving the protected player untouched")
-			await story.answer()
-			tests.check(not story.skill_card("tactic").disabled and story.battle.pet.health == 3,
-				"Recharging the summon offers an upgrade even while the first form is wounded")
-			await story.use_skill("tactic")
-			rig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(story.battle.pet.form == 1 and story.battle.pet.health == 4
-				and visual.health_display.value_label.text == "4"
-				and visual.health_display.accessibility_name == "Здоровье: 4 из 12"
-				and visual.health_display.tooltip_text.is_empty()
-				and rig.artwork.texture == summon.skill.pet.upgrades[0].texture
-				and visual.status_effects.is_visible_in_tree()
-				and is_equal_approx(story.battle.pet.stat_value(Constants.CombatStat.STRENGTH), 6.0),
-				"The real upgrade changes artwork and form bases while preserving eight wounds and the visible buff")
-			story.capture("pet-second-form-with-buff")
-			tests.check(story.skill_card("tactic").disabled and story.battle.charges[story.skill_card("tactic").slot] == 0,
-				"Upgrading spends the summon charge instead of offering another immediate form")
-			await story.answer()
-			await story.answer(false)
-			tests.check(story.battle.pet == null and not visual.is_visible_in_tree()
-				and story.battle.player_health == 27,
-				"The common actor-defeat path hides the pet without transferring excess damage")
-			await story.use_skill("tactic")
-			rig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(story.battle.pet.health == 11 and rig.artwork.texture == summon.skill.pet.actor.texture
-				and visual.is_visible_in_tree(), "After defeat, the charged summon creates a new pet with the same authored artwork")
-			for hit: int in 3:
-				await story.answer(false)
-			await story.answer(false)
-			tests.check(story.battle.player_health == 24 and not visual.is_visible_in_tree(),
-				"The next enemy action targets the remaining player without reviving the pet visual")
 		)
 
 		await tests.it("uses a damaging enhancement without a pet or phantom recipient", func() -> void:
@@ -480,46 +363,6 @@ func _run() -> void:
 				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0],
 				"Clicking the mixed card deals its four damage and completes playback without a phantom pet")
 			story.capture("mixed-attack-without-pet")
-		)
-
-		await tests.it("protects a wounded final support form without replacing or healing it", func() -> void:
-			PD.player.max_health = 30
-			var summon: SkillSlotData = PD.player.skill_slot("tactic").duplicate() as SkillSlotData
-			summon.skill = DR.skill_by_id("summoner_first_helper")
-			summon.threshold = 1
-			PD.player.skill_slots[4] = summon
-			story.refresh_player()
-			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(500, 8)])]))
-			for form: int in 3:
-				await story.answer()
-				await story.use_skill("tactic")
-			await story.answer(false)
-			await story.answer(false)
-			await story.answer()
-			var wounded: BattleCombatantState = story.battle.pet.snapshot()
-			tests.check(wounded.form == 2 and wounded.health > 0 and wounded.health < wounded.data.max_health
-				and not story.skill_card("tactic").disabled,
-				"A wounded third-form pet keeps its recharged real summon control enabled")
-			await story.use_skill("tactic")
-			var visual: BattleFighter = story.battle.pet_visual
-			var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
-			var badge: StatusBadge = _status_badge(visual, SkillText.EFFECT_ICONS[SkillEffectData.Kind.SHIELD])
-			tests.check(story.battle.pet.form == 2 and story.battle.pet.health == wounded.health
-				and visual.health_display.value_label.text == str(wounded.health)
-				and rig.artwork.texture == summon.skill.pet.upgrades[1].texture
-				and story.battle.pet.shield_amount() == 8 and story.battle.pet.timed_statuses().is_empty(),
-				"Final-form support playback keeps the same wounds and artwork and grants eight shield HP instead of unused attack buffs")
-			await _check_shield_ring(badge, 1.0)
-			story.capture("pet-third-form-protected")
-			await story.answer(false)
-			tests.check(story.battle.pet.health == wounded.health and story.battle.pet.shield_amount() == 3,
-				"The support pet's defense reduces eight damage to five, leaving three shield HP")
-			await _check_shield_ring(badge, 3.0 / 8.0)
-			story.capture("pet-shield-partly-spent")
-			await story.answer(false)
-			tests.check(not visual.status_effects.is_visible_in_tree() and story.battle.pet.shield_amount() == 0
-				and story.battle.pet.health == wounded.health - 2,
-				"The next five damage spends the last three shield HP and wounds the pet for two without a free new shield")
 		)
 
 		await tests.it("shows applied poison ticking and disappearing from the HUD", func() -> void:
@@ -614,12 +457,17 @@ func _run() -> void:
 
 		await tests.it("freezes one enemy without stopping the others", func() -> void:
 			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("mage_ice_storm")
+			PD.player.skill_slot("ultimate").threshold = 1
 			await story.start_battle(StoryBattle.level([
-				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
-			for answer_index: int in PD.player.skill_slot("ultimate").threshold:
+				StoryBattle.wave([StoryBattle.enemy(500), StoryBattle.enemy(500)])]))
+			for count: int in [1, 2, 0]:
 				await story.answer()
-			await story.use_skill("ultimate")
-			var badge: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+				await story.use_skill("ultimate")
+				tests.check(story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FROST) == count,
+					"Frost accumulates before converting to a single skipped action")
+				if count == 2:
+					story.capture("frost-two")
+			var badge: Texture2D = preload("res://assets/images/icons/skills/ice.png")
 			tests.check(_status_badge(story.battle.enemies[0], badge) != null
 				and _status_badge(story.battle.enemies[1], badge) == null and _player_status_badge(badge) == null,
 				"The whirlpool places the freeze badge only on its selected enemy")
@@ -648,7 +496,7 @@ func _run() -> void:
 				await story.answer()
 			var enemy_health: Array[int] = story.battle.enemy_health
 			await story.use_skill("ultimate")
-			var ice: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+			var ice: Texture2D = preload("res://assets/images/icons/skills/ice.png")
 			tests.check(_status_badge(story.battle.enemies[0], ice) != null
 				and _status_badge(story.battle.enemies[1], ice) != null and _player_status_badge(ice) == null,
 				"The ultimate shows freeze on both monsters and never on the panda")
@@ -724,21 +572,28 @@ func _run() -> void:
 				and story.battle.player_health == before_summon
 				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).skill == summon,
 				"Only the boss's queued summon turn restores the defeated subagent, without also attacking")
-			var rig: IllustratedRig = first.visual.get_child(0) as IllustratedRig
-			tests.check(rig.artwork.texture == minion.texture and is_equal_approx(first.visual.modulate.a, 1.0)
+			var rig: HumanoidRig = first.visual.get_child(0) as HumanoidRig
+			var eye_art: Sprite2D = rig.eyes.eyes
+			var paint: ShaderMaterial = eye_art.material as ShaderMaterial
+			tests.check(eye_art.is_visible_in_tree() and rig.eyes.is_processing()
+				and not eye_art.use_parent_material and paint != null
+				and paint.get_shader_parameter(&"pupils") == minion.body_parts.pupils_texture,
+				"The summoned fighter can blink and its pupils remain visible under the hit effect")
+			tests.check(rig.body_art.is_visible_in_tree() and rig.body_art.texture == minion.body_parts.body_texture
+				and is_equal_approx(first.visual.modulate.a, 1.0)
 				and not story.battle_ui.answers.buttons[0].disabled,
 				"Spawn playback restores the live mini artwork and re-enables answer controls")
 			story.capture("claude-first-summon")
 			await story.answer()
-			tests.check(rig.artwork.texture == minion.defeated_texture
-				and not first.health_display.is_visible_in_tree() and story.battle.enemy_money_earned == 0,
-				"Defeating a summoned mini shows its intact resting pose without an extra coin reward")
+			tests.check(not first.visible and not first.health_display.is_visible_in_tree()
+				and story.battle.enemy_money_earned == 0, "The guard escapes without a coin reward")
 			for guard_action: int in 3:
 				await story.answer(false)
 				tests.check(story.battle.alive_count() == 4, "The vacancy persists throughout the guards' next round")
 			await story.answer(false)
-			rig = first.visual.get_child(0) as IllustratedRig
-			tests.check(story.battle.alive_count() == 5 and rig.artwork.texture == minion.texture
+			rig = first.visual.get_child(0) as HumanoidRig
+			tests.check(story.battle.alive_count() == 5 and rig.body_art.is_visible_in_tree()
+				and rig.body_art.texture == minion.body_parts.body_texture
 				and first.health_display.is_visible_in_tree() and story.result_dialog() == null,
 				"The boss's next summon restores the same slot again without a stale defeated pose or premature result dialog")
 			story.capture("claude-refilled-slot")
@@ -783,9 +638,7 @@ func _run() -> void:
 			await story.answer()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY and story.result_dialog() != null, "Only defeating the final form completes the battle")
 			tests.check(story.battle.enemy_money_earned == third.money_reward, "Only the last form gives the boss bounty")
-			var rig: IllustratedRig = visual.visual.get_child(0) as IllustratedRig
-			tests.check(visual.is_visible_in_tree() and rig.artwork.texture == third.defeated_texture
-				and not visual.health_display.is_visible_in_tree(), "The final defeated boss remains behind the result dialog")
+			tests.check(not visual.visible, "The final boss escapes before the result dialog")
 			story.capture("boss-final-defeated")
 		)
 
@@ -865,8 +718,10 @@ func _run() -> void:
 			var result: BattleSimulationResult = story.last_result
 			var healing: BattleSimulationResult.HealthChanged = result.events[1] as BattleSimulationResult.HealthChanged
 			tests.check(healing != null and healing.previous_health == PD.effective_stats.max_health - 1 and healing.health == PD.effective_stats.max_health
-				and healing.cause == SkillEffectData.Kind.HEAL and result.events.size() == 2,
-				"The level receives only the selected skill and its healing event, without an unrelated poison tick")
+				and healing.cause == SkillEffectData.Kind.HEAL and result.events.size() == 3
+				and result.events[2] is BattleSimulationResult.StatusChanged
+				and (result.events[2] as BattleSimulationResult.StatusChanged).status.data.kind == SkillEffectData.Kind.WATER_GUARD,
+				"Healing grants water protection without an unrelated poison tick")
 			story.press(story.battle_ui.answers.buttons[0])
 			tests.check(story.battle.simulation.snapshot().turn_number == 2,
 				"A second click during playback cannot execute another simulation turn")
@@ -901,7 +756,7 @@ func _run() -> void:
 			await story.answer()
 			await story.use_skill("attack")
 			var enemy: BattleFighter = story.battle.enemies[0]
-			var ice: Texture2D = preload("res://assets/battle/icons/skills/ice.png")
+			var ice: Texture2D = preload("res://assets/images/icons/skills/ice.png")
 			tests.check(enemy.status_effects.is_visible_in_tree()
 				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.POISON) == 4,
 				"The first enemy is visibly poisoned before restarting")
@@ -975,7 +830,7 @@ func _check_shield_ring(badge: StatusBadge, expected: float) -> void:
 		"The shield ring settles at its remaining HP fraction")
 	tests.check(float(badge.duration_material.get_shader_parameter("inner_radius")) > 0.0,
 		"Remaining shield HP fill a ring around the unchanged PNG, not a sector over the icon")
-	tests.check(badge.find_children("*", "Label").is_empty() and badge.tooltip_text.is_empty(),
+	tests.check(not badge.count.visible and badge.count.text.is_empty() and badge.tooltip_text.is_empty(),
 		"The shield badge contains no visible number or hover popup")
 
 

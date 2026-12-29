@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="AuraData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game_data/cosmetic/aura/aura_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/auras/aura.png" id="shape"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/lightning.png" id="lightning"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/auras/aura.png" id="shape"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/lightning.png" id="lightning"]
 
 [resource]
 script = ExtResource("data")

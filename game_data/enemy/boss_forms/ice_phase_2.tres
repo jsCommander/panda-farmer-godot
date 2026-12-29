@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="PackedScene" path="res://components/rigs/large_monster_rig.tscn" id="ref_rig_scene_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/ice/phase_2.png" id="ref_texture_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/bosses/ice/phase_2_weakened.png" id="ref_defeated_texture_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/ice_shard.png" id="ref_arrival_particle_3"]
+[ext_resource type="Texture2D" path="res://assets/images/bosses/ice/phase_2.png" id="ref_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/ice_shard.png" id="ref_arrival_particle_3"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/glacier_slide.tres" id="special"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/humanoid_rig.tscn" id="anatomy"]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/humanoid/ice_phase_2.tres" id="parts"]
+
 [resource]
 script = ExtResource("data")
 id = "ice_phase_2"
@@ -19,8 +20,8 @@ magic = 11
 physical_defense = 4
 magic_defense = 11
 money_reward = 0
-rig_scene = ExtResource("ref_rig_scene_0")
+rig_scene = ExtResource("anatomy")
+body_parts = ExtResource("parts")
 texture = ExtResource("ref_texture_1")
-defeated_texture = ExtResource("ref_defeated_texture_2")
 skills = Array[ExtResource("skill")]([ExtResource("special")])
 arrival_particle = ExtResource("ref_arrival_particle_3")

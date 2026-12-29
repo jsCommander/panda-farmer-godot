@@ -1,5 +1,9 @@
 class_name SkillData extends BaseGameData
 
+# --- Enums ---
+
+enum Motion { ATTACK, CAST }
+
 # --- Exports ---
 
 @export var display_name: String
@@ -11,10 +15,13 @@ class_name SkillData extends BaseGameData
 @export var icon: String
 @export var icon_texture: Texture2D
 @export var color: Color = Color.WHITE
-## Категория звука; оформление частиц настраивается отдельно ниже.
-@export var effect_type: Constants.SkillEffectType = Constants.SkillEffectType.IMPACT
+@export var element: Constants.Element = Constants.Element.FIRE
+## Стихийное действие при попадании. Обычный взмах и усиления сохраняют собственные эффекты.
+@export var elemental_hit: bool = false
 ## При дальнем действии боец не подходит к получателю.
 @export var ranged: bool = false
+## Жест монстра. Для панды жест определяется эффектами навыка.
+@export var motion: Motion = Motion.ATTACK
 ## Только для выбора навыка в сборке панды. Боевые навыки не обязаны иметь слот.
 @export var slot: SkillSlotData
 ## Общие GameData эффектов. Порядок важен: например, удар, затем ожог.
@@ -31,8 +38,6 @@ class_name SkillData extends BaseGameData
 @export_group("Частицы применения", "cast_")
 @export var cast_scene: PackedScene
 @export var cast_texture: Texture2D
-## Куда направлен передний край PNG: 0 — вправо, 90 — вниз.
-@export_range(-180.0, 180.0) var cast_forward_degrees: float = 0.0
 
 @export_group("Частицы попадания", "hit_")
 @export var hit_scene: PackedScene
@@ -49,6 +54,15 @@ var price: int:
 		return SkillPricing.purchase_price(effects, pet)
 
 # --- Public ---
+
+func panda_motion() -> Motion:
+	if has_effect(SkillEffectData.Kind.SUMMON):
+		return Motion.CAST
+	for effect: SkillEffectData in effects:
+		if effect.kind == SkillEffectData.Kind.DAMAGE:
+			return Motion.ATTACK if effect.damage_type == SkillEffectData.DamageType.PHYSICAL else Motion.CAST
+	return Motion.CAST
+
 
 func has_pet() -> bool:
 	return pet != null

@@ -26,7 +26,7 @@ MAX_PACK_BYTES = 128 * 1024 * 1024
 MAX_MANIFEST_BYTES = 32 * 1024
 SERVICE_REGISTRY = "game_kit/autoloads/service_registry.gd"
 SHELL_FILES = (
-    "assets/application",
+    "assets/images/application",
     "components/ui/app_shell",
     "game_kit/components/ui/alert",
     "game_kit/components/ui/app_shell",

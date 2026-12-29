@@ -157,6 +157,13 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 					(effect.target == SkillEffectData.Target.OPPONENT and index == target)):
 				incoming.append(index)
 				break
+	var primary: Array[int] = incoming.duplicate()
+	var discharged: bool = false
+	if skill.elemental_hit and skill.element == Constants.Element.LIGHTNING:
+		for index: int in primary:
+			if opponents[index].status_turns(SkillEffectData.Kind.CHARGE) > 0:
+				discharged = true
+				break
 	for effect: SkillEffectData in skill.effects:
 		if caster.health <= 0:
 			break
@@ -187,11 +194,18 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 					break
 				if effect.target == SkillEffectData.Target.ALL_OPPONENTS or index == target:
 					_apply_to(effect, skill, caster, opponents[index], index, turn, result)
+	if skill.element == Constants.Element.WATER:
+		var owner: BattleCombatantState = allies[0] if not allies.is_empty() and allies[0].pet == caster else caster
+		if owner.health > 0:
+			result.shielding += ElementalRules.apply_water(owner, turn)
+	elif skill.elemental_hit and not primary.is_empty():
+		_apply_element(skill, caster, opponents, primary, incoming, discharged, turn, result)
 	# Один ответ на входящую атаку, независимо от числа записей урона.
 	# Щит поглощает урон, не отменяя атаку и оплаченный ответ на неё.
+	var companion_attack: bool = not allies.is_empty() and allies[0].pet == caster
 	for index: int in incoming:
 		var recipient: BattleCombatantState = opponents[index]
-		if recipient.status_turns(SkillEffectData.Kind.REFLECT) > 0:
+		if not companion_attack and recipient.status_turns(SkillEffectData.Kind.REFLECT) > 0:
 			var reflection: BattleStatusEffect = recipient.first_status(SkillEffectData.Kind.REFLECT)
 			var response: Vector2i = _take_damage(caster, reflection.damage, reflection.data)
 			result.reflected += response.x
@@ -220,6 +234,52 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 	return result
 
 
+static func _apply_element(skill: SkillData, caster: BattleCombatantState, targets: Array[BattleCombatantState],
+		primary: Array[int], incoming: Array[int], discharged: bool, turn: int, result: SkillEffectResult) -> void:
+	var strike: SkillEffectData
+	for entry: SkillEffectData in skill.effects:
+		if entry.kind == SkillEffectData.Kind.DAMAGE:
+			strike = entry
+			break
+	for index: int in primary:
+		var actor: BattleCombatantState = targets[index]
+		if actor.health <= 0:
+			continue
+		match skill.element:
+			Constants.Element.FIRE:
+				if not skill.has_effect(SkillEffectData.Kind.BURN):
+					actor.apply_status(ElementalRules.burn, turn, damage(strike, caster) * 0.25)
+			Constants.Element.ICE:
+				if not skill.has_effect(SkillEffectData.Kind.FROST):
+					ElementalRules.chill(actor, turn)
+			Constants.Element.POISON:
+				if not skill.has_effect(SkillEffectData.Kind.VULNERABILITY):
+					ElementalRules.poison(actor, turn)
+			Constants.Element.LIGHTNING:
+				if not discharged:
+					actor.apply_status(ElementalRules.charge, turn)
+	if not discharged:
+		return
+	result.discharge = true
+	# Снимаем заряд один раз. Вторичные разряды не запускают новую цепочку.
+	var jumps: Array[int] = []
+	for index: int in targets.size():
+		if targets[index].health <= 0:
+			continue
+		targets[index].clear_mark(SkillEffectData.Kind.CHARGE)
+		if not incoming.has(index):
+			jumps.append(index)
+	if jumps.is_empty():
+		jumps = primary
+	for index: int in jumps:
+		if targets[index].health <= 0:
+			continue
+		if not incoming.has(index):
+			incoming.append(index)
+		_hit(strike, targets[index], index, damage(strike, caster) * 0.5, result)
+		result.applied[index][SkillEffectData.Kind.CHARGE] = true
+
+
 static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleCombatantState,
 		target: BattleCombatantState, index: int, turn: int, result: SkillEffectResult) -> void:
 	if target.health <= 0:
@@ -229,6 +289,10 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 	match effect.kind:
 		SkillEffectData.Kind.DAMAGE:
 			_hit(effect, target, index, damage(effect, caster), result)
+		SkillEffectData.Kind.FROST:
+			ElementalRules.chill(target, turn)
+		SkillEffectData.Kind.VULNERABILITY:
+			ElementalRules.poison(target, turn)
 		SkillEffectData.Kind.HEAL:
 			var amount: int = roundi(target.data.max_health * effect.heal_fraction)
 			var healed: int = mini(amount, maxi(0, target.data.max_health - target.health))
@@ -241,14 +305,6 @@ static func _apply_to(effect: SkillEffectData, skill: SkillData, caster: BattleC
 		SkillEffectData.Kind.SUMMON:
 			if skill.enemy_summon != null:
 				result.enemy_summons.append(skill.enemy_summon)
-			elif caster.pet == null or caster.pet.health <= 0:
-				caster.pet = BattleCombatantState.new()
-				caster.pet.summon(skill.pet)
-			elif caster.pet.summon_data == skill.pet and caster.pet.can_upgrade():
-				caster.pet.upgrade()
-			elif caster.pet.summon_data == skill.pet:
-				for bonus: SkillEffectData in skill.pet.final_form_effects:
-					_apply_to(bonus, skill, caster, caster.pet, -1, turn, result)
 		SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.REFLECT:
 			target.apply_status(effect, turn, damage(effect, caster))
 		SkillEffectData.Kind.MODIFY_STAT, SkillEffectData.Kind.WEAKEN, SkillEffectData.Kind.ADD_STAT, SkillEffectData.Kind.FREEZE:
@@ -269,6 +325,8 @@ static func _take_damage(target: BattleCombatantState, raw: float, effect: Skill
 	var magical: bool = effect.damage_type == SkillEffectData.DamageType.MAGICAL
 	var defense: float = target.stat_value(Constants.CombatStat.MAGIC_DEFENSE if magical else Constants.CombatStat.PHYSICAL_DEFENSE)
 	var after_defense: int = maxi(1, roundi(raw - defense))
+	if effect.kind == SkillEffectData.Kind.DAMAGE:
+		after_defense += target.status_turns(SkillEffectData.Kind.VULNERABILITY) * Constants.VENOM_DAMAGE
 	var absorbed: int = target.absorb_damage(after_defense)
 	var lost: int = mini(target.health, after_defense - absorbed)
 	target.health -= lost

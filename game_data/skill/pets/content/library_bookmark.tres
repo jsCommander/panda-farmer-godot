@@ -3,14 +3,11 @@
 [ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill/time_library/library_bookmark_action.tres" id="action"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="ref_rig_scene_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/solar_neon.png" id="ref_texture_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/library_spark.png" id="ref_arrival_particle_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/solar_neon_form_2.png" id="ref_texture_3"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/time_library/solar_neon_form_3.png" id="ref_texture_4"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/common/summoning_empowered_strength.tres" id="empower"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/core_rig.tscn" id="ref_rig_scene_0"]
+[ext_resource type="Texture2D" path="res://assets/images/pets/time_library/solar_neon.png" id="ref_texture_1"]
+
+[ext_resource type="Resource" path="res://game_data/skill/pets/parts/library_bookmark.tres" id="parts"]
 
 [sub_resource type="Resource" id="form1"]
 script = ExtResource("actor")
@@ -23,41 +20,9 @@ magic = 1
 physical_defense = 2
 magic_defense = 2
 money_reward = 0
+body_parts = ExtResource("parts")
 rig_scene = ExtResource("ref_rig_scene_0")
 texture = ExtResource("ref_texture_1")
-arrival_particle = ExtResource("ref_arrival_particle_2")
-skills = Array[ExtResource("skill")]([ExtResource("action")])
-
-[sub_resource type="Resource" id="form2"]
-script = ExtResource("actor")
-id = "library_bookmark_2"
-display_name = "Солнечный Неон · форма 2"
-role = 0
-max_health = 36
-strength = 7
-magic = 1
-physical_defense = 3
-magic_defense = 3
-money_reward = 0
-rig_scene = ExtResource("ref_rig_scene_0")
-texture = ExtResource("ref_texture_3")
-arrival_particle = ExtResource("ref_arrival_particle_2")
-skills = Array[ExtResource("skill")]([ExtResource("action")])
-
-[sub_resource type="Resource" id="form3"]
-script = ExtResource("actor")
-id = "library_bookmark_3"
-display_name = "Солнечный Неон · форма 3"
-role = 0
-max_health = 43
-strength = 9
-magic = 1
-physical_defense = 4
-magic_defense = 4
-money_reward = 0
-rig_scene = ExtResource("ref_rig_scene_0")
-texture = ExtResource("ref_texture_4")
-arrival_particle = ExtResource("ref_arrival_particle_2")
 skills = Array[ExtResource("skill")]([ExtResource("action")])
 
 [resource]
@@ -65,5 +30,3 @@ script = ExtResource("data")
 id = "library_bookmark_pet"
 display_name = "Солнечный Неон"
 actor = SubResource("form1")
-upgrades = Array[ExtResource("actor")]([SubResource("form2"), SubResource("form3")])
-final_form_effects = Array[ExtResource("effect")]([ExtResource("empower")])

@@ -1,0 +1,152 @@
+[gd_scene format=3]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/crawler/abyss_isopod.tres" id="sample"]
+[ext_resource type="AnimationLibrary" path="res://components/rigs/enemy/enemies/crawler.tres" id="motion"]
+[ext_resource type="Script" path="res://components/rigs/enemy/enemy_slot.gd" id="slot"]
+
+[ext_resource type="Script" path="res://components/rigs/enemy/anatomy/crawler_rig.gd" id="rig"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/enemy_eyes.tscn" id="eyes"]
+
+[node name="CrawlerRig" type="Node2D"]
+script = ExtResource("rig")
+preview_parts = ExtResource("sample")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {&"": ExtResource("motion")}
+
+[node name="Skeleton" type="Skeleton2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Root" type="Bone2D" parent="Skeleton"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Body" type="Bone2D" parent="Skeleton/Root"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="LeftStride" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="RightStride" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="LeftClaw" type="Bone2D" parent="Skeleton/Root/Body/LeftStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="RightClaw" type="Bone2D" parent="Skeleton/Root/Body/RightStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Crest" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="BodyArt" type="Sprite2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+centered = false
+
+[node name="MouthArt" type="Sprite2D" parent="Skeleton/Root/Body/BodyArt"]
+unique_name_in_owner = true
+centered = false
+
+[node name="Eyes" parent="Skeleton/Root/Body" instance=ExtResource("eyes")]
+unique_name_in_owner = true
+
+[node name="FrontLeft" type="Bone2D" parent="Skeleton/Root/Body/LeftStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="FrontRight" type="Bone2D" parent="Skeleton/Root/Body/RightStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="RearLeft" type="Bone2D" parent="Skeleton/Root/Body/LeftStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="RearRight" type="Bone2D" parent="Skeleton/Root/Body/RightStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="HindLeg" type="Bone2D" parent="Skeleton/Root/Body/LeftStride"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="FrontLeftArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/LeftStride/FrontLeft"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/LeftStride/FrontLeft")
+
+[node name="FrontRightArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/RightStride/FrontRight"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/RightStride/FrontRight")
+
+[node name="RearLeftArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/LeftStride/RearLeft"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/LeftStride/RearLeft")
+
+[node name="RearRightArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/RightStride/RearRight"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/RightStride/RearRight")
+
+[node name="HindLegArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/LeftStride/HindLeg"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/LeftStride/HindLeg")
+
+[node name="LeftClawArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/LeftStride/LeftClaw"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/LeftStride/LeftClaw")
+
+[node name="RightClawArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/RightStride/RightClaw"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/RightStride/RightClaw")
+
+[node name="CrestArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/Crest"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/Crest")
+
+[node name="CastSide" type="Node2D" parent="Skeleton/Root"]
+unique_name_in_owner = true
+scale = Vector2(-1, 1)
+
+[node name="SpellAnchor" type="Marker2D" parent="Skeleton/Root/CastSide"]
+unique_name_in_owner = true

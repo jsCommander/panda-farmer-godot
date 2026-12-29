@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://components/ui/ui_level.gd" id="script"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/dialog_manager/ui_dialog_manager.tscn" id="dialogs"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/pause.png" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/pause.png" id="pause"]
 
 [node name="LevelUI" type="CanvasLayer"]
 layer = 2

@@ -13,6 +13,3 @@ texture = ExtResource("ref_texture_0")
 physical_defense_bonus = 1
 magic_defense_bonus = 1
 health_bonus = 6
-hide_ears = true
-item_scale = Vector2(0.698077, 0.611583)
-offset = Vector2(37.245, -5.758)

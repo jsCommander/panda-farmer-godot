@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_data/battle/battle_content.gd" id="content"]
 [ext_resource type="Script" path="res://game_data/battle/battle_wave_data.gd" id="wave"]
-[ext_resource type="Texture2D" path="res://assets/battle/backgrounds/dunes.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/images/backgrounds/dunes.png" id="background"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/dunes_boss_1.tres" id="wave_1"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/dunes_boss_2.tres" id="wave_2"]
 [ext_resource type="Resource" path="res://game_data/battle/waves/dunes_boss_3.tres" id="wave_3"]

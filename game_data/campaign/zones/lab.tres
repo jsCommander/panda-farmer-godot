@@ -8,7 +8,7 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/lab_quiz.tres" id="quiz"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/lab_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/lab_boss.tres" id="boss"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="particle_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
 [resource]
 script = ExtResource("data")

@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/ice/snow_wolf.png" id="ref_texture_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/ice/snow_wolf.png" id="ref_defeated_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/ice/snow_wolf.png" id="ref_texture_1"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/ice_frost_shard.tres" id="special"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/humanoid_rig.tscn" id="anatomy"]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/humanoid/ice_snow_wolf.tres" id="parts"]
+
 [resource]
 script = ExtResource("data")
 id = "ice_snow_wolf"
@@ -18,7 +19,7 @@ magic = 5
 physical_defense = 2
 magic_defense = 3
 money_reward = 10
-rig_scene = ExtResource("ref_rig_scene_0")
+rig_scene = ExtResource("anatomy")
+body_parts = ExtResource("parts")
 texture = ExtResource("ref_texture_1")
-defeated_texture = ExtResource("ref_defeated_texture_2")
 skills = Array[ExtResource("skill")]([ExtResource("special")])

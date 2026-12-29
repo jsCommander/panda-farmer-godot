@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="base"]
+[node name="AirDrop" instance=ExtResource("base")]
+path_kind = 2

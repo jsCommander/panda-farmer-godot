@@ -74,7 +74,7 @@ class LauncherIconsTest(unittest.TestCase):
     def test_boot_illustration_is_packaged_and_fitted_without_cropping(self) -> None:
         application = self.project["application"]
         resource = json.loads(application["boot_splash/image"])
-        self.assertTrue(resource.startswith("res://assets/application/"),
+        self.assertTrue(resource.startswith("res://assets/images/application/"),
                         "The selected illustration must be a packaged asset, not a disposable generation preview")
         illustration = self.image(application["boot_splash/image"])
         self.assertGreater(illustration.width, illustration.height)

@@ -9,10 +9,13 @@ class_name ItemData extends BaseGameData
 @export_multiline var description: String
 @export var slot: Constants.EquipmentSlotKind
 @export var texture: Texture2D
+## Weapon grip centered horizontally, 166 px above the bottom. The catalog keeps the original icon.
+@export var worn_texture: Texture2D
 @export var offset: Vector2 = Vector2.ZERO
 @export var item_scale: Vector2 = Vector2.ONE
 @export var rotation_degrees: float = 0.0
-@export var hide_ears: bool = false
+## Loop position on a hanging item, in source pixels.
+@export var hanging_grip: Vector2 = Vector2.ZERO
 @export_range(0, 100) var strength_bonus: int = 0
 @export_range(0, 100) var physical_defense_bonus: int = 0
 @export_range(0, 100) var magic_defense_bonus: int = 0

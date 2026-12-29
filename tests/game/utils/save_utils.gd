@@ -36,9 +36,9 @@ func _run() -> void:
 		)
 
 		await tests.it("loads the current save without changing values or sharing mutable state", func() -> void:
-			var player: PlayerData = preload("res://game_data/player/player.tres")
+			var player: PlayerData = load("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
-			var skill: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
+			var skill: SkillData = load("res://game_data/skill/forest/heavy_root.tres")
 			var saved: Dictionary = {"version": SaveMigration.SAVE_VERSION, "learning_language": "en", "language_profiles": {},
 				"player": {"money": 123, "equipment_slots": [
 				{"slot_id": "hand", "item_id": "rootbreaker"}], "skill_slots": [{"slot_id": "attack", "skill_id": skill.id}]},
@@ -51,7 +51,7 @@ func _run() -> void:
 		)
 
 		await tests.it("removes absent pets and skills from all supported save versions", func() -> void:
-			var player: PlayerData = preload("res://game_data/player/player.tres")
+			var player: PlayerData = load("res://game_data/player/player.tres")
 			var current: SkillData = SkillData.new()
 			current.id = "current_pet"
 			current.slot = player.skill_slot("tactic")
@@ -236,9 +236,9 @@ func _run() -> void:
 		)
 
 		await tests.it("takes loadout rarity from authored content", func() -> void:
-			var template: PlayerData = preload("res://game_data/player/player.tres")
+			var template: PlayerData = load("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/lab/sample_tongs.tres")
-			var skill: SkillData = preload("res://game_data/skill/lab/caustic_concentrate.tres")
+			var skill: SkillData = load("res://game_data/skill/lab/caustic_concentrate.tres")
 			var player: PlayerData = template.create_state()
 			var campaign: CampaignData = CampaignData.new()
 			campaign.owned_item_ids = ["lab_sample_tongs"]
@@ -297,10 +297,10 @@ func _run() -> void:
 	)
 	await tests.describe("V10 migration", func() -> void:
 		await tests.it("removes missing content without refunds or replacement cards", func() -> void:
-			var template: PlayerData = preload("res://game_data/player/player.tres")
+			var template: PlayerData = load("res://game_data/player/player.tres")
 			var item: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
-			var skill: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
-			var monster_action: SkillData = preload("res://game_data/skill/monsters/magic_projectile.tres")
+			var skill: SkillData = load("res://game_data/skill/forest/heavy_root.tres")
+			var monster_action: SkillData = load("res://game_data/skill/monsters/magic_projectile.tres")
 			var skills: Dictionary[String, SkillData] = {skill.id: skill, monster_action.id: monster_action}
 			var items: Dictionary[String, ItemData] = {item.id: item}
 			var enemy_ids: Array[String] = ["forest_goblin"]
@@ -350,7 +350,7 @@ func _run() -> void:
 		)
 
 		await tests.it("reconciles paid retired equipment without charging again", func() -> void:
-			var player: PlayerData = preload("res://game_data/player/player.tres")
+			var player: PlayerData = load("res://game_data/player/player.tres")
 			var weapon: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
 			var armor: ItemData = preload("res://game_data/item/forest/shepherd_hood.tres")
 			var items: Dictionary[String, ItemData] = {weapon.id: weapon, armor.id: armor}
@@ -383,11 +383,11 @@ func _run() -> void:
 		await tests.it("preserves earned unlocks separately from gold and ownership", func() -> void:
 			var topic: LearningTopic = LearningTopic.new()
 			topic.id = "fixture_topic"
-			var player: PlayerData = preload("res://game_data/player/player.tres")
+			var player: PlayerData = load("res://game_data/player/player.tres")
 			var weapon: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
 			var armor: ItemData = preload("res://game_data/item/forest/shepherd_hood.tres")
-			var paid: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
-			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
+			var paid: SkillData = load("res://game_data/skill/forest/nettle_burst.tres")
+			var companion: SkillData = load("res://game_data/skill/forest/sprout.tres")
 			var nouns: CampaignLevelData = CampaignLevelData.new()
 			nouns.id = "forest_nouns"
 			nouns.topic = topic
@@ -395,7 +395,7 @@ func _run() -> void:
 			var verbs: CampaignLevelData = CampaignLevelData.new()
 			verbs.id = "forest_verbs"
 			verbs.topic = topic
-			verbs.reward = summon
+			verbs.reward = companion
 			var quiz: CampaignLevelData = CampaignLevelData.new()
 			quiz.id = "forest_quiz"
 			quiz.topic = topic
@@ -406,7 +406,7 @@ func _run() -> void:
 			var template: CampaignData = CampaignData.new()
 			template.zones = [zone]
 			template.learning_course.topics = {topic.id: topic}
-			var skills: Dictionary[String, SkillData] = {paid.id: paid, summon.id: summon}
+			var skills: Dictionary[String, SkillData] = {paid.id: paid, companion.id: companion}
 			var items: Dictionary[String, ItemData] = {weapon.id: weapon, armor.id: armor}
 			var source: Dictionary = {"version": 10, "player": {"money": 321, "skill_slots": [
 				{"slot_id": "attack", "skill_id": paid.id}]}, "campaign": {
@@ -418,7 +418,7 @@ func _run() -> void:
 				"forest_nouns": 1, "forest_verbs": 2, "forest_quiz": 1},
 				"Old one/two-star victories stay completed; only the old ninety-percent result earns a trophy")
 			tests.check(result.campaign.unlocked_item_ids == ["rootbreaker", "shepherd_hood"]
-				and result.campaign.unlocked_skill_ids == [paid.id, summon.id]
+				and result.campaign.unlocked_skill_ids == [paid.id, companion.id]
 				and result.campaign.owned_skill_ids == [paid.id] and result.player.money == 321,
 				"V10 earned unlocks survive the stricter trophy gate without free purchases or wallet changes")
 			var state: CampaignData = template.create_state()
@@ -436,10 +436,10 @@ func _run() -> void:
 		)
 
 		await tests.it("reconstructs missing unlock lists at their historical lesson and star threshold", func() -> void:
-			var player: PlayerData = preload("res://game_data/player/player.tres")
+			var player: PlayerData = load("res://game_data/player/player.tres")
 			var weapon: ItemData = preload("res://game_data/item/forest/rootbreaker.tres")
 			var armor: ItemData = preload("res://game_data/item/forest/shepherd_hood.tres")
-			var attack: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
+			var attack: SkillData = load("res://game_data/skill/forest/heavy_root.tres")
 			var zone: ZoneData = ZoneData.new()
 			for id: String in ["forest_nouns", "forest_gaps", "forest_adjectives", "forest_quiz"]:
 				var level: CampaignLevelData = CampaignLevelData.new()
@@ -474,12 +474,12 @@ func _run() -> void:
 		)
 
 		await tests.it("adds free starter skills without replacing saved skills or explicit empty slots", func() -> void:
-			var template: PlayerData = preload("res://game_data/player/player.tres")
-			var starter: SkillData = preload("res://game_data/skill/common/basic_ultimate.tres")
-			var starter_attack: SkillData = preload("res://game_data/skill/forest/heavy_root.tres")
-			var owned: SkillData = preload("res://game_data/skill/ocean/whirlpool.tres")
-			var owned_attack: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
-			var ordinary: SkillData = preload("res://game_data/skill/basic_attack.tres")
+			var template: PlayerData = load("res://game_data/player/player.tres")
+			var starter: SkillData = load("res://game_data/skill/common/basic_ultimate.tres")
+			var starter_attack: SkillData = load("res://game_data/skill/forest/heavy_root.tres")
+			var owned: SkillData = load("res://game_data/skill/ocean/whirlpool.tres")
+			var owned_attack: SkillData = load("res://game_data/skill/forest/nettle_burst.tres")
+			var ordinary: SkillData = load("res://game_data/skill/basic_attack.tres")
 			var skills: Dictionary[String, SkillData] = {starter.id: starter, starter_attack.id: starter_attack,
 				owned.id: owned, owned_attack.id: owned_attack, ordinary.id: ordinary}
 			var level: CampaignLevelData = CampaignLevelData.new()
@@ -517,55 +517,55 @@ func _run() -> void:
 				"A save round trip preserves empty assignments, previous purchases and wallet instead of reequipping starters")
 		)
 
-		await tests.it("moves a summon only into an unspecified compatible slot", func() -> void:
-			var template: PlayerData = preload("res://game_data/player/player.tres")
+		await tests.it("moves a companion only into an unspecified compatible slot", func() -> void:
+			var template: PlayerData = load("res://game_data/player/player.tres")
 			var original_template: Dictionary = template.serialize()
-			var summon: SkillData = preload("res://game_data/skill/forest/sprout.tres")
-			var fireball: SkillData = preload("res://game_data/skill/forest/nettle_burst.tres")
-			var shield: SkillData = preload("res://game_data/skill/lava/obsidian_barrier.tres")
-			var skills: Dictionary[String, SkillData] = {summon.id: summon, fireball.id: fireball, shield.id: shield}
+			var companion: SkillData = load("res://game_data/skill/forest/sprout.tres")
+			var fireball: SkillData = load("res://game_data/skill/forest/nettle_burst.tres")
+			var shield: SkillData = load("res://game_data/skill/lava/obsidian_barrier.tres")
+			var skills: Dictionary[String, SkillData] = {companion.id: companion, fireball.id: fireball, shield.id: shield}
 			var campaign: CampaignData = CampaignData.new()
-			campaign.owned_skill_ids = [summon.id, fireball.id, shield.id]
+			campaign.owned_skill_ids = [companion.id, fireball.id, shield.id]
 			var source: Dictionary = {"version": 10, "player": {"money": 876, "skill_slots": [
 				{"slot_id": "attack", "skill_id": "summoner_first_helper"}], "question_progress": {
 				"en.apple": {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}},
 				"topic_last_practiced_at": {"fruit": 123}}, "campaign": {
-				"owned_skill_ids": [summon.id, fireball.id, shield.id],
+				"owned_skill_ids": [companion.id, fireball.id, shield.id],
 				"level_ratings": {"forest_math": 3}}}
 			var original: Dictionary = source.duplicate(true)
 			var saved: Dictionary = SaveMigration.migrate_save(source, template, campaign, skills, {}, [])
 			var player: PlayerData = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == summon and player.skill_slot("attack").skill == null
+			tests.check(player.skill_slot("tactic").skill == companion and player.skill_slot("attack").skill == null
 				and campaign.owned_skill_ids.has(fireball.id),
-				"A saved summon moves from attack to the unspecified pet slot without auto-equipping another owned attack")
+				"A saved companion moves from attack to the unspecified pet slot without auto-equipping another owned attack")
 			tests.check(player.money == 876 and player.question_progress["en.apple"].serialize() == {
 					"shown_count": 5, "correct_count": 3, "last_checked_at": 123, "correct_streak": 0}
 				and player.topic_last_practiced_at == {"fruit": 123}
 				and saved.campaign.owned_skill_ids == original.campaign.owned_skill_ids
 				and saved.campaign.level_ratings == {"forest_math": 2},
-				"Restoring a reclassified summon keeps money, ownership, lesson results and learning history")
+				"Restoring a reclassified companion keeps money, ownership, lesson results and learning history")
 			var round_trip: Dictionary = player.serialize()
 			var restored: PlayerData = template.create_state()
 			restored.restore(round_trip, campaign, {}, skills)
-			tests.check(restored.serialize() == round_trip, "A relocated summon stays in the pet slot after another save round trip")
+			tests.check(restored.serialize() == round_trip, "A relocated companion stays in the pet slot after another save round trip")
 			saved.player.skill_slots.append({"slot_id": "tactic", "skill_id": "summoner_first_helper"})
 			player = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == summon and player.skill_slot("attack").skill == null
-				and campaign.owned_skill_ids.has(summon.id),
+			tests.check(player.skill_slot("tactic").skill == companion and player.skill_slot("attack").skill == null
+				and campaign.owned_skill_ids.has(companion.id),
 				"An explicit compatible pet assignment survives without occupying attack")
 			saved.player.skill_slots[1].skill_id = ""
 			player = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == null and campaign.owned_skill_ids.has(summon.id),
-				"An explicitly empty pet slot remains empty without losing the purchased summon")
+			tests.check(player.skill_slot("tactic").skill == null and campaign.owned_skill_ids.has(companion.id),
+				"An explicitly empty pet slot remains empty without losing the purchased companion")
 			saved.player.skill_slots.resize(1)
 			campaign.owned_skill_ids = [fireball.id, shield.id]
 			player = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == null and not player.is_skill_equipped(summon.id),
-				"A saved summon cannot be relocated or granted without ownership")
+			tests.check(player.skill_slot("tactic").skill == null and not player.is_skill_equipped(companion.id),
+				"A saved companion cannot be relocated or granted without ownership")
 			tests.check(source == original and template.serialize() == original_template,
 				"Restoration never rewrites the input save or shared player template")
 		)

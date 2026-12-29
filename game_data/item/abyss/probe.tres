@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" path="res://assets/images/items/abyss/probe.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 
+[ext_resource type="Texture2D" path="res://assets/images/panda/weapons/abyss_probe.png" id="worn"]
+
 [resource]
 script = ExtResource("data")
 id = "abyss_probe"
@@ -11,8 +13,7 @@ description = "Глубоководный зонд усиливает магию
 rarity = 4
 archetypes = Array[int]([0, 1, 2, 3, 4, 5])
 slot = 1
+worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 strength_bonus = 8
 magic_bonus = 15
-offset = Vector2(0, 0)
-item_scale = Vector2(0.82, 0.82)

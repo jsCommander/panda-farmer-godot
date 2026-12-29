@@ -4,11 +4,11 @@ class_name FighterStatus extends Node2D
 
 const BADGE: PackedScene = preload("res://components/ui/fighter_status/ui_status_badge.tscn")
 const STATUS_ICONS: Array[Texture2D] = [
-	preload("res://assets/battle/icons/skills/shield.png"),
-	preload("res://assets/battle/icons/skills/ice.png"),
-	preload("res://assets/battle/icons/skills/thorns.png"),
-	preload("res://assets/battle/icons/stats/periodic_magical_damage.png"),
-	preload("res://assets/battle/icons/stats/periodic_physical_damage.png"),
+	preload("res://assets/images/icons/skills/shield.png"),
+	preload("res://assets/images/icons/skills/ice.png"),
+	preload("res://assets/images/icons/skills/thorns.png"),
+	preload("res://assets/images/icons/stats/periodic_magical_damage.png"),
+	preload("res://assets/images/icons/stats/periodic_physical_damage.png"),
 ]
 # --- @onready ---
 
@@ -78,7 +78,12 @@ func display_timed(effects: Array[BattleStatusEffect]) -> void:
 			badge.expired.connect(_on_badge_expired.bind(badge))
 			_timed_badges[key] = badge
 		_timed_badges[key].configure(SkillText.effect_icon(effect.data), SkillText.modifier_icon(effect.data))
-		_timed_badges[key].display_duration(effect.remaining, effect.total_duration)
+		var stacks: bool = effect.data.kind in [SkillEffectData.Kind.FROST, SkillEffectData.Kind.VULNERABILITY,
+			SkillEffectData.Kind.WATER_GUARD, SkillEffectData.Kind.CHARGE]
+		_timed_badges[key].display_duration(effect.remaining, effect.total_duration, stacks)
+		if stacks:
+			_timed_badges[key].accessibility_name = "%s: %d из %d" % [effect.data.display_name, effect.remaining, effect.total_duration]
+			continue
 		_timed_badges[key].accessibility_name = effect.data.display_name + ". Постоянный эффект" if effect.remaining == -1 \
 			else "%s. Осталось %d из %d ответов" % [effect.data.display_name, effect.remaining, effect.total_duration]
 	for key: int in _timed_badges.keys():

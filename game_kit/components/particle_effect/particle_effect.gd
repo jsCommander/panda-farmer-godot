@@ -10,27 +10,17 @@ class_name ParticleEffect extends BasePooledEffect
 @onready var emitter: GPUParticles2D = %Emitter
 @onready var _authored_texture: Texture2D = emitter.texture
 @onready var _authored_transform: Transform2D = emitter.transform
-@onready var _flight: ShaderMaterial = emitter.process_material as ShaderMaterial
 
 # --- State ---
 
 var _playing: bool = false
 var _lifetime: Tween
-var _authored_origin: Vector2
-var _authored_target: Vector2
-var _authored_forward: float
-var _authored_flight_time: float
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	assert(emitter.one_shot, "Pooled particle emitter must be one-shot: " + scene_file_path)
 	emitter.finished.connect(_on_emission_finished)
-	if _flight != null:
-		_authored_origin = _flight.get_shader_parameter(&"origin")
-		_authored_target = _flight.get_shader_parameter(&"target")
-		_authored_forward = _flight.get_shader_parameter(&"artwork_forward")
-		_authored_flight_time = _flight.get_shader_parameter(&"flight_time")
 
 
 func _exit_tree() -> void:
@@ -57,9 +47,6 @@ func play(data: EffectData) -> void:
 	emitter.texture = particles.texture if particles.texture != null else _authored_texture
 	emitter.transform = global_transform.affine_inverse() * particles.emission_space * _authored_transform
 	var to_space: Transform2D = particles.emission_space.affine_inverse()
-	if _flight != null:
-		_flight.set_shader_parameter(&"artwork_forward", particles.artwork_forward if particles.texture != null else _authored_forward)
-		_flight.set_shader_parameter(&"flight_time", particles.flight_time if particles.flight_time > 0.0 else _authored_flight_time)
 	_place(to_space * global_position, to_space * particles.target)
 	_playing = true
 	emitter.restart()
@@ -82,21 +69,12 @@ func cancel() -> void:
 	emitter.emitting = false
 	emitter.texture = _authored_texture
 	emitter.transform = _authored_transform
-	if _flight != null:
-		_flight.set_shader_parameter(&"origin", _authored_origin)
-		_flight.set_shader_parameter(&"target", _authored_target)
-		_flight.set_shader_parameter(&"artwork_forward", _authored_forward)
-		_flight.set_shader_parameter(&"flight_time", _authored_flight_time)
 	hide()
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 # --- Private ---
 
 func _place(origin: Vector2, target: Vector2) -> void:
-	if _flight != null:
-		_flight.set_shader_parameter(&"origin", origin)
-		_flight.set_shader_parameter(&"target", target)
-		return
 	var direction: Vector2 = emitter.transform.basis_xform(target - origin)
 	emitter.position = emitter.transform * origin
 	if directed and not direction.is_zero_approx():

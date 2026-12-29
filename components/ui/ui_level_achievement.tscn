@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_level_achievement.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/ruby_trophy.png" id="trophy"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/ruby_trophy.png" id="trophy"]
 
 [node name="LevelAchievement" type="HBoxContainer"]
 mouse_filter = 2

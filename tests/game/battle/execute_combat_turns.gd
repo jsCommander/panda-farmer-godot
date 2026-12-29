@@ -334,26 +334,24 @@ func _run() -> void:
 				"After a cancelled response the enemy repeats its one skill, including its hit and burn")
 		)
 
-		await tests.it("applies an area hit and its debuff to both opponents", func() -> void:
+		await tests.it("limits area damage and debuffs to the panda", func() -> void:
 			var wave_maker: EnemyData = StoryBattle.enemy(100, 3)
 			wave_maker.magic = 8
 			wave_maker.skills = [preload("res://game_data/skill/ice/pool_wave.tres")]
-			var summon: SkillData = _skill("summon", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
-			summon.pet = PetData.new()
-			summon.pet.actor = StoryBattle.enemy(10)
-			summon.pet.actor.magic_defense = 2
-			var simulation: BattleSimulation = _start([wave_maker], [_slot(summon)])
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = PetData.new()
+			companion.pet.actor = StoryBattle.enemy(10)
+			companion.pet.actor.magic_defense = 2
+			var simulation: BattleSimulation = _start([wave_maker], [_slot(companion, Constants.SkillTrigger.PASSIVE)])
 			var splashed: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			var used: BattleSimulationResult.SkillUsed = splashed.events[0] as BattleSimulationResult.SkillUsed
 			tests.check(used.skill.id == "ice_pool_wave"
-				and used.target_slots.has(Constants.BATTLE_PLAYER_SLOT) and used.target_slots.has(Constants.BATTLE_PET_SLOT)
-				and splashed.state.player.health == 16 and splashed.state.player.pet.health == 8,
-				"The pool wave independently damages both panda and living pet, respecting the pet's physical-independent magic defense")
-			tests.check(splashed.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 1
+				and used.target_slots == [Constants.BATTLE_PLAYER_SLOT]
+				and splashed.state.player.health == 16 and splashed.state.player.pet.health == 10,
+				"The pool wave hits only the panda")
+			tests.check(splashed.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 0
 				and splashed.state.player.modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 1,
-				"Pool water weakens both opponents it hit")
+				"Only the panda loses defense")
 		)
 
 		await tests.it("combines enemy effects into one action", func() -> void:
@@ -362,60 +360,48 @@ func _run() -> void:
 			enemy.skills = [preload("res://game_data/skill/lab/enemy_broth.tres")]
 			var simulation: BattleSimulation = _start([enemy], [], 100)
 			var applied: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(applied.state.player.health == 90 and applied.state.player.status_turns(SkillEffectData.Kind.POISON) == 2,
-				"A single-action poison enemy deals its hit and applies two future ticks")
+			tests.check(applied.state.player.health == 90 and applied.state.player.status_turns(SkillEffectData.Kind.VULNERABILITY) == 1,
+				"The first hit applies one vulnerability stack after the damage")
 			var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var second: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var third: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(first.state.player.health == 84 and second.state.player.health == 78
-				and third.state.player.health == 78 and third.state.player.status_turns(SkillEffectData.Kind.POISON) == 0,
-				"Both poison ticks deal six HP, then the next correct answer has no hidden third tick")
+			tests.check(first.state.player.health == 90 and second.state.player.health == 90
+				and third.state.player.health == 90 and third.state.player.status_turns(SkillEffectData.Kind.VULNERABILITY) == 1,
+				"Vulnerability does not tick between hits")
 			var repeated: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			tests.check(repeated.state.player.health == 78 and repeated.state.player.status_turns(SkillEffectData.Kind.VULNERABILITY) == 2,
+				"The second hit receives +2 and leaves two stacks")
 			for result: BattleSimulationResult in [applied, repeated]:
 				tests.check(_types(result).count(Constants.BattleEventType.SKILL_USED) == 1
 					and (result.events[0] as BattleSimulationResult.SkillUsed).skill == enemy.skills[0],
 					"An enemy with one action repeats that skill without an extra basic attack or alternation")
 		)
 
-		await tests.it("summons and commands a pet without replacing the player action", func() -> void:
-			var pet: PetData = PetData.new()
-			pet.id = "fixture_pet"
-			pet.display_name = "Fixture pet"
-			pet.actor = StoryBattle.enemy(10, 4)
-			var summon: SkillData = _skill("summon", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
-			summon.pet = pet
-			var freeze: SkillSlotData = _slot(_skill("pet_freeze", [StorySkills.effect(SkillEffectData.Kind.FREEZE, 1)]))
-			var simulation: BattleSimulation = _start([StoryBattle.enemy(40, 5)], [_slot(summon), freeze])
-			if simulation == null:
-				return
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-			tests.check(spawned.state.player.pet != null and spawned.state.player.pet.health == 10
-				and _types(spawned) == [Constants.BattleEventType.SKILL_USED, Constants.BattleEventType.ACTOR_SPAWNED],
-				"A summon turn creates a pet and gives playback a concrete actor-spawn event")
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
-			var frozen: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(frozen.state.player.health == 20 and frozen.state.player.pet.health == 10,
-				"Player freeze cancels the enemy action even when the pet would be its target")
-			var assisted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(assisted.state.enemies[0].health == 32 and assisted.events.size() == 4
-				and (assisted.events[2] as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PET_SLOT,
-				"A successful basic attack is followed by the pet's independently calculated attack")
-			tests.check(simulation.is_skill_ready(1) and simulation.can_use_skill(1),
-				"A living final-form fixture pet allows empowerment instead of replacement when the charge is ready")
-			var empowered: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-			tests.check(empowered.state.player.pet.health == 10 and empowered.state.player.pet.form == 0
-				and empowered.state.player.pet.stat_value(Constants.CombatStat.STRENGTH) == 6.0,
-				"Repeating a summon with no remaining form buffs the same pet without replacing its health")
-			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+		await tests.it("keeps a companion through mistakes without charging a card", func() -> void:
+			var skill: SkillData = _skill("companion", [])
+			skill.pet = PetData.new()
+			skill.pet.actor = StoryBattle.enemy(10, 4)
+			var simulation: BattleSimulation = _start([StoryBattle.enemy(100, 5)], [_slot(skill, Constants.SkillTrigger.PASSIVE, 1, Constants.SkillKind.PET)])
+			tests.check(simulation.snapshot().player.pet.health == 10, "The companion is present before the first answer")
 			var hit: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(hit.state.player.health == 20 and hit.state.player.pet == null
-				and _types(hit).has(Constants.BattleEventType.ACTOR_DEFEATED),
-				"A defeated pet is removed without dealing excess damage to the player")
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(simulation.can_use_skill(1), "After the pet's defeat, recharging offers a fresh summon")
-			var alone: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(alone.state.player.health == 15, "The next enemy turn automatically targets the unprotected player")
+			tests.check(hit.state.player.health == 15 and hit.state.player.pet.health == 10, "A mistake damages the panda alone")
+			var answer: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(answer.state.enemies[0].health == 94 and answer.state.charges[1] == 0
+				and not simulation.can_use_skill(1), "Both attack without charging a pet card")
+		)
+
+		await tests.it("reflects only the panda strike and leaves the companion unharmed", func() -> void:
+			var enemy: EnemyData = StoryBattle.enemy(100, 5)
+			enemy.skills = [_skill("reflect", [StorySkills.damage(1.0, SkillEffectData.Kind.REFLECT, 2, SkillEffectData.Target.SELF)])]
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = PetData.new()
+			companion.pet.actor = StoryBattle.enemy(10, 4)
+			var simulation: BattleSimulation = _start([enemy], [_slot(companion, Constants.SkillTrigger.PASSIVE)])
+			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
+			var answer: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			tests.check(answer.state.player.health == 15 and answer.state.player.pet.health == 10
+				and answer.state.enemies[0].health == 94 and answer.state.enemies[0].status_turns(SkillEffectData.Kind.REFLECT) == 1,
+				"Only the panda takes reflected damage and consumes a reflection charge")
 		)
 
 		await tests.it("exposes every enemy to a magical follow-up after the pet volley", func() -> void:
@@ -432,16 +418,14 @@ func _run() -> void:
 			pet.actor = StoryBattle.enemy()
 			pet.actor.magic = 7
 			pet.actor.skills = [pet_action]
-			var summon: SkillData = _skill("fixture_summon", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
-			summon.pet = pet
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = pet
 			var slots: Array[SkillSlotData] = [_basic_slot(),
-				_slot(summon, Constants.SkillTrigger.CORRECT_CHARGE, 1, Constants.SkillKind.PET),
+				_slot(companion, Constants.SkillTrigger.PASSIVE, 1, Constants.SkillKind.PET),
 				_slot(_skill("fixture_magical_followup", [magic]))]
 			var simulation: BattleSimulation = BattleSimulation.create(stats, slots, [StoryBattle.wave([enemy, enemy])])
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 			var volley: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(volley.state.enemies[0].health == 93 and volley.state.enemies[1].health == 97,
+			tests.check(volley.state.enemies[0].health == 95 and volley.state.enemies[1].health == 97,
 				"The pet's own seven intellect deals three damage through four defense before exposure")
 			var used: BattleSimulationResult.SkillUsed
 			for event: BattleSimulationResult.Event in volley.events:
@@ -455,7 +439,7 @@ func _run() -> void:
 					and volley.state.enemies[index].modifier_turns(Constants.CombatStat.MAGIC, -1) == 0,
 					"Exposure halves defense for one incoming magical hit without weakening outgoing intellect: %d" % index)
 			var followup: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
-			tests.check(followup.state.enemies[0].health == 75 and followup.state.enemies[1].health == 79,
+			tests.check(followup.state.enemies[0].health == 77 and followup.state.enemies[1].health == 79,
 				"The twenty-power follow-up deals eighteen damage to each exposed enemy instead of sixteen")
 			for index: int in 2:
 				tests.check(followup.state.enemies[index].modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 0,
@@ -473,50 +457,30 @@ func _run() -> void:
 			pet.actor = StoryBattle.enemy()
 			pet.actor.magic = 7
 			pet.actor.skills = [_skill("fixture_burning_volley", [hit, burn])]
-			pet.upgrades = [pet.actor, pet.actor]
-			var summon: SkillData = _skill("fixture_summon", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
-			summon.pet = pet
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = pet
 			var slots: Array[SkillSlotData] = [_basic_slot(),
-				_slot(summon, Constants.SkillTrigger.CORRECT_CHARGE, 1, Constants.SkillKind.PET)]
+				_slot(companion, Constants.SkillTrigger.PASSIVE, 1, Constants.SkillKind.PET)]
 			var simulation: BattleSimulation = BattleSimulation.create(stats, slots,
 				[StoryBattle.wave([StoryBattle.enemy(1000), StoryBattle.enemy(1000)])])
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 			var first: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(first.state.enemies[0].health == 992 and first.state.enemies[1].health == 996
+			tests.check(first.state.enemies[0].health == 994 and first.state.enemies[1].health == 996
 				and not _types(first).has(Constants.BattleEventType.EFFECT_TICKED),
 				"The first volley rounds half of seven intellect to four damage without an immediate burn tick")
 			var second: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(second.state.enemies[0].health == 982 and second.state.enemies[1].health == 988
+			tests.check(second.state.enemies[0].health == 984 and second.state.enemies[1].health == 988
 				and _types(second).count(Constants.BattleEventType.EFFECT_TICKED) == 2,
 				"The next answer deals a four-point hit and the preceding four-point burn tick to each enemy")
 			tests.check(second.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 7.0
 				and second.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC, 1) == 0,
 				"Repeated automatic actions do not add a self intellect buff")
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
-			var empowered: BattleCombatantState = simulation.snapshot().player.pet
-			tests.check(empowered.form == 2 and empowered.stat_value(Constants.CombatStat.MAGIC) == 10.5
-				and empowered.modifier_turns(Constants.CombatStat.MAGIC, 1) == 2,
-				"A charged final-form summon still grants the shared fifty-percent empowerment for two magical attacks")
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			var expired: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			var normal: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(expired.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 7.0
-				and expired.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC, 1) == 0
-				and normal.state.player.pet.stat_value(Constants.CombatStat.MAGIC) == 7.0
-				and normal.state.player.pet.modifier_turns(Constants.CombatStat.MAGIC, 1) == 0,
-				"The two-attack boost actually expires and subsequent automatic burn actions cannot recreate or prolong it")
 		)
 
 		await tests.it("keeps pet statuses and earlier snapshots independent", func() -> void:
 			var content: PetData = PetData.new()
 			content.actor = StoryBattle.enemy(23, 3)
-			var summon: SkillData = _skill("summon", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
-			summon.pet = content
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = content
 			var modifier: SkillEffectData = StorySkills.stat_change(0.3, 2, SkillEffectData.Target.PET)
 			modifier.modified_stat = Constants.CombatStat.STRENGTH
 			modifier.modifier_sign = 1
@@ -526,41 +490,36 @@ func _run() -> void:
 			enemy.skills = [_skill("poisoner_venom_spit", [StorySkills.damage(1), StorySkills.damage(0.5, SkillEffectData.Kind.POISON, 2)])]
 			var stats: CharacterData = _stats(43)
 			stats.magic = 3
-			var slots: Array[SkillSlotData] = [_basic_slot(), _slot(summon), _slot(boost), _slot(guard)]
+			var slots: Array[SkillSlotData] = [_basic_slot(), _slot(companion, Constants.SkillTrigger.PASSIVE), _slot(boost), _slot(guard)]
 			var simulation: BattleSimulation = BattleSimulation.create(stats, slots, [StoryBattle.wave([enemy])])
 			if not tests.check(simulation != null, "The shared-combatant fixture creates a simulation"):
 				return
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			var spawned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
+			var spawned: BattleSimulationResult = simulation.opening_result()
 			var actor: BattleCombatantState = spawned.state.actor(Constants.BATTLE_PET_SLOT)
 			tests.check(actor == spawned.state.player.pet and actor.health == 23 and actor.attack_power() == 3,
 				"The pet slot contains the same ordinary combatant, with its own twenty-three HP and three strength")
 			var poisoned: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
-			tests.check(poisoned.state.player.pet.health == 21 and poisoned.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
-				"The shared damage and status paths wound and poison the pet")
-			var shielded: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
-			tests.check(shielded.state.player.pet.health == 23 and shielded.state.player.pet.shield_amount() == 0
-				and shielded.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
-				"A pet-targeted heal restores 20% of its own maximum HP without triggering poison")
+			tests.check(poisoned.state.player.pet.health == 23 and poisoned.state.player.pet.statuses.is_empty(),
+				"Poison stays on the panda")
+			tests.check(not simulation.can_use_skill(3), "A healthy companion needs no healing")
 			var boosted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 2)
 			tests.check(is_equal_approx(boosted.state.player.pet.stat_value(Constants.CombatStat.STRENGTH), 3.9) and boosted.state.player.pet.shield_amount() == 0
-				and boosted.state.player.pet.health == 23 and boosted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 2,
+				and boosted.state.player.pet.health == 23 and boosted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 0,
 				"A pet-targeted modifier increases its own strength without advancing poison")
 			var assisted: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(assisted.state.enemies[0].health == 92 and is_equal_approx(assisted.state.player.pet.stat_value(Constants.CombatStat.STRENGTH), 3.9)
-				and assisted.state.player.pet.health == 22 and assisted.state.player.pet.status_turns(SkillEffectData.Kind.POISON) == 1,
-				"The boosted pet attacks after the player's two damage, then its poison ticks once")
+			tests.check(assisted.state.enemies[0].health == 89 and is_equal_approx(assisted.state.player.pet.stat_value(Constants.CombatStat.STRENGTH), 3.9)
+				and assisted.state.player.pet.health == 23 and assisted.state.player.pet.statuses.size() == 1,
+				"The boosted pet attacks after the panda without taking poison damage")
 			var expired: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			tests.check(expired.state.enemies[0].health == 86 and expired.state.player.pet.attack_power() == 3,
+			tests.check(expired.state.enemies[0].health == 83 and expired.state.player.pet.attack_power() == 3,
 				"The second boosted attack spends the last temporary modifier turn without changing the pet's own strength")
 			tests.check(actor.health == 23 and actor.statuses.is_empty()
 				and actor.attack_power() == 3,
 				"Later pet damage and temporary statuses never mutate the earlier snapshot")
 			actor.health = 1
-			tests.check(simulation.snapshot().player.pet.health == 21 and content.actor.strength == 3 and content.actor.max_health == 23,
-				"Changing a pet snapshot cannot alter live health or shared summon content")
-			tests.check(simulation.can_use_skill(1) and simulation.snapshot().player.pet.health == 21,
-				"An injured final-form pet can be empowered without availability checks healing or replacing it")
+			tests.check(simulation.snapshot().player.pet.health == 23 and content.actor.strength == 3 and content.actor.max_health == 23,
+				"Changing a pet snapshot cannot alter live health or shared companion content")
 		)
 
 		await tests.it("opens the next wave without damaging its new actors", func() -> void:
@@ -602,31 +561,30 @@ func _run() -> void:
 		await tests.it("preserves allies and charges between waves", func() -> void:
 			var content: PetData = PetData.new()
 			content.actor = StoryBattle.enemy(14, 2)
-			var summon: SkillData = _skill("wave_pet", [StorySkills.effect(SkillEffectData.Kind.SUMMON, 0, SkillEffectData.Target.SELF)])
-			summon.pet = content
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = content
 			var boost: SkillEffectData = StorySkills.stat_change(0.5, 4, SkillEffectData.Target.SELF)
 			boost.modified_stat = Constants.CombatStat.STRENGTH
 			boost.modifier_sign = 1
-			var slots: Array[SkillSlotData] = [_basic_slot(), _slot(summon),
+			var slots: Array[SkillSlotData] = [_basic_slot(), _slot(companion, Constants.SkillTrigger.PASSIVE),
 				_slot(_skill("reserve", [StorySkills.shield_effect(1, SkillEffectData.Target.SELF)]),
 					Constants.SkillTrigger.CORRECT_CHARGE, 3, Constants.SkillKind.SUPPORT),
 				_slot(_skill("lasting_strength", [boost]))]
 			var simulation: BattleSimulation = BattleSimulation.create(_stats(), slots, [
-				StoryBattle.wave([StoryBattle.enemy(8, 3)]), StoryBattle.wave([StoryBattle.enemy(20)])])
+				StoryBattle.wave([StoryBattle.enemy(12, 3)]), StoryBattle.wave([StoryBattle.enemy(20)])])
 			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
-			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 1)
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 3)
 			simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK)
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			var before: BattleSimulationState = simulation.snapshot()
 			var next: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			_check_health_playback(before, next)
-			tests.check(next.state.wave_index == 1 and next.state.player.health == 17
-				and next.state.player.pet != null and next.state.player.pet.health == 11
+			tests.check(next.state.wave_index == 1 and next.state.player.health == 14
+				and next.state.player.pet != null and next.state.player.pet.health == 14
 				and next.state.player.pet.data == before.player.pet.data and content.actor.max_health == 14,
-				"Clearing a wave retains the wounded panda and its already summoned wounded pet")
-			tests.check(next.state.charges == [0, 1, 3, 1] and next.state.combo == 2
+				"Clearing a wave retains the wounded panda and the same unharmed companion")
+			tests.check(next.state.charges == [0, 0, 3, 1] and next.state.combo == 2
 				and next.state.successful_turns == 3 and simulation.is_skill_ready(2),
 				"A wave transition retains partial and ready charges, the answer streak and successful-answer count")
 			tests.check(next.state.player.modifier_turns(Constants.CombatStat.STRENGTH, 1) == 2
@@ -921,6 +879,61 @@ func _run() -> void:
 			var victory: BattleSimulationResult = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			tests.check(victory.state.outcome == Constants.BattleOutcome.VICTORY,
 				"Defeating the surviving guard completes the wave normally")
+		)
+
+		await tests.it("charges water once per cast and absorbs the counterattack", func() -> void:
+			var wave: SkillData = _skill("wave", [StorySkills.damage(1, SkillEffectData.Kind.DAMAGE, 0, SkillEffectData.Target.ALL_OPPONENTS)])
+			wave.element = Constants.Element.WATER
+			var simulation: BattleSimulation = _start([StoryBattle.enemy(100), StoryBattle.enemy(100)], [_slot(wave, Constants.SkillTrigger.CORRECT_ANSWER)])
+			for count: int in [1, 2, 0]:
+				var state: BattleSimulationState = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK).state
+				tests.check(state.player.status_turns(SkillEffectData.Kind.WATER_GUARD) == count,
+					"Each wave adds one charge even against two enemies")
+			tests.check(simulation.snapshot().player.shield_amount() == 25, "The third charge becomes one bubble")
+			var hit: BattleSimulationState = simulation.execute_turn(Constants.BattleTurnType.ENEMY_ATTACK).state
+			tests.check(hit.player.health == 20 and hit.player.shield_amount() == 24, "The bubble pays for the hit")
+		)
+
+		await tests.it("adds vulnerability to pet hits and shares its water guard", func() -> void:
+			var venom: SkillData = _skill("venom", [StorySkills.damage(1)])
+			venom.element = Constants.Element.POISON
+			venom.elemental_hit = true
+			var water: SkillData = _skill("water", [StorySkills.damage(1)])
+			water.element = Constants.Element.WATER
+			var companion: SkillData = _skill("companion", [])
+			companion.pet = PetData.new()
+			companion.pet.actor = StoryBattle.enemy(10, 4)
+			companion.pet.actor.skills = [water]
+			var simulation: BattleSimulation = _start([StoryBattle.enemy(500)], [
+				_slot(venom, Constants.SkillTrigger.CORRECT_ANSWER), _slot(companion, Constants.SkillTrigger.PASSIVE)])
+			var state: BattleSimulationState = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK).state
+			tests.check(state.enemies[0].health == 490, "Two panda hits of 2 and a pet hit of 4 + 2")
+			tests.check(state.player.status_turns(SkillEffectData.Kind.WATER_GUARD) == 1
+				and state.player.pet.status_turns(SkillEffectData.Kind.WATER_GUARD) == 0, "The panda owns the pet's charge")
+			for i: int in 5:
+				state = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK).state
+			tests.check(state.enemies[0].status_turns(SkillEffectData.Kind.VULNERABILITY) == 5,
+				"Six applications leave five stacks")
+		)
+
+		await tests.it("discharges into the other opponents only once", func() -> void:
+			var spark: SkillData = _skill("spark", [StorySkills.damage(1)])
+			spark.element = Constants.Element.LIGHTNING
+			spark.elemental_hit = true
+			var simulation: BattleSimulation = _start([StoryBattle.enemy(50), StoryBattle.enemy(50), StoryBattle.enemy(50)],
+				[_slot(spark, Constants.SkillTrigger.CORRECT_ANSWER)])
+			var first: BattleSimulationState = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK).state
+			tests.check(first.enemies[0].status_turns(SkillEffectData.Kind.CHARGE) == 1 and first.enemies[1].health == 50,
+				"The initial bolt marks one target")
+			var second: BattleSimulationState = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK).state
+			tests.check(second.enemies[0].status_turns(SkillEffectData.Kind.CHARGE) == 0
+				and second.enemies[1].health == 49 and second.enemies[2].health == 49,
+				"Discharge consumes the mark and hits each secondary recipient once")
+			simulation = _start([StoryBattle.enemy(50)], [_slot(spark, Constants.SkillTrigger.CORRECT_ANSWER)])
+			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
+			second = simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK).state
+			tests.check(second.enemies[0].health == 41 and second.enemies[0].status_turns(SkillEffectData.Kind.CHARGE) == 0,
+				"With no secondary target the second bolt overloads the survivor once")
 		)
 
 		await tests.it("cancels the summon skill when freeze blocks the summoner's action", func() -> void:

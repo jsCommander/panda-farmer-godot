@@ -2,10 +2,10 @@ class_name PauseDialog extends BaseDialog
 
 # --- Constants ---
 
-const MUSIC_ON: Texture2D = preload("res://assets/battle/icons/rough/music_on.png")
-const MUSIC_OFF: Texture2D = preload("res://assets/battle/icons/rough/music_off.png")
-const SOUND_ON: Texture2D = preload("res://assets/battle/icons/rough/sound_on.png")
-const SOUND_OFF: Texture2D = preload("res://assets/battle/icons/rough/sound_off.png")
+const MUSIC_ON: Texture2D = preload("res://assets/images/icons/rough/music_on.png")
+const MUSIC_OFF: Texture2D = preload("res://assets/images/icons/rough/music_off.png")
+const SOUND_ON: Texture2D = preload("res://assets/images/icons/rough/sound_on.png")
+const SOUND_OFF: Texture2D = preload("res://assets/images/icons/rough/sound_off.png")
 
 # --- @onready ---
 

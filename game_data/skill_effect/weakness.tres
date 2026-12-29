@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillEffectData" format=3 uid="uid://bd3y8sb64m2ao"]
 
 [ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="data"]
-[ext_resource type="Texture2D" uid="uid://cq816ad75x87p" path="res://assets/battle/effects/particles/drain_mote.png" id="particle"]
+[ext_resource type="Texture2D" uid="uid://cq816ad75x87p" path="res://assets/images/effects/particles/drain_mote.png" id="particle"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="particle_scene"]
 
 [resource]

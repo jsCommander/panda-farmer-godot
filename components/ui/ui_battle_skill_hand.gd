@@ -3,7 +3,7 @@ class_name BattleSkillHand extends Control
 # --- Constants ---
 
 # Visual order is independent of saved slot indices and charge routing.
-const CARD_DISPLAY_ORDER: Array[int] = [0, 2, 3, 1]
+const CARD_DISPLAY_ORDER: Array[int] = [0, 2, 1]
 
 # --- Signals ---
 
@@ -12,7 +12,7 @@ signal skill_preview_requested(slot: int)
 
 # --- @onready ---
 
-@onready var cards: Array[BattleSkillCard] = [%AttackCard, %SupportCard, %UltimateCard, %TacticCard]
+@onready var cards: Array[BattleSkillCard] = [%AttackCard, %SupportCard, %UltimateCard]
 
 # --- Lifecycle ---
 
@@ -45,7 +45,7 @@ func _on_card_highlighted(card: BattleSkillCard, active: bool) -> void:
 func configure(battle: BattleLevel) -> void:
 	var active: Array[int] = []
 	for index: int in battle.skill_slots.size():
-		if battle.skill_slots[index].trigger != Constants.SkillTrigger.CORRECT_ANSWER:
+		if battle.skill_slots[index].trigger not in [Constants.SkillTrigger.CORRECT_ANSWER, Constants.SkillTrigger.PASSIVE]:
 			active.append(index)
 	for index: int in cards.size():
 		var card: BattleSkillCard = cards[index]

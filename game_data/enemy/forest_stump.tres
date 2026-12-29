@@ -1,22 +1,20 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c0dwbp0cfcrxn"]
-
 [ext_resource type="Script" uid="uid://cq44ckp7sook5" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/living_bark.tres" id="skill"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/forest_stump.png" id="ref_defeated_texture_0"]
-[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/forest_stump.png" id="ref_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/forest_stump.png" id="ref_texture_2"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="skill_type"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/humanoid_rig.tscn" id="anatomy"]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/humanoid/forest_stump.tres" id="parts"]
 
 [resource]
 script = ExtResource("data")
 role = 2
-defeated_texture = ExtResource("ref_defeated_texture_0")
-defeated_scale = 0.922
 display_name = "Пень-леший"
 description = "Крепкая кора защищает от ударов, но не от магии. Каждая атака повышает его физическую защиту."
 zone_id = "forest"
 money_reward = 4
-rig_scene = ExtResource("ref_rig_scene_1")
+rig_scene = ExtResource("anatomy")
+body_parts = ExtResource("parts")
 texture = ExtResource("ref_texture_2")
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
 max_health = 14

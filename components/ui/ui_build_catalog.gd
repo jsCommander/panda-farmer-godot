@@ -22,6 +22,7 @@ class Entry extends RefCounted:
 	var title: String
 	var artwork: Texture2D
 	var rarity: Constants.Rarity
+	var section: int = -1
 	var price: int
 	var tiles: Array[CatalogTile] = []
 
@@ -45,27 +46,26 @@ func configure(entries: Array[Entry]) -> void:
 	for entry: Entry in ordered:
 		_entries[entry.id] = entry
 	ordered.sort_custom(func(a: Entry, b: Entry) -> bool:
-		if a.rarity != b.rarity:
-			return a.rarity < b.rarity
+		if a.section != b.section:
+			return a.section < b.section
 		if a.price != b.price:
 			return a.price < b.price
 		return a.title.naturalnocasecmp_to(b.title) < 0)
-	for rarity: int in Constants.Rarity.values():
-		var group: CatalogGroup = null
-		for entry: Entry in ordered:
-			if entry.rarity != rarity:
-				continue
-			if group == null:
-				group = GROUP.instantiate() as CatalogGroup
-				add_child(group)
-				group.configure(Constants.RARITY_NAMES[rarity], 4)
-			var tile: CatalogTile = TILE.instantiate() as CatalogTile
-			tile.custom_minimum_size = Vector2(112, 112)
-			tile.theme_type_variation = &"BuildCatalogTile"
-			tile.show_ownership = true
-			group.add_entry(tile)
-			tile.pressed.connect(_on_tile_pressed.bind(entry.id, tile))
-			entry.tiles.append(tile)
+	var group: CatalogGroup
+	var previous: int = -1
+	for entry: Entry in ordered:
+		if group == null or entry.section != previous:
+			group = GROUP.instantiate() as CatalogGroup
+			add_child(group)
+			group.configure(SkillText.ELEMENT_NAMES[entry.section] if entry.section >= 0 else "", 4)
+			previous = entry.section
+		var tile: CatalogTile = TILE.instantiate() as CatalogTile
+		tile.custom_minimum_size = Vector2(112, 112)
+		tile.theme_type_variation = &"BuildCatalogTile"
+		tile.show_ownership = true
+		group.add_entry(tile)
+		tile.pressed.connect(_on_tile_pressed.bind(entry.id, tile))
+		entry.tiles.append(tile)
 
 
 func refresh_entry(id: String, known: bool, equipped: bool, purchased: bool) -> void:
@@ -109,6 +109,7 @@ static func entry_from(content: BaseGameData) -> Entry:
 		entry.price = item.price
 	else:
 		var skill: SkillData = content as SkillData
+		entry.section = skill.element
 		entry.title = skill.display_name
 		entry.artwork = skill.icon_texture
 		entry.rarity = skill.rarity

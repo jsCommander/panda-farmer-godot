@@ -341,19 +341,15 @@ class ResourceChecksTest(unittest.TestCase):
     def test_pets(self) -> None:
         from PIL import Image
 
-        constants = (ROOT / "globals/constants.gd").read_text(encoding="utf-8")
-        heights = json.loads(re.search(r"const PET_FORM_HEIGHTS: Array\[float\] = (\[[^\n]+\])", constants)[1])
-        self.assertEqual(heights, [120.0, 160.0, 200.0])
         paths = sorted((ROOT / "game_data/skill/pets/content").glob("*.tres"))
         self.assertTrue(paths, "No pet Resources found")
         for path in paths:
             with self.subTest(pet=path.stem):
                 resource = TextResource.read(path)
                 pet = resource.sections[""]
-                forms = resource.references(pet["actor"]) + resource.references(pet["upgrades"])
-                self.assertEqual(len(forms), 3, str(path))
-                previous_footprint, previous_area = 0.0, 0.0
-                for index, reference in enumerate(forms):
+                forms = resource.references(pet["actor"])
+                self.assertEqual(len(forms), 1, str(path))
+                for reference in forms:
                     owner, form = resource.resolve(reference)
                     texture = owner.external[owner.references(form["texture"])[0][1]]
                     with Image.open(texture) as image:
@@ -361,13 +357,6 @@ class ResourceChecksTest(unittest.TestCase):
                         alpha = image.convert("RGBA").getchannel("A").point(lambda value: 255 if value > 127 else 0)
                     bounds = alpha.getbbox()
                     self.assertIsNotNone(bounds, f"{texture}: empty silhouette")
-                    scale = heights[index] / (bounds[3] - bounds[1])
-                    footprint = (bounds[2] - bounds[0]) * scale * heights[index]
-                    area = alpha.histogram()[255] * scale * scale
-                    if index:
-                        self.assertGreater(footprint, previous_footprint, f"{texture}: visible footprint did not grow")
-                        self.assertGreater(area, previous_area, f"{texture}: opaque area did not grow")
-                    previous_footprint, previous_area = footprint, area
 
         campaign = TextResource.read(ROOT / "game_data/campaign/main_campaign.tres")
         for index, zone_reference in enumerate(campaign.references(campaign.sections[""]["zones"])):

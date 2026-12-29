@@ -7,7 +7,7 @@ const REVEAL_SHADER: Shader = preload("res://resources/reward_reveal.gdshader")
 
 # --- Exports ---
 
-@export var artwork_size: int = 96
+@export var artwork_size: int = 192
 @export var name_font_size: int = 40
 
 # --- @onready ---

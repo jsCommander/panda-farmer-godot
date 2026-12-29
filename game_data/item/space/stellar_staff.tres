@@ -3,16 +3,16 @@
 [ext_resource type="Texture2D" path="res://assets/images/items/space/stellar_staff.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_3w076"]
 
+[ext_resource type="Texture2D" path="res://assets/images/panda/weapons/space_stellar_staff.png" id="worn"]
+
 [resource]
 script = ExtResource("1_3w076")
 display_name = "Звёздный посох"
 rarity = 1
 archetypes = Array[int]([3, 4])
-description = "Звезда на посохе указывает дорогу даже среди астероидов. Повышает интеллект, усиливая магию и призванного питомца."
+description = "Звезда на посохе указывает дорогу даже среди астероидов. Повышает интеллект, усиливая магию панды."
 slot = 1
+worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
-offset = Vector2(6, 0.193548)
-item_scale = Vector2(0.62, 0.62)
-rotation_degrees = -2.86328
 id = "space_stellar_staff"
 magic_bonus = 6

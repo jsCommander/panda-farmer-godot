@@ -9,6 +9,7 @@ const STATUS_SCENE: PackedScene = preload("res://components/ui/effects/ui_status
 const SHIELD_SCENE: PackedScene = preload("res://components/effects/sprite_effect.tscn")
 const RADIAL_SCENE: PackedScene = preload("res://components/effects/particles/radial_particles.tscn")
 const FLIGHT_SCENE: PackedScene = preload("res://components/effects/particles/projectile_particles.tscn")
+const CAST_SCENE: PackedScene = preload("res://components/effects/spell_cast.tscn")
 
 # --- @onready ---
 
@@ -141,10 +142,10 @@ func _run() -> void:
 			damage_data.number = 12
 			var status_data: StatusTextData = StatusTextData.new()
 			status_data.text = "+2"
-			status_data.icon = preload("res://assets/battle/icons/skills/heal.png")
+			status_data.icon = preload("res://assets/images/icons/skills/heal.png")
 			status_data.color = Color.GREEN
 			var shield_data: SpriteEffectData = SpriteEffectData.new()
-			shield_data.texture = preload("res://assets/battle/icons/skills/shield.png")
+			shield_data.texture = preload("res://assets/images/icons/skills/shield.png")
 			shield_data.color = Color(Color.BLUE, 0.72)
 			shield_data.size = Vector2(100, 116)
 			shield_data.duration = 2.0
@@ -198,7 +199,7 @@ func _run() -> void:
 						and reused_status.icon.texture == null,
 						"A status without an icon cannot inherit an earlier icon")
 			var next_sprite: SpriteEffectData = SpriteEffectData.new()
-			next_sprite.texture = preload("res://assets/battle/icons/skills/heal.png")
+			next_sprite.texture = preload("res://assets/images/icons/skills/heal.png")
 			_pool.show(Vector2(1000, 500), SHIELD_SCENE, next_sprite)
 			tests.check(shield.artwork.texture == next_sprite.texture and shield.artwork.modulate == Color.WHITE
 				and (shield.artwork.scale * shield.artwork.texture.get_size()).is_equal_approx(next_sprite.size),
@@ -215,9 +216,9 @@ func _run() -> void:
 			var shared_theme: Theme = damage.row.theme
 			var types: Array[Constants.DamageSymbol] = [Constants.DamageSymbol.PHYSICAL,
 				Constants.DamageSymbol.MAGICAL, Constants.DamageSymbol.BLEEDING]
-			var icons: Array[Texture2D] = [preload("res://assets/battle/icons/rough/attack.png"),
-				preload("res://assets/battle/icons/stats/magical_damage.png"),
-				preload("res://assets/battle/icons/damage/bleeding.png")]
+			var icons: Array[Texture2D] = [preload("res://assets/images/icons/rough/attack.png"),
+				preload("res://assets/images/icons/stats/magical_damage.png"),
+				preload("res://assets/images/icons/damage/bleeding.png")]
 			var colors: Array[Color] = [Color(1, 0.95, 0.77), Color(0.76, 0.8, 1), Color(1, 0.63, 0.68)]
 			var previous_animation: Tween
 			for index: int in types.size():
@@ -268,42 +269,71 @@ func _run() -> void:
 			await story.frames()
 		)
 
+		await tests.it("cancels a cast and ignores its old release after reuse", func() -> void:
+			await _make_pool({CAST_SCENE: 1})
+			var first: SpellCastData = SpellCastData.new()
+			first.anchor = Marker2D.new()
+			_level.add_child(first.anchor)
+			first.texture = preload("res://assets/images/effects/particles/flame.png")
+			_pool.show(first.anchor.global_position, CAST_SCENE, first)
+			var effect: SpellCast = _instance(CAST_SCENE) as SpellCast
+			first.anchor.position = Vector2(135, 80)
+			await story.frames()
+			tests.check(effect.artwork.global_position.is_equal_approx(first.anchor.global_position),
+				"The level effect follows the animated release point")
+			_pool.clear_all()
+			tests.check(not effect.visible and effect.artwork.texture == null and not effect.player.is_playing(),
+				"Resetting the battle removes the spell before release")
+			var next: SpellCastData = SpellCastData.new()
+			next.anchor = Marker2D.new()
+			_level.add_child(next.anchor)
+			next.texture = preload("res://assets/images/effects/particles/ice_shard.png")
+			_pool.show(next.anchor.global_position, CAST_SCENE, next)
+			first.released.emit()
+			first.anchor.queue_free()
+			await story.frames()
+			tests.check(effect.visible and effect.artwork.texture == next.texture and _pool.active_count == 1,
+				"The earlier caster can no longer end the new cast")
+			next.anchor.queue_free()
+			await story.frames()
+			tests.check(_pool.active_count == 0 and _pool.available_count == 1, "Removing the caster releases its effect")
+			_level.queue_free()
+			await story.frames()
+		)
+
 		await tests.it("reuses particle textures trajectories and cancelled instances", func() -> void:
 			await _make_pool({RADIAL_SCENE: 1, FLIGHT_SCENE: 1})
 			var radial: ParticleEffect = _instance(RADIAL_SCENE) as ParticleEffect
-			var flight: ParticleEffect = _instance(FLIGHT_SCENE) as ParticleEffect
+			var flight: ProjectileEffect = _instance(FLIGHT_SCENE) as ProjectileEffect
 			var radial_texture: Texture2D = radial.emitter.texture
-			var flight_texture: Texture2D = flight.emitter.texture
-			var motion: ShaderMaterial = flight.emitter.process_material as ShaderMaterial
-			var authored_origin: Vector2 = motion.get_shader_parameter(&"origin")
-			var authored_target: Vector2 = motion.get_shader_parameter(&"target")
+			var flight_texture: Texture2D = flight.sprite.texture
 			tests.check(_pool.active_count == 0 and _pool.available_count == 2
 				and not radial.visible and not flight.visible
-				and not radial.emitter.emitting and not flight.emitter.emitting,
-				"Prewarming native and shader particles does not start their GPU emission")
+				and not radial.emitter.emitting and flight._lifetime == null,
+				"Prewarming emitters and sprites does not start their GPU emission")
 			_level.position = Vector2(70, 40)
 			_level.scale = Vector2(0.8, 1.2)
 			var origin: Vector2 = Vector2(300, 250)
 			var target: Vector2 = Vector2(700, 300)
 			var data: ParticleEffectData = ParticleEffectData.new()
-			data.texture = preload("res://assets/battle/effects/particles/poison_bubble.png")
+			data.texture = preload("res://assets/images/effects/particles/poison_bubble.png")
 			data.emission_space = Transform2D(-0.15, Vector2(160, 90))
 			data.target = data.emission_space * target
 			var point: Vector2 = data.emission_space * origin
 			_pool.show(point, RADIAL_SCENE, data)
 			_pool.show(point, FLIGHT_SCENE, data)
 			tests.check(_pool.active_count == 2 and radial.visible and flight.visible
-				and radial.emitter.emitting and flight.emitter.emitting
-				and radial.emitter.texture == data.texture and flight.emitter.texture == data.texture,
-				"One pool starts native and shader GPU scenes with the requested PNG")
+				and radial.emitter.emitting and flight._lifetime.is_running()
+				and radial.emitter.texture == data.texture and flight.sprite.texture == data.texture,
+				"One pool starts an emitter and a flying sprite with the requested PNG")
 			tests.check(radial.global_position.is_equal_approx(point)
 				and radial.emitter.global_position.is_equal_approx(point)
-				and flight.emitter.global_transform.is_equal_approx(data.emission_space)
-				and (motion.get_shader_parameter(&"origin") as Vector2).is_equal_approx(origin)
-				and (motion.get_shader_parameter(&"target") as Vector2).is_equal_approx(target),
+				and flight.space.global_transform.is_equal_approx(data.emission_space)
+				and flight.origin.is_equal_approx(origin)
+				and flight.target.is_equal_approx(target),
 				"Both motion types preserve world-space placement under transformed level and emission spaces")
 			var second: ParticleEffectData = ParticleEffectData.new()
-			second.texture = preload("res://assets/battle/effects/particles/flame.png")
+			second.texture = preload("res://assets/images/effects/particles/flame.png")
 			_pool.show(Vector2(900, 400), RADIAL_SCENE, second)
 			tests.check(_pool.active_count == 3 and _pool.available_count == 0
 				and radial.visible and radial.emitter.texture == data.texture and flight.visible,
@@ -312,24 +342,24 @@ func _run() -> void:
 				"GPU completion or its bounded tail returns every particle instance exactly once")
 			tests.check(_pool.available_count == 3 and not radial.visible and not flight.visible
 				and radial.process_mode == Node.PROCESS_MODE_DISABLED and flight.process_mode == Node.PROCESS_MODE_DISABLED
-				and radial.emitter.texture == radial_texture and flight.emitter.texture == flight_texture
+				and radial.emitter.texture == radial_texture and flight.sprite.texture == flight_texture
 				and radial.emitter.transform.is_equal_approx(Transform2D.IDENTITY)
-				and flight.emitter.transform.is_equal_approx(Transform2D.IDENTITY)
-				and motion.get_shader_parameter(&"origin") == authored_origin
-				and motion.get_shader_parameter(&"target") == authored_target,
+				and flight.space.transform.is_equal_approx(Transform2D.IDENTITY)
+				and flight.origin == Vector2.ZERO
+				and flight.target == Vector2.ZERO,
 				"Returned particles retain their nodes but restore authored textures, transforms and trajectory parameters")
 			var replay: ParticleEffectData = ParticleEffectData.new()
 			replay.target = Vector2(1200, 600)
 			_pool.show(Vector2(1000, 500), FLIGHT_SCENE, replay)
 			var cancelled: Tween = flight._lifetime
 			tests.check(_instance(FLIGHT_SCENE) == flight and flight.visible
-				and flight.emitter.texture == flight_texture
-				and motion.get_shader_parameter(&"origin") == Vector2(1000, 500)
-				and motion.get_shader_parameter(&"target") == replay.target,
+				and flight.sprite.texture == flight_texture
+				and flight.origin == Vector2(1000, 500)
+				and flight.target == replay.target,
 				"A completed flight reuses its node with a fresh trajectory and its authored PNG when no override is supplied")
 			_pool.clear_all()
 			tests.check(_pool.active_count == 0 and _pool.available_count == 3
-				and not cancelled.is_valid() and flight._lifetime == null and not flight.emitter.emitting,
+				and not cancelled.is_valid() and flight._lifetime == null and not flight.visible,
 				"Clearing the shared pool cancels particle emission and its pending lifetime together")
 			_pool.show(Vector2(1100, 500), FLIGHT_SCENE, replay)
 			tests.check(_instance(FLIGHT_SCENE) == flight and flight.visible and flight._lifetime != cancelled,

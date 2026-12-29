@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cop287mefhed"]
 
-[ext_resource type="Texture2D" uid="uid://dp8jrl5y6n0ob" path="res://assets/battle/icons/rough/attack.png" id="attack_art"]
+[ext_resource type="Texture2D" uid="uid://dp8jrl5y6n0ob" path="res://assets/images/icons/rough/attack.png" id="attack_art"]
 [ext_resource type="Resource" uid="uid://bqsfhy3kclvsu" path="res://game_data/skill/basic_attack.tres" id="basic"]
 [ext_resource type="Script" uid="uid://cw0000000aa1" path="res://game_data/player/equipment_slot_data.gd" id="equipment"]
 [ext_resource type="Script" uid="uid://cwg7lm3pa4t8q" path="res://game_data/player/player_data.gd" id="player"]
 [ext_resource type="Script" uid="uid://cxeeowklll6w8" path="res://game_data/skill/skill_slot_data.gd" id="slot_type"]
-[ext_resource type="Texture2D" uid="uid://dup4sq2guv7y5" path="res://assets/battle/icons/skills/heal.png" id="support_art"]
-[ext_resource type="Texture2D" uid="uid://dfleluhwvthjk" path="res://assets/battle/icons/skills/ultimate.png" id="ultimate_art"]
+[ext_resource type="Texture2D" uid="uid://dup4sq2guv7y5" path="res://assets/images/icons/skills/heal.png" id="support_art"]
+[ext_resource type="Texture2D" uid="uid://dfleluhwvthjk" path="res://assets/images/icons/skills/ultimate.png" id="ultimate_art"]
 [ext_resource type="Resource" path="res://game_data/skill/common/basic_ultimate.tres" id="starter_ultimate"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="starter_attack"]
 [ext_resource type="Resource" path="res://game_data/skill/forest/forest_balm.tres" id="starter_support"]
@@ -65,9 +65,7 @@ script = ExtResource("slot_type")
 id = "tactic"
 kind = 3
 display_name = "Питомец"
-icon_texture = ExtResource("support_art")
-trigger_text = "верных"
-threshold = 4
+trigger = 4
 
 [resource]
 script = ExtResource("player")

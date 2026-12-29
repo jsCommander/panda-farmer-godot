@@ -1,14 +1,17 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="PackedScene" path="res://components/effects/particles/pulse_particles.tscn" id="element_hit_scene"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ash_vortex_burn.tres" id="burn"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/progression/lava_ash_vortex_defense.tres" id="debuff"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/lava/ash_vortex.png" id="ref_icon_texture_0"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/lava/ash_vortex.png" id="ref_icon_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/flame.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/attack.tres" id="slot"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="flight"]
+
 [resource]
 script = ExtResource("data")
+element = 0
 id = "lava_ash_vortex"
 display_name = "Пепельный вихрь"
 rarity = 2
@@ -16,8 +19,10 @@ archetypes = Array[int]([4])
 description = "Раскалённый пепел обжигает всех врагов и ослабляет их магическую защиту."
 slot = ExtResource("slot")
 ranged = true
-effect_type = 1
+motion = 1
+cast_scene = ExtResource("flight")
+cast_texture = ExtResource("ref_hit_texture_2")
 icon_texture = ExtResource("ref_icon_texture_0")
 effects = Array[ExtResource("effect")]([ExtResource("burn"), ExtResource("debuff")])
-hit_scene = ExtResource("ref_hit_scene_1")
+hit_scene = ExtResource("element_hit_scene")
 hit_texture = ExtResource("ref_hit_texture_2")

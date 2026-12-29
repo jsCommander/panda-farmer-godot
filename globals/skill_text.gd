@@ -2,37 +2,43 @@ class_name SkillText extends RefCounted
 
 # --- Constants ---
 
+const ELEMENT_NAMES: Array[String] = ["Огонь", "Лёд", "Молния", "Яд", "Вода"]
 const EFFECT_ICONS: Dictionary[int, Texture2D] = {
-	SkillEffectData.Kind.DAMAGE: preload("res://assets/battle/icons/rough/attack.png"),
-	SkillEffectData.Kind.HEAL: preload("res://assets/battle/icons/rough/heart.png"),
-	SkillEffectData.Kind.SHIELD: preload("res://assets/battle/icons/skills/shield.png"),
-	SkillEffectData.Kind.POISON: preload("res://assets/battle/icons/skills/poison.png"),
-	SkillEffectData.Kind.BURN: preload("res://assets/battle/icons/skills/fireball.png"),
-	SkillEffectData.Kind.WEAKEN: preload("res://assets/battle/icons/rough/attack.png"),
-	SkillEffectData.Kind.FREEZE: preload("res://assets/battle/icons/skills/ice.png"),
-	SkillEffectData.Kind.REFLECT: preload("res://assets/battle/icons/skills/thorns.png"),
-	SkillEffectData.Kind.MODIFY_STAT: preload("res://assets/battle/icons/rough/defense.png"),
-	SkillEffectData.Kind.ADD_STAT: preload("res://assets/battle/icons/rough/defense.png"),
-	SkillEffectData.Kind.SUMMON: preload("res://assets/battle/icons/skills/common/summoning.png"),
-	SkillEffectData.Kind.CLEANSE: preload("res://assets/battle/icons/skills/renewal.png"),
+	SkillEffectData.Kind.FROST: preload("res://assets/images/effects/particles/snowflake.png"),
+	SkillEffectData.Kind.VULNERABILITY: preload("res://assets/images/icons/skills/poison.png"),
+	SkillEffectData.Kind.WATER_GUARD: preload("res://assets/images/icons/damage/water.png"),
+	SkillEffectData.Kind.CHARGE: preload("res://assets/images/icons/skills/lightning.png"),
+	SkillEffectData.Kind.DAMAGE: preload("res://assets/images/icons/rough/attack.png"),
+	SkillEffectData.Kind.HEAL: preload("res://assets/images/icons/rough/heart.png"),
+	SkillEffectData.Kind.SHIELD: preload("res://assets/images/icons/skills/shield.png"),
+	SkillEffectData.Kind.POISON: preload("res://assets/images/icons/skills/poison.png"),
+	SkillEffectData.Kind.BURN: preload("res://assets/images/icons/skills/fireball.png"),
+	SkillEffectData.Kind.WEAKEN: preload("res://assets/images/icons/rough/attack.png"),
+	SkillEffectData.Kind.FREEZE: preload("res://assets/images/icons/skills/ice.png"),
+	SkillEffectData.Kind.REFLECT: preload("res://assets/images/icons/skills/thorns.png"),
+	SkillEffectData.Kind.MODIFY_STAT: preload("res://assets/images/icons/rough/defense.png"),
+	SkillEffectData.Kind.ADD_STAT: preload("res://assets/images/icons/rough/defense.png"),
+	SkillEffectData.Kind.SUMMON: preload("res://assets/images/icons/skills/common/summoning.png"),
+	SkillEffectData.Kind.CLEANSE: preload("res://assets/images/icons/skills/renewal.png"),
 }
-const BUFF: Texture2D = preload("res://assets/battle/icons/effects/buff.png")
-const DEBUFF: Texture2D = preload("res://assets/battle/icons/effects/debuff.png")
+const BUFF: Texture2D = preload("res://assets/images/icons/effects/buff.png")
+const DEBUFF: Texture2D = preload("res://assets/images/icons/effects/debuff.png")
 const STAT_ICONS: Dictionary[int, Texture2D] = {
-	Constants.CombatStat.STRENGTH: preload("res://assets/battle/icons/stats/strength.png"),
-	Constants.CombatStat.MAGIC: preload("res://assets/battle/icons/stats/intelligence.png"),
-	Constants.CombatStat.PHYSICAL_DEFENSE: preload("res://assets/battle/icons/rough/defense.png"),
-	Constants.CombatStat.MAGIC_DEFENSE: preload("res://assets/battle/icons/stats/magic_defense.png"),
+	Constants.CombatStat.STRENGTH: preload("res://assets/images/icons/stats/strength.png"),
+	Constants.CombatStat.MAGIC: preload("res://assets/images/icons/stats/intelligence.png"),
+	Constants.CombatStat.PHYSICAL_DEFENSE: preload("res://assets/images/icons/rough/defense.png"),
+	Constants.CombatStat.MAGIC_DEFENSE: preload("res://assets/images/icons/stats/magic_defense.png"),
 }
 const DAMAGE_ICONS: Dictionary[int, Texture2D] = {
-	Constants.DamageSymbol.PHYSICAL: preload("res://assets/battle/icons/rough/attack.png"),
-	Constants.DamageSymbol.MAGICAL: preload("res://assets/battle/icons/stats/magical_damage.png"),
-	Constants.DamageSymbol.POISON: preload("res://assets/battle/icons/skills/poison.png"),
-	Constants.DamageSymbol.FIRE: preload("res://assets/battle/icons/skills/fireball.png"),
-	Constants.DamageSymbol.BLEEDING: preload("res://assets/battle/icons/damage/bleeding.png"),
-	Constants.DamageSymbol.WATER: preload("res://assets/battle/icons/damage/water.png"),
-	Constants.DamageSymbol.LIGHTNING: preload("res://assets/battle/icons/skills/lightning.png"),
-	Constants.DamageSymbol.WIND: preload("res://assets/battle/icons/damage/wind.png"),
+	Constants.DamageSymbol.PHYSICAL: preload("res://assets/images/icons/rough/attack.png"),
+	Constants.DamageSymbol.MAGICAL: preload("res://assets/images/icons/stats/magical_damage.png"),
+	Constants.DamageSymbol.POISON: preload("res://assets/images/icons/skills/poison.png"),
+	Constants.DamageSymbol.FIRE: preload("res://assets/images/icons/skills/fireball.png"),
+	Constants.DamageSymbol.BLEEDING: preload("res://assets/images/icons/damage/bleeding.png"),
+	Constants.DamageSymbol.WATER: preload("res://assets/images/icons/damage/water.png"),
+	Constants.DamageSymbol.LIGHTNING: preload("res://assets/images/icons/skills/lightning.png"),
+	Constants.DamageSymbol.WIND: preload("res://assets/images/icons/damage/wind.png"),
+	Constants.DamageSymbol.ICE: preload("res://assets/images/icons/skills/ice.png"),
 }
 const DAMAGE_TERMS: Dictionary[int, String] = {
 	Constants.DamageSymbol.PHYSICAL: "физический урон",
@@ -41,6 +47,7 @@ const DAMAGE_TERMS: Dictionary[int, String] = {
 	Constants.DamageSymbol.FIRE: "огненный урон",
 	Constants.DamageSymbol.BLEEDING: "урон кровотечением",
 	Constants.DamageSymbol.WATER: "урон водой",
+	Constants.DamageSymbol.ICE: "урон льдом",
 	Constants.DamageSymbol.LIGHTNING: "урон молнией",
 	Constants.DamageSymbol.WIND: "урон ветром",
 }
@@ -86,7 +93,7 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 					title = "Ответный удар"
 					var attacks: String = _counted(effect.duration, "атаку врага", "атаки врага", "атак врага")
 					if enemy_skill:
-						attacks = _counted(effect.duration, "атаку панды или питомца", "атаки панды или питомца", "атак панды или питомца")
+						attacks = _counted(effect.duration, "атаку панды", "атаки панды", "атак панды")
 					details = "Наносит %s в ответ на %s." % [damage_term,
 						attacks]
 					meaning = "Отражение · " + meaning
@@ -117,13 +124,23 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 				value = "%s%d" % ["+" if effect.modifier_sign > 0 else "−", effect.stat_change_points]
 				meaning = stat_name(effect.modified_stat) + ": " + value
 				details = _modifier_description(effect, enemy_skill)
+			SkillEffectData.Kind.VULNERABILITY:
+				title = "Уязвимость"
+				value = "+%d" % Constants.VENOM_DAMAGE
+				details = "Каждый слой добавляет %d урона к следующим ударам. До %d слоёв." % [Constants.VENOM_DAMAGE, Constants.VENOM_LIMIT]
+				meaning = title
+			SkillEffectData.Kind.FROST:
+				title = "Иней"
+				value = "1/%d" % Constants.FROST_LIMIT
+				details = "При накоплении %d меток цель пропускает действие." % Constants.FROST_LIMIT
+				meaning = title
 			SkillEffectData.Kind.FREEZE:
 				var mass: bool = effect.is_mass()
 				title = "Массовая заморозка" if mass else "Заморозка"
 				value = str(effect.duration)
 				var skips: String = "Каждый враг пропускает" if mass else "Один враг пропускает"
 				if enemy_skill:
-					skips = "Панда и питомец пропускают" if mass else "Панда или питомец пропускает"
+					skips = "Панда пропускает"
 				var actions: String = "следующее действие" if effect.duration == 1 else \
 					_counted(effect.duration, "действие", "действия", "действий")
 				details = "%s %s." % [skips, actions]
@@ -140,12 +157,6 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 					details += ": %s. Живых бойцов не заменяет." % ", ".join(names)
 					metric = "allies"
 					meaning = "Призыв союзников: " + value
-				else:
-					title = "Призыв питомца"
-					value = "1"
-					details = skill.description
-					metric = "pets"
-					meaning = "Один питомец"
 		var icon: Texture2D = effect_icon(effect)
 		if effect.deals_damage():
 			icon = stat_icon(Constants.CombatStat.MAGIC if effect.damage_type == SkillEffectData.DamageType.MAGICAL else Constants.CombatStat.STRENGTH)
@@ -162,6 +173,31 @@ static func parameters(skill: SkillData, caster_attack: int = -1, stats: Diction
 			parameter.duration_metric = "charges" if charges else "ticks"
 		result.append(parameter)
 	return result
+
+
+static func element_name(skill: SkillData) -> String:
+	return ELEMENT_NAMES[skill.element]
+
+
+static func element_hint(skill: SkillData) -> String:
+	if skill.element == Constants.Element.WATER:
+		return "Каждые %d применения дают щит на %d HP." % [Constants.WATER_LIMIT, Constants.BUBBLE_HP]
+	if not skill.elemental_hit:
+		return ""
+	match skill.element:
+		Constants.Element.LIGHTNING:
+			return "Повторный разряд по заряженной цели запускает цепную молнию."
+		Constants.Element.ICE:
+			if skill.has_effect(SkillEffectData.Kind.FROST):
+				return ""
+			return "После %d попаданий цель пропускает действие." % Constants.FROST_LIMIT
+		Constants.Element.POISON:
+			if skill.has_effect(SkillEffectData.Kind.VULNERABILITY):
+				return ""
+			return "Каждый слой добавляет %d урона к ударам, до %d слоёв." % [Constants.VENOM_DAMAGE, Constants.VENOM_LIMIT]
+		Constants.Element.FIRE:
+			return "Поджигает цель."
+	return ""
 
 
 static func behavior(skill: SkillData) -> String:
@@ -203,6 +239,8 @@ static func modifier_icon(effect: SkillEffectData) -> Texture2D:
 
 static func trigger(rule: SkillSlotData) -> String:
 	match rule.trigger:
+		Constants.SkillTrigger.PASSIVE:
+			return "Всегда рядом"
 		Constants.SkillTrigger.CORRECT_ANSWER:
 			return "Каждый верный ответ"
 		Constants.SkillTrigger.CORRECT_CHARGE:
@@ -216,7 +254,7 @@ static func trigger(rule: SkillSlotData) -> String:
 static func _recipient(effect: SkillEffectData, enemy_skill: bool) -> String:
 	match effect.target:
 		SkillEffectData.Target.ALL_OPPONENTS:
-			return "панде и её питомцу" if enemy_skill else "всем врагам"
+			return "панде" if enemy_skill else "всем врагам"
 		SkillEffectData.Target.SELF:
 			return "себе"
 		SkillEffectData.Target.PET:
@@ -225,7 +263,7 @@ static func _recipient(effect: SkillEffectData, enemy_skill: bool) -> String:
 			return "себе и союзникам"
 		SkillEffectData.Target.ALLY:
 			return "раненому союзнику"
-	return "панде или её питомцу" if enemy_skill else "одному врагу"
+	return "панде" if enemy_skill else "одному врагу"
 
 
 static func _modifier_description(effect: SkillEffectData, enemy_skill: bool) -> String:
@@ -234,10 +272,10 @@ static func _modifier_description(effect: SkillEffectData, enemy_skill: bool) ->
 		Constants.CombatStat.PHYSICAL_DEFENSE: "физическую защиту",
 		Constants.CombatStat.MAGIC_DEFENSE: "магическую защиту",
 	}
-	var owner: String = "у панды или её питомца" if enemy_skill else "у одного врага"
+	var owner: String = "у панды" if enemy_skill else "у одного врага"
 	match effect.target:
 		SkillEffectData.Target.ALL_OPPONENTS:
-			owner = "у панды и её питомца" if enemy_skill else "у всех врагов"
+			owner = "у панды" if enemy_skill else "у всех врагов"
 		SkillEffectData.Target.SELF:
 			owner = "у себя"
 		SkillEffectData.Target.PET:

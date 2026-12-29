@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://components/ui/ui_choice_card.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/attack.png" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/defense.png" id="defense"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/attack.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/coin.png" id="coin"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
 [node name="ChoiceCard" instance=ExtResource("backplate")]

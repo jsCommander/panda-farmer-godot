@@ -1,22 +1,21 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
+[ext_resource type="Script" path="res://components/effects/particles/projectile_effect.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/flame.png" id="texture"]
 
-[ext_resource type="Script" path="res://game_kit/components/particle_effect/particle_effect.gd" id="script"]
-[ext_resource type="ShaderMaterial" path="res://resources/particles/projectile.tres" id="motion"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="texture"]
-
-[node name="ProjectileParticles" type="Node2D"]
+[node name="Projectile" type="Node2D"]
 z_index = 10
 script = ExtResource("script")
 
-[node name="Emitter" type="GPUParticles2D" parent="."]
+[node name="Space" type="Node2D" parent="."]
 unique_name_in_owner = true
-emitting = false
-amount = 7
-lifetime = 0.55
-one_shot = true
-explosiveness = 1.0
-local_coords = true
-fixed_fps = 0
-visibility_rect = Rect2(-500, -500, 3000, 2000)
+
+[node name="Projectile" type="Sprite2D" parent="Space"]
+unique_name_in_owner = true
 texture = ExtResource("texture")
-process_material = ExtResource("motion")
+
+[node name="Bolt" type="Line2D" parent="Space"]
+unique_name_in_owner = true
+width = 16.0
+default_color = Color(1, 0.88, 0.08, 1)
+joint_mode = 2
+antialiased = true

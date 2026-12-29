@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_kit/components/particle_effect/particle_effect.gd" id="script"]
 [ext_resource type="ParticleProcessMaterial" path="res://resources/particles/scatter.tres" id="motion"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="sparkle"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="sparkle"]
 
 [node name="ScatterParticles" type="Node2D"]
 z_index = 10

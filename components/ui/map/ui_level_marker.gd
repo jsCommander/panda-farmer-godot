@@ -4,12 +4,12 @@ class_name LevelMarker extends Button
 # --- Constants ---
 
 const STATE_ARTWORK: Dictionary[Constants.LevelState, Texture2D] = {
-	Constants.LevelState.LOCKED: preload("res://assets/battle/world_map/markers/level_locked.png"),
-	Constants.LevelState.UNLOCKED: preload("res://assets/battle/world_map/markers/level_locked.png"),
-	Constants.LevelState.COMPLETED: preload("res://assets/battle/world_map/markers/level.png"),
-	Constants.LevelState.GOLD: preload("res://assets/battle/world_map/markers/boss.png"),
+	Constants.LevelState.LOCKED: preload("res://assets/images/world_map/markers/level_locked.png"),
+	Constants.LevelState.UNLOCKED: preload("res://assets/images/world_map/markers/level_locked.png"),
+	Constants.LevelState.COMPLETED: preload("res://assets/images/world_map/markers/level.png"),
+	Constants.LevelState.GOLD: preload("res://assets/images/world_map/markers/boss.png"),
 }
-const LOCK: Texture2D = preload("res://assets/battle/icons/rough/lock.png")
+const LOCK: Texture2D = preload("res://assets/images/icons/rough/lock.png")
 const LEVEL_RADIUS: float = 42.0
 const BOSS_RADIUS: float = 60.0
 # Generated circles occupy 224 px of their transparent 256 px canvases.

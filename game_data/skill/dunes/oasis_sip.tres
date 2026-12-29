@@ -1,12 +1,10 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="PackedScene" path="res://components/effects/particles/pulse_particles.tscn" id="element_hit_scene"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/oasis_sip.png" id="ref_icon_texture_0"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/rising_particles.tscn" id="ref_cast_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_sparkle.png" id="ref_cast_texture_2"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_3"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="ref_hit_texture_4"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/dunes/oasis_sip.png" id="ref_icon_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/water_splash.png" id="ref_hit_texture_4"]
 [ext_resource type="Resource" path="res://game_data/skill/slots/support.tres" id="slot"]
 
 [sub_resource type="Resource" id="oasis_heal"]
@@ -26,6 +24,7 @@ target = 2
 
 [resource]
 script = ExtResource("data")
+element = 4
 id = "dunes_oasis_sip"
 display_name = "Глоток из фляги"
 rarity = 4
@@ -34,9 +33,6 @@ description = "Прохладная вода из оазиса лечит пан
 slot = ExtResource("slot")
 icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.27, 0.61, 0.79, 1)
-effect_type = 3
 effects = Array[ExtResource("effect")]([SubResource("oasis_heal"), SubResource("oasis_cleanse")])
-cast_scene = ExtResource("ref_cast_scene_1")
-cast_texture = ExtResource("ref_cast_texture_2")
-hit_scene = ExtResource("ref_hit_scene_3")
+hit_scene = ExtResource("element_hit_scene")
 hit_texture = ExtResource("ref_hit_texture_4")

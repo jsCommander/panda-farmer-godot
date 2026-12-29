@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_battle_skill_card.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/ui/skill_card.png" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/skill_card.png" id="frame"]
 [ext_resource type="Theme" path="res://resources/skill_card_theme.tres" id="theme"]
 [ext_resource type="Shader" path="res://resources/skill_card.gdshader" id="shader"]
 [ext_resource type="Shader" path="res://resources/skill_card_rarity.gdshader" id="rarity"]

@@ -2,17 +2,16 @@
 [ext_resource type="Script" path="res://game_data/skill/pet_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/flame.png" id="ref_arrival_particle_0"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="ref_rig_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/coal.png" id="ref_texture_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/form_2.png" id="ref_texture_3"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/lava/form_3.png" id="ref_texture_4"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/humanoid_rig.tscn" id="ref_rig_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/images/pets/lava/coal.png" id="ref_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/coal_bolt.tres" id="attack"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/parts/coal.tres" id="parts"]
+
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("ref_arrival_particle_0")
 id = "lava_coal_pet_actor"
 display_name = "Уголёк"
+body_parts = ExtResource("parts")
 rig_scene = ExtResource("ref_rig_scene_1")
 texture = ExtResource("ref_texture_2")
 max_health = 18
@@ -21,37 +20,8 @@ magic = 3
 physical_defense = 1
 magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
-[sub_resource type="Resource" id="form_2"]
-script = ExtResource("actor_type")
-arrival_particle = ExtResource("ref_arrival_particle_0")
-id = "lava_coal_pet_form_2"
-display_name = "Базальтовый страж"
-rig_scene = ExtResource("ref_rig_scene_1")
-texture = ExtResource("ref_texture_3")
-max_health = 20
-strength = 1
-magic = 4
-physical_defense = 2
-magic_defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
-
-[sub_resource type="Resource" id="form_3"]
-script = ExtResource("actor_type")
-arrival_particle = ExtResource("ref_arrival_particle_0")
-id = "lava_coal_pet_form_3"
-display_name = "Обсидиановый страж"
-rig_scene = ExtResource("ref_rig_scene_1")
-texture = ExtResource("ref_texture_4")
-max_health = 24
-strength = 1
-magic = 5
-physical_defense = 3
-magic_defense = 2
-skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
-
 [resource]
 script = ExtResource("data")
 id = "coal_pet"
 display_name = "Уголёк"
 actor = SubResource("actor")
-upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])

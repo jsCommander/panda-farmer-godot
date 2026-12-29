@@ -1,0 +1,118 @@
+[gd_scene format=3]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/tentacles/ocean_boss.tres" id="sample"]
+[ext_resource type="AnimationLibrary" path="res://components/rigs/enemy/bosses/kraken.tres" id="motion"]
+[ext_resource type="Script" path="res://components/rigs/enemy/enemy_slot.gd" id="slot"]
+
+[ext_resource type="Script" path="res://components/rigs/enemy/anatomy/tentacles_rig.gd" id="rig"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/enemy_eyes.tscn" id="eyes"]
+
+[node name="TentaclesRig" type="Node2D"]
+script = ExtResource("rig")
+preview_parts = ExtResource("sample")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {&"": ExtResource("motion")}
+
+[node name="Skeleton" type="Skeleton2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Root" type="Bone2D" parent="Skeleton"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Body" type="Bone2D" parent="Skeleton/Root"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="LeftTentacle" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="RightTentacle" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Crown" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="LeftTip" type="Bone2D" parent="Skeleton/Root/Body/LeftTentacle"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="RightTip" type="Bone2D" parent="Skeleton/Root/Body/RightTentacle"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="BodyArt" type="Sprite2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+centered = false
+
+[node name="MouthArt" type="Sprite2D" parent="Skeleton/Root/Body/BodyArt"]
+unique_name_in_owner = true
+centered = false
+
+[node name="Eyes" parent="Skeleton/Root/Body" instance=ExtResource("eyes")]
+unique_name_in_owner = true
+
+[node name="OuterLeft" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="OuterRight" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="OuterLeftArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/OuterLeft"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/OuterLeft")
+
+[node name="OuterRightArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/OuterRight"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/OuterRight")
+
+[node name="LeftTentacleArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint", "end_joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/LeftTentacle"), PackedFloat32Array(), NodePath("Root/Body/LeftTentacle/LeftTip"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/LeftTentacle")
+end_joint = NodePath("../Root/Body/LeftTentacle/LeftTip")
+
+[node name="RightTentacleArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint", "end_joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/RightTentacle"), PackedFloat32Array(), NodePath("Root/Body/RightTentacle/RightTip"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/RightTentacle")
+end_joint = NodePath("../Root/Body/RightTentacle/RightTip")
+
+[node name="CrownArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/Crown"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/Crown")
+
+[node name="CastSide" type="Node2D" parent="Skeleton/Root"]
+unique_name_in_owner = true
+scale = Vector2(-1, 1)
+
+[node name="SpellAnchor" type="Marker2D" parent="Skeleton/Root/CastSide"]
+unique_name_in_owner = true

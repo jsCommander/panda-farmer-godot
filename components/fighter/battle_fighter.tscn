@@ -11,6 +11,7 @@
 script = ExtResource("1")
 
 [node name="Shadow" parent="." instance=ExtResource("shadow")]
+position = Vector2(0, -12)
 unique_name_in_owner = true
 
 [node name="Aura" parent="." instance=ExtResource("aura")]

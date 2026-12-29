@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xhi0fcvllhkg"]
 
-[ext_resource type="Texture2D" uid="uid://ovynx6txmpat" path="res://assets/battle/backgrounds/forest_clearing.png" id="background"]
+[ext_resource type="Texture2D" uid="uid://ovynx6txmpat" path="res://assets/images/backgrounds/forest_clearing.png" id="background"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forest_nouns.tres" id="data"]
 [ext_resource type="PackedScene" path="res://components/fighter/battle_fighter.tscn" id="fighter"]
@@ -71,9 +71,7 @@ unique_name_in_owner = true
 [node name="Pet" parent="Arena" instance=ExtResource("fighter")]
 unique_name_in_owner = true
 visible = false
-position = Vector2(620, 810)
-idle_height = 0.0
-attack_distance = 52.0
+position = Vector2(128, 750)
 
 [node name="UI" parent="." index="2" unique_id=414971498 instance=ExtResource("ui")]
 unique_name_in_owner = true

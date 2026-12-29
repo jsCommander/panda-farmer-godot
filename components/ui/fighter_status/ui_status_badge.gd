@@ -15,6 +15,7 @@ signal expired
 @onready var icon: TextureRect = %Icon
 @onready var background: ColorRect = %Background
 @onready var modifier_icon: TextureRect = %ModifierIcon
+@onready var count: Label = %Count
 
 # --- State ---
 
@@ -48,7 +49,9 @@ func display(value: int, total: int) -> void:
 	display_duration(value, total)
 
 
-func display_duration(remaining: int, total: int) -> void:
+func display_duration(remaining: int, total: int, stacks: bool = false) -> void:
+	count.visible = stacks
+	count.text = str(remaining) if stacks else ""
 	var progress: float = 1.0 if remaining == -1 else clampf(float(remaining) / maxi(1, total), 0.0, 1.0)
 	tooltip_text = ""
 	show()

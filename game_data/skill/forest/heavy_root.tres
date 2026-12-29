@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bpc0qkoisypn6"]
 
+[ext_resource type="PackedScene" path="res://components/effects/particles/pulse_particles.tscn" id="element_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/flame.png" id="element_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="projectile"]
 [ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_power_strike_1.tres" id="effect_1"]
 [ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/forest/warrior_power_strike.png" id="ref_icon_texture_0"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="ref_cast_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/speed_streak.png" id="ref_cast_texture_2"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_3"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="ref_hit_texture_4"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/forest/warrior_power_strike.png" id="ref_icon_texture_0"]
 [ext_resource type="Resource" uid="uid://dpuqem6yxsi6w" path="res://game_data/skill/slots/attack.tres" id="slot"]
 
 [resource]
 script = ExtResource("data")
+element = 0
+elemental_hit = true
 display_name = "Мощный удар"
 rarity = 0
 archetypes = Array[int]([0])
@@ -20,10 +21,8 @@ icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.46, 0.65, 0.24, 1)
 slot = ExtResource("slot")
 effects = Array[ExtResource("effect_type")]([ExtResource("effect_1")])
-cast_scene = ExtResource("ref_cast_scene_1")
-cast_texture = ExtResource("ref_cast_texture_2")
-hit_scene = ExtResource("ref_hit_scene_3")
-hit_texture = ExtResource("ref_hit_texture_4")
-after_hit_scene = ExtResource("ref_cast_scene_1")
-after_hit_texture = ExtResource("ref_cast_texture_2")
+cast_scene = ExtResource("projectile")
+cast_texture = ExtResource("element_cast_texture")
+hit_scene = ExtResource("element_hit_scene")
+hit_texture = ExtResource("element_cast_texture")
 id = "warrior_power_strike"

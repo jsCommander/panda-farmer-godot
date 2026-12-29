@@ -289,6 +289,9 @@ func _run() -> void:
 				"The remaining purchased pet can be assigned through the real control without another payment")
 			story.capture("retired-companion-removed")
 			await story.close_shop()
+			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			tests.check(panda.companion != null and panda.companion.body_art.texture == companion.pet.actor.body_parts.body_texture,
+				"Choosing an owned companion updates the open map immediately")
 			SD.enabled = true
 			tests.check(SD.save_data(PD.serialize()) == OK, "Persist the cleaned profile only in the same fixture")
 			restored = SD.load_data()
@@ -451,7 +454,7 @@ func _run() -> void:
 			await story.close_shop()
 		)
 
-		await tests.it("charges a summon independently from its pet enhancement", func() -> void:
+		await tests.it("charges an enhancement while the companion attacks", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			var skill: SkillData = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			var boost: SkillData = StorySkills.pet_boost_attack()
@@ -463,10 +466,7 @@ func _run() -> void:
 			await story.play_level("forest_nouns")
 			for answer: int in 3:
 				await story.answer()
-			tests.check(story.skill_card("tactic").disabled and not story.skill_card("attack").disabled,
-				"The summon needs a fourth correct answer while its separate enhancement is already charged")
-			await story.answer()
-			await story.use_skill("tactic")
+			tests.check(not story.skill_card("attack").disabled, "The enhancement charges while the companion attacks")
 			tests.check(story.battle.pet != null and story.battle.pet.health == story.battle.pet.data.max_health
 				and story.battle.pet.data.id == skill.pet.actor.id,
 				"The charged summon creates the selected companion at full health")
@@ -509,7 +509,6 @@ func _run() -> void:
 			await story.play_level("forest_nouns")
 			for answer: int in 4:
 				await story.answer()
-			await story.use_skill("tactic")
 			tests.check(story.battle.pet != null and story.battle.pet.health == 11
 				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) == 3.0
 				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == 4.0

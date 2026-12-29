@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/computer/key_strike.png" id="ref_icon_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/computer/key_strike.png" id="ref_icon_texture_0"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/impact.png" id="ref_hit_texture_2"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("effect")
@@ -23,6 +23,7 @@ modified_stat = 1
 modifier_sign = 1
 [resource]
 script = ExtResource("data")
+element = 2
 id = "computer_clock_pulse"
 display_name = "Удар клавишей"
 description = "Тяжёлая клавиша бьёт врага и усиливает удары панды."
@@ -30,7 +31,6 @@ rarity = 3
 archetypes = Array[int]([0])
 icon_texture = ExtResource("ref_icon_texture_0")
 color = Color(0.35, 0.66, 0.3, 1)
-effect_type = 11
 ranged = false
 ordinary_attack = true
 effects = Array[ExtResource("effect")]([SubResource("hit"), SubResource("buff")])

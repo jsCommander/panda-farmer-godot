@@ -4,17 +4,14 @@
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="actor_type"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://game_data/skill/pets/pet_sprout_strike.tres" id="attack"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/heal_leaf.png" id="ref_arrival_particle_0"]
-[ext_resource type="PackedScene" path="res://components/rigs/grounded_illustrated_rig.tscn" id="ref_rig_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/forest/form_1.png" id="ref_texture_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/forest/form_2.png" id="ref_texture_3"]
-[ext_resource type="Texture2D" path="res://assets/battle/pets/forest/form_3.png" id="ref_texture_4"]
-[ext_resource type="Resource" path="res://game_data/skill_effect/pets/final_guard.tres" id="final_guard"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/humanoid_rig.tscn" id="ref_rig_scene_1"]
+[ext_resource type="Texture2D" path="res://assets/images/pets/forest/form_1.png" id="ref_texture_2"]
+[ext_resource type="Resource" path="res://game_data/skill/pets/parts/sprout.tres" id="parts"]
+
 [sub_resource type="Resource" id="actor"]
 script = ExtResource("actor_type")
-arrival_particle = ExtResource("ref_arrival_particle_0")
 display_name = "Росток"
+body_parts = ExtResource("parts")
 rig_scene = ExtResource("ref_rig_scene_1")
 texture = ExtResource("ref_texture_2")
 max_health = 8
@@ -25,38 +22,8 @@ magic_defense = 1
 skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
 id = "grove_sprout"
 
-[sub_resource type="Resource" id="form_2"]
-script = ExtResource("actor_type")
-arrival_particle = ExtResource("ref_arrival_particle_0")
-id = "grove_thorn"
-display_name = "Шиповик"
-rig_scene = ExtResource("ref_rig_scene_1")
-texture = ExtResource("ref_texture_3")
-max_health = 12
-strength = 2
-magic = 0
-physical_defense = 1
-magic_defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
-
-[sub_resource type="Resource" id="form_3"]
-script = ExtResource("actor_type")
-arrival_particle = ExtResource("ref_arrival_particle_0")
-id = "grove_guardian"
-display_name = "Страж чащи"
-rig_scene = ExtResource("ref_rig_scene_1")
-texture = ExtResource("ref_texture_4")
-max_health = 13
-strength = 3
-magic = 0
-physical_defense = 1
-magic_defense = 1
-skills = Array[ExtResource("skill_type")]([ExtResource("attack")])
-
 [resource]
 script = ExtResource("data")
 id = "sprout_pet"
 display_name = "Росток"
 actor = SubResource("actor")
-upgrades = Array[ExtResource("actor_type")]([SubResource("form_2"), SubResource("form_3")])
-final_form_effects = Array[ExtResource("effect_type")]([ExtResource("final_guard")])

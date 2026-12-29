@@ -9,4 +9,4 @@ display_name = "Ледяная волна"
 target = 1
 damage_multiplier = 0.5
 damage_type = 1
-damage_symbol = 6
+damage_symbol = 9

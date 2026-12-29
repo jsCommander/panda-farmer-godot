@@ -6,10 +6,13 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 from .authored_data import Content, catalog, constant, enum, pet_action_ids
 from .resource_checks_test import ROOT, TextResource
+
+FLIGHT_SCENES = ("projectile_particles.tscn", "lightning_particles.tscn",
+                 "arc_particles.tscn", "air_drop_particles.tscn")
 
 
 class CatalogTest(unittest.TestCase):
@@ -57,25 +60,187 @@ class CatalogTest(unittest.TestCase):
                         self.assertGreaterEqual(entry.value("money_reward", 3), 0)
                         self.assertEqual(len(entry.entries("skills")), 1)
                         self.assertTrue(entry.asset("texture").endswith(".png"))
-                        self.assertTrue(entry.asset("rig_scene").endswith(".tscn"))
-                        self.assertTrue(entry.asset("defeated_texture").endswith(".png"))
+                        parts = entry.one("body_parts")
+                        self.assertIsNotNone(parts, entry.identity)
+                        self.assertTrue(entry.asset("body_parts").endswith(".tres"))
+                        self.assertTrue(entry.asset("rig_scene").endswith(".tscn"), entry.identity)
+                        self.assertTrue(parts.asset("motion").endswith(".tres"))
+                        self.assertNotIn("defeated_texture", entry.fields)
+                        self.assertNotIn("defeated_scale", entry.fields)
+                        if not parts.value("full_canvas", False):
+                            continue
+                        self.assertNotEqual(entry.value("role"), enum("EnemyRole")["BOSS"])
+                        layers = set()
+                        for layer in ("body", "top", "eyes", "pupils", "mouth",
+                                      "near_arm", "far_arm", "near_leg", "far_leg"):
+                            path = (parts.one(layer).asset("texture") if layer in ("top", "near_arm", "far_arm", "near_leg", "far_leg")
+                                    else parts.asset(layer + "_texture"))
+                            self.assertTrue(path.endswith(".png"))
+                            self.assertNotEqual(path, entry.asset("texture"))
+                            self.assertNotIn(path, layers, entry.identity)
+                            layers.add(path)
+                            with Image.open(ROOT / path.removeprefix("res://")) as image:
+                                self.assertEqual(image.size, (512, 512), path)
+                                bounds = image.getchannel("A").getbbox()
+                                self.assertIsNotNone(bounds, path)
+                                self.assertGreaterEqual(bounds[0], 3, path)
+                                self.assertLessEqual(bounds[2], 509, path)
+                                self.assertGreaterEqual(bounds[1], 72, path)
+                                self.assertLessEqual(bounds[3], 440, path)
+                        for field in ("near_arm", "far_arm", "near_leg", "far_leg", "top",
+                                      "far_eye", "near_eye", "lid_color", "mouth"):
+                            self.assertIn(field, parts.fields)
                     if domain == "item":
                         self.assertIn(entry.value("slot"), enum("EquipmentSlotKind").values())
                         for stat in constant("ITEM_STAT_PRICES"):
                             self.assertGreaterEqual(entry.value(stat), 0)
                     if domain == "skill":
                         self.assertFalse(set(entry.fields) - skill_fields, "Unknown skill fields")
-                        self.assertTrue(entry.entries("effects"))
+                        self.assertTrue(entry.entries("effects") or entry.one("pet") is not None)
                         self.assertTrue(entry.asset("icon_texture").endswith(".png"))
         for aura in catalog("cosmetic", "aura_data.gd"):
             with self.subTest(aura=str(aura.resource.path.relative_to(ROOT))):
                 self.assertTrue(aura.resource.references(aura.fields["texture"]))
 
+    def _rigged_actors(self):
+        yield from catalog("enemy", "enemy_data.gd")
+        for pet in catalog("skill", "pet_data.gd"):
+            yield pet.one("actor")
+
+    def test_enemy_motion_targets_the_selected_skeleton(self) -> None:
+        for enemy in self._rigged_actors():
+            parts = enemy.one("body_parts")
+            with self.subTest(enemy=enemy.identity):
+                scene = enemy.asset("rig_scene")
+                tree = (ROOT / scene.removeprefix("res://")).read_text()
+                kind = Path(scene).stem.removesuffix("_rig")
+                self.assertEqual(parts.schema, kind + "_parts.gd")
+                self.assertIn("preview_parts = ExtResource(", tree)
+                self.assertIn("libraries = ", tree)
+                nodes = {f"{parent}/{name}".removeprefix("./") for name, parent in
+                         re.findall(r'^\[node name="([^"]+)"[^\n]*? parent="([^"]+)"', tree, re.M)}
+                motion = parts.asset("motion")
+                clip = (ROOT / motion.removeprefix("res://")).read_text()
+                for action in ("idle", "attack", "cast", "fright", "flee"):
+                    self.assertIn(f'&"{action}":', clip)
+                targets = set(re.findall(r'/path = NodePath\("(Skeleton/[^":]+)', clip))
+                self.assertTrue(targets)
+                self.assertFalse(targets - nodes, targets - nodes)
+                self.assertTrue(any(path.endswith("/Eyes") for path in targets))
+                for key, value in parts.fields.items():
+                    if not value.startswith("SubResource("):
+                        continue
+                    limb = parts.one(key)
+                    name = "".join(word.title() for word in key.split("_"))
+                    self.assertIn("Skeleton/" + name + "Art", nodes)
+                    self.assertTrue(any(path.endswith("/" + name) for path in targets), name)
+                    self.assertIn("pivot", limb.fields)
+                    def numbers(field):
+                        return [float(x) for x in limb.fields[field].split("(", 1)[1][:-1].split(",")]
+                    weights = numbers("weights")
+                    self.assertGreater(max(weights), 0)
+                    self.assertGreaterEqual(len(weights), 4)
+                    self.assertEqual(len(numbers("vertices")), 2 * len(weights))
+                    self.assertEqual(len(numbers("uv")), 2 * len(weights))
+                    end = [0] * len(weights)
+                    if name in ("NearLeg", "FarLeg", "LeftTentacle", "RightTentacle", "Tail"):
+                        self.assertIn("end", limb.fields)
+                        end = numbers("end_weights")
+                    for row in zip(weights, numbers("body_weights"), end, strict=True):
+                        self.assertAlmostEqual(sum(row), 1.0, places=5)
+
+    def test_cropped_rest_pose_preserves_visible_artwork_and_frame(self) -> None:
+        libraries = {True: set(), False: set()}
+        for enemy in self._rigged_actors():
+            parts = enemy.one("body_parts")
+            if parts.value("full_canvas", False):
+                continue
+            with self.subTest(enemy=enemy.identity):
+                boss = enemy.value("role") == enum("EnemyRole")["BOSS"]
+                libraries[boss].add(parts.asset("motion"))
+                with Image.open(ROOT / enemy.asset("texture").removeprefix("res://")) as image:
+                    original = image.convert("RGBA")
+                pose = Image.new("RGBA", original.size)
+                self.assertEqual("near_leg" in parts.fields, "far_leg" in parts.fields)
+                if parts.asset("eyes_texture"):
+                    self.assertIn("lid_color", parts.fields)
+                    regions = parts.fields["eye_regions"].removeprefix("PackedVector4Array(").removesuffix(")")
+                    coords = [float(value) for value in regions.split(",")]
+                    self.assertIn(len(coords), (4, 8, 12, 16))
+                    self.assertTrue(all(size > 0 for size in coords[2::4] + coords[3::4]))
+                if parts.asset("pupils_texture"):
+                    self.assertTrue(parts.asset("eyes_texture"))
+                layers = [(parts, "body")]
+                layers.extend((parts.one(k), "") for k, v in parts.fields.items() if v.startswith("SubResource("))
+                layers.extend((parts, k) for k in ("mouth", "eyes", "pupils"))
+                for layer_data, key in layers:
+                    prefix = key + "_" if key else ""
+                    path = layer_data.asset(prefix + "texture")
+                    if key in ("mouth", "eyes", "pupils") and not path:
+                        continue
+                    self.assertTrue(path.endswith(".png"))
+                    self.assertNotEqual(path, enemy.asset("texture"))
+                    offset = layer_data.fields[prefix + "offset" if key else "vertices"]
+                    x, y = (int(float(v)) for v in offset.split("(", 1)[1][:-1].split(",")[:2])
+                    with Image.open(ROOT / path.removeprefix("res://")) as layer:
+                        self.assertIsNotNone(layer.getchannel("A").getbbox())
+                        pose.alpha_composite(layer.convert("RGBA"), (x + pose.width // 2, y + pose.height))
+                self.assertEqual(pose.getchannel("A").tobytes(), original.getchannel("A").tobytes())
+                difference = ImageChops.difference(original, pose).convert("RGB")
+                difference.paste((0, 0, 0), mask=original.getchannel("A").point(lambda a: 255 if a == 0 else 0))
+                self.assertIsNone(difference.getbbox(), enemy.identity)
+        self.assertTrue(libraries[True].isdisjoint(libraries[False]))
+
+    def test_elements(self) -> None:
+        elements = enum("Element")
+        kinds = enum("Kind", "game_data/skill_effect/skill_effect_data.gd")
+        for skill in catalog("skill", "skill_data.gd"):
+            with self.subTest(skill=skill.identity):
+                element = skill.value("element", None)
+                self.assertIn(element, elements.values())
+                if skill.one("pet"):
+                    self.assertEqual(element, skill.one("pet").one("actor").one("skills").value("element"))
+                for effect in skill.entries("effects"):
+                    for kind, school in (("HEAL", "WATER"), ("BURN", "FIRE"), ("FROST", "ICE"),
+                                         ("VULNERABILITY", "POISON")):
+                        if effect.value("kind") == kinds[kind]:
+                            self.assertEqual(element, elements[school])
+                if skill.value("elemental_hit", False):
+                    self.assertIn(kinds["DAMAGE"], [e.value("kind") for e in skill.entries("effects")])
+                    if skill.asset("cast_scene").endswith(FLIGHT_SCENES):
+                        self.assertTrue(skill.asset("cast_texture"))
+
+    def test_enemy_spell_presentation(self) -> None:
+        cast = enum("Motion", "game_data/skill/skill_data.gd")["CAST"]
+        damage = enum("Kind", "game_data/skill_effect/skill_effect_data.gd")["DAMAGE"]
+        for enemy in catalog("enemy", "enemy_data.gd"):
+            skill = enemy.one("skills")
+            with self.subTest(enemy=enemy.identity):
+                if not skill.value("ranged", False):
+                    self.assertNotEqual(skill.value("motion"), cast)
+                    continue
+                self.assertEqual(skill.value("motion"), cast)
+                if any(effect.value("kind", damage) == damage for effect in skill.entries("effects")):
+                    self.assertTrue(skill.asset("cast_scene").endswith(FLIGHT_SCENES))
+                    self.assertTrue(skill.asset("cast_texture"))
+
+    def test_ranged_player_and_companion_damage_has_flight(self) -> None:
+        pets = pet_action_ids()
+        damage = enum("Kind", "game_data/skill_effect/skill_effect_data.gd")["DAMAGE"]
+        for skill in catalog("skill", "skill_data.gd"):
+            if skill.identity in pets:
+                self.assertEqual(skill.value("motion"), enum("Motion", "game_data/skill/skill_data.gd")["CAST"], skill.identity)
+            elif skill.one("slot") is None and not (skill.value("ordinary_attack", False) and skill.value("ranged", False)):
+                continue
+            if any(effect.value("kind", damage) == damage for effect in skill.entries("effects")):
+                self.assertTrue(skill.asset("cast_scene").endswith(FLIGHT_SCENES), skill.identity)
+                self.assertTrue(skill.asset("cast_texture"), skill.identity)
+
     def test_character_stats_and_starting_slots(self) -> None:
         player = Content.read(ROOT / "game_data/player/player.tres")
         characters = [player] + catalog("enemy", "enemy_data.gd")
         for pet in catalog("skill", "pet_data.gd"):
-            characters.extend(pet.entries("actor") + pet.entries("upgrades"))
+            characters.extend(pet.entries("actor"))
         for character in characters:
             with self.subTest(character=character.identity):
                 self.assertGreater(character.value("max_health", 1), 0)
@@ -137,7 +302,9 @@ class CatalogTest(unittest.TestCase):
                     if slot.value("kind") in (kinds["PET"], kinds["SUPPORT"]):
                         self.assertTrue(actions.isdisjoint(damage_kinds))
                     if slot.value("kind") == kinds["PET"]:
-                        self.assertEqual(actions, {effect_kinds["SUMMON"]})
+                        self.assertFalse(actions)
+                        self.assertIsNotNone(skill.one("pet"))
+                        self.assertEqual(slot.value("trigger"), enum("SkillTrigger")["PASSIVE"])
                     if slot.value("kind") == kinds["ATTACK"]:
                         self.assertTrue(actions & damage_kinds)
                     if slot.value("kind") == kinds["SUPPORT"]:
@@ -148,7 +315,7 @@ class CatalogTest(unittest.TestCase):
                     self.assertIn(pet.resource.path, skill.resource.external.values())
                 summon = skill.one("enemy_summon")
                 if effect_kinds["SUMMON"] in actions:
-                    self.assertNotEqual(pet is None, summon is None, "A summon has exactly one recipient configuration")
+                    self.assertIsNotNone(summon)
                 else:
                     self.assertIsNone(summon)
                 if summon is not None:
@@ -167,15 +334,11 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(pet.identity.strip())
                 self.assertTrue(pet.value("display_name", "").strip())
                 self.assertEqual(len(pet.entries("actor")), 1)
-                self.assertEqual(len(pet.entries("upgrades")), 2)
-                self.assertTrue(pet.entries("final_form_effects"))
-                for effect in pet.entries("final_form_effects"):
-                    self.assertEqual(effect.value("target"), enum("Target", "game_data/skill_effect/skill_effect_data.gd")["PET"])
-                    if effect.value("kind") != effect_kinds["SHIELD"]:
-                        self.assertEqual(effect.value("kind"), effect_kinds["MODIFY_STAT"])
-                        self.assertEqual(effect.value("modifier_sign", -1), 1)
-                        self.assertGreater(effect.value("duration"), 0)
-                for form in pet.entries("actor") + pet.entries("upgrades"):
+                self.assertNotIn("upgrades", pet.fields)
+                self.assertNotIn("final_form_effects", pet.fields)
+                actor = pet.one("actor")
+                self.assertEqual(actor.one("body_parts").schema, Path(actor.asset("rig_scene")).stem.replace("_rig", "_parts.gd"))
+                for form in pet.entries("actor"):
                     self.assertTrue(form.value("display_name", "").strip(), form.identity)
                     self.assertGreaterEqual(form.value("money_reward", 3), 0, form.identity)
                     self.assertIn(form.value("role"), enum("EnemyRole").values(), form.identity)
@@ -191,8 +354,8 @@ class CatalogTest(unittest.TestCase):
         script = "game_data/skill_effect/skill_effect_data.gd"
         kinds, targets = enum("Kind", script), enum("Target", script)
         changes = {kinds[name] for name in ("MODIFY_STAT", "ADD_STAT", "WEAKEN")}
-        lasting = changes | {kinds[name] for name in ("POISON", "BURN", "FREEZE", "REFLECT")}
-        damage = {kinds[name] for name in ("DAMAGE", "POISON", "BURN", "REFLECT")}
+        lasting = changes | {kinds[name] for name in ("POISON", "VULNERABILITY", "BURN", "FREEZE", "FROST", "REFLECT")}
+        damage = {kinds[name] for name in ("DAMAGE", "POISON", "VULNERABILITY", "BURN", "REFLECT")}
         value_fields = {"damage_multiplier", "heal_fraction", "shield_hp",
                         "stat_change_fraction", "stat_change_points"}
         schema = (ROOT / script).read_text()
@@ -239,7 +402,7 @@ class CatalogTest(unittest.TestCase):
                     self.assertIn(kind, changes)
                 if kind in (kinds["SUMMON"], kinds["REFLECT"]):
                     self.assertEqual(target, targets["SELF"])
-                if kind == kinds["FREEZE"]:
+                if kind in (kinds["FREEZE"], kinds["FROST"]):
                     self.assertIn(target, (targets["OPPONENT"], targets["ALL_OPPONENTS"]))
                 if kind in (kinds["SHIELD"], kinds["CLEANSE"]):
                     self.assertIn(target, [targets[name] for name in ("SELF", "PET", "ALL_ALLIES", "ALLY")])
@@ -459,21 +622,21 @@ class CatalogTest(unittest.TestCase):
         pet_actions = pet_action_ids()
         for skill in catalog("skill", "skill_data.gd"):
             path = ROOT / skill.asset("icon_texture").removeprefix("res://")
-            self.assertTrue(path.is_relative_to(ROOT / "assets/battle/icons/skills/cards"), skill.identity)
+            self.assertTrue(path.is_relative_to(ROOT / "assets/images/icons/skills/cards"), skill.identity)
             if skill.value("ordinary_attack", False) or skill.identity in pet_actions or skill.one("slot") is not None:
                 self.assertNotIn(str(path), owners, f"Shared illustration: {skill.identity} / {owners.get(str(path))}")
                 owners[str(path)] = skill.identity
             for field in ("cast_texture", "hit_texture", "after_hit_texture"):
                 effect_path = skill.asset(field)
                 if effect_path:
-                    self.assertFalse(effect_path.startswith("res://assets/battle/icons/skills/cards/"))
+                    self.assertFalse(effect_path.startswith("res://assets/images/icons/skills/cards/"))
         actors = [(enemy, False) for enemy in catalog("enemy", "enemy_data.gd")]
         for pet in catalog("skill", "pet_data.gd"):
-            actors.extend((form, True) for form in pet.entries("actor") + pet.entries("upgrades"))
+            actors.extend((form, True) for form in pet.entries("actor"))
         for actor, pet in actors:
             boss = actor.value("role") == enum("EnemyRole")["BOSS"]
-            expected = (760, 480) if boss else (540, 420) if pet else (660, 480)
-            for field in ("texture", "defeated_texture"):
+            expected = (760, 480) if boss else (540, 420) if pet else (506, 368)
+            for field in ("texture",):
                 image_path = actor.asset(field)
                 if not image_path:
                     continue

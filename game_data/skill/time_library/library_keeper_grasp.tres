@@ -1,33 +1,35 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://qlbla2xnwd5d"]
 
-[ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/time_library/library_keeper.png" id="ref_icon_texture_0"]
+[ext_resource type="Script" uid="uid://crxta3lb63rie" path="res://game_data/skill/skill_data.gd" id="data"]
+[ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="ref_hit_texture_2"]
-[ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
+[ext_resource type="Texture2D" uid="uid://d1ad5cb6wnkx0" path="res://assets/images/effects/particles/impact.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" uid="uid://cahogvbf5qjed" path="res://assets/images/icons/skills/cards/time_library/library_keeper.png" id="ref_icon_texture_0"]
 
 [sub_resource type="Resource" id="crush"]
 script = ExtResource("effect")
-id = "library_keeper_crush"
 display_name = "Удар косой"
 damage_multiplier = 1.2
+id = "library_keeper_crush"
 
 [sub_resource type="Resource" id="weaken"]
 script = ExtResource("effect")
-id = "library_keeper_weaken"
 display_name = "Срез силы"
 kind = 5
-modified_stat = 1
 stat_change_fraction = 0.25
 duration = 2
+modified_stat = 1
+id = "library_keeper_weaken"
 
 [resource]
 script = ExtResource("data")
-id = "library_keeper_grasp"
+element = 1
+elemental_hit = true
 display_name = "Коса последней секунды"
+rarity = 5
 description = "Удар пылающей косой ослабляет силу одной цели."
 icon_texture = ExtResource("ref_icon_texture_0")
 effects = Array[ExtResource("effect")]([SubResource("crush"), SubResource("weaken")])
 hit_scene = ExtResource("ref_hit_scene_1")
 hit_texture = ExtResource("ref_hit_texture_2")
-rarity = 5
+id = "library_keeper_grasp"

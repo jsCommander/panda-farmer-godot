@@ -192,7 +192,7 @@ func _run() -> void:
 				return
 			var healing: TextSample = _feedback[1]
 			tests.check(healing.node is StatusText and story.battle.player_health == PD.effective_stats.max_health and healing.amount.text == "+1" and healing.icon.visible
-				and healing.icon.texture == preload("res://assets/battle/icons/skills/heal.png"),
+				and healing.icon.texture == preload("res://assets/images/icons/skills/heal.png"),
 				"Healing displays the actual restored HP with a plus sign and healing icon")
 			_check_readability(healing)
 			healing.animation.custom_step(0.27)
@@ -234,7 +234,7 @@ func _run() -> void:
 				"The absorbed attack consumes the shield and preserves health without displaying its amount")
 			tests.check(shield.get_parent() == story.battle and shield.visible
 				and shield.global_position.is_equal_approx(story.battle.player.to_global(Vector2(0, -120)))
-				and shield.artwork.texture == preload("res://assets/battle/icons/skills/shield.png")
+				and shield.artwork.texture == preload("res://assets/images/icons/skills/shield.png")
 				and (shield.artwork.scale * shield.artwork.texture.get_size()).is_equal_approx(Vector2(148, 170) * story.battle.player.global_scale)
 				and get_tree().get_nodes_in_group("effect_pool").size() == 1
 				and story.battle.effect_pool.active_count == 1,
@@ -312,7 +312,7 @@ func _run() -> void:
 				and story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FREEZE) == 3
 				and _feedback.size() == 1, "A mistake still cancels the enemy action and spends one charge"):
 				tests.check(_feedback[0].node is StatusText and _feedback[0].amount.text == "0"
-					and _feedback[0].icon.texture == preload("res://assets/battle/icons/skills/ice.png"),
+					and _feedback[0].icon.texture == preload("res://assets/images/icons/skills/ice.png"),
 					"The cancelled enemy action retains its zero and freeze icon")
 				_feedback[0].animation.custom_step(0.27)
 				story.capture("cancelled-enemy-action")

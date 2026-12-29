@@ -3,13 +3,14 @@
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_armor_piercing_strike_1.tres" id="hit"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/district/shoulder_bash.png" id="ref_icon_texture_0"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/district/shoulder_bash.png" id="ref_icon_texture_0"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/impact.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/impact.png" id="ref_hit_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/warrior_armor_piercing_strike_2.tres" id="debuff"]
 
 [resource]
 script = ExtResource("data")
+element = 0
 id = "monster_district_shoulder_bash"
 display_name = "Плечом с разбега"
 description = "Удар плечом с разбега ранит врага и сминает его броню."

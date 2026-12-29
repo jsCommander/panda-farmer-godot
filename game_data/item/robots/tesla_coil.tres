@@ -3,16 +3,16 @@
 [ext_resource type="Texture2D" path="res://assets/images/items/robots/tesla_coil.png" id="ref_texture_0"]
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="1_l1kqj"]
 
+[ext_resource type="Texture2D" path="res://assets/images/panda/weapons/robots_tesla_coil.png" id="worn"]
+
 [resource]
 script = ExtResource("1_l1kqj")
 display_name = "Катушка Теслы"
 rarity = 0
 archetypes = Array[int]([3, 4])
-description = "В катушке потрескивает непослушный заводской заряд. Повышает интеллект для заклинаний и усиления питомца."
+description = "В катушке потрескивает непослушный заводской заряд. Повышает интеллект для заклинаний."
 slot = 1
+worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
-offset = Vector2(1, 0.193548)
-item_scale = Vector2(0.62, 0.62)
-rotation_degrees = -2.86328
 magic_bonus = 5
 id = "robots_tesla_coil"

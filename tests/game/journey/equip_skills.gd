@@ -247,7 +247,7 @@ func _run() -> void:
 			tests.check(loadout.skill_action.text == "Купить за 100" and not loadout.skill_action.disabled
 				and not PD.campaign.owned_skill_ids.has("mage_spark_bolt"),
 				"The robot math trophy opens the first ordinary attack alternative for purchase, not free ownership")
-			tests.check(loadout.skill_icon.texture == preload("res://assets/battle/icons/skills/cards/robots/mage_spark_bolt.png")
+			tests.check(loadout.skill_icon.texture == preload("res://assets/images/icons/skills/cards/robots/mage_spark_bolt.png")
 				and loadout.skill_icon.texture != damage.effect_icon.texture
 				and loadout.skill_icon.texture != damage.formula.icon.texture
 				and loadout.skill_icon.texture != guard.effect_icon.texture
@@ -273,28 +273,44 @@ func _run() -> void:
 				"One correct answer immediately uses the purchased ordinary attack without charging a skill card first")
 		)
 
-		await tests.it("evolves a charged pet through three visibly larger forms", func() -> void:
+		await tests.it("keeps the equipped companion on the map and in battle", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
-			var summon: SkillData = DR.skill_by_id("demon_zoo_cthulhu")
-			PD.campaign.owned_skill_ids.append(summon.id)
-			PD.player.skill_slot("tactic").skill = summon
+			var selected: SkillData = DR.skill_by_id("demon_zoo_cthulhu")
+			var first: SkillData = DR.skill_by_id("summoner_first_helper")
+			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
+			PD.campaign.owned_skill_ids.append_array([first.id, selected.id])
+			PD.campaign.unlocked_skill_ids.append_array([first.id, selected.id])
+			PD.player.skill_slot("tactic").skill = first
 			story.refresh_player()
 			await story.open_map()
-			await story.play_level("forest_nouns")
-			var heights: Array[float] = [120.0, 160.0, 200.0]
-			for form: int in 3:
-				for answer: int in 4:
-					await story.answer()
-				await story.use_skill("tactic")
-				var rig: IllustratedRig = story.battle.pet_visual.visual.get_child(0) as IllustratedRig
-				tests.check(story.battle.pet.form == form
-					and is_equal_approx(rig.artwork.scale.y * rig.artwork.texture.get_height(), heights[form])
-					and is_equal_approx(rig.artwork.position.y, -heights[form]),
-					"Real charged summon playback presents form %d at its fixed height and unchanged ground" % (form + 1))
-				story.capture("cthulhu-form-%d" % (form + 1))
-			tests.check(story.battle.pet.data.id == summon.pet.upgrades[1].id
+			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			tests.check(panda.companion.body_art.texture == first.pet.actor.body_parts.body_texture, "The map starts with the equipped pet")
+			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			await story.select_skill(loadout, selected.display_name)
+			await story.apply_skill(loadout)
+			await story.close_shop()
+			tests.check(panda.companion.is_visible_in_tree() and panda.companion.body_art.texture == selected.pet.actor.body_parts.body_texture,
+				"The map shows the selected pet beside the panda")
+			story.capture("companion-map")
+			var clips: Array[StringName] = []
+			panda.companion.player.animation_started.connect(func(clip: StringName) -> void: clips.append(clip))
+			await story.select_level("forest_adjectives")
+			tests.check(panda.companion.global_position.x < panda.global_position.x and clips.has(&"flee"),
+				"The companion runs behind the panda")
+			tests.check(panda.companion.player.current_animation == &"idle", "The companion rests on arrival")
+			await story.click(story.map_ui.level_card.close_button)
+			await story.select_level("forest_nouns")
+			tests.check(panda.companion.global_position.x > panda.global_position.x, "The companion follows the change of direction")
+			await story.play_selected()
+			var rig: BaseEnemyRig = story.battle.pet_visual.visual.get_child(0) as BaseEnemyRig
+			tests.check(rig.is_visible_in_tree() and rig.player.is_playing(), "The companion is animated from the start")
+			for answer: int in 4:
+				await story.answer()
+			tests.check(story.skill_card("tactic") == null and story.battle.pet.data.id == selected.pet.actor.id and not story.battle.can_use_skill(4)
+				and story.battle.charges[4] == 0 and rig.is_visible_in_tree()
 				and story.battle.simulation.snapshot().enemies[0].modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 4,
-				"The evolved pet performs its real whisper and leaves the paid four-hit magical exposure on the enemy")
+				"The same companion acts on answers without a charged card")
+			story.capture("companion-battle")
 		)
 	)
 	await tests.finish()

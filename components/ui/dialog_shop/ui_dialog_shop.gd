@@ -49,8 +49,8 @@ func _ready() -> void:
 	close_button.pressed.connect(func() -> void: close_dialog({}))
 	tabs.set_tab_title(0, "Вещи")
 	tabs.set_tab_title(1, "Навыки")
-	tabs.set_tab_icon(0, preload("res://assets/battle/icons/rough/wardrobe.png"))
-	tabs.set_tab_icon(1, preload("res://assets/battle/icons/rough/skills.png"))
+	tabs.set_tab_icon(0, preload("res://assets/images/icons/rough/wardrobe.png"))
+	tabs.set_tab_icon(1, preload("res://assets/images/icons/rough/skills.png"))
 	item_action.pressed.connect(_on_item_action_pressed)
 	item_experience_bar.max_value = Constants.EQUIPMENT_LEVEL_XP
 	item_groups.entry_selected.connect(select_item)
@@ -173,7 +173,7 @@ func _refresh() -> void:
 	_show_secondary_bonus(item_magic, Constants.CombatStat.MAGIC, magic, unlocked)
 	var price: int = selected.price
 	item_action.text = ("Снять" if equipped else "Надеть") if owned else "Купить за %d" % price
-	item_action.icon = null if owned else preload("res://assets/battle/icons/rough/coin.png")
+	item_action.icon = null if owned else preload("res://assets/images/icons/rough/coin.png")
 	item_action.accessibility_name = item_action.text if owned else "Купить за %d монет" % price
 	var missing_money: int = maxi(0, price - PD.player.money)
 	item_action.visible = unlocked
@@ -197,11 +197,11 @@ func _refresh() -> void:
 			previous.physical_defense_bonus + previous.growth_bonus(Constants.CombatStat.PHYSICAL_DEFENSE, previous_level))
 		previous_magic = previous.magic_bonus + previous.growth_bonus(Constants.CombatStat.MAGIC, previous_level)
 		previous_magic_defense = previous.magic_defense_bonus + previous.growth_bonus(Constants.CombatStat.MAGIC_DEFENSE, previous_level)
-	equipment_health_stat.configure("Здоровье", preload("res://assets/battle/icons/rough/heart.png"),
+	equipment_health_stat.configure("Здоровье", preload("res://assets/images/icons/rough/heart.png"),
 		current.x, delta.x, unlocked)
 	equipment_attack_stat.configure("Сила", SkillText.stat_icon(Constants.CombatStat.STRENGTH),
 		current.y, delta.y, unlocked)
-	equipment_defense_stat.configure("Физическая защита", preload("res://assets/battle/icons/rough/defense.png"),
+	equipment_defense_stat.configure("Физическая защита", preload("res://assets/images/icons/rough/defense.png"),
 		current.z, delta.z, unlocked)
 	equipment_magic_defense.configure("Магическая защита", SkillText.stat_icon(Constants.CombatStat.MAGIC_DEFENSE),
 		stats.magic_defense, magic_defense - previous_magic_defense, unlocked)

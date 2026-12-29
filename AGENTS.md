@@ -1,103 +1,158 @@
-# Project Rules
+# Как работать с проектом
 
-## Use the Game Kit
+Перед правкой найди, кто отвечает за нужное действие игрока. Например,
+при покупке диалог отправляет запрос через `SB`, а `PD` проверяет условия,
+изменяет профиль и сообщает результат. Покажи результат в интерфейсе.
+Не меняй профиль из диалога.
 
-- Check `game_kit/` before building anything from scratch. Game code depends on
-  the kit, never the reverse. Keep the kit game-agnostic.
-- Reuse the existing dialog, audio, data-registry and signal-bus infrastructure.
-  Do not build parallel managers or add an autoload for scene-local behavior.
+Сначала проверь `game_kit/`. Переиспользуй диалоги, звук, реестр данных
+и шину сигналов. Игра зависит от набора общих компонентов `game_kit/`.
+Сам набор должен работать без этой игры. Не дублируй менеджеры и не добавляй
+глобально загружаемый узел (автозагрузку) ради одной сцены.
 
-## Design UI Around the Player
+## Где искать и куда добавлять код
 
-- Start with what the player needs to know or do on this screen. Show only
-  information that helps them decide, act, or understand the result. Say it once,
-  in plain player-facing language.
-- Make the main action easy to spot. State what a destructive action replaces
-  before asking for confirmation. Show errors next to the action and explain
-  what the player can do next.
-- Use buttons for in-game navigation and actions. Put Back in the bottom
-  action row.
-- Reuse the shared UI kit and theme. Use `ItemList` for a visible list and
-  `OptionButton` for a compact single choice; keep new reusable controls in the
-  kit. Check changed screens in-game with the `stop-ui-slop` review criteria.
+| Каталог | Что здесь хранить |
+|---|---|
+| `game_kit/` | Общие компоненты и службы для разных игр |
+| `autoloads/` | `SB` — события, `DR` — контент, `SD` — сохранения и настройки, `PD` — игрок и кампания, `AM` — звук |
+| `components/` | Модели состояния, составные игровые объекты, интерфейс и эффекты |
+| `levels/` | Сборка сцен и координация карты и боя |
+| `game_data/` | Описания ресурсов `Resource` и их экземпляры `.tres` |
+| `globals/` | Общие константы и функции без состояния |
+| `resources/` | Общие темы, шрифты и стили |
+| `assets/` | Рисунки и звук |
+| `scripts/` | Многоразовые инструменты для графики, музыки и сборки |
+| `tests/` | Изолированные проверки игры, сборки и публикации |
 
-## Find Everything Through Groups
+Карта и бой должны запускаться по отдельности через F6. Не вводи обязательную
+стартовую сцену или `GameManager`. Сохраняй публичные API и совместимость
+сохранений. Не затирай незнакомые правки пользователя и не копируй игровую
+логику из другого проекта.
 
-- Find independent entities through groups, not autoload-held node references
-  or manual wiring. Entities self-connect or gracefully idle without a target.
-- Autoloads are for cross-cutting services and persistent values, not references
-  to players, levels or dialogs.
-- Spawn independent dynamic entities/effects under the level found through the
-  `"level"` group, not under a spawner whose death would delete them. UI rows and
-  rig-owned visual parts belong to their owning component instead.
+## Как связать объекты в сцене
 
-## Composition Over Inheritance
+- Собирай объект из небольших дочерних сцен. У каждой одна задача и минимум
+  знаний о владельце. Используй композицию. Сохраняй существующие точки
+  расширения `BaseLevel`, `BaseDialog` и `game_kit/`, не дублируй их работу.
+- Независимые объекты находят друг друга через группы и сами подключают
+  сигналы. Если цель необязательна и её нет, объект ждёт. Не связывай такие
+  объекты вручную. В автозагрузках держи общие службы и сохраняемые значения,
+  без ссылок на игрока, уровни и диалоги.
+- Добавляй независимые объекты и эффекты в уровень из группы `"level"`.
+  Тогда они переживут удаление создавшего их узла. Строки интерфейса и части
+  скелета остаются дочерними узлами своего компонента.
+- Дочерний узел отправляет сигнал, родитель его обрабатывает и вызывает
+  методы дочерних узлов. Соседи взаимодействуют через общего родителя.
+  Между системами передавай события через `SB`. Запрос проверяет и выполняет
+  система, которой принадлежат данные.
+- Для физических взаимодействий используй слои, маски и компоненты
+  способностей. Не перебирай конкретные типы объектов, выдавая способность.
+- Важные события записывай через `Log.log_info`, `log_debug`, `log_warn`,
+  `log_error`. Не пиши в журнал на каждом кадре. Тесты могут печатать отчёты.
 
-- Assemble entities from small, self-contained child scenes. Each component
-  does one thing and knows as little as possible about its host.
-- Prefer composition to new inheritance trees. The existing shallow
-  `BaseLevel`, `BaseDialog` and kit extension contracts remain the shared entry
-  points; do not duplicate their orchestration.
+## Как собрать экран
 
-## Emit Up, Call Down
+Начни с решения, которое предстоит принять игроку. Покажи один раз простыми
+словами, что можно сделать и что получилось. Выдели главное действие.
+До подтверждения удаления или замены объясни, что игрок потеряет. Рядом
+с действием покажи ошибку и способ её исправить.
 
-- Children emit signals; parents connect and react. Siblings do not reach into
-  each other's internals. A common ancestor mediates.
-- Cross-system events go through `SB`. UI requests an action; the system owning
-  the state validates and performs it. Never mutate the profile in a dialog.
-- Route dev-console requests from `BaseLevel` through `SB.dev_console_requested`.
-  Open the console as a `BaseDialog` through the level's `DialogManager`.
-  Send commands through `SB.execute_dev_console_command(command)`; let `PD`
-  execute them and report completion through `SB`.
-- Keep modal pause, focus, duplicate-open and cleanup behavior in `DialogManager`.
-  Do not reimplement these in a separate overlay/autoload.
+- Для действий и переходов используй кнопки. «Назад» ставь в нижний ряд
+  действий. Для видимого списка используй `ItemList`, для компактного выбора
+  одного варианта — `OptionButton`.
+- Используй общую тему и компоненты интерфейса. Стили храни в темах
+  и ресурсах, не собирай их заново в каждом диалоге.
+- Игровой интерфейс размещай в `components/ui/`, общие элементы —
+  в `game_kit/components/ui/`. Имена сцен и скриптов начинай с `ui_`.
+  При переносе скрипта перемещай его `.uid`, сохраняя идентификатор.
+- За паузу, фокус, защиту от повторного открытия и очистку модальных окон
+  отвечает `DialogManager`. Не дублируй это в отдельном слое или автозагрузке.
+- Проверяй изменённые экраны в игре по критериям `stop-ui-slop`.
+  Сохраняй согласованную геометрию, шрифты Inter и Caveat.
 
-## Separate Logic from Data
+### Как открывать консоль разработчика
 
-- One scene, many `.tres` Resource variants. Resource schemas and instances live
-  together in `game_data/`, grouped by domain, not by file extension.
-- New creature, skill or item variants are data, not a new scene/script per type.
-- Shared external Resources are immutable content. Put live state in separate
-  runtime objects; explicitly duplicate mutable resources before changing them.
-- Keep pure calculations and text formatting in stateless `globals/` helpers.
-  Pass their inputs explicitly; they must not read `PD`, `SD`, `DR`, `SB` or `AM`.
-- Put shared enums and constants in `Constants`. Visual styling belongs to
-  reusable themes/resources, not duplicated style construction in each dialog.
-- Keep skill and pet descriptions short and in plain language: their character
-  and what they do. Put percentages, formulas, durations and other mechanical
-  rules in structured effect details, not narrative descriptions.
+Передавай запрос из `BaseLevel` через `SB.dev_console_requested`.
+Открывай консоль как `BaseDialog` через `DialogManager` уровня. Передавай
+команду через `SB.execute_dev_console_command(command)`. Её выполняет `PD`
+и сообщает о завершении через `SB`.
 
-## Use Unique Names and Typed Cached References
+Разрешай консоль только при тестировании в среде редактора. В экспортированных
+сборках для отладки и выпуска блокируй обе операции: открытие и выполнение команд.
 
-- Mark referenced nodes `unique_name_in_owner = true` in the scene that owns them.
-- Cache intra-scene references in explicitly typed `@onready` fields, for example
+## Как добавить данные и проверить их
+
+Для нового существа, навыка или предмета используй существующую сцену
+и новый ресурс `.tres`. Храни схему и экземпляры вместе в `game_data/`,
+группируй по игровой области. Общие внешние ресурсы считай неизменяемыми.
+Текущее состояние храни отдельно. Перед изменением ресурса явно сделай копию.
+
+- Чистые вычисления и форматирование текста выноси в функции `globals/`.
+  Передавай входные данные явно. Не читай внутри `PD`, `SD`, `DR`, `SB`, `AM`.
+  Общие перечисления и константы храни в `Constants`.
+- Описывай характер и действие навыка или питомца коротко, простыми словами.
+  Проценты, формулы, сроки и остальные правила записывай в полях эффектов.
+- Сохраняй учебный материал, баланс боя, авторские острова, точки и маршруты,
+  обычный порядок покупок и прохождения.
+
+### Кто отвечает за проверку
+
+Проверяй только конкретное требование к данным или обязательное условие работы.
+Не добавляй предположительные проверки, фабрики только для валидации и запасные
+ветки для невозможных внутренних состояний.
+
+- `DR` загружает и индексирует ресурсы. Здесь проверяй только успешную загрузку
+  и соответствие идентификаторов записям реестра.
+- Авторские правила и согласованность каталогов проверяй без запуска Godot
+  в Python-тестах `tests/game/content/`. Не добавляй `validate()` в игровые
+  ресурсы. Не проверяй заново вопросы, ответы и весь контент при выборе,
+  запуске боя или показе интерфейса.
+- Игра и проверки бюджета должны брать стоимость характеристик и эффектов
+  из одного источника. Расчёт цены покупки проверяй на явно заданных примерах.
+  Бюджеты контента и экономику проверяй в Python без запуска Godot.
+- Фильтруй навыки по категории слота в каталоге. Не повторяй эту проверку
+  при покупке, экипировке и запуске боя. Согласовывай сохранённые данные
+  с текущим каталогом при работе с сохранением.
+- Если нарушен внутренний порядок вызовов или жизненный цикл, используй
+  `assert` с понятным условием и объяснением, что исправить. Не продолжай
+  работу после записи в журнал, не выходи молча и не подставляй значения
+  по умолчанию. Не используй `assert` для аудита контента.
+- Выполняй обязательную инициализацию и изменение состояния вне `assert`:
+  Godot удаляет такие проверки из релизной сборки. Проверяй контент до выпуска.
+- Повреждение сохранения, ошибка файловой системы и обычный отказ в действии
+  игрока требуют явной обработки там, где возникли. Не превращай их в `assert`
+  и не дублируй обработку в других системах.
+
+## Как писать GDScript
+
+### Типы и ссылки на узлы
+
+- Явно указывай типы переменных, констант, аргументов, результатов и коллекций.
+  Используй `Array[SkillData]`, `Dictionary[String, SkillData]` и аналогичные типы.
+  Для разнородных данных сохранения и JSON допустимы `Dictionary` и `Variant`.
+- Закрытые наборы внутренних состояний, видов и групп описывай через `enum`.
+  Не заменяй их метками `StringName` или `String`. Сохраняй форматы имён,
+  требуемые Godot, соглашением между AppShell и игрой и постоянными ID контента.
+- В сцене-владельце помечай используемый узел `unique_name_in_owner = true`.
+  Сохраняй ссылку в типизированном поле, например
   `@onready var close_button: Button = %CloseButton`.
-- Use those fields in methods, not repeated `%CloseButton`, `$Deep/Path`,
-  `get_node()` or `find_child()` lookups.
-- Use `%Name` only inside its owning scene. Access child components through
-  their typed public API or signals, never their private scene tree.
-- Give repeated dynamically instantiated UI elements a small script with typed
-  cached references and a public `configure()`/update API. The parent must not
-  fetch their internal labels/images with string paths.
-- Editor-time `@tool` code may run before `@onready`; guard cached references
-  with `is_instance_valid()` rather than looking them up in every redraw.
-- Tests may deliberately inspect instantiated fixture internals with `get_node()`
-  to assert layout/concealment. This exception is for assertions, not runtime code.
+  В методах обращайся к полю. Не повторяй `%CloseButton`, `$Deep/Path`,
+  `get_node()` и `find_child()`.
+- Используй `%Name` только внутри сцены-владельца. Общайся с дочерним
+  компонентом через типизированные публичные методы и сигналы. Для повторяющихся
+  динамических элементов интерфейса сделай небольшой скрипт со ссылками на узлы
+  и методом `configure()` или обновления. Родитель не должен искать их подписи
+  и картинки по строковым путям.
+- В редакторе код `@tool` может выполниться до `@onready`. Проверяй ссылку
+  через `is_instance_valid()`, не ищи узел заново при каждой перерисовке.
+- В тестовых утверждениях допустим `get_node()` для проверки расположения
+  и скрытия элементов созданной сцены. Это исключение только для тестов.
 
-## Type Everything
+### Порядок разделов
 
-- Declare explicit types on variables, constants, arguments, return values and collections.
-- Use `enum` for closed sets of internal states, kinds and groups; do not model
-  them with `StringName` or `String` tags. Keep names required by Godot APIs,
-  the AppShell–game contract and persistent content IDs in their existing formats.
-- Prefer `Array[SkillData]`/`Dictionary[String, SkillData]` to untyped collections.
-  A heterogeneous save/JSON dictionary legitimately uses `Dictionary`/`Variant`.
-- Keep existing public APIs, save compatibility and typed component boundaries.
-
-## Script Section Order
-
-Use this section order in every GDScript. Omit empty sections and use the exact
-headers below. Preserve declaration/initializer order within each section when refactoring.
+В каждом скрипте используй эти заголовки дословно. Пустые разделы пропускай.
+При рефакторинге сохраняй порядок объявлений и инициализации внутри разделов.
 
 ```gdscript
 # --- Enums ---
@@ -112,147 +167,103 @@ headers below. Preserve declaration/initializer order within each section when r
 # --- Private ---
 ```
 
-- Put engine callbacks (`_ready`, `_input`, `_process`, etc.) in Lifecycle.
-- Name signal handlers `_on_*` and put them in Handlers.
-- Use no leading underscore for public methods; put other internal methods in Private.
-- Keep resource property setters with their declarations.
+Методы движка (`_ready`, `_input`, `_process` и другие) помещай в `Lifecycle`.
+Обработчики сигналов называй `_on_*` и размещай в `Handlers`. Публичные методы
+пиши без начального подчёркивания. Остальные внутренние методы помещай в `Private`.
+Методы установки свойств ресурсов оставляй рядом с объявлениями.
 
-## Logging and Physics Contracts
+## Как работать с графикой
 
-- Use `Log.log_info`, `log_debug`, `log_warn`, `log_error` for important events,
-  not per-frame spam. Test runners may print their reports.
-- Physics layers/masks and capability components define interactions. Do not
-  branch on every concrete entity type to grant an ability.
+Перед созданием, правкой, переносом или экспортом рисунков прочитай
+[инструкцию по Krita](assets/images/raw/AGENTS.md).
 
-## Validation and Assertions
+- Сохраняй авторские рисунки, включая исходную иконку приложения.
+  Для игровых значков, интерфейса и частиц используй сгенерированные PNG.
+  Недостающие рисунки создавай через `scripts/art/openai_image.py` с одобренными
+  образцами стиля. Не добавляй SVG и не выдавай их растеризацию за генерацию.
+- Для новых существ, включая боссов, питомцев и побеждённые формы, а также
+  надетой экипировки используй вид в три четверти. Враги смотрят влево,
+  питомцы вправо, экипировка повторяет позу панды. Приложи утверждённый образец
+  позы. Проверь, что видны передняя и ближняя боковая части. Если видны оба
+  глаза, дальний должен быть заметно уже. Отклоняй профиль и анфас.
+- Рисуй головной убор поверх головы панды. Скрой задний край, нижнюю сторону
+  и части ремешка, которые закрывает голова. Проверь посадку на скелете панды.
+- При генерации существ основным образцом служит оригинальный рисунок
+  пользователя. Для правок приложи также одобренный вариант, чтобы сохранить
+  силуэт и характер. Признаки реального животного опиши словами, без фотографий.
 
-- Validate only a concrete data contract or invariant. Do not add speculative
-  checks, validation-only factories or fallback paths for impossible internal states.
-- Check authored content only in offline Python tests under `tests/game/content/`.
-  Do not add `validate()` methods to runtime Resources, scan authored questions or
-  answers for errors in gameplay, or duplicate content-test rules at battle startup.
-- Broken internal call/lifecycle contracts must fail with `assert` and an actionable
-  condition. Do not log and continue, silently return or substitute defaults for
-  impossible internal states. These assertions are not authored-content audits.
-- Check each contract at its owning boundary. `DR` loads and indexes Resources;
-  it only checks loading and registry identity invariants. Tests in
-  `tests/game/content/` validate authored Resource rules and catalog consistency;
-  battles, pickers and UI must not revalidate the same content.
-- Share stat/effect tariffs between game code and offline budget audits. Test
-  runtime purchase-price calculations as mechanics on explicit fixtures; audit
-  authored budgets and economy in Python without launching Godot, not in gameplay code.
-  Filter skill choices by slot category in the catalog; do not recheck that
-  compatibility in purchase/equip handlers or battle startup. Keep save
-  reconciliation at the persistence boundary.
-- Keep required initialization and state changes outside `assert` expressions:
-  Godot removes assertions in release builds. Check content in development/tests
-  before shipping; do not rely on release assertions to enforce gameplay rules.
-- Corrupt saves, filesystem failures and ordinary rejected player actions are
-  recoverable boundary conditions, not internal invariants. Handle them explicitly
-  at their owner; do not turn them into assertions or duplicate their checks elsewhere.
+## Как работать с боевой музыкой
 
-## Project Layout and Ownership
+Перед сочинением, аранжировкой, сведением или проверкой прочитай
+[руководство по музыке](assets/audio/music/raw/AGENTS.md).
+При правке одной партии сохраняй одобренное музыкальное направление.
 
-Place files according to their responsibility:
+- Игровые треки храни в `assets/audio/music/`. Проекты, записи для сравнения
+  и общие сэмплы держи в `assets/audio/music/raw/` под `.gdignore`.
+  Не перезаписывай общий сэмпл ради одного трека. Превью храни вне ресурсов игры.
+- Задай `battle_music_path` в каждом `CampaignLevelData`. При открытии арены
+  загружай только выбранный трек. Не загружай заранее весь саундтрек в `AM`.
 
-```text
-game_kit/    reusable, game-agnostic infrastructure
-autoloads/   SB events, DR content, SD saves/settings, PD player/campaign state, AM audio
-components/  game runtime models, composed entities, UI and effects
-levels/      scene assembly and thin map/battle orchestration
-game_data/   Resource schemas and .tres content
-globals/     stateless helpers and shared constants
-resources/   reusable themes, fonts and styles
-assets/      artwork and audio
-scripts/     reusable artwork, music and build tools
-tests/       isolated game regressions and build/publishing checks
-```
+## Как писать документацию для людей
 
-- Keep game UI components under `components/ui/` and reusable kit UI under
-  `game_kit/components/ui/`. Prefix their scene and script filenames with `ui_`;
-  move script `.uid` sidecars with them without changing the UID.
-- Keep map and battle runnable independently with F6. Do not add a mandatory
-  bootstrap scene or GameManager.
-- Preserve handmade art, Inter/Caveat, learning content, combat balance, authored
-  islands/markers/routes, normal purchases/progression and approved UI geometry.
-- Gameplay/UI icons and particle textures use generated PNG artwork. Do not add
-  new SVG artwork. Use `scripts/art/openai_image.py`
-  with the approved style references for missing art; do not hand-author SVG
-  substitutes or rasterize them and call that generation. Preserve original
-  user-authored artwork, including the existing application icon.
-- Use a clear three-quarter view for new creature sprites (including every
-  boss, pet and defeated form) and worn equipment art. Enemies face screen
-  left; pets face screen right; equipment follows the panda rig. Include an
-  approved pose reference and check the rendered result for a visible front
-  and near side before accepting it. When both eyes are expected, the farther
-  one should be visibly foreshortened. Reject profiles and straight-on views.
-- Draw headwear as a front overlay on the panda rig. Hide the rear rim,
-  underside, and any strap segment that the panda's head would cover. Check
-  the equipped sprite on the rig before accepting it.
-- Use the original user-drawn artwork as the primary visual reference when
-  generating creatures. For revisions, also attach the approved design to
-  preserve its silhouette and character. Describe any real-animal features
-  in the prompt rather than attaching wildlife photos.
-- Dev-console entry and command execution must both reject exported debug and
-  release templates. Only editor-runtime testing may enable them.
-- Do not overwrite unfamiliar user changes or copy another project's game logic.
+Пиши все `AGENTS.md` на русском языке. Сохраняй точные имена API, команды,
+пути, обязательные заголовки кода и названия элементов интерфейса.
+В `AGENTS.md` оставляй только применимые правила работы.
 
-## Battle Music
+- Начни с вопроса читателя. В `README.md` коротко покажи, что это за игра,
+  как она выглядит, где её взять и как запустить. Технологии и ссылки на
+  подробности оставь в конце.
+- Архитектуру объясняй на одном обычном действии: кто его начинает, через
+  какие части оно проходит, кто подтверждает результат, где хранятся данные
+  и что произойдёт при ошибке. Справочные детали давай после примера.
+- Общие правила объясняй один раз. Различия платформ выноси в разделы
+  соответствующих ОС. Описывай запуск, запрос прав, закрытие и сборку пакета
+  там, где они различаются. На готовые каталоги и перечни API давай ссылки.
+- Перед изменением спецификации определи, какое правило поменялось и кому
+  оно пригодится. Обновляй его в одном ответственном разделе. Оставляй
+  детали реализации в коде и тестах. Сохраняй условия совместимости, форматы,
+  ограничения, требования безопасности и поведение при сбоях.
+- Пиши короткими предложениями. Используй обычные глаголы и названия из игры
+  и кода. Поясняй термин при первом употреблении. Примеры делай короткими,
+  без личных данных. Проверяй существенные утверждения по коду.
+- Перед сохранением прочитай одни заголовки: понятно ли, где искать ответ?
+  Удали повторы и абзацы, которые не помогают понять систему, выполнить
+  действие или избежать ошибки. Не добавляй перечни файлов, классов, размеров
+  и цветов, если они не влияют на результат.
+- Заменяй устаревшие сведения на месте. Не включай в постоянные документы
+  историю задачи, планы, отчёты, сравнения версий, пути с конкретной машины
+  и сведения о локальном окружении. Результаты проверок сообщай в ответе.
+- Документацию храни в `docs/`. Инструкции для отдельных областей держи
+  в `tests/AGENTS.md`, `assets/images/raw/AGENTS.md` и `assets/audio/music/raw/AGENTS.md`.
+  В корне допустимы только `README.md` и `AGENTS.md` из Markdown-файлов.
+  Не создавай вложенные README и дубликаты инструкций.
+- В `scripts/` оставляй только многоразовые инструменты. Разовые генераторы,
+  миграции, скрипты проверки, вывод инструментов и рабочие каталоги публикации
+  храни в игнорируемом `temp/` с маркером `.gdignore`. Не добавляй в Git
+  сайты для просмотра, варианты превью, отчёты генерации и копии редактора.
+  В `releases/` помещай только распространяемые сборки, подписи и контрольные суммы.
 
-- Before composing, arranging, mixing or reviewing battle music, read
-  [the composition guide](assets/audio/music/raw/AGENTS.md). Preserve the
-  approved musical direction when feedback targets one part.
-- Keep runtime tracks in `assets/audio/music/` and editable projects, reference
-  recordings and shared samples in `assets/audio/music/raw/` under `.gdignore`.
-  Never overwrite a shared sample to change one track. Keep previews out of game assets.
-- Set `battle_music_path` on each `CampaignLevelData`. Load only the selected track
-  with the arena; never preload the soundtrack in the audio manager.
+## Как проверить изменения и сохранить прогресс игрока
 
-## Documentation
-
-- Write documentation as the canonical specification of game rules, architecture,
-  data contracts and supported usage. Keep each rule in one authoritative section.
-- Do not add work diaries, change histories, test results, run reports, progress
-  entries or descriptions of past implementations.
-- Do not include task context, machine-specific paths, local environment state
-  or verification evidence in documentation.
-- Replace outdated explanations in place; do not append before/after comparisons.
-- Keep Markdown documentation in `docs/`, except the music guide in
-  `assets/audio/music/raw/AGENTS.md`. The only root Markdown files are
-  `README.md` and `AGENTS.md`; do not create nested READMEs or duplicate instruction files.
-- Keep `README.md` to a short project description and documentation links.
-- Put only actionable project rules in `AGENTS.md`, without origin stories or commentary.
-- Report work and verification in the task response; keep evidence under ignored
-  `temp/ui-review/`.
-- Do not commit review sites, alternate previews, generation reports or editor backups.
-  Keep only reusable tools in `scripts/`. Write one-off generators, migrations,
-  review scripts, tool output and publication workspaces under ignored `temp/`,
-  with a `.gdignore` marker to exclude them from Godot.
-  Reserve `releases/` for distributable builds and their signatures/checksums.
-
-## Verification and Save Safety
-
-- Every automated Godot game/test launch uses `-- --test-profile`. Do not read,
-  write, delete or reset the user's real `user://` progress during verification.
-- Persistence checks explicitly select a new isolated fixture path before enabling
-  writes, restore the disabled-save boundary afterwards, and clean up only those
-  fixtures.
-- Keep screenshots/logs under ignored `temp/ui-review/`; do not modify the
-  existing running editor/game, release APKs or export settings for a UI refactor.
-- Run checks relevant to the change, not the entire suite after every edit.
-  Use `python3 tests/game/godot_diagnostics_test.py --check <name>` for offline
-  Resource/file checks, `--scene <path> --test '<exact name>'` for one user story,
-  and explicit `--import` when import needs verification. Run graphical checks
-  for changed UI. Inspect actual logs, not only process exit codes.
-- Godot regression runs cover user actions and visible outcomes. Keep catalog
-  enumeration and pure utility checks out of the user-story aggregate; use
-  Python for authored data/files without duplicating GDScript gameplay algorithms.
-  Engine-dependent technical suites require explicit selection. Use `--all` only
-  when a broad user-story verification is requested, never as an implicit default.
-- Normal import, map/battle startup and UI/navigation regressions must have zero
-  warnings, errors or shutdown leaks. Fix their causes; do not mute diagnostics
-  or add blanket allowlists. Negative failure-path fixtures and pre-existing
-  balance failures are checked
-  separately, not treated as clean normal launches.
-- Do not weaken failing tests to hide regressions. Report pre-existing failures
-  separately in the task response, including exactly what was and was not verified.
+- Каждый автоматический запуск Godot выполняй с `-- --test-profile`.
+  Не читай, не записывай, не удаляй и не сбрасывай реальный прогресс `user://`.
+  Для проверки сохранений сначала выбери новый изолированный путь, затем разреши
+  запись. После проверки запрети её снова и удали только свои тестовые файлы.
+- Сохраняй снимки экрана и журналы в игнорируемом `temp/ui-review/`.
+  При рефакторинге интерфейса не меняй запущенный редактор или игру,
+  релизные APK и параметры экспорта.
+- Запускай проверки по изменённому поведению. Для ресурсов и файлов используй
+  `python3 tests/game/godot_diagnostics_test.py --check <name>`, для одного
+  сценария — `--scene <path> --test '<exact name>'`. Для проверки импорта
+  указывай `--import` явно. Изменённый интерфейс проверяй с графикой.
+- В Godot проверяй действия игрока и видимый результат. Не добавляй в общий
+  набор игровых сценариев перебор каталога и проверки чистых функций.
+  Авторские данные и файлы проверяй в Python без копирования алгоритмов GDScript.
+  Технические проверки движка выбирай явно. Используй `--all` только по прямому
+  запросу на широкую проверку игровых сценариев. Подробности в [правилах тестов](tests/AGENTS.md).
+- Проверяй код выхода и журналы. Обычный импорт, запуск карты и боя, проверки
+  интерфейса и переходов должны проходить без предупреждений, ошибок и утечек
+  при завершении. Исправляй причины. Не отключай диагностику и не вводи общие
+  списки исключений. Ожидаемые ошибки и известные сбои баланса проверяй отдельно.
+- Не ослабляй тесты, чтобы скрыть регрессии. Об известных ранее сбоях сообщай
+  отдельно. Укажи, что именно проверил и что осталось непроверенным.

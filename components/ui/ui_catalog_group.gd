@@ -9,6 +9,7 @@ class_name CatalogGroup extends VBoxContainer
 
 func configure(title: String, columns: int) -> void:
 	heading.text = title
+	heading.visible = not title.is_empty()
 	entries.columns = columns
 
 

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="panda"]
+[ext_resource type="PackedScene" path="res://components/rigs/panda/panda_rig.tscn" id="panda"]
 
 [node name="EquipmentFitFixture" type="Node2D"]
 
@@ -23,9 +23,9 @@ polygon = PackedVector2Array(-60, -144, 80, -144, 80, -137, -60, -137)
 [node name="HandAllowedArea" type="Polygon2D" parent="."]
 unique_name_in_owner = true
 color = Color(0.08, 0.5, 0.25, 0.07)
-polygon = PackedVector2Array(-240, 40, 220, 40, 220, 257, -240, 257)
+polygon = PackedVector2Array(-240, 40, 220, 40, 220, 250, -240, 250)
 
 [node name="HandGripArea" type="Polygon2D" parent="."]
 unique_name_in_owner = true
 color = Color(0, 0.45, 0.85, 0.45)
-polygon = PackedVector2Array(-172, 110, -142, 110, -142, 166, -172, 166)
+polygon = PackedVector2Array(-140, 155, -118, 155, -118, 179, -140, 179)

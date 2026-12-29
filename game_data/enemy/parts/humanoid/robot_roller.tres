@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="HumanoidParts" format=3]
+
+[ext_resource type="AnimationLibrary" path="res://components/rigs/enemy/humanoid_motion.tres" id="motion"]
+[ext_resource type="Script" path="res://game_data/enemy/parts/humanoid_parts.gd" id="parts"]
+[ext_resource type="Script" path="res://game_data/enemy/enemy_limb.gd" id="limb"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/Body.png" id="body_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/Top.png" id="top_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/Eyes.png" id="eyes_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/Pupils.png" id="pupils_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/Mouth.png" id="mouth_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/NearLeg.png" id="near_leg_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/FarLeg.png" id="far_leg_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/NearArm.png" id="near_arm_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/parts/robot_roller/FarArm.png" id="far_arm_texture"]
+
+[sub_resource type="Resource" id="FarArm"]
+script = ExtResource("limb")
+texture = ExtResource("far_arm_texture")
+pivot = Vector2(-135.7, -95.837)
+vertices = PackedVector2Array(-256, -440, 256, -440, -256, 72, 256, 72)
+uv = PackedVector2Array(0, 0, 512, 0, 0, 512, 512, 512)
+cells = Array[PackedInt32Array]([PackedInt32Array(0, 1, 3, 2)])
+body_weights = PackedFloat32Array(0, 0, 0, 0)
+weights = PackedFloat32Array(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="NearArm"]
+script = ExtResource("limb")
+texture = ExtResource("near_arm_texture")
+pivot = Vector2(102.733, -91.237)
+vertices = PackedVector2Array(-256, -440, 256, -440, -256, 72, 256, 72)
+uv = PackedVector2Array(0, 0, 512, 0, 0, 512, 512, 512)
+cells = Array[PackedInt32Array]([PackedInt32Array(0, 1, 3, 2)])
+body_weights = PackedFloat32Array(0, 0, 0, 0)
+weights = PackedFloat32Array(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Top"]
+script = ExtResource("limb")
+texture = ExtResource("top_texture")
+pivot = Vector2(-8.433, -222.337)
+vertices = PackedVector2Array(-256, -440, 256, -440, -256, 72, 256, 72)
+uv = PackedVector2Array(0, 0, 512, 0, 0, 512, 512, 512)
+cells = Array[PackedInt32Array]([PackedInt32Array(0, 1, 3, 2)])
+body_weights = PackedFloat32Array(0, 0, 0, 0)
+weights = PackedFloat32Array(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="FarLeg"]
+script = ExtResource("limb")
+texture = ExtResource("far_leg_texture")
+pivot = Vector2(-66.7, -98.132996)
+vertices = PackedVector2Array(-256, -439, -135.7, -439, -94.7, -439, -66.7, -439, -38.699997, -439, 2.2999878, -439, 256, -439, -256, -98.132996, -135.7, -98.132996, -94.7, -98.132996, -66.7, -98.132996, -38.699997, -98.132996, 2.2999878, -98.132996, 256, -98.132996, -256, -90.65799, -135.7, -90.65799, -94.7, -90.65799, -66.7, -90.65799, -38.699997, -90.65799, 2.2999878, -90.65799, 256, -90.65799, -256, -83.18298, -135.7, -83.18298, -94.7, -83.18298, -66.7, -83.18298, -38.699997, -83.18298, 2.2999878, -83.18298, 256, -83.18298, -256, -75.70801, -135.7, -75.70801, -94.7, -75.70801, -66.7, -75.70801, -38.699997, -75.70801, 2.2999878, -75.70801, 256, -75.70801, -256, -68.233, -135.7, -68.233, -94.7, -68.233, -66.7, -68.233, -38.699997, -68.233, 2.2999878, -68.233, 256, -68.233, -256, 0, -135.7, 0, -94.7, 0, -66.7, 0, -38.699997, 0, 2.2999878, 0, 256, 0)
+uv = PackedVector2Array(0, 1, 120.3, 1, 161.3, 1, 189.3, 1, 217.3, 1, 258.3, 1, 512, 1, 0, 341.867, 120.3, 341.867, 161.3, 341.867, 189.3, 341.867, 217.3, 341.867, 258.3, 341.867, 512, 341.867, 0, 349.342, 120.3, 349.342, 161.3, 349.342, 189.3, 349.342, 217.3, 349.342, 258.3, 349.342, 512, 349.342, 0, 356.81702, 120.3, 356.81702, 161.3, 356.81702, 189.3, 356.81702, 217.3, 356.81702, 258.3, 356.81702, 512, 356.81702, 0, 364.292, 120.3, 364.292, 161.3, 364.292, 189.3, 364.292, 217.3, 364.292, 258.3, 364.292, 512, 364.292, 0, 371.767, 120.3, 371.767, 161.3, 371.767, 189.3, 371.767, 217.3, 371.767, 258.3, 371.767, 512, 371.767, 0, 440, 120.3, 440, 161.3, 440, 189.3, 440, 217.3, 440, 258.3, 440, 512, 440)
+cells = Array[PackedInt32Array]([PackedInt32Array(0, 1, 8, 7), PackedInt32Array(1, 2, 9, 8), PackedInt32Array(2, 3, 10, 9), PackedInt32Array(3, 4, 11, 10), PackedInt32Array(4, 5, 12, 11), PackedInt32Array(5, 6, 13, 12), PackedInt32Array(7, 8, 15, 14), PackedInt32Array(8, 9, 16, 15), PackedInt32Array(9, 10, 17, 16), PackedInt32Array(10, 11, 18, 17), PackedInt32Array(11, 12, 19, 18), PackedInt32Array(12, 13, 20, 19), PackedInt32Array(14, 15, 22, 21), PackedInt32Array(15, 16, 23, 22), PackedInt32Array(16, 17, 24, 23), PackedInt32Array(17, 18, 25, 24), PackedInt32Array(18, 19, 26, 25), PackedInt32Array(19, 20, 27, 26), PackedInt32Array(21, 22, 29, 28), PackedInt32Array(22, 23, 30, 29), PackedInt32Array(23, 24, 31, 30), PackedInt32Array(24, 25, 32, 31), PackedInt32Array(25, 26, 33, 32), PackedInt32Array(26, 27, 34, 33), PackedInt32Array(28, 29, 36, 35), PackedInt32Array(29, 30, 37, 36), PackedInt32Array(30, 31, 38, 37), PackedInt32Array(31, 32, 39, 38), PackedInt32Array(32, 33, 40, 39), PackedInt32Array(33, 34, 41, 40), PackedInt32Array(35, 36, 43, 42), PackedInt32Array(36, 37, 44, 43), PackedInt32Array(37, 38, 45, 44), PackedInt32Array(38, 39, 46, 45), PackedInt32Array(39, 40, 47, 46), PackedInt32Array(40, 41, 48, 47)])
+body_weights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+weights = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+end = Vector2(0, 29.899994)
+end_weights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="Resource" id="NearLeg"]
+script = ExtResource("limb")
+texture = ExtResource("near_leg_texture")
+pivot = Vector2(59.799988, -98.132996)
+vertices = PackedVector2Array(-256, -439, -9.200012, -439, 31.799988, -439, 59.799988, -439, 87.79999, -439, 128.79999, -439, 256, -439, -256, -98.132996, -9.200012, -98.132996, 31.799988, -98.132996, 59.799988, -98.132996, 87.79999, -98.132996, 128.79999, -98.132996, 256, -98.132996, -256, -90.65799, -9.200012, -90.65799, 31.799988, -90.65799, 59.799988, -90.65799, 87.79999, -90.65799, 128.79999, -90.65799, 256, -90.65799, -256, -83.18298, -9.200012, -83.18298, 31.799988, -83.18298, 59.799988, -83.18298, 87.79999, -83.18298, 128.79999, -83.18298, 256, -83.18298, -256, -75.70801, -9.200012, -75.70801, 31.799988, -75.70801, 59.799988, -75.70801, 87.79999, -75.70801, 128.79999, -75.70801, 256, -75.70801, -256, -68.233, -9.200012, -68.233, 31.799988, -68.233, 59.799988, -68.233, 87.79999, -68.233, 128.79999, -68.233, 256, -68.233, -256, 0, -9.200012, 0, 31.799988, 0, 59.799988, 0, 87.79999, 0, 128.79999, 0, 256, 0)
+uv = PackedVector2Array(0, 1, 246.79999, 1, 287.8, 1, 315.8, 1, 343.8, 1, 384.8, 1, 512, 1, 0, 341.867, 246.79999, 341.867, 287.8, 341.867, 315.8, 341.867, 343.8, 341.867, 384.8, 341.867, 512, 341.867, 0, 349.342, 246.79999, 349.342, 287.8, 349.342, 315.8, 349.342, 343.8, 349.342, 384.8, 349.342, 512, 349.342, 0, 356.81702, 246.79999, 356.81702, 287.8, 356.81702, 315.8, 356.81702, 343.8, 356.81702, 384.8, 356.81702, 512, 356.81702, 0, 364.292, 246.79999, 364.292, 287.8, 364.292, 315.8, 364.292, 343.8, 364.292, 384.8, 364.292, 512, 364.292, 0, 371.767, 246.79999, 371.767, 287.8, 371.767, 315.8, 371.767, 343.8, 371.767, 384.8, 371.767, 512, 371.767, 0, 440, 246.79999, 440, 287.8, 440, 315.8, 440, 343.8, 440, 384.8, 440, 512, 440)
+cells = Array[PackedInt32Array]([PackedInt32Array(0, 1, 8, 7), PackedInt32Array(1, 2, 9, 8), PackedInt32Array(2, 3, 10, 9), PackedInt32Array(3, 4, 11, 10), PackedInt32Array(4, 5, 12, 11), PackedInt32Array(5, 6, 13, 12), PackedInt32Array(7, 8, 15, 14), PackedInt32Array(8, 9, 16, 15), PackedInt32Array(9, 10, 17, 16), PackedInt32Array(10, 11, 18, 17), PackedInt32Array(11, 12, 19, 18), PackedInt32Array(12, 13, 20, 19), PackedInt32Array(14, 15, 22, 21), PackedInt32Array(15, 16, 23, 22), PackedInt32Array(16, 17, 24, 23), PackedInt32Array(17, 18, 25, 24), PackedInt32Array(18, 19, 26, 25), PackedInt32Array(19, 20, 27, 26), PackedInt32Array(21, 22, 29, 28), PackedInt32Array(22, 23, 30, 29), PackedInt32Array(23, 24, 31, 30), PackedInt32Array(24, 25, 32, 31), PackedInt32Array(25, 26, 33, 32), PackedInt32Array(26, 27, 34, 33), PackedInt32Array(28, 29, 36, 35), PackedInt32Array(29, 30, 37, 36), PackedInt32Array(30, 31, 38, 37), PackedInt32Array(31, 32, 39, 38), PackedInt32Array(32, 33, 40, 39), PackedInt32Array(33, 34, 41, 40), PackedInt32Array(35, 36, 43, 42), PackedInt32Array(36, 37, 44, 43), PackedInt32Array(37, 38, 45, 44), PackedInt32Array(38, 39, 46, 45), PackedInt32Array(39, 40, 47, 46), PackedInt32Array(40, 41, 48, 47)])
+body_weights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+weights = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.4999992, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+end = Vector2(0, 29.899994)
+end_weights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.1562503, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.5000008, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 0.8437497, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[resource]
+script = ExtResource("parts")
+motion = ExtResource("motion")
+full_canvas = true
+body_texture = ExtResource("body_texture")
+eyes_texture = ExtResource("eyes_texture")
+pupils_texture = ExtResource("pupils_texture")
+mouth_texture = ExtResource("mouth_texture")
+lid_color = Color(0.1176, 0.2549, 0.7333, 1.0)
+near_eye = Vector3(226.1, 212.3, 50.6)
+far_eye = Vector3(131.8, 226.1, 35.267)
+near_lids = Vector3(-0.16, 0.47, -13)
+far_lids = Vector3(-0.16, 0.47, 13)
+glance = Vector2(1.533, 0)
+mouth = PackedVector2Array(134.1, 287.433, 191.6, 284.367, 254.467, 279)
+body_offset = Vector2(-256, -353.37)
+body_pivot = Vector2(0, -86.63)
+eyes_origin = Vector2(-256, -353.37)
+far_arm = SubResource("FarArm")
+near_arm = SubResource("NearArm")
+top = SubResource("Top")
+far_leg = SubResource("FarLeg")
+near_leg = SubResource("NearLeg")

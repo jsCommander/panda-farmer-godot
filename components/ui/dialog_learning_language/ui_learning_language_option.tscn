@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_learning_language/ui_learning_language_option.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/confirm.png" id="selected"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/confirm.png" id="selected"]
 
 [node name="LearningLanguageOption" type="Button"]
 custom_minimum_size = Vector2(520, 76)

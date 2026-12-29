@@ -2,7 +2,7 @@ class_name CoinFlight extends Node2D
 
 # --- Constants ---
 
-const COIN: Texture2D = preload("res://assets/battle/icons/rough/coin.png")
+const COIN: Texture2D = preload("res://assets/images/icons/rough/coin.png")
 const AMOUNT_FONT: Font = preload("res://game_kit/fonts/inter_semibold.tres")
 # --- Signals ---
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_kit/components/particle_effect/particle_effect.gd" id="script"]
 [ext_resource type="ParticleProcessMaterial" path="res://resources/particles/pulse.tres" id="motion"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/sound_wave.png" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/sound_wave.png" id="texture"]
 
 [node name="PulseParticles" type="Node2D"]
 z_index = 10
@@ -11,7 +11,7 @@ script = ExtResource("script")
 [node name="Emitter" type="GPUParticles2D" parent="."]
 unique_name_in_owner = true
 emitting = false
-amount = 3
+amount = 1
 lifetime = 0.4
 one_shot = true
 explosiveness = 1.0

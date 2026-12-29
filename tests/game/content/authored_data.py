@@ -113,5 +113,5 @@ def catalog(domain: str, schema: str) -> list[Content]:
 def pet_action_ids() -> set[str]:
     """Принадлежность действия определяется ссылкой из формы питомца."""
     return {action.identity for pet in catalog("skill", "pet_data.gd")
-            for form in pet.entries("actor") + pet.entries("upgrades")
+            for form in pet.entries("actor")
             for action in form.entries("skills")}

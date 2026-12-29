@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game_data/campaign/zone_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="particle"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/water_splash.png" id="particle"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_nouns.tres" id="nouns"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_adjectives.tres" id="adjectives"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_verbs.tres" id="verbs"]

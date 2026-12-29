@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3]
 [ext_resource type="Script" path="res://components/ui/dialog_pause/ui_dialog_pause.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/restart.png" id="restart"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/map.png" id="map"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/play.png" id="play"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/restart.png" id="restart"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/map.png" id="map"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/close.png" id="close"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 
 [node name="PauseDialog" type="CenterContainer"]

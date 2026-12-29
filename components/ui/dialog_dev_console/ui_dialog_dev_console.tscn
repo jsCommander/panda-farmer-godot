@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://components/ui/dialog_dev_console/ui_dialog_dev_console.gd" id="script"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/close.png" id="close"]
 
 [node name="DevConsoleDialog" type="Control"]
 anchors_preset = 15

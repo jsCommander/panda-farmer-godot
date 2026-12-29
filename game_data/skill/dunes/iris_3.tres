@@ -1,21 +1,26 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="PackedScene" path="res://components/effects/particles/directional_particles.tscn" id="element_hit_scene"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/lightning.png" id="element_cast_texture"]
+[ext_resource type="PackedScene" path="res://components/effects/particles/lightning_particles.tscn" id="element_cast_scene"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dunes/beacon_sweep.tres" id="effect_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/skills/cards/dunes/iris.png" id="ref_icon_texture_0"]
-[ext_resource type="PackedScene" path="res://components/effects/particles/radial_particles.tscn" id="ref_hit_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/arcane_spark.png" id="ref_hit_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/dunes/iris.png" id="ref_icon_texture_0"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/dunes/beacon_exposure.tres" id="effect_1"]
 
 [resource]
 script = ExtResource("data")
+element = 2
+elemental_hit = true
 id = "dunes_iris_3"
 display_name = "Сканирующая волна"
 description = "Парящая машина раскрывает глаз-диафрагму и сканирует весь отряд."
 icon_texture = ExtResource("ref_icon_texture_0")
-effect_type = 0
 ranged = true
+motion = 1
 effects = Array[ExtResource("effect")]([ExtResource("effect_0"), ExtResource("effect_1")])
-hit_scene = ExtResource("ref_hit_scene_1")
-hit_texture = ExtResource("ref_hit_texture_2")
+cast_scene = ExtResource("element_cast_scene")
+cast_texture = ExtResource("element_cast_texture")
+hit_scene = ExtResource("element_hit_scene")
+hit_texture = ExtResource("element_cast_texture")

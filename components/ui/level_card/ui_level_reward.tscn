@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_card/ui_level_reward.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/lock.png" id="lock"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/lock.png" id="lock"]
 
 [node name="LevelReward" type="HBoxContainer"]
 size_flags_horizontal = 3

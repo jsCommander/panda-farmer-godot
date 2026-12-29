@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/world/map_panda.gd" id="script"]
-[ext_resource type="PackedScene" path="res://components/rigs/panda_rig.tscn" id="rig"]
+[ext_resource type="PackedScene" path="res://components/rigs/panda/panda_rig.tscn" id="rig"]
 
 [node name="MapPanda" type="Node2D"]
 z_index = 3

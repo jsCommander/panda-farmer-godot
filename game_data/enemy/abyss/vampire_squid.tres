@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
-
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill"]
-[ext_resource type="PackedScene" path="res://components/rigs/forest_monster_rig.tscn" id="ref_rig_scene_0"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/abyss/vampire_squid.png" id="ref_texture_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/abyss/vampire_squid.png" id="ref_defeated_texture_2"]
-[ext_resource type="Texture2D" path="res://assets/battle/effects/particles/water_splash.png" id="ref_arrival_particle_3"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/abyss/vampire_squid.png" id="ref_texture_1"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/water_splash.png" id="ref_arrival_particle_3"]
 [ext_resource type="Resource" path="res://game_data/skill/abyss/vampire_squid_action.tres" id="action"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/tentacles_rig.tscn" id="anatomy"]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/tentacles/abyss_vampire_squid.tres" id="parts"]
 
 [resource]
 script = ExtResource("data")
@@ -21,8 +20,8 @@ magic = 15
 physical_defense = 5
 magic_defense = 10
 money_reward = 16
-rig_scene = ExtResource("ref_rig_scene_0")
+rig_scene = ExtResource("anatomy")
+body_parts = ExtResource("parts")
 texture = ExtResource("ref_texture_1")
-defeated_texture = ExtResource("ref_defeated_texture_2")
 skills = Array[ExtResource("skill")]([ExtResource("action")])
 arrival_particle = ExtResource("ref_arrival_particle_3")

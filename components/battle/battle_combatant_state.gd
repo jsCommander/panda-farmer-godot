@@ -6,8 +6,6 @@ var data: CharacterData
 # Снаружи — только чтение; эффекты меняются через методы этого объекта.
 var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattleCombatantState
-var summon_data: PetData
-var form: int = 0
 var _health: Array[int] = [0]
 var _slot: int = 0
 var _next_status_id: int = 0
@@ -28,29 +26,8 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 	_slot = slot
 	statuses.clear()
 	pet = null
-	summon_data = null
-	form = 0
 	_recalculate_effective_stats()
 
-
-func summon(content: PetData) -> void:
-	var stats: EnemyData = content.actor.duplicate() as EnemyData
-	configure(stats, [stats.max_health], 0)
-	summon_data = content
-
-
-func can_upgrade() -> bool:
-	return summon_data != null and form < summon_data.upgrades.size()
-
-
-func upgrade() -> void:
-	assert(can_upgrade(), "Pet upgrade requires a remaining form.")
-	var incoming: EnemyData = summon_data.upgrades[form].duplicate() as EnemyData
-	# Рост максимального HP сохраняет недостающее здоровье, а не лечит раны.
-	health += incoming.max_health - data.max_health
-	data = incoming
-	form += 1
-	_recalculate_effective_stats()
 
 
 func attack_power() -> int:
@@ -122,7 +99,8 @@ func timed_statuses() -> Array[BattleStatusEffect]:
 		return result
 	for status: BattleStatusEffect in statuses.values():
 		if status.is_active() and not status.data.hidden and (status.data.changes_stat()
-				or status.data.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.WEAKEN]):
+				or status.data.kind in [SkillEffectData.Kind.POISON, SkillEffectData.Kind.BURN, SkillEffectData.Kind.WEAKEN,
+					SkillEffectData.Kind.FROST, SkillEffectData.Kind.CHARGE, SkillEffectData.Kind.VULNERABILITY, SkillEffectData.Kind.WATER_GUARD]):
 			result.append(status.snapshot())
 	return result
 
@@ -158,7 +136,8 @@ func apply_status(effect: SkillEffectData, turn: int, damage: float = 0.0) -> vo
 			if status.data == null or effect.stat_change_points >= status.stat_change_points:
 				status.data = effect
 			status.stat_change_points = maxi(status.stat_change_points, effect.stat_change_points)
-		SkillEffectData.Kind.FREEZE:
+		SkillEffectData.Kind.FREEZE, SkillEffectData.Kind.FROST, SkillEffectData.Kind.CHARGE, \
+				SkillEffectData.Kind.VULNERABILITY, SkillEffectData.Kind.WATER_GUARD:
 			status.data = effect
 	status.remaining = -1 if status.remaining == -1 or effect.duration == -1 else maxi(status.remaining, effect.duration)
 	if effect.kind == SkillEffectData.Kind.SHIELD:
@@ -168,6 +147,21 @@ func apply_status(effect: SkillEffectData, turn: int, damage: float = 0.0) -> vo
 	status.application_revision += 1
 	if effect.changes_stat():
 		_recalculate_effective_stats()
+
+
+func add_stack(mark: SkillEffectData, limit: int, turn: int) -> bool:
+	var count: int = mini(limit, status_turns(mark.kind) + 1)
+	apply_status(mark, turn)
+	var status: BattleStatusEffect = first_status(mark.kind)
+	status.remaining = count
+	status.total_duration = limit
+	return count == limit
+
+
+func clear_mark(kind: SkillEffectData.Kind) -> void:
+	var status: BattleStatusEffect = first_status(kind)
+	if status != null:
+		remove_status(status.instance_id)
 
 
 func apply_status_snapshot(source: BattleStatusEffect) -> void:
@@ -254,8 +248,6 @@ func apply_snapshot(source: BattleCombatantState) -> void:
 	statuses = source.snapshot_statuses()
 	_effective_stats = source._effective_stats.duplicate()
 	_next_status_id = source._next_status_id
-	summon_data = source.summon_data
-	form = source.form
 	if source.pet == null:
 		pet = null
 	elif pet == null:

@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/app_shell/ui_loading_duel.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/application/duel/clearing.png" id="forest"]
+[ext_resource type="Texture2D" path="res://assets/images/application/duel/mushroom.png" id="mushroom"]
+[ext_resource type="Texture2D" path="res://assets/images/application/duel/charge.png" id="charge"]
+[ext_resource type="Texture2D" path="res://assets/images/application/duel/spark.png" id="spark"]
+[ext_resource type="Texture2D" path="res://assets/images/application/duel/shadow.png" id="shadow"]
+
+[node name="LoadingDuel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Stage" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Clearing" type="Sprite2D" parent="Stage"]
+texture = ExtResource("forest")
+centered = false
+
+[node name="MushroomShadow" type="Sprite2D" parent="Stage"]
+texture = ExtResource("shadow")
+position = Vector2(1076, 453)
+scale = Vector2(0.43, 0.43)
+
+[node name="PandaShadow" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+texture = ExtResource("shadow")
+position = Vector2(335, 730)
+
+[node name="GoblinShadow" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+texture = ExtResource("shadow")
+position = Vector2(1201, 730)
+
+[node name="Mushroom" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+position = Vector2(968, 83)
+texture = ExtResource("mushroom")
+centered = false
+
+[node name="Charge" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+position = Vector2(1033, 224)
+texture = ExtResource("charge")
+
+[node name="Goblin" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+position = Vector2(1210, 730)
+scale = Vector2(1.325, 1.325)
+offset = Vector2(-56.75, -231.25)
+hframes = 4
+vframes = 2
+
+[node name="Panda" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+position = Vector2(346, 730)
+scale = Vector2(1.325, 1.325)
+offset = Vector2(-9.66, -233.66)
+hframes = 4
+vframes = 2
+
+[node name="Spark" type="Sprite2D" parent="Stage"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+position = Vector2(768, 368)
+texture = ExtResource("spark")

@@ -11,6 +11,7 @@ class SkillUsed extends Event:
 	var source_slot: int
 	var skill: SkillData
 	var target_slots: Array[int] = []
+	var discharge: bool = false
 
 	# --- Lifecycle ---
 
@@ -102,9 +103,8 @@ class ActorChanged extends Event:
 
 	# --- Lifecycle ---
 
-	func _init(target: int, combatant: BattleCombatantState, source: int = Constants.BATTLE_NO_SLOT,
-			change: Constants.BattleEventType = Constants.BattleEventType.ACTOR_SPAWNED) -> void:
-		type = change
+	func _init(target: int, combatant: BattleCombatantState, source: int = Constants.BATTLE_NO_SLOT) -> void:
+		type = Constants.BattleEventType.ACTOR_SPAWNED
 		slot = target
 		actor = combatant.snapshot()
 		source_slot = source

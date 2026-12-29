@@ -15,6 +15,7 @@ const DAMAGE_STYLES: Dictionary[Constants.DamageSymbol, StringName] = {
 	Constants.DamageSymbol.FIRE: &"FireDamage",
 	Constants.DamageSymbol.BLEEDING: &"BleedingDamage",
 	Constants.DamageSymbol.WATER: &"WaterDamage",
+	Constants.DamageSymbol.ICE: &"IceDamage",
 	Constants.DamageSymbol.LIGHTNING: &"LightningDamage",
 	Constants.DamageSymbol.WIND: &"WindDamage",
 }

@@ -442,51 +442,32 @@ func _run() -> void:
 			tests.check(skill.price == 400, "Eight shield HP and one party cleanse cost 200 + 200")
 		)
 
-		await tests.it("charges stronger pet attacks and empowerment without a rarity markup", func() -> void:
+		await tests.it("charges stronger pet attacks without a rarity markup", func() -> void:
 			var hit: SkillEffectData = SkillEffectData.new()
 			hit.damage_multiplier = 1.0
 			var attack: SkillData = SkillData.new()
 			attack.effects = [hit]
 			var actor: EnemyData = EnemyData.new()
 			actor.skills = [attack]
-			var strength: SkillEffectData = SkillEffectData.new()
-			strength.kind = SkillEffectData.Kind.MODIFY_STAT
-			strength.target = SkillEffectData.Target.PET
-			strength.modified_stat = Constants.CombatStat.STRENGTH
-			strength.modifier_sign = 1
-			strength.stat_change_fraction = 0.5
-			strength.duration = 2
-			var intellect: SkillEffectData = strength.duplicate() as SkillEffectData
-			intellect.modified_stat = Constants.CombatStat.MAGIC
 			var pet: PetData = PetData.new()
 			pet.actor = actor
-			pet.upgrades = [actor, actor]
-			pet.final_form_effects = [strength, intellect]
-			var summon: SkillEffectData = SkillEffectData.new()
-			summon.kind = SkillEffectData.Kind.SUMMON
-			summon.target = SkillEffectData.Target.SELF
 			var skill: SkillData = SkillData.new()
-			skill.effects = [summon]
 			skill.pet = pet
 			tests.check(skill.price == 200,
-				"The base summon includes a 100-point attack and conditional 200-point empowerment, not three attack payments")
+				"The companion price includes a 100-point attack")
 			var stronger_hit: SkillEffectData = hit.duplicate() as SkillEffectData
 			stronger_hit.damage_multiplier = 3.0
 			var stronger_attack: SkillData = attack.duplicate() as SkillData
 			stronger_attack.effects = [stronger_hit]
-			var final_form: EnemyData = actor.duplicate() as EnemyData
-			final_form.skills = [stronger_attack]
-			pet.upgrades[1] = final_form
+			pet.actor = actor.duplicate() as EnemyData
+			pet.actor.skills = [stronger_attack]
 			tests.check(skill.price == 400 and attack.price == 100 and stronger_attack.price == 300,
 				"Only the strongest form's excess attack cost is charged: 200 + (300 − 100)")
-			strength.duration = 4
-			tests.check(skill.price == 500,
-				"Extended final-form empowerment adds its 100-point excess: 200 + 200 + (300 − 200)")
 			skill.rarity = Constants.Rarity.MYTHIC
-			tests.check(skill.price == 500 and actor.skills[0].effects[0].damage_multiplier == 1.0,
+			tests.check(skill.price == 400 and actor.skills[0].effects[0].damage_multiplier == 1.0,
 				"A higher rarity changes neither price nor the weaker form's shared effect")
 			stronger_hit.damage_multiplier = 3.1
-			tests.check(skill.price == 510, "A stronger pet attack immediately raises the purchase cost")
+			tests.check(skill.price == 410, "A stronger pet attack immediately raises the purchase cost")
 			stronger_hit.duration = -1
 			tests.check(skill.price == -1, "An unpriced pet attack makes the complete summon unpriced, not a free upgrade")
 		)
@@ -499,9 +480,9 @@ func _run() -> void:
 			var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: 5, Constants.CombatStat.MAGIC: 9}
 			var parameters: Array[Dictionary] = SkillText.parameters(skill, 5, stats)
 			tests.check(parameters[0].value == "×1.2" and parameters[0].icon == SkillText.stat_icon(Constants.CombatStat.STRENGTH)
-				and parameters[0].icon == preload("res://assets/battle/icons/stats/strength.png")
+				and parameters[0].icon == preload("res://assets/images/icons/stats/strength.png")
 				and parameters[0].icon != parameters[0].effect_icon
-				and parameters[0].effect_icon == preload("res://assets/battle/icons/rough/attack.png")
+				and parameters[0].effect_icon == preload("res://assets/images/icons/rough/attack.png")
 				and parameters[0].title == "Физический урон" and parameters[0].formula == "×1.2 = 6"
 				and parameters[0].meaning.contains("Сила ×1.2 = 6"),
 				"A physical formula starts from the biceps strength stat rather than the sword damage icon")
@@ -521,9 +502,9 @@ func _run() -> void:
 			parameters = SkillText.parameters(skill, 5, stats)
 			tests.check(parameters[0].value == "×0.8" and parameters[0].icon == SkillText.stat_icon(Constants.CombatStat.MAGIC)
 				and parameters[0].icon != parameters[0].effect_icon
-				and parameters[0].effect_icon == preload("res://assets/battle/icons/stats/magical_damage.png")
+				and parameters[0].effect_icon == preload("res://assets/images/icons/stats/magical_damage.png")
 				and parameters[0].title == "Магический урон" and parameters[0].formula == "×0.8 = 7"
-				and parameters[0].icon == preload("res://assets/battle/icons/stats/intelligence.png")
+				and parameters[0].icon == preload("res://assets/images/icons/stats/intelligence.png")
 				and parameters[0].meaning.contains("Интеллект ×0.8 = 7"),
 				"Magical skill parameters identify intellect with a brain rather than using the caster's strength")
 			effect.kind = SkillEffectData.Kind.POISON
@@ -536,7 +517,7 @@ func _run() -> void:
 				and parameters[0].icon == SkillText.stat_icon(Constants.CombatStat.STRENGTH)
 				and parameters[0].duration_value == "3" and parameters[0].duration_metric == "ticks"
 				and parameters[0].title == "Яд" and parameters[0].formula == "×0.3 = 2"
-				and parameters[0].effect_icon == preload("res://assets/battle/icons/skills/poison.png")
+				and parameters[0].effect_icon == preload("res://assets/images/icons/skills/poison.png")
 				and SkillText.modifier_icon(effect) == null
 				and parameters[0].details == "Наносит урон ядом одному врагу каждый ход. Действует 3 хода.",
 				"Poison uses strength in its formula while its description explains damage per turn and duration")
@@ -544,7 +525,7 @@ func _run() -> void:
 			effect.damage_type = SkillEffectData.DamageType.MAGICAL
 			effect.display_name = "Ожог"
 			parameters = SkillText.parameters(skill, 5, stats)
-			tests.check(parameters[0].effect_icon == preload("res://assets/battle/icons/skills/fireball.png")
+			tests.check(parameters[0].effect_icon == preload("res://assets/images/icons/skills/fireball.png")
 				and parameters[0].icon == SkillText.stat_icon(Constants.CombatStat.MAGIC)
 				and parameters[0].title == "Ожог" and parameters[0].formula == "×0.3 = 3",
 				"Magical periodic damage has its own consistent icon while the formula still identifies magic as its source")
@@ -591,28 +572,29 @@ func _run() -> void:
 			var target: BattleCombatantState = BattleCombatantState.new()
 			target.configure(target_stats, [20], 0)
 			var symbols: Dictionary[int, Texture2D] = {
-				Constants.DamageSymbol.PHYSICAL: preload("res://assets/battle/icons/rough/attack.png"),
-				Constants.DamageSymbol.MAGICAL: preload("res://assets/battle/icons/stats/magical_damage.png"),
-				Constants.DamageSymbol.POISON: preload("res://assets/battle/icons/skills/poison.png"),
-				Constants.DamageSymbol.FIRE: preload("res://assets/battle/icons/skills/fireball.png"),
-				Constants.DamageSymbol.BLEEDING: preload("res://assets/battle/icons/damage/bleeding.png"),
-				Constants.DamageSymbol.WATER: preload("res://assets/battle/icons/damage/water.png"),
-				Constants.DamageSymbol.LIGHTNING: preload("res://assets/battle/icons/skills/lightning.png"),
-				Constants.DamageSymbol.WIND: preload("res://assets/battle/icons/damage/wind.png"),
+				Constants.DamageSymbol.PHYSICAL: preload("res://assets/images/icons/rough/attack.png"),
+				Constants.DamageSymbol.MAGICAL: preload("res://assets/images/icons/stats/magical_damage.png"),
+				Constants.DamageSymbol.POISON: preload("res://assets/images/icons/skills/poison.png"),
+				Constants.DamageSymbol.FIRE: preload("res://assets/images/icons/skills/fireball.png"),
+				Constants.DamageSymbol.BLEEDING: preload("res://assets/images/icons/damage/bleeding.png"),
+				Constants.DamageSymbol.WATER: preload("res://assets/images/icons/damage/water.png"),
+				Constants.DamageSymbol.LIGHTNING: preload("res://assets/images/icons/skills/lightning.png"),
+				Constants.DamageSymbol.WIND: preload("res://assets/images/icons/damage/wind.png"),
+				Constants.DamageSymbol.ICE: preload("res://assets/images/icons/skills/ice.png"),
 			}
 			for symbol: int in symbols:
 				effect.damage_symbol = symbol as Constants.DamageSymbol
 				var parameter: Dictionary = SkillText.parameters(skill, 17, stats)[0]
 				var result: SkillEffectResult = BattleBalance.apply(skill, caster, [target], 0, 1)
 				tests.check(parameter.effect_icon == symbols[symbol]
-					and parameter.icon == preload("res://assets/battle/icons/stats/intelligence.png")
+					and parameter.icon == preload("res://assets/images/icons/stats/intelligence.png")
 					and parameter.formula == "×0.6 = 5" and result.damage == [1] and skill.price == 60,
 					"A damage symbol changes only presentation, not the intellect source, magic defense or price: " + str(symbol))
 			effect.damage_symbol = Constants.DamageSymbol.WATER
 			effect.damage_type = SkillEffectData.DamageType.PHYSICAL
 			var physical: Dictionary = SkillText.parameters(skill, 17, stats)[0]
 			tests.check(physical.effect_icon == symbols[Constants.DamageSymbol.WATER]
-				and physical.icon == preload("res://assets/battle/icons/stats/strength.png")
+				and physical.icon == preload("res://assets/images/icons/stats/strength.png")
 				and physical.formula == "×0.6 = 10"
 				and BattleBalance.apply(skill, caster, [target], 0, 1).damage == [1],
 				"The same water symbol can show a strength calculation without changing which defense applies")
@@ -626,36 +608,25 @@ func _run() -> void:
 			shield.kind = SkillEffectData.Kind.SHIELD
 			shield.target = SkillEffectData.Target.SELF
 			shield.shield_hp = 1
-			var summon: SkillEffectData = SkillEffectData.new()
-			summon.kind = SkillEffectData.Kind.SUMMON
-			summon.target = SkillEffectData.Target.SELF
 			var poison: SkillEffectData = SkillEffectData.new()
 			poison.kind = SkillEffectData.Kind.POISON
 			poison.display_name = "Яд"
 			poison.damage_multiplier = 0.3
 			poison.duration = 2
-			var pet: PetData = PetData.new()
-			pet.display_name = "Росток"
 			var skill: SkillData = SkillData.new()
-			skill.pet = pet
-			skill.description = "Росток заботится о раненых союзниках."
-			skill.effects = [shield, summon, poison]
+			skill.effects = [shield, poison]
 			var parameters: Array[Dictionary] = SkillText.parameters(skill, 5)
 			tests.check(parameters[0].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SHIELD]
 				and parameters[0].icon == null and parameters[0].formula == "1 HP"
 				and parameters[0].details.contains("остаток снимает здоровье"),
 				"The shield entry presents an HP capacity and explains that excess damage reaches health")
-			tests.check(parameters[1].effect_icon == SkillText.EFFECT_ICONS[SkillEffectData.Kind.SUMMON]
-				and parameters[1].icon == null
-				and parameters[1].details == skill.description,
-				"Summoning uses the authored pet description instead of inserting mechanical rules")
 			var text: String = SkillText.behavior(skill) + "\n" + SkillText.facts(skill, 5)
 			for technical_note: String in ["до защиты", "округлен", "гибели", "теряются", "пропадают", "Повторный призыв", "3-й формы", "бюджет", "тиков"]:
 				tests.check(not text.contains(technical_note), "Player-facing descriptions and tooltips omit technical notes: " + technical_note)
 			poison.duration = 1
-			tests.check(SkillText.parameters(skill)[2].details.ends_with("Действует 1 ход."), "A one-turn duration reads naturally")
+			tests.check(SkillText.parameters(skill)[1].details.ends_with("Действует 1 ход."), "A one-turn duration reads naturally")
 			poison.duration = 5
-			tests.check(SkillText.parameters(skill)[2].details.ends_with("Действует 5 ходов."), "A five-turn duration reads naturally")
+			tests.check(SkillText.parameters(skill)[1].details.ends_with("Действует 5 ходов."), "A five-turn duration reads naturally")
 		)
 
 		await tests.it("describes enemy skills from their actual effects", func() -> void:
@@ -670,8 +641,8 @@ func _run() -> void:
 			skill.effects = [hit, weakness]
 			var enemy: Array[Dictionary] = SkillText.parameters(skill, 9, {}, true)
 			var player: Array[Dictionary] = SkillText.parameters(skill, 9)
-			tests.check(enemy[0].details == "Наносит физический урон панде или её питомцу."
-				and enemy[1].details == "Снижает силу у панды или её питомца на 2 атаки."
+			tests.check(enemy[0].details == "Наносит физический урон панде."
+				and enemy[1].details == "Снижает силу у панды на 2 атаки."
 				and player[0].details == "Наносит физический урон одному врагу."
 				and player[1].details == "Снижает силу у одного врага на 2 атаки.",
 				"Enemy descriptions name the panda or pet as their recipient without changing the shop's player-facing wording")
@@ -685,7 +656,7 @@ func _run() -> void:
 			weakness.target = SkillEffectData.Target.SELF
 			weakness.modifier_sign = 1
 			enemy = SkillText.parameters(skill, 9, {}, true)
-			tests.check(enemy[0].details == "Наносит урон ядом панде и её питомцу каждый ход. Действует 2 хода."
+			tests.check(enemy[0].details == "Наносит урон ядом панде каждый ход. Действует 2 хода."
 				and enemy[1].details == "Повышает силу у себя на 2 атаки.",
 				"Enemy mass damage distinguishes both player-side recipients while a self buff still describes its actual owner")
 			tests.check(hit.target == SkillEffectData.Target.ALL_OPPONENTS and weakness.target == SkillEffectData.Target.SELF,

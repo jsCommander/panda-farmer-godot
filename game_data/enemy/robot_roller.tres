@@ -1,16 +1,14 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
-
+[gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://game_data/enemy/enemy_data.gd" id="data"]
-
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="skill_type"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/defeated/robot_roller.png" id="ref_defeated_texture_0"]
-[ext_resource type="PackedScene" path="res://components/rigs/rough_monster_rig.tscn" id="ref_rig_scene_1"]
-[ext_resource type="Texture2D" path="res://assets/battle/enemies/robot_roller.png" id="ref_texture_2"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/robot_roller.png" id="ref_texture_2"]
 [ext_resource type="Resource" path="res://game_data/skill/monsters/self_repair.tres" id="skill"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/anatomy/humanoid_rig.tscn" id="anatomy"]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/humanoid/robot_roller.tres" id="parts"]
+
 [resource]
 script = ExtResource("data")
 role = 2
-defeated_texture = ExtResource("ref_defeated_texture_0")
 zone_id = "robots"
 money_reward = 4
 id = "robot_roller"
@@ -22,5 +20,6 @@ magic = 1
 physical_defense = 2
 magic_defense = 0
 skills = Array[ExtResource("skill_type")]([ExtResource("skill")])
-rig_scene = ExtResource("ref_rig_scene_1")
+rig_scene = ExtResource("anatomy")
+body_parts = ExtResource("parts")
 texture = ExtResource("ref_texture_2")

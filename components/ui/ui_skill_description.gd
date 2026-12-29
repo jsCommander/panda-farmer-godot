@@ -33,9 +33,14 @@ func configure(skill: SkillData, caster_attack: int = -1, stats: Dictionary[int,
 	rarity_frame.configure(skill.rarity, known)
 	icon.material = null if known else CatalogTile.CONCEALED
 	title.text = skill.display_name
-	var summoning: bool = skill.has_pet()
+	var companion: bool = skill.has_pet()
 	description.text = ""
-	if known and (summoning or show_description):
-		description.text = skill.description
+	if known and (show_art or show_description):
+		description.text = SkillText.element_name(skill)
+		if companion or show_description:
+			description.text += " · " + skill.description
+		var hint: String = SkillText.element_hint(skill.pet.actor.skills[0] if companion else skill)
+		if not hint.is_empty():
+			description.text += (" " if companion or show_description else " · ") + hint
 	description.visible = not description.text.is_empty()
-	skill_stats.configure(null if summoning else skill, caster_attack, stats, known, enemy_skill)
+	skill_stats.configure(null if companion else skill, caster_attack, stats, known, enemy_skill)

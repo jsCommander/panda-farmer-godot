@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://components/ui/level_card/ui_level_card.gd" id="script"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/close.png" id="close"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/play.png" id="play"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/play.png" id="play"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/alert/ui_alert.tscn" id="alert"]
-[ext_resource type="Texture2D" path="res://assets/battle/icons/rough/lock.png" id="lock"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/lock.png" id="lock"]
 [ext_resource type="Theme" path="res://resources/ui_level_gate_alert_theme.tres" id="alert_theme"]
 [ext_resource type="StyleBox" path="res://resources/reward_card_style.tres" id="reward_card"]
 

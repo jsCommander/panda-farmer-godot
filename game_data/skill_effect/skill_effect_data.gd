@@ -3,7 +3,7 @@ class_name SkillEffectData extends BaseGameData
 # --- Enums ---
 
 # Числовые ID эффектов сохраняются; значение 8 не используется.
-enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, MODIFY_STAT = 9, SUMMON, ADD_STAT, CLEANSE }
+enum Kind { DAMAGE, HEAL, SHIELD, POISON, BURN, WEAKEN, FREEZE, REFLECT, MODIFY_STAT = 9, SUMMON, ADD_STAT, CLEANSE, FROST, CHARGE, VULNERABILITY, WATER_GUARD }
 enum Target { OPPONENT, ALL_OPPONENTS, SELF, DISTRIBUTED_OPPONENTS, WEAKEST_OPPONENTS, PET, ALL_ALLIES, ALLY }
 enum DamageType { PHYSICAL, MAGICAL }
 
@@ -71,7 +71,7 @@ func changes_stat() -> bool:
 
 
 func is_debuff() -> bool:
-	if is_periodic() or kind == Kind.WEAKEN:
+	if is_periodic() or kind in [Kind.WEAKEN, Kind.FROST, Kind.CHARGE, Kind.VULNERABILITY, Kind.FREEZE]:
 		return true
 	return changes_stat() and modifier_sign < 0
 

@@ -70,24 +70,31 @@ class Sprite:
 
 class EquipmentFit:
     def __init__(self) -> None:
-        self.external, self.rig = nodes(ROOT / "components/rigs/panda_rig.tscn")
+        self.external, self.rig = nodes(ROOT / "components/rigs/panda/panda_rig.tscn")
         _, zones = nodes(ROOT / "tests/game/content/fixtures/equipment_fit.tscn")
         self.zones: dict[str, list[complex]] = {}
         for name, fields in zones.items():
             if "polygon" in fields:
                 values = [float(value) for value in fields["polygon"].removeprefix("PackedVector2Array(").removesuffix(")").split(",")]
                 self.zones[name] = [complex(x, y) for x, y in zip(values[::2], values[1::2])]
-        self.face = [point for name in ("EyesBackground", "Mouth") for point in self.sprite(name).points()]
-        self.contacts = {True: self.samples("HeadSeatArea"), False: [point for point in self.samples("HandGripArea") if self.sprite("RightHand").contains(point)]}
+        # Head-local neutral pose. The face is drawn in body texture coordinates.
+        self.zoom = vector(self.rig["Motion"]["scale"]).real
+        origin = vector(self.rig["Face"]["position"])
+        body = self.sprite("Body")
+        self.face = [body.point(complex(x, y) + origin + complex(*body.image.size) / 2)
+                     for cx, cy, rx, ry in ((229, 204, 60, 61), (354, 182, 36, 47), (307, 326, 64, 31))
+                     for y in range(cy - ry, cy + ry) for x in range(cx - rx, cx + rx)
+                     if ((x-cx)/rx)**2 + ((y-cy)/ry)**2 <= 1]
+        self.contacts = {True: self.samples("HeadSeatArea"), False: self.samples("HandGripArea")}
         if not all(self.contacts.values()):
             raise ValueError("Equipment contact zones must overlap the forehead and paw")
-        self.ground = max(self.sprite(name).point(complex(0, self.sprite(name).image.height)).imag for name in ("LeftLeg", "RightLeg"))
+        self.ground = -sum(vector(self.rig[name]["position"]).imag for name in ("Hip", "Chest", "Head")) * self.zoom
 
     def sprite(self, name: str) -> Sprite:
         fields = self.rig[name]
         identity = re.fullmatch(r'ExtResource\("([^"]+)"\)', fields["texture"])[1]
         return Sprite(texture(self.external[identity]), vector(fields.get("position", "Vector2(0, 0)")),
-                      vector(fields.get("offset", "Vector2(0, 0)")))
+                      vector(fields.get("offset", "Vector2(0, 0)")), vector(fields["scale"]) * self.zoom)
 
     @staticmethod
     def inside(point: complex, polygon: list[complex]) -> bool:
@@ -107,16 +114,24 @@ class EquipmentFit:
 
     def item_sprite(self, item: Content) -> Sprite:
         head = item.value("slot") == enum("EquipmentSlotKind")["HEAD"]
-        fields = self.rig["HeadItem" if head else "HandItem"]
-        position = vector(fields.get("position", "Vector2(0, 0)"))
-        rotation = float(fields.get("rotation", "0"))
+        anchor = self.rig["HeadSeat" if head else "HandAnchor"]
+        grip = sum(self.contacts[False]) / len(self.contacts[False])
+        angle = 0 if head else math.radians(83.1)
+        rotation = angle + float(anchor.get("rotation", "0"))
+        position = vector(anchor["position"]) * self.zoom * cmath.exp(1j * angle)
         if not head:
-            anchor = self.rig["HandAnchor"]
-            rotation += float(anchor.get("rotation", "0"))
-            position = vector(anchor.get("position", "Vector2(0, 0)")) + position * cmath.exp(1j * rotation)
+            position += grip
+        scale = vector(item.fields.get("item_scale", "Vector2(1, 1)")) * self.zoom
         path = ROOT / item.asset("texture").removeprefix("res://")
+        if "hanging_grip" in item.fields:
+            offset = complex(*texture(path).size) / 2 - vector(item.fields["hanging_grip"])
+            return Sprite(texture(path), grip, offset, scale * 0.30)
+        if not head:
+            worn = texture(ROOT / item.asset("worn_texture").removeprefix("res://"))
+            return Sprite(worn, position, (166 - worn.height / 2) * 1j,
+                          scale * vector(anchor["scale"]).real, rotation)
         return Sprite(texture(path), position, vector(item.fields.get("offset", "Vector2(0, 0)")),
-                      vector(item.fields.get("item_scale", "Vector2(1, 1)")), rotation + math.radians(item.value("rotation_degrees")))
+                      scale * vector(anchor["scale"]).real, rotation + math.radians(item.value("rotation_degrees")))
 
     def measure(self, sprite: Sprite, head: bool) -> dict:
         polygon = self.zones["HeadAllowedArea" if head else "HandAllowedArea"]
@@ -139,7 +154,7 @@ class EquipmentFit:
     def report(self, sprite: Sprite, result: dict, path: Path) -> None:
         canvas = Image.new("RGBA", (600, 800), "#f2f2ed")
         origin = 300 + 410j
-        for part in [self.sprite(name) for name in ("Body", "LeftLeg", "RightLeg", "EyesBackground", "Mouth")] + [sprite, self.sprite("RightHand")]:
+        for part in [self.sprite("Body"), sprite]:
             zero = part.pixel(-origin)
             x, y = part.pixel(1 - origin) - zero, part.pixel(1j - origin) - zero
             layer = part.image.transform(canvas.size, Image.Transform.AFFINE,
@@ -161,6 +176,13 @@ class EquipmentFitTest(unittest.TestCase):
         for item in catalog("item", "item_data.gd"):
             with self.subTest(item=str(item.resource.path.relative_to(ROOT))):
                 sprite = fixture.item_sprite(item)
+                if "worn_texture" in item.fields:
+                    self.assertEqual(sprite.image.size, (512, 760))
+                    # Check the center and both exposed sections of the grip.
+                    for y in (sprite.image.height - delta for delta in (255, 166, 77)):
+                        opaque = [x for x in range(512) if sprite.image.getpixel((x, y))[3] >= 128]
+                        self.assertTrue(set(range(237, 276)).issubset(opaque), item.identity)
+                        self.assertLessEqual(len(opaque), 48, item.identity)
                 result = fixture.measure(sprite, item.value("slot") == enum("EquipmentSlotKind")["HEAD"])
                 if result["issues"]:
                     output.mkdir(parents=True, exist_ok=True)

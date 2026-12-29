@@ -6,15 +6,12 @@ enum SizeKind { ENEMY, PET, BOSS }
 
 # --- Constants ---
 
-const FRAMES: Array[Vector2] = [Vector2(220, 160), Vector2(180, 140), Vector2(760, 480)]
-const ART_SCALES: Array[float] = [1.0 / 3.0, 1.0 / 3.0, 1.0]
+const FRAMES: Array[Vector2] = [Vector2(220, 160), Vector2(154, 120), Vector2(760, 480)]
+const ART_SCALES: Array[float] = [160.0 / 368.0, 120.0 / 420.0, 1.0]
 const AURA_FRAMES: Array[Vector2] = [Vector2(260, 190), Vector2(220, 170), Vector2(600, 520)]
 const HEALTH_SCALES: Array[float] = [0.68, 0.6, 0.8]
 const SHADOW_SCALES: Array[Vector2] = [Vector2(0.7, 0.17), Vector2(0.45, 0.11), Vector2(1.8, 0.35)]
-const PLAYER_SHADOW_SCALE: Vector2 = Vector2(0.83, 0.2)
-const SHADOW_DIAMETER: float = 240.0
-const PLAYER_SHADOW_OVERLAP: float = 12.0
-const MAX_SHADOW_OVERLAP: float = 16.0
+const ESCAPE_SPEED: float = 1750.0
 const STATUS_SCALE: float = 0.68
 const OVERHEAD_GAP: float = 12.0
 const HEALTH_OFFSET: Vector2 = Vector2(0, 10)
@@ -23,12 +20,12 @@ const FLOATING_TEXT_OFFSETS: Array[Vector2] = [Vector2.ZERO, Vector2(34, -30), V
 const DAMAGE_TEXT: PackedScene = preload("res://components/ui/effects/ui_damage_text.tscn")
 const STATUS_TEXT: PackedScene = preload("res://components/ui/effects/ui_status_text.tscn")
 const SPRITE_EFFECT: PackedScene = preload("res://components/effects/sprite_effect.tscn")
-const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.png")
+const SHIELD_ICON: Texture2D = preload("res://assets/images/icons/skills/shield.png")
 
-# --- Exports ---
+# --- Signals ---
 
-@export var idle_height: float = 5.0
-@export var attack_distance: float = 0.0
+signal escaped
+signal returned_home
 
 # --- @onready ---
 
@@ -44,27 +41,35 @@ const SHIELD_ICON: Texture2D = preload("res://assets/battle/icons/skills/shield.
 # --- State ---
 
 var home_position: Vector2
-var _data: EnemyData
 var _maximum_health: int = 1
 var _impact_offset: Vector2 = Vector2(0, -120)
 var _tint: Color = Color.WHITE
-var _idle: Tween
 var _effect: Tween
-var _attack: Tween
+var _destination: Vector2 = Vector2.INF
 var _floating_text_count: int = 0
+var _is_pet: bool = false
 var _health: int = 0
 var _spawn: Tween
-var _illustrated_rig: IllustratedRig
+var _enemy_rig: BaseEnemyRig
+var _escape: Tween
+var fleeing: bool = false
+var _panda: PandaRig
 var _frame: Vector2
-var _art_scale: float = 1.0
 var _aura_frame: Vector2 = Vector2(300, 400)
-var _resting_shadow_scale: Vector2
-var _defeated_pose: bool = false
 
 # --- Lifecycle ---
 
 func _ready() -> void:
 	home_position = position
+
+# --- Handlers ---
+
+func _on_approach_changed(progress: float) -> void:
+	if _destination == Vector2.INF or fleeing:
+		return
+	position = home_position.lerp(_destination, progress)
+	if progress == 0.0:
+		returned_home.emit()
 
 # --- Public ---
 
@@ -72,26 +77,19 @@ static func boss_arrival_position(ground: Vector2) -> Vector2:
 	return ground + Vector2(0, -FRAMES[SizeKind.BOSS].y * 0.5)
 
 
-func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
+func configure(data: EnemyData, slot: int) -> void:
 	_cancel_effects()
-	_data = data
+	_panda = null
+	_is_pet = slot == Constants.BATTLE_PET_SLOT
 	_maximum_health = data.max_health
 	var size_kind: SizeKind = _size_kind(data, slot)
 	_frame = FRAMES[size_kind]
-	_art_scale = ART_SCALES[size_kind]
 	_aura_frame = AURA_FRAMES[size_kind]
-	var form_scale: float = 1.0
-	if size_kind == SizeKind.PET:
-		form_scale = Constants.PET_FORM_HEIGHTS[pet_form] / FRAMES[SizeKind.PET].y
-		_frame *= form_scale
-		_art_scale *= form_scale
-		_aura_frame *= form_scale
 	_impact_offset = Vector2(0, -_frame.y * 0.5)
 	_tint = data.tint
 	scale = Vector2.ONE
-	_resting_shadow_scale = SHADOW_SCALES[size_kind] * form_scale
-	_reset_ground_shadow()
-	_defeated_pose = false
+	shadow.color = _ground_shadow_color
+	shadow.scale = SHADOW_SCALES[size_kind]
 	health_anchor.position = HEALTH_OFFSET
 	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
 	status_effects.scale = Vector2.ONE * STATUS_SCALE
@@ -106,28 +104,21 @@ func configure(data: EnemyData, slot: int, pet_form: int = 0) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	var rig: Node2D = data.rig_scene.instantiate()
-	visual.add_child(rig)
-	visual.prepare(rig)
-	_illustrated_rig = rig as IllustratedRig
-	if _illustrated_rig != null:
-		_illustrated_rig.configure(data.texture, _frame, _art_scale)
-		_fit_illustrated_shadow(false)
+	_enemy_rig = data.rig_scene.instantiate() as BaseEnemyRig
+	visual.add_child(_enemy_rig)
+	visual.prepare(_enemy_rig)
+	_enemy_rig.approach_changed.connect(_on_approach_changed)
+	_enemy_rig.configure(data.body_parts, ART_SCALES[size_kind], _is_pet)
 	status_effects.clear()
 	show_statuses()
 	health_display.show()
 	show_health(data.max_health)
 	set_aura(data.aura)
-	if idle_height > 0.0:
-		_idle = create_tween().set_loops()
-		_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		_idle.tween_property(visual, "position:y", -idle_height, 1.0 + slot * 0.1)
-		_idle.tween_property(visual, "position:y", 0.0, 1.0 + slot * 0.1)
 
 
 func configure_player(stats: CharacterData) -> void:
 	_cancel_effects()
-	_data = null
+	_is_pet = false
 	_aura_frame = Vector2(300, 400)
 	_maximum_health = stats.max_health
 	_impact_offset = Vector2(0, -120)
@@ -138,9 +129,8 @@ func configure_player(stats: CharacterData) -> void:
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
-	_resting_shadow_scale = PLAYER_SHADOW_SCALE
-	_reset_ground_shadow()
-	_defeated_pose = false
+	shadow.color = _ground_shadow_color
+	shadow.scale = SHADOW_SCALES[SizeKind.ENEMY] / scale
 	health_anchor.position = Vector2(0, 22)
 	health_anchor.scale = Vector2.ONE
 	status_effects.scale = Vector2.ONE
@@ -149,20 +139,50 @@ func configure_player(stats: CharacterData) -> void:
 	for child: Node in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	var panda_rig: PandaRig = preload("res://components/rigs/panda_rig.tscn").instantiate() as PandaRig
-	visual.add_child(panda_rig)
-	visual.prepare(panda_rig)
-	shadow.position = panda_rig.transform * panda_rig.standing_point() - Vector2(0.0, PLAYER_SHADOW_OVERLAP)
-	_illustrated_rig = null
+	_panda = preload("res://components/rigs/panda/panda_rig.tscn").instantiate() as PandaRig
+	visual.add_child(_panda)
+	_panda.approach_changed.connect(_on_approach_changed)
+	visual.prepare(_panda)
+	_panda.position -= _panda.transform * _panda.standing_point()
+	_enemy_rig = null
 	status_effects.clear()
 	show_statuses()
 	health_display.show()
 	show_health(stats.max_health)
 	set_aura(null)
-	_idle = create_tween().set_loops()
-	_idle.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_idle.tween_property(visual, "position:y", -5.0, 0.9)
-	_idle.tween_property(visual, "position:y", 0.0, 0.9)
+
+
+func play_attack(skill: SkillData, destination: Vector2) -> void:
+	_destination = destination
+	if _destination != Vector2.INF:
+		_destination.x += -174.0 if _panda != null else 220.0
+	if _panda != null:
+		_panda.play_skill(skill)
+		await _panda.contact
+	else:
+		_enemy_rig.play_skill(skill)
+		await _enemy_rig.contact
+
+
+func return_home() -> void:
+	if fleeing:
+		return
+	var progress: float = _panda.approach_progress if _panda != null else _enemy_rig.approach_progress
+	if progress > 0.0:
+		await returned_home
+	position = home_position
+	_destination = Vector2.INF
+
+
+func cast_anchor(skill: SkillData) -> Marker2D:
+	if _panda != null:
+		return _panda.spell_anchor if skill.panda_motion() == SkillData.Motion.CAST else null
+	return _enemy_rig.spell_anchor if skill.motion == SkillData.Motion.CAST else null
+
+
+func skill_origin(skill: SkillData) -> Vector2:
+	var anchor: Marker2D = cast_anchor(skill)
+	return transform * to_local(anchor.global_position) if anchor != null else effect_position()
 
 
 func set_aura(data: AuraData) -> void:
@@ -175,24 +195,22 @@ func highlight_target(active: bool) -> void:
 
 
 func show_health(current: int) -> void:
+	var lethal: bool = current == 0 and _health > 0
 	_health = current
 	health_display.display(current, _maximum_health)
-	health_display.visible = current > 0
-	if _illustrated_rig != null:
-		_update_ground_pose(current == 0 and _data.defeated_texture != null)
+	health_display.visible = current > 0 and not _is_pet
+	if _enemy_rig != null and lethal:
+		_play_defeat()
 	if current == 0:
+		if _panda != null:
+			_panda.player.pause()
 		aura.clear()
 		status_effects.hide()
-		if _idle != null:
-			_idle.kill()
-			visual.position = Vector2.ZERO
 
 
 func show_defeated() -> void:
-	_cancel_effects()
 	show_health(0)
 	status_effects.clear()
-	show()
 
 
 func show_statuses(shield_amount: int = 0, freeze_amount: int = 0,
@@ -215,19 +233,6 @@ func show_timed_statuses(effects: Array[BattleStatusEffect]) -> void:
 
 func home_effect_position() -> Vector2:
 	return home_position + _impact_offset * scale
-
-
-func punch(duration: float) -> void:
-	if _attack != null:
-		_attack.kill()
-	_attack = create_tween()
-	if not is_zero_approx(attack_distance):
-		visual.position.x = 0.0
-		_attack.tween_property(visual, "position:x", attack_distance, duration * 0.4).set_trans(Tween.TRANS_QUAD)
-		_attack.tween_property(visual, "position:x", 0.0, duration * 0.6).set_trans(Tween.TRANS_QUAD)
-	else:
-		_attack.tween_property(visual, "rotation", 0.16, duration * 0.3)
-		_attack.tween_property(visual, "rotation", 0.0, duration * 0.7)
 
 
 func impact(text: String, color: Color, duration: float, blocked: bool = false,
@@ -270,29 +275,21 @@ func arrive(duration: float = 0.22) -> void:
 
 # --- Private ---
 
-func _update_ground_pose(defeated: bool) -> void:
-	if defeated == _defeated_pose:
+func _play_defeat() -> void:
+	fleeing = true
+	await _enemy_rig.play_fright()
+	if not fleeing:
 		return
-	_defeated_pose = defeated
-	var pose_scale: float = _data.defeated_scale if defeated else 1.0
-	_illustrated_rig.configure(_data.defeated_texture if defeated else _data.texture,
-		_frame * pose_scale, _art_scale * pose_scale)
-	_fit_illustrated_shadow(defeated)
-
-
-func _fit_illustrated_shadow(defeated: bool) -> void:
-	var footprint: Rect2 = _illustrated_rig.ground_contact(defeated)
-	var overlap: float = minf(footprint.size.y * 0.5, MAX_SHADOW_OVERLAP)
-	shadow.position = Vector2(footprint.get_center().x, footprint.end.y - overlap)
-	var width: float = footprint.size.x / SHADOW_DIAMETER
-	shadow.scale = Vector2(width, _resting_shadow_scale.y * 0.8) if defeated \
-		else Vector2(maxf(width, _resting_shadow_scale.x), _resting_shadow_scale.y)
-
-
-func _reset_ground_shadow() -> void:
-	shadow.color = _ground_shadow_color
-	shadow.position = Vector2.ZERO
-	shadow.scale = _resting_shadow_scale
+	_enemy_rig.run_away()
+	var canvas: Transform2D = get_global_transform_with_canvas()
+	var distance: float = (get_viewport_rect().end.x - canvas.origin.x) / canvas.x.length() + _frame.x * 0.65
+	_escape = create_tween()
+	_escape.tween_property(self, "position:x", position.x + distance * scale.x, distance / ESCAPE_SPEED)
+	await _escape.finished
+	hide()
+	_enemy_rig.process_mode = Node.PROCESS_MODE_DISABLED
+	fleeing = false
+	escaped.emit()
 
 
 func _show_impact_icon(icon: Texture2D, duration: float) -> void:
@@ -311,13 +308,13 @@ static func _size_kind(data: EnemyData, slot: int) -> SizeKind:
 
 
 func _cancel_effects() -> void:
+	_destination = Vector2.INF
+	if _escape != null:
+		_escape.kill()
+	fleeing = false
 	visual.reset()
-	if _idle != null:
-		_idle.kill()
 	if _effect != null:
 		_effect.kill()
-	if _attack != null:
-		_attack.kill()
 	if _spawn != null:
 		_spawn.kill()
 	status_effects.hide()
@@ -342,12 +339,14 @@ func _show_effect(point: Vector2, scene: PackedScene, data: EffectData) -> void:
 func _animate_fighter_reaction(color: Color, duration: float, hit: bool) -> void:
 	if _effect != null:
 		_effect.kill()
-	if _attack != null:
-		_attack.kill()
 	visual.rotation = 0.0
 	visual.modulate = _tint if hit else color.lightened(0.5)
 	if hit:
 		visual.play()
+		if _enemy_rig != null:
+			if _health > 0:
+				_enemy_rig.hit()
+			return
 	duration = maxf(duration, 0.12)
 	_effect = create_tween().set_parallel(true)
 	visual.scale = Vector2(1.14, 0.87)

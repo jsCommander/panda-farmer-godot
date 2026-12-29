@@ -1,0 +1,94 @@
+[gd_scene format=3]
+[ext_resource type="Resource" path="res://game_data/enemy/parts/mantle/time_library_keeper.tres" id="sample"]
+[ext_resource type="AnimationLibrary" path="res://components/rigs/enemy/bosses/keeper.tres" id="motion"]
+[ext_resource type="Script" path="res://components/rigs/enemy/enemy_slot.gd" id="slot"]
+
+[ext_resource type="Script" path="res://components/rigs/enemy/anatomy/mantle_rig.gd" id="rig"]
+[ext_resource type="PackedScene" path="res://components/rigs/enemy/enemy_eyes.tscn" id="eyes"]
+
+[node name="MantleRig" type="Node2D"]
+script = ExtResource("rig")
+preview_parts = ExtResource("sample")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {&"": ExtResource("motion")}
+
+[node name="Skeleton" type="Skeleton2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Root" type="Bone2D" parent="Skeleton"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Body" type="Bone2D" parent="Skeleton/Root"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Hand" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Scythe" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Hood" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Cloak" type="Bone2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+auto_calculate_length_and_angle = false
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="BodyArt" type="Sprite2D" parent="Skeleton/Root/Body"]
+unique_name_in_owner = true
+centered = false
+
+[node name="MouthArt" type="Sprite2D" parent="Skeleton/Root/Body/BodyArt"]
+unique_name_in_owner = true
+centered = false
+
+[node name="Eyes" parent="Skeleton/Root/Body" instance=ExtResource("eyes")]
+unique_name_in_owner = true
+
+[node name="HandArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/Hand"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/Hand")
+
+[node name="ScytheArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/Scythe"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/Scythe")
+
+[node name="HoodArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/Hood"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/Hood")
+
+[node name="CloakArt" type="Polygon2D" parent="Skeleton" node_paths=PackedStringArray("joint")]
+unique_name_in_owner = true
+skeleton = NodePath("..")
+bones = [NodePath("Root/Body"), PackedFloat32Array(), NodePath("Root/Body/Cloak"), PackedFloat32Array()]
+script = ExtResource("slot")
+joint = NodePath("../Root/Body/Cloak")
+
+[node name="CastSide" type="Node2D" parent="Skeleton/Root"]
+unique_name_in_owner = true
+scale = Vector2(-1, 1)
+
+[node name="SpellAnchor" type="Marker2D" parent="Skeleton/Root/CastSide"]
+unique_name_in_owner = true

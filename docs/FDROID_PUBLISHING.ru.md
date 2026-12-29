@@ -87,7 +87,7 @@ SDK/JDK берутся из [проектного `.env`](PROJECT_ENV.ru.md) и�
 
 ### Стартовая заставка
 
-`application/boot_splash/image` использует `assets/application/boot_splash.png`.
+`application/boot_splash/image` использует `assets/images/application/boot_splash.png`.
 Встроенная заставка показывает иллюстрацию целиком с сохранением пропорций
 до появления экрана загрузки игры. Системная заставка Android
 управляется ОС и может предшествовать ей.
@@ -95,24 +95,23 @@ SDK/JDK берутся из [проектного `.env`](PROJECT_ENV.ru.md) и�
 ### Иконки Android и F-Droid
 
 `application/config/icon` и `launcher_icons/main_192x192` используют
-`assets/application/icons/app_icon.png`. Адаптивная иконка имеет отдельные
+`assets/images/application/icons/app_icon.png`. Адаптивная иконка имеет отдельные
 `adaptive_foreground.png` и непрозрачный `adaptive_background.png` в том же каталоге.
 Весь силуэт панды на переднем слое должен помещаться в центральный безопасный
 круг диаметром 66dp с учётом масок лаунчера.
 
-Исходный рисунок `icon.svg` сохраняется. PNG готовятся из него командой
-`godot --headless --path . --script res://scripts/art/prepare_launcher_icons.gd -- --test-profile`.
-`fdroid/icon.png` и `app_icon.png` должны совпадать; силуэт остаётся целиком
-внутри круглой маски.
+Сохраните исходный рисунок `icon.svg`. Экспортируйте иконки из
+`assets/images/raw/application.kra` через Batch Exporter. После обновления
+основной иконки скопируйте `assets/images/application/icons/app_icon.png`
+в `fdroid/icon.png` без перекодирования. Файлы должны совпадать побайтно.
 
 Проверка заставки, размеров иконок, прозрачности и безопасной области:
 `python3 tests/build/launcher_icons_test.py`.
 
 ### Проверки и публикация
 
-Публикация требует успешного завершения `build_android.py`: сборщик отвечает
-за проверку APK, паблишер её не повторяет. Паблишер проверяет целостность
-каталога и ограничения GitHub. Файлы иконок
+`build_android.py` собирает и проверяет APK. Только после успешной сборки
+`publish_fd.py` проверяет целостность каталога и ограничения GitHub. Файлы иконок
 должны присутствовать в каталоге; их размеры и SHA-256 должны совпадать с индексом.
 При ошибке сборка не публикуется. Репозиторий назначения должен быть публичным
 и использовать настроенную ветку; скрипт не меняет его видимость и не выполняет force push.
