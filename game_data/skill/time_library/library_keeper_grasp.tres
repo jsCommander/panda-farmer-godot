@@ -23,6 +23,7 @@ id = "library_keeper_weaken"
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 1
 elemental_hit = true
 display_name = "Коса последней секунды"

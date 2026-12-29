@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/battle/levels/necropolis_nouns.tres" id="ref_battle_0"]
-[ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_splinter.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/necropolis_nouns.tres" id="topic"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/Necropolis.ogg" id="music"]
 
@@ -13,5 +12,4 @@ display_name = "У костяных ворот"
 description = "Знакомимся с Некрополем: кости, свечи, башни и дружелюбные призраки."
 battle = ExtResource("ref_battle_0")
 battle_music = ExtResource("music")
-reward = ExtResource("ref_reward_1")
 id = "necropolis_nouns"

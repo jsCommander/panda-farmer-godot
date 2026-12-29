@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 3
 elemental_hit = true
 ranged = true

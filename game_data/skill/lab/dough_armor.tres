@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/dough_guard.tres" id="e2"]
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 1
 elemental_hit = true
 id = "lab_dough_armor"

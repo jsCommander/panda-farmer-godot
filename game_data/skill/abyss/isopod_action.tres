@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 2
 element = 4
 id = "abyss_isopod_action"
 display_name = "Панцирный толчок"

@@ -26,10 +26,13 @@ const SHIELD_ICON: Texture2D = preload("res://assets/images/icons/skills/shield.
 
 signal escaped
 signal returned_home
+signal aimed(slot: int)
+signal chosen(slot: int)
 
 # --- @onready ---
 
 @onready var visual: HitFlash = %Visual
+@onready var aim: Button = %Aim
 @onready var health_display: HealthDisplay = %HealthDisplay
 @onready var health_anchor: Node2D = %HealthAnchor
 @onready var overhead: Node2D = %Overhead
@@ -41,6 +44,8 @@ signal returned_home
 # --- State ---
 
 var home_position: Vector2
+var _slot: int
+var _marked: bool = false
 var _maximum_health: int = 1
 var _impact_offset: Vector2 = Vector2(0, -120)
 var _tint: Color = Color.WHITE
@@ -60,9 +65,29 @@ var _aura_frame: Vector2 = Vector2(300, 400)
 # --- Lifecycle ---
 
 func _ready() -> void:
+	aim.pressed.connect(_on_chosen)
+	aim.mouse_entered.connect(_on_aimed)
+	aim.focus_entered.connect(_on_aimed)
 	home_position = position
 
+func _draw() -> void:
+	if _marked:
+		var radius: float = minf(_frame.x * 0.46, 190.0)
+		draw_set_transform(Vector2(0, -12), 0, Vector2(1, 0.32))
+		draw_circle(Vector2.ZERO, radius, Color("ffdf5438"))
+		draw_circle(Vector2.ZERO, radius, Color("412618"), false, 12, true)
+		draw_circle(Vector2.ZERO, radius, Color("ffdf54"), false, 7, true)
+
+
 # --- Handlers ---
+
+func _on_aimed() -> void:
+	aimed.emit(_slot)
+
+
+func _on_chosen() -> void:
+	chosen.emit(_slot)
+
 
 func _on_approach_changed(progress: float) -> void:
 	if _destination == Vector2.INF or fleeing:
@@ -77,6 +102,14 @@ static func boss_arrival_position(ground: Vector2) -> Vector2:
 	return ground + Vector2(0, -FRAMES[SizeKind.BOSS].y * 0.5)
 
 
+func show_target(marked: bool, selectable: bool, change: int = 0, show_zero: bool = false) -> void:
+	aim.visible = selectable
+	health_display.show_preview(change, show_zero)
+	if _marked != marked:
+		_marked = marked
+		queue_redraw()
+
+
 func configure(data: EnemyData, slot: int) -> void:
 	_cancel_effects()
 	_panda = null
@@ -84,6 +117,10 @@ func configure(data: EnemyData, slot: int) -> void:
 	_maximum_health = data.max_health
 	var size_kind: SizeKind = _size_kind(data, slot)
 	_frame = FRAMES[size_kind]
+	_slot = slot
+	aim.size = Vector2(minf(_frame.x, 330), _frame.y)
+	aim.position = -aim.size * Vector2(0.5, 1)
+	aim.accessibility_name = data.display_name
 	_aura_frame = AURA_FRAMES[size_kind]
 	_impact_offset = Vector2(0, -_frame.y * 0.5)
 	_tint = data.tint
@@ -118,6 +155,11 @@ func configure(data: EnemyData, slot: int) -> void:
 
 func configure_player(stats: CharacterData) -> void:
 	_cancel_effects()
+	_slot = Constants.BATTLE_PLAYER_SLOT
+	_frame = Vector2(280, 240)
+	aim.size = _frame
+	aim.position = Vector2(-_frame.x / 2, -_frame.y)
+	aim.accessibility_name = "Панда"
 	_is_pet = false
 	_aura_frame = Vector2(300, 400)
 	_maximum_health = stats.max_health
@@ -152,7 +194,7 @@ func configure_player(stats: CharacterData) -> void:
 	set_aura(null)
 
 
-func play_attack(skill: SkillData, destination: Vector2) -> void:
+func play_attack(skill: SkillData, destination: Vector2, speed: float = 1.0) -> void:
 	_destination = destination
 	if _destination != Vector2.INF:
 		_destination.x += -174.0 if _panda != null else 220.0
@@ -160,7 +202,7 @@ func play_attack(skill: SkillData, destination: Vector2) -> void:
 		_panda.play_skill(skill)
 		await _panda.contact
 	else:
-		_enemy_rig.play_skill(skill)
+		_enemy_rig.play_skill(skill, speed)
 		await _enemy_rig.contact
 
 
@@ -187,11 +229,6 @@ func skill_origin(skill: SkillData) -> Vector2:
 
 func set_aura(data: AuraData) -> void:
 	aura.display(data, _aura_frame)
-
-
-func highlight_target(active: bool) -> void:
-	shadow.color = Color(0.94, 0.71, 0.18, 0.8) if active else _ground_shadow_color
-	health_display.modulate = Color(1.0, 0.85, 0.32) if active else Color.WHITE
 
 
 func show_health(current: int) -> void:

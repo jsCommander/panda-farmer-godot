@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="CampaignLevelData" format=3 uid="uid://84enrcf6abjo"]
 
 [ext_resource type="Resource" path="res://game_data/battle/levels/space_boss.tres" id="ref_battle_0"]
-[ext_resource type="Resource" path="res://game_data/skill/space/orbital_pulse.tres" id="ref_reward_1"]
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/Orbit.ogg" id="music"]
 
@@ -12,5 +11,4 @@ description = "Орбитальный страж закрывает путь д�
 battle = ExtResource("ref_battle_0")
 battle_music = ExtResource("music")
 is_boss = true
-reward = ExtResource("ref_reward_1")
 id = "space_boss"

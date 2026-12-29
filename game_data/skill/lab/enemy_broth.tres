@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/lab/enemy_broth_poison.tres" id="poison"]
 [resource]
 script = ExtResource("data")
+cooldown = 2
 element = 3
 elemental_hit = true
 id = "lab_enemy_broth"

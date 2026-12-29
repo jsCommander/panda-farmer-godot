@@ -84,12 +84,12 @@ func _test_v10_migration() -> void:
 	expected.restore(legacy)
 	_check(PD.serialize() == expected.serialize() and PD.player.money == 424242
 		and PD.player.equipment_slot("hand").item_id == "rootbreaker"
-		and PD.player.skill_slot("attack").skill.id == "mage_fireball"
-		and PD.player.skill_slot("basic_attack").skill.id == "mage_spark_bolt"
+		and PD.player.skill_slot("card_1").skill.id == "mage_fireball"
+		and PD.player.weapon_attack(DR.data.items).id == "warrior_strike"
 		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD
 		and PD.campaign.last_level_id == "forest_math" and PD.campaign.encountered_enemy_ids.size() == 1,
 		"V10 migrates money, ratings, gear, skills, ordinary attack, location and codex without resetting")
-	_check(PD.player.skill_slot("tactic").skill == null
+	_check(PD.player.skill_slot("pet").skill == null
 		and PD.player.question_progress["english_basics.apple"].correct_count == 3
 		and PD.player.topic_last_practiced_at == {"english_basics": 123},
 		"V10 retains the empty pet slot, existing answer history and practice timestamps")
@@ -125,9 +125,9 @@ func _test_removed_content_migration() -> void:
 	var original: String = FileAccess.get_file_as_string(path)
 	PD._restore_saved_state()
 	_check(PD.player.equipment_slot("hand").item_id.is_empty() and PD.player.equipment_slot("head").item_id.is_empty()
-		and PD.player.skill_slot("basic_attack").skill == null and PD.player.skill_slot("tactic").skill == null
-		and PD.player.skill_slot("support").skill == null and PD.player.skill_slot("ultimate").skill == null
-		and PD.player.skill_slot("attack").skill.id == "mage_fireball",
+		and PD.player.skill_slot("basic_attack") == null and PD.player.skill_slot("pet").skill == null
+		and PD.player.skill_slot("card_2").skill == null and PD.player.skill_slot("card_3").skill == null
+		and PD.player.skill_slot("card_1").skill.id == "mage_fireball",
 		"V10 cleanup empties obsolete gear and skill assignments without replacing them or disturbing current cards")
 	_check(PD.campaign.owned_item_ids.has("rootbreaker") and not PD.campaign.owned_item_ids.has("sword")
 		and not PD.campaign.unlocked_item_ids.has("farmer_hat") and not PD.campaign.owned_skill_ids.has("mage_magic_bolt")
@@ -177,7 +177,7 @@ func _test_library_reward_migration() -> void:
 	PD._restore_saved_state()
 	var migrated: Dictionary = SD.read_progress_file(path)
 	_check(SaveMigration.is_current_save(migrated) and FileAccess.get_file_as_string(path + ".bak") == original,
-		"V12 is rewritten as V13 and the original file remains available as a backup")
+		"V12 is rewritten as V14 and the original file remains available as a backup")
 	_check(not PD.campaign.owned_item_ids.has(item_id) and not PD.campaign.is_content_unlocked(DR.item_by_id(item_id))
 		and not PD.campaign.owned_skill_ids.has(skill_id) and not PD.campaign.is_content_unlocked(DR.skill_by_id(skill_id))
 		and not PD.campaign.is_content_unlocked(DR.skill_by_id(pet_id))
@@ -185,7 +185,7 @@ func _test_library_reward_migration() -> void:
 		and not PD.player.equipment_experience.has(item_id) and not PD.player.skill_experience.has(skill_id),
 		"V13 closes previously unlocked Library rewards and removes their purchases, assignments and experience")
 	_check(PD.player.money == legacy.player.money + refund and PD.player.equipment_slot("hand").item_id == "rootbreaker"
-		and PD.player.skill_slot("attack").skill.id == "mage_fireball"
+		and PD.player.skill_slot("card_1").skill.id == "mage_fireball"
 		and PD.campaign.level_ratings["forest_nouns"] == Constants.LevelState.GOLD,
 		"V13 refunds the purchased Library gear and skill once, excluding the unbought pet and other purchases")
 	var archived: Dictionary = migrated.language_profiles.ka
@@ -195,14 +195,14 @@ func _test_library_reward_migration() -> void:
 	_check(not item_id in archived.campaign.owned_item_ids and not pet_id in archived.campaign.unlocked_skill_ids
 		and not pet_id in archived.campaign.owned_skill_ids
 		and SaveUtils.slot_assignments(archived.player.equipment_slots, "item_id").get("head") == ""
-		and SaveUtils.slot_assignments(archived.player.skill_slots, "skill_id").get("basic_attack") == ""
-		and SaveUtils.slot_assignments(archived.player.skill_slots, "skill_id").get("tactic") == ""
+		and not SaveUtils.slot_assignments(archived.player.skill_slots, "skill_id").has("basic_attack")
+		and SaveUtils.slot_assignments(archived.player.skill_slots, "skill_id").get("pet") == ""
 		and archived.player.equipment_experience.is_empty() and archived.player.skill_experience.is_empty(),
 		"V13 also resets Library rewards and their assignments and experience in the inactive course")
 	var current_file: String = FileAccess.get_file_as_string(path)
 	PD._restore_saved_state()
 	_check(FileAccess.get_file_as_string(path) == current_file and PD.player.money == legacy.player.money + refund,
-		"Reloading V13 leaves the refunded wallet intact without paying again")
+		"Reloading V14 leaves the refunded wallet intact without paying again")
 
 
 func _test_backup_boundary() -> void:
@@ -211,7 +211,7 @@ func _test_backup_boundary() -> void:
 	_write(path + ".bak", legacy)
 	var original_backup: String = FileAccess.get_file_as_string(path + ".bak")
 	PD._restore_saved_state()
-	_check(PD.player.money == 424242 and PD.player.skill_slot("attack").skill.id == "mage_fireball"
+	_check(PD.player.money == 424242 and PD.player.skill_slot("card_1").skill.id == "mage_fireball"
 		and SaveMigration.is_current_save(SD.read_progress_file(path))
 		and FileAccess.get_file_as_string(path + ".bak") == original_backup,
 		"A legacy backup recovers and migrates a missing primary without losing its original file")
@@ -316,24 +316,22 @@ func _test_current_profile() -> void:
 		if slot.slot_id == "hand":
 			slot.item_id = "grove_call"
 	for slot: Dictionary in current.player.skill_slots:
-		if slot.slot_id == "tactic":
+		if slot.slot_id == "pet":
 			slot.skill_id = "district_yard_pigeon"
-		elif slot.slot_id == "attack":
+		elif slot.slot_id == "card_1":
 			slot.skill_id = "mage_lightning"
-		elif slot.slot_id == "ultimate":
+		elif slot.slot_id == "card_3":
 			slot.skill_id = "mage_meteor_shower"
-		elif slot.slot_id == "basic_attack":
-			slot.skill_id = "warrior_root_tap"
 	_write(path, current)
 	var retired_source: String = FileAccess.get_file_as_string(path)
 	PD._restore_saved_state()
 	_check(not PD.campaign.owned_skill_ids.has("district_yard_pigeon")
 		and not PD.campaign.unlocked_skill_ids.has("district_yard_pigeon")
-		and not PD.campaign.unlocked_skill_ids.has("computer_claude") and PD.player.skill_slot("tactic").skill == null
+		and not PD.campaign.unlocked_skill_ids.has("computer_claude") and PD.player.skill_slot("pet").skill == null
 		and not PD.campaign.owned_skill_ids.has("mage_lightning") and not PD.campaign.unlocked_skill_ids.has("common_shield")
 		and not PD.campaign.owned_skill_ids.has("mage_meteor_shower") and not PD.campaign.owned_skill_ids.has("warrior_root_tap")
-		and PD.player.skill_slot("attack").skill == null and PD.player.skill_slot("ultimate").skill == null
-		and PD.player.skill_slot("basic_attack").skill == null
+		and PD.player.skill_slot("card_1").skill == null and PD.player.skill_slot("card_3").skill == null
+		and PD.player.skill_slot("basic_attack") == null
 		and PD.campaign.owned_skill_ids.has("summoner_first_helper") and PD.player.money == current.player.money,
 		"Current-format startup removes obsolete pets, ordinary attacks, skills and ultimates, including unlock-only entries, without losing current pets or money")
 	_check(PD.campaign.owned_item_ids == ["rootbreaker"] and PD.player.equipment_slot("hand").item_id.is_empty()
@@ -355,11 +353,10 @@ func _test_reassigned_skill_rewards() -> void:
 	profile.restore(_progress(SaveMigration.SAVE_VERSION))
 	profile.campaign.owned_skill_ids.erase("mage_spark_bolt")
 	profile.campaign.unlocked_skill_ids.erase("mage_spark_bolt")
-	profile.player.skill_slot("basic_attack").skill = DR.skill_by_id("warrior_strike")
 	profile.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_collapse"])
 	profile.campaign.unlocked_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_collapse", "mage_starfall"])
-	profile.player.skill_slot("attack").skill = DR.skill_by_id("warrior_armor_piercing_strike")
-	profile.player.skill_slot("ultimate").skill = DR.skill_by_id("mage_collapse")
+	profile.player.skill_slot("card_1").skill = DR.skill_by_id("warrior_armor_piercing_strike")
+	profile.player.skill_slot("card_3").skill = DR.skill_by_id("mage_collapse")
 	var question: QuestionProgress = QuestionProgress.new()
 	question.restore({"shown_count": 5, "correct_count": 3, "last_checked_at": 123})
 	profile.player.question_progress["forest_nouns.apple"] = question
@@ -368,8 +365,8 @@ func _test_reassigned_skill_rewards() -> void:
 	PD._restore_saved_state()
 	_check(PD.campaign.owned_skill_ids.has("warrior_armor_piercing_strike")
 		and PD.campaign.owned_skill_ids.has("mage_collapse")
-		and PD.player.skill_slot("attack").skill.id == "warrior_armor_piercing_strike"
-		and PD.player.skill_slot("ultimate").skill.id == "mage_collapse"
+		and PD.player.skill_slot("card_1").skill.id == "warrior_armor_piercing_strike"
+		and PD.player.skill_slot("card_3").skill.id == "mage_collapse"
 		and PD.campaign.level_ratings["space_nouns"] == Constants.LevelState.UNLOCKED
 		and PD.campaign.level_ratings["ocean_boss"] == Constants.LevelState.UNLOCKED,
 		"Existing active skills keep purchases and compatible assignments without requiring gold again")
@@ -466,15 +463,18 @@ func _progress(version: int) -> Dictionary:
 	profile.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
 	profile.campaign.owned_item_ids.append("rootbreaker")
 	profile.player.equipment_slot("hand").item_id = "rootbreaker"
-	profile.campaign.owned_skill_ids.append_array(["mage_fireball", "mage_spark_bolt"])
-	profile.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
-	profile.player.skill_slot("basic_attack").skill = DR.skill_by_id("mage_spark_bolt")
+	profile.campaign.owned_skill_ids.append("mage_fireball")
+	profile.player.skill_slot("card_1").skill = DR.skill_by_id("mage_fireball")
 	profile.campaign.last_level_id = "forest_math"
 	profile.campaign.visited_zone_ids = ["forest"]
 	profile.campaign.encountered_enemy_ids.append(DR.enemy_ids()[0])
 	profile.campaign.unlock_reward(DR.item_by_id("rootbreaker"))
 	var data: Dictionary = profile.serialize()
 	data.version = version
+	if version < 14:
+		data.player.skill_slots = [{"slot_id": "basic_attack", "skill_id": "mage_spark_bolt"},
+			{"slot_id": "attack", "skill_id": "mage_fireball"}, {"slot_id": "tactic", "skill_id": ""}]
+		data.campaign.owned_skill_ids.append("mage_spark_bolt")
 	if version == 10:
 		data.campaign.level_ratings = {"forest_nouns": 3}
 	return data

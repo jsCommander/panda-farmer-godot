@@ -29,12 +29,12 @@ func _ready() -> void:
 	SB.question_changed.connect(_on_question_changed)
 	SB.battle_changed.connect(_on_battle_changed)
 	SB.combat_started.connect(_on_combat_started)
+	SB.answer_submitted.connect(_on_answer_submitted)
 	SB.skill_presented.connect(_on_skill_presented)
 	SB.player_health_presented.connect(_on_player_health_presented)
 	SB.coin_pickup_presented.connect(_on_coin_pickup)
 	coin_flight.arrived.connect(_on_coin_arrived)
 	skill_hand.skill_requested.connect(_on_skill_requested)
-	skill_hand.skill_preview_requested.connect(_on_skill_preview_requested)
 	_refresh_wallet()
 
 
@@ -57,12 +57,8 @@ func _on_coin_arrived() -> void:
 	panda_status.flash_coins()
 
 
-func _on_skill_requested(slot: int) -> void:
-	SB.skill_use_requested.emit(slot)
-
-
-func _on_skill_preview_requested(slot: int) -> void:
-	SB.skill_preview_requested.emit(slot)
+func _on_skill_requested(slot: int, target: int) -> void:
+	SB.skill_use_requested.emit(slot, target)
 
 
 func _on_battle_started() -> void:
@@ -90,8 +86,13 @@ func _on_battle_changed(battle: BattleLevel) -> void:
 	battle_progress.set_progress(battle.waves_completed)
 
 
+func _on_answer_submitted(slot: int, correct: bool) -> void:
+	if correct:
+		skill_hand.collect_from(answers.answer_center(slot))
+
+
 func _on_combat_started(result: BattleSimulationResult) -> void:
-	skill_hand.lock(result.state.charges)
+	skill_hand.lock(result.state.light)
 
 
 func _on_skill_presented(slot: int) -> void:

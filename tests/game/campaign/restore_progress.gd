@@ -41,7 +41,7 @@ func _run() -> void:
 				tests.check(PD.campaign.level_ratings.get("forest_nouns") == Constants.LevelState.GOLD
 					and PD.campaign.last_level_id == "forest_adjectives", "Fresh process retains completion and last location")
 				var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-				tests.check(panda.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Restored map renders the purchased weapon")
+				tests.check(panda.rig.hand_item.texture == DR.item_by_id("rootbreaker").worn_texture, "Restored map renders the purchased weapon")
 			)
 
 		else:
@@ -67,8 +67,8 @@ func _run() -> void:
 					"abyss_shell", "mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]
 				saved.player.money = 1234
 				saved.player.skill_slots = [{"slot_id": "basic_attack", "skill_id": "warrior_root_tap"},
-					{"slot_id": "attack", "skill_id": "mage_fireball"}, {"slot_id": "support", "skill_id": "abyss_shell"},
-					{"slot_id": "ultimate", "skill_id": "mage_meteor_shower"}, {"slot_id": "tactic", "skill_id": ""}]
+					{"slot_id": "card_1", "skill_id": "mage_fireball"}, {"slot_id": "card_2", "skill_id": "abyss_shell"},
+					{"slot_id": "card_3", "skill_id": "mage_meteor_shower"}, {"slot_id": "pet", "skill_id": ""}]
 				saved.campaign.owned_skill_ids = collection.duplicate()
 				saved.campaign.unlocked_skill_ids = collection.duplicate()
 				saved.campaign.level_ratings = {"forest_adjectives": Constants.LevelState.GOLD}
@@ -78,26 +78,26 @@ func _run() -> void:
 				SD.enabled = false
 				PD.restore(restored)
 				var expected_collection: Array[String] = collection.duplicate()
-				for id: String in ["mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]:
+				for id: String in ["warrior_strike", "mage_arcane_shield", "mage_meteor_shower", "warrior_root_tap"]:
 					expected_collection.erase(id)
 				expected_collection.append("warrior_power_strike")
 				expected_collection.append("warrior_sweeping_strike")
 				tests.check(PD.campaign.owned_skill_ids == expected_collection and PD.player.money == 1234
-					and PD.player.skill_slot("basic_attack").skill == null
-					and PD.player.skill_slot("attack").skill == DR.skill_by_id("mage_fireball")
-					and PD.player.skill_slot("support").skill == DR.skill_by_id("abyss_shell")
-					and PD.player.skill_slot("ultimate").skill == null
-					and PD.player.skill_slot("tactic").skill == null
+					and PD.player.skill_slot("basic_attack") == null
+					and PD.player.skill_slot("card_1").skill == DR.skill_by_id("mage_fireball")
+					and PD.player.skill_slot("card_2").skill == DR.skill_by_id("abyss_shell")
+					and PD.player.skill_slot("card_3").skill == null
+					and PD.player.skill_slot("pet").skill == null
 					and PD.campaign.level_ratings["forest_adjectives"] == Constants.LevelState.GOLD,
 					"Removed rewards leave empty assignments while surviving purchases, coins and gold remain; available starters do not refill explicit empty slots")
 				await story.open_map()
-				var loadout: SkillLoadout = await story.open_skill_shop("support")
+				var loadout: SkillLoadout = await story.open_skill_shop("card_2")
 				tests.check(not loadout.skill_catalog.has_entry("mage_arcane_shield"), "The deleted support card is absent even from an old paid collection")
 				await story.select_skill(loadout, DR.skill_by_id("abyss_shell").display_name)
 				story.capture("support-shop-abyss-pressure")
 				await story.select_skill(loadout, DR.skill_by_id("common_frozen_time").display_name)
 				await story.apply_skill(loadout)
-				tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_frozen_time")
+				tests.check(PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_frozen_time")
 					and PD.player.money == 1234 and PD.campaign.owned_skill_ids == expected_collection,
 					"A surviving purchased support can still be assigned without repurchase")
 				await story.close_shop()

@@ -70,18 +70,16 @@ func _run() -> void:
 			for level: CampaignLevelData in PD.campaign.all_levels():
 				ratings[level.id] = Constants.LevelState.COMPLETED
 			story.prepare_profile(0, ratings)
-			var basic_attack: SkillData = DR.skill_by_id("library_paladin_attack")
-			PD.campaign.owned_skill_ids.append(basic_attack.id)
-			PD.player.skill_slot("basic_attack").skill = basic_attack
+			var item: ItemData = DR.item_by_id("library_scythe")
+			var basic_attack: SkillData = item.basic_attack
 			PD.player.skill_experience[basic_attack.id] = 39
 			var unused: SkillData = DR.skill_by_id("library_seal_break")
 			var unassigned: SkillData = DR.skill_by_id("library_mage_attack")
 			PD.campaign.owned_skill_ids.append(unused.id)
-			PD.campaign.owned_skill_ids.append(unassigned.id)
-			PD.player.skill_slot("attack").skill = unused
-			var item: ItemData = DR.item_by_id("library_scythe")
+			PD.player.skill_slot("card_1").skill = unused
 			PD.campaign.owned_item_ids.append(item.id)
 			PD.player.equipment_slot("hand").item_id = item.id
+
 			PD.player.equipment_experience[item.id] = 9
 			PD.player.strength = 30
 			story.refresh_player()
@@ -132,7 +130,9 @@ func _run() -> void:
 				"Winning the hall saves exactly one equipment XP across both enemy defeats and levels the item")
 			tests.check(restored_campaign.last_level_id == hall_id and not without_gold.campaign.level_ratings.has(hall_id),
 				"The shared map selection is restored with the hall result stored in the Library section")
-			tests.check(reloaded.skill_experience.get(basic_attack.id, 0) == 41 and reloaded.skill_level(basic_attack) == 2,
+			tests.check(reloaded.weapon_attack(DR.data.items) == item.basic_attack
+				and not restored_campaign.is_content_unlocked(basic_attack)
+				and reloaded.skill_experience.get(basic_attack.id, 0) == 41 and reloaded.skill_level(basic_attack) == 2,
 				"Ordinary attacks also earn experience from correct answers and level up at their own threshold")
 			tests.check(reloaded.skill_experience.get(unused.id, 0) == 0
 				and reloaded.skill_experience.get(unassigned.id, 0) == 0,
@@ -173,13 +173,13 @@ func _run() -> void:
 			PD.campaign.owned_item_ids.append(equipped.id)
 			PD.player.equipment_slot("hand").item_id = equipped.id
 			PD.player.equipment_experience[equipped.id] = 4
-			var attack: SkillData = DR.skill_by_id("library_paladin_attack")
-			PD.campaign.owned_skill_ids.append(attack.id)
-			PD.player.skill_slot("basic_attack").skill = attack
+			var attack: SkillData = equipped.basic_attack
+
 			PD.player.skill_experience[attack.id] = 25
 			var owned_before: Array[String] = PD.campaign.owned_item_ids.duplicate()
 			var owned_skills_before: Array[String] = PD.campaign.owned_skill_ids.duplicate()
 			PD.player.strength = 900
+			PD.player.magic = 900
 			PD.player.max_health = 900
 			story.refresh_player()
 			var unlocked_before: Array[String] = PD.campaign.unlocked_item_ids.duplicate()
@@ -286,7 +286,7 @@ func _run() -> void:
 			var boss_slot: int = Constants.FORM_ACTOR_SLOT
 			var form_art: Array[Texture2D] = [battle.enemy_data(boss_slot).texture]
 			await story.answer(false)
-			for turn: int in 10:
+			for turn: int in 30:
 				if battle.dialog_manager.is_open:
 					break
 				await story.answer()
@@ -360,7 +360,7 @@ func _run() -> void:
 			story.map = get_tree().current_scene as WorldMap
 			story.map_ui = story.map.map_ui
 			tests.check(PD.campaign.last_level_id == CampaignData.LIBRARY_ENTRY_ID, "The Keeper sends the panda off the island")
-			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			var loadout: SkillLoadout = await story.open_skill_shop("pet")
 			await story.frames()
 			await story.select_skill(loadout, planned.display_name)
 			if not tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled,
@@ -380,6 +380,7 @@ func _run() -> void:
 	)
 	await tests.describe("Learning history", func() -> void:
 		await tests.it("records the first mistake but not its correction and survives defeat", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(20, 12)])
 			var path: String = story.save_fixture()
 			var prepared: LearningTopic = DR.level_by_id("forest_nouns").topic
 			tests.check(prepared == DR.topic_by_id("forest_nouns"),
@@ -810,13 +811,8 @@ func _run() -> void:
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)])
-			var topic: LearningTopic = DR.level_by_id(level_id).topic
-			# Previously learned questions make the representative word problem appear first,
-			# without changing the real authored pool or the live picker's state.
-			for question: LearningQuestion in topic.questions:
-				if question.text != prompt:
-					_seed(topic, question, 3, 3, 100)
+			var topic: LearningTopic = PD.campaign.learning_topic(DR.level_by_id(level_id))
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5 * topic.questions.size())])
 			story.refresh_player()
 			await story.open_map()
 			await story.select_level(level_id)
@@ -825,6 +821,7 @@ func _run() -> void:
 				and _card_tags() == PackedStringArray(["Математика", "Счёт"]),
 				"The real map card explains the island's multiplication topic and retains its math badges")
 			await story.play_selected()
+			await _find_prompt(prompt)
 			var question: LearningQuestion = story.battle.question
 			tests.check(story.battle.question_topic() == topic and question.text == prompt
 				and question.correct_answer == product and story.battle_ui.prompt_label.text == prompt
@@ -838,42 +835,36 @@ func _run() -> void:
 					"Numeric options above twenty fit the actual answer controls")
 			tests.check(distinct.size() == 3, "The word problem offers three different numeric options")
 			story.capture("word-problem-numeric-answers")
-			await story.answer()
+			await _finish_lesson()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY,
 				"The displayed correct numeric answer is accepted through its real control")
 		)
 
-		await tests.it("shows a Russian context with English answer choices", func() -> void:
+		await tests.it("shows a Russian phrase with English answer choices", func() -> void:
 			var level_id: String = "lab_gaps"
-			var question_id: String = "lab_gaps_teacher"
-			var prompt: String = "Если во время занятия что-то пролилось, сообщи ___. Выбери того, кто ведёт урок."
+			var question_id: String = "en.word_clean_goggles_gaps"
+			var prompt: String = "чистые защитные очки"
 			for previous: CampaignLevelData in DR.data.campaign.all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)])
-			var topic: LearningTopic = DR.level_by_id(level_id).topic
-			for question: LearningQuestion in topic.questions:
-				if question.id != question_id:
-					_seed(topic, question, 3, 3, 100)
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5 * PD.campaign.learning_topic(DR.level_by_id(level_id)).questions.size())])
 			story.refresh_player()
 			await story.open_map()
 			await story.select_level(level_id)
 			tests.check(story.map_ui.level_card.learning_summary.text
-				== "Читай русские инструкции о защите, приборах и безопасном поведении. Выбирай английское слово для пропуска.",
-				"The map explains that context sentences are Russian and answer options are English")
+				== "Описывай лабораторные вещи короткими английскими сочетаниями.",
+				"The map explains the phrase translation task")
 			await story.play_selected()
+			await _find_prompt(prompt)
 			tests.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
-				and story.battle.question_topic().instruction == "Заполни пропуск английским словом",
-				"The battle displays the Russian context from a topic that explicitly requests an English word")
-			tests.check(story.battle.question.correct_answer == "teacher"
-				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == "teacher",
-				"The translated context retains the original question ID and English answer")
-			tests.check(story.battle_ui.prompt_label.get_line_count() > 1
-				and story.battle_ui.prompt_label.get_visible_line_count() == story.battle_ui.prompt_label.get_line_count(),
-				"The longer Russian context wraps without hiding any lines")
+				and story.battle.question_topic().instruction == "Переведи сочетание на английский",
+				"The battle asks for an English phrase")
+			tests.check(story.battle.question.correct_answer == "clean goggles"
+				and story.battle_ui.answers.buttons[story.battle.correct_slot].text == "clean goggles",
+				"The button shows the complete English phrase")
 			story.capture("russian-context-english-answers")
-			await story.answer()
+			await _finish_lesson()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
 				and PD.player.question_progress[question_id].correct_count == 1,
 				"The English answer is accepted through the real control and history uses the stable question ID")
@@ -881,24 +872,24 @@ func _run() -> void:
 
 		await tests.it("shows a Russian quiz prompt with English answer choices", func() -> void:
 			var level_id: String = "lab_quiz"
-			var question_id: String = "lab_quiz_radiation_protection"
-			var prompt: String = "Делают ли обычные перчатки и очки радиоактивный предмет безопасным?"
-			var answer: String = "No"
+			var question_id: String = "en.word_teacher_quiz"
+			var prompt: String = "В лаборатории пролилась неизвестная жидкость. Отойди подальше. Кому сообщить?"
+			var answer: String = "teacher"
 			for previous: CampaignLevelData in DR.data.campaign.all_levels():
 				if previous.id == level_id:
 					break
 				PD.campaign.level_ratings[previous.id] = Constants.LevelState.COMPLETED
-			story.prepare_single_wave(level_id, [StoryBattle.enemy(5)])
-			var topic: LearningTopic = DR.level_by_id(level_id).topic
-			for question: LearningQuestion in topic.questions:
-				if question.id != question_id:
-					_seed(topic, question, 3, 3, 100)
+			story.prepare_single_wave(level_id, [StoryBattle.enemy(5 * PD.campaign.learning_topic(DR.level_by_id(level_id)).questions.size())])
 			story.refresh_player()
 			await story.open_map()
 			await story.select_level(level_id)
-			tests.check(story.map_ui.level_card.learning_summary.text.ends_with("Выбирай ответ на английском."),
+			tests.check(story.map_ui.level_card.learning_summary.text.begins_with("Отвечай по-английски"),
 				"The quiz card explicitly describes English answer options")
 			await story.play_selected()
+			await _find_prompt(prompt)
+			tests.check(story.battle_ui.prompt_label.get_line_count() > 1
+				and story.battle_ui.prompt_label.get_visible_line_count() == story.battle_ui.prompt_label.get_line_count(),
+				"The longer Russian context wraps without hiding any lines")
 			tests.check(story.battle.question.id == question_id and story.battle_ui.prompt_label.text == prompt
 				and story.battle.question.correct_answer == answer,
 				"The safety quiz keeps its Russian question and stable ID with the correct English answer")
@@ -910,7 +901,7 @@ func _run() -> void:
 			tests.check(story.battle_ui.answers.buttons[story.battle.correct_slot].text == answer,
 				"The concise English safety answer appears on the real correct-answer control")
 			story.capture("russian-quiz-english-answers")
-			await story.answer()
+			await _finish_lesson()
 			tests.check(story.battle.state == Constants.BattleState.VICTORY
 				and PD.player.question_progress[question_id].correct_count == 1,
 				"The English quiz answer is accepted and records history under the original ID")
@@ -918,6 +909,19 @@ func _run() -> void:
 
 	)
 	await tests.finish()
+
+
+func _find_prompt(prompt: String) -> void:
+	for index: int in story.battle.question_pool.size():
+		if story.battle.question.text == prompt:
+			return
+		await story.answer()
+	tests.check(false, "Missing prompt in the shuffled lesson: " + prompt)
+
+
+func _finish_lesson() -> void:
+	for index: int in story.battle.question_pool.size() - story.battle.turns:
+		await story.answer()
 
 
 func _check_card_layout() -> void:

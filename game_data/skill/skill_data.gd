@@ -34,6 +34,8 @@ enum Motion { ATTACK, CAST }
 @export var pet: PetData
 ## Неназначаемый навык призыва для врагов, включая боссов.
 @export var enemy_summon: EnemySummonData
+## Сколько следующих ответов враг пропускает перед повтором этого навыка.
+@export_range(0, 30) var cooldown: int = 0
 
 @export_group("Частицы применения", "cast_")
 @export var cast_scene: PackedScene
@@ -64,12 +66,24 @@ func panda_motion() -> Motion:
 	return Motion.CAST
 
 
+func chooses_enemy() -> bool:
+	if target_rule != Constants.TargetRule.FIRST_ALIVE:
+		return false
+	var single: bool = false
+	for effect: SkillEffectData in effects:
+		if effect.target == SkillEffectData.Target.ALL_OPPONENTS:
+			return false
+		if effect.target == SkillEffectData.Target.OPPONENT:
+			single = true
+	return single
+
+
 func has_pet() -> bool:
 	return pet != null
 
 
 func is_equippable() -> bool:
-	return ordinary_attack or slot != null
+	return slot != null
 
 
 func experience_per_level() -> int:

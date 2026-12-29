@@ -3,7 +3,7 @@ extends RefCounted
 # --- Constants ---
 
 const HALL_COUNT: int = 5
-const OLD_BOSS_MIN_HEALTH: int = 100
+const OLD_BOSS_MIN_HEALTH: int = 45
 const INITIAL_HEALTH_MULTIPLIER: float = 1.25
 const HEALTH_GROWTH: float = 1.12
 const ATTACK_GROWTH: float = 1.05
@@ -23,16 +23,12 @@ static func build_zone(template: ZoneData, guardian: EnemyData, bosses: Array[Ca
 		hall.is_boss = true
 		hall.battle_music = keeper_template.battle_music
 		hall.battle = _scale_battle(source.battle, keeper_template.battle.background_texture, guardian, difficulty, false)
-		hall.enemy_health_multiplier = source.enemy_health_multiplier
-		hall.enemy_attack_multiplier = source.enemy_attack_multiplier
-		_scale_level(hall, difficulty)
 		zone.levels.append(hall)
 	var keeper: CampaignLevelData = keeper_template.duplicate()
 	var tier: int = 1 if difficulty <= 3 else (2 if difficulty <= 7 else 3)
 	keeper.topic = course.topics["%s_library_%d" % [course.id, tier]]
 	keeper.reward = reward
 	keeper.battle = _scale_battle(keeper.battle, keeper.battle.background_texture, guardian, difficulty, true)
-	_scale_level(keeper, difficulty)
 	zone.levels.append(keeper)
 	return zone
 
@@ -86,11 +82,6 @@ static func draw_bosses(zones: Array[ZoneData], course: LearningCourse, progress
 
 # --- Private ---
 
-static func _scale_level(data: CampaignLevelData, difficulty: int) -> void:
-	data.enemy_health_multiplier *= INITIAL_HEALTH_MULTIPLIER * _cycle_multiplier(HEALTH_GROWTH, difficulty)
-	data.enemy_attack_multiplier *= _cycle_multiplier(ATTACK_GROWTH, difficulty)
-
-
 static func _scale_battle(source: BattleContent, background: Texture2D,
 		guardian: EnemyData, difficulty: int, keeper: bool) -> BattleContent:
 	var battle: BattleContent = BattleContent.new()
@@ -111,8 +102,8 @@ static func _scaled_wave(source: BattleWaveData, keeper: bool, guardian: EnemyDa
 		var enemy: EnemyData = original.duplicate()
 		if not keeper and enemy.role == Constants.EnemyRole.BOSS:
 			enemy.max_health = maxi(enemy.max_health, OLD_BOSS_MIN_HEALTH)
-		enemy.strength += 2
-		enemy.magic += 2
+		enemy.strength += 1
+		enemy.magic += 1
 		enemy.physical_defense += 1
 		enemy.magic_defense += 1
 		if not keeper:
@@ -124,6 +115,12 @@ static func _scaled_wave(source: BattleWaveData, keeper: bool, guardian: EnemyDa
 	if not keeper and difficulty >= 4 and result.enemies.size() < capacity \
 			and index % (3 if difficulty < 8 else 2) == 0:
 		var reinforcement: EnemyData = guardian.duplicate()
-		reinforcement.magic += 2
+		reinforcement.magic += 1
 		result.enemies.append(reinforcement)
+	var health: float = INITIAL_HEALTH_MULTIPLIER * _cycle_multiplier(HEALTH_GROWTH, difficulty)
+	var power: float = _cycle_multiplier(ATTACK_GROWTH, difficulty)
+	for enemy: EnemyData in result.enemies:
+		enemy.max_health = roundi(enemy.max_health * health)
+		enemy.strength = roundi(enemy.strength * power)
+		enemy.magic = roundi(enemy.magic * power)
 	return result

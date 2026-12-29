@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/district_courtyard_bat.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/district/bat_swing.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "district_courtyard_bat"
@@ -11,6 +12,7 @@ rarity = 1
 archetypes = Array[int]([0, 1])
 description = "Потёртая бита с соседней коробки: мяч давно потерялся, а характер остался. Прибавляет силу обычным ударам и физическим навыкам."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 strength_bonus = 8

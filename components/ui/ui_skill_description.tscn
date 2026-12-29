@@ -1,4 +1,5 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://components/ui/ui_light_cost.gd" id="light"]
 [ext_resource type="Script" path="res://components/ui/ui_skill_description.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameters.tscn" id="parameters"]
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
@@ -24,6 +25,13 @@ theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 44
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="LightCost" type="HBoxContainer" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("light")
 
 [node name="ArtSection" type="MarginContainer" parent="Content"]
 unique_name_in_owner = true

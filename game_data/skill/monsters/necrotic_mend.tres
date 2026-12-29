@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/monsters/party_strength.tres" id="strength"]
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "necrotic_mend"
 display_name = "Подпитка тлена"

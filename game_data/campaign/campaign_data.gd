@@ -198,7 +198,7 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 		if item != null and item.slot == slot.kind and not owned_item_ids.has(slot.item_id):
 			owned_item_ids.append(slot.item_id)
 	for slot: SkillSlotData in player.skill_slots:
-		if slot.skill == null or not slot.accepts(slot.skill):
+		if slot.skill == null:
 			continue
 		unlock_reward(slot.skill)
 		if not owned_skill_ids.has(slot.skill.id):

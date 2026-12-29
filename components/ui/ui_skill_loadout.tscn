@@ -1,7 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_loadout.gd" id="script"]
-[ext_resource type="PackedScene" path="res://components/ui/ui_skill_slot_button.tscn" id="slot"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_description.tscn" id="description"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
 [ext_resource type="Theme" path="res://resources/progression_label_theme.tres" id="progression_label"]
@@ -21,12 +20,6 @@ theme_type_variation = &"CatalogSection"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
-
-[node name="OrdinaryButton" parent="SlotsSection/Slots" instance=ExtResource("slot")]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CatalogSlot"
-custom_minimum_size = Vector2(0, 124)
 
 [node name="CatalogSection" type="PanelContainer" parent="."]
 unique_name_in_owner = true
@@ -83,6 +76,7 @@ theme_override_constants/separation = 18
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SkillDescriptionContent"
+show_light_cost = true
 
 [node name="PetSkillDescription" parent="Right/SkillSection/SkillScroll/SkillContent" instance=ExtResource("description")]
 unique_name_in_owner = true

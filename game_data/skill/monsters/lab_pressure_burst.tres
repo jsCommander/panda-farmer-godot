@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 2
 elemental_hit = true
 id = "monster_lab_pressure_burst"

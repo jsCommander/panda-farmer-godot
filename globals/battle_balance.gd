@@ -85,7 +85,7 @@ static func select_target(skill: SkillData, opponents: Array[BattleCombatantStat
 				var chosen_clean: bool = opponents[chosen].status_turns(skill.preferred_unafflicted) == 0
 				if (clean and not chosen_clean) or (clean == chosen_clean and opponents[index].health > opponents[chosen].health):
 					chosen = index
-	if skill.target_rule == Constants.TargetRule.FIRST_ALIVE and not skill.ordinary_attack \
+	if skill.target_rule == Constants.TargetRule.FIRST_ALIVE \
 			and fallback >= 0 and fallback < opponents.size() and opponents[fallback].health > 0:
 		return fallback
 	return chosen
@@ -326,7 +326,10 @@ static func _take_damage(target: BattleCombatantState, raw: float, effect: Skill
 	var defense: float = target.stat_value(Constants.CombatStat.MAGIC_DEFENSE if magical else Constants.CombatStat.PHYSICAL_DEFENSE)
 	var after_defense: int = maxi(1, roundi(raw - defense))
 	if effect.kind == SkillEffectData.Kind.DAMAGE:
-		after_defense += target.status_turns(SkillEffectData.Kind.VULNERABILITY) * Constants.VENOM_DAMAGE
+		var layers: int = target.status_turns(SkillEffectData.Kind.VULNERABILITY)
+		after_defense += layers * Constants.VENOM_DAMAGE
+		if layers > 0 and not target.data is EnemyData:
+			target.consume_status(SkillEffectData.Kind.VULNERABILITY)
 	var absorbed: int = target.absorb_damage(after_defense)
 	var lost: int = mini(target.health, after_defense - absorbed)
 	target.health -= lost

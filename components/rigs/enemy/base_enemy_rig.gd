@@ -81,8 +81,8 @@ func configure(parts: BaseEnemyParts, artwork_scale: float, faces_right: bool = 
 		player.seek(_random.randf_range(0.0, player.current_animation_length), true)
 
 
-func play_skill(skill: SkillData) -> void:
-	_play(&"cast" if skill.motion == SkillData.Motion.CAST else &"attack")
+func play_skill(skill: SkillData, speed: float = 1.0) -> void:
+	_play(&"cast" if skill.motion == SkillData.Motion.CAST else &"attack", speed)
 
 
 func strike() -> void:

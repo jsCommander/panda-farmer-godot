@@ -60,7 +60,7 @@ func _on_combat_started(result: BattleSimulationResult) -> void:
 	for event: BattleSimulationResult.Event in result.events:
 		if event is BattleSimulationResult.SkillUsed:
 			var used: BattleSimulationResult.SkillUsed = event as BattleSimulationResult.SkillUsed
-			if used.source_slot == Constants.BATTLE_PLAYER_SLOT and not used.skill.ordinary_attack:
+			if used.source_slot == Constants.BATTLE_PLAYER_SLOT and used.skill.slot != null:
 				skill_activations += 1
 
 
@@ -300,7 +300,7 @@ func answer(correct: bool = true) -> void:
 
 func skill_card(slot_id: String) -> BattleSkillCard:
 	for card: BattleSkillCard in battle_ui.skill_hand.cards:
-		if battle.skill_slots[card.slot].id == slot_id:
+		if card.visible and battle.skill_slots[card.slot].id == slot_id:
 			return card
 	return null
 
@@ -319,11 +319,20 @@ func use_skill(slot_id: String) -> void:
 		return
 	var used: int = skill_activations
 	var combat_turns: int = battle.simulation.snapshot().turn_number
+	var light: int = battle.light
 	press(card)
+	check(skill_activations == used and battle.light == light, "Selecting a card only previews the effect")
+	if battle.player.aim.visible:
+		press_at(battle.skill_target_point(Constants.BATTLE_PLAYER_SLOT))
+	else:
+		for index: int in battle.enemies.size():
+			if battle.enemies[index].aim.visible:
+				press_at(battle.skill_target_point(index))
+				break
 	check(skill_activations == used + 1, "Skill card applies exactly one activation")
-	check(last_result != null and last_result.state.turn_number == combat_turns + 1
-		and battle.simulation.snapshot().turn_number == combat_turns + 1,
-		"The real skill control executes exactly one simulation action before playback finishes")
+	check(last_result != null and last_result.state.turn_number == combat_turns
+		and battle.simulation.snapshot().turn_number == combat_turns,
+		"Using a card does not advance the answer round")
 	await battle_idle()
 
 

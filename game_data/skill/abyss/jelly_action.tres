@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "abyss_jelly_action"
 display_name = "Красный купол"

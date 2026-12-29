@@ -18,7 +18,6 @@ const BUBBLE_HP: int = 25
 const VENOM_LIMIT: int = 5
 const VENOM_DAMAGE: int = 2
 enum SkillKind { ATTACK, SUPPORT, ULTIMATE, PET }
-enum SkillTrigger { CORRECT_ANSWER, CORRECT_CHARGE, MISTAKE_CHARGE, COMBO_CHARGE, PASSIVE }
 # Явные значения сохраняют ID характеристик в авторских ресурсах.
 enum CombatStat { NONE, STRENGTH, MAGIC, PHYSICAL_DEFENSE = 4, MAGIC_DEFENSE = 7 }
 enum DamageSymbol { DEFAULT, PHYSICAL, MAGICAL, POISON, FIRE, BLEEDING, WATER, LIGHTNING, WIND, ICE }
@@ -111,7 +110,8 @@ const BATTLE_PLAYER_SLOT: int = -1
 const BATTLE_PET_SLOT: int = -2
 const BATTLE_NO_SLOT: int = -3
 const MAX_STAT_MODIFIER: float = 0.5
-const MISTAKE_DAMAGE: int = 1
+const MAX_LIGHT: int = 5
+const LIGHT_COMBO_INTERVAL: int = 3
 const MAX_MONEY: int = 2_000_000_000
 const APPROACH_DURATION: float = 0.22
 const IMPACT_DURATION: float = 0.12

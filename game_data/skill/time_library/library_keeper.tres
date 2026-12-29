@@ -27,6 +27,7 @@ count = 2
 
 [resource]
 script = ExtResource("data")
+cooldown = 4
 element = 3
 elemental_hit = true
 display_name = "Взмах Хранителя"

@@ -94,9 +94,9 @@ var enemy_health: Array[int]:
 		for enemy: BattleCombatantState in _combat.enemies:
 			health.append(enemy.health)
 		return health
-var charges: Array[int]:
+var light: int:
 	get:
-		return _combat.charges.duplicate()
+		return _combat.light
 var wave_index: int:
 	get:
 		return _combat.wave_index
@@ -133,7 +133,6 @@ func _ready() -> void:
 	SB.skill_use_requested.connect(_on_skill_use_requested)
 	SB.restart_requested.connect(_on_restart_requested)
 	SB.map_requested.connect(_on_map_requested)
-	SB.skill_preview_requested.connect(_on_skill_preview_requested)
 	_authored_background_size = background.texture.get_size() * background.scale
 	var selected: CampaignLevelData = PD.selected_level() if use_campaign_selection else null
 	if selected != null and not PD.campaign.is_level_unlocked(selected.id):
@@ -188,15 +187,17 @@ func _on_answer_selected(slot: int) -> void:
 	_present_result(result)
 
 
-func _on_skill_use_requested(slot: int) -> void:
+func _on_skill_use_requested(slot: int, target: int) -> void:
 	if simulation == null or get_tree().paused or _leaving:
 		return
 	if not can_use_skill(slot):
 		return
+	if skill_slots[slot].skill.chooses_enemy() and (target < 0 or target >= enemy_health.size() or enemy_health[target] <= 0):
+		return
 	_action_type = Constants.BattleTurnType.PLAYER_SKILL
 	_opening = false
 	_skill_slot = slot
-	var result: BattleSimulationResult = simulation.execute_turn(_action_type, slot)
+	var result: BattleSimulationResult = simulation.execute_turn(_action_type, slot, target)
 	_begin_result(result)
 	Log.log_info(name, "Applying skill: %s" % skill_slots[slot].skill.id)
 	SB.combat_started.emit(result)
@@ -225,18 +226,14 @@ func _on_answer_pronunciation_finished() -> void:
 	_complete_turn_when_ready()
 
 
-func _on_skill_preview_requested(slot: int) -> void:
-	var targets: Array[int] = []
-	if simulation != null and state == Constants.BattleState.AWAITING_ANSWER:
-		targets = simulation.skill_targets(slot)
-	for index: int in enemies.size():
-		enemies[index].highlight_target(targets.has(index))
-
-
 # --- Public ---
 
 func uses_level(data: CampaignLevelData) -> bool:
 	return level_data == data and level_id == data.id and is_same(waves, level_data.battle.waves)
+
+
+func skill_target_point(target: int) -> Vector2:
+	return arena.get_global_transform_with_canvas() * _fighter(target).home_effect_position()
 
 
 func can_use_skill(slot: int) -> bool:
@@ -288,14 +285,15 @@ func _start_attempt() -> void:
 	var battle_slots: Array[SkillSlotData] = []
 	for slot: SkillSlotData in _skill_slots:
 		var battle_slot: SkillSlotData = slot.duplicate()
-		if slot.skill != null:
+		if slot.skill != null and (slot.skill.can_upgrade or slot.skill.has_pet()):
 			var level: int = PD.player.skill_level(slot.skill)
 			battle_slot.skill = slot.skill.at_level(level)
 			if _in_library:
 				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
 		battle_slots.append(battle_slot)
-	var combat: BattleSimulation = BattleSimulation.create(player_stats, battle_slots, level_data.battle.waves,
-		level_data.enemy_health_multiplier, level_data.enemy_attack_multiplier)
+	var attack: SkillData = PD.player.weapon_attack(DR.data.items)
+	var combat: BattleSimulation = BattleSimulation.create(player_stats, attack.at_level(PD.player.skill_level(attack)),
+		battle_slots, level_data.battle.waves)
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(level_data)
 	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), level_data.is_boss)
 	level_id = level_data.id
@@ -476,7 +474,6 @@ func _status_durations(kind: SkillEffectData.Kind) -> Array[int]:
 
 
 func _present_result(result: BattleSimulationResult) -> void:
-	_on_skill_preview_requested(-1)
 	_phased = false
 	for actor: BattleCombatantState in _view.enemies:
 		if actor.data is EnemyData and (actor.data as EnemyData).role == Constants.EnemyRole.BOSS:
@@ -562,7 +559,8 @@ func _present_skill(used: BattleSimulationResult.SkillUsed, changes: Array[Battl
 		cast.texture = used.skill.cast_texture if used.skill.cast_texture != null else used.skill.hit_texture
 		cast.space = arena.global_transform
 		effect_pool.show(anchor.global_position, SPELL_CAST, cast)
-	await attacker.play_attack(used.skill, _fighter(target).home_position if melee else Vector2.INF)
+	var speed: float = 2.0 if used.source_slot >= 0 and melee else 1.0
+	await attacker.play_attack(used.skill, _fighter(target).home_position if melee else Vector2.INF, speed)
 	if cast != null:
 		cast.released.emit()
 	if run_id != battle_id or _leaving:
@@ -582,7 +580,7 @@ func _present_skill(used: BattleSimulationResult.SkillUsed, changes: Array[Battl
 	_present_skill_particles(used, true)
 	for change: BattleSimulationResult.Event in changes:
 		_present_event(change)
-	await get_tree().create_timer(Constants.IMPACT_DURATION if melee else duration - flight, false).timeout
+	await get_tree().create_timer(Constants.IMPACT_DURATION / speed if melee else duration - flight, false).timeout
 	if melee and run_id == battle_id and not _leaving:
 		await attacker.return_home()
 

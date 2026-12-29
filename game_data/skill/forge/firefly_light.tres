@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "forge_firefly_light"
 display_name = "Свет горна"

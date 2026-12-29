@@ -6,4 +6,4 @@
 script = ExtResource("data")
 id = "attack"
 display_name = "Атакующий скилл"
-threshold = 3
+threshold = 2

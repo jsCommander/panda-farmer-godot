@@ -5,6 +5,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/rootbreaker.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 display_name = "Корнелом"
@@ -12,6 +13,7 @@ rarity = 0
 archetypes = Array[int]([0, 1])
 description = "Крепкая дубинка из упрямого корня. Добавляет силы, чтобы обычные удары и физические навыки били больнее."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 strength_bonus = 3

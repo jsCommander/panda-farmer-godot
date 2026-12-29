@@ -5,6 +5,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/robots_tesla_coil.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/robots/spark_bolt.tres" id="basic_attack"]
 [resource]
 script = ExtResource("1_l1kqj")
 display_name = "Катушка Теслы"
@@ -12,6 +13,7 @@ rarity = 0
 archetypes = Array[int]([3, 4])
 description = "В катушке потрескивает непослушный заводской заряд. Повышает интеллект для заклинаний."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 magic_bonus = 5

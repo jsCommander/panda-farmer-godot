@@ -57,7 +57,7 @@ static func modifier(stat: Constants.CombatStat, fraction: float, duration: int,
 	return result
 
 
-static func skill(id: String, effects: Array[SkillEffectData], slot: String = "attack") -> SkillData:
+static func skill(id: String, effects: Array[SkillEffectData], slot: String = "card_1") -> SkillData:
 	var result: SkillData = preload("res://game_data/skill/forest/heavy_root.tres").duplicate() as SkillData
 	result.id = id
 	result.display_name = id
@@ -70,7 +70,7 @@ static func skill(id: String, effects: Array[SkillEffectData], slot: String = "a
 
 
 static func shield() -> SkillData:
-	return skill("fixture_shield", [shield_effect(1, SkillEffectData.Target.SELF)], "support")
+	return skill("fixture_shield", [shield_effect(1, SkillEffectData.Target.SELF)], "card_2")
 
 
 static func pet_boost_attack(multiplier: float = 0.5, both_stats: bool = false) -> SkillData:
@@ -83,7 +83,7 @@ static func pet_boost_attack(multiplier: float = 0.5, both_stats: bool = false) 
 
 static func magic_guard() -> SkillData:
 	return skill("fixture_magic_guard", [modifier(Constants.CombatStat.MAGIC_DEFENSE, 0.4, 4, SkillEffectData.Target.SELF),
-		modifier(Constants.CombatStat.MAGIC, 0.2, 2, SkillEffectData.Target.SELF)], "support")
+		modifier(Constants.CombatStat.MAGIC, 0.2, 2, SkillEffectData.Target.SELF)], "card_2")
 
 
 static func poison_volley() -> SkillData:

@@ -3,8 +3,7 @@ class_name GameSignalBus extends BaseSignalBus
 # --- Signals ---
 
 signal answer_selected(slot: int)
-signal skill_use_requested(slot: int)
-signal skill_preview_requested(slot: int)
+signal skill_use_requested(slot: int, target: int)
 signal restart_requested
 signal battle_started
 signal battle_changed(battle: BattleLevel)
@@ -54,7 +53,6 @@ func _get_debug_signals() -> Array[Signal]:
 	return [
 		answer_selected,
 		skill_use_requested,
-		skill_preview_requested,
 		restart_requested,
 		battle_started,
 		battle_changed,

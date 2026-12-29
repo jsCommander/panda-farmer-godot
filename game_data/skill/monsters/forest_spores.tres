@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 ranged = true
 hit_scene = ExtResource("element_hit_scene")

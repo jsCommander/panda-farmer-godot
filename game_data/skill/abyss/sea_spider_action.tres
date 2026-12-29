@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 4
 id = "abyss_sea_spider_action"
 display_name = "Цепкий захват"

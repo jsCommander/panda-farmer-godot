@@ -72,7 +72,7 @@ func _run() -> void:
 			await story.start_battle(StoryBattle.training())
 			_watch_feedback()
 			await story.answer()
-			if not tests.check(_feedback.size() == 1, "A real correct answer creates one independent damage number"):
+			if not tests.check(_feedback.size() == 2, "A real correct answer creates separate hit and counter numbers"):
 				return
 			var feedback: TextSample = _feedback[0]
 			tests.check(feedback.amount.text == "−5" and story.battle.enemy_health[0] == 45,
@@ -171,26 +171,26 @@ func _run() -> void:
 			for feedback: TextSample in _feedback:
 				if feedback.amount.theme_type_variation == &"BleedingDamage":
 					bleeding = feedback
-			tests.check(_feedback.size() == 2 and bleeding != null and bleeding.amount.text == "−1"
+			tests.check(_feedback.size() == 3 and bleeding != null and bleeding.amount.text == "−1"
 				and bleeding.icon.texture == SkillText.DAMAGE_ICONS[Constants.DamageSymbol.BLEEDING]
-				and story.battle.player_health == PD.effective_stats.max_health - 2,
+				and story.battle.player_health == PD.effective_stats.max_health - 3,
 				"A later periodic tick preserves the status's authored bleeding symbol instead of guessing from its kind")
 			_release_feedback()
 			await story.until(_feedback_returned, "Reused direct and periodic damage finish independently")
 		)
 
 		await tests.it("healing is readable and restart clears feedback", func() -> void:
-			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
+			var support: SkillSlotData = PD.player.skill_slot("card_2").duplicate() as SkillSlotData
 			support.skill = DR.skill_by_id("common_heal")
 			support.threshold = 1
-			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
+			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))] = support
 			await story.start_battle(StoryBattle.training())
+			await story.answer()
 			_watch_feedback()
-			await story.answer(false)
-			await story.use_skill("support")
-			if not tests.check(_feedback.size() == 2, "A real wound followed by the heal card creates two feedback effects"):
+			await story.use_skill("card_2")
+			if not tests.check(_feedback.size() == 1, "A real wound followed by the heal card creates a single healing popup"):
 				return
-			var healing: TextSample = _feedback[1]
+			var healing: TextSample = _feedback[0]
 			tests.check(healing.node is StatusText and story.battle.player_health == PD.effective_stats.max_health and healing.amount.text == "+1" and healing.icon.visible
 				and healing.icon.texture == preload("res://assets/images/icons/skills/heal.png"),
 				"Healing displays the actual restored HP with a plus sign and healing icon")
@@ -210,20 +210,16 @@ func _run() -> void:
 		)
 
 		await tests.it("shield uses the same pool and finishes independently of its fighter", func() -> void:
-			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
+			var support: SkillSlotData = PD.player.skill_slot("card_2").duplicate() as SkillSlotData
 			support.skill = StorySkills.shield()
 			support.threshold = 1
-			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
+			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))] = support
 			await story.start_battle(StoryBattle.training())
+			await story.answer()
 			_watch_feedback()
-			await story.answer(false)
-			await story.use_skill("support")
-			tests.check(_feedback.size() == 1 and _feedback[0].node is DamageText,
-				"Applying the shield adds no bonus number or status text to the preceding wound")
-			_release_feedback()
-			await story.until(_feedback_returned, "The wound returns before the next action")
-			_feedback.clear()
-			_origins.clear()
+			await story.use_skill("card_2")
+			tests.check(_feedback.is_empty(),
+				"Applying a shield creates no extra text")
 			await story.answer(false)
 			if not tests.check(_shields.size() == 1 and _feedback.is_empty(),
 				"A fully absorbed attack shows only the shield icon, with no damage or status text"):
@@ -241,7 +237,7 @@ func _run() -> void:
 				"Only the shield icon remains active in the shared level-owned pool")
 			story.capture("shield-icon-without-text")
 			await story.answer()
-			tests.check(shield.visible and _feedback.size() == 1 and _feedback[0].node is DamageText,
+			tests.check(shield.visible and _feedback.size() == 2 and _feedback[0].node is DamageText,
 				"A subsequent real punch does not hide or cancel the independently playing shield")
 			shield._motion.play()
 			await story.until(func() -> bool: return not shield.visible, "The shield returns when its own presentation finishes")
@@ -259,14 +255,15 @@ func _run() -> void:
 			var enemy: EnemyData = StoryBattle.enemy(30)
 			enemy.skills = [StorySkills.skill("fixture_enemy_guard", [
 				StorySkills.shield_effect(8, SkillEffectData.Target.SELF)])]
+			enemy.skills[0].cooldown = 3
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 			_watch_feedback()
 			await story.answer(false)
 			tests.check(_feedback.is_empty() and story.battle.enemies[0].status_effects.is_visible_in_tree(),
 				"An enemy applying its shield shows its persistent badge without a status number")
 			await story.answer()
-			if not tests.check(_shields.size() == 1 and _feedback.is_empty() and story.battle.enemy_health[0] == 30,
-				"A fully absorbed punch on an enemy shows only the shield icon"):
+			if not tests.check(_shields.size() == 1 and _feedback.size() == 1 and _feedback[0].amount.text == "−1" and story.battle.enemy_health[0] == 30,
+				"A fully absorbed punch on an enemy shows a shield flash and the counter damage"):
 				return
 			var shield: SpriteEffect = _shields[0]
 			tests.check(shield.global_position.is_equal_approx(story.battle.enemies[0].to_global(Vector2(0, -80))),
@@ -275,13 +272,13 @@ func _run() -> void:
 			shield._motion.play()
 			await story.until(func() -> bool: return not shield.visible, "The first shield flash finishes before the next punch")
 			await story.answer()
-			if not tests.check(_shields.size() == 2 and _feedback.size() == 1,
+			if not tests.check(_shields.size() == 2 and _feedback.size() == 3,
 				"Piercing the remaining shield creates one health number and one shield flash, never an absorbed-amount popup"):
 				return
-			tests.check(story.battle.enemy_health[0] == 28 and _feedback[0].node is DamageText
-				and _feedback[0].amount.text == "−2" and not story.battle.enemies[0].status_effects.visible,
+			tests.check(story.battle.enemy_health[0] == 28 and _feedback[1].node is DamageText
+				and _feedback[1].amount.text == "−2" and not story.battle.enemies[0].status_effects.visible,
 				"Five damage spends three shield HP and displays only the two HP actually lost")
-			_feedback[0].animation.custom_step(0.27)
+			_feedback[1].animation.custom_step(0.27)
 			story.capture("enemy-shield-pierced-health-only")
 			_shields[1]._motion.play()
 			_release_feedback()
@@ -290,16 +287,16 @@ func _run() -> void:
 		)
 
 		await tests.it("freeze cancels enemy actions without a bonus popup on the panda", func() -> void:
-			var original: SkillSlotData = PD.player.skill_slot("support")
+			var original: SkillSlotData = PD.player.skill_slot("card_2")
 			var support: SkillSlotData = original.duplicate() as SkillSlotData
 			support.skill = StorySkills.skill("fixture_freeze_feedback", [
-				StorySkills.effect(SkillEffectData.Kind.FREEZE, 4)], "support")
+				StorySkills.effect(SkillEffectData.Kind.FREEZE, 4)], "card_2")
 			support.threshold = 1
 			PD.player.skill_slots[PD.player.skill_slots.find(original)] = support
 			await story.start_battle(StoryBattle.training())
-			await story.answer(false)
+			await story.answer()
 			_watch_feedback()
-			await story.use_skill("support")
+			await story.use_skill("card_2")
 			tests.check(story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FREEZE) == 4
 				and _feedback.is_empty(),
 				"Applying four cancellations does not display a misleading bonus number on the panda")
@@ -321,24 +318,24 @@ func _run() -> void:
 		)
 
 		await tests.it("restart cancels damage status and shield together", func() -> void:
-			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
+			var support: SkillSlotData = PD.player.skill_slot("card_2").duplicate() as SkillSlotData
 			support.skill = StorySkills.skill("fixture_shield_and_buff", [
 				StorySkills.shield_effect(1, SkillEffectData.Target.SELF),
-				StorySkills.modifier(Constants.CombatStat.STRENGTH, 0.2, 2, SkillEffectData.Target.SELF)], "support")
+				StorySkills.modifier(Constants.CombatStat.STRENGTH, 0.2, 2, SkillEffectData.Target.SELF)], "card_2")
 			support.threshold = 1
-			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))] = support
+			PD.player.skill_slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))] = support
 			await story.start_battle(StoryBattle.training())
 			_watch_feedback()
-			await story.answer(false)
-			await story.use_skill("support")
+			await story.answer()
+			await story.use_skill("card_2")
 			await story.answer(false)
 			await story.until(_particles_returned, "Only paused texts and the PNG remain active before the restart")
-			if not tests.check(_feedback.size() == 2 and _shields.size() == 1
-				and story.battle.effect_pool.active_count == 3,
+			if not tests.check(_feedback.size() == 3 and _shields.size() == 1
+				and story.battle.effect_pool.active_count == 4,
 				"The wound, strength buff and shield icon remain active without shield text"):
 				return
-			var damage: TextSample = _feedback[0]
-			var status: TextSample = _feedback[1]
+			var damage: TextSample = _feedback[1]
+			var status: TextSample = _feedback[2]
 			var shield: SpriteEffect = _shields[0]
 			var shield_animation: Tween = shield._motion
 			var pool: EffectPool = story.battle.effect_pool
@@ -366,8 +363,8 @@ func _run() -> void:
 			_shields.clear()
 			await story.answer()
 			await story.until(_particles_returned, "The restarted hit's particles return independently")
-			tests.check(_feedback.size() == 1 and _feedback[0].node is DamageText
-				and _feedback[0].amount.text == "−5" and pool.active_count == 1,
+			tests.check(_feedback.size() == 2 and _feedback[0].node is DamageText
+				and _feedback[0].amount.text == "−5" and pool.active_count == 2,
 				"The first real answer after restart reuses the pool with fresh damage data")
 			_release_feedback()
 			await story.until(_feedback_returned, "The restarted battle's new damage returns normally")
@@ -379,7 +376,7 @@ func _run() -> void:
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(5), StoryBattle.enemy(10)])]))
 			_watch_feedback()
 			await story.answer()
-			if not tests.check(_feedback.size() == 1, "A lethal answer still creates its damage number"):
+			if not tests.check(_feedback.size() == 2, "A lethal answer still creates its damage number"):
 				return
 			var feedback: TextSample = _feedback[0]
 			feedback.animation.custom_step(0.27)
@@ -393,7 +390,7 @@ func _run() -> void:
 
 		await tests.it("six enemies keep independent inline feedback at requested positions", func() -> void:
 			var fixture_boss_argument: bool = false
-			var original: SkillSlotData = PD.player.skill_slot("ultimate")
+			var original: SkillSlotData = PD.player.skill_slot("card_3")
 			var ultimate: SkillSlotData = original.duplicate() as SkillSlotData
 			ultimate.skill = DR.skill_by_id("warrior_blade_whirlwind")
 			ultimate.threshold = 1
@@ -411,14 +408,14 @@ func _run() -> void:
 				actor.skills = [_party_status_skill()]
 				pack.append(actor)
 			await story.start_battle(StoryBattle.level([StoryBattle.wave(pack)]))
-			await story.answer(false)
+			await story.answer()
 			for fighter: BattleFighter in story.battle.enemies:
 				if fighter.is_visible_in_tree():
 					tests.check(fighter.status_effects.visible and fighter.status_effects.statuses.size.y >= 136.0,
 						"The real enemy action displays two rows containing six buffs and debuffs")
 			await story.answer()
 			_watch_feedback()
-			await story.use_skill("ultimate")
+			await story.use_skill("card_3")
 			if not tests.check(_feedback.size() == pack.size(),
 				"The actual area-attack card displays damage for every enemy, including the rightmost and bottom slots"):
 				return
@@ -433,7 +430,7 @@ func _run() -> void:
 				var arena: Node2D = fighter.get_parent() as Node2D
 				var expected: Vector2 = arena.to_global(fighter.effect_position()) + Vector2(140, -40)
 				if damages[index].slot == 0:
-					expected += Vector2(34, -30)
+					expected += Vector2(68, 0)
 				tests.check(_feedback[index].node.global_position.is_equal_approx(expected),
 					"The scene keeps its caller's exact recipient offset and lane, without automatic repositioning")
 			# Independent samples cover the pop overshoot, readable hold and late fall.
@@ -449,7 +446,7 @@ func _run() -> void:
 
 		await tests.it("boss party keeps independent inline feedback at requested positions", func() -> void:
 			var fixture_boss_argument: bool = true
-			var original: SkillSlotData = PD.player.skill_slot("ultimate")
+			var original: SkillSlotData = PD.player.skill_slot("card_3")
 			var ultimate: SkillSlotData = original.duplicate() as SkillSlotData
 			ultimate.skill = DR.skill_by_id("warrior_blade_whirlwind")
 			ultimate.threshold = 1
@@ -467,14 +464,14 @@ func _run() -> void:
 				actor.skills = [_party_status_skill()]
 				pack.append(actor)
 			await story.start_battle(StoryBattle.level([StoryBattle.wave(pack)]))
-			await story.answer(false)
+			await story.answer()
 			for fighter: BattleFighter in story.battle.enemies:
 				if fighter.is_visible_in_tree():
 					tests.check(fighter.status_effects.visible and fighter.status_effects.statuses.size.y >= 136.0,
 						"The real enemy action displays two rows containing six buffs and debuffs")
 			await story.answer()
 			_watch_feedback()
-			await story.use_skill("ultimate")
+			await story.use_skill("card_3")
 			if not tests.check(_feedback.size() == pack.size(),
 				"The actual area-attack card displays damage for every enemy, including the rightmost and bottom slots"):
 				return
@@ -489,7 +486,7 @@ func _run() -> void:
 				var arena: Node2D = fighter.get_parent() as Node2D
 				var expected: Vector2 = arena.to_global(fighter.effect_position()) + Vector2(140, -40)
 				if damages[index].slot == 0:
-					expected += Vector2(34, -30)
+					expected += Vector2(68, 0)
 				tests.check(_feedback[index].node.global_position.is_equal_approx(expected),
 					"The scene keeps its caller's exact recipient offset and lane, without automatic repositioning")
 			# Independent samples cover the pop overshoot, readable hold and late fall.

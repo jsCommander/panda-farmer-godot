@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "library_binding"
 display_name = "Печатный лист"

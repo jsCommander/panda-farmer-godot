@@ -237,18 +237,6 @@ static func modifier_icon(effect: SkillEffectData) -> Texture2D:
 	return null
 
 
-static func trigger(rule: SkillSlotData) -> String:
-	match rule.trigger:
-		Constants.SkillTrigger.PASSIVE:
-			return "Всегда рядом"
-		Constants.SkillTrigger.CORRECT_ANSWER:
-			return "Каждый верный ответ"
-		Constants.SkillTrigger.CORRECT_CHARGE:
-			return "Заряд: %d верных ответа" % rule.threshold
-		Constants.SkillTrigger.MISTAKE_CHARGE:
-			return "Заряд: %d ошибки" % rule.threshold
-	return "Заряд: %d верных подряд" % rule.threshold
-
 # --- Private ---
 
 static func _recipient(effect: SkillEffectData, enemy_skill: bool) -> String:

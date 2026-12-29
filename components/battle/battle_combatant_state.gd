@@ -6,6 +6,7 @@ var data: CharacterData
 # Снаружи — только чтение; эффекты меняются через методы этого объекта.
 var statuses: Dictionary[int, BattleStatusEffect] = {}
 var pet: BattleCombatantState
+var ready_turn: Dictionary[SkillData, int] = {}
 var _health: Array[int] = [0]
 var _slot: int = 0
 var _next_status_id: int = 0
@@ -24,6 +25,7 @@ func configure(stats: CharacterData, health_pool: Array[int], slot: int) -> void
 	data = stats
 	_health = health_pool
 	_slot = slot
+	ready_turn.clear()
 	statuses.clear()
 	pet = null
 	_recalculate_effective_stats()
@@ -244,6 +246,7 @@ func snapshot() -> BattleCombatantState:
 
 func apply_snapshot(source: BattleCombatantState) -> void:
 	data = source.data
+	ready_turn = source.ready_turn.duplicate()
 	health = source.health
 	statuses = source.snapshot_statuses()
 	_effective_stats = source._effective_stats.duplicate()

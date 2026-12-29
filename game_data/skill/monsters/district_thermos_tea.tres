@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "monster_district_thermos_tea"
 display_name = "Чай из термоса"

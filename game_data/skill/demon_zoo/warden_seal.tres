@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/warden_burn.tres" id="e1"]
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 0
 elemental_hit = true
 id = "demon_zoo_warden_seal"

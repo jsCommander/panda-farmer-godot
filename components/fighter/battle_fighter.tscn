@@ -35,3 +35,10 @@ position = Vector2(0, 22)
 
 [node name="HealthDisplay" parent="HealthAnchor" instance=ExtResource("2")]
 unique_name_in_owner = true
+
+[node name="Aim" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+flat = true

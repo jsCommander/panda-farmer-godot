@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "dunes_wanderer_mirage"
 display_name = "Песчаный мираж"

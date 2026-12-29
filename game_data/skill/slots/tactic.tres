@@ -6,5 +6,4 @@
 script = ExtResource("data")
 id = "tactic"
 kind = 3
-trigger = 4
 display_name = "Питомец"

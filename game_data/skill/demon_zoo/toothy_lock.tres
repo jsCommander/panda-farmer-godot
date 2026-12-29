@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/lock_reflect.tres" id="e1"]
 [resource]
 script = ExtResource("data")
+cooldown = 2
 element = 3
 elemental_hit = true
 id = "demon_zoo_toothy_lock"

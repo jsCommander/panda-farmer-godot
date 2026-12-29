@@ -41,7 +41,7 @@ func _run() -> void:
 			var skill: SkillData = load("res://game_data/skill/forest/heavy_root.tres")
 			var saved: Dictionary = {"version": SaveMigration.SAVE_VERSION, "learning_language": "en", "language_profiles": {},
 				"player": {"money": 123, "equipment_slots": [
-				{"slot_id": "hand", "item_id": "rootbreaker"}], "skill_slots": [{"slot_id": "attack", "skill_id": skill.id}]},
+				{"slot_id": "hand", "item_id": "rootbreaker"}], "skill_slots": [{"slot_id": "card_1", "skill_id": skill.id}]},
 				"campaign": {"id": "учёба", "owned_item_ids": ["rootbreaker"], "level_ratings": {"forest_nouns": 2}}}
 			var original: Dictionary = saved.duplicate(true)
 			var migrated: Dictionary = SaveMigration.migrate_save(saved, player, CampaignData.new(), {skill.id: skill}, {item.id: item}, [])
@@ -50,17 +50,43 @@ func _run() -> void:
 			tests.check(saved == original, "Returned current save owns its nested state independently")
 		)
 
+		await tests.it("migrates weapon and card assignments for both V13 courses", func() -> void:
+			var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
+			var player: PlayerData = DR.data.player
+			var profile: Dictionary = {"player": {"skill_slots": [
+				{"slot_id": "basic_attack", "skill_id": "library_mage_attack"},
+				{"slot_id": "fourth", "skill_id": "mage_fireball"},
+				{"slot_id": "tactic", "skill_id": "summoner_first_helper"},
+				{"slot_id": "support", "skill_id": ""},
+				{"slot_id": "ultimate", "skill_id": "warrior_sweeping_strike"},
+				{"slot_id": "attack", "skill_id": "warrior_power_strike"}],
+				"skill_experience": {"library_mage_attack": 41}},
+				"campaign": {"owned_skill_ids": ["library_mage_attack", "mage_fireball"]}}
+			var source: Dictionary = profile.duplicate(true)
+			source.merge({"version": 13.0, "learning_language": "en", "language_profiles": {"de": profile}})
+			source.player.skill_slots[2].skill_id = ""
+			var result: Dictionary = SaveMigration.migrate_save(source, player, CampaignData.new(), DR.data.skills, DR.data.items, [])
+			for course: Dictionary in [result, result.language_profiles.de]:
+				tests.check(SaveUtils.slot_assignments(course.player.skill_slots, "skill_id") == {
+					"card_1": "warrior_power_strike", "card_2": "", "card_3": "warrior_sweeping_strike",
+					"card_4": "mage_fireball", "pet": "" if is_same(course, result) else "summoner_first_helper"},
+					"Each language keeps its own assignments by ID, including empty slots")
+				tests.check(course.campaign.owned_skill_ids == ["mage_fireball"]
+					and course.player.skill_experience.library_mage_attack == 41,
+					"Weapon experience survives removal of standalone attack ownership")
+		)
+
 		await tests.it("removes absent pets and skills from all supported save versions", func() -> void:
 			var player: PlayerData = load("res://game_data/player/player.tres")
 			var current: SkillData = SkillData.new()
 			current.id = "current_pet"
-			current.slot = player.skill_slot("tactic")
+			current.slot = player.skill_slot("pet")
 			current.pet = PetData.new()
 			var attack: SkillData = SkillData.new()
 			attack.id = "current_attack"
-			attack.slot = player.skill_slot("attack")
+			attack.slot = player.skill_slot("card_1")
 			var skills: Dictionary[String, SkillData] = {current.id: current, attack.id: attack}
-			for version: int in [10, 11, SaveMigration.LANGUAGE_PROFILES_VERSION, SaveMigration.SAVE_VERSION]:
+			for version: int in [10, 11, SaveMigration.LANGUAGE_PROFILES_VERSION, 13, SaveMigration.SAVE_VERSION]:
 				var source: Dictionary = {"version": version, "player": {"money": 321, "skill_slots": [
 					{"slot_id": "tactic", "skill_id": "retired_pet"}, {"slot_id": "attack", "skill_id": attack.id},
 					{"slot_id": "basic_attack", "skill_id": "retired_attack"}, {"slot_id": "ultimate", "skill_id": "retired_ultimate"}],
@@ -70,6 +96,9 @@ func _run() -> void:
 					"unlocked_skill_ids": ["retired_pet", "retired_unbought_skill", "retired_attack", "retired_ultimate", current.id, attack.id],
 					"visited_zone_ids": ["forest"], "last_level_id": "forest_verbs"}}
 				var before: Dictionary = source.duplicate(true)
+				if version == SaveMigration.SAVE_VERSION:
+					source.player.skill_slots = [{"slot_id": "pet", "skill_id": "retired_pet"},
+						{"slot_id": "card_1", "skill_id": attack.id}, {"slot_id": "card_3", "skill_id": "retired_ultimate"}]
 				if version >= SaveMigration.LANGUAGE_PROFILES_VERSION:
 					source.learning_language = "en"
 					source.language_profiles = {}
@@ -78,7 +107,7 @@ func _run() -> void:
 				tests.check(migrated.campaign.owned_skill_ids == [current.id, attack.id]
 					and migrated.campaign.unlocked_skill_ids == [current.id, attack.id]
 					and SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id") == {
-						"tactic": "", "attack": attack.id, "basic_attack": "", "ultimate": ""},
+						"pet": "", "card_1": attack.id, "card_3": ""},
 					"V%d drops absent owned, unlocked-only and equipped pets and skills while keeping current content" % version)
 				tests.check(migrated.player.money == 321 and migrated.player.question_progress == before.player.question_progress
 					and migrated.player.topic_last_practiced_at == before.player.topic_last_practiced_at
@@ -245,12 +274,13 @@ func _run() -> void:
 			campaign.owned_skill_ids = ["lab_caustic_splash"]
 			var saved: Dictionary = {"money": 456, "equipment_slots": [
 				{"slot_id": "head", "item_id": ""}, {"slot_id": "hand", "item_id": "lab_sample_tongs"}], "skill_slots": [
-				{"slot_id": "basic_attack", "skill_id": ""}, {"slot_id": "attack", "skill_id": "lab_caustic_splash"},
-				{"slot_id": "support", "skill_id": ""}, {"slot_id": "ultimate", "skill_id": ""},
-				{"slot_id": "tactic", "skill_id": ""}], "question_progress": {}, "topic_last_practiced_at": {}}
+				{"slot_id": "card_1", "skill_id": "lab_caustic_splash"},
+				{"slot_id": "card_2", "skill_id": ""}, {"slot_id": "card_3", "skill_id": ""},
+				{"slot_id": "card_4", "skill_id": ""},
+				{"slot_id": "pet", "skill_id": ""}], "question_progress": {}, "topic_last_practiced_at": {}}
 			player.restore(saved, campaign, {item.id: item}, {skill.id: skill})
 			tests.check(player.money == 456 and player.equipment_slot("hand").item_id == "lab_sample_tongs"
-				and player.skill_slot("attack").skill == skill and skill.rarity == Constants.Rarity.EPIC
+				and player.skill_slot("card_1").skill == skill and skill.rarity == Constants.Rarity.EPIC
 				and item.rarity == Constants.Rarity.EPIC,
 				"A save without rarity metadata retains paid equipment and skill assignments with rarity from authored content")
 			tests.check(player.serialize() == saved and campaign.owned_item_ids == ["lab_sample_tongs"]
@@ -328,16 +358,16 @@ func _run() -> void:
 			var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(migrated.player.skill_slots, "skill_id")
 			tests.check(migrated.player.equipment_slots == [{"slot_id": "hand", "item_id": "rootbreaker"},
 				{"slot_id": "head", "item_id": ""}] and assignments == {
-				"attack": skill.id, "basic_attack": "", "tactic": "", "support": ""},
+				"card_1": skill.id, "pet": "", "card_2": ""},
 				"Removed equipment and cards leave explicitly empty slots without replacements")
 			var campaign: CampaignData = CampaignData.new()
 			campaign.owned_skill_ids = [skill.id]
 			campaign.owned_item_ids = [item.id]
 			var player: PlayerData = template.create_state()
 			player.restore(migrated.player, campaign, items, skills)
-			tests.check(player.equipment_slot("head").item_id.is_empty() and player.skill_slot("basic_attack").skill == null
-				and player.skill_slot("tactic").skill == null and player.skill_slot("support").skill == null
-				and player.skill_slot("attack").skill == skill and player.equipment_slot("hand").item_id == item.id,
+			tests.check(player.equipment_slot("head").item_id.is_empty() and player.skill_slot("basic_attack") == null
+				and player.skill_slot("pet").skill == null and player.skill_slot("card_2").skill == null
+				and player.skill_slot("card_1").skill == skill and player.equipment_slot("hand").item_id == item.id,
 				"Restoration does not refill removed assignments with starter cards or disturb compatible live equipment")
 			tests.check(migrated.player.money == 876 and migrated.player.question_progress == original.player.question_progress
 				and migrated.player.topic_last_practiced_at == original.player.topic_last_practiced_at
@@ -495,23 +525,23 @@ func _run() -> void:
 			campaign.zones = [zone]
 			var player: PlayerData = template.create_state()
 			campaign.restore({"owned_skill_ids": [owned.id, owned_attack.id]}, {}, skills, player, [])
-			player.restore({"money": 321, "skill_slots": [{"slot_id": "ultimate", "skill_id": owned.id},
-				{"slot_id": "attack", "skill_id": owned_attack.id}]}, campaign, {}, skills)
-			tests.check(player.skill_slot("ultimate").skill == owned and player.skill_slot("attack").skill == owned_attack
+			player.restore({"money": 321, "skill_slots": [{"slot_id": "card_3", "skill_id": owned.id},
+				{"slot_id": "card_1", "skill_id": owned_attack.id}]}, campaign, {}, skills)
+			tests.check(player.skill_slot("card_3").skill == owned and player.skill_slot("card_1").skill == owned_attack
 				and campaign.owned_skill_ids.has(owned.id) and campaign.owned_skill_ids.has(owned_attack.id)
 				and campaign.owned_skill_ids.has(starter.id) and campaign.is_content_unlocked(starter)
 				and campaign.owned_skill_ids.has(starter_attack.id) and campaign.is_content_unlocked(starter_attack)
 				and player.money == 321,
 				"Paid attack and ultimate remain equipped and owned; both starters become available without spending or changing the wallet")
-			player.restore({"skill_slots": [{"slot_id": "ultimate", "skill_id": ""},
-				{"slot_id": "attack", "skill_id": ""}]}, campaign, {}, skills)
-			tests.check(player.skill_slot("ultimate").skill == null and player.skill_slot("attack").skill == null
+			player.restore({"skill_slots": [{"slot_id": "card_3", "skill_id": ""},
+				{"slot_id": "card_1", "skill_id": ""}]}, campaign, {}, skills)
+			tests.check(player.skill_slot("card_3").skill == null and player.skill_slot("card_1").skill == null
 				and campaign.owned_skill_ids.has(starter.id) and campaign.owned_skill_ids.has(starter_attack.id),
 				"Explicit saved empty attack and ultimate slots stay empty even though the starters are available")
 			var saved: Dictionary = player.serialize()
 			var restored: PlayerData = template.create_state()
 			restored.restore(saved, campaign, {}, skills)
-			tests.check(restored.skill_slot("ultimate").skill == null and restored.skill_slot("attack").skill == null
+			tests.check(restored.skill_slot("card_3").skill == null and restored.skill_slot("card_1").skill == null
 				and restored.money == 321 and campaign.owned_skill_ids.has(owned.id)
 				and campaign.owned_skill_ids.has(owned_attack.id),
 				"A save round trip preserves empty assignments, previous purchases and wallet instead of reequipping starters")
@@ -536,7 +566,7 @@ func _run() -> void:
 			var saved: Dictionary = SaveMigration.migrate_save(source, template, campaign, skills, {}, [])
 			var player: PlayerData = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == companion and player.skill_slot("attack").skill == null
+			tests.check(player.skill_slot("pet").skill == companion and player.skill_slot("card_1").skill == null
 				and campaign.owned_skill_ids.has(fireball.id),
 				"A saved companion moves from attack to the unspecified pet slot without auto-equipping another owned attack")
 			tests.check(player.money == 876 and player.question_progress["en.apple"].serialize() == {
@@ -549,22 +579,22 @@ func _run() -> void:
 			var restored: PlayerData = template.create_state()
 			restored.restore(round_trip, campaign, {}, skills)
 			tests.check(restored.serialize() == round_trip, "A relocated companion stays in the pet slot after another save round trip")
-			saved.player.skill_slots.append({"slot_id": "tactic", "skill_id": "summoner_first_helper"})
+			saved.player.skill_slots.append({"slot_id": "pet", "skill_id": "summoner_first_helper"})
 			player = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == companion and player.skill_slot("attack").skill == null
+			tests.check(player.skill_slot("pet").skill == companion and player.skill_slot("card_1").skill == null
 				and campaign.owned_skill_ids.has(companion.id),
 				"An explicit compatible pet assignment survives without occupying attack")
 			saved.player.skill_slots[1].skill_id = ""
 			player = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == null and campaign.owned_skill_ids.has(companion.id),
+			tests.check(player.skill_slot("pet").skill == null and campaign.owned_skill_ids.has(companion.id),
 				"An explicitly empty pet slot remains empty without losing the purchased companion")
 			saved.player.skill_slots.resize(1)
 			campaign.owned_skill_ids = [fireball.id, shield.id]
 			player = template.create_state()
 			player.restore(saved.player, campaign, {}, skills)
-			tests.check(player.skill_slot("tactic").skill == null and not player.is_skill_equipped(companion.id),
+			tests.check(player.skill_slot("pet").skill == null and not player.is_skill_equipped(companion.id),
 				"A saved companion cannot be relocated or granted without ownership")
 			tests.check(source == original and template.serialize() == original_template,
 				"Restoration never rewrites the input save or shared player template")
@@ -619,7 +649,7 @@ func _run() -> void:
 			invalid.player.money = -1
 			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, []).error.is_empty(), "A corrupt wallet cannot replace progress through import")
 			invalid = source.duplicate(true)
-			invalid.player.skill_slots = [{"slot_id": "attack", "skill_id": ""}, {"slot_id": "attack", "skill_id": ""}]
+			invalid.player.skill_slots = [{"slot_id": "card_1", "skill_id": ""}, {"slot_id": "card_1", "skill_id": ""}]
 			tests.check(not SaveUtils.prepare_import(invalid, player, campaign, {}, {}, []).error.is_empty(), "Duplicate slot assignments are rejected at the import boundary")
 			invalid = source.duplicate(true)
 			invalid.campaign.id = "another_campaign"
@@ -666,8 +696,8 @@ func _run() -> void:
 			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, [], courses).error.is_empty(),
 				"A corrupt inactive slot cannot silently replace the player's multi-language save")
 			corrupt = migrated.duplicate(true)
-			corrupt.language_profiles.ka.player.skill_slots = [{"slot_id": "attack", "skill_id": ""},
-				{"slot_id": "attack", "skill_id": ""}]
+			corrupt.language_profiles.ka.player.skill_slots = [{"slot_id": "card_1", "skill_id": ""},
+				{"slot_id": "card_1", "skill_id": ""}]
 			tests.check(not SaveUtils.prepare_import(corrupt, player, campaign, {}, {}, [], courses).error.is_empty(),
 				"An inactive slot is validated before reconciliation can hide duplicate assignments")
 			corrupt = migrated.duplicate(true)

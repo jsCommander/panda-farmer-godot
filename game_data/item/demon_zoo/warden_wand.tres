@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/demon_zoo_warden_wand.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/demon_zoo/abyss_seal.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_warden_wand"
@@ -11,6 +12,7 @@ description = "Рогатый жезл с красным кристаллом. �
 rarity = 3
 archetypes = Array[int]([3, 4])
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 magic_bonus = 13

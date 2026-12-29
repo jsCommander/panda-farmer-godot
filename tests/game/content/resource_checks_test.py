@@ -236,8 +236,9 @@ class ResourceChecksTest(unittest.TestCase):
                              f"{path}: course needs one font Resource for answer text")
             bindings = re.findall(r'"([^"\n]+)": (ExtResource|SubResource)\("([^"\n]+)"\)', path.read_text(encoding="utf-8"))
             bound: set[str] = set()
+            expected = set(slots) | {f"{identity}_library_{tier}" for tier in range(1, 4)}
             for slot, kind, reference in bindings:
-                self.assertIn(slot, slots, f"{path}: unknown campaign lesson slot {slot}")
+                self.assertIn(slot, expected, f"{path}: unknown lesson slot {slot}")
                 self.assertNotIn(slot, bound, f"{path}: repeated lesson binding {slot}")
                 bound.add(slot)
                 topic_resource, topic = resource.resolve((kind, reference))
@@ -259,7 +260,7 @@ class ResourceChecksTest(unittest.TestCase):
                             question = topic_resource.resolve(question_reference)[1]
                             self.assertNotIn("английск", json.loads(question["text"]).lower(),
                                              f"{path}: {slot} still asks for an English word")
-            self.assertEqual(bound, set(slots), f"{path}: every island needs all lessons and complete boss review")
+            self.assertEqual(bound, expected, f"{path}: each course needs all island and Library lessons")
         self.assertIn("en", course_ids, "Existing saves need the original English course")
         self.assertIn("ka", course_ids, "The Georgian course must be available")
 

@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 1
 elemental_hit = true
 id = "district_manhole_guard"

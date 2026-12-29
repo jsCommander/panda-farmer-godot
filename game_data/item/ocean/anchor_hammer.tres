@@ -5,6 +5,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/ocean_anchor_hammer.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_splinter.tres" id="basic_attack"]
 [resource]
 script = ExtResource("1_excyt")
 display_name = "Якорный молот"
@@ -12,6 +13,7 @@ rarity = 0
 archetypes = Array[int]([0, 1])
 description = "Якорь сменил профессию и теперь работает молотом. Увеличивает силу, помогая пробивать панцири физическими ударами."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 id = "ocean_anchor_hammer"

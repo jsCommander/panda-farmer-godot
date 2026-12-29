@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/lab_coil_probe.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/space/orbital_pulse.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "lab_coil_probe"
@@ -11,6 +12,7 @@ rarity = 3
 archetypes = Array[int]([3, 4])
 description = "Медная катушка собирает фантастическую энергию опытов. Оружие для магической сборки."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 magic_bonus = 12

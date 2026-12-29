@@ -6,6 +6,5 @@
 script = ExtResource("data")
 id = "support"
 kind = 1
-trigger = 2
 display_name = "Поддержка"
-threshold = 3
+threshold = 2

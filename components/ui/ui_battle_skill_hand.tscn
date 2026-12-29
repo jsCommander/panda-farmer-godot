@@ -18,19 +18,29 @@ offset_bottom = 248.0
 rotation = -0.122173
 scale = Vector2(0.84, 0.84)
 
-[node name="UltimateCard" parent="." instance=ExtResource("card")]
-unique_name_in_owner = true
-offset_left = 163.0
-offset_top = 14.0
-offset_right = 319.0
-offset_bottom = 234.0
-scale = Vector2(0.84, 0.84)
-
 [node name="SupportCard" parent="." instance=ExtResource("card")]
 unique_name_in_owner = true
-offset_left = 316.0
+offset_left = 111.0
+offset_top = 14.0
+offset_right = 267.0
+offset_bottom = 234.0
+rotation = -0.040724
+scale = Vector2(0.84, 0.84)
+
+[node name="UltimateCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+offset_left = 212.0
+offset_top = 14.0
+offset_right = 368.0
+offset_bottom = 234.0
+rotation = 0.040724
+scale = Vector2(0.84, 0.84)
+
+[node name="FourthCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+offset_left = 313.0
 offset_top = 28.0
-offset_right = 472.0
+offset_right = 469.0
 offset_bottom = 248.0
 rotation = 0.122173
 scale = Vector2(0.84, 0.84)

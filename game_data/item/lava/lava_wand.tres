@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/lava_lava_wand.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/lava/ember_shower.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "lava_lava_wand"
@@ -11,6 +12,7 @@ rarity = 2
 archetypes = Array[int]([3, 4])
 description = "В каменном навершии застыла капля магмы. Жезл повышает интеллект, усиливая заклинания и ожоги."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 magic_bonus = 9

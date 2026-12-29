@@ -10,4 +10,4 @@ id = "time_library"
 display_name = "Разрушенная библиотека времени"
 levels = Array[ExtResource("level")]([ExtResource("keeper")])
 equipment_reward_ids = Array[String](["library_cowl", "library_crown", "library_scythe", "library_staff"])
-skill_reward_ids = Array[String](["library_paladin_attack", "library_seal_break", "library_cover", "library_sweep", "library_mage_attack", "library_still_second", "library_seal", "library_ink", "library_bookmark", "library_owl"])
+skill_reward_ids = Array[String](["library_seal_break", "library_cover", "library_sweep", "library_still_second", "library_seal", "library_ink", "library_bookmark", "library_owl"])

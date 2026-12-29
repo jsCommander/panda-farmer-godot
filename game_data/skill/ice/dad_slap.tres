@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 1
 elemental_hit = true
 id = "ice_dad_slap"

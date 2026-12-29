@@ -5,13 +5,12 @@ class_name BattleSimulationState extends RefCounted
 var player: BattleCombatantState = BattleCombatantState.new()
 var enemies: Array[BattleCombatantState] = []
 var skill_slots: Array[SkillSlotData] = []
-var charges: Array[int] = []
+var light: int = 0
 var turn_number: int = 0
 var successful_turns: int = 0
 var combo: int = 0
 var wave_index: int = 0
 var outcome: Constants.BattleOutcome = Constants.BattleOutcome.ACTIVE
-var next_enemy_slot: int = 0
 
 # --- Public ---
 
@@ -22,13 +21,12 @@ func snapshot() -> BattleSimulationState:
 		copy.enemies.append(enemy.snapshot())
 	# Content Resources are shared read-only; runtime collections are independent.
 	copy.skill_slots = skill_slots.duplicate()
-	copy.charges = charges.duplicate()
+	copy.light = light
 	copy.turn_number = turn_number
 	copy.successful_turns = successful_turns
 	copy.combo = combo
 	copy.wave_index = wave_index
 	copy.outcome = outcome
-	copy.next_enemy_slot = next_enemy_slot
 	return copy
 
 

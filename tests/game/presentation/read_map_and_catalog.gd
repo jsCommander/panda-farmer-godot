@@ -195,13 +195,10 @@ func _run() -> void:
 			tests.check(story.battle.alive_count() == 5, "The authored wave opens with the boss and four subagents before any mistake")
 			story.capture("claude-authored-opening-subagents")
 			await story.answer()
-			for guard_action: int in 3:
-				await story.answer(false)
-				tests.check(story.battle.alive_count() == 4, "Guard actions preserve the vacant position until the boss's queued turn")
-			var before_summon: int = story.battle.player_health
-			await story.answer(false)
-			tests.check(story.battle.player_health == before_summon and not story.battle_ui.has_node("PlayerDetailsSlot"),
-				"The summon is not also an attack and leaves no duplicate status panel under the wallet")
+			tests.check(story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
+				return event is BattleSimulationResult.ActorChanged and event.source_slot == Constants.FORM_ACTOR_SLOT)
+				and not story.battle_ui.has_node("PlayerDetailsSlot"),
+				"The boss replaces the fallen guard on its first response without duplicating the status panel")
 			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_data(5) == null
 				and not story.battle.enemies[5].is_visible_in_tree(),
 				"The boss's summon skill fills four existing guard positions without activating a sixth fighter")
@@ -576,9 +573,9 @@ func _run() -> void:
 			var tabs: TabBar = (story.shop.get_node("%Tabs") as TabContainer).get_tab_bar()
 			await story.click_at(tabs.get_global_transform_with_canvas() * tabs.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await _check_catalog_scroll(loadout.catalog_scroll, "Skills")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))])
 			await _check_catalog_scroll(loadout.catalog_scroll, "Pets")
 			story.capture("pet-catalog-after-swipe")
 			await story.close_shop()
@@ -630,7 +627,7 @@ func _run() -> void:
 			var tab_bar: TabBar = tabs.get_tab_bar()
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			var previous_element: int = -1
 			var elements: Array[String] = ["Огонь", "Лёд", "Молния", "Яд", "Вода"]
 			for child: Node in loadout.skill_catalog.get_children():
@@ -643,8 +640,8 @@ func _run() -> void:
 				var entry: CatalogTile = loadout.skill_catalog.entry_control(id)
 				tests.check((entry.get_parent().get_parent() as CatalogGroup).heading.text == elements[DR.skill_by_id(id).element],
 					"Each skill belongs to its own element: " + id)
-			tests.check(not loadout.skill_catalog.has_entry("common_heal"),
-				"The attack catalog excludes support cards rather than mixing incompatible slots")
+			tests.check(loadout.skill_catalog.has_entry("common_heal") and not loadout.skill_catalog.has_entry("summoner_first_helper"),
+				"The same catalog offers attacks and healing, with pets separate")
 			var selected: SkillData = DR.skill_by_id("lab_caustic_splash")
 			var skill_tile: CatalogTile = await story.select_skill(loadout, selected.display_name)
 			var rarity_color: Color = (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
@@ -653,7 +650,7 @@ func _run() -> void:
 				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color,
 				"A skill appears in its element group with the same border in the list and details")
 			story.capture("rarity-catalog-epic-skill")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("ultimate"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_3"))])
 			var ultimate: SkillData = DR.skill_by_id("lab_quarantine")
 			var ultimate_tile: CatalogTile = await story.select_skill(loadout, ultimate.display_name)
 			tests.check((ultimate_tile.get_parent().get_parent() as CatalogGroup).heading.text == elements[ultimate.element]
@@ -668,16 +665,16 @@ func _run() -> void:
 			tests.check(loadout.skill_scroll.get_global_rect().encloses(loadout.skill_action.get_global_rect()),
 				"The skill scroll reaches the purchase control below the complete effect list")
 			story.capture("rarity-catalog-epic-ultimate-price")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))])
 			tests.check(loadout.skill_catalog.entry_tiles("common_heal").size() == 1
 				and (loadout.skill_catalog.entry_control("common_heal").get_parent().get_parent() as CatalogGroup).heading.text == "Вода",
 				"Shared healing appears once in the water grid regardless of its build recommendations")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await story.select_skill(loadout, selected.display_name)
 			await story.apply_skill(loadout)
 			await story.close_shop()
 			await story.play_level("forest_nouns")
-			var battle_card: BattleSkillCard = story.skill_card("attack")
+			var battle_card: BattleSkillCard = story.skill_card("card_1")
 			var battle_frame_color: Color = battle_card.frame_material.get_shader_parameter("frame_color")
 			tests.check(battle_frame_color.is_equal_approx(rarity_color)
 				and battle_card.skill_icon.texture == selected.icon_texture,
@@ -787,7 +784,7 @@ func _run() -> void:
 			story.capture("radio-hammer")
 			# At accelerated test speed the entire swing can fit between rendered frames.
 			preview.rig.player.speed_scale = 1.0 / Engine.time_scale
-			preview.rig.play_skill(PD.player.skill_slot("attack").skill)
+			preview.rig.play_skill(PD.player.skill_slot("card_1").skill)
 			await story.until(func() -> bool: return absf(angle_difference(angle, item.global_rotation)) > 0.4,
 				"The radio swings with the attacking paw")
 			tests.check(item.to_global(grip).distance_to(preview.rig.grip.global_position) < 0.1,
@@ -1007,7 +1004,7 @@ func _run() -> void:
 			var tide: SkillData = StorySkills.skill("fixture_tide", [tide_hit])
 			var bleed: SkillEffectData = StorySkills.damage(0.2, SkillEffectData.Kind.POISON, 2, SkillEffectData.Target.ALL_OPPONENTS)
 			bleed.damage_symbol = Constants.DamageSymbol.BLEEDING
-			var bleeding_skill: SkillData = StorySkills.skill("fixture_bleeding", [StorySkills.damage(0.2), bleed], "ultimate")
+			var bleeding_skill: SkillData = StorySkills.skill("fixture_bleeding", [StorySkills.damage(0.2), bleed], "card_3")
 			var whirlpool: SkillData = DR.skill_by_id("mage_ice_storm").duplicate() as SkillData
 			var cancellation: SkillEffectData = whirlpool.effects[1].duplicate() as SkillEffectData
 			cancellation.duration = 2
@@ -1035,7 +1032,7 @@ func _run() -> void:
 			var tab_bar: TabBar = tabs.get_tab_bar()
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await story.select_skill(loadout, DR.skill_by_id("warrior_armor_piercing_strike").display_name)
 			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var debuff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
@@ -1045,7 +1042,7 @@ func _run() -> void:
 				and debuff.description.text == "Снижает физическую защиту у одного врага на 2 входящих попадания."
 				and damage.get_global_rect().end.y <= debuff.get_global_rect().position.y,
 				"Armor piercing lists damage above a shield icon and minus percentage, then explains whose defense falls and for how long")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))])
 			await story.select_skill(loadout, guard.display_name)
 			var buff: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var magic_buff: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
@@ -1058,7 +1055,7 @@ func _run() -> void:
 				and magic_buff.formula.icon.texture == SkillText.stat_icon(Constants.CombatStat.MAGIC)
 				and magic_buff.description.text == "Повышает интеллект у себя на 2 атаки.",
 				"The second magical-shield effect buffs the magic stat instead of showing a separate damage bonus")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await story.select_skill(loadout, DR.skill_by_id("mage_fireball").display_name)
 			var nettle: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var sting: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
@@ -1083,14 +1080,14 @@ func _run() -> void:
 				and hit.get_global_rect().end.y <= poison.get_global_rect().position.y,
 				"The sword and green poison drop identify effects while both lower calculations use the biceps strength stat")
 			story.capture("skill-effect-list")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await story.select_skill(loadout, tide.display_name)
 			var water: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(water.effect_icon.texture == preload("res://assets/images/icons/damage/water.png")
 				and water.formula.icon.texture == preload("res://assets/images/icons/stats/intelligence.png")
 				and water.description.text == "Наносит урон водой всем врагам.",
 				"The tidal-wave card uses water above its independent intellect calculation")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("ultimate"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_3"))])
 			await story.select_skill(loadout, "Коллапс")
 			var magic_hit: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(magic_hit.effect_icon.texture == preload("res://assets/images/icons/stats/magical_damage.png")
@@ -1132,7 +1129,7 @@ func _run() -> void:
 			var tab_bar: TabBar = tabs.get_tab_bar()
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))])
 			var summon: SkillData = DR.skill_by_id("ice_snow_fox")
 			var pet_action: SkillData = summon.pet.actor.skills[0]
 			await story.select_skill(loadout, summon.display_name)
@@ -1203,11 +1200,11 @@ func _run() -> void:
 				tests.check(not loadout.skill_catalog.has_entry(pet_action.id)
 					and not loadout.skill_catalog.has_entry(healer.pet.actor.skills[0].id),
 					"Neither the pet's attack nor its healing action is sold or assigned in a panda slot")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("basic_attack"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			tests.check(not pet_card.visible and pet_card.skill_stats.get_child_count() == 0
-				and loadout.skill_name.text == "Удар" and summon_card.description.text == "Огонь"
+				and loadout.skill_name.text == PD.player.skill_slot("card_1").skill.display_name and not summon_card.description.text.is_empty()
 				and summon_card.art_section.visible and summon_card.skill_stats.is_visible_in_tree(),
-				"An ordinary skill has no pet section; selected title: " + loadout.skill_name.text)
+				"An active card has no pet section; selected title: " + loadout.skill_name.text)
 			tests.check(PD.serialize() == before, "Reading pet skills never changes purchases or the loadout")
 		)
 
@@ -1221,7 +1218,7 @@ func _run() -> void:
 			var tab_bar: TabBar = tabs.get_tab_bar()
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("attack"))
+			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("card_1"))
 			await story.click(loadout.slots[attack_index])
 			await story.select_skill(loadout, skill.display_name)
 			tests.check(loadout.skill_scroll.is_ancestor_of(loadout.skill_name)
@@ -1232,7 +1229,7 @@ func _run() -> void:
 				and loadout.skill_scroll.find_children("*", "ScrollContainer", true, false).is_empty(),
 				"The entire selected-skill card shares one scroll without a nested effect-list scroll")
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("attack").skill == skill and PD.player.money == 0, "Assign selects the owned skill without a purchase")
+			tests.check(PD.player.skill_slot("card_1").skill == skill and PD.player.money == 0, "Assign selects the owned skill without a purchase")
 			tests.check(loadout.slots.size() == 5 and not loadout.has_node("%SkillBudget")
 				and not SkillText.behavior(DR.skill_by_id("summoner_first_helper")).contains("бюджет"),
 				"The real loadout shows five slots without exposing internal balancing budgets in its labels or skill explanations")
@@ -1270,12 +1267,12 @@ func _run() -> void:
 			for child: Node in loadout.slot_list.get_children():
 				if child is SkillSlotButton:
 					visible_slot_ids.append(PD.player.skill_slots[loadout.slots.find(child)].id)
-			tests.check(visible_slot_ids == ["basic_attack", "attack", "ultimate", "tactic", "support"],
-				"The loadout keeps the ordinary attack above attack, ultimate, buff/debuff and defensive support")
+			tests.check(visible_slot_ids == ["card_1", "card_2", "card_3", "card_4", "pet"],
+				"The loadout places the pet below four cards")
 			story.capture("five-skill-slots")
 			await story.close_shop()
 			await story.play_level("forest_nouns")
-			var card: BattleSkillCard = story.skill_card("attack")
+			var card: BattleSkillCard = story.skill_card("card_1")
 			tests.check(card.skill_icon.texture == skill.icon_texture, "Battle shows the skill chosen in the shop")
 		)
 

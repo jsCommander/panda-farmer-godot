@@ -42,8 +42,7 @@ func serialize() -> Dictionary:
 static func skill_ids(data: PlayerData) -> Array[String]:
 	var result: Array[String] = []
 	for slot: SkillSlotData in data.skill_slots:
-		if slot.trigger != Constants.SkillTrigger.CORRECT_ANSWER:
-			result.append(slot.skill.id if slot.skill != null else "")
+		result.append(slot.skill.id if slot.skill != null else "")
 	return result
 
 
@@ -51,8 +50,6 @@ static func set_skills(data: PlayerData, ids: Array[String]) -> void:
 	var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
 	var index: int = 0
 	for slot: SkillSlotData in data.skill_slots:
-		if slot.trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			continue
 		if index < ids.size():
 			slot.skill = DR.skill_by_id(ids[index])
 		index += 1

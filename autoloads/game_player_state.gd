@@ -120,6 +120,10 @@ func _on_skill_equip_requested(slot_id: String, id: String) -> void:
 	var slot: SkillSlotData = player.skill_slot(slot_id)
 	if slot == null:
 		return
+	for other: SkillSlotData in player.skill_slots:
+		if other != slot and other.skill == skill:
+			other.skill = slot.skill
+			break
 	slot.skill = skill
 	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit()
@@ -328,7 +332,7 @@ func claim_enemy_money(battle: BattleLevel, level_id: String) -> int:
 
 func _apply_skill_experience(skill_uses: Dictionary[String, int]) -> void:
 	for id: String in skill_uses:
-		if campaign.owned_skill_ids.has(id):
+		if campaign.owned_skill_ids.has(id) or player.weapon_attack(DR.data.items).id == id:
 			var total: int = player.skill_experience.get(id, 0) + skill_uses[id]
 			player.skill_experience[id] = mini(total, Constants.MAX_PROGRESSION_COUNTER)
 

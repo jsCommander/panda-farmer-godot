@@ -23,6 +23,7 @@ modified_stat = 7
 modifier_sign = 1
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "computer_tube_repair"
 display_name = "Ламповый ремонт"

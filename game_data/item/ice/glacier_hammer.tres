@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/ice_glacier_hammer.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/ice/frozen_towel.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "ice_glacier_hammer"
@@ -11,6 +12,7 @@ rarity = 2
 archetypes = Array[int]([0, 1])
 description = "Замёрзший пляжный сланец вместо серьёзного оружия."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 strength_bonus = 11

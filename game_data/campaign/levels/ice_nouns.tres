@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/battle/levels/ice_nouns.tres" id="ref_battle_0"]
-[ext_resource type="Resource" path="res://game_data/skill/ice/frozen_towel.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/ice_nouns.tres" id="topic"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/Ice.ogg" id="music"]
 
@@ -14,4 +13,3 @@ battle = ExtResource("ref_battle_0")
 battle_music = ExtResource("music")
 description = "Английские названия курортных вещей, северных зверей и зимней погоды."
 topic = ExtResource("topic")
-reward = ExtResource("ref_reward_1")

@@ -5,6 +5,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/space_stellar_staff.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/space/orbital_pulse.tres" id="basic_attack"]
 [resource]
 script = ExtResource("1_3w076")
 display_name = "Звёздный посох"
@@ -12,6 +13,7 @@ rarity = 1
 archetypes = Array[int]([3, 4])
 description = "Звезда на посохе указывает дорогу даже среди астероидов. Повышает интеллект, усиливая магию панды."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 id = "space_stellar_staff"

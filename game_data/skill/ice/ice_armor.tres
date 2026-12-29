@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/ice/ice_armor_2.tres" id="e2"]
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 1
 elemental_hit = true
 id = "ice_ice_armor"

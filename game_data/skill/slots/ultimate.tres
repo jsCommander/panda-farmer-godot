@@ -6,6 +6,5 @@
 script = ExtResource("data")
 id = "ultimate"
 kind = 2
-trigger = 3
 display_name = "Ульта"
-threshold = 5
+threshold = 4

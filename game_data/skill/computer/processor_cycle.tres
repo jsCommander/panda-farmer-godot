@@ -17,6 +17,7 @@ duration = 2
 modified_stat = 4
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 2
 id = "computer_processor_cycle"
 display_name = "Рабочий цикл"

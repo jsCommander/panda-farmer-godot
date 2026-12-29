@@ -69,10 +69,8 @@ func configure(skill: SkillData, rule: SkillSlotData, charge: int, usable: bool)
 	skill_icon.texture = skill.icon_texture
 	frame_material.set_shader_parameter("frame_color", RarityFrame.color_for(skill.rarity))
 	_show_charge(charge)
-	# Battle cards are intentionally icon-only; detailed information stays in the shop.
-	tooltip_text = ""
-	accessibility_name = "%s. %s" % [skill.display_name,
-		"Применить" if usable else ("Готово" if ready_to_use else "%s. Осталось: %d" % [SkillText.trigger(rule), rule.threshold - charge])]
+	accessibility_name = "%s. %s. %s" % [skill.display_name, "Свет: %d" % rule.threshold,
+		"Выбрать навык" if usable else ("Нет цели" if ready_to_use else "Не хватает: %d" % (rule.threshold - charge))]
 	if ready_to_use and not was_ready and _configured:
 		flash()
 	_configured = true

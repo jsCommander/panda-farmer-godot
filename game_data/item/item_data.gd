@@ -8,6 +8,7 @@ class_name ItemData extends BaseGameData
 @export var archetypes: Array[Constants.BuildArchetype] = []
 @export_multiline var description: String
 @export var slot: Constants.EquipmentSlotKind
+@export var basic_attack: SkillData
 @export var texture: Texture2D
 ## Weapon grip centered horizontally, 166 px above the bottom. The catalog keeps the original icon.
 @export var worn_texture: Texture2D

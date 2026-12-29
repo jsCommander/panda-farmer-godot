@@ -249,10 +249,8 @@ class CatalogTest(unittest.TestCase):
                 self.assertGreaterEqual(character.value("physical_defense"), 0)
                 self.assertGreaterEqual(character.value("magic_defense"), 0)
         self.assertGreaterEqual(player.value("money"), 0)
-        self.assertEqual(sum(slot.value("trigger", enum("SkillTrigger")["CORRECT_CHARGE"])
-                             == enum("SkillTrigger")["CORRECT_ANSWER"]
-                             for slot in player.entries("skill_slots")), 1,
-                         "Correct answers need exactly one ordinary attack")
+        self.assertEqual([slot.identity for slot in player.entries("skill_slots")],
+                         ["card_1", "card_2", "card_3", "card_4", "pet"])
         for field in ("equipment_slots", "skill_slots"):
             seen: set[str] = set()
             for slot in player.entries(field):
@@ -264,15 +262,9 @@ class CatalogTest(unittest.TestCase):
                         self.assertIn(slot.value("kind"), enum("EquipmentSlotKind").values())
                         continue
                     self.assertIn(slot.value("kind"), enum("SkillKind").values())
-                    trigger = slot.value("trigger", enum("SkillTrigger")["CORRECT_CHARGE"])
-                    self.assertIn(trigger, enum("SkillTrigger").values())
                     self.assertGreater(slot.value("threshold", 1), 0)
                     skill = slot.one("skill")
-                    if trigger == enum("SkillTrigger")["CORRECT_ANSWER"]:
-                        self.assertIsNotNone(skill, "The ordinary answer action needs its starting attack")
-                        self.assertTrue(skill.value("ordinary_attack", False))
-                        self.assertIsNone(skill.one("slot"))
-                    elif skill is not None:
+                    if skill is not None:
                         self.assertFalse(skill.value("ordinary_attack", False))
                         self.assertIsNotNone(skill.one("slot"))
                         self.assertEqual(skill.one("slot").value("kind"), slot.value("kind"))
@@ -297,14 +289,12 @@ class CatalogTest(unittest.TestCase):
                 if slot is not None:
                     self.assertIn(slot.value("kind"), kinds.values())
                     self.assertGreater(slot.value("threshold", 1), 0)
-                    self.assertIn(slot.value("trigger", enum("SkillTrigger")["CORRECT_CHARGE"]), enum("SkillTrigger").values())
                     self.assertFalse(skill.value("ordinary_attack", False))
                     if slot.value("kind") in (kinds["PET"], kinds["SUPPORT"]):
                         self.assertTrue(actions.isdisjoint(damage_kinds))
                     if slot.value("kind") == kinds["PET"]:
                         self.assertFalse(actions)
                         self.assertIsNotNone(skill.one("pet"))
-                        self.assertEqual(slot.value("trigger"), enum("SkillTrigger")["PASSIVE"])
                     if slot.value("kind") == kinds["ATTACK"]:
                         self.assertTrue(actions & damage_kinds)
                     if slot.value("kind") == kinds["SUPPORT"]:
@@ -540,10 +530,23 @@ class CatalogTest(unittest.TestCase):
         skills = catalog("skill", "skill_data.gd")
         library = Content.read(ROOT / "game_data/campaign/time_library.tres")
         library_ids = library.string_array("skill_reward_ids")
+        weapon_attacks = set()
+        for item in catalog("item", "item_data.gd"):
+            attack = item.one("basic_attack")
+            if item.value("slot") == enum("EquipmentSlotKind")["HAND"]:
+                self.assertIsNotNone(attack, item.identity)
+                self.assertTrue(attack.value("ordinary_attack", False), item.identity)
+                weapon_attacks.add(attack.identity)
+            else:
+                self.assertIsNone(attack, item.identity)
+        self.assertTrue(weapon_attacks.isdisjoint(rewarded | set(library_ids)))
         self.assertEqual(len(set(library_ids)), len(library_ids))
         self.assertTrue(set(library_ids) <= {skill.identity for skill in skills})
         for skill in skills:
-            equippable = skill.one("slot") is not None or skill.value("ordinary_attack", False)
+            if skill.value("ordinary_attack", False):
+                self.assertIn(skill.identity, weapon_attacks | starter_ids)
+                continue
+            equippable = skill.one("slot") is not None
             if skill.identity in library_ids:
                 self.assertTrue(equippable, "Library skills must be equippable")
                 self.assertEqual(skill.value("rarity"), enum("Rarity")["MYTHIC"])

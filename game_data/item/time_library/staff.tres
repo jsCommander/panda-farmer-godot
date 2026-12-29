@@ -6,6 +6,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/library_staff.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/time_library/library_mage_attack.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "library_staff"
@@ -14,6 +15,7 @@ description = "Голубой песок в навершии светится, �
 rarity = 5
 archetypes = Array[int]([3, 4])
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 growth_stat = 2

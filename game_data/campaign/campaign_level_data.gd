@@ -8,8 +8,6 @@ class_name CampaignLevelData extends BaseGameData
 @export var battle: BattleContent
 @export var battle_music: AudioStream
 @export var is_boss: bool = false
-@export_range(0.1, 10.0, 0.05, "or_greater") var enemy_health_multiplier: float = 1.0
-@export_range(0.1, 10.0, 0.05, "or_greater") var enemy_attack_multiplier: float = 1.0
 @export var reward: BaseGameData
 
 # --- State ---

@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 2
 element = 0
 id = "forge_rhino_hammer"
 display_name = "Кузнечная стойка"

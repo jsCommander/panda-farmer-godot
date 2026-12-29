@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 0
 id = "lava_ash_vortex"
 display_name = "Пепельный вихрь"

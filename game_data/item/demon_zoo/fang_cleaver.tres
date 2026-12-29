@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/demon_zoo_fang_cleaver.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/necropolis/bone_splinter.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "demon_zoo_fang_cleaver"
@@ -11,6 +12,7 @@ description = "Обсидиановый клинок с костяным клы�
 rarity = 3
 archetypes = Array[int]([0, 1])
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 strength_bonus = 13

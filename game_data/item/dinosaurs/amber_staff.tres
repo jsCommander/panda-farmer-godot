@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/panda/weapons/dinosaurs_amber_staff.png" id="worn"]
 
+[ext_resource type="Resource" path="res://game_data/skill/lava/ember_shower.tres" id="basic_attack"]
 [resource]
 script = ExtResource("data")
 id = "dinosaurs_amber_staff"
@@ -11,6 +12,7 @@ rarity = 2
 archetypes = Array[int]([3, 4])
 description = "Посох с янтарным свистком для магического билда."
 slot = 1
+basic_attack = ExtResource("basic_attack")
 worn_texture = ExtResource("worn")
 texture = ExtResource("ref_texture_0")
 magic_bonus = 10

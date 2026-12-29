@@ -20,14 +20,14 @@ func _run() -> void:
 	await tests.describe("Battle controls", func() -> void:
 		await tests.it("attacks once for a correct answer and accepts the next question", func() -> void:
 			await story.start_battle(StoryBattle.training())
-			tests.check(PD.campaign.owned_skill_ids.has(PD.player.skill_slot("attack").skill.id)
-				and story.skill_card("attack").is_visible_in_tree() and story.skill_card("attack").disabled
-				and story.skill_card("ultimate").is_visible_in_tree() and story.skill_card("ultimate").disabled
-				and story.skill_card("support").is_visible_in_tree() and story.skill_card("support").disabled,
+			tests.check(PD.campaign.owned_skill_ids.has(PD.player.skill_slot("card_1").skill.id)
+				and story.skill_card("card_1").is_visible_in_tree() and story.skill_card("card_1").disabled
+				and story.skill_card("card_3").is_visible_in_tree() and story.skill_card("card_3").disabled
+				and story.skill_card("card_2").is_visible_in_tree() and story.skill_card("card_2").disabled,
 				"The fresh panda starts with its ordinary strike and visible, initially uncharged attack, healing and ultimate cards")
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == 45, "Correct answer deals the player's five damage to the 50-HP enemy")
-			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.correct_answers == 1, "A correct answer does not cause an enemy counterattack")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.correct_answers == 1, "A correct answer also triggers the surviving enemy")
 			tests.check(not story.battle_ui.answers.buttons[0].disabled, "Answer controls unlock for the next question")
 			story.capture("after-correct-answer")
 		)
@@ -70,8 +70,8 @@ func _run() -> void:
 				Constants.CombatStat.MAGIC: "computer_backup",
 			}
 			for stat: Constants.CombatStat in blessings:
-				PD.player.skill_slot("support").skill = DR.skill_by_id(blessings[stat])
-				PD.player.skill_slot("tactic").skill = DR.skill_by_id("library_bookmark")
+				PD.player.skill_slot("card_2").skill = DR.skill_by_id(blessings[stat])
+				PD.player.skill_slot("pet").skill = DR.skill_by_id("library_bookmark")
 				await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 				for answer: int in 4:
 					await story.answer()
@@ -80,7 +80,7 @@ func _run() -> void:
 				var before: BattleSimulationState = story.battle.simulation.snapshot()
 				if not tests.check(before.player.pet != null, "The pet is on the field before the blessing"):
 					return
-				await story.use_skill("support")
+				await story.use_skill("card_2")
 				var after: BattleSimulationState = story.battle.simulation.snapshot()
 				var other: Constants.CombatStat = Constants.CombatStat.MAGIC if stat == Constants.CombatStat.STRENGTH \
 					else Constants.CombatStat.STRENGTH
@@ -99,15 +99,15 @@ func _run() -> void:
 				Constants.CombatStat.PHYSICAL_DEFENSE: "common_frozen_time",
 			}
 			for stat: Constants.CombatStat in counters:
-				PD.player.skill_slot("support").skill = DR.skill_by_id(counters[stat])
+				PD.player.skill_slot("card_2").skill = DR.skill_by_id(counters[stat])
 				var enemy: EnemyData = StoryBattle.enemy(200)
 				enemy.physical_defense = 10
 				enemy.magic_defense = 10
 				await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy, enemy])]))
-				for mistake: int in 3:
-					await story.answer(false)
+				for correct: int in 2:
+					await story.answer()
 				var before: BattleSimulationState = story.battle.simulation.snapshot()
-				await story.use_skill("support")
+				await story.use_skill("card_2")
 				var state: BattleSimulationState = story.battle.simulation.snapshot()
 				var other: Constants.CombatStat = Constants.CombatStat.PHYSICAL_DEFENSE \
 					if stat == Constants.CombatStat.MAGIC_DEFENSE else Constants.CombatStat.MAGIC_DEFENSE
@@ -121,8 +121,8 @@ func _run() -> void:
 		)
 
 		await tests.it("boosts both allies and weakens every enemy with one support cast", func() -> void:
-			PD.player.skill_slot("support").skill = DR.skill_by_id("abyss_shell")
-			PD.player.skill_slot("tactic").skill = DR.skill_by_id("library_owl")
+			PD.player.skill_slot("card_2").skill = DR.skill_by_id("abyss_shell")
+			PD.player.skill_slot("pet").skill = DR.skill_by_id("library_owl")
 			var enemy: EnemyData = StoryBattle.enemy(200)
 			enemy.magic_defense = 10
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy, enemy])]))
@@ -133,7 +133,7 @@ func _run() -> void:
 			var before: BattleSimulationState = story.battle.simulation.snapshot()
 			if not tests.check(before.player.pet != null, "The pet joins the panda before support is cast"):
 				return
-			await story.use_skill("support")
+			await story.use_skill("card_2")
 			var after: BattleSimulationState = story.battle.simulation.snapshot()
 			tests.check(after.player.stat_value(Constants.CombatStat.MAGIC) > before.player.stat_value(Constants.CombatStat.MAGIC)
 				and after.player.pet.stat_value(Constants.CombatStat.MAGIC) > before.player.pet.stat_value(Constants.CombatStat.MAGIC),
@@ -152,10 +152,14 @@ func _run() -> void:
 			var buff: SkillEffectData = weakness.duplicate() as SkillEffectData
 			buff.target = SkillEffectData.Target.SELF
 			buff.modifier_sign = 1
+			buff.duration = 3
 			var skill: SkillData = DR.skill_by_id("warrior_strike").duplicate() as SkillData
 			skill.ordinary_attack = false
 			skill.ranged = true
 			skill.effects = [weakness, buff]
+			skill.cooldown = 2
+			PD.player.max_health = 100
+			story.refresh_player()
 			var enemy: EnemyData = StoryBattle.enemy(200, 10)
 			enemy.skills = [skill]
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
@@ -167,7 +171,8 @@ func _run() -> void:
 					var badge: StatusBadge = child as StatusBadge
 					if badge.visible:
 						original_badges.append(badge)
-			await story.answer(false)
+			for response: int in 3:
+				await story.answer(false)
 			var state: BattleSimulationState = story.battle.simulation.snapshot()
 			if not tests.check(state.player.stat_value(Constants.CombatStat.STRENGTH) == 3.5
 				and state.enemies[0].stat_value(Constants.CombatStat.STRENGTH) == 13.0
@@ -190,49 +195,44 @@ func _run() -> void:
 				"The consumed panda weakness finishes its status-badge retirement animation")
 			tests.check(not story.battle.player.status_effects.visible and story.battle.enemies[0].status_effects.visible
 				and story.battle.player_stat_value(Constants.CombatStat.STRENGTH) == 5.0,
-				"Two physical panda attacks expire its sole weakness and badge without removing the enemy's unused buff")
+				"Two attacks expire the panda weakness while the longer enemy buff remains")
 		)
 
 		await tests.it("shows a mushroom protecting healthy allies and healing the wounded party", func() -> void:
-			var basic: SkillSlotData = PD.player.skill_slot("basic_attack").duplicate() as SkillSlotData
-			basic.skill = basic.skill.duplicate() as SkillData
-			var hit: SkillEffectData = basic.skill.effects[0].duplicate() as SkillEffectData
-			hit.target = SkillEffectData.Target.ALL_OPPONENTS
-			hit.damage_multiplier = 0.8
-			basic.skill.effects = [hit]
-			PD.player.skill_slots[0] = basic
+			PD.player.equipment_slot("hand").item_id = "district_courtyard_bat"
 			var mushroom: EnemyData = DR.enemy_by_id("forest_mushroom_round").duplicate() as EnemyData
 			var spores: SkillData = mushroom.skills[0].duplicate() as SkillData
 			var heal: SkillEffectData = spores.effects[0].duplicate() as SkillEffectData
 			heal.heal_fraction = 0.16
 			spores.effects = [heal, spores.effects[1]]
+			spores.cooldown = 2
 			mushroom.skills = [spores]
 			mushroom.max_health = 10
 			mushroom.physical_defense = 0
 			var stump: EnemyData = DR.enemy_by_id("forest_stump").duplicate() as EnemyData
 			stump.max_health = 14
 			stump.physical_defense = 1
+			stump.skills = []
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([mushroom, StoryBattle.enemy(12), stump])]))
 			await story.answer(false)
-			tests.check(story.battle.player_health == PD.effective_stats.max_health
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 2
 				and story.last_result.events.filter(func(event: BattleSimulationResult.Event) -> bool:
-					return event is BattleSimulationResult.HealthChanged).is_empty(),
-				"At full party HP the mushroom protects allies without a pointless healing number or damage to the panda")
+					return event is BattleSimulationResult.HealthChanged and event.slot >= 0).is_empty(),
+				"The mushroom protects healthy allies while both guards attack")
 			for index: int in 3:
 				tests.check(story.battle.enemies[index].status_effects.is_visible_in_tree(),
 					"The mushroom's protective status is visible on each party member")
 			story.capture("mushroom-protects-healthy-party")
 			await story.answer()
 			await story.answer()
-			tests.check(story.battle.enemy_health.slice(0, 3) == [4, 6, 10],
+			var wounded: Array[int] = story.battle.enemy_health.slice(0, 3)
+			tests.check(wounded[0] < 10 and wounded[1] < 12 and wounded[2] < 14 and wounded.min() > 0,
 				"Two real area attacks wound all three enemies through the mushroom's temporary armor")
-			await story.answer(false)
-			await story.answer(false)
 			await story.answer(false)
 			var used: BattleSimulationResult.SkillUsed = story.last_result.events[0] as BattleSimulationResult.SkillUsed
 			tests.check(used.skill.id == "forest_spores" and used.target_slots == [0, 1, 2]
-				and story.battle.enemy_health.slice(0, 3) == [6, 8, 12],
-				"On its next queued action the mushroom heals the entire wounded party for two HP each, not just itself")
+				and story.battle.enemy_health.slice(0, 3) == [wounded[0] + 2, wounded[1] + 2, wounded[2] + 2],
+				"On its next available cast the mushroom heals the entire wounded party for two HP each, not just itself")
 			for index: int in 3:
 				tests.check(story.battle.enemies[index].health_display.value_label.text == str(story.battle.enemy_health[index])
 					and story.battle.enemies[index].status_effects.is_visible_in_tree(),
@@ -247,12 +247,10 @@ func _run() -> void:
 			var pack: Array[EnemyData] = []
 			for source: EnemyData in authored:
 				var actor: EnemyData = source.duplicate() as EnemyData
+				actor.max_health = 50
 				actor.skills = [_party_status_skill(pack.size() == 1)]
 				pack.append(actor)
 			await story.start_battle(StoryBattle.level([StoryBattle.wave(pack)]))
-			await story.answer(false)
-			_check_status_panels(4)
-			story.capture("six-monsters-four-statuses")
 			await story.answer(false)
 			_check_status_panels(6)
 			story.capture("six-monsters-six-statuses")
@@ -308,26 +306,26 @@ func _run() -> void:
 		)
 
 		await tests.it("charges an attack then spends it without answering the question", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
+			PD.player.skill_slot("card_1").skill = DR.skill_by_id("mage_fireball")
 			await story.start_battle(StoryBattle.training())
-			var card: BattleSkillCard = story.skill_card("attack")
+			var card: BattleSkillCard = story.skill_card("card_1")
 			tests.check(card.disabled, "A fresh attack card cannot be used before charging")
 			await story.click(card)
 			tests.check(story.skill_activations == 0, "Clicking an uncharged skill does nothing")
-			for answer: int in 3:
+			for answer: int in 2:
 				await story.answer()
-			tests.check(not card.disabled and story.skill_activations == 0, "Three correct answers ready the skill without automatically casting it")
+			tests.check(not card.disabled and story.skill_activations == 0, "Two correct answers ready the skill without automatically casting it")
 			story.capture("charged-fireball")
 			var question: LearningQuestion = story.battle.question
-			await story.use_skill("attack")
-			tests.check(story.battle.enemy_health[0] == 29 and story.battle.enemy_burn_turns[0] == 2, "Fireball deals 1.2 times five magic damage and applies its burn")
-			tests.check(card.disabled and story.battle.charges[card.slot] == 0, "Using the skill spends its charge")
-			tests.check(story.battle.turns == 3 and story.battle.question == question, "Skill use does not answer or replace the current question")
+			await story.use_skill("card_1")
+			tests.check(story.battle.enemy_health[0] == 34 and story.battle.enemy_burn_turns[0] == 2, "Fireball deals 1.2 times five magic damage and applies its burn")
+			tests.check(card.disabled and story.battle.light == 0, "Using the skill spends two light")
+			tests.check(story.battle.turns == 2 and story.battle.question == question, "Skill use does not answer or replace the current question")
 		)
 
 		await tests.it("brings a permanent healer behind the panda", func() -> void:
-			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
-			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
+			PD.player.skill_slot("card_1").skill = DR.skill_by_id("mage_fireball")
+			PD.player.skill_slot("pet").skill = DR.skill_by_id("summoner_first_helper")
 			await story.start_battle(StoryBattle.training())
 			tests.check(story.battle.pet_visual.position.x < story.battle.player.position.x
 				and not story.battle.pet_visual.health_display.visible, "The companion starts behind the panda without a health bar")
@@ -339,25 +337,25 @@ func _run() -> void:
 			tests.check(visual.visible, "The companion is actually displayed on the battlefield")
 			story.capture("summoned-pet")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health and story.battle.enemy_health[0] == 44,
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.enemy_health[0] == 44,
 				"The first answer with the companion deals five panda damage plus one pet damage and heals the injured panda")
 			story.capture("healer-pet-helped-panda")
 			var before: int = story.battle.enemy_health[0]
 			await story.answer()
 			tests.check(story.battle.enemy_health[0] == before - 6
-				and story.battle.player_health == PD.effective_stats.max_health,
-				"The pet still strikes after the next answer when the panda is already at full HP")
+				and story.battle.player_health == PD.effective_stats.max_health - 1,
+				"The pet heals the wound before the next counterattack")
 			story.capture("healer-pet-strikes-at-full-health")
 		)
 
 		await tests.it("uses a damaging enhancement without a pet or phantom recipient", func() -> void:
-			PD.player.skill_slot("attack").skill = StorySkills.pet_boost_attack(0.8, true)
+			PD.player.skill_slot("card_1").skill = StorySkills.pet_boost_attack(0.8, true)
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(200)])]))
 			for answer: int in 3:
 				await story.answer()
-			tests.check(story.battle.pet == null and not story.skill_card("attack").disabled,
+			tests.check(story.battle.pet == null and not story.skill_card("card_1").disabled,
 				"The real damaging pet-enhancement card is enabled without a summoned pet")
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			tests.check(story.battle.enemy_health[0] == 181 and story.battle.pet == null
 				and not story.battle.pet_visual.is_visible_in_tree()
 				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).target_slots == [0],
@@ -368,6 +366,7 @@ func _run() -> void:
 		await tests.it("shows applied poison ticking and disappearing from the HUD", func() -> void:
 			var enemy: EnemyData = StoryBattle.enemy()
 			enemy.skills = [StoryBattle.poison_attack()]
+			enemy.skills[0].cooldown = 2
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 			await story.answer(false)
 			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.player_poison_turns == 2, "Enemy's skill wounds the player and applies two turns of poison")
@@ -376,50 +375,52 @@ func _run() -> void:
 				"The poison badge over the panda shows the actual two-tick status")
 			story.capture("enemy-poison")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health - 2 and story.battle.player_poison_turns == 1, "Poison deals one damage on the following answer")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 3 and story.battle.player_poison_turns == 1, "Poison deals one damage on the following answer")
 			await story.answer()
 			await story.until(func() -> bool: return not story.battle.player.status_effects.visible,
 				"The expired poison badge completes its retirement")
-			tests.check(story.battle.player_health == PD.effective_stats.max_health - 3 and story.battle.player_poison_turns == 0
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 5 and story.battle.player_poison_turns == 0
 				and not story.battle.player.status_effects.visible, "Second poison tick expires the effect and clears its badge")
 		)
 
 		await tests.it("spends shield HP and carries excess damage through to visible health", func() -> void:
 			var shield: SkillData = DR.skill_by_id("forest_ward").duplicate() as SkillData
 			shield.effects = [StorySkills.shield_effect(8, SkillEffectData.Target.SELF)]
-			PD.player.skill_slot("support").skill = shield
+			PD.player.skill_slot("card_2").skill = shield
 			PD.player.max_health = 20
 			story.refresh_player()
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(100, 3)])]))
-			var support: BattleSkillCard = story.skill_card("support")
-			for answer: int in 3:
-				await story.answer(false)
-			await story.use_skill("support")
+			var support: BattleSkillCard = story.skill_card("card_2")
+			for answer: int in 2:
+				await story.answer()
+			await story.use_skill("card_2")
 			var badge: StatusBadge = _player_status_badge(SkillText.effect_icon(shield.effects[0]))
-			tests.check(story.battle.shield == 8 and story.battle.charges[support.slot] == 0 and support.disabled
+			tests.check(story.battle.shield == 8 and story.battle.light == 0 and support.disabled
 				and badge != null and badge.accessibility_name.contains("8 из 8"),
 				"The charged support grants eight shield HP with an accessible capacity and no visible number")
 			await _check_shield_ring(badge, 1.0)
 			story.capture("forest-ward-eight-hp")
 			for hit: int in 2:
 				await story.answer(false)
-				tests.check(story.battle.player_health == 11 and story.battle.shield == 8 - (hit + 1) * 3
-					and story.battle.charges[support.slot] == hit + 1 and support.disabled,
-					"Each three-damage attack spends three shield HP and charges support once")
+				tests.check(story.battle.player_health == 14 and story.battle.shield == 8 - (hit + 1) * 3
+					and story.battle.light == 0 and support.disabled,
+					"Incoming hits consume shield HP without generating light")
 				await _check_shield_ring(badge, float(8 - (hit + 1) * 3) / 8.0)
 			story.capture("forest-ward-two-hp-left")
 			await story.answer(false)
 			var absorbed: BattleSimulationResult.DamageAbsorbed = story.last_result.events[1] as BattleSimulationResult.DamageAbsorbed
 			tests.check(absorbed != null and absorbed.slot == Constants.BATTLE_PLAYER_SLOT and absorbed.amount == 2,
 				"The level receives two absorbed HP, not a count of blocked attacks")
-			tests.check(story.battle.player_health == 10 and story.battle_ui.panda_data.health == 10 and story.battle.shield == 0
+			tests.check(story.battle.player_health == 13 and story.battle_ui.panda_data.health == 13 and story.battle.shield == 0
 				and not badge.is_visible_in_tree()
-				and not support.disabled and story.battle.charges[support.slot] == 3,
-				"The third hit spends the final two shield HP, deals one visible health damage and readies support")
+				and support.disabled and story.battle.light == 0,
+				"The third hit breaks the shield and deals one visible health damage")
 			story.capture("forest-ward-pierced")
-			await story.use_skill("support")
-			tests.check(story.battle.shield == 8 and story.battle.player_health == 10
-				and story.battle.charges[support.slot] == 0,
+			await story.answer()
+			await story.answer()
+			await story.use_skill("card_2")
+			tests.check(story.battle.shield == 8 and story.battle.player_health == 7
+				and story.battle.light == 0,
 				"Reapplying restores eight shield HP without healing lost health or giving a free charge")
 			await _check_shield_ring(badge, 1.0)
 		)
@@ -428,13 +429,14 @@ func _run() -> void:
 			var guard: EnemyData = StoryBattle.enemy(40)
 			guard.skills = [StorySkills.skill("fixture_squad_guard", [
 				StorySkills.shield_effect(10, SkillEffectData.Target.ALL_ALLIES)])]
+			guard.skills[0].cooldown = 3
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([guard, StoryBattle.enemy(40)])]))
 			await story.answer(false)
 			var shield_icon: Texture2D = SkillText.EFFECT_ICONS[SkillEffectData.Kind.SHIELD]
 			var first: StatusBadge = _status_badge(story.battle.enemies[0], shield_icon)
 			var second: StatusBadge = _status_badge(story.battle.enemies[1], shield_icon)
-			tests.check(story.battle.player_health == PD.effective_stats.max_health,
-				"The enemy spends its action protecting its squad, not secretly damaging the panda")
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1,
+				"Only the unoccupied ally attacks while the guard shields the squad")
 			await _check_shield_ring(first, 1.0)
 			await _check_shield_ring(second, 1.0)
 			story.capture("enemy-squad-shields-full")
@@ -456,13 +458,13 @@ func _run() -> void:
 		)
 
 		await tests.it("freezes one enemy without stopping the others", func() -> void:
-			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("mage_ice_storm")
-			PD.player.skill_slot("ultimate").threshold = 1
+			PD.player.skill_slot("card_3").skill = DR.skill_by_id("mage_ice_storm")
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([StoryBattle.enemy(500), StoryBattle.enemy(500)])]))
 			for count: int in [1, 2, 0]:
-				await story.answer()
-				await story.use_skill("ultimate")
+				while story.skill_card("card_3").disabled:
+					await story.answer()
+				await story.use_skill("card_3")
 				tests.check(story.battle.simulation.snapshot().enemies[0].status_turns(SkillEffectData.Kind.FROST) == count,
 					"Frost accumulates before converting to a single skipped action")
 				if count == 2:
@@ -476,8 +478,6 @@ func _run() -> void:
 			var retaliation: Array[BattleSimulationResult.Event] = []
 			await story.answer(false)
 			retaliation.append_array(story.last_result.events)
-			await story.answer(false)
-			retaliation.append_array(story.last_result.events)
 			tests.check(retaliation.any(func(event: BattleSimulationResult.Event) -> bool:
 				return event is BattleSimulationResult.SkillUsed and (event as BattleSimulationResult.SkillUsed).source_slot == 1
 			) and story.battle.player_health == health - 1, "The other enemy still attacks the panda")
@@ -489,13 +489,13 @@ func _run() -> void:
 		)
 
 		await tests.it("mass freeze marks each enemy and stops each next action", func() -> void:
-			PD.player.skill_slot("ultimate").skill = DR.skill_by_id("demon_zoo_all_seeing_eye")
+			PD.player.skill_slot("card_3").skill = DR.skill_by_id("demon_zoo_all_seeing_eye")
 			await story.start_battle(StoryBattle.level([
 				StoryBattle.wave([StoryBattle.enemy(), StoryBattle.enemy()])]))
-			for answer_index: int in PD.player.skill_slot("ultimate").threshold:
+			for answer_index: int in 3:
 				await story.answer()
 			var enemy_health: Array[int] = story.battle.enemy_health
-			await story.use_skill("ultimate")
+			await story.use_skill("card_3")
 			var ice: Texture2D = preload("res://assets/images/icons/skills/ice.png")
 			tests.check(_status_badge(story.battle.enemies[0], ice) != null
 				and _status_badge(story.battle.enemies[1], ice) != null and _player_status_badge(ice) == null,
@@ -508,14 +508,14 @@ func _run() -> void:
 				"The same two enemies are also burned")
 			story.capture("mass-enemy-freeze")
 			var health: int = story.battle.player_health
+			await story.answer(false)
 			for index: int in 2:
-				await story.answer(false)
-				var blocked: BattleSimulationResult.ActionBlocked = story.last_result.events[0] as BattleSimulationResult.ActionBlocked
-				tests.check(blocked != null and blocked.source_slot == index and story.battle.player_health == health
+				tests.check(story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
+					return event is BattleSimulationResult.ActionBlocked and event.source_slot == index) and story.battle.player_health == health
 					and _status_badge(story.battle.enemies[index], ice) == null,
 					"Each enemy skips its own action and loses its badge independently")
 			await story.answer(false)
-			tests.check(story.battle.player_health == health - 1, "Enemies resume attacking after their own freeze expires")
+			tests.check(story.battle.player_health == health - 2, "Enemies resume attacking after their own freeze expires")
 		)
 
 		await tests.it("opens the next wave with fresh enemies and the same player wounds", func() -> void:
@@ -547,6 +547,7 @@ func _run() -> void:
 			summon.enemy_summon = EnemySummonData.new()
 			summon.enemy_summon.variants = [minion]
 			summon.enemy_summon.count = 4
+			summon.cooldown = 2
 			boss.skills = [summon]
 			var data: CampaignLevelData = DR.level_by_id("computer_boss").duplicate() as CampaignLevelData
 			StoryBattle.set_waves(data, [StoryBattle.wave([boss, minion, minion, minion, minion])])
@@ -557,21 +558,12 @@ func _run() -> void:
 			story.capture("claude-opening-subagents")
 			await story.answer()
 			var first: BattleFighter = story.battle.enemies[0]
-			tests.check(not first.health_display.is_visible_in_tree() and story.battle.alive_count() == 4,
-				"The correct answer leaves one defeated subagent resting beside its living allies")
-			for guard_action: int in 3:
-				await story.answer(false)
-				tests.check(story.battle.alive_count() == 4 and not first.health_display.is_visible_in_tree()
-					and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).source_slot == guard_action + 1,
-					"Each living subagent takes its own attack without refilling the defeated position")
-			story.capture("claude-vacancy-before-boss-turn")
-			var before_summon: int = story.battle.player_health
-			await story.answer(false)
 			tests.check(story.battle.alive_count() == 5 and story.battle.enemy_health[0] == 5
 				and first.is_visible_in_tree() and first.health_display.is_visible_in_tree()
-				and story.battle.player_health == before_summon
-				and (story.last_result.events[0] as BattleSimulationResult.SkillUsed).skill == summon,
-				"Only the boss's queued summon turn restores the defeated subagent, without also attacking")
+				and story.battle.player_health == 27
+				and story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
+					return event is BattleSimulationResult.SkillUsed and event.skill == summon),
+				"Three surviving guards attack and the boss replaces the fallen guard")
 			var rig: HumanoidRig = first.visual.get_child(0) as HumanoidRig
 			var eye_art: Sprite2D = rig.eyes.eyes
 			var paint: ShaderMaterial = eye_art.material as ShaderMaterial
@@ -587,9 +579,8 @@ func _run() -> void:
 			await story.answer()
 			tests.check(not first.visible and not first.health_display.is_visible_in_tree()
 				and story.battle.enemy_money_earned == 0, "The guard escapes without a coin reward")
-			for guard_action: int in 3:
-				await story.answer(false)
-				tests.check(story.battle.alive_count() == 4, "The vacancy persists throughout the guards' next round")
+			await story.answer(false)
+			tests.check(story.battle.alive_count() == 4, "The vacancy lasts through the summon cooldown")
 			await story.answer(false)
 			rig = first.visual.get_child(0) as HumanoidRig
 			tests.check(story.battle.alive_count() == 5 and rig.body_art.is_visible_in_tree()
@@ -650,6 +641,7 @@ func _run() -> void:
 			var guards: int = 0
 			for source: EnemyData in authored.waves[2].enemies:
 				var actor: EnemyData = source.duplicate() as EnemyData
+				actor.max_health = 33
 				actor.skills = [_party_status_skill(actor.role != Constants.EnemyRole.BOSS and guards == 1)]
 				if actor.role != Constants.EnemyRole.BOSS:
 					guards += 1
@@ -667,15 +659,12 @@ func _run() -> void:
 			tests.check(story.battle.enemy_health[goblin] < before and story.battle.enemy_health[boss] == 33
 				and attack != null and attack.target_slots == [goblin],
 				"The real answer targets and damages the ordinary guard independently of the boss")
-			await story.answer(false)
-			_check_status_panels(4)
-			await story.answer(false)
 			_check_status_panels(6)
 			story.capture("boss-party-six-statuses")
 		)
 
-		await tests.it("retries a defeat with fresh actors and charges", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50, 2)])
+		await tests.it("retries a defeat with fresh actors and no light", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50, 8)])
 			await story.open_map()
 			await story.play_level("forest_nouns")
 			for answer: int in 5:
@@ -692,26 +681,28 @@ func _run() -> void:
 			await story.battle_idle()
 			tests.check(story.battle.simulation != attempt and story.battle.player_health == PD.effective_stats.max_health, "Retry starts a new simulation at full initial health")
 			tests.check(story.battle.turns == 0 and story.battle.simulation.snapshot().turn_number == 0
-				and story.battle.pet == null and story.battle.charges == [0, 0, 0, 0, 0], "Retry carries over no turns, charges, pet or applied skills")
+				and story.battle.pet == null and story.battle.light == 0, "Retry carries over no turns, charges, pet or applied skills")
 			tests.check(not get_tree().paused and story.result_dialog() == null, "Retry dismisses the result modal and unlocks play")
 		)
 
 		await tests.it("does not tick statuses when using a charged skill", func() -> void:
-			var support: SkillSlotData = PD.player.skill_slot("support").duplicate() as SkillSlotData
+			var support: SkillSlotData = PD.player.skill_slot("card_2").duplicate() as SkillSlotData
 			support.skill = DR.skill_by_id("common_heal")
 			support.threshold = 1
-			PD.player.skill_slots[2] = support
+			PD.player.skill_slots[1] = support
 			var enemy: EnemyData = StoryBattle.enemy()
 			enemy.skills = [StoryBattle.poison_attack()]
+			enemy.skills[0].cooldown = 3
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
-			await story.answer(false)
+			await story.answer()
 			var question: LearningQuestion = story.battle.question
-			var card: BattleSkillCard = story.skill_card("support")
+			var card: BattleSkillCard = story.skill_card("card_2")
 			tests.check(not card.disabled and story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.player_poison_turns == 2,
 				"The enemy poisons the player and readies the prepared support card")
 			story.press(card)
+			story.press_at(story.battle.skill_target_point(Constants.BATTLE_PLAYER_SLOT))
 			tests.check(story.battle.state == Constants.BattleState.RESOLVING
-				and story.battle.simulation.snapshot().turn_number == 2,
+				and story.battle.simulation.snapshot().turn_number == 1,
 				"The entire skill turn is computed while its animation is still running")
 			tests.check(story.battle_ui.answers.buttons[0].disabled and card.disabled,
 				"Answers and skills remain locked during event playback")
@@ -723,7 +714,7 @@ func _run() -> void:
 				and (result.events[2] as BattleSimulationResult.StatusChanged).status.data.kind == SkillEffectData.Kind.WATER_GUARD,
 				"Healing grants water protection without an unrelated poison tick")
 			story.press(story.battle_ui.answers.buttons[0])
-			tests.check(story.battle.simulation.snapshot().turn_number == 2,
+			tests.check(story.battle.simulation.snapshot().turn_number == 1,
 				"A second click during playback cannot execute another simulation turn")
 			story.capture("skill-healing-playback")
 			await story.battle_idle()
@@ -736,25 +727,25 @@ func _run() -> void:
 				"The HUD shows healed HP and the panda's badge retains the unchanged poison duration")
 			story.capture("skill-poison-and-heal")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health - 1 and story.battle.player_poison_turns == 1,
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 2 and story.battle.player_poison_turns == 1,
 				"The next ordinary player attack triggers the first poison tick")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health - 2 and story.battle.player_poison_turns == 0,
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 4 and story.battle.player_poison_turns == 0,
 				"The second ordinary player attack triggers the final poison tick and clears its duration")
 			await story.answer()
-			tests.check(story.battle.player_health == PD.effective_stats.max_health - 2,
+			tests.check(story.battle.player_health == PD.effective_stats.max_health - 5,
 				"Later ordinary player attacks have no poison damage")
 		)
 
 		await tests.it("restarts with clean enemies after applying debuffs", func() -> void:
-			PD.player.skill_slot("attack").threshold = 1
-			PD.player.skill_slot("attack").skill = StorySkills.skill("fixture_restart_debuffs", [
+			PD.player.skill_slot("card_1").skill = StorySkills.skill("fixture_restart_debuffs", [
 				StorySkills.damage(1.0, SkillEffectData.Kind.POISON, 4),
 				StorySkills.effect(SkillEffectData.Kind.FREEZE, 2)])
 			await story.start_battle(StoryBattle.level([
-				StoryBattle.wave([StoryBattle.enemy(10)]), StoryBattle.wave([StoryBattle.enemy(20)])]))
+				StoryBattle.wave([StoryBattle.enemy(15)]), StoryBattle.wave([StoryBattle.enemy(20)])]))
 			await story.answer()
-			await story.use_skill("attack")
+			await story.answer()
+			await story.use_skill("card_1")
 			var enemy: BattleFighter = story.battle.enemies[0]
 			var ice: Texture2D = preload("res://assets/images/icons/skills/ice.png")
 			tests.check(enemy.status_effects.is_visible_in_tree()
@@ -768,12 +759,13 @@ func _run() -> void:
 				return
 			await story.click(pause.get_node("%RestartButton") as Button)
 			await story.battle_idle()
-			tests.check(story.battle.wave_index == 0 and story.battle.enemy_health[0] == 10
+			tests.check(story.battle.wave_index == 0 and story.battle.enemy_health[0] == 15
 				and not story.battle.enemies[0].status_effects.is_visible_in_tree() and _player_status_badge(ice) == null,
 				"The restarted wave shows full HP and no badges carried from the previous attempt")
 			await story.answer()
-			tests.check(story.battle.wave_index == 0 and story.battle.enemy_health[0] == 5,
+			tests.check(story.battle.wave_index == 0 and story.battle.enemy_health[0] == 10,
 				"The first hit after restart does not also trigger the discarded poison")
+			await story.answer()
 			await story.answer()
 			tests.check(story.battle.wave_index == 1 and story.battle.enemy_health[0] == 20
 				and not story.battle.enemies[0].status_effects.is_visible_in_tree(),

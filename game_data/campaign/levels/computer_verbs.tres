@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/battle/levels/computer_verbs.tres" id="ref_battle_0"]
-[ext_resource type="Resource" path="res://game_data/skill/computer/key_strike.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/computer_verbs.tres" id="topic"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/Computer.ogg" id="music"]
 
@@ -13,5 +12,4 @@ display_name = "Сохрани и запусти"
 description = "Действия за компьютером: работа с файлами, текстом и программами."
 battle = ExtResource("ref_battle_0")
 battle_music = ExtResource("music")
-reward = ExtResource("ref_reward_1")
 topic = ExtResource("topic")

@@ -90,6 +90,8 @@ func _run() -> void:
 				"Independent particles belong to the level and appear at the recipient")
 			await story.until(_particles_returned, "A one-shot particle scene returns hidden to the pool after emitting")
 			await story.answer(false)
+			tests.check(_spawns_with_texture(TEST_TEXTURE).size() == 1, "Cooldown strikes do not reapply poison")
+			await story.answer(false)
 			tests.check(_spawns_with_texture(TEST_TEXTURE).size() == 2, "Another poison application plays again even when its maximum duration stays the same")
 			await story.answer()
 			tests.check(_spawns_with_texture(TEST_TEXTURE).size() == 2, "Damage ticks, status expiration and HUD refresh do not replay application particles")
@@ -119,6 +121,7 @@ func _run() -> void:
 			buff.particle_texture = TEST_TEXTURE
 			var skill: SkillData = StoryBattle.poison_attack()
 			skill.effects = [skill.effects[0], buff]
+			skill.cooldown = 0
 			var enemy: EnemyData = StoryBattle.enemy()
 			enemy.physical_defense = 10
 			enemy.skills = [skill]
@@ -162,8 +165,8 @@ func _run() -> void:
 			await story.start_battle(StoryBattle.training())
 			_observe_particles()
 			await story.answer()
-			if not tests.check(_particle_spawns.size() == 3,
-				"An ordinary hit uses the shared directional, radial and directional GPU motions"):
+			if not tests.check(_particle_spawns.size() == 6,
+				"Both the panda and the responding enemy play three hit stages"):
 				return
 			var fragments: ParticleProcessMaterial = _particle_spawns[2]["material"] as ParticleProcessMaterial
 			tests.check(_particle_spawns[0]["scene"] == _particle_spawns[2]["scene"]
@@ -194,9 +197,6 @@ func _run() -> void:
 				and fragments.initial_velocity_min == 340.0 and fragments.initial_velocity_max == 700.0
 				and fragments.color_ramp.gradient.get_color(0).a == 1.0,
 				"Fragments immediately fly away from the attacker in a forward-facing cone")
-			await story.answer(false)
-			if not tests.check(_particle_spawns.size() == 6, "An enemy melee counter also creates an approach, flash and fragment cone"):
-				return
 			player_contact = _particle_spawns[5]["player_impact"]
 			enemy_contact = _particle_spawns[5]["enemy_impact"]
 			heading = _particle_spawns[5]["rotation"]
@@ -293,8 +293,8 @@ func _run() -> void:
 
 		await tests.it("shows the companion cast and the charged panda strike in flight", func() -> void:
 			var companion: SkillData = DR.skill_by_id("demon_zoo_cthulhu")
-			PD.player.skill_slot("tactic").skill = companion
-			PD.player.skill_slot("attack").threshold = 1
+			PD.player.skill_slot("pet").skill = companion
+			PD.player.skill_slot("card_1").threshold = 1
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(500)])]))
 			_observe_particles()
 			var fighter: BattleFighter = story.battle.pet_visual
@@ -325,8 +325,9 @@ func _run() -> void:
 				and origin.y < fighter.effect_position().y and (shots[0]["target"] as Vector2).is_equal_approx(shots[0]["enemy_impact"]),
 				"The shot leaves the companion's charge and reaches the monster")
 			_particle_spawns.clear()
-			story.press(story.skill_card("attack"))
-			await _capture_flight(PD.player.skill_slot("attack").skill.cast_texture, "panda-projectile")
+			story.press(story.skill_card("card_1"))
+			story.press_at(story.battle.skill_target_point(0))
+			await _capture_flight(PD.player.skill_slot("card_1").skill.cast_texture, "panda-projectile")
 			await story.battle_idle()
 			tests.check(not _particle_spawns.is_empty() and _particle_spawns[0]["origin"] != null
 				and (_particle_spawns[0]["target"] as Vector2).is_equal_approx(_particle_spawns[0]["enemy_impact"]),
@@ -335,7 +336,7 @@ func _run() -> void:
 
 		await tests.it("aims the companion volley at both survivors after the panda defeats the first enemy", func() -> void:
 			var companion: SkillData = DR.skill_by_id("ice_snow_fox")
-			PD.player.skill_slot("tactic").skill = companion
+			PD.player.skill_slot("pet").skill = companion
 			var wave: BattleWaveData = StoryBattle.wave([StoryBattle.enemy(1), StoryBattle.enemy(200), StoryBattle.enemy(200)])
 			await story.start_battle(StoryBattle.level([wave]))
 			_observe_particles()
@@ -357,7 +358,7 @@ func _run() -> void:
 
 		await tests.it("strikes with a distant physical skill and casts a shield", func() -> void:
 			var skills: Dictionary[String, String] = {
-				"attack": "lab_pressure_burst", "tactic": "summoner_first_helper", "support": "forest_ward"}
+				"card_1": "lab_pressure_burst", "pet": "summoner_first_helper", "card_2": "forest_ward"}
 			for key: String in skills:
 				var slot: SkillSlotData = PD.player.skill_slot(key)
 				slot.skill = DR.skill_by_id(skills[key])
@@ -369,8 +370,9 @@ func _run() -> void:
 			panda.player.animation_started.connect(func(clip: StringName) -> void:
 				if clip in [&"attack", &"cast"]:
 					gestures.append(clip))
-			await story.answer(false)
-			await story.use_skill("support")
+			await story.answer()
+			gestures.clear()
+			await story.use_skill("card_2")
 			tests.check(gestures == [&"cast"], "The panda raises a shield with a casting gesture")
 			var shield_cast: SpellCast = _cast
 			tests.check(is_instance_valid(shield_cast) and not shield_cast.visible, "The shield cast returns to the level pool")
@@ -378,14 +380,14 @@ func _run() -> void:
 			await story.answer()
 			tests.check(is_instance_valid(_cast) and _cast == shield_cast and not _cast.visible and _cast.artwork.texture == null,
 				"The companion reuses the panda's cast effect and releases the artwork")
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			tests.check(gestures == [&"attack", &"attack"], "Both the ordinary blow and the distant piston strike use a swing")
 		)
 
 		await tests.it("skill particle stages", func() -> void:
 			var skill: SkillData = DR.skill_by_id("mage_fireball")
 			await _prepare_particle_skill(skill)
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			if not tests.check(_particle_spawns.size() == 2, "Fireball launches one sprite and one impact"):
 				return
 			tests.check(_particle_spawns[0]["scene"] == skill.cast_scene.resource_path
@@ -409,7 +411,7 @@ func _run() -> void:
 		await tests.it("lightning particle path", func() -> void:
 			var skill: SkillData = StorySkills.lightning()
 			await _prepare_particle_skill(skill)
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			if not tests.check(_particle_spawns.size() == 2, "One bolt and its impact"):
 				return
 			var shot: Dictionary = _particle_spawns[0]
@@ -422,7 +424,7 @@ func _run() -> void:
 		)
 
 		await tests.it("connects a repeated bolt to each surviving enemy in order", func() -> void:
-			PD.player.skill_slot("basic_attack").skill = DR.skill_by_id("mage_spark_bolt")
+			PD.player.equipment_slot("hand").item_id = "robots_tesla_coil"
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([
 				StoryBattle.enemy(200), StoryBattle.enemy(200), StoryBattle.enemy(200)])]))
 			_observe_particles()
@@ -450,7 +452,7 @@ func _run() -> void:
 			caster.max_health = 4
 			caster.magic_defense = 0
 			caster.skills = [splash]
-			PD.player.skill_slot("basic_attack").skill = bolt
+			PD.player.equipment_slot("hand").item_id = "robots_tesla_coil"
 			PD.player.magic = 6
 			story.refresh_player()
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([caster, StoryBattle.enemy()])]))
@@ -506,8 +508,8 @@ func _run() -> void:
 
 		await tests.it("freeze particle targets", func() -> void:
 			var skill: SkillData = DR.skill_by_id("mage_ice_storm")
-			await _prepare_particle_skill(skill, "ultimate")
-			await story.use_skill("ultimate")
+			await _prepare_particle_skill(skill, "card_3")
+			await story.use_skill("card_3")
 			if not tests.check(_particle_spawns.size() == 2, "Ice has one flight and one impact"):
 				return
 			tests.check(_particle_spawns[1]["texture"] == skill.hit_texture
@@ -529,7 +531,7 @@ func _run() -> void:
 			skill.hit_texture = TEST_TEXTURE
 			skill.after_hit_texture = OTHER_TEXTURE
 			await _prepare_particle_skill(skill)
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			if not tests.check(_particle_spawns.size() == 3, "All three stages reuse one saved scene"):
 				template.free()
 				return
@@ -560,7 +562,7 @@ func _run() -> void:
 			template.free()
 			skill.hit_texture = null
 			await _prepare_particle_skill(skill)
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			tests.check(_particle_spawns.size() == 1 and _particle_spawns[0]["texture"] == default_texture,
 				"Empty scenes disable stages; an empty texture keeps the selected scene's authored PNG")
 			tests.check(story.battle.enemy_health[0] == 39 and story.battle.enemy_burn_turns[0] == 2,
@@ -581,7 +583,7 @@ func _run() -> void:
 			skill.after_hit_scene = residual
 			skill.after_hit_texture = TEST_TEXTURE
 			await _prepare_particle_skill(skill)
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			if not tests.check(_particle_spawns.size() == 3, "A skill can select a longer residual fixture without changing burn application"):
 				return
 			tests.check(is_equal_approx(_particle_spawns[2]["duration"], 4.0)
@@ -616,14 +618,14 @@ func _run() -> void:
 		)
 
 		await tests.it("separates damage and allied enhancement recipients", func() -> void:
-			PD.player.skill_slot("tactic").skill = DR.skill_by_id("summoner_first_helper")
+			PD.player.skill_slot("pet").skill = DR.skill_by_id("summoner_first_helper")
 			var skill: SkillData = StorySkills.pet_boost_attack()
-			PD.player.skill_slot("attack").skill = skill
-			PD.player.skill_slot("attack").threshold = 1
+			PD.player.skill_slot("card_1").skill = skill
+			PD.player.skill_slot("card_1").threshold = 1
 			await story.start_battle(StoryBattle.training())
 			await story.answer()
 			_observe_particles()
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			var hits: Array[Dictionary] = _spawns_with_texture(skill.hit_texture)
 			var buffs: Array[Dictionary] = _spawns_with_texture(skill.effects[1].particle_texture)
 			tests.check(hits.size() == 1 and buffs.size() == 1,
@@ -636,7 +638,7 @@ func _run() -> void:
 
 		await tests.it("presents a pet rally on allies instead of hitting enemies", func() -> void:
 			var summon: SkillData = StorySkills.rally_summon()
-			PD.player.skill_slot("tactic").skill = summon
+			PD.player.skill_slot("pet").skill = summon
 			await story.start_battle(StoryBattle.training())
 			_observe_particles()
 			await story.answer()
@@ -657,9 +659,9 @@ func _run() -> void:
 		)
 
 		await tests.it("plays effect-level particles without skill-stage emitters", func() -> void:
-			await _prepare_particle_skill(DR.skill_by_id("district_thermos_tea"), "support")
+			await _prepare_particle_skill(DR.skill_by_id("district_thermos_tea"), "card_2")
 			var strength_before: float = story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.STRENGTH)
-			await story.use_skill("support")
+			await story.use_skill("card_2")
 			tests.check(_spawns_with_texture(DR.skill_by_id("district_thermos_tea").effects[0].particle_texture).size() == 1
 				and story.battle.simulation.snapshot().player.stat_value(Constants.CombatStat.STRENGTH) > strength_before,
 				"Thermos tea presents its authored strength buff particles even without skill-stage emitters")
@@ -705,7 +707,7 @@ func _spawns_with_texture(texture: Texture2D) -> Array[Dictionary]:
 	return matches
 
 
-func _prepare_particle_skill(skill: SkillData, slot_id: String = "attack") -> void:
+func _prepare_particle_skill(skill: SkillData, slot_id: String = "card_1") -> void:
 	var original: SkillSlotData = PD.player.skill_slot(slot_id)
 	var slot: SkillSlotData = original.duplicate() as SkillSlotData
 	slot.skill = skill
@@ -713,7 +715,7 @@ func _prepare_particle_skill(skill: SkillData, slot_id: String = "attack") -> vo
 	PD.player.skill_slots[PD.player.skill_slots.find(original)] = slot
 	await story.start_battle(StoryBattle.training())
 	_observe_particles()
-	await story.answer(slot.trigger != Constants.SkillTrigger.MISTAKE_CHARGE)
+	await story.answer()
 	_particle_spawns.clear()
 
 

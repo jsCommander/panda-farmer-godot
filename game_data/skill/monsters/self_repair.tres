@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 cast_scene = ExtResource("ref_cast_scene_0")
 cast_texture = ExtResource("ref_cast_texture_1")

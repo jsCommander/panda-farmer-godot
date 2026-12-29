@@ -8,4 +8,4 @@ id = "abyss_toad_shield"
 display_name = "Крепкая стойка"
 kind = 2
 target = 2
-shield_hp = 8
+shield_hp = 4

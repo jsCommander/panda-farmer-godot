@@ -158,6 +158,9 @@ func _refresh() -> void:
 	item_icon.material = null if unlocked else CatalogTile.CONCEALED
 	item_rarity_frame.configure(selected.rarity, unlocked)
 	item_description.text = selected.description if unlocked else ProgressionUtils.unlock_text(selected, PD.campaign)
+	if unlocked and selected.basic_attack != null:
+		var attack: SkillData = selected.basic_attack
+		item_description.text = "%s: %s\n%s" % [attack.display_name, attack.description, selected.description]
 	var item_level: int = PD.player.equipment_level(selected.id)
 	_refresh_growth(selected.id, item_level, selected.earns_experience and owned)
 	var health: int = selected.health_at_level(item_level)

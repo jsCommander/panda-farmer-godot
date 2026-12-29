@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 2
 element = 3
 elemental_hit = true
 id = "dunes_cactus_thorns"

@@ -73,6 +73,12 @@ func is_skill_equipped(skill_id: String) -> bool:
 	return false
 
 
+func weapon_attack(items: Dictionary) -> SkillData:
+	var hand: EquipmentSlotData = equipment_slot_for_kind(Constants.EquipmentSlotKind.HAND)
+	var weapon: ItemData = items.get(hand.item_id)
+	return weapon.basic_attack if weapon != null else preload("res://game_data/skill/basic_attack.tres")
+
+
 func equipment_level(item_id: String) -> int:
 	return ProgressionUtils.level_from_experience(equipment_experience.get(item_id, 0), Constants.EQUIPMENT_LEVEL_XP)
 
@@ -143,10 +149,10 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary, skills
 	skill_experience.clear()
 	experience = SaveUtils.dictionary(data.get("skill_experience", library.get("skill_experience")))
 	for skill_id: Variant in experience:
-		if skill_id is not String or not campaign.owned_skill_ids.has(skill_id):
+		if skill_id is not String:
 			continue
 		var skill: SkillData = skills.get(skill_id) as SkillData
-		if skill != null and skill.can_upgrade:
+		if skill != null and skill.can_upgrade and (skill.ordinary_attack or campaign.owned_skill_ids.has(skill_id)):
 			skill_experience[skill_id] = SaveUtils.safe_int(experience[skill_id], 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(data.get("equipment_slots"), "item_id")
 	for slot: EquipmentSlotData in equipment_slots:
@@ -176,6 +182,14 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary, skills
 				slot.skill = skill
 				assignments[slot.id] = skill.id
 				break
+	var assigned: Array[String] = []
+	for slot: SkillSlotData in skill_slots:
+		if slot.skill == null:
+			continue
+		if assigned.has(slot.skill.id):
+			slot.skill = null
+		else:
+			assigned.append(slot.skill.id)
 
 # --- Private ---
 

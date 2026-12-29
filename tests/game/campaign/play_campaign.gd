@@ -128,7 +128,7 @@ func _run() -> void:
 				"The populated shop owns modal input while browsing")
 			await story.select_item("rootbreaker")
 			var preview: EquipmentPreview = story.shop.get_node("%PandaPreview") as EquipmentPreview
-			tests.check(preview.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Fitting shows the selected club on the preview panda")
+			tests.check(preview.rig.hand_item.texture == DR.item_by_id("rootbreaker").worn_texture, "Fitting shows the selected club on the preview panda")
 			tests.check((story.shop.get_node("%ItemAttack") as Label).text == "+3", "Fitting shows the warrior weapon's strength bonus")
 			tests.check(PD.serialize() == before, "Fitting neither spends money nor buys or equips the weapon")
 			story.capture("equipment-separate-defenses")
@@ -156,7 +156,7 @@ func _run() -> void:
 			tests.check(PD.effective_stats.strength == 8 and PD.effective_stats.max_health == PD.player.max_health, "The warrior weapon adds strength, not health or free defense")
 			await story.close_shop()
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-			tests.check(panda.rig.hand_item.texture == DR.item_by_id("rootbreaker").texture, "Bought weapon remains visible on the map panda")
+			tests.check(panda.rig.hand_item.texture == DR.item_by_id("rootbreaker").worn_texture, "Bought weapon remains visible on the map panda")
 		)
 
 		await tests.it("does not sell a locked reward even with enough coins", func() -> void:
@@ -215,7 +215,7 @@ func _run() -> void:
 			PD.campaign.pending_zone_reveal_ids.clear()
 			story.refresh_player()
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			var loadout: SkillLoadout = await story.open_skill_shop("pet")
 			tests.check(not loadout.skill_catalog.has_entry(companion_id)
 				and not PD.campaign.unlocked_skill_ids.has(companion_id),
 				"A new collection does not offer a companion from a skipped island")
@@ -247,7 +247,7 @@ func _run() -> void:
 				and card.reward_name.text == gold_reward.display_name and card.artwork.material == LevelReward.CONCEALED,
 				"The map offers only the gold support, without a companion from the skipped island")
 			await story.click(story.map_ui.level_card.close_button)
-			loadout = await story.open_skill_shop("tactic")
+			loadout = await story.open_skill_shop("pet")
 			tests.check(not loadout.skill_catalog.has_entry(companion_id)
 				and not PD.campaign.owned_skill_ids.has(companion_id),
 				"Finishing the skipped island does not add a new companion to its shop or ownership")
@@ -266,7 +266,7 @@ func _run() -> void:
 			saved.campaign.unlocked_skill_ids.append_array([retired_id, companion.id])
 			saved.campaign.level_ratings = {"district_verbs": Constants.LevelState.GOLD}
 			for slot: Dictionary in saved.player.skill_slots:
-				if slot.slot_id == "tactic":
+				if slot.slot_id == "pet":
 					slot.skill_id = retired_id
 			story.save_fixture()
 			tests.check(SD.save_data(saved) == OK, "Write the old paid and equipped companion only to an isolated save fixture")
@@ -274,18 +274,18 @@ func _run() -> void:
 			SD.enabled = false
 			PD.restore(restored)
 			tests.check(not PD.campaign.owned_skill_ids.has(retired_id)
-				and not PD.campaign.unlocked_skill_ids.has(retired_id) and PD.player.skill_slot("tactic").skill == null,
+				and not PD.campaign.unlocked_skill_ids.has(retired_id) and PD.player.skill_slot("pet").skill == null,
 				"Loading removes retired pet ownership, unlock and assignment even after earning gold on its former island")
 			tests.check(PD.campaign.owned_skill_ids.has(companion.id) and PD.campaign.is_content_unlocked(companion)
 				and PD.player.money == 321 and PD.campaign.level_ratings["district_verbs"] == Constants.LevelState.GOLD,
 				"Current pet purchases, money and level progress survive without granting replacement pets")
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			var loadout: SkillLoadout = await story.open_skill_shop("pet")
 			tests.check(not loadout.skill_catalog.has_entry(retired_id) and loadout.skill_catalog.has_entry(companion.id),
 				"The restored pet collection hides the retired companion but still offers the purchased current one")
 			await story.select_skill(loadout, companion.display_name)
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
+			tests.check(PD.player.skill_slot("pet").skill == companion and PD.player.money == 321,
 				"The remaining purchased pet can be assigned through the real control without another payment")
 			story.capture("retired-companion-removed")
 			await story.close_shop()
@@ -298,7 +298,7 @@ func _run() -> void:
 			SD.enabled = false
 			PD.restore(restored)
 			tests.check(not PD.campaign.owned_skill_ids.has(retired_id) and not PD.campaign.unlocked_skill_ids.has(retired_id)
-				and PD.player.skill_slot("tactic").skill == companion and PD.player.money == 321,
+				and PD.player.skill_slot("pet").skill == companion and PD.player.money == 321,
 				"A second disk load does not resurrect the removed pet or lose the current assignment")
 		)
 
@@ -306,8 +306,8 @@ func _run() -> void:
 			story.prepare_single_wave("forest_quiz", [StoryBattle.enemy(15)])
 			PD.player.money = 198
 			var summon: SkillData = DR.skill_by_id("summoner_first_helper")
-			tests.check(PD.player.skill_slot("tactic").skill == null
-				and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
+			tests.check(PD.player.skill_slot("pet").skill == null
+				and PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_heal")
 				and PD.campaign.owned_skill_ids.has("common_heal")
 				and not PD.campaign.owned_skill_ids.has(summon.id)
 				and not PD.campaign.is_content_unlocked(summon),
@@ -324,11 +324,11 @@ func _run() -> void:
 			var tab_bar: TabBar = tabs.get_tab_bar()
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))])
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"The owned starting support shows its real healing effect")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))])
 			await story.select_skill(loadout, DR.skill_by_id("summoner_first_helper").display_name)
 			tests.check(not loadout.skill_action.is_visible_in_tree()
 				and not loadout.skill_stats.visible and loadout.skill_stats.get_child_count() == 0
@@ -337,7 +337,7 @@ func _run() -> void:
 				and PD.serialize() == before,
 				"The locked summon shows its level requirement without an effects block or placeholder")
 			story.capture("locked-summon-without-effects")
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("support"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))])
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"Returning to an available skill restores its effect cards after the locked selection")
@@ -407,7 +407,7 @@ func _run() -> void:
 				and PD.campaign.is_content_unlocked(summon)
 				and not PD.campaign.is_content_unlocked(DR.item_by_id("shepherd_hood"))
 				and not PD.campaign.owned_skill_ids.has(summon.id)
-				and PD.player.skill_slot("tactic").skill == null
+				and PD.player.skill_slot("pet").skill == null
 				and story.marker("forest_quiz").state == Constants.LevelState.GOLD
 				and story.marker("forest_quiz").accessibility_description == "Пройден на золото",
 				"Gold replaces the green map rim with gold and unlocks only the lesson's summon, without ownership")
@@ -428,7 +428,7 @@ func _run() -> void:
 			tab_bar = tabs.get_tab_bar()
 			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
 			loadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
-			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("tactic"))])
+			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))])
 			await story.select_skill(loadout, DR.skill_by_id("summoner_first_helper").display_name)
 			tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled
 				and loadout.skill_action.text == "Купить за %d" % summon.price
@@ -444,11 +444,11 @@ func _run() -> void:
 			await story.frames()
 			story.capture("unlocked-summon-purchase")
 			var money: int = PD.player.money
-			var previous_attack: SkillData = PD.player.skill_slot("attack").skill
+			var previous_attack: SkillData = PD.player.skill_slot("card_1").skill
 			await story.apply_skill(loadout)
 			tests.check(PD.campaign.owned_skill_ids.count(summon.id) == 1
-				and PD.player.skill_slot("tactic").skill == summon
-				and PD.player.skill_slot("attack").skill == previous_attack
+				and PD.player.skill_slot("pet").skill == summon
+				and PD.player.skill_slot("card_1").skill == previous_attack
 				and PD.player.money == money - summon.price,
 				"Buying the unlocked summon spends its computed price once without changing the attacking skill")
 			await story.close_shop()
@@ -459,19 +459,19 @@ func _run() -> void:
 			var skill: SkillData = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			var boost: SkillData = StorySkills.pet_boost_attack()
 			PD.campaign.owned_skill_ids.append_array([skill.id, boost.id])
-			PD.player.skill_slot("tactic").skill = skill
-			PD.player.skill_slot("attack").skill = boost
+			PD.player.skill_slot("pet").skill = skill
+			PD.player.skill_slot("card_1").skill = boost
 			story.refresh_player()
 			await story.open_map()
 			await story.play_level("forest_nouns")
 			for answer: int in 3:
 				await story.answer()
-			tests.check(not story.skill_card("attack").disabled, "The enhancement charges while the companion attacks")
+			tests.check(not story.skill_card("card_1").disabled, "The enhancement charges while the companion attacks")
 			tests.check(story.battle.pet != null and story.battle.pet.health == story.battle.pet.data.max_health
 				and story.battle.pet.data.id == skill.pet.actor.id,
 				"The charged summon creates the selected companion at full health")
 			var summoned: BattleCombatantState = story.battle.pet.snapshot()
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			tests.check(story.battle.pet != null
 				and story.battle.pet.stat_value(Constants.CombatStat.STRENGTH) > summoned.stat_value(Constants.CombatStat.STRENGTH)
 				and story.battle.pet.stat_value(Constants.CombatStat.MAGIC) == summoned.stat_value(Constants.CombatStat.MAGIC)
@@ -494,7 +494,7 @@ func _run() -> void:
 			PD.player.physical_defense = 2
 			PD.player.magic_defense = 3
 			PD.campaign.owned_item_ids.append(item.id)
-			PD.player.skill_slot("tactic").skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
+			PD.player.skill_slot("pet").skill = StoryBattle.attacking_summon(DR.skill_by_id("summoner_first_helper"))
 			PD.campaign.owned_skill_ids.append("summoner_first_helper")
 			story.refresh_player()
 			await story.open_map()

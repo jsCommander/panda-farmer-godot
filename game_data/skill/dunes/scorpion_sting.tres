@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 3
 elemental_hit = true
 id = "dunes_scorpion_sting"

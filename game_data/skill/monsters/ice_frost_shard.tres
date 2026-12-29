@@ -30,6 +30,7 @@ particle_texture = ExtResource("debuff_texture")
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 1
 elemental_hit = true
 id = "monster_ice_frost_shard"

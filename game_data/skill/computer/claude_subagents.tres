@@ -13,6 +13,7 @@ kind = 10
 target = 2
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 2
 id = "computer_claude_subagents"
 display_name = "Призыв сабагентов"

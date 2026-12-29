@@ -17,30 +17,87 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Skill loadout", func() -> void:
-		await tests.it("starts with ten HP and free twenty-percent healing", func() -> void:
-			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50, 3)])
+		await tests.it("selects a rear enemy and previews surviving area targets", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(30), StoryBattle.enemy(10), StoryBattle.enemy(50)])
 			await story.open_map()
 			await story.play_level("forest_nouns")
-			var support: BattleSkillCard = story.skill_card("support")
-			tests.check(story.battle.player_health == 10 and story.battle_ui.panda_data.health == 10
-				and PD.player.money == 0 and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
+			var enemies: Array[BattleFighter] = story.battle.enemies
+			await story.click_at(enemies[1].get_global_transform_with_canvas() * Vector2(0, -80))
+			await story.answer()
+			await story.answer()
+			tests.check(story.battle.enemy_health.slice(0, 3) == [20, 10, 50], "Clicking a rear enemy cannot redirect the weapon")
+			await story.click(story.skill_card("card_2"))
+			tests.check(story.battle.player.health_display.preview.text == "+6" and story.battle.player.aim.visible
+				and story.battle.player_health == 30, "The preview caps healing at the six missing HP without applying it")
+			story.capture("heal-ring")
+			await story.click_at(story.battle.skill_target_point(0))
+			tests.check(story.skill_activations == 0, "An enemy cannot confirm a healing card")
+			var strike: BattleSkillCard = story.skill_card("card_1")
+			await story.click(strike)
+			await story.click(strike)
+			await story.click_at(story.battle.skill_target_point(1))
+			tests.check(story.skill_activations == 0 and story.battle.light == 2, "Cancelling costs no light")
+			await story.click(strike)
+			var aim: InputEventMouseMotion = InputEventMouseMotion.new()
+			aim.position = story.battle.skill_target_point(1)
+			get_viewport().push_input(aim, true)
+			await story.frames()
+			tests.check(strike.raised and story.battle.light == 2 and story.skill_activations == 0
+				and enemies[1].health_display.preview.text == "−10" and not story.battle.player.health_display.preview.visible,
+				"Aiming replaces the healing forecast with damage while keeping the light unspent")
+			story.capture("attack-arrow")
+			await story.click_at(aim.position)
+			await story.battle_idle()
+			tests.check(story.battle.enemy_health.slice(0, 3) == [20, 0, 50] and story.battle.light == 0
+				and story.battle.turns == 2, "The second click spends light and hits only the chosen enemy")
+			for i: int in 3:
+				await story.answer()
+			var card: BattleSkillCard = story.skill_card("card_3")
+			await story.click(card)
+			tests.check(card.raised and enemies[0].health_display.preview.text == "−5"
+				and enemies[2].health_display.preview.text == "−6" and not enemies[1].aim.visible
+				and story.battle.light == 5, "Area damage previews actual HP loss for each living enemy")
+			story.capture("area-targets")
+			await story.click_at(story.battle.skill_target_point(2))
+			await story.battle_idle()
+			tests.check(story.battle.enemy_health.slice(0, 3) == [0, 0, 44], "The area attack hits both marked enemies")
+		)
+
+		await tests.it("spends shared light on healing between enemy volleys", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50, 3), StoryBattle.enemy(50, 2)])
+			await story.open_map()
+			await story.play_level("forest_nouns")
+			var support: BattleSkillCard = story.skill_card("card_2")
+			var full: int = story.battle.player_stats.max_health
+			tests.check(story.battle.player_health == full and story.battle_ui.panda_data.health == full
+				and PD.player.money == 0 and PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_heal")
 				and PD.campaign.owned_skill_ids.has("common_heal") and support.is_visible_in_tree() and support.disabled,
-				"A fresh profile enters its first lesson with ten HP and an equipped, free but uncharged healing card")
+				"A fresh profile starts at full health with a free healing card")
 			story.capture("starter-health-and-healing")
-			for mistake: int in 3:
-				await story.answer(false)
-			tests.check(story.battle.player_health == 1 and not support.disabled,
-				"Three three-damage mistakes leave the panda alive at one HP and ready its starting support")
-			var question: LearningQuestion = story.battle.question
-			await story.use_skill("support")
-			tests.check(story.battle.player_health == 3 and story.battle_ui.panda_data.health == 3
-				and story.battle.charges[support.slot] == 0 and support.disabled
-				and story.battle.question == question and story.battle.turns == 3 and PD.player.money == 0,
-				"The starter restores two of ten maximum HP, spends only its charge and leaves the current question and wallet unchanged")
-			story.capture("starter-heal-restores-two-hp")
 			await story.answer(false)
+			tests.check(story.battle.player_health == full - 5 and story.battle.light == 0 and support.disabled,
+				"Both enemies act on a mistake without granting light")
+			await story.answer()
+			await story.answer()
+			tests.check(story.battle.player_health == full - 15 and not support.disabled and not story.skill_card("card_1").disabled,
+				"Both enemies also act on each hit, and two light can fund either card")
+			story.capture("shared-light-ready")
+			var question: LearningQuestion = story.battle.question
+			await story.click(support)
+			tests.check(story.battle.player_health == full - 15 and story.battle.light == 2
+				and story.battle.player.health_display.preview.visible, "Selecting healing only shows the forecast")
+			await story.click_at(story.battle.skill_target_point(Constants.BATTLE_PLAYER_SLOT))
+			await story.battle_idle()
+			var healed: int = full - 15 + roundi(full * .2)
+			tests.check(story.battle.player_health == healed and story.battle_ui.panda_data.health == healed
+				and story.battle.light == 0 and support.disabled and story.skill_card("card_1").disabled
+				and story.battle.question == question and story.battle.turns == 3 and PD.player.money == 0,
+				"Healing spends both light, leaves no light for attack and does not provoke a response")
+			story.capture("shared-light-spent")
+			for i: int in ceili(healed / 5.0):
+				await story.answer(false)
 			tests.check(story.battle.player_health == 0 and story.battle.state == Constants.BattleState.DEFEAT,
-				"Two restored HP do not prevent a lethal three-damage mistake at three HP")
+				"Enemy volleys end the battle when health runs out")
 		)
 
 		await tests.it("offers starter healing for free without replacing an old empty support assignment", func() -> void:
@@ -48,14 +105,14 @@ func _run() -> void:
 			saved.campaign.owned_skill_ids.erase("common_heal")
 			saved.campaign.unlocked_skill_ids.erase("common_heal")
 			for assignment: Dictionary in saved.player.skill_slots:
-				if assignment.slot_id == "support":
+				if assignment.slot_id == "card_2":
 					assignment.skill_id = ""
 			PD.restore(saved)
-			tests.check(PD.player.skill_slot("support").skill == null and PD.campaign.owned_skill_ids.has("common_heal")
-				and PD.player.money == 0 and PD.effective_stats.max_health == 10,
+			tests.check(PD.player.skill_slot("card_2").skill == null and PD.campaign.owned_skill_ids.has("common_heal")
+				and PD.player.money == 0 and PD.effective_stats.max_health == DR.data.player.max_health,
 				"An old profile receives the new base health and free starter ownership without overwriting an explicitly empty support slot")
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("support")
+			var loadout: SkillLoadout = await story.open_skill_shop("card_2")
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			var healing: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled
@@ -65,7 +122,7 @@ func _run() -> void:
 				"The shop clearly shows only the healing percentage and offers assignment without a price or trophy requirement")
 			story.capture("starter-heal-details")
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal") and PD.player.money == 0,
+			tests.check(PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_heal") and PD.player.money == 0,
 				"An existing player can equip the starter heal without paying or replaying a lesson")
 		)
 
@@ -74,7 +131,7 @@ func _run() -> void:
 			story.prepare_single_wave("forest_adjectives", [StoryBattle.enemy(5)])
 			story.prepare_profile(reward.price, {"forest_nouns": Constants.LevelState.COMPLETED})
 			tests.check(not PD.campaign.is_content_unlocked(reward) and not PD.campaign.owned_skill_ids.has(reward.id)
-				and PD.player.skill_slot("support").skill != reward,
+				and PD.player.skill_slot("card_2").skill != reward,
 				"The first support reward is a locked alternative, not the already owned starting heal")
 			await story.open_map()
 			await story.play_level("forest_adjectives")
@@ -94,7 +151,7 @@ func _run() -> void:
 				"The completed lesson previews the same new support reward on the map")
 			story.capture("forest-support-map")
 			await story.click(story.map_ui.level_card.close_button)
-			var loadout: SkillLoadout = await story.open_skill_shop("support")
+			var loadout: SkillLoadout = await story.open_skill_shop("card_2")
 			await story.select_skill(loadout, reward.display_name)
 			var shield: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			tests.check(loadout.skill_action.text == "Купить за %d" % reward.price and not loadout.skill_action.disabled
@@ -107,13 +164,13 @@ func _run() -> void:
 			var money: int = PD.player.money
 			await story.apply_skill(loadout)
 			tests.check(PD.player.money == money - reward.price and PD.campaign.owned_skill_ids.has(reward.id)
-				and PD.player.skill_slot("support").skill == reward and PD.campaign.owned_skill_ids.has("common_heal"),
+				and PD.player.skill_slot("card_2").skill == reward and PD.campaign.owned_skill_ids.has("common_heal"),
 				"Buying the shield equips it and charges its price without removing free healing ownership")
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled,
 				"The starting heal remains a free alternative after buying the shield")
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
+			tests.check(PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_heal")
 				and PD.player.money == money - reward.price and PD.campaign.owned_skill_ids.has(reward.id),
 				"Switching back to the heal costs nothing and keeps the purchased shield")
 		)
@@ -122,37 +179,40 @@ func _run() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50), StoryBattle.enemy(50), StoryBattle.enemy(50)])
 			await story.open_map()
 			await story.play_level("forest_nouns")
-			var card: BattleSkillCard = story.skill_card("ultimate")
-			var attack: BattleSkillCard = story.skill_card("attack")
-			tests.check(PD.player.money == 0 and PD.player.skill_slot("ultimate").skill == DR.skill_by_id("warrior_sweeping_strike")
-				and PD.player.skill_slot("attack").skill == DR.skill_by_id("warrior_power_strike")
-				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("attack").skill.id)
-				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("ultimate").skill.id)
+			var card: BattleSkillCard = story.skill_card("card_3")
+			var attack: BattleSkillCard = story.skill_card("card_1")
+			tests.check(PD.player.money == 0 and PD.player.skill_slot("card_3").skill == DR.skill_by_id("warrior_sweeping_strike")
+				and PD.player.skill_slot("card_1").skill == DR.skill_by_id("warrior_power_strike")
+				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("card_1").skill.id)
+				and PD.campaign.owned_skill_ids.has(PD.player.skill_slot("card_3").skill.id)
 				and card.is_visible_in_tree() and card.disabled and attack.is_visible_in_tree() and attack.disabled,
 				"The new panda receives and equips one attack and one ultimate for free, with both uncharged cards visible")
 			story.capture("free-starter-skill-cards")
 			for answer: int in 3:
 				await story.answer()
-			tests.check(not attack.disabled and card.disabled and story.battle.enemy_health.slice(0, 3) == [35, 50, 50],
-				"Three correct answers charge the starter attack while the ultimate still needs two more")
-			await story.use_skill("attack")
+			tests.check(not attack.disabled and not card.disabled and story.battle.light == 5 and story.battle.enemy_health.slice(0, 3) == [35, 50, 50],
+				"The third consecutive correct answer fills the meter")
+			await story.use_skill("card_1")
 			tests.check(story.battle.enemy_health.slice(0, 3) == [25, 50, 50]
-				and story.battle.charges[attack.slot] == 0 and attack.disabled
+				and story.battle.light == 3 and not attack.disabled and card.disabled
 				and story.battle.turns == 3 and PD.player.money == 0,
-				"The starter attack deals ten physical damage to one enemy and spends only its charge, not coins or an answer")
+				"The starter attack deals ten damage and leaves enough light for a second attack but not an ultimate")
 			for answer: int in 2:
 				await story.answer()
-			tests.check(not card.disabled and story.battle.enemy_health.slice(0, 3) == [15, 50, 50],
-				"Five consecutive real answers charge the starter ultimate without buying or unlocking anything")
-			await story.use_skill("ultimate")
-			tests.check(story.battle.enemy_health.slice(0, 3) == [9, 44, 44]
-				and story.battle.charges[card.slot] == 0 and card.disabled
+			tests.check(not card.disabled and story.battle.light == 5 and story.battle.enemy_health.slice(0, 3) == [9, 50, 50],
+				"Two answers replenish the ultimate and trigger both ticks of the heavy strike's burn")
+			await story.use_skill("card_3")
+			tests.check(story.battle.enemy_health.slice(0, 3) == [3, 44, 44]
+				and story.battle.light == 1 and card.disabled
 				and story.battle.turns == 5 and PD.player.money == 0,
 				"The free ultimate deals one six-damage physical hit to each enemy, spends its charge and does not answer or spend coins")
 			var state: BattleSimulationState = story.battle.simulation.snapshot()
 			tests.check(state.player.statuses.is_empty() and state.enemies.slice(0, 3).all(
-				func(enemy: BattleCombatantState) -> bool: return enemy.statuses.is_empty()),
-				"The simple starter adds no bleeding, poison, buffs or other status effects")
+				func(enemy: BattleCombatantState) -> bool: return enemy.status_turns(SkillEffectData.Kind.BURN) == 2),
+				"The fire ultimate leaves two ticks of burn on each surviving target")
+			await story.answer()
+			tests.check(story.battle.light == 5 and story.battle.simulation.snapshot().combo == 6,
+				"The sixth correct answer refills the meter from one light after an ultimate")
 			story.capture("free-starter-ultimate")
 		)
 
@@ -162,23 +222,65 @@ func _run() -> void:
 			PD.campaign.owned_skill_ids.append(skill.id)
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("attack")
+			var loadout: SkillLoadout = await story.open_skill_shop("card_1")
 			await story.select_skill(loadout, skill.display_name)
 			await story.apply_skill(loadout)
-			tests.check(PD.player.skill_slot("attack").skill == skill and PD.player.money == 0,
+			tests.check(PD.player.skill_slot("card_1").skill == skill and PD.player.money == 0,
 				"An owned attack is assigned without payment")
 			await story.close_shop()
 			await story.play_level("forest_nouns")
-			tests.check(story.skill_card("attack").skill_icon.texture == skill.icon_texture,
+			tests.check(story.skill_card("card_1").skill_icon.texture == skill.icon_texture,
 				"The next battle offers the attack chosen through the shop")
 			for answer: int in 3:
 				await story.answer()
-			await story.use_skill("attack")
+			await story.use_skill("card_1")
 			tests.check(story.battle.enemy_health[0] == 25 and story.battle.turns == 3
 				and story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
 					return (event is BattleSimulationResult.SkillUsed
 						and (event as BattleSimulationResult.SkillUsed).skill == skill)),
 				"The chosen attack charges from real answers and deals its ten damage without answering another question")
+		)
+
+		await tests.it("equips four different cards alongside a pet and swaps their positions", func() -> void:
+			var extra: SkillData = DR.skill_by_id("robots_chain_discharge")
+			var pet: SkillData = DR.skill_by_id("summoner_first_helper")
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
+			story.prepare_profile(extra.price, {"robots_verbs": Constants.LevelState.GOLD})
+			PD.campaign.owned_skill_ids.append(pet.id)
+			await story.open_map()
+			var loadout: SkillLoadout = await story.open_skill_shop("pet")
+			await story.select_skill(loadout, pet.display_name)
+			await story.apply_skill(loadout)
+			var fourth: SkillSlotButton = loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_4"))]
+			var companion: SkillSlotButton = loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))]
+			await story.click(fourth)
+			tests.check(fourth.get_global_rect().end.y < companion.global_position.y
+				and not loadout.skill_catalog.has_entry(pet.id) and loadout.skill_catalog.has_entry("common_heal")
+				and loadout.skill_catalog.has_entry("warrior_power_strike") and loadout.skill_catalog.has_entry(extra.id),
+				"The fourth slot offers every card category, and the pet sits below it")
+			await story.select_skill(loadout, extra.display_name)
+			await story.apply_skill(loadout)
+			tests.check(PD.player.skill_slot("card_4").skill == extra and fourth.light_cost.get_child_count() == 4,
+				"The fourth slot accepts a second ultimate with its four-light cost")
+			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
+			tests.check(loadout.skill_action.text == "Поменять местами", "An equipped card can be swapped, not duplicated")
+			await story.apply_skill(loadout)
+			tests.check(PD.player.skill_slot("card_4").skill.id == "common_heal" and PD.player.skill_slot("card_2").skill == extra,
+				"The previous card moves into the vacated position")
+			story.capture("four-card-loadout")
+			await story.close_shop()
+			PD.restore(PD.serialize())
+			await story.play_level("forest_nouns")
+			await story.answer()
+			await story.answer()
+			tests.check(story.battle.pet.data.id == pet.pet.actor.id and story.battle_ui.skill_hand.cards.size() == 4
+				and story.skill_card("card_2").disabled and story.skill_card("card_3").disabled
+				and not story.skill_card("card_1").disabled and not story.skill_card("card_4").disabled,
+				"After reload both ultimates need four light while attack and healing need two")
+			story.capture("four-cards-and-pet")
+			await story.use_skill("card_4")
+			tests.check(story.battle.light == 0 and story.battle.player_health == PD.effective_stats.max_health,
+				"The fourth card spends two light and heals the panda")
 		)
 
 		await tests.it("earns a mass magic ultimate for purchase in the Assembly Shop", func() -> void:
@@ -204,7 +306,7 @@ func _run() -> void:
 					"Winning the Assembly Shop with a correct answer earns its trophy"):
 				return
 			await story.return_to_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("ultimate")
+			var loadout: SkillLoadout = await story.open_skill_shop("card_3")
 			await story.select_skill(loadout, discharge.display_name)
 			tests.check(not loadout.skill_action.disabled and not PD.campaign.owned_skill_ids.has(discharge.id),
 				"The Assembly Shop trophy opens the purchase without granting the card")
@@ -212,65 +314,55 @@ func _run() -> void:
 			var balance: int = PD.player.money
 			await story.apply_skill(loadout)
 			tests.check(PD.player.money == balance - discharge.price and PD.campaign.owned_skill_ids.has(discharge.id)
-				and PD.player.skill_slot("ultimate").skill == discharge, "The shop sells and equips the ultimate")
+				and PD.player.skill_slot("card_3").skill == discharge, "The shop sells and equips the ultimate")
 			await story.close_shop()
 			await story.play_level("robots_math")
-			for answer: int in PD.player.skill_slot("ultimate").threshold:
+			for answer: int in PD.player.skill_slot("card_3").threshold:
 				await story.answer()
 			var before: Array[int] = story.battle.enemy_health.duplicate()
-			await story.use_skill("ultimate")
+			await story.use_skill("card_3")
 			tests.check(story.battle.enemy_health[0] < before[0] and story.battle.enemy_health[1] < before[1],
 				"One cast damages both enemies")
 		)
 
-		await tests.it("buys a zonal ordinary attack without replacing other skills", func() -> void:
+		await tests.it("weapon provides its attack without a separate reward or purchase", func() -> void:
 			var owned_before: Array[String] = PD.campaign.owned_skill_ids.duplicate()
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
-			story.prepare_profile(100, {"robots_math": Constants.LevelState.GOLD})
+			var weapon: ItemData = DR.item_by_id("robots_tesla_coil")
+			story.prepare_profile(weapon.price, {"robots_nouns": Constants.LevelState.GOLD})
 			await story.open_map()
 			await story.open_shop()
-			var tabs: TabContainer = story.shop.tabs
-			var tab_bar: TabBar = tabs.get_tab_bar()
-			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
-			var loadout: SkillLoadout = story.shop.loadout
-			await story.click(loadout.ordinary_button)
-			await story.select_skill(loadout, "Искровой импульс")
-			tests.check(PD.campaign.owned_skill_ids == owned_before
-				and loadout.skill_catalog.has_entry("mage_orbital_pulse")
-				and loadout.skill_catalog.has_entry("demon_zoo_abyss_seal")
-				and not loadout.skill_catalog.has_entry("warrior_sweeping_strike")
-				and not loadout.skill_catalog.has_entry("warrior_root_tap")
-				and not PD.campaign.owned_skill_ids.has("mage_magic_bolt"),
-				"The profile can browse zonal ordinary attacks without its starter ultimate or removed rewards leaking into the catalog")
-			var damage: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
-			var guard: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
-			tests.check(loadout.skill_action.text == "Купить за 100" and not loadout.skill_action.disabled
-				and not PD.campaign.owned_skill_ids.has("mage_spark_bolt"),
-				"The robot math trophy opens the first ordinary attack alternative for purchase, not free ownership")
-			tests.check(loadout.skill_icon.texture == preload("res://assets/images/icons/skills/cards/robots/mage_spark_bolt.png")
-				and loadout.skill_icon.texture != damage.effect_icon.texture
-				and loadout.skill_icon.texture != damage.formula.icon.texture
-				and loadout.skill_icon.texture != guard.effect_icon.texture
-				and loadout.skill_icon.texture != guard.formula.icon.texture,
-				"The ordinary reward has its own illustration distinct from damage, debuff and source-stat symbols")
-			await story.apply_skill(loadout)
-			tests.check(PD.player.money == 0 and PD.campaign.owned_skill_ids.count("mage_spark_bolt") == 1
-				and PD.player.skill_slot("basic_attack").skill == DR.skill_by_id("mage_spark_bolt")
-				and PD.player.skill_slot("attack").skill == DR.skill_by_id("warrior_power_strike")
-				and PD.player.skill_slot("support").skill == DR.skill_by_id("common_heal")
-				and PD.player.skill_slot("ultimate").skill == DR.skill_by_id("warrior_sweeping_strike")
-				and PD.player.skill_slot("tactic").skill == null
-				and PD.campaign.owned_skill_ids.has("warrior_strike")
-				and PD.campaign.owned_skill_ids.size() == owned_before.size() + 1,
-				"Buying the ordinary attack equips only its slot, keeps the starter attack, healing and ultimate, and leaves the pet empty")
+			await story.select_item(weapon.id)
+			tests.check(story.shop.item_description.text.contains(weapon.basic_attack.display_name),
+				"The shop previews the attack before buying the weapon")
+			story.capture("weapon-attack")
+			await story.click(story.shop.item_action)
+			tests.check(PD.player.money == 0 and PD.campaign.owned_skill_ids == owned_before
+				and PD.player.weapon_attack(DR.data.items) == DR.skill_by_id("mage_spark_bolt")
+				and PD.player.skill_slot("card_1").skill == DR.skill_by_id("warrior_power_strike")
+				and PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_heal")
+				and PD.player.skill_slot("card_3").skill == DR.skill_by_id("warrior_sweeping_strike")
+				and PD.player.skill_slot("pet").skill == null
+				and not PD.campaign.is_content_unlocked(weapon.basic_attack)
+				and PD.player.is_item_equipped(weapon.id),
+				"The weapon sets the answer attack and leaves card assignments alone")
+			await story.click(story.shop.item_action)
+			tests.check(PD.player.weapon_attack(DR.data.items).id == "warrior_strike", "Removing the weapon restores the unarmed hit")
+			await story.click(story.shop.item_action)
 			await story.close_shop()
+			var loadout: SkillLoadout = await story.open_skill_shop("card_1")
+			tests.check(loadout.slots.size() == 5 and PD.player.skill_slot("basic_attack") == null and not loadout.skill_catalog.has_entry("mage_spark_bolt"),
+				"The weapon strike cannot be bought or assigned as a card")
+			story.capture("weapon-skills")
+			await story.close_shop()
+			PD.restore(PD.serialize())
 			await story.play_level("forest_nouns")
 			await story.answer()
 			tests.check(story.last_result.events.any(func(event: BattleSimulationResult.Event) -> bool:
 				return (event is BattleSimulationResult.SkillUsed
 					and (event as BattleSimulationResult.SkillUsed).source_slot == Constants.BATTLE_PLAYER_SLOT
 					and (event as BattleSimulationResult.SkillUsed).skill == DR.skill_by_id("mage_spark_bolt"))),
-				"One correct answer immediately uses the purchased ordinary attack without charging a skill card first")
+				"One correct answer uses the weapon attack")
 		)
 
 		await tests.it("keeps the equipped companion on the map and in battle", func() -> void:
@@ -280,12 +372,12 @@ func _run() -> void:
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
 			PD.campaign.owned_skill_ids.append_array([first.id, selected.id])
 			PD.campaign.unlocked_skill_ids.append_array([first.id, selected.id])
-			PD.player.skill_slot("tactic").skill = first
+			PD.player.skill_slot("pet").skill = first
 			story.refresh_player()
 			await story.open_map()
 			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
 			tests.check(panda.companion.body_art.texture == first.pet.actor.body_parts.body_texture, "The map starts with the equipped pet")
-			var loadout: SkillLoadout = await story.open_skill_shop("tactic")
+			var loadout: SkillLoadout = await story.open_skill_shop("pet")
 			await story.select_skill(loadout, selected.display_name)
 			await story.apply_skill(loadout)
 			await story.close_shop()
@@ -306,8 +398,8 @@ func _run() -> void:
 			tests.check(rig.is_visible_in_tree() and rig.player.is_playing(), "The companion is animated from the start")
 			for answer: int in 4:
 				await story.answer()
-			tests.check(story.skill_card("tactic") == null and story.battle.pet.data.id == selected.pet.actor.id and not story.battle.can_use_skill(4)
-				and story.battle.charges[4] == 0 and rig.is_visible_in_tree()
+			tests.check(story.skill_card("pet") == null and story.battle.pet.data.id == selected.pet.actor.id and not story.battle.can_use_skill(4)
+				and rig.is_visible_in_tree()
 				and story.battle.simulation.snapshot().enemies[0].modifier_turns(Constants.CombatStat.MAGIC_DEFENSE, -1) == 4,
 				"The same companion acts on answers without a charged card")
 			story.capture("companion-battle")

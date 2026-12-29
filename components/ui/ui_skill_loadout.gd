@@ -21,7 +21,6 @@ const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_butt
 @onready var skill_level_label: Label = %SkillLevel
 @onready var skill_stats: SkillParameters = skill_description.skill_stats
 @onready var pet_skill_description: SkillDescription = %PetSkillDescription
-@onready var ordinary_button: SkillSlotButton = %OrdinaryButton
 
 
 # --- State ---
@@ -35,7 +34,6 @@ var slots: Array[SkillSlotButton] = []
 func _ready() -> void:
 	_build_slots()
 	skill_catalog.entry_selected.connect(select_skill)
-	ordinary_button.pressed.connect(_on_ordinary_pressed)
 	skill_action.pressed.connect(_on_action_pressed)
 	SB.player_changed.connect(_on_player_changed)
 	visibility_changed.connect(_on_visibility_changed)
@@ -48,13 +46,6 @@ func _on_visibility_changed() -> void:
 	if not is_visible_in_tree():
 		return
 	_on_player_changed()
-
-
-func _on_ordinary_pressed() -> void:
-	for index: int in PD.player.skill_slots.size():
-		if PD.player.skill_slots[index].trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			select_slot(index)
-			return
 
 
 func _on_player_changed() -> void:
@@ -105,27 +96,16 @@ func select_skill(id: String) -> void:
 
 func _build_slots() -> void:
 	for button: SkillSlotButton in slots:
-		if button == ordinary_button:
-			continue
 		slot_list.remove_child(button)
 		button.queue_free()
 	slots.clear()
 	for index: int in PD.player.skill_slots.size():
-		if PD.player.skill_slots[index].trigger == Constants.SkillTrigger.CORRECT_ANSWER:
-			slots.append(ordinary_button)
-			continue
 		var button: SkillSlotButton = SLOT_BUTTON.instantiate()
 		button.theme_type_variation = &"CatalogSlot"
 		button.custom_minimum_size = Vector2(0, 124)
 		slot_list.add_child(button)
 		button.pressed.connect(select_slot.bind(index))
 		slots.append(button)
-	# Display order does not change stable saved slot IDs or charge routing.
-	for kind: Constants.SkillKind in [Constants.SkillKind.ATTACK, Constants.SkillKind.ULTIMATE,
-			Constants.SkillKind.PET, Constants.SkillKind.SUPPORT]:
-		for index: int in slots.size():
-			if PD.player.skill_slots[index].kind == kind and slots[index] != ordinary_button:
-				slot_list.move_child(slots[index], -1)
 
 
 func _scroll_to_selection() -> void:
@@ -141,7 +121,7 @@ func _scroll_to_selection() -> void:
 func _refresh() -> void:
 	for index: int in slots.size():
 		var rule: SkillSlotData = PD.player.skill_slots[index]
-		slots[index].configure(rule.skill, null if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER else rule)
+		slots[index].configure(rule.skill, rule)
 		slots[index].set_pressed_no_signal(index == _selected_slot)
 	for id: String in skill_catalog.entry_ids():
 		var skill_owned: bool = PD.campaign.owned_skill_ids.has(id)
@@ -182,6 +162,8 @@ func _refresh() -> void:
 	var equipped: bool = assigned != null and assigned.id == _selected_id
 	var price: int = selected.price
 	skill_action.text = "Назначить" if owned else ("Взять" if price == 0 else "Купить за %d" % price)
+	if not equipped and PD.player.is_skill_equipped(_selected_id):
+		skill_action.text = "Переместить" if assigned == null else "Поменять местами"
 	skill_action.visible = unlocked and not equipped
 	skill_action.icon = null if owned else preload("res://assets/images/icons/rough/coin.png")
 	skill_action.accessibility_name = skill_action.text if owned else "Купить за %d монет" % price

@@ -3,7 +3,12 @@ class_name SaveMigration extends RefCounted
 # --- Constants ---
 
 const LANGUAGE_PROFILES_VERSION: int = 12
-const SAVE_VERSION: int = 13
+const SAVE_VERSION: int = 14
+const LEGACY_SKILL_SLOTS: Dictionary[String, String] = {
+	"attack": "card_1", "support": "card_2", "ultimate": "card_3", "fourth": "card_4", "tactic": "pet",
+}
+## В старых профилях эти атаки покупались отдельно и входят в возврат до V13.
+const LEGACY_LIBRARY_ATTACKS: Array[String] = ["library_paladin_attack", "library_mage_attack"]
 ## Historical reward IDs and their individual V10 star thresholds, before item reconciliation.
 const V10_REWARDS: Dictionary[String, Dictionary] = {
 	"forest_adjectives": {"thicket_staff": 2, "warrior_power_strike": 3},
@@ -107,7 +112,7 @@ static func is_current_save(data: Dictionary) -> bool:
 static func is_supported_save(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
 	if not ((version is int or version is float) \
-			and (version == 10 or version == 11 or version == LANGUAGE_PROFILES_VERSION or version == SAVE_VERSION) \
+			and (version == 10 or version == 11 or version == LANGUAGE_PROFILES_VERSION or version == 13 or version == SAVE_VERSION) \
 			and data.get("player") is Dictionary and data.get("campaign") is Dictionary):
 		return false
 	if version < LANGUAGE_PROFILES_VERSION:
@@ -136,10 +141,10 @@ static func migrate_save(data: Dictionary, player: PlayerData, campaign: Campaig
 		retained_skills = skills.duplicate()
 		for id: String in CampaignData.LIBRARY_TEMPLATE.equipment_reward_ids:
 			retained_items.erase(id)
-		for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids:
+		for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids + LEGACY_LIBRARY_ATTACKS:
 			retained_skills.erase(id)
 	var result: Dictionary = migrate_v10_to_v11(data, campaign, player, retained_skills, retained_items, enemy_ids) \
-		if data.version == 10 else _remove_missing_content(data, player, retained_skills, retained_items, enemy_ids)
+		if data.version == 10 else _remove_missing_content(data, player, retained_skills, retained_items, enemy_ids, data.version < 14)
 	if data.version != SAVE_VERSION:
 		result.version = SAVE_VERSION
 	var has_language_profiles: bool = data.version >= LANGUAGE_PROFILES_VERSION
@@ -147,7 +152,7 @@ static func migrate_save(data: Dictionary, player: PlayerData, campaign: Campaig
 	var profiles: Dictionary = data.language_profiles if has_language_profiles else {}
 	var cleaned: Dictionary = {}
 	for language_id: String in profiles:
-		var profile: Dictionary = _remove_missing_content(profiles[language_id], player, retained_skills, retained_items, enemy_ids)
+		var profile: Dictionary = _remove_missing_content(profiles[language_id], player, retained_skills, retained_items, enemy_ids, data.version < 14)
 		if reset_library:
 			_refund_library_purchases(profiles[language_id].campaign, profile.player, player.money, items, skills)
 			_reset_library_experience(profile.player)
@@ -187,7 +192,7 @@ static func migrate_v10_to_v11(source: Dictionary, campaign: CampaignData, playe
 		saved.unlocked_skill_ids = skill_unlocks
 	data.campaign = saved
 	data.version = 11
-	return _remove_missing_content(data, player, skills, items, enemy_ids)
+	return _remove_missing_content(data, player, skills, items, enemy_ids, true)
 
 # --- Private ---
 
@@ -201,7 +206,7 @@ static func _refund_library_purchases(old_campaign: Dictionary, saved_player: Di
 		if owned_items is Array and owned_items.has(id) and items.has(id):
 			var item: ItemData = items.get(id) as ItemData
 			refund += item.price
-	for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids:
+	for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids + LEGACY_LIBRARY_ATTACKS:
 		if owned_skills is Array and owned_skills.has(id) and skills.has(id):
 			var skill: SkillData = skills.get(id) as SkillData
 			refund += skill.price
@@ -217,12 +222,12 @@ static func _reset_library_experience(saved_player: Dictionary) -> void:
 		for id: String in CampaignData.LIBRARY_TEMPLATE.equipment_reward_ids:
 			equipment_experience.erase(id)
 		var skill_experience: Dictionary = SaveUtils.dictionary(state.get("skill_experience"))
-		for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids:
+		for id: String in CampaignData.LIBRARY_TEMPLATE.skill_reward_ids + LEGACY_LIBRARY_ATTACKS:
 			skill_experience.erase(id)
 
 
 static func _remove_missing_content(source: Dictionary, player: PlayerData,
-		skills: Dictionary, items: Dictionary, enemy_ids: Array[String]) -> Dictionary:
+		skills: Dictionary, items: Dictionary, enemy_ids: Array[String], rename_slots: bool) -> Dictionary:
 	var data: Dictionary = source.duplicate(true)
 	var saved_player: Dictionary = SaveUtils.dictionary(data.get("player"))
 	var saved_campaign: Dictionary = SaveUtils.dictionary(data.get("campaign"))
@@ -245,9 +250,10 @@ static func _remove_missing_content(source: Dictionary, player: PlayerData,
 	if saved_player.has("skill_slots"):
 		var assignments: Dictionary[String, String] = SaveUtils.slot_assignments(saved_player.skill_slots, "skill_id")
 		var slots: Array[Dictionary] = []
-		for slot_id: String in assignments:
+		for saved_id: String in assignments:
+			var slot_id: String = LEGACY_SKILL_SLOTS.get(saved_id, saved_id) if rename_slots else saved_id
 			if player.skill_slot(slot_id) != null:
-				var id: String = assignments[slot_id]
+				var id: String = assignments[saved_id]
 				slots.append({"slot_id": slot_id, "skill_id": id if SaveUtils.has_player_skill(skills, id) else ""})
 		saved_player.skill_slots = slots
 	data.player = saved_player

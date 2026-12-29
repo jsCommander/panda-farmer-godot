@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 0
 elemental_hit = true
 id = "forge_boss_hot_hammer"

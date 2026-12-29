@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_slot_button.gd" id="1"]
+[ext_resource type="Script" path="res://components/ui/ui_light_cost.gd" id="light"]
 
 [node name="SkillSlotButton" type="Button"]
 custom_minimum_size = Vector2(0, 176)
@@ -37,12 +38,23 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="SlotName" type="Label" parent="Content/Details"]
+[node name="Header" type="HBoxContainer" parent="Content/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="SlotName" type="Label" parent="Content/Details/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"Muted"
 theme_override_font_sizes/font_size = 22
+
+[node name="LightCost" type="HBoxContainer" parent="Content/Details/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("light")
 
 [node name="SkillName" type="Label" parent="Content/Details"]
 unique_name_in_owner = true

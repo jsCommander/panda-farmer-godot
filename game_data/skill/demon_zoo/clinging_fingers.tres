@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/fingers_weakness.tres" id="e1"]
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 1
 elemental_hit = true
 id = "demon_zoo_clinging_fingers"

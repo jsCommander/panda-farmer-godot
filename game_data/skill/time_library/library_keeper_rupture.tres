@@ -17,6 +17,7 @@ id = "library_keeper_unbound_surge"
 
 [resource]
 script = ExtResource("data")
+cooldown = 1
 element = 2
 elemental_hit = true
 display_name = "Разрыв времени"

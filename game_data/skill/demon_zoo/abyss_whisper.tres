@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/demon_zoo/whisper_magic.tres" id="e1"]
 [resource]
 script = ExtResource("data")
+cooldown = 3
 element = 4
 id = "demon_zoo_abyss_whisper"
 display_name = "Шёпот бездны"

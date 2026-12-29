@@ -288,7 +288,7 @@ func _clear_selection() -> void:
 
 
 func _refresh_companion() -> void:
-	var slot: SkillSlotData = PD.player.skill_slot("tactic")
+	var slot: SkillSlotData = PD.player.skill_slot("pet")
 	panda_anchor.set_companion(slot.skill.pet if slot != null and slot.skill != null else null)
 
 

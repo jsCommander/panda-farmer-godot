@@ -27,6 +27,7 @@ static func level(waves: Array[BattleWaveData]) -> CampaignLevelData:
 
 
 static func set_waves(level_data: CampaignLevelData, waves: Array[BattleWaveData]) -> void:
+	# Сценарий задаёт итоговые характеристики противников напрямую.
 	var battle: BattleContent = level_data.battle.duplicate() as BattleContent
 	battle.waves = waves
 	level_data.battle = battle

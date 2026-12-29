@@ -1,24 +1,26 @@
 class_name BattleSimulation extends RefCounted
 
+# --- Constants ---
+
+const STRIKE: Array[SkillData] = [preload("res://game_data/skill/basic_attack.tres")]
+
 # --- State ---
 
 var _state: BattleSimulationState = BattleSimulationState.new()
 var _waves: Array[BattleWaveData] = []
 var _defeated: Array[bool] = []
 var _opening: BattleSimulationResult
-var _enemy_health_multiplier: float = 1.0
-var _enemy_attack_multiplier: float = 1.0
+var _weapon_attack: SkillData
 
 # --- Public ---
 
-static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Array[BattleWaveData],
-		enemy_health_multiplier: float = 1.0, enemy_attack_multiplier: float = 1.0) -> BattleSimulation:
+static func create(stats: CharacterData, weapon_attack: SkillData, slots: Array[SkillSlotData], waves: Array[BattleWaveData]) -> BattleSimulation:
 	assert(stats != null, "BattleSimulation: player stats are missing.")
-	assert(not slots.is_empty() and not slots.has(null), "BattleSimulation: skill slots are missing.")
+	assert(weapon_attack != null, "BattleSimulation: pass the equipped weapon attack or the unarmed strike.")
+	assert(not slots.has(null), "BattleSimulation: skill slots are missing.")
 	assert(not waves.is_empty(), "BattleSimulation: waves are missing.")
 	var simulation: BattleSimulation = BattleSimulation.new()
-	simulation._enemy_health_multiplier = enemy_health_multiplier
-	simulation._enemy_attack_multiplier = enemy_attack_multiplier
+	simulation._weapon_attack = weapon_attack
 	simulation._state.player.configure(stats, [stats.max_health], 0)
 	simulation._state.skill_slots = slots.duplicate()
 	for rule: SkillSlotData in slots:
@@ -27,8 +29,6 @@ static func create(stats: CharacterData, slots: Array[SkillSlotData], waves: Arr
 			simulation._state.player.pet = BattleCombatantState.new()
 			simulation._state.player.pet.configure(companion, [companion.max_health], 0)
 			break
-	simulation._state.charges.resize(slots.size())
-	simulation._state.charges.fill(0)
 	simulation._waves = waves.duplicate()
 	for slot: int in Constants.MAX_ENEMIES:
 		var enemy: BattleCombatantState = BattleCombatantState.new()
@@ -50,23 +50,30 @@ func opening_result() -> BattleSimulationResult:
 	return _opening
 
 
-func execute_turn(type: Constants.BattleTurnType, skill_slot: int = -1) -> BattleSimulationResult:
+func execute_turn(type: Constants.BattleTurnType, skill_slot: int = -1, target: int = -1) -> BattleSimulationResult:
 	assert(not _waves.is_empty(), "BattleSimulation: use create() before executing a turn.")
 	assert(not _state.is_finished(), "BattleSimulation: do not execute turns after the battle has finished.")
 	assert(type != Constants.BattleTurnType.PLAYER_SKILL or can_use_skill(skill_slot),
 		"BattleSimulation: only execute a skill offered as available by can_use_skill().")
 	var result: BattleSimulationResult = BattleSimulationResult.new()
-	var previous: Dictionary[int, Dictionary] = _capture_statuses()
-	_state.turn_number += 1
-	_update_combo_and_charges(type)
-	match type:
-		Constants.BattleTurnType.PLAYER_ATTACK:
+	if type == Constants.BattleTurnType.PLAYER_SKILL:
+		_execute_player_skill(skill_slot, result, target)
+	else:
+		var previous: Dictionary[int, Dictionary] = _capture_statuses()
+		_state.turn_number += 1
+		if type == Constants.BattleTurnType.PLAYER_ATTACK:
+			_state.successful_turns += 1
+			_state.combo += 1
+			if _state.combo % Constants.LIGHT_COMBO_INTERVAL == 0:
+				_state.light = Constants.MAX_LIGHT
+			else:
+				_state.light = mini(Constants.MAX_LIGHT, _state.light + 1)
 			_execute_player_attack(result)
-		Constants.BattleTurnType.ENEMY_ATTACK:
-			_execute_enemy_attack(result)
-		Constants.BattleTurnType.PLAYER_SKILL:
-			_execute_player_skill(skill_slot, result)
-	_tick_effects(type, previous, result)
+		else:
+			_state.combo = 0
+		_tick_effects(previous, result)
+		_resolve_enemy_defeats(result)
+		_execute_enemy_attacks(result)
 	_resolve_defeats(result)
 	_resolve_transitions(result)
 	result.state = snapshot()
@@ -76,8 +83,8 @@ func execute_turn(type: Constants.BattleTurnType, skill_slot: int = -1) -> Battl
 func is_skill_ready(slot: int) -> bool:
 	return slot >= 0 and slot < _state.skill_slots.size() \
 		and _state.skill_slots[slot].skill != null \
-		and _state.skill_slots[slot].trigger not in [Constants.SkillTrigger.CORRECT_ANSWER, Constants.SkillTrigger.PASSIVE] \
-		and _state.charges[slot] >= _state.skill_slots[slot].threshold
+		and not _state.skill_slots[slot].skill.has_pet() \
+		and _state.light >= _state.skill_slots[slot].threshold
 
 
 func can_use_skill(slot: int) -> bool:
@@ -103,60 +110,55 @@ func can_use_skill(slot: int) -> bool:
 	return true
 
 
-func skill_targets(slot: int) -> Array[int]:
-	var targets: Array[int] = []
-	if slot < 0 or slot >= _state.skill_slots.size() or _state.is_finished():
-		return targets
+func skill_preview(slot: int, target: int = -1) -> Dictionary[int, int]:
+	var changes: Dictionary[int, int] = {}
+	if slot < 0 or slot >= _state.skill_slots.size():
+		return changes
 	var skill: SkillData = _state.skill_slots[slot].skill
-	if skill == null:
-		return targets
-	var target: int = BattleBalance.select_target(skill, _state.enemies, _first_alive())
-	for effect: SkillEffectData in skill.effects:
-		if effect.target in [SkillEffectData.Target.SELF, SkillEffectData.Target.PET, SkillEffectData.Target.ALL_ALLIES, SkillEffectData.Target.ALLY]:
-			continue
-		for index: int in _state.enemies.size():
-			if _state.enemies[index].health > 0 and not targets.has(index) \
-					and (effect.target != SkillEffectData.Target.OPPONENT or index == target):
-				targets.append(index)
-	return targets
+	if skill == null or _state.is_finished():
+		return changes
+	var allies: Array[BattleCombatantState] = [_state.player]
+	var slots: Array[int] = [Constants.BATTLE_PLAYER_SLOT]
+	if _state.player.pet != null:
+		allies.append(_state.player.pet)
+		slots.append(Constants.BATTLE_PET_SLOT)
+	target = BattleBalance.select_target(skill, _state.enemies, target)
+	var preview: SkillEffectResult = BattleBalance.apply(skill, _state.player, _state.enemies, target, _state.turn_number, allies)
+	for id: int in _action_targets(skill, Constants.BATTLE_PLAYER_SLOT, _enemy_slots(), target, preview, _state, slots):
+		var after: BattleCombatantState = preview.opponents[id] if id >= 0 else preview.allies[slots.find(id)]
+		changes[id] = after.health - _state.actor(id).health
+	return changes
+
 
 # --- Private ---
 
-func _update_combo_and_charges(type: Constants.BattleTurnType) -> void:
-	if type == Constants.BattleTurnType.PLAYER_SKILL:
-		return
-	var success: bool = type == Constants.BattleTurnType.PLAYER_ATTACK
-	if success:
-		_state.successful_turns += 1
-		_state.combo += 1
-	else:
-		_state.combo = 0
-	for index: int in _state.skill_slots.size():
-		var rule: SkillSlotData = _state.skill_slots[index]
-		if rule.skill == null or rule.trigger in [Constants.SkillTrigger.CORRECT_ANSWER, Constants.SkillTrigger.PASSIVE]:
-			continue
-		if success and rule.trigger in [Constants.SkillTrigger.CORRECT_CHARGE, Constants.SkillTrigger.COMBO_CHARGE] \
-				or not success and rule.trigger == Constants.SkillTrigger.MISTAKE_CHARGE:
-			_state.charges[index] = mini(_state.charges[index] + 1, rule.threshold)
-		elif not success and rule.trigger == Constants.SkillTrigger.COMBO_CHARGE and not is_skill_ready(index):
-			_state.charges[index] = 0
-
-
 func _execute_player_attack(result: BattleSimulationResult) -> void:
-	for rule: SkillSlotData in _state.skill_slots:
-		if rule.trigger == Constants.SkillTrigger.CORRECT_ANSWER and rule.skill != null:
-			_execute_action([rule.skill], Constants.BATTLE_PLAYER_SLOT, _state.enemies, _enemy_slots(), result)
+	_execute_turn_action([_weapon_attack], Constants.BATTLE_PLAYER_SLOT, _state.enemies, _enemy_slots(), result)
 	var pet: BattleCombatantState = _state.player.pet
 	if pet != null and pet.health > 0 and _state.player.health > 0 and _first_alive() >= 0:
-		_execute_action((pet.data as EnemyData).skills, Constants.BATTLE_PET_SLOT,
+		_execute_turn_action((pet.data as EnemyData).skills, Constants.BATTLE_PET_SLOT,
 			_state.enemies, _enemy_slots(), result)
 
 
-func _execute_enemy_attack(result: BattleSimulationResult) -> void:
-	var source: int = _counter_slot()
-	_state.next_enemy_slot = (source + 1) % _state.enemies.size()
-	var enemy: EnemyData = _state.enemies[source].data as EnemyData
-	_execute_action(enemy.skills, source, [_state.player], [Constants.BATTLE_PLAYER_SLOT], result)
+func _execute_enemy_attacks(result: BattleSimulationResult) -> void:
+	# Фиксируем очередь до призывов: подкрепление вступит на следующем ответе.
+	var responders: Array[int] = []
+	for slot: int in _state.enemies.size():
+		if _state.enemies[slot].health > 0:
+			responders.append(slot)
+	for slot: int in responders:
+		if _state.player.health <= 0:
+			break
+		var enemy: EnemyData = _state.enemies[slot].data as EnemyData
+		var actions: Array[SkillData] = []
+		for skill: SkillData in enemy.skills:
+			if _state.turn_number >= _state.enemies[slot].ready_turn.get(skill, 0):
+				actions.append(skill)
+		if actions.is_empty():
+			actions = STRIKE
+		_execute_turn_action(actions, slot, [_state.player], [Constants.BATTLE_PLAYER_SLOT], result)
+		if _state.enemies[slot].health <= 0:
+			_resolve_enemy_defeats(result)
 
 
 func _summon_enemies(summon: EnemySummonData, source: int, result: BattleSimulationResult) -> void:
@@ -212,13 +214,13 @@ func _shield_available(effect: SkillEffectData) -> bool:
 	return false
 
 
-func _execute_player_skill(slot: int, result: BattleSimulationResult) -> void:
-	_state.charges[slot] = 0
+func _execute_player_skill(slot: int, result: BattleSimulationResult, target: int) -> void:
+	_state.light -= _state.skill_slots[slot].threshold
 	_execute_action([_state.skill_slots[slot].skill], Constants.BATTLE_PLAYER_SLOT,
-		_state.enemies, _enemy_slots(), result)
+		_state.enemies, _enemy_slots(), result, target if target >= 0 else _first_alive())
 
 
-func _execute_action(skills: Array[SkillData], source: int, opponents: Array[BattleCombatantState],
+func _execute_turn_action(skills: Array[SkillData], source: int, opponents: Array[BattleCombatantState],
 		opponent_slots: Array[int], result: BattleSimulationResult) -> void:
 	var caster: BattleCombatantState = _state.actor(source)
 	var target: int = _first_alive() if source < 0 else 0
@@ -229,8 +231,14 @@ func _execute_action(skills: Array[SkillData], source: int, opponents: Array[Bat
 		result.events.append(BattleSimulationResult.ActionBlocked.new(source, target_slot, SkillEffectData.Kind.FREEZE))
 		_record_actor_changes(before, result)
 		return
+	_execute_action(skills, source, opponents, opponent_slots, result, target)
+
+
+func _execute_action(skills: Array[SkillData], source: int, opponents: Array[BattleCombatantState],
+		opponent_slots: Array[int], result: BattleSimulationResult, target: int) -> void:
+	var caster: BattleCombatantState = _state.actor(source)
 	for skill: SkillData in skills:
-		if caster.health <= 0:
+		if caster.health <= 0 or _state.player.health <= 0:
 			break
 		var before: BattleSimulationState = snapshot()
 		var selected: int = BattleBalance.select_target(skill, opponents, target)
@@ -244,6 +252,8 @@ func _execute_action(skills: Array[SkillData], source: int, opponents: Array[Bat
 			allies.append(_state.actor(ally_slot))
 		var resolved: SkillEffectResult = BattleBalance.apply(skill, caster, opponents, target, _state.turn_number, allies)
 		caster.apply_snapshot(resolved.caster)
+		if source >= 0 and skill.cooldown > 0:
+			caster.ready_turn[skill] = _state.turn_number + skill.cooldown + 1
 		for index: int in allies.size():
 			if allies[index] != caster:
 				allies[index].apply_snapshot(resolved.allies[index])
@@ -338,18 +348,14 @@ func _capture_statuses() -> Dictionary[int, Dictionary]:
 	return previous
 
 
-func _tick_effects(type: Constants.BattleTurnType, previous: Dictionary[int, Dictionary],
+func _tick_effects(previous: Dictionary[int, Dictionary],
 		result: BattleSimulationResult) -> void:
-	if type == Constants.BattleTurnType.PLAYER_SKILL:
-		return
 	for slot: int in _actor_slots():
 		var actor: BattleCombatantState = _state.actor(slot)
 		if actor == null or actor.health <= 0 or not previous.has(slot):
 			continue
 		var statuses: Dictionary[int, BattleStatusEffect] = previous[slot]
 		for kind: SkillEffectData.Kind in [SkillEffectData.Kind.BURN, SkillEffectData.Kind.POISON]:
-			if type != Constants.BattleTurnType.PLAYER_ATTACK:
-				continue
 			if actor.health <= 0 or not _has_tick(actor, statuses, kind):
 				continue
 			# Каждое наложение сохраняет свой символ урона и звук.
@@ -378,6 +384,15 @@ func _can_tick(actor: BattleCombatantState, status: BattleStatusEffect) -> bool:
 
 
 func _resolve_defeats(result: BattleSimulationResult) -> void:
+	_resolve_enemy_defeats(result)
+	if _state.player.health <= 0:
+		var before: BattleCombatantState = _state.player.snapshot()
+		_state.player.clear_statuses()
+		_record_status_changes(Constants.BATTLE_PLAYER_SLOT, before, _state.player, result)
+		result.events.append(BattleSimulationResult.ActorDefeated.new(Constants.BATTLE_PLAYER_SLOT))
+
+
+func _resolve_enemy_defeats(result: BattleSimulationResult) -> void:
 	for slot: int in _state.enemies.size():
 		var enemy: BattleCombatantState = _state.enemies[slot]
 		if enemy.data == null or enemy.health > 0 or _defeated[slot]:
@@ -387,11 +402,6 @@ func _resolve_defeats(result: BattleSimulationResult) -> void:
 		enemy.clear_statuses()
 		_record_status_changes(slot, before, enemy, result)
 		result.events.append(BattleSimulationResult.ActorDefeated.new(slot, enemy.data as EnemyData))
-	if _state.player.health <= 0:
-		var before: BattleCombatantState = _state.player.snapshot()
-		_state.player.clear_statuses()
-		_record_status_changes(Constants.BATTLE_PLAYER_SLOT, before, _state.player, result)
-		result.events.append(BattleSimulationResult.ActorDefeated.new(Constants.BATTLE_PLAYER_SLOT))
 
 
 func _resolve_transitions(result: BattleSimulationResult) -> void:
@@ -405,6 +415,10 @@ func _resolve_transitions(result: BattleSimulationResult) -> void:
 	else:
 		_state.wave_index += 1
 		_spawn_wave(result)
+		var hero: BattleCombatantState = _state.player
+		var previous: BattleCombatantState = hero.snapshot()
+		hero.clear_mark(SkillEffectData.Kind.VULNERABILITY)
+		_record_status_changes(Constants.BATTLE_PLAYER_SLOT, previous, hero, result)
 
 
 func _finish(outcome: Constants.BattleOutcome, result: BattleSimulationResult) -> void:
@@ -416,7 +430,6 @@ func _spawn_wave(result: BattleSimulationResult) -> void:
 	for slot: int in _state.enemies.size():
 		_state.enemies[slot].configure(null, [0], 0)
 		_defeated[slot] = false
-	_state.next_enemy_slot = 0
 	result.events.append(BattleSimulationResult.WaveStarted.new(_state.wave_index))
 	var enemies: Array[EnemyData] = _waves[_state.wave_index].enemies
 	var boss_index: int = -1
@@ -435,11 +448,6 @@ func _spawn_wave(result: BattleSimulationResult) -> void:
 func _spawn_enemy(enemy: EnemyData, slot: int, result: BattleSimulationResult,
 		source_slot: int = Constants.BATTLE_NO_SLOT) -> void:
 	assert(slot >= 0, "BattleSimulation: no free enemy slot for %s in wave %d (source slot %d)." % [enemy.id, _state.wave_index, source_slot])
-	if not is_equal_approx(_enemy_health_multiplier, 1.0) or not is_equal_approx(_enemy_attack_multiplier, 1.0):
-		enemy = enemy.duplicate()
-		enemy.max_health = maxi(1, roundi(enemy.max_health * _enemy_health_multiplier))
-		enemy.strength = roundi(enemy.strength * _enemy_attack_multiplier)
-		enemy.magic = roundi(enemy.magic * _enemy_attack_multiplier)
 	_state.enemies[slot].configure(enemy, [enemy.max_health], 0)
 	_defeated[slot] = false
 	result.events.append(BattleSimulationResult.ActorChanged.new(slot, _state.enemies[slot], source_slot))
@@ -455,14 +463,6 @@ func _free_slot() -> int:
 
 func _first_alive() -> int:
 	for slot: int in _state.enemies.size():
-		if _state.enemies[slot].health > 0:
-			return slot
-	return -1
-
-
-func _counter_slot() -> int:
-	for offset: int in _state.enemies.size():
-		var slot: int = (_state.next_enemy_slot + offset) % _state.enemies.size()
 		if _state.enemies[slot].health > 0:
 			return slot
 	return -1

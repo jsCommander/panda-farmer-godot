@@ -51,6 +51,10 @@ func _on_battle_changed(battle: BattleLevel) -> void:
 
 # --- Public ---
 
+func answer_center(slot: int) -> Vector2:
+	return buttons[slot].get_global_rect().get_center()
+
+
 func connect_campaign() -> void:
 	selected.connect(SB.answer_selected.emit)
 	SB.question_changed.connect(_on_question_changed)

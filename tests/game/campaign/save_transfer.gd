@@ -30,19 +30,17 @@ func _run() -> void:
 			PD.campaign.owned_item_ids.append("robots_grounded_helmet")
 			PD.player.equipment_slot("head").item_id = "robots_grounded_helmet"
 			PD.campaign.owned_skill_ids.append("mage_fireball")
-			PD.player.skill_slot("attack").skill = DR.skill_by_id("mage_fireball")
+			PD.player.skill_slot("card_1").skill = DR.skill_by_id("mage_fireball")
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.GOLD
 			PD.campaign.unlocked_item_ids.assign(["rootbreaker", "robots_grounded_helmet"])
 			PD.campaign.unlocked_skill_ids.append("mage_fireball")
 			PD.campaign.encountered_enemy_ids.append("forest_goblin")
 			PD.campaign.last_level_id = "forest_adjectives"
-			var progress: QuestionProgress = QuestionProgress.new()
-			progress.restore({"shown_count": 5, "correct_count": 3, "last_checked_at": 123})
-			PD.player.question_progress["forest_nouns.apple"] = progress
-			PD.player.topic_last_practiced_at["forest_nouns"] = 123
 			var other: StateFixture = StateFixture.new()
 			other.player.money = 21
 			var profiles: Dictionary = PD.serialize()
+			profiles.player.question_progress["forest_nouns.apple"] = {"shown_count": 5, "correct_count": 3, "last_checked_at": 123}
+			profiles.player.topic_last_practiced_at["forest_nouns"] = 123
 			profiles.language_profiles["ka"] = {"player": other.player.serialize(), "campaign": other.campaign.serialize()}
 			PD.restore(profiles)
 			SD.music_volume = 0.31
@@ -104,15 +102,15 @@ func _run() -> void:
 			imported_profile.campaign.owned_skill_ids.append_array(retired_skills)
 			imported_profile.campaign.unlocked_skill_ids.append_array(retired_skills)
 			for slot: Dictionary in imported_profile.player.skill_slots:
-				if slot.slot_id == "tactic":
+				if slot.slot_id == "pet":
 					slot.skill_id = "library_clockwork_fox"
-				elif slot.slot_id == "support":
+				elif slot.slot_id == "card_2":
 					slot.skill_id = "common_shield"
 			var imported_text: String = JSON.stringify(imported_profile)
 			_write_fixture(imported, imported_text)
 			var expected: Dictionary = original.duplicate(true)
 			for slot: Dictionary in expected.player.skill_slots:
-				if slot.slot_id == "support":
+				if slot.slot_id == "card_2":
 					slot.skill_id = ""
 			await _select_file(dialog, imported, false)
 			tests.check(dialog.preview.visible and dialog.import_warning.kind == UIAlert.Kind.WARNING
