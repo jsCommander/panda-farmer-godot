@@ -4,8 +4,6 @@
 [ext_resource type="PackedScene" path="res://components/ui/dialogue_panel/ui_portrait_entry.tscn" id="entry"]
 [ext_resource type="Texture2D" path="res://assets/images/shipyard/panda.png" id="panda"]
 [ext_resource type="StyleBox" path="res://resources/ink_strip.tres" id="panel"]
-[ext_resource type="Texture2D" path="res://assets/images/places/speech.png" id="speech"]
-[ext_resource type="Font" path="res://game_kit/fonts/inter_semibold.tres" id="inter"]
 
 [node name="DialoguePanel" type="Control"]
 anchors_preset = 15
@@ -67,27 +65,3 @@ offset_right = -70.0
 offset_top = 4.0
 offset_bottom = 324.0
 
-[node name="Bubble" type="TextureRect" parent="."]
-unique_name_in_owner = true
-visible = false
-offset_right = 1060.0
-offset_bottom = 314.0
-expand_mode = 1
-texture = ExtResource("speech")
-mouse_filter = 2
-
-[node name="Words" type="RichTextLabel" parent="Bubble"]
-unique_name_in_owner = true
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 62.0
-offset_right = -62.0
-offset_top = 38.0
-offset_bottom = -72.0
-theme_override_fonts/normal_font = ExtResource("inter")
-theme_override_font_sizes/normal_font_size = 40
-theme_override_colors/default_color = Color(1, 0.98, 0.93, 1)
-horizontal_alignment = 1
-vertical_alignment = 1
-scroll_active = false
-mouse_filter = 2

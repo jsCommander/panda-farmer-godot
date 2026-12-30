@@ -266,9 +266,8 @@ func _run() -> void:
 
 		await tests.it("orders mixed periodic playback with its own recipients", func() -> void:
 			var poison: SkillEffectData = StorySkills.damage(1, SkillEffectData.Kind.POISON, 2)
-			var bleeding: SkillEffectData = StorySkills.damage(1.5, SkillEffectData.Kind.POISON, 2)
-			bleeding.damage_symbol = Constants.DamageSymbol.BLEEDING
-			var skill: SkillData = _skill("poison_and_bleeding", [poison, bleeding])
+			var stronger: SkillEffectData = StorySkills.damage(1.5, SkillEffectData.Kind.POISON, 2)
+			var skill: SkillData = _skill("two_poisons", [poison, stronger])
 			var simulation: BattleSimulation = _start([StoryBattle.enemy(30)], [_slot(skill)])
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_ATTACK)
 			simulation.execute_turn(Constants.BattleTurnType.PLAYER_SKILL, 0)
@@ -282,9 +281,9 @@ func _run() -> void:
 				elif event is BattleSimulationResult.HealthChanged:
 					var changed: BattleSimulationResult.HealthChanged = event as BattleSimulationResult.HealthChanged
 					damage.append(changed.previous_health - changed.health)
-			tests.check(ticks.size() == 2 and ticks[0].effect == poison and ticks[1].effect == bleeding
+			tests.check(ticks.size() == 2 and ticks[0].effect == poison and ticks[1].effect == stronger
 				and ticks[0].effect_kind == ticks[1].effect_kind,
-				"Poison and bleeding retain their individual immutable effect data despite sharing a calculation kind")
+				"Two poisons retain their individual effect data despite sharing a calculation kind")
 			tests.check(damage == [2, 2, 3, 1] and result.state.enemies[0].health == 21,
 				"Separately presented periodic instances preserve their damage and the turn's final HP")
 			_check_health_playback(before, result)

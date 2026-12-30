@@ -116,18 +116,26 @@ func _run() -> void:
 	await _layout()
 	_check(_console() != null, "The request signal can open the console without a keyboard event")
 	var changes_before: int = _profile_changes
+	var ratings: Dictionary = PD.campaign.level_ratings.duplicate()
+	var visits: Array[String] = PD.campaign.visited_zone_ids.duplicate()
 	await _click(_console().get_node("%ResourcesButton"))
 	_check(_commands.back() == Constants.DevConsoleCommand.GRANT_RESOURCES and _results.back().error == OK
 		and _profile_changes == changes_before + 1, "Activation communicates with PD through the command and completion signals")
 	_check(_console().feedback.visible and _console().feedback.text == "Готово",
 		"Success is acknowledged without an unrelated profile-statistics footer")
-	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.level_ratings.size() == DR.data.campaign.all_levels().size(),
-		"The grant gives a million coins and rates every campaign level")
-	for level: CampaignLevelData in DR.data.campaign.all_levels():
-		_check(PD.campaign.level_ratings[level.id] == Constants.LevelState.GOLD and PD.campaign.is_level_unlocked(level.id),
-			"The grant unlocks every level and boss through real progression: " + level.id)
-	_check(PD.campaign.owned_item_ids == fresh.campaign.owned_item_ids and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids
-		and PD.campaign.encountered_enemy_ids.is_empty(), "Granting resources does not buy equipment, skills or codex discovery")
+	_check(PD.player.money == Constants.DEV_MONEY and PD.campaign.stock.wood == 100 and PD.campaign.level_ratings == ratings,
+		"Resources never clear encounters")
+	_check(PD.player.unlocks.ship_level == CampaignData.MAX_SHIP_LEVEL and PD.campaign.aboard(false)
+		and PD.campaign.aboard(true) and PD.campaign.trainer_rescued and PD.campaign.visited_zone_ids == visits
+		and "robots_chain_discharge" in PD.available_recipes() and "library_crown" in PD.available_recipes(),
+		"The crew and remote recipes are available without visiting or clearing islands")
+	await _click(_console().open_islands)
+	_check(PD.campaign.level_ratings == ratings and PD.campaign.is_library_available()
+		and PD.campaign.can_start_battle("robots_nouns") and not PD.campaign.is_level_unlocked("robots_boss"),
+		"The chart opens distant shores but their guards still hold the keys")
+	_check(PD.campaign.owned_item_ids == fresh.campaign.owned_item_ids and CampaignData.FIRST_PET in PD.campaign.owned_skill_ids
+		and PD.campaign.recipes.is_empty() and PD.campaign.encountered_enemy_ids.is_empty(),
+		"The trainer brings the first pet; the shop's recipes remain for sale")
 	PD.player.money += 123
 	var rich: Dictionary = PD.serialize()
 	await _click(_console().get_node("%ResourcesButton"))
@@ -192,7 +200,7 @@ func _run() -> void:
 		and _results.back().error == ERR_INVALID_PARAMETER and PD.serialize() == before_invalid,
 		"Unknown command ids are rejected without mutation")
 	_seed_purchases()
-	_check(PD.select_level(DR.data.campaign.all_levels().back().id), "The grant permits selecting the last campaign level")
+	_check(PD.select_level("forest_nouns"), "The first encounter is still playable")
 	var bought: Dictionary = PD.serialize()
 	await _key(KEY_QUOTELEFT)
 	await _click(_console().get_node("%ResetPurchasesButton"))
@@ -204,7 +212,7 @@ func _run() -> void:
 	_check(restored_map != null and not is_instance_valid(map) and not restored_map.dialog_manager.is_open and not get_tree().paused,
 		"Purchase reset closes through DialogManager and returns to a playable map without stale modal state")
 	_check(PD.campaign.owned_item_ids.is_empty() and PD.player.equipped_items().is_empty()
-		and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids and StateFixture.skill_ids(PD.player) == StateFixture.skill_ids(fresh.player),
+		and PD.campaign.owned_skill_ids == fresh.campaign.owned_skill_ids + [CampaignData.FIRST_PET] and StateFixture.skill_ids(PD.player) == StateFixture.skill_ids(fresh.player),
 		"Purchase reset removes gear and bought skills and restores a valid starter loadout")
 	_check(PD.player.money == bought.player.money and PD.campaign.level_ratings == bought.campaign.level_ratings
 		and PD.campaign.encountered_enemy_ids == bought.campaign.encountered_enemy_ids and PD.campaign.last_level_id == bought.campaign.last_level_id,
@@ -261,13 +269,14 @@ func _run() -> void:
 	var fresh_map: BaseLevel = get_tree().current_scene as BaseLevel
 	var ship: ShopDialog = fresh_map.dialog_manager.current_dialog as ShopDialog
 	_check(not is_instance_valid(battle) and fresh_map != null and not fresh_map.in_battle
-		and ship != null and ship.captain.is_visible_in_tree() and ship.camp.cabin.is_visible_in_tree()
+		and ship != null and ship.captain.is_visible_in_tree() and ship.camp.area.is_visible_in_tree()
 		and PD.campaign.first_landing and PD.campaign.ship_level == 0 and not PD.ready_to_land(),
 		"Full reset leaves combat and starts the captain's lesson aboard the damaged ship")
 	await get_tree().create_timer(0.4, true, false, true).timeout
 	_capture("reset-captain")
 	await _click(ship.accept)
-	_check(ship.loadout.is_visible_in_tree() and not PD.player.is_skill_equipped("mage_fireball")
+	_check(ship.camp.area.is_visible_in_tree() and not ship.loadout.is_visible_in_tree()
+		and ship.close_button.disabled and not PD.player.is_skill_equipped("mage_fireball")
 		and not PD.player.is_skill_equipped("common_heal"), "The player must install the two starter gems again")
 	_check(is_equal_approx(SD.music_volume, 0.31) and is_equal_approx(SD.sfx_volume, 0.63), "Full reset preserves audio settings")
 	fresh_map.queue_free()
@@ -330,9 +339,12 @@ func _check_menu_copy() -> void:
 		"Opening the menu shows no editor instructions, profile notice or idle feedback")
 	var visible_labels: Array[Node] = menu.find_children("*", "Label", true, false).filter(
 		func(label: Label) -> bool: return label.is_visible_in_tree())
-	_check(visible_labels.size() == 6,
-		"The idle menu contains only its title and five effect descriptions, without duplicate action headings")
+	_check(visible_labels.size() == 9,
+		"The idle menu contains its title and eight effect descriptions")
 	var captions: Dictionary[String, String] = {
+		"OpenIslands": "Открыть все острова",
+		"ResetIsland": "Переиграть остров",
+		"ResetIslands": "Сбросить все острова",
 		"ResetSaveButton": "Сбросить прогресс",
 		"ResourcesButton": "Выдать ресурсы",
 		"ResetPurchasesButton": "Сбросить покупки",
@@ -344,7 +356,7 @@ func _check_menu_copy() -> void:
 		_check(button.text == captions[node_name], "Every activation button names its own action: " + node_name)
 	_check(menu.get_node("%ResetSaveDescription").text.contains("Звук останется")
 		and menu.resource_description.text.contains(str(Constants.DEV_MONEY))
-		and menu.resource_description.text.contains("Кубки")
+		and menu.resource_description.text.contains("материала")
 		and menu.get_node("%ResetPurchasesDescription").text.contains("Без возврата монет")
 		and menu.get_node("%ResetCodexDescription").text.contains("Новые встречи"),
 		"Short descriptions retain important effects, limits and reset consequences")
@@ -358,10 +370,9 @@ func _check_layout() -> void:
 	var grid: GridContainer = menu.get_node("%Features")
 	_check(menu.can_process() and get_viewport().get_visible_rect().encloses(panel.get_global_rect()),
 		"The readable developer dialog fits the viewport and processes under DialogManager while paused")
-	_check(grid.get_child_count() == 10 and grid.columns == 2
-		and scroll.get_global_rect().encloses(grid.get_global_rect()) and scroll.scroll_vertical == 0,
-		"All five feature descriptions and activation buttons fit without clipping")
-	for index: int in 5:
+	_check(grid.get_child_count() == 16 and grid.columns == 2 and grid.size.x <= scroll.size.x,
+		"All eight feature rows fit the width of the scroll area")
+	for index: int in 8:
 		var description: Label = grid.get_child(index * 2)
 		var button: Button = grid.get_child(index * 2 + 1)
 		_check(not description.text.is_empty() and not button.text.is_empty()
@@ -483,6 +494,11 @@ func _key(keycode: Key, physical: Key = KEY_NONE, ctrl: bool = false, echo: bool
 
 
 func _click(control: Control) -> void:
+	if _console() != null:
+		var scroll: ScrollContainer = _console().get_node("%Scroll")
+		if scroll.is_ancestor_of(control):
+			scroll.ensure_control_visible(control)
+			await _layout()
 	var point: Vector2 = control.get_global_transform_with_canvas() * (control.size * 0.5)
 	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
 	motion.position = point
@@ -506,7 +522,8 @@ func _layout() -> void:
 func _wait_for_new_map(previous_id: int) -> void:
 	var deadline: int = Time.get_ticks_msec() + 8000
 	while Time.get_ticks_msec() < deadline:
-		if not is_instance_id_valid(previous_id) and get_tree().current_scene is WorldMap:
+		if not is_instance_id_valid(previous_id) and get_tree().current_scene is WorldMap \
+				and (not PD.campaign.first_landing or get_tree().current_scene.dialog_manager.current_dialog is ShopDialog):
 			return
 		await get_tree().process_frame
 

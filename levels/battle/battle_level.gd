@@ -137,7 +137,7 @@ func _ready() -> void:
 	SB.map_requested.connect(_on_map_requested)
 	_authored_background_size = background.texture.get_size() * background.scale
 	var selected: CampaignLevelData = PD.selected_level() if use_campaign_selection else null
-	if selected != null and not PD.campaign.is_level_unlocked(selected.id):
+	if selected != null and not PD.campaign.can_start_battle(selected.id):
 		_on_map_requested()
 		return
 	if selected != null:
@@ -207,7 +207,7 @@ func _on_skill_use_requested(slot: int, target: int) -> void:
 
 
 func _on_restart_requested() -> void:
-	if _library_rewound:
+	if state == Constants.BattleState.VICTORY:
 		_on_map_requested()
 		return
 	if level_data != null and not _leaving:
@@ -296,7 +296,7 @@ func _start_attempt() -> void:
 	var combat: BattleSimulation = BattleSimulation.create(player_stats, attack.at_level(PD.player.skill_level(attack)),
 		battle_slots, level_data.battle.waves)
 	var pool: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(level_data)
-	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot(), level_data.is_boss)
+	var picker: QuestionPicker = QuestionPicker.new(pool, PD.player.learning_snapshot())
 	level_id = level_data.id
 	skill_slots = battle_slots
 	waves = level_data.battle.waves
@@ -340,14 +340,13 @@ func _show_battle_dialog(data: Dictionary) -> void:
 		if dialog_manager.is_open:
 			await dialog_manager.current_dialog.finished
 			continue
-		data["can_retry"] = not _library_rewound
 		var result: Dictionary = await open_modal(RESULT_DIALOG, data)
 		data["animate_victory"] = false
 		if current != battle_id or _leaving or _quitting:
 			return
 		if result.get("pause", false):
-			await open_pause()
-		elif result.get("retry", false):
+			await open_pause(state != Constants.BattleState.VICTORY)
+		elif result.get("retry", false) and state == Constants.BattleState.DEFEAT:
 			_on_restart_requested()
 			return
 		elif result.get("map", false):
@@ -828,6 +827,7 @@ func _play_keeper_rewind() -> void:
 	if _leaving or _quitting:
 		return
 	_show_particles(radial_particles, keeper.arrival_particle, fighter.home_effect_position())
+	fighter.hide()
 	_shake_arena(1.0)
 	await get_tree().create_timer(0.35, false).timeout
 

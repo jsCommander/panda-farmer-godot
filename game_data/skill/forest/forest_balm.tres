@@ -6,7 +6,7 @@
 [ext_resource type="Resource" path="res://game_data/skill_effect/catalog/common_heal_1.tres" id="effect_1"]
 [ext_resource type="Script" uid="uid://bgij07ya2vuek" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/skills/cards/forest/forest_balm.png" id="ref_icon_texture_0"]
-[ext_resource type="Resource" uid="uid://dvcu0jloqddcc" path="res://game_data/skill/slots/support.tres" id="slot"]
+[ext_resource type="Resource" path="res://game_data/skill/slots/healing.tres" id="slot"]
 
 [resource]
 script = ExtResource("data")

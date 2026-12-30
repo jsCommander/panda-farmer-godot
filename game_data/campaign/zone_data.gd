@@ -12,6 +12,7 @@ class_name ZoneData extends BaseGameData
 @export var guide_name: String
 @export_multiline var opening: String
 @export_multiline var request: String
+@export var key_tasks: Array[String] = []
 @export_multiline var ending: String
 
 @export_group("Награды")
@@ -19,6 +20,12 @@ class_name ZoneData extends BaseGameData
 @export var skill_reward_ids: Array[String] = []
 
 # --- Public ---
+
+func guard_places() -> Array[String]:
+	if id == "forest":
+		return ["в западной чаще", "в роще", "на восточном утёсе"]
+	return ["у лавки", "в роще", "за кузницей"]
+
 
 func level_by_id(level_id: String) -> CampaignLevelData:
 	for level: CampaignLevelData in levels:

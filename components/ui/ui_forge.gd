@@ -1,5 +1,10 @@
 class_name MagicForge extends BaseDialog
 
+# --- Constants ---
+
+const QuestionHeader = preload("res://components/ui/ui_question_header.gd")
+const QUIZ_SHIFT: float = 320.0
+
 # --- @onready ---
 
 @onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
@@ -25,12 +30,14 @@ class_name MagicForge extends BaseDialog
 @onready var stock: Array[Label] = [%OreCount, %EssenceCount]
 @onready var required: Array[Label] = [%OreCost, %EssenceCost]
 @onready var action: Button = %Action
+@onready var equip: Button = %Equip
 @onready var change: Button = %Change
 @onready var back: Button = %Back
 @onready var quiz: Control = %Quiz
-@onready var prompt: Label = %Prompt
+@onready var header: QuestionHeader = %Header
+@onready var prompt: Label = header.prompt
 @onready var progress: Label = %Progress
-@onready var answers: Array[Button] = [%Answer0, %Answer1, %Answer2]
+@onready var answers: Array[Button] = header.answers.buttons
 @onready var hammer: TextureRect = %Hammer
 @onready var flash: TextureRect = %Flash
 @onready var smith: TextureRect = %Smith
@@ -69,6 +76,9 @@ func _ready() -> void:
 	area.add_place(WalkArea.Place.COAL, preload("res://assets/images/workshop/coal.png"), Vector2(-6, -1), 1.46)
 	area.add_place(WalkArea.Place.ANVIL, preload("res://assets/images/workshop/anvil.png"), Vector2(4, -2), 2.3)
 	area.add_place(WalkArea.Place.SMITH, smith.texture, Vector2(1, -4), 2.4)
+	area.add_place(WalkArea.Place.CHEST, PandaCamp.CHEST, Vector2(-4, 3), 2.3)
+	area.prop(PandaCamp.STAND, Vector2(4, 2.8), 2.85)
+	area.add_place(WalkArea.Place.MAGIC, PandaCamp.AMULET, Vector2(4, 3), 2.25, 0.56)
 	area.add_place(WalkArea.Place.ORE, preload("res://assets/images/workshop/ore.png"), Vector2(-11, 3), 2)
 	area.add_place(WalkArea.Place.ESSENCE, preload("res://assets/images/workshop/essence.png"), Vector2(11, 3), 2.1)
 	area.add_place(WalkArea.Place.HAMMER, hammer.texture, Vector2(11, -7), 2.3, 1)
@@ -96,10 +106,11 @@ func _ready() -> void:
 		pattern.pressed.connect(_on_pattern.bind(pattern))
 	for i: int in sockets.size():
 		sockets[i].placed.connect(_on_place.bind(i))
-	for i: int in answers.size():
-		answers[i].add_theme_font_override("font", PD.campaign.learning_course.answer_font)
-		answers[i].pressed.connect(SB.forge_answer.emit.bind(i))
+	header.answers.set_answer_font(PD.campaign.learning_course.answer_font)
+	header.answers.selected.connect(_on_answer)
+	header.answers.set_enabled(false)
 	action.pressed.connect(_on_action)
+	equip.pressed.connect(_on_equip)
 	SB.forge_question.connect(_on_question)
 	SB.workshop_result.connect(_on_result)
 	for part: Control in [bench, ring, change, hammer, flash]:
@@ -149,14 +160,20 @@ func _on_reached(place: WalkArea.Place) -> void:
 	match place:
 		WalkArea.Place.DOOR:
 			close_dialog({})
+		WalkArea.Place.CHEST, WalkArea.Place.MAGIC:
+			close_dialog({"equipment": place, "location": area.location})
 		WalkArea.Place.COAL:
 			area.say(place, "Угли ещё горячие. Положи рецепт на наковальню.")
 		WalkArea.Place.METALS, WalkArea.Place.INGOTS:
 			area.say(place, "Медь, серебро и мифрил. Руду для следующего ранга смотри в рецепте.")
 		WalkArea.Place.SMITH:
-			area.say(place, "Руду принёс? А то молот остывает!")
+			area.talk([
+				DialoguePanel.Line.new("Кузнец", "Наконец-то я по эту сторону решётки! Теперь сам решаю, что ковать.", smith.texture),
+				DialoguePanel.Line.new("Панда", "А мне дашь попробовать?"),
+				DialoguePanel.Line.new("Кузнец", "Клади рецепт на наковальню. Я разогрею металл, а ты берись за молот!", smith.texture),
+			])
 		WalkArea.Place.HAMMER:
-			area.say(place, "Два верных ответа — два удара. Вот и вся наука!")
+			area.say(place, "Нужно %d ударов. Верный ответ — удар молота!" % Crafting.REQUIRED_HITS)
 			area.strike(place)
 		WalkArea.Place.ORE, WalkArea.Place.ESSENCE:
 			var supplies: PackedStringArray = []
@@ -175,7 +192,7 @@ func _on_floor() -> void:
 	if question != null:
 		SB.forge_cancelled.emit()
 		question = null
-	quiz.hide()
+		_set_quiz(false)
 	title.show()
 	message.show()
 	art.modulate = Color.WHITE
@@ -183,6 +200,7 @@ func _on_floor() -> void:
 	area.resume()
 
 func _on_select() -> void:
+	equip.hide()
 	hearth.hide()
 	speech.hide()
 	bench.show()
@@ -222,7 +240,23 @@ func _on_action() -> void:
 		SB.craft_requested.emit(_current.id)
 
 
+func _on_equip() -> void:
+	var place: WalkArea.Place = WalkArea.Place.CHEST if _current is ItemData else WalkArea.Place.MAGIC
+	close_dialog({"equipment": place, "location": area.location, "crafted": _current.id})
+
+
+func _on_answer(slot: int) -> void:
+	var current: QuestionPicker.Result = question
+	header.answers.set_enabled(false)
+	header.answers.show_answer(slot, slot == current.correct_slot)
+	await get_tree().create_timer(0.35).timeout
+	if question == current:
+		SB.forge_answer.emit(slot)
+
+
 func _on_question(value: QuestionPicker.Result, hits: int, missed: bool) -> void:
+	if question == null:
+		_set_quiz(true)
 	if question != null and not missed:
 		_strike()
 	if missed:
@@ -235,35 +269,47 @@ func _on_question(value: QuestionPicker.Result, hits: int, missed: bool) -> void
 	change.hide()
 	title.hide()
 	message.hide()
-	quiz.show()
 	back.text = "Отменить"
 	art.modulate = Color("ffac56") if hits else Color("857b91")
-	prompt.text = value.question.text
+	header.set_prompt(value.question.text)
 	progress.text = "%d / %d" % [hits, Crafting.REQUIRED_HITS]
-	for i: int in answers.size():
-		answers[i].text = value.options[i]
-		answers[i].disabled = true
-	await get_tree().create_timer(0.42).timeout
-	for answer: Button in answers:
-		answer.disabled = false
+	header.answers.present(value.options)
 
 
 func _on_result(result: String) -> void:
 	if question != null:
 		question = null
+		_set_quiz(false)
 		_strike()
-		quiz.hide()
 		action.hide()
 		title.show()
 		message.show()
 		change.show()
+		equip.text = "Открыть сундук" if _current is ItemData else "Открыть амулет"
+		equip.show()
 		back.text = "В кузницу"
 		art.modulate = Color.WHITE
 		title.text = BuildCatalog.entry_from(_current).title
 		_grumble("Сойдёт. Только не сломай!")
 	message.text = result
 
+# --- Public ---
+
+func set_data(data: Dictionary) -> void:
+	if data.has("location"):
+		area.arrive(data.location)
+
 # --- Private ---
+
+func _set_quiz(active: bool) -> void:
+	quiz.visible = active
+	header.answers.set_enabled(false)
+	var shift: float = QUIZ_SHIFT if active else -QUIZ_SHIFT
+	for part: Control in [ring, art, hammer, flash]:
+		part.position.y += shift
+	sparks.position.y += shift
+	speech.position.y += shift
+
 
 func _grumble(line: String) -> void:
 	_grumble_time = 5.2

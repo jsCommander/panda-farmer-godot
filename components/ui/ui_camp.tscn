@@ -1,6 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://components/ui/ui_camp.gd" id="camp"]
 [ext_resource type="PackedScene" path="res://components/world/walk_area.tscn" id="area"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_lesson_marker.tscn" id="marker"]
 
 [node name="Camp" type="Control"]
 anchor_right = 1.0
@@ -10,6 +11,9 @@ script = ExtResource("camp")
 [node name="Area" parent="." instance=ExtResource("area")]
 unique_name_in_owner = true
 
-[node name="Cabin" parent="." instance=ExtResource("area")]
+[node name="PetRoom" parent="." instance=ExtResource("area")]
 unique_name_in_owner = true
 visible = false
+
+[node name="LessonMarker" parent="." instance=ExtResource("marker")]
+unique_name_in_owner = true

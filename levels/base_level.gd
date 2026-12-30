@@ -87,8 +87,8 @@ func open_dev_console() -> void:
 			open_map()
 
 
-func open_pause() -> void:
-	var result: Dictionary = await open_modal(pause_scene, {"in_battle": in_battle})
+func open_pause(can_restart: bool = true) -> void:
+	var result: Dictionary = await open_modal(pause_scene, {"in_battle": in_battle, "can_restart": can_restart})
 	if result.get("restart"):
 		SB.restart_requested.emit()
 	elif result.get("map"):

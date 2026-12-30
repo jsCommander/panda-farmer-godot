@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_question_header.gd" id="header"]
+[ext_resource type="Script" path="res://components/ui/ui_battle_answers.gd" id="answers"]
+[ext_resource type="Theme" path="res://resources/battle_answer_theme.tres" id="answer_theme"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_paper_strip.tscn" id="backplate"]
+
+[node name="Header" type="GridContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -540.0
+offset_top = 104.0
+offset_right = 540.0
+offset_bottom = 104.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/v_separation = 16
+script = ExtResource("header")
+
+[node name="QuestionPanel" parent="." instance=ExtResource("backplate")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+content_padding = Vector2(36, 16)
+
+[node name="PromptLabel" type="Label" parent="QuestionPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Answers" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("answer_theme")
+script = ExtResource("answers")

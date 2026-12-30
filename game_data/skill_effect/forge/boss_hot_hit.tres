@@ -8,4 +8,4 @@ id = "forge_boss_hot_hit"
 display_name = "Раскалённый молот"
 damage_multiplier = 1.1
 damage_type = 1
-damage_symbol = 5
+damage_symbol = 4

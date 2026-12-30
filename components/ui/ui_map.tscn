@@ -26,7 +26,7 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
-accessibility_name = "Корабль: каюта, команда и штурвал"
+accessibility_name = "Корабль: палуба, команда и карта"
 tooltip_text = "На корабль"
 icon = ExtResource("wardrobe")
 icon_alignment = 1
@@ -78,6 +78,15 @@ theme = ExtResource("paint")
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="Journal" type="Button" parent="MapCanvas/Navigation"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 30.0
+offset_right = 368.0
+offset_bottom = 122.0
+text = "Задания"
+tooltip_text = "Журнал заданий острова"
 
 [node name="Quest" type="Button" parent="MapCanvas/Navigation"]
 unique_name_in_owner = true

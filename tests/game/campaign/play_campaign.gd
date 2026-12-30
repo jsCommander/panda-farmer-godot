@@ -40,12 +40,12 @@ func _run() -> void:
 		)
 
 		await tests.it("keeps a special lesson theme on retry and switches back on return", func() -> void:
-			var lesson: CampaignLevelData = StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(1)])])
+			var lesson: CampaignLevelData = StoryBattle.level([StoryBattle.wave([StoryBattle.enemy(1, 50)])])
 			lesson.battle_music = PD.campaign.level_by_id("space_nouns").battle_music
 			await story.start_battle(lesson)
 			tests.check(AM._active_music_player.stream == lesson.battle_music,
 				"A standalone lesson plays the track assigned to its data")
-			await story.answer()
+			await story.answer(false)
 			var playback: AudioStreamPlayback = AM._active_music_player.get_stream_playback()
 			await story.click(story.result_dialog().retry_button)
 			await story.battle_idle()
@@ -229,24 +229,16 @@ func _run() -> void:
 				and PD.campaign.level_ratings["computer_boss"] == Constants.LevelState.COMPLETED
 				and not PD.campaign.unlocked_skill_ids.has(companion_id) and not PD.campaign.is_content_unlocked(gold_reward),
 				"An ordinary boss victory advances the island without opening a companion or the gold-only support")
-			tests.check(result.achievement.modulate != Color.WHITE and result.rewards_section.is_visible_in_tree()
-				and result.reward_card.is_visible_in_tree()
-				and result.reward.reward_name.text == gold_reward.display_name
-				and result.reward.artwork.material == LevelReward.CONCEALED and result.reward.requirement.visible,
-				"The result has no companion row and keeps the separate gold support concealed")
+			tests.check(not result.rewards_section.is_visible_in_tree() and result.loot.is_visible_in_tree(),
+				"The boss awards loot without a companion or a locked trophy reward")
 			tests.check(not result.level_gains.is_visible_in_tree(),
 				"Without Library equipment, the result has rewards but no progression section")
-			tests.check(result.panel.get_global_rect().encloses(result.reward.get_global_rect())
+			tests.check(result.panel.get_global_rect().encloses(result.loot.get_global_rect())
 				and result.panel.get_global_rect().encloses(result.continue_button.get_global_rect()),
 				"The single reward and continue control fit inside the result card")
 			story.capture("skipped-island-boss-reward")
 			await story.return_to_map()
-			await story.select_level("computer_boss")
-			var card: LevelReward = story.map_ui.level_card.rewards.get_child(0) as LevelReward
-			tests.check(story.map_ui.level_card.rewards.get_child_count() == 1
-				and card.reward_name.text == gold_reward.display_name and card.artwork.material == LevelReward.CONCEALED,
-				"The map offers only the gold support, without a companion from the skipped island")
-			await story.click(story.map_ui.level_card.close_button)
+			tests.check(not PD.select_level("computer_boss"), "The defeated boss cannot be selected again")
 			await story.open_shop(PandaCamp.Station.PETS)
 			tests.check(not story.shop.pen.animals.has(companion_id)
 				and not PD.campaign.owned_skill_ids.has(companion_id),
@@ -302,7 +294,26 @@ func _run() -> void:
 				"A second disk load does not resurrect the removed pet or lose the current assignment")
 		)
 
-		await tests.it("advances on ordinary victory and opens the first pet only after gold", func() -> void:
+		await tests.it("keeps an ordinary victory cleared after loading", func() -> void:
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(15)])
+			await story.open_map()
+			await story.play_level("forest_nouns")
+			await story.answer(false)
+			for answer: int in 3:
+				await story.answer()
+			var ordinary: BattleResultDialog = story.result_dialog()
+			tests.check(story.battle.state == Constants.BattleState.VICTORY and ordinary.loot.is_visible_in_tree()
+				and not ordinary.answer_stats.visible and not ordinary.retry_button.visible and not ordinary.rewards_section.visible,
+				"An ordinary victory shows the actual loot without a score, locked prize or rematch")
+			story.capture("ordinary-victory")
+			await story.return_to_map()
+			PD.restore(PD.serialize())
+			tests.check(PD.campaign.level_state("forest_nouns") == Constants.LevelState.COMPLETED
+				and not PD.select_level("forest_nouns") and PD.campaign.can_start_battle("forest_gaps"),
+				"After loading, only the undefeated group is available")
+		)
+
+		await tests.it("shows the locked summon and its effects after unlocking", func() -> void:
 			story.prepare_single_wave("forest_quiz", [StoryBattle.enemy(15)])
 			PD.player.money = 198
 			var summon: SkillData = DR.skill_by_id("summoner_first_helper")
@@ -342,87 +353,8 @@ func _run() -> void:
 			tests.check(loadout.skill_stats.is_visible_in_tree() and loadout.skill_stats.get_child_count() == 1,
 				"Returning to an available skill restores its effect cards after the locked selection")
 			await story.close_shop()
-			await story.play_level("forest_quiz")
-			await story.answer(false)
-			for answer: int in 3:
-				await story.answer()
-			tests.check(story.battle.waves_completed == 1 and story.battle.state == Constants.BattleState.VICTORY,
-				"Three correct answers after one mistake finish the short lesson without gold")
-			var ordinary: BattleResultDialog = story.result_dialog()
-			await story.until(func() -> bool: return is_equal_approx(ordinary.accuracy_bar.value, 0.75),
-				"The victory meter stops at the actual accuracy")
-			tests.check(ordinary.achievement.modulate != Color.WHITE
-				and ordinary.reward.artwork.material == LevelReward.CONCEALED
-				and ordinary.answer_stats.text == "Верные ответы: 3 из 4"
-				and ordinary.answer_stats.get_global_rect().end.y <= ordinary.accuracy_bar.get_global_rect().position.y
-				and ordinary.gold_threshold.text == "85%"
-				and (ordinary.get_node("%RewardsTitle") as Label).text == "Награды"
-				and ordinary.reward.requirement.visible
-				and ordinary.reward.requirement_label.text == "Нужен кубок"
-				and is_equal_approx(ordinary.panel.size.x, 760.0),
-				"An ordinary victory keeps the trophy dim and the reward concealed")
-			story.capture("ordinary-victory")
-			await story.return_to_map()
-			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.COMPLETED
-				and PD.campaign.is_level_unlocked("forest_gaps") and not PD.campaign.is_content_unlocked(summon)
-				and story.marker("forest_quiz").state == Constants.LevelState.COMPLETED,
-				"An ordinary victory opens the next lesson and gives its marker a green rim, but keeps the reward locked")
-			story.capture("ordinary-completion-green")
-			await story.select_level("forest_quiz")
-			tests.check(not story.map_ui.level_card.best_result.is_visible_in_tree()
-				and (story.map_ui.level_card.rewards.get_child(0) as LevelReward).artwork.material == LevelReward.CONCEALED,
-				"An ordinary completion keeps the reward concealed without a completion badge on the card")
-			story.capture("ordinary-completion-concealed-reward")
-			await story.play_selected()
-			for answer: int in 3:
-				await story.answer()
-			var result: BattleResultDialog = story.result_dialog()
-			var reward_card: LevelReward = result.reward
-			await story.until(func() -> bool:
-				return result.accuracy_bar.value > 0.0 and result.accuracy_bar.value < BattleBalance.GOLD_ACCURACY,
-				"The meter visibly fills before reaching the trophy")
-			tests.check(result.achievement.modulate != Color.WHITE and reward_card.artwork.material != null,
-				"Before the threshold the trophy is dim and the newly earned reward is a silhouette")
-			story.capture("victory-meter-filling")
-			await story.until(func() -> bool: return result.achievement.modulate.r > 1.0,
-				"Crossing the gold mark lights the trophy")
-			tests.check(result.accuracy_bar.value >= BattleBalance.GOLD_ACCURACY and reward_card.artwork.material != null,
-				"The trophy lights at the threshold before the new reward is revealed")
-			story.capture("victory-trophy-flash")
-			await story.until(func() -> bool: return reward_card.artwork.material == null,
-				"The newly earned reward resolves to its full-color illustration")
-			tests.check(result.answer_stats.text == "Верные ответы: 3 из 3"
-				and is_equal_approx(result.accuracy_bar.value, 1.0)
-				and result.achievement.trophy.is_visible_in_tree() and result.achievement.modulate == Color.WHITE
-				and not reward_card.requirement.visible
-				and reward_card.reward_name.text == DR.skill_by_id("summoner_first_helper").display_name
-				and reward_card.tooltip_text.is_empty() and result.achievement.tooltip_text.is_empty(),
-				"Victory shows the ruby trophy, actual answer result and a reward illustration with its name, without shop text")
-			tests.check(result.reward_card.get_global_rect().encloses(reward_card.get_global_rect())
-				and reward_card.get_global_rect().encloses(reward_card.reward_name.get_global_rect()),
-				"The named opening fits inside its result card without clipping")
-			story.capture("ruby-trophy-victory")
-			await story.return_to_map()
-			tests.check(PD.campaign.level_ratings["forest_quiz"] == Constants.LevelState.GOLD
-				and PD.campaign.is_content_unlocked(summon)
-				and not PD.campaign.is_content_unlocked(DR.item_by_id("shepherd_hood"))
-				and not PD.campaign.owned_skill_ids.has(summon.id)
-				and PD.player.skill_slot("pet").skill == null
-				and story.marker("forest_quiz").state == Constants.LevelState.GOLD
-				and story.marker("forest_quiz").accessibility_description == "Пройден на золото",
-				"Gold replaces the green map rim with gold and unlocks only the lesson's summon, without ownership")
-			await story.select_level("forest_quiz")
-			tests.check(not story.map_ui.level_card.best_result.caption.visible and story.map_ui.level_card.best_result.trophy.visible,
-				"The level card names gold explicitly, independently of the icon's colors")
-			reward_card = story.map_ui.level_card.rewards.get_child(0) as LevelReward
-			tests.check(reward_card.reward_name.text == DR.skill_by_id("summoner_first_helper").display_name
-				and reward_card.artwork.material == null
-				and reward_card.get_child_count() == 2
-				and story.marker("forest_quiz").get_child_count() == 0,
-				"The map keeps its gold ring and shows only the revealed reward illustration and name in the card")
-			story.capture("gold-level-card")
-			await story.click(story.map_ui.level_card.close_button)
-			story.capture("map-completion-rings")
+			PD.campaign.unlock_reward(summon)
+			story.refresh_player()
 			await story.open_shop()
 			tabs = story.shop.get_node("%Tabs") as TabContainer
 			tab_bar = tabs.get_tab_bar()

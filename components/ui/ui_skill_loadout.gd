@@ -74,6 +74,21 @@ func _on_action_pressed() -> void:
 
 # --- Public ---
 
+func select_crafted(skill: SkillData) -> void:
+	var first: int = -1
+	for index: int in PD.player.skill_slots.size():
+		var slot: SkillSlotData = PD.player.skill_slots[index]
+		if not slot.accepts(skill):
+			continue
+		if first < 0:
+			first = index
+		if slot.skill == null or slot.skill == skill:
+			first = index
+			break
+	select_slot(first)
+	select_skill(skill.id)
+
+
 func select_slot(index: int) -> void:
 	if index < 0 or index >= slots.size():
 		return
@@ -82,6 +97,8 @@ func select_slot(index: int) -> void:
 	_selected_id = rule.skill.id if rule.skill != null else ""
 	var entries: Array[BuildCatalog.Entry] = []
 	for skill: SkillData in DR.find_skills(rule.accepts):
+		if skill.has_pet() and not PD.campaign.trainer_rescued:
+			continue
 		if skill.id not in PD.campaign.owned_skill_ids:
 			continue
 		var entry: BuildCatalog.Entry = BuildCatalog.entry_from(skill)

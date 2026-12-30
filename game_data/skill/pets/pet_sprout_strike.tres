@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="PackedScene" path="res://components/effects/particles/droplet_particles.tscn" id="element_hit_scene"]
-[ext_resource type="Texture2D" path="res://assets/images/effects/particles/water_splash.png" id="element_cast_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/poison_drop.png" id="element_cast_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/projectile_particles.tscn" id="projectile"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Resource" path="res://game_data/skill_effect/pets/small_heal.tres" id="effect_1"]
@@ -16,12 +16,12 @@ damage_multiplier = 0.5
 
 [resource]
 script = ExtResource("data")
-element = 4
+element = 3
 elemental_hit = true
 motion = 1
 id = "pet_sprout_strike"
 display_name = "Забота Ростка"
-description = "Росток хлещет врага побегом и лечит самого раненого союзника."
+description = "Росток отравляет врага и лечит самого раненого союзника."
 icon_texture = ExtResource("ref_icon_texture_0")
 effects = Array[ExtResource("effect_type")]([SubResource("hit"), ExtResource("effect_1")])
 rarity = 0

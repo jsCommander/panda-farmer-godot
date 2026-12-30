@@ -576,7 +576,6 @@ func _run() -> void:
 				Constants.DamageSymbol.MAGICAL: preload("res://assets/images/icons/stats/magical_damage.png"),
 				Constants.DamageSymbol.POISON: preload("res://assets/images/icons/skills/poison.png"),
 				Constants.DamageSymbol.FIRE: preload("res://assets/images/icons/skills/fireball.png"),
-				Constants.DamageSymbol.BLEEDING: preload("res://assets/images/icons/damage/bleeding.png"),
 				Constants.DamageSymbol.WATER: preload("res://assets/images/icons/damage/water.png"),
 				Constants.DamageSymbol.LIGHTNING: preload("res://assets/images/icons/skills/lightning.png"),
 				Constants.DamageSymbol.WIND: preload("res://assets/images/icons/damage/wind.png"),

@@ -1,5 +1,9 @@
 extends Node
 
+# --- Constants ---
+
+const QuestLog = preload("res://components/ui/ui_quest_log.gd")
+
 # --- @onready ---
 
 @onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
@@ -15,54 +19,122 @@ func _ready() -> void:
 
 # --- Private ---
 
+func _talk(area: WalkArea, place: WalkArea.Place) -> void:
+	await story.click_at(area.screen_point(place))
+	if not await story.until(func() -> bool: return is_instance_valid(area.conversation) and area.conversation.current_dialog is DialoguePanel, "Speak with the artisan"):
+		return
+	var dialog: DialogManager = area.conversation
+	await story.click_at(Vector2(960, 900))
+	await story.capture_portrait("talk-" + str(place))
+	for i: int in 5:
+		if not is_instance_valid(dialog) or not dialog.is_open:
+			break
+		await story.click_at(Vector2(960, 900))
+
+
 func _run() -> void:
 	await tests.describe("Skill loadout", func() -> void:
 		await tests.it("requires both stones before the first landing", func() -> void:
 			PD.restore({})
 			await story.open_map(false)
+			tests.check(not story.map_ui.actions.visible and not story.map.dialog_manager.is_open, "The ship approaches the reef before the lesson")
+			story.capture("arrival")
+			await get_tree().create_timer(2.6, true, false, true).timeout
+			story.capture("impact")
+			await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is ShopDialog, "The wreck opens the deck")
 			var ship: ShopDialog = story.map.dialog_manager.current_dialog as ShopDialog
-			if not story.check(ship != null and ship.captain.visible and ship.camp.cabin.visible, "The captain meets the panda in the cabin"):
+			if not story.check(ship != null and ship.captain.visible and ship.camp.area.visible, "The captain meets the panda on deck"):
 				return
 			await story.capture_portrait("captain")
 			tests.check(PD.campaign.owned_skill_ids.size() == 2 and not PD.player.is_skill_equipped("mage_fireball")
 				and not PD.player.is_skill_equipped("common_heal"), "Both starter gems are in the case")
 			await story.click(ship.accept)
-			await story.until(func() -> bool: return ship.content_view.scale == Vector2.ONE, "The case opens")
+			tests.check(not ship.content_view.visible and ship.close_button.disabled and ship.lesson.visible, "Prepare on deck before landing")
+			tests.check(ship.camp.marker.is_visible_in_tree() and ship.camp.marker.target == WalkArea.Place.CHEST, "The captain points to the chest first")
+			story.capture("deck-chest")
+			await story.click_at(ship.camp.area.screen_point(WalkArea.Place.CHEST))
+			if not await story.until(func() -> bool: return ship.item_action.is_visible_in_tree() and ship.content_view.scale == Vector2.ONE, "Pick up the stick"):
+				return
+			tests.check(not PD.player.is_item_equipped("captain_twig"), "Picking up does not equip")
+			story.capture("stick")
+			await story.click(ship.item_action)
+			tests.check(PD.player.is_item_equipped("captain_twig") and ship.captain.visible and not ship.content_view.visible, "The captain acknowledges the equipped weapon")
+			await story.capture_portrait("armed")
+			await story.click(ship.accept)
+			tests.check(ship.camp.marker.is_visible_in_tree() and ship.camp.marker.target == WalkArea.Place.MAGIC
+				and ship.camp.marker.ring.visible and ship.close_button.disabled, "Point out the amulet after equipping the stick")
+			await story.frames(6)
+			story.capture("amulet")
+			await story.click_at(ship.camp.area.screen_point(WalkArea.Place.MAGIC))
+			await story.until(func() -> bool: return ship.content_view.visible and ship.content_view.scale == Vector2.ONE, "The case opens")
 			story.capture("case")
 			await story.select_skill(ship.loadout, "Огненный шар")
 			await story.apply_skill(ship.loadout)
 			await story.click(ship.back)
-			await story.click(ship.close_button)
-			await story.frames(6)
-			story.capture("deck")
-			await story.click(ship.close_button)
-			tests.check(ship.captain.visible and PD.campaign.first_landing and PD.campaign.visited_zone_ids.is_empty(),
-				"The captain stops the panda with just one gem")
-			await story.click(ship.accept)
-			await story.until(func() -> bool: return ship.content_view.scale == Vector2.ONE, "The case reopens")
+			await story.walk_to(ship.camp.area, WalkArea.Place.GANGWAY)
+			await story.frames(20)
+			tests.check(ship.camp.area.visible and ship.close_button.disabled and PD.campaign.visited_zone_ids.is_empty(),
+				"The gangway stays locked with just one gem")
+			await story.walk_to(ship.camp.area, WalkArea.Place.MAGIC)
+			await story.until(func() -> bool: return ship.content_view.visible and ship.content_view.scale == Vector2.ONE, "The case reopens")
 			await story.click(ship.loadout.slots[1])
 			await story.select_skill(ship.loadout, "Лечение")
 			await story.apply_skill(ship.loadout)
 			story.capture("ready")
 			await story.click(ship.back)
-			await story.capture_portrait("stick")
+			tests.check(PD.ready_to_land() and not ship.close_button.disabled and not ship.camp.marker.visible, "The weapon and both gems unlock landing")
+			tests.check(ship.captain.visible and ship.camp.area.visible and PD.campaign.first_landing, "The captain gives orders on deck before landing")
+			await story.capture_portrait("deck-orders")
 			await story.click(ship.accept)
+			await story.frames(10)
+			tests.check(ship.camp.marker.is_visible_in_tree() and ship.camp.marker.target == WalkArea.Place.GANGWAY
+				and not ship.close_button.visible, "The gangway is the landing target")
+			story.capture("deck")
+			await story.click_at(ship.camp.area.screen_point(WalkArea.Place.GANGWAY))
+			await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is DialoguePanel, "Meet the guide")
 			await story.finish_story()
 			await story.frames(10)
 			tests.check(not PD.campaign.first_landing and PD.ready_to_land() and not story.map.dialog_manager.is_open
 				and story.map.walk.location == IslandScenery.PORT, "Both gems unlock the first landing at the pier")
 			story.capture("wreck")
+			await story.click(story.map_ui.journal)
+			var log_view: QuestLog = story.map.dialog_manager.current_dialog as QuestLog
+			if not story.check(log_view != null and log_view.tasks.item_count == 5, "Three key quests, the gate and the current lesson"):
+				return
+			story.capture("journal")
+			await story.click(log_view.travel)
+			var walk: IslandWalk = story.map.walk
+			await story.until(func() -> bool: return walk.location.distance_to(walk.points[0]) < IslandWalk.REACH, "Follow the western trail")
+			await story.frames(10)
+			story.capture("guards")
+			tests.check(walk.prisoners[0].gate.visible and not PD.campaign.merchant_rescued and not story.map_ui.is_level_preview_visible(), "See the prisoner before starting combat")
 		)
 
 		await tests.it("repairs the ship and visits the rescued crew", func() -> void:
 			story.prepare_profile(100, {"forest_nouns": Constants.LevelState.COMPLETED,
 				"forest_verbs": Constants.LevelState.COMPLETED})
 			await story.open_map()
-			await story.open_shop(PandaCamp.Station.PETS)
-			tests.check(story.shop.pen.animals.is_empty() and not story.shop.pen.take.visible,
-				"The first visit explains where to find a pet")
+			for index: int in [0, 2]:
+				var walk: IslandWalk = story.map.walk
+				walk.approach_encounter(index)
+				if not await story.until(func() -> bool: return story.map_ui.interact.visible and walk.location.distance_to(walk.points[index]) < IslandWalk.REACH, "Reach the locked cage"):
+					return
+				tests.check(not PD.campaign.rescued(index == 2), "Winning does not send the prisoner aboard")
+				await story.frames(10)
+				story.capture("prison-" + str(index))
+				await story.click(story.map_ui.interact)
+				var panel: DialoguePanel = story.map.dialog_manager.current_dialog as DialoguePanel
+				if not story.check(panel != null, "Opening the cage starts a conversation"):
+					return
+				await story.capture_portrait("rescue-" + str(index))
+				await story.finish_story()
+				tests.check(PD.campaign.rescued(index == 2) and index not in walk.prisoners, "The prisoner boards after the conversation")
+			PD.restore(PD.serialize())
+			tests.check(PD.campaign.merchant_rescued and PD.campaign.smith_rescued, "The crew survives reload")
+			PD.campaign.stock = {"wood": 5, "ore_0": 3, "essence_3": 2}
+			await story.open_shop()
 			await story.click(story.shop.back)
-			for level: int in 2:
+			for level: int in [0, CampaignData.REPAIRED_SHIP_LEVEL]:
 				await story.walk_to(story.shop.camp.area, WalkArea.Place.CAPTAIN)
 				if not await story.until(func() -> bool: return story.shop.yard.visible, "Speak with the captain"):
 					return
@@ -73,12 +145,15 @@ func _run() -> void:
 				tests.check(PD.campaign.ship_level == level, "A different compartment cannot spend the cargo")
 				if level == 0:
 					await story.click(yard.breach)
+					tests.check(PD.campaign.ship_level == 2 and PD.campaign.aboard(false) and PD.campaign.aboard(true)
+						and not PD.campaign.has_cabin(CampaignData.Cabin.PETS) and PD.campaign.stock.wood == 5
+						and PD.campaign.ore == 3 and PD.campaign.essence == 2 and PD.player.money == 100,
+						"Boards restore both cabins without spending battle loot")
 				else:
-					await story.drag(yard.cargo, yard.hold)
-				tests.check(PD.campaign.ship_level == level + 1 and PD.player.money == 100 - level * 100
-					and PD.campaign.aboard(false) and PD.campaign.aboard(true) == (level == 1),
-					"Repair admits the merchant; expanding the hold admits the smith")
-				if level == 1:
+					await story.drag(yard.cargo, yard.kennel)
+					tests.check(PD.campaign.has_cabin(CampaignData.Cabin.PETS) and PD.player.money == 100
+						and PD.campaign.stock.wood == 0 and PD.campaign.ore == 0 and PD.campaign.essence == 0,
+						"Only the additional cabin consumes materials")
 					await story.frames(42)
 					story.capture("shipyard")
 				await story.click(yard.back)
@@ -92,7 +167,14 @@ func _run() -> void:
 				return
 			var store: Workshop = dialogs.current_dialog as Workshop
 			await story.frames(5)
+			await story.click_at(Vector2(960, 900))
+			await story.click_at(Vector2(960, 900))
 			story.capture("walk-store")
+			await _talk(store.area, WalkArea.Place.MERCHANT)
+			tests.check(not store.shelf.visible and not store.stage.visible, "Talking does not open the shop")
+			await story.walk_to(store.area, WalkArea.Place.SHELF)
+			await story.until(func() -> bool: return store.shelf.visible, "The shelf offers recipes")
+			await story.click(store.leave)
 			await story.walk_to(store.area, WalkArea.Place.POTION)
 			await story.until(func() -> bool: return store.area.bubble.visible, "Inspect a potion")
 			await story.frames(4)
@@ -111,6 +193,8 @@ func _run() -> void:
 			var forge: MagicForge = dialogs.current_dialog as MagicForge
 			await story.frames(5)
 			story.capture("walk-forge")
+			await _talk(forge.area, WalkArea.Place.SMITH)
+			tests.check(not forge.stage.visible, "Talking does not start forging")
 			await story.click_at(forge.area.screen_point(WalkArea.Place.ANVIL))
 			await story.until(func() -> bool: return forge.stage.visible, "The anvil opens forging")
 			await story.click(forge.back)
@@ -186,21 +270,20 @@ func _run() -> void:
 			tests.check(story.battle.player_health == full - 5 and story.battle.light == 0 and support.disabled,
 				"Both enemies act on a mistake without granting light")
 			await story.answer()
-			await story.answer()
-			tests.check(story.battle.player_health == full - 15 and not support.disabled and not story.skill_card("card_1").disabled,
-				"Both enemies also act on each hit, and two light can fund either card")
+			tests.check(story.battle.player_health == full - 10 and story.battle.light == 1 and not support.disabled and story.skill_card("card_1").disabled,
+				"One light pays for healing before the attack card is ready")
 			story.capture("shared-light-ready")
 			var question: LearningQuestion = story.battle.question
 			await story.click(support)
-			tests.check(story.battle.player_health == full - 15 and story.battle.light == 2
+			tests.check(story.battle.player_health == full - 10 and story.battle.light == 1
 				and story.battle.player.health_display.preview.visible, "Selecting healing only shows the forecast")
 			await story.click_at(story.battle.skill_target_point(Constants.BATTLE_PLAYER_SLOT))
 			await story.battle_idle()
-			var healed: int = full - 15 + roundi(full * .2)
+			var healed: int = full - 10 + roundi(full * .2)
 			tests.check(story.battle.player_health == healed and story.battle_ui.panda_data.health == healed
 				and story.battle.light == 0 and support.disabled and story.skill_card("card_1").disabled
-				and story.battle.question == question and story.battle.turns == 3 and PD.player.money == 0,
-				"Healing spends both light, leaves no light for attack and does not provoke a response")
+				and story.battle.question == question and story.battle.turns == 2 and PD.player.money == 0,
+				"Healing spends one light and does not provoke a response")
 			story.capture("shared-light-spent")
 			for i: int in ceili(healed / 5.0):
 				await story.answer(false)
@@ -356,6 +439,7 @@ func _run() -> void:
 			PD.campaign.owned_skill_ids.append_array([pet.id, extra.id])
 			PD.campaign.unlocked_skill_ids.append_array([pet.id, extra.id])
 			PD.campaign.recipes.append_array([pet.id, extra.id])
+			PD.campaign.trainer_rescued = true
 			await story.open_map()
 			await story.open_shop(PandaCamp.Station.PETS)
 			await story.click(story.shop.pen.animals[pet.id])
@@ -488,6 +572,7 @@ func _run() -> void:
 			var first: SkillData = DR.skill_by_id("summoner_first_helper")
 			PD.campaign.level_ratings["forest_nouns"] = Constants.LevelState.COMPLETED
 			PD.campaign.owned_skill_ids.append_array([first.id, selected.id])
+			PD.campaign.trainer_rescued = true
 			PD.campaign.unlocked_skill_ids.append_array([first.id, selected.id])
 			PD.player.skill_slot("pet").skill = first
 			story.refresh_player()

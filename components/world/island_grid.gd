@@ -6,6 +6,7 @@ const AREA: Rect2i = Rect2i(-32, -40, 65, 54)
 const HARBOR: Vector2i = Vector2i(0, 12)
 const MARKET: Vector2i = Vector2i(-3, 3)
 const SMITHY: Vector2i = Vector2i(3, 3)
+const GATE_ROW: int = -28
 
 # --- State ---
 
@@ -13,12 +14,15 @@ var paths: Dictionary[Vector2i, bool] = {}
 var trails: Dictionary[Vector2i, bool] = {}
 var land: Dictionary[Vector2i, bool] = {}
 var homes: Array[Vector2] = []
+var gate: Vector2
+var locked: bool = false
 var _navigation: AStarGrid2D = AStarGrid2D.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # --- Public ---
 
-func generate(zone: ZoneData) -> void:
+func generate(zone: ZoneData, lock_summit: bool = false) -> void:
+	locked = lock_summit
 	_rng.seed = zone.id.hash()
 	# Два берега лагуны сходятся у перевала. За ним одна тропа к боссу.
 	var village: Vector2 = Vector2(0, 6)
@@ -35,6 +39,11 @@ func generate(zone: ZoneData) -> void:
 		for i: int in range(1, chain.size()):
 			_trail(chain[i - 1], chain[i])
 	var camps: Array[Vector2] = [west, grove, east, cape, cliffs, fork]
+	if zone.id == "forest":
+		camps[0] = Vector2(-19, 5)
+		camps[2] = Vector2(21, 1)
+		_trail(west, camps[0])
+		_trail(east, camps[2])
 	if zone.levels.size() > camps.size() + 1:
 		var cove: Vector2 = _point(-25, -12)
 		var ridge: Vector2 = _point(19, -23)
@@ -65,11 +74,12 @@ func generate(zone: ZoneData) -> void:
 	_navigation.update()
 	_navigation.fill_solid_region(AREA, true)
 	for cell: Vector2i in paths:
-		_navigation.set_point_solid(cell, false)
+		if not locked or cell.y > GATE_ROW:
+			_navigation.set_point_solid(cell, false)
 
 
 func can_walk(point: Vector2) -> bool:
-	return paths.has(Vector2i(point.round()))
+	return (not locked or roundi(point.y) > GATE_ROW) and paths.has(Vector2i(point.round()))
 
 
 func route(start: Vector2, finish: Vector2) -> Array[Vector2]:
@@ -77,6 +87,8 @@ func route(start: Vector2, finish: Vector2) -> Array[Vector2]:
 	if not can_walk(finish):
 		return result
 	var cells: Array[Vector2i] = _navigation.get_id_path(Vector2i(start.round()), Vector2i(finish.round()))
+	if cells.is_empty():
+		return result
 	for i: int in range(1, cells.size() - 1):
 		if cells[i] - cells[i - 1] != cells[i + 1] - cells[i]:
 			result.append(Vector2(cells[i]))
@@ -96,6 +108,8 @@ func _trail(a: Vector2, b: Vector2) -> void:
 		var t: float = float(i) / steps
 		var p: Vector2 = a.lerp(bend, t).lerp(bend.lerp(b, t), t)
 		var cell: Vector2i = Vector2i(p.round())
+		if b.y == -33 and cell.y == GATE_ROW:
+			gate = Vector2(cell)
 		if cell.y <= 8:
 			trails[cell] = true
 		_patch(p, 1.65 + 0.6 * sin(t * PI))

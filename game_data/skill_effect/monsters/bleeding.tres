@@ -4,8 +4,7 @@
 [resource]
 script = ExtResource("data")
 id = "monster_bleeding"
-display_name = "Кровотечение"
+display_name = "Отравление"
 kind = 3
 damage_multiplier = 0.2
 duration = 2
-damage_symbol = 5

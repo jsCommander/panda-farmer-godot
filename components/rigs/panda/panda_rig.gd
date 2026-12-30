@@ -134,7 +134,8 @@ func spell_origin() -> Vector2:
 func apply_items(items: Dictionary[int, String]) -> void:
 	var head: ItemData = DR.item_by_id(items.get(Constants.EquipmentSlotKind.HEAD, ""))
 	var hand: ItemData = DR.item_by_id(items.get(Constants.EquipmentSlotKind.HAND, ""))
-	if hand == null and PD != null and PD.campaign != null and not PD.campaign.first_landing:
+	if hand == null and PD != null and PD.campaign != null and not PD.campaign.first_landing \
+			and PlayerData.TWIG.id not in PD.campaign.owned_item_ids:
 		hand = PlayerData.TWIG
 	head_item.equip(head)
 	hand_item.equip(hand)

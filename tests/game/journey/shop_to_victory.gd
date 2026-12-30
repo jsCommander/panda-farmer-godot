@@ -91,7 +91,7 @@ func _run() -> void:
 			await story.click(shop.action)
 			var spell: String = "warrior_blade_whirlwind"
 			tests.check(spell in PD.campaign.recipes and not spell in PD.campaign.owned_skill_ids, "Recipe grants no spell by itself")
-			await story.click(shop.back)
+			tests.check(shop.shelf.visible and spell not in shop.recipe_ids, "The purchased scroll leaves the shelf")
 			await story.click(shop.leave)
 			await story.click(shop.exit)
 			await story.frames(15)
@@ -137,6 +137,7 @@ func _run() -> void:
 				return
 			await story.until(func() -> bool: return not forge.answers[0].disabled, "First answer is ready")
 			await story.click(forge.answers[forge.question.correct_slot])
+			await story.until(func() -> bool: return not forge.answers[0].disabled, "Finish the first strike")
 			await story.click(forge.back)
 			await story.click(forge.exit)
 			tests.check(PD.campaign.ore == 9 and PD.campaign.essence == 9 and spell not in PD.campaign.owned_skill_ids,
@@ -188,15 +189,18 @@ func _run() -> void:
 			if not await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is Workshop, "Merchant opens recipes"):
 				return
 			var shop: Workshop = story.map.dialog_manager.current_dialog as Workshop
-			await _choose(shop, 3)
+			await _choose(shop, shop.recipe_ids.find("rootbreaker"))
 			await story.frames()
 			story.capture("recipes")
 			await story.click(shop.action)
 			tests.check(PD.player.money == 61 and "rootbreaker" in PD.campaign.recipes
 				and not PD.campaign.owned_item_ids.has("rootbreaker"), "Only the recipe is purchased")
-			await story.click(shop.back)
+			tests.check(shop.shelf.visible and "rootbreaker" not in shop.recipe_ids, "The purchased weapon recipe leaves the shelf")
 			await story.click(shop.leave)
 			await story.click(shop.exit)
+			await story.open_shop()
+			tests.check(not story.shop.item_groups.has_entry("rootbreaker"), "A recipe alone puts no weapon in the chest")
+			await story.close_shop()
 			await story.use_compass(IslandScenery.FORGE)
 			if not await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is MagicForge, "Forge opens"):
 				return
@@ -217,6 +221,7 @@ func _run() -> void:
 			await story.click(forge.back)
 			await story.click(forge.exit)
 			await story.open_shop()
+			tests.check(story.shop.item_groups.has_entry("rootbreaker"), "The finished weapon appears in the chest")
 			await story.select_item("rootbreaker")
 			await story.click(story.shop.item_action)
 			tests.check(PD.player.money == 61 and PD.campaign.owned_item_ids.count("rootbreaker") == 1
@@ -275,7 +280,8 @@ func _solve(shop: MagicForge) -> void:
 	await story.until(func() -> bool: return not shop.answers[0].disabled, "Answers are ready")
 	await story.click(shop.answers[(shop.question.correct_slot + 1) % 3])
 	tests.check(PD.campaign.ore == ore and shop.question != null, "A mistake keeps the recipe and materials")
-	for i: int in 2:
+	for i: int in Crafting.REQUIRED_HITS:
 		await story.until(func() -> bool: return not shop.answers[0].disabled, "Next strike is ready")
 		story.capture("question" + str(i))
 		await story.click(shop.answers[shop.question.correct_slot])
+	await story.until(func() -> bool: return shop.equip.visible, "The last strike opens the equipment action")

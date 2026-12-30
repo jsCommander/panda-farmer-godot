@@ -8,6 +8,7 @@ const SCROLL: Texture2D = preload("res://assets/images/places/recipe.png")
 
 signal selected(index: int)
 signal inspecting(title: String)
+signal dismissed
 
 # --- @onready ---
 
@@ -36,28 +37,33 @@ func _process(delta: float) -> void:
 	_clock += delta
 	elephant.position.y = -0.25 + 0.045 * sin(_clock * 2.8)
 	var mouse: Vector2 = get_local_mouse_position()
-	var shift: Vector2 = (mouse / size - Vector2.ONE * 0.5).limit_length(0.55)
-	camera.position = camera.position.lerp(Vector3(shift.x * 0.7, -shift.y * 0.35, 10), 1.0 - exp(-delta * 5))
-	camera.look_at(Vector3.ZERO)
 	var index: int = _at(mouse)
 	if _hovered != index:
 		_hovered = index
 		mouse_default_cursor_shape = CURSOR_POINTING_HAND if index >= 0 else CURSOR_ARROW
 		inspecting.emit(_titles[index] if index >= 0 else "")
 	for i: int in _scrolls.size():
-		_scrolls[i].position.z = move_toward(_scrolls[i].position.z, 0.65 if i == index else 0.1, delta * 4)
+		_scrolls[i].modulate = Color(1.18, 1.12, 1.0) if i == index else Color.WHITE
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var index: int = _at(event.position)
+		accept_event()
 		if index >= 0:
-			accept_event()
 			selected.emit(index)
+		else:
+			dismissed.emit()
 
 # --- Public ---
 
 func arrange(entries: Array[BuildCatalog.Entry]) -> void:
+	for scroll: Sprite3D in _scrolls:
+		scroll.hide()
+		scroll.queue_free()
+	_scrolls.clear()
+	_titles.clear()
+	_hovered = -1
 	var columns: int = ceili(entries.size() / 2.0)
 	for i: int in entries.size():
 		var scroll: Sprite3D = Sprite3D.new()

@@ -34,6 +34,7 @@ signal zoom_requested(direction: int)
 @onready var line: Label = %Line
 @onready var interact: Button = %Interact
 @onready var quest: Button = %Quest
+@onready var journal: Button = %Journal
 
 # --- State ---
 
@@ -62,6 +63,7 @@ func _ready() -> void:
 func _on_compass_expanded(expanded: bool) -> void:
 	interact.visible = not expanded and compass.visible and not interact.text.is_empty()
 	quest.visible = expanded and compass.visible
+	journal.visible = not expanded and compass.visible
 	panda_status.visible = quest.visible
 	if expanded:
 		speech.hide()
@@ -131,14 +133,7 @@ func set_navigation(zone: ZoneData, sailing: bool) -> void:
 	_on_compass_expanded(compass.expanded)
 	speech.hide()
 	compass.accessibility_name = zone.display_name
-	var defeated: int = PD.campaign.defeated_lieutenants(zone)
-	quest.text = "Подручные %d/3" % defeated
-	if PD.campaign.ship_level == 0:
-		quest.text = "К капитану" if PD.campaign.level_state("forest_nouns") >= Constants.LevelState.COMPLETED else "Починить корабль"
-	elif PD.campaign.is_zone_completed(zone):
-		quest.text = "Корабль ждёт"
-	elif defeated == CampaignData.LIEUTENANTS:
-		quest.text = "Босс на севере"
+	quest.text = "Вспомнить просьбу"
 
 
 func inspect_island(zone: ZoneData, moored: bool) -> void:
@@ -146,7 +141,13 @@ func inspect_island(zone: ZoneData, moored: bool) -> void:
 	island_name.text = area.display_name
 	guide.texture = area.guide
 	land.visible = moored
-	if zone == null:
+	if not PD.campaign.has_chart():
+		island_name.text = "Карта пуста"
+		guide.texture = preload("res://assets/images/icons/rough/map.png")
+		objectives.text = "Куда плыть? Победи Древня в Живом лесу, чтобы найти первый фрагмент карты."
+	elif not PD.campaign.can_sail():
+		objectives.text = "Маршрут найден. Почини корабль у капитана, чтобы отправиться в путь."
+	elif zone == null:
 		objectives.text = "Добудь координаты у босса Бездны."
 	elif not PD.campaign.is_zone_available(zone):
 		var previous: ZoneData = PD.campaign.zones[PD.campaign.zones.find(zone) - 1]
@@ -155,16 +156,13 @@ func inspect_island(zone: ZoneData, moored: bool) -> void:
 	else:
 		var tasks: PackedStringArray = []
 		if not PD.campaign.is_zone_completed(zone):
-			var places: Array[String] = ["у лавки", "в роще", "за кузницей"]
-			var remaining: PackedStringArray = []
-			for i: int in CampaignData.LIEUTENANTS:
-				if PD.campaign.level_state(zone.levels[i].id) < Constants.LevelState.COMPLETED:
-					remaining.append(places[i])
-			if not remaining.is_empty():
-				tasks.append("Подручные (%d): %s" % [remaining.size(), ", ".join(remaining)])
+			var keys: int = PD.campaign.defeated_lieutenants(zone)
+			tasks.append("Ключи: %d из %d" % [keys, CampaignData.LIEUTENANTS] if keys < CampaignData.LIEUTENANTS else "Ворота открыты")
 			tasks.append("Босс: " + zone.levels.back().opponent(0).display_name.get_slice(" · ", 0))
 		else:
 			tasks.append("Босс побеждён")
+		if zone.id == "robots" and not PD.campaign.trainer_rescued:
+			tasks.append("В роще ждёт тренер питомцев")
 		var patrols: int = 0
 		for patrol: CampaignLevelData in zone.levels.slice(CampaignData.LIEUTENANTS, -1):
 			if PD.campaign.level_state(patrol.id) < Constants.LevelState.COMPLETED:

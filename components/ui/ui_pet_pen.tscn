@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/heart.png" id="heart"]
 [ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
 [ext_resource type="Font" path="res://game_kit/fonts/inter_medium.tres" id="inter"]
+[ext_resource type="Texture2D" path="res://assets/images/enemies/ice/frost_owl.png" id="trainer"]
 
 [node name="PetPen" type="Control"]
 anchor_right = 1.0
@@ -47,6 +48,17 @@ offset_right = 1576
 offset_bottom = 1080
 texture = ExtResource("paper")
 expand_mode = 1
+
+[node name="Trainer" type="TextureRect" parent="."]
+offset_left = 120
+offset_top = 670
+offset_right = 444
+offset_bottom = 932
+texture = ExtResource("trainer")
+expand_mode = 1
+stretch_mode = 5
+accessibility_name = "Тренер питомцев"
+mouse_filter = 2
 
 [node name="Title" type="Label" parent="."]
 unique_name_in_owner = true

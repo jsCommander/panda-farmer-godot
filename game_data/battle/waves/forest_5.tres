@@ -8,4 +8,6 @@
 [ext_resource type="Resource" path="res://game_data/enemy/forest_mushroom_round.tres" id="e4"]
 [resource]
 script = ExtResource("wave")
+health_bonus = 3
+strength_bonus = 1
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3"), ExtResource("e4")])

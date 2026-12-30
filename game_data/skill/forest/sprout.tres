@@ -7,12 +7,12 @@
 
 [resource]
 script = ExtResource("data")
-element = 4
+element = 3
 id = "summoner_first_helper"
 display_name = "Росток-лекарь"
 rarity = 0
 archetypes = Array[int]([2, 5])
-description = "Лесной малыш хлещет врагов побегом и лечит раненых союзников."
+description = "Росток хлещет врагов ядовитой лозой и лечит союзников."
 icon_texture = ExtResource("ref_icon_texture_3")
 color = Color(0.46, 0.65, 0.24, 1)
 slot = ExtResource("slot")

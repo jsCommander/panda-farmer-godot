@@ -9,4 +9,4 @@ display_name = "Пламя кузницы"
 target = 1
 damage_multiplier = 0.8
 damage_type = 1
-damage_symbol = 5
+damage_symbol = 4

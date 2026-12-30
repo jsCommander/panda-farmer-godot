@@ -41,13 +41,10 @@ signal level_selected(id: String)
 var _markers: Array[LevelMarker] = []
 var _landmark: Sprite2D
 var _presenting_reveal: bool = false
-var _shake_strength: float = 0.0
-var _shake_time: float = 0.0
 
 # --- Lifecycle ---
 
 func _ready() -> void:
-	set_process(false)
 	island_visual.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if not Engine.is_editor_hint():
 		var id: String = generated_zone_id if zone == null else zone.id
@@ -59,12 +56,6 @@ func _ready() -> void:
 		island_visual.add_child(_landmark)
 	set_notify_transform(true)
 	_on_points_changed()
-
-
-func _process(delta: float) -> void:
-	_shake_time += delta
-	island_visual.position = Vector2(sin(_shake_time * 67.0), cos(_shake_time * 83.0)) * _shake_strength
-	island_visual.rotation = sin(_shake_time * 53.0) * _shake_strength * 0.0008
 
 
 func _exit_tree() -> void:
@@ -144,6 +135,7 @@ func refresh() -> void:
 		return
 	var unlocked: bool = PD.campaign.is_zone_available(zone) \
 		and not PD.campaign.pending_zone_reveal_ids.has(zone.id)
+	visible = unlocked and PD.campaign.has_chart()
 	_set_reveal_progress(1.0 if unlocked else 0.0)
 	for marker: LevelMarker in _markers:
 		marker.hide()
@@ -159,34 +151,30 @@ func chart_title() -> String:
 func reveal() -> void:
 	assert(reveal_material != null, "Map island %s needs a reveal material for its unlock animation." % name)
 	_presenting_reveal = true
-	_shake_time = 0.0
+	show()
 	island_visual.pivot_offset = size * 0.5
 	island_visual.z_index = 2
-	reveal_material.set_shader_parameter("reveal_color", zone.color.lightened(0.65))
-	_set_reveal_progress(0.0)
+	_set_reveal_progress(1.0)
 	zone_name.hide()
-	set_process(true)
+	var fragment: TextureRect = TextureRect.new()
+	fragment.texture = preload("res://assets/images/workshop/paper.png")
+	fragment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fragment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fragment.size = size * 1.4
+	fragment.position = -size * 0.2
+	fragment.show_behind_parent = true
+	island_visual.add_child(fragment)
 	AM.play_sfx(Constants.Sfx.MAGIC)
-	var anticipation: Tween = create_tween().set_parallel(true)
-	anticipation.tween_property(island_visual, "scale", Vector2.ONE * 0.92, 0.22).set_trans(Tween.TRANS_QUAD)
-	anticipation.tween_property(self, "_shake_strength", 5.04, 0.22)
-	await anticipation.finished
-	var rise: Tween = create_tween().set_parallel(true)
-	rise.tween_property(island_visual, "scale", Vector2.ONE * 1.16, 0.95).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	rise.tween_property(self, "_shake_strength", 14.0, 0.95)
-	await rise.finished
+	var lay: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	lay.tween_property(island_visual, "position", Vector2.ZERO, 0.75).from((Vector2(680, 1120) - get_global_rect().get_center()) / scale)
+	lay.tween_property(island_visual, "rotation", 0.0, 0.75).from(-0.4)
+	lay.tween_property(island_visual, "scale", Vector2.ONE, 0.75).from(Vector2.ONE * 1.6)
+	await lay.finished
 	AM.stop_sfx(Constants.Sfx.MAGIC)
 	AM.play_sfx(Constants.Sfx.COMPLETE)
 	_show_reveal_particles()
-	var appearance: Tween = create_tween().set_parallel(true)
-	appearance.tween_method(_set_reveal_progress, 0.0, 1.0, 0.65).set_trans(Tween.TRANS_SINE)
-	appearance.tween_property(self, "_shake_strength", 0.0, 0.3)
-	appearance.tween_property(island_visual, "scale", Vector2.ONE, 1.1).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	await appearance.finished
-	set_process(false)
-	island_visual.position = Vector2.ZERO
-	island_visual.rotation = 0.0
-	island_visual.scale = Vector2.ONE
+	await create_tween().tween_property(fragment, "modulate:a", 0.0, 0.42).finished
+	fragment.queue_free()
 	island_visual.z_index = 0
 	_stop_reveal_sfx()
 	_presenting_reveal = false

@@ -25,8 +25,12 @@ var _forge_hits: int
 
 func _ready() -> void:
 	SB.first_landing_requested.connect(_on_first_landing_requested)
+	SB.twig_requested.connect(_on_twig_requested)
+	SB.rescue_requested.connect(_on_rescue_requested)
+	SB.trainer_rescue_requested.connect(_on_trainer_rescue_requested)
 	SB.ship_upgrade_requested.connect(_on_ship_upgrade_requested)
 	SB.recipe_requested.connect(_on_recipe_requested)
+	SB.recipes_announced.connect(_on_recipes_announced)
 	SB.craft_requested.connect(_on_craft_requested)
 	SB.forge_answer.connect(_on_forge_answer)
 	SB.forge_cancelled.connect(_on_forge_cancelled)
@@ -43,6 +47,36 @@ func _ready() -> void:
 
 # --- Handlers ---
 
+func _on_twig_requested() -> void:
+	if _loadout_locked() or not campaign.first_landing or PlayerData.TWIG.id in campaign.owned_item_ids:
+		return
+	campaign.owned_item_ids.append(PlayerData.TWIG.id)
+	_commit()
+
+
+func _on_rescue_requested(smith: bool) -> void:
+	if _loadout_locked() or campaign.first_landing or campaign.rescued(smith) or not campaign.guard_defeated(smith):
+		return
+	if smith:
+		campaign.smith_rescued = true
+	else:
+		campaign.merchant_rescued = true
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
+	_commit()
+
+
+func _on_trainer_rescue_requested() -> void:
+	if _loadout_locked() or campaign.first_landing or campaign.trainer_rescued \
+			or campaign.level_state(CampaignData.TRAINER_GUARD) < Constants.LevelState.COMPLETED:
+		return
+	campaign.trainer_rescued = true
+	if CampaignData.FIRST_PET not in campaign.owned_skill_ids:
+		campaign.owned_skill_ids.append(CampaignData.FIRST_PET)
+	campaign.unlock_reward(DR.skill_by_id(CampaignData.FIRST_PET))
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
+	_commit()
+
+
 func _on_first_landing_requested() -> void:
 	if not campaign.first_landing or _loadout_locked() or not ready_to_land():
 		return
@@ -51,21 +85,22 @@ func _on_first_landing_requested() -> void:
 
 
 func _on_ship_upgrade_requested(level: int) -> void:
-	if _loadout_locked() or campaign.first_landing or level != campaign.ship_level or level >= 2:
+	if _loadout_locked() or campaign.first_landing or level != campaign.ship_level or level >= CampaignData.MAX_SHIP_LEVEL:
 		return
-	if campaign.level_state("forest_nouns") < Constants.LevelState.COMPLETED:
-		SB.ship_upgrade_result.emit("Освободи торговца на Лесной тропинке. У него есть доски.")
+	if level == 0 and not campaign.merchant_rescued:
+		SB.ship_upgrade_result.emit("Освободи торговца в Живом лесу. У него есть доски.")
 		return
-	if level == 1:
-		if player.money < CampaignData.REFIT_PRICE:
-			SB.ship_upgrade_result.emit("Не хватает %d монет. Победи монстров и возвращайся." % (CampaignData.REFIT_PRICE - player.money))
+	if level > 0:
+		var materials: Dictionary[String, int] = campaign.refit_materials()
+		if materials.is_empty():
+			SB.ship_upgrade_result.emit("Не хватает материалов. Победи ещё несколько отрядов.")
 			return
-		player.money -= CampaignData.REFIT_PRICE
-	campaign.ship_level += 1
+		for key: String in materials:
+			campaign.stock[key] -= materials[key]
+	campaign.ship_level = CampaignData.REPAIRED_SHIP_LEVEL if level == 0 else CampaignData.MAX_SHIP_LEVEL
 	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit()
-	SB.ship_upgrade_result.emit("Пробоина заделана! Торговца найдёшь за левой дверью." if level == 0 else
-		"Кузница готова! Кузнец уже за правой дверью." if campaign.aboard(true) else "Кузница готова. Теперь нужно освободить кузнеца.")
+	SB.ship_upgrade_result.emit("Корабль починен! Слева лавка, справа кузница." if level == 0 else "Комната питомцев готова!")
 
 func _on_learning_language_requested(language_id: String) -> void:
 	if language_id == learning_language:
@@ -108,15 +143,19 @@ func _on_learning_progress_completed(progress: Dictionary) -> void:
 	_commit()
 
 
-func _on_recipe_requested(id: String) -> void:
-	var zone: ZoneData = campaign.zone_for_level(campaign.last_level_id)
-	if zone == null or Crafting.zone_id(id) != zone.id or not campaign.is_zone_available(zone) or _loadout_locked():
+func _on_recipes_announced() -> void:
+	if not campaign.aboard(false) or _loadout_locked():
 		return
-	if id not in Crafting.SKILLS[zone.id] and id not in Crafting.ITEMS[zone.id]:
+	for id: String in available_recipes():
+		if id not in campaign.announced_recipes:
+			campaign.announced_recipes.append(id)
+	_commit()
+
+
+func _on_recipe_requested(id: String) -> void:
+	if not campaign.aboard(false) or _loadout_locked() or id not in available_recipes():
 		return
 	var content: BaseGameData = recipe_content(id)
-	if id in campaign.recipes or Crafting.owned(content, campaign):
-		return
 	var cost: int = Crafting.price(content)
 	if player.money < cost:
 		SB.workshop_result.emit("Не хватает монет. Победи монстров.")
@@ -150,6 +189,8 @@ func _on_item_unequip_requested(slot_id: String) -> void:
 
 
 func _on_skill_equip_requested(slot_id: String, id: String) -> void:
+	if slot_id == "pet" and not campaign.trainer_rescued:
+		return
 	var skill: SkillData = DR.skill_by_id(id)
 	if _loadout_locked() or skill == null or not campaign.owned_skill_ids.has(id):
 		return
@@ -166,7 +207,7 @@ func _on_skill_equip_requested(slot_id: String, id: String) -> void:
 
 
 func _on_craft_requested(id: String) -> void:
-	if _forge_picker != null or _loadout_locked():
+	if not campaign.aboard(true) or _forge_picker != null or _loadout_locked():
 		return
 	var content: BaseGameData = recipe_content(id)
 	if content == null or not can_forge(content):
@@ -176,8 +217,7 @@ func _on_craft_requested(id: String) -> void:
 		if campaign.stock.get(key, 0) < costs[key]:
 			SB.workshop_result.emit("Нужны материалы. Победи монстров.")
 			return
-	var source: CampaignLevelData = campaign.level_by_id(campaign.last_level_id)
-	_forge_picker = QuestionPicker.new(campaign.learning_questions(source), player.learning_snapshot(), true)
+	_forge_picker = QuestionPicker.new(campaign.learning_course.vocabulary(), player.learning_snapshot())
 	_forge_question = _forge_picker.get_next_question()
 	_forge_hits = 0
 	_forge_id = id
@@ -217,7 +257,7 @@ func _on_forge_answer(slot: int) -> void:
 		campaign.owned_skill_ids.append(id)
 	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit(true)
-	SB.workshop_result.emit("Новый ранг: " + Crafting.RANKS[rank] if rank > 0 else "Готово! Выбери в снаряжении.")
+	SB.workshop_result.emit("Новый ранг: " + Crafting.RANKS[rank] if rank > 0 else "Готово!")
 
 
 func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> void:
@@ -226,19 +266,43 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 		return
 	var data: Dictionary = serialize()
 	match command:
+		Constants.DevConsoleCommand.OPEN_ISLANDS:
+			var chart: CampaignData = campaign.create_state()
+			chart.dev_coordinates.clear()
+			for zone: ZoneData in chart.zones:
+				chart.dev_coordinates.append(zone.id)
+			chart.dev_coordinates.append(CampaignData.LIBRARY_TEMPLATE.id)
+			chart.pending_zone_reveal_ids.clear()
+			chart.ensure_library(player.question_progress, DR.data.items, DR.data.skills)
+			data.campaign = chart.serialize()
+			var saved: Error = SD.save_data(data)
+			if saved == OK:
+				chart.unlocks = player.unlocks
+				campaign = chart
+				SB.player_changed.emit()
+			SB.dev_console_command_executed.emit(command, saved)
+			return
 		Constants.DevConsoleCommand.RESET_PROGRESS:
 			data = _fresh_save()
 		Constants.DevConsoleCommand.GRANT_RESOURCES:
 			data.player.money = maxi(data.player.money, Constants.DEV_MONEY)
-			var granted: CampaignData = campaign.create_state()
-			for level: CampaignLevelData in granted.all_levels():
-				granted.level_ratings[level.id] = Constants.LevelState.GOLD
-				granted.unlock_reward(level.reward)
-			data.campaign = granted.serialize()
+			data.player.unlocks.ship_level = CampaignData.MAX_SHIP_LEVEL
+			data.player.unlocks.characters = PlayerData.Unlocks.CREW.duplicate()
+			data.player.unlocks.recipes = Crafting.all_recipes()
+			if CampaignData.FIRST_PET not in data.campaign.owned_skill_ids:
+				data.campaign.owned_skill_ids.append(CampaignData.FIRST_PET)
+			if CampaignData.FIRST_PET not in data.campaign.unlocked_skill_ids:
+				data.campaign.unlocked_skill_ids.append(CampaignData.FIRST_PET)
+			data.campaign.stock["wood"] = maxi(data.campaign.stock.get("wood", 0), 100)
+			for region: int in Crafting.REGIONS.size():
+				for key: String in Crafting.materials(region):
+					data.campaign.stock[key] = maxi(data.campaign.stock.get(key, 0), 100)
 		Constants.DevConsoleCommand.RESET_PURCHASES:
 			var fresh: Dictionary = _fresh_save()
 			data.campaign.owned_item_ids = fresh.campaign.owned_item_ids
 			data.campaign.owned_skill_ids = fresh.campaign.owned_skill_ids
+			if campaign.trainer_rescued:
+				data.campaign.owned_skill_ids.append(CampaignData.FIRST_PET)
 			data.player.equipment_slots = fresh.player.equipment_slots
 			data.player.forge_ranks = {}
 			data.player.skill_slots = fresh.player.skill_slots
@@ -246,15 +310,32 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 			data.campaign.encountered_enemy_ids = DR.enemy_ids()
 		Constants.DevConsoleCommand.RESET_CODEX:
 			data.campaign.encountered_enemy_ids = []
+		Constants.DevConsoleCommand.RESET_ISLAND, Constants.DevConsoleCommand.RESET_ISLANDS:
+			var edited: CampaignData = campaign.create_state()
+			var current: ZoneData = edited.zone_for_level(edited.last_level_id)
+			var islands: Array[ZoneData] = edited.zones.duplicate()
+			if edited.library_zone != null:
+				islands.append(edited.library_zone)
+			for zone: ZoneData in islands:
+				if campaign.is_zone_available(zone) and zone.id not in edited.dev_coordinates:
+					edited.dev_coordinates.append(zone.id)
+				if command == Constants.DevConsoleCommand.RESET_ISLAND and zone != current:
+					continue
+				edited.visited_zone_ids.erase(zone.id)
+				for level: CampaignLevelData in zone.levels:
+					edited.level_ratings.erase(level.id)
+			edited.last_level_id = current.levels[0].id
+			data.campaign = edited.serialize()
 		_:
 			SB.dev_console_command_executed.emit(command, ERR_INVALID_PARAMETER)
 			return
 	var replace: bool = command in [Constants.DevConsoleCommand.RESET_PROGRESS,
-		Constants.DevConsoleCommand.RESET_PURCHASES, Constants.DevConsoleCommand.RESET_CODEX]
+		Constants.DevConsoleCommand.RESET_PURCHASES, Constants.DevConsoleCommand.RESET_CODEX,
+		Constants.DevConsoleCommand.RESET_ISLAND, Constants.DevConsoleCommand.RESET_ISLANDS]
 	var error: Error = SD.replace_progress(data) if replace else SD.save_data(data)
 	if error == OK:
 		restore(data)
-		if command == Constants.DevConsoleCommand.RESET_PROGRESS:
+		if command in [Constants.DevConsoleCommand.RESET_PROGRESS, Constants.DevConsoleCommand.RESET_ISLAND, Constants.DevConsoleCommand.RESET_ISLANDS]:
 			selected_level_id = ""
 		SB.player_changed.emit()
 	SB.dev_console_command_executed.emit(command, error)
@@ -301,7 +382,18 @@ func ready_to_land() -> bool:
 	for id: String in Crafting.STARTERS:
 		if not player.is_skill_equipped(id):
 			return false
-	return true
+	return player.is_item_equipped(PlayerData.TWIG.id)
+
+func available_recipes() -> Array[String]:
+	var result: Array[String] = []
+	for id: String in player.unlocks.recipes:
+		var content: BaseGameData = recipe_content(id)
+		if content is SkillData and content.has_pet() and not campaign.trainer_rescued:
+			continue
+		if id not in campaign.recipes and not Crafting.owned(content, campaign):
+			result.append(id)
+	return result
+
 
 func recipe_content(id: String) -> BaseGameData:
 	return DR.data.items.get(id, DR.data.skills.get(id))
@@ -330,6 +422,8 @@ func next_rank(content: BaseGameData) -> int:
 
 
 func can_forge(content: BaseGameData) -> bool:
+	if content is SkillData and content.has_pet() and not campaign.trainer_rescued:
+		return false
 	if Crafting.owned(content, campaign):
 		return Crafting.upgradable(content) and next_rank(content) <= Crafting.MAX_RANK
 	return content.id in campaign.recipes
@@ -342,7 +436,7 @@ func restore(data: Dictionary) -> void:
 
 func select_level(id: String) -> bool:
 	var zone: ZoneData = campaign.zone_for_level(id)
-	if zone == null or not campaign.is_level_unlocked(id):
+	if zone == null or not campaign.can_start_battle(id):
 		return false
 	selected_level_id = id
 	campaign.last_level_id = id
@@ -402,6 +496,7 @@ func complete_battle(battle: BattleLevel, level_id: String, skill_uses: Dictiona
 	var keys: Array[String] = Crafting.materials(Crafting.region(zone.id))
 	campaign.stock[keys[0]] = mini(Constants.MAX_PROGRESSION_COUNTER, campaign.stock.get(keys[0], 0) + battle.ore_found)
 	if battle.state == Constants.BattleState.VICTORY:
+		campaign.stock["wood"] = mini(Constants.MAX_PROGRESSION_COUNTER, campaign.stock.get("wood", 0) + 1)
 		campaign.stock[keys[1]] = mini(Constants.MAX_PROGRESSION_COUNTER, campaign.stock.get(keys[1], 0) + 1)
 		_apply_equipment_experience()
 		_apply_skill_experience(skill_uses)
@@ -409,7 +504,8 @@ func complete_battle(battle: BattleLevel, level_id: String, skill_uses: Dictiona
 	if battle.state == Constants.BattleState.VICTORY and level_id == CampaignData.LIBRARY_KEEPER_ID:
 		campaign.finish_library_cycle(player.question_progress, DR.data.items, DR.data.skills)
 	elif level_id == CampaignData.LIBRARY_ENTRY_ID:
-		campaign.ensure_library(player.question_progress, DR.data.items, DR.data.skills)
+		if campaign.ensure_library(player.question_progress, DR.data.items, DR.data.skills):
+			campaign.pending_zone_reveal_ids.append(campaign.library_zone.id)
 	_commit(true)
 	return true
 
@@ -444,11 +540,12 @@ func _apply_equipment_experience() -> void:
 
 
 func _enter_zone(zone: ZoneData) -> bool:
-	var changed: bool = false
-	if not campaign.visited_zone_ids.has(zone.id):
-		campaign.visited_zone_ids.append(zone.id)
-		changed = true
-	return changed
+	var previous_count: int = player.unlocks.recipes.size()
+	player.unlocks.add_recipes(Crafting.recipes_for(zone.id))
+	if zone.id in campaign.visited_zone_ids:
+		return player.unlocks.recipes.size() != previous_count
+	campaign.visited_zone_ids.append(zone.id)
+	return true
 
 
 func _matches_level(battle: BattleLevel, level_id: String) -> bool:

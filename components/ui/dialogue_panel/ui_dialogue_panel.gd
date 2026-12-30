@@ -41,8 +41,6 @@ class Line:
 @onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var heading: Label = %Heading
 @onready var dialogue: Panel = %Dialogue
-@onready var bubble: TextureRect = %Bubble
-@onready var words: RichTextLabel = %Words
 @onready var message: RichTextLabel = %Message
 @onready var medallion: PortraitEntry = %Medallion
 @onready var panda_face: PortraitEntry = %PandaFace
@@ -53,8 +51,6 @@ var _lines: Array[Line] = []
 var _index: int
 var _elapsed: float
 var _next_sound: float
-var _guide_head: Vector2
-var _panda_head: Vector2
 
 # --- Lifecycle ---
 
@@ -88,12 +84,6 @@ func _input(event: InputEvent) -> void:
 
 func set_data(data: Dictionary) -> void:
 	_lines.assign(data["lines"])
-	if data.has("guide_head"):
-		_guide_head = data.guide_head
-		_panda_head = data.panda_head
-		dialogue.hide()
-		bubble.show()
-		message = words
 	assert(not _lines.is_empty(), "DialoguePanel requires at least one dialogue line.")
 	_index = 0
 	_show_line()
@@ -116,32 +106,22 @@ func _show_line() -> void:
 	heading.text = line.speaker
 	message.text = line.text
 	message.visible_characters = 0
-	if bubble.visible:
-		var panda: bool = line.portrait_texture == null
-		var head: Vector2 = _panda_head if panda else _guide_head
-		var line_width: float = message.get_theme_font("normal_font").get_string_size(
-			line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, message.get_theme_font_size("normal_font")).x
-		bubble.size.x = clampf(line_width + 160.0, 680.0, 1100.0)
-		bubble.size.y = message.get_content_height() + 120.0
-		bubble.flip_h = head.x > get_viewport_rect().size.x * 0.5
-		var tail: Vector2 = Vector2(bubble.size.x * (0.8 if bubble.flip_h else 0.2), bubble.size.y)
-		bubble.position = (head - tail).clamp(Vector2.ONE * 16.0, get_viewport_rect().size - bubble.size - Vector2.ONE * 16.0)
-		message.accessibility_name = line.speaker
-	else:
-		var panda: bool = line.portrait_texture == null
-		panda_face.visible = panda
-		medallion.visible = not panda
-		if not panda:
-			medallion.set_face(_face(line.portrait_texture))
-		message.offset_left = PORTRAIT_INSET if panda else TEXT_MARGIN
-		heading.position.x = message.offset_left
-		message.offset_right = -TEXT_MARGIN if panda else -PORTRAIT_INSET
+	var panda: bool = line.portrait_texture == null
+	panda_face.visible = panda
+	medallion.visible = not panda
+	if not panda:
+		medallion.set_face(_face(line.portrait_texture))
+	message.offset_left = PORTRAIT_INSET if panda else TEXT_MARGIN
+	heading.position.x = message.offset_left
+	message.offset_right = -TEXT_MARGIN if panda else -PORTRAIT_INSET
 	_elapsed = 0.0
 	_next_sound = 0.0
 	set_process(true)
 
 
-func _face(art: Texture2D) -> AtlasTexture:
+func _face(art: Texture2D) -> Texture2D:
+	if not art.resource_path.begins_with("res://assets/images/bosses/"):
+		return art
 	var face: AtlasTexture = AtlasTexture.new()
 	face.atlas = art
 	var key: String = art.resource_path.trim_prefix("res://assets/images/bosses/").get_basename()

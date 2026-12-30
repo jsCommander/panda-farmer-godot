@@ -388,9 +388,10 @@ func _run() -> void:
 		)
 
 		await tests.it("scrolls equipment skills pets and enemies directly on their tiles", func() -> void:
+			PD.campaign.owned_item_ids.assign(DR.item_ids())
+			PD.campaign.owned_skill_ids.assign(DR.data.skills.keys())
 			await story.open_map()
 			await story.open_shop()
-			await story.click(story.shop.browse)
 			await _check_catalog_scroll(story.shop.catalog_scroll, "Equipment")
 			await story.visit_station(PandaCamp.Station.MAGIC)
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
@@ -822,14 +823,14 @@ func _run() -> void:
 			tide_hit.damage_type = SkillEffectData.DamageType.MAGICAL
 			tide_hit.damage_symbol = Constants.DamageSymbol.WATER
 			var tide: SkillData = StorySkills.skill("fixture_tide", [tide_hit])
-			var bleed: SkillEffectData = StorySkills.damage(0.2, SkillEffectData.Kind.POISON, 2, SkillEffectData.Target.ALL_OPPONENTS)
-			bleed.damage_symbol = Constants.DamageSymbol.BLEEDING
-			var bleeding_skill: SkillData = StorySkills.skill("fixture_bleeding", [StorySkills.damage(0.2), bleed], "card_3")
+			var frost: SkillEffectData = StorySkills.damage(0.2, SkillEffectData.Kind.POISON, 2, SkillEffectData.Target.ALL_OPPONENTS)
+			frost.damage_symbol = Constants.DamageSymbol.ICE
+			var frost_skill: SkillData = StorySkills.skill("fixture_frost", [StorySkills.damage(0.2), frost], "card_3")
 			var whirlpool: SkillData = DR.skill_by_id("mage_ice_storm").duplicate() as SkillData
 			var cancellation: SkillEffectData = whirlpool.effects[1].duplicate() as SkillEffectData
 			cancellation.duration = 2
 			whirlpool.effects = [whirlpool.effects[0], cancellation]
-			for skill: SkillData in [guard, poison_skill, tide, bleeding_skill, whirlpool]:
+			for skill: SkillData in [guard, poison_skill, tide, frost_skill, whirlpool]:
 				story.prepare_skill(skill)
 				PD.campaign.owned_skill_ids.append(skill.id)
 			PD.campaign.owned_skill_ids.append_array(["warrior_armor_piercing_strike", "mage_fireball", "mage_collapse"])
@@ -912,13 +913,12 @@ func _run() -> void:
 				and magic_hit.formula.icon.texture == preload("res://assets/images/icons/stats/intelligence.png")
 				and magic_hit.description.text == "Наносит магический урон всем врагам.",
 				"Collapse distinguishes magical damage from the intellect icon used by its source calculation")
-			await story.select_skill(loadout, bleeding_skill.display_name)
-			var bleeding: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
-			tests.check(bleeding.effect_icon.texture == preload("res://assets/images/icons/damage/bleeding.png")
-				and bleeding.effect_icon.texture != preload("res://assets/images/icons/skills/poison.png")
-				and bleeding.formula.icon.texture == preload("res://assets/images/icons/stats/strength.png")
-				and bleeding.description.text == "Наносит урон кровотечением всем врагам каждый ход. Действует 2 хода.",
-				"Bleeding has a red drop, not the poison symbol, and retains its physical source stat")
+			await story.select_skill(loadout, frost_skill.display_name)
+			var frost_row: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow
+			tests.check(frost_row.effect_icon.texture == preload("res://assets/images/icons/skills/ice.png")
+				and frost_row.formula.icon.texture == preload("res://assets/images/icons/stats/strength.png")
+				and frost_row.description.text.contains("урон льдом всем врагам каждый ход"),
+				"Periodic ice damage uses its authored symbol and retains its physical source stat")
 			await story.select_skill(loadout, DR.skill_by_id("mage_ice_storm").display_name)
 			var wave: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
 			var freeze: SkillEffectRow = loadout.skill_stats.get_child(1) as SkillEffectRow

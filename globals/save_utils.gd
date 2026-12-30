@@ -158,9 +158,15 @@ static func _normalize_profile(data: Dictionary, player_template: PlayerData, ca
 static func _valid_structure(data: Dictionary) -> bool:
 	var player: Dictionary = data.player
 	var campaign: Dictionary = data.campaign
-	if campaign.has("first_landing") and campaign.first_landing is not bool:
-		return false
-	if campaign.has("ship_level") and not _whole_number(campaign.ship_level, 2):
+	if player.has("unlocks"):
+		var unlocks: Dictionary = dictionary(player.unlocks)
+		if not _whole_number(unlocks.get("ship_level"), CampaignData.MAX_SHIP_LEVEL) \
+				or not _string_array(unlocks.get("characters")) or not _string_array(unlocks.get("recipes")):
+			return false
+	for flag: String in ["first_landing", "merchant_rescued", "smith_rescued", "trainer_rescued"]:
+		if campaign.has(flag) and campaign[flag] is not bool:
+			return false
+	if campaign.has("ship_level") and not _whole_number(campaign.ship_level, CampaignData.MAX_SHIP_LEVEL):
 		return false
 	if not _whole_number(player.get("money"), Constants.MAX_MONEY) \
 			or not _slots(player.get("equipment_slots"), "item_id") or not _slots(player.get("skill_slots"), "skill_id"):
@@ -171,6 +177,8 @@ static func _valid_structure(data: Dictionary) -> bool:
 		if campaign.has(field) and not _whole_number(campaign[field], Constants.MAX_PROGRESSION_COUNTER):
 			return false
 	if campaign.has("recipes") and not _string_array(campaign.recipes):
+		return false
+	if campaign.has("announced_recipes") and not _string_array(campaign.announced_recipes):
 		return false
 	for counters: Variant in [campaign.get("stock", {}), player.get("forge_ranks", {})]:
 		if not counters is Dictionary:

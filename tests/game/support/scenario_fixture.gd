@@ -235,7 +235,7 @@ func use_compass(point: Vector2) -> void:
 
 func finish_story() -> void:
 	if map.dialog_manager.current_dialog is DialoguePanel:
-		for i: int in 6:
+		for i: int in 8:
 			if not map.dialog_manager.current_dialog is DialoguePanel:
 				break
 			await click_at(Vector2(960, 900))
@@ -323,15 +323,14 @@ func walk_to(area: WalkArea, place: WalkArea.Place) -> void:
 func visit_station(station: WalkArea.Place) -> void:
 	if shop.back.visible:
 		await click(shop.back)
-	var cabin: bool = station in [WalkArea.Place.CHEST, WalkArea.Place.MAGIC, WalkArea.Place.RECIPES]
-	if cabin and not shop.camp.cabin.visible:
-		await walk_to(shop.camp.area, WalkArea.Place.CABIN)
-		if not await until(func() -> bool: return shop.camp.cabin.visible, "Enter the panda's cabin"):
-			return
-	elif not cabin and shop.camp.cabin.visible:
+	if shop.camp.pet_room.visible:
 		await click(shop.close_button)
-	await walk_to(shop.camp.cabin if cabin else shop.camp.area, station)
+	await walk_to(shop.camp.area, station)
 	if station == PandaCamp.Station.PETS:
+		if PD.campaign.ship_level == CampaignData.MAX_SHIP_LEVEL:
+			if not await until(func() -> bool: return shop.camp.pet_room.visible, "Enter the pet room"):
+				return
+			await walk_to(shop.camp.pet_room, PandaCamp.Station.PETS)
 		await until(func() -> bool: return shop.pen.visible, "Walk to the pet pen")
 		await frames()
 		return
@@ -362,17 +361,16 @@ func select_skill(loadout: SkillLoadout, title: String) -> CatalogTile:
 
 
 func select_item(id: String) -> CatalogTile:
-	if not shop.item_groups.has_entry(id) and not shop.browse.button_pressed:
-		await click(shop.browse)
 	return await select_catalog_entry(shop.item_groups, shop.catalog_scroll, DR.item_by_id(id).display_name)
 
 
 func close_shop() -> void:
 	if shop.back.visible:
 		await click(shop.back)
-	if shop.camp.cabin.visible:
+	if shop.camp.pet_room.visible:
 		await click(shop.close_button)
 	await click(shop.close_button)
+	await until(func() -> bool: return not map.dialog_manager.is_open, "Walk down the gangway")
 	check(not map.dialog_manager.is_open and not get_tree().paused, "Closing the shop returns control to the map")
 
 

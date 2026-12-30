@@ -33,7 +33,7 @@ var _buttons: Dictionary[String, CatalogTile] = {}
 var _zone_labels: Array[Label] = []
 var _selection: ButtonGroup = ButtonGroup.new()
 var _selected_id: String = ""
-var _topic_rows: Dictionary[String, LearningTopicRow] = {}
+var _topic_rows: Array[LearningTopicRow] = []
 var _campaign: CampaignData
 var _encountered: Array[String] = []
 var _ratings: Dictionary[String, Constants.LevelState] = {}
@@ -44,7 +44,7 @@ var _ratings: Dictionary[String, Constants.LevelState] = {}
 func _ready() -> void:
 	close_button.pressed.connect(func() -> void: close_dialog({}))
 	tabs.set_tab_title(0, "Противники")
-	tabs.set_tab_title(1, "Темы")
+	tabs.set_tab_title(1, "Слова")
 	var enemies: Dictionary[String, EnemyData] = DR.data.enemies
 	for zone: ZoneData in PD.campaign.zones:
 		var group: VBoxContainer = VBoxContainer.new()
@@ -74,13 +74,6 @@ func _ready() -> void:
 				_selected_id = enemy_id
 	if _selected_id.is_empty():
 		_selected_id = _buttons.keys()[0]
-	for level: CampaignLevelData in PD.campaign.all_levels():
-		var topic: LearningTopic = PD.campaign.learning_topic(level)
-		if topic == null or _topic_rows.has(topic.id):
-			continue
-		var row: LearningTopicRow = TOPIC_ROW.instantiate()
-		topic_entries.add_child(row)
-		_topic_rows[topic.id] = row
 	SB.player_changed.connect(_on_player_changed)
 	_refresh()
 
@@ -121,13 +114,16 @@ func _refresh() -> void:
 
 
 func _refresh_topics() -> void:
-	var available: Dictionary[String, bool] = {}
-	for level: CampaignLevelData in PD.campaign.all_levels():
-		var topic: LearningTopic = PD.campaign.learning_topic(level)
-		if topic != null and PD.campaign.is_level_unlocked(level.id):
-			available[topic.id] = true
-	for id: String in _topic_rows:
-		_topic_rows[id].configure(DR.topic_by_id(id), PD.player.question_progress, available.has(id))
+	var course: QuestionPicker = QuestionPicker.new(PD.campaign.learning_course.vocabulary(), PD.player.learning_snapshot())
+	for index: int in course.block_count():
+		if index == _topic_rows.size():
+			var row: LearningTopicRow = TOPIC_ROW.instantiate()
+			topic_entries.add_child(row)
+			_topic_rows.append(row)
+		_topic_rows[index].configure_block(course, index)
+	while _topic_rows.size() > course.block_count():
+		var removed: LearningTopicRow = _topic_rows.pop_back()
+		removed.queue_free()
 
 
 func _show_entry(id: String) -> void:

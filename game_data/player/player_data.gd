@@ -1,5 +1,42 @@
 class_name PlayerData extends CharacterData
 
+class Unlocks extends RefCounted:
+	# --- Constants ---
+
+	const CREW: Array[String] = ["merchant", "smith", "trainer"]
+
+	# --- State ---
+
+	var ship_level: int = 0
+	var characters: Array[String] = []
+	var recipes: Array[String] = []
+
+	# --- Public ---
+
+	func copy() -> Unlocks:
+		var result: Unlocks = Unlocks.new()
+		result.ship_level = ship_level
+		result.characters = characters.duplicate()
+		result.recipes = recipes.duplicate()
+		return result
+
+
+	func set_character(id: String, active: bool) -> void:
+		if not active:
+			characters.erase(id)
+		elif id not in characters:
+			characters.append(id)
+
+
+	func add_recipes(ids: Array[String]) -> void:
+		for id: String in ids:
+			if id not in recipes:
+				recipes.append(id)
+
+
+	func serialize() -> Dictionary:
+		return {"ship_level": ship_level, "characters": characters.duplicate(), "recipes": recipes.duplicate()}
+
 # --- Constants ---
 
 const TWIG: ItemData = preload("res://game_data/player/twig.tres")
@@ -13,10 +50,12 @@ const TWIG: ItemData = preload("res://game_data/player/twig.tres")
 # --- State ---
 
 var question_progress: Dictionary[String, QuestionProgress] = {}
+var completed_blocks: int = 0
 var topic_last_practiced_at: Dictionary[String, int] = {}
 var equipment_experience: Dictionary[String, int] = {}
 var skill_experience: Dictionary[String, int] = {}
 var forge_ranks: Dictionary[String, int] = {}
+var unlocks: Unlocks = Unlocks.new()
 
 # --- Public ---
 
@@ -28,6 +67,7 @@ func create_state() -> PlayerData:
 	result.equipment_experience = equipment_experience.duplicate()
 	result.skill_experience = skill_experience.duplicate()
 	result.forge_ranks = forge_ranks.duplicate()
+	result.unlocks = unlocks.copy()
 	for slot: EquipmentSlotData in equipment_slots:
 		result.equipment_slots.append(slot.duplicate())
 	for slot: SkillSlotData in skill_slots:
@@ -137,6 +177,8 @@ func serialize() -> Dictionary:
 	var result: Dictionary = {"money": money, "equipment_slots": equipment, "skill_slots": skills,
 		"question_progress": saved_questions, "topic_last_practiced_at": topic_last_practiced_at.duplicate()}
 	result["forge_ranks"] = forge_ranks.duplicate()
+	result["unlocks"] = unlocks.serialize()
+	result["completed_blocks"] = completed_blocks
 	if not equipment_experience.is_empty():
 		result["equipment_experience"] = equipment_experience.duplicate()
 	if not skill_experience.is_empty():
@@ -148,10 +190,12 @@ func learning_snapshot() -> Dictionary:
 	var result: Dictionary[String, QuestionProgress] = {}
 	for question_id: String in question_progress:
 		result[question_id] = question_progress[question_id].copy()
-	return {"question_progress": result, "topic_last_practiced_at": topic_last_practiced_at.duplicate()}
+	return {"question_progress": result, "topic_last_practiced_at": topic_last_practiced_at.duplicate(),
+		"completed_blocks": completed_blocks}
 
 
 func set_learning_progress(progress: Dictionary) -> void:
+	completed_blocks = progress.get("completed_blocks", 0)
 	var questions: Dictionary[String, QuestionProgress] = {}
 	questions.assign(progress.get("question_progress", {}))
 	var updated: Dictionary[String, QuestionProgress] = {}
@@ -173,6 +217,17 @@ func equipped_resources(items: Dictionary) -> Dictionary[String, ItemData]:
 
 
 func restore(data: Dictionary, campaign: CampaignData, items: Dictionary, skills: Dictionary) -> void:
+	unlocks = campaign.unlocks
+	if data.has("unlocks"):
+		var saved: Dictionary = SaveUtils.dictionary(data.unlocks)
+		unlocks.ship_level = SaveUtils.safe_int(saved.get("ship_level"), 0, 0, CampaignData.MAX_SHIP_LEVEL)
+		unlocks.characters = SaveUtils.known_ids(saved.get("characters"), Unlocks.CREW)
+		unlocks.recipes = SaveUtils.known_ids(saved.get("recipes"), Crafting.all_recipes())
+	else:
+		# В старых профилях ассортимент определяли по уже посещённым островам.
+		for id: String in campaign.visited_zone_ids:
+			if id in Crafting.SKILLS:
+				unlocks.add_recipes(Crafting.recipes_for(id))
 	money = SaveUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
 	_restore_learning(data)
 	forge_ranks.clear()
@@ -239,6 +294,7 @@ func restore(data: Dictionary, campaign: CampaignData, items: Dictionary, skills
 # --- Private ---
 
 func _restore_learning(data: Dictionary) -> void:
+	completed_blocks = SaveUtils.safe_int(data.get("completed_blocks"), 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	question_progress.clear()
 	topic_last_practiced_at.clear()
 	var saved_questions: Dictionary = SaveUtils.dictionary(data.get("question_progress"))

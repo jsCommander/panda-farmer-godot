@@ -64,6 +64,7 @@
 [ext_resource type="Resource" path="res://game_data/item/time_library/crown.tres" id="items_library_crown"]
 [ext_resource type="Resource" path="res://game_data/item/time_library/greatsword.tres" id="items_library_scythe"]
 [ext_resource type="Resource" path="res://game_data/item/time_library/staff.tres" id="items_library_staff"]
+[ext_resource type="Resource" path="res://game_data/player/twig.tres" id="items_captain_twig"]
 [ext_resource type="Resource" path="res://game_data/skill/abyss/acid.tres" id="skills_abyss_acid"]
 [ext_resource type="Resource" path="res://game_data/skill/abyss/barb.tres" id="skills_abyss_barb"]
 [ext_resource type="Resource" path="res://game_data/skill/abyss/ink_volley.tres" id="skills_abyss_ink_volley"]
@@ -623,6 +624,7 @@ items = {
 "library_crown": ExtResource("items_library_crown"),
 "library_scythe": ExtResource("items_library_scythe"),
 "library_staff": ExtResource("items_library_staff"),
+"captain_twig": ExtResource("items_captain_twig"),
 }
 skills = {
 "abyss_acid": ExtResource("skills_abyss_acid"),

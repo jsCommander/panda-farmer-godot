@@ -431,7 +431,7 @@ func _spawn_wave(result: BattleSimulationResult) -> void:
 		_state.enemies[slot].configure(null, [0], 0)
 		_defeated[slot] = false
 	result.events.append(BattleSimulationResult.WaveStarted.new(_state.wave_index))
-	var enemies: Array[EnemyData] = _waves[_state.wave_index].enemies
+	var enemies: Array[EnemyData] = _waves[_state.wave_index].combatants()
 	var boss_index: int = -1
 	for index: int in enemies.size():
 		if enemies[index].role == Constants.EnemyRole.BOSS:

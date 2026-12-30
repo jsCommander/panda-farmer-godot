@@ -163,6 +163,8 @@ func _run() -> void:
 				ratings[level.id] = Constants.LevelState.COMPLETED
 			var balance_before: int = 10000
 			story.prepare_profile(balance_before, ratings)
+			PD.campaign.merchant_rescued = true
+			PD.campaign.ship_level = CampaignData.REPAIRED_SHIP_LEVEL
 			var lunar: SkillData = DR.skill_by_id("library_owl")
 			var solar: SkillData = DR.skill_by_id("library_bookmark")
 			tests.check(not PD.campaign.is_content_unlocked(lunar) and not PD.campaign.is_content_unlocked(solar),
@@ -236,11 +238,11 @@ func _run() -> void:
 			var battle: BattleLevel = story.battle
 			if not is_instance_valid(battle):
 				return
-			var greeting: BaseDialog = battle.dialog_manager.current_dialog
+			var greeting: DialoguePanel = battle.dialog_manager.current_dialog as DialoguePanel
 			if not tests.check(greeting != null and (greeting.get_node("%Message") as RichTextLabel).text.begins_with("Ха-ха-ха!"),
 					"The Keeper speaks before the first question"):
 				return
-			var greeting_portrait: Texture2D = (greeting.get_node("%Portrait") as TextureRect).texture
+			var greeting_portrait: Texture2D = greeting.medallion.portrait.texture
 			var greeting_text: RichTextLabel = greeting.get_node("%Message") as RichTextLabel
 			tests.check(greeting_text.visible_characters >= 0
 				and greeting_text.visible_characters < greeting_text.get_total_character_count(),
@@ -251,7 +253,7 @@ func _run() -> void:
 			story.capture("time-library-keeper-greeting")
 			await story.click_at(Vector2(100, 100))
 			tests.check(greeting_text.text.contains("силу знаний")
-				and (greeting.get_node("%Portrait") as TextureRect).texture != greeting_portrait,
+				and greeting.medallion.portrait.texture != greeting_portrait,
 				"The next line changes the Keeper's expression")
 			var touch: InputEventScreenTouch = InputEventScreenTouch.new()
 			touch.position = Vector2(100, 100)
@@ -356,6 +358,7 @@ func _run() -> void:
 				return battle.dialog_manager.current_dialog is BattleResultDialog, "The rewind leads to the standard victory screen"):
 				return
 			var result: BattleResultDialog = battle.dialog_manager.current_dialog as BattleResultDialog
+			tests.check(not battle.enemies[Constants.FORM_ACTOR_SLOT].is_visible_in_tree(), "The Keeper disappears after the rewind")
 			tests.check(battle.reward.rating == Constants.LevelState.COMPLETED and result.reward.visible
 				and result.reward.artwork.texture == planned.icon_texture and result.reward.reward_name.text == planned.display_name
 				and not result.retry_button.visible, "The victory screen reveals the exact pet chosen at the start of the cycle")
@@ -758,20 +761,24 @@ func _run() -> void:
 			story.refresh_player()
 			await story.open_map()
 			await story.select_level("forest_boss")
-			tests.check(_card_topic() == "Повторение тем зоны" and _card_tags() == PackedStringArray(["Повторение"])
-				and story.map_ui.level_card.learning_summary.text.contains("Случайные вопросы из всех тем этой зоны"),
-				"The boss card explains a random review of its zone, not a separate boss topic")
+			tests.check(_card_topic() == forest.levels.back().opponent(forest.levels.size() - 1).display_name
+				and story.map_ui.level_card.loot.essence.is_visible_in_tree() and not story.map_ui.level_card.loot.essence_count.visible,
+				"The encounter identifies the boss and its loot")
 			_check_card_layout()
 			story.capture("learning-boss-card")
 			await story.play_selected()
 			var expected: Dictionary[LearningQuestion, LearningTopic] = {}
 			for level: CampaignLevelData in forest.levels:
-				if level.is_boss:
+				if level.is_boss or Constants.LearningTag.MATH in level.topic.tags:
 					continue
 				for question: LearningQuestion in level.topic.questions:
 					expected[question] = level.topic
 			tests.check(story.battle.level_data.topic == null and story.battle.question_pool == expected,
-				"The actual boss receives every ordinary zone question with its source topic and no synthetic boss topic")
+				"The boss reviews the island vocabulary with its source topics and excludes arithmetic")
+			await _pause_action("RestartButton")
+			await story.battle_idle()
+			tests.check(story.battle.question_pool == expected, "Restarting an unfinished boss preserves its question pool")
+			story.capture("learning-boss-question")
 			var source: LearningTopic = story.battle.question_topic()
 			var question: LearningQuestion = story.battle.question
 			tests.check(expected.get(question) == source and source.questions.has(question),
@@ -787,16 +794,8 @@ func _run() -> void:
 				and PD.player.topic_last_practiced_at.size() == 1 and PD.player.topic_last_practiced_at.has(source.id)
 				and PD.player.question_progress[question.id].correct_count == 1,
 				"The boss answer updates its actual source topic and question rather than creating a separate boss history")
-			var pool: Dictionary[LearningQuestion, LearningTopic] = story.battle.question_pool.duplicate()
-			await story.click(story.result_dialog().retry_button)
-			await story.battle_idle()
-			tests.check(story.battle.question_pool == pool,
-				"A retry after the boss victory repeats the same zone pool, not topics from another zone")
-			await _pause_action("RestartButton")
-			await story.battle_idle()
-			tests.check(story.battle.question_pool == pool,
-				"Restarting a boss rebuilds the same ready question pool")
-			story.capture("learning-boss-question")
+			tests.check(not story.result_dialog().retry_button.visible and not PD.select_level("forest_boss"),
+				"The completed boss cannot be restarted or selected again")
 		)
 
 		await tests.it("replays a learned lesson using its own topic", func() -> void:

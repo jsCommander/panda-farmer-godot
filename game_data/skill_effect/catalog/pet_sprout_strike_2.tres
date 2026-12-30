@@ -5,8 +5,7 @@
 [resource]
 script = ExtResource("data")
 id = "pet_sprout_strike_2"
-display_name = "Кровотечение"
-damage_symbol = 5
+display_name = "Отравление"
 damage_multiplier = 0.5
 duration = 1
 kind = 3

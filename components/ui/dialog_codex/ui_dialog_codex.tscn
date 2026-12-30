@@ -306,7 +306,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Muted"
 theme_override_font_sizes/font_size = 24
-text = "Тема"
+text = "Блок курса"
 
 [node name="QuestionsHeading" type="Label" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin/Columns"]
 unique_name_in_owner = true
@@ -314,7 +314,7 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme_type_variation = &"Muted"
 theme_override_font_sizes/font_size = 24
-text = "Вопросов"
+text = "Закреплено"
 horizontal_alignment = 1
 
 [node name="AnswersHeading" type="Label" parent="Book/Content/Tabs/Topics/TopicsScroll/ListMargin/List/HeaderMargin/Columns"]

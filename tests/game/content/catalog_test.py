@@ -638,7 +638,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(registry.asset("campaign"), "res://game_data/campaign/main_campaign.tres")
         groups = dict(re.findall(r"(?ms)^(\w+) = \{\n(.*?)^\}", registry.resource.path.read_text()))
         for name, entries in {
-            "items": catalog("item", "item_data.gd"),
+            "items": [*catalog("item", "item_data.gd"), Content.read(ROOT / "game_data/player/twig.tres")],
             "skills": [skill for skill in catalog("skill", "skill_data.gd")
                        if skill.value("ordinary_attack", False) or skill.one("slot") is not None],
             "enemies": catalog("enemy", "enemy_data.gd"),

@@ -5,8 +5,7 @@
 [resource]
 script = ExtResource("data")
 id = "progression_warrior_blade_whirlwind_bleeding"
-display_name = "Кровотечение"
-damage_symbol = 5
+display_name = "Отравление"
 damage_multiplier = 0.4
 duration = 2
 kind = 3

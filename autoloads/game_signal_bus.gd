@@ -19,6 +19,9 @@ signal zone_reveal_requested(zone: ZoneData)
 signal zone_reveal_completed(id: String)
 signal shop_requested
 signal first_landing_requested
+signal twig_requested
+signal rescue_requested(smith: bool)
+signal trainer_rescue_requested
 signal ship_upgrade_requested(level: int)
 signal ship_upgrade_result(message: String)
 signal loadout_requested
@@ -27,6 +30,7 @@ signal execute_dev_console_command(command: Constants.DevConsoleCommand)
 signal dev_console_command_executed(command: Constants.DevConsoleCommand, error: Error)
 signal player_changed
 signal recipe_requested(id: String)
+signal recipes_announced
 signal craft_requested(id: String)
 signal forge_question(question: QuestionPicker.Result, hits: int, missed: bool)
 signal forge_answer(slot: int)
@@ -77,6 +81,9 @@ func _get_debug_signals() -> Array[Signal]:
 		zone_reveal_completed,
 		shop_requested,
 		first_landing_requested,
+		twig_requested,
+		rescue_requested,
+		trainer_rescue_requested,
 		ship_upgrade_requested,
 		ship_upgrade_result,
 		loadout_requested,
@@ -85,6 +92,7 @@ func _get_debug_signals() -> Array[Signal]:
 		dev_console_command_executed,
 		player_changed,
 		recipe_requested,
+		recipes_announced,
 		craft_requested,
 		forge_question,
 		forge_answer,

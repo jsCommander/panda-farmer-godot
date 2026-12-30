@@ -53,6 +53,8 @@ static func draw_bosses(zones: Array[ZoneData], course: LearningCourse, progress
 				boss = level
 			else:
 				var topic: LearningTopic = course.topic_for(level.topic)
+				if topic == null:
+					continue
 				var shown: int = 0
 				var correct: int = 0
 				for question: LearningQuestion in topic.questions:

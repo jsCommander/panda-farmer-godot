@@ -219,26 +219,24 @@ func _run() -> void:
 
 	)
 	await tests.describe("Question selection", func() -> void:
-		await tests.it("finishes the lesson pool in shuffled batches regardless of answers", func() -> void:
+		await tests.it("starts with unseen questions and finishes each lesson pool", func() -> void:
 			var topic: LearningTopic = _topic("fruit", ["apple", "pear", "plum", "cherry", "peach"])
 			var progress: Dictionary[String, QuestionProgress] = {
 				"apple": _history(10, 0, 100), "pear": _history(10, 10, 100)}
 			var picker: QuestionPicker = QuestionPicker.new(_pool(topic), {"question_progress": progress}, false, _rng())
-			var fresh: QuestionPicker = QuestionPicker.new(_pool(topic), {}, false, _rng())
 			var previous: String = ""
 			for cycle: int in 2:
 				var seen: Dictionary[String, bool] = {}
 				for draw: int in topic.questions.size():
 					var id: String = picker.get_next_question().question.id
-					tests.check(id == fresh.get_next_question().question.id,
-						"Different histories and answers do not change the order for the same shuffle")
+					if draw < 3:
+						tests.check(not progress.has(id), "Less practiced questions come before familiar ones")
 					tests.check(not seen.has(id) and id != previous,
 						"The next batch uses unshown questions, including the last two in a five-question pool")
 					seen[id] = true
 					previous = id
 					picker.record_answer(false, 101)
 					picker.record_answer(true, 101)
-					fresh.record_answer(true, 101)
 			tests.check(progress.size() == 2 and progress["apple"].shown_count == 10,
 				"Question selection and local answers do not mutate player-owned progress")
 		)

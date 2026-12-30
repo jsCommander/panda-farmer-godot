@@ -2,7 +2,7 @@ class_name Crafting extends RefCounted
 
 # --- Constants ---
 
-const REQUIRED_HITS: int = 2
+const REQUIRED_HITS: int = 10
 const MAX_RANK: int = 4
 const RANKS: Array[String] = ["Простой", "Необычный", "Редкий", "Эпический", "Легендарный"]
 const ORES: Array[String] = ["Медь", "Серебро", "Мифрил"]
@@ -20,7 +20,7 @@ const REGIONS: Array[String] = [
 const STARTERS: Array[String] = ["mage_fireball", "common_heal"]
 
 const SKILLS: Dictionary[String, Array] = {
-	"forest": ["warrior_blade_whirlwind", "forest_ward", "summoner_first_helper", "warrior_power_strike", "warrior_sweeping_strike"],
+	"forest": ["warrior_blade_whirlwind", "forest_ward", "warrior_power_strike", "warrior_sweeping_strike"],
 	"robots": ["robots_chain_discharge"],
 	"ocean": ["summoner_crab", "mage_ice_storm"],
 	"space": [],
@@ -38,6 +38,7 @@ const SKILLS: Dictionary[String, Array] = {
 	"time_library": ["library_bookmark", "library_owl"],
 }
 const LEGACY: Dictionary[String, Array] = {
+	"forest": ["summoner_first_helper"],
 	"robots": ["common_party_heal", "lab_safety_screen"],
 	"ocean": ["abyss_shell"],
 	"space": ["mage_starfall", "mage_collapse", "common_frozen_time"],
@@ -74,6 +75,20 @@ const ITEMS: Dictionary[String, Array] = {
 
 # --- Public ---
 
+static func recipes_for(zone: String) -> Array[String]:
+	var result: Array[String] = []
+	result.append_array(SKILLS[zone])
+	result.append_array(ITEMS[zone])
+	return result
+
+
+static func all_recipes() -> Array[String]:
+	var result: Array[String] = []
+	for zone: String in SKILLS:
+		result.append_array(recipes_for(zone))
+	return result
+
+
 static func zone_id(id: String) -> String:
 	if id == "mage_fireball":
 		return "lava"
@@ -99,6 +114,8 @@ static func materials(index: int) -> Array[String]:
 
 
 static func label(key: String) -> String:
+	if key == "wood":
+		return "Дерево"
 	var index: int = key.get_slice("_", 1).to_int()
 	if key.begins_with("ore_"):
 		return ORES[index]
@@ -110,10 +127,14 @@ static func affinity(item: ItemData) -> int:
 
 
 static func points(item: ItemData) -> int:
+	if item.id == PlayerData.TWIG.id:
+		return 0
 	return 3 if item.slot in [Constants.EquipmentSlotKind.HAND, Constants.EquipmentSlotKind.BODY] else 2
 
 
 static func item_hint(item: ItemData) -> String:
+	if item.id == PlayerData.TWIG.id:
+		return SLOTS[item.slot]
 	return "%s · %s +%d" % [SLOTS[item.slot], SkillText.ELEMENT_NAMES[affinity(item)], points(item)]
 
 
@@ -126,6 +147,8 @@ static func upgrade_hint(content: BaseGameData, rank: int) -> String:
 
 
 static func upgradable(content: BaseGameData) -> bool:
+	if content.id == PlayerData.TWIG.id:
+		return false
 	return (content is SkillData and not content.has_pet()) or (content is ItemData and content.slot == Constants.EquipmentSlotKind.HAND)
 
 
@@ -158,7 +181,11 @@ static func owned(content: BaseGameData, campaign: CampaignData) -> bool:
 
 
 static func hint(content: BaseGameData, campaign: CampaignData) -> String:
+	if content.id == CampaignData.FIRST_PET:
+		return "Росток-лекарь ждёт у тренера на корабле." if campaign.trainer_rescued else "Спаси тренера на Фабрике роботов."
 	if content.id in campaign.recipes:
 		return "Рецепт куплен. Создай в магической кузнице."
+	if content.id in campaign.unlocks.recipes:
+		return "Ищи свиток на полках в лавке на корабле."
 	var zone: ZoneData = campaign.zone_by_id(zone_id(content.id))
-	return "Рецепт у торговца: " + (zone.display_name if zone != null else "Библиотека времени")
+	return "Высадись на острове «%s», чтобы получить рецепт в лавке." % (zone.display_name if zone != null else "Библиотека времени")

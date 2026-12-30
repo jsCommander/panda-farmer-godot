@@ -21,6 +21,6 @@ after_hit_scene = ExtResource("ref_cast_scene_0")
 after_hit_texture = ExtResource("ref_cast_texture_1")
 id = "sharp_edge"
 display_name = "Острый край"
-description = "Острый клинок скелета оставляет кровоточащую рану."
+description = "Скелет бьёт отравленным клинком."
 icon_texture = ExtResource("ref_icon_texture_4")
 effects = Array[ExtResource("effect_type")]([ExtResource("hit"), ExtResource("bleeding")])

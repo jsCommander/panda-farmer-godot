@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/images/camp/trunk.png" id="trunk"]
 [ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
 [ext_resource type="Theme" path="res://resources/camp_theme.tres" id="theme"]
+[ext_resource type="StyleBox" path="res://resources/ink_counter.tres" id="hint"]
+[ext_resource type="Font" path="res://game_kit/fonts/inter_semibold.tres" id="inter"]
 [ext_resource type="PackedScene" path="res://components/effects/embers.tscn" id="sparks"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_rarity_frame.tscn" id="rarity"]
@@ -454,15 +456,6 @@ theme_override_font_sizes/font_size = 30
 theme_override_constants/v_separation = 14
 theme_override_constants/icon_margin = 26
 
-[node name="Browse" type="Button" parent="Panel/Content"]
-unique_name_in_owner = true
-offset_left = 676.0
-offset_top = 164.0
-offset_right = 1040.0
-offset_bottom = 244.0
-text = "Все находки"
-toggle_mode = true
-
 [node name="Sparks" parent="Panel/Content" instance=ExtResource("sparks")]
 unique_name_in_owner = true
 position = Vector2(280, 475)
@@ -475,6 +468,25 @@ spread = 120.0
 [node name="PetPen" parent="Panel" instance=ExtResource("pen")]
 unique_name_in_owner = true
 visible = false
+
+[node name="BlankMap" type="TextureRect" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+offset_left = 192.0
+offset_top = 34.0
+offset_right = 1728.0
+offset_bottom = 944.0
+pivot_offset = Vector2(768, 455)
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="Message" type="Label" parent="Panel/BlankMap"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 44
+text = "Карта пуста. Куда плыть?\nПервый фрагмент у Древня в Живом лесу."
 
 [node name="Back" type="Button" parent="Panel"]
 unique_name_in_owner = true
@@ -496,13 +508,17 @@ text = "На остров"
 [node name="Lesson" type="Label" parent="Panel"]
 unique_name_in_owner = true
 visible = false
-theme_type_variation = &"Stock"
-offset_top = 30.0
-offset_right = 1190.0
-offset_bottom = 122.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 24.0
+offset_bottom = 108.0
+grow_horizontal = 2
+mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 46
+theme_override_fonts/font = ExtResource("inter")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = ExtResource("hint")
 
 [node name="Captain" type="Control" parent="Panel"]
 unique_name_in_owner = true

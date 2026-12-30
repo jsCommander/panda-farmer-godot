@@ -262,7 +262,7 @@ func _run() -> void:
 				tests.check(not fighter.status_effects.visible, "Restart clears the previous battle's status panels")
 		)
 
-		await tests.it("frightens defeated monsters off screen until retry restores them", func() -> void:
+		await tests.it("keeps defeated monsters off screen through victory", func() -> void:
 			var glowing: EnemyData = StoryBattle.enemy(5)
 			glowing.aura = DR.enemy_by_id("district_phase_3").aura
 			await story.start_battle(StoryBattle.level([
@@ -294,15 +294,10 @@ func _run() -> void:
 				and not first.is_visible_in_tree() and not second.is_visible_in_tree(),
 				"Both monsters have left before the victory dialog appears")
 			story.capture("monsters-escaped")
-			await story.click(story.result_dialog().retry_button)
-			await story.battle_idle()
-			tests.check(story.battle.enemy_health[0] == 5 and story.battle.enemy_health[1] == 10
-				and first.is_visible_in_tree() and second.is_visible_in_tree()
-				and first.position == first.home_position and second.position == second.home_position
-				and is_equal_approx(first.visual.modulate.a, 1.0) and is_equal_approx(second.visual.modulate.a, 1.0),
-				"Retry restores both enemy slots with full opacity")
-			tests.check(first.aura.is_visible_in_tree() and not second.aura.visible,
-				"Retry restores only the aura selected by each mob's data")
+			tests.check(not story.result_dialog().retry_button.visible, "Victory does not offer a rematch")
+			await story.click(story.result_dialog().pause_button)
+			var pause: Control = story.battle.dialog_manager.current_dialog
+			tests.check(not pause.get_node("%RestartButton").is_visible_in_tree(), "Pause cannot restart a won encounter")
 		)
 
 		await tests.it("charges an attack then spends it without answering the question", func() -> void:
@@ -672,11 +667,11 @@ func _run() -> void:
 			tests.check(story.battle.state == Constants.BattleState.DEFEAT and story.battle.player_health == 0, "Lethal counterattack ends the attempt in defeat")
 			tests.check(story.battle.reward.rating == Constants.LevelState.UNLOCKED
 				and PD.campaign.level_state("forest_nouns") == Constants.LevelState.UNLOCKED
-				and not PD.campaign.is_level_unlocked("forest_adjectives"), "Defeat does not mark the lesson complete or open the next lesson")
+				and PD.campaign.can_start_battle("forest_nouns"), "Defeat leaves the guards in place for another attempt")
 			story.capture("defeat")
 			var attempt: BattleSimulation = story.battle.simulation
 			var result: BattleResultDialog = story.result_dialog()
-			tests.check(not result.accuracy_meter.is_visible_in_tree(), "Defeat does not play the victory meter")
+			tests.check(result.retry_button.is_visible_in_tree(), "Defeat offers another attempt")
 			await story.click(result.retry_button)
 			await story.battle_idle()
 			tests.check(story.battle.simulation != attempt and story.battle.player_health == PD.effective_stats.max_health, "Retry starts a new simulation at full initial health")

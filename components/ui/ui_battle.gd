@@ -1,5 +1,9 @@
 class_name BattleUI extends LevelUI
 
+# --- Constants ---
+
+const QuestionHeader = preload("res://components/ui/ui_question_header.gd")
+
 # --- @onready ---
 
 @onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
@@ -7,9 +11,10 @@ class_name BattleUI extends LevelUI
 # Only actionable learning content and a compact player status stay on the battlefield.
 @onready var panda_status: PandaStatus = %PandaStatus
 @onready var coin_flight: CoinFlight = %CoinFlight
-@onready var prompt_label: Label = %PromptLabel
-@onready var question_panel: PanelContainer = %QuestionPanel
-@onready var answers: BattleAnswers = %Answers
+@onready var header: QuestionHeader = %Header
+@onready var prompt_label: Label = header.prompt
+@onready var question_panel: PanelContainer = header.panel
+@onready var answers: BattleAnswers = header.answers
 @onready var skill_hand: BattleSkillHand = %SkillHand
 @onready var battle_progress: BattleProgress = %BattleProgress
 
@@ -68,9 +73,7 @@ func _on_battle_started() -> void:
 
 
 func _on_question_changed(battle: BattleLevel) -> void:
-	prompt_label.text = battle.question.text
-	var length: int = prompt_label.text.length()
-	prompt_label.add_theme_font_size_override("font_size", 40 if length > 30 else (54 if length > 16 else 72))
+	header.set_prompt(battle.question.text)
 
 
 func _on_battle_changed(battle: BattleLevel) -> void:

@@ -1,8 +1,16 @@
 class_name CampaignData extends BaseGameData
 
+# --- Enums ---
+
+enum Cabin { SHOP, FORGE, PETS }
+
 # --- Constants ---
 
-const REFIT_PRICE: int = 100
+const REPAIRED_SHIP_LEVEL: int = 2
+const MAX_SHIP_LEVEL: int = 3
+const TRAINER_GUARD: String = "robots_adjectives"
+const FIRST_PET: String = "summoner_first_helper"
+const PET_ROOM_COST: Vector3i = Vector3i(5, 3, 2)
 
 const LIBRARY_ENTRY_ID: String = "abyss_boss"
 const LIEUTENANTS: int = 3
@@ -24,8 +32,21 @@ const LIBRARY_GENERATOR: GDScript = preload("res://globals/time_library_generato
 @export var unlocked_skill_ids: Array[String] = []
 @export var owned_skill_ids: Array[String] = []
 var recipes: Array[String] = []
+var announced_recipes: Array[String] = []
 var first_landing: bool = true
-var ship_level: int = 0
+var unlocks: PlayerData.Unlocks = PlayerData.Unlocks.new()
+var ship_level: int:
+	get: return unlocks.ship_level
+	set(value): unlocks.ship_level = value
+var merchant_rescued: bool:
+	get: return "merchant" in unlocks.characters
+	set(value): unlocks.set_character("merchant", value)
+var smith_rescued: bool:
+	get: return "smith" in unlocks.characters
+	set(value): unlocks.set_character("smith", value)
+var trainer_rescued: bool:
+	get: return "trainer" in unlocks.characters
+	set(value): unlocks.set_character("trainer", value)
 var stock: Dictionary[String, int] = {}
 var ore: int:
 	get: return stock.get("ore_0", 0)
@@ -41,6 +62,7 @@ var essence: int:
 var learning_course: LearningCourse = LearningCourse.new()
 var library_zone: ZoneData
 var library_difficulty: int = 1
+var dev_coordinates: Array[String] = []
 var _library_bosses: Array[CampaignLevelData] = []
 
 # --- Public ---
@@ -86,6 +108,8 @@ func is_zone_available(zone: ZoneData) -> bool:
 
 
 func is_library_available() -> bool:
+	if LIBRARY_TEMPLATE.id in dev_coordinates:
+		return true
 	return level_ratings.get(LIBRARY_ENTRY_ID, Constants.LevelState.UNLOCKED) >= Constants.LevelState.COMPLETED \
 		and is_level_unlocked(LIBRARY_ENTRY_ID)
 
@@ -140,36 +164,14 @@ func finish_library_cycle(progress: Dictionary[String, QuestionProgress], items:
 	last_level_id = LIBRARY_ENTRY_ID
 
 
-func has_zone_lessons(zone: ZoneData) -> bool:
-	for level: CampaignLevelData in zone.levels:
-		if not level.is_boss and learning_topic(level) == null:
-			return false
-	return true
+func has_zone_lessons(_zone: ZoneData) -> bool:
+	return learning_course != null and not learning_course.topics.is_empty()
 
 
 func learning_questions(level: CampaignLevelData) -> Dictionary[LearningQuestion, LearningTopic]:
-	var result: Dictionary[LearningQuestion, LearningTopic] = {}
-	if level == null:
-		return result
-	var topics: Array[LearningTopic] = []
-	var zone: ZoneData = zone_for_level(level.id)
-	if zone == null:
-		return result
-	if zone == library_zone:
-		topics.append(zone.levels.back().topic)
-	for source: CampaignLevelData in zone.levels:
-		var review: ZoneData = review_zone_for_hall(source)
-		if review != null:
-			_add_vocabulary(review, topics)
-	if zone != library_zone:
-		_add_vocabulary(zone, topics)
-	var seen: Dictionary[String, bool] = {}
-	for topic: LearningTopic in topics:
-		for question: LearningQuestion in topic.questions:
-			if question != null and not seen.has(question.id):
-				seen[question.id] = true
-				result[question] = topic
-	return result
+	if level == null or zone_for_level(level.id) == null:
+		return {}
+	return learning_course.vocabulary()
 
 
 func create_state() -> CampaignData:
@@ -180,6 +182,7 @@ func create_state() -> CampaignData:
 	result.learning_course = learning_course
 	result.library_zone = library_zone
 	result.library_difficulty = library_difficulty
+	result.dev_coordinates = dev_coordinates.duplicate()
 	result._library_bosses = _library_bosses.duplicate()
 	result.visited_zone_ids = visited_zone_ids.duplicate()
 	result.pending_zone_reveal_ids = pending_zone_reveal_ids.duplicate()
@@ -189,8 +192,9 @@ func create_state() -> CampaignData:
 	result.unlocked_skill_ids = unlocked_skill_ids.duplicate()
 	result.owned_skill_ids = owned_skill_ids.duplicate()
 	result.recipes = recipes.duplicate()
+	result.announced_recipes = announced_recipes.duplicate()
 	result.first_landing = first_landing
-	result.ship_level = ship_level
+	result.unlocks = unlocks.copy()
 	result.stock = stock.duplicate()
 	result.level_ratings = level_ratings.duplicate()
 	result.last_level_id = last_level_id
@@ -199,9 +203,13 @@ func create_state() -> CampaignData:
 
 func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 		player: PlayerData, enemy_ids: Array[String], legacy_library: Dictionary = {}) -> void:
+	unlocks = PlayerData.Unlocks.new()
 	var zone_ids: Array[String] = []
 	for zone: ZoneData in zones:
 		zone_ids.append(zone.id)
+	dev_coordinates.clear()
+	if Constants.is_dev_console_enabled():
+		dev_coordinates = SaveUtils.known_ids(data.get("dev_coordinates", []), zone_ids + [LIBRARY_TEMPLATE.id])
 	encountered_enemy_ids = SaveUtils.known_ids(data.get("encountered_enemy_ids", encountered_enemy_ids), enemy_ids)
 	unlocked_item_ids = SaveUtils.known_ids(data.get("unlocked_item_ids", unlocked_item_ids), items)
 	owned_item_ids = SaveUtils.known_ids(data.get("owned_item_ids", owned_item_ids), items)
@@ -210,7 +218,10 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 	# Старые сохранения уже открывали карту и не требовали ремонта.
 	var pending: Variant = data.get("first_landing", data.is_empty())
 	first_landing = pending is bool and pending
-	ship_level = SaveUtils.safe_int(data.get("ship_level"), 0 if first_landing else 2, 0, 2)
+	ship_level = SaveUtils.safe_int(data.get("ship_level"), 0 if first_landing else REPAIRED_SHIP_LEVEL, 0, MAX_SHIP_LEVEL)
+	# В старых сохранениях ремонт открывал только лавку.
+	if ship_level == 1:
+		ship_level = REPAIRED_SHIP_LEVEL
 	for starter: String in Crafting.STARTERS:
 		if starter not in owned_skill_ids:
 			owned_skill_ids.append(starter)
@@ -218,6 +229,8 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 			unlocked_skill_ids.append(starter)
 	stock.clear()
 	var materials: Dictionary = SaveUtils.dictionary(data.get("stock"))
+	if materials.has("wood"):
+		stock["wood"] = SaveUtils.safe_int(materials.wood, 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	for i: int in Crafting.REGIONS.size():
 		for key: String in Crafting.materials(i):
 			if materials.has(key):
@@ -226,6 +239,7 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 		ore = SaveUtils.safe_int(data.get("ore"), 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 		essence = SaveUtils.safe_int(data.get("essence"), 0, 0, Constants.MAX_PROGRESSION_COUNTER)
 	recipes.clear()
+	announced_recipes = SaveUtils.known_ids(data.get("announced_recipes", []), items.keys() + skills.keys())
 	var saved: Variant = data.get("recipes", [])
 	if saved is Array:
 		for entry: Variant in saved:
@@ -248,15 +262,19 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 		level_ratings[level.id] = SaveUtils.safe_int(ratings.get(level.id),
 			defaults.get(level.id, Constants.LevelState.UNLOCKED),
 			Constants.LevelState.UNLOCKED, Constants.LevelState.GOLD) as Constants.LevelState
+	# Раньше победа над стражем сразу освобождала пленника.
+	merchant_rescued = guard_defeated(false) and data.get("merchant_rescued", true) == true
+	smith_rescued = guard_defeated(true) and data.get("smith_rescued", true) == true
+	trainer_rescued = level_state(TRAINER_GUARD) >= Constants.LevelState.COMPLETED and data.get("trainer_rescued", false) == true
 	_restore_library(SaveUtils.dictionary(data.get("time_library", legacy_library)), items, skills)
 	var visitable_zones: Array[String] = zone_ids.duplicate()
 	if library_zone != null:
 		visitable_zones.append(library_zone.id)
 	visited_zone_ids = SaveUtils.known_ids(data.get("visited_zone_ids", visited_zone_ids), visitable_zones)
 	# Optional in older saves: only newly earned unlocks need a presentation.
-	pending_zone_reveal_ids = SaveUtils.known_ids(data.get("pending_zone_reveal_ids", []), zone_ids)
+	pending_zone_reveal_ids = SaveUtils.known_ids(data.get("pending_zone_reveal_ids", []), visitable_zones)
 	pending_zone_reveal_ids = pending_zone_reveal_ids.filter(func(zone_id: String) -> bool:
-		return zone_ids.find(zone_id) > 0 and is_zone_unlocked(zone_ids.find(zone_id)))
+		return (library_zone != null and zone_id == library_zone.id) or (zone_ids.find(zone_id) > 0 and is_zone_unlocked(zone_ids.find(zone_id))))
 	var saved_level: Variant = data.get("last_level_id", last_level_id)
 	last_level_id = saved_level if saved_level is String and level_by_id(saved_level) != null else ""
 	if last_level_id.is_empty() and not zones.is_empty() and not zones[0].levels.is_empty():
@@ -266,13 +284,16 @@ func restore(data: Dictionary, items: Dictionary, skills: Dictionary,
 func serialize() -> Dictionary:
 	var ratings: Dictionary[String, Constants.LevelState] = level_ratings.duplicate()
 	var data: Dictionary = {"id": id, "visited_zone_ids": visited_zone_ids.duplicate(),
-		"first_landing": first_landing, "ship_level": ship_level,
+		"first_landing": first_landing,
 		"recipes": recipes.duplicate(), "stock": stock.duplicate(),
+		"announced_recipes": announced_recipes.duplicate(),
 		"pending_zone_reveal_ids": pending_zone_reveal_ids.duplicate(),
 		"encountered_enemy_ids": encountered_enemy_ids.duplicate(),
 		"unlocked_item_ids": unlocked_item_ids.duplicate(), "owned_item_ids": owned_item_ids.duplicate(),
 		"unlocked_skill_ids": unlocked_skill_ids.duplicate(), "owned_skill_ids": owned_skill_ids.duplicate(),
 		"level_ratings": ratings, "last_level_id": last_level_id}
+	if not dev_coordinates.is_empty():
+		data["dev_coordinates"] = dev_coordinates.duplicate()
 	if library_zone != null:
 		var library_ratings: Dictionary[String, Constants.LevelState] = {}
 		for level: CampaignLevelData in library_zone.levels:
@@ -284,8 +305,57 @@ func serialize() -> Dictionary:
 	return data
 
 
+func guard_defeated(smith: bool) -> bool:
+	return level_state("forest_verbs" if smith else "forest_nouns") >= Constants.LevelState.COMPLETED
+
+
+func key_task(zone: ZoneData, index: int) -> String:
+	if zone.id == "forest" and index in [0, 2] and rescued(index == 2):
+		return "Отбить утёс" if index == 2 else "Очистить чащу"
+	if zone.levels[index].id == TRAINER_GUARD and trainer_rescued:
+		return "Остановить сборку"
+	return zone.key_tasks[index]
+
+
+func rescued(smith: bool) -> bool:
+	return smith_rescued if smith else merchant_rescued
+
+
+func has_cabin(cabin: Cabin) -> bool:
+	return ship_level >= (MAX_SHIP_LEVEL if cabin == Cabin.PETS else REPAIRED_SHIP_LEVEL)
+
+
 func aboard(smith: bool) -> bool:
-	return ship_level >= (2 if smith else 1) and level_state("forest_verbs" if smith else "forest_nouns") >= Constants.LevelState.COMPLETED
+	return has_cabin(Cabin.FORGE if smith else Cabin.SHOP) and rescued(smith)
+
+
+func refit_materials() -> Dictionary[String, int]:
+	var needed: Vector3i = PET_ROOM_COST
+	var cost: Dictionary[String, int] = {"wood": needed.x}
+	# Сначала расходуем обычные материалы, затем более редкие.
+	for kind: String in ["ore_", "essence_"]:
+		var remaining: int = needed.y if kind == "ore_" else needed.z
+		for i: int in (Crafting.ORES.size() if kind == "ore_" else Crafting.REGIONS.size()):
+			var key: String = kind + str(i)
+			var amount: int = mini(remaining, stock.get(key, 0))
+			if amount > 0:
+				cost[key] = amount
+				remaining -= amount
+			if remaining == 0:
+				break
+		if remaining > 0:
+			return {}
+	if stock.get("wood", 0) < needed.x:
+		return {}
+	return cost
+
+
+func can_sail() -> bool:
+	return not first_landing and (ship_level > 0 or LIBRARY_TEMPLATE.id in dev_coordinates)
+
+
+func has_chart() -> bool:
+	return is_zone_unlocked(1)
 
 
 func record_level_result(level_id: String, rating: Constants.LevelState) -> void:
@@ -318,7 +388,10 @@ func is_content_unlocked(content: BaseGameData) -> bool:
 
 
 func is_zone_unlocked(index: int) -> bool:
-	return CampaignBalance.is_zone_unlocked(index, zones, level_ratings) and has_zone_lessons(zones[index])
+	if index < 0 or index >= zones.size():
+		return false
+	return (zones[index].id in dev_coordinates or CampaignBalance.is_zone_unlocked(index, zones, level_ratings)) \
+		and has_zone_lessons(zones[index])
 
 
 func completed_levels(zone: ZoneData) -> int:
@@ -327,6 +400,10 @@ func completed_levels(zone: ZoneData) -> int:
 
 func incomplete_zone_before(index: int) -> ZoneData:
 	return CampaignBalance.incomplete_zone_before(index, zones, level_ratings)
+
+
+func can_start_battle(level_id: String) -> bool:
+	return level_state(level_id) == Constants.LevelState.UNLOCKED
 
 
 func is_level_unlocked(id_to_find: String) -> bool:
@@ -357,14 +434,9 @@ func is_zone_completed(zone: ZoneData) -> bool:
 
 # --- Private ---
 
-func _add_vocabulary(zone: ZoneData, topics: Array[LearningTopic]) -> void:
-	for source: CampaignLevelData in zone.levels:
-		if not source.is_boss:
-			var topic: LearningTopic = learning_topic(source)
-			if topic != null and Constants.LearningTag.MATH not in topic.tags:
-				topics.append(topic)
-
 func _library_source_zones() -> Array[ZoneData]:
+	if LIBRARY_TEMPLATE.id in dev_coordinates:
+		return zones.duplicate()
 	return zones.filter(func(zone: ZoneData) -> bool: return is_zone_completed(zone) and has_zone_lessons(zone))
 
 
@@ -406,7 +478,7 @@ func _restore_library(data: Dictionary, items: Dictionary, skills: Dictionary) -
 	var completed: Array[String] = []
 	for zone: ZoneData in _library_source_zones():
 		for level: CampaignLevelData in zone.levels:
-			if level.is_boss and level_ratings[level.id] >= Constants.LevelState.COMPLETED:
+			if level.is_boss:
 				completed.append(level.id)
 	var ids: Array[String] = SaveUtils.known_ids(data.get("bosses"), completed)
 	if ids.size() != LIBRARY_GENERATOR.HALL_COUNT:
@@ -428,5 +500,5 @@ func _restore_library(data: Dictionary, items: Dictionary, skills: Dictionary) -
 			legacy = Constants.LevelState.GOLD if gold.has(ids[index]) else Constants.LevelState.COMPLETED
 		var rating: int = SaveUtils.safe_int(ratings.get(hall_id), legacy, Constants.LevelState.UNLOCKED, Constants.LevelState.GOLD)
 		if rating < Constants.LevelState.COMPLETED:
-			break
+			continue
 		level_ratings[hall_id] = rating as Constants.LevelState

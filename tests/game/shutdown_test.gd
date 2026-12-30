@@ -35,6 +35,7 @@ func _run() -> void:
 	get_tree().current_scene = level
 	await get_tree().create_timer(0.2).timeout
 	if not battle and window_close:
+		await get_tree().create_timer(3.6).timeout
 		var ship: ShopDialog = level.dialog_manager.current_dialog as ShopDialog
 		_check(ship != null and ship.captain.is_visible_in_tree() and get_tree().paused,
 			"Window close is available during the captain's opening dialogue")

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_lesson_marker.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/places/pointer.png" id="pointer"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/socket.png" id="socket"]
+[ext_resource type="Shader" path="res://resources/lesson_marker.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="green"]
+shader = ExtResource("shader")
+
+[sub_resource type="ShaderMaterial" id="circle"]
+shader = ExtResource("shader")
+shader_parameter/ring = true
+
+[node name="LessonMarker" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Ring" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+material = SubResource("circle")
+texture = ExtResource("socket")
+
+[node name="Arrow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+material = SubResource("green")
+texture = ExtResource("pointer")
+flip_v = true
+offset = Vector2(0, -57)

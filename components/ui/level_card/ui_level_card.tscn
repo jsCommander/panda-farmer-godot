@@ -1,6 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_card/ui_level_card.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_loot.tscn" id="loot"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_parchment.tscn" id="backplate"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/play.png" id="play"]
@@ -62,6 +63,9 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 8
+
+[node name="Loot" parent="LevelCard/Content" instance=ExtResource("loot")]
+unique_name_in_owner = true
 
 [node name="LearningSummary" type="Label" parent="LevelCard/Content"]
 unique_name_in_owner = true

@@ -23,6 +23,7 @@ signal level_selected(id: String)
 
 @onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var connections: MapRoute = %Connections
+@onready var parchment: TextureRect = %Parchment
 
 # --- State ---
 
@@ -78,16 +79,19 @@ func _ready() -> void:
 	_on_layout_changed()
 
 func _draw() -> void:
-	if Engine.is_editor_hint():
+	if Engine.is_editor_hint() or not PD.campaign.has_chart():
 		return
-	for island: MapIsland in _islands:
-		var bounds: Rect2 = island.get_global_rect()
-		var tint: Color = Color("c2f5df") if PD.campaign.is_zone_available(island.zone) else Color("98dfda")
-		draw_set_transform(bounds.get_center(), 0.0, Vector2(1.0, 0.62))
-		draw_circle(Vector2.ZERO, 121.0, tint, true, -1, true)
-		draw_arc(Vector2.ZERO, 131.0, 0.22, 2.74, 40, Color("edffed"), 3.0, true)
-		draw_arc(Vector2.ZERO, 128.0, 3.6, 5.65, 36, Color("edffed"), 2.0, true)
-	draw_set_transform(Vector2.ZERO)
+	var ink: Color = Color("925831")
+	for i: int in _islands.size():
+		if not _islands[i].visible:
+			continue
+		if i > 0 and _islands[i - 1].visible:
+			var direction: Vector2 = PORTS[i - 1].direction_to(PORTS[i])
+			draw_dashed_line(PORTS[i - 1] + direction * 92, PORTS[i] - direction * 92, ink, 3.5, 11.0, true)
+		draw_set_transform(PORTS[i], 0.0, Vector2(1.0, 0.62))
+		draw_arc(Vector2.ZERO, 122.0, 0.22, 2.74, 40, ink, 2.0, true)
+		draw_arc(Vector2.ZERO, 120.0, 3.6, 5.65, 36, ink, 2.0, true)
+		draw_set_transform(Vector2.ZERO)
 
 # --- Handlers ---
 
@@ -98,6 +102,20 @@ func _on_layout_changed() -> void:
 	connections.configure(points)
 
 # --- Public ---
+
+func unfold() -> void:
+	refresh()
+	parchment.pivot_offset = parchment.size * 0.5
+	var opening: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	opening.tween_property(parchment, "scale", Vector2.ONE, 0.55).from(Vector2(0.035, 0.78))
+	opening.tween_property(parchment, "rotation", 0.0, 0.55).from(-0.09)
+	modulate.a = 0.0
+	opening.tween_property(self, "modulate:a", 1.0, 0.18)
+	for island: MapIsland in _islands:
+		if island.visible:
+			opening.tween_property(island, "modulate:a", 1.0, 0.22).from(0.0).set_delay(0.33)
+	await opening.finished
+
 
 func island_for_zone(id: String) -> MapIsland:
 	return _islands_by_id[id]
@@ -123,7 +141,7 @@ func level_at(point: Vector2) -> CampaignLevelData:
 
 func island_at(point: Vector2) -> MapIsland:
 	for island: MapIsland in _islands:
-		if island.get_global_rect().has_point(point):
+		if island.visible and island.get_global_rect().has_point(point):
 			return island
 	return null
 

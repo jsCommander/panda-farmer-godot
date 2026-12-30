@@ -3,6 +3,7 @@ class_name MapLevelCard extends VBoxContainer
 # --- Constants ---
 
 const TAG: PackedScene = preload("res://components/ui/ui_topic_tag.tscn")
+const Loot = preload("res://components/ui/ui_loot.gd")
 const REWARD: PackedScene = preload("res://components/ui/level_card/ui_level_reward.tscn")
 
 # --- Signals ---
@@ -21,6 +22,7 @@ signal play_requested(level_id: String)
 @onready var level_title: Label = %LevelTitle
 @onready var learning_title: Label = %LearningTitle
 @onready var learning_summary: Label = %LearningSummary
+@onready var loot: Loot = %Loot
 @onready var unlock_alert: UIAlert = %UnlockAlert
 @onready var rewards_section: VBoxContainer = %RewardsSection
 @onready var rewards: HBoxContainer = %Rewards
@@ -46,7 +48,7 @@ func _on_player_changed() -> void:
 
 
 func _on_play_pressed() -> void:
-	if _level != null and PD.campaign.is_level_unlocked(_level.id):
+	if _level != null and PD.campaign.can_start_battle(_level.id):
 		play_requested.emit(_level.id)
 
 # --- Public ---
@@ -97,31 +99,30 @@ func _show_level() -> void:
 	var area: ZoneData = PD.campaign.zone_for_level(_level.id)
 	var index: int = area.levels.find(_level)
 	level_title.text = _level.opponent(index).display_name
-	var review: ZoneData = PD.campaign.review_zone_for_hall(_level)
-	learning_title.text = "Повторение: " + review.display_name if review != null else ""
-	learning_title.visible = review != null
+	learning_title.visible = unlocked and index < CampaignData.LIEUTENANTS and not PD.campaign.is_zone_completed(area)
+	if learning_title.visible:
+		learning_title.text = PD.campaign.key_task(area, index)
 	_set_tags([])
 	best_result.value = state
 	best_result.hide()
 	rewards_section.hide()
-	var loot: Array[String] = Crafting.materials(Crafting.region(area.id))
-	learning_summary.text = "Добыча: %s · %s" % [Crafting.label(loot[0]), Crafting.label(loot[1])]
-	learning_summary.visible = unlocked
+	loot.configure(Crafting.region(area.id), 0, 0, 0, true, index < CampaignData.LIEUTENANTS and not PD.campaign.is_zone_completed(area))
+	loot.visible = unlocked and _level.id != CampaignData.LIBRARY_KEEPER_ID
+	learning_summary.hide()
 	if unlocked and _level.id == CampaignData.LIBRARY_KEEPER_ID:
-		learning_summary.text = _level.topic.description
-		_set_tags(_level.topic.tags)
 		_refresh_rewards()
-	play_button.text = "Сразиться снова" if state >= Constants.LevelState.COMPLETED else "В бой"
-	play_button.visible = unlocked
-	play_button.disabled = not unlocked
+	play_button.text = "В бой"
+	play_button.visible = state == Constants.LevelState.UNLOCKED
+	play_button.disabled = not play_button.visible
 	unlock_alert.visible = not unlocked
 	if unlocked:
 		return
 	unlock_alert.configure(UIAlert.Kind.WARNING, "Босс под охраной",
-		"Победи трёх подручных у лагуны: %d/3." % PD.campaign.defeated_lieutenants(area))
+		"Ключи от ворот: %d/3. Победи стражей с ключами." % PD.campaign.defeated_lieutenants(area))
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
+	loot.hide()
 	level_title.text = _zone_title(zone)
 	learning_title.text = ""
 	learning_title.hide()

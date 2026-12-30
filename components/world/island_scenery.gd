@@ -23,8 +23,6 @@ const GROUND: Dictionary[String, Color] = {
 
 var ship: Sprite3D
 var bonfire: Sprite3D
-var merchant: Sprite3D
-var smith_actor: Sprite3D
 var grid: IslandGrid
 var _props: Array[Sprite3D] = []
 var _base_alpha: Array[float] = []
@@ -39,9 +37,11 @@ func build(zone: ZoneData, grounding: GroundedSprite, campaign: CampaignData) ->
 	for node: Node in get_children():
 		node.queue_free()
 	grid = IslandGrid.new()
-	grid.generate(zone)
+	grid.generate(zone, campaign.level_state(zone.levels.back().id) == Constants.LevelState.LOCKED)
 	_grounding.light.source(GroundedSprite.WalkLight.Source.CAMPFIRE, CAMP, 5.7, 1.15)
 	_terrain(zone)
+	if grid.locked:
+		_build_gate(campaign.defeated_lieutenants(zone))
 	bonfire = _stand(FIRE, CAMP, 1.65)
 	var pier: Sprite3D = _flat(preload("res://assets/images/workshop/pier.png"), Vector2(0, 10.4), Vector2(2.25, 4.85))
 	pier.position.y = 0.06
@@ -54,23 +54,20 @@ func build(zone: ZoneData, grounding: GroundedSprite, campaign: CampaignData) ->
 	_stand(GroundedSprite.WalkLight.SMITH, smith, 4.1)
 	_grounding.light.source(GroundedSprite.WalkLight.Source.FORGE, smith, 5.2, 0.94)
 	_grounding.light.source(GroundedSprite.WalkLight.Source.LAMP, store + Vector2(0.55,0), 4.7, 0.86)
-	merchant = _stand(preload("res://assets/images/places/hustler.png"), MERCHANT, 1.93, true)
-	smith_actor = _stand(preload("res://assets/images/places/grump.png"), FORGE, 1.93)
-	refresh_ship(campaign)
+	if zone.id == "forest":
+		_stand(preload("res://assets/images/places/prop_stone.png"), Vector2(-1.85, 11.95), 1.28)
 
 
 func refresh_ship(campaign: CampaignData) -> void:
 	if campaign.ship_level > 0 and ship.texture != SKIFF:
-		ship.texture = SKIFF
-		_grounding.place(ship, GroundedSprite.Shadow.NONE)
-		_grounding.light.paint(ship)
-	for smith: bool in [true, false]:
-		var actor: Sprite3D = smith_actor if smith else merchant
-		actor.visible = not campaign.aboard(smith) and campaign.level_state("forest_verbs" if smith else "forest_nouns") >= Constants.LevelState.COMPLETED
+		set_ship_art(SKIFF)
 
 
-func artisan_visible(smith: bool) -> bool:
-	return smith_actor.visible if smith else merchant.visible
+func set_ship_art(art: Texture2D) -> void:
+	ship.texture = art
+	ship.pixel_size = 3.0 / art.get_height()
+	_grounding.place(ship, GroundedSprite.Shadow.NONE)
+	_grounding.light.paint(ship)
 
 
 func can_walk(point: Vector2) -> bool:
@@ -163,6 +160,20 @@ func _flat(art: Texture2D, at: Vector2, dimensions: Vector2) -> Sprite3D:
 	return sprite
 
 
+func _build_gate(keys: int) -> void:
+	var door: Sprite3D = _stand(preload("res://assets/images/workshop/door.png"), grid.gate, 4.7)
+	for side: int in [-1, 1]:
+		_stand(preload("res://assets/images/camp/fence.png"), grid.gate + Vector2(side * 3.2, 0), 2.2)
+	for i: int in CampaignData.LIEUTENANTS:
+		var badge: Sprite3D = Sprite3D.new()
+		badge.texture = preload("res://assets/images/icons/rough/guardian_key.png") if i < keys else preload("res://assets/images/icons/rough/lock.png")
+		badge.pixel_size = 0.88 / badge.texture.get_width()
+		badge.billboard = door.billboard
+		badge.offset = Vector2(i - 1, 2.15) / badge.pixel_size
+		badge.render_priority = 3
+		door.add_child(badge)
+
+
 func _stand(art: Texture2D, at: Vector2, height: float, mirrored: bool = false) -> Sprite3D:
 	var sprite: Sprite3D = Sprite3D.new()
 	sprite.texture = art
@@ -172,7 +183,7 @@ func _stand(art: Texture2D, at: Vector2, height: float, mirrored: bool = false) 
 	sprite.pixel_size = height / art.get_height()
 	add_child(sprite)
 	var shadow: GroundedSprite.Shadow = GroundedSprite.Shadow.FIXED if height > 0.5 else GroundedSprite.Shadow.NONE
-	if art == preload("res://assets/images/places/grump.png") or art == preload("res://assets/images/places/hustler.png"):
+	if art == SKIFF or art == preload("res://assets/images/ship/wreck.png"):
 		shadow = GroundedSprite.Shadow.FOLLOW
 	_grounding.place(sprite, shadow)
 	_grounding.light.paint(sprite)

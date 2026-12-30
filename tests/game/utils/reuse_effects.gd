@@ -215,11 +215,11 @@ func _run() -> void:
 			var damage: DamageText = _instance(DAMAGE_SCENE) as DamageText
 			var shared_theme: Theme = damage.row.theme
 			var types: Array[Constants.DamageSymbol] = [Constants.DamageSymbol.PHYSICAL,
-				Constants.DamageSymbol.MAGICAL, Constants.DamageSymbol.BLEEDING]
+				Constants.DamageSymbol.MAGICAL, Constants.DamageSymbol.POISON]
 			var icons: Array[Texture2D] = [preload("res://assets/images/icons/rough/attack.png"),
 				preload("res://assets/images/icons/stats/magical_damage.png"),
-				preload("res://assets/images/icons/damage/bleeding.png")]
-			var colors: Array[Color] = [Color(1, 0.95, 0.77), Color(0.76, 0.8, 1), Color(1, 0.63, 0.68)]
+				preload("res://assets/images/icons/skills/poison.png")]
+			var colors: Array[Color] = [Color(1, 0.95, 0.77), Color(0.76, 0.8, 1), Color(0.668, 0.798, 0.558)]
 			var previous_animation: Tween
 			for index: int in types.size():
 				var data: DamageTextData = DamageTextData.new()

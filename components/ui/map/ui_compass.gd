@@ -65,12 +65,19 @@ func _draw() -> void:
 	for cell: Vector2i in _grid.trails:
 		draw_circle(project(cell), scale_factor * 0.66, Color("c48e54"))
 	for i: int in _monsters.size():
+		if _defeated[i]:
+			continue
 		var point: Vector2 = _monsters[i]
-		if i < CampaignData.LIEUTENANTS and not _defeated[i]:
-			draw_circle(project(point), scale_factor * 1.72, Color("fff29c"))
+		if _grid.locked and i < CampaignData.LIEUTENANTS:
+			_pin(preload("res://assets/images/icons/rough/guardian_key.png"), point)
+			continue
+		if _grid.locked and i == _monsters.size() - 1:
+			continue
 		draw_circle(project(point), scale_factor * 1.15, Color("462123"))
-		draw_circle(project(point), scale_factor * 0.82, Color("58cd83") if _defeated[i] else Color("e85137"))
-	if not _monsters.is_empty():
+		draw_circle(project(point), scale_factor * 0.82, Color("e85137"))
+	if _grid.locked:
+		_pin(preload("res://assets/images/icons/rough/lock.png"), _grid.gate)
+	elif not _monsters.is_empty() and not _defeated.back():
 		draw_circle(project(_monsters.back()), scale_factor * 3.2, Color("ffbe38"))
 		_pin(_boss, _monsters.back())
 	_pin(STORE, IslandScenery.MERCHANT)
@@ -90,6 +97,11 @@ func _on_pressed() -> void:
 	var point: Vector2 = _center + delta * _span
 	if not _pins.is_empty():
 		point = delta * delta.length() * _span / 0.4
+	elif _grid.locked:
+		for i: int in CampaignData.LIEUTENANTS:
+			if not _defeated[i] and point.distance_to(_monsters[i]) < 3.8:
+				point = _monsters[i]
+				break
 	expand(false)
 	destination.emit(point)
 

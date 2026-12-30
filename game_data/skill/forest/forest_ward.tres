@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/images/effects/particles/water_splash.png" id="element_hit_texture"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/poison_bubble.png" id="element_hit_texture"]
 [ext_resource type="PackedScene" path="res://components/effects/particles/pulse_particles.tscn" id="element_hit_scene"]
 [ext_resource type="Script" path="res://game_data/skill/skill_data.gd" id="data"]
 [ext_resource type="Script" path="res://game_data/skill_effect/skill_effect_data.gd" id="effect_type"]
@@ -10,7 +10,7 @@
 
 [resource]
 script = ExtResource("data")
-element = 4
+element = 3
 id = "forest_ward"
 display_name = "Лесной оберег"
 rarity = 0

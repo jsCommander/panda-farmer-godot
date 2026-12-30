@@ -43,6 +43,7 @@
 
 ## Как устроена игра
 
+- [В какую игру я хочу играть с сыном?](docs/GAME_FOCUS.ru.md)
 - [Игровые понятия](docs/BUSINESS_ENTITIES.ru.md) · [Обучение](docs/LEARNING_SPEC.ru.md) · [Библиотека времени](docs/TIME_LIBRARY.ru.md)
 - [Прогресс и экономика](docs/BALANCE.ru.md) · [Враги](docs/ENEMY_BALANCE.ru.md) · [Правила навыков](docs/SKILL_BALANCE.ru.md)
 - [Каталог вещей](docs/ITEM_CATALOG.ru.md) · [Каталог навыков](docs/SKILL_CATALOG.ru.md)

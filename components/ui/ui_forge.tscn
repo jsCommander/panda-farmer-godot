@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/arcane_spark.png" id="spark"]
 [ext_resource type="Theme" path="res://resources/workshop_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://components/ui/ui_forge.gd" id="forge"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_question_header.tscn" id="header"]
 [ext_resource type="PackedScene" path="res://components/world/walk_area.tscn" id="area"]
 [ext_resource type="Script" path="res://components/ui/ui_ingredient.gd" id="ingredient"]
 [ext_resource type="Script" path="res://components/ui/ui_forge_pattern.gd" id="pattern"]
@@ -509,26 +510,15 @@ offset_bottom = 1080.0
 visible = false
 mouse_filter = 2
 
-[node name="Prompt" type="Label" parent="Stage/Quiz"]
+[node name="Header" parent="Stage/Quiz" instance=ExtResource("header")]
 unique_name_in_owner = true
-offset_left = 338.0
-offset_top = 4.0
-offset_right = 1582.0
-offset_bottom = 224.0
-theme_type_variation = &"Stock"
-theme_override_font_sizes/font_size = 43
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-mouse_filter = 2
-text = ""
 
 [node name="Progress" type="Label" parent="Stage/Quiz"]
 unique_name_in_owner = true
 offset_left = 535.0
-offset_top = 464.0
+offset_top = 784.0
 offset_right = 1385.0
-offset_bottom = 566.0
+offset_bottom = 886.0
 theme_type_variation = &"Stock"
 theme_override_font_sizes/font_size = 45
 horizontal_alignment = 1
@@ -536,36 +526,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 mouse_filter = 2
 text = ""
-
-[node name="Answer0" type="Button" parent="Stage/Quiz"]
-unique_name_in_owner = true
-offset_left = 570.0
-offset_top = 571.0
-offset_right = 1350.0
-offset_bottom = 687.0
-text = ""
-theme_override_font_sizes/font_size = 34
-mouse_default_cursor_shape = 2
-
-[node name="Answer1" type="Button" parent="Stage/Quiz"]
-unique_name_in_owner = true
-offset_left = 570.0
-offset_top = 701.0
-offset_right = 1350.0
-offset_bottom = 817.0
-text = ""
-theme_override_font_sizes/font_size = 34
-mouse_default_cursor_shape = 2
-
-[node name="Answer2" type="Button" parent="Stage/Quiz"]
-unique_name_in_owner = true
-offset_left = 570.0
-offset_top = 831.0
-offset_right = 1350.0
-offset_bottom = 947.0
-text = ""
-theme_override_font_sizes/font_size = 34
-mouse_default_cursor_shape = 2
 
 [node name="Hammer" type="TextureRect" parent="Stage"]
 unique_name_in_owner = true
@@ -602,6 +562,15 @@ expand_mode = 1
 stretch_mode = 5
 pivot_offset = Vector2(130,130)
 mouse_filter = 2
+
+[node name="Equip" type="Button" parent="Stage"]
+unique_name_in_owner = true
+visible = false
+offset_left = 696.0
+offset_top = 904.0
+offset_right = 1224.0
+offset_bottom = 1014.0
+text = "Открыть сундук"
 
 [node name="Change" type="Button" parent="Stage"]
 unique_name_in_owner = true

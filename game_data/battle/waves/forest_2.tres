@@ -5,4 +5,6 @@
 [ext_resource type="Resource" path="res://game_data/enemy/forest_stump.tres" id="e1"]
 [resource]
 script = ExtResource("wave")
+health_bonus = 10
+strength_bonus = 2
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1")])

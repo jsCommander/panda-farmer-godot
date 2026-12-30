@@ -144,7 +144,7 @@ func _run() -> void:
 		await tests.it("damage and status do not replace each other", func() -> void:
 			var enemy: EnemyData = StoryBattle.enemy()
 			enemy.skills = [StoryBattle.poison_attack()]
-			enemy.skills[0].effects[1].damage_symbol = Constants.DamageSymbol.BLEEDING
+			enemy.skills[0].effects[1].damage_symbol = Constants.DamageSymbol.ICE
 			await story.start_battle(StoryBattle.level([StoryBattle.wave([enemy])]))
 			_watch_feedback()
 			await story.answer(false)
@@ -167,14 +167,14 @@ func _run() -> void:
 			_feedback.clear()
 			_origins.clear()
 			await story.answer()
-			var bleeding: TextSample
+			var tick: TextSample
 			for feedback: TextSample in _feedback:
-				if feedback.amount.theme_type_variation == &"BleedingDamage":
-					bleeding = feedback
-			tests.check(_feedback.size() == 3 and bleeding != null and bleeding.amount.text == "−1"
-				and bleeding.icon.texture == SkillText.DAMAGE_ICONS[Constants.DamageSymbol.BLEEDING]
+				if feedback.amount.theme_type_variation == &"IceDamage":
+					tick = feedback
+			tests.check(_feedback.size() == 3 and tick != null and tick.amount.text == "−1"
+				and tick.icon.texture == SkillText.DAMAGE_ICONS[Constants.DamageSymbol.ICE]
 				and story.battle.player_health == PD.effective_stats.max_health - 3,
-				"A later periodic tick preserves the status's authored bleeding symbol instead of guessing from its kind")
+				"A later periodic tick preserves the authored ice symbol instead of guessing from its kind")
 			_release_feedback()
 			await story.until(_feedback_returned, "Reused direct and periodic damage finish independently")
 		)

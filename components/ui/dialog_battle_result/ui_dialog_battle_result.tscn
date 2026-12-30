@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://components/ui/dialog_battle_result/ui_dialog_battle_result.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_parchment.tscn" id="backplate"]
-[ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_dialog_pause_button.tscn" id="pause"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/restart.png" id="retry"]
 [ext_resource type="Theme" path="res://resources/battle_result_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://components/ui/level_card/ui_level_reward.tscn" id="reward"]
 [ext_resource type="StyleBox" path="res://resources/reward_card_style.tres" id="reward_card"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_gains.tscn" id="level_gains"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_loot.tscn" id="loot"]
 
 [node name="BattleResultDialog" type="Control"]
 anchors_preset = 15
@@ -59,74 +59,15 @@ text = "Победа!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnswersSection" type="VBoxContainer" parent="Layout/Panel/Content"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="AnswerStats" type="Label" parent="Layout/Panel/Content/AnswersSection"]
+[node name="AnswerStats" type="Label" parent="Layout/Panel/Content"]
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 50
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"ResultSectionTitle"
 
-[node name="AccuracyMeter" type="Control" parent="Layout/Panel/Content/AnswersSection"]
+[node name="Loot" parent="Layout/Panel/Content" instance=ExtResource("loot")]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 112)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="AccuracyBar" type="ProgressBar" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter"]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_right = 1.0
-offset_top = 44.0
-offset_bottom = 90.0
-mouse_filter = 2
-max_value = 1.0
-step = 0.0
-show_percentage = false
-accessibility_name = "Доля верных ответов"
-
-[node name="GoldMarker" type="Control" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = -40.0
-offset_right = 40.0
-offset_bottom = 112.0
-mouse_filter = 2
-
-[node name="ThresholdLine" type="ColorRect" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker"]
-layout_mode = 0
-offset_left = 38.0
-offset_top = 44.0
-offset_right = 42.0
-offset_bottom = 90.0
-mouse_filter = 2
-color = Color(0.67, 0.54, 0.26, 1)
-
-[node name="ResultAchievement" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker" instance=ExtResource("achievement")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 10.0
-offset_right = 70.0
-offset_bottom = 60.0
-pivot_offset = Vector2(30, 30)
-icon_size = 60
-
-[node name="GoldThreshold" type="Label" parent="Layout/Panel/Content/AnswersSection/AccuracyMeter/GoldMarker"]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_right = 1.0
-offset_top = 90.0
-theme_type_variation = &"ResultThreshold"
-horizontal_alignment = 1
-
-[node name="Loot" type="Label" parent="Layout/Panel/Content"]
-unique_name_in_owner = true
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 30
 
 [node name="Rewards" type="VBoxContainer" parent="Layout/Panel/Content"]
 unique_name_in_owner = true
