@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/items/armor/cuirass.png" id="art"]
+
+[resource]
+script = ExtResource("data")
+id = "ocean_cuirass"
+display_name = "Панцирь прилива"
+description = "Закрывает живот от ударов."
+rarity = 2
+archetypes = Array[int]([2, 5])
+slot = 2
+texture = ExtResource("art")
+item_scale = Vector2(0.17, 0.17)
+physical_defense_bonus = 2

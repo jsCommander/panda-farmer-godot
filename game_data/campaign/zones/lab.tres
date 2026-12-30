@@ -10,10 +10,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/lab_boss.tres" id="boss"]
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/ocean/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lab_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Доктор Краб"
+opening = "Не пей из синей колбы! Я уже попробовал. Теперь у меня две левые клешни."
+request = "Три ассистента разнесли части противоядия по берегам. Победи их и забери формулу у профессора на севере."
+ending = "Опять могу щёлкать обеими клешнями. Запишем: синие колбы подписывать крупнее."
 particle_texture = ExtResource("particle_texture")
 id = "lab"
 display_name = "Тайная лаборатория"
 color = Color(0.55, 0.78, 0.24, 1)
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

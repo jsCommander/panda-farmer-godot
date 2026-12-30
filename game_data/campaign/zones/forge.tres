@@ -11,10 +11,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forge_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/forge_boss.tres" id="boss"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/forge/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/forge_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Мастер Ус"
+opening = "Слышишь звон? Это не молоты. Жуки стучат изнутри доспехов, которые сами захлопнулись."
+request = "Три заклинателя держат замки у озера. Победи троих, затем сломай чары их мастера на севере."
+ending = "Доспехи раскрылись. Теперь на каждой кирасе будет ручка изнутри."
 id = "forge"
 display_name = "Кузница жуков"
 color = Color(0.82, 0.43, 0.19, 1)
 particle_texture = ExtResource("particle")
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

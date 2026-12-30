@@ -198,6 +198,8 @@ static func _resolve_skill(skill: SkillData, caster: BattleCombatantState,
 		var owner: BattleCombatantState = allies[0] if not allies.is_empty() and allies[0].pet == caster else caster
 		if owner.health > 0:
 			result.shielding += ElementalRules.apply_water(owner, turn)
+			if skill.resonance:
+				result.shielding += ElementalRules.apply_water(owner, turn)
 	elif skill.elemental_hit and not primary.is_empty():
 		_apply_element(skill, caster, opponents, primary, incoming, discharged, turn, result)
 	# Один ответ на входящую атаку, независимо от числа записей урона.
@@ -248,12 +250,16 @@ static func _apply_element(skill: SkillData, caster: BattleCombatantState, targe
 		match skill.element:
 			Constants.Element.FIRE:
 				if not skill.has_effect(SkillEffectData.Kind.BURN):
-					actor.apply_status(ElementalRules.burn, turn, damage(strike, caster) * 0.25)
+					actor.apply_status(ElementalRules.burn, turn, damage(strike, caster) * (0.5 if skill.resonance else 0.25))
 			Constants.Element.ICE:
 				if not skill.has_effect(SkillEffectData.Kind.FROST):
 					ElementalRules.chill(actor, turn)
+				if skill.resonance:
+					ElementalRules.chill(actor, turn)
 			Constants.Element.POISON:
 				if not skill.has_effect(SkillEffectData.Kind.VULNERABILITY):
+					ElementalRules.poison(actor, turn)
+				if skill.resonance:
 					ElementalRules.poison(actor, turn)
 			Constants.Element.LIGHTNING:
 				if not discharged:
@@ -276,7 +282,7 @@ static func _apply_element(skill: SkillData, caster: BattleCombatantState, targe
 			continue
 		if not incoming.has(index):
 			incoming.append(index)
-		_hit(strike, targets[index], index, damage(strike, caster) * 0.5, result)
+		_hit(strike, targets[index], index, damage(strike, caster) * (1.0 if skill.resonance else 0.5), result)
 		result.applied[index][SkillEffectData.Kind.CHARGE] = true
 
 

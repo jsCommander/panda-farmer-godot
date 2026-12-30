@@ -1,5 +1,9 @@
 class_name PlayerData extends CharacterData
 
+# --- Constants ---
+
+const TWIG: ItemData = preload("res://game_data/player/twig.tres")
+
 # --- Exports ---
 
 @export_range(0, 2000000000) var money: int = 0
@@ -12,6 +16,7 @@ var question_progress: Dictionary[String, QuestionProgress] = {}
 var topic_last_practiced_at: Dictionary[String, int] = {}
 var equipment_experience: Dictionary[String, int] = {}
 var skill_experience: Dictionary[String, int] = {}
+var forge_ranks: Dictionary[String, int] = {}
 
 # --- Public ---
 
@@ -22,6 +27,7 @@ func create_state() -> PlayerData:
 	result.set_learning_progress(learning_snapshot())
 	result.equipment_experience = equipment_experience.duplicate()
 	result.skill_experience = skill_experience.duplicate()
+	result.forge_ranks = forge_ranks.duplicate()
 	for slot: EquipmentSlotData in equipment_slots:
 		result.equipment_slots.append(slot.duplicate())
 	for slot: SkillSlotData in skill_slots:
@@ -76,7 +82,38 @@ func is_skill_equipped(skill_id: String) -> bool:
 func weapon_attack(items: Dictionary) -> SkillData:
 	var hand: EquipmentSlotData = equipment_slot_for_kind(Constants.EquipmentSlotKind.HAND)
 	var weapon: ItemData = items.get(hand.item_id)
-	return weapon.basic_attack if weapon != null else preload("res://game_data/skill/basic_attack.tres")
+	return weapon.basic_attack if weapon != null else TWIG.basic_attack
+
+
+func affinity(element: int, items: Dictionary) -> int:
+	var total: int = 0
+	for slot: EquipmentSlotData in equipment_slots:
+		var item: ItemData = items.get(slot.item_id)
+		if item != null and Crafting.affinity(item) == element:
+			total += Crafting.points(item)
+	for slot: SkillSlotData in skill_slots:
+		if slot.skill != null and not slot.skill.has_pet() and slot.skill.element == element:
+			total += 1
+	return mini(10, total)
+
+
+func combat_skill(skill: SkillData, items: Dictionary) -> SkillData:
+	var base: SkillData = skill.at_level(skill_level(skill))
+	if skill.has_pet() or not skill.is_equippable():
+		return base
+	return base.forged(forge_ranks.get(skill.id, 0), affinity(skill.element, items))
+
+
+func forged_item(item: ItemData) -> ItemData:
+	var rank: int = forge_ranks.get(item.id, 0)
+	if rank == 0:
+		return item
+	var result: ItemData = item.duplicate()
+	if item.magic_bonus > item.strength_bonus:
+		result.magic_bonus += rank
+	else:
+		result.strength_bonus += rank
+	return result
 
 
 func equipment_level(item_id: String) -> int:
@@ -99,6 +136,7 @@ func serialize() -> Dictionary:
 		saved_questions[question_id] = question_progress[question_id].serialize()
 	var result: Dictionary = {"money": money, "equipment_slots": equipment, "skill_slots": skills,
 		"question_progress": saved_questions, "topic_last_practiced_at": topic_last_practiced_at.duplicate()}
+	result["forge_ranks"] = forge_ranks.duplicate()
 	if not equipment_experience.is_empty():
 		result["equipment_experience"] = equipment_experience.duplicate()
 	if not skill_experience.is_empty():
@@ -137,6 +175,13 @@ func equipped_resources(items: Dictionary) -> Dictionary[String, ItemData]:
 func restore(data: Dictionary, campaign: CampaignData, items: Dictionary, skills: Dictionary) -> void:
 	money = SaveUtils.safe_int(data.get("money"), money, 0, Constants.MAX_MONEY)
 	_restore_learning(data)
+	forge_ranks.clear()
+	var ranks: Dictionary = SaveUtils.dictionary(data.get("forge_ranks"))
+	for id: String in ranks:
+		if id in campaign.owned_skill_ids or id in campaign.owned_item_ids:
+			var content: BaseGameData = items.get(id, skills.get(id))
+			if Crafting.upgradable(content):
+				forge_ranks[id] = SaveUtils.safe_int(ranks[id], 0, 0, Crafting.MAX_RANK)
 	var library: Dictionary = SaveUtils.dictionary(data.get("time_library"))
 	equipment_experience.clear()
 	var experience: Dictionary = SaveUtils.dictionary(data.get("equipment_experience", library.get("equipment_experience")))

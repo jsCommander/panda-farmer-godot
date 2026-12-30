@@ -16,6 +16,7 @@ const TROPHY_FLASH: Color = Color(1.85, 1.52, 0.75)
 @onready var panel: Backplate = %Panel
 @onready var achievement: LevelAchievement = %ResultAchievement
 @onready var answer_stats: Label = %AnswerStats
+@onready var loot: Label = %Loot
 @onready var accuracy_meter: Control = %AccuracyMeter
 @onready var accuracy_bar: ProgressBar = %AccuracyBar
 @onready var gold_marker: Control = %GoldMarker
@@ -71,6 +72,8 @@ func set_data(data: Dictionary) -> void:
 	var animate: bool = won and data.get("animate_victory", true)
 	var accuracy: float = data["accuracy"]
 	answer_stats.text = data["stats"]
+	loot.text = data.get("loot", "")
+	loot.visible = not loot.text.is_empty()
 	accuracy_meter.visible = won
 	accuracy_bar.value = 0.0 if animate else accuracy
 	gold_marker.anchor_left = BattleBalance.GOLD_ACCURACY

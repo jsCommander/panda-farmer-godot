@@ -13,6 +13,7 @@ static func effective_stats(player: PlayerData, items: Dictionary[String, ItemDa
 	for slot: EquipmentSlotData in player.equipment_slots:
 		var item: ItemData = items.get(slot.item_id)
 		if item != null and item.slot == slot.kind:
+			item = player.forged_item(item)
 			var item_level: int = player.equipment_level(item.id)
 			result.max_health += item.health_at_level(item_level)
 			result.strength += item.strength_bonus + item.growth_bonus(Constants.CombatStat.STRENGTH, item_level)
@@ -48,8 +49,9 @@ static func completed_levels(zone: ZoneData, ratings: Dictionary[String, Constan
 static func incomplete_zone_before(index: int, zones: Array[ZoneData], ratings: Dictionary[String, Constants.LevelState]) -> ZoneData:
 	for previous: int in range(0, mini(index, zones.size())):
 		var zone: ZoneData = zones[previous]
-		if completed_levels(zone, ratings) < zone.levels.size():
-			return zone
+		for level: CampaignLevelData in zone.levels:
+			if level.is_boss and ratings.get(level.id, Constants.LevelState.UNLOCKED) < Constants.LevelState.COMPLETED:
+				return zone
 	return null
 
 

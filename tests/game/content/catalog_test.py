@@ -16,6 +16,41 @@ FLIGHT_SCENES = ("projectile_particles.tscn", "lightning_particles.tscn",
 
 
 class CatalogTest(unittest.TestCase):
+    def test_island_guides_and_dialogue(self) -> None:
+        campaign = ROOT / "game_data/campaign"
+        for path in [*(campaign / "zones").glob("*.tres"), campaign / "time_library.tres"]:
+            with self.subTest(island=path.stem):
+                zone = Content.read(path)
+                refs = zone.resource.references(zone.fields.get("guide", ""))
+                self.assertEqual(len(refs), 1, "Assign a guide texture to the island")
+                texture = zone.resource.external[refs[0][1]]
+                with Image.open(texture) as image:
+                    image.verify()
+                for field in ("guide_name", "opening", "request", "ending"):
+                    self.assertTrue(zone.value(field, "").strip(), field)
+
+    def test_island_recipes_cover_craftable_content_once(self) -> None:
+        source = (ROOT / "globals/crafting.gd").read_text()
+        zones = {p.stem for p in (ROOT / "game_data/campaign/zones").glob("*.tres")} | {"time_library"}
+        starters = {"mage_fireball", "common_heal"}
+        for key, domain in (("ITEMS", "item"), ("SKILLS", "skill")):
+            block = source.split(f"const {key}:", 1)[1].split("= ", 1)[1].split("\n}", 1)[0]
+            shops = json.loads(block.rstrip(",") + "}")
+            self.assertEqual(set(shops), zones)
+            expected = {entry.identity for entry in catalog(domain, f"{domain}_data.gd")
+                        if domain == "item" or "slot" in entry.fields} - starters
+            listed = [key for group in shops.values() for key in group]
+            if domain == "skill":
+                legacy = json.loads(source.split("const LEGACY:", 1)[1].split("= ", 1)[1].split("\n}", 1)[0].rstrip(",") + "}")
+                self.assertLessEqual(set(legacy), zones)
+                cards = {entry.identity: entry for entry in catalog("skill", "skill_data.gd")
+                         if entry.identity in starters or entry.identity in listed}
+                spells = [card for card in cards.values() if not card.one("pet")]
+                self.assertEqual(len(spells), 12)
+                self.assertEqual({card.value("element") for card in spells}, set(enum("Element").values()))
+                listed.extend(key for group in legacy.values() for key in group)
+            self.assertCountEqual(listed, expected)
+
     def test_campaign_music_is_loadable_and_loops(self) -> None:
         for path in (ROOT / "game_data/campaign").rglob("*.tres"):
             text = path.read_text()
@@ -507,9 +542,11 @@ class CatalogTest(unittest.TestCase):
 
     def test_starting_loadout_and_reward_assignments(self) -> None:
         player = Content.read(ROOT / "game_data/player/player.tres")
-        starters = [slot.one("skill") for slot in player.entries("skill_slots") if slot.one("skill") is not None]
-        self.assertTrue(starters)
-        starter_ids = {skill.identity for skill in starters}
+        self.assertTrue(all(slot.one("skill") is None for slot in player.entries("skill_slots")),
+                        "The captain teaches the player to fill the empty amulet")
+        source = (ROOT / "globals/crafting.gd").read_text()
+        starter_ids = set(json.loads(source.split("const STARTERS:", 1)[1].split("= ", 1)[1].splitlines()[0]))
+        self.assertEqual(starter_ids, {"mage_fireball", "common_heal"})
         campaign = Content.read(ROOT / "game_data/campaign/main_campaign.tres")
         rewarded: set[str] = set()
         for zone in campaign.entries("zones"):
@@ -519,15 +556,13 @@ class CatalogTest(unittest.TestCase):
                     self.assertTrue(reward.identity)
                     rewarded.add(reward.identity)
         self.assertTrue(starter_ids.isdisjoint(rewarded), "A level reward must offer an alternative to the free starting loadout")
-        support = next(slot for slot in player.entries("skill_slots")
-                       if slot.value("kind") == enum("SkillKind")["SUPPORT"])
-        self.assertIsNotNone(support.one("skill"), "The starting loadout needs defensive support")
+        skills = catalog("skill", "skill_data.gd")
+        support = next(skill for skill in skills if skill.identity == "common_heal")
         self.assertTrue(any(effect.value("kind") == enum("Kind", "game_data/skill_effect/skill_effect_data.gd")["HEAL"]
                             and effect.value("target") in {enum("Target", "game_data/skill_effect/skill_effect_data.gd")[name]
                                                           for name in ("SELF", "ALLY", "ALL_ALLIES")}
-                            for effect in support.one("skill").entries("effects")),
+                            for effect in support.entries("effects")),
                         "Starting support must be able to heal the panda")
-        skills = catalog("skill", "skill_data.gd")
         library = Content.read(ROOT / "game_data/campaign/time_library.tres")
         library_ids = library.string_array("skill_reward_ids")
         weapon_attacks = set()
@@ -589,6 +624,13 @@ class CatalogTest(unittest.TestCase):
             if summon is not None:
                 for variant in summon.entries("variants"):
                     self.assertEqual(variant.value("money_reward", 3), 0, variant.identity)
+
+    def test_boss_transitions(self) -> None:
+        for path in (ROOT / "game_data/battle/levels").glob("*.tres"):
+            for wave in Content.read(path).entries("waves")[1:]:
+                with self.subTest(phase=wave.resource.path.stem):
+                    self.assertTrue(wave.value("boss_line", "").strip())
+                    self.assertTrue(wave.value("panda_reply", "").strip())
 
     def test_registry_contains_playable_content_by_id(self) -> None:
         registry = Content.read(ROOT / "game_data/registry/registry_data.tres")

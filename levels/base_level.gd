@@ -76,7 +76,11 @@ func open_dev_console() -> void:
 	if not Constants.is_dev_console_enabled() or dialog_manager.is_open:
 		return
 	var result: Dictionary = await open_modal(dev_console_scene)
-	if result.get("map"):
+	if result.get("new_game"):
+		_quitting = true
+		AM.stop_battle_sfx()
+		get_tree().change_scene_to_file.call_deferred(ProjectSettings.get_setting("application/run/main_scene"))
+	elif result.get("map"):
 		if in_battle:
 			SB.map_requested.emit()
 		else:

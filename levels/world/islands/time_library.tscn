@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://components/ui/map/ui_map_island.gd" id="script"]
 [ext_resource type="Script" path="res://game_data/campaign/map_point_data.gd" id="point"]
 [ext_resource type="Texture2D" path="res://assets/images/world_map/time_library.png" id="art"]
+[ext_resource type="Material" path="res://resources/island_reveal.tres" id="reveal_material"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_world_backplate.tscn" id="board"]
 
 [sub_resource type="Resource" id="Point_1"]
@@ -39,6 +40,7 @@ points = Array[ExtResource("point")]([SubResource("Point_1"), SubResource("Point
 
 [node name="IslandVisual" type="TextureRect" parent="."]
 unique_name_in_owner = true
+material = ExtResource("reveal_material")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

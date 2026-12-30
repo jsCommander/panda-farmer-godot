@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://components/ui/level_card/ui_level_card.gd" id="script"]
-[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_parchment.tscn" id="backplate"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/play.png" id="play"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
@@ -21,7 +21,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(760, 0)
 layout_mode = 2
 mouse_filter = 0
-content_padding = Vector2(30, 18)
+content_padding = Vector2(58, 24)
 
 [node name="Content" type="VBoxContainer" parent="LevelCard"]
 layout_mode = 2

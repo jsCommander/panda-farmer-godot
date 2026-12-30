@@ -93,6 +93,27 @@ func press(control: Control) -> void:
 	press_at(control.get_global_transform_with_canvas() * (control.size * 0.5))
 
 
+func drag(source: Control, target: Control) -> void:
+	var start: Vector2 = source.get_global_transform_with_canvas() * (source.size / 2)
+	var finish: Vector2 = target.get_global_transform_with_canvas() * (target.size / 2)
+	var mouse: InputEventMouseButton = InputEventMouseButton.new()
+	mouse.position = start
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	mouse.pressed = true
+	get_viewport().push_input(mouse, true)
+	for i: int in range(1, 7):
+		var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+		motion.position = start.lerp(finish, i / 6.0)
+		motion.relative = (finish - start) / 6
+		motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+		get_viewport().push_input(motion, true)
+		await frames(1)
+	mouse.position = finish
+	mouse.pressed = false
+	get_viewport().push_input(mouse, true)
+	await frames()
+
+
 func click_at(point: Vector2) -> void:
 	press_at(point)
 	await frames()
@@ -119,6 +140,10 @@ func reset() -> void:
 	PD.restore({})
 	PD.selected_level_id = ""
 	last_result = null
+	# Обычные сценарии начинают после обучения. Первую высадку проверяем с чистого профиля.
+	PD.campaign.first_landing = false
+	PD.player.skill_slot("card_1").skill = DR.skill_by_id("mage_fireball")
+	PD.player.skill_slot("card_2").skill = DR.skill_by_id("common_heal")
 	skill_activations = 0
 
 
@@ -144,9 +169,7 @@ func buy_item(id: String) -> void:
 
 
 func open_skill_shop(slot_id: String) -> SkillLoadout:
-	await open_shop()
-	var tab_bar: TabBar = shop.tabs.get_tab_bar()
-	await click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+	await open_shop(PandaCamp.Station.MAGIC)
 	var loadout: SkillLoadout = shop.loadout
 	await click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot(slot_id))])
 	return loadout
@@ -186,6 +209,7 @@ func open_map(wait_for_reveal: bool = true) -> void:
 	map_ui = map.map_ui
 	map_canvas = map.map_canvas
 	await frames()
+	await finish_story()
 	if wait_for_reveal:
 		await until(func() -> bool: return map_ui.actions.visible, "Map finishes any pending island reveal")
 
@@ -200,17 +224,75 @@ func marker(id: String) -> LevelMarker:
 	return null
 
 
+func use_compass(point: Vector2) -> void:
+	var compass: IslandCompass = map_ui.compass
+	await click(compass)
+	check(compass.expanded, "Compass opens a larger local map")
+	if point == IslandScenery.MERCHANT:
+		capture("local-map")
+	await click_at(compass.get_global_transform_with_canvas() * compass.project(point))
+
+
+func finish_story() -> void:
+	if map.dialog_manager.current_dialog is DialoguePanel:
+		for i: int in 6:
+			if not map.dialog_manager.current_dialog is DialoguePanel:
+				break
+			await click_at(Vector2(960, 900))
+			if i % 2 == 0:
+				capture("dialogue-" + map.walk.zone.id + "-" + str(i))
+
+
+func board_ship() -> void:
+	if map_ui.is_level_preview_visible():
+		await click(map_ui.level_card.close_button)
+	if map.walk.location.distance_to(IslandScenery.PORT) >= IslandWalk.REACH:
+		await use_compass(IslandScenery.PORT)
+		await until(func() -> bool: return map.walk.location.is_equal_approx(IslandScenery.PORT), "Panda reaches the ship")
+	capture("pier")
+	await click(map_ui.interact)
+	if not await until(func() -> bool: return map.dialog_manager.current_dialog is ShopDialog, "Step aboard"):
+		return
+	shop = map.dialog_manager.current_dialog as ShopDialog
+	if PD.campaign.ship_level == 0:
+		await walk_to(shop.camp.area, WalkArea.Place.CAPTAIN)
+		if not await until(func() -> bool: return shop.yard.visible, "Talk to the captain"):
+			return
+		await click(shop.yard.cargo)
+		await click(shop.yard.breach)
+		await click(shop.yard.back)
+	await walk_to(shop.camp.area, WalkArea.Place.HELM)
+	await until(func() -> bool: return map_canvas.visible and map_ui.actions.visible, "Boarding opens the chart")
+
+
+func sail_to(zone: ZoneData) -> void:
+	await board_ship()
+	var island: MapIsland = map_canvas.island_for_zone(zone.id)
+	var origin: Vector2 = map.ship.position
+	await click_at(island.get_global_transform_with_canvas() * (island.size * Vector2(0.5, 0.72)))
+	await until(func() -> bool: return map.ship.position.distance_to(origin) > 50, "The ship leaves with the panda")
+	check(not map_ui.land.is_visible_in_tree(), "Landing is unavailable at sea")
+	capture("sailing")
+	await until(func() -> bool: return map_ui.land.is_visible_in_tree(), "Docking offers a landing")
+	check(map_ui.island_name.text == zone.display_name and map.ship.position == map_canvas.harbor(island)
+		and map.walk.zone != zone, "Arrival shows the destination before landing")
+	capture("chart")
+	await click(map_ui.land)
+	await finish_story()
+
+
 func select_level(id: String) -> void:
 	var target: LevelMarker = marker(id)
 	if not check(target != null, "Map contains the requested level: " + id):
 		return
-	var camera: MapCamera = map.camera
-	var event: InputEventPanGesture = InputEventPanGesture.new()
-	event.position = get_viewport().get_visible_rect().size * 0.5
-	event.delta = (target.global_position + target.size * 0.5 - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
-	get_viewport().push_input(event, true)
-	await frames()
-	await click(target)
+	if map_ui.is_level_preview_visible():
+		await click(map_ui.level_card.close_button)
+	var zone: ZoneData = PD.campaign.zone_for_level(id)
+	if map.walk.zone != zone:
+		await sail_to(zone)
+		if not check(map.walk.zone == zone and map.walk.visible, "Arrived on the requested island"):
+			return
+	map.walk.visit(zone.levels.find(target.level))
 	await until(func() -> bool: return map_ui.is_level_preview_visible(), "Selected level shows its card")
 
 
@@ -223,11 +305,38 @@ func play_selected() -> void:
 	await battle_idle()
 
 
-func open_shop() -> void:
+func open_shop(station: WalkArea.Place = PandaCamp.Station.CHEST) -> void:
 	await click(map_ui.shop_button)
-	if not check(map.dialog_manager.is_open, "Map shop button opens a dialog"):
+	if not await until(func() -> bool: return map.dialog_manager.current_dialog is ShopDialog, "Walk to camp"):
 		return
 	shop = map.dialog_manager.current_dialog as ShopDialog
+	await frames()
+	await visit_station(station)
+
+
+func walk_to(area: WalkArea, place: WalkArea.Place) -> void:
+	await click(area.compass)
+	check(area.compass.expanded, "Local compass expands")
+	await click_at(area.compass.get_global_transform_with_canvas() * area.compass.project(area.places[place]))
+
+
+func visit_station(station: WalkArea.Place) -> void:
+	if shop.back.visible:
+		await click(shop.back)
+	var cabin: bool = station in [WalkArea.Place.CHEST, WalkArea.Place.MAGIC, WalkArea.Place.RECIPES]
+	if cabin and not shop.camp.cabin.visible:
+		await walk_to(shop.camp.area, WalkArea.Place.CABIN)
+		if not await until(func() -> bool: return shop.camp.cabin.visible, "Enter the panda's cabin"):
+			return
+	elif not cabin and shop.camp.cabin.visible:
+		await click(shop.close_button)
+	await walk_to(shop.camp.cabin if cabin else shop.camp.area, station)
+	if station == PandaCamp.Station.PETS:
+		await until(func() -> bool: return shop.pen.visible, "Walk to the pet pen")
+		await frames()
+		return
+	await until(func() -> bool: return shop.content_view.visible and shop.tabs.current_tab == station, "Visit camp station")
+	await until(func() -> bool: return shop.content_view.scale == Vector2.ONE, "Finish opening")
 	await frames()
 
 
@@ -253,10 +362,16 @@ func select_skill(loadout: SkillLoadout, title: String) -> CatalogTile:
 
 
 func select_item(id: String) -> CatalogTile:
+	if not shop.item_groups.has_entry(id) and not shop.browse.button_pressed:
+		await click(shop.browse)
 	return await select_catalog_entry(shop.item_groups, shop.catalog_scroll, DR.item_by_id(id).display_name)
 
 
 func close_shop() -> void:
+	if shop.back.visible:
+		await click(shop.back)
+	if shop.camp.cabin.visible:
+		await click(shop.close_button)
 	await click(shop.close_button)
 	check(not map.dialog_manager.is_open and not get_tree().paused, "Closing the shop returns control to the map")
 
@@ -353,6 +468,7 @@ func return_to_map(wait_for_reveal: bool = true) -> void:
 	map_ui = map.map_ui
 	map_canvas = map.map_canvas
 	await frames()
+	await finish_story()
 	if wait_for_reveal:
 		await until(func() -> bool: return map_ui.actions.visible, "Map returns control after any island reveal")
 
@@ -373,6 +489,12 @@ func save_fixture() -> String:
 	SD.save_path = _save_fixture
 	SD.enabled = true
 	return _save_fixture
+
+
+func capture_portrait(label: String) -> void:
+	if not _output.is_empty() and DisplayServer.get_name() != "headless":
+		await get_tree().create_timer(0.4, true, false, true).timeout
+		capture(label)
 
 
 func capture(label: String) -> void:

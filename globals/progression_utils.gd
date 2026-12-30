@@ -7,11 +7,12 @@ static func level_from_experience(experience: int, threshold: int) -> int:
 
 
 static func level_label(level: int) -> String:
-	return "LVL %d" % level
+	return "Ур. %d" % level
 
 
-static func experience_label(level: int, experience: int, threshold: int) -> String:
-	return "%s · %d/%d" % [level_label(level), experience, threshold]
+static func experience_label(level: int, experience: int, threshold: int, skill: bool = false) -> String:
+	var unit: String = "Применения" if skill else "Опыт"
+	return "%s · %s: %d/%d" % [level_label(level), unit, experience, threshold]
 
 
 static func requirement(content: BaseGameData, campaign: CampaignData) -> Dictionary:

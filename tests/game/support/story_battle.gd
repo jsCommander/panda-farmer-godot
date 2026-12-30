@@ -30,6 +30,7 @@ static func set_waves(level_data: CampaignLevelData, waves: Array[BattleWaveData
 	# Сценарий задаёт итоговые характеристики противников напрямую.
 	var battle: BattleContent = level_data.battle.duplicate() as BattleContent
 	battle.waves = waves
+	battle.victory_coins = 0
 	level_data.battle = battle
 
 

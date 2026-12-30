@@ -1,0 +1,51 @@
+[gd_resource type="Theme" format=3]
+[ext_resource type="Font" path="res://game_kit/fonts/caveat_bold.tres" id="ink"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/ribbon.png" id="ribbon"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/socket.png" id="ring"]
+[sub_resource type="StyleBoxEmpty" id="empty"]
+[sub_resource type="StyleBoxTexture" id="action"]
+texture = ExtResource("ribbon")
+texture_margin_left = 48.0
+texture_margin_right = 48.0
+[sub_resource type="StyleBoxTexture" id="slot"]
+texture = ExtResource("paper")
+[sub_resource type="StyleBoxTexture" id="chosen"]
+texture = ExtResource("paper")
+modulate_color = Color(1,0.78,0.44,1)
+[sub_resource type="StyleBoxTexture" id="highlight"]
+texture = ExtResource("ring")
+[resource]
+default_font = ExtResource("ink")
+default_font_size = 34
+Label/colors/font_color = Color(0.23,0.1,0.08,1)
+Label/colors/font_outline_color = Color(0.12,0.05,0.09,1)
+Stock/base_type = &"Label"
+Stock/colors/font_color = Color(1,0.93,0.72,1)
+Stock/constants/outline_size = 10
+Button/colors/font_color = Color(1,0.93,0.72,1)
+Button/colors/font_hover_color = Color(1,1,1,1)
+Button/colors/font_pressed_color = Color(1,0.8,0.24,1)
+Button/styles/normal = SubResource("action")
+Button/styles/pressed = SubResource("action")
+Button/styles/hover = SubResource("action")
+Button/styles/focus = SubResource("empty")
+CatalogSlot/base_type = &"Button"
+CatalogSlot/styles/normal = SubResource("slot")
+CatalogSlot/styles/hover = SubResource("chosen")
+CatalogSlot/styles/pressed = SubResource("chosen")
+CatalogSlot/styles/hover_pressed = SubResource("chosen")
+BuildCatalogTile/base_type = &"Button"
+BuildCatalogTile/styles/normal = SubResource("empty")
+BuildCatalogTile/styles/hover = SubResource("highlight")
+BuildCatalogTile/styles/pressed = SubResource("highlight")
+BuildCatalogTile/styles/hover_pressed = SubResource("highlight")
+PanelContainer/styles/panel = SubResource("empty")
+TabContainer/styles/panel = SubResource("empty")
+ItemList/styles/panel = SubResource("empty")
+ItemList/colors/font_color = Color(0.23,0.1,0.08,1)
+ItemList/colors/font_hovered_color = Color(0.23,0.1,0.08,1)
+EquipmentStatRow/base_type = &"HBoxContainer"
+EquipmentStatRow/colors/increase = Color(0.08,0.45,0.18,1)
+EquipmentStatRow/colors/decrease = Color(0.78,0.13,0.06,1)
+EquipmentStatRow/colors/unchanged = Color(0.3,0.2,0.1,1)

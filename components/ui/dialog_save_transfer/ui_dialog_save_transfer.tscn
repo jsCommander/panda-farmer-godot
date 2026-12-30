@@ -1,7 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_save_transfer/ui_dialog_save_transfer.gd" id="script"]
-[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="Theme" path="res://game_kit/resources/ui_theme.tres" id="safety"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_parchment.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/alert/ui_alert.tscn" id="alert"]
 
 [sub_resource type="Theme" id="file_picker_theme"]
@@ -86,6 +87,7 @@ theme_type_variation = &"SecondaryAction"
 text = "Отмена"
 
 [node name="ConfirmButton" type="Button" parent="Margin/Panel/Content/Preview/ConfirmActions"]
+theme = ExtResource("safety")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2

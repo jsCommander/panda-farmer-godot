@@ -1,40 +1,49 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_loadout.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/camp/amulet.png" id="amulet"]
+[ext_resource type="Texture2D" path="res://assets/images/camp/gem_case.png" id="case"]
+[ext_resource type="Font" path="res://game_kit/fonts/inter_medium.tres" id="inter"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_description.tscn" id="description"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
 [ext_resource type="Theme" path="res://resources/progression_label_theme.tres" id="progression_label"]
 
 [node name="SkillLoadout" type="HBoxContainer"]
 size_flags_vertical = 3
-theme_override_constants/separation = 22
+theme_override_constants/separation = 38
 script = ExtResource("script")
 
-[node name="SlotsSection" type="PanelContainer" parent="."]
+[node name="SlotsSection" type="CenterContainer" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(500, 0)
+custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 theme_type_variation = &"CatalogSection"
 
-[node name="Slots" type="VBoxContainer" parent="SlotsSection"]
+[node name="Slots" type="TextureRect" parent="SlotsSection"]
 unique_name_in_owner = true
+texture = ExtResource("amulet")
+custom_minimum_size = Vector2(540, 616)
+expand_mode = 1
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="CatalogSection" type="PanelContainer" parent="."]
+[node name="CatalogSection" type="CenterContainer" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"CatalogSection"
 
-[node name="CatalogContent" type="VBoxContainer" parent="CatalogSection"]
+[node name="CatalogContent" type="TextureRect" parent="CatalogSection"]
+custom_minimum_size = Vector2(540, 720)
+texture = ExtResource("case")
+expand_mode = 1
 layout_mode = 2
-theme_override_constants/separation = 12
 
 [node name="CatalogScroll" type="ScrollContainer" parent="CatalogSection/CatalogContent"]
 unique_name_in_owner = true
-layout_mode = 2
+offset_left = 57
+offset_top = 65
+offset_right = 499
+offset_bottom = 646
 size_flags_vertical = 3
 scroll_deadzone = 8
 horizontal_scroll_mode = 0
@@ -42,21 +51,23 @@ follow_focus = true
 
 [node name="SkillGroups" parent="CatalogSection/CatalogContent/CatalogScroll" instance=ExtResource("catalog")]
 unique_name_in_owner = true
+gem_case = true
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 0
 size_flags_horizontal = 3
 
 [node name="Right" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(600, 0)
+custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 18
 
-[node name="SkillSection" type="PanelContainer" parent="Right"]
+[node name="SkillSection" type="MarginContainer" parent="Right"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_type_variation = &"CatalogSection"
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_right = 16
 
 [node name="SkillScroll" type="ScrollContainer" parent="Right/SkillSection"]
 unique_name_in_owner = true
@@ -73,12 +84,16 @@ size_flags_vertical = 3
 theme_override_constants/separation = 18
 
 [node name="SkillDescription" parent="Right/SkillSection/SkillScroll/SkillContent" instance=ExtResource("description")]
+theme = null
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SkillDescriptionContent"
 show_light_cost = true
+show_description = true
+show_art = false
 
 [node name="PetSkillDescription" parent="Right/SkillSection/SkillScroll/SkillContent" instance=ExtResource("description")]
+theme = null
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -105,7 +120,8 @@ theme = ExtResource("progression_label")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("inter")
+theme_override_font_sizes/font_size = 25
 autowrap_mode = 3
 
 [node name="SkillActionCenter" type="CenterContainer" parent="Right/SkillSection/SkillScroll/SkillContent/SkillDetailsSection/SkillDetails"]

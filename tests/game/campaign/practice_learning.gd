@@ -85,9 +85,11 @@ func _run() -> void:
 			story.refresh_player()
 			PD.ensure_library()
 			var halls: Array[CampaignLevelData] = PD.campaign.library_zone.levels.slice(0, -1)
-			for level: CampaignLevelData in halls.slice(0, -1):
-				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
-			var hall_id: String = halls.back().id
+			var last_guard: int = CampaignData.LIEUTENANTS - 1
+			var hall_id: String = halls[last_guard].id
+			for level: CampaignLevelData in halls:
+				if level.id != hall_id:
+					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
 			StoryBattle.set_waves(PD.campaign.level_by_id(hall_id),
 				[StoryBattle.wave([StoryBattle.enemy(8), StoryBattle.enemy(8)])])
 			PD.visit_level(CampaignData.LIBRARY_ENTRY_ID)
@@ -97,7 +99,7 @@ func _run() -> void:
 			tests.check(locked.state == Constants.LevelState.LOCKED and not story.map_ui.level_card.play_button.visible,
 				"The Keeper cannot be challenged before the last hall is cleared")
 			await story.click(story.map_ui.level_card.close_button)
-			var boss_id: String = PD.campaign.library_boss_ids().back()
+			var boss_id: String = PD.campaign.library_boss_ids()[last_guard]
 			var original: CampaignLevelData = DR.level_by_id(boss_id)
 			await story.select_level(hall_id)
 			tests.check(story.map_ui.level_card.learning_title.text.contains(PD.campaign.zone_for_level(boss_id).display_name),
@@ -106,8 +108,10 @@ func _run() -> void:
 			var first_hall: BattleLevel = story.battle
 			if not is_instance_valid(first_hall):
 				return
-			tests.check(first_hall.question_pool == PD.campaign.learning_questions(original),
-				"The hall reuses the boss's original questions and topics")
+			var reviewed: Dictionary[LearningQuestion, LearningTopic] = PD.campaign.learning_questions(original)
+			tests.check(not reviewed.is_empty() and first_hall.question_pool.has_all(reviewed.keys())
+				and first_hall.question_pool == PD.campaign.learning_questions(halls[0]),
+				"The Library shares a pool across halls including the original island's vocabulary")
 			await story.answer(false)
 			await story.answer()
 			tests.check(PD.player.equipment_experience[item.id] == 9,
@@ -139,7 +143,7 @@ func _run() -> void:
 				"Neither an unused equipped card nor an unequipped card gains XP")
 			var equipment_gain: ExperienceGain = ordinary.level_gains.entries.get_child(0) as ExperienceGain
 			if not await story.until(func() -> bool:
-				return equipment_gain.level_label.text == "LVL 2 · 0/10" and equipment_gain.progress.value == 0.0,
+				return equipment_gain.level_label.text == "Ур. 2 · Опыт: 0/10" and equipment_gain.progress.value == 0.0,
 				"The experience bar fills and rolls over to the next item level"):
 				return
 			story.capture("time-library-hall-experience")
@@ -281,27 +285,40 @@ func _run() -> void:
 			await story.frames()
 			tests.check(not battle.dialog_manager.is_open and not get_tree().paused,
 				"A fresh Enter press dismisses the last line and resumes combat")
-			tests.check(battle.question_topic() == preview_topic, "The battle uses the topic shown on the Keeper's card")
+			tests.check(battle.question_pool.values().has(preview_topic)
+				and battle.question_pool.get(battle.question) == battle.question_topic(),
+				"The Keeper draws from the island pool including the previewed topic")
 			story.capture("time-library-keeper-battle")
-			var boss_slot: int = Constants.FORM_ACTOR_SLOT
-			var form_art: Array[Texture2D] = [battle.enemy_data(boss_slot).texture]
 			await story.answer(false)
-			for turn: int in 30:
-				if battle.dialog_manager.is_open:
-					break
-				await story.answer()
-				var phase: int = story.last_result.state.wave_index
-				if phase == form_art.size():
-					var art: Texture2D = battle.enemy_data(boss_slot).texture
-					tests.check(not form_art.has(art), "The Keeper takes on a new look in the next phase")
-					form_art.append(art)
-					tests.check(battle.state == Constants.BattleState.AWAITING_ANSWER
-						and not battle.dialog_manager.is_open and PD.campaign.owned_item_ids == owned_before
-						and not PD.campaign.is_content_unlocked(planned)
-						and PD.campaign.library_difficulty == 10,
-						"The next form enters combat without paying out or rewinding")
-					story.capture("time-library-keeper-phase-%d" % (phase + 1))
-			tests.check(form_art.size() == 3, "The player fights three Keeper forms before the rewind")
+			for phase: int in [1, 2]:
+				for turn: int in 15:
+					story.press(story.battle_ui.answers.buttons[battle.correct_slot])
+					if not await story.until(func() -> bool:
+						return battle.dialog_manager.is_open or battle.state == Constants.BattleState.AWAITING_ANSWER,
+						"The attack finishes or starts the next conversation"):
+						return
+					if battle.dialog_manager.is_open:
+						break
+				if not await story.until(func() -> bool: return battle.dialog_manager.current_dialog is DialoguePanel,
+						"The Keeper pauses before transforming"):
+					return
+				var exchange: DialoguePanel = battle.dialog_manager.current_dialog as DialoguePanel
+				var incoming: BattleWaveData = battle.waves[phase]
+				tests.check(exchange.message.text == incoming.boss_line and get_tree().paused
+					and battle.state == Constants.BattleState.RESOLVING and not PD.campaign.is_content_unlocked(planned),
+					"Dialogue holds the next form and the reward")
+				await story.click_at(Vector2(100, 100))
+				story.capture("keeper-transition-%d" % phase)
+				await story.click_at(Vector2(100, 100))
+				tests.check(exchange.message.text == incoming.panda_reply, "Panda replies before combat resumes")
+				await story.click_at(Vector2(100, 100))
+				await story.click_at(Vector2(100, 100))
+				await story.battle_idle()
+				tests.check(battle.enemy_data(Constants.FORM_ACTOR_SLOT) == incoming.boss()
+					and battle.state == Constants.BattleState.AWAITING_ANSWER, "The next form joins the same battle")
+			await story.answer()
+			tests.check(battle.waves_completed == 3 and battle.state == Constants.BattleState.VICTORY,
+				"Only the last Keeper form finishes the encounter")
 			var rewind: BaseDialog = battle.dialog_manager.current_dialog
 			if not tests.check(rewind != null and (rewind.get_node("%Message") as RichTextLabel).text.begins_with("Тише."),
 					"Breaking the Keeper's defense opens his rewind dialogue"):
@@ -360,16 +377,24 @@ func _run() -> void:
 			story.map = get_tree().current_scene as WorldMap
 			story.map_ui = story.map.map_ui
 			tests.check(PD.campaign.last_level_id == CampaignData.LIBRARY_ENTRY_ID, "The Keeper sends the panda off the island")
-			var loadout: SkillLoadout = await story.open_skill_shop("pet")
-			await story.frames()
-			await story.select_skill(loadout, planned.display_name)
-			if not tests.check(loadout.skill_action.is_visible_in_tree() and not loadout.skill_action.disabled,
-					"The revealed pet has a purchase button in the shop"):
+			story.map_canvas = story.map.map_canvas
+			await story.sail_to(PD.campaign.library_zone)
+			await story.use_compass(IslandScenery.MERCHANT)
+			if not await story.until(func() -> bool: return story.map.dialog_manager.current_dialog is Workshop,
+					"Visit the Library merchant after the rewind"):
 				return
+			var shop: Workshop = story.map.dialog_manager.current_dialog as Workshop
+			await story.walk_to(shop.area, WalkArea.Place.SHELF)
+			await story.until(func() -> bool: return shop.shelf.visible, "Visit the Library shelf")
+			await story.frames(3)
+			var index: int = shop.recipe_ids.find(planned.id)
+			if not tests.check(index >= 0, "The merchant offers the revealed pet recipe"):
+				return
+			await story.click_at(shop.shelf.get_global_transform_with_canvas() * shop.shelf.scroll_center(index))
 			story.capture("time-library-revealed-pet-shop")
-			await story.apply_skill(loadout)
-			tests.check(PD.campaign.owned_skill_ids.has(planned.id) and PD.player.is_skill_equipped(planned.id)
-				and PD.player.money == balance_before - planned.price, "Buying the unlocked pet equips it at its normal price")
+			await story.click(shop.action)
+			tests.check(planned.id in PD.campaign.recipes and not PD.player.is_skill_equipped(planned.id)
+				and PD.player.money == balance_before - Crafting.price(planned), "Buying the recipe leaves crafting to the forge")
 			var completed_collection: Dictionary = saved.campaign.duplicate(true)
 			completed_collection.unlocked_skill_ids.append(remaining.id)
 			restored_campaign.restore(completed_collection, DR.data.items, DR.data.skills, reloaded, DR.enemy_ids())
@@ -705,9 +730,11 @@ func _run() -> void:
 				if row != null:
 					tests.check(is_equal_approx(hidden.status.global_position.x, row.status.global_position.x),
 						"The closed status stays in the same last column when numeric cells are hidden")
-			var locally_locked: LearningTopicRow = _topic_row(codex, "forest_quiz")
-			tests.check(locally_locked != null and locally_locked.title.text == "???" and locally_locked.status.text == "Закрыта",
-				"A topic stays concealed until its assigned level opens, even inside an already available zone")
+			var island_topic: LearningTopicRow = _topic_row(codex, "forest_quiz")
+			tests.check(island_topic != null and island_topic.title.text == "Секреты леса"
+				and island_topic.status.text != "Закрыта" and island_topic.questions.visible
+				and island_topic.questions.text == str(DR.topic_by_id("forest_quiz").questions.size()),
+				"The island's vocabulary is visible before clearing its patrols")
 			tests.check(_topic_row(codex, "english_basics") == null and _topic_row(codex, "forest_nouns_master") == null
 				and _topic_row(codex, "forest_review") == null,
 				"The codex includes only assigned level topics, not library variants or a separate boss topic")

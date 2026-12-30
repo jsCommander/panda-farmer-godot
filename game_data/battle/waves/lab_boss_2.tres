@@ -8,3 +8,5 @@
 [resource]
 script = ExtResource("data")
 enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3")])
+boss_line = "По капле из каждой колбы — и я вдвое больше!"
+panda_reply = "А инструкцию читал?"

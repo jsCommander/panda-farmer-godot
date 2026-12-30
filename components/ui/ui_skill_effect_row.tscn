@@ -2,12 +2,10 @@
 
 [ext_resource type="Script" path="res://components/ui/ui_skill_effect_row.gd" id="script"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
-[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
 
 [node name="SkillEffectRow" type="PanelContainer"]
 size_flags_horizontal = 3
 mouse_filter = 2
-theme = ExtResource("theme")
 theme_type_variation = &"SkillEffectCard"
 script = ExtResource("script")
 

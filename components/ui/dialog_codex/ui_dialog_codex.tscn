@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/icons/stats/strength.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/defense.png" id="defense"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/heart.png" id="health"]
-[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_parchment.tscn" id="backplate"]
 [ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
 
@@ -16,9 +16,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("theme")
 theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 36
+theme_override_constants/margin_top = 88
 theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 36
+theme_override_constants/margin_bottom = 88
 script = ExtResource("script")
 
 [node name="Book" parent="." instance=ExtResource("backplate")]
@@ -28,7 +28,7 @@ content_padding = Vector2(28, 20)
 
 [node name="Content" type="VBoxContainer" parent="Book"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 6
 
 [node name="Header" type="HBoxContainer" parent="Book/Content"]
 layout_mode = 2

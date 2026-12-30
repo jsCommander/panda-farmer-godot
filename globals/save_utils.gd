@@ -158,11 +158,26 @@ static func _normalize_profile(data: Dictionary, player_template: PlayerData, ca
 static func _valid_structure(data: Dictionary) -> bool:
 	var player: Dictionary = data.player
 	var campaign: Dictionary = data.campaign
+	if campaign.has("first_landing") and campaign.first_landing is not bool:
+		return false
+	if campaign.has("ship_level") and not _whole_number(campaign.ship_level, 2):
+		return false
 	if not _whole_number(player.get("money"), Constants.MAX_MONEY) \
 			or not _slots(player.get("equipment_slots"), "item_id") or not _slots(player.get("skill_slots"), "skill_id"):
 		return false
 	if not _optional_strings(campaign, ["last_level_id"]):
 		return false
+	for field: String in ["ore", "essence"]:
+		if campaign.has(field) and not _whole_number(campaign[field], Constants.MAX_PROGRESSION_COUNTER):
+			return false
+	if campaign.has("recipes") and not _string_array(campaign.recipes):
+		return false
+	for counters: Variant in [campaign.get("stock", {}), player.get("forge_ranks", {})]:
+		if not counters is Dictionary:
+			return false
+		for amount: Variant in counters.values():
+			if not _whole_number(amount, Constants.MAX_PROGRESSION_COUNTER):
+				return false
 	if not campaign.get("id") is String or not _ratings(campaign.get("level_ratings"), 3 if data.version == 10 else Constants.LevelState.GOLD):
 		return false
 	for field: String in ["owned_item_ids", "owned_skill_ids", "visited_zone_ids", "encountered_enemy_ids", "unlocked_item_ids", "unlocked_skill_ids"]:

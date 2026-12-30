@@ -1,0 +1,80 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://components/ui/ui_pet_pen.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/camp/pasture.png" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/images/camp/fence.png" id="fence"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/rough/heart.png" id="heart"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
+[ext_resource type="Font" path="res://game_kit/fonts/inter_medium.tres" id="inter"]
+
+[node name="PetPen" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Grass" type="TextureRect" parent="."]
+offset_left = 22
+offset_top = 124
+offset_right = 1898
+offset_bottom = 910
+texture = ExtResource("grass")
+expand_mode = 1
+
+[node name="Fence" type="TextureRect" parent="."]
+offset_left = 315
+offset_top = 8
+offset_right = 1605
+offset_bottom = 254
+texture = ExtResource("fence")
+expand_mode = 1
+
+[node name="Yard" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Marker" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_right = 82
+offset_bottom = 74
+texture = ExtResource("heart")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Paper" type="TextureRect" parent="."]
+offset_left = 344
+offset_top = 714
+offset_right = 1576
+offset_bottom = 1080
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 450
+offset_top = 772
+offset_right = 1470
+offset_bottom = 839
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.24,0.12,0.08,1)
+theme_override_font_sizes/font_size = 40
+
+[node name="Description" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 480
+offset_top = 845
+offset_right = 1440
+offset_bottom = 996
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.24,0.12,0.08,1)
+theme_override_fonts/font = ExtResource("inter")
+theme_override_font_sizes/font_size = 26
+
+[node name="Take" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 1528
+offset_top = 962
+offset_right = 1880
+offset_bottom = 1052
+text = "Взять с собой"

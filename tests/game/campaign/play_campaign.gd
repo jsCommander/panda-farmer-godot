@@ -215,8 +215,8 @@ func _run() -> void:
 			PD.campaign.pending_zone_reveal_ids.clear()
 			story.refresh_player()
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("pet")
-			tests.check(not loadout.skill_catalog.has_entry(companion_id)
+			await story.open_shop(PandaCamp.Station.PETS)
+			tests.check(not story.shop.pen.animals.has(companion_id)
 				and not PD.campaign.unlocked_skill_ids.has(companion_id),
 				"A new collection does not offer a companion from a skipped island")
 			await story.close_shop()
@@ -247,8 +247,8 @@ func _run() -> void:
 				and card.reward_name.text == gold_reward.display_name and card.artwork.material == LevelReward.CONCEALED,
 				"The map offers only the gold support, without a companion from the skipped island")
 			await story.click(story.map_ui.level_card.close_button)
-			loadout = await story.open_skill_shop("pet")
-			tests.check(not loadout.skill_catalog.has_entry(companion_id)
+			await story.open_shop(PandaCamp.Station.PETS)
+			tests.check(not story.shop.pen.animals.has(companion_id)
 				and not PD.campaign.owned_skill_ids.has(companion_id),
 				"Finishing the skipped island does not add a new companion to its shop or ownership")
 			await story.close_shop()
@@ -280,16 +280,16 @@ func _run() -> void:
 				and PD.player.money == 321 and PD.campaign.level_ratings["district_verbs"] == Constants.LevelState.GOLD,
 				"Current pet purchases, money and level progress survive without granting replacement pets")
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("pet")
-			tests.check(not loadout.skill_catalog.has_entry(retired_id) and loadout.skill_catalog.has_entry(companion.id),
+			await story.open_shop(PandaCamp.Station.PETS)
+			tests.check(not story.shop.pen.animals.has(retired_id) and story.shop.pen.animals.has(companion.id),
 				"The restored pet collection hides the retired companion but still offers the purchased current one")
-			await story.select_skill(loadout, companion.display_name)
-			await story.apply_skill(loadout)
+			await story.click(story.shop.pen.animals[companion.id])
+			await story.click(story.shop.pen.take)
 			tests.check(PD.player.skill_slot("pet").skill == companion and PD.player.money == 321,
 				"The remaining purchased pet can be assigned through the real control without another payment")
 			story.capture("retired-companion-removed")
 			await story.close_shop()
-			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			var panda: MapPanda = story.map.walk.walker
 			tests.check(panda.companion != null and panda.companion.body_art.texture == companion.pet.actor.body_parts.body_texture,
 				"Choosing an owned companion updates the open map immediately")
 			SD.enabled = true
@@ -520,105 +520,40 @@ func _run() -> void:
 
 	)
 	await tests.describe("Island persistence", func() -> void:
-		await tests.it("opens the next island once and remembers its acknowledged appearance", func() -> void:
-			var requested_zones: Array[String] = []
-			var record_request: Callable = func(zone: ZoneData) -> void: requested_zones.append(zone.id)
-			SB.zone_reveal_requested.connect(record_request)
-			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
-				if not level.is_boss:
-					PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
+		await tests.it("earns coordinates from the guarded boss and chooses a port", func() -> void:
+			for id: String in ["forest_adjectives", "forest_verbs", "forest_math", "forest_quiz", "forest_gaps"]:
+				PD.campaign.level_ratings[id] = Constants.LevelState.COMPLETED
+			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(5)])
 			story.prepare_single_wave("forest_boss", [StoryBattle.enemy(5)])
-			story.refresh_player()
 			await story.open_map()
-			var next: LevelMarker = story.marker("robots_nouns")
-			tests.check(not next.visible and not PD.campaign.is_level_unlocked("robots_nouns"),
-				"Completing ordinary lessons alone does not expose the next island")
-			await _pan_map_to(next.get_global_rect().get_center())
-			await story.click_at(next.get_global_transform_with_canvas() * (next.size * 0.5))
-			tests.check(story.map_ui.is_level_preview_visible() and not story.map_ui.level_card.play_button.visible
-				and story.map_ui.level_card.unlock_alert.is_visible_in_tree()
-				and story.map_ui.level_card.unlock_alert.kind == UIAlert.Kind.WARNING
-				and story.map_ui.level_card.unlock_alert.title == "Остров закрыт"
-				and story.map_ui.level_card.unlock_alert.message.contains("6/7"),
-				"Clicking a concealed island explains the unfinished zone instead of offering Play")
-			story.capture("next-island-locked")
-			await story.select_level("forest_boss")
+			tests.check(not PD.campaign.is_level_unlocked("forest_boss"), "Patrols cannot replace the third lieutenant")
+			await story.play_level("forest_nouns")
+			await story.answer()
+			await story.return_to_map()
+			tests.check(PD.campaign.is_level_unlocked("forest_boss") and not PD.campaign.is_level_unlocked("robots_nouns"),
+				"Three lieutenants open the boss but not the next island")
+			await story.use_compass(story.map.walk.points.back())
+			if not await story.until(story.map_ui.is_level_preview_visible, "Follow the path to the boss"):
+				return
 			var save_path: String = story.save_fixture()
 			await story.play_selected()
 			await story.answer()
-			var pending_save: Dictionary = SD.load_data()
-			tests.check(PD.campaign.pending_zone_reveal_ids == ["robots"]
-				and pending_save.campaign.pending_zone_reveal_ids == ["robots"],
-				"The real victory persists exactly one newly unlocked island before leaving the battle")
-			tests.check(requested_zones.is_empty(), "A victory queues the unlock without requesting a map animation inside the battle")
-			await story.return_to_map(false)
-			var island: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			tests.check(not story.marker("robots_nouns").visible and not story.map_ui.actions.visible,
-				"The new island is concealed and controls are withheld until its appearance finishes")
-			await story.until(func() -> bool: return story.map_ui.actions.visible,
-				"Opening finishes and restores map control")
-			tests.check(requested_zones == ["robots"], "The map requests the new island exactly once")
-			tests.check(PD.campaign.pending_zone_reveal_ids.is_empty()
-				and SD.load_data().campaign.pending_zone_reveal_ids.is_empty(),
-				"Finishing the appearance acknowledges it in the isolated save")
-			await story.select_level("robots_nouns")
-			tests.check(PD.campaign.level_ratings["forest_boss"] == Constants.LevelState.GOLD and story.marker("robots_nouns").visible
-				and not story.map_ui.level_card.play_button.disabled,
-				"Finishing the zone opens the next island through the actual result and map controls")
-			story.capture("next-island-unlocked")
-			await story.open_shop()
-			await story.close_shop()
-			tests.check(not save_path.is_empty(), "Reveal persistence used an explicitly isolated fixture")
+			await story.return_to_map()
+			tests.check(PD.campaign.is_level_unlocked("robots_nouns") and "robots" in PD.campaign.pending_zone_reveal_ids,
+				"The boss awards the next coordinates")
+			story.capture("summit")
+			await story.sail_to(PD.campaign.zones[1])
+			tests.check(story.map.walk.zone.id == "robots" and story.map.walk.location == IslandScenery.PORT
+				and not story.map_canvas.visible, "Selecting an island lands at its pier")
+			story.capture("arrival")
 			var restored: Dictionary = SD.load_data()
 			SD.enabled = false
 			SD.save_path = SD.SAVE_PATH
 			await story.reset()
 			PD.restore(restored)
 			await story.open_map()
-			island = story.map_canvas.get_node("Robots") as MapIsland
-			tests.check(PD.campaign.pending_zone_reveal_ids.is_empty() and island.reveal_material.get_shader_parameter("reveal_progress") == 1.0
-				and story.marker("robots_nouns").visible and story.map_ui.actions.visible and requested_zones == ["robots"],
-				"Reloading the acknowledged unlock keeps the island visible without replaying its cinematic")
-			SB.zone_reveal_requested.disconnect(record_request)
+			tests.check(not save_path.is_empty() and story.map.walk.zone.id == "robots" and PD.campaign.pending_zone_reveal_ids.is_empty(),
+				"Reloading keeps the destination and clears the pending crossing")
 		)
-
-		await tests.it("resumes an interrupted appearance without granting rewards again", func() -> void:
-			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
-				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
-			PD.campaign.pending_zone_reveal_ids.assign(["robots"])
-			story.refresh_player()
-			var pending_save: Dictionary = PD.serialize()
-			var requested_zones: Array[String] = []
-			var record_request: Callable = func(zone: ZoneData) -> void: requested_zones.append(zone.id)
-			SB.zone_reveal_requested.connect(record_request)
-			PD.restore(pending_save)
-			await story.open_map(false)
-			var island: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			await story.until(func() -> bool: return island.island_visual.scale != Vector2.ONE,
-				"An unacknowledged saved unlock starts its appearance on a fresh map")
-			tests.check(PD.campaign.pending_zone_reveal_ids == ["robots"] and not story.map_ui.actions.visible,
-				"An in-progress appearance is not acknowledged early")
-			await story.reset()
-			tests.check(not AM.is_sfx_playing(Constants.Sfx.MAGIC)
-				and not AM.is_sfx_playing(Constants.Sfx.COMPLETE),
-				"Removing a map during its cinematic releases both island sounds")
-			PD.restore(pending_save)
-			await story.open_map()
-			tests.check(PD.campaign.pending_zone_reveal_ids.is_empty() and story.marker("robots_nouns").visible
-				and PD.player.money == pending_save.player.money and PD.campaign.level_ratings["forest_boss"] == Constants.LevelState.GOLD
-				and requested_zones == ["robots", "robots"],
-				"An interrupted appearance completes on reload without granting rewards again")
-			SB.zone_reveal_requested.disconnect(record_request)
-		)
-
 	)
 	await tests.finish()
-
-
-func _pan_map_to(point: Vector2) -> void:
-	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
-	var event: InputEventPanGesture = InputEventPanGesture.new()
-	event.position = get_viewport().get_visible_rect().size * 0.5
-	event.delta = (point - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
-	get_viewport().push_input(event, true)
-	await story.frames()

@@ -10,10 +10,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_boss.tres" id="boss"]
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/forge/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dinosaurs_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Жук-следопыт"
+opening = "Осторожно, большие следы! Малыш ищет маму, а браконьеры водят его кругами."
+request = "Три ловца оставили приманки у озера. Прогони их и доберись до главного охотника на севере."
+ending = "Мама нашлась! Если земля дрожит, это они обнимаются."
 particle_texture = ExtResource("particle_texture")
 id = "dinosaurs"
 display_name = "Остров бицухозавров"
 color = Color(0.38, 0.69, 0.25, 1)
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

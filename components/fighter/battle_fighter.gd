@@ -10,7 +10,7 @@ const FRAMES: Array[Vector2] = [Vector2(220, 160), Vector2(154, 120), Vector2(76
 const ART_SCALES: Array[float] = [160.0 / 368.0, 120.0 / 420.0, 1.0]
 const AURA_FRAMES: Array[Vector2] = [Vector2(260, 190), Vector2(220, 170), Vector2(600, 520)]
 const HEALTH_SCALES: Array[float] = [0.68, 0.6, 0.8]
-const SHADOW_SCALES: Array[Vector2] = [Vector2(0.7, 0.17), Vector2(0.45, 0.11), Vector2(1.8, 0.35)]
+const SHADOW_WIDTHS: Array[float] = [168.0, 108.0, 432.0]
 const ESCAPE_SPEED: float = 1750.0
 const STATUS_SCALE: float = 0.68
 const OVERHEAD_GAP: float = 12.0
@@ -125,8 +125,7 @@ func configure(data: EnemyData, slot: int) -> void:
 	_impact_offset = Vector2(0, -_frame.y * 0.5)
 	_tint = data.tint
 	scale = Vector2.ONE
-	shadow.color = _ground_shadow_color
-	shadow.scale = SHADOW_SCALES[size_kind]
+	_place_shadow(size_kind)
 	health_anchor.position = HEALTH_OFFSET
 	health_anchor.scale = Vector2.ONE * HEALTH_SCALES[size_kind]
 	status_effects.scale = Vector2.ONE * STATUS_SCALE
@@ -171,8 +170,7 @@ func configure_player(stats: CharacterData) -> void:
 	visual.position = Vector2.ZERO
 	visual.rotation = 0.0
 	visual.scale = Vector2.ONE
-	shadow.color = _ground_shadow_color
-	shadow.scale = SHADOW_SCALES[SizeKind.ENEMY] / scale
+	_place_shadow(SizeKind.ENEMY)
 	health_anchor.position = Vector2(0, 22)
 	health_anchor.scale = Vector2.ONE
 	status_effects.scale = Vector2.ONE
@@ -311,6 +309,13 @@ func arrive(duration: float = 0.22) -> void:
 	_spawn.tween_property(visual, "modulate:a", 1.0, duration)
 
 # --- Private ---
+
+func _place_shadow(kind: SizeKind) -> void:
+	var width: float = SHADOW_WIDTHS[kind]
+	shadow.color = _ground_shadow_color
+	shadow.scale = Vector2(1, GroundedSprite.FLATNESS) * (width / 240.0) / scale
+	shadow.position = GroundedSprite.DRIFT * width / scale
+
 
 func _play_defeat() -> void:
 	fleeing = true

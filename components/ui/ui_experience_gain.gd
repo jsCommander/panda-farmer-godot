@@ -16,6 +16,7 @@ signal level_reached
 var _experience: Vector2i
 var _level_xp: int
 var _level: int
+var _skill: bool
 
 # --- Lifecycle ---
 
@@ -25,13 +26,14 @@ func _ready() -> void:
 # --- Handlers ---
 
 func _on_progress_changed(value: float) -> void:
-	level_label.text = ProgressionUtils.experience_label(_level, int(value), _level_xp)
+	level_label.text = ProgressionUtils.experience_label(_level, int(value), _level_xp, _skill)
 
 # --- Public ---
 
 func configure(content: BaseGameData, experience: Vector2i, animate: bool) -> void:
 	var item: ItemData = content as ItemData
 	var skill: SkillData = content as SkillData
+	_skill = skill != null
 	var icon: Texture2D = item.texture if item != null else skill.icon_texture
 	var visible_bounds: Rect2i = icon.get_image().get_used_rect()
 	var thumbnail: AtlasTexture = AtlasTexture.new()

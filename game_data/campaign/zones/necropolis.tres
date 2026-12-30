@@ -11,10 +11,19 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/necropolis/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/necropolis_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("zone")
+guide = ExtResource("guide")
+guide_name = "Костя"
+opening = "Секунду, я голову не той стороной надел. Ночью кто-то перепутал кости всего города!"
+request = "Три могильщика прячут именные таблички у воды. Одолей всех троих, потом разбуди их хозяина на севере."
+ending = "Наконец-то мои ноги! А то вчера я весь день ходил боком."
 particle_texture = ExtResource("particle_texture")
 id = "necropolis"
 display_name = "Некрополь"
 color = Color(0.58, 0.36, 0.72, 1)
-levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("l6")])

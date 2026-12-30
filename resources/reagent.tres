@@ -1,0 +1,4 @@
+[gd_resource type="ShaderMaterial" format=3]
+[ext_resource type="Shader" path="res://resources/reagent.gdshader" id="reagent"]
+[resource]
+shader = ExtResource("reagent")

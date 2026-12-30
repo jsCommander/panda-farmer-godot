@@ -11,10 +11,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_boss.tres" id="boss"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/abyss/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/abyss_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Фонарик"
+opening = "Плыви на мой свет! В бездне погас маяк. Я свечу уже всю ночь, а батарейка у меня одна."
+request = "Три тени у воды проглотили искры. Верни их в бою и прогони хозяина тьмы с северного маяка."
+ending = "Маяк зажёгся! В его луче виден вход в Библиотеку времени."
 id = "abyss"
 display_name = "Бездна"
 color = Color(0.24, 0.44, 0.52, 1)
 particle_texture = ExtResource("particle")
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

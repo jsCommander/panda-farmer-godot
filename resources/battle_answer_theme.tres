@@ -1,11 +1,20 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="StyleBox" path="res://game_kit/resources/ui_button_surface.tres" id="button"]
+[ext_resource type="StyleBox" path="res://resources/ink_ribbon.tres" id="button"]
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [resource]
 Answer/base_type = &"Button"
 Answer/font_sizes/font_size = 34
+Answer/constants/outline_size = 5
+Answer/colors/font_outline_color = Color(0.24,0.1,0.07,1)
 Answer/styles/focus = SubResource("empty")
 Answer/styles/hover = ExtResource("button")
+Answer/styles/normal = ExtResource("button")
+Answer/styles/pressed = ExtResource("button")
+Answer/styles/disabled = ExtResource("button")
+Answer/colors/font_color = Color(1,0.93,0.72,1)
+Answer/colors/font_hover_color = Color(1,1,1,1)
+Answer/colors/font_pressed_color = Color(1,0.77,0.36,1)
+Answer/colors/font_disabled_color = Color(1,0.93,0.72,1)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_battle_result/ui_dialog_battle_result.gd" id="script"]
-[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_parchment.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level_achievement.tscn" id="achievement"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_dialog_pause_button.tscn" id="pause"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/restart.png" id="retry"]
@@ -39,7 +39,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(760, 0)
 layout_mode = 2
 mouse_filter = 0
-content_padding = Vector2(30, 18)
+content_padding = Vector2(48, 28)
 
 [node name="Content" type="VBoxContainer" parent="Layout/Panel"]
 layout_mode = 2
@@ -64,6 +64,8 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="AnswerStats" type="Label" parent="Layout/Panel/Content/AnswersSection"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 50
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"ResultSectionTitle"
@@ -120,6 +122,11 @@ anchor_right = 1.0
 offset_top = 90.0
 theme_type_variation = &"ResultThreshold"
 horizontal_alignment = 1
+
+[node name="Loot" type="Label" parent="Layout/Panel/Content"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 30
 
 [node name="Rewards" type="VBoxContainer" parent="Layout/Panel/Content"]
 unique_name_in_owner = true

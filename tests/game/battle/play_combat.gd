@@ -636,10 +636,10 @@ func _run() -> void:
 		await tests.it("keeps boss and guard statuses independent", func() -> void:
 			var authored: BattleContent = DR.level_by_id("forest_boss").battle
 			tests.check(authored.waves.size() == 3 and authored.waves[0].enemies.size() == 3,
-				"The authored boss encounter has three phases and opens with two ordinary guards")
+				"The first form starts with two guards")
 			var pack: Array[EnemyData] = []
 			var guards: int = 0
-			for source: EnemyData in authored.waves[2].enemies:
+			for source: EnemyData in authored.waves.back().enemies:
 				var actor: EnemyData = source.duplicate() as EnemyData
 				actor.max_health = 33
 				actor.skills = [_party_status_skill(actor.role != Constants.EnemyRole.BOSS and guards == 1)]

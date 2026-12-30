@@ -108,7 +108,7 @@ func _run() -> void:
 			var level: CampaignLevelData = DR.level_by_id("ice_quiz").duplicate() as CampaignLevelData
 			level.topic = topic
 			PD.campaign.learning_course = PD.campaign.learning_course.duplicate() as LearningCourse
-			PD.campaign.learning_course.topics[topic.id] = topic
+			_use_readability_topic(level, topic)
 			var answer_font: Font = preload("res://game_kit/fonts/inter_medium.tres")
 			PD.campaign.learning_course.answer_font = answer_font
 			StoryBattle.set_waves(level, [StoryBattle.wave([StoryBattle.enemy(5)])])
@@ -162,7 +162,7 @@ func _run() -> void:
 			level.topic = topic
 			StoryBattle.set_waves(level, [StoryBattle.wave([StoryBattle.enemy(5)])])
 			PD.campaign.learning_course = DR.course_by_id("ka").duplicate() as LearningCourse
-			PD.campaign.learning_course.topics[topic.id] = topic
+			_use_readability_topic(level, topic)
 			await story.start_battle(level)
 			var expected_font: Font = PD.campaign.learning_course.answer_font
 			var clear_backdrop: Rect2 = Rect2(384, 0, 1152, 432)
@@ -190,7 +190,6 @@ func _run() -> void:
 			PD.player.strength = 24
 			story.refresh_player()
 			var data: CampaignLevelData = DR.level_by_id("computer_boss").duplicate() as CampaignLevelData
-			StoryBattle.set_waves(data, [data.battle.waves[2]])
 			await story.start_battle(data)
 			tests.check(story.battle.alive_count() == 5, "The authored wave opens with the boss and four subagents before any mistake")
 			story.capture("claude-authored-opening-subagents")
@@ -359,219 +358,41 @@ func _run() -> void:
 			tests.check(PD.serialize() == before, "Previewing the locked boss does not grant access or alter progress")
 		)
 
-		await tests.it("keeps the island chain navigable within the sea canvas", func() -> void:
-			for level: CampaignLevelData in DR.data.campaign.all_levels():
-				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
-			PD.campaign.last_level_id = "forest_boss"
-			story.refresh_player()
+		await tests.it("runs along the path and stops at the pier before boarding", func() -> void:
 			await story.open_map()
-			var forest: MapIsland = story.map_canvas.get_node("Forest") as MapIsland
-			var robots: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			var final_zone: ZoneData = DR.data.campaign.zones[-1]
-			var final_level: CampaignLevelData = final_zone.levels[-1]
-			var final_island: MapIsland = story.map_canvas.island_for_zone(final_zone.id)
-			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
-			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-			tests.check(story.marker("forest_boss").state == Constants.LevelState.COMPLETED
-				and story.marker("forest_boss").accessibility_description == "Пройден"
-				and LevelMarker.artwork_radius(story.marker("forest_boss").level) == 60.0
-				and LevelMarker.artwork_radius(story.marker("forest_nouns").level) == 42.0,
-				"A completed boss uses the same green result as an ordinary level and a visibly larger point")
-			story.capture("completed-boss-marker")
-			tests.check(is_equal_approx(robots.position.x - forest.get_rect().end.x, 280.0)
-				and absf(robots.position.y - forest.position.y) <= 230.0,
-				"The next island continues to the right across a navigable sea gap")
-			tests.check(story.map_canvas.size == camera.world_size
-				and Rect2(Vector2.ZERO, camera.world_size).encloses(final_island.get_rect()),
-				"The scrollable canvas and camera include the final island")
-			await story.select_level("robots_nouns")
-			var robot_marker: LevelMarker = story.marker("robots_nouns")
-			tests.check(PD.campaign.last_level_id == "robots_nouns"
-				and panda.position.is_equal_approx(robot_marker.position + robot_marker.size * 0.5 + robots.position),
-				"Choosing the next island moves the panda along the real route and remembers the destination")
-			await story.click(story.map_ui.level_card.close_button)
-			var saved: Dictionary = PD.serialize()
-			await _pan_map_to(final_island.get_global_rect().get_center())
-			tests.check(PD.serialize() == saved and not story.map_ui.is_level_preview_visible(),
-				"Browsing forward along the chain neither selects a lesson nor moves the panda or progress")
-			story.capture("map-island-browsing")
-			await _pan_map_to(camera.world_size * 2.0)
-			var sea: TextureRect = story.map.get_node("Sea") as TextureRect
-			var visible: Rect2 = get_viewport().get_visible_rect()
-			var to_world: Transform2D = story.map_canvas.get_canvas_transform().affine_inverse()
-			tests.check(camera.position.is_equal_approx(camera.world_size)
-				and sea.get_global_rect().has_point(to_world * visible.position)
-				and sea.get_global_rect().has_point(to_world * visible.end),
-				"Panning to the map boundary clamps the camera and keeps sea artwork behind the full viewport")
-			await story.select_level(final_level.id)
-			tests.check(PD.selected_level_id == final_level.id and PD.campaign.last_level_id == final_level.id
-				and story.map_ui.level_card.level_title.text == final_level.display_name,
-				"The final island remains selectable after a long horizontal scroll")
-			await story.click(story.map_ui.level_card.close_button)
-			story.capture("map-final-arrival")
-			await _pan_map_to(final_island.get_global_rect().get_center())
-			story.capture("map-final-overview")
-		)
-
-		await tests.it("zooms out to browse nearby islands and still lets the player choose a lesson", func() -> void:
-			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
-				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
-			PD.campaign.last_level_id = "forest_boss"
-			story.refresh_player()
-			await story.open_map()
-			var camera: MapCamera = story.map.camera
-			var ui: MapUI = story.map_ui
-			var forest: MapIsland = story.map_canvas.island_for_zone("forest")
-			var robots: MapIsland = story.map_canvas.island_for_zone("robots")
-			var viewport: Rect2 = get_viewport().get_visible_rect()
-			await _pan_map_to((forest.get_global_rect().get_center() + robots.get_global_rect().get_center()) * 0.5)
-			var original: Dictionary = PD.serialize()
-			story.capture("map-zoom-100")
-			for step: int in 6:
-				await story.click(ui.zoom_out_button)
-			var transform: Transform2D = story.map_canvas.get_canvas_transform()
-			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.5)
-				and ui.zoom_out_button.disabled and not ui.zoom_in_button.disabled
-				and viewport.encloses(transform * forest.get_global_rect())
-				and viewport.encloses(transform * robots.get_global_rect()),
-				"At the zoom-out limit both neighboring islands fit together in the viewport")
-			tests.check(PD.serialize() == original and not ui.is_level_preview_visible(),
-				"Zooming only browses the map; it does not select a lesson")
-			story.capture("map-zoom-50")
-
-			var wheel: InputEventMouseButton = InputEventMouseButton.new()
-			wheel.button_index = MOUSE_BUTTON_WHEEL_UP
-			wheel.position = viewport.get_center() + Vector2(220, -110)
-			wheel.pressed = true
-			wheel.ctrl_pressed = true
-			wheel.factor = 1.0
-			var under_pointer: Vector2 = transform.affine_inverse() * wheel.position
-			get_viewport().push_input(wheel, true)
+			var walk: IslandWalk = story.map.walk
+			var panda: MapPanda = walk.walker
+			await story.use_compass(IslandScenery.PORT)
+			var foot: Bone2D = panda.rig.get_node("Motion/Skeleton2D/Hip/NearThigh/NearShin/NearFoot") as Bone2D
+			var pose: Vector2 = panda.rig.motion.to_local(foot.global_position)
+			var moving_frames: int = 0
+			var follows_path: bool = true
+			var deadline: int = Time.get_ticks_msec() + 5000
+			while not walk.location.is_equal_approx(IslandScenery.PORT) and Time.get_ticks_msec() < deadline:
+				var previous: Vector2 = walk.location
+				await get_tree().process_frame
+				if previous.is_equal_approx(walk.location):
+					continue
+				var dx: float = (walk.location - previous).rotated(walk.camera_rig.rotation.y).x
+				follows_path = follows_path and walk.scenery.can_walk(walk.location) \
+					and panda.rig.player.current_animation == &"run" and (absf(dx) <= 0.001 or walk.hero.flip_h == (dx < 0))
+				var next_pose: Vector2 = panda.rig.motion.to_local(foot.global_position)
+				if not pose.is_equal_approx(next_pose):
+					moving_frames += 1
+				pose = next_pose
 			await story.frames()
-			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.6)
-				and (story.map_canvas.get_canvas_transform() * under_pointer).distance_to(wheel.position) < 1.0,
-				"With Ctrl-scroll the map stays anchored at the pointer")
-			var pinch: InputEventMagnifyGesture = InputEventMagnifyGesture.new()
-			pinch.position = wheel.position
-			pinch.factor = 0.75
-			get_viewport().push_input(pinch, true)
-			await story.frames()
-			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.5) and ui.zoom_out_button.disabled,
-				"A trackpad zoom gesture stays within the same zoom limits")
-			await story.select_level("robots_nouns")
-			tests.check(PD.campaign.last_level_id == "robots_nouns" and ui.is_level_preview_visible()
-				and camera.zoom.is_equal_approx(Vector2.ONE * 0.5),
-				"A tap still selects the correct lesson and travel preserves the overview zoom")
-			await story.click(ui.level_card.close_button)
-			await _pan_map_to(camera.world_size * 2.0)
-			var sea: TextureRect = story.map.get_node("Sea") as TextureRect
-			transform = story.map_canvas.get_canvas_transform()
-			tests.check(sea.get_global_rect().grow(0.5).encloses(transform.affine_inverse() * viewport),
-				"At the world edge the sea still fills the viewport at the widest zoom")
-			for step: int in 6:
-				await story.click(ui.zoom_in_button)
-			tests.check(camera.zoom.is_equal_approx(Vector2.ONE) and ui.zoom_in_button.disabled,
-				"The player can return to the original view but cannot zoom beyond it")
-		)
-
-		await tests.it("pinches the map on touch without selecting a lesson until the next tap", func() -> void:
-			await story.open_map()
-			var camera: MapCamera = story.map.camera
-			var level: LevelMarker = story.marker("forest_nouns")
-			var first: Vector2 = level.get_global_transform_with_canvas() * (level.size * 0.5)
-			var second: Vector2 = first + Vector2(240.0, 0.0)
-			var original: Dictionary = PD.serialize()
-			var emulated: InputEventMouseButton = InputEventMouseButton.new()
-			emulated.device = InputEvent.DEVICE_ID_EMULATION
-			emulated.button_index = MOUSE_BUTTON_LEFT
-			emulated.position = first
-			emulated.pressed = true
-			_map_touch(0, first, true)
-			get_viewport().push_input(emulated, true)
-			_map_touch(1, second, true)
-			var drag: InputEventScreenDrag = InputEventScreenDrag.new()
-			drag.index = 1
-			drag.position = first.lerp(second, 0.5)
-			get_viewport().push_input(drag, true)
-			await story.frames()
-			tests.check(camera.zoom.is_equal_approx(Vector2.ONE * 0.5) and story.map_ui.zoom_out_button.disabled,
-				"Moving two touches closer together zooms out to the same limit as the button")
-			drag.position = second
-			get_viewport().push_input(drag, true)
-			await story.frames()
-			tests.check(camera.zoom.is_equal_approx(Vector2.ONE) and story.map_ui.zoom_in_button.disabled,
-				"Spreading the two touches returns to the original zoom")
-			_map_touch(1, second, false)
-			emulated.pressed = false
-			get_viewport().push_input(emulated, true)
-			_map_touch(0, first, false)
-			await story.frames()
-			tests.check(PD.serialize() == original and not story.map_ui.is_level_preview_visible(),
-				"Releasing the pinch over the first lesson does not select it")
-			_map_touch(0, first, true)
-			emulated.pressed = true
-			get_viewport().push_input(emulated, true)
-			emulated.pressed = false
-			get_viewport().push_input(emulated, true)
-			_map_touch(0, first, false)
-			await story.until(story.map_ui.is_level_preview_visible, "The next single-finger tap still opens the level preview")
-		)
-
-		await tests.it("follows the authored sea route in both directions", func() -> void:
-			for level: CampaignLevelData in DR.data.campaign.all_levels():
-				PD.campaign.level_ratings[level.id] = Constants.LevelState.COMPLETED
-			PD.campaign.last_level_id = "lava_boss"
-			story.refresh_player()
-			await story.open_map()
-			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-			panda.travel_duration = 3.0
-			panda.max_travel_duration = 3.0
-			var lava: MapIsland = story.map_canvas.get_node("Lava") as MapIsland
-			var dinosaurs: MapIsland = story.map_canvas.get_node("Dinosaurs") as MapIsland
-			var path: PackedVector2Array = [lava.position + Vector2(1340, 440), dinosaurs.position + Vector2(220, 440)]
-			for destination: String in ["dinosaurs_nouns", "lava_boss"]:
-				var marker: LevelMarker = story.marker(destination)
-				await _pan_map_to(marker.get_global_rect().get_center())
-				story.press(marker)
-				var follows_path: bool = true
-				var runs_toward_target: bool = true
-				var moving_frames: int = 0
-				var foot: Bone2D = panda.rig.get_node("Motion/Skeleton2D/Hip/NearThigh/NearShin/NearFoot") as Bone2D
-				var previous_pose: Vector2 = panda.rig.motion.to_local(foot.global_position)
-				var previous_position: Vector2 = panda.position
-				var samples: int = 0
-				var deadline: int = Time.get_ticks_msec() + 5000
-				while not story.map_ui.is_level_preview_visible() and Time.get_ticks_msec() < deadline:
-					var distance: float = INF
-					for segment: int in range(path.size() - 1):
-						distance = minf(distance, panda.position.distance_to(Geometry2D.get_closest_point_to_segment(
-							panda.position, path[segment], path[segment + 1])))
-					follows_path = follows_path and distance < 0.1
-					if not panda.position.is_equal_approx(previous_position):
-						runs_toward_target = runs_toward_target and panda.rig.player.current_animation == &"run" \
-							and panda.rig.transform.x.dot(path[-1] - path[0]) > 0
-						var pose: Vector2 = panda.rig.motion.to_local(foot.global_position)
-						if not pose.is_equal_approx(previous_pose):
-							moving_frames += 1
-						previous_pose = pose
-						previous_position = panda.position
-					samples += 1
-					await get_tree().process_frame
-				tests.check(runs_toward_target and moving_frames > 1 and panda.rig.player.current_animation == &"idle",
-					"The panda runs facing the destination and rests on arrival")
-				tests.check(samples > 1 and follows_path and story.map_ui.is_level_preview_visible()
-					and PD.campaign.last_level_id == destination and panda.position.distance_to(path[-1]) < 0.1,
-					"The real panda follows the direct sea crossing between the rightmost boss and the next leftmost lesson, in either direction: " + destination)
-				await story.click(story.map_ui.level_card.close_button)
-				path.reverse()
+			tests.check(follows_path and moving_frames > 1 and panda.rig.player.current_animation == &"idle",
+				"The panda runs facing the path and rests on arrival")
+			tests.check(walk.location.is_equal_approx(IslandScenery.PORT) and not story.map_canvas.visible
+				and story.map_ui.interact.is_visible_in_tree(), "The pier offers boarding without opening the chart")
 		)
 
 		await tests.it("scrolls equipment skills pets and enemies directly on their tiles", func() -> void:
 			await story.open_map()
 			await story.open_shop()
+			await story.click(story.shop.browse)
 			await _check_catalog_scroll(story.shop.catalog_scroll, "Equipment")
-			var tabs: TabBar = (story.shop.get_node("%Tabs") as TabContainer).get_tab_bar()
-			await story.click_at(tabs.get_global_transform_with_canvas() * tabs.get_tab_rect(1).get_center())
+			await story.visit_station(PandaCamp.Station.MAGIC)
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await _check_catalog_scroll(loadout.catalog_scroll, "Skills")
@@ -589,7 +410,10 @@ func _run() -> void:
 		await tests.it("shows rarity consistently in catalog details and combat", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(50)])
 			PD.campaign.owned_item_ids.append("rootbreaker")
+			PD.campaign.owned_item_ids.append("lab_sample_tongs")
 			PD.campaign.owned_skill_ids.append("lab_caustic_splash")
+			PD.campaign.owned_skill_ids.append("lab_quarantine")
+			PD.player.forge_ranks = {"lab_sample_tongs": 3, "lab_caustic_splash": 3, "lab_quarantine": 3}
 			story.prepare_profile(PD.player.money, {"forest_nouns": Constants.LevelState.GOLD,
 				"lab_nouns": Constants.LevelState.GOLD, "lab_boss": Constants.LevelState.GOLD})
 			await story.open_map()
@@ -616,59 +440,55 @@ func _run() -> void:
 			var item_rarity_color: Color = (item_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
 			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == item_rarity_color
 				and item_rarity_color != common_color
-				and (story.shop.get_node("%ItemAttack") as Label).text == "+%d" % epic_item.strength_bonus
-				and action.text == "Купить за %d" % epic_item.price and action.disabled,
-				"The selected equipment shows its own rarity, bonus and unaffordable purchase price")
+				and (story.shop.get_node("%ItemAttack") as Label).text == "+%d" % (epic_item.strength_bonus + 3)
+				and action.text == "Надеть" and not action.disabled,
+				"The forged weapon shows its epic rank and improved strength and can be equipped for free")
 			story.capture("rarity-catalog-epic-equipment")
 			await story.select_item("lava_basalt_hammer")
 			tests.check((preview_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == common_color,
 				"A locked item's frame remains neutral rather than revealing its rarity")
-			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
-			var tab_bar: TabBar = tabs.get_tab_bar()
-			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			await story.visit_station(PandaCamp.Station.MAGIC)
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			var previous_element: int = -1
-			var elements: Array[String] = ["Огонь", "Лёд", "Молния", "Яд", "Вода"]
-			for child: Node in loadout.skill_catalog.get_children():
-				var group: CatalogGroup = child as CatalogGroup
-				var element: int = elements.find(group.heading.text)
-				tests.check(group.heading.visible and element > previous_element and group.entry_count() > 0
-					and group.entries.columns == 4, "Element grids have headings and omit empty categories")
+			var stones: CatalogGroup = loadout.skill_catalog.get_child(0) as CatalogGroup
+			tests.check(loadout.skill_catalog.get_child_count() == 1 and not stones.heading.visible
+				and stones.entries.columns == 3, "The case has three sockets per row without heading rows")
+			for child: Node in stones.entries.get_children():
+				var entry: CatalogTile = child as CatalogTile
+				var element: int = DR.skill_by_id(entry.gem_id()).element
+				tests.check(entry.gem.visible and entry.gem.self_modulate == Crafting.COLORS[element]
+					and element >= previous_element and entry.gem_id() in PD.campaign.owned_skill_ids,
+					"Only owned stones appear, ordered and coloured by element")
 				previous_element = element
-			for id: String in loadout.skill_catalog.entry_ids():
-				var entry: CatalogTile = loadout.skill_catalog.entry_control(id)
-				tests.check((entry.get_parent().get_parent() as CatalogGroup).heading.text == elements[DR.skill_by_id(id).element],
-					"Each skill belongs to its own element: " + id)
 			tests.check(loadout.skill_catalog.has_entry("common_heal") and not loadout.skill_catalog.has_entry("summoner_first_helper"),
 				"The same catalog offers attacks and healing, with pets separate")
 			var selected: SkillData = DR.skill_by_id("lab_caustic_splash")
 			var skill_tile: CatalogTile = await story.select_skill(loadout, selected.display_name)
-			var rarity_color: Color = (skill_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color
-			tests.check((skill_tile.get_parent().get_parent() as CatalogGroup).heading.text == elements[selected.element]
-				and rarity_color != common_color
-				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color,
-				"A skill appears in its element group with the same border in the list and details")
+			var rarity_color: Color = RarityFrame.color_for(Constants.Rarity.EPIC)
+			tests.check(skill_tile.gem.self_modulate == Crafting.COLORS[selected.element]
+				and loadout.skill_behavior.text.contains(Crafting.RANKS[Constants.Rarity.EPIC])
+				and loadout.skill_description.description.text == selected.description,
+				"Selecting an epic stone explains its spell and forged rank")
 			story.capture("rarity-catalog-epic-skill")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_3"))])
 			var ultimate: SkillData = DR.skill_by_id("lab_quarantine")
 			var ultimate_tile: CatalogTile = await story.select_skill(loadout, ultimate.display_name)
-			tests.check((ultimate_tile.get_parent().get_parent() as CatalogGroup).heading.text == elements[ultimate.element]
-				and (ultimate_tile.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color
-				and (loadout.skill_description.rarity_frame.get_theme_stylebox("panel") as StyleBoxFlat).border_color == rarity_color
+			tests.check(ultimate_tile.gem.self_modulate == Crafting.COLORS[ultimate.element]
+				and loadout.skill_behavior.text.contains(Crafting.RANKS[Constants.Rarity.EPIC])
 				and loadout.skill_stats.get_child_count() == ultimate.effects.size()
-				and loadout.skill_action.text == "Купить за %d" % ultimate.price and loadout.skill_action.disabled,
-				"An unaffordable ultimate shows its rarity, every authored effect and its actual purchase price")
+				and loadout.skill_action.text == "Вставить" and not loadout.skill_action.disabled,
+				"A legacy ultimate remains available with its forged rarity and every effect")
 			story.capture("rarity-catalog-epic-ultimate")
 			loadout.skill_scroll.ensure_control_visible(loadout.skill_action)
 			await story.frames()
 			tests.check(loadout.skill_scroll.get_global_rect().encloses(loadout.skill_action.get_global_rect()),
-				"The skill scroll reaches the purchase control below the complete effect list")
+				"The skill scroll reaches the assignment control below the complete effect list")
 			story.capture("rarity-catalog-epic-ultimate-price")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_2"))])
 			tests.check(loadout.skill_catalog.entry_tiles("common_heal").size() == 1
-				and (loadout.skill_catalog.entry_control("common_heal").get_parent().get_parent() as CatalogGroup).heading.text == "Вода",
-				"Shared healing appears once in the water grid regardless of its build recommendations")
+				and loadout.skill_catalog.entry_control("common_heal").gem.self_modulate == Crafting.COLORS[DR.skill_by_id("common_heal").element],
+				"Shared healing appears once as a water stone")
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await story.select_skill(loadout, selected.display_name)
 			await story.apply_skill(loadout)
@@ -1028,9 +848,7 @@ func _run() -> void:
 				and not status.has_node("%SummoningStat"),
 				"The map shows whole stat values without redundant decimal points or zeroes")
 			await story.open_shop()
-			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
-			var tab_bar: TabBar = tabs.get_tab_bar()
-			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			await story.visit_station(PandaCamp.Station.MAGIC)
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_1"))])
 			await story.select_skill(loadout, DR.skill_by_id("warrior_armor_piercing_strike").display_name)
@@ -1125,9 +943,7 @@ func _run() -> void:
 			await story.open_map()
 			await story.open_shop()
 			var before: Dictionary = PD.serialize()
-			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
-			var tab_bar: TabBar = tabs.get_tab_bar()
-			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			await story.visit_station(PandaCamp.Station.MAGIC)
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			await story.click(loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))])
 			var summon: SkillData = DR.skill_by_id("ice_snow_fox")
@@ -1214,9 +1030,7 @@ func _run() -> void:
 			PD.campaign.owned_skill_ids.append(skill.id)
 			await story.open_map()
 			await story.open_shop()
-			var tabs: TabContainer = story.shop.get_node("%Tabs") as TabContainer
-			var tab_bar: TabBar = tabs.get_tab_bar()
-			await story.click_at(tab_bar.get_global_transform_with_canvas() * tab_bar.get_tab_rect(1).get_center())
+			await story.visit_station(PandaCamp.Station.MAGIC)
 			var loadout: SkillLoadout = story.shop.get_node("%LoadoutPanel") as SkillLoadout
 			var attack_index: int = PD.player.skill_slots.find(PD.player.skill_slot("card_1"))
 			await story.click(loadout.slots[attack_index])
@@ -1267,9 +1081,9 @@ func _run() -> void:
 			for child: Node in loadout.slot_list.get_children():
 				if child is SkillSlotButton:
 					visible_slot_ids.append(PD.player.skill_slots[loadout.slots.find(child)].id)
-			tests.check(visible_slot_ids == ["card_1", "card_2", "card_3", "card_4", "pet"],
-				"The loadout places the pet below four cards")
-			story.capture("five-skill-slots")
+			tests.check(visible_slot_ids == ["card_1", "card_2", "card_3", "card_4"],
+				"The amulet holds four spells; companions live in the pen")
+			story.capture("amulet-slots")
 			await story.close_shop()
 			await story.play_level("forest_nouns")
 			var card: BattleSkillCard = story.skill_card("card_1")
@@ -1291,89 +1105,7 @@ func _run() -> void:
 			tests.check(PD.serialize() == before, "The state owner rejects a direct purchase request for a removed item")
 		)
 
-		await tests.it("presents island anticipation burst and return without changing map geometry", func() -> void:
-			for level: CampaignLevelData in DR.zone_by_id("forest").levels:
-				PD.campaign.level_ratings[level.id] = Constants.LevelState.GOLD
-			PD.campaign.pending_zone_reveal_ids.assign(["robots"])
-			story.refresh_player()
-			await story.open_map(false)
-			var island: MapIsland = story.map_canvas.get_node("Robots") as MapIsland
-			var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
-			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
-			var panda_position: Vector2 = panda.position
-			var island_position: Vector2 = island.position
-			var island_size: Vector2 = island.size
-			var visual: TextureRect = island.get_node("%IslandVisual") as TextureRect
-			var particle_pool: EffectPool = story.map.get_node("%EffectPool") as EffectPool
-			var burst: Dictionary = {}
-			var observe_particle: Callable = func(child: Node) -> void:
-				if child is not ParticleEffect:
-					return
-				var effect: ParticleEffect = child as ParticleEffect
-				effect.visibility_changed.connect(func() -> void:
-					if not effect.visible:
-						return
-					burst["active_count"] = particle_pool.active_count
-					burst["markers_visible"] = story.marker("robots_nouns").visible
-					burst["sound_playing"] = AM.is_sfx_playing(Constants.Sfx.COMPLETE)
-				)
-			story.map.child_entered_tree.connect(observe_particle)
-			for child: Node in story.map.get_children():
-				observe_particle.call(child)
-			var original_camera_position: Vector2 = panda.global_position + camera.follow_target_offset
-			tests.check(not story.marker("robots_nouns").visible
-				and island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
-				and not story.map_ui.actions.visible,
-				"The newly unlocked island stays a black silhouette and map controls are withheld during the camera approach")
-			if await story.until(func() -> bool: return visual.scale != Vector2.ONE,
-				"Camera reaches the island before its appearance effect starts"):
-				if tests.check(visual.get_parent() == island and visual.size == island_size,
-					"The zone animates its own full-size artwork inside its scene"):
-					var forest_visual: TextureRect = story.map_canvas.get_node("Forest/IslandVisual") as TextureRect
-					tests.check(visual.material != forest_visual.material, "Each zone owns an independent reveal material")
-					tests.check(island.reveal_material.get_shader_parameter("reveal_progress") == 0.0
-						and AM.is_sfx_playing(Constants.Sfx.MAGIC),
-						"The charge sound starts while the island is still a black silhouette")
-					tests.check(camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
-						and not story.marker("robots_nouns").visible,
-						"The camera frames the destination without exposing its level markers early")
-					if await story.until(func() -> bool:
-						return is_equal_approx(visual.scale.x, 1.16),
-						"The black island grows beyond its authored size"):
-						tests.check(not visual.position.is_zero_approx()
-							and island.position == island_position and island.size == island_size
-							and island.reveal_material.get_shader_parameter("reveal_progress") == 0.0,
-							"At its authored growth peak the black island shakes without changing map geometry")
-						story.capture("island-reveal-anticipation")
-					var pan: InputEventPanGesture = InputEventPanGesture.new()
-					pan.position = get_viewport().get_visible_rect().size * 0.5
-					pan.delta = Vector2(100, 0)
-					get_viewport().push_input(pan, true)
-					var cancel: InputEventKey = InputEventKey.new()
-					cancel.keycode = KEY_ESCAPE
-					cancel.pressed = true
-					get_viewport().push_input(cancel, true)
-					story.press_at(story.map_ui.shop_button.get_global_transform_with_canvas() * (story.map_ui.shop_button.size * 0.5))
-					tests.check(not story.map.dialog_manager.is_open and not get_tree().paused
-						and camera.global_position.distance_to(island.get_global_rect().get_center()) < 1.0
-						and panda.position == panda_position,
-						"Panning, Escape and the shop cannot interrupt the reveal or move the panda")
-					if await story.until(func() -> bool:
-						return float(island.reveal_material.get_shader_parameter("reveal_progress")) > 0.45,
-						"A radial color reveal follows the anticipation"):
-						if tests.check(not burst.is_empty(), "The real appearance emits a particle burst"):
-							tests.check(burst.active_count == 1 and not burst.markers_visible and burst.sound_playing,
-								"At emission the burst owns one active effect and its sound while lesson details remain concealed")
-						story.capture("island-reveal-color")
-			await story.until(func() -> bool: return story.map_ui.actions.visible, "Opening finishes and restores map control")
-			tests.check(PD.campaign.pending_zone_reveal_ids.is_empty()
-				and island.position == island_position and island.size == island_size and island.scale == Vector2.ONE
-				and visual.position == Vector2.ZERO and visual.scale == Vector2.ONE and is_zero_approx(visual.rotation)
-				and island.reveal_material.get_shader_parameter("reveal_progress") == 1.0 and island.zone_label.text == island.zone.display_name
-				and camera.global_position.distance_to(original_camera_position) < 1.0 and camera.zoom == Vector2.ONE
-				and panda.position == panda_position,
-				"The real reveal restores authored geometry and returns the camera without moving the panda")
-		)
+
 	)
 	if not _log_fixture.is_empty():
 		var source_directory: String = _log_fixture.path_join("logs")
@@ -1383,6 +1115,15 @@ func _run() -> void:
 		DirAccess.remove_absolute(source_directory)
 		DirAccess.remove_absolute(_log_fixture)
 	await tests.finish()
+
+
+func _use_readability_topic(level: CampaignLevelData, topic: LearningTopic) -> void:
+	# All encounters on this island share the same three test answers.
+	var zone: ZoneData = PD.campaign.zone_for_level(level.id)
+	var isolated: ZoneData = zone.duplicate() as ZoneData
+	isolated.levels = [level]
+	PD.campaign.zones[PD.campaign.zones.find(zone)] = isolated
+	PD.campaign.learning_course.topics[topic.id] = topic
 
 
 func _press_window_key(viewport: Viewport, key: Key) -> void:
@@ -1461,23 +1202,6 @@ func _check_catalog_scroll(scroll: ScrollContainer, catalog: String) -> void:
 	await story.frames()
 	await story.click_at(point)
 	tests.check(tile.button_pressed, catalog + " still selects the tile on a tap")
-
-
-func _pan_map_to(point: Vector2) -> void:
-	var camera: MapCamera = story.map.get_node("%MapCamera") as MapCamera
-	var event: InputEventPanGesture = InputEventPanGesture.new()
-	event.position = get_viewport().get_visible_rect().size * 0.5
-	event.delta = (point - camera.get_screen_center_position()) * camera.zoom / camera.scroll_step
-	get_viewport().push_input(event, true)
-	await story.frames()
-
-
-func _map_touch(index: int, point: Vector2, pressed: bool) -> void:
-	var event: InputEventScreenTouch = InputEventScreenTouch.new()
-	event.index = index
-	event.position = point
-	event.pressed = pressed
-	get_viewport().push_input(event, true)
 
 
 func _check_equipment_pose(rig: PandaRig, hand_id: String, head_id: String, grip: Vector2) -> void:

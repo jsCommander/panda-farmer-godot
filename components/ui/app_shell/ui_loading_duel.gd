@@ -26,6 +26,7 @@ const CYCLE: float = 1.85
 @onready var goblin: Sprite2D = %Goblin
 @onready var goblin_shadow: Sprite2D = %GoblinShadow
 @onready var mushroom: Sprite2D = %Mushroom
+@onready var mushroom_shadow: Sprite2D = %MushroomShadow
 @onready var charge: Sprite2D = %Charge
 @onready var spark: Sprite2D = %Spark
 
@@ -36,6 +37,9 @@ var _elapsed: float = 0.0
 # --- Lifecycle ---
 
 func _ready() -> void:
+	GroundedSprite.configure_flat(mushroom_shadow, 143.0)
+	GroundedSprite.configure_flat(panda_shadow, 332.0)
+	GroundedSprite.configure_flat(goblin_shadow, 332.0)
 	resized.connect(_on_resized)
 	_on_resized()
 	_play_duel(0.0)
@@ -73,8 +77,6 @@ func _play_duel(phase: float) -> void:
 	goblin.position = Vector2(1210 - 165 * approach, FLOOR_Y - 90 * jump)
 	panda_shadow.position.x = panda.position.x
 	goblin_shadow.position.x = goblin.position.x
-	panda_shadow.scale = Vector2.ONE * (1.0 - 0.27 * jump)
-	goblin_shadow.scale = panda_shadow.scale
 	var flash: float = clampf((phase - CONTACT) / 0.15, 0, 1)
 	spark.modulate.a = 1.0 - flash if phase >= CONTACT else 0.0
 	spark.scale = Vector2.ONE * lerpf(0.7, 1.4, flash)

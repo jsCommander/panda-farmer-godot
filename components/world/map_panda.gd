@@ -60,6 +60,11 @@ func place(point: Vector2) -> void:
 	position = point
 
 
+func face(right: bool) -> void:
+	rig.transform.x = Vector2.RIGHT * (1.0 if right else -1.0) * rig.transform.x.length()
+	_face_companion()
+
+
 func travel(points: Array[Vector2]) -> void:
 	_stop()
 	current_segment = 0
@@ -128,8 +133,7 @@ func _move_along_route(distance: float, route: Array[Vector2], distances: Array[
 			current_segment = index - 1
 			var horizontal: float = route[index].x - route[index - 1].x
 			if not is_zero_approx(horizontal):
-				rig.transform.x = Vector2.RIGHT * signf(horizontal) * rig.transform.x.length()
-				_face_companion()
+				face(horizontal > 0.0)
 			position = route[index - 1].lerp(route[index], (distance - distances[index - 1]) / segment_length)
 			return
 	current_segment = route.size() - 2

@@ -8,3 +8,5 @@
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("warrior"), ExtResource("mage"), ExtResource("tank")])
+boss_line = "Меня уже собрали заново. Лишних гаек почти нет!"
+panda_reply = "А вот эта точно лишняя?"

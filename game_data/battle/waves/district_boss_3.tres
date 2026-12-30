@@ -9,3 +9,5 @@
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3"), ExtResource("e4")])
+boss_line = "За приземление двойной тариф!"
+panda_reply = "Тогда приземлюсь прямо на шлагбаум."

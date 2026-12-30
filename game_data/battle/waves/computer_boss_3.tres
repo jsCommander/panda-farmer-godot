@@ -6,3 +6,5 @@
 [resource]
 script = ExtResource("data")
 enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("mini2"), ExtResource("mini2"), ExtResource("mini2"), ExtResource("mini2")])
+boss_line = "Запускаю всех помощников! Найдите копию!"
+panda_reply = "Пока ищете, я верну город."

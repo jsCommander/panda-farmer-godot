@@ -18,11 +18,20 @@ signal level_requested(id: String)
 signal zone_reveal_requested(zone: ZoneData)
 signal zone_reveal_completed(id: String)
 signal shop_requested
+signal first_landing_requested
+signal ship_upgrade_requested(level: int)
+signal ship_upgrade_result(message: String)
 signal loadout_requested
 signal dev_console_requested
 signal execute_dev_console_command(command: Constants.DevConsoleCommand)
 signal dev_console_command_executed(command: Constants.DevConsoleCommand, error: Error)
 signal player_changed
+signal recipe_requested(id: String)
+signal craft_requested(id: String)
+signal forge_question(question: QuestionPicker.Result, hits: int, missed: bool)
+signal forge_answer(slot: int)
+signal forge_cancelled
+signal workshop_result(message: String)
 signal item_purchase_requested(id: String, slot_id: String)
 signal item_equip_requested(id: String, slot_id: String)
 signal item_unequip_requested(slot_id: String)
@@ -67,11 +76,20 @@ func _get_debug_signals() -> Array[Signal]:
 		zone_reveal_requested,
 		zone_reveal_completed,
 		shop_requested,
+		first_landing_requested,
+		ship_upgrade_requested,
+		ship_upgrade_result,
 		loadout_requested,
 		dev_console_requested,
 		execute_dev_console_command,
 		dev_console_command_executed,
 		player_changed,
+		recipe_requested,
+		craft_requested,
+		forge_question,
+		forge_answer,
+		forge_cancelled,
+		workshop_result,
 		item_purchase_requested,
 		item_equip_requested,
 		item_unequip_requested,

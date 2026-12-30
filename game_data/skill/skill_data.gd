@@ -51,6 +51,8 @@ enum Motion { ATTACK, CAST }
 
 # --- State ---
 
+var resonance: bool = false
+
 var price: int:
 	get:
 		return SkillPricing.purchase_price(effects, pet)
@@ -102,6 +104,25 @@ func at_level(level: int) -> SkillData:
 			effect.damage_multiplier *= multiplier
 			scaled.effects[index] = effect
 	return scaled
+
+
+func forged(rank: int, affinity: int) -> SkillData:
+	var result: SkillData = duplicate()
+	result.rarity = rank as Constants.Rarity
+	result.resonance = rank >= Constants.Rarity.EPIC and affinity >= 8
+	var factor: float = 1.0 + 0.1 * rank + (0.15 if affinity >= 4 else 0.0)
+	result.effects = []
+	for source: SkillEffectData in effects:
+		var effect: SkillEffectData = source.duplicate()
+		effect.damage_multiplier *= factor
+		effect.heal_fraction = minf(1.0, effect.heal_fraction * factor)
+		effect.shield_hp = roundi(effect.shield_hp * factor)
+		effect.stat_change_fraction = minf(1.0, effect.stat_change_fraction * factor)
+		effect.stat_change_points = roundi(effect.stat_change_points * factor)
+		if result.resonance and element == Constants.Element.FIRE and effect.kind == SkillEffectData.Kind.BURN:
+			effect.damage_multiplier *= 2.0
+		result.effects.append(effect)
+	return result
 
 
 func has_effect(kind: SkillEffectData.Kind) -> bool:

@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://ba2yh5pk7r83m" path="res://components/ui/panda_status/ui_panda_status_data.gd" id="3_cavhk"]
 [ext_resource type="Script" uid="uid://vcl3c7t6q6ft" path="res://components/ui/ui_battle_answers.gd" id="answers"]
 [ext_resource type="Theme" path="res://resources/battle_answer_theme.tres" id="answer_theme"]
-[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_paper_strip.tscn" id="backplate"]
+[ext_resource type="StyleBox" path="res://resources/ink_counter.tres" id="counter"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_level.tscn" id="base"]
 [ext_resource type="Script" uid="uid://b2yyjqax0vrpg" path="res://components/ui/effects/ui_coin_flight.gd" id="flight"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/ui_panda_status.tscn" id="panda_status"]
@@ -17,44 +18,6 @@ script = ExtResource("3_cavhk")
 health = 5
 max_health = 5
 attack = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tmwe"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.22, 0.34, 0.25, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_color = Color(0.08, 0.17, 0.17, 0.22)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hfwys"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.22, 0.34, 0.25, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_color = Color(0.08, 0.17, 0.17, 0.22)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
 
 [node name="BattleUI" unique_id=1804480012 instance=ExtResource("base")]
 script = ExtResource("1")
@@ -82,6 +45,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BattleProgress" parent="BattleOverlays" index="0" unique_id=849624285 instance=ExtResource("backplate")]
+surface = ExtResource("counter")
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -93,7 +57,6 @@ offset_right = 548.0
 offset_bottom = 80.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8tmwe")
 script = ExtResource("progress")
 
 [node name="SkillHand" parent="BattleOverlays" index="1" unique_id=1358288379 instance=ExtResource("skill_hand")]
@@ -137,8 +100,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hfwys")
-content_padding = Vector2(24, 12)
+content_padding = Vector2(36, 16)
 
 [node name="PromptLabel" type="Label" parent="Header/QuestionSlot/QuestionPanel" index="0" unique_id=356100740]
 unique_name_in_owner = true

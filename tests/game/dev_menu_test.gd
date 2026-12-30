@@ -48,7 +48,7 @@ func _run() -> void:
 		"The dev console adds no autoload or independent overlay manager")
 	var fresh: StateFixture = StateFixture.new()
 	fresh.restore({}, DR.data.campaign, DR.data.skills, DR.data.items)
-	PD.restore(fresh.serialize())
+	_prepare_landed_profile(fresh)
 	SB.dev_console_requested.emit()
 	_check(not get_tree().paused and get_tree().get_nodes_in_group("level").is_empty(), "The request does not create an orphan console without a level")
 	var map: BaseLevel = BaseLevel.map_scene.instantiate()
@@ -102,7 +102,8 @@ func _run() -> void:
 	await _key(KEY_NONE, KEY_QUOTELEFT, false, false, 0x451)
 	_check(not map.dialog_manager.is_open and not get_tree().paused and map.menu_button.has_focus(),
 		"The physical Ё key closes the console; DialogManager restores pause and keyboard focus")
-	await _click(map.ui.get_node("%ShopButton"))
+	SB.shop_requested.emit()
+	await _layout()
 	var shop: BaseDialog = map.dialog_manager.current_dialog
 	_check(shop != null and get_tree().paused, "A normal shop modal is open before checking the single-dialog guard")
 	await _key(KEY_QUOTELEFT)
@@ -245,17 +246,32 @@ func _run() -> void:
 	_check(PD.serialize() == before_reset and get_tree().current_scene == battle, "Cancelling full reset preserves the battle and its complete profile")
 	await _click(_console().get_node("%ResetSaveButton"))
 	var battle_instance: int = battle.get_instance_id()
+	var startup: Array[int] = []
+	var watch_start: Callable = func(node: Node) -> void:
+		if node is GameAppShell:
+			startup.append(node.get_instance_id())
+	get_tree().node_added.connect(watch_start)
 	await _click(_console().get_node("%ConfirmButton"))
 	await _wait_for_new_map(battle_instance)
-	var map_start: Dictionary = fresh.serialize()
-	map_start.campaign.visited_zone_ids = [DR.data.campaign.zones[0].id]
-	_check(PD.serialize() == map_start and PD.selected_level_id.is_empty(),
+	get_tree().node_added.disconnect(watch_start)
+	await _layout()
+	_check(startup.size() == 1, "The full reset runs the startup scene once")
+	_check(PD.serialize() == fresh.serialize() and PD.selected_level_id.is_empty(),
 		"Full reset restores the entire initial profile and clears pending campaign selection")
 	var fresh_map: BaseLevel = get_tree().current_scene as BaseLevel
+	var ship: ShopDialog = fresh_map.dialog_manager.current_dialog as ShopDialog
 	_check(not is_instance_valid(battle) and fresh_map != null and not fresh_map.in_battle
-		and not fresh_map.dialog_manager.is_open and not get_tree().paused,
-		"Full reset returns from battle to the map with no old combat or pause state")
+		and ship != null and ship.captain.is_visible_in_tree() and ship.camp.cabin.is_visible_in_tree()
+		and PD.campaign.first_landing and PD.campaign.ship_level == 0 and not PD.ready_to_land(),
+		"Full reset leaves combat and starts the captain's lesson aboard the damaged ship")
+	await get_tree().create_timer(0.4, true, false, true).timeout
+	_capture("reset-captain")
+	await _click(ship.accept)
+	_check(ship.loadout.is_visible_in_tree() and not PD.player.is_skill_equipped("mage_fireball")
+		and not PD.player.is_skill_equipped("common_heal"), "The player must install the two starter gems again")
 	_check(is_equal_approx(SD.music_volume, 0.31) and is_equal_approx(SD.sfx_volume, 0.63), "Full reset preserves audio settings")
+	fresh_map.queue_free()
+	await _layout()
 	await _check_persistence(fresh)
 	_check(not SD.enabled and SD.save_path == SD.SAVE_PATH, "All tests restore the disabled real-save boundary")
 	await _cleanup()
@@ -360,6 +376,14 @@ func _check_layout() -> void:
 		_check(panel.get_global_rect().encloses(menu.get_node("%ConfirmActions").get_global_rect()), "Confirmation buttons fit the menu too")
 
 
+func _prepare_landed_profile(fresh: StateFixture) -> void:
+	PD.restore(fresh.serialize())
+	PD.campaign.first_landing = false
+	PD.campaign.ship_level = 2
+	PD.campaign.visited_zone_ids.append("forest")
+	StateFixture.set_skills(PD.player, Crafting.STARTERS)
+
+
 func _check_persistence(fresh: StateFixture) -> void:
 	var directory: String = ProjectSettings.globalize_path("res://temp/ui-review/dev-menu-v2/save-fixtures")
 	DirAccess.make_dir_recursive_absolute(directory)
@@ -368,11 +392,24 @@ func _check_persistence(fresh: StateFixture) -> void:
 		"Developer-command persistence selects a new isolated fixture before enabling save writes")
 	SD.save_path = path
 	SD.enabled = true
-	var old: Dictionary = fresh.serialize()
-	old.player.money = 424242
-	old.campaign.encountered_enemy_ids.append(DR.enemy_ids()[0])
+	_prepare_landed_profile(fresh)
+	PD.player.money = 424242
+	PD.campaign.encountered_enemy_ids.append(DR.enemy_ids()[0])
+	var old: Dictionary = PD.serialize()
 	_check(SD.save_data(old) == OK and SD.save_data(old) == OK, "Persistence checks use only a new isolated fixture, never user saves")
-	_check(_execute(Constants.DevConsoleCommand.RESET_PROGRESS) == OK, "Full reset persists through the normal atomic writer")
+	get_tree().change_scene_to_packed(BaseLevel.map_scene)
+	await _layout()
+	var map_instance: int = get_tree().current_scene.get_instance_id()
+	await _key(KEY_QUOTELEFT)
+	await _click(_console().reset_save_button)
+	await _click(_console().confirm_button)
+	await _wait_for_new_map(map_instance)
+	await _layout()
+	var map: WorldMap = get_tree().current_scene as WorldMap
+	var ship: ShopDialog = map.dialog_manager.current_dialog as ShopDialog
+	_check(_results.back().command == Constants.DevConsoleCommand.RESET_PROGRESS and _results.back().error == OK
+		and ship != null and ship.captain.is_visible_in_tree() and PD.serialize() == fresh.serialize(),
+		"Reset from the map also opens the first lesson and persists through the atomic writer")
 	for candidate: String in [path, path + ".bak"]:
 		var loaded: StateFixture = StateFixture.new()
 		loaded.restore(SD.read_progress_file(candidate), DR.data.campaign, DR.data.skills, DR.data.items)
@@ -393,6 +430,9 @@ func _check_persistence_failure_paths(path: String, directory: String, fresh: St
 	var fallback: StateFixture = StateFixture.new()
 	fallback.restore(SD.load_data(), DR.data.campaign, DR.data.skills, DR.data.items)
 	_check(fallback.serialize() == fresh.serialize(), "Backup recovery cannot resurrect old progress after a deliberate reset")
+	_prepare_landed_profile(fresh)
+	get_tree().change_scene_to_packed(BaseLevel.map_scene)
+	await _layout()
 	var before: Dictionary = PD.serialize()
 	SD.save_path = directory.path_join("missing-%d/progress.json" % Time.get_ticks_usec())
 	SB.dev_console_requested.emit()

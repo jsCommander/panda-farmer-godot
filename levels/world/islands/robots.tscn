@@ -13,6 +13,10 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/robots_boss.tres" id="boss"]
 
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_cove.tres" id="cove"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_ridge.tres" id="ridge"]
+
 [sub_resource type="Resource" id="Point_Pastures"]
 script = ExtResource("point")
 position = Vector2(140, 490)
@@ -48,13 +52,23 @@ script = ExtResource("point")
 position = Vector2(980, 490)
 level = ExtResource("boss")
 
+[sub_resource type="Resource" id="cove"]
+script = ExtResource("point")
+position = Vector2(887, 410)
+level = ExtResource("cove")
+
+[sub_resource type="Resource" id="ridge"]
+script = ExtResource("point")
+position = Vector2(933, 410)
+level = ExtResource("ridge")
+
 [node name="Robots" type="Control"]
 offset_right = 1120.0
 offset_bottom = 920.0
 mouse_filter = 2
 script = ExtResource("island")
 zone = ExtResource("zone")
-points = Array[ExtResource("point")]([SubResource("Point_Pastures"), SubResource("Point_RobotsAdjectives"), SubResource("Point_RobotsVerbs"), SubResource("Point_RobotsMath"), SubResource("Point_RobotsQuiz"), SubResource("Point_RobotsGaps"), SubResource("Point_RobotsBoss")])
+points = Array[ExtResource("point")]([SubResource("Point_Pastures"), SubResource("Point_RobotsAdjectives"), SubResource("Point_RobotsVerbs"), SubResource("Point_RobotsMath"), SubResource("Point_RobotsQuiz"), SubResource("Point_RobotsGaps"), SubResource("cove"), SubResource("ridge"), SubResource("Point_RobotsBoss")])
 
 [node name="IslandVisual" type="TextureRect" parent="."]
 unique_name_in_owner = true

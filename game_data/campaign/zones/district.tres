@@ -10,10 +10,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/district_boss.tres" id="l7"]
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/forest/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/district_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("zone")
+guide = ExtResource("guide")
+guide_name = "Росток-дворник"
+opening = "Эй, сосед! Вчера здесь был двор с качелями. Теперь тут платная стоянка для одной телеги."
+request = "Трое вышибал караулят двор по обе стороны пруда. Прогони их и вызови на бой хозяина стоянки на севере."
+ending = "Двор снова наш! Только не раскачивайся сильно, я ещё гайки докручиваю."
 particle_texture = ExtResource("particle_texture")
 id = "district"
 display_name = "Район"
 color = Color(0.48, 0.53, 0.58, 1)
-levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l6"), ExtResource("l7")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l6"), ExtResource("cove"), ExtResource("ridge"), ExtResource("l7")])

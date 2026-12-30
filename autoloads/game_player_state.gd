@@ -16,15 +16,23 @@ var selected_level_id: String = ""
 var learning_language: String = Constants.DEFAULT_LEARNING_LANGUAGE
 var _language_profiles: Dictionary = {}
 var _initialized: bool = false
+var _forge_picker: QuestionPicker
+var _forge_question: QuestionPicker.Result
+var _forge_id: String
+var _forge_hits: int
 
 # --- Lifecycle ---
 
 func _ready() -> void:
-	SB.item_purchase_requested.connect(_on_item_purchase_requested)
+	SB.first_landing_requested.connect(_on_first_landing_requested)
+	SB.ship_upgrade_requested.connect(_on_ship_upgrade_requested)
+	SB.recipe_requested.connect(_on_recipe_requested)
+	SB.craft_requested.connect(_on_craft_requested)
+	SB.forge_answer.connect(_on_forge_answer)
+	SB.forge_cancelled.connect(_on_forge_cancelled)
 	SB.item_equip_requested.connect(_on_item_equip_requested)
 	SB.item_unequip_requested.connect(_on_item_unequip_requested)
 	SB.skill_equip_requested.connect(_on_skill_equip_requested)
-	SB.skill_purchase_requested.connect(_on_skill_purchase_requested)
 	SB.execute_dev_console_command.connect(_on_execute_dev_console_command)
 	SB.learning_progress_completed.connect(_on_learning_progress_completed)
 	SB.save_export_requested.connect(_on_save_export_requested)
@@ -34,6 +42,30 @@ func _ready() -> void:
 	SB.learning_language_requested.connect(_on_learning_language_requested)
 
 # --- Handlers ---
+
+func _on_first_landing_requested() -> void:
+	if not campaign.first_landing or _loadout_locked() or not ready_to_land():
+		return
+	campaign.first_landing = false
+	_commit()
+
+
+func _on_ship_upgrade_requested(level: int) -> void:
+	if _loadout_locked() or campaign.first_landing or level != campaign.ship_level or level >= 2:
+		return
+	if campaign.level_state("forest_nouns") < Constants.LevelState.COMPLETED:
+		SB.ship_upgrade_result.emit("Освободи торговца на Лесной тропинке. У него есть доски.")
+		return
+	if level == 1:
+		if player.money < CampaignData.REFIT_PRICE:
+			SB.ship_upgrade_result.emit("Не хватает %d монет. Победи монстров и возвращайся." % (CampaignData.REFIT_PRICE - player.money))
+			return
+		player.money -= CampaignData.REFIT_PRICE
+	campaign.ship_level += 1
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
+	_commit()
+	SB.ship_upgrade_result.emit("Пробоина заделана! Торговца найдёшь за левой дверью." if level == 0 else
+		"Кузница готова! Кузнец уже за правой дверью." if campaign.aboard(true) else "Кузница готова. Теперь нужно освободить кузнеца.")
 
 func _on_learning_language_requested(language_id: String) -> void:
 	if language_id == learning_language:
@@ -76,20 +108,24 @@ func _on_learning_progress_completed(progress: Dictionary) -> void:
 	_commit()
 
 
-func _on_item_purchase_requested(id: String, slot_id: String) -> void:
-	var item: ItemData = DR.item_by_id(id)
-	if _loadout_locked() or item == null:
+func _on_recipe_requested(id: String) -> void:
+	var zone: ZoneData = campaign.zone_for_level(campaign.last_level_id)
+	if zone == null or Crafting.zone_id(id) != zone.id or not campaign.is_zone_available(zone) or _loadout_locked():
 		return
-	if not CampaignBalance.can_purchase(player.money, item.price, campaign.is_content_unlocked(item), campaign.owned_item_ids.has(id)):
+	if id not in Crafting.SKILLS[zone.id] and id not in Crafting.ITEMS[zone.id]:
 		return
-	var slot: EquipmentSlotData = player.equipment_slot(slot_id)
-	if slot == null or slot.kind != item.slot or not campaign.is_content_unlocked(item):
+	var content: BaseGameData = recipe_content(id)
+	if id in campaign.recipes or Crafting.owned(content, campaign):
 		return
-	player.money = CampaignBalance.money_after_purchase(player.money, item.price)
-	campaign.owned_item_ids.append(id)
-	slot.item_id = id
+	var cost: int = Crafting.price(content)
+	if player.money < cost:
+		SB.workshop_result.emit("Не хватает монет. Победи монстров.")
+		return
+	player.money -= cost
+	campaign.recipes.append(id)
 	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
-	_commit(true)
+	_commit()
+	SB.workshop_result.emit("Рецепт куплен. Загляни в кузницу.")
 
 
 func _on_item_equip_requested(id: String, slot_id: String) -> void:
@@ -129,20 +165,59 @@ func _on_skill_equip_requested(slot_id: String, id: String) -> void:
 	_commit()
 
 
-func _on_skill_purchase_requested(id: String, slot_id: String) -> void:
-	var skill: SkillData = DR.skill_by_id(id)
-	if _loadout_locked() or skill == null:
+func _on_craft_requested(id: String) -> void:
+	if _forge_picker != null or _loadout_locked():
 		return
-	if not CampaignBalance.can_purchase(player.money, skill.price, campaign.is_content_unlocked(skill), campaign.owned_skill_ids.has(id)):
+	var content: BaseGameData = recipe_content(id)
+	if content == null or not can_forge(content):
 		return
-	var slot: SkillSlotData = player.skill_slot(slot_id)
-	if slot == null:
+	var costs: Dictionary[String, int] = Crafting.cost(content, next_rank(content))
+	for key: String in costs:
+		if campaign.stock.get(key, 0) < costs[key]:
+			SB.workshop_result.emit("Нужны материалы. Победи монстров.")
+			return
+	var source: CampaignLevelData = campaign.level_by_id(campaign.last_level_id)
+	_forge_picker = QuestionPicker.new(campaign.learning_questions(source), player.learning_snapshot(), true)
+	_forge_question = _forge_picker.get_next_question()
+	_forge_hits = 0
+	_forge_id = id
+	SB.forge_question.emit(_forge_question, _forge_hits, false)
+
+
+func _on_forge_cancelled() -> void:
+	_forge_picker = null
+	_forge_question = null
+	_forge_id = ""
+
+
+func _on_forge_answer(slot: int) -> void:
+	if _forge_picker == null or _loadout_locked() or slot < 0 or slot >= _forge_question.options.size():
 		return
-	player.money = CampaignBalance.money_after_purchase(player.money, skill.price)
-	campaign.owned_skill_ids.append(id)
-	slot.skill = skill
+	var correct: bool = slot == _forge_question.correct_slot
+	_forge_picker.record_answer(correct)
+	player.set_learning_progress(_forge_picker.get_progress())
+	_forge_hits += int(correct)
+	if _forge_hits < Crafting.REQUIRED_HITS:
+		_forge_question = _forge_picker.get_next_question()
+		_commit()
+		SB.forge_question.emit(_forge_question, _forge_hits, not correct)
+		return
+	var id: String = _forge_id
+	var content: BaseGameData = recipe_content(id)
+	_on_forge_cancelled()
+	var rank: int = next_rank(content)
+	var costs: Dictionary[String, int] = Crafting.cost(content, rank)
+	for key: String in costs:
+		campaign.stock[key] -= costs[key]
+	if rank > 0:
+		player.forge_ranks[id] = rank
+	elif content is ItemData:
+		campaign.owned_item_ids.append(id)
+	else:
+		campaign.owned_skill_ids.append(id)
 	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
 	_commit(true)
+	SB.workshop_result.emit("Новый ранг: " + Crafting.RANKS[rank] if rank > 0 else "Готово! Выбери в снаряжении.")
 
 
 func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> void:
@@ -165,6 +240,7 @@ func _on_execute_dev_console_command(command: Constants.DevConsoleCommand) -> vo
 			data.campaign.owned_item_ids = fresh.campaign.owned_item_ids
 			data.campaign.owned_skill_ids = fresh.campaign.owned_skill_ids
 			data.player.equipment_slots = fresh.player.equipment_slots
+			data.player.forge_ranks = {}
 			data.player.skill_slots = fresh.player.skill_slots
 		Constants.DevConsoleCommand.REVEAL_CODEX:
 			data.campaign.encountered_enemy_ids = DR.enemy_ids()
@@ -221,6 +297,15 @@ func _on_save_import_requested(data: Dictionary) -> void:
 
 # --- Public ---
 
+func ready_to_land() -> bool:
+	for id: String in Crafting.STARTERS:
+		if not player.is_skill_equipped(id):
+			return false
+	return true
+
+func recipe_content(id: String) -> BaseGameData:
+	return DR.data.items.get(id, DR.data.skills.get(id))
+
 func initialize() -> void:
 	if _initialized:
 		return
@@ -240,7 +325,18 @@ func serialize() -> Dictionary:
 		"player": player.serialize(), "campaign": campaign.serialize(), "language_profiles": _language_profiles.duplicate(true)}
 
 
+func next_rank(content: BaseGameData) -> int:
+	return player.forge_ranks.get(content.id, 0) + 1 if Crafting.owned(content, campaign) else 0
+
+
+func can_forge(content: BaseGameData) -> bool:
+	if Crafting.owned(content, campaign):
+		return Crafting.upgradable(content) and next_rank(content) <= Crafting.MAX_RANK
+	return content.id in campaign.recipes
+
+
 func restore(data: Dictionary) -> void:
+	_on_forge_cancelled()
 	_restore_profile(data)
 
 
@@ -302,11 +398,13 @@ func complete_battle(battle: BattleLevel, level_id: String, skill_uses: Dictiona
 		return false
 	claim_enemy_money(battle, level_id)
 	battle.reward.claimed = true
+	var zone: ZoneData = campaign.zone_for_level(level_id)
+	var keys: Array[String] = Crafting.materials(Crafting.region(zone.id))
+	campaign.stock[keys[0]] = mini(Constants.MAX_PROGRESSION_COUNTER, campaign.stock.get(keys[0], 0) + battle.ore_found)
 	if battle.state == Constants.BattleState.VICTORY:
+		campaign.stock[keys[1]] = mini(Constants.MAX_PROGRESSION_COUNTER, campaign.stock.get(keys[1], 0) + 1)
 		_apply_equipment_experience()
 		_apply_skill_experience(skill_uses)
-		if battle.reward.rating == Constants.LevelState.GOLD and level_id != CampaignData.LIBRARY_KEEPER_ID:
-			campaign.unlock_reward(level.reward)
 	campaign.record_level_result(level_id, battle.reward.rating)
 	if battle.state == Constants.BattleState.VICTORY and level_id == CampaignData.LIBRARY_KEEPER_ID:
 		campaign.finish_library_cycle(player.question_progress, DR.data.items, DR.data.skills)

@@ -1,5 +1,11 @@
 class_name WorldMap extends BaseLevel
 
+# --- Constants ---
+
+const WORKSHOP: PackedScene = preload("res://components/ui/ui_workshop.tscn")
+const FORGE: PackedScene = preload("res://components/ui/ui_forge.tscn")
+const DIALOGUE: PackedScene = preload("res://components/ui/dialogue_panel/ui_dialogue_panel.tscn")
+
 # --- Exports ---
 
 @export var music: AudioStream
@@ -11,292 +17,329 @@ class_name WorldMap extends BaseLevel
 @onready var map_canvas: MapCanvas = %MapWorld
 @onready var map_ui: MapUI = %UI
 @onready var camera: MapCamera = %MapCamera
-@onready var panda_anchor: MapPanda = %PandaAnchor
+@onready var ship: ChartShip = %ChartShip
+@onready var sea: TextureRect = %Sea
+@onready var walk: IslandWalk = %IslandWalk
 
 # --- State ---
 
-var _points: Array[MapPointData] = []
-var _route_points: Array[Vector2] = []
-var _point_route_indices: Array[int] = []
-var _route_indices: Array[int] = []
 var _selected: CampaignLevelData
-var _at_index: int = 0
-var _travelling: bool = false
 var _leaving: bool = false
-var _revealing_island: bool = false
+var _sailing: bool = false
+var _boarding: bool = false
+var _campaign: CampaignData
+var _destination: MapIsland
+var _moored: MapIsland
 
 # --- Lifecycle ---
-
 
 func _ready() -> void:
 	super._ready()
 	AM.play_music(music)
 	PD.ensure_library()
 	SB.level_requested.connect(_on_level_requested)
-	SB.zone_reveal_requested.connect(_on_zone_reveal_requested)
 	SB.player_changed.connect(_on_player_changed)
 	SB.shop_requested.connect(_on_map_dialog_requested.bind(shop_scene))
+	walk.camp_requested.connect(_on_camp_route)
 	SB.loadout_requested.connect(_on_map_dialog_requested.bind(shop_scene, {"tab": 1}))
-	map_ui.shop_requested.connect(SB.shop_requested.emit)
+	map_ui.shop_requested.connect(_on_camp_route)
 	map_ui.codex_requested.connect(_on_map_dialog_requested.bind(codex_scene))
-	map_ui.level_preview_closed.connect(_on_selection_dismissed)
+	map_ui.level_preview_closed.connect(_clear_selection)
 	map_ui.level_play_requested.connect(_on_level_play_requested)
-	map_ui.zoom_requested.connect(camera.step_zoom)
-	camera.tapped.connect(_on_map_tapped)
-	camera.browsing_started.connect(_on_selection_dismissed)
-	camera.zoom_availability_changed.connect(map_ui.set_zoom_availability)
-	map_canvas.level_selected.connect(_on_level_selected)
-	panda_anchor.arrived.connect(_on_panda_arrived)
-	panda_anchor.stepped.connect(_on_panda_stepped)
-	panda_anchor.landed.connect(_on_panda_landed)
-	_refresh_companion()
+	sea.hide()
+	map_canvas.hide()
+	map_ui.land.pressed.connect(_on_land_pressed)
+	map_ui.quest.pressed.connect(_on_story)
+	map_ui.compass.destination.connect(walk.navigate)
+	walk.position_updated.connect(map_ui.compass.track)
+	walk.workshop_requested.connect(_on_workshop_requested)
+	walk.greeting_changed.connect(map_ui.show_greeting)
+	map_ui.interact.pressed.connect(walk.interact)
+	walk.encounter_requested.connect(_on_encounter_requested)
+	walk.ambushed.connect(_on_ambushed)
+	walk.boarding_requested.connect(_on_boarding_requested)
+	walk.action_changed.connect(map_ui.set_interaction)
+	walk.stepped.connect(_on_panda_stepped)
 	map_canvas.refresh()
-	_rebuild_route()
-	if _points.is_empty():
-		return
-	_place_at_saved_level()
-	PD.visit_level(_points[_at_index].level.id)
-	camera.snap_to_target()
-	PD.request_next_zone_reveal()
+	_restore_island()
 
 
 func _exit_tree() -> void:
 	AM.stop_sfx(Constants.Sfx.FOOTSTEP)
-	AM.stop_sfx(Constants.Sfx.LANDING)
 	super._exit_tree()
 
 
 func _input(event: InputEvent) -> void:
-	if _revealing_island:
+	if _boarding:
 		get_viewport().set_input_as_handled()
+	elif _sailing and not dialog_manager.is_open and not _leaving:
+		if event is InputEventMouseMotion:
+			var hovered: MapIsland = map_canvas.island_at(event.position)
+			_inspect(hovered if hovered != null else _moored)
+		elif (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed) \
+				or (event is InputEventScreenTouch and event.pressed):
+			var island: MapIsland = map_canvas.island_at(event.position)
+			if island != null:
+				_voyage(island)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _sailing or _boarding or dialog_manager.is_open or _leaving:
 		return
-	if dialog_manager.is_open or _leaving:
-		camera.cancel_input()
-		return
-	if event is InputEventMouse or event is InputEventGesture \
-			or event is InputEventScreenTouch or event is InputEventScreenDrag:
-		camera.handle_input(event, map_ui.contains_pointer(event.position))
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if map_ui.compass.expanded:
+			map_ui.compass.expand(false)
+		elif map_ui.is_level_preview_visible():
+			_clear_selection()
+		else:
+			walk.tap(event.position)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
+		if not map_ui.is_level_preview_visible():
+			walk.interact()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if _leaving:
+	if _leaving or _boarding:
 		return
-	if _revealing_island:
-		get_viewport().set_input_as_handled()
-		return
-	if event.is_action_pressed("ui_cancel") and not event.is_echo() and map_ui.is_level_preview_visible() and not dialog_manager.is_open:
-		get_viewport().set_input_as_handled()
-		_clear_selection()
-		return
+	if event.is_action_pressed("ui_cancel") and not event.is_echo() and not dialog_manager.is_open:
+		if map_ui.compass.expanded:
+			map_ui.compass.expand(false)
+			get_viewport().set_input_as_handled()
+			return
+		if map_ui.is_level_preview_visible():
+			get_viewport().set_input_as_handled()
+			_clear_selection()
+			return
+		if _sailing:
+			get_viewport().set_input_as_handled()
+			_inspect(_moored)
+			return
 	super._unhandled_key_input(event)
-
 
 # --- Handlers ---
 
-func _on_zone_reveal_requested(zone: ZoneData) -> void:
-	if _revealing_island or _leaving or dialog_manager.is_open:
+func _on_camp_route() -> void:
+	if _sailing or _boarding or _leaving or dialog_manager.is_open:
 		return
-	_revealing_island = true
-	camera.cancel_input()
 	_clear_selection()
+	map_ui.compass.expand(false)
+	walk.approach_camp()
+
+
+func _on_workshop_requested(forge: bool) -> void:
+	if PD.campaign.aboard(forge):
+		_on_camp_route()
+		return
+	if not walk.scenery.artisan_visible(forge):
+		walk.visit(2 if forge else 0)
+		return
+	_on_map_dialog_requested(FORGE if forge else WORKSHOP, {"zone": walk.zone})
+
+
+func _on_land_pressed() -> void:
+	if not _sailing or _boarding or _destination != _moored:
+		return
+	if _moored.zone == walk.zone:
+		_set_sailing(false)
+	else:
+		_enter(_moored.zone, _moored.zone.levels[0], true)
+
+
+func _on_boarding_requested() -> void:
+	if _sailing or _boarding or _leaving or dialog_manager.is_open or walk.location.distance_to(IslandScenery.PORT) >= IslandWalk.REACH:
+		return
+	_on_map_dialog_requested(shop_scene)
+
+
+func _open_chart() -> void:
+	if PD.campaign.ship_level == 0 or PD.campaign.first_landing:
+		return
+	_boarding = true
 	map_ui.set_cinematic_active(true)
-	var original_position: Vector2 = camera.global_position
-	var original_zoom: Vector2 = camera.zoom
-	var island: MapIsland = map_canvas.island_for_zone(zone.id)
-	await camera.frame_island(island.get_global_rect())
-	await island.reveal()
-	SB.zone_reveal_completed.emit(zone.id)
-	await get_tree().create_timer(0.55, false).timeout
-	await camera.move_view(original_position, original_zoom)
-	_revealing_island = false
+	await walk.board()
+	_set_sailing(true)
+	_moored = map_canvas.island_for_zone(walk.zone.id)
+	ship.position = map_canvas.harbor(_moored)
+	for id: String in PD.campaign.pending_zone_reveal_ids.duplicate():
+		var island: MapIsland = map_canvas.island_for_zone(id)
+		await island.reveal()
+		SB.zone_reveal_completed.emit(id)
+	_boarding = false
 	map_ui.set_cinematic_active(false)
-	PD.request_next_zone_reveal()
+	map_ui.set_navigation(walk.zone, true)
+	_inspect(_moored)
 
 
-func _on_selection_dismissed() -> void:
-	_clear_selection()
+func _voyage(island: MapIsland) -> void:
+	_inspect(island)
+	if island == _moored or not PD.campaign.is_zone_available(island.zone):
+		return
+	_boarding = true
+	map_ui.set_cinematic_active(true)
+	AM.play_ui_sfx(Constants.Sfx.CONFIRM)
+	await ship.sail(map_canvas.course(_moored, island))
+	_moored = island
+	_boarding = false
+	map_ui.set_cinematic_active(false)
+	AM.play_ui_sfx(Constants.Sfx.LANDING)
+	_inspect(island)
+
+
+func _on_story() -> void:
+	if _boarding or _sailing or dialog_manager.is_open:
+		return
+	var zone: ZoneData = walk.zone
+	var lines: Array[DialoguePanel.Line] = []
+	if PD.campaign.is_zone_completed(zone):
+		lines.append(DialoguePanel.Line.new(zone.guide_name, zone.ending, zone.guide))
+		var index: int = PD.campaign.zones.find(zone)
+		if index >= 0:
+			var destination: ZoneData = PD.campaign.zones[index + 1] if index + 1 < PD.campaign.zones.size() else PD.campaign.library_zone
+			if destination != null:
+				var chart: MapIsland = map_canvas.island_for_zone(destination.id)
+				lines.append(DialoguePanel.Line.new("Панда", "У босса была карта! Координаты: %s. Корабль ждёт у причала." % chart.chart_title()))
+	else:
+		lines.append(DialoguePanel.Line.new(zone.guide_name, zone.opening, zone.guide))
+		lines.append(DialoguePanel.Line.new("Панда", "Я помогу! Где их искать?"))
+		lines.append(DialoguePanel.Line.new(zone.guide_name, zone.request, zone.guide))
+	map_ui.compass.expand(false)
+	map_ui.set_cinematic_active(true)
+	var guide_head: Vector2 = walk.meet_guide()
+	await _on_map_dialog_requested(DIALOGUE, {"lines": lines, "guide_head": guide_head, "panda_head": walk.panda_head()})
+	walk.guide.hide()
+	map_ui.set_cinematic_active(false)
+
+
+func _on_ambushed(level: CampaignLevelData) -> void:
+	_selected = level
+	_on_level_requested(level.id)
 
 
 func _on_level_play_requested(id: String) -> void:
-	if _revealing_island or _travelling or _selected == null or _selected.id != id or dialog_manager.is_open or _leaving:
-		return
-	SB.level_requested.emit(id)
+	if _selected != null and _selected.id == id:
+		SB.level_requested.emit(id)
 
 
 func _on_player_changed() -> void:
-	if is_inside_tree():
-		_refresh()
+	if not is_inside_tree():
+		return
+	_refresh_companion()
+	if map_canvas.refresh() or _campaign != PD.campaign or not PD.campaign.is_zone_available(walk.zone):
+		_restore_island()
 
 
 func _on_map_dialog_requested(scene: PackedScene, data: Dictionary = {}) -> void:
-	if _revealing_island or _leaving or _quitting or dialog_manager.is_open:
+	if _boarding or _leaving or _quitting or dialog_manager.is_open:
 		return
 	_clear_selection()
 	camera.cancel_input()
-	await open_modal(scene, data)
+	walk.stop()
+	var result: Dictionary = await open_modal(scene, data)
+	while result.has("workshop") and not _quitting:
+		var smith: bool = result.workshop == PandaCamp.Station.SMITH
+		await open_modal(FORGE if smith else WORKSHOP, {"zone": walk.zone})
+		result = await open_modal(shop_scene, {"location": result.location})
+	if scene == shop_scene and not _quitting:
+		walk.scenery.refresh_ship(PD.campaign)
+		map_ui.set_navigation(walk.zone, false)
+		if result.get("sail", false):
+			_open_chart()
 
 
-
-func _on_map_tapped(point: Vector2) -> void:
-	var level: CampaignLevelData = map_canvas.level_at(point)
-	if level != null:
-		_on_level_selected(level.id)
+func _on_encounter_requested(level: CampaignLevelData) -> void:
+	if _leaving or dialog_manager.is_open:
 		return
-	var zone: ZoneData = map_canvas.zone_at(point)
-	if zone != null and not PD.campaign.is_zone_available(zone):
-		_show_zone_gate(zone)
-		return
-	_clear_selection()
-
-
-func _on_level_selected(id: String) -> void:
-	if _revealing_island or _leaving or dialog_manager.is_open:
-		return
-	var to: int = _point_index(id)
-	if to < 0:
-		return
-	var destination: CampaignLevelData = _points[to].level
-	_clear_selection()
-	var zone: ZoneData = PD.campaign.zone_for_level(id)
-	if not PD.campaign.is_zone_available(zone):
-		_show_zone_gate(zone)
-		return
-	_selected = destination
-	map_canvas.set_selected(destination)
-	# Locked lessons can explain their prerequisite, but never move the panda.
-	if not PD.campaign.is_level_unlocked(id):
-		_show_card()
-		return
-	var path: Array[Vector2] = _path_to(to)
-	camera.cancel_pointer()
-	camera.arrive_to_point(map_canvas.get_global_transform() * _points[to].position + camera.follow_target_offset)
-	_travelling = true
-	panda_anchor.travel(path)
-
-
-func _on_panda_arrived() -> void:
-	_at_index = _point_route_indices.find(_route_indices.back())
-	_travelling = false
-	PD.visit_level(_points[_at_index].level.id)
-	PD.select_level(_points[_at_index].level.id)
-	if _selected == _points[_at_index].level:
-		_show_card()
+	if PD.campaign.is_level_unlocked(level.id):
+		PD.select_level(level.id)
+	walk.set_process(false)
+	_selected = level
+	map_ui.show_level_preview(level)
+	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
 
 
 func _on_panda_stepped() -> void:
 	AM.play_movement_sfx(Constants.Sfx.FOOTSTEP)
 
 
-func _on_panda_landed() -> void:
-	AM.play_movement_sfx(Constants.Sfx.LANDING)
-
-
 func _on_level_requested(id: String) -> void:
-	if _revealing_island or _leaving or _travelling or dialog_manager.is_open:
+	if _leaving or dialog_manager.is_open or _selected == null or _selected.id != id:
 		return
 	if not PD.select_level(id):
 		return
 	_leaving = true
-	camera.cancel_input()
 	_clear_selection()
 	open_battle()
 
 # --- Public ---
 
 func open_modal(scene: PackedScene, data: Dictionary = {}) -> Dictionary:
-	if _revealing_island:
+	if _boarding:
 		return {}
 	return await super.open_modal(scene, data)
 
 # --- Private ---
 
-func _rebuild_route() -> void:
-	_points = map_canvas.points
-	_route_points.clear()
-	_point_route_indices.clear()
-	for point: MapPointData in _points:
-		_point_route_indices.append(_route_points.size())
-		_route_points.append(point.position)
-		_route_points.append_array(point.route_to_next)
+func _restore_island() -> void:
+	var level: CampaignLevelData = PD.campaign.level_by_id(PD.campaign.last_level_id)
+	if level == null or not PD.campaign.is_level_unlocked(level.id):
+		level = map_canvas.points[0].level
+	_enter(PD.campaign.zone_for_level(level.id), level, false)
 
 
-func _place_at_saved_level() -> void:
-	var id: String = PD.campaign.last_level_id
-	var index: int = _point_index(id)
-	_at_index = index if index >= 0 and PD.campaign.is_level_unlocked(id) else 0
-	panda_anchor.place(_points[_at_index].position)
-
-
-func _point_index(id: String) -> int:
-	for index: int in _points.size():
-		if _points[index].level.id == id:
-			return index
-	return -1
-
-
-func _path_to(to: int) -> Array[Vector2]:
-	var path: Array[Vector2] = []
-	var target: int = _point_route_indices[to]
-	var from: int = _point_route_indices[_at_index]
-	var segment_start: int = from
-	if _travelling:
-		# Stay on the current edge, choosing its endpoint in the new direction.
-		# Never search for a nearby button or cut across the authored route.
-		var first: int = _route_indices[panda_anchor.current_segment]
-		var second: int = _route_indices[panda_anchor.current_segment + 1]
-		from = mini(first, second) if target <= mini(first, second) else maxi(first, second)
-		segment_start = second if from == first else first
-		path.append(_route_points[from])
-	_route_indices = [segment_start]
-	if _travelling:
-		_route_indices.append(from)
-	var step: int = 1 if target > from else -1
-	for index: int in range(from + step, target + step, step):
-		path.append(_route_points[index])
-		_route_indices.append(index)
-	if path.is_empty():
-		path.append(_route_points[target])
-		_route_indices.append(target)
-	return path
-
-
-func _show_card() -> void:
-	if _selected == null or _leaving or dialog_manager.is_open:
+func _enter(zone: ZoneData, level: CampaignLevelData, landed: bool) -> void:
+	_campaign = PD.campaign
+	var arriving: bool = zone.id not in _campaign.visited_zone_ids
+	var island: MapIsland = map_canvas.island_for_zone(zone.id)
+	walk.enter(island, PD.campaign, level, landed or _campaign.first_landing)
+	var boss: CampaignLevelData = zone.levels.back()
+	map_ui.compass.configure(walk.scenery.grid, walk.camera_rig.rotation.y, walk.points, zone, _campaign)
+	_set_sailing(false)
+	_refresh_companion()
+	if _campaign.first_landing:
+		_begin_journey.call_deferred(level)
 		return
-	var zone: ZoneData = PD.campaign.zone_for_level(_selected.id)
-	if not PD.campaign.is_zone_available(zone):
-		_show_zone_gate(zone)
-		return
-	map_ui.show_level_preview(_selected)
-	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
+	PD.visit_level(level.id)
+	if arriving or (level == boss and _campaign.is_zone_completed(zone) and not _campaign.pending_zone_reveal_ids.is_empty()):
+		_on_story.call_deferred()
+	Log.log_info("WorldMap", "Island: " + zone.id)
 
 
-func _show_zone_gate(zone: ZoneData) -> void:
-	if _leaving or dialog_manager.is_open:
+func _begin_journey(level: CampaignLevelData) -> void:
+	if _quitting or not PD.campaign.first_landing:
 		return
+	await _on_map_dialog_requested(shop_scene)
+	if not _quitting and not PD.campaign.first_landing:
+		PD.visit_level(level.id)
+		_on_story.call_deferred()
+
+
+func _set_sailing(value: bool) -> void:
+	_destination = null
+	_sailing = value
+	camera.cancel_input()
+	sea.visible = value
+	map_canvas.visible = value
+	walk.visible = not value
+	map_ui.set_navigation(walk.zone, value)
 	_clear_selection()
-	map_ui.show_zone_gate(zone)
-	AM.play_ui_sfx(Constants.Sfx.MENU_OPEN)
+	if _boarding:
+		map_ui.set_cinematic_active(true)
+
+
+func _inspect(island: MapIsland) -> void:
+	_destination = island
+	map_ui.inspect_island(island.zone, island == _moored)
 
 
 func _clear_selection() -> void:
 	_selected = null
 	if map_ui.is_level_preview_visible():
 		AM.play_ui_sfx(Constants.Sfx.MENU_CLOSE)
-	map_ui.hide_level_preview()
-	map_canvas.set_selected(null)
+		map_ui.hide_level_preview()
+	walk.set_process(not _leaving and not _sailing)
 
 
 func _refresh_companion() -> void:
 	var slot: SkillSlotData = PD.player.skill_slot("pet")
-	panda_anchor.set_companion(slot.skill.pet if slot != null and slot.skill != null else null)
-
-
-func _refresh() -> void:
-	_refresh_companion()
-	if map_canvas.refresh():
-		_clear_selection()
-		_rebuild_route()
-		_travelling = false
-		_place_at_saved_level()
-		camera.snap_to_target()
+	var pet: PetData = slot.skill.pet if slot != null and slot.skill != null else null
+	walk.walker.set_companion(pet)

@@ -4,8 +4,15 @@
 [ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/campaign/time_library_keeper.tres" id="keeper"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/demon_zoo/form_1.png" id="guide"]
+
 [resource]
 script = ExtResource("zone")
+guide = ExtResource("guide")
+guide_name = "Читатель Безвременья"
+opening = "Мы уже встречались завтра. Часы идут назад, и книги забывают последние страницы."
+request = "Останови трёх стражей у воды, потом найди Хранителя на севере. Он знает, как вернуть книгам концовки."
+ending = "Стрелки пошли вперёд. До следующей встречи вчера!"
 id = "time_library"
 display_name = "Разрушенная библиотека времени"
 levels = Array[ExtResource("level")]([ExtResource("keeper")])

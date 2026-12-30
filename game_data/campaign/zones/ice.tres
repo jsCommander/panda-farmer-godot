@@ -10,10 +10,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/ice_boss.tres" id="boss"]
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/ice/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ice_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Тюлень Ласт"
+opening = "Я вынырнул за полотенцем, а мою прорубь уже запечатали. Подо льдом осталась вся команда!"
+request = "Три морозильщика сторожат лёд у берега. Победи их и выключи машину их босса на севере."
+ending = "Все выбрались! Полотенце, правда, теперь придётся делить на семерых."
 particle_texture = ExtResource("particle_texture")
 id = "ice"
 display_name = "Курорт «Дубак»"
 color = Color(0.39, 0.78, 0.94, 1)
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

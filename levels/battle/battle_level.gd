@@ -14,6 +14,7 @@ const ICE_ICON: Texture2D = preload("res://assets/images/icons/skills/ice.png")
 const IMPACT_PARTICLE: Texture2D = preload("res://assets/images/effects/particles/impact.png")
 const THORN_PARTICLE: Texture2D = preload("res://assets/images/effects/particles/thorn.png")
 const CHAIN_LINK: PackedScene = preload("res://components/effects/particles/link_particles.tscn")
+const RESONANCE_PULSE: PackedScene = preload("res://components/effects/particles/pulse_particles.tscn")
 const FORM_FORMATION: Array[Vector2] = [Vector2(830, 630), Vector2(830, 1000),
 	Vector2(1070, 630), Vector2(1070, 1000), Vector2(1540, 950), Vector2(1540, 950)]
 
@@ -52,6 +53,7 @@ var turns: int = 0
 var action_id: int = 0
 var correct_answers: int = 0
 var enemy_money_earned: int = 0
+var ore_found: int = 0
 var enemy_money_claimed: int = 0
 var reward: BattleReward
 var _combat: BattleSimulationState
@@ -285,9 +287,8 @@ func _start_attempt() -> void:
 	var battle_slots: Array[SkillSlotData] = []
 	for slot: SkillSlotData in _skill_slots:
 		var battle_slot: SkillSlotData = slot.duplicate()
-		if slot.skill != null and (slot.skill.can_upgrade or slot.skill.has_pet()):
-			var level: int = PD.player.skill_level(slot.skill)
-			battle_slot.skill = slot.skill.at_level(level)
+		if slot.skill != null:
+			battle_slot.skill = PD.player.combat_skill(slot.skill, DR.data.items)
 			if _in_library:
 				battle_slot.skill = PD.campaign.scale_library_pet(battle_slot.skill)
 		battle_slots.append(battle_slot)
@@ -364,6 +365,7 @@ func _reset_attempt() -> void:
 	action_id = 0
 	correct_answers = 0
 	enemy_money_earned = 0
+	ore_found = 0
 	enemy_money_claimed = 0
 	reward = null
 	_skill_slot = -1
@@ -401,6 +403,8 @@ func _begin_result(result: BattleSimulationResult) -> void:
 				_skill_uses[used.skill.id] = _skill_uses.get(used.skill.id, 0) + 1
 		elif event is BattleSimulationResult.ActorDefeated:
 			var defeated: BattleSimulationResult.ActorDefeated = event as BattleSimulationResult.ActorDefeated
+			if defeated.enemy_source != null:
+				ore_found += 1
 			if defeated.enemy_source != null and not _in_library:
 				enemy_money_earned += defeated.enemy_source.money_reward
 
@@ -424,14 +428,13 @@ func _complete_turn_when_ready() -> void:
 		Log.log_info(name, "Battle finished: %s" % Constants.BattleState.find_key(state))
 		if state == Constants.BattleState.DEFEAT:
 			AM.play_battle_sfx(Constants.Sfx.INCORRECT)
-		# Capture prior reward visibility before the campaign records this result.
 		var data: Dictionary = BattleText.result(self, PD.campaign, level_id)
 		if record_rewards and state == Constants.BattleState.VICTORY:
 			var before: Dictionary[BaseGameData, int] = _experience_snapshot()
 			var completed: bool = PD.complete_battle(self, level_id, _skill_uses)
 			data["experience_gains"] = _experience_gains(before)
 			_library_rewound = completed and level_id == CampaignData.LIBRARY_KEEPER_ID
-		elif record_rewards and not _in_library:
+		elif record_rewards:
 			PD.complete_battle(self, level_id)
 		if _library_rewound:
 			await _play_keeper_rewind()
@@ -446,6 +449,7 @@ func _finish_playback() -> void:
 	match _combat.outcome:
 		Constants.BattleOutcome.VICTORY:
 			state = Constants.BattleState.VICTORY
+			enemy_money_earned += level_data.battle.victory_coins
 		Constants.BattleOutcome.DEFEAT:
 			state = Constants.BattleState.DEFEAT
 		_:
@@ -511,6 +515,18 @@ func _present_result(result: BattleSimulationResult) -> void:
 				await _wait_for_escapes()
 				if run_id != battle_id or _leaving:
 					return
+				var phase: BattleWaveData = waves[(event as BattleSimulationResult.WaveStarted).wave_index]
+				if not phase.boss_line.is_empty():
+					var boss: EnemyData = phase.boss()
+					var portrait: Texture2D = boss.texture
+					if level_id == CampaignData.LIBRARY_KEEPER_ID:
+						portrait = KEEPER_SMUG if phase == waves[1] else KEEPER_FIERCE
+					await open_modal(DIALOGUE_PANEL, {"lines": [
+						DialoguePanel.Line.new(boss.display_name.get_slice(" · ", 0), phase.boss_line, portrait),
+						DialoguePanel.Line.new("Панда", phase.panda_reply),
+					]})
+					if run_id != battle_id or _leaving or _quitting:
+						return
 			_present_event(event)
 			if event is BattleSimulationResult.ActionBlocked:
 				await get_tree().create_timer(Constants.IMPACT_DURATION, false).timeout
@@ -605,6 +621,8 @@ func _present_skill_particles(used: BattleSimulationResult.SkillUsed, impact: bo
 			var outward: Vector2 = target + (target - source)
 			_show_particles(skill.hit_scene, skill.hit_texture, target, outward)
 			_show_particles(skill.after_hit_scene, skill.after_hit_texture, target, outward)
+			if skill.resonance:
+				_show_particles(RESONANCE_PULSE, skill.hit_texture, target, outward, 0.0, 0.16)
 
 
 func _skill_particle_targets(used: BattleSimulationResult.SkillUsed) -> Array[int]:

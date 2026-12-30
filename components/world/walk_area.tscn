@@ -1,0 +1,87 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://components/world/walk_area.gd" id="area"]
+[ext_resource type="Script" path="res://components/ui/map/ui_compass.gd" id="compass"]
+[ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="panda"]
+[ext_resource type="Texture2D" path="res://assets/images/places/speech.png" id="bubble"]
+[ext_resource type="Theme" path="res://resources/workshop_theme.tres" id="theme"]
+
+[node name="WalkArea" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("area")
+
+[node name="View" type="SubViewportContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+mouse_filter = 2
+
+[node name="World" type="SubViewport" parent="View"]
+unique_name_in_owner = true
+own_world_3d = true
+size = Vector2i(1920,1080)
+gui_disable_input = true
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="View/World"]
+unique_name_in_owner = true
+rotation_degrees = Vector3(-34,0,0)
+fov = 43.0
+current = true
+
+[node name="Portrait" type="SubViewport" parent="View/World"]
+unique_name_in_owner = true
+size = Vector2i(832,544)
+disable_3d = true
+transparent_bg = true
+gui_disable_input = true
+render_target_update_mode = 2
+
+[node name="Panda" parent="View/World/Portrait" instance=ExtResource("panda")]
+unique_name_in_owner = true
+position = Vector2(416,483)
+scale = Vector2(1,1)
+
+[node name="Feet" type="Node3D" parent="View/World"]
+unique_name_in_owner = true
+
+[node name="Shadow" type="Sprite3D" parent="View/World/Feet"]
+unique_name_in_owner = true
+
+[node name="Hero" type="Sprite3D" parent="View/World/Feet"]
+unique_name_in_owner = true
+billboard = 1
+offset = Vector2(0,211)
+pixel_size = 0.0054
+render_priority = 4
+
+[node name="Bubble" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_right = 620
+offset_bottom = 209
+mouse_filter = 2
+texture = ExtResource("bubble")
+expand_mode = 1
+
+[node name="Line" type="Label" parent="Bubble"]
+unique_name_in_owner = true
+offset_left = 48
+offset_top = 8
+offset_right = 572
+offset_bottom = 167
+theme_type_variation = &"Speech"
+theme_override_font_sizes/font_size = 31
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Compass" type="Button" parent="."]
+unique_name_in_owner = true
+theme_type_variation = &"Ink"
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("compass")

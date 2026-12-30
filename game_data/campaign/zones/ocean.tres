@@ -11,10 +11,19 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/ocean/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/ocean_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("zone")
+guide = ExtResource("guide")
+guide_name = "Капитан Клешня"
+opening = "Отдай якорь! А, это твоя лапа. У нас пропали все якоря. К утру деревню унесёт в море."
+request = "Три сборщика дани тащат железо вдоль берегов. Перехвати их, а потом прижми их главаря у северной бухты."
+ending = "Якоря за бортом, дома на месте. Теперь можно спать без спасательного круга."
 particle_texture = ExtResource("particle_texture")
 id = "ocean"
 display_name = "Подводный мир"
 color = Color(0.25, 0.58, 0.66, 1)
-levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("l6")])

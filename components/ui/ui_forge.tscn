@@ -1,0 +1,624 @@
+[gd_scene format=3]
+[ext_resource type="ShaderMaterial" path="res://resources/reagent.tres" id="reagent"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/smithwall.png" id="smithwall"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/hearth.png" id="hearth"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/socket.png" id="socket"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/ore.png" id="ore"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/essence.png" id="essence"]
+[ext_resource type="Texture2D" path="res://assets/images/places/grump.png" id="grump"]
+[ext_resource type="Texture2D" path="res://assets/images/places/speech.png" id="speech"]
+[ext_resource type="Texture2D" path="res://assets/images/items/forge/hammer.png" id="hammer"]
+[ext_resource type="Texture2D" path="res://assets/images/effects/particles/arcane_spark.png" id="spark"]
+[ext_resource type="Theme" path="res://resources/workshop_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://components/ui/ui_forge.gd" id="forge"]
+[ext_resource type="PackedScene" path="res://components/world/walk_area.tscn" id="area"]
+[ext_resource type="Script" path="res://components/ui/ui_ingredient.gd" id="ingredient"]
+[ext_resource type="Script" path="res://components/ui/ui_forge_pattern.gd" id="pattern"]
+[ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="panda"]
+
+[ext_resource type="PackedScene" path="res://components/effects/embers.tscn" id="embers"]
+
+[node name="Forge" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("forge")
+
+[node name="Room" type="TextureRect" parent="."]
+modulate = Color(0.58, 0.52, 0.64, 1)
+mouse_filter = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("smithwall")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Area" parent="." instance=ExtResource("area")]
+unique_name_in_owner = true
+
+[node name="Exit" type="Button" parent="Area"]
+unique_name_in_owner = true
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 42
+offset_top = -139
+offset_right = 350
+offset_bottom = -34
+text = "Выйти"
+
+[node name="Stage" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Panda" parent="Stage" instance=ExtResource("panda")]
+unique_name_in_owner = true
+position = Vector2(220, 865)
+scale = Vector2(1.35, 1.35)
+z_index = 0
+
+[node name="Smith" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 1420.0
+offset_top = 344.0
+offset_right = 1910.0
+offset_bottom = 849.0
+texture = ExtResource("grump")
+expand_mode = 1
+stretch_mode = 5
+pivot_offset = Vector2(245,490)
+mouse_filter = 2
+
+[node name="Hearth" type="TextureButton" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 510.0
+offset_top = 12.0
+offset_right = 1410.0
+offset_bottom = 912.0
+texture_normal = ExtResource("hearth")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 2
+accessibility_name = "Магический горн"
+
+[node name="Coals" parent="Stage/Hearth" instance=ExtResource("embers")]
+position = Vector2(450, 490)
+
+[node name="Speech" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 1285.0
+offset_top = 196.0
+offset_right = 1895.0
+offset_bottom = 368.0
+texture = ExtResource("speech")
+expand_mode = 1
+flip_h = true
+mouse_filter = 2
+
+[node name="Greeting" type="Label" parent="Stage/Speech"]
+unique_name_in_owner = true
+offset_left = 32.0
+offset_top = 4.0
+offset_right = 578.0
+offset_bottom = 144.0
+theme_type_variation = &"Speech"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = "Раздувай горн!"
+
+[node name="Bench" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 315.0
+offset_top = 438.0
+offset_right = 1605.0
+offset_bottom = 1078.0
+texture = ExtResource("bench")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 400.0
+offset_top = 12.0
+offset_right = 1520.0
+offset_bottom = 108.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 47
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Message" type="Label" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 98.0
+offset_right = 1552.0
+offset_bottom = 203.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Ring" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 832.0
+offset_top = 200.0
+offset_right = 1088.0
+offset_bottom = 456.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 877.0
+offset_top = 245.0
+offset_right = 1043.0
+offset_bottom = 411.0
+expand_mode = 1
+stretch_mode = 5
+pivot_offset = Vector2(83,83)
+mouse_filter = 2
+
+[node name="Selection" type="Control" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+mouse_filter = 2
+
+[node name="Edge0" type="TextureRect" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 513.0
+offset_top = 564.0
+offset_right = 681.0
+offset_bottom = 732.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Pattern0" type="TextureButton" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 535.0
+offset_top = 586.0
+offset_right = 659.0
+offset_bottom = 710.0
+script = ExtResource("pattern")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 6
+
+[node name="Caption0" type="Label" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 480.0
+offset_top = 730.0
+offset_right = 714.0
+offset_bottom = 846.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Edge1" type="TextureRect" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 755.0
+offset_top = 564.0
+offset_right = 923.0
+offset_bottom = 732.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Pattern1" type="TextureButton" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 777.0
+offset_top = 586.0
+offset_right = 901.0
+offset_bottom = 710.0
+script = ExtResource("pattern")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 6
+
+[node name="Caption1" type="Label" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 722.0
+offset_top = 730.0
+offset_right = 956.0
+offset_bottom = 846.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Edge2" type="TextureRect" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 997.0
+offset_top = 564.0
+offset_right = 1165.0
+offset_bottom = 732.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Pattern2" type="TextureButton" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 1019.0
+offset_top = 586.0
+offset_right = 1143.0
+offset_bottom = 710.0
+script = ExtResource("pattern")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 6
+
+[node name="Caption2" type="Label" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 964.0
+offset_top = 730.0
+offset_right = 1198.0
+offset_bottom = 846.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Edge3" type="TextureRect" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 1239.0
+offset_top = 564.0
+offset_right = 1407.0
+offset_bottom = 732.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Pattern3" type="TextureButton" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 1261.0
+offset_top = 586.0
+offset_right = 1385.0
+offset_bottom = 710.0
+script = ExtResource("pattern")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 6
+
+[node name="Caption3" type="Label" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 1206.0
+offset_top = 730.0
+offset_right = 1440.0
+offset_bottom = 846.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Prev" type="Button" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 413.0
+offset_top = 904.0
+offset_right = 625.0
+offset_bottom = 991.0
+text = "Назад"
+theme_override_font_sizes/font_size = 38
+mouse_default_cursor_shape = 2
+
+[node name="Next" type="Button" parent="Stage/Selection"]
+unique_name_in_owner = true
+offset_left = 1295.0
+offset_top = 904.0
+offset_right = 1507.0
+offset_bottom = 991.0
+text = "Дальше"
+theme_override_font_sizes/font_size = 38
+mouse_default_cursor_shape = 2
+
+[node name="Materials" type="Control" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+mouse_filter = 2
+
+[node name="OreBorder" type="TextureRect" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 679.0
+offset_top = 551.0
+offset_right = 883.0
+offset_bottom = 755.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="OreSlot" type="TextureRect" parent="Stage/Materials"]
+material = ExtResource("reagent")
+unique_name_in_owner = true
+offset_left = 704.0
+offset_top = 576.0
+offset_right = 858.0
+offset_bottom = 730.0
+texture = ExtResource("ore")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("ingredient")
+
+[node name="OreCost" type="Label" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 609.0
+offset_top = 749.0
+offset_right = 953.0
+offset_bottom = 832.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 39
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Ore" type="TextureRect" parent="Stage/Materials"]
+material = ExtResource("reagent")
+unique_name_in_owner = true
+offset_left = 417.0
+offset_top = 721.0
+offset_right = 587.0
+offset_bottom = 891.0
+texture = ExtResource("ore")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("ingredient")
+source = true
+mouse_default_cursor_shape = 6
+
+[node name="OreCount" type="Label" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 374.0
+offset_top = 887.0
+offset_right = 630.0
+offset_bottom = 959.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="EssenceBorder" type="TextureRect" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 1037.0
+offset_top = 551.0
+offset_right = 1241.0
+offset_bottom = 755.0
+texture = ExtResource("socket")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="EssenceSlot" type="TextureRect" parent="Stage/Materials"]
+material = ExtResource("reagent")
+unique_name_in_owner = true
+offset_left = 1062.0
+offset_top = 576.0
+offset_right = 1216.0
+offset_bottom = 730.0
+texture = ExtResource("essence")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("ingredient")
+
+[node name="EssenceCost" type="Label" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 967.0
+offset_top = 749.0
+offset_right = 1311.0
+offset_bottom = 832.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 29
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Essence" type="TextureRect" parent="Stage/Materials"]
+material = ExtResource("reagent")
+unique_name_in_owner = true
+offset_left = 1333.0
+offset_top = 721.0
+offset_right = 1503.0
+offset_bottom = 891.0
+texture = ExtResource("essence")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("ingredient")
+source = true
+mouse_default_cursor_shape = 6
+
+[node name="EssenceCount" type="Label" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 1290.0
+offset_top = 887.0
+offset_right = 1546.0
+offset_bottom = 959.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Action" type="Button" parent="Stage/Materials"]
+unique_name_in_owner = true
+offset_left = 701.0
+offset_top = 904.0
+offset_right = 1219.0
+offset_bottom = 1014.0
+text = "Заполнить"
+theme_override_font_sizes/font_size = 41
+mouse_default_cursor_shape = 2
+
+[node name="Quiz" type="Control" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="Stage/Quiz"]
+unique_name_in_owner = true
+offset_left = 338.0
+offset_top = 4.0
+offset_right = 1582.0
+offset_bottom = 224.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 43
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Progress" type="Label" parent="Stage/Quiz"]
+unique_name_in_owner = true
+offset_left = 535.0
+offset_top = 464.0
+offset_right = 1385.0
+offset_bottom = 566.0
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 45
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+text = ""
+
+[node name="Answer0" type="Button" parent="Stage/Quiz"]
+unique_name_in_owner = true
+offset_left = 570.0
+offset_top = 571.0
+offset_right = 1350.0
+offset_bottom = 687.0
+text = ""
+theme_override_font_sizes/font_size = 34
+mouse_default_cursor_shape = 2
+
+[node name="Answer1" type="Button" parent="Stage/Quiz"]
+unique_name_in_owner = true
+offset_left = 570.0
+offset_top = 701.0
+offset_right = 1350.0
+offset_bottom = 817.0
+text = ""
+theme_override_font_sizes/font_size = 34
+mouse_default_cursor_shape = 2
+
+[node name="Answer2" type="Button" parent="Stage/Quiz"]
+unique_name_in_owner = true
+offset_left = 570.0
+offset_top = 831.0
+offset_right = 1350.0
+offset_bottom = 947.0
+text = ""
+theme_override_font_sizes/font_size = 34
+mouse_default_cursor_shape = 2
+
+[node name="Hammer" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 1000.0
+offset_top = 190.0
+offset_right = 1260.0
+offset_bottom = 450.0
+texture = ExtResource("hammer")
+expand_mode = 1
+stretch_mode = 5
+pivot_offset = Vector2(130,234)
+mouse_filter = 2
+
+[node name="Sparks" parent="Stage" instance=ExtResource("embers")]
+unique_name_in_owner = true
+position = Vector2(960, 421)
+one_shot = true
+emitting = false
+lifetime = 0.65
+explosiveness = 0.94
+initial_velocity_min = 200.0
+initial_velocity_max = 480.0
+spread = 88.0
+gravity = Vector2(0, 650)
+
+[node name="Flash" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 830.0
+offset_top = 197.0
+offset_right = 1090.0
+offset_bottom = 457.0
+texture = ExtResource("spark")
+expand_mode = 1
+stretch_mode = 5
+pivot_offset = Vector2(130,130)
+mouse_filter = 2
+
+[node name="Change" type="Button" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 1480.0
+offset_top = 925.0
+offset_right = 1890.0
+offset_bottom = 1021.0
+text = "Рецепты"
+theme_override_font_sizes/font_size = 38
+mouse_default_cursor_shape = 2
+
+[node name="Back" type="Button" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 36.0
+offset_top = 925.0
+offset_right = 452.0
+offset_bottom = 1021.0
+text = "Выйти"
+theme_override_font_sizes/font_size = 38
+mouse_default_cursor_shape = 2

@@ -23,6 +23,7 @@ mouse_filter = 2
 theme_override_constants/separation = 14
 
 [node name="MenuButton" type="Button" parent="Actions"]
+flat = true
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2

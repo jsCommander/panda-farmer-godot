@@ -24,6 +24,9 @@ func start_direct() -> void:
 
 func startup_steps(shell: BaseAppShell) -> Array[StartupStep]:
 	_shell = shell
+	# После сброса в редакторе службы уже работают, а PD восстановил новый профиль.
+	if BaseLevel.map_scene != null:
+		return [StartupStep.new(&"map", "Возвращаемся на корабль…", _open_map)]
 	return [
 		StartupStep.new(&"game_data", "Загружаем игру…", _load_game_data),
 		StartupStep.new(&"profile", "Восстанавливаем прогресс…", _restore_profile),

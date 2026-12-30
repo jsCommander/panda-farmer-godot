@@ -1,6 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
+[ext_resource type="StyleBox" path="res://resources/ink_counter.tres" id="counter"]
 [ext_resource type="Script" path="res://components/ui/panda_status/ui_panda_status.gd" id="script"]
 [ext_resource type="Script" path="res://components/ui/panda_status/ui_panda_status_data.gd" id="data"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/heart.png" id="health"]
@@ -25,6 +26,7 @@ theme_override_constants/separation = 18
 data = SubResource("preview")
 
 [node name="StatsPanel" parent="." instance=ExtResource("backplate")]
+surface = ExtResource("counter")
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 0
@@ -117,6 +119,7 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="WalletPanel" parent="." instance=ExtResource("backplate")]
+surface = ExtResource("counter")
 layout_mode = 2
 mouse_filter = 0
 content_padding = Vector2(18, 12)

@@ -11,3 +11,5 @@
 [resource]
 script = ExtResource("data")
 enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("isopod"), ExtResource("sea_spider"), ExtResource("vampire_squid"), ExtResource("jelly")])
+boss_line = "Тогда я проглочу сам маяк!"
+panda_reply = "Улыбнись. Изнутри уже светится!"

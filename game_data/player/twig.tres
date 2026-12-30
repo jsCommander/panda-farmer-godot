@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://game_data/item/item_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/images/ship/twig.png" id="twig"]
+[ext_resource type="Resource" path="res://game_data/skill/basic_attack.tres" id="hit"]
+
+[resource]
+script = ExtResource("data")
+id = "captain_twig"
+display_name = "Капитанская палка"
+description = "Капитан уверяет, что это запасная мачта."
+slot = 1
+texture = ExtResource("twig")
+worn_texture = ExtResource("twig")
+basic_attack = ExtResource("hit")

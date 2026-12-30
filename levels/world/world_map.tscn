@@ -1,6 +1,7 @@
 [gd_scene load_steps=28 format=3]
 [ext_resource type="AudioStream" path="res://assets/audio/music/Map.ogg" id="music"]
 [ext_resource type="Script" path="res://levels/world/world_map.gd" id="level"]
+[ext_resource type="PackedScene" path="res://components/world/island_walk.tscn" id="walk"]
 [ext_resource type="PackedScene" path="res://levels/base_level.tscn" id="base"]
 [ext_resource type="Resource" path="res://game_data/campaign/main_campaign.tres" id="campaign"]
 [ext_resource type="PackedScene" path="res://levels/world/islands/forest.tscn" id="forest"]
@@ -22,7 +23,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/world_map/sea.png" id="sea"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_route.gd" id="route"]
 [ext_resource type="Script" path="res://components/ui/map/ui_map_canvas.gd" id="canvas"]
-[ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="panda"]
+[ext_resource type="PackedScene" path="res://components/world/chart_ship.tscn" id="ship"]
 [ext_resource type="Script" path="res://components/world/map_camera.gd" id="camera"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_map.tscn" id="ui"]
 [ext_resource type="PackedScene" path="res://components/ui/dialog_shop/ui_dialog_shop.tscn" id="shop"]
@@ -35,11 +36,15 @@ music = ExtResource("music")
 shop_scene = ExtResource("shop")
 codex_scene = ExtResource("codex")
 
+[node name="IslandWalk" parent="." instance=ExtResource("walk")]
+unique_name_in_owner = true
+
 [node name="Sea" type="TextureRect" parent="."]
+unique_name_in_owner = true
 texture_repeat = 2
 offset_left = -1920.0
 offset_top = -1440.0
-offset_right = 31300.0
+offset_right = 31302.0
 offset_bottom = 3340.0
 mouse_filter = 2
 texture = ExtResource("sea")
@@ -154,15 +159,15 @@ offset_bottom = 1662.0
 [node name="Connections" type="Node2D" parent="MapWorld"]
 unique_name_in_owner = true
 z_index = 1
+visible = false
 script = ExtResource("route")
 
-[node name="PandaAnchor" parent="MapWorld" groups=["map_panda"] instance=ExtResource("panda")]
+[node name="ChartShip" parent="MapWorld" instance=ExtResource("ship")]
 unique_name_in_owner = true
-position = Vector2(170, 415)
 
 [node name="MapCamera" type="Camera2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(960, 830)
+position = Vector2(960, 540)
 script = ExtResource("camera")
 world_size = Vector2(29380, 1900)
 smoothing = 7.0

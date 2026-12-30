@@ -1,0 +1,79 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://components/ui/ui_recipe_shelf.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/shopwall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/images/places/bookcase.png" id="case"]
+[ext_resource type="Texture2D" path="res://assets/images/places/floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/images/places/hustler.png" id="merchant"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/counter.png" id="counter"]
+[ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="hero"]
+
+[ext_resource type="Shader" path="res://resources/merchant_shelf.gdshader" id="eyes"]
+[sub_resource type="ShaderMaterial" id="gaze"]
+shader = ExtResource("eyes")
+shader_parameter/portrait = ExtResource("merchant")
+
+[node name="Shelf" type="SubViewportContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+script = ExtResource("script")
+
+[node name="Room" type="SubViewport" parent="."]
+own_world_3d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Room"]
+unique_name_in_owner = true
+position = Vector3(0, 0, 10)
+fov = 45.0
+current = true
+
+[node name="Wall" type="Sprite3D" parent="Room"]
+position = Vector3(0, 1.1, -3.2)
+texture = ExtResource("wall")
+pixel_size = 0.014
+transparent = false
+
+[node name="Floor" type="Sprite3D" parent="Room"]
+position = Vector3(0, -3.15, 2)
+rotation_degrees = Vector3(-90, 0, 0)
+texture = ExtResource("floor")
+pixel_size = 0.022
+transparent = false
+
+[node name="Bookcase" type="Sprite3D" parent="Room"]
+unique_name_in_owner = true
+position = Vector3(0, 0.43, 0)
+texture = ExtResource("case")
+pixel_size = 0.0071
+
+[node name="Elephant" type="Sprite3D" parent="Room"]
+material_override = SubResource("gaze")
+unique_name_in_owner = true
+position = Vector3(4.56, -0.25, 1.18)
+texture = ExtResource("merchant")
+pixel_size = 0.00415
+
+[node name="Counter" type="Sprite3D" parent="Room"]
+position = Vector3(4.48, -1.93, 1.54)
+texture = ExtResource("counter")
+pixel_size = 0.0044
+
+[node name="Hero" type="Sprite3D" parent="Room"]
+unique_name_in_owner = true
+position = Vector3(-4.33, -0.8, 1.8)
+pixel_size = 0.009
+render_priority = 6
+
+[node name="Portrait" type="SubViewport" parent="Room"]
+unique_name_in_owner = true
+disable_3d = true
+size = Vector2i(832, 544)
+transparent_bg = true
+gui_disable_input = true
+render_target_update_mode = 2
+
+[node name="Panda" parent="Room/Portrait" instance=ExtResource("hero")]
+position = Vector2(416, 483)
+scale = Vector2(1, 1)

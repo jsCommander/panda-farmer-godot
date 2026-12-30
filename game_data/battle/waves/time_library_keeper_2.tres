@@ -7,3 +7,5 @@
 [resource]
 script = ExtResource("data")
 enemies = Array[ExtResource("enemy")]([ExtResource("keeper")])
+boss_line = "Я вычеркнул твою победу со страницы."
+panda_reply = "Я оставил закладку."

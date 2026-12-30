@@ -11,10 +11,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_boss.tres" id="boss"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/necropolis/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/dunes_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Костя-почтальон"
+opening = "Слушай! Песок шепчет чужие письма. У меня украли сумку, а в ней адрес последнего колодца."
+request = "Три налётчика делят почту у оазиса. Победи их и забери карту колодца у атамана на севере."
+ending = "Караван у воды. И ни одного непрочитанного письма. Вот это меня и тревожит."
 id = "dunes"
 display_name = "Шепчущие дюны"
 color = Color(0.87, 0.66, 0.34, 1)
 particle_texture = ExtResource("particle")
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

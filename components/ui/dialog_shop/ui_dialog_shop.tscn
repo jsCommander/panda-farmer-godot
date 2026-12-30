@@ -1,91 +1,122 @@
 [gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://components/ui/dialog_shop/ui_dialog_shop.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_shipyard.tscn" id="yard"]
+[ext_resource type="Texture2D" path="res://resources/captain_portrait.tres" id="face"]
+[ext_resource type="PackedScene" path="res://components/ui/dialogue_panel/ui_portrait_entry.tscn" id="entry"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_equipment_preview.tscn" id="preview"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_loadout.tscn" id="loadout"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/heart.png" id="health"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/stats/strength.png" id="attack"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/defense.png" id="defense"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/rough/close.png" id="close"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/rough/coin.png" id="coin"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/rough/wardrobe.png" id="wardrobe"]
-[ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
-[ext_resource type="Theme" path="res://resources/catalog_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_camp.tscn" id="camp"]
+[ext_resource type="PackedScene" path="res://components/ui/ui_pet_pen.tscn" id="pen"]
+[ext_resource type="Texture2D" path="res://assets/images/camp/dusk.png" id="dusk"]
+[ext_resource type="Texture2D" path="res://assets/images/camp/trunk.png" id="trunk"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
+[ext_resource type="Theme" path="res://resources/camp_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://components/effects/embers.tscn" id="sparks"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_skill_parameter.tscn" id="parameter"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_rarity_frame.tscn" id="rarity"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_equipment_stat_row.tscn" id="stat_row"]
 [ext_resource type="PackedScene" path="res://components/ui/ui_build_catalog.tscn" id="catalog"]
 [ext_resource type="Theme" path="res://resources/progression_label_theme.tres" id="progression_label"]
 
-[node name="ShopDialog" type="MarginContainer"]
+[sub_resource type="StyleBoxEmpty" id="inset"]
+content_margin_left = 34.0
+content_margin_right = 24.0
+
+[node name="ShopDialog" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("theme")
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 36
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 36
 script = ExtResource("script")
 
-[node name="Panel" parent="." instance=ExtResource("backplate")]
-layout_mode = 2
-mouse_filter = 0
-content_padding = Vector2(28, 20)
-
-[node name="Content" type="VBoxContainer" parent="Panel"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Header" type="HBoxContainer" parent="Panel/Content"]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="Icon" type="TextureRect" parent="Panel/Content/Header"]
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-texture = ExtResource("wardrobe")
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Panel/Content/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 52
-text = "Магазин"
-
-[node name="Wallet" type="HBoxContainer" parent="Panel/Content/Header"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="Coin" type="TextureRect" parent="Panel/Content/Header/Wallet"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ShopMoney" type="Label" parent="Panel/Content/Header/Wallet"]
+[node name="Dusk" type="TextureRect" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Strong"
-theme_override_font_sizes/font_size = 30
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("dusk")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
 
-[node name="CloseButton" type="Button" parent="Panel/Content/Header"]
+[node name="Panel" type="Control" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_right = 960.0
+offset_top = -540.0
+offset_bottom = 540.0
+
+[node name="Camp" parent="Panel" instance=ExtResource("camp")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-accessibility_name = "Закрыть"
-icon = ExtResource("close")
-theme_override_constants/icon_max_width = 40
+
+[node name="Content" type="Control" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+pivot_offset = Vector2(960,540)
+
+[node name="ChestArt" type="Control" parent="Panel/Content"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Trunk" type="TextureRect" parent="Panel/Content/ChestArt"]
+offset_left = 522.0
+offset_top = 12.0
+offset_right = 1200.0
+offset_bottom = 1045.0
+texture = ExtResource("trunk")
+expand_mode = 1
+
+[node name="Notes" type="TextureRect" parent="Panel/Content/ChestArt"]
+unique_name_in_owner = true
+offset_left = 1155.0
+offset_top = 26.0
+offset_right = 1918.0
+offset_bottom = 1010.0
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="Stats" type="TextureRect" parent="Panel/Content/ChestArt"]
+offset_left = 8.0
+offset_top = 600.0
+offset_right = 561.0
+offset_bottom = 950.0
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="GemNote" type="TextureRect" parent="Panel/Content"]
+unique_name_in_owner = true
+offset_left = 1180.0
+offset_top = 18.0
+offset_right = 1915.0
+offset_bottom = 1062.0
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="RecipePaper" type="TextureRect" parent="Panel/Content"]
+unique_name_in_owner = true
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 1772.0
+offset_bottom = 986.0
+texture = ExtResource("paper")
+expand_mode = 1
 
 [node name="Tabs" type="TabContainer" parent="Panel/Content"]
 unique_name_in_owner = true
-layout_mode = 2
+offset_left = 70.0
+offset_top = 151.0
+offset_right = 1838.0
+offset_bottom = 904.0
+tabs_visible = false
 size_flags_vertical = 3
 tab_alignment = 1
 current_tab = 0
@@ -93,17 +124,17 @@ current_tab = 0
 [node name="Equipment" type="HBoxContainer" parent="Panel/Content/Tabs"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 74
 
 [node name="PandaSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(500, 0)
+custom_minimum_size = Vector2(430, 0)
 layout_mode = 2
 theme_type_variation = &"CatalogSection"
 
 [node name="PandaVisuals" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/PandaSection"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 64
 
 [node name="PreviewSection" type="MarginContainer" parent="Panel/Content/Tabs/Equipment/PandaSection/PandaVisuals"]
 unique_name_in_owner = true
@@ -148,14 +179,25 @@ layout_mode = 2
 
 [node name="CatalogSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(546, 0)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 1
+theme_override_constants/separation = 0
 theme_type_variation = &"CatalogSection"
 
 [node name="CatalogContent" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment/CatalogSection"]
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="Top" type="Control" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent"]
+custom_minimum_size = Vector2(0, 130)
+
+[node name="EmptyChest" type="Label" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent"]
+unique_name_in_owner = true
+theme_type_variation = &"Stock"
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "В сундуке пока пусто.\nКупи рецепт у слона и отнеси его кузнецу."
 
 [node name="CatalogScroll" type="ScrollContainer" parent="Panel/Content/Tabs/Equipment/CatalogSection/CatalogContent"]
 unique_name_in_owner = true
@@ -173,13 +215,14 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 18
 
 [node name="Right" type="VBoxContainer" parent="Panel/Content/Tabs/Equipment"]
-custom_minimum_size = Vector2(600, 0)
+custom_minimum_size = Vector2(530, 0)
+theme_override_constants/separation = 12
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 18
 
 [node name="ItemSection" type="PanelContainer" parent="Panel/Content/Tabs/Equipment/Right"]
 unique_name_in_owner = true
+theme_override_styles/panel = SubResource("inset")
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"CatalogSection"
@@ -391,3 +434,123 @@ icon_alignment = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+
+[node name="RecipeBook" type="VBoxContainer" parent="Panel/Content/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="RecipeHint" type="Label" parent="Panel/Content/Tabs/RecipeBook"]
+autowrap_mode = 3
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+
+[node name="Recipes" type="ItemList" parent="Panel/Content/Tabs/RecipeBook"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(105, 105)
+theme_override_font_sizes/font_size = 30
+theme_override_constants/v_separation = 14
+theme_override_constants/icon_margin = 26
+
+[node name="Browse" type="Button" parent="Panel/Content"]
+unique_name_in_owner = true
+offset_left = 676.0
+offset_top = 164.0
+offset_right = 1040.0
+offset_bottom = 244.0
+text = "Все находки"
+toggle_mode = true
+
+[node name="Sparks" parent="Panel/Content" instance=ExtResource("sparks")]
+unique_name_in_owner = true
+position = Vector2(280, 475)
+emitting = false
+one_shot = true
+lifetime = 0.75
+explosiveness = 0.86
+spread = 120.0
+
+[node name="PetPen" parent="Panel" instance=ExtResource("pen")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Back" type="Button" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+offset_left = 40.0
+offset_top = 962.0
+offset_right = 392.0
+offset_bottom = 1052.0
+text = "На палубу"
+
+[node name="CloseButton" type="Button" parent="Panel"]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 962.0
+offset_right = 392.0
+offset_bottom = 1052.0
+text = "На остров"
+
+[node name="Lesson" type="Label" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Stock"
+offset_top = 30.0
+offset_right = 1190.0
+offset_bottom = 122.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 46
+
+[node name="Captain" type="Control" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Paper" type="TextureRect" parent="Panel/Captain"]
+offset_left = 222.0
+offset_top = 602.0
+offset_right = 1710.0
+offset_bottom = 1070.0
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="Portrait" parent="Panel/Captain" instance=ExtResource("entry")]
+face = ExtResource("face")
+offset_left = 1316.0
+offset_top = 656.0
+offset_right = 1676.0
+offset_bottom = 1016.0
+
+[node name="CaptainName" type="Label" parent="Panel/Captain"]
+unique_name_in_owner = true
+offset_left = 356.0
+offset_top = 652.0
+offset_right = 1290.0
+offset_bottom = 724.0
+theme_override_font_sizes/font_size = 52
+text = "Капитан Бивень"
+
+[node name="Orders" type="Label" parent="Panel/Captain"]
+unique_name_in_owner = true
+offset_left = 356.0
+offset_top = 728.0
+offset_right = 1290.0
+offset_bottom = 896.0
+autowrap_mode = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 39
+
+[node name="Accept" type="Button" parent="Panel/Captain"]
+unique_name_in_owner = true
+offset_left = 356.0
+offset_top = 908.0
+offset_right = 938.0
+offset_bottom = 998.0
+
+[node name="Shipyard" parent="Panel" instance=ExtResource("yard")]
+unique_name_in_owner = true
+visible = false

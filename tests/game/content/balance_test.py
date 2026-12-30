@@ -7,6 +7,7 @@ damage, charge and purchase behavior is exercised on explicit Godot fixtures.
 
 from __future__ import annotations
 
+import json
 import unittest
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
@@ -82,8 +83,9 @@ def purchase_points(content: Content) -> int:
 
 
 def level_income(level: Content) -> int:
-    return sum(enemy.value("money_reward", 3)
-               for wave in level.battle_content().entries("waves") for enemy in wave.entries("enemies"))
+    battle = level.battle_content()
+    return battle.value("victory_coins", 0) + sum(
+        enemy.value("money_reward", 3) for wave in battle.entries("waves") for enemy in wave.entries("enemies"))
 
 
 class BalanceTest(unittest.TestCase):
@@ -129,6 +131,11 @@ class BalanceTest(unittest.TestCase):
 
     def test_reward_catalogs(self) -> None:
         campaign = Content.read(ROOT / "game_data/campaign/main_campaign.tres")
+        equipment = enum("EquipmentSlotKind")
+        source = (ROOT / "globals/crafting.gd").read_text()
+        shops = json.loads(source.split("const ITEMS:", 1)[1].split("= ", 1)[1].split("\n}", 1)[0].rstrip(",") + "}")
+        regions = json.loads(source.split("const REGIONS:", 1)[1].split("= ", 1)[1].split("\n]", 1)[0].rstrip(",") + "]")
+        self.assertCountEqual(regions, [zone.identity for zone in campaign.entries("zones")])
         rewarded: set[str] = set()
         kinds = enum("SkillKind")
         for index, zone in enumerate(campaign.entries("zones")):
@@ -150,10 +157,14 @@ class BalanceTest(unittest.TestCase):
                         self.assertIsNotNone(slot, reward.identity)
                         if index == 0 and not level.value("is_boss", False):
                             early_categories.add(slot.value("kind"))
-                self.assertEqual(slots, set(enum("EquipmentSlotKind").values()), "Rewards must offer both equipment slots")
+                self.assertEqual(slots, {equipment["HEAD"], equipment["HAND"]}, "Each island supplies headwear and a weapon")
                 if index == 0:
                     self.assertEqual(early_categories, set(kinds.values()), "All charged categories open before the first boss")
         items = catalog("item", "item_data.gd")
+        for region in regions[:len(enum("Element"))]:
+            self.assertCountEqual([item.value("slot") for item in items if item.identity in shops[region]
+                                   and item.value("slot") in (equipment["BODY"], equipment["FEET"])],
+                                  [equipment["BODY"], equipment["FEET"]], region)
         library = Content.read(ROOT / "game_data/campaign/time_library.tres")
         keeper_rewards = library.string_array("equipment_reward_ids")
         self.assertTrue(keeper_rewards)
@@ -164,6 +175,9 @@ class BalanceTest(unittest.TestCase):
                 self.assertEqual(item.value("rarity"), enum("Rarity")["MYTHIC"])
                 self.assertIn(item.value("growth_stat"), set(enum("CombatStat").values()) - {enum("CombatStat")["NONE"]})
                 self.assertNotIn(item.identity, rewarded)
+            elif item.value("slot") in (equipment["BODY"], equipment["FEET"]):
+                self.assertNotIn(item.identity, rewarded)
+                self.assertEqual(sum(item.identity in shops[zone] for zone in regions[:5]), 1)
             else:
                 self.assertIn(item.identity, rewarded)
 

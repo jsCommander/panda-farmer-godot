@@ -56,6 +56,36 @@ class TextResource:
 
 
 class ResourceChecksTest(unittest.TestCase):
+    def test_palette(self) -> None:
+        from PIL import Image, ImageChops
+
+        images = ROOT / "assets/images"
+        palette = (images / "raw/krita/palettes/Panda.gpl").read_text().splitlines()
+        colors = {tuple(map(int, row.split()[:3])) for row in palette if row[:1].isdigit()}
+        self.assertTrue(colors)
+        for path in images.rglob("*.png"):
+            relative = path.relative_to(images)
+            # The original app icons and the composited splash are platform assets.
+            if (relative.parts[0] == "raw" or relative.parts[:2] == ("application", "icons")
+                    or relative.as_posix() == "application/boot_splash.png"):
+                continue
+            with self.subTest(asset=relative.as_posix()), Image.open(path) as source:
+                # Sample the inside of opaque fills, keeping antialiased edges out.
+                rgba = source.convert("RGBA")
+                mask = rgba.getchannel("A").point([0] * 255 + [255])
+                for dx, dy in ((1, 0), (0, 1)):
+                    delta = ImageChops.difference(rgba, ImageChops.offset(rgba, dx, dy))
+                    r, g, b, a = delta.split()
+                    changed = ImageChops.lighter(ImageChops.lighter(r, g), ImageChops.lighter(b, a))
+                    mask = ImageChops.subtract(mask, ImageChops.lighter(changed, ImageChops.offset(changed, -dx, -dy)))
+                inside = mask.point([0] * 255 + [255])
+                fills = Image.new("RGB", rgba.size, min(colors))
+                fills.paste(rgba, mask=inside)
+                samples = fills.getcolors(65536)
+                self.assertIsNotNone(samples, "Too many flat colours")
+                outside = {rgb for _, rgb in samples if rgb not in colors}
+                self.assertFalse(outside, f"Fill outside Panda.gpl: {sorted(outside)[:5]}")
+
     def test_backgrounds(self) -> None:
         from PIL import Image
         from .background_art import CLEAR_RECT, REFERENCE_SIZE, measure, report
@@ -114,7 +144,7 @@ class ResourceChecksTest(unittest.TestCase):
                                 self.assertTrue(target.startswith("res://"), f"{field}: {target}")
                                 self.assertTrue((ROOT / target.removeprefix("res://")).is_file(), f"{field}: {target}")
         keeper = TextResource.read(ROOT / "game_data/campaign/time_library_keeper.tres").battle_content()
-        self.assertTrue(keeper.references(keeper.sections[""]["waves"]))
+        self.assertEqual(len(keeper.references(keeper.sections[""]["waves"])), 3)
 
     def test_waves(self) -> None:
         constants = (ROOT / "globals/constants.gd").read_text(encoding="utf-8")
@@ -142,17 +172,14 @@ class ResourceChecksTest(unittest.TestCase):
             zone_resource, zone = campaign.resolve(zone_reference)
             for level_reference in zone_resource.references(zone["levels"]):
                 level_resource, level = zone_resource.resolve(level_reference)
-                if level.get("is_boss") == "true":
-                    continue
                 with self.subTest(level=level_resource.path.stem):
                     battle = level_resource.battle_content()
                     waves = [battle.resolve(ref) for ref in battle.references(battle.sections[""]["waves"])]
-                    counts = [len(resource.references(wave["enemies"])) for resource, wave in waves]
-                    self.assertEqual(len(counts), 9, "Ordinary lessons retain nine waves")
-                    expected = list(range(2, max_enemies))
-                    expected.extend([max_enemies] * (len(counts) - len(expected)))
-                    self.assertEqual(counts, expected,
-                                     "Ordinary lessons add one enemy per wave, then retain full formations")
+                    is_boss = level.get("is_boss") == "true"
+                    self.assertEqual(len(waves), 3 if is_boss else 1)
+                    for resource, wave in waves:
+                        enemies = [resource.resolve(ref)[1] for ref in resource.references(wave["enemies"])]
+                        self.assertEqual(any(roles[int(e.get("role", "0"))] == "BOSS" for e in enemies), is_boss)
 
     def test_player_text(self) -> None:
         author_notes = re.compile(

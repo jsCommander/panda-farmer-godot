@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/demon_zoo_ridge.tres" id="battle"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/demon_zoo_quiz.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/DemonZoo.ogg" id="music"]
+
+[resource]
+script = ExtResource("level")
+id = "demon_zoo_ridge"
+display_name = "Патруль на гребне"
+topic = ExtResource("topic")
+battle = ExtResource("battle")
+battle_music = ExtResource("music")

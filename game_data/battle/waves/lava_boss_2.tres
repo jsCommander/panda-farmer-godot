@@ -8,3 +8,5 @@
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3")])
+boss_line = "Слышишь, как гудит гора? Это моё дыхание!"
+panda_reply = "По-моему, ты сейчас чихнёшь."

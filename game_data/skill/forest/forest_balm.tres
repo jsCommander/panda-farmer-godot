@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("data")
 element = 4
-display_name = "Лесное снадобье"
+display_name = "Лечение"
 rarity = 0
 archetypes = Array[int]([2, 5])
 description = "Снадобье из лесных трав залечивает раны панды."

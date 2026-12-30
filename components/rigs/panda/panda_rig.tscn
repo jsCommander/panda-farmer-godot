@@ -39,6 +39,7 @@ length = 50.75
 bone_angle = -90
 
 [node name="Chest" type="Bone2D" parent="Motion/Skeleton2D/Hip"]
+unique_name_in_owner = true
 position = Vector2(0.0, 0.0)
 rotation = 0.0
 rest = Transform2D(1.0,0.0,-0.0,1.0,0.0,0.0)
@@ -55,6 +56,7 @@ length = 89.55
 bone_angle = -90
 
 [node name="NearThigh" type="Bone2D" parent="Motion/Skeleton2D/Hip" node_paths=PackedStringArray("joint", "tip", "upper_skin", "lower_skin")]
+unique_name_in_owner = true
 position = Vector2(-46.0, 0.0)
 rotation = 1.4220543875216256
 rest = Transform2D(6.123233995736766e-17,1.0,-1.0,6.123233995736766e-17,-46.0,0.0)
@@ -160,6 +162,7 @@ length = 105
 bone_angle = -90
 
 [node name="FarThigh" type="Bone2D" parent="Motion/Skeleton2D/Hip" node_paths=PackedStringArray("joint", "tip", "upper_skin", "lower_skin")]
+unique_name_in_owner = true
 position = Vector2(46.0, 0.0)
 rotation = 0.9704637580287556
 rest = Transform2D(6.123233995736766e-17,1.0,-1.0,6.123233995736766e-17,46.0,0.0)
@@ -335,6 +338,24 @@ texture = ExtResource("left_ear")
 unique_name_in_owner = true
 position = Vector2(-125.5, -187.5)
 texture = ExtResource("right_ear")
+
+[node name="Cuirass" type="Sprite2D" parent="Motion/Skeleton2D/Hip/Chest/Head"]
+unique_name_in_owner = true
+position = Vector2(0, 62)
+z_index = 4
+script = ExtResource("equipment")
+
+[node name="NearBoot" type="Sprite2D" parent="Motion/Skeleton2D/Hip/NearThigh/NearShin/NearFoot"]
+unique_name_in_owner = true
+position = Vector2(6, 2)
+z_index = 6
+script = ExtResource("equipment")
+
+[node name="FarBoot" type="Sprite2D" parent="Motion/Skeleton2D/Hip/FarThigh/FarShin/FarFoot"]
+unique_name_in_owner = true
+position = Vector2(6, 2)
+z_index = -1
+script = ExtResource("equipment")
 
 [node name="HeadSeat" type="Node2D" parent="Motion/Skeleton2D/Hip/Chest/Head"]
 position = Vector2(-7, -75)

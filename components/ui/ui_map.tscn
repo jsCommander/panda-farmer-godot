@@ -5,28 +5,36 @@
 [ext_resource type="PackedScene" path="res://game_kit/components/ui/backplate/ui_backplate.tscn" id="backplate"]
 [ext_resource type="PackedScene" path="res://components/ui/level_card/ui_level_card.tscn" id="level_card"]
 [ext_resource type="PackedScene" path="res://components/ui/panda_status/ui_panda_status.tscn" id="panda_status"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/rough/wardrobe.png" id="wardrobe"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/skiff.png" id="wardrobe"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/rough/book.png" id="book"]
+[ext_resource type="Theme" path="res://resources/workshop_theme.tres" id="paint"]
+[ext_resource type="Script" path="res://components/ui/map/ui_compass.gd" id="compass"]
+[ext_resource type="Texture2D" path="res://assets/images/places/speech.png" id="speech"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
 
 [node name="MapUI" instance=ExtResource("base")]
 script = ExtResource("script")
 
 [node name="Actions" parent="." index="0"]
 offset_left = -348.0
+theme = ExtResource("paint")
 
 [node name="ShopButton" type="Button" parent="Actions" index="0"]
+theme_type_variation = &"Ink"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
-accessibility_name = "Магазин: вещи и навыки"
+accessibility_name = "Корабль: каюта, команда и штурвал"
+tooltip_text = "На корабль"
 icon = ExtResource("wardrobe")
 icon_alignment = 1
 expand_icon = false
-theme_override_constants/icon_max_width = 48
+theme_override_constants/icon_max_width = 76
 
 [node name="CodexButton" type="Button" parent="Actions" index="1"]
+theme_type_variation = &"Ink"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -39,6 +47,7 @@ expand_icon = false
 theme_override_constants/icon_max_width = 48
 
 [node name="MenuButton" parent="Actions" index="2"]
+theme_type_variation = &"Ink"
 
 [node name="Header" type="HBoxContainer" parent="." index="2"]
 unique_name_in_owner = true
@@ -62,6 +71,113 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="Navigation" type="Control" parent="MapCanvas"]
+unique_name_in_owner = true
+theme = ExtResource("paint")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Quest" type="Button" parent="MapCanvas/Navigation"]
+unique_name_in_owner = true
+offset_left = 32.0
+offset_top = 150.0
+offset_right = 472.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 29
+tooltip_text = "Вспомнить просьбу"
+
+[node name="Chart" type="TextureRect" parent="MapCanvas/Navigation"]
+unique_name_in_owner = true
+visible = false
+offset_left = 1352.0
+offset_top = 164.0
+offset_right = 1910.0
+offset_bottom = 926.0
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="IslandName" type="Label" parent="MapCanvas/Navigation/Chart"]
+unique_name_in_owner = true
+offset_left = 54.0
+offset_top = 82.0
+offset_right = 504.0
+offset_bottom = 199.0
+theme_override_font_sizes/font_size = 39
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Guide" type="TextureRect" parent="MapCanvas/Navigation/Chart"]
+unique_name_in_owner = true
+offset_left = 194.0
+offset_top = 204.0
+offset_right = 364.0
+offset_bottom = 328.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Objectives" type="Label" parent="MapCanvas/Navigation/Chart"]
+unique_name_in_owner = true
+offset_left = 58.0
+offset_top = 334.0
+offset_right = 500.0
+offset_bottom = 576.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Land" type="Button" parent="MapCanvas/Navigation/Chart"]
+unique_name_in_owner = true
+offset_left = 91.0
+offset_top = 583.0
+offset_right = 467.0
+offset_bottom = 681.0
+text = "Высадиться"
+
+[node name="Speech" type="TextureRect" parent="MapCanvas/Navigation"]
+unique_name_in_owner = true
+visible = false
+offset_right = 624.0
+offset_bottom = 172.0
+texture = ExtResource("speech")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Line" type="Label" parent="MapCanvas/Navigation/Speech"]
+unique_name_in_owner = true
+offset_left = 32.0
+offset_top = 4.0
+offset_right = 592.0
+offset_bottom = 144.0
+horizontal_alignment = 1
+theme_type_variation = &"Speech"
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Interact" type="Button" parent="MapCanvas/Navigation"]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -149.0
+offset_right = 170.0
+offset_bottom = -45.0
+theme_override_font_sizes/font_size = 34
+visible = false
+
+[node name="Compass" type="Button" parent="MapCanvas/Navigation"]
+unique_name_in_owner = true
+theme_type_variation = &"Ink"
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("compass")
 
 [node name="PreviewLayout" type="CenterContainer" parent="MapCanvas"]
 unique_name_in_owner = true

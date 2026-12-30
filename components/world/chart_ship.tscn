@@ -1,0 +1,28 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://components/world/chart_ship.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/skiff.png" id="ship"]
+[ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="panda"]
+
+[node name="ChartShip" type="Node2D"]
+z_index = 4
+script = ExtResource("script")
+
+[node name="Deck" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Skiff" type="Sprite2D" parent="Deck"]
+scale = Vector2(0.157, 0.157)
+texture = ExtResource("ship")
+
+[node name="PandaAnchor" parent="Deck" instance=ExtResource("panda")]
+unique_name_in_owner = true
+position = Vector2(43, 26)
+scale = Vector2(0.29, 0.29)
+z_index = 0
+
+[node name="Hull" type="Sprite2D" parent="Deck"]
+scale = Vector2(0.157, 0.157)
+position = Vector2(0, 39.25)
+texture = ExtResource("ship")
+region_enabled = true
+region_rect = Rect2(0, 500, 1262, 391)

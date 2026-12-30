@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/ui_shipyard.gd" id="script"]
+[ext_resource type="PackedScene" path="res://components/ui/dialogue_panel/ui_portrait_entry.tscn" id="entry"]
+[ext_resource type="Texture2D" path="res://assets/images/shipyard/harbour.png" id="sea"]
+[ext_resource type="Texture2D" path="res://assets/images/shipyard/schooner.png" id="ship"]
+[ext_resource type="Texture2D" path="res://assets/images/shipyard/breach.png" id="hole"]
+[ext_resource type="Texture2D" path="res://assets/images/shipyard/hold.png" id="hold"]
+[ext_resource type="Texture2D" path="res://resources/captain_portrait.tres" id="face"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/glint.png" id="glint"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/paper.png" id="paper"]
+[ext_resource type="PackedScene" path="res://components/effects/embers.tscn" id="embers"]
+
+[sub_resource type="AtlasTexture" id="bay"]
+atlas = ExtResource("sea")
+region = Rect2(0, 0, 1920, 1080)
+
+[node name="Shipyard" type="TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource("bay")
+expand_mode = 1
+script = ExtResource("script")
+
+[node name="Vessel" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 260.0
+offset_right = 1660.0
+offset_bottom = 840.0
+pivot_offset = Vector2(700, 770)
+texture = ExtResource("ship")
+expand_mode = 1
+
+[node name="Breach" type="TextureButton" parent="Vessel"]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 578.0
+offset_right = 595.0
+offset_bottom = 777.0
+pivot_offset = Vector2(113, 100)
+texture_normal = ExtResource("hole")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "Пробоина"
+
+[node name="Hold" type="TextureButton" parent="Vessel"]
+unique_name_in_owner = true
+offset_left = 711.0
+offset_top = 577.0
+offset_right = 958.0
+offset_bottom = 773.0
+pivot_offset = Vector2(124, 98)
+texture_normal = ExtResource("hold")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "Решётка трюма"
+
+[node name="Glint" type="TextureRect" parent="Vessel"]
+unique_name_in_owner = true
+offset_right = 76.0
+offset_bottom = 76.0
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("glint")
+expand_mode = 1
+
+[node name="Sparks" parent="Vessel" instance=ExtResource("embers")]
+unique_name_in_owner = true
+emitting = false
+one_shot = true
+
+[node name="Paper" type="TextureRect" parent="."]
+offset_left = 416.0
+offset_top = 825.0
+offset_right = 1760.0
+offset_bottom = 1080.0
+texture = ExtResource("paper")
+expand_mode = 1
+
+[node name="Face" parent="." instance=ExtResource("entry")]
+offset_left = 1558.0
+offset_top = 784.0
+offset_right = 1846.0
+offset_bottom = 1072.0
+face = ExtResource("face")
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 540.0
+offset_top = 858.0
+offset_right = 1534.0
+offset_bottom = 1042.0
+theme_override_font_sizes/font_size = 43
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Return" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 934.0
+offset_right = 410.0
+offset_bottom = 1034.0
+text = "На палубу"
+
+[node name="Price" type="Label" parent="."]
+unique_name_in_owner = true
+theme_type_variation = &"Stock"
+theme_override_font_sizes/font_size = 48
+offset_left = 1580.0
+offset_top = 661.0
+offset_right = 1910.0
+offset_bottom = 745.0
+horizontal_alignment = 1
+
+[node name="Cargo" type="TextureButton" parent="."]
+unique_name_in_owner = true
+offset_left = 1635.0
+offset_top = 498.0
+offset_right = 1855.0
+offset_bottom = 664.0
+pivot_offset = Vector2(110, 83)
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 6

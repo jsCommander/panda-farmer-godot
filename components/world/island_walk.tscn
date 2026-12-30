@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/world/island_walk.gd" id="walk"]
+[ext_resource type="Script" path="res://components/world/island_scenery.gd" id="land"]
+[ext_resource type="PackedScene" path="res://components/world/map_panda.tscn" id="hero"]
+[ext_resource type="Texture2D" path="res://assets/images/world_map/sea.png" id="sea"]
+
+[sub_resource type="StandardMaterial3D" id="water"]
+shading_mode = 0
+albedo_texture = ExtResource("sea")
+uv1_scale = Vector3(7, 12, 1)
+
+[sub_resource type="PlaneMesh" id="ocean"]
+size = Vector2(160, 160)
+material = SubResource("water")
+
+[node name="IslandWalk" type="Node3D"]
+script = ExtResource("walk")
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("ocean")
+
+[node name="Scenery" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("land")
+
+[node name="Encounters" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Guide" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+visible = false
+billboard = 1
+render_priority = 5
+
+[node name="CameraRig" type="Node3D" parent="."]
+unique_name_in_owner = true
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
+unique_name_in_owner = true
+position = Vector3(0, 6.05, 8.6)
+rotation_degrees = Vector3(-35, 0, 0)
+fov = 41.0
+v_offset = 0.62
+current = true
+
+[node name="Portrait" type="SubViewport" parent="."]
+unique_name_in_owner = true
+size = Vector2i(832, 544)
+disable_3d = true
+transparent_bg = true
+gui_disable_input = true
+render_target_update_mode = 2
+
+[node name="Walker" parent="Portrait" instance=ExtResource("hero")]
+unique_name_in_owner = true
+position = Vector2(416, 483)
+scale = Vector2(1, 1)
+
+[node name="Feet" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Shadow" type="Sprite3D" parent="Feet"]
+unique_name_in_owner = true
+
+[node name="Hero" type="Sprite3D" parent="Feet"]
+unique_name_in_owner = true
+billboard = 1
+offset = Vector2(0, 211)
+pixel_size = 0.0049
+render_priority = 4

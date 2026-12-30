@@ -8,3 +8,5 @@
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("warrior"), ExtResource("mage"), ExtResource("tank")])
+boss_line = "Корни держат запруду крепче любых брёвен!"
+panda_reply = "А если ручей пройдёт под корнями?"

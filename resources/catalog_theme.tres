@@ -1,8 +1,18 @@
 [gd_resource type="Theme" format=3 uid="uid://04udy4omnuwa"]
 
 [ext_resource type="FontVariation" path="res://game_kit/fonts/inter_semibold.tres" id="semibold"]
-[ext_resource type="StyleBox" path="res://game_kit/resources/ui_inset_surface.tres" id="canvas"]
 [ext_resource type="StyleBox" path="res://game_kit/resources/ui_inset_focus.tres" id="focus"]
+
+[sub_resource type="StyleBoxFlat" id="canvas"]
+bg_color = Color(0.5, 0.25, 0.14, 0.06)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="progress_track"]
 bg_color = Color(0.89, 0.91, 0.87, 1)
@@ -60,19 +70,14 @@ content_margin_left = 22.0
 content_margin_top = 18.0
 content_margin_right = 22.0
 content_margin_bottom = 18.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.79, 0.84, 0.75, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+bg_color = Color(1, 0.93, 0.76, 0.32)
 
 [sub_resource type="StyleBoxFlat" id="tile_hover"]
-bg_color = Color(0.94, 0.97, 0.91, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 9.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 0.9, 0.71, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -84,24 +89,32 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="tile_selected"]
-bg_color = Color(0.84, 0.92, 0.78, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 9.0
+content_margin_bottom = 9.0
+bg_color = Color(0.93, 0.7, 0.36, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.25, 0.46, 0.29, 1)
+border_color = Color(0.5, 0.25, 0.14, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="tile"]
-bg_color = Color(0.985, 0.99, 0.976, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 9.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 0.9, 0.71, 0)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.76, 0.82, 0.7, 1)
+border_color = Color(0.5, 0.25, 0.14, 0)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -190,20 +203,18 @@ content_margin_left = 20.0
 content_margin_top = 16.0
 content_margin_right = 20.0
 content_margin_bottom = 18.0
-bg_color = Color(0.96, 0.975, 0.945, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.79, 0.84, 0.75, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+bg_color = Color(1, 0.9, 0.71, 0)
+border_width_top = 2
+border_color = Color(0.5, 0.25, 0.14, 0.4)
 
 [sub_resource type="StyleBoxEmpty" id="skill_description_content"]
 
 [resource]
+TabContainer/constants/side_margin = 16
+TabContainer/styles/panel = SubResource("canvas")
+TabContainer/styles/tab_selected = SubResource("tile_selected")
+TabContainer/styles/tab_unselected = SubResource("tile")
+TabContainer/styles/tab_hovered = SubResource("tile_hover")
 BuildCatalogTile/base_type = &"CatalogTile"
 BuildCatalogTile/styles/focus = SubResource("build_tile_focus")
 BuildCatalogTile/styles/hover = SubResource("build_tile_hover")
@@ -225,7 +236,7 @@ CatalogAction/styles/hover_pressed = SubResource("action_pressed")
 CatalogAction/styles/normal = SubResource("action")
 CatalogAction/styles/pressed = SubResource("action_pressed")
 CatalogCanvas/base_type = &"PanelContainer"
-CatalogCanvas/styles/panel = ExtResource("canvas")
+CatalogCanvas/styles/panel = SubResource("canvas")
 CatalogSection/base_type = &"PanelContainer"
 CatalogSection/styles/panel = SubResource("section")
 CatalogSlot/base_type = &"Button"

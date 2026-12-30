@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ejs5cawawpe0" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
 [ext_resource type="Resource" path="res://game_data/battle/levels/forest_gaps.tres" id="ref_battle_0"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/nettle_burst.tres" id="ref_reward_1"]
+[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="ref_reward_1"]
 [ext_resource type="Resource" path="res://game_data/learning/en/topics/forest_gaps.tres" id="topic"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/Forest.ogg" id="music"]
 

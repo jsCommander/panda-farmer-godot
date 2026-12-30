@@ -39,6 +39,7 @@ signal level_selected(id: String)
 # --- State ---
 
 var _markers: Array[LevelMarker] = []
+var _landmark: Sprite2D
 var _presenting_reveal: bool = false
 var _shake_strength: float = 0.0
 var _shake_time: float = 0.0
@@ -47,6 +48,15 @@ var _shake_time: float = 0.0
 
 func _ready() -> void:
 	set_process(false)
+	island_visual.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if not Engine.is_editor_hint():
+		var id: String = generated_zone_id if zone == null else zone.id
+		_landmark = Sprite2D.new()
+		_landmark.texture = load("res://assets/images/places/prop_%s.png" % id)
+		_landmark.position = size * Vector2(0.5, 0.41)
+		var art: Vector2 = _landmark.texture.get_size()
+		_landmark.scale = Vector2.ONE * minf(size.x, size.y) * 0.63 / maxf(art.x, art.y)
+		island_visual.add_child(_landmark)
 	set_notify_transform(true)
 	_on_points_changed()
 
@@ -134,16 +144,16 @@ func refresh() -> void:
 		return
 	var unlocked: bool = PD.campaign.is_zone_available(zone) \
 		and not PD.campaign.pending_zone_reveal_ids.has(zone.id)
-	if reveal_material != null:
-		# Islands with reveal art keep a silhouette while locked.
-		_set_reveal_progress(1.0 if unlocked else 0.0)
-	else:
-		visible = unlocked
+	_set_reveal_progress(1.0 if unlocked else 0.0)
 	for marker: LevelMarker in _markers:
-		marker.visible = unlocked
+		marker.hide()
 		marker.refresh()
-	zone_label.text = zone.display_name if unlocked else Constants.HIDDEN_MAP_TITLE
-	zone_name.reset_size()
+	zone_name.hide()
+
+
+func chart_title() -> String:
+	var center: Vector2 = get_global_rect().get_center() / 100.0
+	return "%s  ·  %d:%d" % [zone.display_name, roundi(center.x), roundi(center.y)]
 
 
 func reveal() -> void:
@@ -178,18 +188,6 @@ func reveal() -> void:
 	island_visual.rotation = 0.0
 	island_visual.scale = Vector2.ONE
 	island_visual.z_index = 0
-	zone_label.text = zone.display_name
-	zone_name.reset_size()
-	zone_name.modulate.a = 0.0
-	zone_name.show()
-	var details: Tween = create_tween().set_parallel(true)
-	details.tween_property(zone_name, "modulate:a", 1.0, 0.3)
-	for marker: LevelMarker in _markers:
-		marker.refresh()
-		marker.modulate.a = 0.0
-		marker.show()
-		details.tween_property(marker, "modulate:a", 1.0, 0.3)
-	await details.finished
 	_stop_reveal_sfx()
 	_presenting_reveal = false
 
@@ -197,6 +195,7 @@ func reveal() -> void:
 
 func _set_reveal_progress(value: float) -> void:
 	reveal_material.set_shader_parameter("reveal_progress", value)
+	_landmark.modulate = Color(0.47, 0.65, 0.7, 0.65).lerp(Color.WHITE, value)
 
 
 func _show_reveal_particles() -> void:

@@ -463,10 +463,9 @@ func _run() -> void:
 			var monster: BaseEnemyRig = story.battle.enemies[0].visual.get_child(0) as BaseEnemyRig
 			var gestures: Array[StringName] = []
 			monster.player.animation_started.connect(func(clip: StringName) -> void: gestures.append(clip))
-			tests.check(is_equal_approx(panda_shadow.position.x, panda_feet.x)
-				and panda_shadow.position.y < panda_feet.y
-				and panda_feet.y < panda_shadow.position.y + 120.0 * panda_shadow.scale.y,
-				"The panda's feet overlap the shadow instead of sitting above or off-center from it")
+			tests.check(panda_shadow.position.x > panda_feet.x and panda_shadow.position.y < panda_feet.y
+				and Geometry2D.is_point_in_polygon(panda_shadow.transform.affine_inverse() * panda_feet, panda_shadow.polygon),
+				"The shadow extends right and back while the panda's feet stay inside it")
 			story.press(story.battle_ui.answers.buttons[(story.battle.correct_slot + 1) % story.battle.options.size()])
 			if Engine.time_scale == 1.0:
 				if not await story.until(func() -> bool:

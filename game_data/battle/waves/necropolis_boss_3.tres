@@ -8,3 +8,5 @@
 [resource]
 script = ExtResource("wave")
 enemies = Array[ExtResource("enemy")]([ExtResource("boss"), ExtResource("warrior"), ExtResource("mage"), ExtResource("tank"), ExtResource("tank")])
+boss_line = "Я вспомнил своё имя! Теперь дрожи!"
+panda_reply = "Отлично. Осталось вспомнить остальные."

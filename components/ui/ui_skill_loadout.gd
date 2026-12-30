@@ -3,13 +3,15 @@ class_name SkillLoadout extends HBoxContainer
 # --- Constants ---
 
 const SLOT_BUTTON: PackedScene = preload("res://components/ui/ui_skill_slot_button.tscn")
+const SOCKETS: Array[Vector2] = [Vector2(268, 205), Vector2(128, 340), Vector2(409, 340), Vector2(268, 474)]
 
 # --- @onready ---
 
 @onready var SB: GameSignalBus = Services.require(Constants.SERVICE_SIGNAL_BUS) as GameSignalBus
 @onready var DR: GameDataRegistry = Services.require(Constants.SERVICE_DATA_REGISTRY) as GameDataRegistry
 @onready var PD: GamePlayerState = Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
-@onready var slot_list: VBoxContainer = %Slots
+@onready var slot_list: TextureRect = %Slots
+@onready var AM: GameAudioManager = Services.require(Constants.SERVICE_AUDIO) as GameAudioManager
 @onready var skill_action: Button = %SkillAction
 @onready var skill_catalog: BuildCatalog = %SkillGroups
 @onready var catalog_scroll: ScrollContainer = %CatalogScroll
@@ -32,6 +34,7 @@ var slots: Array[SkillSlotButton] = []
 # --- Lifecycle ---
 
 func _ready() -> void:
+	skill_description.description.add_theme_font_override("font", preload("res://game_kit/fonts/inter_medium.tres"))
 	_build_slots()
 	skill_catalog.entry_selected.connect(select_skill)
 	skill_action.pressed.connect(_on_action_pressed)
@@ -50,33 +53,40 @@ func _on_visibility_changed() -> void:
 
 func _on_player_changed() -> void:
 	if is_visible_in_tree() and _selected_slot >= 0:
-		if slots.size() != PD.player.skill_slots.size():
-			_build_slots()
-			select_slot(0)
-			return
 		_refresh()
+
+
+func _on_inserted(id: String, index: int) -> void:
+	_selected_slot = index
+	select_skill(id)
+	if not skill_action.disabled:
+		_on_action_pressed()
 
 
 func _on_action_pressed() -> void:
 	var slot_id: String = PD.player.skill_slots[_selected_slot].id
 	if PD.campaign.owned_skill_ids.has(_selected_id):
 		SB.skill_equip_requested.emit(slot_id, _selected_id)
-	else:
-		SB.skill_purchase_requested.emit(_selected_id, slot_id)
+		if PD.player.skill_slot(slot_id).skill == DR.skill_by_id(_selected_id):
+			AM.play_ui_sfx(Constants.Sfx.MAGIC)
+			var pulse: Tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			pulse.tween_property(slots[_selected_slot], "scale", Vector2.ONE, 0.35).from(Vector2.ONE * 1.5)
 
 # --- Public ---
 
 func select_slot(index: int) -> void:
-	if index < 0 or index >= PD.player.skill_slots.size():
+	if index < 0 or index >= slots.size():
 		return
 	_selected_slot = index
 	var rule: SkillSlotData = PD.player.skill_slots[index]
 	_selected_id = rule.skill.id if rule.skill != null else ""
 	var entries: Array[BuildCatalog.Entry] = []
 	for skill: SkillData in DR.find_skills(rule.accepts):
-		entries.append(BuildCatalog.entry_from(skill))
-	entries.sort_custom(func(a: BuildCatalog.Entry, b: BuildCatalog.Entry) -> bool:
-		return a.title.naturalnocasecmp_to(b.title) < 0 if a.price == b.price else a.price < b.price)
+		if skill.id not in PD.campaign.owned_skill_ids:
+			continue
+		var entry: BuildCatalog.Entry = BuildCatalog.entry_from(skill)
+		entry.tint = Crafting.COLORS[skill.element]
+		entries.append(entry)
 	skill_catalog.configure(entries)
 	if not skill_catalog.has_entry(_selected_id) and not entries.is_empty():
 		_selected_id = entries[0].id
@@ -99,12 +109,13 @@ func _build_slots() -> void:
 		slot_list.remove_child(button)
 		button.queue_free()
 	slots.clear()
-	for index: int in PD.player.skill_slots.size():
+	for index: int in SOCKETS.size():
 		var button: SkillSlotButton = SLOT_BUTTON.instantiate()
-		button.theme_type_variation = &"CatalogSlot"
-		button.custom_minimum_size = Vector2(0, 124)
+		button.position = SOCKETS[index] - Vector2(65, 65)
+		button.pivot_offset = Vector2(65, 65)
 		slot_list.add_child(button)
 		button.pressed.connect(select_slot.bind(index))
+		button.inserted.connect(_on_inserted.bind(index))
 		slots.append(button)
 
 
@@ -123,9 +134,10 @@ func _refresh() -> void:
 		var rule: SkillSlotData = PD.player.skill_slots[index]
 		slots[index].configure(rule.skill, rule)
 		slots[index].set_pressed_no_signal(index == _selected_slot)
+		slots[index].modulate = Color(1.42, 1.32, 1.14) if index == _selected_slot else Color.WHITE
 	for id: String in skill_catalog.entry_ids():
 		var skill_owned: bool = PD.campaign.owned_skill_ids.has(id)
-		var known: bool = skill_owned or PD.campaign.unlocked_skill_ids.has(id)
+		var known: bool = skill_owned or id in PD.campaign.recipes
 		skill_catalog.refresh_entry(id, known, PD.player.is_skill_equipped(id), skill_owned)
 	skill_catalog.select_entry(_selected_id)
 	var selected: SkillData = DR.skill_by_id(_selected_id)
@@ -139,9 +151,9 @@ func _refresh() -> void:
 		pet_skill_description.configure(null)
 		return
 	var owned: bool = PD.campaign.owned_skill_ids.has(_selected_id)
-	var unlocked: bool = owned or PD.campaign.is_content_unlocked(selected)
+	var unlocked: bool = owned or selected.id in PD.campaign.recipes
 	var player: CharacterData = PD.effective_stats
-	skill_behavior.text = "" if unlocked else ProgressionUtils.unlock_text(selected, PD.campaign)
+	skill_behavior.text = "" if owned else Crafting.hint(selected, PD.campaign)
 	skill_behavior.visible = not skill_behavior.text.is_empty()
 	var attack: int = player.value("strength")
 	var stats: Dictionary[int, int] = {Constants.CombatStat.STRENGTH: attack,
@@ -152,21 +164,25 @@ func _refresh() -> void:
 		var level_xp: int = selected.experience_per_level()
 		skill_level_label.text = ProgressionUtils.level_label(skill_level)
 		skill_level_label.show()
-		skill_behavior.text = "Опыт %d/%d" % [experience % level_xp, level_xp]
+		skill_behavior.text = "Применения: %d/%d" % [experience % level_xp, level_xp]
 		skill_behavior.show()
-	skill_description.configure(selected.at_level(skill_level), attack, stats, unlocked)
+	var preview: SkillData = PD.player.combat_skill(selected, DR.data.items)
+	if unlocked and not selected.has_pet():
+		var affinity: int = PD.player.affinity(selected.element, DR.data.items)
+		var summary: String = "%s ранг · %s %d/10\nПри 4: +15%% к силе.\nПри 8 и эпическом ранге: %s." % [
+			Crafting.RANKS[preview.rarity], SkillText.element_name(selected), affinity, Crafting.SYNERGIES[selected.element]]
+		skill_behavior.text = summary + ("\n" + skill_behavior.text if not skill_behavior.text.is_empty() else "")
+		skill_behavior.show()
+	skill_description.configure(preview, attack, stats, unlocked)
+	skill_description.description.text = selected.description
 	var pet: PetData = selected.pet if unlocked else null
 	pet_skill_description.visible = pet != null
 	pet_skill_description.configure(pet.actor.skills[0] if pet != null else null)
 	var assigned: SkillData = PD.player.skill_slots[_selected_slot].skill
 	var equipped: bool = assigned != null and assigned.id == _selected_id
-	var price: int = selected.price
-	skill_action.text = "Назначить" if owned else ("Взять" if price == 0 else "Купить за %d" % price)
+	skill_action.text = "Вставить"
 	if not equipped and PD.player.is_skill_equipped(_selected_id):
 		skill_action.text = "Переместить" if assigned == null else "Поменять местами"
-	skill_action.visible = unlocked and not equipped
-	skill_action.icon = null if owned else preload("res://assets/images/icons/rough/coin.png")
-	skill_action.accessibility_name = skill_action.text if owned else "Купить за %d монет" % price
-	var missing_money: int = maxi(0, price - PD.player.money)
-	skill_action.accessibility_description = "Не хватает %d монет" % missing_money if not owned and missing_money > 0 else ""
-	skill_action.disabled = equipped or (not owned and (missing_money > 0 or not unlocked))
+	skill_action.visible = owned and not equipped
+	skill_action.accessibility_name = skill_action.text
+	skill_action.disabled = equipped or not owned

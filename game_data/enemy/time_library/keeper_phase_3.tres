@@ -10,7 +10,7 @@
 [resource]
 script = ExtResource("data")
 id = "time_library_keeper_phase_3"
-display_name = "Разбитый час"
+display_name = "Хранитель · Разбитый час"
 description = "Оболочка Хранителя разлетается, выпуская искажённое время."
 zone_id = "time_library"
 role = 3

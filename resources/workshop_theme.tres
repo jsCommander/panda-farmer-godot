@@ -1,0 +1,36 @@
+[gd_resource type="Theme" format=3]
+[ext_resource type="Font" path="res://game_kit/fonts/inter_semibold.tres" id="inter"]
+[ext_resource type="Texture2D" path="res://assets/images/workshop/ribbon.png" id="ribbon"]
+[sub_resource type="StyleBoxTexture" id="paint"]
+texture = ExtResource("ribbon")
+texture_margin_left = 48.0
+texture_margin_right = 48.0
+[sub_resource type="StyleBoxEmpty" id="empty"]
+[resource]
+default_font = ExtResource("inter")
+default_font_size = 34
+Label/colors/font_color = Color(0.26, 0.12, 0.1, 1)
+Button/colors/font_color = Color(1, 0.93, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 0.7, 0.3, 1)
+Button/colors/font_disabled_color = Color(0.76, 0.61, 0.45, 1)
+Button/styles/normal = SubResource("paint")
+Button/styles/hover = SubResource("paint")
+Button/styles/pressed = SubResource("paint")
+Button/styles/disabled = SubResource("paint")
+Button/styles/focus = SubResource("empty")
+Ink/base_type = &"Button"
+Ink/styles/normal = SubResource("empty")
+Ink/styles/hover = SubResource("empty")
+Ink/styles/pressed = SubResource("empty")
+Ink/colors/font_color = Color(0.4, 0.13, 0.09, 1)
+Ink/colors/font_hover_color = Color(0.8, 0.24, 0.13, 1)
+Stock/base_type = &"Label"
+Stock/colors/font_color = Color(1, 0.94, 0.74, 1)
+Stock/colors/font_outline_color = Color(0.13, 0.06, 0.11, 1)
+Stock/constants/outline_size = 7
+Speech/base_type = &"Label"
+Speech/fonts/font = ExtResource("inter")
+Speech/font_sizes/font_size = 36
+Speech/colors/font_color = Color(1, 0.98, 0.93, 1)
+Speech/constants/outline_size = 0

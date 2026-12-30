@@ -94,41 +94,31 @@ func _refresh() -> void:
 func _show_level() -> void:
 	var state: Constants.LevelState = PD.campaign.level_state(_level.id)
 	var unlocked: bool = state != Constants.LevelState.LOCKED
-	var topic: LearningTopic = PD.campaign.learning_topic(_level)
-	level_title.text = LearningText.level_title(_level, topic)
-	learning_title.text = ""
-	learning_summary.text = ""
-	var tags: Array[Constants.LearningTag] = []
-	var review_zone: ZoneData = PD.campaign.review_zone_for_hall(_level)
-	if topic != null:
-		learning_title.text = topic.title
-		learning_summary.text = topic.description
-		tags = topic.tags
-	elif review_zone != null:
-		learning_title.text = "Повторение: " + review_zone.display_name
-	elif _level.is_boss:
-		learning_title.text = "Повторение тем зоны"
-		learning_summary.text = "Случайные вопросы из всех тем этой зоны. Повтори пройденный материал выбранного курса."
-		tags = [Constants.LearningTag.REVIEW]
-	learning_title.visible = not learning_title.text.is_empty() and learning_title.text != level_title.text
-	learning_summary.visible = not learning_summary.text.is_empty()
-	_set_tags(tags)
+	var area: ZoneData = PD.campaign.zone_for_level(_level.id)
+	var index: int = area.levels.find(_level)
+	level_title.text = _level.opponent(index).display_name
+	var review: ZoneData = PD.campaign.review_zone_for_hall(_level)
+	learning_title.text = "Повторение: " + review.display_name if review != null else ""
+	learning_title.visible = review != null
+	_set_tags([])
 	best_result.value = state
-	best_result.visible = state == Constants.LevelState.GOLD
-	_refresh_rewards()
+	best_result.hide()
+	rewards_section.hide()
+	var loot: Array[String] = Crafting.materials(Crafting.region(area.id))
+	learning_summary.text = "Добыча: %s · %s" % [Crafting.label(loot[0]), Crafting.label(loot[1])]
+	learning_summary.visible = unlocked
+	if unlocked and _level.id == CampaignData.LIBRARY_KEEPER_ID:
+		learning_summary.text = _level.topic.description
+		_set_tags(_level.topic.tags)
+		_refresh_rewards()
+	play_button.text = "Сразиться снова" if state >= Constants.LevelState.COMPLETED else "В бой"
 	play_button.visible = unlocked
 	play_button.disabled = not unlocked
 	unlock_alert.visible = not unlocked
 	if unlocked:
 		return
-	var zone: ZoneData = PD.campaign.zone_for_level(_level.id)
-	var index: int = zone.levels.find(_level)
-	if zone == PD.campaign.library_zone:
-		unlock_alert.configure(UIAlert.Kind.WARNING, "Уровень закрыт", "Сначала пройди зал %d." % index)
-		return
-	var previous: CampaignLevelData = zone.levels[index - 1]
-	unlock_alert.configure(UIAlert.Kind.WARNING, "Уровень закрыт",
-		"Сначала пройди «%s»." % LearningText.level_title(previous, PD.campaign.learning_topic(previous)))
+	unlock_alert.configure(UIAlert.Kind.WARNING, "Босс под охраной",
+		"Победи трёх подручных у лагуны: %d/3." % PD.campaign.defeated_lieutenants(area))
 
 
 func _show_zone_gate(zone: ZoneData) -> void:
@@ -149,8 +139,7 @@ func _show_zone_gate(zone: ZoneData) -> void:
 	var prerequisite: ZoneData = PD.campaign.incomplete_zone_before(PD.campaign.zones.find(zone))
 	var requirement: String = "Пройди предыдущие зоны."
 	if prerequisite != null:
-		requirement = "Пройди «%s»: %d/%d." % [_zone_title(prerequisite),
-			PD.campaign.completed_levels(prerequisite), prerequisite.levels.size()]
+		requirement = "Забери координаты у босса на острове «%s»." % _zone_title(prerequisite)
 	unlock_alert.configure(UIAlert.Kind.WARNING, "Остров закрыт", requirement)
 
 

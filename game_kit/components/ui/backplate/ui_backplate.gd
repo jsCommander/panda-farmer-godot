@@ -7,6 +7,12 @@ const STYLE: StyleBoxFlat = preload("res://game_kit/resources/ui_backplate.tres"
 
 # --- Exports ---
 
+## Optional artwork for projects with illustrated panels.
+@export var surface: StyleBox:
+	set(value):
+		surface = value
+		_refresh_style()
+
 ## Only an outermost floating surface may cast a shadow. Nested backplates stay flat.
 @export var drop_shadow: bool = true:
 	set(value):
@@ -40,8 +46,8 @@ func _on_style_changed() -> void:
 # --- Private ---
 
 func _refresh_style() -> void:
-	var panel: StyleBoxFlat = STYLE.duplicate()
-	if not drop_shadow or _inside_backplate():
+	var panel: StyleBox = (surface if surface != null else STYLE).duplicate()
+	if panel is StyleBoxFlat and (not drop_shadow or _inside_backplate()):
 		panel.shadow_size = 0
 		panel.shadow_offset = Vector2.ZERO
 		panel.shadow_color = Color.TRANSPARENT

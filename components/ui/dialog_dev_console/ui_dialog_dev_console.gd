@@ -55,7 +55,9 @@ func _on_command_executed(command: Constants.DevConsoleCommand, error: Error) ->
 		return
 	if error != OK:
 		show_feedback("Не удалось сохранить изменения: " + error_string(error), true)
-	elif command in [Constants.DevConsoleCommand.RESET_PROGRESS, Constants.DevConsoleCommand.RESET_PURCHASES]:
+	elif command == Constants.DevConsoleCommand.RESET_PROGRESS:
+		close_dialog({"new_game": true})
+	elif command == Constants.DevConsoleCommand.RESET_PURCHASES:
 		close_dialog({"map": true})
 	else:
 		show_feedback("Готово")
@@ -71,7 +73,7 @@ func _on_action_pressed(command: Constants.DevConsoleCommand) -> void:
 	_pending_action = command
 	match command:
 		Constants.DevConsoleCommand.RESET_PROGRESS:
-			feedback.text = "Сбросить прогресс текущего языка и выйти на карту? Это нельзя отменить."
+			feedback.text = "Стереть прогресс текущего языка и начать заново на корабле? Это нельзя отменить."
 		Constants.DevConsoleCommand.RESET_PURCHASES:
 			feedback.text = "Сбросить покупки без возврата монет и выйти на карту?"
 		Constants.DevConsoleCommand.RESET_CODEX:

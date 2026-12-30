@@ -11,10 +11,19 @@
 
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/forge/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/robots_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("zone")
+guide = ExtResource("guide")
+guide_name = "Жук-механик"
+opening = "Стой, конвейер! Ой, ты панда. Я уже третьи сутки ловлю гайки. Фабрика вместо игрушек собирает армию."
+request = "Три надсмотрщика заперли рубильники по берегам лагуны. Одолей их и останови начальника фабрики на севере."
+ending = "Конвейер снова делает игрушки. Тебе достался первый пароходик!"
 particle_texture = ExtResource("particle_texture")
 id = "robots"
 display_name = "Фабрика роботов"
 color = Color(0.51, 0.55, 0.65, 1)
-levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("l6")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l_gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("l6")])

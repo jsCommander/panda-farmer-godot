@@ -22,9 +22,14 @@ signal approach_changed(progress: float)
 @onready var PD: GamePlayerState = null if Engine.is_editor_hint() else Services.require(Constants.SERVICE_PLAYER_STATE) as GamePlayerState
 @onready var head_item: EquippedItem = %HeadItem
 @onready var hand_item: EquippedItem = %HandItem
+@onready var cuirass: EquippedItem = %Cuirass
+@onready var boots: Array[EquippedItem] = [%NearBoot, %FarBoot]
 @onready var left_ear: Sprite2D = %LeftEar
 @onready var right_ear: Sprite2D = %RightEar
 @onready var motion: Node2D = %Motion
+@onready var chest: Bone2D = %Chest
+@onready var near_thigh: Bone2D = %NearThigh
+@onready var far_thigh: Bone2D = %FarThigh
 @onready var grip: Bone2D = %Grip
 @onready var hand_anchor: Node2D = %HandAnchor
 @onready var holding: Polygon2D = %Holding
@@ -43,6 +48,7 @@ var approach_progress: float = 0.0:
 var _running: bool = false
 var _armed: bool = false
 var _hanging: bool = false
+var _rest_pose: Tween
 
 # --- Lifecycle ---
 
@@ -86,6 +92,23 @@ func set_running(value: bool) -> void:
 		_play_motion(&"idle_armed" if _armed else &"idle")
 
 
+func set_seated(seated: bool) -> void:
+	if _rest_pose != null:
+		_rest_pose.kill()
+	if not seated:
+		chest.position.y = 0.0
+		player.play(&"RESET")
+		player.advance(0.0)
+		set_running(false)
+		return
+	player.pause()
+	_rest_pose = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_rest_pose.tween_property(chest, "position:y", 32.0, 0.35)
+	_rest_pose.tween_property(chest, "rotation", -0.12, 0.35)
+	_rest_pose.tween_property(near_thigh, "rotation", 0.6, 0.35)
+	_rest_pose.tween_property(far_thigh, "rotation", 0.28, 0.35)
+
+
 func play_skill(skill: SkillData) -> void:
 	_set_grip(true)
 	if skill.panda_motion() == SkillData.Motion.CAST:
@@ -111,8 +134,13 @@ func spell_origin() -> Vector2:
 func apply_items(items: Dictionary[int, String]) -> void:
 	var head: ItemData = DR.item_by_id(items.get(Constants.EquipmentSlotKind.HEAD, ""))
 	var hand: ItemData = DR.item_by_id(items.get(Constants.EquipmentSlotKind.HAND, ""))
+	if hand == null and PD != null and PD.campaign != null and not PD.campaign.first_landing:
+		hand = PlayerData.TWIG
 	head_item.equip(head)
 	hand_item.equip(hand)
+	cuirass.equip(DR.item_by_id(items.get(Constants.EquipmentSlotKind.BODY, "")))
+	for boot: EquippedItem in boots:
+		boot.equip(DR.item_by_id(items.get(Constants.EquipmentSlotKind.FEET, "")))
 	_hanging = hand != null and hand.hanging_grip != Vector2.ZERO
 	hand_anchor.transform = _weapon_mount
 	if _hanging:
@@ -132,6 +160,9 @@ func apply_items(items: Dictionary[int, String]) -> void:
 func set_concealed_slot(slot: int = -1) -> void:
 	head_item.set_concealed(slot == Constants.EquipmentSlotKind.HEAD)
 	hand_item.set_concealed(slot == Constants.EquipmentSlotKind.HAND)
+	cuirass.set_concealed(slot == Constants.EquipmentSlotKind.BODY)
+	for boot: EquippedItem in boots:
+		boot.set_concealed(slot == Constants.EquipmentSlotKind.FEET)
 
 # --- Private ---
 

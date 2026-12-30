@@ -48,6 +48,7 @@ func _draw() -> void:
 func configure(target: int, _boss: bool, packs: bool = false,
 		choices: PackedInt32Array = PackedInt32Array()) -> void:
 	total = target
+	visible = total + choices_after.size() > 1
 	completed = 0
 	choices_after = choices.duplicate() if packs else PackedInt32Array()
 	set_progress(0)

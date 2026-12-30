@@ -9,10 +9,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/computer_quiz.tres" id="quiz"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/computer_gaps.tres" id="gaps"]
 [ext_resource type="Resource" path="res://game_data/campaign/levels/computer_boss.tres" id="boss"]
+[ext_resource type="Texture2D" path="res://assets/images/pets/forge/form_1.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/computer_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("data")
+guide = ExtResource("guide")
+guide_name = "Жук по имени Баг"
+opening = "Стой! Не нажимай «Удалить». Я тут живу. Кто-то стирает целые улицы вместе с жителями."
+request = "Три вируса бродят по обе стороны канала. Победи их, потом отключи главный сервер на севере."
+ending = "Город восстановлен из копии. Даже мой вчерашний обед снова на столе!"
 id = "computer"
 display_name = "Компьютерный остров"
 color = Color(0.35, 0.66, 0.3, 1)
 particle_texture = ExtResource("particle_texture")
-levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("boss")])
+levels = Array[ExtResource("level")]([ExtResource("nouns"), ExtResource("adjectives"), ExtResource("verbs"), ExtResource("math"), ExtResource("quiz"), ExtResource("gaps"), ExtResource("cove"), ExtResource("ridge"), ExtResource("boss")])

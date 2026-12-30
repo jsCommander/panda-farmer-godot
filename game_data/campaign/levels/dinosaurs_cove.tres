@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CampaignLevelData" format=3]
+[ext_resource type="Script" path="res://game_data/campaign/campaign_level_data.gd" id="level"]
+[ext_resource type="Resource" path="res://game_data/battle/levels/dinosaurs_cove.tres" id="battle"]
+[ext_resource type="Resource" path="res://game_data/learning/en/topics/dinosaurs_math.tres" id="topic"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Dinosaurs.ogg" id="music"]
+
+[resource]
+script = ExtResource("level")
+id = "dinosaurs_cove"
+display_name = "Патруль в бухте"
+topic = ExtResource("topic")
+battle = ExtResource("battle")
+battle_music = ExtResource("music")

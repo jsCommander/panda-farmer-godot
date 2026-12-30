@@ -17,6 +17,114 @@ func _ready() -> void:
 
 func _run() -> void:
 	await tests.describe("Skill loadout", func() -> void:
+		await tests.it("requires both stones before the first landing", func() -> void:
+			PD.restore({})
+			await story.open_map(false)
+			var ship: ShopDialog = story.map.dialog_manager.current_dialog as ShopDialog
+			if not story.check(ship != null and ship.captain.visible and ship.camp.cabin.visible, "The captain meets the panda in the cabin"):
+				return
+			await story.capture_portrait("captain")
+			tests.check(PD.campaign.owned_skill_ids.size() == 2 and not PD.player.is_skill_equipped("mage_fireball")
+				and not PD.player.is_skill_equipped("common_heal"), "Both starter gems are in the case")
+			await story.click(ship.accept)
+			await story.until(func() -> bool: return ship.content_view.scale == Vector2.ONE, "The case opens")
+			story.capture("case")
+			await story.select_skill(ship.loadout, "Огненный шар")
+			await story.apply_skill(ship.loadout)
+			await story.click(ship.back)
+			await story.click(ship.close_button)
+			await story.frames(6)
+			story.capture("deck")
+			await story.click(ship.close_button)
+			tests.check(ship.captain.visible and PD.campaign.first_landing and PD.campaign.visited_zone_ids.is_empty(),
+				"The captain stops the panda with just one gem")
+			await story.click(ship.accept)
+			await story.until(func() -> bool: return ship.content_view.scale == Vector2.ONE, "The case reopens")
+			await story.click(ship.loadout.slots[1])
+			await story.select_skill(ship.loadout, "Лечение")
+			await story.apply_skill(ship.loadout)
+			story.capture("ready")
+			await story.click(ship.back)
+			await story.capture_portrait("stick")
+			await story.click(ship.accept)
+			await story.finish_story()
+			await story.frames(10)
+			tests.check(not PD.campaign.first_landing and PD.ready_to_land() and not story.map.dialog_manager.is_open
+				and story.map.walk.location == IslandScenery.PORT, "Both gems unlock the first landing at the pier")
+			story.capture("wreck")
+		)
+
+		await tests.it("repairs the ship and visits the rescued crew", func() -> void:
+			story.prepare_profile(100, {"forest_nouns": Constants.LevelState.COMPLETED,
+				"forest_verbs": Constants.LevelState.COMPLETED})
+			await story.open_map()
+			await story.open_shop(PandaCamp.Station.PETS)
+			tests.check(story.shop.pen.animals.is_empty() and not story.shop.pen.take.visible,
+				"The first visit explains where to find a pet")
+			await story.click(story.shop.back)
+			for level: int in 2:
+				await story.walk_to(story.shop.camp.area, WalkArea.Place.CAPTAIN)
+				if not await story.until(func() -> bool: return story.shop.yard.visible, "Speak with the captain"):
+					return
+				await story.capture_portrait("repair" if level == 0 else "refit")
+				var yard: ShopDialog.Shipyard = story.shop.yard
+				await story.click(yard.cargo)
+				await story.click(yard.hold if level == 0 else yard.breach)
+				tests.check(PD.campaign.ship_level == level, "A different compartment cannot spend the cargo")
+				if level == 0:
+					await story.click(yard.breach)
+				else:
+					await story.drag(yard.cargo, yard.hold)
+				tests.check(PD.campaign.ship_level == level + 1 and PD.player.money == 100 - level * 100
+					and PD.campaign.aboard(false) and PD.campaign.aboard(true) == (level == 1),
+					"Repair admits the merchant; expanding the hold admits the smith")
+				if level == 1:
+					await story.frames(42)
+					story.capture("shipyard")
+				await story.click(yard.back)
+			await story.walk_to(story.shop.camp.area, WalkArea.Place.FIRE)
+			await story.until(func() -> bool: return story.shop.camp.seated, "Walk to the fire")
+			await story.frames(8)
+			story.capture("rescued")
+			var dialogs: DialogManager = story.map.dialog_manager
+			await story.walk_to(story.shop.camp.area, WalkArea.Place.MERCHANT)
+			if not await story.until(func() -> bool: return dialogs.current_dialog is Workshop, "Meet the merchant"):
+				return
+			var store: Workshop = dialogs.current_dialog as Workshop
+			await story.frames(5)
+			story.capture("walk-store")
+			await story.walk_to(store.area, WalkArea.Place.POTION)
+			await story.until(func() -> bool: return store.area.bubble.visible, "Inspect a potion")
+			await story.frames(4)
+			story.capture("potion")
+			await story.walk_to(store.area, WalkArea.Place.DOOR)
+			await story.until(func() -> bool: return store.area.location.y < -5.0, "Approach the door between the shelves")
+			story.capture("door")
+			if not await story.until(func() -> bool: return dialogs.current_dialog is ShopDialog, "Return from trading"):
+				return
+			story.shop = dialogs.current_dialog as ShopDialog
+			await story.frames(4)
+			story.capture("west-camp")
+			await story.walk_to(story.shop.camp.area, WalkArea.Place.SMITH)
+			if not await story.until(func() -> bool: return dialogs.current_dialog is MagicForge, "Meet the smith"):
+				return
+			var forge: MagicForge = dialogs.current_dialog as MagicForge
+			await story.frames(5)
+			story.capture("walk-forge")
+			await story.click_at(forge.area.screen_point(WalkArea.Place.ANVIL))
+			await story.until(func() -> bool: return forge.stage.visible, "The anvil opens forging")
+			await story.click(forge.back)
+			await story.walk_to(forge.area, WalkArea.Place.COAL)
+			await story.until(func() -> bool: return forge.area.bubble.visible, "Inspect coal beside the hearth")
+			await story.frames(8)
+			story.capture("coal")
+			await story.walk_to(forge.area, WalkArea.Place.DOOR)
+			if not await story.until(func() -> bool: return dialogs.current_dialog is ShopDialog, "Return from forging"):
+				return
+			story.shop = dialogs.current_dialog as ShopDialog
+			await story.close_shop()
+		)
+
 		await tests.it("selects a rear enemy and previews surviving area targets", func() -> void:
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(30), StoryBattle.enemy(10), StoryBattle.enemy(50)])
 			await story.open_map()
@@ -115,7 +223,7 @@ func _run() -> void:
 			var loadout: SkillLoadout = await story.open_skill_shop("card_2")
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
 			var healing: SkillEffectRow = loadout.skill_stats.get_child(0) as SkillEffectRow
-			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled
+			tests.check(loadout.skill_action.text == "Вставить" and not loadout.skill_action.disabled
 				and healing.formula.parameter_value.text == "20%"
 				and healing.get_global_rect().encloses(healing.formula.get_global_rect())
 				and healing.get_global_rect().encloses(healing.description.get_global_rect()),
@@ -167,7 +275,7 @@ func _run() -> void:
 				and PD.player.skill_slot("card_2").skill == reward and PD.campaign.owned_skill_ids.has("common_heal"),
 				"Buying the shield equips it and charges its price without removing free healing ownership")
 			await story.select_skill(loadout, DR.skill_by_id("common_heal").display_name)
-			tests.check(loadout.skill_action.text == "Назначить" and not loadout.skill_action.disabled,
+			tests.check(loadout.skill_action.text == "Вставить" and not loadout.skill_action.disabled,
 				"The starting heal remains a free alternative after buying the shield")
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("card_2").skill == DR.skill_by_id("common_heal")
@@ -245,19 +353,21 @@ func _run() -> void:
 			var extra: SkillData = DR.skill_by_id("robots_chain_discharge")
 			var pet: SkillData = DR.skill_by_id("summoner_first_helper")
 			story.prepare_single_wave("forest_nouns", [StoryBattle.enemy(500)])
-			story.prepare_profile(extra.price, {"robots_verbs": Constants.LevelState.GOLD})
-			PD.campaign.owned_skill_ids.append(pet.id)
+			PD.campaign.owned_skill_ids.append_array([pet.id, extra.id])
+			PD.campaign.unlocked_skill_ids.append_array([pet.id, extra.id])
+			PD.campaign.recipes.append_array([pet.id, extra.id])
 			await story.open_map()
-			var loadout: SkillLoadout = await story.open_skill_shop("pet")
-			await story.select_skill(loadout, pet.display_name)
-			await story.apply_skill(loadout)
+			await story.open_shop(PandaCamp.Station.PETS)
+			await story.click(story.shop.pen.animals[pet.id])
+			await story.click(story.shop.pen.take)
+			await story.visit_station(PandaCamp.Station.MAGIC)
+			var loadout: SkillLoadout = story.shop.loadout
 			var fourth: SkillSlotButton = loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("card_4"))]
-			var companion: SkillSlotButton = loadout.slots[PD.player.skill_slots.find(PD.player.skill_slot("pet"))]
 			await story.click(fourth)
-			tests.check(fourth.get_global_rect().end.y < companion.global_position.y
+			tests.check(loadout.slots.size() == 4 and PD.player.skill_slot("pet").skill == pet
 				and not loadout.skill_catalog.has_entry(pet.id) and loadout.skill_catalog.has_entry("common_heal")
 				and loadout.skill_catalog.has_entry("warrior_power_strike") and loadout.skill_catalog.has_entry(extra.id),
-				"The fourth slot offers every card category, and the pet sits below it")
+				"The amulet offers every card category and leaves the companion alone")
 			await story.select_skill(loadout, extra.display_name)
 			await story.apply_skill(loadout)
 			tests.check(PD.player.skill_slot("card_4").skill == extra and fourth.light_cost.get_child_count() == 4,
@@ -270,7 +380,14 @@ func _run() -> void:
 			story.capture("four-card-loadout")
 			await story.close_shop()
 			PD.restore(PD.serialize())
-			await story.play_level("forest_nouns")
+			await story.frames()
+			await story.finish_story()
+			await story.select_level("forest_nouns")
+			await story.frames(4)
+			story.capture("reloaded")
+			await story.play_selected()
+			if story.battle == null:
+				return
 			await story.answer()
 			await story.answer()
 			tests.check(story.battle.pet.data.id == pet.pet.actor.id and story.battle_ui.skill_hand.cards.size() == 4
@@ -351,7 +468,7 @@ func _run() -> void:
 			await story.click(story.shop.item_action)
 			await story.close_shop()
 			var loadout: SkillLoadout = await story.open_skill_shop("card_1")
-			tests.check(loadout.slots.size() == 5 and PD.player.skill_slot("basic_attack") == null and not loadout.skill_catalog.has_entry("mage_spark_bolt"),
+			tests.check(loadout.slots.size() == 4 and PD.player.skill_slot("basic_attack") == null and not loadout.skill_catalog.has_entry("mage_spark_bolt"),
 				"The weapon strike cannot be bought or assigned as a card")
 			story.capture("weapon-skills")
 			await story.close_shop()
@@ -375,11 +492,23 @@ func _run() -> void:
 			PD.player.skill_slot("pet").skill = first
 			story.refresh_player()
 			await story.open_map()
-			var panda: MapPanda = story.map.get_node("%PandaAnchor") as MapPanda
+			var panda: MapPanda = story.map.walk.walker
 			tests.check(panda.companion.body_art.texture == first.pet.actor.body_parts.body_texture, "The map starts with the equipped pet")
-			var loadout: SkillLoadout = await story.open_skill_shop("pet")
-			await story.select_skill(loadout, selected.display_name)
-			await story.apply_skill(loadout)
+			await story.open_shop(PandaCamp.Station.PETS)
+			var pen: PetPen = story.shop.pen
+			await story.click(pen.animals[selected.id])
+			story.capture("pen")
+			tests.check(pen.take.visible and PD.player.skill_slot("pet").skill == first, "Preview keeps the companion")
+			await story.click(pen.take)
+			await story.click(story.shop.back)
+			var camp: PandaCamp = story.shop.camp
+			tests.check(camp.panda.companion.body_art.texture == selected.pet.actor.body_parts.body_texture,
+				"The new companion joins the panda in camp")
+			var start: Vector2 = camp.area.location
+			await story.click_at(camp.area.get_global_transform_with_canvas() * Vector2(650, 914))
+			await story.until(func() -> bool: return camp.area.location.distance_to(start) > 1, "Walk freely across camp")
+			await story.frames(12)
+			story.capture("camp")
 			await story.close_shop()
 			tests.check(panda.companion.is_visible_in_tree() and panda.companion.body_art.texture == selected.pet.actor.body_parts.body_texture,
 				"The map shows the selected pet beside the panda")
@@ -391,8 +520,12 @@ func _run() -> void:
 				"The companion runs behind the panda")
 			tests.check(panda.companion.player.current_animation == &"idle", "The companion rests on arrival")
 			await story.click(story.map_ui.level_card.close_button)
+			Input.action_press("ui_left")
+			await story.frames(4)
+			Input.action_release("ui_left")
+			tests.check(story.map.walk.hero.flip_h and panda.companion.position.x < 0,
+				"The mirrored island sprite puts the companion on the right when walking left")
 			await story.select_level("forest_nouns")
-			tests.check(panda.companion.global_position.x > panda.global_position.x, "The companion follows the change of direction")
 			await story.play_selected()
 			var rig: BaseEnemyRig = story.battle.pet_visual.visual.get_child(0) as BaseEnemyRig
 			tests.check(rig.is_visible_in_tree() and rig.player.is_playing(), "The companion is animated from the start")

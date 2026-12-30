@@ -98,6 +98,8 @@ static func _cycle_multiplier(rate: float, difficulty: int) -> float:
 static func _scaled_wave(source: BattleWaveData, keeper: bool, guardian: EnemyData,
 		index: int, difficulty: int) -> BattleWaveData:
 	var result: BattleWaveData = BattleWaveData.new()
+	result.boss_line = source.boss_line
+	result.panda_reply = source.panda_reply
 	for original: EnemyData in source.enemies:
 		var enemy: EnemyData = original.duplicate()
 		if not keeper and enemy.role == Constants.EnemyRole.BOSS:

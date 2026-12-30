@@ -10,10 +10,19 @@
 [ext_resource type="Resource" path="res://game_data/campaign/levels/lava_boss.tres" id="l7"]
 [ext_resource type="Texture2D" path="res://assets/images/effects/particles/heal_sparkle.png" id="particle_texture"]
 
+[ext_resource type="Texture2D" path="res://assets/images/pets/lava/coal.png" id="guide"]
+
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_cove.tres" id="cove"]
+[ext_resource type="Resource" path="res://game_data/campaign/levels/lava_ridge.tres" id="ridge"]
 [resource]
 script = ExtResource("zone")
+guide = ExtResource("guide")
+guide_name = "Уголёк"
+opening = "Дуй! Сильнее! Вулкан вот-вот чихнёт, а внизу моя деревня."
+request = "Трое подручных заткнули отдушины по краям кратера. Одолей их и отгони главаря от северного жерла."
+ending = "Пар вышел. Деревня цела. А сколько горячих булочек испеклось!"
 particle_texture = ExtResource("particle_texture")
 id = "lava"
 display_name = "Лавовые земли"
 color = Color(0.94, 0.36, 0.12, 1)
-levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l6"), ExtResource("l7")])
+levels = Array[ExtResource("level")]([ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l6"), ExtResource("cove"), ExtResource("ridge"), ExtResource("l7")])

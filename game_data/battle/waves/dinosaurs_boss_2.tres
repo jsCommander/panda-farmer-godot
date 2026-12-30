@@ -8,3 +8,5 @@
 [resource]
 script = ExtResource("data")
 enemies = Array[ExtResource("enemy")]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3")])
+boss_line = "Мои следы ведут во все стороны!"
+panda_reply = "Малыш узнает маму по голосу."

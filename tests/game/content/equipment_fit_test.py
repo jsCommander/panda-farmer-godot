@@ -169,12 +169,33 @@ class EquipmentFit:
 
 
 class EquipmentFitTest(unittest.TestCase):
+    def check_armor(self, fixture: EquipmentFit, item: Content, body: bool) -> None:
+        image = texture(ROOT / item.asset("texture").removeprefix("res://"))
+        left, top, right, bottom = image.getchannel("A").point(lambda a: 255 if a >= 128 else 0).getbbox()
+        for name in (["Cuirass"] if body else ["NearBoot", "FarBoot"]):
+            anchor = vector(fixture.rig[name]["position"])
+            sprite = Sprite(image, anchor, vector(item.fields.get("offset", "Vector2(0, 0)")),
+                            vector(item.fields["item_scale"]), math.radians(item.value("rotation_degrees")))
+            start = sprite.point(complex(left, top))
+            end = sprite.point(complex(right, bottom))
+            if body:
+                self.assertTrue(sprite.contains(65j) and sprite.contains(55 + 60j) and sprite.contains(-55 + 60j))
+                self.assertFalse(any(sprite.contains(point / fixture.zoom) for point in fixture.face))
+                self.assertTrue(-100 <= start.real < end.real <= 100 and end.imag * fixture.zoom < fixture.ground)
+            else:
+                self.assertTrue(sprite.contains(0j) and sprite.contains(20 + 10j))
+                self.assertTrue(-30 <= start.real < end.real <= 40 and -30 <= start.imag < end.imag <= 28)
+
     def test_authored_equipment_fits_shared_panda_zones(self) -> None:
         fixture = EquipmentFit()
         output = ROOT / "temp/ui-review/equipment-fit" / uuid4().hex[:12]
         manifest: list[dict] = []
         for item in catalog("item", "item_data.gd"):
             with self.subTest(item=str(item.resource.path.relative_to(ROOT))):
+                slots = enum("EquipmentSlotKind")
+                if item.value("slot") in (slots["BODY"], slots["FEET"]):
+                    self.check_armor(fixture, item, item.value("slot") == slots["BODY"])
+                    continue
                 sprite = fixture.item_sprite(item)
                 if "worn_texture" in item.fields:
                     self.assertEqual(sprite.image.size, (512, 760))

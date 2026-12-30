@@ -6,9 +6,16 @@
 [ext_resource type="Script" uid="uid://cxeeowklll6w8" path="res://game_data/skill/skill_slot_data.gd" id="slot_type"]
 [ext_resource type="Texture2D" uid="uid://dup4sq2guv7y5" path="res://assets/images/icons/skills/heal.png" id="support_art"]
 [ext_resource type="Texture2D" uid="uid://dfleluhwvthjk" path="res://assets/images/icons/skills/ultimate.png" id="ultimate_art"]
-[ext_resource type="Resource" path="res://game_data/skill/common/basic_ultimate.tres" id="starter_ultimate"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/heavy_root.tres" id="starter_attack"]
-[ext_resource type="Resource" path="res://game_data/skill/forest/forest_balm.tres" id="starter_support"]
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("equipment")
+id = "body"
+kind = 2
+
+[sub_resource type="Resource" id="feet"]
+script = ExtResource("equipment")
+id = "feet"
+kind = 3
 
 [sub_resource type="Resource" id="head"]
 script = ExtResource("equipment")
@@ -22,14 +29,12 @@ kind = 1
 [sub_resource type="Resource" id="card_1"]
 script = ExtResource("slot_type")
 id = "card_1"
-skill = ExtResource("starter_attack")
 display_name = "Карта 1"
 icon_texture = ExtResource("attack_art")
 
 [sub_resource type="Resource" id="card_2"]
 script = ExtResource("slot_type")
 id = "card_2"
-skill = ExtResource("starter_support")
 kind = 1
 display_name = "Карта 2"
 icon_texture = ExtResource("support_art")
@@ -37,7 +42,6 @@ icon_texture = ExtResource("support_art")
 [sub_resource type="Resource" id="card_3"]
 script = ExtResource("slot_type")
 id = "card_3"
-skill = ExtResource("starter_ultimate")
 kind = 2
 display_name = "Карта 3"
 icon_texture = ExtResource("ultimate_art")
@@ -55,7 +59,7 @@ display_name = "Питомец"
 
 [resource]
 script = ExtResource("player")
-equipment_slots = Array[ExtResource("equipment")]([SubResource("head"), SubResource("hand")])
+equipment_slots = Array[ExtResource("equipment")]([SubResource("head"), SubResource("hand"), SubResource("body"), SubResource("feet")])
 skill_slots = Array[ExtResource("slot_type")]([SubResource("card_1"), SubResource("card_2"), SubResource("card_3"), SubResource("card_4"), SubResource("pet")])
 max_health = 36
 strength = 5

@@ -26,7 +26,7 @@ stretch_mode = 5
 
 [node name="Progress" type="ProgressBar" parent="Row"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(210, 42)
+custom_minimum_size = Vector2(344, 42)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -48,6 +48,7 @@ step = 0.0
 show_percentage = false
 
 [node name="Level" type="Label" parent="Row/Progress"]
+theme_override_font_sizes/font_size = 23
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

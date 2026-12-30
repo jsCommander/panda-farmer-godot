@@ -20,6 +20,8 @@ func equip(value: ItemData) -> void:
 	_item = value
 	texture = value.texture if value != null else null
 	if value != null:
+		if value.slot in [Constants.EquipmentSlotKind.BODY, Constants.EquipmentSlotKind.FEET]:
+			self_modulate = Crafting.COLORS[Crafting.affinity(value)]
 		offset = value.offset
 		if value.worn_texture != null:
 			texture = value.worn_texture

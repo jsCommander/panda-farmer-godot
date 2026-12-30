@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/ui/dialogue_panel/ui_portrait_entry.gd" id="entry"]
+[ext_resource type="Texture2D" path="res://assets/images/shipyard/medallion.png" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/images/shipyard/jewel.png" id="jewel"]
+
+[sub_resource type="StyleBoxFlat" id="circle"]
+bg_color = Color(0.141, 0.122, 0.208, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+corner_detail = 32
+
+[node name="Medallion" type="TextureRect"]
+offset_right = 320.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+script = ExtResource("entry")
+
+[node name="Mask" type="Panel" parent="."]
+anchor_left = 0.08
+anchor_top = 0.07
+anchor_right = 0.92
+anchor_bottom = 0.91
+clip_children = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("circle")
+
+[node name="Portrait" type="TextureRect" parent="Mask"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Jewel" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("jewel")
+expand_mode = 1
+mouse_filter = 2

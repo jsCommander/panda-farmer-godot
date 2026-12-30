@@ -19,3 +19,12 @@ var battle_music_path: String:
 var reward_id: String:
 	get:
 		return reward.id if reward != null else ""
+
+# --- Public ---
+
+func opponent(index: int) -> EnemyData:
+	for wave: BattleWaveData in battle.waves:
+		if wave.boss() != null:
+			return wave.boss()
+	var squad: Array[EnemyData] = battle.waves.back().enemies
+	return squad[index % squad.size()]
