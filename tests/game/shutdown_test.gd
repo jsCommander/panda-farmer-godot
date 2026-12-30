@@ -27,12 +27,20 @@ func _run() -> void:
 	var window_close: bool = "--window-close" in OS.get_cmdline_user_args()
 	PD.restore({})
 	PD.selected_level_id = ""
+	if not battle and not window_close:
+		PD.campaign.first_landing = false
+		PD.campaign.visited_zone_ids.append("forest")
 	var level: BaseLevel = (BaseLevel.battle_scene if battle else BaseLevel.map_scene).instantiate()
 	get_tree().root.add_child(level)
 	get_tree().current_scene = level
 	await get_tree().create_timer(0.2).timeout
-	_check(level.is_node_ready() and not level.dialog_manager.is_open and not get_tree().paused,
-		"The standalone map or battle starts normally before the exit request")
+	if not battle and window_close:
+		var ship: ShopDialog = level.dialog_manager.current_dialog as ShopDialog
+		_check(ship != null and ship.captain.is_visible_in_tree() and get_tree().paused,
+			"Window close is available during the captain's opening dialogue")
+	else:
+		_check(level.is_node_ready() and not level.dialog_manager.is_open and not get_tree().paused,
+			"The standalone map or battle starts normally before the exit request")
 	_check(not get_tree().auto_accept_quit, "A live level routes window-close requests through orderly shutdown")
 	_check(AM._active_music_player.playing, "The shutdown fixture has active scene music")
 	var playing_before: int = AM._sfx_playing.size()
